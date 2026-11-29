@@ -100,7 +100,7 @@ async fn list_space(net: &Net) {
         tags: Vec::new(),
     };
     let zome = net.cells[0].0.zome("identity");
-    let _: ActionHash = net.conductors[0].call(&zome, "create_listing", input).await;
+    let _: ActionHash = Box::pin(net.conductors[0].call(&zome, "create_listing", input)).await;
     net.settle().await;
 }
 
@@ -166,18 +166,15 @@ async fn ask_and_answer(
     .await
 }
 
-#[tokio::test(flavor = "multi_thread")]
-async fn a_phone_reads_the_feed_from_a_desktop() {
-    let net = Net::new(2, 2, "relay").await;
-    list_space(&net).await;
-    let index = desktop_index(&net).await;
-
-    let first: bool = relay_call(&net, 1, "enable_relay", ()).await;
-    let again: bool = relay_call(&net, 1, "enable_relay", ()).await;
+/// The desktop enables the relay (once) and announces itself; the phone enables the relay and
+/// finds the desktop in `list_index_nodes`.
+async fn meet(net: &Net) {
+    let first: bool = relay_call(net, 1, "enable_relay", ()).await;
+    let again: bool = relay_call(net, 1, "enable_relay", ()).await;
     assert!(first && !again, "the grant is made once");
     let health = net.cells[1].0.zome("health");
     let _: ActionHash = net.conductors[1].call(&health, "announce_index", ()).await;
-    let _: bool = relay_call(&net, 0, "enable_relay", ()).await;
+    let _: bool = relay_call(net, 0, "enable_relay", ()).await;
     net.settle().await;
 
     let desktop = net.cells[1].0.agent_pubkey().clone();
@@ -194,6 +191,16 @@ async fn a_phone_reads_the_feed_from_a_desktop() {
         net.settle().await;
     }
     assert!(listed, "the phone finds the desktop");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_phone_reads_the_feed_from_a_desktop() {
+    let net = Net::new(2, 2, "relay").await;
+    Box::pin(list_space(&net)).await;
+    let index = desktop_index(&net).await;
+
+    Box::pin(meet(&net)).await;
+    let desktop = net.cells[1].0.agent_pubkey().clone();
 
     let mut phone_hears = net.conductors[0].raw_handle().app_signals("sp".into());
     let mut desktop_hears = net.conductors[1].raw_handle().app_signals("sp".into());
@@ -202,7 +209,13 @@ async fn a_phone_reads_the_feed_from_a_desktop() {
         route: "projects".into(),
         query: String::new(),
     };
-    let answer = ask_and_answer(&net, (&mut phone_hears, &mut desktop_hears), &index, feed).await;
+    let answer = Box::pin(ask_and_answer(
+        &net,
+        (&mut phone_hears, &mut desktop_hears),
+        &index,
+        feed,
+    ))
+    .await;
     let page = reading(&answer).expect("the desktop's feed");
     assert!(
         page.to_string().contains(TITLE),
@@ -214,7 +227,13 @@ async fn a_phone_reads_the_feed_from_a_desktop() {
         route: "region".into(),
         query: "lat=91&lon=0".into(),
     };
-    let answer = ask_and_answer(&net, (&mut phone_hears, &mut desktop_hears), &index, bad).await;
+    let answer = Box::pin(ask_and_answer(
+        &net,
+        (&mut phone_hears, &mut desktop_hears),
+        &index,
+        bad,
+    ))
+    .await;
     let refused = reading(&answer).expect_err("a refusal");
     assert_eq!(
         (refused.status, refused.error.as_str()),
