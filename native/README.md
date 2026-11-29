@@ -19,6 +19,13 @@ Kitsune's bootstrap server (and relay) on a forwarded port; the UI announces it 
 (health zome `announce_server`) and every desktop saves the announced servers
 (`src/announced.rs`), which the next start tries after Railway's.
 
+Feed index (ADR 0123, `src/feed.rs`, `src/archivist.rs`): unless Storage is light
+(`SP_STORAGE=light` or `storage.json`; phones default to light, `src/storage.rs`), the
+app installs a second agent, the archivist, that holds the commons, and runs the gateway's
+`archive` rounds over it every 15 s. `feed_index(route, query)` answers the gateway's
+`/index/*` routes; the UI asks it first and falls back to the gateways while it refuses (503).
+`tests/desktop/feed.mjs` checks it in the real app.
+
 Build order: `npm run build -w ui`, then `bash scripts/build-happ.sh`, then `cargo run -p native`.
 Mobile (M7): the same crate builds as a library for Android and iOS (`tauri android|ios init`).
 
