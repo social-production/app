@@ -5,11 +5,13 @@
 mod account;
 mod announced;
 mod archivist;
+mod ask;
 mod feed;
 mod helping;
 mod keystore;
 mod network;
 mod places;
+mod relay;
 mod retire;
 mod servers;
 mod storage;

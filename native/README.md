@@ -26,6 +26,13 @@ app installs a second agent, the archivist, that holds the commons, and runs the
 `/index/*` routes; the UI asks it first and falls back to the gateways while it refuses (503).
 `tests/desktop/feed.mjs` checks it in the real app.
 
+Index relay (ADR 0124, `src/relay.rs`, `src/ask.rs`): a desktop running the index enables the
+directory's `index_relay` zome on its archivist, announces it daily (`health/announce_index`)
+and answers asks from other people's devices from its index (60 a minute per asker). On a light
+device with an account, `feed_index` instead asks up to three announced desktops through the
+person's own directory cell, and refuses with 503 after 4 s so the UI asks the gateways.
+`tests/scenarios/tests/index_relay.rs` proves the round trip.
+
 Build order: `npm run build -w ui`, then `bash scripts/build-happ.sh`, then `cargo run -p native`.
 Mobile (M7): the same crate builds as a library for Android and iOS (`tauri android|ios init`).
 

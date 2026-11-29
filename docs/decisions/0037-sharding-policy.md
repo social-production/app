@@ -16,7 +16,9 @@ Status: accepted (2026-10-19). Extends [0036](./0036-every-full-node-keeps-the-n
 ## Phones (decided 2026-10-19)
 - Phones are **light**: they hold no one else's data and use a node (their own desktop or Pi, a
   community node, or a gateway), which is what app stores and batteries need. Search and the feed
-  come from that node, so a light phone still finds everything.
+  come from that node, so a light phone still finds everything. Amended by
+  [0124](./0124-phones-ask-desktops-for-the-feed.md): first from desktops that run the index,
+  asked over Holochain, then from a gateway.
 - Later, **Android only**: an opt-in "help the network while charging on Wi-Fi" that holds a small
   slice. iPhone gets no such mode, because iOS can't run it in the background.
 

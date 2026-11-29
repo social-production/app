@@ -1,0 +1,16 @@
+[package]
+name = "index_relay"
+description = "Index relay coordinator zome: phones ask desktops that run the feed index (ADR 0124)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdk = { workspace = true }
+serde = { workspace = true }
+
+[lints]
+workspace = true

@@ -39,3 +39,6 @@ coordinator:
     # No integrity of its own: notices are signals, never stored (ADR 0108).
     - name: notices
       path: ../../target/wasm32-unknown-unknown/zome/notices.wasm
+    # No integrity of its own: asks and answers are signals, never stored (ADR 0124).
+    - name: index_relay
+      path: ../../target/wasm32-unknown-unknown/zome/index_relay.wasm

@@ -18,10 +18,10 @@ const EVERY: Duration = Duration::from_secs(15);
 const PATIENCE: u64 = 8;
 
 #[derive(Default)]
-struct Indexes {
-    projects: ProjectIndex,
-    people: PeopleIndex,
-    ready: AtomicBool,
+pub struct Indexes {
+    pub projects: ProjectIndex,
+    pub people: PeopleIndex,
+    pub ready: AtomicBool,
 }
 
 static INDEXES: OnceLock<Indexes> = OnceLock::new();
@@ -53,9 +53,17 @@ pub fn start(handle: AppHandle) {
     });
 }
 
-async fn one_round(handle: &AppHandle, indexes: &Indexes, round: u64) -> anyhow::Result<usize> {
+async fn one_round(
+    handle: &AppHandle,
+    indexes: &'static Indexes,
+    round: u64,
+) -> anyhow::Result<usize> {
+    static SERVING: AtomicBool = AtomicBool::new(false);
     let runtime = handle.holochain()?.try_runtime()?;
     let (calls, cells) = Box::pin(crate::archivist::open(&runtime)).await?;
+    if !SERVING.swap(true, Ordering::Relaxed) {
+        crate::relay::serve(calls.clone(), cells.directory.clone(), indexes);
+    }
     let count = Box::pin(archive::archive_round(
         &calls,
         &cells,
@@ -76,20 +84,22 @@ async fn one_round(handle: &AppHandle, indexes: &Indexes, round: u64) -> anyhow:
 }
 
 /// `route` is the gateway's `/index/<route>` (`projects`, `people`, `scopes`, `paused`,
-/// `map-markers`, `region`); `query` holds its parameters. Refuses with 503 while this
-/// device runs no index or it is not ready yet, so the UI asks a gateway instead.
+/// `map-markers`, `region`); `query` holds its parameters. A device that runs no index asks
+/// desktops that do (`ask.rs`, ADR 0124). Refuses with 503 while there is no answer here yet,
+/// so the UI asks a gateway instead.
 #[tauri::command]
 pub async fn feed_index(
+    app: AppHandle,
     route: String,
     query: HashMap<String, String>,
 ) -> Result<serde_json::Value, Refusal> {
+    let query = serde_urlencoded::to_string(&query)
+        .map_err(|e| Refusal::new(Refusal::BAD_REQUEST, e.to_string()))?;
     let Some(indexes) = INDEXES.get() else {
-        return Err(Refusal::new(Refusal::UNAVAILABLE, "index_off"));
+        return Box::pin(crate::ask::ask_desktops(&app, &route, query)).await;
     };
     if !indexes.ready.load(Ordering::Relaxed) {
         return Err(Refusal::new(Refusal::UNAVAILABLE, "index_not_ready"));
     }
-    let query = serde_urlencoded::to_string(&query)
-        .map_err(|e| Refusal::new(Refusal::BAD_REQUEST, e.to_string()))?;
     archive::api::answer(&indexes.projects, &indexes.people, &route, &query).await
 }

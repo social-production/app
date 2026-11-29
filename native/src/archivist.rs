@@ -19,7 +19,9 @@ use crate::HAPP;
 const PREFIX: &str = "archivist-";
 
 /// Zome calls as the archivist, through the plugin's in-process App API: signed with its
-/// key, then handled as `CallZome` (no websocket, no port).
+/// key, then handled as `CallZome` (no websocket, no port). Also used as the person's own
+/// agent, to ask desktops from a light device (`ask.rs`).
+#[derive(Clone)]
 pub struct OnDevice {
     pub runtime: Runtime,
     pub app_id: String,
@@ -142,7 +144,7 @@ async fn integrity_version() -> anyhow::Result<String> {
     Ok(VERSION.get_or_init(|| version).clone())
 }
 
-fn provisioned(app: &AppInfo, role: &str) -> anyhow::Result<CellId> {
+pub fn provisioned(app: &AppInfo, role: &str) -> anyhow::Result<CellId> {
     app.cell_info
         .get(role)
         .into_iter()
@@ -151,5 +153,5 @@ fn provisioned(app: &AppInfo, role: &str) -> anyhow::Result<CellId> {
             CellInfo::Provisioned(c) => Some(c.cell_id.clone()),
             _ => None,
         })
-        .ok_or_else(|| anyhow!("archivist has no {role} cell"))
+        .ok_or_else(|| anyhow!("{} has no {role} cell", app.installed_app_id))
 }
