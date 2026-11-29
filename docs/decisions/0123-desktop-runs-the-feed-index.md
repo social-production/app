@@ -23,8 +23,8 @@ and stop needing the gateway for the feed.
 - **The archivist agent.** The desktop installs a second app, `archivist-<hApp digest>`, for an
   agent key it makes once and keeps across hApp versions (the key of the previous archivist app
   is reused, and that app is removed once the new one is on), as the gateway's archivist does
-  (ADR 0034). It holds the commons and the directory and never writes. No window is bound to
-  it, so the UI cannot call it.
+  (ADR 0034). It holds the commons and the directory and writes no content: its only writes are the
+  index relay's grant and its index-node announcements (ADR 0124). No window is bound to it, so the UI cannot call it.
 - **Zome calls** go through the plugin's in-process runtime: the call is signed with the
   archivist's key (`Runtime::sign_zome_call`) and handled as an App API `CallZome`
   (`Runtime::handle_app_request`). No websocket or port is opened. This is native's `Calls`

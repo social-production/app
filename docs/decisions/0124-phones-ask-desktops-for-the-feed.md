@@ -55,6 +55,7 @@ index, found in the directory and asked over Holochain, then from a gateway.
 - An answer is a peer's word, as a gateway's is: a bad desktop could hide or invent feed cards,
   but not records, which the phone reads from the network when it opens one. Asking two and
   comparing can come later.
-- Proof: `tests/scenarios/tests/index_relay.rs`: on a private bootstrap (as `seedless.rs`), a
-  "desktop" conductor runs the index and answers, and a second conductor asks it and gets the
-  feed, with no gateway anywhere.
+- Proof: `tests/scenarios/tests/index_relay.rs`: a "desktop" conductor builds the index over
+  its own conductor and answers, and a second conductor finds it in `list_index_nodes`, asks it
+  and gets the feed (and a region refusal), with no gateway anywhere. The archivist now writes
+  its grant and announcements, so ADR 0123's "never writes" reads "writes no content".
