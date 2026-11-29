@@ -163,25 +163,25 @@
   cursor: default;
 }
 
-/* Your own vote: the chosen arrow is filled in a bright green (or red), and its count or
-   percent takes the colour; the other arrow stays neutral. Green stays green with any accent. */
+/* Your own vote (support/like or oppose): only the chosen arrow is filled and coloured, in
+   the docks' support and oppose colours, and its count or percent takes the colour; the other
+   arrow stays neutral. Classes are doubled so no pill-bar or hover rule can grey them out. */
 .shell {
-  --vote-up: #4ade80;
-  --vote-down: #f87171;
+  --vote-up: #22c55e;
+  --vote-down: #ef4444;
 }
 
-body[data-theme='light'] .shell {
-  --vote-up: #16a34a;
-  --vote-down: #dc2626;
-}
-
-.shell .feed-vote .active-support,
-.shell .feed-vote .active-up {
+.shell .feed-vote .active-support.active-support,
+.shell .feed-vote .active-up.active-up,
+.shell .feed-vote .active-support.active-support:hover,
+.shell .feed-vote .active-up.active-up:hover {
   color: var(--vote-up);
 }
 
-.shell .feed-vote .active-oppose,
-.shell .feed-vote .active-down {
+.shell .feed-vote .active-oppose.active-oppose,
+.shell .feed-vote .active-down.active-down,
+.shell .feed-vote .active-oppose.active-oppose:hover,
+.shell .feed-vote .active-down.active-down:hover {
   color: var(--vote-down);
 }
 

@@ -51,16 +51,12 @@
   min-height: 28px;
 }
 
+/* Only the chosen arrow and its count are coloured (ux/feed.css); the strip stays neutral. */
 .shell .item-actions .feed-vote:has(.vote-button.active-up),
-.shell .comment-card .actions-row .feed-vote:has(.vote-button.active-up) {
-  background: transparent;
-  color: var(--brand-strong);
-}
-
+.shell .comment-card .actions-row .feed-vote:has(.vote-button.active-up),
 .shell .item-actions .feed-vote:has(.vote-button.active-down),
 .shell .comment-card .actions-row .feed-vote:has(.vote-button.active-down) {
   background: transparent;
-  color: var(--danger);
 }
 
 @media (hover: hover) and (pointer: fine) {
