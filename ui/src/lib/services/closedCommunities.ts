@@ -147,6 +147,7 @@ function eventCard(p: Project, creatorName: string): ProjectCard {
     members: p.members.length,
     demand: p.demand,
     opposition: p.opposition,
+    mine: p.mySignal,
     createdAt: p.createdAt,
     lastActivityAt: p.lastActivityAt ?? p.createdAt,
     latestUpdate: p.updates[0]?.body ?? null, // newest first
