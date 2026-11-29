@@ -205,7 +205,7 @@ frames under `project/*.dc.html`).
     is clean (native's first full check for B3).
   - `cargo test -p archive -p native -p index_relay` passes.
   - Scenarios: the new `index_relay` (a phone finds the desktop, gets the feed with the space,
-    and the region 422, with no gateway; 9.5 min) and `health` pass.
+    and the region 422, with no gateway; 9.5 min), `health`, `notices` and `seedless` pass.
   - native's clippy needs a `ui/build` folder; an empty `index.html` there is enough.
 - **For the owner's PC:** a real two-device check. One desktop runs the index (default
   Storage). A second desktop with `SP_STORAGE=light` and an account should get its feed from the
