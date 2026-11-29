@@ -17,7 +17,8 @@
    * members. ADR 0099: Support and Oppose are a capsule above the actions until the person
    * has a stance; then they fold into a chip that opens them again. An open vote on an edit or
    * update floats up there too. Detail Pages Cleanup §4: before you join, Join (or "Sign up to
-   * join") and Share; once joined, the stance chip, Share and ⋯ (Post an update, Edit, Members,
+   * join") and Share, after the stance chip once you have a stance; once joined, the stance
+   * chip, Share and ⋯ (Post an update, Edit, Members,
    * Copy link, Leave; Owner Notes Mockups §10). The member count lives in Details. */
   interface Props {
     detail: DetailState;
@@ -94,7 +95,8 @@
         />
       {/if}
     {/snippet}
-    {#if signals && stance.mine && project.amMember}
+    <!-- The stance chip shows for anyone with a stance, member or not, so they can change it. -->
+    {#if signals && stance.mine}
       <button
         type="button"
         class="dock-chip"
