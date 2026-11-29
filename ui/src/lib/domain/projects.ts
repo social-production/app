@@ -59,6 +59,8 @@ export interface ProjectCard {
   members: number;
   demand: number;
   opposition: number;
+  /** The viewer's own Support or Oppose, from their chain (`services/myVotes.ts`). */
+  mine?: Stance | null;
   createdAt: number;
   lastActivityAt: number;
   /** The newest applied update's text (web's `latestDescription`), if any. */

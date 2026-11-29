@@ -2,9 +2,10 @@
 //! public chats; and the ones written to lately, for an index.
 
 use hdk::prelude::*;
-use project_integrity::{space_creator, LinkTypes};
+use project_integrity::{space_creator, LinkTypes, OPPOSE};
 
 use crate::own;
+use crate::Stance;
 
 /// Spaces whose chat the caller wrote in (the discussion zome of this cell).
 fn chat_spaces() -> ExternResult<Vec<ActionHash>> {
@@ -44,6 +45,33 @@ pub fn my_spaces(_: ()) -> ExternResult<Vec<MySpace>> {
         if let Some(creator) = space_creator(&space)? {
             out.push(MySpace { space, creator });
         }
+    }
+    Ok(out)
+}
+
+/// The caller's live Support or Oppose on a space.
+#[derive(Serialize, Deserialize, Debug)]
+pub struct MySignal {
+    pub space: ActionHash,
+    pub stance: Stance,
+}
+
+/// The caller's signal on every space of this cell, from its own chain: feed cards come from
+/// an index that knows only the counts, so this colours the viewer's own vote at once.
+#[hdk_extern]
+pub fn my_signals(_: ()) -> ExternResult<Vec<MySignal>> {
+    let mut out: Vec<MySignal> = Vec::new();
+    for (_, link) in own::live_anywhere(LinkTypes::Signals)? {
+        let Some(space) = link.base_address.into_action_hash() else {
+            continue;
+        };
+        let stance = match link.tag.0.first() {
+            Some(&OPPOSE) => Stance::Oppose,
+            _ => Stance::Demand,
+        };
+        // A newer signal on the same space replaces an older one (chain order).
+        out.retain(|s| s.space != space);
+        out.push(MySignal { space, stance });
     }
     Ok(out)
 }

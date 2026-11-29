@@ -65,7 +65,13 @@
           shareTitle={card.summary}
           shareKind="post"
         >
-          <VoteStrip bare support={card.demand} oppose={card.opposition} mine={null} {onSignal} />
+          <VoteStrip
+            bare
+            support={card.demand}
+            oppose={card.opposition}
+            mine={card.mine ?? null}
+            {onSignal}
+          />
         </FeedActions>
       </div>
     </div>

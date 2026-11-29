@@ -25,6 +25,7 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
+import { withMine } from './myVotes.ts';
 import { myAgent } from './people.ts';
 import { charterIn, charterOut, type CharterWire } from './scopeImages.ts';
 
@@ -77,10 +78,10 @@ export interface FeedQuery {
   limit?: number;
 }
 
-export function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; total: number }> {
+export async function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; total: number }> {
   const tzOffset = String(-new Date().getTimezoneOffset());
   const { creator, tag, personal, limit, ...rest } = query;
-  return projectFeed({
+  const page = await projectFeed<{ items: ProjectCard[]; total: number }>({
     ...rest,
     offset: String(query.offset),
     ...(limit ? { limit: String(limit) } : {}),
@@ -89,6 +90,7 @@ export function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; total: n
     ...(tag ? { tag } : {}),
     ...(personal ? { me: personal.me, popular: String(personal.popular) } : {}),
   });
+  return { ...page, items: await withMine(page.items) };
 }
 
 /** How many more projects you may start this week; `null` means no limit (Full members). */
