@@ -9,6 +9,8 @@ publish = false
 [dependencies]
 
 [dev-dependencies]
+anyhow = "1"
+archive = { workspace = true }
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
 identity_integrity = { workspace = true }
 kitsune2_bootstrap_srv = "=0.5.2"

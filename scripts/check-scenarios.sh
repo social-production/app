@@ -22,7 +22,7 @@ declare -A minutes=(
   [health]=19 [discussion]=16 [proposals]=16 [convert]=15 [follows]=15 [collective_bookings]=14
   [links]=14 [messages]=14 [bot_reviews]=13 [places]=13 [values]=12 [chat_reports]=10 [groups]=10
   [software]=10 [board]=9 [collective_requests]=6 [feedback]=6 [feedback_comments]=6
-  [group_managers]=6 [receipts]=6 [reverts]=7 [seedless]=6 [attachments]=5 [notices]=5 [calls]=4 [notes]=3
+  [group_managers]=6 [index_relay]=6 [receipts]=6 [reverts]=7 [seedless]=6 [attachments]=5 [notices]=5 [calls]=4 [notes]=3
   [scale]=0
 )
 NEW_FILE_MINUTES=15

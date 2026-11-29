@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-11-29 by the owner's PC session; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-11-29 evening by a cloud session; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -182,6 +182,39 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-11-29 evening, cloud session): SEEDLESS B3, phones ask desktops; nightly green again
+- **Nightly red since 26 Nov, fixed in #338 (merged 6:24 pm):**
+  - `software_platform` and `scope_pictures` assumed nobody was active. Under the rolling active
+    count (ADR 0121), founders' own writes count, so seats and #platform votes need more votes.
+  - Shard 5 ran out of time every night: `invites` (78 min) was missing from
+    `check-scenarios.sh`'s timing table. The table now holds the 29 Nov times; each shard plans
+    to about 105 min.
+  - Both files passed locally.
+  - The Ubuntu desktop smoke also timed out on 28 and 29 Nov, on the same commit that passed on
+    27 Nov. The new node's `get_standing` network read took the full 60 s against live, and the
+    own profile page waits for it before showing the name. Not changed; check the next nightly.
+- **B3 (ADR 0124, this PR):** the directory's `index_relay` coordinator zome (signals only),
+  health's `announce_index`/`list_index_nodes`, `archive::relay`, `native/src/relay.rs` (a
+  desktop with the index answers) and `native/src/ask.rs` (a light device asks up to three
+  desktops, then 503 so the UI uses gateways).
+  - DNA hashes are unchanged (directory `uhC0kr6E…`, project `uhC0kHKs…`, conversation
+    `uhC0kTkE…`), so no reset.
+  - ADR 0123's archivist now "writes no content" (it writes its grant and announcements).
+- **Checked in the cloud:**
+  - `cargo clippy -p archive -p index_relay -p health -p native -p scenarios --all-targets -D warnings`
+    is clean (native's first full check for B3).
+  - `cargo test -p archive -p native -p index_relay` passes.
+  - Scenarios: the new `index_relay` (a phone finds the desktop, gets the feed with the space,
+    and the region 422, with no gateway; 9.5 min), `health`, `notices` and `seedless` pass.
+  - native's clippy needs a `ui/build` folder; an empty `index.html` there is enough.
+- **For the owner's PC:** a real two-device check. One desktop runs the index (default
+  Storage). A second desktop with `SP_STORAGE=light` and an account should get its feed from the
+  first, with no gateway configured. Desktops installed before B3 keep their old coordinators
+  until reinstalled (SEEDLESS C).
+- **Next:** SEEDLESS C (updater, data across resets), then D, the app store checklist and a
+  second gateway. The feed vote colours (`claude/feed-my-votes`) and the UX map (#339, merged)
+  came from the owner this evening.
+
 ## START HERE (2026-11-29, owner's PC session): SEEDLESS B2, the desktop runs the feed index
 - **B2 (ADR 0123, branch `claude/seedless-b2`):** the desktop app installs an archivist agent
   (`native/src/archivist.rs`, zome calls signed through the plugin's runtime, no port) and runs

@@ -9,6 +9,10 @@ const ANCHOR: &str = "all_heartbeats";
 const SERVERS: &str = "bootstrap_servers";
 /// An announcement older than this is not listed: a helping desktop re-announces on start.
 const SERVER_FRESH_US: i64 = 14 * 24 * 3600 * 1_000_000;
+/// Desktops that run the feed index announce their archivist here (ADR 0124).
+const INDEX_NODES: &str = "index_nodes";
+/// An index node not re-announced for this long is not listed (desktops announce daily).
+const INDEX_FRESH_US: i64 = 2 * 24 * 3600 * 1_000_000;
 /// An announcement is a short JSON note (`{"bootstrap":…,"relay":…}`), kept in the link tag.
 const SERVER_NOTE_MAX: usize = 280;
 
@@ -92,4 +96,34 @@ pub fn list_servers(_: ()) -> ExternResult<Vec<Announced>> {
         .collect();
     fresh.sort_by_key(|a| std::cmp::Reverse(a.at));
     Ok(fresh)
+}
+
+/// Announce this agent as one that answers index asks (ADR 0124): a link from the index-nodes
+/// anchor to the author, as `announce_server`. A desktop running the index calls it daily.
+#[hdk_extern]
+pub fn announce_index(_: ()) -> ExternResult<ActionHash> {
+    let anchor = Path::from(INDEX_NODES).path_entry_hash()?;
+    let me = agent_info()?.agent_initial_pubkey;
+    create_link(anchor, me, LinkTypes::AllHeartbeats, ())
+}
+
+/// Agents announced as index nodes in the last two days, most recently announced first, each
+/// once.
+#[hdk_extern]
+pub fn list_index_nodes(_: ()) -> ExternResult<Vec<AgentPubKey>> {
+    let anchor = Path::from(INDEX_NODES).path_entry_hash()?;
+    let mut links = get_links(
+        LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
+        GetStrategy::default(),
+    )?;
+    let since = sys_time()?.as_micros() - INDEX_FRESH_US;
+    links.retain(|link| link.timestamp.as_micros() >= since);
+    links.sort_by_key(|link| std::cmp::Reverse(link.timestamp));
+    let mut agents: Vec<AgentPubKey> = Vec::new();
+    for link in links {
+        if !agents.contains(&link.author) {
+            agents.push(link.author);
+        }
+    }
+    Ok(agents)
 }

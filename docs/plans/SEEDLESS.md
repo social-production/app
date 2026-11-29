@@ -123,7 +123,13 @@ query); the gateway implements `Calls` with its embedded conductor and behaves t
 (live after the deploy: 26 feed items, people search, 12 map markers). **B2** (29 Nov, ADR
 0123): the desktop runs the index itself (an archivist agent on the device, `archive::api`
 shared with the gateway, the `feed_index` command); `holo/feed.ts` asks the device first.
-Next: B3.
+**B3** (29 Nov, ADR 0124): light devices ask desktops. A desktop running the index enables the
+directory's `index_relay` zome and announces itself daily (`health/announce_index`); a phone or
+light desktop with an account asks up to three announced desktops with a remote signal and
+falls back to the gateways after 4 s. Proved by `tests/scenarios/tests/index_relay.rs`; a real
+two-device check is the owner's. Phase B is done.
+Next: C (updater, data across resets), then D (readiness, invitations, push, Android), the app
+store checklist and a second gateway.
 
 **Phase A: prove what is built (S).** Owner, 19 Nov: test it soon. Railway's bootstrap stays on as long as possible, as a backup, never the only way in. The 3b test, as a scenario rather than three real
 machines. Three conductors, Railway's bootstrap off, and the third conductor runs
