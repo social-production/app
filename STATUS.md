@@ -205,6 +205,16 @@ frames under `project/*.dc.html`).
   Check the first nightly after merging.
 - **Not run:** the gateway fallback inside the real app (a light run with a gateway configured);
   the scenarios (no zome change).
+- **Merged as #336** at 4:49 pm Melbourne; seed node back at about 5:02 pm. Live smoke: every
+  `/index/*` route answers as before (27 feed items, people, 5 scopes, 13 markers, 16 Region,
+  the 422), and the site's signed-out Global feed renders at 390 px with no console errors.
+  Check the nightly desktop job (3 am) for `tests/desktop/feed.mjs`.
+- **B3 started** on `claude/seedless-b3` (pushed, no PR): ADR 0124 and a first draft of the
+  `index_relay` zome, health's `announce_index`/`list_index_nodes`, `archive::relay`,
+  `native/src/{relay,ask}.rs`; DNA hashes unchanged against main. Not yet compiled as a whole
+  (native clippy was cut off by a PC restart) and the scenario `index_relay.rs` is not written.
+  Heavy local builds made the owner's PC lag: build B3 with fewer jobs (`CARGO_BUILD_JOBS=4`)
+  or in a cloud session.
 - **Next: B3** (phones ask desktops over Holochain, option (a)): ADR first, amending 0037. Plan:
   remote signals in the directory through a new coordinator zome (`index_relay`: grant, ask,
   answer, announce, list), desktops answer from `archive::api`, a light device asks up to three
