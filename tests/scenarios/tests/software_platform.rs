@@ -63,7 +63,7 @@ struct SoftwareView {
     pull_requests: Vec<PullRequestView>,
 }
 
-const MEMBERS: usize = 3;
+const MEMBERS: usize = 4;
 
 fn agent(net: &Net, i: usize) -> AgentPubKey {
     net.cells[i].1.agent_pubkey().clone()
@@ -75,8 +75,8 @@ async fn propose(net: &Net, i: usize, kind: Kind) -> ActionHash {
     id
 }
 
-/// Everyone votes Yes. A proposer's phase vote is already cast, and two of three Yes votes
-/// can close a vote before the third, so refusals are skipped; the stages checked after show
+/// Everyone votes Yes. A proposer's phase vote is already cast, and three of four Yes votes
+/// can close a vote before the fourth, so refusals are skipped; the stages checked after show
 /// each vote passed.
 async fn all_vote_yes(net: &Net, proposal: &ActionHash) {
     for i in 0..MEMBERS {
@@ -112,11 +112,21 @@ fn merge(pull_request: &ActionHash) -> Kind {
     })
 }
 
-/// Agent 2 stands for the board; nobody was active last week, so they're seated at once.
+/// Agent 2 stands for the board. All four were active this week (ADR 0121), so the quorum is
+/// three votes: agents 0, 1 and 3 vote yes.
 async fn seat_moderator(net: &Net) {
     let zome = net.cells[2].0.zome("identity");
     let _: ActionHash = net.conductors[2].call(&zome, "volunteer_board", true).await;
     net.settle().await;
+    for i in [0, 1, 3] {
+        let zome = net.cells[i].0.zome("identity");
+        let vote = BoardVote {
+            account: agent(net, 2),
+            vote: "yes",
+        };
+        let _: ActionHash = net.conductors[i].call(&zome, "vote_board", vote).await;
+        net.settle().await;
+    }
     let zome = net.cells[0].0.zome("identity");
     let seated: bool = net.conductors[0]
         .call(&zome, "is_moderator", agent(net, 2))
@@ -124,7 +134,13 @@ async fn seat_moderator(net: &Net) {
     assert!(seated, "agent 2 is a moderator");
 }
 
-/// Three Full founders reach Production Plan and approve agent 1's software plan.
+#[derive(Serialize, Debug)]
+struct BoardVote {
+    account: AgentPubKey,
+    vote: &'static str,
+}
+
+/// Four Full founders reach Production Plan and approve agent 1's software plan.
 async fn platform_software() -> Net {
     let platform = Charter {
         tags: vec!["#platform".into()],

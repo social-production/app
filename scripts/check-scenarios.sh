@@ -11,18 +11,19 @@ cd "$(dirname "$0")/.."
 shard=${1:-0}
 shards=${2:-1}
 
-# Minutes per file on CI's runners, measured on PR #163 (2026-11-16; `values` was cut off there,
-# so it keeps PR #158's figure plus a margin). Update when a file's time changes a lot: a shard
-# over CI's limit is cancelled mid-file (shard 4 lost `values` that way twice on #163, when
-# `bookings`, `convert` and `board` were still counted as new files).
+# Minutes per file on CI's runners, from the nightly of 2026-11-29 (`links` was cut off there, so
+# it keeps its earlier figure; `software_platform` adds a fourth agent since). Update when a file's
+# time changes a lot: a shard over CI's limit is cancelled mid-file (shard 5 lost `links` that
+# way every night from 26 Nov, when `invites`, 78 minutes, was still counted as a new file).
 declare -A minutes=(
-  [governance]=49 [private_events]=43 [reports]=42 [service_requests]=38 [bookings]=33
-  [activities]=32 [values]=30 [scopes]=28 [discussion]=28 [collective_bookings]=24
-  [identity]=23 [projects]=22 [events]=22 [plans]=20 [help_requests]=20 [health]=18
-  [threads]=16 [proposals]=15 [challenges]=15 [links]=14 [convert]=14 [board]=14 [groups]=11 [group_managers]=8 [seedless]=4
-  [places]=10 [messages]=10 [chat_reports]=10 [software]=9 [bot_reviews]=9 [attachments]=8
-  [reverts]=7 [follows]=7 [receipts]=6 [feedback]=5 [collective_requests]=5 [notes]=4
-  [feedback_comments]=3 [calls]=3 [scale]=0
+  [invites]=78 [private_events]=55 [scope_pictures]=46 [service_requests]=43 [bookings]=39
+  [activities]=37 [reports]=37 [scopes]=33 [governance]=29 [identity]=25 [projects]=25
+  [challenges]=24 [events]=23 [plans]=23 [threads]=22 [help_requests]=20 [software_platform]=20
+  [health]=19 [discussion]=16 [proposals]=16 [convert]=15 [follows]=15 [collective_bookings]=14
+  [links]=14 [messages]=14 [bot_reviews]=13 [places]=13 [values]=12 [chat_reports]=10 [groups]=10
+  [software]=10 [board]=9 [collective_requests]=6 [feedback]=6 [feedback_comments]=6
+  [group_managers]=6 [receipts]=6 [reverts]=7 [seedless]=6 [attachments]=5 [notices]=5 [calls]=4 [notes]=3
+  [scale]=0
 )
 NEW_FILE_MINUTES=15
 

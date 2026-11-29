@@ -97,6 +97,17 @@ async fn vote(net: &Net, i: usize, proposal: &ActionHash) -> Result<ActionHash, 
     net.try_call(i, "governance", "vote", input).await
 }
 
+/// `vote`, retried while the proposal is still on its way to agent `i`'s node.
+async fn vote_once_seen(net: &Net, i: usize, proposal: &ActionHash) -> Result<ActionHash, String> {
+    for _ in 0..10 {
+        match vote(net, i, proposal).await {
+            Err(e) if e.contains("hasn't reached your node") => net.settle().await,
+            done => return done,
+        }
+    }
+    vote(net, i, proposal).await
+}
+
 fn edit(description: Option<&str>, cover: Option<EntryHash>) -> ProposalKind {
     ProposalKind::Edit {
         title: None,
@@ -126,9 +137,13 @@ async fn a_channel_takes_a_picture_and_votes_on_a_new_cover() {
         .call(1, "governance", "propose", edit(None, Some(cover.clone())))
         .await;
     net.settle().await;
-    vote(&net, 2, &proposal).await.expect("a member votes");
-    // A third yes, in case three members need three; once decided, it is refused.
-    let _ = vote(&net, 0, &proposal).await;
+    vote_once_seen(&net, 2, &proposal)
+        .await
+        .expect("a member votes");
+    // Three active members need three votes (ADR 0121): the proposer's, 2's and 0's.
+    vote_once_seen(&net, 0, &proposal)
+        .await
+        .expect("a third member votes");
     net.settle().await;
     assert_eq!(charter_of(&net, 0).await.cover, Some(cover.clone()));
     let zome = net.cells[2].0.zome("identity");
@@ -140,9 +155,10 @@ async fn a_channel_takes_a_picture_and_votes_on_a_new_cover() {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn anyone_votes_on_a_platform_project() {
-    // Agents 0–2 are Full, agent 3 is New; all join, then 2 and 3 leave. Two members remain,
-    // so the edit needs two yes votes: the proposer's and a non-member's, New or not (ADR
-    // 0118).
+    // Agents 0–2 are Full, agent 3 is New; all join, then 2 and 3 leave. A #platform vote is
+    // counted against the network's active people if more than its members (ADR 0109), and all
+    // four were active this week (ADR 0121), so it needs three yes votes: the proposer's and
+    // two non-members', New or not (ADR 0118).
     let platform = Charter {
         tags: vec!["#platform".into()],
         ..charter("productive")
@@ -161,9 +177,12 @@ async fn anyone_votes_on_a_platform_project() {
         )
         .await;
     net.settle().await;
-    vote(&net, 3, &proposal)
+    vote_once_seen(&net, 3, &proposal)
         .await
         .expect("a New non-member votes");
+    vote_once_seen(&net, 2, &proposal)
+        .await
+        .expect("a Full non-member votes");
     net.settle().await;
     assert_eq!(
         charter_of(&net, 1).await.description,
