@@ -220,6 +220,15 @@ frames under `project/*.dc.html`).
     dark) or red, and its count or % takes the colour. Project and proposal cards
     (`SignalStrip`) and closed-community events too; the other arrow stays plain. Live as maya_k:
     Elm Street shows a filled green ▲ and green 100%; a liked post shows a filled ▲ and green 1.
+  - #345 (10:37 pm): in dark mode the filled arrow was grey. The pill bar's `item.css` gave vote
+    buttons `color: inherit`, and `item.css`/`itemplain.css` tinted the whole strip
+    `--brand-strong` (pale in dark). Now only the chosen arrow is filled, in the docks' own
+    support/oppose colours `#22c55e`/`#ef4444` (`--vote-up`/`--vote-down`), hover included.
+    Checked live in dark at 390 and 1280 px.
+  - #346 (10:39 pm): a non-member who supported or opposed a project lost the strip and couldn't
+    change their vote (the stance chip was members-only). The chip now shows for anyone with a
+    stance: live as maya_k on a project she hasn't joined, the dock reads ↑ 100% | Join | Share,
+    the chip reopens Support/Oppose, and withdrawing clears it.
 - **For the owner's PC:** a real two-device check. One desktop runs the index (default
   Storage). A second desktop with `SP_STORAGE=light` and an account should get its feed from the
   first, with no gateway configured. Desktops installed before B3 keep their old coordinators
