@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-11-26 by the UX cloud session; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-11-29 by the owner's PC session; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -182,6 +182,34 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-11-29, owner's PC session): SEEDLESS B2, the desktop runs the feed index
+- **B2 (ADR 0123, branch `claude/seedless-b2`):** the desktop app installs an archivist agent
+  (`native/src/archivist.rs`, zome calls signed through the plugin's runtime, no port) and runs
+  `archive`'s rounds every 15 s (`native/src/feed.rs`); `feed_index(route, query)` answers the
+  gateway's `/index/*` routes. The routes' parameters, checks and answers moved from the gateway
+  into `archive::api`, so both answer alike (gateway routes now thin). Storage mode
+  (`native/src/storage.rs`): light (`SP_STORAGE=light` or `storage.json`; phones by default)
+  runs no index; no Settings row yet (a mockup first). `holo/feed.ts` asks the device first and
+  falls back to the gateways on a 5xx (`index_not_ready` while the first round runs).
+- **Checked on the owner's PC** (release build, signed out, live network, no gateway configured
+  in the UI): `tests/desktop/feed.mjs` passed twice: 27 feed items, people search, 5 scopes, 12
+  map markers, 15 Region items, the gateway's 422 code, and the Global feed showing all 20 of the
+  device's titles (screenshot reviewed). Ready 91 s after a warm start. Memory in the ADR: light
+  142 MB, index on 690-700 MB on a normal start (about 550 MB for the archivist and index).
+- **Local quirks:** the Nix WebKit aborts on Wayland ("EGL_BAD_PARAMETER") unless pointed at
+  Mesa: `nix build --inputs-from . nixpkgs#mesa`, then `__EGL_VENDOR_LIBRARY_FILENAMES=<mesa>/share/glvnd/egl_vendor.d/50_mesa.json`,
+  `LIBGL_DRIVERS_PATH=<mesa>/lib/dri`, `WEBKIT_DISABLE_DMABUF_RENDERER=1`. WebKitWebDriver is
+  in the flake's webkitgtk (`/nix/store/*webkitgtk-2.52.5+abi=4.1/bin`). Killing tauri-driver
+  leaves the app running: stop it by PID, or two apps share one data folder.
+- **CI:** the nightly desktop job now also runs `tests/desktop/feed.mjs` after the smoke test.
+  Check the first nightly after merging.
+- **Not run:** the gateway fallback inside the real app (a light run with a gateway configured);
+  the scenarios (no zome change).
+- **Next: B3** (phones ask desktops over Holochain, option (a)): ADR first, amending 0037. Plan:
+  remote signals in the directory through a new coordinator zome (`index_relay`: grant, ask,
+  answer, announce, list), desktops answer from `archive::api`, a light device asks up to three
+  announced desktops before refusing to the gateways; proof in `tests/scenarios/tests/index_relay.rs`.
+
 ## START HERE (2026-11-26 midday, UX cloud session): #330–#334, the older open items closed; service docks
 - **Demo moderators (live, no PR):** after the 25 Nov reset the board needed 4 votes a seat
   (5 active). The two dev founders and the three demo accounts voted Yes on each other
