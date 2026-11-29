@@ -53,4 +53,18 @@ and stop needing the gateway for the feed.
   that answers.
 
 ## Measured (2026-11-29, owner's PC)
-To be filled in from the measurement before merging.
+The release build on Linux (Fedora, 16 threads), signed out, against the live network with no
+gateway configured in the UI. Resident memory of the app process (WebKit's own processes, about
+63 MB, not counted):
+
+| Run | Memory | Index |
+|---|---|---|
+| Storage light (no index, no cells) | 142 MB | none |
+| Index on, first start (installs the archivist, syncs the commons and directory from empty) | about 1,710 MB, flat after the first sync | 34 spaces after 8 minutes |
+| Index on, restarted with that data (a normal day) | 690-700 MB, flat over 18 minutes | 34 spaces |
+
+So the archivist and its index cost about 550 MB on a desktop in daily use, close to the seed's
+650 MB. The first start's 1.7 GB was measured while a second copy of the app (a light run left
+open by mistake) shared the data folder, so it is an upper bound; a clean first start is worth
+measuring on the next desktop. A signed-in desktop already holds the same networks for the
+person (the DHT databases are per network, not per agent), so the archivist adds less there.
