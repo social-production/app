@@ -11,6 +11,7 @@ The P2P rebuild of Social Production. It runs in parallel with the live FastAPI 
 - `happ/`: `happ.yaml` (roles; project/conversation are cloned) + `web-happ.yaml`.
 - `services/gateway`: the seed node, one process (ADR 0023): embedded conductor + axum API (`/account/*` signup/restore/login with passkeys + proof-of-work, `/session/resume`, `/ws` proxy). Its own `gateway.sqlite` maps passkeys and device keys to hosted agents. `services/geo`: the geocoder (Nominatim), shared by the gateway and the desktop app (ADR 0093).
 - `ui/`: SvelteKit 3 static SPA. Layers: `routes → lib/features → lib/services → lib/holo`. Only `lib/holo` imports `@holochain/client`.
+  Every screen, dock, sheet, card, button and stylesheet is indexed in `docs/UX_MAP.md`; after adding or removing a component run `python3 scripts/ux-map.py` (CI checks it).
 - `native/`: Tauri 2 + Holochain's `tauri-plugin-hc` (ADR 0021). The UI talks to the device's conductor over IPC; browsers use gateways.
 - `deploy/`: seed-node + bootstrap Dockerfiles, Railway configs. `tests/scenarios`: sweettest multi-agent tests.
 
