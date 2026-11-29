@@ -163,18 +163,39 @@
   cursor: default;
 }
 
+/* Your own vote: the chosen arrow is filled in a bright green (or red), and its count or
+   percent takes the colour; the other arrow stays neutral. Green stays green with any accent. */
+.shell {
+  --vote-up: #4ade80;
+  --vote-down: #f87171;
+}
+
+body[data-theme='light'] .shell {
+  --vote-up: #16a34a;
+  --vote-down: #dc2626;
+}
+
 .shell .feed-vote .active-support,
 .shell .feed-vote .active-up {
-  color: var(--brand-strong);
+  color: var(--vote-up);
 }
 
 .shell .feed-vote .active-oppose,
 .shell .feed-vote .active-down {
-  color: var(--danger);
+  color: var(--vote-down);
+}
+
+.shell .feed-vote button.active-support .feed-vote-icon path,
+.shell .feed-vote button.active-up .feed-vote-icon path,
+.shell .feed-vote button.active-oppose .feed-vote-icon path,
+.shell .feed-vote button.active-down .feed-vote-icon path {
+  fill: currentColor;
 }
 
 .shell .feed-vote .vote-count.active-up,
-.shell .feed-vote .vote-count.active-down {
+.shell .feed-vote .vote-count.active-down,
+.shell .feed-vote .signal-percent.active-up,
+.shell .feed-vote .signal-percent.active-down {
   font-weight: 800;
 }
 

@@ -89,7 +89,12 @@
         >{shown.support}</span
       >{/if}
   </button>
-  <span class="signal-percent" aria-label={tooltip}>{percent}</span>
+  <span
+    class:active-up={shown.mine === 'Demand'}
+    class:active-down={shown.mine === 'Oppose'}
+    class="signal-percent"
+    aria-label={tooltip}>{percent}</span
+  >
   <button
     aria-label={`Oppose · ${shown.oppose}`}
     aria-pressed={shown.mine === 'Oppose'}
