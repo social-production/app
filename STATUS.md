@@ -216,6 +216,10 @@ frames under `project/*.dc.html`).
     green after a reload, and withdrawing clears it.
   - The count can lag the colour by about a minute, while the index re-reads the space.
   - #339 (UX map) merged.
+  - #343 (9:16 pm): your vote's arrow is filled in a brighter green (#16a34a light, #4ade80
+    dark) or red, and its count or % takes the colour. Project and proposal cards
+    (`SignalStrip`) and closed-community events too; the other arrow stays plain. Live as maya_k:
+    Elm Street shows a filled green ▲ and green 100%; a liked post shows a filled ▲ and green 1.
 - **For the owner's PC:** a real two-device check. One desktop runs the index (default
   Storage). A second desktop with `SP_STORAGE=light` and an account should get its feed from the
   first, with no gateway configured. Desktops installed before B3 keep their old coordinators
