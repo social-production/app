@@ -14,11 +14,17 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Phones ask desktops for the feed (PR #340, 2026-11-29 evening Melbourne, SEEDLESS B3, ADR
+  0124):** a desktop that runs the index announces itself and answers feed asks from other
+  people's devices over Holochain; a phone or light desktop with an account asks up to three of
+  them before falling back to the gateways. Phase B of the seedless plan is done. Also: feed
+  cards colour your own Support or Oppose again (#341), the nightly scenarios are green again
+  (#338), and `docs/UX_MAP.md` indexes every screen, dock, sheet, card and button (#339).
 - **The desktop app builds its own feed (PR #336, 2026-11-29 Melbourne, SEEDLESS B2, ADR
   0123):** the desktop runs an archivist agent and the same index as the seed node, so its
   feed, search, channels, map and Region come from the device itself, with no gateway (checked
   on a desktop with no gateway at all). It uses about 550 MB more memory; Storage "light" turns
-  it off. Phones are unchanged until B3.
+  it off. Phones get it from desktops since B3.
 - **Pushes and bot reviews (PRs #330–#334, 2026-11-26 Melbourne):** every notification kind
   sends a push (comments on what you started, bot review asks); reply cards name the thread,
   post or event; anyone can vote in a bot review, on a card in the vote sheets' style; the

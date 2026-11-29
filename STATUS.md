@@ -207,6 +207,15 @@ frames under `project/*.dc.html`).
   - Scenarios: the new `index_relay` (a phone finds the desktop, gets the feed with the space,
     and the region 422, with no gateway; 9.5 min), `health`, `notices` and `seedless` pass.
   - native's clippy needs a `ui/build` folder; an empty `index.html` there is enough.
+- **Merged and live:**
+  - #340 (B3) at 7:43 pm, with the seed back at 7:55. Smoke: every `/index/*` route answers
+    (20 feed items, `people?q=maya` 1, 5 scopes, 0 paused, 13 markers, 16 Region, and
+    `region?lat=91` 422), and the site renders signed out at 390 px with no errors.
+  - #341 (feed vote colours) at 7:56 pm, with the seed back at 8:09.
+  - Live as maya_k: her existing supports show ▲ green on the Home feed; a new support stays
+    green after a reload, and withdrawing clears it.
+  - The count can lag the colour by about a minute, while the index re-reads the space.
+  - #339 (UX map) merged.
 - **For the owner's PC:** a real two-device check. One desktop runs the index (default
   Storage). A second desktop with `SP_STORAGE=light` and an account should get its feed from the
   first, with no gateway configured. Desktops installed before B3 keep their old coordinators
