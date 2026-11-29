@@ -299,11 +299,11 @@
 }
 
 .shell .dock-capsule .feed-vote .active-up {
-  color: var(--brand-strong);
+  color: var(--vote-up);
 }
 
 .shell .dock-capsule .feed-vote .active-down {
-  color: var(--danger);
+  color: var(--vote-down);
 }
 
 /* Support / Oppose above the actions. */

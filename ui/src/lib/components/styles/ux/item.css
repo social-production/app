@@ -180,16 +180,6 @@
   color: inherit;
 }
 
-.shell .item-actions .feed-vote:has(.vote-button.active-up),
-.shell .comment-card .actions-row .feed-vote:has(.vote-button.active-up) {
-  color: var(--brand-strong);
-}
-
-.shell .item-actions .feed-vote:has(.vote-button.active-down),
-.shell .comment-card .actions-row .feed-vote:has(.vote-button.active-down) {
-  color: var(--danger);
-}
-
 @media (hover: hover) {
   .shell .item-pill:hover,
   .shell .item-actions .share-button:hover,
