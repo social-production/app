@@ -30,7 +30,8 @@ struct ListingInput {
     tags: Vec<String>,
 }
 
-const TITLE: &str = "Relay garden";
+/// The space's charter title (`common::net::charter`); its listing says the same, as the app's do.
+const TITLE: &str = "Garden";
 const WAIT: Duration = Duration::from_mins(1);
 
 /// Zome calls as the desktop's agent, as the gateway's `AsArchivist` makes them.
@@ -117,7 +118,9 @@ async fn desktop_index(net: &Net) -> ProjectIndex {
     let index = ProjectIndex::default();
     for round in 0..20 {
         // Round 0 re-reads every space (a full round).
-        let _ = archive::archive_round(&calls, &cells, &index, 0).await;
+        if let Err(e) = archive::archive_round(&calls, &cells, &index, 0).await {
+            eprintln!("round {round}: {e:#}");
+        }
         if index.by_id().await.values().any(|c| c.title == TITLE) {
             return index;
         }
