@@ -18,6 +18,7 @@ mod markers;
 mod next;
 mod people;
 mod region;
+pub mod relay;
 mod round;
 mod spaces;
 
