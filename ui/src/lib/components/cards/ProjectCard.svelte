@@ -61,7 +61,7 @@
         bare
         support={card.demand}
         oppose={card.opposition}
-        mine={null}
+        mine={card.mine ?? null}
         disabled={!takesSignals(card.mode)}
         {onSignal}
       />

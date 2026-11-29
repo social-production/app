@@ -98,6 +98,14 @@ fn listing(creator: &AgentPubKey, seed: &str) -> ListingInput {
     }
 }
 
+/// Mirrors the project zome's `MySignal`.
+#[derive(Deserialize, Debug)]
+struct MySignal {
+    #[allow(dead_code)]
+    space: ActionHash,
+    stance: Stance,
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn members_join_signal_and_leave() {
     let mut conductors = SweetConductorBatch::standard(2).await;
@@ -131,6 +139,10 @@ async fn members_join_signal_and_leave() {
     let mine: ProjectView = conductors[1].call(&bob, "get_project", ()).await;
     assert_eq!(mine.my_signal, Some(Stance::Oppose));
     assert_eq!((mine.demand, mine.opposition), (0, 1));
+    // The feed's colours: one stance per space from bob's own chain, the newest.
+    let signals: Vec<MySignal> = conductors[1].call(&bob, "my_signals", ()).await;
+    assert_eq!(signals.len(), 1, "one per space: {signals:?}");
+    assert_eq!(signals[0].stance, Stance::Oppose);
 
     let _: () = conductors[1].call(&bob, "leave", ()).await;
     let edit: Result<ActionHash, _> = conductors[0]
