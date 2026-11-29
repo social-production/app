@@ -11,6 +11,8 @@ anyhow = "1"
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
 holochain_types = "=0.7.1"
 serde = { workspace = true }
+serde_json = "1"
+serde_urlencoded = "0.7"
 sp_core = { workspace = true }
 sp_discussion = { workspace = true }
 sp_index = { workspace = true }
@@ -19,7 +21,6 @@ sp_scope = { workspace = true }
 tokio = { workspace = true, features = ["sync"] }
 
 [dev-dependencies]
-serde_json = "1"
 tokio = { workspace = true, features = ["sync", "macros", "rt"] }
 
 [lints]

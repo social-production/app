@@ -120,7 +120,10 @@ moving a hosted account), 3 (bootstrap list), 3b (Help the network), 5
 after it stops (passed locally in 4 min 20 s). **B1** (25 Nov, PR #328): the feed index lives in
 `services/archive` (`archive_round` and `people_round` over a `Calls` trait, plus every
 query); the gateway implements `Calls` with its embedded conductor and behaves the same
-(live after the deploy: 26 feed items, people search, 12 map markers). Next: B2.
+(live after the deploy: 26 feed items, people search, 12 map markers). **B2** (29 Nov, ADR
+0123): the desktop runs the index itself (an archivist agent on the device, `archive::api`
+shared with the gateway, the `feed_index` command); `holo/feed.ts` asks the device first.
+Next: B3.
 
 **Phase A: prove what is built (S).** Owner, 19 Nov: test it soon. Railway's bootstrap stays on as long as possible, as a backup, never the only way in. The 3b test, as a scenario rather than three real
 machines. Three conductors, Railway's bootstrap off, and the third conductor runs

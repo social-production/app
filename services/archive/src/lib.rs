@@ -1,7 +1,7 @@
 //! The feed index any node holding the commons can build (SEEDLESS phase B, ADR 0031): the
 //! archivist's round over every listed space, the people index, and the queries the seed
-//! node's `/index/*`, `/map` and `/region` routes answer. The gateway uses it now; the
-//! desktop app runs it next (B2), so the feed no longer needs the seed node.
+//! node's `/index/*`, `/map` and `/region` routes answer. The gateway and the desktop
+//! app (ADR 0123) both run it, so the feed no longer needs the seed node.
 
 use std::fmt::Debug;
 use std::future::Future;
@@ -10,6 +10,7 @@ use holochain_types::prelude::CellId;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 
+pub mod api;
 mod cards;
 mod event_time;
 mod index;

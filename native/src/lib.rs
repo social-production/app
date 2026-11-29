@@ -4,12 +4,15 @@
 
 mod account;
 mod announced;
+mod archivist;
+mod feed;
 mod helping;
 mod keystore;
 mod network;
 mod places;
 mod retire;
 mod servers;
+mod storage;
 
 use tauri::{AppHandle, Listener, Manager};
 use tauri_plugin_hc::{
@@ -39,6 +42,7 @@ pub fn run() {
             account::open_account,
             account::sign_out,
             announced::remember_servers,
+            feed::feed_index,
             helping::help_network_state,
             helping::set_help_network,
             places::locations,
@@ -49,9 +53,15 @@ pub fn run() {
             app.handle().listen(EVENT_SETUP_FAILED, |event| {
                 log::error!("holochain setup failed: {}", event.payload());
             });
+            let data_dir = app.path().app_data_dir()?.join("holochain");
+            std::fs::create_dir_all(&data_dir)?;
+            let index = storage::mode(&data_dir).runs_index();
             let handle = app.handle().clone();
             app.handle().listen(EVENT_READY, move |_| {
                 network::log_stats(handle.clone());
+                if index {
+                    feed::start(handle.clone());
+                }
                 let handle = handle.clone();
                 tauri::async_runtime::spawn(async move {
                     if let Err(e) = Box::pin(open_main_window(handle)).await {
@@ -60,8 +70,6 @@ pub fn run() {
                 });
             });
 
-            let data_dir = app.path().app_data_dir()?.join("holochain");
-            std::fs::create_dir_all(&data_dir)?;
             let passphrase = keystore::passphrase(&data_dir)?;
             let own = helping::start(&data_dir);
             let server = servers::choose(&data_dir, own);

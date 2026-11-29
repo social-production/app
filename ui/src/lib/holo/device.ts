@@ -77,6 +77,22 @@ interface Refusal {
   error?: string;
 }
 
+function refusalOf(e: unknown): GatewayError {
+  const refusal = (typeof e === 'object' && e !== null ? e : {}) as Refusal;
+  return new GatewayError(refusal.error ?? String(e), refusal.status ?? 503);
+}
+
+/** The gateway's `/index/<route>` answered by this desktop's own feed index
+ * (native/src/feed.rs, ADR 0123). It refuses with 503 while the device runs no index or it
+ * is still filling, so the caller asks a gateway instead. */
+export async function deviceIndex<T>(route: string, query: Record<string, string>): Promise<T> {
+  try {
+    return await invoke<T>('feed_index', { route, query });
+  } catch (e) {
+    throw refusalOf(e);
+  }
+}
+
 /** web's place lookups run by the device itself (native/src/places.rs, ADR 0093), with the
  * gateway route's parameters and answers; a refusal becomes the gateway's `GatewayError`. */
 export async function deviceLocations<T>(
@@ -86,7 +102,6 @@ export async function deviceLocations<T>(
   try {
     return await invoke<T>('locations', { route, query });
   } catch (e) {
-    const refusal = (typeof e === 'object' && e !== null ? e : {}) as Refusal;
-    throw new GatewayError(refusal.error ?? String(e), refusal.status ?? 503);
+    throw refusalOf(e);
   }
 }

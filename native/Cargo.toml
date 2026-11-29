@@ -23,6 +23,12 @@ tauri-build = { version = "2.7", features = [] }
 # runtime crate per target; nothing to select here.
 # Place lookups from the device, as the gateway does them (ADR 0093).
 geo = { workspace = true }
+# The feed index on the device, as the gateway runs it (ADR 0123).
+archive = { workspace = true }
+anyhow = "1"
+mr_bundle = "=0.7.1"
+sha2 = "0.10"
+serde_urlencoded = "0.7"
 # "Help the network" (ADR 0094): the same bootstrap server (and iroh relay) Railway runs.
 kitsune2_bootstrap_srv = "=0.5.2"
 holochain = { workspace = true, features = ["encryption", "schema"] }

@@ -22,10 +22,7 @@ use holochain_keystore::MetaLairClient;
 use holochain_types::prelude::CoordinatorBundle;
 use holochain_types::websocket::AllowedOrigins;
 
-pub use archive::{
-    utc_micros, Marker, MarkerQuery, PeopleIndex, PersonCard, ProjectCard, ProjectIndex,
-    RegionItem, RegionQuery, Who,
-};
+pub use archive::{PeopleIndex, PersonCard, ProjectCard, ProjectIndex};
 pub use hosting::app_id;
 
 pub use public::{PublicRead, Refused};

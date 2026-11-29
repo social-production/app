@@ -150,6 +150,13 @@ impl From<anyhow::Error> for ApiError {
     }
 }
 
+impl From<archive::api::Refusal> for ApiError {
+    fn from(r: archive::api::Refusal) -> Self {
+        let status = StatusCode::from_u16(r.status).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
+        Self(status, r.error)
+    }
+}
+
 impl IntoResponse for ApiError {
     fn into_response(self) -> Response {
         (self.0, Json(serde_json::json!({ "error": self.1 }))).into_response()
