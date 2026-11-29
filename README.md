@@ -8,12 +8,17 @@ network of desktops, Raspberry Pis and phones.
 - How it fits together: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - Why it is built this way: [docs/decisions/](docs/decisions/)
 
-## Status (2026-11-26)
+## Status (2026-11-29)
 
 **M3 governance (plans, phase returns, project values, links) and M4 chats (project chat, direct and group messages) and notifications are live** on the test network: https://ui-production-333c.up.railway.app
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **The desktop app builds its own feed (PR #336, 2026-11-29 Melbourne, SEEDLESS B2, ADR
+  0123):** the desktop runs an archivist agent and the same index as the seed node, so its
+  feed, search, channels, map and Region come from the device itself, with no gateway (checked
+  on a desktop with no gateway at all). It uses about 550 MB more memory; Storage "light" turns
+  it off. Phones are unchanged until B3.
 - **Pushes and bot reviews (PRs #330–#334, 2026-11-26 Melbourne):** every notification kind
   sends a push (comments on what you started, bot review asks); reply cards name the thread,
   post or event; anyone can vote in a bot review, on a card in the vote sheets' style; the
