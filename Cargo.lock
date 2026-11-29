@@ -8401,6 +8401,8 @@ dependencies = [
 name = "scenarios"
 version = "0.0.1"
 dependencies = [
+ "anyhow",
+ "archive",
  "holo_hash",
  "holochain",
  "identity_integrity",
