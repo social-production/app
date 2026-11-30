@@ -182,6 +182,30 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01, cloud session): one dock style and feed cards A (ADR 0125)
+- **Owner's picks** on the mockup canvas (https://claude.ai/artifact/4K65osz2TYewVzTZFud9Ug):
+  Feed 1, Project 3, Cards A. Built and merged in #350 and #351.
+- **Phone nav (#350, #351):** icons only, five equal buttons (Home, Notifications, +, Messages,
+  More) in a capsule at most 320 px wide. The selected one gets a soft green pill. + opens the
+  create menu above the bar, in the ⋯ menu's card style, with no close button (+ or a tap outside
+  closes it). The floating + stays only on wider screens.
+- **Cards A (#350):** circles for every picture, one-letter initials on a colour from the name
+  (`AvatarBadge`), no indent under the header, post photos edge to edge. Roboto is the default
+  font; Inter was dropped from Settings.
+- **Detail docks (#351, `ux/dockbar.css`):** one capsule (max 340 px) with back inside, equal icon
+  cells, the main thing in the middle.
+  - Details: stance (`StanceChip`), with Support / Oppose in a row above until you vote; then it
+    folds into the middle, and a tap reopens it. Join, or the members icon, before it; Share and
+    ⋯ after. ⋯ also shows for non-members (Members, Copy link).
+  - Take part: + (add plan / value / activity, or Add ▾) in the middle; phase moves are a steps
+    icon (`PhaseMenu icon`), requests a tray.
+  - Requests: back, roles (jumps to them), stance, Share.
+  - An open edit or update vote is one row above the bar (`VoteDock`) that opens the full vote
+    sheet; it casts nothing itself.
+- **Checked:** dev server against the live seed, as maya_k at 390 px, light and dark: feed, create
+  menu, joined and not-joined project, Take part, request; no page errors. Live smoke below.
+  Not seen: the edit/update vote row (no open edit vote on live).
+
 ## START HERE (2026-11-30, cloud session): nightly of 30 Nov, fixed in #348
 - **Desktop nightly green** (run 46320364696, including `tests/desktop/feed.mjs` and the Ubuntu
   smoke; the profile name showed in seconds, so the 28/29 Nov `get_standing` timeout is gone).
