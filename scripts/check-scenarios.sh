@@ -11,19 +11,20 @@ cd "$(dirname "$0")/.."
 shard=${1:-0}
 shards=${2:-1}
 
-# Minutes per file on CI's runners, from the nightly of 2026-11-29 (`links` was cut off there, so
-# it keeps its earlier figure; `software_platform` adds a fourth agent since). Update when a file's
+# Minutes per file on CI's runners: the slower of the nightlies of 2026-11-29 and 2026-11-30 (runner
+# speed varies up to 2x between nights; `links`, `scopes`, `threads` and `scope_pictures` were cut
+# off both nights and keep their earlier figures). Update when a file's
 # time changes a lot: a shard over CI's limit is cancelled mid-file (shard 5 lost `links` that
 # way every night from 26 Nov, when `invites`, 78 minutes, was still counted as a new file).
 declare -A minutes=(
-  [invites]=78 [private_events]=55 [scope_pictures]=46 [service_requests]=43 [bookings]=39
-  [activities]=37 [reports]=37 [scopes]=33 [governance]=29 [identity]=25 [projects]=25
-  [challenges]=24 [events]=23 [plans]=23 [threads]=22 [help_requests]=20 [software_platform]=20
-  [health]=19 [discussion]=16 [proposals]=16 [convert]=15 [follows]=15 [collective_bookings]=14
-  [links]=14 [messages]=14 [bot_reviews]=13 [places]=13 [values]=12 [chat_reports]=10 [groups]=10
-  [software]=10 [board]=9 [collective_requests]=6 [feedback]=6 [feedback_comments]=6
-  [group_managers]=6 [index_relay]=6 [receipts]=6 [reverts]=7 [seedless]=6 [attachments]=5 [notices]=5 [calls]=4 [notes]=3
-  [scale]=0
+  [invites]=89 [private_events]=86 [governance]=60 [scope_pictures]=46 [bookings]=43
+  [service_requests]=43 [activities]=37 [reports]=37 [health]=35 [plans]=34 [scopes]=33
+  [discussion]=28 [collective_bookings]=27 [challenges]=26 [identity]=25 [projects]=25
+  [software_platform]=25 [events]=23 [threads]=22 [board]=20 [help_requests]=20 [chat_reports]=19
+  [groups]=18 [software]=18 [values]=18 [convert]=17 [follows]=17 [reverts]=17 [proposals]=16
+  [links]=15 [messages]=14 [bot_reviews]=13 [places]=13 [group_managers]=12 [index_relay]=12
+  [notices]=10 [attachments]=7 [seedless]=7 [calls]=6 [collective_requests]=6 [feedback]=6
+  [feedback_comments]=6 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15
 
