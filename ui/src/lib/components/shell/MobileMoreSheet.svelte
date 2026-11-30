@@ -20,7 +20,7 @@
   interface Props {
     open: boolean;
     /** Signed in: the viewer's name and own profile; otherwise "Sign in / Sign up". */
-    viewer: { name: string; avatar?: Avatar | null; href: ResolvedPathname } | null;
+    viewer: { name: string; avatar: Avatar | null; href: ResolvedPathname } | null;
     signInHref: ResolvedPathname;
     settingsHref: ResolvedPathname;
     aboutHref: ResolvedPathname;

@@ -86,7 +86,10 @@
   font-size: 13px;
 }
 
-.shell :is(.personal-post-card, .comment-activity-card) .post-head.post-head .feed-card-time::before {
+.shell
+  :is(.personal-post-card, .comment-activity-card)
+  .post-head.post-head
+  .feed-card-time::before {
   content: none;
 }
 
