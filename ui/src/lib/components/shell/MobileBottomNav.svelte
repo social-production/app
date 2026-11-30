@@ -17,6 +17,9 @@
     collapsed?: boolean;
     /** Signed out: a Sign up pill in the middle of the bar (Detail Pages Cleanup §4). */
     signUpHref?: ResolvedPathname | null;
+    /** Signed in: + sits in the middle of the bar and opens the create menu (owner, 2026-11-30). */
+    onCreate?: (() => void) | null;
+    createOpen?: boolean;
     isActive: (href: string) => boolean;
     onMore: () => void;
     onNavigate?: () => void;
@@ -27,10 +30,15 @@
     moreActive = false,
     collapsed = false,
     signUpHref = null,
+    onCreate = null,
+    createOpen = false,
     isActive,
     onMore,
     onNavigate,
   }: Props = $props();
+
+  // + goes in the middle: Home, Notifications, +, Messages, More.
+  const half = $derived(Math.ceil(tabs.length / 2));
 </script>
 
 <nav
@@ -41,9 +49,10 @@
   aria-hidden={collapsed}
 >
   <!-- eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname) -->
-  {#each tabs as tab (tab.href)}
+  {#snippet tabLink(tab: Tab)}
     <a
       aria-label={tab.label}
+      aria-current={isActive(tab.href) ? 'page' : undefined}
       class:active-link={isActive(tab.href)}
       class="bottom-nav-item"
       href={tab.href}
@@ -55,11 +64,25 @@
           <CountBadge count={tab.badge} />
         {/if}
       </span>
-      {#if isActive(tab.href)}<span class="bottom-nav-label" aria-hidden="true">{t(tab.label)}</span
-        >{/if}
     </a>
-    <!-- eslint-enable svelte/no-navigation-without-resolve -->
-  {/each}
+  {/snippet}
+  {#each tabs.slice(0, half) as tab (tab.href)}{@render tabLink(tab)}{/each}
+  {#if onCreate}
+    <button
+      aria-label={t('Create')}
+      title={t('Create')}
+      class="bottom-nav-item bottom-nav-create"
+      class:active-link={createOpen}
+      aria-expanded={createOpen}
+      aria-haspopup="menu"
+      type="button"
+      onclick={onCreate}
+    >
+      <span class="bottom-nav-icon" aria-hidden="true"><ToolbarIcon name="create" /></span>
+    </button>
+  {/if}
+  {#each tabs.slice(half) as tab (tab.href)}{@render tabLink(tab)}{/each}
+  <!-- eslint-enable svelte/no-navigation-without-resolve -->
   {#if signUpHref}
     <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the shell -->
     <a class="bottom-nav-signup" href={signUpHref} onclick={onNavigate}>{t('Sign up')}</a>
@@ -76,18 +99,17 @@
     onclick={onMore}
   >
     <span class="bottom-nav-icon" aria-hidden="true">
-      <ToolbarIcon name="more" />
+      <ToolbarIcon name="list" />
     </span>
-    {#if moreActive}<span class="bottom-nav-label" aria-hidden="true">{t('More')}</span>{/if}
   </button>
 </nav>
 
 <style>
   /*
     ADR 0096: a floating capsule, not an edge-to-edge bar. The page scrolls under it and
-    shows through the blur. Its tabs are joined segments (owner, 2026-11-19: "all docks must
-    be new style"): flat where they meet with a hairline, rounded only by the capsule's ends;
-    the current one is tinted and names itself.
+    shows through the blur. ADR 0125 (owner's mockup, 2026-11-30): icons only, every button
+    the same width whichever is selected; the current one gets a soft green pill behind a
+    solid icon, and + sits in the middle as a button like the rest.
   */
   .mobile-bottom-nav {
     position: fixed;
@@ -137,7 +159,6 @@
     border: none;
     border-radius: 0;
     background: transparent;
-    box-shadow: inset 1px 0 0 var(--float-border);
     color: var(--text-soft);
     font-size: 13.5px;
     font-weight: 700;
@@ -147,15 +168,6 @@
       color 0.16s ease,
       background-color 0.16s ease,
       transform 0.12s ease;
-  }
-
-  .bottom-nav-item:first-child {
-    box-shadow: none;
-  }
-
-  .bottom-nav-item.active-link {
-    flex: 0 0 auto;
-    padding: 0 18px;
   }
 
   .bottom-nav-signup {
@@ -197,10 +209,6 @@
     padding-right: 10px;
   }
 
-  .mobile-bottom-nav.guest .bottom-nav-item.active-link {
-    padding: 0 16px;
-  }
-
   .mobile-bottom-nav.guest .bottom-nav-signup {
     padding: 0 24px;
     font-size: 14.5px;
@@ -212,27 +220,38 @@
     filter: brightness(0.94);
   }
 
-  .bottom-nav-label {
-    white-space: nowrap;
-  }
-
   .bottom-nav-icon {
     position: relative;
     display: grid;
     place-items: center;
-    width: 28px;
-    height: 28px;
+    width: 56px;
+    height: 34px;
+    border-radius: 999px;
+    transition: background-color 0.16s ease;
   }
 
   .bottom-nav-icon :global(.toolbar-icon) {
-    width: 20px;
-    height: 20px;
+    width: 23px;
+    height: 23px;
+  }
+
+  .bottom-nav-create .bottom-nav-icon :global(.toolbar-icon) {
+    width: 26px;
+    height: 26px;
   }
 
   .bottom-nav-item.active-link {
     color: var(--brand-strong);
-    background: var(--brand-soft);
     filter: none;
+  }
+
+  .bottom-nav-item.active-link .bottom-nav-icon {
+    background: var(--brand-soft);
+  }
+
+  /* The selected icon is solid, the rest outlined. + keeps its outline. */
+  .bottom-nav-item.active-link:not(.bottom-nav-create) .bottom-nav-icon :global(path) {
+    fill: currentColor;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -243,8 +262,8 @@
 
   .bottom-nav-icon :global(.count-badge) {
     position: absolute;
-    top: -5px;
-    right: -8px;
+    top: -4px;
+    right: 4px;
   }
 
   @media (prefers-reduced-motion: reduce) {

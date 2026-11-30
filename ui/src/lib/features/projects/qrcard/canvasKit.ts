@@ -1,7 +1,7 @@
 /** Small canvas helpers for the QR share cards (Owner Notes, 2026-11-24): images drawn like
  * CSS `object-fit: cover`, rounded boxes and text wrapped to a width. */
 
-export const FONT = 'Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+export const FONT = 'Roboto, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
 export const BRAND = '#2e7d5b';
 export const INK = '#17181a';
 export const SOFT_INK = '#4d5157';

@@ -1,0 +1,66 @@
+/* Feed cards A (owner's mockup, 2026-11-30; ADR 0125): the "AI look" was soft rounded squares,
+   pastel initials and indented text. Now pictures are circles, a type's glyph sits on its solid
+   colour, and the title, text, photos and actions use the card's full width under the header.
+   The feed loads feed.css and feedrow.css again after this file, so these rules carry one more
+   class than theirs. */
+
+.shell .surface .content .feed-card-top.feed-lead .feed-lead-glyph.feed-lead-glyph {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+}
+
+.shell
+  .surface
+  .content
+  .feed-card-top.feed-lead
+  .feed-lead-glyph
+  .surface-type-label.surface-type-label,
+.shell
+  .context-panel
+  .feed-card-top.feed-lead
+  .feed-lead-glyph
+  .surface-type-label.surface-type-label {
+  background: color-mix(in srgb, var(--surface-accent, var(--brand)) 88%, #000);
+  color: #fff;
+}
+
+.shell .surface.surface .content .feed-card-top.feed-lead ~ * {
+  margin-left: 0;
+}
+
+.shell .surface:has(.feed-actions) .content .title.title {
+  font-weight: 500;
+}
+
+.shell .surface .content .feed-card-top.feed-lead .feed-lead-tags .tag-plain.tag-plain,
+.shell .personal-post-card .post-head .header-name.header-name {
+  font-weight: 500;
+}
+
+/* A post: the face and name are the header, the words and photos run the full width. */
+.shell .personal-post-card .post-row.post-row {
+  align-items: center;
+  row-gap: 6px;
+}
+
+.shell .personal-post-card .post-row .post-main {
+  display: contents;
+}
+
+.shell .personal-post-card .post-row .post-main > :not(.post-head) {
+  grid-column: 1 / -1;
+}
+
+/* Photos reach the card's edges, as on Facebook. */
+.shell .personal-post-card .surface:has(.feed-actions) .post-photos-anchor {
+  margin-inline: -16px;
+}
+
+.shell
+  .personal-post-card
+  .surface:has(.feed-actions)
+  .post-photos-anchor
+  :is(.post-photos, button, img) {
+  border-radius: 0;
+}

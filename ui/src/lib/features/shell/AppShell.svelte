@@ -1,11 +1,9 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { untrack, type Snippet } from 'svelte';
-
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-
   import CreateFab from '#lib/components/shell/CreateFab.svelte';
   import LeftRail from '#lib/components/shell/LeftRail.svelte';
   import MobileBottomNav from '#lib/components/shell/MobileBottomNav.svelte';
@@ -26,7 +24,6 @@
   import { viewer } from '#lib/stores/viewer.svelte.ts';
   import { countActionable } from '#lib/domain/activityRail.ts';
   import { activityRail } from '#lib/stores/activityRail.svelte.ts';
-
   import { refreshActivityRail, startActivityRail } from './activityRailLoop.ts';
   import AuthActionNotice from './AuthActionNotice.svelte';
   import { startBell } from './bellLoop.ts';
@@ -39,7 +36,6 @@
   import RightRailPanel from './RightRailPanel.svelte';
   import ScopeDiscoverSheet from './ScopeDiscoverSheet.svelte';
   import { isFeedSurface, ScrollChrome } from './scrollChrome.svelte.ts';
-
   import '#lib/components/shell/shell.css';
   import '#lib/components/styles/additions.css';
   import '#lib/components/styles/ux/index.css';
@@ -145,7 +141,11 @@
 
   // web's isFeedDiscoveryPath: the "+" sits on feeds, never on onboarding or over the map.
   const feed = $derived(!authSurface && !map.open && isFeedSurface(page.url.pathname));
-  const showCreateFab = $derived(feed && !page.url.pathname.startsWith('/profile')); // not on profiles (mockups §2)
+  const showCreateFab = $derived(feed && !compact && !page.url.pathname.startsWith('/profile')); // not on profiles (mockups §2)
+  // Phones: + lives in the bottom nav (ADR 0125), so the floating one only shows on wider screens.
+  const docksCreate = $derived(compact && signedIn && !immersive && !authSurface);
+  let createOpen = $state(false);
+  const toggleCreate = (): void => void ((moreOpen = false), (createOpen = !createOpen));
   // Phone feeds slide the bars away while you scroll down (scrollChrome.svelte.ts).
   const scroll = new ScrollChrome(() => ({
     on: compact && feed && !immersive,
@@ -242,13 +242,15 @@
       <div class="main-frame">
         {@render children()}
       </div>
-      {#if showCreateFab}
+      {#if showCreateFab || docksCreate}
         <CreateFab
           {signedIn}
           links={createLinks}
           surfaces={surfaceLinks}
           signInHref={resolve('/onboarding')}
           hidden={slid}
+          docked={docksCreate}
+          bind:open={createOpen}
         />
       {/if}
     </main>
@@ -267,6 +269,8 @@
       moreActive={moreOpen}
       collapsed={slid}
       signUpHref={guest ? resolve('/onboarding') : null}
+      onCreate={docksCreate ? toggleCreate : null}
+      {createOpen}
       onMore={toggleMore}
       onNavigate={() => {
         closeCompact();

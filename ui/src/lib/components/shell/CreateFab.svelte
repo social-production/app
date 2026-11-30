@@ -31,11 +31,21 @@
     signInHref: ResolvedPathname;
     /** The feed is scrolling down: the + slides away with the bars (owner, 2026-11-23). */
     hidden?: boolean;
+    /** Phones: the + lives in the bottom nav (owner's mockup, 2026-11-30), so only the menu shows. */
+    docked?: boolean;
+    open?: boolean;
   }
 
-  let { signedIn, links, surfaces = [], signInHref, hidden = false }: Props = $props();
+  let {
+    signedIn,
+    links,
+    surfaces = [],
+    signInHref,
+    hidden = false,
+    docked = false,
+    open = $bindable(false),
+  }: Props = $props();
 
-  let open = $state(false);
   let asking = $state(false);
 
   $effect(() => {
@@ -52,7 +62,7 @@
 </script>
 
 <!-- eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname) -->
-<div class="create-fab" class:slid={hidden && !open}>
+<div class="create-fab" class:slid={hidden && !open} class:docked>
   {#if !signedIn}
     <div class="create-fab-shell">
       <button
@@ -155,4 +165,27 @@
     </div>
   {/if}
 </div>
+
 <!-- eslint-enable svelte/no-navigation-without-resolve -->
+
+<style>
+  /* Docked: the bottom nav's + opens the menu, so the floating button stays hidden and the
+     menu rises from the middle of the nav (ADR 0125). */
+  :global(.shell) .docked .fab-button {
+    display: none;
+  }
+
+  :global(.shell) .docked .create-fab-shell {
+    left: 0;
+    right: 0;
+    bottom: calc(
+      var(--shell-nav-margin-bottom) + var(--shell-safe-bottom) + var(--shell-nav-capsule-height) +
+        10px
+    );
+    justify-items: center;
+  }
+
+  :global(.shell) .docked :global(.create-menu) {
+    transform-origin: bottom center;
+  }
+</style>
