@@ -203,7 +203,7 @@ frames under `project/*.dc.html`).
   - An open edit or update vote is one row above the bar (`VoteDock`) that opens the full vote
     sheet; it casts nothing itself.
 - **Checked:** dev server against the live seed, as maya_k at 390 px, light and dark: feed, create
-  menu, joined and not-joined project, Take part, request; no page errors. Live smoke below.
+  menu, joined and not-joined project, Take part, request; no page errors. Live after #351 (2:10 am): Take part, a request and a joined project all show the new dock; no page errors.
   Not seen: the edit/update vote row (no open edit vote on live).
 
 ## START HERE (2026-11-30, cloud session): nightly of 30 Nov, fixed in #348
