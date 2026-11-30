@@ -11,7 +11,7 @@ import { myProjectSeeds } from './projects.ts';
 
 /** The part of `get_project` the list shows. */
 interface GlanceWire {
-  charter: { title: string; mode: string } | null;
+  charter: { title: string; mode: string; picture?: Uint8Array | null } | null;
   members: AgentPubKey[];
   am_member: boolean;
   created_at: number | null;
@@ -51,6 +51,7 @@ async function projectChat(seed: string, me: string): Promise<PublicChat | null>
     id: seed,
     title: project.charter.title,
     mode: project.charter.mode as CharterMode,
+    picture: project.charter.picture ? hashToString(project.charter.picture) : null,
     members: project.members.length,
     last: last
       ? { author: last.author, preview: last.body.slice(0, PREVIEW_MAX), createdAt: last.createdAt }

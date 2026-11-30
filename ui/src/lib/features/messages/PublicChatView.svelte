@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t, plural } from '#lib/i18n/index.ts';
-  import { untrack, type Snippet } from 'svelte';
+  import { getContext, untrack, type Snippet } from 'svelte';
+  import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
 
   import ChatPanel from '#lib/components/chat/ChatPanel.svelte';
   import { ChatState } from '#lib/components/chat/chatState.svelte.ts';
@@ -71,6 +72,10 @@
 
   $effect(() => mentions.watch(talk.messages.map((m) => m.body)));
 
+  // The space's own picture (ADR 0117), not its cover, as on its page.
+  const pictureOf = getContext<SpacePictureOf | undefined>(SPACE_PICTURES);
+  const picture = $derived(chat.picture ? (pictureOf?.(chat.picture) ?? null) : null);
+
   const members = $derived(`${plural(chat.members, '{n} member', '{n} members')}`);
 
   // The count opens the same member page as the project's own Members button.
@@ -107,7 +112,7 @@
     creator: '',
     manager: null,
     managers: [],
-    picture: null,
+    picture,
     members: memberAgents,
     title: chat.title,
     last: null,
@@ -173,7 +178,7 @@
         aria-label={`About ${chat.title}`}
         onclick={() => void openAbout()}
       >
-        <AvatarBadge size="md" name={chat.title} />
+        <AvatarBadge size="md" name={chat.title} src={picture} />
       </button>
     </div>
   </div>
