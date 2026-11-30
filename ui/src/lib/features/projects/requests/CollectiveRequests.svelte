@@ -181,10 +181,12 @@
         label={member ? t('Requests') : t('Request')}
         sheetTitle={member ? t('Requests') : t('Request')}
         labelledById="request-menu-title"
+        icon="inbox"
       />
     {:else if canRequest}
       <RoundPlusButton
         plus={false}
+        icon="inbox"
         label={t('Request')}
         ariaLabel={t('Request service')}
         onclick={openRequest}
@@ -192,6 +194,7 @@
     {:else if showList}
       <RoundPlusButton
         plus={false}
+        icon="inbox"
         label={member ? t('Requests') : t('Your requests')}
         ariaLabel={t('Show service requests')}
         onclick={showRequests}

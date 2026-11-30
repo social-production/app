@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import RoundPlusButton from '#lib/components/RoundPlusButton.svelte';
   import type { Proposal, VoteChoice } from '#lib/domain/governance.ts';
   import { relativeTime } from '#lib/domain/time.ts';
   import { voteHeadline, voteKindLabel } from '#lib/domain/voteSheet.ts';
@@ -14,8 +13,9 @@
   import '#lib/components/styles/governance.css';
 
   /**
-   * web's VoteDockControl: a "Vote" button in the action dock opening a sheet that walks
-   * through open proposals; voting moves on to the next one until all are done.
+   * web's VoteDockControl: a row above the action dock (ADR 0125: what is up for a vote, how
+   * many, ›) opening the full vote sheet that walks through open proposals; voting moves on
+   * to the next one until all are done. The row itself never casts a vote.
    */
   interface Props {
     proposals: Proposal[];
@@ -85,16 +85,44 @@
   }
 </script>
 
-{#if proposals.length > 0}
+{#if proposals[0]}
+  {@const first = proposals[0]}
   <div class="vote-dock-root" style="display: contents">
+    <!-- ADR 0125: one row, no vote buttons; it opens the full vote page to read and vote. -->
     <div class="vote-dock">
-      <RoundPlusButton
-        standout
-        plus={false}
-        label={t('Vote')}
-        ariaLabel={t('Vote')}
+      <button
+        type="button"
+        class="vote-dock-row"
+        aria-haspopup="dialog"
+        aria-label={`${t('Vote')}: ${voteKindLabel(first.kind)}, ${voteHeadline(first.kind, phaseLabel)}`}
         onclick={openVotes}
-      />
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="vote-dock-mark"
+          ><path
+            d="M4 14h16v6H4zM7 14V5h10v9M9 10l2 2 4-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >
+        <span class="vote-dock-text"
+          ><b>{voteKindLabel(first.kind)}:</b>
+          {voteHeadline(first.kind, phaseLabel)}</span
+        >
+        {#if proposals.length > 1}<span class="vote-dock-count">{proposals.length}</span>{/if}
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="vote-dock-go"
+          ><path
+            d="m9 6 6 6-6 6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          /></svg
+        >
+      </button>
     </div>
   </div>
 {/if}

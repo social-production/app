@@ -20,6 +20,8 @@
     /** A collective service's request settings (§10). */
     onSettings?: (() => void) | null;
     onLeave: () => void;
+    /** Not joined yet: only Members and Copy link (ADR 0125 puts ⋯ on every project dock). */
+    member?: boolean;
   }
 
   let {
@@ -30,6 +32,7 @@
     onMembers,
     onSettings = null,
     onLeave,
+    member = true,
   }: Props = $props();
 
   let open = $state(false);
@@ -95,10 +98,12 @@
       <button type="button" role="menuitem" onclick={() => void copy()}>
         <ToolbarIcon name="link" />{copied ? t('Link copied') : t('Copy link')}
       </button>
-      <hr />
-      <button type="button" role="menuitem" class="danger" onclick={() => pick(onLeave)}>
-        <ToolbarIcon name="leave" />Leave {noun}
-      </button>
+      {#if member}
+        <hr />
+        <button type="button" role="menuitem" class="danger" onclick={() => pick(onLeave)}>
+          <ToolbarIcon name="leave" />Leave {noun}
+        </button>
+      {/if}
     </div>
   {/if}
 </span>

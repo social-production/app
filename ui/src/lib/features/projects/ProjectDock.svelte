@@ -2,6 +2,8 @@
   import { t } from '#lib/i18n/index.ts';
   import { canVoteOn } from '#lib/domain/board.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
+  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import StanceChip from '#lib/components/StanceChip.svelte';
   import DetailActionDock from '#lib/components/DetailActionDock.svelte';
   import VoteDock from '#lib/components/governance/VoteDock.svelte';
   import { isPhaseChange } from '#lib/domain/governance.ts';
@@ -40,7 +42,11 @@
   }: Props = $props();
 
   let voteOpen = $state(false);
+  // Before you vote the Support / Oppose row is open (the middle button can tuck it away);
+  // after, it folds into the middle button, which opens it again (ADR 0125).
+  let rowHidden = $state(false);
   const project = $derived(detail.project);
+  const rowOpen = $derived(project?.mySignal ? voteOpen : !rowHidden);
   // Support and Oppose stay on the dock in every phase until it closes, as on web (owner,
   // 2026-11-24); an organizer-run event takes none.
   const signals = $derived(
@@ -69,10 +75,9 @@
   {@const charter = detail.project.charter}
   <DetailActionDock active>
     {#snippet vote()}
-      {#if signals && (!stance.mine || voteOpen)}
+      {#if signals && rowOpen}
         <div id="participation-signals">
           <SignalStrip
-            labeled
             bare
             support={stance.demand}
             oppose={stance.opposition}
@@ -95,42 +100,40 @@
         />
       {/if}
     {/snippet}
-    <!-- The stance chip shows for anyone with a stance, member or not, so they can change it. -->
-    {#if signals && stance.mine}
-      <button
-        type="button"
-        class="dock-chip"
-        class:opposed={stance.mine === 'Oppose'}
-        aria-expanded={voteOpen}
-        aria-label={`You ${stance.mine === 'Oppose' ? 'oppose' : 'support'} this, ${percent} support. Change`}
-        title={t('Change your stance')}
-        onclick={() => (voteOpen = !voteOpen)}
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" class:flipped={stance.mine === 'Oppose'}
-          ><path
-            d="M12 5.5 5 13h4v5.5h6V13h4L12 5.5Z"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linejoin="round"
-          /></svg
-        >
-        <span>{percent}</span>
-      </button>
-    {/if}
+    <!-- ADR 0125: back, Join (or the members), your stance in the middle, Share, ⋯. -->
     {#if !project.amMember}
       <JoinActions {detail} />
     {:else}
-      <DetailShare {detail} />
-      <DockMore
-        noun={isEvent(charter.mode) ? 'event' : 'project'}
-        canEdit={detail.canPropose}
-        {onEdit}
-        {onUpdate}
-        onSettings={charter.mode === 'collective-service' ? () => (serviceMenu.open = true) : null}
-        onMembers={onOpenMembers}
-        onLeave={() => detail.requestToggleJoin()}
+      <button
+        type="button"
+        class="dock-icon dock-joined"
+        aria-label={t('Members')}
+        title={t('Members')}
+        onclick={onOpenMembers}
+      >
+        <ToolbarIcon name="person-check" />
+      </button>
+    {/if}
+    {#if signals}
+      <StanceChip
+        mine={stance.mine}
+        {percent}
+        open={rowOpen}
+        onToggle={() => (stance.mine ? (voteOpen = !voteOpen) : (rowHidden = !rowHidden))}
       />
     {/if}
+    {#if project.amMember}<DetailShare {detail} />{/if}
+    <DockMore
+      noun={isEvent(charter.mode) ? 'event' : 'project'}
+      member={project.amMember}
+      canEdit={project.amMember && detail.canPropose}
+      {onEdit}
+      {onUpdate}
+      onSettings={project.amMember && charter.mode === 'collective-service'
+        ? () => (serviceMenu.open = true)
+        : null}
+      onMembers={onOpenMembers}
+      onLeave={() => detail.requestToggleJoin()}
+    />
   </DetailActionDock>
 {/if}

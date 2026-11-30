@@ -23,13 +23,19 @@
 </script>
 
 {#if guest}
-  <a class="dock-labelled primary" href={resolve('/onboarding')}>{t('Sign up to join')}</a>
+  <a
+    class="dock-labelled primary dock-signup"
+    href={resolve('/onboarding')}
+    aria-label={t('Sign up to join')}
+    title={t('Sign up to join')}><ToolbarIcon name="person-plus" />{t('Sign up to join')}</a
+  >
   {#if share}<GuestShare {title} />{/if}
 {:else}
   <button
     id="participation-join"
     type="button"
     aria-label={`Join ${noun}`}
+    title={t('Join')}
     class="dock-labelled primary"
     disabled={detail.joining}
     onclick={() => detail.requestToggleJoin()}

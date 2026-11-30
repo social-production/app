@@ -28,6 +28,10 @@ export const toolbarIcons: Record<string, string> = {
     '<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />',
   bot: '<rect x="5" y="8" width="14" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" /><path d="M12 4v4M9.5 13h.01M14.5 13h.01M10 16.5h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /><circle cx="12" cy="3.5" r="1" fill="currentColor" />',
   plus: '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />',
+  steps:
+    '<path d="M3.5 19.5h5v-5h5v-5h5v-5h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />',
+  inbox:
+    '<path d="M3.5 13h5l1.5 2.5h4L15.5 13h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /> <path d="M6.5 5h11l3 8v5.5a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V13l3-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />',
   create:
     '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8" /> <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />',
   'map-pin':

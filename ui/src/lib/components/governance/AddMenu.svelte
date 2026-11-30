@@ -33,6 +33,7 @@
   <PhaseMenu
     {items}
     standout
+    icon="plus"
     label={t('Add')}
     sheetTitle={t('Add')}
     labelledById="add-menu-title"

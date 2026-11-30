@@ -185,7 +185,43 @@
     justify-items: center;
   }
 
+  /* The same card as a project's ⋯ menu (owner, 2026-11-30): solid panel, icons in soft
+     tiles. + or a tap outside closes it, so it has no close button of its own. */
   :global(.shell) .docked :global(.create-menu) {
+    min-width: 240px;
+    padding: 6px;
+    border-radius: 22px;
+    background: var(--panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     transform-origin: bottom center;
+  }
+
+  :global(.shell) .docked :global(.create-menu-item) {
+    gap: 12px;
+    min-height: 50px;
+    padding: 0 10px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  :global(.shell) .docked :global(.create-menu-icon-wrap) {
+    box-sizing: border-box;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--text-main) 7%, transparent);
+  }
+
+  :global(.shell) .docked :global(.create-menu-icon-wrap .create-menu-icon) {
+    width: 18px;
+    height: 18px;
+  }
+
+  :global(.shell) .docked :global(.menu-kicker-separated) {
+    margin: 6px 10px 0;
+    padding: 0;
+    border-top: 1px solid var(--panel-border);
+    font-size: 0;
   }
 </style>
