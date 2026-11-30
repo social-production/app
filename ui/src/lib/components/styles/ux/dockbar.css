@@ -276,3 +276,8 @@
   box-shadow: none;
   text-align: center;
 }
+
+/* A phase with nothing to add has no toolbar: Phase sits straight in the dock. */
+.shell.shell .dock-capsule #detail-participation-actions > .phase-nav-side {
+  display: contents;
+}

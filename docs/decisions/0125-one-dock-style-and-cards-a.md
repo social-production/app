@@ -15,7 +15,8 @@ same capsule.
 ## Decision
 - **Feed dock (phones):** the floating capsule, icons only, five equal buttons: Home,
   Notifications, +, Messages, More. The selected one gets a soft green pill behind a solid icon;
-  nothing changes width. + opens the create menu just above the bar; the floating green + only
+  nothing changes width. + opens the create menu just above the bar, the same panel as More
+  (owner, 2026-11-30); the floating green + only
   stays on wider screens. Signed out keeps Home · Sign up · More.
 - **Feed cards A:** circles for every picture (people, projects, channels), a type's glyph on
   its solid colour in white, one-letter initials on a solid colour picked from the name. The
@@ -33,8 +34,9 @@ same capsule.
     you assess and vote").
   - Take part: + opens the menu of what the phase can add; Votes (with a count) and the phase
     moves sit beside it. Not joined, Join takes the middle.
-  - Requests and posts: the middle is your stance or like; the cell beside it jumps to the
-    roles or the comments.
+  - Requests and posts: the middle is your stance or like. A request's roles are on its page,
+    with no dock button to scroll to them (owner, 2026-11-30).
+  - Phase (the steps icon) is always a dock cell, even in a phase with nothing to add.
 - No words on dock buttons; every one has an `aria-label` and a `title`.
 
 ## Consequences
