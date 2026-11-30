@@ -136,6 +136,14 @@
     will-change: transform;
   }
 
+  /* Owner, 2026-11-30: "too wide". Five buttons in a capsule that fits them, centred. */
+  .mobile-bottom-nav:not(.guest) {
+    left: 0;
+    right: 0;
+    width: min(calc(100% - 2 * var(--shell-nav-margin-x)), 320px);
+    margin: 0 auto;
+  }
+
   .mobile-bottom-nav.chrome-collapsed {
     transform: translateY(
       calc(100% + var(--shell-nav-margin-bottom) + var(--shell-safe-bottom) + 12px)

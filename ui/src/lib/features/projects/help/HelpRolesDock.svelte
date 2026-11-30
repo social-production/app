@@ -1,11 +1,14 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import VoteStrip from '#lib/components/cards/VoteStrip.svelte';
+  import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
+  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import StanceChip from '#lib/components/StanceChip.svelte';
   import DetailActionDock from '#lib/components/DetailActionDock.svelte';
   import ShareUserMenu from '#lib/components/overlay/ShareUserMenu.svelte';
   import type { ActivityRole } from '#lib/domain/activities.ts';
   import { slotsOf } from '#lib/domain/helpRequests.ts';
   import type { Contact } from '#lib/domain/messages.ts';
+  import type { Stance } from '#lib/domain/projects.ts';
   import { searchShareContacts } from '#lib/services/shareContacts.ts';
   import { explain } from '#lib/services/errors.ts';
   import { shareHelpRequest } from '#lib/services/helpRequests.ts';
@@ -37,6 +40,20 @@
   }
 
   const roles = $derived(help.activity?.roles ?? []);
+
+  // The dock's stance, as on a project (ADR 0125).
+  let voteOpen = $state(false);
+  let rowHidden = $state(false);
+  const rowOpen = $derived(help.project?.mySignal ? voteOpen : !rowHidden);
+  const percent = $derived.by(() => {
+    const total = (help.project?.demand ?? 0) + (help.project?.opposition ?? 0);
+    return total > 0 ? `${Math.round(((help.project?.demand ?? 0) / total) * 100)}%` : '—';
+  });
+
+  async function signal(next: Stance | null): Promise<void> {
+    await help.vote(next);
+    voteOpen = false;
+  }
   const filled = $derived(roles.filter((r) => !help.hasRoom(r)).length);
 
   function label(role: ActivityRole): string {
@@ -83,14 +100,40 @@
     </div>
   </div>
 {/if}
+<!-- ADR 0125: back, the roles, your stance in the middle (Support / Oppose above it until you
+     vote), Share. -->
 <DetailActionDock active>
+  {#snippet vote()}
+    {#if help.project && rowOpen}
+      <div id="participation-signals">
+        <SignalStrip
+          bare
+          support={help.project.demand}
+          oppose={help.project.opposition}
+          mine={help.project.mySignal}
+          onSignal={signal}
+        />
+      </div>
+    {/if}
+  {/snippet}
   {#if help.project}
-    <VoteStrip
-      bare
-      support={help.project.demand}
-      oppose={help.project.opposition}
+    {#if roles.length > 0}
+      <button
+        type="button"
+        class="dock-icon dock-roles"
+        aria-label={t('Roles')}
+        title={t('Roles')}
+        onclick={() =>
+          document.querySelector('.help-roles-page')?.scrollIntoView({ behavior: 'smooth' })}
+      >
+        <ToolbarIcon name="doc" />
+      </button>
+    {/if}
+    <StanceChip
       mine={help.project.mySignal}
-      onSignal={(next) => help.vote(next)}
+      {percent}
+      open={rowOpen}
+      onToggle={() => (help.project?.mySignal ? (voteOpen = !voteOpen) : (rowHidden = !rowHidden))}
     />
     {#if signedIn}
       <ShareUserMenu

@@ -279,6 +279,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PillChoice.svelte`: One choice out of several, as soft pills that wrap whole (Polish Pass mockups, 2026-11-16):
 - `RoundPlusButton.svelte`: web's RoundPlusButton: a round "+" with an optional label ("Vote", "Add update").
 - `SegmentedChoice.svelte`: One choice out of a few, as a soft segmented pill (ADR 0102):
+- `StanceChip.svelte`: The middle of a detail dock (ADR 0125): your stance and the support %. Outlined before you vote (Support / Oppose sit in a row above it); green, or r…
 - `StatusPill.svelte`: A small coloured status label (stage, state).
 
 #### `ui/src/lib/components/activities/`

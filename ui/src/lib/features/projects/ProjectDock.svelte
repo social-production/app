@@ -3,6 +3,7 @@
   import { canVoteOn } from '#lib/domain/board.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import StanceChip from '#lib/components/StanceChip.svelte';
   import DetailActionDock from '#lib/components/DetailActionDock.svelte';
   import VoteDock from '#lib/components/governance/VoteDock.svelte';
   import { isPhaseChange } from '#lib/domain/governance.ts';
@@ -114,29 +115,12 @@
       </button>
     {/if}
     {#if signals}
-      <button
-        type="button"
-        class="dock-chip"
-        class:neutral={!stance.mine}
-        class:opposed={stance.mine === 'Oppose'}
-        aria-expanded={rowOpen}
-        aria-label={stance.mine
-          ? `You ${stance.mine === 'Oppose' ? 'oppose' : 'support'} this, ${percent} support. Change`
-          : `${percent} support. Support or oppose`}
-        title={t('Change your stance')}
-        onclick={() => (stance.mine ? (voteOpen = !voteOpen) : (rowHidden = !rowHidden))}
-      >
-        <svg aria-hidden="true" viewBox="0 0 24 24" class:flipped={stance.mine === 'Oppose'}
-          ><path
-            d="M12 5.5 5 13h4v5.5h6V13h4L12 5.5Z"
-            fill={stance.mine ? 'currentColor' : 'none'}
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linejoin="round"
-          /></svg
-        >
-        <span>{percent}</span>
-      </button>
+      <StanceChip
+        mine={stance.mine}
+        {percent}
+        open={rowOpen}
+        onToggle={() => (stance.mine ? (voteOpen = !voteOpen) : (rowHidden = !rowHidden))}
+      />
     {/if}
     {#if project.amMember}<DetailShare {detail} />{/if}
     <DockMore
