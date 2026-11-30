@@ -44,6 +44,7 @@ pub struct TallyView {
     pub my_vote: Option<String>,
     pub settled: bool,
     pub added: u32,
+    pub uncounted: bool,
     pub missing: u32,
     pub challenge_until: Option<Timestamp>,
     pub can_challenge: bool,

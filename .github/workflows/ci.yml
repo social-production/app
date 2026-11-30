@@ -77,9 +77,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.scenarios == 'true'
     runs-on: ubuntu-latest
-    # ~85 min of tests per shard plus the Nix setup; the margin keeps a slow runner from
-    # cutting off the last file.
-    timeout-minutes: 150
+    # ~135 min of tests per shard on a slow night, plus the Nix setup. Runners vary up to 2x
+    # between nights (2026-11-30 cut off three shards at 150); GitHub's cap is 360.
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
