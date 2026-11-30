@@ -5,13 +5,15 @@
   import '#lib/components/styles/detail.css';
   import '#lib/components/styles/ux/dock.css';
   import '#lib/components/styles/ux/dockjoin.css';
+  import '#lib/components/styles/ux/dockbar.css';
 
   /**
    * web's DetailActionDock: a detail page's action bar. While `active` it moves into the
    * app shell so it can stick to the bottom (phones) or float over the column (wide
    * desktop), and publishes its height as --detail-action-dock-height for page padding.
-   * ADR 0099: it floats in the nav capsule's style and takes the nav's place: a round back
-   * button, one capsule of actions (`children`), and above them the `vote` capsule.
+   * ADR 0099: it floats in the nav capsule's style and takes the nav's place. ADR 0125: one
+   * capsule with back as its first cell, then the actions (`children`) in equal cells, and
+   * above it the `vote` row.
    */
   let { active, vote, children }: { active: boolean; vote?: Snippet; children: Snippet } = $props();
 
@@ -78,7 +80,6 @@
 <div class="detail-action-dock" bind:this={node}>
   {#if vote}<div class="dock-vote">{@render vote()}</div>{/if}
   <div class="dock-row">
-    <BackButton />
-    <div class="dock-capsule">{@render children()}</div>
+    <div class="dock-capsule"><BackButton />{@render children()}</div>
   </div>
 </div>

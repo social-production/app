@@ -402,7 +402,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PhaseWorkToolbar.svelte`: web's PhaseWorkToolbar: a phase's work actions ("Add plan") and the Phase ▾ menu, moved into the Take part dock (`#detail-participation-actions`). Th…
 - `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes. Votes are final here (ADR 0033), so once cast the bar says how you voted. `docked` puts it in a sheet's joined doc…
 - `VoteDecisionBody.svelte`: The one vote sheet's body (owner, 2026-11-18):
-- `VoteDock.svelte`: web's VoteDockControl: a "Vote" button in the action dock opening a sheet that walks through open proposals; voting moves on to the next one until al…
+- `VoteDock.svelte`: web's VoteDockControl: a row above the action dock (ADR 0125: what is up for a vote, how many, ›) opening the full vote sheet that walks through open…
 - `VoteKicker.svelte`: The vote sheet's top line (owner, 2026-11-18):
 - `VoteTally.svelte`: One thin bar towards the 66% mark and one line under it (owner, 2026-11-18).
 
@@ -805,6 +805,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `directions.css`: The Directions sheet (owner, 2026-11-18):
 - `discover.css`: Discover (Plan, Phase and Feedback Screens, 6), portaled outside the shell:
 - `dock.css`: The detail dock (ADR 0099): a round back button and one capsule of actions in the nav capsule's style, with the Support / Oppose capsule above. It ta…
+- `dockbar.css`: ADR 0125 (owner's mockup "Project 3", 2026-11-30):
 - `dockjoin.css`: The dock's buttons as joined segments (owner, 2026-11-18, mockup approved:
 - `dockmore.css`: The joined dock's ⋯ menu (Detail Pages Cleanup §4), in the chat menus' card style.
 - `editsheet.css`: Propose edit in the create flow's look (Edit, Plan and Meetup mockups §A, owner 2026-11-24):

@@ -1,0 +1,274 @@
+/* ADR 0125 (owner's mockup "Project 3", 2026-11-30): every detail dock is the feed's floating
+   capsule. Back is its first cell, every action an equal cell with no words, the screen's main
+   thing (your stance, +, Join) in the middle, and above it the Support / Oppose row or the row
+   of an open vote. Loaded after dock.css and dockjoin.css; rules carry `.shell.shell` so the
+   older segment rules cannot undo them. */
+
+.shell.shell .dock-row {
+  display: block;
+}
+
+.shell.shell .dock-row > .dock-capsule {
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0;
+  width: 100%;
+  height: var(--shell-nav-capsule-height, 60px);
+  min-height: 0;
+  padding: 0 6px;
+  overflow: visible;
+  border-radius: 999px;
+}
+
+/* Every cell the same width; words go, icons stay (each keeps its aria-label and title). */
+.shell.shell
+  .dock-capsule
+  :is(button, a):not(.dock-more-card *, [role='menu'] *, [role='dialog'] *) {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-soft);
+  font-size: 0;
+  gap: 0;
+}
+
+.shell.shell .dock-capsule .dock-more {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: center;
+  min-width: 0;
+  order: 4;
+}
+
+.shell.shell .dock-capsule :is(button, a) :is(svg, .toolbar-icon):not(.dock-more-card *) {
+  width: 23px;
+  height: 23px;
+  min-width: 23px;
+}
+
+.shell.shell .dock-capsule > .dock-back.dock-back {
+  order: 0;
+  border: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: var(--text-main);
+}
+
+/* Join, or the members once you are in. */
+.shell.shell .dock-capsule :is(#participation-join, .dock-signup, .dock-joined) {
+  order: 1;
+}
+
+.shell.shell .dock-capsule .dock-joined.dock-joined {
+  color: var(--brand-strong);
+}
+
+.shell.shell .dock-capsule .share-button.share-button {
+  order: 3;
+}
+
+/* The middle: your stance, outlined before you vote, green or red after. */
+.shell.shell .dock-capsule .dock-chip.dock-chip {
+  order: 2;
+  display: inline-flex;
+  flex: 0 0 68px;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 42px;
+  margin: 0 auto;
+  border: 2px solid var(--vote-up, #22c55e);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--vote-up, #22c55e) 16%, transparent);
+  color: var(--vote-up, #22c55e);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.shell.shell .dock-capsule .dock-chip.dock-chip.opposed {
+  border-color: var(--vote-down, #ef4444);
+  background: color-mix(in srgb, var(--vote-down, #ef4444) 16%, transparent);
+  color: var(--vote-down, #ef4444);
+}
+
+.shell.shell .dock-capsule .dock-chip.dock-chip.neutral {
+  border-color: var(--text-soft);
+  background: transparent;
+  color: var(--text-main);
+}
+
+.shell.shell .dock-capsule .dock-chip.dock-chip svg {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+}
+
+/* A cell wrapping the middle of five sits centred; with fewer cells they share the width. */
+.shell.shell .dock-capsule > :is(button, a, .dock-more):active:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell.shell .dock-capsule :is(button, a):not(.dock-chip, .dock-more-card *):hover {
+    background: var(--brand-soft);
+    color: var(--brand-strong);
+  }
+}
+
+/* Above the bar: the Support / Oppose row (icons and counts, no words) ... */
+.shell.shell .dock-vote > #participation-signals {
+  align-self: center;
+  border-radius: 999px;
+}
+
+/* ... or one row for an open vote on an edit or update, which opens its vote page. */
+.shell.shell .dock-vote > .vote-dock-root > .vote-dock {
+  width: 100%;
+  border-radius: 999px;
+}
+
+.shell.shell .dock-vote .vote-dock-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-main);
+  font-size: 14px;
+  text-align: left;
+}
+
+.shell.shell .dock-vote .vote-dock-row svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.shell.shell .dock-vote .vote-dock-mark {
+  color: var(--brand-strong);
+}
+
+.shell.shell .dock-vote .vote-dock-go {
+  color: var(--text-soft);
+}
+
+.shell.shell .dock-vote .vote-dock-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell.shell .dock-vote .vote-dock-text b {
+  font-weight: 500;
+}
+
+.shell.shell .dock-vote .vote-dock-count {
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Take part: the phase's work actions as cells too. + (add a plan, a value, an activity, or the
+   add menu) is the middle, an outlined square like the feed's +; Requests sits before it and
+   the phase moves after. Their words stay as names; the dock shows the icons. */
+.shell.shell.shell .dock-capsule.dock-capsule :is(.phase-menu-trigger, .round-plus-button) {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  order: 1;
+  min-width: 0;
+  height: 48px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-soft);
+  font-size: 0;
+}
+
+.shell.shell.shell
+  .dock-capsule.dock-capsule
+  :is(.phase-menu-trigger, .round-plus-button)
+  :is(.label, .plus-label, .caret, .plus, .plus-glyph) {
+  display: none;
+}
+
+.shell.shell.shell .dock-capsule.dock-capsule .phase-menu-trigger[data-icon='steps'] {
+  order: 3;
+}
+
+.shell.shell.shell
+  .dock-capsule.dock-capsule
+  :is(.phase-menu-trigger, .round-plus-button).standout.standout.standout {
+  flex: 0 0 56px;
+  order: 2;
+  height: 42px;
+  margin: 0 auto;
+  border: 2px solid var(--text-soft);
+  border-radius: 13px;
+  color: var(--text-main);
+}
+
+.shell.shell.shell .dock-capsule.dock-capsule :is(.phase-menu-trigger, .round-plus-button).active,
+.shell.shell.shell .dock-capsule.dock-capsule .phase-menu-trigger[aria-expanded='true'].standout {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.shell.shell.shell
+  .dock-capsule.dock-capsule
+  :is(.phase-menu-trigger, .round-plus-button)
+  :is(.menu-icon, .plus-icon) {
+  display: grid;
+  place-items: center;
+}
+
+.shell.shell.shell
+  .dock-capsule.dock-capsule
+  :is(.phase-menu-trigger, .round-plus-button)
+  .toolbar-icon {
+  width: 23px;
+  height: 23px;
+}
+
+/* A request's Support / Oppose sit in the bar itself: up, count, down as plain cells. */
+.shell.shell .dock-capsule > .feed-vote {
+  display: contents;
+}
+
+.shell.shell .dock-capsule > .feed-vote > * {
+  flex: 1 1 0;
+  border: none;
+  box-shadow: none;
+  text-align: center;
+}

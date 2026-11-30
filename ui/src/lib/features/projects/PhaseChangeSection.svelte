@@ -171,12 +171,12 @@
     {/if}
     {#if items.length > 0 && endHost}
       <div class="phase-nav-side end" use:portal={endHost}>
-        <PhaseMenu {items} onOpen={open} />
+        <PhaseMenu {items} icon="steps" onOpen={open} />
       </div>
     {:else if items.length > 0}
       <div class="change-action-row">
         <div class="action-group action-group-right">
-          <PhaseMenu {items} onOpen={open} />
+          <PhaseMenu {items} icon="steps" onOpen={open} />
         </div>
       </div>
     {/if}

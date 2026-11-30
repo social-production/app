@@ -12,6 +12,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
 
   import '#lib/components/styles/governance.css';
 
@@ -26,6 +27,8 @@
     onOpen?: () => void;
     /** The dock's green "+ Add ▾" (service docks, owner-approved mockup 2026-11-26). */
     standout?: boolean;
+    /** The dock shows only this icon (ADR 0125); the label stays as its name. */
+    icon?: string;
   }
 
   let {
@@ -36,6 +39,7 @@
     sheetTitle = 'Change phase',
     onOpen,
     standout = false,
+    icon,
   }: Props = $props();
 
   let open = $state(false);
@@ -59,9 +63,12 @@
       type="button"
       aria-haspopup="dialog"
       aria-expanded={open}
+      aria-label={t(label)}
+      data-icon={icon}
       title={sheetTitle}
       onclick={() => (onOpen ? onOpen() : (open = true))}
     >
+      {#if icon}<span class="menu-icon" aria-hidden="true"><ToolbarIcon name={icon} /></span>{/if}
       {#if standout}<span class="plus" aria-hidden="true">+</span>{/if}
       <span class="label">{t(label)}</span>
       <svg class="caret" aria-hidden="true" viewBox="0 0 24 24"
