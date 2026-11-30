@@ -199,6 +199,10 @@ frames under `project/*.dc.html`).
     `avatar`; Settings › Profile updates it on save). Only checked with letter avatars: no demo
     account has a photo.
   - Post and comment feed cards put the time under the name, as in the cards A mockup.
+- **Live check** (deployed 10:18 am, as maya_k at 390 px, light and dark): Phase is a dock
+  cell on 3 projects/events, the + menu is full width like More and + closes it, New message
+  scrolls, a request's tabs read Details · Chat from the left, a post shows its time under the
+  name and the composer shows the face; no page errors.
 - **For the owner's PC:** the two-desktop check below ("For the owner's PC") is still to do.
 
 ## START HERE (2026-12-01, cloud session): one dock style and feed cards A (ADR 0125)
