@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import QuotedCard from '#lib/components/cards/QuotedCard.svelte';
   import { quoteOf } from '#lib/domain/quote.ts';
   import { t } from '#lib/i18n/index.ts';
@@ -21,7 +22,6 @@
    * web's CreatePostPage: one public note for your personal feed (ADR 0070), with up to four
    * photos (ADR 0101), each resized to fit 1 MB as chat photos are.
    */
-  const initials = $derived(viewer.name.slice(0, 2).toUpperCase());
   let body = $state(page.url.searchParams.get('prefill')?.trim() ?? '');
   // A quote post (Share › Quote in a post, §6): the quoted card shows under your words, and
   // its link is added after them on publish.
@@ -99,7 +99,9 @@
 >
   <div class="composer">
     <div class="composer-row">
-      <span class="composer-avatar" aria-hidden="true">{initials}</span>
+      <span class="composer-avatar" aria-hidden="true"
+        ><AvatarBadge name={viewer.name} avatar={viewer.avatar} /></span
+      >
       <textarea
         bind:value={body}
         rows="6"

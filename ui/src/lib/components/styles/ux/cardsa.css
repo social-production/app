@@ -64,3 +64,36 @@
   :is(.post-photos, button, img) {
   border-radius: 0;
 }
+
+/* The name, and the time on the line under it (cards A: "ann_founder" over "5d"); ⋮ to the
+   right of both. Comments in the feed read the same way. */
+.shell :is(.personal-post-card, .comment-activity-card) .post-head.post-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 1px;
+}
+
+.shell :is(.personal-post-card, .comment-activity-card) .post-head .header-name.header-name {
+  grid-area: 1 / 1;
+  justify-self: start;
+}
+
+.shell :is(.personal-post-card, .comment-activity-card) .post-head .feed-card-time.feed-card-time {
+  grid-area: 2 / 1;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.shell :is(.personal-post-card, .comment-activity-card) .post-head.post-head .feed-card-time::before {
+  content: none;
+}
+
+.shell
+  :is(.personal-post-card, .comment-activity-card)
+  .post-head
+  > :not(.header-name, .feed-card-time) {
+  grid-area: 1 / 2 / 3 / 3;
+  margin-left: 0;
+}
