@@ -249,7 +249,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/help-requests/[id]` | `ui/src/routes/help-requests/[id]/+page.svelte` | `account/AccountGate`, `projects/help/HelpRequestDetail` |
 | `/invites` | `ui/src/routes/invites/+page.svelte` | `account/AccountGate`, `invites/InvitesPage` |
 | `/map` | `ui/src/routes/map/+page.svelte` | `map/MapHost` |
-| `/messages` | `ui/src/routes/messages/+page.svelte` | `account/AccountGate`, `messages/MessagesPage` |
+| `/messages` | `ui/src/routes/messages/+page.svelte` | `account/AccountGate`, `messages/MessagesPage`, `projects/members/ProjectMembers` |
 | `/notifications` | `ui/src/routes/notifications/+page.svelte` | `account/AccountGate`, `notifications/NotificationsPage` |
 | `/onboarding` | `ui/src/routes/onboarding/+page.svelte` | `account/OnboardingPage` |
 | `/people` | `ui/src/routes/people/+page.svelte` | `account/AccountGate`, `people/PeoplePage` |
@@ -668,6 +668,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `MemberRow.svelte`: One row of the member list (Detail Pages Cleanup §6):
 - `MembersPage.svelte`: The member list as a full page (Detail Pages Cleanup §6, v5):
+- `ProjectMembers.svelte`: The project's member page opened from somewhere other than the project (a project chat in Messages):
 
 #### `ui/src/lib/features/projects/qrcard/`
 

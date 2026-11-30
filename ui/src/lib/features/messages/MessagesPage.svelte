@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
-  import { untrack } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -29,7 +29,9 @@
    * New message button, the Public list (your projects' chats), and a chat opened from either
    * (`?conversation=<id>` or `?project=<id>`). New message is Telegram's (`?new=message`,
    * `?new=group`); `?to=<agent>` is the chat with someone, empty until the first message.
+   * `membersPage` is the project's member page, passed in by the route.
    */
+  let { membersPage }: { membersPage: Snippet<[string, () => void]> } = $props();
   const inbox = new InboxState();
   const publicChats = new PublicState();
   let tab = $state<'personal' | 'public'>('personal');
@@ -178,6 +180,7 @@
             onBack={() => open(null)}
             onRead={() => publicChats.cleared(activeProject.id)}
             onPrefs={(prefs) => void publicChats.setPrefs(activeProject.id, prefs)}
+            {membersPage}
           />
         {/key}
       {:else}
