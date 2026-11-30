@@ -9,6 +9,14 @@
   padding: 10px var(--page-gutter) 96px;
 }
 
+/* The messages shell has a fixed height and clips (it holds the chats list and a chat's own
+   scrollers), so the people list scrolls in the shell itself (owner, 2026-11-30). */
+.shell .messages-page .messages-shell:has(> .new-message) {
+  display: block;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .shell .messages-page .new-message-head {
   display: flex;
   align-items: center;

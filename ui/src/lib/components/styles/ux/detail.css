@@ -63,6 +63,13 @@
   .shell .top-tab-row .tab-icon.tab-icon {
     display: none;
   }
+
+  /* A request has only Details and Chat: they sit side by side from the left, not at the two
+     ends of the row (owner, 2026-11-30). */
+  .shell .top-tab-row.top-tab-row:not(:has(> :nth-child(4))) {
+    justify-content: flex-start;
+    gap: 28px;
+  }
 }
 
 /* A request's roles: rows in the page with a pill to sign up (ADR 0099). */

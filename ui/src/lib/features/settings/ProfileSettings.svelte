@@ -87,7 +87,7 @@
     status = undefined;
     try {
       await saveProfile({ name: name.trim(), bio, home_area: homeArea.trim(), avatar });
-      viewer.name = name.trim();
+      Object.assign(viewer, { name: name.trim(), avatar });
       status = t('Saved.');
     } catch (e) {
       error = explain(e);

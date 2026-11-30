@@ -42,11 +42,23 @@
       : 'Members vote. Proposing counts as your Yes.',
   );
 
-  // web's embedInToolbar: the menu goes into the phase toolbar's end slot when there is one.
+  // web's embedInToolbar: the menu goes into the phase toolbar's end slot, or straight into the
+  // Take part dock when this phase has no toolbar (nothing to add). A toolbar can mount after
+  // this section (plans and activities load later), so the slot is looked up again whenever the
+  // page changes, never only once.
   let endHost = $state<HTMLElement | null>(null);
   $effect(() => {
     void shown;
-    void tick().then(() => (endHost = document.getElementById('phase-nav-end')));
+    const find = (): void => {
+      const host =
+        document.getElementById('phase-nav-end') ??
+        document.getElementById('detail-participation-actions');
+      if (host !== endHost) endHost = host;
+    };
+    void tick().then(find);
+    const changes = new MutationObserver(find);
+    changes.observe(document.body, { childList: true, subtree: true });
+    return () => changes.disconnect();
   });
 
   function lockReason(): string {

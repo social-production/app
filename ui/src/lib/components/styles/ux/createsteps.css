@@ -180,16 +180,20 @@
   gap: 10px;
 }
 
+/* Your face, as on your posts: the photo, or one letter on its colour (ADR 0125). */
 .create-sheet .composer-avatar {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--brand-soft);
-  color: var(--brand-strong);
-  font-size: 13px;
-  font-weight: 700;
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+
+.create-sheet .composer-avatar > * {
+  width: 42px;
+  height: 42px;
+  min-width: 42px;
+  border-radius: 999px;
 }
 
 .create-sheet.create-sheet .composer-row textarea {

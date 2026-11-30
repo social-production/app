@@ -175,53 +175,24 @@
     display: none;
   }
 
-  :global(.shell) .docked .create-fab-shell {
-    left: 0;
-    right: 0;
-    bottom: calc(
-      var(--shell-nav-margin-bottom) + var(--shell-safe-bottom) + var(--shell-nav-capsule-height) +
-        10px
-    );
-    justify-items: center;
+  /* The same panel as the nav's More menu (owner, 2026-11-30): frosted, the nav's full width,
+     just above it, plain icons, over the same scrim. + or a tap outside closes it. */
+  :global(.shell) .docked .create-fab-shell.create-fab-shell {
+    inset: auto;
+    left: calc(var(--shell-nav-margin-x) + var(--shell-safe-left));
+    right: calc(var(--shell-nav-margin-x) + var(--shell-safe-right));
+    bottom: calc(var(--shell-bottom-nav-height) + 2px);
+    display: block;
+    width: auto;
+    height: auto;
   }
 
-  /* The same card as a project's ⋯ menu (owner, 2026-11-30): solid panel, icons in soft
-     tiles. + or a tap outside closes it, so it has no close button of its own. */
-  :global(.shell) .docked :global(.create-menu) {
-    min-width: 240px;
-    padding: 6px;
-    border-radius: 22px;
-    background: var(--panel);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+  :global(.shell) .docked :global(.fab-backdrop) {
+    background: var(--shell-scrim);
+  }
+
+  :global(.shell) .docked :global(.create-menu.create-menu) {
+    width: 100%;
     transform-origin: bottom center;
-  }
-
-  :global(.shell) .docked :global(.create-menu-item) {
-    gap: 12px;
-    min-height: 50px;
-    padding: 0 10px;
-    border-radius: 14px;
-    font-size: 16px;
-  }
-
-  :global(.shell) .docked :global(.create-menu-icon-wrap) {
-    box-sizing: border-box;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: color-mix(in srgb, var(--text-main) 7%, transparent);
-  }
-
-  :global(.shell) .docked :global(.create-menu-icon-wrap .create-menu-icon) {
-    width: 18px;
-    height: 18px;
-  }
-
-  :global(.shell) .docked :global(.menu-kicker-separated) {
-    margin: 6px 10px 0;
-    padding: 0;
-    border-top: 1px solid var(--panel-border);
-    font-size: 0;
   }
 </style>

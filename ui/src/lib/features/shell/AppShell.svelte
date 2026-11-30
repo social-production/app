@@ -133,9 +133,9 @@
   $effect(() => {
     const current = connection.current;
     if (current.status !== 'connected') return;
-    void getPerson(current.agent).then((person) => {
-      viewer.name = person.profile?.name ?? t('Profile');
-    });
+    void getPerson(current.agent).then(({ profile: me }) =>
+      Object.assign(viewer, { name: me?.name ?? t('Profile'), avatar: me?.avatar ?? null }),
+    );
     void refuseIfDeactivated(current.agent);
   });
 
@@ -279,7 +279,7 @@
     />
     <MobileMoreSheet
       open={moreOpen}
-      viewer={signedIn ? { name: viewer.name, href: resolve('/profile') } : null}
+      viewer={signedIn ? { ...viewer, href: resolve('/profile') } : null}
       signInHref={resolve('/onboarding')}
       settingsHref={resolve('/settings')}
       aboutHref={resolve('/about')}

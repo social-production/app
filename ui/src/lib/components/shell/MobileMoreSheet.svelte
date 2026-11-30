@@ -2,6 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import type { ResolvedPathname } from '$app/types';
 
+  import type { Avatar } from '#lib/domain/people.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import LanguagePicker from '#lib/components/language/LanguagePicker.svelte';
   import '#lib/components/styles/ux/menus.css';
@@ -19,7 +20,7 @@
   interface Props {
     open: boolean;
     /** Signed in: the viewer's name and own profile; otherwise "Sign in / Sign up". */
-    viewer: { name: string; href: ResolvedPathname } | null;
+    viewer: { name: string; avatar: Avatar | null; href: ResolvedPathname } | null;
     signInHref: ResolvedPathname;
     settingsHref: ResolvedPathname;
     aboutHref: ResolvedPathname;
@@ -73,7 +74,7 @@
           aria-label={viewer.name}
           onclick={onClose}
         >
-          <AvatarBadge name={viewer.name} />
+          <AvatarBadge name={viewer.name} avatar={viewer.avatar} />
           <span class="more-panel-me-copy">
             <strong>{viewer.name}</strong>
             <span>{t('View profile')}</span>

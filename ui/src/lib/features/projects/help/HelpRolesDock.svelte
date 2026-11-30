@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
-  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import StanceChip from '#lib/components/StanceChip.svelte';
   import DetailActionDock from '#lib/components/DetailActionDock.svelte';
   import ShareUserMenu from '#lib/components/overlay/ShareUserMenu.svelte';
@@ -100,8 +99,8 @@
     </div>
   </div>
 {/if}
-<!-- ADR 0125: back, the roles, your stance in the middle (Support / Oppose above it until you
-     vote), Share. -->
+<!-- ADR 0125: back, your stance in the middle (Support / Oppose above it until you vote),
+     Share. The roles are on the page itself (owner, 2026-11-30: no button to scroll to them). -->
 <DetailActionDock active>
   {#snippet vote()}
     {#if help.project && rowOpen}
@@ -117,18 +116,6 @@
     {/if}
   {/snippet}
   {#if help.project}
-    {#if roles.length > 0}
-      <button
-        type="button"
-        class="dock-icon dock-roles"
-        aria-label={t('Roles')}
-        title={t('Roles')}
-        onclick={() =>
-          document.querySelector('.help-roles-page')?.scrollIntoView({ behavior: 'smooth' })}
-      >
-        <ToolbarIcon name="doc" />
-      </button>
-    {/if}
     <StanceChip
       mine={help.project.mySignal}
       {percent}
