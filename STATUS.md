@@ -182,6 +182,20 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01 late morning, cloud session): project chats in Messages (#355, #356)
+- **#355** (merged 10:39 am Melbourne): a project chat's "N members" opens the project's own
+  member page (`MembersPage`, through the new `features/projects/members/ProjectMembers.svelte`)
+  instead of the old `PeopleSheet`. Features can't import each other, so `routes/messages`
+  passes it down as the `membersPage` snippet (MessagesPage → PublicChatView); the chat looks up
+  the project's page id (`projectPageOf`) first.
+- **#356** (merged 10:47 am): Public chats show the space's own picture (`charter.picture`, not
+  the cover) in the list (`ChatRow`), the chat header and its About page; the type tile only
+  when there is none.
+- **Live check** (deployed 10:48 am, as maya_k): the four Public chats show their pictures, the
+  header shows it, and the member page opens and closes over the chat at 390 px light and dark
+  and 1280 px; no page errors. The owner's own meetup was not seen (not in maya_k's list).
+- **Noticed, not changed:** an event's chat header still reads "Project chat · N members".
+
 ## START HERE (2026-12-01 morning, cloud session): the owner's dock fixes (#353)
 - **#353** (merged 10:17 am Melbourne), the owner's notes on the new docks:
   - Phase sat in the page instead of the Take part dock when a phase had no toolbar (an
