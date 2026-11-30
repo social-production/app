@@ -182,6 +182,20 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-11-30, cloud session): nightly of 30 Nov, fixed in #348
+- **Desktop nightly green** (run 46320364696, including `tests/desktop/feed.mjs` and the Ubuntu
+  smoke; the profile name showed in seconds, so the 28/29 Nov `get_standing` timeout is gone).
+  The Ubuntu smoke on main pushes still fails sometimes with "the seed node never listed desk…"
+  (5 min; `NoPeersForLocation` publish warnings): #336, #341, #346 failed, #343 and the nightly
+  passed. Looks like live-network flakiness; dig in if it fails two nightlies running.
+- **ci nightly red** (run 46319337672), fixed in #348 (merged 1:57 pm):
+  - `links` failed: the scenario's copy of `TallyView` lacked `uncounted`, so `link_sides`
+    didn't round-trip into `list_links`. It had been cut off by shard timeouts on earlier nights.
+    Passes locally (8.5 min).
+  - Shards 1, 2, 7 cancelled at 150 min: runners ran up to 2x slower than 29 Nov. The shard table
+    now takes the slower of the two nights (~135 min a shard) and `timeout-minutes` is 240.
+- Check the 1 Dec nightly (GitHub fires the 3 am cron hours late: 9:43 am today).
+
 ## START HERE (2026-11-29 evening, cloud session): SEEDLESS B3, phones ask desktops; nightly green again
 - **Nightly red since 26 Nov, fixed in #338 (merged 6:24 pm):**
   - `software_platform` and `scope_pictures` assumed nobody was active. Under the rolling active
