@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-11-29 evening by a cloud session; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-01 by a cloud session; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -182,6 +182,29 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01 morning, cloud session): the owner's dock fixes (#353)
+- **#353** (merged 10:17 am Melbourne), the owner's notes on the new docks:
+  - Phase sat in the page instead of the Take part dock when a phase had no toolbar (an
+    activities phase you can't add to) or the toolbar mounted late. `PhaseChangeSection` now
+    looks for `#phase-nav-end` whenever the page changes (MutationObserver) and falls back to
+    `#detail-participation-actions`. Checked on 14 live projects and events, plus a phase with
+    its toolbar removed locally.
+  - The phone + menu is the More panel: frosted, the nav's full width just above it, plain
+    icons, over the scrim (`CreateFab` docked styles).
+  - New message: the fixed-height messages shell clipped the people list; it scrolls now
+    (`ux/newmessage.css`), on phones and desktop.
+  - Requests: no roles button in the dock; with only Details and Chat, the tabs sit side by
+    side from the left (`ux/detail.css`).
+  - Your photo on the New post composer and in the More menu (`viewer` store now carries
+    `avatar`; Settings › Profile updates it on save). Only checked with letter avatars: no demo
+    account has a photo.
+  - Post and comment feed cards put the time under the name, as in the cards A mockup.
+- **Live check** (deployed 10:18 am, as maya_k at 390 px, light and dark): Phase is a dock
+  cell on 3 projects/events, the + menu is full width like More and + closes it, New message
+  scrolls, a request's tabs read Details · Chat from the left, a post shows its time under the
+  name and the composer shows the face; no page errors.
+- **For the owner's PC:** the two-desktop check below ("For the owner's PC") is still to do.
+
 ## START HERE (2026-12-01, cloud session): one dock style and feed cards A (ADR 0125)
 - **Owner's picks** on the mockup canvas (https://claude.ai/artifact/4K65osz2TYewVzTZFud9Ug):
   Feed 1, Project 3, Cards A. Built and merged in #350 and #351.
@@ -199,7 +222,7 @@ frames under `project/*.dc.html`).
     ⋯ after. ⋯ also shows for non-members (Members, Copy link).
   - Take part: + (add plan / value / activity, or Add ▾) in the middle; phase moves are a steps
     icon (`PhaseMenu icon`), requests a tray.
-  - Requests: back, roles (jumps to them), stance, Share.
+  - Requests: back, stance, Share (the roles button went in #353).
   - An open edit or update vote is one row above the bar (`VoteDock`) that opens the full vote
     sheet; it casts nothing itself.
 - **Checked:** dev server against the live seed, as maya_k at 390 px, light and dark: feed, create
