@@ -595,7 +595,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MessagesPage.svelte`: web's MessagesPage: the Personal list (direct and group chats, newest first) with the New message button, the Public list (your projects' chats), and…
 - `NewGroupName.svelte`: New group's last step, as Telegram's: name the group, see who is in it, create it.
 - `NewMessagePage.svelte`: New message as Telegram does it (owner, 2026-11-14):
-- `PublicChatList.svelte`: Messages' Public tab: the chats of the spaces you're in, each with its type's tile.
+- `PublicChatList.svelte`: Messages' Public tab: the chats of the spaces you're in, each with its own picture, or its type's tile when it has none.
 - `PublicChatView.svelte`: web's MessagesPage with a project chat open from the Public tab:
 
 #### `ui/src/lib/features/notifications/`

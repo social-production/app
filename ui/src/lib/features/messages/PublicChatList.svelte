@@ -3,11 +3,14 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import ChatRow from '#lib/components/messages/ChatRow.svelte';
+  import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
+  import { getContext } from 'svelte';
 
   import type { PublicState } from './publicState.svelte.ts';
 
-  /** Messages' Public tab: the chats of the spaces you're in, each with its type's tile. */
+  /** Messages' Public tab: the chats of the spaces you're in, each with its own picture, or
+   * its type's tile when it has none. */
   interface Props {
     publicChats: PublicState;
     /** A linked chat is opening: rows load under it. */
@@ -17,6 +20,7 @@
   }
 
   let { publicChats, waiting, onOpen, onMenu }: Props = $props();
+  const pictureOf = getContext<SpacePictureOf | undefined>(SPACE_PICTURES);
 </script>
 
 {#if waiting && !publicChats.loaded}
@@ -44,6 +48,7 @@
       muted={chat.muted}
       kind="Project"
       mode={chat.mode}
+      picture={chat.picture ? (pictureOf?.(chat.picture) ?? null) : null}
       onOpen={() => onOpen(chat.id)}
       onMenu={(x, y) => onMenu(chat.id, x, y)}
     />

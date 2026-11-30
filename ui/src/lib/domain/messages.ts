@@ -73,6 +73,8 @@ export interface PublicChat {
   title: string;
   /** The space's type (its kind tile on the row). */
   mode: CharterMode;
+  /** The space's own picture (a `ScopeImage` hash, ADR 0117), shown in place of its kind tile. */
+  picture: string | null;
   members: number;
   last: { author: string; preview: string; createdAt: number } | null;
   unread: number;

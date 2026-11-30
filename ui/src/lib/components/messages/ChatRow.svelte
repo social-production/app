@@ -97,7 +97,7 @@
   onpointerup={end}
   onpointercancel={end}
 >
-  {#if mode}
+  {#if mode && !picture}
     <span
       class="chat-kind-tile"
       style={`--surface-accent: ${kindColor(kindOf(mode))}`}
