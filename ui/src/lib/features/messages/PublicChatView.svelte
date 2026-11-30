@@ -1,13 +1,12 @@
 <script lang="ts">
   import { t, plural } from '#lib/i18n/index.ts';
-  import { untrack } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
 
   import ChatPanel from '#lib/components/chat/ChatPanel.svelte';
   import { ChatState } from '#lib/components/chat/chatState.svelte.ts';
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ChatMarks from '#lib/components/messages/ChatMarks.svelte';
-  import PeopleSheet from '#lib/components/overlay/PeopleSheet.svelte';
   import type { PublicChat } from '#lib/domain/messages.ts';
   import type { Person } from '#lib/domain/people.ts';
   import { projectAttachmentBlob } from '#lib/services/attachments.ts';
@@ -34,9 +33,11 @@
     onRead: () => void;
     /** Pin or mute from the chat's page. */
     onPrefs: (prefs: ListPrefs) => void;
+    /** The project's own member page, by its page id (the route passes it in). */
+    membersPage: Snippet<[string, () => void]>;
   }
 
-  let { chat, onBack, onRead, onPrefs }: Props = $props();
+  let { chat, onBack, onRead, onPrefs, membersPage }: Props = $props();
 
   // The page keys this view by chat, so the first id is the one to keep.
   // svelte-ignore state_referenced_locally
@@ -72,24 +73,15 @@
 
   const members = $derived(`${plural(chat.members, '{n} member', '{n} members')}`);
 
-  // web's members panel: the count opens the project's members, read when asked for.
-  let membersOpen = $state(false);
-  let people = $state<Person[]>([]);
-  let membersRequest = 0;
+  // The count opens the same member page as the project's own Members button.
+  let membersOf = $state<string | null>(null);
 
-  async function toggleMembers() {
-    if (membersOpen) {
-      membersOpen = false;
-      return;
-    }
-    const request = ++membersRequest;
+  async function openMembers(): Promise<void> {
     try {
-      const found = await projectChatMembers(id);
-      if (request !== membersRequest) return;
-      people = found;
-      membersOpen = true;
+      membersOf = await projectPageOf(id);
+      if (!membersOf) talk.error = t('This project is still loading. Try again in a moment.');
     } catch (cause) {
-      if (request === membersRequest) talk.error = explain(cause);
+      talk.error = explain(cause);
     }
   }
 
@@ -170,11 +162,8 @@
         </button>
         <p class="identity-note">
           {t('Project chat ·')}
-          <button
-            aria-expanded={membersOpen}
-            class="members-link"
-            type="button"
-            onclick={toggleMembers}>{members}</button
+          <button class="members-link" type="button" onclick={() => void openMembers()}
+            >{members}</button
           >
         </p>
       </div>
@@ -208,14 +197,9 @@
   mentionAgent={mentions.agentOf}
 />
 
-<PeopleSheet
-  open={membersOpen}
-  title={t('Project members')}
-  description={t('Members coordinate planning, updates, and activity together.')}
-  emptyCopy={t('No members listed yet.')}
-  {people}
-  onClose={() => (membersOpen = false)}
-/>
+{#if membersOf}
+  {#key membersOf}{@render membersPage(membersOf, () => (membersOf = null))}{/key}
+{/if}
 
 {#if about}
   <ChatAboutPage
