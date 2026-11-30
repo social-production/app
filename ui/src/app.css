@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap');
 
 :root {
   color-scheme: light dark;
@@ -288,7 +288,7 @@ html[data-text-size='large'] {
 body {
   overflow-x: clip;
   overflow-y: clip;
-  font-family: var(--font-body, 'Inter', 'Segoe UI', sans-serif);
+  font-family: var(--font-body, 'Roboto', 'Segoe UI', sans-serif);
   font-size: var(--body-font-size);
   line-height: 1.45;
   /* No square flash on tap (owner, 2026-11-23): buttons are round and show their own press. */
@@ -905,5 +905,5 @@ html[data-font='system'] {
 }
 
 html[data-font='readable'] {
-  --font-body: 'Atkinson Hyperlegible', 'Inter', sans-serif;
+  --font-body: 'Atkinson Hyperlegible', 'Roboto', sans-serif;
 }

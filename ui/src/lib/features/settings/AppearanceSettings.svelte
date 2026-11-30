@@ -30,7 +30,7 @@
     { value: 'system', label: t('System') },
   ];
   const fonts: { value: FontFamily; label: string }[] = [
-    { value: 'inter', label: t('Inter') },
+    { value: 'roboto', label: t('Roboto') },
     { value: 'system', label: t('System') },
     { value: 'readable', label: t('Readable') },
   ];

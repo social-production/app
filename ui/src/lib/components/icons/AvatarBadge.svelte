@@ -18,11 +18,16 @@
   const source = avatarSource();
   const photo = $derived(avatar ?? (agent && source ? (source.of(agent) ?? null) : null));
 
+  // One letter on a solid colour picked from the name (feed cards A, ADR 0125).
   const initials = $derived(
     name
       .replace(/[^a-z0-9]/gi, '')
-      .slice(0, 2)
-      .toUpperCase() || 'SP',
+      .slice(0, 1)
+      .toUpperCase() || 'S',
+  );
+  const SHADES = ['#5b5f97', '#2f7a4b', '#9a5a2e', '#3b6ea5', '#8e4b7d', '#4d7c6f', '#a0453b'];
+  const shade = $derived(
+    SHADES[[...name].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 7],
   );
   const url = $derived(
     photo ? URL.createObjectURL(new Blob([photo.bytes.slice()], { type: photo.mime })) : null,
@@ -37,6 +42,7 @@
   class:size-sm={size === 'sm'}
   class:size-md={size === 'md'}
   class="avatar-badge"
+  style:--avatar-shade={shade}
 >
   {#if src || url}
     <img alt="" class="avatar-image" src={src ?? url} />
@@ -51,30 +57,28 @@
     place-items: center;
     overflow: hidden;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--brand-soft), var(--brand-badge));
-    color: var(--brand-strong);
-    font-weight: 800;
-    letter-spacing: 0.04em;
+    background: var(--avatar-shade);
+    color: #fff;
+    font-weight: 500;
     flex-shrink: 0;
   }
 
   .size-xs {
     width: 18px;
     height: 18px;
-    font-size: 7px;
-    letter-spacing: 0;
+    font-size: 9px;
   }
 
   .size-sm {
     width: 34px;
     height: 34px;
-    font-size: 11px;
+    font-size: 14px;
   }
 
   .size-md {
     width: 42px;
     height: 42px;
-    font-size: 13px;
+    font-size: 17px;
   }
 
   .avatar-image {

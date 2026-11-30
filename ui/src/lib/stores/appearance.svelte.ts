@@ -5,7 +5,7 @@
 export const ACCENT_COLORS = ['green', 'blue', 'purple', 'orange', 'pink', 'teal'] as const;
 export type AccentColor = (typeof ACCENT_COLORS)[number];
 export type ThemeMode = 'light' | 'dark' | 'system';
-export type FontFamily = 'inter' | 'system' | 'readable';
+export type FontFamily = 'roboto' | 'system' | 'readable';
 export type TextSize = 'small' | 'medium' | 'large';
 
 export interface Appearance {
@@ -29,7 +29,8 @@ function read<T extends string>(key: string, allowed: readonly T[], fallback: T)
 export const appearance = $state<Appearance>({
   theme: read(KEYS.theme, ['light', 'dark', 'system'], 'system'),
   accent: read(KEYS.accent, ACCENT_COLORS, 'green'),
-  font: read(KEYS.font, ['inter', 'system', 'readable'], 'inter'),
+  // Roboto replaced Inter as the default (ADR 0125); a stored 'inter' falls back to it.
+  font: read(KEYS.font, ['roboto', 'system', 'readable'], 'roboto'),
   textSize: read(KEYS.textSize, ['small', 'medium', 'large'], 'medium'),
 });
 
