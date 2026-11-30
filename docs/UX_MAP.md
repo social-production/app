@@ -780,6 +780,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
+- `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
 - `chathead.css`: An open chat's header as Telegram draws it (owner, 2026-11-16, Chats mockups v2):
