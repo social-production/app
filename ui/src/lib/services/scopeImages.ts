@@ -35,9 +35,10 @@ export function scopeImageUrl(hash: string): Promise<string | null> {
 }
 
 /** The charter as the zome sends it: its picture and cover are raw hashes. */
-export type CharterWire = Omit<Charter, 'picture' | 'cover'> & {
+export type CharterWire = Omit<Charter, 'picture' | 'cover' | 'pins'> & {
   picture?: Uint8Array | null;
   cover?: Uint8Array | null;
+  pins?: Uint8Array[] | null;
 };
 
 export function charterIn(c: CharterWire | null): Charter | null {
@@ -46,12 +47,16 @@ export function charterIn(c: CharterWire | null): Charter | null {
     ...c,
     picture: c.picture ? hashToString(c.picture) : null,
     cover: c.cover ? hashToString(c.cover) : null,
+    pins: c.pins ? c.pins.map(hashToString) : null,
   };
 }
 
 export function charterOut(c: Charter): CharterWire {
+  // A space is founded with no pins (ADR 0129).
+  const rest: Omit<Charter, 'pins'> = { ...c };
+  delete (rest as Charter).pins;
   return {
-    ...c,
+    ...rest,
     picture: c.picture ? stringToHash(c.picture) : null,
     cover: c.cover ? stringToHash(c.cover) : null,
   };

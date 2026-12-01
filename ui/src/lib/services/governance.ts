@@ -43,8 +43,11 @@ const governance = async <T>(project: ProjectRef, fn: string, payload?: unknown)
 
 function kindOf(kind: KindWire): ProposalKind {
   if ('Edit' in kind) {
-    const { picture, cover, ...rest } = kind.Edit;
-    return { Edit: { ...rest, picture: artIn(picture), cover: artIn(cover) } };
+    const { picture, cover, pins, ...rest } = kind.Edit as typeof kind.Edit & {
+      pins?: ActionHash[] | null;
+    };
+    const pinned = pins ? pins.map(hashToString) : null;
+    return { Edit: { ...rest, picture: artIn(picture), cover: artIn(cover), pins: pinned } };
   }
   if ('RemoveMember' in kind)
     return { RemoveMember: { agent: hashToString(kind.RemoveMember.agent) } };
@@ -95,6 +98,7 @@ export async function propose(projectId: string, kind: ProposalKind): Promise<vo
             ...kind.Edit,
             picture: artOut(kind.Edit.picture),
             cover: artOut(kind.Edit.cover),
+            pins: kind.Edit.pins ? kind.Edit.pins.map(stringToHash) : null,
           },
         }
       : wire;

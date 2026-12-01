@@ -25,6 +25,8 @@
     open: boolean;
     pending: boolean;
     copyUrl: string;
+    /** A feed's Pin or Unpin row (ADR 0129). */
+    pin?: { label: string; run: () => void } | null;
     /** Your own item: no Report row (owner, 2026-11-16: no dead "You can't report yourself"). */
     blocked: boolean;
     loading: boolean;
@@ -45,6 +47,7 @@
     open,
     pending,
     copyUrl,
+    pin = null,
     blocked,
     loading,
     error = '',
@@ -135,6 +138,21 @@
         {/if}
         <div class="menu-body">
           {#if error}<p class="menu-label" role="alert">{error}</p>{/if}
+          {#if pin && !report}
+            <button class="menu-item" role="menuitem" type="button" onclick={pin.run}>
+              <svg aria-hidden="true" viewBox="0 0 24 24"
+                ><path
+                  d="M9 4h6l-1 6 3 3H7l3-3-1-6ZM12 13v8"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >
+              <span>{pin.label}</span>
+            </button>
+          {/if}
           {#if copyUrl && !report}
             <button class="menu-item" role="menuitem" type="button" onclick={() => void copy()}>
               <svg aria-hidden="true" viewBox="0 0 24 24"

@@ -95,6 +95,7 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             picture,
             cover,
             tags,
+            pins,
         } => crate::kind_rules::check_edit(&crate::kind_rules::EditFields {
             title,
             description,
@@ -102,6 +103,7 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             place,
             art: picture.is_some() || cover.is_some(),
             tags,
+            pins,
         }),
         ProposalKind::Update { body }
             if !body.trim().is_empty() && body.chars().count() <= LONG_TEXT_MAX =>
@@ -144,13 +146,31 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
     }
 }
 
+/// The Platform channel takes one proposal: an edit of its pins and nothing else (ADR 0129).
+fn platform_pins_only(kind: &ProposalKind) -> Result<(), String> {
+    match kind {
+        ProposalKind::Edit {
+            title: None,
+            description: None,
+            location: None,
+            place: None,
+            picture: None,
+            cover: None,
+            tags: None,
+            pins: Some(_),
+        } => Ok(()),
+        _ => Err("the Platform channel takes only pin changes".into()),
+    }
+}
+
 /// What the space's mode allows, and who may change a personal service's request settings.
 fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), String>> {
     let Some((charter, founder)) = crate::charter_at(&p.space)? else {
         return Ok(Err("a proposal decides for a space".into()));
     };
     if sp_scope::is_platform(&charter.mode, &charter.title) {
-        return Ok(Err("the Platform channel takes no proposals".into()));
+        // Its pins are the one thing the network decides there (ADR 0129).
+        return Ok(platform_pins_only(&p.kind));
     }
     if let Err(reason) = check_scope_kind(&charter.mode, &p.kind) {
         return Ok(Err(reason));

@@ -42,7 +42,8 @@ export class ScopeState {
   inviteWarning = $state(false);
   me = $state('');
   readonly feed: FeedState;
-  /** The fixed Platform channel (ADR 0095): no settings or votes; a moderator board. */
+  /** The fixed Platform channel (ADR 0095): no settings, a moderator board, and votes only on
+   * its pins (ADR 0129). */
   readonly platform: boolean;
 
   /** `invite`: a closed community's seed from an invite link's fragment (ADR 0068). */
@@ -66,8 +67,8 @@ export class ScopeState {
       if (!this.scope && this.platform) this.scope = platformPlaceholder();
       this.loaded = true;
       if (!this.scope) return;
-      if (this.platform) {
-        await Promise.all([this.load(), this.feed.reload()]);
+      if (this.platform && !this.scope.id) {
+        await this.feed.reload();
         return;
       }
       this.gov = new ScopeGovernance(this.scope.id, () => !!this.project?.amMember);

@@ -161,7 +161,7 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
     if membership.is_none() {
         // A #platform project takes anyone's vote (ADR 0109, 0118).
         let platform = calls::base_charter()?
-            .is_some_and(|c| c.tags.iter().any(|t| sp_scope::is_platform_tag(t)));
+            .is_some_and(|c| sp_scope::votes_open(&c.mode, &c.title, &c.tags));
         if !platform {
             return Err(guest("Join the project to vote."));
         }

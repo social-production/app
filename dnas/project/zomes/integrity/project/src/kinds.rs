@@ -31,6 +31,10 @@ pub enum ProposalKind {
         /// to a private space is how it goes public.
         #[serde(default)]
         tags: Option<Vec<String>>,
+        /// A channel's or community's pinned items after the edit (ADR 0129), at most
+        /// `sp_scope::PINS_MAX` directory listings; empty unpins everything.
+        #[serde(default)]
+        pins: Option<Vec<ActionHash>>,
     },
     Update {
         body: String,

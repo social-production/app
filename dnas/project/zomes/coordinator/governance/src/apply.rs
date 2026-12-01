@@ -100,9 +100,11 @@ fn edit(out: &mut Applied, kind: ProposalKind) {
         picture,
         cover,
         tags,
+        pins,
     } = kind
     {
         out.tags = tags.or(out.tags.take());
+        out.pins = pins.or(out.pins.take());
         out.title = title.or(out.title.take());
         out.description = description.or(out.description.take());
         out.picture = picture.or(out.picture.take());

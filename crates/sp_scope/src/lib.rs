@@ -55,6 +55,16 @@ pub fn check_network_software(
     Ok(())
 }
 
+/// A space whose votes anyone with Full standing may cast (ADR 0095, 0109): a `#platform`
+/// project, or the Platform channel itself (its pins, ADR 0129).
+#[must_use]
+pub fn votes_open(mode: &str, title: &str, tags: &[String]) -> bool {
+    is_platform(mode, title) || tags.iter().any(|t| is_platform_tag(t))
+}
+
+/// How many items a channel or community pins at the top of its feed (ADR 0129).
+pub const PINS_MAX: usize = 3;
+
 /// A community's join policy (web: `open` or `closed`); channels are always open.
 pub const JOIN_POLICIES: [&str; 2] = ["open", "closed"];
 

@@ -20,6 +20,8 @@ export type ProposalKind =
         cover?: ImageChange | null;
         /** Where it's shared after the edit (ADR 0126). */
         tags?: string[] | null;
+        /** A channel's or community's pinned items after the edit, as listing ids (ADR 0129). */
+        pins?: string[] | null;
       };
     }
   | { Update: { body: string } }
@@ -108,9 +110,17 @@ export function isPhaseChange(
   return 'Phase' in kind || 'Return' in kind;
 }
 
+/** An edit that changes only a channel's or community's pins (ADR 0129). */
+export function pinsOnly(kind: ProposalKind): boolean {
+  if (!('Edit' in kind)) return false;
+  const e = kind.Edit;
+  const others = [e.title, e.description, e.location, e.picture, e.cover, e.tags];
+  return Array.isArray(e.pins) && others.every((v) => v === null || v === undefined);
+}
+
 /** The sheet title for a proposal (web's pending-vote labels). */
 export function proposalLabel(kind: ProposalKind, phaseLabel: (id: string) => string): string {
-  if ('Edit' in kind) return t('Edit project');
+  if ('Edit' in kind) return pinsOnly(kind) ? t('Change pins') : t('Edit project');
   if ('Update' in kind) return t('Post update');
   if ('RemoveMember' in kind) return t('Remove member');
   if ('RequestSettings' in kind) return t('Request settings');
@@ -135,6 +145,7 @@ export function outcomeSentence(
   if ('Return' in kind) return `If this passes, this moves from ${from} to ${to(kind.Return.to)}.`;
   if ('Convert' in kind)
     return t('If this passes, this closes and its work continues as a new proposal.');
+  if (pinsOnly(kind)) return t('If this passes, the pinned items change.');
   const e = kind.Edit;
   const names = [
     e.title !== null && 'title',

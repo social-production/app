@@ -38,6 +38,8 @@ export interface Charter {
   /** A channel's or community's picture and cover: base64 `ScopeImage` hashes (ADR 0109). */
   picture?: string | null;
   cover?: string | null;
+  /** A scope's pinned listing ids (ADR 0129); `null` until an edit sets them. */
+  pins?: string[] | null;
 }
 
 /** One feed card (gateway `ProjectCard`). */

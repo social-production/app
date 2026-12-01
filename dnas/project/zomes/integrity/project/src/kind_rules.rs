@@ -1,5 +1,7 @@
 //! Which proposals a space takes, by its kind (split out of `governance.rs` for size).
 
+use hdi::prelude::ActionHash;
+
 use crate::ProposalKind;
 
 /// An edit's tags fit the charter's limits (`sp_core`'s, read here so `sp_core` stays as it is).
@@ -25,6 +27,9 @@ pub fn check_scope_kind(mode: &str, kind: &ProposalKind) -> Result<(), String> {
         }
         ProposalKind::Edit { tags: Some(_), .. } if scope => {
             Err("a channel or community has no tags to change".into())
+        }
+        ProposalKind::Edit { pins: Some(_), .. } if !scope => {
+            Err("only channels and communities pin items".into())
         }
         // The Platform's title never changes, so "" can't make it look like one here.
         ProposalKind::Edit { picture, cover, .. }
@@ -61,6 +66,7 @@ pub(crate) struct EditFields<'a> {
     pub place: &'a Option<Box<crate::Place>>,
     pub art: bool,
     pub tags: &'a Option<Vec<String>>,
+    pub pins: &'a Option<Vec<ActionHash>>,
 }
 
 /// An edit changes something, and what it changes fits the charter's limits.
@@ -73,11 +79,20 @@ pub(crate) fn check_edit(e: &EditFields) -> Result<(), String> {
         && e.location.is_none()
         && !e.art
         && e.tags.is_none()
+        && e.pins.is_none()
     {
         return Err("an edit must change something".into());
     }
     if let Some(tags) = e.tags {
         check_tags(tags)?;
+    }
+    if let Some(pins) = e.pins {
+        let mut seen = pins.clone();
+        seen.sort();
+        seen.dedup();
+        if pins.len() > sp_scope::PINS_MAX || seen.len() != pins.len() {
+            return Err(format!("at most {} different pins", sp_scope::PINS_MAX));
+        }
     }
     let title_ok =
         e.title.as_ref().is_none_or(|t| !t.trim().is_empty()) && within(e.title, TITLE_MAX);

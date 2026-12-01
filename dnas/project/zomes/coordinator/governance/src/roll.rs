@@ -46,7 +46,7 @@ impl Roll {
             })
             .collect();
         let platform = crate::calls::base_charter()?
-            .is_some_and(|c| c.tags.iter().any(|t| sp_scope::is_platform_tag(t)));
+            .is_some_and(|c| sp_scope::votes_open(&c.mode, &c.title, &c.tags));
         Ok(Self {
             spans,
             platform,
