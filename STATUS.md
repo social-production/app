@@ -182,6 +182,18 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01 midday, cloud session): the seed node no longer restarts on every merge (#360)
+- The owner hit "could not connect to Holochain Conductor API" making a group manager at about
+  12 pm Melbourne. `deploy/railway/seed-node.json` had no watch paths, so every push to main
+  (UI and docs merges too) rebuilt and restarted the seed node. #360 (merged 12:10 pm) adds
+  `build.watchPatterns` to the seed node (Rust workspace, zomes, DNAs, hApp, `services/`,
+  `vendor/`, its Dockerfile) and bootstrap; `docs/DEPLOYMENT.md` explains it. The seed went
+  down at 12:23 and answered again at 12:24.
+- Making a manager works: live as maya_k, a new group "Manager check (demo)" with tomas_b, who
+  was made a manager ("tomas_b manages the group too.").
+- **Check:** this STATUS merge should not restart the seed node (watched below).
+- The demo accounts' phrases live outside the repo (the owner has `demo-accounts.json`).
+
 ## START HERE (2026-12-01 late morning, cloud session): project chats in Messages (#355, #356)
 - **#355** (merged 10:39 am Melbourne): a project chat's "N members" opens the project's own
   member page (`MembersPage`, through the new `features/projects/members/ProjectMembers.svelte`)
