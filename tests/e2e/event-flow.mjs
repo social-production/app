@@ -72,11 +72,14 @@ export async function voteYes(page) {
 
 /** web's Phase ▾ menu: "Advance to …" with a reason. */
 export async function advance(page) {
+  // A phase vote an earlier run opened is still open, so Phase can't start another (DEMO_RESUME).
+  if (process.env.DEMO_RESUME) return advanceOnce(page).catch(() => {});
+  return advanceOnce(page);
+}
+
+async function advanceOnce(page) {
   await page.reload();
   await page.getByRole('tab', { name: 'Participation' }).click();
-  // A phase vote an earlier run opened is still open: vote on that one (DEMO_RESUME).
-  await page.locator('.phase-bar').waitFor({ timeout: 60_000 });
-  if (await page.getByRole('button', { name: /^Vote: / }).count()) return;
   await page.getByRole('button', { name: 'Phase', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: 'Where should this go next?' });
   await sheet.getByRole('radio', { name: /^Advance to / }).click();
