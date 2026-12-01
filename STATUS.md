@@ -182,7 +182,7 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## START HERE (2026-12-01 night, cloud session): profile QR code and scanner (`claude/profile-qr`, UI only, no reset)
+## START HERE (2026-12-01 night, cloud session): profile QR code and scanner (PR #372, **live** since 12:38 am 2 Dec Melbourne; smoked live as maya_k: settings rows, My code, a profile scan and a project scan by photo)
 - **What:** Settings › Profile gets "My QR code" and "Scan a QR code" (approved mockup
   https://claude.ai/artifact/XreC8QNUZPoMK217mcf4S5). Both open one full-screen panel with My code | Scan
   tabs. My code draws a sticker (picture or initial, name, the profile link as a QR with the logo) with
