@@ -7,7 +7,6 @@ use std::collections::BTreeSet;
 
 use hdi::prelude::*;
 use sp_core::limits::LONG_TEXT_MAX;
-use sp_core::project::{DESCRIPTION_MAX, LOCATION_LABEL_MAX, TITLE_MAX};
 use sp_governance::phases::Phase;
 use sp_governance::{tally, Choice, Threshold, Verdict};
 
@@ -87,8 +86,6 @@ fn check_cited(p: &Proposal) -> ExternResult<Result<(), String>> {
 }
 
 fn check_kind(kind: &ProposalKind) -> Result<(), String> {
-    let within =
-        |text: &Option<String>, max: usize| text.as_ref().is_none_or(|t| t.chars().count() <= max);
     match kind {
         ProposalKind::Edit {
             title,
@@ -98,28 +95,14 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             picture,
             cover,
             tags,
-        } => {
-            let art = picture.is_some() || cover.is_some();
-            if title.is_none()
-                && description.is_none()
-                && location.is_none()
-                && !art
-                && tags.is_none()
-            {
-                return Err("an edit must change something".into());
-            }
-            if let Some(tags) = tags {
-                crate::kind_rules::check_tags(tags)?;
-            }
-            let title_ok =
-                title.as_ref().is_none_or(|t| !t.trim().is_empty()) && within(title, TITLE_MAX);
-            let description_ok = description.as_ref().is_none_or(|d| !d.trim().is_empty())
-                && within(description, DESCRIPTION_MAX);
-            if !(title_ok && description_ok && within(location, LOCATION_LABEL_MAX)) {
-                return Err("an edit's fields must fit the charter's limits".into());
-            }
-            crate::place::check_optional(place.as_deref(), location.as_deref())
-        }
+        } => crate::kind_rules::check_edit(&crate::kind_rules::EditFields {
+            title,
+            description,
+            location,
+            place,
+            art: picture.is_some() || cover.is_some(),
+            tags,
+        }),
         ProposalKind::Update { body }
             if !body.trim().is_empty() && body.chars().count() <= LONG_TEXT_MAX =>
         {

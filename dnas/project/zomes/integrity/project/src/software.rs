@@ -62,13 +62,16 @@ pub fn check_cited(
     request: &SoftwareRequest,
     space: &ActionHash,
 ) -> ExternResult<Result<(), String>> {
-    let cited = match request {
-        SoftwareRequest::Merge { pull_request, .. } => pull_request,
-        SoftwareRequest::Repository {
-            pull_request: Some(pull_request),
-            ..
-        } => pull_request,
-        _ => return Ok(Ok(())),
+    let (SoftwareRequest::Merge {
+        pull_request: cited,
+        ..
+    }
+    | SoftwareRequest::Repository {
+        pull_request: Some(cited),
+        ..
+    }) = request
+    else {
+        return Ok(Ok(()));
     };
     let ok = match typed_entry(&must_get_valid_record(cited.clone())?)? {
         Some(EntryTypes::Proposal(p)) => {

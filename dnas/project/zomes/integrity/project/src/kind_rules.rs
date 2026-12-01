@@ -2,7 +2,7 @@
 
 use crate::ProposalKind;
 
-/// An edit's tags fit the charter's limits (sp_core's, read here so sp_core stays as it is).
+/// An edit's tags fit the charter's limits (`sp_core`'s, read here so `sp_core` stays as it is).
 pub(crate) fn check_tags(tags: &[String]) -> Result<(), String> {
     use sp_core::project::{TAGS_MAX, TAG_MAX};
     let fits = |t: &String| !t.trim().is_empty() && t.chars().count() <= TAG_MAX;
@@ -51,4 +51,40 @@ pub fn check_scope_kind(mode: &str, kind: &ProposalKind) -> Result<(), String> {
         }
         _ => Ok(()),
     }
+}
+
+/// An edit's fields, borrowed from `ProposalKind::Edit` (`art`: it changes the picture or cover).
+pub(crate) struct EditFields<'a> {
+    pub title: &'a Option<String>,
+    pub description: &'a Option<String>,
+    pub location: &'a Option<String>,
+    pub place: &'a Option<Box<crate::Place>>,
+    pub art: bool,
+    pub tags: &'a Option<Vec<String>>,
+}
+
+/// An edit changes something, and what it changes fits the charter's limits.
+pub(crate) fn check_edit(e: &EditFields) -> Result<(), String> {
+    use sp_core::project::{DESCRIPTION_MAX, LOCATION_LABEL_MAX, TITLE_MAX};
+    let within =
+        |text: &Option<String>, max: usize| text.as_ref().is_none_or(|t| t.chars().count() <= max);
+    if e.title.is_none()
+        && e.description.is_none()
+        && e.location.is_none()
+        && !e.art
+        && e.tags.is_none()
+    {
+        return Err("an edit must change something".into());
+    }
+    if let Some(tags) = e.tags {
+        check_tags(tags)?;
+    }
+    let title_ok =
+        e.title.as_ref().is_none_or(|t| !t.trim().is_empty()) && within(e.title, TITLE_MAX);
+    let description_ok = e.description.as_ref().is_none_or(|d| !d.trim().is_empty())
+        && within(e.description, DESCRIPTION_MAX);
+    if !(title_ok && description_ok && within(e.location, LOCATION_LABEL_MAX)) {
+        return Err("an edit's fields must fit the charter's limits".into());
+    }
+    crate::place::check_optional(e.place.as_deref(), e.location.as_deref())
 }
