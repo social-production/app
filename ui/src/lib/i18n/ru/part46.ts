@@ -20,4 +20,6 @@ export const part46: Record<string, string> = {
   'Everyone’s requests to this service, to plan or decline.':
     'Все запросы к этому сервису: запланировать или отклонить.',
   'What you asked for, and where each one stands.': 'О чём вы просили и что с каждым запросом.',
+  'Source code': 'Исходный код',
+  'Voting on #platform': 'Голосование в #platform',
 };

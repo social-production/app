@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ChatMarks from '#lib/components/messages/ChatMarks.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { getContext } from 'svelte';
 
@@ -15,7 +16,6 @@
   import { tagHref, tagIcon } from './tagLinks.ts';
 
   import SurfaceTypeLabel from '#lib/components/rail/SurfaceTypeLabel.svelte';
-  import { isNetworkVote } from '#lib/domain/board.ts';
   import { tagRef } from '#lib/domain/scopes.ts';
   import type { CharterMode } from '#lib/domain/projects.ts';
   import { activityInstant, describeUpdate, relativeCompact } from '#lib/domain/time.ts';
@@ -42,6 +42,7 @@
     distanceKm = null,
     picture = null,
     onPicture,
+    pinned = false,
     children,
   }: {
     tags: string[];
@@ -58,16 +59,14 @@
     picture?: string | null;
     /** A detail page's header: the picture opens full screen. */
     onPicture?: (() => void) | undefined;
+    /** Pinned at the top of a channel's or community's feed: the chat's pin mark. */
+    pinned?: boolean;
     children?: Snippet;
   } = $props();
   // Requests were "help requests" (owner, 2026-11-25); older listings still say so.
   const shownStage = $derived(stage === 'Help request' ? 'Request' : stage);
   const spacePicture = getContext<SpacePictureOf | undefined>(SPACE_PICTURES);
   const pictureUrl = $derived(picture ? (spacePicture?.(picture) ?? null) : null);
-  // A #platform project takes a network vote (ADR 0095); threads and posts take none.
-  const network = $derived(
-    isNetworkVote(tags) && mode !== null && mode !== 'thread' && mode !== 'post',
-  );
 
   const phone = new MediaQuery('(max-width: 760px)');
   let sheetOpen = $state(false);
@@ -153,9 +152,7 @@
       <div class="feed-lead-meta" class:alone={tags.length === 0}>
         <SurfaceTypeLabel projectMode={mode} {meetup} />
         <!-- A proposal in its Proposal phase would read "Proposal · Proposal". -->
-        {#if network}
-          <span class="feed-card-stage network-vote">{t('Network vote')}</span>
-        {:else if stage && !(mode === 'proposal' && stage === 'Proposal')}
+        {#if stage && !(mode === 'proposal' && stage === 'Proposal')}
           <span class="feed-card-stage">{t(shownStage)}</span>
         {/if}
         {@render clock()}
@@ -163,6 +160,7 @@
     </div>
     <div class="feed-card-end">
       {#if isPrivate}<PrivateMark />{/if}
+      {#if pinned}<ChatMarks pinned />{/if}
       {@render children?.()}
     </div>
   </div>
@@ -176,6 +174,7 @@
     <div class="feed-card-end">
       {#if isPrivate}<PrivateMark />{/if}
       {#if stage}<span class="feed-card-stage">{t(shownStage)}</span>{/if}
+      {#if pinned}<ChatMarks pinned />{/if}
       {@render children?.()}
     </div>
   </div>

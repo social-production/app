@@ -22,7 +22,7 @@
 
 <OverlaySheet
   {open}
-  title={t('Network votes')}
+  title={t('Voting on #platform')}
   labelledById="network-vote-title"
   rootClass="platform-board"
   elevated

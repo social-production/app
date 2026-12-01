@@ -36,6 +36,8 @@
     board?: Board | null;
     people?: Record<string, Person>;
     onVotes: () => void;
+    /** Under the description: #platform's Source code line (ADR 0126). */
+    below?: Snippet | undefined;
   }
 
   let {
@@ -51,6 +53,7 @@
     board = null,
     people = {},
     onVotes,
+    below,
   }: Props = $props();
 
   const scope = $derived(s.scope);
@@ -103,6 +106,7 @@
       </div>
       <div class="scope-intro-prose">
         <p>{s.project?.charter?.description ?? scope.description}</p>
+        {@render below?.()}
       </div>
       <div class="action-row">
         {#if scope.isPrivate && !joined}

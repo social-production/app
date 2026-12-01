@@ -13,9 +13,11 @@
     onSignal: (next: Stance | null) => Promise<void>;
     /** Home's "Maya Kim proposed this" line (ADR 0107). */
     context?: FeedContext | null;
+    /** Pinned at the top of a channel's or community's feed. */
+    pinned?: boolean;
   }
 
-  let { card, onSignal, context = null }: Props = $props();
+  let { card, onSignal, context = null, pinned = false }: Props = $props();
 </script>
 
 {#if card.mode === 'help-request'}
@@ -25,5 +27,5 @@
 {:else if card.mode === 'event'}
   <EventCard {card} {onSignal} {context} />
 {:else}
-  <ProjectCard {card} {onSignal} {context} />
+  <ProjectCard {card} {onSignal} {context} {pinned} />
 {/if}

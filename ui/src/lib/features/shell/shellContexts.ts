@@ -1,10 +1,12 @@
 import { providePostPhotoSource } from '#lib/components/cards/postPhotoSource.ts';
 import { provideCommentLike } from '#lib/components/cards/commentLike.ts';
 import { provideQuoteSource } from '#lib/components/cards/quoteSource.ts';
+import { provideRepositorySource } from '#lib/components/cards/repositorySource.ts';
 import { providePlaceOnMap } from '#lib/components/map/placeOnMap.ts';
 import { provideShareLink } from '#lib/components/overlay/shareLink.ts';
 import { postPhotoUrl, postPhotos, voteComment } from '#lib/services/discussions.ts';
 import { quotedSpace, spacePictureHash } from '#lib/services/profileNotes.ts';
+import { repositoryOf } from '#lib/services/software.ts';
 import {
   SCOPE_PICTURES,
   SPACE_PICTURES,
@@ -33,5 +35,6 @@ export function provideShellContexts(): void {
   providePostPhotoSource({ list: postPhotos, url: postPhotoUrl });
   provideQuoteSource({ summary: quotedSpace, picture: spacePictureHash });
   provideCommentLike({ vote: voteComment });
+  provideRepositorySource({ of: repositoryOf });
   provideShareLink({ open: (subject) => (shareHost.subject = subject) });
 }
