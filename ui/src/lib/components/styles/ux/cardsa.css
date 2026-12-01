@@ -38,18 +38,28 @@
   font-weight: 500;
 }
 
-/* A post: the face and name are the header, the words and photos run the full width. */
-.shell .personal-post-card .post-row.post-row {
+/* A post, or a comment in a feed: the face and name are the header, the words, photos, quoted
+   card and actions run the full width. */
+.shell :is(.personal-post-card, .comment-activity-card) .post-row.post-row {
   align-items: center;
   row-gap: 6px;
 }
 
-.shell .personal-post-card .post-row .post-main {
+.shell :is(.personal-post-card, .comment-activity-card) .post-row .post-main {
   display: contents;
 }
 
-.shell .personal-post-card .post-row .post-main > :not(.post-head) {
+.shell :is(.personal-post-card, .comment-activity-card) .post-row .post-main > :not(.post-head) {
   grid-column: 1 / -1;
+}
+
+.shell .comment-activity-card .post-head .header-name.header-name {
+  font-weight: 500;
+}
+
+/* With its action row, a comment card ends as tightly as a post's. */
+.shell .comment-activity-card .surface:has(.comment-activity-acts) {
+  padding: 14px 16px 4px;
 }
 
 /* Photos reach the card's edges, as on Facebook. */
