@@ -58,6 +58,7 @@ pub fn router(state: AppState) -> Router {
         .route("/account/login/start", post(account::login_start))
         .route("/account/login/finish", post(account::login_finish))
         .route("/account/retire", post(retire::retire))
+        .route("/account/known", get(account::known))
         .route("/session/resume", post(session::resume))
         .route("/session/cells", post(session::cells))
         .route("/push/key", get(web_push::key))
@@ -145,6 +146,22 @@ impl ApiError {
 
 impl From<anyhow::Error> for ApiError {
     fn from(e: anyhow::Error) -> Self {
+        // A log-in's restore that hasn't finished (ADR 0128): the UI says so, never a fork.
+        match e.downcast_ref::<crate::node::RestoreHold>() {
+            Some(crate::node::RestoreHold::Waiting) => {
+                return Self(
+                    StatusCode::SERVICE_UNAVAILABLE,
+                    "Your account's history is still on its way from the network. Try again in a minute.".into(),
+                )
+            }
+            Some(crate::node::RestoreHold::Unrecoverable(_)) => {
+                return Self(
+                    StatusCode::CONFLICT,
+                    "This account can't be restored: the network holds proof that it was used on two devices at once.".into(),
+                )
+            }
+            None => {}
+        }
         tracing::warn!(error = %e, "request failed");
         Self(StatusCode::INTERNAL_SERVER_ERROR, e.to_string())
     }

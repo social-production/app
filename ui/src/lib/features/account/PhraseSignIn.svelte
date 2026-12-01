@@ -2,9 +2,11 @@
   import { t } from '#lib/i18n/index.ts';
   import {
     ACCOUNT_MOVED,
+    cancelLogIn,
     firstInvalidWord,
     GatewayError,
     inNativeApp,
+    NoAccountError,
     phraseIsValid,
     signInWithPhrase,
     splitWords,
@@ -46,7 +48,12 @@
     try {
       await signInWithPhrase(words, (s) => (progress = s), { reclaim });
     } catch (e) {
-      error = explain(e);
+      error =
+        e instanceof NoAccountError
+          ? t(
+              'No account with this recovery phrase on this network. Check the words, or create a new account.',
+            )
+          : explain(e);
       moved = e instanceof GatewayError && e.status === ACCOUNT_MOVED;
       working = false;
     }
@@ -54,7 +61,10 @@
 </script>
 
 {#if working}
-  <ProgressSteps current={progress} />
+  <ProgressSteps
+    current={progress}
+    onCancel={inNativeApp() && progress === 'restoring' ? () => void cancelLogIn() : undefined}
+  />
 {:else}
   <form class="stack" onsubmit={go}>
     <label>
@@ -82,7 +92,7 @@
       <!-- ADR 0090: one agent on two nodes at once can fork its chain. -->
       <p class="helper-text">
         {t(
-          'Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take up to two minutes while your history arrives from the network.',
+          'Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network.',
         )}
       </p>
     {/if}

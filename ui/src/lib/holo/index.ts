@@ -1,5 +1,7 @@
 export {
   addPasskey,
+  cancelLogIn,
+  NoAccountError,
   signInWithPasskey,
   signInWithPhrase,
   signUp,

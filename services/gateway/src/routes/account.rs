@@ -2,7 +2,7 @@
 //! enough: the browser derives the 32-byte seed from the 24 words and we open a session for
 //! that agent. Passkeys are an optional shortcut added afterwards (`routes/passkey.rs`).
 
-use axum::extract::State;
+use axum::extract::{Query, State};
 use axum::http::{HeaderMap, StatusCode};
 use axum::Json;
 use holo_hash::AgentPubKeyB64;
@@ -109,9 +109,40 @@ pub async fn open(
                 state.store.set_retired(&agent, false).await?;
             }
             let restore = (req.mode == OpenMode::Restore && !exists) || moved;
+            // A phrase with no account on this network gets asked, not a quiet new chain
+            // (ADR 0128); the UI then offers "Create a new account with these words".
+            if restore && !moved && state.node.people.knows(&agent).await == Some(false) {
+                return Err(ApiError(StatusCode::NOT_FOUND, NO_ACCOUNT.into()));
+            }
             Box::pin(session(&state, &headers, &agent, &req.signing_key, restore)).await
         }
     }
+}
+
+/// The refusal for a log-in phrase this network has no account for (ADR 0128).
+pub const NO_ACCOUNT: &str = "No account with this recovery phrase on this network.";
+
+#[derive(Deserialize)]
+pub struct KnownQuery {
+    agent: String,
+}
+
+#[derive(Serialize)]
+pub struct Known {
+    /// Hosted here, or the directory has a profile for it; `null` while the index is filling.
+    known: Option<bool>,
+}
+
+/// `GET /account/known?agent=`: whether this network has an account for `agent`, so the
+/// desktop app can ask before it would start a new chain under an existing key (ADR 0128).
+/// Public: profiles are public already.
+pub async fn known(State(state): State<AppState>, Query(q): Query<KnownQuery>) -> ApiResult<Known> {
+    if state.store.person_exists(&q.agent).await? {
+        return Ok(Json(Known { known: Some(true) }));
+    }
+    Ok(Json(Known {
+        known: state.node.people.knows(&q.agent).await,
+    }))
 }
 
 /// Sign-in is rate limited; signup and restore (which create hosted agents) also need the
