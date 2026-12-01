@@ -182,6 +182,14 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 morning, cloud session): Take part tabs (PR #376, live 10:38 am)
+- Mockup B (https://claude.ai/artifact/7nwcC7AkatMPHHQka6R5pi), owner-approved with neutral pills: a
+  software project's Take part is **Activities | Code** with counts (`ActivitiesState.pane`); Code is a
+  compact repository card plus a pull request empty state. Every Activity phase: Upcoming | Past · n as
+  quiet pills (only once something is past), switching views clears the highlighted activity (it used to
+  re-open), past cards lose the stripe (chips: Done, Didn't happen, Nobody signed up, Not enough people),
+  day dots use the accent, and the page pads past the dock. Styles: `ux/takepartviews.css`.
+- Smoked live at 390 px light/dark as maya_k on the Fitzroy repair map and the Edinburgh Gardens picnic.
 ## START HERE (2026-12-02 early morning, cloud session): pins live, projects reset, demo reseeded
 - **Merged:** #371 pins + prebuilt Network software (12:55 am, **projects reset**; seed back on the new
   project DNA `uhC0kpGz80ss…` about 1:08 am), #374 no "Nothing … yet" under pinned cards (1:43 am),

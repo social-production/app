@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Take part tabs (PR #376, 2 Dec 2026, 10:38 am Melbourne):** a software project's Take part
+  splits into Activities and Code; past sessions read plainly (Done, Didn't happen, Nobody signed
+  up), Upcoming and Past are quiet pills, and the page clears the dock.
 - **Pins and a prebuilt Network software (PR #371, 2 Dec 2026, 12:55 am Melbourne; projects reset):**
   channels and communities pin up to three items from the ⋯ menu (by vote, or at once in an
   organiser-led private community). #platform pins the Network software, which a founder's first
