@@ -2,6 +2,7 @@
   import { t, plural } from '#lib/i18n/index.ts';
   import { getContext, untrack, type Snippet } from 'svelte';
   import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
+  import { kindOfSpace, type Kind } from '#lib/domain/kindGlyphs.ts';
 
   import ChatPanel from '#lib/components/chat/ChatPanel.svelte';
   import { ChatState } from '#lib/components/chat/chatState.svelte.ts';
@@ -75,6 +76,16 @@
   // The space's own picture (ADR 0117), not its cover, as on its page.
   const pictureOf = getContext<SpacePictureOf | undefined>(SPACE_PICTURES);
   const picture = $derived(chat.picture ? (pictureOf?.(chat.picture) ?? null) : null);
+
+  // What the space is: a meetup reads as one, not as an event (ADR 0119).
+  const kind = $derived(kindOfSpace(chat.mode, chat.subtype));
+  const gathering = $derived(kind === 'event' || kind === 'meetup');
+  const CHAT_LABELS: Partial<Record<Kind, string>> = {
+    event: 'Event chat ·',
+    meetup: 'Meetup chat ·',
+    request: 'Request chat ·',
+    proposal: 'Proposal chat ·',
+  };
 
   const members = $derived(`${plural(chat.members, '{n} member', '{n} members')}`);
 
@@ -166,7 +177,7 @@
           </h2>
         </button>
         <p class="identity-note">
-          {t('Project chat ·')}
+          {t(CHAT_LABELS[kind] ?? 'Project chat ·')}
           <button class="members-link" type="button" onclick={() => void openMembers()}
             >{members}</button
           >
@@ -187,9 +198,9 @@
 <ChatPanel
   lines={talk.lines}
   title={chat.title}
-  placeholder={t('Message the project...')}
+  placeholder={gathering ? t('Message members...') : t('Message the project...')}
   submitLabel={t('Send')}
-  emptyCopy={talk.loaded ? t('No project chat yet.') : ''}
+  emptyCopy={talk.loaded ? (gathering ? t('No event chat yet.') : t('No project chat yet.')) : ''}
   embedded={true}
   fitViewport={false}
   showHeader={false}
@@ -215,7 +226,7 @@
     lines={talk.lines}
     groups={[]}
     fileUrl={talk.fileUrl}
-    space={{ mode: chat.mode, href: pageHref }}
+    space={{ mode: chat.mode, subtype: chat.subtype, href: pageHref }}
     onBack={() => (about = false)}
     onCall={() => undefined}
     {onPrefs}

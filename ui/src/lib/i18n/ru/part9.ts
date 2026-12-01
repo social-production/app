@@ -90,6 +90,10 @@ export const part9: Record<string, Entry> = {
   'Project activity and event invites from your network.':
     'Активность проектов и приглашения на события от вашей сети.',
   'Project chat ·': 'Чат проекта ·',
+  'Event chat ·': 'Чат события ·',
+  'Meetup chat ·': 'Чат встречи ·',
+  'Request chat ·': 'Чат запроса ·',
+  'Proposal chat ·': 'Чат предложения ·',
   'Project detail tabs': 'Вкладки проекта',
   'Project members': 'Участники проекта',
   'Project phase change executed': 'Смена фазы проекта выполнена',

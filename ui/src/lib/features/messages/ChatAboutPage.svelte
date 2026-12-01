@@ -10,7 +10,7 @@
   import type { Person } from '#lib/domain/people.ts';
   import KindGlyph from '#lib/components/icons/KindGlyph.svelte';
   import { spaceKind } from '#lib/domain/commentNotes.ts';
-  import { kindColor, kindOf } from '#lib/domain/kindGlyphs.ts';
+  import { KIND_LABELS, kindColor, kindOfSpace } from '#lib/domain/kindGlyphs.ts';
   import type { CharterMode } from '#lib/domain/projects.ts';
   import { getPerson } from '#lib/services/people.ts';
 
@@ -36,7 +36,7 @@
     onJump: (id: string) => void;
     onOpenChat: (id: string) => void;
     /** A project, event or request's chat (Owner Notes Mockups §7): its type tile, Page. */
-    space?: { mode: CharterMode; href: string | null } | null;
+    space?: { mode: CharterMode; subtype?: string | null; href: string | null } | null;
   }
 
   let p: Props = $props();
@@ -127,20 +127,26 @@
 
   <div class="about-scroll">
     <div class="about-head">
-      {#if p.space}
-        <span
-          class="about-face about-kind"
-          style={`--surface-accent: ${kindColor(kindOf(p.space.mode))}`}
-          ><KindGlyph kind={kindOf(p.space.mode)} size={44} /></span
+      {#if p.space && !p.chat.picture}
+        {@const kind = kindOfSpace(p.space.mode, p.space.subtype)}
+        <span class="about-face about-kind" style={`--surface-accent: ${kindColor(kind)}`}
+          ><KindGlyph {kind} size={44} /></span
         >
       {:else}
+        <!-- A space's or group's own picture, else the person's photo. -->
         <span class="about-face"
-          ><AvatarBadge name={p.title} avatar={person?.profile?.avatar ?? null} /></span
+          ><AvatarBadge
+            name={p.title}
+            avatar={person?.profile?.avatar ?? null}
+            src={p.chat.picture}
+          /></span
         >
       {/if}
       <h2>{p.title}</h2>
       <p class="about-sub">
-        {#if p.space}{t(spaceKind(p.space.mode))} ·
+        {#if p.space}{t(
+            p.space.subtype === 'meetup' ? KIND_LABELS.meetup : spaceKind(p.space.mode),
+          )} ·
           {plural(p.chat.members.length, '{n} member', '{n} members')}
         {:else if group}{p.chat.members.length} members{#if p.chat.manager === p.me}
             {t('· you manage it')}{/if}

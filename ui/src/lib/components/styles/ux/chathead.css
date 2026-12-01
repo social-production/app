@@ -105,3 +105,13 @@
 .shell .messages-page .conversation-view:has(.pin-bar) .chat-log {
   padding-top: calc(132px + var(--shell-safe-top, 0px));
 }
+
+/* A project chat's picture is its own button: centred in the capsule like a person's face,
+   not pinned to the top of a taller button (owner, 2026-12-01). */
+.shell .messages-page .conversation-view .chat-header .identity-trigger .avatar-hit {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  height: 42px;
+  line-height: 0;
+}
