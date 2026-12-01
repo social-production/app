@@ -75,6 +75,8 @@ export interface PublicChat {
   mode: CharterMode;
   /** The space's own picture (a `ScopeImage` hash, ADR 0117), shown in place of its kind tile. */
   picture: string | null;
+  /** An event's subtype (`meetup`, ADR 0119): a meetup shows as one, not as an event. */
+  subtype: string | null;
   members: number;
   last: { author: string; preview: string; createdAt: number } | null;
   unread: number;
