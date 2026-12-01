@@ -22,7 +22,8 @@ export async function createActivity(page, o = {}) {
   if (o.start) await page.locator(`[id="tw-Starts-${o.start}"]`).click();
   if (o.end) await page.locator(`[id="tw-Ends-${o.end}"]`).click();
   await next(); // → where
-  if (o.place) {
+  if (o.usual) await page.getByRole('radio', { name: /^The usual place/ }).click();
+  else if (o.place) {
     await page.getByRole('radio', { name: /^(Somewhere else|In person)/ }).click();
     await page.getByPlaceholder('Search a place').fill(o.place);
   }
