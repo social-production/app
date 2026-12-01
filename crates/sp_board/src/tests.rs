@@ -141,3 +141,42 @@ fn acts_after_now_and_out_of_order_are_handled() {
     assert_eq!(s.standing, Standing::Moderator);
     assert_eq!(s.stats.votes(), 3);
 }
+
+fn founding(at: i64) -> Act<u8> {
+    Act {
+        who: ME,
+        at,
+        kind: Kind::Founding,
+    }
+}
+
+#[test]
+fn a_founder_is_seated_at_the_start_and_stays_short_of_the_quorum() {
+    // ADR 0126: nobody has voted yet, so a founder isn't put on grace for the quorum.
+    let s = replay(&ME, &[founding(0)], WEEK_US * 5, |_| 3);
+    assert_eq!(
+        (s.standing, s.seated_at, s.founding),
+        (Standing::Moderator, Some(0), true)
+    );
+}
+
+#[test]
+fn votes_still_remove_a_founder_and_then_the_usual_rules_apply() {
+    let mut acts = vec![founding(0)];
+    acts.push(vote(2, 5, Some(false)));
+    let s = replay(&ME, &acts, 10, |_| 3);
+    assert_eq!(
+        (s.standing, s.removed_at, s.founding),
+        (Standing::None, Some(5), false)
+    );
+    // Volunteering again is an ordinary candidacy: 66% yes and the quorum, no founding pass.
+    acts.extend(yes_votes(3, 2, 6));
+    acts.push(volunteer(8, true));
+    assert_eq!(replay(&ME, &acts, 10, |_| 4).standing, Standing::Candidate);
+}
+
+#[test]
+fn a_founder_who_withdraws_leaves() {
+    let s = replay(&ME, &[founding(0), volunteer(4, false)], 10, |_| 3);
+    assert_eq!((s.standing, s.founding), (Standing::None, false));
+}

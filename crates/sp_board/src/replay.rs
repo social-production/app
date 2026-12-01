@@ -9,6 +9,8 @@ use crate::{week_start, APPROVAL_PERCENT, GRACE_US, WEEK_US};
 pub enum Kind {
     Volunteer(bool),
     Vote(Option<bool>),
+    /// A founder, seated when the network starts without a candidacy (ADR 0126).
+    Founding,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -65,6 +67,9 @@ pub struct State<A> {
     /// When the account last became a moderator, and when it last stopped being one.
     pub seated_at: Option<i64>,
     pub removed_at: Option<i64>,
+    /// Seated as a founder and not yet removed: short of the quorum is no reason to leave, as
+    /// nobody may have voted yet; a 66% no still removes them (ADR 0126).
+    pub founding: bool,
 }
 
 /// The account `me`'s standing at `now`, from its candidacy acts and the votes on it, in any
@@ -90,6 +95,7 @@ pub fn replay<A: Ord + Clone>(
         votes: BTreeMap::new(),
         seated_at: None,
         removed_at: None,
+        founding: false,
     };
     let mut boundary = sorted.first().map(|a| week_start(a.at) + WEEK_US);
     for act in sorted {
@@ -103,6 +109,7 @@ pub fn replay<A: Ord + Clone>(
                 state.standing = match (on, state.standing) {
                     (false, Standing::Moderator | Standing::Grace { .. }) => {
                         state.removed_at = Some(act.at);
+                        state.founding = false;
                         Standing::None
                     }
                     (false, _) => Standing::None,
@@ -110,6 +117,11 @@ pub fn replay<A: Ord + Clone>(
                     (true, Standing::Moderator | Standing::Grace { .. }) => state.standing,
                     (true, _) => Standing::Candidate,
                 };
+            }
+            Kind::Founding if act.who == *me => {
+                state.standing = Standing::Moderator;
+                state.seated_at = Some(act.at);
+                state.founding = true;
             }
             Kind::Vote(vote) if act.who != *me => {
                 match vote {
@@ -154,12 +166,13 @@ fn check<A>(state: &mut State<A>, at: i64, quorum: u32) {
     let remove = |state: &mut State<A>, when: i64| {
         state.standing = Standing::None;
         state.removed_at = Some(when);
+        state.founding = false;
     };
     match state.standing {
         Standing::Moderator | Standing::Grace { .. } if s.votes() > 0 && !s.approved() => {
             remove(state, at);
         }
-        Standing::Moderator | Standing::Grace { .. } if s.votes() >= quorum => {
+        Standing::Moderator | Standing::Grace { .. } if s.votes() >= quorum || state.founding => {
             state.standing = Standing::Moderator;
         }
         Standing::Moderator => {

@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use hdk::prelude::*;
 use identity_integrity::{
-    LinkTypes, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW,
+    founder_agents, LinkTypes, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW,
 };
 use sp_board::{replay, Act, Kind, Standing, State};
 use sp_governance::quorum::required_votes;
@@ -103,6 +103,28 @@ pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>
     for account in &accounts {
         let votes = counted(links(account.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
         acts.entry(account.clone()).or_default().extend(votes);
+    }
+    // A network's founders are its first moderators (ADR 0126): seated before any other act,
+    // so votes and withdrawals after it still count.
+    let founders = founder_agents()?;
+    for founder in founders.iter().filter(|f| !accounts.contains(*f)) {
+        let votes = counted(links(founder.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
+        acts.entry(founder.clone()).or_default().extend(votes);
+    }
+    let start = acts
+        .values()
+        .flatten()
+        .map(|a| a.at)
+        .min()
+        .unwrap_or(at)
+        .min(at)
+        - 1;
+    for founder in founders {
+        acts.entry(founder.clone()).or_default().push(Act {
+            who: founder,
+            at: start,
+            kind: Kind::Founding,
+        });
     }
     // The quorum at any moment: `required_votes` of the rolling count then (ADR 0121).
     let first = acts.values().flatten().map(|a| a.at).min().unwrap_or(at);
