@@ -2,7 +2,11 @@
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
     "builder": "DOCKERFILE",
-    "dockerfilePath": "deploy/bootstrap/Dockerfile"
+    "dockerfilePath": "deploy/bootstrap/Dockerfile",
+    "watchPatterns": [
+      "/deploy/bootstrap/**",
+      "/deploy/railway/bootstrap.json"
+    ]
   },
   "deploy": {
     "restartPolicyType": "ON_FAILURE",

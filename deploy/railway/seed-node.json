@@ -2,7 +2,20 @@
   "$schema": "https://railway.com/railway.schema.json",
   "build": {
     "builder": "DOCKERFILE",
-    "dockerfilePath": "deploy/seed-node/Dockerfile"
+    "dockerfilePath": "deploy/seed-node/Dockerfile",
+    "watchPatterns": [
+      "/Cargo.toml",
+      "/Cargo.lock",
+      "/crates/**",
+      "/dnas/**",
+      "/zomes/**",
+      "/happ/**",
+      "/services/**",
+      "/vendor/**",
+      "/scripts/build-zomes.sh",
+      "/deploy/seed-node/**",
+      "/deploy/railway/seed-node.json"
+    ]
   },
   "deploy": {
     "healthcheckPath": "/readyz",

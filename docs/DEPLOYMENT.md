@@ -10,6 +10,15 @@ Separate from the live FastAPI project `social-production`, so nothing is shared
 | `seed-node` | `deploy/seed-node/Dockerfile` (`deploy/railway/seed-node.json`) | `/data` (conductor DB, lair keystore, `gateway.sqlite`) | UI (`/account/*`, `/session/resume`, `/ws`) |
 | `ui` | `ui/build` served statically | none | people |
 
+**Watch paths (2026-12-01):** `seed-node` and `bootstrap` rebuild only when their own sources
+change (`build.watchPatterns` in their `deploy/railway/*.json`): for the seed node, the Rust
+workspace, zomes, DNAs, the hApp, `services/`, `vendor/` and its Dockerfile. Before this, every
+push to main (a docs or UI change too) restarted the seed node, and people saw "could not
+connect to Holochain Conductor API" for the ~10 minutes it took to come back. The `ui` service
+still rebuilds on every push (it restarts in seconds). If a seed change ever fails to deploy,
+check these patterns first. Railway reads them only if the service's config file path is set
+to the JSON above.
+
 ### seed-node environment
 
 | Var | Meaning |
