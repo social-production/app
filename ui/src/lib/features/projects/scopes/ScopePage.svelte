@@ -19,6 +19,7 @@
   import { ScopeArt } from './scopeArt.svelte.ts';
 
   import CommunityInvitePanel from './CommunityInvitePanel.svelte';
+  import PlatformSoftware from './PlatformSoftware.svelte';
   import ScopeHeader from './ScopeHeader.svelte';
   import ScopeSettingsSheet from './ScopeSettingsSheet.svelte';
   import { ScopeState, redeemInvite, sendInvite } from './scopeState.svelte.ts';
@@ -72,7 +73,9 @@
   s.feed.window = saved.window;
   let type = $state<FeedTypes>(saved.type);
   $effect(() => keepFeedFilters('scope', { type, sort: s.feed.sort, window: s.feed.window }));
-  const items = $derived(s.feed.items.filter((card) => keepCard(card, type)));
+  // #platform pins the Network software above its feed (ADR 0126).
+  let pinned = $state('');
+  const items = $derived(s.feed.items.filter((card) => keepCard(card, type) && card.id !== pinned));
   const narrowed = $derived(type.length > 0 || s.feed.window !== 'all');
   const title = $derived(s.platform ? 'Platform' : (s.scope?.handle ?? slug));
   const threadHref = $derived(
@@ -141,6 +144,12 @@
     {#if !s.scope?.isPrivate}<FeedFilterBar feed={s.feed} name={title} bind:type />{/if}
 
     <div class="stack">
+      {#if s.platform}
+        <PlatformSoftware
+          onPinned={(id) => (pinned = id)}
+          onSignal={(card, next) => s.feed.signal(card, next)}
+        />
+      {/if}
       {#if s.feed.loading && items.length === 0}
         <SkeletonRows count={3} />
       {:else if items.length === 0 && narrowed}

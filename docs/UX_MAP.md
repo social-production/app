@@ -525,7 +525,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `CreateFab.svelte`: A short tag after the label ("NEW"); the item is tinted.
 - `LeftRail.svelte`: Invites waiting for an answer (web's unreadCounts.invites).
-- `MobileBottomNav.svelte`: Signed out: a Sign up pill in the middle of the bar (Detail Pages Cleanup §4).
+- `MobileBottomNav.svelte`: Signed out: Sign up in the middle of the bar, a plain icon cell like the rest (ADR 0126).
 - `MobileMoreSheet.svelte`: The phone "More" tab's menu (ADR 0098): a floating panel above the nav capsule with web's MobileMoreSheet links (profile or sign in, Settings, About)…
 - `RailLinkRow.svelte`: eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname)
 - `RouteStub.svelte`: Placeholder for a route not built yet.
@@ -635,6 +635,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
 - `PhaseChangeSection.svelte`: web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every move (advance or close, and each return) on one sheet with t…
 - `PlanPhase.svelte`: web's ProjectLifecyclePlanPhaseContent: the plans of one plan phase, members' assessment, and the wizard to add one while that phase is current.
+- `PostedWhere.svelte`: A new proposal's "Where is it posted?" (ADR 0126):
+- `PrivateRow.svelte`: A private-community proposal's "Private to …" row (ADR 0126), and, for any space, its creator's app keeping the directory listing in step:
 - `ProfileFeed.svelte`: A person's profile feed (Profiles and Comments mockups §2):
 - `ProjectChat.svelte`: web's ProjectChatTab: the project's "# project-chat", polled while the tab is open.
 - `ProjectDetail.svelte`: web's ProjectDetailPage: Details, Participation, Chat, Links and History tabs. Events are project clones (ADR 0057), so web's EventDetailPage is this…
@@ -645,6 +647,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `RegionControls.svelte`: web's PublicFeed Region controls (place search, device location, radius, online list), as the top of the feed's filter sheet (Polish Pass mockups, 20…
 - `SpaceArtHeader.svelte`: A project's, service's or event's cover at the top of its page (ADR 0117), edge to edge like a profile (Details Header Mockups, B).
 - `ValuePhase.svelte`: web's ProductiveLifecyclePhaseOne (also CollectiveServicePhaseOne):
+- `WhereShared.svelte`: Propose edit's "Where it's shared" (ADR 0126):
 
 #### `ui/src/lib/features/projects/discussions/`
 
@@ -685,6 +688,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `CommunityInvitePanel.svelte`: web's CommunityInvitePanel for a private community:
 - `CreateScope.svelte`: web's CreateChannelPage and CreateCommunityPage:
+- `PlatformSoftware.svelte`: #platform's Source code link and its pinned Network software service (ADR 0126):
 - `ScopeDecisionCard.svelte`: One scope decision as a card (Channel Pictures mockups §3):
 - `ScopeHeader.svelte`: A channel's, community's or the Platform's header (Remaining Screens, 3; Channel Pictures mockups §1), the same shape as a profile:
 - `ScopePage.svelte`: web's DirectoryFeedLayout + ScopeDirectoryHeader for a channel or community (ADR 0068):
@@ -849,6 +853,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).
+- `privatepost.css`: Private-community proposals (ADR 0126): where a new proposal is posted, the warning that a private one can't use what the network owns, and the page'…
 - `profile.css`: Profile (owner approved 2026-11-13): a larger photo over a soft band, the name with its standing chip, and action buttons with words. Overrides of th…
 - `profileedit.css`: Edit profile, over the profile (Profiles and Comments mockups §2).
 - `qrcard.css`: QR share cards (QR Share Cards mockup, owner 2026-11-24):

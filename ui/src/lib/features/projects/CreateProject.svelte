@@ -9,6 +9,7 @@
   import { tagCounts } from '#lib/domain/scopes.ts';
   import ScopeSheetArt from './scopes/ScopeSheetArt.svelte';
   import ScopeTagsStep from './scopes/ScopeTagsStep.svelte';
+  import PostedWhere from './PostedWhere.svelte';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -98,7 +99,8 @@
     />
   {:else if s.stepId === 'scope'}
     <div class="form-stack">
-      <ScopeTagsStep tags={s.tags} onChange={(t) => (s.tags = t)} />
+      <PostedWhere community={s.postedIn} onChange={(c) => (s.postedIn = c)} />
+      {#if !s.postedIn}<ScopeTagsStep tags={s.tags} onChange={(t) => (s.tags = t)} />{/if}
     </div>
   {:else}
     <div class="form-stack overview">

@@ -84,7 +84,7 @@
   {#each tabs.slice(half) as tab (tab.href)}{@render tabLink(tab)}{/each}
   <!-- eslint-enable svelte/no-navigation-without-resolve -->
   {#if signUpHref}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the shell -->
+    <!-- eslint-disable svelte/no-navigation-without-resolve -- resolved by the shell -->
     <a
       class="bottom-nav-item bottom-nav-signup"
       href={signUpHref}
@@ -93,6 +93,7 @@
       onclick={onNavigate}
       ><span class="bottom-nav-icon" aria-hidden="true"><ToolbarIcon name="person-plus" /></span></a
     >
+    <!-- eslint-enable svelte/no-navigation-without-resolve -->
   {/if}
 
   <button

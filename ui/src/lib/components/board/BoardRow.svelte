@@ -45,6 +45,8 @@
     <div class="board-name">
       <a href={resolve('/profile/[agent]', { agent: m.agent })}>{name}</a>
       {#if you}<span class="board-chip you-chip">{t('You')}</span>{/if}
+      <!-- ADR 0126: a network's founders are its first moderators. -->
+      {#if person?.standing?.founder}<span class="board-chip">{t('Founder')}</span>{/if}
       {#if chip}<span class="board-chip" class:warn={m.standing === 'grace'}>{chip}</span>{/if}
     </div>
     <p class="board-line">{boardLine(m, quorum)}</p>

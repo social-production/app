@@ -18,6 +18,8 @@ export type ProposalKind =
         /** A scope's new picture or cover (a `ScopeImage` hash), or its removal (ADR 0109). */
         picture?: ImageChange | null;
         cover?: ImageChange | null;
+        /** Where it's shared after the edit (ADR 0126). */
+        tags?: string[] | null;
       };
     }
   | { Update: { body: string } }

@@ -111,7 +111,7 @@ export async function createProject(charter: Charter): Promise<string> {
     charterOut(charter),
   );
   const seed = spaceSeed(await myAgent(), space);
-  const id = await directory<ActionHash>('create_listing', listingOf(seed, charter));
+  const id = await directory<ActionHash>('create_listing', listingFor(seed, charter));
   return hashToString(id);
 }
 
@@ -229,7 +229,8 @@ export async function setSignal(id: string, stance: Stance | null): Promise<void
   await callCell<null>(cell, 'project', 'set_signal', stance);
 }
 
-function listingOf(seed: string, c: Charter) {
+/** A space's directory listing (`create_listing` and `update_listing` take it). */
+export function listingFor(seed: string, c: Charter) {
   const scopeArt = c.mode === 'channel' || c.mode === 'community';
   return {
     network_seed: seed,

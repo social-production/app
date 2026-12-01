@@ -98,8 +98,7 @@ export function validation(
       if (step === 0 && !filled(f.targetAgent)) return t('Choose a project member to continue.');
       return null;
     case 'repository-replacement':
-      if (step === 0 && !filled(f.relatedPullRequest))
-        return t('Choose the blocked pull request that triggered this change.');
+      // A pull request is optional since ADR 0126 (the Network software moves by a vote).
       if (step === 1 && !filled(f.repositoryUrl))
         return t('Add the replacement repository URL to continue.');
       if (step === 2 && !filled(f.reason)) return t('Explain why the repository must change.');
@@ -142,7 +141,7 @@ export function request(
         Repository: {
           repository_url: f.repositoryUrl.trim(),
           reason: f.reason.trim(),
-          pull_request: f.relatedPullRequest,
+          pull_request: f.relatedPullRequest || null,
         },
       };
     default:

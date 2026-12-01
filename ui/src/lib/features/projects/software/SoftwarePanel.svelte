@@ -190,7 +190,7 @@
                   rel="noreferrer"
                   target="_blank">{entry.previousRepositoryUrl}</a
                 >
-                after {prId(entry.pullRequest)}
+                {#if entry.pullRequest}after {prId(entry.pullRequest)}{/if}
               </small>
               <small>{entry.reason}</small>
               <small>
