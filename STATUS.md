@@ -182,6 +182,28 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01 late afternoon, cloud session): log-in never forks an account (ADR 0128, `claude/restore-no-fork`)
+- **Why:** on 1 Dec the PC session's desktop log-ins with maya_k forked the account twice: the
+  restore needs `restore_chain_quorum` (2) agreeing holders, live has one (the seed), and after
+  2 min `native/src/account.rs` started a fresh chain. The gateway had the same fallback (45 s).
+- **Fix (no DNA change, no reset):**
+  - `restore_chain_quorum` 1 on desktops (`vendor/holochain-conductor-runtime`,
+    `RESTORE_CHAIN_QUORUM`) and the seed (`services/gateway/src/node/mod.rs`).
+  - A desktop log-in retires hosted copies *before* restoring (`account_retirement` command),
+    and asks the gateways whether the network knows the account (`GET /account/known`, from the
+    people index). Unknown: "No account with this recovery phrase on this network".
+  - Desktop: waits as long as it takes, with Cancel (`cancelLogIn` → `sign_out`). Gateway:
+    503 "still on its way" after a minute; the UI asks again up to ten times. 404 for an unknown
+    phrase, 409 for a warranted chain. ADR 0035 is superseded.
+- **Checked here:** `tests/scenarios/tests/restore.rs` passes (a desktop restores from the seed
+  alone and carries on from its head; the default quorum never finishes); clippy `-D warnings`
+  on gateway, archive, native and the scenario; UI check, lint, sizes, boundaries.
+- **Not checked:** a real desktop log-in. After the nightly desktop build, on the PC: log in
+  with a demo phrase on a fresh data folder (short `XDG_DATA_HOME`), confirm it restores (no
+  "fresh chain" in the log) and its history matches the browser. Until then, still don't log
+  in to a desktop with an existing phrase. Also unchecked: private networks (clones) after a
+  restore.
+
 ## START HERE (2026-12-01 afternoon, owner's PC session): the two-desktop check of B3; fix in #362
 All times Melbourne (AEDT). Release builds, live network, `CARGO_BUILD_JOBS=4`.
 - **Desktop A** (default full storage, signed out, `~/.local/share/org.socialproduction.app`):
