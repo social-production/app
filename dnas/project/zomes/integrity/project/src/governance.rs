@@ -212,6 +212,30 @@ pub fn validate_vote(
     invalid("only members can vote")
 }
 
+/// Proposals that pass at once, without votes: an organizer's (ADR 0061), the Network
+/// software's founding plan (ADR 0130), a personal service creator's request settings (ADR 0076).
+fn passes_unvoted(
+    proposal: &Proposal,
+    proposal_record: &Record,
+    action: &TypedAction<CreateData>,
+) -> ExternResult<bool> {
+    let mirrored = matches!(&proposal.kind, ProposalKind::Link(l) if l.source.is_some());
+    if !mirrored && crate::organized()? {
+        return Ok(true);
+    }
+    if crate::space::founding_plan(proposal, proposal_record.action(), action.author())? {
+        return Ok(true);
+    }
+    if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {
+        return Ok(false);
+    }
+    let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
+        return Ok(false);
+    };
+    let by_founder = proposal_record.action().author() == &founder && action.author() == &founder;
+    Ok(crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder)
+}
+
 /// The claimed result must be what the cited votes (one per voter, neutrals not counted) give
 /// against the proposal's snapshot, enlarged by the members its cited challenges add (ADR 0040).
 pub fn validate_outcome(
@@ -222,24 +246,8 @@ pub fn validate_outcome(
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&proposal_record)? else {
         return invalid("an outcome must close a proposal");
     };
-    // Organizers decide at once (ADR 0061): their proposals pass without votes.
-    let mirrored = matches!(&proposal.kind, ProposalKind::Link(l) if l.source.is_some());
-    if o.passed && o.votes.is_empty() && !mirrored && crate::organized()? {
+    if o.passed && o.votes.is_empty() && passes_unvoted(&proposal, &proposal_record, action)? {
         return Ok(ValidateCallbackResult::Valid);
-    }
-    // A personal service's creator saves request settings at once (ADR 0076).
-    if o.passed
-        && o.votes.is_empty()
-        && matches!(proposal.kind, ProposalKind::RequestSettings { .. })
-    {
-        let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
-            return invalid("a proposal decides for a space");
-        };
-        let by_founder =
-            proposal_record.action().author() == &founder && action.author() == &founder;
-        if crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder {
-            return Ok(ValidateCallbackResult::Valid);
-        }
     }
     let mut voters = BTreeSet::new();
     let mut choices = Vec::new();

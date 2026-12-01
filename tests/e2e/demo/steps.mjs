@@ -106,6 +106,15 @@ async function finishPlan(page, wizard, kind, { why, step, detail }) {
   await wizard.getByRole('button', { name: 'Propose plan' }).click();
 }
 
+/** With `repository`, the plan makes it a software space at that repository: its card then
+ * shows the link (owner, 1 Dec). */
+async function pickSoftware(wizard, repository, next) {
+  if (!repository) return;
+  await wizard.getByRole('radio', { name: /^Software/ }).click();
+  await next(); // → repository
+  await wizard.getByPlaceholder('https://github.com/org/repo').fill(repository);
+}
+
 /** A production plan (makes the proposal a project). */
 export async function productionPlan(page, plan) {
   await page.reload();
@@ -116,6 +125,7 @@ export async function productionPlan(page, plan) {
   await wizard.getByLabel(/^Title/).first().fill(plan.title);
   await wizard.getByLabel(/^Description/).first().fill(plan.about);
   await next(); // → plan type
+  await pickSoftware(wizard, plan.repository, next);
   await next(); // → location
   await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
   await next();
@@ -133,6 +143,7 @@ export async function operationsPlan(page, plan) {
   await wizard.getByLabel(/^Title/).first().fill(plan.title);
   await wizard.getByLabel(/^Description/).first().fill(plan.about);
   await next(); // → plan type
+  await pickSoftware(wizard, plan.repository, next);
   await next(); // → location
   await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
   await next(); // → requests

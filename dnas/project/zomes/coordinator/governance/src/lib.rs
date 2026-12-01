@@ -8,6 +8,7 @@ mod calls;
 mod challenge_write;
 mod count;
 mod decide;
+mod founding;
 mod link_view;
 mod link_write;
 mod moves;

@@ -199,6 +199,12 @@ fn fold(decisions: Vec<Decision>, charter: Option<&Charter>, approved: &[Approve
             }
         }
     }
+    // The Network software's founding plan puts it in Activity (ADR 0130).
+    let network = charter.is_some_and(|c| sp_scope::is_network_software(&c.mode, &c.title, &c.tags));
+    let planned = approved.iter().any(|a| a.kind == PlanKind::Organisation);
+    if network && planned && phase == Phase::P1 {
+        out.phase = Some(Phase::P5.id().to_string());
+    }
     out.updates.reverse(); // newest first, as web lists them
     out
 }

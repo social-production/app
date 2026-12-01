@@ -7,6 +7,7 @@
 import { log } from './lib.mjs';
 import { advanceTo, createEvent, daysFromNow, signInFounders } from './event-flow.mjs';
 import * as s from './demo/steps.mjs';
+import { createActivity } from './activityWizard.mjs';
 import { placedEventPlan, placedHelpRequest, placedMeetupPlan, placedProposal } from './demo/places.mjs';
 
 const failed = [];
@@ -104,6 +105,61 @@ await part('project: Abbotsford compost hub', async () => {
     detail: 'Recycled pallets from the market, delivered Friday.',
   });
   await s.approve(ann, bob, 'Build three bays');
+  await s.advancePast(ann, bob, now);
+});
+
+// Software spaces with a repository, so cards show their link (owner, 1 Dec): a project with a
+// place, its link and a scheduled activity, and a service with a link.
+await part('project: Fitzroy repair map', async () => {
+  const title = 'Fitzroy repair map';
+  const url = await placedProposal(ann, {
+    title,
+    art: ['🗺️', 200],
+    tag: 'neighbourhood',
+    place: 'Fitzroy Town Hall',
+    text: 'An open map of every repair café, tool library and fix-it stall in the inner north.',
+  });
+  await s.joinAndSupport(bob, url, title);
+  const now = await s.advancePast(ann, bob, 'Proposal');
+  await s.productionPlan(ann, {
+    title: 'Map the repair spots',
+    about: 'A small web app anyone can add a spot to, kept up at a monthly mapping night.',
+    place: 'Fitzroy Town Hall',
+    why: 'People keep asking where to get things fixed nearby.',
+    step: 'First mapping night',
+    detail: 'Walk the streets, add every spot, fix what the app gets wrong.',
+    repository: 'https://github.com/social-production/repair-map',
+  });
+  await s.approve(ann, bob, 'Map the repair spots');
+  await s.advancePast(ann, bob, now);
+  await ann.goto(url);
+  await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+  await ann.getByRole('button', { name: 'Add activity' }).click();
+  await createActivity(ann, { title: 'Mapping night', place: 'Fitzroy Town Hall', role: 'Mapper' });
+  await ann.getByRole('heading', { name: 'Mapping night' }).first().waitFor({ timeout: 60_000 });
+});
+
+await part('service: Brunswick tool library bookings', async () => {
+  const title = 'Brunswick tool library bookings';
+  const url = await placedProposal(ann, {
+    title,
+    art: ['🧰', 30],
+    tag: 'neighbourhood',
+    place: 'Brunswick Library',
+    text: 'Book a drill, ladder or sander from the street’s shared tool shelf, online.',
+  });
+  await s.joinAndSupport(bob, url, title);
+  const now = await s.advancePast(ann, bob, 'Proposal');
+  await s.operationsPlan(ann, {
+    title: 'Online bookings',
+    about: 'A booking page for the shared tools, open every day; pick up from the library desk.',
+    place: 'Brunswick Library',
+    why: 'Thirty households share the shelf and lose track of who has what.',
+    step: 'Open the booking page',
+    detail: 'List the tools, take the first bookings, hand out the shelf key.',
+    repository: 'https://github.com/social-production/tool-bookings',
+  });
+  await s.approve(ann, bob, 'Online bookings');
   await s.advancePast(ann, bob, now);
 });
 

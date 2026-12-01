@@ -34,6 +34,10 @@ pub fn check_platform(description: &str, join_policy: &str, tags: &[String]) -> 
 pub const NETWORK_SOFTWARE: &str = "Network software";
 pub const NETWORK_SOFTWARE_DESCRIPTION: &str = "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.";
 
+/// How long after founding the Network software its founder may pass its prebuilt operations
+/// plan without votes (ADR 0130): an hour, in microseconds.
+pub const NETWORK_SOFTWARE_FOUNDING_MICROS: i64 = 60 * 60 * 1_000_000;
+
 /// Whether a charter claims to be the Network software (its title in a `#platform` service).
 #[must_use]
 pub fn is_network_software(mode: &str, title: &str, tags: &[String]) -> bool {

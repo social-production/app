@@ -64,7 +64,9 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
     if votes && !standing.full(&agent_info()?.agent_initial_pubkey, now)? {
         return Err(guest(NOT_FULL));
     }
-    let kind = prepare(kind, &roll)?;
+    // The Network software's founding plan passes at once (ADR 0130).
+    let founding = crate::founding::filing(&kind)?;
+    let kind = prepare(kind, &roll, founding)?;
     // The proposer's own Yes comes with the proposal (web's proposer vote). Plans are assessed
     // first; returns and software requests are opened without one, as on web (`revert.py`,
     // `projects/software`); their authors vote like everyone else.
@@ -81,7 +83,7 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
         organizer,
     }))?;
     create_link(space_scope::base()?, hash.clone(), LinkTypes::Proposals, ())?;
-    if organized || saved {
+    if organized || saved || founding {
         decide_now(&hash)?;
     } else if proposer_votes {
         vote(hash.clone(), VoteChoice::Yes)?;
@@ -91,7 +93,7 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
 
 /// web's checks before a phase move, plan, return or software request is filed; a phase move
 /// cites the current leading plan.
-fn prepare(kind: ProposalKind, roll: &Roll) -> ExternResult<ProposalKind> {
+fn prepare(kind: ProposalKind, roll: &Roll, founding: bool) -> ExternResult<ProposalKind> {
     Ok(match kind {
         ProposalKind::Phase { to, reason, .. } => {
             if reason.trim().is_empty() {
@@ -103,7 +105,7 @@ fn prepare(kind: ProposalKind, roll: &Roll) -> ExternResult<ProposalKind> {
         }
         ProposalKind::Plan(plan) => {
             let state = apply::state(&mut Standing::default(), roll)?;
-            ProposalKind::Plan(plan_write::prepare(&state, plan)?)
+            ProposalKind::Plan(plan_write::prepare(&state, plan, founding)?)
         }
         ProposalKind::Return { to, reason } => {
             let state = apply::state(&mut Standing::default(), roll)?;
