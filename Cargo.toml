@@ -90,3 +90,4 @@ codegen-units = 1
 [patch.crates-io]
 lair_keystore_api = { path = "vendor/lair_keystore_api" }
 holochain = { path = "vendor/holochain" }
+holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }

@@ -3604,8 +3604,6 @@ dependencies = [
 [[package]]
 name = "holochain-conductor-runtime"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22962e57755c6d94391fecbf4fa863d2598591347b39126481f74363263f62d8"
 dependencies = [
  "base64 0.23.1",
  "holochain",
