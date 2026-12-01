@@ -126,6 +126,10 @@ async fn the_platform_takes_only_pin_edits() {
     assert_eq!(pins(&net, 0).await, None);
     let proposal: ActionHash = net.call(0, "governance", "propose", pin(vec![])).await;
     pass(&net, &proposal, &[1, 2]).await;
-    assert_eq!(pins(&net, 1).await, Some(vec![]), "unpinned on the Platform");
+    assert_eq!(
+        pins(&net, 1).await,
+        Some(vec![]),
+        "unpinned on the Platform"
+    );
     net.shut_down().await;
 }

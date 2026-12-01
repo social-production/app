@@ -182,7 +182,10 @@ async fn the_network_software_is_founded_prebuilt() {
     let other = net
         .try_call::<_, ActionHash>(1, "governance", "propose", founding_plan())
         .await;
-    assert!(other.is_err(), "only the founder, in its Plan phase's place: {other:?}");
+    assert!(
+        other.is_err(),
+        "only the founder, in its Plan phase's place: {other:?}"
+    );
 
     let _: ActionHash = net.call(0, "governance", "propose", founding_plan()).await;
     net.settle().await;

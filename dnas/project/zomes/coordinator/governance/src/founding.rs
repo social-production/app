@@ -15,7 +15,11 @@ pub fn filing(kind: &ProposalKind) -> ExternResult<bool> {
 }
 
 /// Whether a plan `author` filed `at` is the Network software's founding plan.
-pub fn is_founding_plan(kind: &ProposalKind, author: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
+pub fn is_founding_plan(
+    kind: &ProposalKind,
+    author: &AgentPubKey,
+    at: Timestamp,
+) -> ExternResult<bool> {
     if !matches!(kind, ProposalKind::Plan(p) if p.kind == PlanKind::Organisation) {
         return Ok(false);
     }
