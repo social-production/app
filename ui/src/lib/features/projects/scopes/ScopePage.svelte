@@ -141,15 +141,16 @@
       onVotes={() => (votesOpen = true)}
     />
 
+    {#if s.platform}
+      <PlatformSoftware
+        onPinned={(id) => (pinned = id)}
+        onSignal={(card, next) => s.feed.signal(card, next)}
+      />
+    {/if}
+
     {#if !s.scope?.isPrivate}<FeedFilterBar feed={s.feed} name={title} bind:type />{/if}
 
     <div class="stack">
-      {#if s.platform}
-        <PlatformSoftware
-          onPinned={(id) => (pinned = id)}
-          onSignal={(card, next) => s.feed.signal(card, next)}
-        />
-      {/if}
       {#if s.feed.loading && items.length === 0}
         <SkeletonRows count={3} />
       {:else if items.length === 0 && narrowed}

@@ -60,7 +60,7 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    margin: 4px 0 8px;
+    margin: 4px 16px 12px;
     padding: 12px 14px;
     border: 1px solid var(--panel-border);
     border-radius: 16px;
@@ -103,7 +103,7 @@
   }
 
   .platform-pinned {
-    margin: 6px 0 -4px;
+    margin: 4px 16px -4px;
     color: var(--text-soft);
     font-size: 13px;
     font-weight: 500;
