@@ -39,6 +39,7 @@ async fn answer_asks(
     let _: bool = calls
         .call(&directory, "index_relay", "enable_relay", ())
         .await?;
+    log::info!("index relay: answering asks as {}", calls.agent);
     announce(calls.clone(), directory.clone());
     let limiter = Limiter::default();
     loop {

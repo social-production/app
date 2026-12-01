@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-01 by a cloud session; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-01 by the owner's PC session; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -182,7 +182,7 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## START HERE (2026-12-01 afternoon, cloud session): ADR 0126 on `claude/private-proposals` (not merged: waits for the desktop PR)
+## START HERE (2026-12-01 afternoon, cloud session): ADR 0126 on `claude/private-proposals` 
 - **Owner's picks** on the "Private proposals and network software" mockup
   (https://claude.ai/artifact/BwTYuvR68256x31bjYwRe6), ADR 0126:
   - Proposals in private communities: a private clone like a private-community event, listed on
@@ -207,8 +207,79 @@ frames under `project/*.dc.html`).
 - **Not seen yet:** the private-community screens and the pinned service with real data (maya_k
   is in no private community, and live has no Network software). Check after the reset with
   demo accounts.
-- The desktop session's PR (ADR 0127, `claude/desktop-coordinators`) merges first; then merge
-  main here, rebuild the hApp, rerun the scenarios and merge.
+- #362 (ADR 0127, the desktop session's) merged at about 3:10 pm Melbourne; main is merged in
+  here. The PC session is finished and the PC can be off: the rest is cloud work.
+
+## START HERE (2026-12-01 afternoon, owner's PC session): the two-desktop check of B3; fix in #362
+All times Melbourne (AEDT). Release builds, live network, `CARGO_BUILD_JOBS=4`.
+- **Desktop A** (default full storage, signed out, `~/.local/share/org.socialproduction.app`):
+  `tests/desktop/feed.mjs` **passed** at 12:24 pm, 21 s after a warm start: 27 feed items,
+  people 1, 5 scopes, 0 paused, 13 markers, 16 Region, the 422, and the Global feed showing
+  20 of 20 titles (screenshot reviewed). It passed again on the fixed builds (101 s and 351 s
+  after start).
+- **B3 failed at first:** A's archivist dated from 29 Nov (the B2 build). Its app id changes
+  only with integrity, so it never got the new `index_relay` coordinator: "index relay
+  stopped: Zome 'index_relay' not found". A never announced itself and a light device could
+  never find it. Updating the coordinators then hit a Holochain bug: a *new* coordinator zome
+  failed with "Missing dependencies for zome index_relay" until the conductor restarted.
+- **Fix: PR #362** (`claude/desktop-coordinators`, ADR 0127, no DNA change, not merged; the
+  owner merges it):
+  - A vendored `holochain-conductor-runtime` with a public `update_coordinators`.
+  - `native/src/coordinators.rs` refreshes the archivist's and the person's cells once per run.
+  - A `vendor/holochain` patch rebuilds the ribosome's zome dependencies on update.
+  - `ask.rs`: one grant write at a time (concurrent asks raced for the chain head), the whole
+    ask capped at 8 s (`list_index_nodes` hung for over 30 s while a node joined), and both
+    sides log who answered.
+- **Desktop B** (`SP_STORAGE=light`, `XDG_DATA_HOME=~/.sp-desktop-b`, checked separate in
+  `/proc/<pid>/environ`, no gateway in the UI):
+  - **Passed:** signed up a throwaway (`desk42gw60`; the owner chose this, see the fork below).
+    At 1:22 pm, 157 s after sign-up, `feed_index` answered from A: 27 items, people 1, 5 scopes,
+    0 paused, 13 markers, 16 Region, the 422. Answers took 33-87 ms. The Global feed rendered
+    (screenshot reviewed).
+  - **Proof of the patch:** desktop C was installed with a build lacking `index_relay`, the
+    same state as A this morning. On C's first start on the fixed build (2:42 pm) it logged
+    "coordinators refreshed in 3 cells" and "index relay: answering asks as uhCAksVZe…". B's
+    log then showed `projects: 200 from desktop uhCAksVZe…` at 2:48 pm.
+- **Step 3, B with a gateway** (UI built with `VITE_SP_GATEWAYS`=the seed):
+  - With A open, B used A first.
+  - With A closed (1:33 pm), B's device refused `no_desktop_answered` in 4 s, so A had been
+    the only desktop answering.
+  - The UI first showed "The feed didn't load: Load failed". That was a local quirk (below),
+    not the app. With it fixed, the UI fell back to the seed's `/index/projects`, `/scopes`
+    and `/paused` at 1:37 pm, and the Global feed rendered (screenshot reviewed).
+- **Memory (RSS of the app process):**
+
+  | Desktop | Build and state | RSS |
+  |---|---|---|
+  | A (index on, signed out) | old build, after 23 min | 872 MB |
+  | A (index on, signed out) | fixed build, after 37 min | 1.03-1.04 GB |
+  | B (light, signed in) | pre-fix build, after 4 min | 770 MB |
+  | B (light, signed in) | fixed gateway build, after 4.5-7 min | 830-836 MB |
+  | B (light) | right after a fresh sign-up (genesis of three cells) | 2.06 GB |
+  | C (fresh full node, first sync) | after 6.5 min | 1.62 GB |
+
+  ADR 0123's light figure of 142 MB was signed out. A signed-in light desktop is about 0.8 GB.
+- **Found, not fixed (owner informed): logging in with an existing phrase on a new desktop
+  forks the account.**
+  - Holochain's restore needs 2 agreeing peers per chain (`restore_chain_quorum`). The live
+    network can't give that (conversation chains are likely only on the seed).
+  - After 2 min, `account.rs` starts a **fresh chain** under the same key.
+  - It happened twice with maya_k (12:30 pm and 1:01 pm). Both copies were killed (the second
+    within a second by a log watcher) and deleted. Publishing had failed locally, and live
+    still lists maya_k normally.
+  - CI's smoke log-in passes only because it logs back in on the same machine.
+  - Don't log in with an existing phrase in a desktop app until this is decided: refuse
+    instead of forking, lower the quorum, or keep waiting.
+- **Local quirks (add to 29 Nov's):**
+  - The Nix WebKit has no TLS backend, so every `https` fetch from the webview fails with
+    "Load failed". Fix: `nix build --inputs-from . nixpkgs#glib-networking`, then
+    `GIO_EXTRA_MODULES=<it>/lib/gio/modules`. CI uses Ubuntu's WebKit and never sees this.
+  - A data folder must have a short path: lair's socket path limit refused
+    `XDG_DATA_HOME` under the scratchpad (`DataRootPathTooLong`).
+  - Two tauri-drivers run side by side on `--port 4446 --native-port 4447`.
+- **Stopped:** every app and tauri-driver by PID at 2:50 pm. Data folders left:
+  `~/.sp-desktop-b` (the throwaway account) and `~/.sp-desktop-c` (a signed-out node).
+- **Next:** #362 is merged (cloud session, 1 Dec afternoon). Decide the restore fork. Check the nightly desktop job after the merge.
 
 ## START HERE (2026-12-01 midday, cloud session): the seed node no longer restarts on every merge (#360)
 - The owner hit "could not connect to Holochain Conductor API" making a group manager at about

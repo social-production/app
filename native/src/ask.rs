@@ -1,9 +1,10 @@
 //! A light device (a phone, or a desktop set to light) asks desktops for the feed (ADR 0124,
 //! SEEDLESS B3): up to three announced index nodes at once, through the person's own directory
-//! cell, and the first useful answer wins. With none in 4 s it refuses with 503, and the UI
-//! asks the gateways (`holo/feed.ts`). A signed-out device has no cell to ask from.
+//! cell, and the first useful answer wins. With none in 4 s, or nothing at all in 8 s (finding
+//! desktops is a network read that can take a minute while the node joins), it refuses with
+//! 503, and the UI asks the gateways (`holo/feed.ts`). A signed-out device has no cell to ask
+//! from.
 
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use anyhow::anyhow;
@@ -14,12 +15,15 @@ use holochain::prelude::{AgentPubKey, CellId, Signal};
 use tauri::AppHandle;
 use tauri_plugin_hc::HolochainExt;
 use tokio::sync::broadcast::error::RecvError;
+use tokio::sync::Mutex;
 use tokio::time::Instant;
 
 use crate::archivist::{provisioned, OnDevice};
 use crate::APP_ID;
 
 const WAIT: Duration = Duration::from_secs(4);
+/// The whole ask, finding desktops included.
+const LIMIT: Duration = Duration::from_secs(8);
 const ASK_AT_ONCE: usize = 3;
 
 /// The index's answer to `/index/<route>?<query>` from a desktop.
@@ -28,7 +32,10 @@ pub async fn ask_desktops(
     route: &str,
     query: String,
 ) -> Result<serde_json::Value, Refusal> {
-    let asked = Box::pin(ask(app, route, query)).await;
+    let Ok(asked) = tokio::time::timeout(LIMIT, Box::pin(ask(app, route, query))).await else {
+        log::info!("no desktop answered {route} in {LIMIT:?}");
+        return Err(Refusal::new(Refusal::UNAVAILABLE, "no_desktop_answered"));
+    };
     match asked {
         Ok(Some(answer)) => reading(&answer),
         Ok(None) => Err(Refusal::new(Refusal::UNAVAILABLE, "no_desktop_answered")),
@@ -57,15 +64,24 @@ async fn person(app: &AppHandle) -> anyhow::Result<(OnDevice, CellId)> {
     Ok((person, directory))
 }
 
-async fn ask(app: &AppHandle, route: &str, query: String) -> anyhow::Result<Option<Answer>> {
-    static ENABLED: AtomicBool = AtomicBool::new(false);
-    let (person, directory) = Box::pin(person(app)).await?;
-    if !ENABLED.load(Ordering::Relaxed) {
+/// The relay's grant on the person's directory cell, written once. The UI asks several routes
+/// at once: one write at a time, or the others lose the race for the chain head ("the source
+/// chain head has moved") and refuse.
+async fn enable(person: &OnDevice, directory: &CellId) -> anyhow::Result<()> {
+    static ENABLED: Mutex<bool> = Mutex::const_new(false);
+    let mut enabled = ENABLED.lock().await;
+    if !*enabled {
         let _: bool = person
-            .call(&directory, "index_relay", "enable_relay", ())
+            .call(directory, "index_relay", "enable_relay", ())
             .await?;
-        ENABLED.store(true, Ordering::Relaxed);
+        *enabled = true;
     }
+    Ok(())
+}
+
+async fn ask(app: &AppHandle, route: &str, query: String) -> anyhow::Result<Option<Answer>> {
+    let (person, directory) = Box::pin(person(app)).await?;
+    Box::pin(enable(&person, &directory)).await?;
     let nodes: Vec<AgentPubKey> = person
         .call(&directory, "health", "list_index_nodes", ())
         .await?;
@@ -82,10 +98,13 @@ async fn ask(app: &AppHandle, route: &str, query: String) -> anyhow::Result<Opti
         .subscribe_to_app_signals(APP_ID.into())
         .await?;
     let id: u64 = rand::random();
-    let route = route.to_string();
     let input = AskInput {
         to,
-        ask: Ask { id, route, query },
+        ask: Ask {
+            id,
+            route: route.to_string(),
+            query,
+        },
     };
     let _: usize = person.call(&directory, "index_relay", "ask", input).await?;
     let deadline = Instant::now() + WAIT;
@@ -101,14 +120,15 @@ async fn ask(app: &AppHandle, route: &str, query: String) -> anyhow::Result<Opti
             Err(RecvError::Closed) => break,
         };
         if let Ok(Heard {
+            from,
             relay: Relay::Answer(answer),
-            ..
         }) = signal.into_inner().decode::<Heard>()
         {
             if answer.id != id {
                 continue;
             }
             if answer.status < 500 {
+                log::info!("{route}: {} from desktop {from}", answer.status);
                 return Ok(Some(answer));
             }
             fallback = Some(answer);

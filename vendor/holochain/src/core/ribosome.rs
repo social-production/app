@@ -678,40 +678,7 @@ impl Ribosome {
         // Create the global zome types from the totals.
         let zome_types = GlobalZomeTypes::from_ordered_iterator(items)?;
 
-        // Create a map of integrity zome names to ZomeIndexes.
-        let integrity_zomes: HashMap<_, _> = dna_def
-            .integrity_zomes
-            .iter()
-            .enumerate()
-            .map(|(i, (n, _))| Some((n.clone(), ZomeIndex(i.try_into().ok()?))))
-            .collect::<Option<_>>()
-            .ok_or(ZomeTypesError::ZomeIndexOverflow)?;
-
-        // Collect the dependencies for each zome.
-        let zome_dependencies = dna_def
-            .all_zomes()
-            .map(|(zome_name, def)| {
-                let mut dependencies = Vec::new();
-
-                // Integrity zomes need to have themselves as a dependency.
-                if dna_def.is_integrity_zome(zome_name) {
-                    // Get the ZomeIndex for this zome.
-                    let id = integrity_zomes.get(zome_name).copied().ok_or_else(|| {
-                        ZomeTypesError::MissingDependenciesForZome(zome_name.clone())
-                    })?;
-                    dependencies.push(id);
-                }
-                for name in def.dependencies() {
-                    // Get the ZomeIndex for this dependency.
-                    let id = integrity_zomes.get(name).copied().ok_or_else(|| {
-                        ZomeTypesError::MissingDependenciesForZome(zome_name.clone())
-                    })?;
-                    dependencies.push(id);
-                }
-
-                Ok((zome_name.clone(), dependencies))
-            })
-            .collect::<RibosomeResult<HashMap<_, _>>>()?;
+        let zome_dependencies = Self::zome_dependencies_of(&dna_def)?;
 
         instance.zome_types = Arc::new(zome_types);
         instance.zome_dependencies = Arc::new(zome_dependencies);
@@ -783,11 +750,56 @@ impl Ribosome {
         self.zome_types.clone()
     }
 
+    /// Social Production patch (vendor/README.md): the zome → integrity dependencies map,
+    /// shared by `new` and `update_dna_def`, so a coordinator zome added by
+    /// `UpdateCoordinators` gets its entry (before, `zome_info` failed for it with "Missing
+    /// dependencies" until the conductor restarted).
+    fn zome_dependencies_of(
+        dna_def: &DnaDefHashed,
+    ) -> RibosomeResult<HashMap<ZomeName, Vec<ZomeIndex>>> {
+        // Create a map of integrity zome names to ZomeIndexes.
+        let integrity_zomes: HashMap<_, _> = dna_def
+            .integrity_zomes
+            .iter()
+            .enumerate()
+            .map(|(i, (n, _))| Some((n.clone(), ZomeIndex(i.try_into().ok()?))))
+            .collect::<Option<_>>()
+            .ok_or(ZomeTypesError::ZomeIndexOverflow)?;
+
+        // Collect the dependencies for each zome.
+        let zome_dependencies = dna_def
+            .all_zomes()
+            .map(|(zome_name, def)| {
+                let mut dependencies = Vec::new();
+
+                // Integrity zomes need to have themselves as a dependency.
+                if dna_def.is_integrity_zome(zome_name) {
+                    // Get the ZomeIndex for this zome.
+                    let id = integrity_zomes.get(zome_name).copied().ok_or_else(|| {
+                        ZomeTypesError::MissingDependenciesForZome(zome_name.clone())
+                    })?;
+                    dependencies.push(id);
+                }
+                for name in def.dependencies() {
+                    // Get the ZomeIndex for this dependency.
+                    let id = integrity_zomes.get(name).copied().ok_or_else(|| {
+                        ZomeTypesError::MissingDependenciesForZome(zome_name.clone())
+                    })?;
+                    dependencies.push(id);
+                }
+
+                Ok((zome_name.clone(), dependencies))
+            })
+            .collect::<RibosomeResult<HashMap<_, _>>>()?;
+        Ok(zome_dependencies)
+    }
+
     pub fn update_dna_def(
         &mut self,
         mutate: impl FnOnce(DnaDefHashed) -> ZomeResult<DnaDefHashed>,
     ) -> RibosomeResult<()> {
         self.dna_def = mutate(self.dna_def.clone())?;
+        self.zome_dependencies = Arc::new(Self::zome_dependencies_of(&self.dna_def)?);
         self.inner.replace_cached_dna_def(self.dna_def.clone())?;
         Ok(())
     }
