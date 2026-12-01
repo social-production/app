@@ -73,6 +73,7 @@ pub async fn open(runtime: &Runtime) -> anyhow::Result<(OnDevice, Cells)> {
         Some(app) => app.clone(),
         None => Box::pin(install(runtime, &id, &apps)).await?,
     };
+    Box::pin(crate::coordinators::refresh(runtime, &app)).await?;
     let cells = Cells {
         directory: provisioned(&app, "directory")?,
         commons: provisioned(&app, "project")?,

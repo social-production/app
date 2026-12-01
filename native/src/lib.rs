@@ -6,6 +6,7 @@ mod account;
 mod announced;
 mod archivist;
 mod ask;
+mod coordinators;
 mod feed;
 mod helping;
 mod keystore;

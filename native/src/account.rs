@@ -25,9 +25,10 @@ const POLL: Duration = Duration::from_millis(500);
 pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool, String> {
     let plugin = app.holochain().map_err(text)?;
     let runtime = plugin.try_runtime().map_err(text)?;
-    if find(&runtime).await?.is_none() {
+    let Some(info) = find(&runtime).await? else {
         return Ok(false);
-    }
+    };
+    Box::pin(refresh(&runtime, &info)).await;
     Box::pin(bind(&app, &window)).await?;
     Ok(true)
 }
@@ -63,6 +64,10 @@ pub async fn open_account(
     let agent = import(&runtime, seed).await?;
     install(&runtime, &agent, restore).await?;
     let restored = Box::pin(settle(&runtime, &agent)).await? && restore;
+    // A new cell can start with the coordinators the conductor stored for its DNA (ADR 0063).
+    if let Some(info) = find(&runtime).await? {
+        Box::pin(refresh(&runtime, &info)).await;
+    }
     Box::pin(bind(&app, &window)).await?;
     let agent = holo_hash::AgentPubKeyB64::from(agent).to_string();
     // A fresh chain must not retire a hosted copy: that copy may hold the only history.
@@ -152,6 +157,13 @@ async fn settle(runtime: &Runtime, agent: &AgentPubKey) -> Result<bool, String> 
                 return Err("The app is waiting for membrane proofs.".into());
             }
         }
+    }
+}
+
+/// The bundled coordinators for the person's cells (ADR 0127); a failure only logs.
+async fn refresh(runtime: &Runtime, info: &AppInfo) {
+    if let Err(e) = Box::pin(crate::coordinators::refresh(runtime, info)).await {
+        log::warn!("coordinators: {e:#}");
     }
 }
 
