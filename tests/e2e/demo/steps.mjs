@@ -81,6 +81,13 @@ const stage = (page) => page.locator('.phase-bar .segment.current .label').first
 
 /** Founder one asks to move on, founder two votes yes; waits until the stage is not `from`. */
 export async function advancePast(ann, bob, from) {
+  if (process.env.DEMO_RESUME) {
+    // An earlier run already moved it on: carry on from where it is.
+    await bob.reload();
+    await stage(bob).waitFor({ timeout: 60_000 });
+    const now = (await stage(bob).innerText()).trim();
+    if (now !== from) return now;
+  }
   await advance(ann);
   await voteYes(bob);
   const moved = () => bob.locator('.phase-bar .segment.current .label').filter({ hasNotText: new RegExp(`^\\s*${from}\\s*$`) });

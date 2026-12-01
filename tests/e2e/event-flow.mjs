@@ -95,6 +95,11 @@ async function advanceOnce(page) {
 
 /** Founder one advances, founder two votes yes; waits for the event to show `stage`. */
 export async function advanceTo(ann, bob, stage) {
+  if (process.env.DEMO_RESUME) {
+    await bob.reload();
+    const current = bob.locator('.phase-bar .segment.current .label', { hasText: stage });
+    if (await current.waitFor({ timeout: 30_000 }).then(() => true, () => false)) return;
+  }
   await advance(ann);
   await voteYes(bob);
   await until(bob, () => bob.locator('.phase-bar .segment.current .label', { hasText: stage }), stage);
