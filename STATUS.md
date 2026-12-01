@@ -194,7 +194,11 @@ frames under `project/*.dc.html`).
 - **Live check** (deployed 10:48 am, as maya_k): the four Public chats show their pictures, the
   header shows it, and the member page opens and closes over the chat at 390 px light and dark
   and 1280 px; no page errors. The owner's own meetup was not seen (not in maya_k's list).
-- **Noticed, not changed:** an event's chat header still reads "Project chat · N members".
+- **#358** (merged 11:48 am, from the owner's phone screenshots of their meetup): the header's
+  picture is centred in its capsule; the About page shows the space's own picture (else its
+  real kind's tile) and "Meetup · N members" for a meetup (`PublicChat.subtype`); the header
+  says Event / Meetup / Request / Proposal chat. Live as maya_k: Spring harvest picnic reads
+  "Event chat", its About page shows the picture; no errors. A meetup not seen (maya_k is in none).
 
 ## START HERE (2026-12-01 morning, cloud session): the owner's dock fixes (#353)
 - **#353** (merged 10:17 am Melbourne), the owner's notes on the new docks:
