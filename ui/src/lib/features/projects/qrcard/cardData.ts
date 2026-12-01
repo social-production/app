@@ -6,9 +6,9 @@ import { tagRef } from '#lib/domain/scopes.ts';
 import { t } from '#lib/i18n/index.ts';
 import { scopeImageUrl } from '#lib/services/scopeImages.ts';
 
-import { loadFonts, loadImage } from './canvasKit.ts';
+import { loadFonts, loadImage } from '#lib/components/qr/canvasKit.ts';
 import type { CardData } from './cardParts.ts';
-import { qrMatrix } from './qr.ts';
+import { qrMatrix } from '#lib/components/qr/qr.ts';
 
 /** The card's facts: the charter's title, first channel, type, summary and place, its page's
  * link as a QR code, and its picture and the app's logo as loaded images. */
@@ -34,25 +34,4 @@ export async function cardData(id: string, charter: Charter): Promise<CardData> 
   };
 }
 
-/** Hands the file to the phone's share sheet (Save Image, AirDrop, apps) where it can take
- * files, else downloads it. */
-export async function saveFile(blob: Blob, name: string): Promise<void> {
-  const file = new File([blob], name, { type: blob.type });
-  const phone = matchMedia('(pointer: coarse)').matches;
-  if (phone && navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file] });
-      return;
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return;
-    }
-  }
-  const href = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = href;
-  a.download = name;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(href), 10_000);
-}
+export { saveFile } from '#lib/components/qr/saveFile.ts';

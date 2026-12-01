@@ -726,6 +726,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
 
+#### `ui/src/lib/features/settings/qr/`
+
+- `MyCode.svelte`: My code tab: your sticker, Save image and Share (Profile QR mockup board 2).
+- `QrPanel.svelte`: My QR code and Scan in one full-screen panel with two tabs (Profile QR mockup, owner 2026-12-01).
+- `QrScan.svelte`: Scan tab (Profile QR mockup board 3): the back camera inside a frame, a torch and From photo. A profile's code shows who it is; any other page's code…
+- `Scanned.svelte`: A scanned profile (Profile QR mockup board 4):
+
 #### `ui/src/lib/features/shell/`
 
 - `AppShell.svelte`: The app frame, ported from web/src/lib/app/shell/AppShell.svelte (same classes and layout).
@@ -859,6 +866,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `profile.css`: Profile (owner approved 2026-11-13): a larger photo over a soft band, the name with its standing chip, and action buttons with words. Overrides of th…
 - `profileedit.css`: Edit profile, over the profile (Profiles and Comments mockups §2).
 - `qrcard.css`: QR share cards (QR Share Cards mockup, owner 2026-11-24):
+- `qrscan.css`: Profile QR code and scanner (Profile QR mockup, owner 2026-12-01):
 - `quotecard.css`: A quote post's quoted card (Owner Notes Mockups §6), drawn like the card under a comment on a profile (commentrow.css), wherever it shows:
 - `radius.css`: The distance button (owner, 2026-11-17): the whole box is one button with a real chevron; it opens the Distance sheet (chips, as the Region filter ha…
 - `rail.css`: Right rail cards (ADR 0098): overrides of the ported rail.css. No type stripe; the type is the top line's icon + label. Only History rows carry a str…

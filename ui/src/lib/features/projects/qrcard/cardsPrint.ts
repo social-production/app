@@ -1,8 +1,8 @@
 import { t } from '#lib/i18n/index.ts';
 
-import { canvasOf, drawLines, font, wrapLines } from './canvasKit.ts';
+import { canvasOf, drawLines, font, wrapLines } from '#lib/components/qr/canvasKit.ts';
 import { scanLine, drawBrandRow, drawPicture, type CardData, type Paper } from './cardParts.ts';
-import { drawQr, drawQrPanel } from './qr.ts';
+import { drawQr, drawQrPanel } from '#lib/components/qr/qr.ts';
 
 /** Print sizes at 300 dpi. */
 export const MM = 300 / 25.4;

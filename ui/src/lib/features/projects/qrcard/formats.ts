@@ -3,7 +3,7 @@ import { squareCard, storyCard } from './cardsPost.ts';
 import { flyerCard, flyerSheet, labelQr, plainQr } from './cardsPrint.ts';
 import { stickerCard, stickerPage, type StickerShape } from './cardsSticker.ts';
 import { jpegPdf } from './pdf.ts';
-import { qrSvg } from './qr.ts';
+import { qrSvg } from '#lib/components/qr/qr.ts';
 
 /** The QR card formats the Links tab offers (QR Share Cards mockup, owner 2026-11-24). */
 export type CardFormat = 'square' | 'story' | 'sticker' | 'flyer' | 'qr' | 'qr-title';

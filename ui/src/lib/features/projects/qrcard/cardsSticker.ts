@@ -1,9 +1,16 @@
 import { t } from '#lib/i18n/index.ts';
 
-import { BRAND, canvasOf, drawLines, font, roundRect, wrapLines } from './canvasKit.ts';
+import {
+  BRAND,
+  canvasOf,
+  drawLines,
+  font,
+  roundRect,
+  wrapLines,
+} from '#lib/components/qr/canvasKit.ts';
 import { drawBrandRow, type CardData } from './cardParts.ts';
 import { MM } from './cardsPrint.ts';
-import { drawQrPanel } from './qr.ts';
+import { drawQrPanel } from '#lib/components/qr/qr.ts';
 
 /** Stickers on the brand's green with 3 mm of bleed and a dashed cut line: round, 60 mm across
  * (a 66 mm page), or square, 50 mm with rounded corners (a 56 mm page), mostly code (owner,

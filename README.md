@@ -14,6 +14,10 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Profile QR code and scanner (PR #372, 2 Dec 2026, 12:38 am Melbourne):** Settings › Profile
+  shows your own QR code to save or share, and scans codes with the camera or from a photo. A
+  profile's code shows the person with Follow; a project's or event's code from its Links tab opens
+  that page.
 - **Phones ask desktops for the feed (PR #340, 2026-11-29 evening Melbourne, SEEDLESS B3, ADR
   0124):** a desktop that runs the index announces itself and answers feed asks from other
   people's devices over Holochain; a phone or light desktop with an account asks up to three of

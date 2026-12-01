@@ -200,6 +200,21 @@ frames under `project/*.dc.html`).
 - **Demo resume (`DEMO_RESUME`) is unreliable** (pages left on other URLs); after a reset run
   the scripts fresh instead.
 
+## START HERE (2026-12-01 night, cloud session): profile QR code and scanner (PR #372, **live** since 12:38 am 2 Dec Melbourne; smoked live as maya_k: settings rows, My code, a profile scan and a project scan by photo)
+- **What:** Settings › Profile gets "My QR code" and "Scan a QR code" (approved mockup
+  https://claude.ai/artifact/XreC8QNUZPoMK217mcf4S5). Both open one full-screen panel with My code | Scan
+  tabs. My code draws a sticker (picture or initial, name, the profile link as a QR with the logo) with
+  Save image and Share. Scan uses the back camera (torch where the phone has one) or "From photo".
+- **What a scan opens** (`domain/scanLink.ts`): a profile's link shows the person with Follow and Open
+  profile; any other app page (a project's, event's, request's code from its Links tab QR card, a channel,
+  community or invite) opens at once. Links count as the app's when they are this origin, the live UI
+  (`ui-production-333c`), the desktop app's origin or localhost. Other links are offered as "Open link".
+- **Decoding:** the browser's BarcodeDetector where it exists (Chrome on Android), else `jsqr` 1.4.0, loaded
+  only when the scanner opens. `qr.ts`, `canvasKit.ts` and `saveFile` moved to `components/qr/` so
+  settings can share them with the project QR cards.
+- **Checked:** `npm run check`, `npm run lint`, boundaries, sizes. In Chromium at 390 px light and dark against
+  the live seed, as maya_k: a live project link from a QR image opened that project, by photo and by
+  fake camera; tomas_b's profile code showed his card. Not checked on a real phone camera or iOS Safari.
 ## START HERE (2026-12-01 late afternoon, cloud session): log-in never forks an account (ADR 0128, `claude/restore-no-fork`)
 - **Why:** on 1 Dec the PC session's desktop log-ins with maya_k forked the account twice: the
   restore needs `restore_chain_quorum` (2) agreeing holders, live has one (the seed), and after
