@@ -37,7 +37,15 @@ export async function community(page, handle, about) {
 }
 
 /** A new proposal in `tag`'s channel; returns its URL. */
+/** DEMO_RESUME (JSON `{title: url}`): proposals an earlier run made, to carry on rather than repeat. */
+export function resumed(title) {
+  const urls = JSON.parse(process.env.DEMO_RESUME ?? '{}');
+  return urls[title] ?? null;
+}
+
 export async function propose(page, { title, text, tag, place, art }) {
+  const earlier = resumed(title);
+  if (earlier) return earlier;
   await page.goto(`${BASE}/create/project`);
   if (art) await addArt(page, ...art);
   await page.getByLabel(/^Title/).first().fill(title);
@@ -69,13 +77,20 @@ export async function joinAndSupport(page, url, title) {
   await page.waitForTimeout(1500);
 }
 
-const stage = (page) => page.locator('.feed-card-stage').first();
+const stage = (page) => page.locator('.phase-bar .segment.current .label').first();
 
 /** Founder one asks to move on, founder two votes yes; waits until the stage is not `from`. */
 export async function advancePast(ann, bob, from) {
+  if (process.env.DEMO_RESUME) {
+    // An earlier run already moved it on: carry on from where it is.
+    await bob.reload();
+    await stage(bob).waitFor({ timeout: 60_000 });
+    const now = (await stage(bob).innerText()).trim();
+    if (now !== from) return now;
+  }
   await advance(ann);
   await voteYes(bob);
-  const moved = () => bob.locator('.feed-card-stage').filter({ hasNotText: new RegExp(`^\\s*${from}\\s*$`) });
+  const moved = () => bob.locator('.phase-bar .segment.current .label').filter({ hasNotText: new RegExp(`^\\s*${from}\\s*$`) });
   await until(bob, moved, `a stage after ${from}`);
   return (await stage(bob).innerText()).trim();
 }
@@ -94,7 +109,7 @@ async function finishPlan(page, wizard, kind, { why, step, detail }) {
 /** A production plan (makes the proposal a project). */
 export async function productionPlan(page, plan) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Production plan');
   const wizard = page.getByRole('dialog', { name: 'Production plan' });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -111,7 +126,7 @@ export async function productionPlan(page, plan) {
 /** An operations plan that takes requests (makes the proposal a service). */
 export async function operationsPlan(page, plan) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Operations plan');
   const wizard = page.getByRole('dialog', { name: 'Operations plan' });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();

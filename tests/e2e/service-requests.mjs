@@ -39,7 +39,7 @@ await advanceTo(ann, bob, 'Plan');
 log('the founders moved the proposal to its Plan phase');
 
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await addPlan(ann, 'Operations plan');
 const wizard = ann.getByRole('dialog', { name: 'Operations plan' });
 const nextPlan = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -66,7 +66,7 @@ log(`ann filed an operations plan that takes requests (${mode})`);
 
 /** Rate every criterion "Support" and vote Yes; waits for `yes` votes on the card. */
 async function assessPlan(page, yes) {
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await page.locator('.plan-card', { hasText: planTitle }).click();
   await reviewPlan(page);
   await page.locator('.plan-card', { hasText: `${yes} yes` }).waitFor({ timeout: 120_000 });
@@ -86,7 +86,7 @@ const request = cleo.getByRole('button', { name: 'Request', exact: true });
 for (let i = 0; i < 20; i++) {
   await cleo.goto(projectUrl);
   await cleo.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
-  await cleo.getByRole('tab', { name: 'Participation' }).click();
+  await cleo.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   if (await request.waitFor({ timeout: 10_000 }).then(() => true, () => false)) break;
   if (i === 19) throw new Error('no "Request service" button: the plan did not switch requests on');
 }

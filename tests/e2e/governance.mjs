@@ -63,7 +63,7 @@ async function until(page, locator, what) {
 /** Vote Yes on the open proposal. Edits and updates are voted on in the Details tab's dock,
  * phase moves in the Take part tab's (as on web). */
 async function voteYes(page, tab) {
-  const vote = () => page.getByRole('button', { name: 'Vote', exact: true });
+  const vote = () => page.getByRole('button', { name: /^Vote: / });
   await page.keyboard.press('Escape'); // a plan sheet left open would cover the tabs
   for (let i = 0; ; i++) {
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
@@ -125,7 +125,7 @@ await bob.goto(projectUrl);
 log('the feed card shows the update as Latest');
 
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.screenshot({ path: `${shots}/take-part-proposal-390.png` });
 assert.deepEqual(await ann.locator('[role=tab][aria-selected=true]').allInnerTexts(), ['Take part']);
 
@@ -145,7 +145,7 @@ async function rateValue(page) {
 }
 await rateValue(ann);
 await until(bob, () => bob.locator('.value-card', { hasText: valueLabel }), 'the value');
-await bob.getByRole('tab', { name: 'Participation' }).click();
+await bob.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await rateValue(bob);
 await bob.locator('.value-card .value-average[aria-label="Community average: 8/10"]').waitFor({ timeout: 120_000 });
 await ann.screenshot({ path: `${shots}/take-part-values-390.png` });
@@ -153,7 +153,7 @@ log('a value was added and both founders rated it');
 
 await advance(ann);
 await voteYes(bob, 'Participation');
-const planStage = () => bob.locator('.feed-card-stage', { hasText: /^\s*Plan\s*$/ });
+const planStage = () => bob.locator('.phase-bar .segment.current .label', { hasText: /^\s*Plan\s*$/ });
 await until(bob, planStage, 'the phase move');
 log('the proposal moved to its Plan phase');
 
@@ -161,7 +161,7 @@ log('the proposal moved to its Plan phase');
 // as a productive project.
 const planTitle = `Saturday workshop ${stamp}`;
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await addPlan(ann, 'Production plan');
 const wizard = ann.getByRole('dialog', { name: 'Production plan' });
 await wizard.getByLabel(/^Title/).first().fill(planTitle);
@@ -195,7 +195,7 @@ async function assess(page, yes, fromRail = false) {
     await row().getByRole('button', { name: 'Assess', exact: true }).click();
     await page.getByRole('dialog', { name: planTitle }).waitFor({ timeout: 120_000 });
   } else {
-    await page.getByRole('tab', { name: 'Participation' }).click();
+    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     await page.locator('.plan-card', { hasText: planTitle }).click();
   }
   const kinds = await reviewPlan(page);
@@ -211,18 +211,18 @@ await until(bob, () => bob.locator('.plan-card.leading', { hasText: planTitle })
 log('both rated and approved the plan; it leads');
 
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.screenshot({ path: `${shots}/take-part-plan-390.png` });
 await advance(ann);
 await voteYes(bob, 'Participation');
-const pastPlan = () => bob.locator('.feed-card-stage').filter({ hasNotText: /^\s*(Plan|Proposal)\s*$/ });
+const pastPlan = () => bob.locator('.phase-bar .segment.current .label').filter({ hasNotText: /^\s*(Plan|Proposal)\s*$/ });
 await until(bob, pastPlan, 'the move past the plan');
 assert.equal(await bob.locator('.context-panel .feed-lead-meta .surface-type-label').innerText(), 'Project');
 log('the approved production plan made it a productive project as it left the Plan phase');
 
 // M3c: web's Phase menu → Return to an earlier phase; the other founder's vote sends it back.
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.getByRole('button', { name: 'Phase', exact: true }).click();
 const returning = ann.getByRole('dialog', { name: 'Where should this go next?' });
 await returning.getByRole('radio', { name: /^Return to Plan/ }).click();

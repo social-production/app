@@ -44,7 +44,7 @@ log('the founders moved the proposal to its Plan phase');
 
 // Ann's production plan picks web's Software type and names the official repository.
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await addPlan(ann, 'Production plan');
 const wizard = ann.getByRole('dialog', { name: 'Production plan' });
 const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -65,7 +65,7 @@ await ann.locator('.plan-card', { hasText: planTitle }).waitFor({ timeout: 60_00
 
 /** Rate every criterion "Support" and vote Yes; waits for `yes` votes on the card. */
 async function assessPlan(page, yes) {
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await page.locator('.plan-card', { hasText: planTitle }).click();
   await reviewPlan(page);
   await page.locator('.plan-card', { hasText: `${yes} yes` }).waitFor({ timeout: 120_000 });
@@ -83,7 +83,7 @@ async function panel(page, locator, what) {
   for (let i = 0; i < 40; i++) {
     await page.goto(projectUrl);
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
-    await page.getByRole('tab', { name: 'Participation' }).click();
+    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     if (await locator().waitFor({ timeout: 5_000 }).then(() => true, () => false)) return;
     await page.waitForTimeout(3000);
   }
@@ -212,7 +212,7 @@ await card('Merge capability change').filter({ hasText: '1 yes' }).waitFor({ tim
 await card('Merge confirmation').waitFor({ timeout: 60_000 });
 log('bob asked for merge capability and ann voted on it from her rail');
 await ann.screenshot({ path: `${out}/software-history-390.png` });
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.getByText('Past activity').click();
 await ann.locator('.unified-history .history-card', { hasText: 'Merge confirmation' }).waitFor();
 log('History and Past activity list the software decisions');

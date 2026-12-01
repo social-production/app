@@ -23,9 +23,9 @@ export async function signInFounders(viewport) {
  * Plan phase (ADR 0059: public events start as typeless proposals) and supports it; founder
  * two joins and supports it. Returns its URL. */
 export async function createEvent(ann, bob, title, art, about = 'Weed, mulch and share lunch.', tag = null) {
-  await ann.goto(BASE);
-  await ann.getByRole('button', { name: 'Create', exact: true }).click();
-  await ann.getByRole('menuitem', { name: /Proposal/ }).click();
+  const earlier = JSON.parse(process.env.DEMO_RESUME ?? '{}')[title];
+  if (earlier) return earlier;
+  await ann.goto(`${BASE}/create/project`);
   if (art) await addArt(ann, ...art);
   await ann.getByLabel(/^Title/).first().fill(title);
   await ann.getByLabel('What do you propose?').fill(about);
@@ -56,11 +56,11 @@ export async function until(page, locator, what) {
 
 /** Vote Yes on the open phase move in the Take part tab's dock. */
 export async function voteYes(page) {
-  const vote = () => page.getByRole('button', { name: 'Vote', exact: true });
+  const vote = () => page.getByRole('button', { name: /^Vote: / });
   await page.keyboard.press('Escape');
   for (let i = 0; ; i++) {
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
-    await page.getByRole('tab', { name: 'Participation' }).click();
+    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     if (await vote().count()) break;
     if (i >= 40) throw new Error('timed out waiting for an open proposal');
     await page.waitForTimeout(3000);
@@ -72,8 +72,14 @@ export async function voteYes(page) {
 
 /** web's Phase ▾ menu: "Advance to …" with a reason. */
 export async function advance(page) {
+  // A phase vote an earlier run opened is still open, so Phase can't start another (DEMO_RESUME).
+  if (process.env.DEMO_RESUME) return advanceOnce(page).catch(() => {});
+  return advanceOnce(page);
+}
+
+async function advanceOnce(page) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await page.getByRole('button', { name: 'Phase', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: 'Where should this go next?' });
   await sheet.getByRole('radio', { name: /^Advance to / }).click();
@@ -89,9 +95,14 @@ export async function advance(page) {
 
 /** Founder one advances, founder two votes yes; waits for the event to show `stage`. */
 export async function advanceTo(ann, bob, stage) {
+  if (process.env.DEMO_RESUME) {
+    await bob.reload();
+    const current = bob.locator('.phase-bar .segment.current .label', { hasText: stage });
+    if (await current.waitFor({ timeout: 30_000 }).then(() => true, () => false)) return;
+  }
   await advance(ann);
   await voteYes(bob);
-  await until(bob, () => bob.locator('.feed-card-stage', { hasText: stage }), stage);
+  await until(bob, () => bob.locator('.phase-bar .segment.current .label', { hasText: stage }), stage);
 }
 
 const isoDay = (d) =>
@@ -102,7 +113,7 @@ export const daysFromNow = (n) => isoDay(new Date(Date.now() + n * 24 * 60 * 60 
  * times, place, support, one stage, review; submits it. */
 export async function filePlan(page, { title, date, range, start, finish, place }) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Event plan');
   const wizard = page.getByRole('dialog', { name: /^Event plan$/i });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -135,7 +146,7 @@ export async function filePlan(page, { title, date, range, start, finish, place 
 
 /** Rate every criterion "Support" and vote Yes; waits for `yes` votes on the card. */
 export async function assess(page, planTitle, yes) {
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await page.locator('.plan-card', { hasText: planTitle }).click();
   await reviewPlan(page);
   await page.locator('.plan-card', { hasText: `${yes} yes` }).waitFor({ timeout: 120_000 });
