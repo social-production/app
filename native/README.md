@@ -8,6 +8,8 @@ Built on Holochain's official [runtime-tauri](https://github.com/holochain/runti
 2. When the conductor is ready, the main window opens on `ui/build`, unbound. The UI asks
    `account_state` (`src/account.rs`): with no account it shows Sign up / Log in, and
    `open_account` installs the bundled hApp (`include_bytes!`) for the phrase's agent (ADR 0090).
+   A log-in first sends `account_retirement` to the gateways, then restores with one holder
+   enough and waits until the history arrives; it never starts a second chain (ADR 0128).
 3. The plugin injects `__HC_TAURI_HOLOCHAIN__`. The UI connects with `AppWebsocket.connect()` over
    Tauri IPC and the plugin signs zome calls. No websocket or admin port is opened.
 

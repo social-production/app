@@ -113,6 +113,9 @@ export const gatewayApi = {
     post<{ saved: boolean }>(g, '/account/passkey/finish', body),
   retire: (g: string, body: { agent: string; at: number; signature: number[] }) =>
     post<{ retired: boolean }>(g, '/account/retire', body),
+  /** Whether the network has an account for `agent`; null while the node can't tell yet. */
+  known: (g: string, agent: string) =>
+    get<{ known: boolean | null }>(g, '/account/known', { agent }),
   resume: (g: string, signingKey: number[]) => post<Resumed>(g, '/session/resume', { signingKey }),
   cells: (g: string, body: CellsBody) => post<{ granted: number }>(g, '/session/cells', body),
   pushKey: (g: string) => get<{ publicKey: string }>(g, '/push/key', {}),

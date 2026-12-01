@@ -41,6 +41,7 @@ pub fn run() {
         )
         .plugin(tauri_plugin_notification::init())
         .invoke_handler(tauri::generate_handler![
+            account::account_retirement,
             account::account_state,
             account::open_account,
             account::sign_out,

@@ -5,6 +5,13 @@ use url2::Url2;
 
 pub const DEVICE_SEED_LAIR_TAG: &str = "device-seed";
 
+/// Peers that must agree on a chain head before a log-in restores it (Social Production,
+/// ADR 0128). Holochain's default of 2 never completes on a network where one node (the seed,
+/// or one desktop) holds a person's history, and every record is signed by the person's own
+/// key, so one holder can't invent history; a log-in retires hosted copies first, so the
+/// holder's head is the final one.
+pub const RESTORE_CHAIN_QUORUM: u8 = 1;
+
 #[derive(Clone, Debug)]
 pub struct RuntimeConfig {
     /// Path where conductor data is stored
@@ -48,6 +55,7 @@ impl From<RuntimeConfig> for ConductorConfig {
             data_root_path: Some(val.data_root_path.clone().into()),
             keystore: KeystoreConfig::LairServerInProc { lair_root: None },
             network: val.network.into(),
+            restore_chain_quorum: RESTORE_CHAIN_QUORUM,
             ..Self::default()
         }
     }

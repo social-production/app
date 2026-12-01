@@ -7,6 +7,7 @@ import { saveProfile, viewer } from './people.ts';
 export {
   ACCOUNT_MOVED,
   addPasskey,
+  cancelLogIn,
   confirmationPositions,
   connect,
   devicePasskeysAvailable,
@@ -14,6 +15,7 @@ export {
   GatewayError,
   inNativeApp,
   newPhrase,
+  NoAccountError,
   phraseIsValid,
   signInWithPasskey,
   signInWithPhrase,

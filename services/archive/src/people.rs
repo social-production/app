@@ -45,6 +45,17 @@ impl PeopleIndex {
         rank(&self.0.read().await, query, limit)
     }
 
+    /// Whether the directory has a profile for `agent`; `None` until the first round has
+    /// filled the index (right after a start), when nobody can tell yet. A log-in uses it to
+    /// tell a phrase with an account here from one without (ADR 0128).
+    pub async fn knows(&self, agent: &str) -> Option<bool> {
+        let people = self.0.read().await;
+        if people.is_empty() {
+            return None;
+        }
+        Some(people.iter().any(|p| p.agent == agent))
+    }
+
     /// Everyone a bot review paused, for web's "Paused" badge on author lines.
     pub async fn paused(&self) -> Vec<String> {
         let people = self.0.read().await;
