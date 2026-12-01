@@ -182,6 +182,24 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01 night, cloud session): pins (ADR 0129, `claude/scope-pins`), #platform polish, the reset's lessons
+- **Merged today after ADR 0126 (#368, 5:39 pm, projects reset):** #369 (7:46 pm): #platform's
+  source link under its description, the pinned Network software as the feed's first card with
+  the chats' pin mark beside ⋯, a repository row on every software card, no "Network vote"
+  label, #platform off the left rail's Channels list, and guests may read `governance.software`.
+- **ADR 0129 on `claude/scope-pins` (projects reset, owner: "Reset now"):** `Edit.pins`
+  (at most 3 listing hashes), `Charter.pins` set only by passed edits, the Platform takes pin
+  edits only (open votes via `sp_scope::votes_open`), `None` on #platform = the Network
+  software. UI: Pin/Unpin in a card's ⋯ menu in a scope feed (`cardPins` context), pinned cards
+  lead the feed (`ScopePins`), "Change pins" vote sheet. Scenario `pins.rs` (2 tests).
+- **Lesson again: a projects reset wipes every account the seed hosts** (names, threads,
+  messages), not just projects. Reseed after it: `founders.cjs`, then `demo-content.mjs` and
+  `demo-melbourne.mjs` from `claude/e2e-new-dock` (the scripts there know the 30 Nov dock: the
+  `Vote: …` row, `.phase-bar .segment.current`, the Take part tab, `/create/project`). Then a
+  founder opens #platform so the Network software is founded.
+- **Demo resume (`DEMO_RESUME`) is unreliable** (pages left on other URLs); after a reset run
+  the scripts fresh instead.
+
 ## START HERE (2026-12-01 late afternoon, cloud session): log-in never forks an account (ADR 0128, `claude/restore-no-fork`)
 - **Why:** on 1 Dec the PC session's desktop log-ins with maya_k forked the account twice: the
   restore needs `restore_chain_quorum` (2) agreeing holders, live has one (the seed), and after
