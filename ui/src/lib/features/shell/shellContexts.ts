@@ -4,7 +4,7 @@ import { provideQuoteSource } from '#lib/components/cards/quoteSource.ts';
 import { providePlaceOnMap } from '#lib/components/map/placeOnMap.ts';
 import { provideShareLink } from '#lib/components/overlay/shareLink.ts';
 import { postPhotoUrl, postPhotos, voteComment } from '#lib/services/discussions.ts';
-import { quotedSpace } from '#lib/services/profileNotes.ts';
+import { quotedSpace, spacePictureHash } from '#lib/services/profileNotes.ts';
 import {
   SCOPE_PICTURES,
   SPACE_PICTURES,
@@ -31,7 +31,7 @@ export function provideShellContexts(): void {
   provideAvatars();
   providePlaceOnMap({ show: (label, select) => openPlaceOnMap(label, null, select ?? null) });
   providePostPhotoSource({ list: postPhotos, url: postPhotoUrl });
-  provideQuoteSource({ summary: quotedSpace });
+  provideQuoteSource({ summary: quotedSpace, picture: spacePictureHash });
   provideCommentLike({ vote: voteComment });
   provideShareLink({ open: (subject) => (shareHost.subject = subject) });
 }

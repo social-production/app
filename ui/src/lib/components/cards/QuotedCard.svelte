@@ -1,9 +1,9 @@
 <script lang="ts">
-  import SurfaceTypeLabel from '#lib/components/rail/SurfaceTypeLabel.svelte';
   import { spaceKind } from '#lib/domain/commentNotes.ts';
   import { tagRef } from '#lib/domain/scopes.ts';
 
   import { quoteSource, type QuotedSpace } from './quoteSource.ts';
+  import SpaceGlyph from './SpaceGlyph.svelte';
 
   import '#lib/components/styles/ux/quotecard.css';
 
@@ -30,7 +30,7 @@
   <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a path written in the post -->
   <a class="quoted-link" {href} onclick={(e) => e.stopPropagation()}>
     <span class="quoted-glyph"
-      ><SurfaceTypeLabel projectMode={space?.mode ?? 'productive'} feedGlyph /></span
+      ><SpaceGlyph mode={space?.mode ?? 'productive'} seed={space?.seed} /></span
     >
     <span class="quoted-copy">
       <small>{scope ? `${scope} · ` : ''}{spaceKind(space?.mode ?? 'productive')}</small>

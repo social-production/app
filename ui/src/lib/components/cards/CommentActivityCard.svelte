@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
-  import SurfaceTypeLabel from '#lib/components/rail/SurfaceTypeLabel.svelte';
+  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { inChat, spaceKind, type CommentActivity } from '#lib/domain/commentNotes.ts';
   import { tagRef } from '#lib/domain/scopes.ts';
   import { describeUpdate, relativeCompact } from '#lib/domain/time.ts';
@@ -11,15 +12,16 @@
   import { commentLike } from './commentLike.ts';
   import CommentPills from './CommentPills.svelte';
   import FeedSurface from './FeedSurface.svelte';
+  import SpaceGlyph from './SpaceGlyph.svelte';
   import { spaceHref } from './spaceHref.ts';
 
   import '#lib/components/styles/cards.css';
 
   /**
-   * A comment in a feed (Profiles and Comments mockups §3, ADR 0107): the comment is the row
-   * (with its author's photo) and what it was on hangs underneath as a small quoted card, so
-   * no "x commented" line or Reply/Share row is needed (owner, 2026-11-23). Tapping the row
-   * opens the comment in its space.
+   * A comment in a feed (ADR 0107), as a reply thread (Comment vs Quote Cards, option D; owner,
+   * 1 Dec): what it was written on sits above it with its picture, joined to the author's photo
+   * by a thread line, so it never looks like a quote post's card. A comment in a project's,
+   * event's or request's chat says Chat there, names whom it replied to, and opens the chat.
    */
   interface Props {
     comment: CommentActivity;
@@ -36,14 +38,32 @@
       : `${space}?comment=${encodeURIComponent(comment.message)}`) as ResolvedPathname,
   );
   const scope = $derived(comment.space.tag ? tagRef(comment.space.tag).label : '');
+  const chat = $derived(inChat(comment.space.mode));
 
   // A thread's or post's comment carries the feed rows' replies · votes · share row (owner,
   // 2026-11-24).
   const voter = commentLike();
 </script>
 
-<div class="comment-activity-card">
+<div class="comment-activity-card thread-reply">
   <FeedSurface {href} tone="personal" accent={null}>
+    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- spaceHref resolves it -->
+    <a class="comment-parent" href={space}>
+      <span class="comment-parent-col">
+        <span class="comment-quote-glyph"
+          ><SpaceGlyph mode={comment.space.mode} seed={comment.space.seed} /></span
+        >
+        <span class="comment-thread-line" aria-hidden="true"></span>
+      </span>
+      <span class="comment-quote-copy">
+        <small
+          >{scope ? `${scope} · ` : ''}{spaceKind(comment.space.mode)}{#if chat}
+            <span class="comment-chat-tag"><ToolbarIcon name="message" />{t('Chat')}</span
+            >{/if}</small
+        >
+        <strong>{comment.space.title}</strong>
+      </span>
+    </a>
     <div class="post-row">
       <AvatarBadge name={comment.authorName} agent={comment.author} />
       <div class="post-main">
@@ -57,17 +77,12 @@
             >{relativeCompact(comment.createdAt)}</span
           >
         </div>
+        {#if comment.replyToName}
+          <p class="comment-reply-to">
+            <ToolbarIcon name="reply" />{t('Replying to')} <strong>{comment.replyToName}</strong>
+          </p>
+        {/if}
         <p class="comment-excerpt">{comment.excerpt}</p>
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- spaceHref resolves it -->
-        <a class="comment-quote" href={space}>
-          <span class="comment-quote-glyph"
-            ><SurfaceTypeLabel projectMode={comment.space.mode} feedGlyph /></span
-          >
-          <span class="comment-quote-copy">
-            <small>{scope ? `${scope} · ` : ''}{spaceKind(comment.space.mode)}</small>
-            <strong>{comment.space.title}</strong>
-          </span>
-        </a>
         {#if comment.counts}
           <div class="comment-activity-acts">
             <CommentPills
@@ -83,6 +98,9 @@
               shareTitle={`${comment.authorName}: ${comment.excerpt}`}
             />
           </div>
+        {:else if chat}
+          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- built from spaceHref -->
+          <a class="comment-open-chat" {href}><ToolbarIcon name="message" />{t('Open in chat')}</a>
         {/if}
       </div>
     </div>

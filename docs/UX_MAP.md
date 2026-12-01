@@ -313,7 +313,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/cards/`
 
 - `CardFacts.svelte`: A feed card's when and where (owner, 2026-11-15):
-- `CommentActivityCard.svelte`: A comment in a feed (Profiles and Comments mockups §3, ADR 0107):
+- `CommentActivityCard.svelte`: A comment in a feed (ADR 0107), as a reply thread (Comment vs Quote Cards, option D; owner, 1 Dec):
 - `CommentPills.svelte`: A comment's actions, the same soft pills as its thread's or post's own row (owner, 2026-11-24):
 - `ContentMetaRow.svelte`: web's ContentMetaRow: author · members · clock (or loudspeaker once updated).
 - `CountPill.svelte`: web's CountPill: an icon and a compact count; `label` ("3 comments") is read aloud.
@@ -337,6 +337,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `QuotedCard.svelte`: The quoted card under a quote post's words (Owner Notes Mockups §6), drawn like the card under a comment on a profile (`CommentActivityCard`).
 - `SignalStrip.svelte`: web's VoteStrip in signals mode: ▲ support · favorability % · ▼ oppose. Clicking your current stance withdraws it. Counts update at once and roll bac…
 - `SpaceCard.svelte`: web's PublicFeedCard: the card for a space's mode (project, event, help request, thread).
+- `SpaceGlyph.svelte`: The small square that names a space on a comment or quoted card:
 - `ThreadCard.svelte`: web's public-feed ThreadCard (ADR 0070): its channel and community tags, the title, the body, votes and comments. web's ⋮ report menu comes with mode…
 - `VoteStrip.svelte`: web's VoteStrip in votes mode: ▲ count ▼. A help request's votes are its Support/Oppose signals (ADR 0067), so the count is support minus opposition;…
 

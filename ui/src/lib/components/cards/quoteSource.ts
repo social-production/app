@@ -8,10 +8,13 @@ export interface QuotedSpace {
   title: string;
   mode: CharterMode;
   tag: string | null;
+  seed?: string;
 }
 
 export interface QuoteSource {
   summary: (id: string) => Promise<QuotedSpace | null>;
+  /** The space's own picture hash (ADR 0117), or null: shown in place of its type's glyph. */
+  picture?: (seed: string, mode: CharterMode) => Promise<string | null>;
 }
 
 const KEY = Symbol('quote-source');
