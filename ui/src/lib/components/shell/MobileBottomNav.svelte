@@ -15,7 +15,7 @@
     tabs: Tab[];
     moreActive?: boolean;
     collapsed?: boolean;
-    /** Signed out: a Sign up pill in the middle of the bar (Detail Pages Cleanup §4). */
+    /** Signed out: Sign up in the middle of the bar, a plain icon cell like the rest (ADR 0126). */
     signUpHref?: ResolvedPathname | null;
     /** Signed in: + sits in the middle of the bar and opens the create menu (owner, 2026-11-30). */
     onCreate?: (() => void) | null;
@@ -85,7 +85,14 @@
   <!-- eslint-enable svelte/no-navigation-without-resolve -->
   {#if signUpHref}
     <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the shell -->
-    <a class="bottom-nav-signup" href={signUpHref} onclick={onNavigate}>{t('Sign up')}</a>
+    <a
+      class="bottom-nav-item bottom-nav-signup"
+      href={signUpHref}
+      aria-label={t('Sign up')}
+      title={t('Sign up')}
+      onclick={onNavigate}
+      ><span class="bottom-nav-icon" aria-hidden="true"><ToolbarIcon name="person-plus" /></span></a
+    >
   {/if}
 
   <button
@@ -178,18 +185,6 @@
       transform 0.12s ease;
   }
 
-  .bottom-nav-signup {
-    flex: 1.4 1 0;
-    display: grid;
-    place-items: center;
-    border-radius: 0;
-    background: var(--brand);
-    color: var(--on-brand, var(--page-bg));
-    font-size: 15px;
-    font-weight: 700;
-    text-decoration: none;
-  }
-
   /* Signed out there are only three buttons (owner, 2026-11-19: "unsigned in, the feed dock is
      still huge"): a compact capsule in the middle, not one spanning the screen. */
   .mobile-bottom-nav.guest {
@@ -208,22 +203,15 @@
   }
 
   .mobile-bottom-nav.guest .bottom-nav-item {
-    min-width: 56px;
+    min-width: 72px;
   }
 
   /* The capsule's round end eats into the last segment: More gets room so ⋯ stays clear. */
   .mobile-bottom-nav.guest .bottom-nav-item:last-child {
-    min-width: 66px;
-    padding-right: 10px;
+    min-width: 80px;
+    padding-right: 8px;
   }
 
-  .mobile-bottom-nav.guest .bottom-nav-signup {
-    padding: 0 24px;
-    font-size: 14.5px;
-    white-space: nowrap;
-  }
-
-  .bottom-nav-signup:active,
   .bottom-nav-item:active {
     filter: brightness(0.94);
   }
