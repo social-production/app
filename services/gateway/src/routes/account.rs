@@ -136,10 +136,7 @@ pub struct Known {
 /// `GET /account/known?agent=`: whether this network has an account for `agent`, so the
 /// desktop app can ask before it would start a new chain under an existing key (ADR 0128).
 /// Public: profiles are public already.
-pub async fn known(
-    State(state): State<AppState>,
-    Query(q): Query<KnownQuery>,
-) -> ApiResult<Known> {
+pub async fn known(State(state): State<AppState>, Query(q): Query<KnownQuery>) -> ApiResult<Known> {
     if state.store.person_exists(&q.agent).await? {
         return Ok(Json(Known { known: Some(true) }));
     }

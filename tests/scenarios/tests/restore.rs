@@ -13,7 +13,6 @@ use holochain::prelude::*;
 use holochain::sweettest::{
     SweetAgents, SweetConductor, SweetConductorConfig, SweetLocalRendezvous,
 };
-use holochain_types::app::{AppStatus, DisabledAppReason};
 
 mod common;
 
@@ -30,9 +29,11 @@ struct Seed {
 async fn seed_with_alice() -> Seed {
     let rendezvous = SweetLocalRendezvous::new().await;
     let dna = common::load_dna("directory").await;
-    let mut conductor =
-        SweetConductor::from_config_rendezvous(SweetConductorConfig::rendezvous(true), rendezvous.clone())
-            .await;
+    let mut conductor = SweetConductor::from_config_rendezvous(
+        SweetConductorConfig::rendezvous(true),
+        rendezvous.clone(),
+    )
+    .await;
     // Someone else stays hosted, so the seed keeps the network's data once alice moves.
     conductor
         .setup_app("keeper", std::slice::from_ref(&dna))
@@ -46,8 +47,12 @@ async fn seed_with_alice() -> Seed {
     conductor.declare_full_storage_arcs(dna.dna_hash()).await;
     let cell = app.into_cells().remove(0);
     let zome = cell.zome("health");
-    let _: ActionHash = conductor.call(&zome, "post_heartbeat", "one".to_string()).await;
-    let last: ActionHash = conductor.call(&zome, "post_heartbeat", "two".to_string()).await;
+    let _: ActionHash = conductor
+        .call(&zome, "post_heartbeat", "one".to_string())
+        .await;
+    let last: ActionHash = conductor
+        .call(&zome, "post_heartbeat", "two".to_string())
+        .await;
     let record: Option<Record> = conductor.call(&zome, "get_heartbeat", last).await;
     let head = record.expect("alice's heartbeat").action().action_seq();
     // The log-in retires the hosted copy first (`/account/retire`): it uninstalls alice here.
@@ -56,7 +61,13 @@ async fn seed_with_alice() -> Seed {
         .uninstall_app(&"alice".to_string(), true)
         .await
         .expect("retire alice's hosted copy");
-    Seed { conductor, alice, head, dna, rendezvous }
+    Seed {
+        conductor,
+        alice,
+        head,
+        dna,
+        rendezvous,
+    }
 }
 
 /// A new desktop with alice's key (her phrase) and `quorum`, restoring her app.
@@ -107,14 +118,23 @@ async fn a_log_in_restores_from_the_one_node_that_holds_the_history() {
         }
         tokio::time::sleep(Duration::from_millis(500)).await;
     }
-    assert!(restored, "the restore never finished: {:?}", status(&b).await);
+    assert!(
+        restored,
+        "the restore never finished: {:?}",
+        status(&b).await
+    );
     b.enable_app("sp".to_string()).await.expect("enable");
     // The desktop carries on from the seed's head: no second chain.
     let cell_id = CellId::new(seed.dna.dna_hash().clone(), seed.alice.clone());
     let cell = b.get_sweet_cell(cell_id).expect("alice's cell");
-    let next: ActionHash = b.call(&cell.zome("health"), "post_heartbeat", "three".to_string()).await;
+    let next: ActionHash = b
+        .call(&cell.zome("health"), "post_heartbeat", "three".to_string())
+        .await;
     let record: Option<Record> = b.call(&cell.zome("health"), "get_heartbeat", next).await;
-    assert_eq!(record.expect("new heartbeat").action().action_seq(), seed.head + 1);
+    assert_eq!(
+        record.expect("new heartbeat").action().action_seq(),
+        seed.head + 1
+    );
     b.shutdown().await;
     let mut seed = seed;
     seed.conductor.shutdown().await;
