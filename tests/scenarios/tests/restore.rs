@@ -117,7 +117,7 @@ async fn status(conductor: &SweetConductor) -> AppStatus {
 /// The production setting (`RESTORE_CHAIN_QUORUM`, the gateway's `restore_chain_quorum`).
 #[tokio::test(flavor = "multi_thread")]
 async fn a_log_in_restores_from_the_one_node_that_holds_the_history() {
-    let seed = seed_with_alice().await;
+    let seed = Box::pin(seed_with_alice()).await;
     let mut b = desktop(&seed, 1).await;
     let mut restored = false;
     for _ in 0..240 {
@@ -152,7 +152,7 @@ async fn a_log_in_restores_from_the_one_node_that_holds_the_history() {
 /// Holochain's default of 2 is why logging in forked on 1 Dec: with one holder it never ends.
 #[tokio::test(flavor = "multi_thread")]
 async fn the_default_quorum_never_finishes_with_one_holder() {
-    let seed = seed_with_alice().await;
+    let seed = Box::pin(seed_with_alice()).await;
     let mut b = desktop(&seed, 2).await;
     tokio::time::sleep(Duration::from_mins(1)).await;
     assert_eq!(status(&b).await, AppStatus::AwaitingRestore);
