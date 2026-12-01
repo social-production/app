@@ -161,3 +161,6 @@ export function defaultTimes(
   if (new Date(`${iso}T18:00`).getTime() < now.getTime()) return nextHour();
   return { scheduledAt: `${iso}T18:00`, endsAt: `${iso}T19:00` };
 }
+
+/** The wall-clock day (YYYY-MM-DD) an activity starts on, as the calendar shows it. */
+export const dayOfActivity = (a: { startsAt: number }): string => isoOf(new Date(w(a.startsAt)));
