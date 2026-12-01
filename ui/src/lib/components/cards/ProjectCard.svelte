@@ -10,6 +10,7 @@
   import FeedCardTop from './FeedCardTop.svelte';
   import FeedSurface from './FeedSurface.svelte';
   import NextSession from './NextSession.svelte';
+  import RepositoryRow from './RepositoryRow.svelte';
   import SignalStrip from './SignalStrip.svelte';
 
   /** web's public-feed ProjectCard (classes styled by styles/cards.css, `.project-card`). */
@@ -18,9 +19,11 @@
     onSignal: (next: Stance | null) => Promise<void>;
     /** Home's \"Maya Kim proposed this\" line. */
     context?: FeedContext | null;
+    /** Pinned at the top of a channel's or community's feed. */
+    pinned?: boolean;
   }
 
-  let { card, onSignal, context = null }: Props = $props();
+  let { card, onSignal, context = null, pinned = false }: Props = $props();
 
   const href = $derived(resolve('/projects/[id]', { id: card.id }));
 
@@ -41,10 +44,12 @@
       mode={card.mode}
       createdAt={card.createdAt}
       updatedAt={card.lastActivityAt}
-      distanceKm={card.distanceKm ?? null}><CardReport {card} {href} /></FeedCardTop
+      distanceKm={card.distanceKm ?? null}
+      {pinned}><CardReport {card} {href} /></FeedCardTop
     >
     <a class="title" href={resolve('/projects/[id]', { id: card.id })}>{card.title}</a>
     <p class="summary">{card.summary}</p>
+    {#if card.subtype === 'software'}<RepositoryRow id={card.id} />{/if}
     {#if card.latestUpdate}
       <p class="latest-summary">Latest: {card.latestUpdate}</p>
     {/if}

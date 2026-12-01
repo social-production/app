@@ -39,8 +39,10 @@ export const scopeHref = (s: Scope): ResolvedPathname =>
     ? resolve('/channels/[slug]', { slug: s.slug })
     : resolve('/communities/[slug]', { slug: s.slug });
 
-/** The left rail's links to the scopes you joined. */
+/** The left rail's links to the scopes you joined. #platform has its own row above them. */
 export const railLinks = (
   scopes: Scope[],
 ): { href: ResolvedPathname; label: string; imageUrl: string | null }[] =>
-  scopes.map((s) => ({ href: scopeHref(s), label: s.handle, imageUrl: s.pictureUrl ?? null }));
+  scopes
+    .filter((s) => !(s.kind === 'channel' && s.slug === 'platform'))
+    .map((s) => ({ href: scopeHref(s), label: s.handle, imageUrl: s.pictureUrl ?? null }));

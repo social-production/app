@@ -52,7 +52,7 @@
     </p>
   {/if}
   {#if isNetworkVote(charter.tags)}
-    <p class="network-vote-line">{t('Network vote: anyone can vote')}</p>
+    <p class="network-vote-line">{t('Anyone can vote on #platform projects')}</p>
   {/if}
 
   {#if move}

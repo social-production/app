@@ -335,6 +335,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProjectActivityCard.svelte`: web's `ProjectActivityCard`: an upcoming project activity in the Region feed. The wrapper carries the ported styles' root class (web's were scoped to…
 - `ProjectCard.svelte`: web's public-feed ProjectCard (classes styled by styles/cards.css, `.project-card`).
 - `QuotedCard.svelte`: The quoted card under a quote post's words (Owner Notes Mockups §6), drawn like the card under a comment on a profile (`CommentActivityCard`).
+- `RepositoryRow.svelte`: A software space's site on its card (owner, 1 Dec, mockup option C):
 - `SignalStrip.svelte`: web's VoteStrip in signals mode: ▲ support · favorability % · ▼ oppose. Clicking your current stance withdraws it. Counts update at once and roll bac…
 - `SpaceCard.svelte`: web's PublicFeedCard: the card for a space's mode (project, event, help request, thread).
 - `SpaceGlyph.svelte`: The small square that names a space on a comment or quoted card:
@@ -689,7 +690,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `CommunityInvitePanel.svelte`: web's CommunityInvitePanel for a private community:
 - `CreateScope.svelte`: web's CreateChannelPage and CreateCommunityPage:
-- `PlatformSoftware.svelte`: #platform's Source code link and its pinned Network software service (ADR 0126):
+- `PlatformSource.svelte`: #platform's Source code line under its description (owner, 1 Dec, mockup option B):
 - `ScopeDecisionCard.svelte`: One scope decision as a card (Channel Pictures mockups §3):
 - `ScopeHeader.svelte`: A channel's, community's or the Platform's header (Remaining Screens, 3; Channel Pictures mockups §1), the same shape as a profile:
 - `ScopePage.svelte`: web's DirectoryFeedLayout + ScopeDirectoryHeader for a channel or community (ADR 0068):
