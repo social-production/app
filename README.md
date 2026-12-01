@@ -14,6 +14,11 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Pins and a prebuilt Network software (PR #371, 2 Dec 2026, 12:55 am Melbourne; projects reset):**
+  channels and communities pin up to three items from the ⋯ menu (by vote, or at once in an
+  organiser-led private community). #platform pins the Network software, which a founder's first
+  visit now founds already in Activity with its plan and values. Software projects show their
+  source link on feed cards. The demo is reseeded.
 - **Profile QR code and scanner (PR #372, 2 Dec 2026, 12:38 am Melbourne):** Settings › Profile
   shows your own QR code to save or share, and scans codes with the camera or from a photo. A
   profile's code shows the person with Follow; a project's or event's code from its Links tab opens
