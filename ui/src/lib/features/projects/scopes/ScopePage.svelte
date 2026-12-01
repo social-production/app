@@ -170,7 +170,7 @@
             >{t('Clear filters')}</button
           >
         </EmptyState>
-      {:else if items.length === 0 && s.platform}
+      {:else if items.length === 0 && pin.cards.length === 0 && s.platform}
         <EmptyState
           icon="globe"
           title={t('Nothing for the whole network yet')}
@@ -181,7 +181,7 @@
             >{t('Start a platform project')}</a
           >
         </EmptyState>
-      {:else if items.length === 0}
+      {:else if items.length === 0 && pin.cards.length === 0}
         <EmptyState
           icon={kind === 'channel' ? 'hash' : 'people'}
           title={t('Nothing in {title} yet', { title })}
