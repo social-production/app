@@ -47,9 +47,12 @@ const names = ['maya_k', 'tomas_b', 'priya_r'];
 const people = {};
 const accounts = [];
 for (const name of names) {
-  await part(`sign up ${name}`, async () => {
+  const had = saved.find((a) => a.name === name);
+  // Saved people always sign in, even when DEMO_SKIP skips sign-ups: later parts need them,
+  // and the accounts file must keep their phrases.
+  const join = had ? (run) => run() : (run) => part(`sign up ${name}`, run);
+  await join(async () => {
     const page = await device({ viewport: phone });
-    const had = saved.find((a) => a.name === name);
     const words = had ? had.phrase.split(' ') : await signUp(page, name);
     if (had) await phraseSignIn(page, words);
     people[name] = page;
@@ -240,7 +243,8 @@ await part('direct messages', async () => {
   if (priya) await c.message(priya, await c.keyOf(maya), 'Loved your tomato thread. Want some of my seeds?');
 });
 
-writeFileSync(accountsFile, JSON.stringify(accounts, null, 2));
+// Never write fewer people than were saved (a skipped or failed sign-in loses no phrase).
+if (accounts.length >= saved.length) writeFileSync(accountsFile, JSON.stringify(accounts, null, 2));
 log(failed.length ? `done; failed: ${failed.join(', ')}` : 'done; everything made');
 log(`accounts (with their recovery phrases): ${accountsFile}`);
 await browser.close();

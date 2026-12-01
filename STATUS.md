@@ -182,6 +182,23 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 early morning, cloud session): pins live, projects reset, demo reseeded
+- **Merged:** #371 pins + prebuilt Network software (12:55 am, **projects reset**; seed back on the new
+  project DNA `uhC0kpGz80ss…` about 1:08 am), #374 no "Nothing … yet" under pinned cards (1:43 am),
+  #375 demo script fixes (software plans have no place step; Add vs Add activity; `usual: true`;
+  `DEMO_SKIP=sign` no longer empties the accounts file).
+- **Reseeded:** `founders.cjs` (names, vouches, Full, moderators), founder opened #platform (Network
+  software founded in **Activity**, pinned, source link), `demo-content.mjs`, `demo-melbourne.mjs`, direct
+  messages. The Fitzroy repair map's Mapping night was added by hand (today 3 am and Thu 3 Dec 6 pm).
+- **Leftovers from failed first attempts (can't be deleted):** a second "Fitzroy repair map" stuck in Plan,
+  and the first run's garden and service proposals stuck in Proposal (their reruns finished).
+- **Smoked live at 390 px light and dark as maya_k:** #platform pin mark + ⋯ Unpin, no empty message; the
+  repair map card shows source link, Fitzroy Town Hall and Next session (+1 more).
+- **Lesson:** a demo rerun with `DEMO_SKIP=sign` wrote `[]` over the accounts file (fixed in #375). Keep a
+  copy of `demo-accounts.json` before any rerun; the phrases are the only way back into the demo accounts.
+- **The owner and their wife need to set usernames again and be vouched** (the reset wiped hosted accounts).
+- Nightly at about 3 am: the desktop Linux build failed on main at 1:07 am because the live seed was
+  restarting (known flake); Windows, macOS and publish passed.
 ## START HERE (2026-12-01 night, cloud session): pins (ADR 0129, `claude/scope-pins`), #platform polish, the reset's lessons
 - **Merged today after ADR 0126 (#368, 5:39 pm, projects reset):** #369 (7:46 pm): #platform's
   source link under its description, the pinned Network software as the feed's first card with

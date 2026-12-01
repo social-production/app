@@ -134,8 +134,12 @@ await part('project: Fitzroy repair map', async () => {
   await s.advancePast(ann, bob, now);
   await ann.goto(url);
   await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
-  await ann.getByRole('button', { name: 'Add activity' }).click();
-  await createActivity(ann, { title: 'Mapping night', place: 'Fitzroy Town Hall', role: 'Mapper' });
+  // Once its pull request tools load, a software project's button is Add, then Activity.
+  await ann.getByRole('button', { name: /^Add( activity)?$/ }).first().click();
+  const item = ann.locator('.phase-menu-item', { hasText: 'Activity' });
+  if (await item.count()) await item.first().click();
+  // The proposal's place is the project's usual place.
+  await createActivity(ann, { title: 'Mapping night', usual: true, stage: true, role: 'Mapper' });
   await ann.getByRole('heading', { name: 'Mapping night' }).first().waitFor({ timeout: 60_000 });
 });
 
