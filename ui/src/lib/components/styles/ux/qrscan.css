@@ -1,0 +1,414 @@
+/* Profile QR code and scanner (Profile QR mockup, owner 2026-12-01): a full-screen panel with
+   My code and Scan tabs, opened from Settings › Profile. The camera view is dark in both themes. */
+.qr-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+  background: var(--page-bg);
+  color: var(--text-main);
+  outline: none;
+}
+
+.qr-panel.scan {
+  background: #1b1d20;
+  color: #fff;
+}
+
+.qr-panel-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+}
+
+.qr-panel-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.qr-panel-gap {
+  width: 44px;
+}
+
+.qr-round {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: inherit;
+  cursor: pointer;
+}
+
+.qr-panel.scan .qr-round {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.qr-round svg,
+.qr-mine-acts svg,
+.qr-scan-tool svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qr-round[aria-pressed='true'] {
+  background: #fff;
+  color: #16181b;
+}
+
+.qr-panel-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.qr-tabs {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 20px 20px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--panel-hover);
+}
+
+.qr-panel.scan .qr-tabs {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.qr-tabs button {
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.qr-tabs button[aria-selected='true'] {
+  background: #fff;
+  color: #16181b;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* My code */
+.qr-mine {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 8px 20px;
+}
+
+.qr-mine-card {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: min(100%, 300px);
+  aspect-ratio: 900 / 1080;
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.qr-mine-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qr-mine-wait {
+  color: #4d5157;
+  font-size: 14px;
+}
+
+.qr-mine-hint,
+.qr-mine-error {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.qr-mine-acts,
+.qr-found-acts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.qr-mine-acts button,
+.qr-found-acts button,
+.qr-found-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.qr-mine-acts .primary,
+.qr-found-acts .primary,
+.qr-found-open {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand, var(--page-bg));
+}
+
+.qr-mine-acts button:disabled,
+.qr-found-acts button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Scan */
+.qr-scan {
+  position: absolute;
+  inset: 0;
+}
+
+.qr-scan-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: radial-gradient(circle at 50% 40%, #4a4f55 0, #2a2d31 55%, #1b1d20 100%);
+}
+
+.qr-scan-frame {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: min(250px, 66vw);
+  aspect-ratio: 1;
+  border-radius: 28px;
+  box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.45);
+  transform: translate(-50%, -50%);
+}
+
+.qr-scan-frame span {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 4px solid #fff;
+}
+
+.qr-scan-frame .tl {
+  top: -2px;
+  left: -2px;
+  border-right: 0;
+  border-bottom: 0;
+  border-radius: 28px 0 0;
+}
+
+.qr-scan-frame .tr {
+  top: -2px;
+  right: -2px;
+  border-bottom: 0;
+  border-left: 0;
+  border-radius: 0 28px 0 0;
+}
+
+.qr-scan-frame .bl {
+  bottom: -2px;
+  left: -2px;
+  border-top: 0;
+  border-right: 0;
+  border-radius: 0 0 0 28px;
+}
+
+.qr-scan-frame .br {
+  right: -2px;
+  bottom: -2px;
+  border-top: 0;
+  border-left: 0;
+  border-radius: 0 0 28px;
+}
+
+.qr-scan-frame .qr-scan-line {
+  top: 12%;
+  right: 18px;
+  left: 18px;
+  width: auto;
+  height: 2px;
+  border: 0;
+  border-radius: 1px;
+  background: #5fd38d;
+  box-shadow: 0 0 12px #5fd38d;
+  animation: qr-scan-sweep 2.2s ease-in-out infinite alternate;
+}
+
+@keyframes qr-scan-sweep {
+  to {
+    top: 86%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qr-scan-frame .qr-scan-line {
+    top: 50%;
+    animation: none;
+  }
+}
+
+.qr-scan-torch {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 3;
+}
+
+.qr-scan-hint {
+  position: absolute;
+  top: calc(34% + min(125px, 33vw) + 24px);
+  right: 24px;
+  left: 24px;
+  margin: 0;
+  color: #fff;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.qr-scan-hint small {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13px;
+}
+
+.qr-scan-tools {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.qr-scan-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: none;
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.qr-scan-tool span {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Scanned */
+.qr-found {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 20px 16px;
+  border-radius: 24px 24px 0 0;
+  background: var(--page-bg);
+  color: var(--text-main);
+}
+
+.qr-found-grab {
+  width: 40px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: var(--panel-border);
+}
+
+.qr-found-kicker {
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.qr-found-who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qr-found-who strong {
+  display: block;
+  font-size: 20px;
+}
+
+.qr-found-who small,
+.qr-found-stats,
+.qr-found-note {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.qr-found-text {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.qr-found-self {
+  display: grid;
+  place-items: center;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.qr-found-again {
+  height: 44px;
+  border: none;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
