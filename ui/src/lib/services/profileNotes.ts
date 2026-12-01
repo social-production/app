@@ -3,8 +3,10 @@ import { excerptOf } from '#lib/domain/commentNotes.ts';
 import type { Avatar } from '#lib/domain/people.ts';
 import type { CharterMode } from '#lib/domain/projects.ts';
 import {
+  callCell,
   callZome,
   hashToString,
+  projectCell,
   stringToHash,
   type ActionHash,
   type AgentPubKey,
@@ -67,7 +69,7 @@ interface NoteWire {
 }
 
 interface ListingWire {
-  listing: { title: string; mode: string; tags: string[] };
+  listing: { title: string; mode: string; tags: string[]; network_seed: string };
 }
 
 const listings = new Map<string, Promise<ListingWire | null>>();
@@ -114,18 +116,47 @@ export async function commentsOf(agents: string[]): Promise<CommentActivity[]> {
         title: space.listing.title,
         mode: space.listing.mode as CharterMode,
         tag: space.listing.tags[0] ?? '',
+        seed: space.listing.network_seed,
       },
     });
   });
   return withCounts(out.sort((a, b) => b.createdAt - a.createdAt));
 }
 
-/** A quoted space's title, type and first tag (quote posts, Owner Notes Mockups §6). */
+/** A quoted space's title, type, first tag and seed (quote posts, Owner Notes Mockups §6). */
 export async function quotedSpace(
   id: string,
-): Promise<{ title: string; mode: CharterMode; tag: string | null } | null> {
+): Promise<{ title: string; mode: CharterMode; tag: string | null; seed: string } | null> {
   const found = await listingOf(id);
   if (!found) return null;
-  const { title, mode, tags } = found.listing;
-  return { title, mode: mode as CharterMode, tag: tags[0] ?? null };
+  const { title, mode, tags, network_seed } = found.listing;
+  return { title, mode: mode as CharterMode, tag: tags[0] ?? null, seed: network_seed };
+}
+
+/** Threads and posts have no picture of their own (photos are in the post). */
+const NO_PICTURE = new Set<string>(['thread', 'post']);
+const pictures = new Map<string, Promise<string | null>>();
+
+/**
+ * A space's own picture (ADR 0117) as a `ScopeImage` hash, read from its charter once per
+ * session, or null: comment and quoted cards show it in place of the type's glyph (owner,
+ * 1 Dec).
+ */
+export function spacePictureHash(seed: string, mode: CharterMode): Promise<string | null> {
+  if (NO_PICTURE.has(mode)) return Promise.resolve(null);
+  let found = pictures.get(seed);
+  if (!found) {
+    found = projectCell(seed, 'Project')
+      .then((cell) =>
+        callCell<{ charter: { picture?: Uint8Array | null } | null } | null>(
+          cell,
+          'project',
+          'get_project',
+        ),
+      )
+      .then((p) => (p?.charter?.picture ? hashToString(p.charter.picture) : null))
+      .catch(() => null);
+    pictures.set(seed, found);
+  }
+  return found;
 }

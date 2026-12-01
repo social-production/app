@@ -17,7 +17,8 @@ export interface CommentActivity {
   message: string;
   /** Whom a reply answers, by name. */
   replyToName: string | null;
-  space: { id: string; title: string; mode: CharterMode; tag: string };
+  /** `seed`: its network, for its picture. */
+  space: { id: string; title: string; mode: CharterMode; tag: string; seed?: string };
   /** A thread's or post's comment: its votes, replies and your vote (owner, 2026-11-24). */
   counts?: CommentCounts;
 }

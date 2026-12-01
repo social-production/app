@@ -14,9 +14,6 @@ use tauri_plugin_hc::{HolochainExt, Runtime};
 use crate::retire::Retirement;
 use crate::{APP_ID, HAPP};
 
-/// How long a log-in waits for the network to send the person's chain (ADR 0035's restore).
-/// A desktop holds nothing yet, so it waits longer than a gateway's 45 s.
-const RESTORE_WAIT: Duration = Duration::from_mins(2);
 const POLL: Duration = Duration::from_millis(500);
 
 /// Whether this device has an account; if it has, bind `window` to it (a reload re-runs
@@ -39,13 +36,21 @@ pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool
 pub struct Opened {
     /// The agent key (base64).
     agent: String,
-    /// When the network sent an existing chain: the signed statement that retires a
-    /// gateway's hosted copy (ADR 0092), for the UI to send to its gateways.
-    retirement: Option<Retirement>,
+}
+
+/// The signed statement that retires gateways' hosted copies of the account of `seed`
+/// (ADR 0092). A log-in sends it *before* restoring (ADR 0128), so no other node writes to
+/// the chain while it comes here; it also names the agent, for the UI's "is there an account?"
+#[tauri::command]
+pub fn account_retirement(seed: Vec<u8>) -> Result<Retirement, String> {
+    let seed = seed_bytes(seed)?;
+    let agent = agent_of(&seed)?;
+    crate::retire::sign(&seed, &holo_hash::AgentPubKeyB64::from(agent).to_string())
 }
 
 /// Create (`restore: false`) or log in to (`restore: true`) the account whose 32-byte seed
-/// is `seed`, then bind `window` to it.
+/// is `seed`, then bind `window` to it. A log-in waits as long as the history takes to
+/// arrive and never starts a second chain in its place (ADR 0128): `sign_out` cancels it.
 #[tauri::command]
 pub async fn open_account(
     app: AppHandle,
@@ -53,9 +58,7 @@ pub async fn open_account(
     seed: Vec<u8>,
     restore: bool,
 ) -> Result<Opened, String> {
-    let seed: [u8; 32] = seed
-        .try_into()
-        .map_err(|_| "A recovery phrase is 32 bytes.".to_string())?;
+    let seed = seed_bytes(seed)?;
     let plugin = app.holochain().map_err(text)?;
     let runtime = plugin.try_runtime().map_err(text)?;
     if find(&runtime).await?.is_some() {
@@ -63,20 +66,14 @@ pub async fn open_account(
     }
     let agent = import(&runtime, seed).await?;
     install(&runtime, &agent, restore).await?;
-    let restored = Box::pin(settle(&runtime, &agent)).await? && restore;
+    Box::pin(settle(&runtime)).await?;
     // A new cell can start with the coordinators the conductor stored for its DNA (ADR 0063).
     if let Some(info) = find(&runtime).await? {
         Box::pin(refresh(&runtime, &info)).await;
     }
     Box::pin(bind(&app, &window)).await?;
     let agent = holo_hash::AgentPubKeyB64::from(agent).to_string();
-    // A fresh chain must not retire a hosted copy: that copy may hold the only history.
-    let retirement = if restored {
-        Some(crate::retire::sign(&seed, &agent)?)
-    } else {
-        None
-    };
-    Ok(Opened { agent, retirement })
+    Ok(Opened { agent })
 }
 
 /// Remove the account from this device (its chain stays on the network; the words bring it
@@ -99,15 +96,23 @@ pub async fn sign_out(app: AppHandle, window: WebviewWindow) -> Result<(), Strin
 async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String> {
     match runtime.import_key_seed(seed).await {
         Ok(agent) => Ok(agent),
-        Err(e) if e.to_string().contains("UNIQUE") => {
-            let mut public = [0_u8; sodoken::sign::PUBLICKEYBYTES];
-            let mut secret = sodoken::SizedLockedArray::<{ sodoken::sign::SECRETKEYBYTES }>::new()
-                .map_err(text)?;
-            sodoken::sign::seed_keypair(&mut public, &mut secret.lock(), &seed).map_err(text)?;
-            Ok(AgentPubKey::from_raw_32(public.to_vec()))
-        }
+        Err(e) if e.to_string().contains("UNIQUE") => agent_of(&seed),
         Err(e) => Err(e.to_string()),
     }
+}
+
+fn seed_bytes(seed: Vec<u8>) -> Result<[u8; 32], String> {
+    seed.try_into()
+        .map_err(|_| "A recovery phrase is 32 bytes.".to_string())
+}
+
+/// The agent key of `seed`, without touching the keystore.
+fn agent_of(seed: &[u8; 32]) -> Result<AgentPubKey, String> {
+    let mut public = [0_u8; sodoken::sign::PUBLICKEYBYTES];
+    let mut secret =
+        sodoken::SizedLockedArray::<{ sodoken::sign::SECRETKEYBYTES }>::new().map_err(text)?;
+    sodoken::sign::seed_keypair(&mut public, &mut secret.lock(), seed).map_err(text)?;
+    Ok(AgentPubKey::from_raw_32(public.to_vec()))
 }
 
 async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
@@ -129,29 +134,24 @@ async fn install(runtime: &Runtime, agent: &AgentPubKey, restore: bool) -> Resul
     Ok(())
 }
 
-/// Bring the app to Enabled. A restore runs in the background until the chain arrives; a
-/// phrase the network has no chain for (new, or from a reset network) starts fresh. Returns
-/// false when it had to start fresh.
-async fn settle(runtime: &Runtime, agent: &AgentPubKey) -> Result<bool, String> {
-    let started = tokio::time::Instant::now();
-    let mut kept = true;
+/// Bring the app to Enabled. A restore runs in the background until the chain arrives, for
+/// as long as that takes: starting a fresh chain instead would fork the account (ADR 0128).
+/// `sign_out` uninstalls the app, which ends the wait.
+async fn settle(runtime: &Runtime) -> Result<(), String> {
     loop {
         let app = find(runtime)
             .await?
-            .ok_or_else(|| "The app vanished while installing.".to_string())?;
+            .ok_or_else(|| "Log-in cancelled.".to_string())?;
         match app.status {
-            AppStatus::Enabled => return Ok(kept),
+            AppStatus::Enabled => return Ok(()),
             AppStatus::Disabled(_) => {
                 runtime.enable_app(APP_ID.into()).await.map_err(text)?;
             }
-            AppStatus::AwaitingRestore if started.elapsed() < RESTORE_WAIT => {
-                tokio::time::sleep(POLL).await;
-            }
-            AppStatus::AwaitingRestore | AppStatus::Unrecoverable(..) => {
-                log::info!("nothing to restore; starting a fresh chain");
+            AppStatus::AwaitingRestore => tokio::time::sleep(POLL).await,
+            AppStatus::Unrecoverable(_, reason) => {
+                log::warn!("restore failed for good: {reason:?}");
                 runtime.uninstall_app(APP_ID.into()).await.map_err(text)?;
-                install(runtime, agent, false).await?;
-                kept = false;
+                return Err("This account can't be restored: the network holds proof that it was used on two devices at once.".into());
             }
             AppStatus::AwaitingMemproofs => {
                 return Err("The app is waiting for membrane proofs.".into());

@@ -217,6 +217,7 @@ impl Runtime {
             data_root_path: Some(data_root_path.clone().into()),
             keystore: KeystoreConfig::LairServerInProc { lair_root: None },
             network,
+            restore_chain_quorum: crate::config::RESTORE_CHAIN_QUORUM,
             ..Default::default()
         };
         let conductor = ConductorBuilder::default()
@@ -609,6 +610,7 @@ impl Runtime {
             data_root_path: Some(self.data_root_path.clone().into()),
             keystore: KeystoreConfig::LairServerInProc { lair_root: None },
             network,
+            restore_chain_quorum: crate::config::RESTORE_CHAIN_QUORUM,
             ..Default::default()
         };
         let conductor = ConductorBuilder::default()

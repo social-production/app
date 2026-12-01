@@ -71,21 +71,6 @@
   overflow-wrap: anywhere;
 }
 
-/* What it was on: a small quoted card that opens the space. */
-.shell .comment-activity-card .comment-quote {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 10px 0 4px;
-  padding: 9px 11px;
-  border: 1px solid var(--panel-border);
-  border-radius: 14px;
-  color: var(--text-main);
-  text-decoration: none;
-}
-
 .shell .comment-activity-card .comment-quote-glyph {
   display: grid;
   flex: none;
@@ -163,4 +148,98 @@
   position: relative;
   z-index: 1;
   margin-top: 4px;
+}
+
+/* A comment as a reply thread (Comment vs Quote Cards, option D; owner, 1 Dec): what it was
+   written on above, joined to the author's photo by a line down the photo column. */
+.shell .comment-activity-card .comment-parent {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  column-gap: 12px;
+  margin-bottom: 2px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.shell .comment-activity-card .comment-parent-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.shell .comment-activity-card .comment-thread-line {
+  flex: 1;
+  width: 2px;
+  min-height: 12px;
+  margin-top: 4px;
+  border-radius: 1px;
+  background: var(--panel-border);
+}
+
+.shell .comment-activity-card .comment-parent .comment-quote-copy {
+  padding: 2px 0 12px;
+}
+
+.shell .comment-activity-card .comment-chat-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--brand) 14%, transparent);
+  color: var(--brand-strong);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+
+.shell .comment-activity-card .comment-chat-tag svg {
+  width: 11px;
+  height: 11px;
+}
+
+.shell .comment-activity-card .comment-reply-to {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.shell .comment-activity-card .comment-reply-to strong {
+  color: var(--brand-strong);
+  font-weight: 600;
+}
+
+.shell .comment-activity-card .comment-reply-to svg {
+  width: 13px;
+  height: 13px;
+}
+
+.shell .comment-activity-card .comment-open-chat {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shell .comment-activity-card .comment-open-chat svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* The glyph square holds the space's own picture when it has one. */
+.shell :is(.comment-activity-card .comment-quote-glyph, .quoted-card .quoted-glyph) img {
+  border-radius: inherit;
 }

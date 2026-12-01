@@ -24,6 +24,7 @@ use holochain_types::websocket::AllowedOrigins;
 
 pub use archive::{PeopleIndex, PersonCard, ProjectCard, ProjectIndex};
 pub use hosting::app_id;
+pub use restore::RestoreHold;
 
 pub use public::{PublicRead, Refused};
 
@@ -161,6 +162,9 @@ fn conductor_config(data_root: &Path, config: &Config) -> ConductorConfig {
         db_max_readers: config.db_max_readers,
         // Holochain's own relation: the readers left once workflows have theirs (ADR 0062).
         incoming_request_concurrency_limit: config.db_max_readers.saturating_sub(3).max(1),
+        // One holder is enough to restore a log-in (ADR 0128): records are signed by the
+        // person, and Holochain's default of 2 never completes on today's network.
+        restore_chain_quorum: 1,
         ..ConductorConfig::default()
     }
 }

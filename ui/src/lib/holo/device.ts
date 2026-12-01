@@ -36,12 +36,17 @@ export interface Retirement {
 
 interface Opened {
   agent: string;
-  retirement: Retirement | null;
+}
+
+/** The statement retiring hosted copies of the account of `seed`, signed on the device; it
+ * also names the agent. A log-in sends it before restoring (ADR 0128). */
+export function retirementOnDevice(seed: Uint8Array): Promise<Retirement> {
+  return invoke<Retirement>('account_retirement', { seed: Array.from(seed) });
 }
 
 /** Create (`restore` false) or log in to (`restore` true) the account of `seed`. A log-in
- * waits up to two minutes for the network to send the person's chain; when it arrives, the
- * result carries the statement that retires any hosted copy. */
+ * waits for as long as the person's history takes to arrive and never starts a second chain
+ * in its place (ADR 0128); `signOutOnDevice` cancels it. */
 export async function openOnDevice(seed: Uint8Array, restore: boolean): Promise<Opened> {
   const opened = await invoke<Opened>('open_account', { seed: Array.from(seed), restore });
   await bound();

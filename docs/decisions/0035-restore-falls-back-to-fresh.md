@@ -1,6 +1,6 @@
 # 0035. A phrase restore waits for the chain, then starts fresh if there is none
 
-Status: accepted (2026-10-19)
+Status: superseded by 0128 (2026-12-01): a log-in never starts fresh
 
 ## Context
 Signing in with a phrase this seed node has never hosted installs the app with
