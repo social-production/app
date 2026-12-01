@@ -67,7 +67,7 @@ pub struct RepositoryView {
     /// The repository it replaced (or would replace, while open).
     pub previous_repository_url: String,
     pub reason: String,
-    pub pull_request: ActionHash,
+    pub pull_request: Option<ActionHash>,
     pub tally: TallyView,
 }
 

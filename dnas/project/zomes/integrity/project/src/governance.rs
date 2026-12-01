@@ -85,6 +85,16 @@ fn check_cited(p: &Proposal) -> ExternResult<Result<(), String>> {
     }
 }
 
+/// An edit's tags fit the charter's limits (sp_core's, read here so sp_core stays as it is).
+fn check_tags(tags: &[String]) -> Result<(), String> {
+    use sp_core::project::{TAGS_MAX, TAG_MAX};
+    let fits = |t: &String| !t.trim().is_empty() && t.chars().count() <= TAG_MAX;
+    if tags.len() > TAGS_MAX || !tags.iter().all(fits) {
+        return Err(format!("at most {TAGS_MAX} tags of 1–{TAG_MAX} characters"));
+    }
+    Ok(())
+}
+
 fn check_kind(kind: &ProposalKind) -> Result<(), String> {
     let within =
         |text: &Option<String>, max: usize| text.as_ref().is_none_or(|t| t.chars().count() <= max);
@@ -96,10 +106,19 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             place,
             picture,
             cover,
+            tags,
         } => {
             let art = picture.is_some() || cover.is_some();
-            if title.is_none() && description.is_none() && location.is_none() && !art {
+            if title.is_none()
+                && description.is_none()
+                && location.is_none()
+                && !art
+                && tags.is_none()
+            {
                 return Err("an edit must change something".into());
+            }
+            if let Some(tags) = tags {
+                check_tags(tags)?;
             }
             let title_ok =
                 title.as_ref().is_none_or(|t| !t.trim().is_empty()) && within(title, TITLE_MAX);
@@ -161,6 +180,15 @@ fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), St
     }
     if let Err(reason) = check_scope_kind(&charter.mode, &p.kind) {
         return Ok(Err(reason));
+    }
+    // The Network software keeps its name and #platform (ADR 0126).
+    let fixed = sp_scope::is_network_software(&charter.mode, &charter.title, &charter.tags);
+    if fixed
+        && matches!(p.kind, ProposalKind::Edit { ref title, ref tags, .. } if title.is_some() || tags.is_some())
+    {
+        return Ok(Err(
+            "the Network software keeps its name and #platform".into()
+        ));
     }
     if crate::space::personal_settings(&charter.mode, &p.kind) && author != &founder {
         return Ok(Err(
@@ -268,6 +296,9 @@ pub fn check_scope_kind(mode: &str, kind: &ProposalKind) -> Result<(), String> {
         }
         ProposalKind::Edit { title: Some(_), .. } if scope => {
             Err("a channel's or community's name is its handle and stays".into())
+        }
+        ProposalKind::Edit { tags: Some(_), .. } if scope => {
+            Err("a channel or community has no tags to change".into())
         }
         // The Platform's title never changes, so "" can't make it look like one here.
         ProposalKind::Edit { picture, cover, .. }

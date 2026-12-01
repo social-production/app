@@ -80,6 +80,23 @@ fn events(
     platform: Option<&[ActionHash]>,
 ) -> Vec<Event<ActionHash, AgentPubKey>> {
     let mut timed = Vec::new();
+    // The Network software starts at the network's repository (ADR 0126). No one's key: the
+    // lead gives nobody the merge capability (on #platform moderators merge).
+    let network = state
+        .charter
+        .as_ref()
+        .is_some_and(|c| sp_scope::is_network_software(&c.mode, &c.title, &c.tags));
+    if network {
+        let repository = project_integrity::software_repository().unwrap_or_default();
+        let nobody = AgentPubKey::from_raw_36(vec![0; 36]);
+        timed.push((
+            Timestamp::from_micros(0),
+            Event::Lead {
+                author: nobody,
+                repository,
+            },
+        ));
+    }
     for lead in plan_lead::replay(&state.approved, state.born()) {
         if !matches!(lead.kind, PlanKind::Production | PlanKind::Organisation) {
             continue;
@@ -232,9 +249,13 @@ pub fn check(request: &SoftwareRequest) -> ExternResult<()> {
             }
             Ok(())
         }
-        SoftwareRequest::Repository { pull_request, .. } => match stage(pull_request) {
+        SoftwareRequest::Repository {
+            pull_request: Some(pull_request),
+            ..
+        } => match stage(pull_request) {
             Some(_) => Ok(()),
             None => Err(guest("Related pull request not found")),
         },
+        SoftwareRequest::Repository { .. } => Ok(()),
     }
 }

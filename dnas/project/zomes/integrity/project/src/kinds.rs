@@ -27,6 +27,10 @@ pub enum ProposalKind {
         picture: Option<ImageChange>,
         #[serde(default)]
         cover: Option<ImageChange>,
+        /// The space's channels and communities after the edit (ADR 0126): adding a public one
+        /// to a private space is how it goes public.
+        #[serde(default)]
+        tags: Option<Vec<String>>,
     },
     Update {
         body: String,

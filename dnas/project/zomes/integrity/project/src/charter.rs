@@ -54,6 +54,13 @@ fn check_charter(c: &Charter) -> Result<(), String> {
             "description must be 1–{DESCRIPTION_MAX} characters"
         ));
     }
+    // The Network software (ADR 0126): fixed, and only in the commons.
+    if sp_scope::is_network_software(&c.mode, &c.title, &c.tags) {
+        sp_scope::check_network_software(&c.description, &c.subtype, &c.tags)?;
+        if creator().map_err(|e| e.to_string())?.is_some() {
+            return Err("the Network software lives in the commons".into());
+        }
+    }
     // An event (ADR 0057), help request (ADR 0067), thread or post (ADR 0070) checks its kind here and the shared
     // field limits below.
     let (mode, subtype) = if c.mode == sp_event::MODE {

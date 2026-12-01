@@ -39,7 +39,7 @@ pub use organizer::{audience, organized, Invite, Organizer, OrganizerRole};
 pub use place::Place;
 pub use plan::{check as check_plan, Plan, PlanStage, Rating};
 pub use scope_item::SEED_MAX as SCOPE_ITEM_SEED_MAX;
-pub use software::SoftwareRequest;
+pub use software::{software_repository, SoftwareRequest};
 pub use space::{
     charter_at, creator, creator_in_seed, space_creator, space_in_seed, SPACE_SEED_WORD,
 };

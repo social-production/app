@@ -273,6 +273,10 @@ fn merge(mut c: Charter, a: &Applied) -> Charter {
             None => {}
         }
     }
+    // Where it's shared (ADR 0126).
+    if let Some(tags) = &a.tags {
+        c.tags.clone_from(tags);
+    }
     // The production or operations plan chooses the subtype (ADR 0039).
     if let Some(s) = &a.subtype {
         c.subtype.clone_from(s);
