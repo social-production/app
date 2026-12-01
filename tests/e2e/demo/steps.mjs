@@ -126,9 +126,11 @@ export async function productionPlan(page, plan) {
   await wizard.getByLabel(/^Description/).first().fill(plan.about);
   await next(); // → plan type
   await pickSoftware(wizard, plan.repository, next);
-  await next(); // → location
-  await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
-  await next();
+  await next(); // → location; a software plan has its repository instead
+  if (!plan.repository) {
+    await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
+    await next();
+  }
   await finishPlan(page, wizard, 'Production Plan', plan);
   await page.locator('.plan-card', { hasText: plan.title }).waitFor({ timeout: 60_000 });
 }
@@ -144,9 +146,11 @@ export async function operationsPlan(page, plan) {
   await wizard.getByLabel(/^Description/).first().fill(plan.about);
   await next(); // → plan type
   await pickSoftware(wizard, plan.repository, next);
-  await next(); // → location
-  await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
-  await next(); // → requests
+  await next(); // → location; a software plan has its repository instead
+  if (!plan.repository) {
+    await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
+    await next(); // → requests
+  }
   await wizard.getByRole('radiogroup', { name: 'Requests' }).getByRole('radio').nth(1).click();
   await next();
   await finishPlan(page, wizard, 'Operations Plan', plan);
