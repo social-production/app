@@ -110,3 +110,15 @@
   grid-area: 1 / 2 / 3 / 3;
   margin-left: 0;
 }
+
+/* The card a post quotes, or a comment was written on, sits close to the actions under it:
+   the action buttons' own padding already gives the gap (owner, 1 Dec). */
+.shell .comment-activity-card .comment-quote,
+.shell .personal-post-card .quoted-card .quoted-link {
+  margin-bottom: 0;
+}
+
+.shell .comment-activity-card .comment-quote + .comment-activity-acts,
+.shell .personal-post-card .post-main:has(.quoted-card) > .feed-actions {
+  margin-top: -4px;
+}
