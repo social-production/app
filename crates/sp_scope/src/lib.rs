@@ -28,6 +28,33 @@ pub fn check_platform(description: &str, join_policy: &str, tags: &[String]) -> 
     Ok(())
 }
 
+/// The Network software service (ADR 0126): a fixed collective software service in the
+/// commons, tagged `#platform`, made with the network (whoever first opens #platform writes it;
+/// readers take the earliest). Its mergers are the platform moderators.
+pub const NETWORK_SOFTWARE: &str = "Network software";
+pub const NETWORK_SOFTWARE_DESCRIPTION: &str = "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.";
+
+/// Whether a charter claims to be the Network software (its title in a `#platform` service).
+#[must_use]
+pub fn is_network_software(mode: &str, title: &str, tags: &[String]) -> bool {
+    mode == "collective-service"
+        && title == NETWORK_SOFTWARE
+        && tags.iter().any(|t| is_platform_tag(t))
+}
+
+/// The Network software's charter: its description, the software subtype, `#platform` only.
+pub fn check_network_software(
+    description: &str,
+    subtype: &str,
+    tags: &[String],
+) -> Result<(), String> {
+    let platform_only = tags.len() == 1 && is_platform_tag(&tags[0]);
+    if description != NETWORK_SOFTWARE_DESCRIPTION || subtype != "software" || !platform_only {
+        return Err("the Network software is fixed: its description, software, #platform".into());
+    }
+    Ok(())
+}
+
 /// A community's join policy (web: `open` or `closed`); channels are always open.
 pub const JOIN_POLICIES: [&str; 2] = ["open", "closed"];
 

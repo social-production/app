@@ -38,6 +38,10 @@ pub struct Applied {
     pub picture: Option<crate::ImageChange>,
     #[serde(default)]
     pub cover: Option<crate::ImageChange>,
+    /// The tags the newest passed edit set (ADR 0126). Governance's #platform rules read the
+    /// charter's tags, as founded.
+    #[serde(default)]
+    pub tags: Option<Vec<String>>,
     /// The phase reached through passed `Phase` proposals, if any.
     pub phase: Option<String>,
     /// The subtype chosen by the production or operations plan (ADR 0039), if any.

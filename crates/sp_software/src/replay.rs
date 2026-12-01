@@ -75,10 +75,10 @@ pub enum Event<Id, A> {
         target: A,
         grant: bool,
     },
-    /// A passed repository replacement, triggered by `pull_request`.
+    /// A passed repository replacement, triggered by `pull_request` when it cites one.
     Repository {
         proposal: Id,
-        pull_request: Id,
+        pull_request: Option<Id>,
         author: A,
         url: String,
     },
@@ -205,7 +205,7 @@ where
             pull_request,
             author,
             url,
-        } => out.replace(proposal, &pull_request, author, url),
+        } => out.replace(proposal, pull_request.as_ref(), author, url),
     }
 }
 
@@ -236,10 +236,10 @@ impl<Id: Clone + PartialEq, A: Clone + PartialEq> Software<Id, A> {
         }
     }
 
-    fn replace(&mut self, proposal: Id, pull_request: &Id, author: A, url: String) {
+    fn replace(&mut self, proposal: Id, pull_request: Option<&Id>, author: A, url: String) {
         let previous = std::mem::replace(&mut self.repository, url);
         self.replaced.push((proposal, previous));
-        if let Some(pr) = self.pull_request_mut(pull_request) {
+        if let Some(pr) = pull_request.and_then(|p| self.pull_request_mut(p)) {
             pr.stage = Stage::Replaced;
         }
         self.mergers

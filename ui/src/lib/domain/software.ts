@@ -62,7 +62,8 @@ export interface SoftwareRepositoryRequest {
   repositoryUrl: string;
   previousRepositoryUrl: string;
   reason: string;
-  pullRequest: string;
+  /** The pull request that prompted it, if any (ADR 0126: none for an edit-like move). */
+  pullRequest: string | null;
   tally: SoftwareTally;
 }
 
@@ -89,7 +90,9 @@ export type SoftwareRequest =
     }
   | { Merge: { pull_request: string; merge_id: string; merge_url: string } }
   | { MergeCapability: { agent: string; grant: boolean } }
-  | { Repository: { repository_url: string; reason: string; pull_request: string } };
+  | {
+      Repository: { repository_url: string; reason: string; pull_request: string | null };
+    };
 
 /** web shows the software panel in software projects that do productive or service work. */
 export function isSoftwareProject(
@@ -179,4 +182,18 @@ export function voteRequirementLine(t: SoftwareTally): string {
   const waiting =
     left > 0 ? ` · ${plural(left, '{n} person has', '{n} people have')} not voted` : '';
   return `${need} (${APPROVAL_PERCENT}% approval)${waiting}`;
+}
+
+/** The Network software service (ADR 0126; `sp_scope`'s constants). */
+export const NETWORK_SOFTWARE_TITLE = 'Network software';
+export const NETWORK_SOFTWARE_DESCRIPTION =
+  "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.";
+
+/** Whether a space is the Network software: its title in a #platform collective service. */
+export function isNetworkSoftware(mode: string, title: string, tags: string[]): boolean {
+  return (
+    mode === 'collective-service' &&
+    title === NETWORK_SOFTWARE_TITLE &&
+    tags.some((t) => t.replace(/^#/, '').toLowerCase() === 'platform')
+  );
 }

@@ -40,7 +40,7 @@ struct WeeklyActive {
     count: u32,
 }
 
-/// ann, bob, cat and dan are founders (Full); eve is New, which carries no weight. Ann stands
+/// ann, bob, cat and dan are founders, so the board's first moderators (ADR 0126); eve stands
 /// for the board.
 struct Net {
     conductors: SweetConductorBatch,
@@ -73,11 +73,21 @@ impl Net {
     }
 
     async fn vote(&self, i: usize, vote: &str) -> ActionHash {
+        self.vote_on(i, 4, vote).await
+    }
+
+    async fn vote_on(&self, i: usize, account: usize, vote: &str) -> ActionHash {
         let v = BoardVote {
-            account: self.agent(0),
+            account: self.agent(account),
             vote: vote.into(),
         };
         self.call(i, "vote_board", v).await
+    }
+
+    /// `account`'s row, if it is on the board.
+    async fn row(&self, i: usize, account: usize) -> Option<BoardRow> {
+        let me = self.agent(account);
+        self.board(i).await.rows.into_iter().find(|r| r.agent == me)
     }
 
     async fn board(&self, i: usize) -> BoardView {
@@ -94,67 +104,93 @@ async fn moderators_active_weeks_and_deactivation() {
     let mut conductors = SweetConductorBatch::standard(5).await;
     let cells = common::directory_network(&mut conductors, 4).await;
     let net = Net { conductors, cells };
+    founders_are_the_first_moderators(&net).await;
     volunteers_are_seated_and_removed(&net).await;
     one_active_link_an_hour(&net).await;
     a_deactivated_chain_is_closed(&net).await;
     common::shut_down(net.conductors).await;
 }
 
+/// ADR 0126: the four founders are seated before anyone acts; votes still remove them.
+async fn founders_are_the_first_moderators(net: &Net) {
+    for founder in 0..4 {
+        let row = net.row(4, founder).await.expect("seated");
+        assert_eq!(row.standing, "moderator", "founder {founder}");
+    }
+    assert!(net.row(4, 4).await.is_none(), "eve isn't a founder");
+    // ann backs bob; eve's one no removes dan (approval under 66%).
+    net.vote_on(0, 1, "yes").await;
+    net.vote_on(4, 3, "no").await;
+    net.settle().await;
+    assert_eq!(net.row(4, 1).await.map(|r| r.yes), Some(1));
+    assert!(net.row(4, 3).await.is_none(), "dan removed");
+    let dan: bool = net.call(0, "is_moderator", net.agent(3)).await;
+    assert!(!dan);
+}
+
 async fn volunteers_are_seated_and_removed(net: &Net) {
-    let _: ActionHash = net.call(0, "volunteer_board", true).await;
+    // Everyone active this week: the rolling count is 5, so the quorum is 4 votes.
+    for i in 1..4 {
+        let _: bool = net.call(i, "record_active", ()).await;
+    }
+    let _: ActionHash = net.call(4, "volunteer_board", true).await;
     assert!(
         net.refused(
-            0,
+            4,
             "vote_board",
             BoardVote {
-                account: net.agent(0),
+                account: net.agent(4),
                 vote: "yes".into()
             }
         )
         .await
     );
     net.settle().await;
-    // Nobody was active before ann volunteered, so the quorum then was 0 and she is seated at
-    // once (web); volunteering wrote her link, so the count now is 1.
     let board = net.board(4).await;
-    assert_eq!((board.weekly_active, board.quorum), (1, 1));
-    assert_eq!(board.rows.len(), 1);
+    assert_eq!((board.weekly_active, board.quorum), (5, 4));
     assert_eq!(
-        (board.rows[0].agent.clone(), board.rows[0].standing.as_str()),
-        (net.agent(0), "moderator")
+        net.row(4, 4).await.map(|r| r.standing),
+        Some("candidate".into())
     );
-    let moderates: bool = net.call(4, "is_moderator", net.agent(0)).await;
+    // Four yes votes seat eve; two turning to no take her under 66% and remove her at once.
+    for i in 0..4 {
+        net.vote(i, "yes").await;
+    }
+    net.settle().await;
+    let moderates: bool = net.call(0, "is_moderator", net.agent(4)).await;
     assert!(moderates);
-    // One no vote: approval under 66% removes a moderator at once.
     net.vote(1, "no").await;
+    net.vote(2, "no").await;
     net.settle().await;
-    assert!(net.board(4).await.rows.is_empty(), "removed");
-    // Volunteering again makes a candidate; two yes votes reach 66% and seat it.
-    let _: ActionHash = net.call(0, "volunteer_board", true).await;
+    assert!(net.row(4, 4).await.is_none(), "removed");
+    // Volunteering again makes a candidate with the votes standing (2 yes, 2 no); bob's yes
+    // reaches 75% and seats her.
+    let _: ActionHash = net.call(4, "volunteer_board", true).await;
     net.settle().await;
-    assert_eq!(net.board(4).await.rows[0].standing, "candidate");
-    net.vote(2, "yes").await;
-    net.vote(3, "yes").await;
+    assert_eq!(
+        net.row(4, 4).await.map(|r| r.standing),
+        Some("candidate".into())
+    );
+    net.vote(1, "yes").await;
     net.settle().await;
-    let board = net.board(2).await;
-    let row = &board.rows[0];
+    let row = net.row(1, 4).await.expect("on the board");
     assert_eq!(
         (row.standing.as_str(), row.yes, row.no, row.my_vote),
-        ("moderator", 2, 1, Some(true))
+        ("moderator", 3, 1, Some(true))
     );
-    // A neutral vote withdraws bob's no; withdrawing the candidacy leaves the board.
-    net.vote(1, "neutral").await;
-    let _: ActionHash = net.call(0, "volunteer_board", false).await;
+    // A neutral vote withdraws cat's no; withdrawing the candidacy leaves the board.
+    net.vote(2, "neutral").await;
+    let _: ActionHash = net.call(4, "volunteer_board", false).await;
     net.settle().await;
-    assert!(net.board(4).await.rows.is_empty(), "withdrawn");
+    assert!(net.row(4, 4).await.is_none(), "withdrawn");
 }
 
 async fn one_active_link_an_hour(net: &Net) {
-    // Volunteering and voting already wrote ann's to dan's link within the hour.
+    // Volunteering and voting already wrote everyone's link within the hour.
     let wrote: bool = net.call(0, "record_active", ()).await;
     assert!(!wrote, "one an hour");
     let eve: bool = net.call(4, "record_active", ()).await;
-    assert!(eve);
+    assert!(!eve, "one an hour");
     let today = Timestamp::now().as_micros().div_euclid(DAY_US);
     assert!(
         net.refused(0, "submit_active_link", today).await,

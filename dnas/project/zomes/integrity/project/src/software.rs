@@ -25,11 +25,13 @@ pub enum SoftwareRequest {
     },
     /// Grant or revoke who may record merges.
     MergeCapability { agent: AgentPubKey, grant: bool },
-    /// Move the project to another repository, triggered by a pull request.
+    /// Move the project to another repository: triggered by a pull request, or on its own
+    /// as an edit (ADR 0126).
     Repository {
         repository_url: String,
         reason: String,
-        pull_request: ActionHash,
+        #[serde(default)]
+        pull_request: Option<ActionHash>,
     },
 }
 
@@ -65,7 +67,7 @@ pub fn check_cited(
         ..
     }
     | SoftwareRequest::Repository {
-        pull_request: cited,
+        pull_request: Some(cited),
         ..
     }) = request
     else {
@@ -86,4 +88,18 @@ pub fn check_cited(
     } else {
         Err("a merge or replacement cites a pull request of this project".into())
     })
+}
+
+/// The project DNA's properties (`dnas/project/dna.yaml`): `kind` keeps the three networks
+/// apart; `software_repository` is where the Network software starts (ADR 0126).
+#[dna_properties]
+pub struct ProjectProperties {
+    pub kind: String,
+    #[serde(default)]
+    pub software_repository: String,
+}
+
+/// The Network software's first repository; a passed replacement moves it.
+pub fn software_repository() -> ExternResult<String> {
+    Ok(ProjectProperties::try_from_dna_properties()?.software_repository)
 }

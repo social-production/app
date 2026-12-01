@@ -62,7 +62,7 @@ interface SoftwareWire {
     repository_url: string;
     previous_repository_url: string;
     reason: string;
-    pull_request: ActionHash;
+    pull_request: ActionHash | null;
   })[];
   can_propose: boolean;
   platform?: boolean;
@@ -124,7 +124,7 @@ export async function loadSoftware(project: ProjectRef): Promise<SoftwareGoverna
       repositoryUrl: r.repository_url,
       previousRepositoryUrl: r.previous_repository_url,
       reason: r.reason,
-      pullRequest: hashToString(r.pull_request),
+      pullRequest: r.pull_request ? hashToString(r.pull_request) : null,
     })),
     canPropose: w.can_propose,
     platform: !!w.platform,
@@ -145,7 +145,9 @@ function wire(request: SoftwareRequest): unknown {
     return {
       Repository: {
         ...request.Repository,
-        pull_request: stringToHash(request.Repository.pull_request),
+        pull_request: request.Repository.pull_request
+          ? stringToHash(request.Repository.pull_request)
+          : null,
       },
     };
   return request;

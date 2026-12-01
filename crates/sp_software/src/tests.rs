@@ -148,7 +148,7 @@ fn a_replacement_moves_the_repository_and_who_may_merge() {
         decided(1, true),
         Event::Repository {
             proposal: 2,
-            pull_request: 1,
+            pull_request: Some(1),
             author: 'b',
             url: "https://x.org/new".into(),
         },
@@ -160,4 +160,23 @@ fn a_replacement_moves_the_repository_and_who_may_merge() {
     assert_eq!(agents, vec!['c', 'b']);
     assert_eq!(Stage::Replaced.label(), "Replaced");
     assert!(Stage::Confirmation.in_progress() && !Stage::Confirmed.in_progress());
+}
+
+#[test]
+fn a_repository_can_change_without_a_pull_request() {
+    // ADR 0126: the Network software's repository changes by an edit-like vote.
+    let out = replay::<u32, char>(vec![
+        Event::Lead {
+            author: 'a',
+            repository: "https://x.org/old".into(),
+        },
+        Event::Repository {
+            proposal: 2,
+            pull_request: None,
+            author: 'b',
+            url: "https://x.org/new".into(),
+        },
+    ]);
+    assert_eq!(out.repository, "https://x.org/new");
+    assert_eq!(out.replaced, vec![(2, "https://x.org/old".to_string())]);
 }

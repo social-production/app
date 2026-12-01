@@ -35,6 +35,8 @@
     places: PlaceSearch;
     /** The cover and picture with camera buttons, above the fields (ADR 0117). */
     art?: Snippet | undefined;
+    /** More fields under the location (ADR 0126: where it's shared). */
+    extra?: Snippet | undefined;
   }
 
   let {
@@ -49,6 +51,7 @@
     onClose,
     places,
     art,
+    extra,
   }: Props = $props();
 
   let title = $state('');
@@ -132,6 +135,7 @@
           onPlace={(next) => (location = next)}
         />
       </div>
+      {@render extra?.()}
     </div>
   </CreateSheet>
 {/if}

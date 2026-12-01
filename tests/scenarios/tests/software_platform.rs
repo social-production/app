@@ -140,13 +140,14 @@ struct BoardVote {
     vote: &'static str,
 }
 
-/// Four Full founders reach Production Plan and approve agent 1's software plan.
+/// Four members (agent 0 the one founder, so the one founding moderator, ADR 0126) reach
+/// Production Plan and approve agent 1's software plan.
 async fn platform_software() -> Net {
     let platform = Charter {
         tags: vec!["#platform".into()],
         ..charter("productive")
     };
-    let net = Net::with_charter(MEMBERS, MEMBERS, "platform-software", platform).await;
+    let net = Net::with_charter(MEMBERS, 1, "platform-software", platform).await;
     net.demand_all().await;
     let to_plans = Kind::Phase {
         to: "phase-2".into(),

@@ -12,8 +12,9 @@ import {
   type Place,
   type PlaceValue,
 } from '#lib/domain/places.ts';
-import { tagScope } from '#lib/domain/scopes.ts';
+import { scopeTag, tagScope, type Scope } from '#lib/domain/scopes.ts';
 import { explain } from '#lib/services/errors.ts';
+import { createPrivateProposal } from '#lib/services/privateProposals.ts';
 import {
   createProject,
   getProject,
@@ -47,6 +48,8 @@ export class CreateState {
   /** The Location step's picker (web's `locationValue`). */
   placeValue = $state<PlaceValue>(emptyPlaceValue());
   tags = $state<string[]>([]);
+  /** A private community it is posted in instead of in public (ADR 0126). */
+  postedIn = $state<Scope | null>(null);
   /** Convert (ADR 0106): the converted project this proposal continues. */
   continues = $state<string | null>(null);
   submitting = $state(false);
@@ -78,6 +81,7 @@ export class CreateState {
 
   /** web: a project needs a channel tag (events override it); '' when nothing is needed. */
   protected scopeNeeded(): string {
+    if (this.postedIn) return '';
     return this.tags.some((t) => tagScope(t)?.kind === 'channel') ? '' : t('Channel');
   }
 
@@ -125,7 +129,7 @@ export class CreateState {
       location_label: label,
       place: this.placeFor(label),
       phase: 'Proposal',
-      tags: this.tags,
+      tags: this.postedIn ? [scopeTag('community', this.postedIn.slug)] : this.tags,
       picture: this.art.newPicture?.hash ?? null,
       cover: this.art.newCover?.hash ?? null,
     };
@@ -151,7 +155,9 @@ export class CreateState {
     this.submitting = true;
     this.message = undefined;
     try {
-      const id = await createProject(this.charter());
+      const id = this.postedIn
+        ? await createPrivateProposal(this.charter(), this.postedIn)
+        : await createProject(this.charter());
       if (this.continues) {
         // Each names the other; a failure here leaves the new proposal standing.
         await linkLineage(id, this.continues, false).catch(() => undefined);

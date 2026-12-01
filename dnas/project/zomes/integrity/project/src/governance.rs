@@ -2,11 +2,11 @@
 //! every validator can reproduce. Standing, the signal gate and the full recount happen when a
 //! node applies an outcome.
 
+use crate::kind_rules::check_scope_kind;
 use std::collections::BTreeSet;
 
 use hdi::prelude::*;
 use sp_core::limits::LONG_TEXT_MAX;
-use sp_core::project::{DESCRIPTION_MAX, LOCATION_LABEL_MAX, TITLE_MAX};
 use sp_governance::phases::Phase;
 use sp_governance::{tally, Choice, Threshold, Verdict};
 
@@ -86,8 +86,6 @@ fn check_cited(p: &Proposal) -> ExternResult<Result<(), String>> {
 }
 
 fn check_kind(kind: &ProposalKind) -> Result<(), String> {
-    let within =
-        |text: &Option<String>, max: usize| text.as_ref().is_none_or(|t| t.chars().count() <= max);
     match kind {
         ProposalKind::Edit {
             title,
@@ -96,20 +94,15 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             place,
             picture,
             cover,
-        } => {
-            let art = picture.is_some() || cover.is_some();
-            if title.is_none() && description.is_none() && location.is_none() && !art {
-                return Err("an edit must change something".into());
-            }
-            let title_ok =
-                title.as_ref().is_none_or(|t| !t.trim().is_empty()) && within(title, TITLE_MAX);
-            let description_ok = description.as_ref().is_none_or(|d| !d.trim().is_empty())
-                && within(description, DESCRIPTION_MAX);
-            if !(title_ok && description_ok && within(location, LOCATION_LABEL_MAX)) {
-                return Err("an edit's fields must fit the charter's limits".into());
-            }
-            crate::place::check_optional(place.as_deref(), location.as_deref())
-        }
+            tags,
+        } => crate::kind_rules::check_edit(&crate::kind_rules::EditFields {
+            title,
+            description,
+            location,
+            place,
+            art: picture.is_some() || cover.is_some(),
+            tags,
+        }),
         ProposalKind::Update { body }
             if !body.trim().is_empty() && body.chars().count() <= LONG_TEXT_MAX =>
         {
@@ -161,6 +154,15 @@ fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), St
     }
     if let Err(reason) = check_scope_kind(&charter.mode, &p.kind) {
         return Ok(Err(reason));
+    }
+    // The Network software keeps its name and #platform (ADR 0126).
+    let fixed = sp_scope::is_network_software(&charter.mode, &charter.title, &charter.tags);
+    if fixed
+        && matches!(p.kind, ProposalKind::Edit { ref title, ref tags, .. } if title.is_some() || tags.is_some())
+    {
+        return Ok(Err(
+            "the Network software keeps its name and #platform".into()
+        ));
     }
     if crate::space::personal_settings(&charter.mode, &p.kind) && author != &founder {
         return Ok(Err(
@@ -255,43 +257,5 @@ pub fn validate_outcome(
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("the outcome's result doesn't match its votes")
-    }
-}
-
-/// Channels and communities (ADR 0068) take removals; their handle (the title) never changes,
-/// since items name them by it. Nothing else takes removals.
-pub fn check_scope_kind(mode: &str, kind: &ProposalKind) -> Result<(), String> {
-    let scope = sp_scope::is_scope(mode);
-    match kind {
-        ProposalKind::RemoveMember { .. } if !scope => {
-            Err("only channels and communities remove members".into())
-        }
-        ProposalKind::Edit { title: Some(_), .. } if scope => {
-            Err("a channel's or community's name is its handle and stays".into())
-        }
-        // The Platform's title never changes, so "" can't make it look like one here.
-        ProposalKind::Edit { picture, cover, .. }
-            if (picture.is_some() || cover.is_some()) && !crate::charter::takes_art(mode, "") =>
-        {
-            Err("requests, threads and posts have no picture or cover".into())
-        }
-        ProposalKind::RequestSettings {
-            mode: requests,
-            reason,
-            ..
-        } => sp_service::check_settings(
-            crate::applied::typed_as(mode, "collective-service"),
-            requests,
-            reason,
-        ),
-        ProposalKind::Convert { .. } if scope => {
-            Err("channels and communities don't convert".into())
-        }
-        ProposalKind::Software(_)
-            if !sp_software::takes_software(crate::applied::typed_as(mode, "productive")) =>
-        {
-            Err("only productive projects and collective services take software proposals".into())
-        }
-        _ => Ok(()),
     }
 }

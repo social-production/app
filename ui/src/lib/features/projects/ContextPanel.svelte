@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { isNetworkSoftware } from '#lib/domain/software.ts';
   import { locale, plural, t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import DetailFacts from '#lib/components/detail/DetailFacts.svelte';
@@ -22,6 +23,7 @@
 
   import { ScopeArt } from './scopes/scopeArt.svelte.ts';
   import SpaceArtHeader from './SpaceArtHeader.svelte';
+  import PrivateRow from './PrivateRow.svelte';
 
   /**
    * A project's or event's Details tab (Plan, Phase and Feedback Screens, 1): the channel
@@ -165,14 +167,20 @@
       <RestrictionNotice active={isHidden(moderation)}>
         <h1>{charter.title}</h1>
       </RestrictionNotice>
-      <p class="detail-by">
-        <AvatarBadge size="sm" name={author} agent={project.creator} />
-        <span>
-          {event ? t('Organised by') : t('Started by')}
-          <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
-          · {started}
-        </span>
-      </p>
+      {#if isNetworkSoftware(charter.mode, charter.title, charter.tags)}
+        <!-- ADR 0126: nobody started it; it came with the network. -->
+        <p class="detail-by"><span>{t('Created with the network')} · {started}</span></p>
+      {:else}
+        <p class="detail-by">
+          <AvatarBadge size="sm" name={author} agent={project.creator} />
+          <span>
+            {event ? t('Organised by') : t('Started by')}
+            <a href={resolve('/profile/[agent]', { agent: project.creator })}>{author}</a>
+            · {started}
+          </span>
+        </p>
+      {/if}
+      <PrivateRow {project} />
       {@render facts()}
       {#if charter.description.trim()}
         <FoldedText text={charter.description} className="overview-copy" />

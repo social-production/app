@@ -7,6 +7,8 @@ integrity:
   # Part of the DNA hash: keeps the three networks distinct while they share zomes.
   properties:
     kind: project
+    # Where the Network software service starts (ADR 0126); members vote to move it.
+    software_repository: https://github.com/social-production/app
   zomes:
     - name: health_integrity
       path: ../../target/wasm32-unknown-unknown/zome/health_integrity.wasm

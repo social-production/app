@@ -166,9 +166,9 @@
           {/if}
         {:else if mode === 'repository-replacement'}
           {#if step === 0}
-            <h2>{t('Which blocked pull request triggered this?')}</h2>
+            <h2>{t('Did a blocked pull request prompt this?')}</h2>
             <select bind:value={forms.relatedPullRequest}>
-              <option value="" disabled>{t('Select blocked pull request')}</option>
+              <option value="">{t('No, just move the repository')}</option>
               {#each replaceable as blocked (blocked.id)}
                 <option value={blocked.id}>{blocked.pullRequestId} · {t(blocked.stageLabel)}</option
                 >
@@ -191,10 +191,12 @@
             <h2>{t('Submit repository replacement for a vote')}</h2>
             <div class="review-card">
               <strong>{forms.repositoryUrl}</strong>
-              <span>
-                Blocked PR: {replaceable.find((p) => p.id === forms.relatedPullRequest)
-                  ?.pullRequestId ?? forms.relatedPullRequest}
-              </span>
+              {#if forms.relatedPullRequest}
+                <span>
+                  Blocked PR: {replaceable.find((p) => p.id === forms.relatedPullRequest)
+                    ?.pullRequestId ?? forms.relatedPullRequest}
+                </span>
+              {/if}
               <p>{forms.reason}</p>
             </div>
           {/if}

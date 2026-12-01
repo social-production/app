@@ -73,13 +73,28 @@ pub fn ledger(roll: &Roll) -> ExternResult<Ledger> {
     })
 }
 
+/// The Network software starts at the network's repository (ADR 0126). No one's key: the lead
+/// gives nobody the merge capability (on #platform moderators merge).
+fn network_start(state: &State) -> Option<(Timestamp, Event<ActionHash, AgentPubKey>)> {
+    let charter = state.charter.as_ref()?;
+    if !sp_scope::is_network_software(&charter.mode, &charter.title, &charter.tags) {
+        return None;
+    }
+    let repository = project_integrity::software_repository().unwrap_or_default();
+    let author = AgentPubKey::from_raw_36(vec![0; 36]);
+    Some((
+        Timestamp::from_micros(0),
+        Event::Lead { author, repository },
+    ))
+}
+
 /// `platform`: a #platform project's moderators' merges, the only ones that count there.
 fn events(
     state: &State,
     requests: &[Request],
     platform: Option<&[ActionHash]>,
 ) -> Vec<Event<ActionHash, AgentPubKey>> {
-    let mut timed = Vec::new();
+    let mut timed: Vec<_> = network_start(state).into_iter().collect();
     for lead in plan_lead::replay(&state.approved, state.born()) {
         if !matches!(lead.kind, PlanKind::Production | PlanKind::Organisation) {
             continue;
@@ -199,7 +214,10 @@ pub fn check(request: &SoftwareRequest) -> ExternResult<()> {
     let me = agent_info()?.agent_initial_pubkey;
     let stage = |pr: &ActionHash| ledger.software.pull_request(pr).map(|p| p.stage);
     match request {
-        SoftwareRequest::PullRequest { .. } => Ok(()),
+        SoftwareRequest::PullRequest { .. }
+        | SoftwareRequest::Repository {
+            pull_request: None, ..
+        } => Ok(()),
         SoftwareRequest::Merge { pull_request, .. } => {
             let may = if roll.platform() {
                 crate::calls::moderator_at(&me, sys_time()?)?
@@ -232,7 +250,10 @@ pub fn check(request: &SoftwareRequest) -> ExternResult<()> {
             }
             Ok(())
         }
-        SoftwareRequest::Repository { pull_request, .. } => match stage(pull_request) {
+        SoftwareRequest::Repository {
+            pull_request: Some(pull_request),
+            ..
+        } => match stage(pull_request) {
             Some(_) => Ok(()),
             None => Err(guest("Related pull request not found")),
         },

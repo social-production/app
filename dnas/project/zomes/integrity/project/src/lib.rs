@@ -14,6 +14,7 @@ mod challenge;
 mod charter;
 mod governance;
 mod history;
+mod kind_rules;
 mod kinds;
 mod link;
 mod links;
@@ -31,15 +32,16 @@ use hdi::prelude::*;
 pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use availability::{AvailabilityRule, Booking};
-pub use governance::{check_scope_kind, SNAPSHOT_MAX};
+pub use governance::SNAPSHOT_MAX;
 pub use history::{ActivityCompletion, ActivityRating};
+pub use kind_rules::check_scope_kind;
 pub use kinds::{ImageChange, ProposalKind};
 pub use link::{LinkRequest, ProjectRef};
 pub use organizer::{audience, organized, Invite, Organizer, OrganizerRole};
 pub use place::Place;
 pub use plan::{check as check_plan, Plan, PlanStage, Rating};
 pub use scope_item::SEED_MAX as SCOPE_ITEM_SEED_MAX;
-pub use software::SoftwareRequest;
+pub use software::{software_repository, SoftwareRequest};
 pub use space::{
     charter_at, creator, creator_in_seed, space_creator, space_in_seed, SPACE_SEED_WORD,
 };

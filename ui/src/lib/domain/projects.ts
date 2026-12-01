@@ -211,6 +211,8 @@ export interface CharterDraft {
   /** A new picture or cover (a `ScopeImage` hash; ADR 0117), when one was chosen. */
   picture?: string | null;
   cover?: string | null;
+  /** Where it's shared after the edit (ADR 0126); unchanged when left out. */
+  tags?: string[] | null;
 }
 
 export interface ProjectTypeOption {
@@ -282,6 +284,7 @@ export function charterEdit(draft: CharterDraft, c: Charter) {
     place: moved ? place : null,
     picture: draft.picture ? { Set: draft.picture } : null,
     cover: draft.cover ? { Set: draft.cover } : null,
+    tags: draft.tags && draft.tags.join('\n') !== c.tags.join('\n') ? draft.tags : null,
   };
 }
 

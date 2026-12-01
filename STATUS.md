@@ -204,6 +204,34 @@ frames under `project/*.dc.html`).
   in to a desktop with an existing phrase. Also unchecked: private networks (clones) after a
   restore.
 
+## START HERE (2026-12-01 afternoon, cloud session): ADR 0126 on `claude/private-proposals` 
+- **Owner's picks** on the "Private proposals and network software" mockup
+  (https://claude.ai/artifact/BwTYuvR68256x31bjYwRe6), ADR 0126:
+  - Proposals in private communities: a private clone like a private-community event, listed on
+    the community (its feed already shows every listed space). The create flow's Tags step asks
+    "Where is it posted?" (`PostedWhere`), with the warning about the network's shared assets;
+    the page shows "Private to …" (`PrivateRow`).
+  - Edits change tags (`Edit { tags }`; Propose edit's "Where it's shared", `WhereShared`). Adding
+    a public channel or community to a private space asks "Make it public?" first; once passed,
+    the creator's app writes its directory listing (`services/privateProposals.ts`
+    `syncListing`, which also refreshes a listed space's title and tags). One way only.
+  - The Network software: a fixed `collective-service`/`software` space tagged `#platform`
+    (`sp_scope::NETWORK_SOFTWARE`), pinned on #platform with a "Source code" link to its
+    repository, "Created with the network" on its page. It starts at the project DNA's
+    `software_repository` property and moves by a repository vote that no longer needs a pull
+    request. A founder's app founds it when #platform has none.
+  - Founders are the first moderators (`sp_board` `Kind::Founding`, coordinator only), with a
+    Founder chip on the board. `board.rs` and `software_platform.rs` scenarios updated; new
+    `network_software.rs`.
+  - Signed out, Sign up is a plain icon cell in the dock.
+- **Project network reset** (Edit tags, the repository request, the fixed charter, the DNA
+  property). Directory and conversation unchanged.
+- **Not seen yet:** the private-community screens and the pinned service with real data (maya_k
+  is in no private community, and live has no Network software). Check after the reset with
+  demo accounts.
+- #362 (ADR 0127, the desktop session's) merged at about 3:10 pm Melbourne; main is merged in
+  here. The PC session is finished and the PC can be off: the rest is cloud work.
+
 ## START HERE (2026-12-01 afternoon, owner's PC session): the two-desktop check of B3; fix in #362
 All times Melbourne (AEDT). Release builds, live network, `CARGO_BUILD_JOBS=4`.
 - **Desktop A** (default full storage, signed out, `~/.local/share/org.socialproduction.app`):
@@ -273,8 +301,7 @@ All times Melbourne (AEDT). Release builds, live network, `CARGO_BUILD_JOBS=4`.
   - Two tauri-drivers run side by side on `--port 4446 --native-port 4447`.
 - **Stopped:** every app and tauri-driver by PID at 2:50 pm. Data folders left:
   `~/.sp-desktop-b` (the throwaway account) and `~/.sp-desktop-c` (a signed-out node).
-- **Next:** merge #362 (the cloud session's `claude/private-proposals`, ADR 0126, waits for
-  it). Decide the restore fork. Check the nightly desktop job after the merge.
+- **Next:** #362 is merged (cloud session, 1 Dec afternoon). Decide the restore fork. Check the nightly desktop job after the merge.
 
 ## START HERE (2026-12-01 midday, cloud session): the seed node no longer restarts on every merge (#360)
 - The owner hit "could not connect to Holochain Conductor API" making a group manager at about

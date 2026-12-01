@@ -94,6 +94,14 @@
         </div>
       {/if}
     {/each}
+    {#if e.tags}
+      <!-- ADR 0126: where it's shared; a public channel or community makes a private one public. -->
+      <div class="vote-field">
+        <p class="vote-field-name">{t("Where it's shared")}</p>
+        <p class="vote-was"><s>{charter.tags.join(' ') || '—'}</s></p>
+        <p class="vote-now">{e.tags.join(' ') || '—'}</p>
+      </div>
+    {/if}
   {/if}
   {#if why}
     <blockquote class="vote-why"><small>{t('Why')}</small>{why}</blockquote>
