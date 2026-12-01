@@ -19,8 +19,10 @@ mod common;
 struct Seed {
     conductor: SweetConductor,
     alice: AgentPubKey,
-    /// Alice's last action on the seed.
+    /// The sequence number of alice's last heartbeat on the seed.
     head: u32,
+    /// Actions one heartbeat writes (its entry and its link).
+    step: u32,
     dna: DnaFile,
     rendezvous: holochain::sweettest::DynSweetRendezvous,
 }
@@ -47,7 +49,7 @@ async fn seed_with_alice() -> Seed {
     conductor.declare_full_storage_arcs(dna.dna_hash()).await;
     let cell = app.into_cells().remove(0);
     let zome = cell.zome("health");
-    let _: ActionHash = conductor
+    let first: ActionHash = conductor
         .call(&zome, "post_heartbeat", "one".to_string())
         .await;
     let last: ActionHash = conductor
@@ -55,6 +57,12 @@ async fn seed_with_alice() -> Seed {
         .await;
     let record: Option<Record> = conductor.call(&zome, "get_heartbeat", last).await;
     let head = record.expect("alice's heartbeat").action().action_seq();
+    let before: Option<Record> = conductor.call(&zome, "get_heartbeat", first).await;
+    let step = head
+        - before
+            .expect("alice's first heartbeat")
+            .action()
+            .action_seq();
     // The log-in retires the hosted copy first (`/account/retire`): it uninstalls alice here.
     conductor
         .raw_handle()
@@ -65,6 +73,7 @@ async fn seed_with_alice() -> Seed {
         conductor,
         alice,
         head,
+        step,
         dna,
         rendezvous,
     }
@@ -133,7 +142,7 @@ async fn a_log_in_restores_from_the_one_node_that_holds_the_history() {
     let record: Option<Record> = b.call(&cell.zome("health"), "get_heartbeat", next).await;
     assert_eq!(
         record.expect("new heartbeat").action().action_seq(),
-        seed.head + 1
+        seed.head + seed.step
     );
     b.shutdown().await;
     let mut seed = seed;
