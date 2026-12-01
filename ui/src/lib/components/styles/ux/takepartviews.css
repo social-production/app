@@ -1,0 +1,200 @@
+/* Take part's Activity phase (mockup B, owner 2026-12-02): a software project splits into
+   Activities | Code with counts; Upcoming and Past are two quiet pills beside the heading;
+   past cards are the same card as upcoming ones, with no coloured side stripe; the page clears
+   the dock. Overrides of the ported activities.css and software.css; every rule starts with
+   `.shell`. */
+
+.shell .take-part-views {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.shell .take-part-views > .segmented {
+  margin-bottom: 16px;
+}
+
+.shell .segmented .segmented-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  margin-left: 8px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--panel-border);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Upcoming / Past: neutral, the selected one a soft filled pill. */
+.shell .take-part-views .views-pills {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 12px;
+}
+
+.shell .take-part-views .views-pills button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell .take-part-views .views-pills button.on {
+  border-color: transparent;
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+
+/* The day dot under a date with sessions: the accent, not a warning colour. */
+.shell .take-part-views .activity-dot.tone-red,
+.shell .take-part-views .activity-dot.tone-yellow {
+  background: var(--brand);
+}
+
+/* Past cards: no stripe; what happened is a small chip, grey unless it was done. */
+.shell .take-part-views .tone-good .activity-card-shell,
+.shell .take-part-views .tone-mixed .activity-card-shell,
+.shell .take-part-views .tone-poor .activity-card-shell {
+  box-shadow: none;
+}
+
+.shell .take-part-views .rail-card[class*='tone-'] {
+  border-left: none;
+  background: transparent;
+}
+
+/* Code tab: the repository as one compact card. */
+.shell .software-panel .repo-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.shell .software-panel .repo-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.shell .software-panel .repo-head .repo-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.shell .software-panel .repo-head .repo-value {
+  overflow: hidden;
+  color: var(--text-main);
+  font-size: 15px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell .software-panel .repo-open {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  color: var(--text-main);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shell .software-panel .repo-open svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shell .software-panel .repo-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.shell .software-panel .repo-facts-label {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.shell .software-panel .repo-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.shell .software-panel .repo-fact.person {
+  padding-left: 4px;
+}
+
+.shell .software-panel .repo-fact.plain {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--panel-border);
+  color: var(--text-soft);
+}
+
+.shell .software-panel .pr-empty-card {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 22px 16px;
+  border: 1px dashed var(--panel-border);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.shell .software-panel .pr-empty-card strong {
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.shell .software-panel .pr-empty-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .software-panel .pr-propose {
+  min-height: 42px;
+  margin-top: 4px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand, var(--page-bg));
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}

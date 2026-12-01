@@ -50,6 +50,8 @@ export class ActivitiesState {
   composing = $state(false);
   /** The Activity phase's tab (ADR 0102): upcoming activities, or past ones. */
   showing = $state<'upcoming' | 'past'>('upcoming');
+  /** A software project's Take part tab: its activities or its code (mockup B, 2026-12-02). */
+  pane = $state<'activities' | 'code'>('activities');
   busy = $state(false);
   form = $state<ActivityForm>(newActivityForm());
   selectedDay = $state('');

@@ -64,9 +64,16 @@ export function aggregate(a: Activity): { label: string; tone: CompletionTone } 
   if (all.every((s) => s === 'pending')) return { label: t('Completion pending'), tone: 'mixed' };
   const done = all.includes('completed');
   const notDone = all.includes('uncompleted');
-  if (notDone && !done) return { label: t('Marked uncompleted'), tone: 'uncompleted' };
-  if (done && !notDone && !all.includes('pending'))
-    return { label: t('Marked completed'), tone: 'complete' };
+  if (notDone && !done)
+    return {
+      label: !staffingFailed(a)
+        ? t("Didn't happen")
+        : committedOf(a) === 0
+          ? t('Nobody signed up')
+          : t('Not enough people'),
+      tone: 'uncompleted',
+    };
+  if (done && !notDone && !all.includes('pending')) return { label: t('Done'), tone: 'complete' };
   return { label: t('Mixed completion'), tone: 'mixed' };
 }
 

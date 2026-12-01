@@ -84,15 +84,16 @@ async function panel(page, locator, what) {
     await page.goto(projectUrl);
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
     await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+    // Take part splits into Activities | Code (mockup B, 2026-12-02).
+    await page.getByRole('radio', { name: /^Code/ }).click({ timeout: 10_000 }).catch(() => {});
     if (await locator().waitFor({ timeout: 5_000 }).then(() => true, () => false)) return;
     await page.waitForTimeout(3000);
   }
   throw new Error(`timed out waiting for ${what}`);
 }
 
-const repoCell = (page) => page.locator('.software-panel .repo-cell', { hasText: 'Repository' });
-await panel(ann, () => repoCell(ann).getByText(repo.replace('https://', '')), 'the repository');
-const mergers = await ann.locator('.software-panel .repo-cell', { hasText: 'Mergers' }).innerText();
+await panel(ann, () => ann.locator(`.software-panel .repo-value[title="${repo}"]`), 'the repository');
+const mergers = await ann.locator('.software-panel .repo-facts').innerText();
 assert.doesNotMatch(mergers, /No one yet/, 'the plan author may merge');
 await ann.screenshot({ path: `${out}/software-panel-390.png` });
 log('the panel shows the repository and its merger');
@@ -174,7 +175,7 @@ await voteYes(ann, `Was ${prTitle} merged?`, 'the merge confirmation on ann');
 const queue = () => ann.locator('.pr-card', { hasText: prTitle });
 for (let i = 0; i < 40 && (await queue().count()); i++) {
   await ann.waitForTimeout(3000);
-  await panel(ann, () => repoCell(ann), 'the panel');
+  await panel(ann, () => ann.locator('.software-panel .repo-card'), 'the panel');
 }
 assert.equal(await queue().count(), 0, 'a confirmed merge leaves the in-progress list');
 log('both confirmed the merge; the pull request left the in-progress list');
@@ -213,7 +214,8 @@ await card('Merge confirmation').waitFor({ timeout: 60_000 });
 log('bob asked for merge capability and ann voted on it from her rail');
 await ann.screenshot({ path: `${out}/software-history-390.png` });
 await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
-await ann.getByText('Past activity').click();
+await ann.getByRole('radio', { name: /^Activities/ }).click();
+await ann.getByRole('radio', { name: /^Past · / }).click();
 await ann.locator('.unified-history .history-card', { hasText: 'Merge confirmation' }).waitFor();
 log('History and Past activity list the software decisions');
 

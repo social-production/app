@@ -13,6 +13,7 @@
     stageTooltip,
     type SoftwarePullRequest,
   } from '#lib/domain/software.ts';
+  import { SOFTWARE_LICENSE_LABEL } from '#lib/domain/policy.ts';
   import { relativeTime } from '#lib/domain/time.ts';
 
   import type { SoftwareState } from './softwareState.svelte.ts';
@@ -33,6 +34,13 @@
   const open = $derived(g?.pullRequests.filter(inProgress) ?? []);
   const history = $derived(g?.repositoryRequests.filter((r) => r.tally.status === 'Passed') ?? []);
   const name = (agent: string): string => sw.names[agent] || 'unknown';
+  /** "owner/repo" for GitHub-style links, else the link without its scheme. */
+  const shortRepo = (url: string): string =>
+    url
+      .replace(/^https?:\/\/(www\.)?(github\.com|gitlab\.com|codeberg\.org)\//, '')
+      .replace(/^https?:\/\//, '');
+  const hostName = (url: string): string =>
+    /github\.com/.test(url) ? 'GitHub' : /gitlab\.com/.test(url) ? 'GitLab' : t('Open');
   const prId = (hash: string): string =>
     g?.pullRequests.find((p) => p.id === hash)?.pullRequestId ?? hash;
 
@@ -66,54 +74,43 @@
 <!-- eslint-disable svelte/no-navigation-without-resolve -- the repository's links are off the app -->
 {#if g}
   <section id="software-governance-panel" class="software-panel software-ux">
-    <div class="repo-group">
-      <a
-        class="repo-cell repo-link-row"
-        href={externalUrl(g.repositoryUrl)}
-        rel="noreferrer"
-        target="_blank"
-      >
+    <div class="repo-card">
+      <div class="repo-head">
         <span class="repo-glyph" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M8 7 3 12l5 5M16 7l5 5-5 5M13.5 4.5l-3 15" /></svg>
         </span>
         <span class="repo-copy">
           <small class="repo-title">{t('Repository')}</small>
-          <b class="repo-value">{g.repositoryUrl.replace(/^https?:\/\//, '')}</b>
+          <b class="repo-value" title={g.repositoryUrl}>{shortRepo(g.repositoryUrl)}</b>
         </span>
-        <svg class="chev" aria-hidden="true" viewBox="0 0 24 24"
-          ><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg
+        <a class="repo-open" href={externalUrl(g.repositoryUrl)} rel="noreferrer" target="_blank"
+          >{hostName(g.repositoryUrl)}<svg aria-hidden="true" viewBox="0 0 24 24"
+            ><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6" /></svg
+          ></a
         >
-      </a>
-      <div class="repo-cell">
-        {#if g.mergers.length > 0}
-          <span class="repo-faces" aria-hidden="true">
-            {#each g.mergers.slice(0, 3) as member (member.agent)}
-              <AvatarBadge size="sm" name={name(member.agent)} agent={member.agent} />
-            {/each}
-          </span>
-        {/if}
-        <span class="repo-copy">
-          <small class="repo-title">{t('Mergers')}</small>
-          {#if g.platform}
-            <b class="merger-names">{t('Platform moderators')}</b>
-          {:else if g.mergers.length > 0}
-            <b class="merger-names">
-              {#each g.mergers as member, index (member.agent)}
-                <a href={resolve('/profile/[agent]', { agent: member.agent })}
-                  >{name(member.agent)}</a
-                >{#if index < g.mergers.length - 1}<span class="repo-comma">, </span>{/if}
-              {/each}
-            </b>
+      </div>
+      <div class="repo-facts">
+        <span class="repo-facts-label">{t('Mergers')}</span>
+        {#if g.platform}
+          <span class="repo-fact">{t('Platform moderators')}</span>
+        {:else}
+          {#each g.mergers as member (member.agent)}
+            <a class="repo-fact person" href={resolve('/profile/[agent]', { agent: member.agent })}
+              ><AvatarBadge size="xs" name={name(member.agent)} agent={member.agent} />{name(
+                member.agent,
+              )}</a
+            >
           {:else}
-            <b class="merger-empty">{t('No one yet')}</b>
-          {/if}
-        </span>
+            <span class="repo-fact">{t('No one yet')}</span>
+          {/each}
+        {/if}
+        <span class="repo-fact plain">{SOFTWARE_LICENSE_LABEL}</span>
       </div>
     </div>
 
     <div class="pr-head">
       <h3>{t('Pull requests')}</h3>
-      <span>{open.length} in progress</span>
+      <span>{t('{n} open', { n: open.length })}</span>
     </div>
     {#each open as pr (pr.id)}
       {@const isOpen = expanded === pr.id}
@@ -165,7 +162,15 @@
         {/if}
       </article>
     {:else}
-      <p class="pr-empty">{t('No pull requests in progress.')}</p>
+      <div class="pr-empty-card">
+        <strong>{t('No pull requests open')}</strong>
+        <p>{t('Propose a change to the code; members vote on it before a merger merges it.')}</p>
+        {#if g.canPropose}
+          <button class="pr-propose" type="button" onclick={() => sw.open('create-pr')}
+            >+ {t('Propose a change')}</button
+          >
+        {/if}
+      </div>
     {/each}
 
     {#if history.length > 0}
