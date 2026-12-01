@@ -279,12 +279,6 @@
   color: var(--brand-strong);
 }
 
-/* A #platform project's row says "Network vote" in its stage's place (ADR 0095). */
-.shell .feed-card-top .feed-card-stage.network-vote.network-vote.network-vote.network-vote {
-  color: var(--brand-strong);
-  font-weight: 600;
-}
-
 /* A feed row's kind icon is the map pin's: a white symbol on the kind's solid colour
    (Map Redesign, owner 2026-11-17: "bolder colours and these symbols"). */
 .shell .surface .content .feed-card-top.feed-lead .feed-lead-glyph .surface-type-label.kind-tile,
@@ -295,4 +289,18 @@
 .feed-lead-glyph .surface-type-label.kind-tile {
   background: var(--surface-accent);
   color: var(--kind-on);
+}
+
+/* A card pinned at the top of a channel's or community's feed: the chats' pin mark, just left
+   of its ⋯ menu (owner, 1 Dec). */
+.shell .feed-card-top .feed-card-end .pin-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: var(--brand-strong);
+}
+
+.shell .feed-card-top .feed-card-end .pin-mark svg {
+  width: 16px;
+  height: 16px;
 }

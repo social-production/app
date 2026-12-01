@@ -19,7 +19,8 @@
   import { ScopeArt } from './scopeArt.svelte.ts';
 
   import CommunityInvitePanel from './CommunityInvitePanel.svelte';
-  import PlatformSoftware from './PlatformSoftware.svelte';
+  import PlatformSource from './PlatformSource.svelte';
+  import { PlatformPin } from './platformPin.svelte.ts';
   import ScopeHeader from './ScopeHeader.svelte';
   import ScopeSettingsSheet from './ScopeSettingsSheet.svelte';
   import { ScopeState, redeemInvite, sendInvite } from './scopeState.svelte.ts';
@@ -73,9 +74,15 @@
   s.feed.window = saved.window;
   let type = $state<FeedTypes>(saved.type);
   $effect(() => keepFeedFilters('scope', { type, sort: s.feed.sort, window: s.feed.window }));
-  // #platform pins the Network software above its feed (ADR 0126).
-  let pinned = $state('');
-  const items = $derived(s.feed.items.filter((card) => keepCard(card, type) && card.id !== pinned));
+  // #platform's feed leads with the Network software, pinned (ADR 0126).
+  const pin = new PlatformPin();
+  $effect(() => {
+    if (s.platform) void pin.load();
+  });
+  const pinned = $derived(pin.card);
+  const items = $derived(
+    s.feed.items.filter((card) => keepCard(card, type) && card.id !== pinned?.id),
+  );
   const narrowed = $derived(type.length > 0 || s.feed.window !== 'all');
   const title = $derived(s.platform ? 'Platform' : (s.scope?.handle ?? slug));
   const threadHref = $derived(
@@ -139,16 +146,15 @@
       board={boardState.board}
       people={boardState.people}
       onVotes={() => (votesOpen = true)}
+      below={s.platform && pin.repository ? sourceLine : undefined}
     />
+    {#snippet sourceLine()}<PlatformSource url={pin.repository} />{/snippet}
 
     {#if !s.scope?.isPrivate}<FeedFilterBar feed={s.feed} name={title} bind:type />{/if}
 
     <div class="stack">
-      {#if s.platform}
-        <PlatformSoftware
-          onPinned={(id) => (pinned = id)}
-          onSignal={(card, next) => s.feed.signal(card, next)}
-        />
+      {#if pinned}
+        <SpaceCard card={pinned} pinned onSignal={(next) => s.feed.signal(pinned, next)} />
       {/if}
       {#if s.feed.loading && items.length === 0}
         <SkeletonRows count={3} />

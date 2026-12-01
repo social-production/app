@@ -44,6 +44,9 @@ const PROJECT: &[(&str, &[&str])] = &[
             "list_values",
             "link_sides",
             "list_links",
+            // A software space's repository and pull requests: #platform's Source code link
+            // and the Network software's page (ADR 0126).
+            "software",
         ],
     ),
     ("activities", &["list_activities"]),
