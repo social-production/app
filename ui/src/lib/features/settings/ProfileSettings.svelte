@@ -16,6 +16,8 @@
   import { getPerson, saveProfile } from '#lib/services/people.ts';
   import { viewer } from '#lib/stores/viewer.svelte.ts';
 
+  import QrPanel from './qr/QrPanel.svelte';
+
   let { me }: { me: string } = $props();
 
   let name = $state('');
@@ -29,6 +31,7 @@
   let loaded = $state(false);
   let photoInput = $state<HTMLInputElement>();
   let editing = $state<'name' | 'area' | 'bio' | null>(null);
+  let qr = $state<'mine' | 'scan' | null>(null);
   // Home area comes from the place picker, as the Region place does (owner, 2026-11-24):
   // the suburb or town and its state, e.g. "Fitzroy, Victoria".
   let pickedArea = $state<PlaceValue | null>(null);
@@ -148,6 +151,8 @@
         value={bio ? `${bio.slice(0, 24)}${bio.length > 24 ? '…' : ''}` : t('Add')}
         onOpen={() => (editing = 'bio')}
       />
+      <SettingRow label={t('My QR code')} value={t('Show')} onOpen={() => (qr = 'mine')} />
+      <SettingRow label={t('Scan a QR code')} value="" onOpen={() => (qr = 'scan')} />
     </div>
     <!-- Reserved height: messages appear without pushing the page down. -->
     <p class:profile-image-error={!!error} class:bio-saved={!error} class="status-line">
@@ -155,6 +160,10 @@
     </p>
   {/if}
 </section>
+
+{#if qr}
+  <QrPanel start={qr} {me} {name} {avatar} onClose={() => (qr = null)} />
+{/if}
 
 <OverlaySheet
   open={editing !== null}

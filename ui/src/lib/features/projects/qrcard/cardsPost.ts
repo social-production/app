@@ -1,6 +1,6 @@
-import { canvasOf, drawLines, font, wrapLines } from './canvasKit.ts';
+import { canvasOf, drawLines, font, wrapLines } from '#lib/components/qr/canvasKit.ts';
 import { scanLine, drawBrandRow, drawPicture, type CardData, type Paper } from './cardParts.ts';
-import { drawQrPanel } from './qr.ts';
+import { drawQrPanel } from '#lib/components/qr/qr.ts';
 
 /** The square post, 1080 × 1080, on white or dark paper: the picture, then the words, the code
  * bottom right (owner, 2026-11-24: no cover photo behind the text). */

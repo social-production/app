@@ -1,7 +1,15 @@
 import { t } from '#lib/i18n/index.ts';
 
-import { BRAND, INK, SOFT_INK, drawCover, fillRound, font, roundRect } from './canvasKit.ts';
-import type { QrMatrix } from './qr.ts';
+import {
+  BRAND,
+  INK,
+  SOFT_INK,
+  drawCover,
+  fillRound,
+  font,
+  roundRect,
+} from '#lib/components/qr/canvasKit.ts';
+import type { QrMatrix } from '#lib/components/qr/qr.ts';
 
 /** What every QR card shows of a project, service, proposal or event. */
 export interface CardData {
