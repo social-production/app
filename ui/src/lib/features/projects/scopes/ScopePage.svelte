@@ -20,7 +20,8 @@
 
   import CommunityInvitePanel from './CommunityInvitePanel.svelte';
   import PlatformSource from './PlatformSource.svelte';
-  import { PlatformPin } from './platformPin.svelte.ts';
+  import { ScopePins } from './scopePins.svelte.ts';
+  import { provideCardPins } from '#lib/components/cards/cardPins.ts';
   import ScopeHeader from './ScopeHeader.svelte';
   import ScopeSettingsSheet from './ScopeSettingsSheet.svelte';
   import { ScopeState, redeemInvite, sendInvite } from './scopeState.svelte.ts';
@@ -74,14 +75,14 @@
   s.feed.window = saved.window;
   let type = $state<FeedTypes>(saved.type);
   $effect(() => keepFeedFilters('scope', { type, sort: s.feed.sort, window: s.feed.window }));
-  // #platform's feed leads with the Network software, pinned (ADR 0126).
-  const pin = new PlatformPin();
+  // Its pinned cards lead the feed (ADR 0129); #platform's start with the Network software.
+  const pin = new ScopePins(s);
   $effect(() => {
-    if (s.platform) void pin.load();
+    if (s.loaded && s.scope) void pin.load();
   });
-  const pinned = $derived(pin.card);
+  provideCardPins({ pinned: pin.pinned, toggle: pin.toggle });
   const items = $derived(
-    s.feed.items.filter((card) => keepCard(card, type) && card.id !== pinned?.id),
+    s.feed.items.filter((card) => keepCard(card, type) && !pin.pinned(card.id)),
   );
   const narrowed = $derived(type.length > 0 || s.feed.window !== 'all');
   const title = $derived(s.platform ? 'Platform' : (s.scope?.handle ?? slug));
@@ -153,9 +154,10 @@
     {#if !s.scope?.isPrivate}<FeedFilterBar feed={s.feed} name={title} bind:type />{/if}
 
     <div class="stack">
-      {#if pinned}
-        <SpaceCard card={pinned} pinned onSignal={(next) => s.feed.signal(pinned, next)} />
-      {/if}
+      {#each pin.cards as card (card.id)}
+        <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} />
+      {/each}
+      {#if pin.notice}<p class="scope-pin-notice" role="status">{pin.notice}</p>{/if}
       {#if s.feed.loading && items.length === 0}
         <SkeletonRows count={3} />
       {:else if items.length === 0 && narrowed}

@@ -6,7 +6,10 @@ import {
 } from '#lib/domain/software.ts';
 
 import { founders, myAgent } from './people.ts';
+import { submitPlan } from './plans.ts';
 import { createProject, feed } from './projects.ts';
+import { loadSoftware } from './software.ts';
+import { addValue } from './values.ts';
 
 /**
  * The Network software service (ADR 0126): a fixed collective software service tagged
@@ -36,7 +39,7 @@ export function foundNetworkSoftware(): Promise<string | null> {
     started = (async () => {
       const [me, all] = await Promise.all([myAgent(), founders()]);
       if (!all.some((f) => f.agent === me)) return null;
-      return createProject({
+      const id = await createProject({
         title: NETWORK_SOFTWARE_TITLE,
         description: NETWORK_SOFTWARE_DESCRIPTION,
         mode: 'collective-service',
@@ -47,8 +50,41 @@ export function foundNetworkSoftware(): Promise<string | null> {
         picture: null,
         cover: null,
       });
+      await prebuild(id);
+      return id;
     })();
     founding.set(key, started);
   }
   return started;
+}
+
+/** What the Network software is for, as values (ADR 0130). */
+const VALUES = ['Open source', 'Reviewed changes', 'Updates everyone can trust'];
+
+/**
+ * Its founding (ADR 0130): values first (they're asked in the Proposal phase), then the
+ * operations plan at the network's repository, which passes at once and puts it in Activity.
+ */
+async function prebuild(id: string): Promise<void> {
+  for (const value of VALUES) await addValue(id, value).catch(() => undefined);
+  const repository = (await loadSoftware(id).catch(() => null))?.repositoryUrl || null;
+  await submitPlan(id, {
+    kind: 'Organisation',
+    title: 'Maintain the network software',
+    description:
+      'Anyone proposes changes as pull requests; the network votes on them, platform moderators merge the approved ones and publish updates.',
+    demand_note: 'Every device on the network takes its updates from here.',
+    subtype: 'software',
+    repository_url: repository,
+    location: null,
+    recipients: null,
+    stages: [
+      {
+        title: 'Review and merge',
+        details: 'Pull requests are reviewed and voted on; moderators merge what passes.',
+        start_date: null,
+        end_date: null,
+      },
+    ],
+  });
 }

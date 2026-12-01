@@ -78,7 +78,16 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
         // Integrity accepts one for a personal service creator's request settings too
         // (ADR 0076).
         let saved = matches!(proposal.entry.kind, ProposalKind::RequestSettings { .. });
-        if outcome.entry.votes.is_empty() && (organized || saved) {
+        // The Network software's founding plan passes without votes too (ADR 0130).
+        let vote_less = outcome.entry.votes.is_empty()
+            && (organized
+                || saved
+                || crate::founding::is_founding_plan(
+                    &proposal.entry.kind,
+                    &proposal.author,
+                    proposal.at,
+                )?);
+        if vote_less {
             if organized && calls::lapsed(&ends, proposal.entry.organizer.as_ref(), proposal.at) {
                 continue;
             }

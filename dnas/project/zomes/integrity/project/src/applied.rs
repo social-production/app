@@ -42,6 +42,9 @@ pub struct Applied {
     /// charter's tags, as founded.
     #[serde(default)]
     pub tags: Option<Vec<String>>,
+    /// The pins the newest passed edit set (ADR 0129).
+    #[serde(default)]
+    pub pins: Option<Vec<ActionHash>>,
     /// The phase reached through passed `Phase` proposals, if any.
     pub phase: Option<String>,
     /// The subtype chosen by the production or operations plan (ADR 0039), if any.

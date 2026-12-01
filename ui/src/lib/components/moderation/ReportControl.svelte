@@ -31,6 +31,8 @@
     owner?: string;
     /** web's copyUrl: the page link for "Copy link" (empty leaves it out). */
     copyUrl?: string;
+    /** A feed's Pin or Unpin row (ADR 0129). */
+    pin?: { label: string; run: () => void } | null;
     /** Told when a report or vote changes the state (a page re-reads or hides the item). */
     onChange?: (next: Moderation) => void;
   }
@@ -43,6 +45,7 @@
     moderation = null,
     owner = '',
     copyUrl = '',
+    pin = null,
     onChange,
   }: Props = $props();
 
@@ -143,6 +146,13 @@
     {loading}
     error={voteError}
     {copyUrl}
+    pin={pin && {
+      label: pin.label,
+      run: () => {
+        menuOpen = false;
+        pin.run();
+      },
+    }}
     blocked={!!owner && owner === actions.me()}
     onToggle={toggle}
     onClose={() => (menuOpen = false)}

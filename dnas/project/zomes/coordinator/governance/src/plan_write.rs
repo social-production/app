@@ -14,11 +14,12 @@ use crate::write::guest;
 /// web's `_assert_plan_type_allowed` and `_assert_plan_phase_is_current`. Production and
 /// operations plans always name a subtype (the project's, unless the author picks one), so
 /// the rubric and the subtype a leader chooses never depend on later state.
-pub fn prepare(state: &State, mut plan: Plan) -> ExternResult<Plan> {
+pub fn prepare(state: &State, mut plan: Plan, founding: bool) -> ExternResult<Plan> {
     if !plan.kind.allowed(state.mode()) {
         return Err(guest("This project mode does not take this kind of plan."));
     }
-    if state.phase() != plan.kind.phase() {
+    // The Network software's founding plan comes before its Plan phase (ADR 0130).
+    if state.phase() != plan.kind.phase() && !founding {
         return Err(guest(
             "Plans can only be submitted during the matching lifecycle phase.",
         ));

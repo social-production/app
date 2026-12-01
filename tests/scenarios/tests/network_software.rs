@@ -143,3 +143,57 @@ async fn a_private_proposal_changes_its_tags_by_vote() {
     assert_eq!(tags, vec!["@riverside".to_string(), "#tools".to_string()]);
     net.shut_down().await;
 }
+
+#[derive(Deserialize, Debug)]
+struct StageView {
+    phase: String,
+    stage: String,
+}
+
+fn founding_plan() -> common::plans::ProposalKind {
+    common::plans::ProposalKind::Plan(common::plans::Plan {
+        kind: sp_governance::plans::PlanKind::Organisation,
+        title: "Maintain the network software".into(),
+        description: "Pull requests are voted on; moderators merge and publish.".into(),
+        demand_note: "Every device takes its updates from here.".into(),
+        subtype: Some("software".into()),
+        repository_url: Some(REPOSITORY.into()),
+        location: None,
+        recipients: None,
+        stages: vec![common::plans::PlanStage {
+            title: "Review and merge".into(),
+            details: "Voted, then merged.".into(),
+            start_date: None,
+            end_date: None,
+        }],
+        schedule: None,
+        requests: None,
+    })
+}
+
+/// ADR 0130: the founder writes its values and operations plan at founding; the plan passes
+/// without votes and the service is in Activity. Nobody else's plan does that.
+#[tokio::test(flavor = "multi_thread")]
+async fn the_network_software_is_founded_prebuilt() {
+    let net = Net::with_charter(3, 1, "network-prebuilt", network_software()).await;
+    let _: ActionHash = net
+        .call(0, "governance", "add_value", "Open source".to_string())
+        .await;
+    let other = net
+        .try_call::<_, ActionHash>(1, "governance", "propose", founding_plan())
+        .await;
+    assert!(
+        other.is_err(),
+        "only the founder, in its Plan phase's place: {other:?}"
+    );
+
+    let _: ActionHash = net.call(0, "governance", "propose", founding_plan()).await;
+    net.settle().await;
+    for i in [0, 2] {
+        let view: Option<StageView> = net.call(i, "project", "get_project", ()).await;
+        let view = view.expect("the service");
+        assert_eq!(view.stage, "Activity", "agent {i}: {view:?}");
+        assert_eq!(view.phase, "phase-5");
+    }
+    net.shut_down().await;
+}

@@ -22,4 +22,8 @@ export const part46: Record<string, string> = {
   'What you asked for, and where each one stands.': 'О чём вы просили и что с каждым запросом.',
   'Source code': 'Исходный код',
   'Voting on #platform': 'Голосование в #platform',
+  'Change pins': 'Изменить закреплённое',
+  'If this passes, the pinned items change.': 'Если предложение пройдёт, закреплённое изменится.',
+  'Pin vote started.': 'Голосование о закреплении началось.',
+  'Join to pin items here.': 'Вступите, чтобы закреплять здесь.',
 };

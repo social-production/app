@@ -95,6 +95,7 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             picture,
             cover,
             tags,
+            pins,
         } => crate::kind_rules::check_edit(&crate::kind_rules::EditFields {
             title,
             description,
@@ -102,6 +103,7 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
             place,
             art: picture.is_some() || cover.is_some(),
             tags,
+            pins,
         }),
         ProposalKind::Update { body }
             if !body.trim().is_empty() && body.chars().count() <= LONG_TEXT_MAX =>
@@ -144,13 +146,31 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
     }
 }
 
+/// The Platform channel takes one proposal: an edit of its pins and nothing else (ADR 0129).
+fn platform_pins_only(kind: &ProposalKind) -> Result<(), String> {
+    match kind {
+        ProposalKind::Edit {
+            title: None,
+            description: None,
+            location: None,
+            place: None,
+            picture: None,
+            cover: None,
+            tags: None,
+            pins: Some(_),
+        } => Ok(()),
+        _ => Err("the Platform channel takes only pin changes".into()),
+    }
+}
+
 /// What the space's mode allows, and who may change a personal service's request settings.
 fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), String>> {
     let Some((charter, founder)) = crate::charter_at(&p.space)? else {
         return Ok(Err("a proposal decides for a space".into()));
     };
     if sp_scope::is_platform(&charter.mode, &charter.title) {
-        return Ok(Err("the Platform channel takes no proposals".into()));
+        // Its pins are the one thing the network decides there (ADR 0129).
+        return Ok(platform_pins_only(&p.kind));
     }
     if let Err(reason) = check_scope_kind(&charter.mode, &p.kind) {
         return Ok(Err(reason));
@@ -192,6 +212,30 @@ pub fn validate_vote(
     invalid("only members can vote")
 }
 
+/// Proposals that pass at once, without votes: an organizer's (ADR 0061), the Network
+/// software's founding plan (ADR 0130), a personal service creator's request settings (ADR 0076).
+fn passes_unvoted(
+    proposal: &Proposal,
+    proposal_record: &Record,
+    action: &TypedAction<CreateData>,
+) -> ExternResult<bool> {
+    let mirrored = matches!(&proposal.kind, ProposalKind::Link(l) if l.source.is_some());
+    if !mirrored && crate::organized()? {
+        return Ok(true);
+    }
+    if crate::space::founding_plan(proposal, proposal_record.action(), action.author())? {
+        return Ok(true);
+    }
+    if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {
+        return Ok(false);
+    }
+    let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
+        return Ok(false);
+    };
+    let by_founder = proposal_record.action().author() == &founder && action.author() == &founder;
+    Ok(crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder)
+}
+
 /// The claimed result must be what the cited votes (one per voter, neutrals not counted) give
 /// against the proposal's snapshot, enlarged by the members its cited challenges add (ADR 0040).
 pub fn validate_outcome(
@@ -202,24 +246,8 @@ pub fn validate_outcome(
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&proposal_record)? else {
         return invalid("an outcome must close a proposal");
     };
-    // Organizers decide at once (ADR 0061): their proposals pass without votes.
-    let mirrored = matches!(&proposal.kind, ProposalKind::Link(l) if l.source.is_some());
-    if o.passed && o.votes.is_empty() && !mirrored && crate::organized()? {
+    if o.passed && o.votes.is_empty() && passes_unvoted(&proposal, &proposal_record, action)? {
         return Ok(ValidateCallbackResult::Valid);
-    }
-    // A personal service's creator saves request settings at once (ADR 0076).
-    if o.passed
-        && o.votes.is_empty()
-        && matches!(proposal.kind, ProposalKind::RequestSettings { .. })
-    {
-        let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
-            return invalid("a proposal decides for a space");
-        };
-        let by_founder =
-            proposal_record.action().author() == &founder && action.author() == &founder;
-        if crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder {
-            return Ok(ValidateCallbackResult::Valid);
-        }
     }
     let mut voters = BTreeSet::new();
     let mut choices = Vec::new();

@@ -24,10 +24,9 @@
 
 {#if url}
   <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an outside site -->
-  <a class="repository-row" href={url} rel="noreferrer" target="_blank">
+  <a class="repository-row" href={url} rel="noreferrer" target="_blank" title={t('Source code')}>
     <span class="repository-icon" aria-hidden="true"><ToolbarIcon name="code" /></span>
     <span class="repository-url">{label}</span>
-    <small>{t('Source code')}</small>
   </a>
 {/if}
 
@@ -58,13 +57,5 @@
     min-width: 0;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-
-  .repository-row small {
-    flex: none;
-    margin-left: auto;
-    color: var(--text-soft);
-    font-size: 12px;
-    font-weight: 500;
   }
 </style>

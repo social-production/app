@@ -86,6 +86,10 @@ fn check_charter(c: &Charter) -> Result<(), String> {
         (c.mode.as_str(), c.subtype.as_str())
     };
     crate::place::check_optional(c.place.as_ref(), Some(&c.location_label))?;
+    if c.pins.is_some() {
+        // Pins come only from passed edits (ADR 0129).
+        return Err("a space is founded with no pins".into());
+    }
     check_fields(&CharterFields {
         title: &c.title,
         mode,

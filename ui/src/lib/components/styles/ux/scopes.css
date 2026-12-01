@@ -241,3 +241,12 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+/* What the last Pin or Unpin did, under a scope's pinned cards (ADR 0129). */
+.shell .scope-pin-notice {
+  margin: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--panel-border);
+  color: var(--text-soft);
+  font-size: 13.5px;
+}

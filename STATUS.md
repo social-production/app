@@ -182,6 +182,24 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-01 night, cloud session): pins (ADR 0129, `claude/scope-pins`), #platform polish, the reset's lessons
+- **Merged today after ADR 0126 (#368, 5:39 pm, projects reset):** #369 (7:46 pm): #platform's
+  source link under its description, the pinned Network software as the feed's first card with
+  the chats' pin mark beside ⋯, a repository row on every software card, no "Network vote"
+  label, #platform off the left rail's Channels list, and guests may read `governance.software`.
+- **ADR 0129 on `claude/scope-pins` (projects reset, owner: "Reset now"):** `Edit.pins`
+  (at most 3 listing hashes), `Charter.pins` set only by passed edits, the Platform takes pin
+  edits only (open votes via `sp_scope::votes_open`), `None` on #platform = the Network
+  software. UI: Pin/Unpin in a card's ⋯ menu in a scope feed (`cardPins` context), pinned cards
+  lead the feed (`ScopePins`), "Change pins" vote sheet. Scenario `pins.rs` (2 tests).
+- **Lesson again: a projects reset wipes every account the seed hosts** (names, threads,
+  messages), not just projects. Reseed after it: `founders.cjs`, then `demo-content.mjs` and
+  `demo-melbourne.mjs` from `claude/e2e-new-dock` (the scripts there know the 30 Nov dock: the
+  `Vote: …` row, `.phase-bar .segment.current`, the Take part tab, `/create/project`). Then a
+  founder opens #platform so the Network software is founded.
+- **Demo resume (`DEMO_RESUME`) is unreliable** (pages left on other URLs); after a reset run
+  the scripts fresh instead.
+
 ## START HERE (2026-12-01 night, cloud session): profile QR code and scanner (PR #372, **live** since 12:38 am 2 Dec Melbourne; smoked live as maya_k: settings rows, My code, a profile scan and a project scan by photo)
 - **What:** Settings › Profile gets "My QR code" and "Scan a QR code" (approved mockup
   https://claude.ai/artifact/XreC8QNUZPoMK217mcf4S5). Both open one full-screen panel with My code | Scan

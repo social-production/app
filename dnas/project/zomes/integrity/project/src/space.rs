@@ -62,11 +62,36 @@ pub fn is_space(base: &AnyLinkableHash) -> ExternResult<bool> {
 
 /// A #platform project (ADR 0095, 0109): any Full member may vote on it, members or not.
 pub(crate) fn platform_tagged(space: &ActionHash) -> ExternResult<bool> {
-    Ok(crate::charter_at(space)?
-        .is_some_and(|(charter, _)| charter.tags.iter().any(|t| sp_scope::is_platform_tag(t))))
+    Ok(crate::charter_at(space)?.is_some_and(|(charter, _)| {
+        sp_scope::votes_open(&charter.mode, &charter.title, &charter.tags)
+    }))
 }
 
 /// A personal service's creator saves its request settings without a vote (ADR 0076).
 pub(crate) fn personal_settings(mode: &str, kind: &crate::ProposalKind) -> bool {
     mode == "personal-service" && matches!(kind, crate::ProposalKind::RequestSettings { .. })
+}
+
+/// The Network software's prebuilt operations plan (ADR 0130): its founder's organisation plan,
+/// proposed within `sp_scope::NETWORK_SOFTWARE_FOUNDING_MICROS` of founding and closed by them,
+/// passes without votes, so the service starts in Activity like any service that ran its course.
+pub(crate) fn founding_plan(
+    proposal: &crate::Proposal,
+    proposed: &Action,
+    closer: &AgentPubKey,
+) -> ExternResult<bool> {
+    use sp_governance::plans::PlanKind;
+    if !matches!(&proposal.kind, crate::ProposalKind::Plan(p) if p.kind == PlanKind::Organisation) {
+        return Ok(false);
+    }
+    let space = must_get_valid_record(proposal.space.clone())?;
+    let Some(EntryTypes::Charter(c)) = typed_entry(&space)? else {
+        return Ok(false);
+    };
+    let founder = space.action().author();
+    let after = proposed.timestamp().as_micros() - space.action().timestamp().as_micros();
+    Ok(sp_scope::is_network_software(&c.mode, &c.title, &c.tags)
+        && proposed.author() == founder
+        && closer == founder
+        && (0..=sp_scope::NETWORK_SOFTWARE_FOUNDING_MICROS).contains(&after))
 }

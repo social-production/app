@@ -67,6 +67,10 @@ pub struct Charter {
     pub picture: Option<EntryHash>,
     #[serde(default)]
     pub cover: Option<EntryHash>,
+    /// A channel's or community's pinned items, as directory listings (ADR 0129). Set only by
+    /// passed edits, so `None` when founded; on the Platform `None` pins the Network software.
+    #[serde(default)]
+    pub pins: Option<Vec<ActionHash>>,
 }
 
 #[hdk_entry_helper]
