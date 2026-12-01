@@ -36,7 +36,7 @@ impl std::fmt::Display for RestoreHold {
 impl std::error::Error for RestoreHold {}
 
 /// How long one request waits for a restore before answering "still on its way".
-const RESTORE_WAIT: Duration = Duration::from_secs(60);
+const RESTORE_WAIT: Duration = Duration::from_mins(1);
 const POLL: Duration = Duration::from_millis(500);
 
 impl Node {
