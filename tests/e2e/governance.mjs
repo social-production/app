@@ -125,7 +125,7 @@ await bob.goto(projectUrl);
 log('the feed card shows the update as Latest');
 
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.screenshot({ path: `${shots}/take-part-proposal-390.png` });
 assert.deepEqual(await ann.locator('[role=tab][aria-selected=true]').allInnerTexts(), ['Take part']);
 
@@ -145,7 +145,7 @@ async function rateValue(page) {
 }
 await rateValue(ann);
 await until(bob, () => bob.locator('.value-card', { hasText: valueLabel }), 'the value');
-await bob.getByRole('tab', { name: 'Participation' }).click();
+await bob.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await rateValue(bob);
 await bob.locator('.value-card .value-average[aria-label="Community average: 8/10"]').waitFor({ timeout: 120_000 });
 await ann.screenshot({ path: `${shots}/take-part-values-390.png` });
@@ -161,7 +161,7 @@ log('the proposal moved to its Plan phase');
 // as a productive project.
 const planTitle = `Saturday workshop ${stamp}`;
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await addPlan(ann, 'Production plan');
 const wizard = ann.getByRole('dialog', { name: 'Production plan' });
 await wizard.getByLabel(/^Title/).first().fill(planTitle);
@@ -195,7 +195,7 @@ async function assess(page, yes, fromRail = false) {
     await row().getByRole('button', { name: 'Assess', exact: true }).click();
     await page.getByRole('dialog', { name: planTitle }).waitFor({ timeout: 120_000 });
   } else {
-    await page.getByRole('tab', { name: 'Participation' }).click();
+    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     await page.locator('.plan-card', { hasText: planTitle }).click();
   }
   const kinds = await reviewPlan(page);
@@ -211,7 +211,7 @@ await until(bob, () => bob.locator('.plan-card.leading', { hasText: planTitle })
 log('both rated and approved the plan; it leads');
 
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.screenshot({ path: `${shots}/take-part-plan-390.png` });
 await advance(ann);
 await voteYes(bob, 'Participation');
@@ -222,7 +222,7 @@ log('the approved production plan made it a productive project as it left the Pl
 
 // M3c: web's Phase menu → Return to an earlier phase; the other founder's vote sends it back.
 await ann.reload();
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.getByRole('button', { name: 'Phase', exact: true }).click();
 const returning = ann.getByRole('dialog', { name: 'Where should this go next?' });
 await returning.getByRole('radio', { name: /^Return to Plan/ }).click();

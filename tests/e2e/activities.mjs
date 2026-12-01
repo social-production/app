@@ -47,7 +47,7 @@ async function notified(page, text) {
 const takePart = async (page) => {
   await page.goto(projectUrl);
   await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 };
 
 await takePart(ann);

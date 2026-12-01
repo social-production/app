@@ -104,7 +104,7 @@ const advance = () =>
   ann.getByRole('dialog', { name: 'Where should this go next?' }).getByRole('radio', { name: /^Advance to / });
 for (let i = 0; ; i++) {
   await ann.goto(projectUrl);
-  await ann.getByRole('tab', { name: 'Participation' }).click();
+  await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await ann.getByRole('button', { name: 'Phase', exact: true }).click();
   if (await advance().isEnabled()) break;
   if (i >= 30) throw new Error('timed out waiting for the signal gate');

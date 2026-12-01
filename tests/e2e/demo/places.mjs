@@ -70,7 +70,7 @@ export async function placedHelpRequest(page, { title, text, place, tag, roles }
 /** event-flow's `filePlan` (one day) with a picked place. */
 export async function placedEventPlan(page, { title, date, start, finish, place }) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Event plan');
   const wizard = page.getByRole('dialog', { name: /^Event plan$/i });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -97,7 +97,7 @@ export async function placedEventPlan(page, { title, date, start, finish, place 
 /** A meetup plan (ADR 0119): Thursdays at `start`, at a picked place. */
 export async function placedMeetupPlan(page, { title, about, start, place }) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Meetup plan');
   const wizard = page.getByRole('dialog', { name: /^Meetup plan$/i });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();

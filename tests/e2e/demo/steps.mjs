@@ -102,7 +102,7 @@ async function finishPlan(page, wizard, kind, { why, step, detail }) {
 /** A production plan (makes the proposal a project). */
 export async function productionPlan(page, plan) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Production plan');
   const wizard = page.getByRole('dialog', { name: 'Production plan' });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -119,7 +119,7 @@ export async function productionPlan(page, plan) {
 /** An operations plan that takes requests (makes the proposal a service). */
 export async function operationsPlan(page, plan) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Operations plan');
   const wizard = page.getByRole('dialog', { name: 'Operations plan' });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
