@@ -93,7 +93,7 @@ try {
 assert.match(ann.url(), /\/events\/[^/]+\.organized\./);
 await ann.locator(".feed-card-top .private-mark").waitFor();
 await ann
-  .locator(".feed-card-stage", { hasText: "Activity" })
+  .locator(".phase-bar .segment.current .label", { hasText: "Activity" })
   .waitFor({ timeout: 60_000 });
 log("founder one created the private event; it opened in Activity");
 

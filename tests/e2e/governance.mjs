@@ -63,7 +63,7 @@ async function until(page, locator, what) {
 /** Vote Yes on the open proposal. Edits and updates are voted on in the Details tab's dock,
  * phase moves in the Take part tab's (as on web). */
 async function voteYes(page, tab) {
-  const vote = () => page.getByRole('button', { name: 'Vote', exact: true });
+  const vote = () => page.getByRole('button', { name: /^Vote: / });
   await page.keyboard.press('Escape'); // a plan sheet left open would cover the tabs
   for (let i = 0; ; i++) {
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
@@ -153,7 +153,7 @@ log('a value was added and both founders rated it');
 
 await advance(ann);
 await voteYes(bob, 'Participation');
-const planStage = () => bob.locator('.feed-card-stage', { hasText: /^\s*Plan\s*$/ });
+const planStage = () => bob.locator('.phase-bar .segment.current .label', { hasText: /^\s*Plan\s*$/ });
 await until(bob, planStage, 'the phase move');
 log('the proposal moved to its Plan phase');
 
@@ -215,7 +215,7 @@ await ann.getByRole('tab', { name: 'Participation' }).click();
 await ann.screenshot({ path: `${shots}/take-part-plan-390.png` });
 await advance(ann);
 await voteYes(bob, 'Participation');
-const pastPlan = () => bob.locator('.feed-card-stage').filter({ hasNotText: /^\s*(Plan|Proposal)\s*$/ });
+const pastPlan = () => bob.locator('.phase-bar .segment.current .label').filter({ hasNotText: /^\s*(Plan|Proposal)\s*$/ });
 await until(bob, pastPlan, 'the move past the plan');
 assert.equal(await bob.locator('.context-panel .feed-lead-meta .surface-type-label').innerText(), 'Project');
 log('the approved production plan made it a productive project as it left the Plan phase');

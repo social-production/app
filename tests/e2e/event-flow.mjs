@@ -23,9 +23,9 @@ export async function signInFounders(viewport) {
  * Plan phase (ADR 0059: public events start as typeless proposals) and supports it; founder
  * two joins and supports it. Returns its URL. */
 export async function createEvent(ann, bob, title, art, about = 'Weed, mulch and share lunch.', tag = null) {
-  await ann.goto(BASE);
-  await ann.getByRole('button', { name: 'Create', exact: true }).click();
-  await ann.getByRole('menuitem', { name: /Proposal/ }).click();
+  const earlier = JSON.parse(process.env.DEMO_RESUME ?? '{}')[title];
+  if (earlier) return earlier;
+  await ann.goto(`${BASE}/create/project`);
   if (art) await addArt(ann, ...art);
   await ann.getByLabel(/^Title/).first().fill(title);
   await ann.getByLabel('What do you propose?').fill(about);
@@ -56,7 +56,7 @@ export async function until(page, locator, what) {
 
 /** Vote Yes on the open phase move in the Take part tab's dock. */
 export async function voteYes(page) {
-  const vote = () => page.getByRole('button', { name: 'Vote', exact: true });
+  const vote = () => page.getByRole('button', { name: /^Vote: / });
   await page.keyboard.press('Escape');
   for (let i = 0; ; i++) {
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
@@ -74,6 +74,9 @@ export async function voteYes(page) {
 export async function advance(page) {
   await page.reload();
   await page.getByRole('tab', { name: 'Participation' }).click();
+  // A phase vote an earlier run opened is still open: vote on that one (DEMO_RESUME).
+  await page.locator('.phase-bar').waitFor({ timeout: 60_000 });
+  if (await page.getByRole('button', { name: /^Vote: / }).count()) return;
   await page.getByRole('button', { name: 'Phase', exact: true }).click();
   const sheet = page.getByRole('dialog', { name: 'Where should this go next?' });
   await sheet.getByRole('radio', { name: /^Advance to / }).click();
@@ -91,7 +94,7 @@ export async function advance(page) {
 export async function advanceTo(ann, bob, stage) {
   await advance(ann);
   await voteYes(bob);
-  await until(bob, () => bob.locator('.feed-card-stage', { hasText: stage }), stage);
+  await until(bob, () => bob.locator('.phase-bar .segment.current .label', { hasText: stage }), stage);
 }
 
 const isoDay = (d) =>
