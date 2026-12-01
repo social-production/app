@@ -56,7 +56,7 @@ await advanceTo(ann, voter, 'Activity');
 await voter.context().close();
 await ann.goto(eventUrl);
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
-await ann.getByRole('tab', { name: 'Participation' }).click();
+await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.getByRole('button', { name: 'Add activity' }).click();
 await createActivity(ann, {
   title: activity,

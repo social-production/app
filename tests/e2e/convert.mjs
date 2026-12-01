@@ -31,7 +31,7 @@ log('founder one created the proposal and supports it');
 async function until(locator, what) {
   for (let i = 0; i < 40; i++) {
     await ann.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
-    await ann.getByRole('tab', { name: 'Participation' }).click();
+    await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     if (await locator().count()) return;
     await ann.waitForTimeout(3000);
     await ann.reload();
@@ -44,7 +44,7 @@ async function move(name, reason, shot) {
   const sheet = ann.getByRole('dialog', { name: 'Where should this go next?' });
   // The choice unlocks once the Support signal reaches the project.
   for (let i = 0; ; i++) {
-    await ann.getByRole('tab', { name: 'Participation' }).click();
+    await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     await ann.getByRole('button', { name: 'Phase', exact: true }).click();
     if (await sheet.getByRole('radio', { name }).isEnabled({ timeout: 10_000 })) break;
     if (i >= 30) throw new Error(`${name} never unlocked`);

@@ -2,6 +2,7 @@
 // picked from the geocoder's suggestions, so it has coordinates and shows on the map.
 import { BASE, TAG_SEARCH, addPlan, pickScopeTag } from '../lib.mjs';
 import { addArt } from './art.mjs';
+import { resumed } from './steps.mjs';
 
 /** Types `query` into the Place field `field` and picks the first suggestion (falls back to
  * the typed name when the geocoder offers none within 15 s). */
@@ -23,6 +24,8 @@ export async function pickPlace(page, field, query) {
 
 /** A proposal at a picked place, supported by its author; returns its URL. */
 export async function placedProposal(page, { title, text, tag, place, art }) {
+  const earlier = resumed(title);
+  if (earlier) return earlier;
   await page.goto(`${BASE}/create/project`);
   if (art) await addArt(page, ...art);
   await page.getByLabel(/^Title/).first().fill(title);
@@ -67,7 +70,7 @@ export async function placedHelpRequest(page, { title, text, place, tag, roles }
 /** event-flow's `filePlan` (one day) with a picked place. */
 export async function placedEventPlan(page, { title, date, start, finish, place }) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Event plan');
   const wizard = page.getByRole('dialog', { name: /^Event plan$/i });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
@@ -94,7 +97,7 @@ export async function placedEventPlan(page, { title, date, start, finish, place 
 /** A meetup plan (ADR 0119): Thursdays at `start`, at a picked place. */
 export async function placedMeetupPlan(page, { title, about, start, place }) {
   await page.reload();
-  await page.getByRole('tab', { name: 'Participation' }).click();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Meetup plan');
   const wizard = page.getByRole('dialog', { name: /^Meetup plan$/i });
   const next = () => wizard.getByRole('button', { name: 'Continue' }).click();

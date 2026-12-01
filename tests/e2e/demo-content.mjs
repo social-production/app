@@ -125,7 +125,7 @@ await part('a proposal that becomes a service with requests', async () => {
   });
   for (let i = 0; i < 20; i++) {
     await grace.goto(bikes.url);
-    await grace.getByRole('tab', { name: 'Participation' }).click();
+    await grace.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     if (
       await ask.waitFor({ timeout: 10_000 }).then(
         () => true,

@@ -67,7 +67,7 @@ log(`the event card shows its plan's start and place: ${await line.innerText()} 
 // web's EventActivityPhase: the plan's day is marked, and the wizard's times stay inside it.
 await bob.goto(eventUrl);
 await bob.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
-await bob.getByRole('tab', { name: 'Participation' }).click();
+await bob.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 const planned = bob.locator('.calendar-cell.planned-day');
 await planned.first().waitFor({ timeout: 60_000 });
 assert.equal(await planned.count(), 1, 'one plan day');

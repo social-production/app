@@ -104,7 +104,7 @@ const advance = () =>
   ann.getByRole('dialog', { name: 'Where should this go next?' }).getByRole('radio', { name: /^Advance to / });
 for (let i = 0; ; i++) {
   await ann.goto(projectUrl);
-  await ann.getByRole('tab', { name: 'Participation' }).click();
+  await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await ann.getByRole('button', { name: 'Phase', exact: true }).click();
   if (await advance().isEnabled()) break;
   if (i >= 30) throw new Error('timed out waiting for the signal gate');
@@ -136,7 +136,7 @@ await bob.waitForURL(/open=vote/, { timeout: 60_000 });
 await bob.locator('.choice-bar .choice.yes').click({ timeout: 120_000 });
 await bob.waitForURL((url) => !url.search.includes('open=vote'), { timeout: 60_000 });
 // Leaving before the vote lands would cancel it; reloading the project also writes the Outcome.
-for (let i = 0; !(await bob.locator('.feed-card-stage', { hasText: /^\s*Plan\s*$/ }).count()); i++) {
+for (let i = 0; !(await bob.locator('.phase-bar .segment.current .label', { hasText: /^\s*Plan\s*$/ }).count()); i++) {
   if (i >= 40) throw new Error('timed out waiting for the phase move');
   await bob.waitForTimeout(3000);
   await bob.reload();
