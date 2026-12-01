@@ -7,7 +7,8 @@
   interface Props {
     value: V;
     ariaLabel: string;
-    options: { value: V; label: string }[];
+    /** `count` shows as a small number after the label (Take part's Activities | Code). */
+    options: { value: V; label: string; count?: number }[];
     onChange: (value: V) => void;
   }
 
@@ -21,7 +22,10 @@
       role="radio"
       aria-checked={option.value === value}
       class:on={option.value === value}
-      onclick={() => onChange(option.value)}>{t(option.label)}</button
+      onclick={() => onChange(option.value)}
+      >{t(option.label)}{#if option.count !== undefined}<span class="segmented-count"
+          >{option.count}</span
+        >{/if}</button
     >
   {/each}
 </div>

@@ -10,7 +10,7 @@
   import type { Activity } from '#lib/domain/activities.ts';
   import { activityQuickPicks } from '#lib/domain/activityForm.ts';
   import { dayWindow, planOpen, scheduleDays } from '#lib/domain/eventSchedule.ts';
-  import { isSoftwareProject } from '#lib/domain/software.ts';
+  import { inProgress, isSoftwareProject } from '#lib/domain/software.ts';
   import { placeSearch } from '#lib/services/locations.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
@@ -86,12 +86,30 @@
     ].sort((a, b) => b.at - a.at),
   );
 
-  // Upcoming and Past as tabs (ADR 0102), in place of web's fold at the bottom.
-  const hasPast = $derived(state.past.length + sw.history.length > 0);
-  const views = [
+  // Upcoming and Past as two quiet pills beside the heading (Take part mockup B, owner
+  // 2026-12-02), in place of web's fold at the bottom.
+  const hasPast = $derived(pastTimeline.length > 0);
+  const showingPast = $derived(hasPast && state.showing === 'past');
+  const views = $derived([
     { value: 'upcoming' as const, label: t('Upcoming') },
-    { value: 'past' as const, label: t('Past activity') },
-  ];
+    { value: 'past' as const, label: `${t('Past')} · ${pastTimeline.length}` },
+  ]);
+  /** Switching views never re-opens an activity opened before (it stayed highlighted). */
+  function show(view: 'upcoming' | 'past'): void {
+    state.showing = view;
+    state.highlighted = null;
+  }
+
+  // A software project's Take part splits into Activities and Code, each with a count.
+  const openPrs = $derived(sw.governance?.pullRequests.filter(inProgress).length ?? 0);
+  const panes = $derived([
+    { value: 'activities' as const, label: t('Activities'), count: state.live.length },
+    { value: 'code' as const, label: t('Code'), count: openPrs },
+  ]);
+  // A link to a pull request (or the wizard) opens the Code tab.
+  $effect(() => {
+    if (sw.activeId) state.pane = 'code';
+  });
 
   $effect(() => {
     state.highlighted = page.url.searchParams.get('activity');
@@ -104,11 +122,19 @@
   }
 </script>
 
-<section id="participation-activities" class="phase-surface activity-ui">
+<section id="participation-activities" class="phase-surface activity-ui take-part-views">
   {#if software}
+    <SegmentedChoice
+      value={state.pane}
+      ariaLabel={t('Take part')}
+      options={panes}
+      onChange={(v) => (state.pane = v)}
+    />
+    {#if sw.governance}<SoftwareWizard {sw} />{/if}
+  {/if}
+  {#if software && state.pane === 'code'}
     {#if sw.governance}
       <SoftwarePanel {sw} />
-      <SoftwareWizard {sw} />
     {:else}
       <div class="software-governance-placeholder">
         <h3>{t('Software governance')}</h3>
@@ -119,95 +145,101 @@
         </p>
       </div>
     {/if}
-  {/if}
-  <section class="scheduling-panel" class:showing-past={hasPast && state.showing === 'past'}>
-    {#if hasPast}
-      <SegmentedChoice
-        value={state.showing}
-        ariaLabel={t('Activities shown')}
-        options={views}
-        onChange={(v) => (state.showing = v)}
+  {:else}
+    <section class="scheduling-panel" class:showing-past={showingPast}>
+      {#if hasPast}
+        <div class="views-pills" role="radiogroup" aria-label={t('Activities shown')}>
+          {#each views as view (view.value)}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={state.showing === view.value}
+              class:on={state.showing === view.value}
+              onclick={() => show(view.value)}>{view.label}</button
+            >
+          {/each}
+        </div>
+      {/if}
+      <ActivityCalendar
+        week
+        activities={state.activities}
+        selectedDay={state.selectedDay}
+        selectedActivity={state.highlighted ?? ''}
+        {planDays}
+        {canCreate}
+        createActive={state.composing}
+        onDay={(iso) => (state.selectedDay = iso)}
+        onActivity={focus}
+        onCreate={() =>
+          state.composing ? (state.composing = false) : state.openComposer(composerDay, planWindow)}
+        adds={software && sw.governance?.canPropose
+          ? [
+              {
+                id: 'pull-request',
+                glyph: '⑂',
+                label: t('Pull request'),
+                detail: t('Propose a change to the code for members to vote on.'),
+                onSelect: () => sw.open('create-pr'),
+              },
+            ]
+          : undefined}
       />
-    {/if}
-    <ActivityCalendar
-      week
-      activities={state.activities}
-      selectedDay={state.selectedDay}
-      selectedActivity={state.highlighted ?? ''}
-      {planDays}
-      {canCreate}
-      createActive={state.composing}
-      onDay={(iso) => (state.selectedDay = iso)}
-      onActivity={focus}
-      onCreate={() =>
-        state.composing ? (state.composing = false) : state.openComposer(composerDay, planWindow)}
-      adds={software && sw.governance?.canPropose
-        ? [
-            {
-              id: 'pull-request',
-              glyph: '⑂',
-              label: t('Pull request'),
-              detail: t('Propose a change to the code for members to vote on.'),
-              onSelect: () => sw.open('create-pr'),
-            },
-          ]
-        : undefined}
-    />
-    {#if state.showing === 'upcoming' || !hasPast}
-      <section class="card-rail-section live-section">
-        {#if state.error && !state.composing}
-          <p class="validation-copy" role="alert">{state.error}</p>
-        {/if}
-        {#if !state.loaded}
-          <SkeletonRows count={2} />
-        {:else if state.live.length === 0}
-          <div class="empty-card">
-            {planDays.length > 0
-              ? t('No activity scheduled yet. Click a marked plan day to add the first activity.')
-              : t('No activities scheduled yet.')}
-          </div>
-        {:else}
-          <ActivityAgenda
-            activities={state.live}
-            names={state.names}
-            {me}
-            planStageOf={(id) => stages.find((s) => s.id === id)?.label ?? null}
-            highlighted={state.highlighted}
-            readOnly={!me}
-            canSuggest={!!project?.amMember}
-            onCommit={state.commit}
-            onSuggest={state.suggest}
-            onDecline={state.decline}
-            searchPeople={state.searchPeople}
-          />
-        {/if}
-      </section>
-    {:else}
-      <section class="history-section past-tab" aria-label={t('Past activity')}>
-        {#if sw.history.length === 0}
-          {@render past(state.past)}
-        {:else}
-          <!-- web's unified history: a software project's decisions among its activities. -->
-          <div class="unified-history">
-            {#each pastTimeline as row (row.id)}
-              {#if row.activity}
-                {@render past([row.activity])}
-              {:else if row.entry && project?.charter}
-                <DecisionHistoryCard
-                  entry={row.entry}
-                  names={{ ...detail.names, ...sw.names }}
-                  charter={project.charter}
-                  stageOf={() => project?.stage ?? ''}
-                  phaseLabel={detail.phaseLabel}
-                  onVote={(p, c) => detail.vote(p, c)}
-                />
-              {/if}
-            {/each}
-          </div>
-        {/if}
-      </section>
-    {/if}
-  </section>
+      {#if !showingPast}
+        <section class="card-rail-section live-section">
+          {#if state.error && !state.composing}
+            <p class="validation-copy" role="alert">{state.error}</p>
+          {/if}
+          {#if !state.loaded}
+            <SkeletonRows count={2} />
+          {:else if state.live.length === 0}
+            <div class="empty-card">
+              {planDays.length > 0
+                ? t('No activity scheduled yet. Click a marked plan day to add the first activity.')
+                : t('No activities scheduled yet.')}
+            </div>
+          {:else}
+            <ActivityAgenda
+              activities={state.live}
+              names={state.names}
+              {me}
+              planStageOf={(id) => stages.find((s) => s.id === id)?.label ?? null}
+              highlighted={state.highlighted}
+              readOnly={!me}
+              canSuggest={!!project?.amMember}
+              onCommit={state.commit}
+              onSuggest={state.suggest}
+              onDecline={state.decline}
+              searchPeople={state.searchPeople}
+            />
+          {/if}
+        </section>
+      {:else}
+        <section class="history-section past-tab" aria-label={t('Past activity')}>
+          {#if sw.history.length === 0}
+            {@render past(state.past)}
+          {:else}
+            <!-- web's unified history: a software project's decisions among its activities. -->
+            <div class="unified-history">
+              {#each pastTimeline as row (row.id)}
+                {#if row.activity}
+                  {@render past([row.activity])}
+                {:else if row.entry && project?.charter}
+                  <DecisionHistoryCard
+                    entry={row.entry}
+                    names={{ ...detail.names, ...sw.names }}
+                    charter={project.charter}
+                    stageOf={() => project?.stage ?? ''}
+                    phaseLabel={detail.phaseLabel}
+                    onVote={(p, c) => detail.vote(p, c)}
+                  />
+                {/if}
+              {/each}
+            </div>
+          {/if}
+        </section>
+      {/if}
+    </section>
+  {/if}
   {#if collectiveService}
     <CollectiveRequests
       register={(accept) => (collective.accept = accept)}

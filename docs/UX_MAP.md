@@ -891,6 +891,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
+- `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
 - `timezone.css`: Settings > Display timezone: a filter box and one row per zone with its offset.
 - `tokens.css`: UX pass tokens (docs/plans/UX.md). Loaded after app.css and the ported styles.
 - `topbar.css`: The top bar (ADR 0103): the logo, a search field you can type in straight away, and the Networks, Map and Activity buttons together in one soft capsu…
