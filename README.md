@@ -14,6 +14,11 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Data survives resets, groundwork (PRs #395–#397, 2 Dec 2026, evening):** CI fails a PR that
+  would reset a network by accident; each person's own records can be moved into a new network,
+  with references to other people's records following them (not yet run at a real reset). The
+  Network page shows the app version and only the network's own data. Members of a service can
+  decline a request (#398).
 - **Network page (PR #393, 2 Dec 2026, 6:15 pm Melbourne):** More › Network shows nodes online by
   kind, data, copies, sharding progress and the without-the-seed checks; desktops choose their storage
   and run a bootstrap and relay from it.
