@@ -182,6 +182,11 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 midday, cloud session): feed card facts (PR #380, live 12:04 pm)
+- Feed card facts mockup (https://claude.ai/artifact/TUMhKLRyrhrEmLs5UkrSeP), owner's mix of C and B:
+  `NextSession` is a date tile card ("THU 3", name and time, Tomorrow · going · +n more, Join) first;
+  the place (`CardFacts`) and source (`RepositoryRow`, `owner/repo`) are plain grey icon lines under it.
+  Styles in `ux/nextsession.css`. Smoked live at 390 px light/dark on #neighbourhood.
 ## START HERE (2026-12-02 morning, cloud session): Take part tabs (PR #376, live 10:38 am)
 - Mockup B (https://claude.ai/artifact/7nwcC7AkatMPHHQka6R5pi), owner-approved with neutral pills: a
   software project's Take part is **Activities | Code** with counts (`ActivitiesState.pane`); Code is a
