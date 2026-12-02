@@ -45,6 +45,7 @@ import { part49 } from './ru/part49.ts';
 import { part50 } from './ru/part50.ts';
 import { part51 } from './ru/part51.ts';
 import { part52 } from './ru/part52.ts';
+import { part53 } from './ru/part53.ts';
 import { part54 } from './ru/part54.ts';
 import { part35 } from './ru/part35.ts';
 import { part29 } from './ru/part29.ts';
@@ -105,6 +106,7 @@ export const ru: Record<string, Entry> = {
   ...part50,
   ...part51,
   ...part52,
+  ...part53,
   ...part54,
   ...part43,
   ...part44,

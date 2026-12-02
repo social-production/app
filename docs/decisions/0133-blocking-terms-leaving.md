@@ -1,6 +1,8 @@
 # 0133. Blocking, sign-up terms and leaving, before the group joins
 
-Status: **proposed** (2026-12-02). Mockup for the owner:
+Status: **accepted** (2026-12-02, owner approved the mockup, with one change: the agreement
+says "no threats and no harassment", **not "no hate"**, which the owner finds too broad, a door to
+censorship). Mockup:
 https://claude.ai/artifact/LeWUKdxsAYNN6eqEQQU4Y3 (six screens). Part of `docs/plans/LAUNCH.md`
 §7. Neither the FastAPI site nor this app had blocking or terms.
 
@@ -10,7 +12,7 @@ you, terms people accept when they join, and an honest way to leave. On a P2P ne
 stop another person reading public data, and nobody can delete what other devices hold, so each
 of these has to promise only what the network can keep.
 
-## Decision (proposed)
+## Decision
 **Blocking is personal and private.**
 - A private `Block { agent }` entry (and its undo) on your own directory chain, so it syncs to
   your devices and nobody else can see it. A new entry type, so it ships with the launch reset;
@@ -26,9 +28,10 @@ of these has to promise only what the network can keep.
 
 **Terms: a short community agreement at sign-up.** Two layouts for the owner: (A) a step before
 Create account with five points and a checkbox, or (B) one checkbox on the sign-up form linking
-to the agreement in a sheet. Wording is the owner's; the draft says: one real person, one
-account; treat people decently; public posts last and can't be fully deleted; the recovery
-phrase is the account; you can leave. Accepting is recorded on the device (a version number),
+to the agreement in a sheet. Wording is the owner's; the approved draft says: one real person,
+one account; treat people decently (no threats and no harassment; deliberately nothing broader,
+such as "hate", which could be stretched to silence people); public posts last and can't be
+fully deleted; the recovery phrase is the account; you can leave. Accepting is recorded on the device (a version number),
 not on the network, so changing the wording needs no reset.
 
 **Leaving: say exactly what goes and what stays.** Deactivate (ADR 0088) already closes the
@@ -36,7 +39,7 @@ chain and signs out. The page lists what goes (sign-in, the name, the device's k
 chats) and what stays (public posts, votes and spaces under the old name; messages with their
 recipients), and offers Sign out for a break. **Gap found:** a browser account's keys and private
 chats stay on the seed after it deactivates; the seed should uninstall a hosted app once its
-chain is closed. That deletes data, so it waits for the owner's yes.
+chain is closed (approved with the mockup).
 
 ## Consequences
 - Blocking hides, it doesn't protect from someone determined: they can make another account. The

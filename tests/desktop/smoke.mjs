@@ -138,6 +138,9 @@ try {
   const asked = await js(`return [...document.querySelectorAll('.field-label')]
     .map((l) => Number(l.innerText.match(/Word #(\\d+)/)?.[1])).filter(Boolean)`);
   for (const n of asked) await fill(`Word #${n}`, words[n - 1]);
+  await click('Next');
+  // The community agreement (ADR 0133): tick the box, then create.
+  await click('I agree to the community agreement', 'label');
   await click('Create account');
   await signedIn('true');
   log(`signed up as ${name} on the device's own node`);

@@ -1,0 +1,72 @@
+/* The community agreement at sign-up (ADR 0133, mockup "Terms A"): five numbered points in
+   one card, then the "I agree" box. */
+.agreement {
+  display: grid;
+  margin: 0;
+  padding: 4px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+  list-style: none;
+}
+
+.agreement li {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--panel-border);
+}
+
+.agreement li:first-child {
+  border-top: 0;
+}
+
+.agreement-n {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--text-main);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.agreement b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--text-main);
+  font-size: 15px;
+}
+
+.agreement span {
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.shell .onboarding .agree-box {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  align-items: center;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  color: var(--text-main);
+  font-size: 14.5px;
+  line-height: 1.4;
+}
+
+.shell .onboarding .agree-box input {
+  flex: none;
+  width: 22px;
+  min-width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--brand);
+}
