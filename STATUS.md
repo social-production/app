@@ -195,8 +195,9 @@ frames under `project/*.dc.html`).
   (`deactivated_since` as the archivist) → `retire_hosted` + `Store::forget_person`. The Leave panel warns
   browser accounts. Watch the seed log for "forgot a deactivated browser account" (none expected for 30 days).
   Still to do: blocking (needs the launch reset for its private entry).
-- **Founders (owner):** the owner and the owner's wife, as two pinned agent keys in the launch DNA (LAUNCH.md
-  §3); they copy Settings › Account › Your key when ready.
+- **Founders (owner, restated 2 Dec):** the first two accounts made on the launch network, not pinned keys;
+  if someone beats the owner to it, the owner resets again. Plan: the seed gives founding seats to its first two
+  sign-ups (LAUNCH.md §3). **Nothing transfers at launch**: today's data is test data; migration is for later resets.
 - **Lesson, desktop smoke (tests/desktop/smoke.mjs):** tonight's Linux smoke failed 4 times at different
   steps (log-in restore, sign-out, profile) with "NoPeersForLocation" and a slow seed listing. Bisected by
   re-running old builds: #398's and #401's code passed, and so did the latest main once things were quiet.
