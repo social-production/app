@@ -9,13 +9,16 @@
     type AccountStep,
   } from '#lib/services/account.ts';
   import { explain } from '#lib/services/errors.ts';
+  import CommunityAgreement from '#lib/components/account/CommunityAgreement.svelte';
+  import { AGREEMENT_VERSION } from '#lib/domain/agreement.ts';
 
   import ProgressSteps from './ProgressSteps.svelte';
 
   const words = newPhrase();
   const positions = confirmationPositions();
 
-  let step = $state<'name' | 'phrase' | 'confirm' | 'working'>('name');
+  let step = $state<'name' | 'phrase' | 'confirm' | 'agree' | 'working'>('name');
+  let agreed = $state(false);
   let name = $state('');
   const problem = $derived(handleProblem(name));
   let answers = $state(['', '', '']);
@@ -38,20 +41,28 @@
   );
 
   async function finish(): Promise<void> {
+    // Accepting is remembered on this device, not the network (ADR 0133): no reset to reword.
+    try {
+      localStorage.setItem('sp.agreement', String(AGREEMENT_VERSION));
+    } catch {
+      // private mode: nothing to remember
+    }
     step = 'working';
     error = undefined;
     try {
       await createAccount(name.trim(), words, (s) => (progress = s));
     } catch (e) {
       error = explain(e);
-      step = 'confirm';
+      step = 'agree';
     }
   }
 </script>
 
 {#if step !== 'working'}
   <div class="ob-steps" aria-hidden="true">
-    <i class:on={true}></i><i class:on={step !== 'name'}></i><i class:on={step === 'confirm'}></i>
+    <i class:on={true}></i><i class:on={step !== 'name'}></i><i
+      class:on={step === 'confirm' || step === 'agree'}
+    ></i><i class:on={step === 'agree'}></i>
   </div>
 {/if}
 {#if step === 'name'}
@@ -98,7 +109,7 @@
     </div>
   </div>
 {:else if step === 'confirm'}
-  <form class="stack" data-step="confirm" onsubmit={(e) => (e.preventDefault(), void finish())}>
+  <form class="stack" data-step="confirm" onsubmit={(e) => (e.preventDefault(), (step = 'agree'))}>
     <p class="field-label">{t('Check your phrase')}</p>
     {#each positions as position, i (position)}
       <label>
@@ -111,16 +122,31 @@
         />
       </label>
     {/each}
-    {#if error}<p class="status-note">{error}</p>{/if}
     <div class="button-row">
       <button class="button-secondary" type="button" onclick={() => (step = 'phrase')}
         >{t('Show the words again')}</button
       >
     </div>
     <div class="button-row">
-      <button class="button-primary" disabled={!confirmed} type="submit"
-        >{t('Create account')}</button
-      >
+      <button class="button-primary" disabled={!confirmed} type="submit">{t('Next')}</button>
+    </div>
+  </form>
+{:else if step === 'agree'}
+  <form class="stack" data-step="agree" onsubmit={(e) => (e.preventDefault(), void finish())}>
+    <p class="field-label">{t('Before you join')}</p>
+    <p class="ob-note">
+      {t(
+        'Social Production is run by the people in it. These are the few things everyone agrees to.',
+      )}
+    </p>
+    <CommunityAgreement />
+    <label class="agree-box">
+      <input type="checkbox" bind:checked={agreed} />
+      <span>{t('I agree to the community agreement')}</span>
+    </label>
+    {#if error}<p class="status-note">{error}</p>{/if}
+    <div class="button-row">
+      <button class="button-primary" disabled={!agreed} type="submit">{t('Create account')}</button>
     </div>
   </form>
 {:else}

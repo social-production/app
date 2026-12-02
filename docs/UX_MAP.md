@@ -283,6 +283,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `StanceChip.svelte`: The middle of a detail dock (ADR 0125): your stance and the support %. Outlined before you vote (Support / Oppose sit in a row above it); green, or r…
 - `StatusPill.svelte`: A small coloured status label (stage, state).
 
+#### `ui/src/lib/components/account/`
+
+- `CommunityAgreement.svelte`: The community agreement's points, numbered (ADR 0133), for sign-up and About.
+
 #### `ui/src/lib/components/activities/`
 
 - `ActivityAgenda.svelte`: web's ActivityAgendaList: upcoming activities as agenda rows grouped by day.
@@ -807,6 +811,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activity.css`: The activity phase (ADR 0102): Upcoming / Past tabs, a week strip with the month behind its name, and activities as soft cards grouped by day. Overri…
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
+- `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
