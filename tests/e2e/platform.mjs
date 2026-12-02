@@ -9,6 +9,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 import {
+  agreeIfAsked,
   BASE,
   browser,
   device,
@@ -103,6 +104,7 @@ log("deactivating signs them out");
 await onboarding(bob);
 await bob.getByRole("tab", { name: "Log in" }).click();
 await bob.getByLabel("Recovery phrase").fill(words.join(" "));
+await agreeIfAsked(bob);
 await bob.getByRole("button", { name: "Log in", exact: true }).click();
 await bob
   .getByText("This account was deactivated, so it can no longer sign in.")

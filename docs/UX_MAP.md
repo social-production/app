@@ -563,7 +563,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
 - `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
 - `PasskeyOffer.svelte`: The passkey offer after signing up or signing in (mockup option C, owner 2026-11-19):
-- `PhraseSignIn.svelte`: The account moved to the desktop app (ADR 0092):
+- `PhraseSignIn.svelte`: A device that hasn't accepted this wording of the agreement asks once (ADR 0133).
 - `ProgressSteps.svelte`: Sign-up's step dots.
 - `SignupFlow.svelte`: The 24 words on the clipboard, in order, for pasting into a document or password manager.
 - `Welcome.svelte`: web's onboarding page: Sign up / Log in chips over one panel.

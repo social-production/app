@@ -9,7 +9,18 @@ import { createPrivateKey, sign } from 'node:crypto';
 import { generateMnemonic, mnemonicToEntropy } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
 
-import { BASE, browser, device, errors, keyOf, log, onboarding, signedIn, signUp } from './lib.mjs';
+import {
+  agreeIfAsked,
+  BASE,
+  browser,
+  device,
+  errors,
+  keyOf,
+  log,
+  onboarding,
+  signedIn,
+  signUp,
+} from './lib.mjs';
 
 const GATEWAY = process.env.SP_GATEWAY ?? 'http://localhost:8080';
 
@@ -54,6 +65,7 @@ await a.locator('.shell[data-signed-in="false"]').waitFor({ timeout: 60_000 });
 await onboarding(a);
 await a.getByRole('tab', { name: 'Log in' }).click();
 await a.getByLabel('Recovery phrase').fill(words.join(' '));
+await agreeIfAsked(a);
 await a.getByRole('button', { name: 'Log in', exact: true }).click();
 await a.getByText('This account moved to the desktop app.').waitFor({ timeout: 60_000 });
 log('log-in says the account moved');
