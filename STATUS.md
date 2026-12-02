@@ -190,9 +190,13 @@ frames under `project/*.dc.html`).
 - **Live:** #406 sign-up ends with "Before you join" (five points, tick to create; layout A; owner didn't pick
   A vs B, so ask) checked live at 390 light/dark without creating an account; #407 Deactivate account lists
   what goes and what stays (not yet looked at live; open the panel, never press Deactivate).
-- **Next (approved, not built):** the seed deletes a deactivated browser account's hosted app, passkeys and
-  device keys (a session-authenticated route that checks the chain is closed first; careful: irreversible,
-  test it in a scenario); blocking (needs the launch reset for its private entry).
+- **Built 3 Dec, 12:15 am (#409):** the seed forgets a deactivated browser account **30 days** after it
+  deactivates (owner asked for a warning period): hourly sweep `lib.rs::forget_leavers` → `node/leaving.rs`
+  (`deactivated_since` as the archivist) → `retire_hosted` + `Store::forget_person`. The Leave panel warns
+  browser accounts. Watch the seed log for "forgot a deactivated browser account" (none expected for 30 days).
+  Still to do: blocking (needs the launch reset for its private entry).
+- **Founders (owner):** the owner and the owner's wife, as two pinned agent keys in the launch DNA (LAUNCH.md
+  §3); they copy Settings › Account › Your key when ready.
 - **Lesson, desktop smoke (tests/desktop/smoke.mjs):** tonight's Linux smoke failed 4 times at different
   steps (log-in restore, sign-out, profile) with "NoPeersForLocation" and a slow seed listing. Bisected by
   re-running old builds: #398's and #401's code passed, and so did the latest main once things were quiet.
