@@ -185,9 +185,9 @@ frames under `project/*.dc.html`).
 ## START HERE (2026-12-02 morning, cloud session): Take part tabs (PR #376, live 10:38 am)
 - Mockup B (https://claude.ai/artifact/7nwcC7AkatMPHHQka6R5pi), owner-approved with neutral pills: a
   software project's Take part is **Activities | Code** with counts (`ActivitiesState.pane`); Code is a
-  compact repository card plus a pull request empty state. Every Activity phase: Upcoming | Past · n as
-  quiet pills (only once something is past), switching views clears the highlighted activity (it used to
-  re-open), past cards lose the stripe (chips: Done, Didn't happen, Nobody signed up, Not enough people),
+  compact repository card plus a pull request empty state. Every Activity phase: past sessions fold under the upcoming ones
+  (PR #378, live 11:05 am: "Past sessions N" row; tapping a past day opens the fold at that session;
+  replaced #376's Upcoming | Past pills, which the owner disliked), past cards lose the stripe (chips: Done, Didn't happen, Nobody signed up, Not enough people),
   day dots use the accent, and the page pads past the dock. Styles: `ux/takepartviews.css`.
 - Smoked live at 390 px light/dark as maya_k on the Fitzroy repair map and the Edinburgh Gardens picnic.
 ## START HERE (2026-12-02 early morning, cloud session): pins live, projects reset, demo reseeded
