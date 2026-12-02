@@ -14,6 +14,8 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Feed card facts (PR #380, 2 Dec 2026, 12:04 pm Melbourne):** a card's next session is a date
+  tile with Join; its place and source code are plain lines under it.
 - **Take part tabs (PR #376, 2 Dec 2026, 10:38 am Melbourne):** a software project's Take part
   splits into Activities and Code; past sessions read plainly (Done, Didn't happen, Nobody signed
   up), past sessions fold under the upcoming ones and open from a tapped past day (#378), and
