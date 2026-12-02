@@ -16,7 +16,8 @@ network of desktops, Raspberry Pis and phones.
 What works today:
 - **Take part tabs (PR #376, 2 Dec 2026, 10:38 am Melbourne):** a software project's Take part
   splits into Activities and Code; past sessions read plainly (Done, Didn't happen, Nobody signed
-  up), Upcoming and Past are quiet pills, and the page clears the dock.
+  up), past sessions fold under the upcoming ones and open from a tapped past day (#378), and
+  the page clears the dock.
 - **Pins and a prebuilt Network software (PR #371, 2 Dec 2026, 12:55 am Melbourne; projects reset):**
   channels and communities pin up to three items from the ⋯ menu (by vote, or at once in an
   organiser-led private community). #platform pins the Network software, which a founder's first
