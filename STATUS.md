@@ -182,6 +182,21 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 night, cloud session): the Network page (ADR 0132, PR in flight)
+- Owner picked mockup B (three tabs). Nodes announce hourly (`health/announce_node`, a JSON note in a link tag;
+  `list_nodes` newest per node, 26 h); `archive::network` sums them (`/index/network`, and the desktop's
+  `feed_index` route `network`); the summary sits beside people in `PeopleIndex` (no signature churn).
+- Seed: `node/network.rs` (kind seed, data folder size, hosted `person-*` apps), every 4th round, announce hourly.
+  Desktop: `native/src/nodes.rs` (archivist announces when it runs the index; `device_storage` /
+  `set_device_storage` commands write `storage.json` `{mode, limitGb}` and restart).
+- UI: `/network` (More menu + desktop top bar), `features/network/` (NetworkPage, DeviceStorageCard, NetworkServers
+  and HelpNetwork moved from Settings), `components/network/NetworkOverview.svelte`, `ux/network.css`, `ru/part51.ts`.
+  `tests/desktop/smoke.mjs` reads the servers from the page's Help tab now (`#network-servers`).
+- Not yet: light desktops and phones announcing from the person's cell; enforcing the storage limit (with sharding).
+- Checked: `tests/scenarios/tests/health.rs` 4/4 (new `announced_nodes_list_once_each_newest_first`), archive unit
+  tests, clippy (native, archive, gateway, health), svelte-check, eslint, sizes, boundaries, ux-map; preview at 390
+  dark/light with a stubbed `/index/network`. The desktop smoke's new path runs in the nightly.
+
 ## START HERE (2026-12-02 night, cloud session): the launch plan
 - **Plan: `docs/plans/LAUNCH.md`** (owner: a group wants to use it for real; phones and desktops, few
   browser accounts). Order: Network page (mockup https://claude.ai/artifact/72vxffqxq7Hf7YcKRgEQur, awaiting the
