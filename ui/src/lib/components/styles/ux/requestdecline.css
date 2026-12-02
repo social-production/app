@@ -1,0 +1,24 @@
+/* A service member declines a request (LAUNCH.md §7): a short optional reason under the
+   request card, then Keep it / Decline request. */
+.decline-box {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.decline-box label {
+  color: var(--text-soft);
+  font-size: 0.85rem;
+}
+
+.decline-box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font: inherit;
+  resize: vertical;
+}
