@@ -182,6 +182,26 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02, midnight Melbourne): owner's decisions, sign-up agreement live, desktop smoke lesson
+- **Owner approved** blocking, terms and leaving (ADR 0133 accepted), with one change: the agreement says **"no
+  threats and no harassment", never "hate"** (too broad, a door to censorship). Distribution rules approved,
+  but **asset holding and tracking don't exist yet**, so distribution today = software and informal goods
+  volunteers bring themselves; asset holding is LAUNCH.md §6a, **a long discussion with the owner on 3 Dec**.
+- **Live:** #406 sign-up ends with "Before you join" (five points, tick to create; layout A; owner didn't pick
+  A vs B, so ask) checked live at 390 light/dark without creating an account; #407 Deactivate account lists
+  what goes and what stays (not yet looked at live; open the panel, never press Deactivate).
+- **Next (approved, not built):** the seed deletes a deactivated browser account's hosted app, passkeys and
+  device keys (a session-authenticated route that checks the chain is closed first; careful: irreversible,
+  test it in a scenario); blocking (needs the launch reset for its private entry).
+- **Lesson, desktop smoke (tests/desktop/smoke.mjs):** tonight's Linux smoke failed 4 times at different
+  steps (log-in restore, sign-out, profile) with "NoPeersForLocation" and a slow seed listing. Bisected by
+  re-running old builds: #398's and #401's code passed, and so did the latest main once things were quiet.
+  It was the live network after the seed's repeated redeploys (every merge restarts it 15-45 min later and
+  it stays sluggish a while), not the code. **Don't trust a red desktop smoke during a run of merges; re-run
+  when the seed has been up 30+ minutes** (`/readyz` uptimeSecs). Also seen: the desktop archivist's
+  `announce_index` and `announce_node` collide at start ("source chain head has moved"); harmless but
+  worth serialising.
+
 ## START HERE (2026-12-02, ~10 pm Melbourne): second batch, mockups waiting for the owner
 - **Data held is live and right:** after the seed redeployed (8:47 pm) `/index/network` reads 29,367,712 bytes
   (~28 MB; was 2.3 GB of folder), version 0.0.1.
