@@ -33,6 +33,11 @@ No more wipes once real people are in.
   data from the old network and writes it into the new one.
 - ADR first, then the export/import and a scenario that proves a project, a chat and a profile
   survive a reset.
+- **Done 2 Dec:** the CI reset guard (`happ/dna-hashes.txt`), the `migrate` zome (export, import
+  with hash swap, proof links between old and new hashes) and a scenario of two people moving.
+  **Found:** replayed history breaks time rules (weekly vouch cap, late votes), so migrated
+  records carry their original signed action and the launch integrity judges them at that time
+  (ADR 0131 amendment). **Next:** the driver on the seed and the desktop.
 
 ## 3. One planned launch reset (after 2)
 Every change below needs a reset anyway, so they ship together, once:

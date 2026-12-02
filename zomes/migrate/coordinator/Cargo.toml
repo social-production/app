@@ -1,0 +1,18 @@
+[package]
+name = "migrate"
+description = "Migrate coordinator zome (ADR 0131): export your own records from an old network, write them into a new one with their hashes swapped, and find where other people's records moved."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdk = { workspace = true }
+serde = { workspace = true }
+health_integrity = { workspace = true }
+sp_migrate = { workspace = true }
+
+[lints]
+workspace = true

@@ -5662,6 +5662,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "migrate"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "health_integrity",
+ "serde",
+ "sp_migrate",
+]
+
+[[package]]
 name = "mime"
 version = "0.3.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -9134,6 +9144,10 @@ version = "0.0.1"
 
 [[package]]
 name = "sp_index"
+version = "0.0.1"
+
+[[package]]
+name = "sp_migrate"
 version = "0.0.1"
 
 [[package]]
