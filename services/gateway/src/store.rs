@@ -81,6 +81,22 @@ impl Store {
         Ok(())
     }
 
+    /// Forget a person entirely (ADR 0133: a deactivated browser account past its grace
+    /// period): passkeys, device keys, push subscriptions and the person row, in one go.
+    pub async fn forget_person(&self, agent: &str) -> anyhow::Result<()> {
+        let mut tx = self.pool.begin().await?;
+        for statement in [
+            "delete from passkeys where agent = ?",
+            "delete from signing_keys where agent = ?",
+            "delete from push_subscriptions where agent = ?",
+            "delete from persons where agent = ?",
+        ] {
+            sqlx::query(statement).bind(agent).execute(&mut *tx).await?;
+        }
+        tx.commit().await?;
+        Ok(())
+    }
+
     pub async fn upsert_person(&self, agent: &str) -> anyhow::Result<()> {
         let now = now();
         sqlx::query(
@@ -175,4 +191,55 @@ fn now() -> i64 {
     std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |d| i64::try_from(d.as_secs()).unwrap_or(i64::MAX))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::Store;
+
+    /// ADR 0133: forgetting a deactivated account removes its every sign-in record and touches
+    /// nobody else's.
+    #[tokio::test]
+    async fn forgetting_a_person_removes_only_their_records() {
+        let dir = std::env::temp_dir().join(format!("store-forget-{}", std::process::id()));
+        let store = Store::open(&dir).await.expect("open");
+        // The push service keeps its table in the same database (ADR 0108).
+        sqlx::query("create table if not exists push_subscriptions (endpoint text, agent text)")
+            .execute(store.pool())
+            .await
+            .expect("push table");
+        for agent in ["gone", "stays"] {
+            store.upsert_person(agent).await.expect("person");
+            store
+                .save_passkey(&format!("cred-{agent}"), agent, "{}")
+                .await
+                .expect("passkey");
+            store
+                .save_signing_key(&format!("key-{agent}"), agent, b"secret")
+                .await
+                .expect("device key");
+            sqlx::query("insert into push_subscriptions (endpoint, agent) values (?, ?)")
+                .bind(format!("https://push/{agent}"))
+                .bind(agent)
+                .execute(store.pool())
+                .await
+                .expect("push row");
+        }
+        store.forget_person("gone").await.expect("forget");
+        assert!(!store.person_exists("gone").await.expect("query"));
+        assert!(store.person_exists("stays").await.expect("query"));
+        assert!(store.passkey("cred-gone").await.expect("query").is_none());
+        assert!(store.passkey("cred-stays").await.expect("query").is_some());
+        assert!(store
+            .agent_for_signing_key("key-gone")
+            .await
+            .expect("q")
+            .is_none());
+        let pushes: i64 = sqlx::query_scalar("select count(*) from push_subscriptions")
+            .fetch_one(store.pool())
+            .await
+            .expect("count");
+        assert_eq!(pushes, 1);
+        std::fs::remove_dir_all(&dir).ok();
+    }
 }

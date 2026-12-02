@@ -47,7 +47,11 @@ Every change below needs a reset anyway, so they ship together, once:
 - Blocking's private `Block` entry (ADR 0133), if the owner approves it.
 - The `wipe` marker in the three dna.yaml files goes.
 - Distribution rules (section 6), if their records are integrity data.
-- **Decide:** who the launch founders are.
+- **Decided (owner, 2 Dec):** the founders are the owner and the owner's wife, before anyone else is told.
+  Not "the first two accounts made": a P2P network has no trustworthy first, anyone could race to
+  it. Instead each makes an account now (an agent key comes from the 24 words, so it is the same
+  on every network), copies **Settings › Account › Your key**, and those two keys go into the
+  launch DNA's founders; at launch they log in with their words and are founders from the start.
 
 ## 4. Desktops that update themselves (C1)
 - Tauri's updater fed from GitHub Releases, signed with a free Tauri key.

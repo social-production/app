@@ -39,7 +39,12 @@ chain and signs out. The page lists what goes (sign-in, the name, the device's k
 chats) and what stays (public posts, votes and spaces under the old name; messages with their
 recipients), and offers Sign out for a break. **Gap found:** a browser account's keys and private
 chats stay on the seed after it deactivates; the seed should uninstall a hosted app once its
-chain is closed (approved with the mockup).
+chain is closed (approved with the mockup). **Built 3 Dec, with a grace period (owner):** an
+hourly sweep on the seed (`node/leaving.rs`, `lib.rs::forget_leavers`) finds hosted accounts
+whose `deactivated_since` is more than **30 days** old and removes their hosted app and every
+sign-in record (passkeys, device keys, push subscriptions). The Leave panel warns browser
+accounts: "The seed keeps the keys and private chats it holds for you for 30 days, then deletes
+them for good." Lair keeps the key itself (it never deletes), unusable with nothing pointing at it.
 
 ## Consequences
 - Blocking hides, it doesn't protect from someone determined: they can make another account. The

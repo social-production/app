@@ -4,6 +4,7 @@
 mod archivist;
 mod bundle;
 mod hosting;
+mod leaving;
 mod network;
 mod public;
 mod release;
