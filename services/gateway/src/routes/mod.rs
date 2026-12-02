@@ -51,6 +51,7 @@ pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/healthz", get(|| async { "ok" }))
         .route("/readyz", get(readyz))
+        .route("/founding-key", get(founding_key))
         .route("/account/pow", post(account::pow))
         .route("/account/open", post(account::open))
         .route("/account/passkey/start", post(passkey::add_start))
@@ -79,6 +80,18 @@ pub fn router(state: AppState) -> Router {
         // The UI is served from another origin (ui service, dev server).
         .layer(CorsLayer::permissive())
         .with_state(state)
+}
+
+/// The seed's archivist key: the one key the launch network will let give founding seats
+/// (ADR 0135, on `claude/launch-dna`).
+/// Public, like any agent key; read once to write it into the launch DNA.
+async fn founding_key(State(state): State<AppState>) -> Result<String, (StatusCode, String)> {
+    let key = state
+        .node
+        .node_key("n-archivist")
+        .await
+        .map_err(|e| (StatusCode::SERVICE_UNAVAILABLE, e.to_string()))?;
+    Ok(holochain_types::prelude::AgentPubKeyB64::from(key).to_string())
 }
 
 async fn readyz(State(state): State<AppState>) -> (StatusCode, Json<serde_json::Value>) {
