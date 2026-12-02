@@ -37,8 +37,13 @@ export async function pullRequest(page, url, { title, number, link, about }) {
   await openSpace(page, url);
   await takePart(page).click();
   await page.getByRole('radio', { name: /^Code/ }).click({ timeout: 20_000 }).catch(() => {});
-  await page.getByRole('button', { name: 'Add', exact: true }).click();
-  await page.getByRole('dialog', { name: 'Add' }).getByRole('button', { name: /Pull request/ }).click();
+  // An empty queue offers "Propose a change"; otherwise the dock's Add ▾ › Pull request.
+  const propose = page.getByRole('button', { name: /Propose a change/ });
+  if (await propose.waitFor({ timeout: 20_000 }).then(() => true, () => false)) await propose.click();
+  else {
+    await page.getByRole('button', { name: 'Add', exact: true }).click();
+    await page.getByRole('dialog', { name: 'Add' }).getByRole('button', { name: /Pull request/ }).click();
+  }
   const submit = page.getByRole('dialog', { name: 'Submit pull request' });
   const step = () => submit.getByRole('button', { name: 'Next' }).click();
   await submit.getByPlaceholder('Pull request title').fill(title);
