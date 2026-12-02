@@ -129,6 +129,12 @@
     void state.load();
   });
 
+  /** Switching tabs never re-opens an activity opened before (owner, 2026-12-02). */
+  function pickPane(pane: 'activities' | 'code'): void {
+    state.pane = pane;
+    state.highlighted = null;
+  }
+
   function focus(id: string): void {
     if (state.past.some((a) => a.id === id)) return reveal(id);
     state.highlighted = id;
@@ -142,7 +148,7 @@
       value={state.pane}
       ariaLabel={t('Take part')}
       options={panes}
-      onChange={(v) => (state.pane = v)}
+      onChange={pickPane}
     />
     {#if sw.governance}<SoftwareWizard {sw} />{/if}
   {/if}

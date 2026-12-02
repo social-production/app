@@ -94,21 +94,42 @@ export function connect(): Promise<AppWebsocket | undefined> {
   return pending;
 }
 
+/** A blip (a phone waking, a seed restarting) never shows an error: the app quietly tries
+ * again, waiting 1, 2 and 4 s, before it says it can't connect (owner, 2026-12-02). */
+const RETRY_WAITS_MS = [1000, 2000, 4000];
+
 async function open(): Promise<AppWebsocket | undefined> {
   emit({ status: 'connecting' });
-  try {
-    if (inNativeApp()) return await openNative();
-    const gateway = homeGateway();
-    if (!gateway) throw new Error('No node configured (VITE_SP_GATEWAYS).');
-    const stored = await loadSession(gateway);
-    if (!stored) return signedOut();
-    const resumed = await gatewayApi.resume(gateway, Array.from(stored.signingKey));
-    return await attach(stored, resumed.appWsUrl, resumed.token);
-  } catch (error) {
-    if (error instanceof GatewayError && error.status === 401) return signedOut();
-    emit({ status: 'offline', reason: error instanceof Error ? error.message : String(error) });
-    return undefined;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await openOnce();
+    } catch (error) {
+      if (error instanceof GatewayError && error.status === 401) return signedOut();
+      const wait = RETRY_WAITS_MS[attempt];
+      if (wait == null) {
+        emit({ status: 'offline', reason: error instanceof Error ? error.message : String(error) });
+        return undefined;
+      }
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
   }
+}
+
+async function openOnce(): Promise<AppWebsocket | undefined> {
+  if (inNativeApp()) return await openNative();
+  const gateway = homeGateway();
+  if (!gateway) throw new Error('No node configured (VITE_SP_GATEWAYS).');
+  const stored = await loadSession(gateway);
+  if (!stored) return signedOut();
+  const resumed = await gatewayApi.resume(gateway, Array.from(stored.signingKey));
+  return await attach(stored, resumed.appWsUrl, resumed.token);
+}
+
+// Back online: try again at once instead of waiting for a tap.
+if (typeof window !== 'undefined') {
+  window.addEventListener('online', () => {
+    if (state.status === 'offline') void connect();
+  });
 }
 
 async function openNative(): Promise<AppWebsocket | undefined> {
