@@ -9,7 +9,7 @@ use std::time::Duration;
 
 use archive::api::Refusal;
 use archive::{PeopleIndex, ProjectIndex};
-use tauri::AppHandle;
+use tauri::{AppHandle, Manager};
 use tauri_plugin_hc::HolochainExt;
 
 /// As often as the gateway's rounds.
@@ -79,6 +79,24 @@ async fn one_round(
             &indexes.people,
         ))
         .await?;
+        // The Network page's numbers; this desktop says what it is once an hour (ADR 0132).
+        let dir = handle
+            .path()
+            .app_data_dir()
+            .ok()
+            .map(|d| d.join("holochain"));
+        let announce = round.is_multiple_of(240);
+        if let Err(e) = Box::pin(crate::nodes::round(
+            &calls,
+            &cells.directory,
+            &indexes.people,
+            dir,
+            announce,
+        ))
+        .await
+        {
+            log::warn!("network round failed: {e:#}");
+        }
     }
     Ok(count)
 }

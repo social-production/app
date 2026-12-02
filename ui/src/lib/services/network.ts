@@ -11,3 +11,9 @@ export {
   type NetworkServer,
   type NetworkServers,
 } from '#lib/holo/index.ts';
+
+import { networkIndex } from '#lib/holo/index.ts';
+import type { NetworkSummary } from '#lib/domain/network.ts';
+
+/** The Network page's numbers (ADR 0132): this desktop's own index first, then a gateway. */
+export const networkSummary = (): Promise<NetworkSummary> => networkIndex<NetworkSummary>();

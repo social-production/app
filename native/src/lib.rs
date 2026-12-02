@@ -11,6 +11,7 @@ mod feed;
 mod helping;
 mod keystore;
 mod network;
+mod nodes;
 mod places;
 mod relay;
 mod retire;

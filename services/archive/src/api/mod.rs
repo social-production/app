@@ -46,7 +46,7 @@ fn now_micros() -> i64 {
 }
 
 /// The answer to `/index/<route>?<query>` (`query` URL-encoded, as a browser sends it), as
-/// JSON. Routes: `projects`, `people`, `scopes`, `paused`, `map-markers`, `region`.
+/// JSON. Routes: `projects`, `people`, `scopes`, `paused`, `map-markers`, `region`, `network`.
 ///
 /// # Errors
 /// A [`Refusal`] with the gateway's status and code: 400 for parameters that don't parse,
@@ -64,6 +64,10 @@ pub async fn answer(
         "paused" => json(paused(people_index).await),
         "map-markers" => json(map_markers(index, &parse(query)?).await?),
         "region" => json(region(index, &parse(query)?).await?),
+        "network" => match people_index.network().summary().await {
+            Some(summary) => json(summary),
+            None => Err(Refusal::new(Refusal::UNAVAILABLE, "network_not_ready")),
+        },
         _ => Err(Refusal::new(Refusal::NOT_FOUND, "unknown_index_route")),
     }
 }

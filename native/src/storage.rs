@@ -25,6 +25,15 @@ impl Mode {
         }
     }
 
+    /// The name the Network page uses (ADR 0132).
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Light => "light",
+            Self::Slice => "slice",
+            Self::Everything => "everything",
+        }
+    }
+
     /// "Share a slice" and "keep everything" hold the commons, so they build the index.
     pub fn runs_index(self) -> bool {
         self != Self::Light

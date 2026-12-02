@@ -36,3 +36,17 @@ pub async fn scopes(
 ) -> ApiResult<Vec<ProjectCard>> {
     Ok(Json(api::scopes(&state.node.index, &p).await))
 }
+
+/// `GET /index/network`: the Network page's numbers (ADR 0132); 503 until the first round.
+pub async fn network(
+    State(state): State<AppState>,
+) -> Result<Json<archive::NetworkSummary>, (axum::http::StatusCode, &'static str)> {
+    state
+        .node
+        .people
+        .network()
+        .summary()
+        .await
+        .map(Json)
+        .ok_or((axum::http::StatusCode::SERVICE_UNAVAILABLE, "network_not_ready"))
+}

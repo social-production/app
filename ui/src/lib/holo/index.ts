@@ -19,6 +19,7 @@ export { spaceInSeed, spaceSeed } from './spaces.ts';
 export {
   locationLookup,
   pausedIndex,
+  networkIndex,
   peopleIndex,
   placeIndex,
   projectFeed,
