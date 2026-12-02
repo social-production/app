@@ -17,6 +17,9 @@ const INDEX_FRESH_US: i64 = 2 * 24 * 3600 * 1_000_000;
 const NODES: &str = "nodes";
 /// A node not heard from for this long is not counted as online.
 const NODE_FRESH_US: i64 = 26 * 3600 * 1_000_000;
+const HOUR_US: i64 = 3600 * 1_000_000;
+/// The week a node's hours are counted over.
+const WEEK_US: i64 = 7 * 24 * HOUR_US;
 /// A node's note is a short JSON object (`{"kind":"desktop","storage":"everything",…}`).
 const NODE_NOTE_MAX: usize = 400;
 /// An announcement is a short JSON note (`{"bootstrap":…,"relay":…}`), kept in the link tag.
@@ -77,6 +80,10 @@ pub struct Announced {
     pub note: String,
     pub author: AgentPubKey,
     pub at: Timestamp,
+    /// Nodes only: the hours of the last week this node was heard in, so the Network page can
+    /// tell an always-on computer from one that comes and goes.
+    #[serde(default)]
+    pub hours: u32,
 }
 
 /// Announcements from the last two weeks, newest first. Readers check each note themselves.
@@ -97,6 +104,7 @@ pub fn list_servers(_: ()) -> ExternResult<Vec<Announced>> {
                 note,
                 author: link.author,
                 at: link.timestamp,
+                hours: 0,
             })
         })
         .collect();
@@ -148,7 +156,8 @@ pub fn announce_node(note: String) -> ExternResult<ActionHash> {
     create_link(anchor, me, LinkTypes::AllHeartbeats, LinkTag::new(note))
 }
 
-/// Nodes heard from in the last 26 hours, each once (its newest note), newest first.
+/// Nodes heard from in the last 26 hours, each once (its newest note, and how many hours of
+/// the last week it was heard in), newest first.
 #[hdk_extern]
 pub fn list_nodes(_: ()) -> ExternResult<Vec<Announced>> {
     let anchor = Path::from(NODES).path_entry_hash()?;
@@ -156,8 +165,15 @@ pub fn list_nodes(_: ()) -> ExternResult<Vec<Announced>> {
         LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
         GetStrategy::default(),
     )?;
-    let since = sys_time()?.as_micros() - NODE_FRESH_US;
-    links.retain(|link| link.timestamp.as_micros() >= since);
+    let now = sys_time()?.as_micros();
+    let mut heard: Vec<(AgentPubKey, i64)> = links
+        .iter()
+        .filter(|l| l.timestamp.as_micros() >= now - WEEK_US)
+        .map(|l| (l.author.clone(), l.timestamp.as_micros() / HOUR_US))
+        .collect();
+    heard.sort();
+    heard.dedup();
+    links.retain(|link| link.timestamp.as_micros() >= now - NODE_FRESH_US);
     links.sort_by_key(|link| std::cmp::Reverse(link.timestamp));
     let mut nodes: Vec<Announced> = Vec::new();
     for link in links {
@@ -167,10 +183,12 @@ pub fn list_nodes(_: ()) -> ExternResult<Vec<Announced>> {
         let Ok(note) = String::from_utf8(link.tag.into_inner()) else {
             continue;
         };
+        let hours = heard.iter().filter(|(a, _)| a == &link.author).count();
         nodes.push(Announced {
             note,
             author: link.author,
             at: link.timestamp,
+            hours: u32::try_from(hours).unwrap_or(u32::MAX),
         });
     }
     Ok(nodes)

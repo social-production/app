@@ -28,18 +28,17 @@
 }
 
 .shell .about-page .tab-row {
-  /* A floating capsule in the dock's joined style (owner, 2026-11-23: "more floating", "new
-     style buttons within dock, not full circles"): sized to its words and centred, flat
-     segments with hairlines between them, the open one tinted. */
+  /* The bottom nav's floating pill (owner's mockup A, 2026-12-02): the same colour, blur and
+     shadow, four equal parts with an icon over each word and no dividers; the open one gets
+     a soft green fill. It slides up with the top bar while you scroll. */
   position: sticky;
   top: calc(var(--topbar-height, 53px) + 10px);
   z-index: 2;
-  display: flex;
-  gap: 0;
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-inline: 16px;
+  padding: 4px;
   overflow: hidden;
   border: 1px solid var(--float-border);
   border-radius: 999px;
@@ -50,21 +49,31 @@
 }
 
 .shell .about-page .tab.tab {
-  flex: 0 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
   min-width: 0;
-  min-height: 42px;
-  padding: 0 16px;
+  min-height: 46px;
+  padding: 0 4px;
   border: none;
-  border-radius: 0;
+  border-radius: 999px;
   background: transparent;
   color: var(--text-soft);
-  font-size: 14px;
+  font-size: 12.5px;
   font-weight: 600;
   box-shadow: none;
 }
 
-.shell .about-page .tab.tab + .tab.tab {
-  box-shadow: inset 1px 0 0 var(--float-border);
+.shell .about-page .tab-icon {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .shell .about-page .tab.tab.active-tab {
@@ -73,9 +82,10 @@
   font-weight: 700;
 }
 
-@media (max-width: 380px) {
-  .shell .about-page .tab.tab {
-    padding: 0 12px;
+@media (min-width: 761px) {
+  .shell .about-page .tab-row {
+    max-width: 520px;
+    margin-inline: auto;
   }
 }
 

@@ -1,4 +1,4 @@
-//! The Network page's numbers (ADR 0132): every node says what it is once a day (the health
+//! The Network page's numbers (ADR 0132): every node says what it is once an hour (the health
 //! zome's `announce_node`), and the index sums the notes it hears with the announced bootstrap
 //! servers. Any node holding the directory can answer, so the page needs no seed.
 
@@ -17,6 +17,12 @@ pub const SHARD_AT: usize = 30;
 /// different people.
 pub const READY_DESKTOPS: usize = 5;
 pub const READY_SERVERS: usize = 2;
+/// A node heard in at least this many of the last week's 168 hours is always on (owner,
+/// 2026-12-02: count the computers that keep the data up, not the ones that come and go).
+pub const ALWAYS_ON_HOURS: u32 = 150;
+/// Always-on computers keeping everything the network aims for before it needn't lean on a
+/// seed (owner, 2026-12-02: "10 or something instead of 3 so its more realistic").
+pub const ALWAYS_ON_GOAL: usize = 10;
 
 /// What a node says about itself (the JSON in its `announce_node` note). Unknown fields are
 /// ignored and missing ones default, so older and newer apps read each other's notes.
@@ -44,6 +50,9 @@ pub struct Announced {
     pub note: String,
     pub author: AgentPubKey,
     pub at: Timestamp,
+    /// Hours of the last week this node was heard in (0 from older apps).
+    #[serde(default)]
+    pub hours: u32,
 }
 
 /// Nodes online now, by kind.
@@ -87,6 +96,11 @@ pub struct NetworkSummary {
     pub ready_desktops: usize,
     pub ready_servers: usize,
     pub versions: Vec<String>,
+    /// Seeds and community nodes heard nearly every hour of the last week.
+    pub always_on_seeds: usize,
+    /// Desktops keeping everything, heard nearly every hour of the last week.
+    pub always_on_desktops: usize,
+    pub always_on_goal: usize,
 }
 
 /// The latest summary; `None` until the first round.
@@ -105,8 +119,16 @@ pub fn summarize(now: i64, nodes: &[Announced], servers: &[Announced]) -> Networ
     let mut counts = NodeCounts::default();
     let mut total_bytes = 0;
     let mut versions: Vec<String> = Vec::new();
+    let (mut always_on_seeds, mut always_on_desktops) = (0, 0);
     for node in nodes {
         let note: NodeNote = serde_json::from_str(&node.note).unwrap_or_default();
+        if node.hours >= ALWAYS_ON_HOURS {
+            match (note.kind.as_str(), note.storage.as_str()) {
+                ("seed", _) => always_on_seeds += 1,
+                ("desktop", "everything") => always_on_desktops += 1,
+                _ => {}
+            }
+        }
         match (note.kind.as_str(), note.storage.as_str()) {
             ("seed", _) => counts.seeds += 1,
             ("phone", _) => counts.phones += 1,
@@ -150,6 +172,9 @@ pub fn summarize(now: i64, nodes: &[Announced], servers: &[Announced]) -> Networ
         ready_desktops: READY_DESKTOPS,
         ready_servers: READY_SERVERS,
         versions,
+        always_on_seeds,
+        always_on_desktops,
+        always_on_goal: ALWAYS_ON_GOAL,
     }
 }
 
@@ -183,6 +208,7 @@ mod tests {
             note: serde_json::to_string(note).expect("a note serialises"),
             author: agent(n),
             at: Timestamp::from_micros(1_000),
+            hours: 168,
         }
     }
 
@@ -230,6 +256,11 @@ mod tests {
         assert_eq!(s.desktops_online, 3);
         assert!(!s.sharding);
         assert_eq!(s.versions, ["0.9.2", "0.9.3"]);
+        // Always on: the seed and the two desktops keeping everything, not the light one.
+        assert_eq!((s.always_on_seeds, s.always_on_desktops), (1, 2));
+        let mut patchy = node(6, &desktop("everything", 1));
+        patchy.hours = 40;
+        assert_eq!(summarize(0, &[patchy], &[]).always_on_desktops, 0);
     }
 
     #[test]
@@ -248,11 +279,13 @@ mod tests {
             note: "not json".into(),
             author: agent(9),
             at: Timestamp::from_micros(5),
+            hours: 0,
         };
         let server = |n: u8| Announced {
             note: r#"{"bootstrap":"https://a"}"#.into(),
             author: agent(n),
             at: Timestamp::from_micros(5),
+            hours: 0,
         };
         let s = summarize(0, &[odd], &[server(1), server(1), server(2)]);
         assert_eq!(s.nodes.light, 1);
