@@ -172,13 +172,6 @@
         {/if}
       </div>
     {/each}
-    {#if open.length > 0 && g.canPropose}
-      <!-- With pull requests open the empty card's button is gone; keep a way to add another
-           from the Code tab (owner's demo, 2026-12-02). -->
-      <button class="pr-propose pr-propose-more" type="button" onclick={() => sw.open('create-pr')}
-        >+ {t('Propose a change')}</button
-      >
-    {/if}
 
     {#if history.length > 0}
       <div class="detail-card">
