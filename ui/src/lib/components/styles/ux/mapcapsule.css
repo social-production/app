@@ -51,6 +51,18 @@
   white-space: nowrap;
 }
 
+/* The distance always shows at the place button's right end; only the place truncates
+   (owner, 2026-12-02). */
+.shell .map-panel .map-filter-capsule .capsule-place svg {
+  flex: none;
+}
+
+.shell .map-panel .map-filter-capsule .capsule-place .capsule-km {
+  flex: none;
+  margin-left: auto;
+  overflow: visible;
+}
+
 .shell .map-panel .map-stage:has(.map-filter-top) .fullscreen-button.fullscreen-button {
   top: 12px;
   right: 12px;

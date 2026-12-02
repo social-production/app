@@ -1,51 +1,62 @@
 /** The pin layer (Map Redesign, owner 2026-11-17): one round pin per thing; pins closer than
- * a pin's width merge into a count that zooms in when tapped (they used to shrink to dots);
- * the selected pin stays out of any count. Things at one spot share one pin with a count. */
+ * a pin's width merge into a round count that zooms in when tapped; the selected pin stays
+ * out of any count. Things at one spot (zooming can't part them) stack their heads behind one
+ * pin, and a tap lists them (owner, 2026-12-02: option B). Pins show their space's picture. */
 import { Marker, type Map as MapLibreMap } from 'maplibre-gl';
+import { kindOfMarker } from '#lib/domain/kindGlyphs.ts';
 import { buildClusterElement, buildMarkerElement, type PinContext } from './markerElement.ts';
 import { stackOverlappingCoordinates } from './stacking.ts';
-import type { MapMarker } from './types.ts';
+import type { MapMarker, PinPictures } from './types.ts';
 
 const CLUSTER_PX = 42;
-/** Degrees: closer than this is one spot (about 10 m). */
-const SAME_SPOT = 0.0001;
 
-function spanOf(members: MapMarker[]): number {
-  const lngs = members.map((m) => m.longitude);
-  const lats = members.map((m) => m.latitude);
-  return Math.max(Math.max(...lngs) - Math.min(...lngs), Math.max(...lats) - Math.min(...lats));
-}
+/** Things this close (about 10 m) are at one spot. */
+const spotKey = (m: MapMarker): string => `${m.latitude.toFixed(4)}:${m.longitude.toFixed(4)}`;
 
-interface Cluster {
+interface Spot {
   members: MapMarker[];
   x: number;
   y: number;
 }
 
-/** Greedy screen-space clusters: each pin joins the first cluster within CLUSTER_PX. */
-function clusterOf(map: MapLibreMap, markers: MapMarker[], keep: string | null): Cluster[] {
-  const clusters: Cluster[] = [];
+/** The markers by spot, in their first member's order. */
+function spotsOf(map: MapLibreMap, markers: MapMarker[]): Spot[] {
+  const byKey = new Map<string, Spot>();
   for (const item of markers) {
-    const p = map.project([item.longitude, item.latitude]);
-    const near =
-      item.id === keep
-        ? undefined
-        : clusters.find(
-            (c) =>
-              !c.members.some((m) => m.id === keep) &&
-              (c.x - p.x) ** 2 + (c.y - p.y) ** 2 <= CLUSTER_PX ** 2,
-          );
-    if (near) near.members.push(item);
-    else clusters.push({ members: [item], x: p.x, y: p.y });
+    const key = spotKey(item);
+    const spot = byKey.get(key);
+    if (spot) spot.members.push(item);
+    else {
+      const p = map.project([item.longitude, item.latitude]);
+      byKey.set(key, { members: [item], x: p.x, y: p.y });
+    }
+  }
+  return [...byKey.values()];
+}
+
+/** Greedy screen-space clusters of spots; the spot holding `keep` stays on its own. */
+function clusterOf(map: MapLibreMap, markers: MapMarker[], keep: string | null): Spot[][] {
+  const clusters: Spot[][] = [];
+  const holds = (spot: Spot): boolean => spot.members.some((m) => m.id === keep);
+  for (const spot of spotsOf(map, markers)) {
+    const near = holds(spot)
+      ? undefined
+      : clusters.find(
+          (c) =>
+            !c.some(holds) &&
+            c.some((o) => (o.x - spot.x) ** 2 + (o.y - spot.y) ** 2 <= CLUSTER_PX ** 2),
+        );
+    if (near) near.push(spot);
+    else clusters.push([spot]);
   }
   return clusters;
 }
 
-const signature = (clusters: Cluster[]): string =>
+const signature = (clusters: Spot[][]): string =>
   clusters
     .map((c) =>
-      c.members
-        .map((m) => m.id)
+      c
+        .flatMap((spot) => spot.members.map((m) => m.id))
         .sort()
         .join('+'),
     )
@@ -60,6 +71,8 @@ export class Pins {
   private highlightedId: string | null = null;
   private byId = new Map<string, MapMarker>();
   private childToParent = new Map<string, string>();
+  private pictures: PinPictures = {};
+  stackLabel: (count: number) => string = (count) => `${count} things here`;
 
   constructor(
     private readonly map: () => MapLibreMap | null,
@@ -93,20 +106,33 @@ export class Pins {
       for (const child of item.children ?? []) this.byId.set(child.id, item);
     }
     for (const cluster of clusters) {
-      const [first] = cluster.members;
-      // Zooming can't part things at one spot: they share one pin with a count.
-      if (first && (cluster.members.length === 1 || spanOf(cluster.members) < SAME_SPOT))
-        this.placePin(map, first, selected, cluster.members.length - 1);
-      else this.placeCluster(map, cluster.members);
+      const [only] = cluster;
+      if (only && cluster.length === 1) this.placeSpot(map, only.members, selected);
+      else
+        this.placeCluster(
+          map,
+          cluster.flatMap((spot) => spot.members),
+        );
     }
   }
 
-  private placePin(map: MapLibreMap, item: MapMarker, selected: string | null, sameSpot = 0): void {
-    const highlighted = item.id === selected;
-    const element = buildMarkerElement(item, highlighted, this.ctx, sameSpot);
+  /** One thing, or a stack of the things at one spot with the selected one in front. */
+  private placeSpot(map: MapLibreMap, members: MapMarker[], selected: string | null): void {
+    const front = members.find((m) => m.id === selected) ?? members[0];
+    if (!front) return;
+    const behind = members.filter((m) => m !== front);
+    const ids = [front, ...behind].map((m) => m.id);
+    const highlighted = front.id === selected;
+    const element = buildMarkerElement(front, highlighted, this.ctx, {
+      picture: this.pictures[front.id] ?? null,
+      behind: behind.map((m) => ({ kind: kindOfMarker(m), picture: this.pictures[m.id] ?? null })),
+      ...(behind.length
+        ? { onTap: () => this.ctx.selectSpot(ids), label: this.stackLabel(ids.length) }
+        : {}),
+    });
     if (highlighted) element.style.zIndex = '50';
     const marker = new Marker({ element, anchor: 'bottom' })
-      .setLngLat([item.longitude, item.latitude])
+      .setLngLat([front.longitude, front.latitude])
       .addTo(map);
     this.placed.push(marker);
   }
@@ -127,6 +153,12 @@ export class Pins {
     });
     const marker = new Marker({ element, anchor: 'center' }).setLngLat([lng, lat]).addTo(map);
     this.placed.push(marker);
+  }
+
+  /** New pictures arrived: draw them. */
+  setPictures(pictures: PinPictures): void {
+    this.pictures = pictures;
+    if (this.map() && this.pending.length > 0) this.render(this.pending);
   }
 
   /** After a zoom, re-render only when the clusters changed. */

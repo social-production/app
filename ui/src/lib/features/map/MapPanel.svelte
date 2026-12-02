@@ -13,11 +13,8 @@
   import { readMapPreferences } from '#lib/stores/mapPreferences.svelte.ts';
   import MapFilters from './MapFilters.svelte';
   import MapLoading from './MapLoading.svelte';
-  import MapPeek from './MapPeek.svelte';
   import MapResults from './MapResults.svelte';
-  import { cardOf } from './mapCards.ts';
-  import { tappedCard } from './mapSessions.ts';
-  import { markerHref } from './markerHref.ts';
+  import MapTapped from './MapTapped.svelte';
   import { MarkerLoader } from './markerLoader.ts';
   import { MapPanelState } from './panelState.svelte.ts';
   import { MapView } from './mapView.ts';
@@ -37,7 +34,6 @@
   // eslint-disable-next-line svelte/no-navigation-without-resolve -- hrefs come from the index's own routes
   const navigate = (href: string): void => void goto(href).then(onClose);
   const view = new MapView(s, navigate, (coords) => loader.schedule(coords));
-  const tapped = $derived(tappedCard(s.allItems, s.selectedId));
   const loader = new MarkerLoader(s, view, () => mapContainer);
 
   const stageStyle = $derived(
@@ -229,17 +225,7 @@
         {#if s.overlayFilters}
           {@render filters(true)}
         {/if}
-        {#if tapped}
-          <MapPeek
-            item={tapped.head}
-            card={cardOf(s.cards, tapped.head)}
-            sessions={tapped.sessions}
-            href={markerHref(tapped.head)}
-            hrefOf={markerHref}
-            onClose={() => view.select(null)}
-            onOpen={() => (view.select(null), onClose())}
-          />
-        {/if}
+        <MapTapped {s} {view} {onClose} />
       </div>
       {#if !s.mapFullscreen && !s.isCompactMap}
         {@render filters(false)}

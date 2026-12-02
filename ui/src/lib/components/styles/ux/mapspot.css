@@ -1,0 +1,83 @@
+/* A tapped stack's list (Map pin counts option B, owner 2026-12-02): the things at one spot,
+   each a row with its picture or kind icon; a row opens that thing's usual card. */
+.shell .map-panel .map-spot-list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shell .map-panel .map-spot-list li + li {
+  border-top: 1px solid var(--panel-border);
+}
+
+.shell .map-panel .map-spot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.shell .map-panel .map-spot-row:hover {
+  background: var(--panel-hover);
+}
+
+.shell .map-panel .map-spot-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--pin);
+  color: var(--kind-on);
+}
+
+.shell .map-panel .map-spot-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shell .map-panel .map-spot-copy {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.shell .map-panel .map-spot-copy b,
+.shell .map-panel .map-spot-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell .map-panel .map-spot-copy b {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.shell .map-panel .map-spot-copy small {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.shell .map-panel .map-spot-go {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  color: var(--text-soft);
+}

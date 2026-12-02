@@ -585,6 +585,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MapPanel.svelte`: web's `features/map/MapPanel.svelte` (ADR 0085):
 - `MapPeek.svelte`: A tapped pin's card (Map cards mockup v2, owner 2026-11-25):
 - `MapResults.svelte`: web's MapPanel results list beside (or under) the map.
+- `MapSpot.svelte`: A tapped stack (Map pin counts option B, owner 2026-12-02):
+- `MapTapped.svelte`: What a tap on the map opens: a pin's card, or the list of things at a stacked spot (Map pin counts option B, owner 2026-12-02). It also hands the pin…
 - `PlaceSheet.svelte`: Map Redesign §1 (owner, 2026-11-17): the capsule's "Place · distance" opens one sheet for both. The map stays in view behind it under a light tint an…
 
 #### `ui/src/lib/features/messages/`
@@ -847,6 +849,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `mapfull.css`: Fullscreen is the whole screen (owner, 2026-11-17):
 - `mappeek.css`: A tapped pin's sessions and approximate requests (Map cards mockup v2, owner 2026-11-25).
 - `mappins.css`: Map Redesign (owner, 2026-11-17): round pins by kind with the feed's symbols, counts for pins too close to tell apart, and a tapped pin's card. Pins…
+- `mapspot.css`: A tapped stack's list (Map pin counts option B, owner 2026-12-02):
 - `meetup.css`: A meetup's "How do you meet?" (Edit, Plan and Meetup mockups §C, ADR 0119):
 - `members.css`: The member list page (Detail Pages Cleanup §6).
 - `menus.css`: The create menu and the phone's More menu (ADR 0098):

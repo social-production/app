@@ -5,7 +5,13 @@ import { circlePolygon, radiusBounds, viewportRadiusKm } from './geo.ts';
 import { loadMap } from './load.ts';
 import { Pins } from './pins.ts';
 import { FloatingTooltip } from './tooltip.ts';
-import type { MapAdapter, MapMarker, MapViewport, MapViewportChange } from './types.ts';
+import type {
+  MapAdapter,
+  MapMarker,
+  MapViewport,
+  MapViewportChange,
+  PinPictures,
+} from './types.ts';
 
 const RADIUS_SOURCE_ID = 'sp-radius-circle';
 const EMPTY = { type: 'FeatureCollection' as const, features: [] };
@@ -24,18 +30,33 @@ export class MapLibreAdapter implements MapAdapter {
   private radiusReady = false;
 
   private onSelect: ((markerId: string | null) => void) | null = null;
+  private onSpot: ((markerIds: string[]) => void) | null = null;
 
   constructor(navigate: (href: string) => void) {
     this.pins = new Pins(() => this.map, {
       tooltip: this.tooltip,
       navigate,
       select: (id) => this.onSelect?.(id),
+      selectSpot: (ids) => this.onSpot?.(ids),
     });
   }
 
   /** A tapped pin, or `null` for a tap on the map itself (which closes a pin's card). */
   onMarkerSelect(handler: ((markerId: string | null) => void) | null): void {
     this.onSelect = handler;
+  }
+
+  /** A tapped stack lists its spot; `label` names a stack for screen readers. */
+  onSpotSelect(
+    handler: ((markerIds: string[]) => void) | null,
+    label?: (count: number) => string,
+  ): void {
+    this.onSpot = handler;
+    if (label) this.pins.stackLabel = label;
+  }
+
+  setPictures(pictures: PinPictures): void {
+    this.pins.setPictures(pictures);
   }
 
   async mount(container: HTMLElement, viewport: MapViewport): Promise<void> {
