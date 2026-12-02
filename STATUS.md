@@ -182,6 +182,21 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02, ~10 pm Melbourne): second batch, mockups waiting for the owner
+- **Data held is live and right:** after the seed redeployed (8:47 pm) `/index/network` reads 29,367,712 bytes
+  (~28 MB; was 2.3 GB of folder), version 0.0.1.
+- **#400 (docs):** ADR 0133 proposed (blocking, sign-up terms, leaving); the vouch limit fits a group (checked).
+- **#401 desktop updater (ADR 0134):** inert until the owner adds the key (`docs/DESKTOP_UPDATES.md`: secret
+  `TAURI_SIGNING_PRIVATE_KEY` (+ `_PASSWORD`), variable `SP_UPDATER_PUBKEY`). Then main builds are `0.1.<run>`,
+  signed bundles + `latest.json` go to `desktop-latest`; first run with the key needs watching, and the About
+  page's links should move to the installers.
+- **#402:** light desktops announce from the person's agent hourly (`nodes::start_light`).
+- **Mockups for the owner (nothing built yet):**
+  - Blocking, sign-up terms (A step / B checkbox), leaving: https://claude.ai/artifact/LeWUKdxsAYNN6eqEQQU4Y3
+  - Distribution rules (rule picker in the Distribution plan; lottery, first come, equal shares, commons on
+    Take part): https://claude.ai/artifact/BrhGTeMNNDexmZVQLzaHLB
+- **Waiting on the owner's yes:** the seed deleting a deactivated browser account's keys and chats (ADR 0133).
+
 ## START HERE (2026-12-02, ~8:30 pm Melbourne): what merged tonight, live checks
 - #395 (version, data held, reset guard), #396 (migrate zome + Holochain 0.7 `dht-<dna>.db` count), #397
   (driver), #398 (Decline for service members) are all merged and green.

@@ -84,6 +84,9 @@ Owner's rules (2 Dec):
 - Still to discuss: by need, and standing orders. Not offered: anything priced or weighted by
   hours worked.
 - The rule shows on the project's Take part tab with the queue or the draw, so it's clear.
+- **Mockup (2 Dec), for the owner:** https://claude.ai/artifact/BrhGTeMNNDexmZVQLzaHLB. The rule is
+  part of the Distribution plan members vote on; the lottery's draw is seeded from the hash of all
+  entries, so every member's app gets the same winners; rotation puts last time's misses first.
 
 ## 7. Before inviting the group
 - Desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
