@@ -476,7 +476,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/network/`
 
-- `NetworkOverview.svelte`: The Network page's Network tab (mockup B, owner 2026-12-02; ADR 0132):
+- `NetworkOverview.svelte`: The Network page's Network tab (ADR 0132; owner's mockup, 2026-12-02):
 
 #### `ui/src/lib/components/overlay/`
 
