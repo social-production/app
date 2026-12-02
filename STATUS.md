@@ -182,6 +182,12 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 afternoon, cloud session): activity map, share and highlight (PR #382, live 12:40 pm)
+- Activity sheet: Show on map selects the page's own pin (`map.show(place, location.pathname)`); every
+  page or card focus on the map now looks at 2 km (`markerLoader.focus`, saved radius untouched). Share
+  opens the app's share sheet (activity sheet closes first, else the panel opened under it). An opened
+  activity gets the linked-reply ring + pulse (`ux/activity.css`), not the green fill. The Other
+  distance row is a label, so a tap anywhere focuses its box. Smoked live as maya_k on the repair map.
 ## START HERE (2026-12-02 midday, cloud session): feed card facts (PR #380, live 12:04 pm)
 - Feed card facts mockup (https://claude.ai/artifact/TUMhKLRyrhrEmLs5UkrSeP), owner's mix of C and B:
   `NextSession` is a date tile card ("THU 3", name and time, Tomorrow · going · +n more, Join) first;
