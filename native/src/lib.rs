@@ -17,6 +17,7 @@ mod relay;
 mod retire;
 mod servers;
 mod storage;
+mod update;
 
 use tauri::{AppHandle, Listener, Manager};
 use tauri_plugin_hc::{
@@ -41,6 +42,7 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_notification::init())
+        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             account::account_retirement,
             account::account_state,
@@ -55,6 +57,8 @@ pub fn run() {
             places::locations,
             servers::network_servers,
             servers::reset_network_servers,
+            update::check_update,
+            update::install_update,
         ])
         .setup(|app| {
             app.handle().listen(EVENT_SETUP_FAILED, |event| {

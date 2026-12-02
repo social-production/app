@@ -37,8 +37,10 @@ export {
 export { ACCOUNT_MOVED, GatewayError } from './gateway.ts';
 export { inNativeApp } from './nodes.ts';
 export {
+  checkUpdate,
   deviceStorage,
   helpNetworkState,
+  installUpdate,
   networkServers,
   resetNetworkServer,
   saveNetworkServer,
@@ -49,6 +51,7 @@ export {
   type HelpState,
   type NetworkServer,
   type NetworkServers,
+  type UpdateState,
 } from './servers.ts';
 export { acceptSignals, onSignal, sendSignal } from './signals.ts';
 export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';

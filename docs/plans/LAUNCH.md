@@ -52,6 +52,9 @@ Every change below needs a reset anyway, so they ship together, once:
 ## 4. Desktops that update themselves (C1)
 - Tauri's updater fed from GitHub Releases, signed with a free Tauri key.
 - **Owner:** create the update key and store it as a GitHub secret (Claude writes the steps).
+- **Built 2 Dec (ADR 0134):** the updater in the app, an Update button on Network › This device,
+  and CI that numbers, signs and publishes once the key exists. **Owner's steps:**
+  `docs/DESKTOP_UPDATES.md`.
 - Optional, for non-technical installs: Apple developer account (US$99 a year) and a Windows
   code-signing certificate. Without them people see an "unknown app" warning on first install.
 

@@ -3,7 +3,14 @@
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import { bytesLabel } from '#lib/domain/network.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { deviceStorage, setDeviceStorage, type DeviceStorage } from '#lib/services/network.ts';
+  import {
+    checkUpdate,
+    deviceStorage,
+    installUpdate,
+    setDeviceStorage,
+    type DeviceStorage,
+    type UpdateState,
+  } from '#lib/services/network.ts';
 
   /**
    * The Network page's This device tab (mockup B, ADR 0132; ADR 0037's Storage setting): what
@@ -15,6 +22,24 @@
   let limit = $state(20);
   let busy = $state(false);
   let error = $state<string>();
+
+  let update = $state<UpdateState | null>(null);
+  let updating = $state(false);
+
+  $effect(() => {
+    void checkUpdate().then((u) => (update = u));
+  });
+
+  async function runUpdate(): Promise<void> {
+    updating = true;
+    error = undefined;
+    try {
+      await installUpdate();
+    } catch (e) {
+      error = explain(e);
+      updating = false;
+    }
+  }
 
   $effect(() => {
     void deviceStorage().then((d) => {
@@ -55,7 +80,17 @@
 {#if device}
   <section class="net-card">
     <h2>{t('This desktop')}</h2>
-    <p>{t('Version {v}', { v: device.version })}</p>
+    <div class="net-update">
+      <p>
+        {t('Version {v}', { v: update?.current ?? device.version })}
+        {#if update?.enabled && !update.available}· {t('up to date')}{/if}
+      </p>
+      {#if update?.available}
+        <button class="net-save" type="button" disabled={updating} onclick={() => void runUpdate()}>
+          {updating ? t('Updating…') : t('Update to {v} and restart', { v: update.available })}
+        </button>
+      {/if}
+    </div>
     <div class="net-meter" aria-hidden="true"><i style={`width: ${used}%`}></i></div>
     <p>
       {t('{used} of {limit} limit', { used: bytesLabel(device.heldBytes), limit: `${limit} GB` })}

@@ -71,6 +71,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
+    env:
+      # Self-updating builds (LAUNCH.md §4, ADR 0134) need the owner's update key: the private
+      # half as a secret, the public half as a variable. Without them nothing below changes.
+      UPDATES: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' && vars.SP_UPDATER_PUBKEY != '' && github.ref == 'refs/heads/main' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
@@ -100,6 +104,16 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: desktop
+      - name: Number this build (self-updating builds only)
+        if: env.UPDATES == 'true'
+        shell: bash
+        run: |
+          # The updater installs a higher version only: every main build gets the next one.
+          version="0.1.${{ github.run_number }}"
+          sed -i.bak "s/^version = \"0.0.1\"/version = \"$version\"/" Cargo.toml
+          node -e "const f='native/tauri.conf.json',c=require('./'+f);c.version='$version';require('fs').writeFileSync(f,JSON.stringify(c,null,2)+'\n')"
+          echo "SP_UPDATER_PUBKEY=${{ vars.SP_UPDATER_PUBKEY }}" >> "$GITHUB_ENV"
+          echo "built as $version"
       - name: Build the app
         shell: bash
         env:
@@ -140,6 +154,28 @@ jobs:
               find ~/.local/share ~/.config -path "*socialproduction*" -name "*.log" -exec tail -n 150 {} \;
             fi
             exit $status'
+      - name: Signed update bundle (self-updating builds only)
+        if: env.UPDATES == 'true'
+        shell: bash
+        env:
+          CARGO_PROFILE_RELEASE_DEBUG: "0"
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then export OPENSSL_SRC_PERL=C:/Strawberry/perl/bin/perl.exe; fi
+          case "$RUNNER_OS" in Linux) b=appimage ;; macOS) b=app ;; Windows) b=nsis ;; esac
+          (cd native && npx --yes @tauri-apps/cli@2.12.6 build --bundles "$b")
+          mkdir -p update
+          find target/release/bundle -type f \( -name '*.AppImage' -o -name '*.AppImage.sig' \
+            -o -name '*.app.tar.gz' -o -name '*.app.tar.gz.sig' -o -name '*-setup.exe' -o -name '*-setup.exe.sig' \) \
+            -exec cp {} update/ \;
+          ls -l update
+      - uses: actions/upload-artifact@v4
+        if: env.UPDATES == 'true'
+        with:
+          name: update-${{ runner.os }}
+          path: update/
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: social-production-${{ runner.os }}
@@ -164,12 +200,36 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           pattern: social-production-*
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: update-*
+      - name: The updater's manifest (self-updating builds only)
+        run: |
+          # latest.json lists each platform's signed bundle (Tauri's static update manifest);
+          # desktops read it from this release (native/src/update.rs).
+          [ -d update-Linux ] || [ -d update-macOS ] || [ -d update-Windows ] || exit 0
+          mkdir -p out
+          base="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG"
+          entries=()
+          add() { # platform, folder, pattern, published name
+            f=$(ls "$2"/$3 2>/dev/null | grep -v '\.sig$' | head -1); [ -n "$f" ] || return 0
+            cp "$f" "out/$4"
+            sig=$(cat "$f.sig")
+            entries+=("\"$1\":{\"signature\":\"$sig\",\"url\":\"$base/$4\"}")
+          }
+          add linux-x86_64 update-Linux '*.AppImage' social-production-linux.AppImage
+          add darwin-aarch64 update-macOS '*.app.tar.gz' social-production-macos.app.tar.gz
+          add windows-x86_64 update-Windows '*-setup.exe' social-production-windows-setup.exe
+          version="0.1.${{ github.run_number }}"
+          printf '{"version":"%s","notes":"Built from main %s.","pub_date":"%s","platforms":{%s}}\n' \
+            "$version" "${GITHUB_SHA:0:7}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(IFS=,; echo "${entries[*]}")" > out/latest.json
+          cat out/latest.json
       - name: Package and upload
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
               --title "Desktop preview" --notes "Unsigned preview builds of the desktop app, rebuilt from main."
-          mkdir out
+          mkdir -p out
           [ -f social-production-Windows/social-production.exe ] &&
             cp social-production-Windows/social-production.exe out/social-production-windows.exe
           for os in Linux macOS; do
