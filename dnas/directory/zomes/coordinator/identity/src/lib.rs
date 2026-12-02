@@ -18,10 +18,10 @@ mod privacy;
 mod profile;
 mod records;
 mod scope_images;
+mod seats;
 mod standing;
 
 use hdk::prelude::*;
-use identity_integrity::{founder_agents, DirectoryProperties, Founder};
 
 pub use active::WeeklyActive;
 pub use board::{BoardRow, BoardView, BoardVote};
@@ -36,11 +36,6 @@ pub use standing::StandingView;
 #[hdk_extern]
 pub fn my_agent(_: ()) -> ExternResult<AgentPubKey> {
     Ok(agent_info()?.agent_initial_pubkey)
-}
-
-#[hdk_extern]
-pub fn founders(_: ()) -> ExternResult<Vec<Founder>> {
-    Ok(DirectoryProperties::try_from_dna_properties()?.founders)
 }
 
 #[hdk_extern]
@@ -60,7 +55,7 @@ pub fn list_people(_: ()) -> ExternResult<Vec<AgentPubKey>> {
 
 #[hdk_extern]
 pub fn get_standing(agent: AgentPubKey) -> ExternResult<StandingView> {
-    standing::view(&agent, &founder_agents()?)
+    standing::view(&agent, &seats::all_founders()?)
 }
 
 #[derive(Serialize, Deserialize, Debug)]

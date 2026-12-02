@@ -30,6 +30,10 @@ pub(crate) fn not_full(
     match proof {
         StandingProof::Founder if is_founder(action.author())? => Ok(None),
         StandingProof::Founder => Ok(Some("not a founder".into())),
+        StandingProof::Seat(hash) => match crate::founders::seat_holder(hash)? {
+            Some((agent, at)) if &agent == action.author() && at < action.timestamp() => Ok(None),
+            _ => Ok(Some("standing proof is not their founding seat".into())),
+        },
         StandingProof::Grant(hash) => {
             let record = must_get_valid_record(hash.clone())?;
             let is_grant = matches!(typed_entry(&record)?, Some(EntryTypes::StandingGrant(_)));

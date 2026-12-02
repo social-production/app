@@ -23,7 +23,8 @@ use chain::same_author;
 pub(crate) use chain::{earlier_creates, invalid, prev_action, prev_action_of, typed_entry};
 pub use feedback::{FEEDBACK_DESCRIPTION_MAX, VOTE_DOWN, VOTE_UP};
 pub use feedback_comment::{FeedbackComment, FEEDBACK_COMMENT_MAX};
-pub use founders::{founder_agents, DirectoryProperties, Founder};
+pub use founders::{founder_agents, founding_key, DirectoryProperties, Founder, FoundingSeat};
+pub use holo_hash::AgentPubKeyB64;
 pub use listing::ProjectListing;
 pub use notes::{CommentNote, Cover, ScopeImage, COVER_MAX_BYTES};
 
@@ -48,6 +49,8 @@ pub struct Avatar {
 pub enum StandingProof {
     Founder,
     Grant(ActionHash),
+    /// A founding seat given to this agent (ADR 0135).
+    Seat(ActionHash),
 }
 
 #[hdk_entry_helper]
@@ -111,6 +114,7 @@ pub enum EntryTypes {
     Cover(Cover),
     CommentNote(CommentNote),
     ScopeImage(ScopeImage),
+    FoundingSeat(FoundingSeat),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -147,6 +151,8 @@ pub enum LinkTypes {
     // A profile's cover, and the notes listing someone's comments (notes.rs).
     AgentToCover,
     AgentToComments,
+    // The "founding" anchor → each founding seat, by the founding key (ADR 0135).
+    FoundingSeats,
 }
 
 #[hdk_extern]
@@ -220,6 +226,7 @@ fn validate_create(
         EntryTypes::Cover(c) => notes::validate_cover(c),
         EntryTypes::CommentNote(n) => notes::validate_note(n),
         EntryTypes::ScopeImage(i) => notes::validate_scope_image(i),
+        EntryTypes::FoundingSeat(seat) => founders::validate_seat(seat, action),
     }
 }
 
@@ -281,6 +288,7 @@ fn validate_create_link(
         | LinkTypes::BoardVotes
         | LinkTypes::Active
         | LinkTypes::Deactivated => board::validate_create_link(link_type, action),
+        LinkTypes::FoundingSeats => founders::validate_seat_link(action),
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }

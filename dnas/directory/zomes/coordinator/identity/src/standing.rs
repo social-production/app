@@ -3,6 +3,8 @@ use identity_integrity::{
     founder_agents, EntryTypes, Evidence, LinkTypes, StandingGrant, StandingProof, UnitEntryTypes,
     Vouch,
 };
+
+use crate::seats::{all_founders, own_seat};
 use sp_governance::standing::{
     check_steady_activity, check_vouch_cap, StandingLevel, VOUCHES_FOR_FULL,
 };
@@ -56,7 +58,7 @@ pub fn votes_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
 /// Since when `agent` has had Full standing (`i64::MIN` for founders). Only marking an account
 /// as a possible bot needs it (ADR 0118): a brand-new account can't start a review.
 pub fn full_since(agent: &AgentPubKey) -> ExternResult<Option<i64>> {
-    if founder_agents()?.contains(agent) {
+    if all_founders()?.contains(agent) {
         return Ok(Some(i64::MIN));
     }
     let Some(grant) = grant_of(agent)? else {
@@ -146,6 +148,9 @@ pub(crate) fn own_proof() -> ExternResult<Option<StandingProof>> {
     let me = agent_info()?.agent_initial_pubkey;
     if founder_agents()?.contains(&me) {
         return Ok(Some(StandingProof::Founder));
+    }
+    if let Some(seat) = own_seat()? {
+        return Ok(Some(StandingProof::Seat(seat)));
     }
     Ok(grant_of(&me)?.map(StandingProof::Grant))
 }

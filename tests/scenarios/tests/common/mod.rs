@@ -101,11 +101,28 @@ pub async fn directory_with_founders_on(founders: &[AgentPubKey], seed: Option<&
                 agent: AgentPubKeyB64::from(agent.clone()).to_string(),
             })
             .collect(),
+        founding_key: None,
+        founding_seats: 0,
     };
     let mut modifiers = DnaModifiersOpt::none().with_properties(props);
     if let Some(seed) = seed {
         modifiers = modifiers.with_network_seed(seed.to_string());
     }
+    SweetDnaFile::from_bundle_with_overrides(&dna_path("directory"), modifiers)
+        .await
+        .expect("load directory dna")
+}
+
+/// A launch-style directory (ADR 0135): no listed founders, and `key` may give `seats`
+/// founding seats.
+pub async fn directory_with_seats(key: &AgentPubKey, seats: u32) -> DnaFile {
+    let props = DirectoryProperties {
+        kind: "directory".into(),
+        founders: vec![],
+        founding_key: Some(AgentPubKeyB64::from(key.clone()).to_string()),
+        founding_seats: seats,
+    };
+    let modifiers = DnaModifiersOpt::none().with_properties(props);
     SweetDnaFile::from_bundle_with_overrides(&dna_path("directory"), modifiers)
         .await
         .expect("load directory dna")

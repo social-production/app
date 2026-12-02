@@ -117,6 +117,27 @@ impl Node {
         Ok(())
     }
 
+    /// Seat a new account while the launch network has founding seats left (ADR 0135): the
+    /// directory counts them on the archivist's own chain, so only the first accounts get one.
+    pub async fn give_founding_seat(
+        &self,
+        happ: &Path,
+        agent: AgentPubKey,
+    ) -> anyhow::Result<bool> {
+        let app = self.archivist_app(happ).await?;
+        let cell = provisioned(&app, "directory")?;
+        let given: Option<ActionHash> = self
+            .call(
+                &app.agent_pub_key,
+                cell,
+                "identity",
+                "give_founding_seat",
+                agent,
+            )
+            .await?;
+        Ok(given.is_some())
+    }
+
     /// A zome call as the cell's own agent (author grant; no capability secret needed).
     pub(super) async fn call<I, O>(
         &self,
