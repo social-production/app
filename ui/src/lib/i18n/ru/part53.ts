@@ -3,6 +3,7 @@ export const part53: Record<string, string> = {
   'Accounts that act like bots get marked by members and lose their vote until a review.':
     'Аккаунты, которые ведут себя как боты, участники отмечают, и они теряют голос до проверки.',
   'Before you join': 'Прежде чем присоединиться',
+  'Community agreement': 'Соглашение сообщества',
   'Deactivate any time; your name stops showing and nobody can act as you.':
     'Деактивируйте аккаунт в любой момент: ваше имя перестанет показываться, и никто не сможет действовать от вашего имени.',
   'I agree to the community agreement': 'Я принимаю соглашение сообщества',
@@ -16,6 +17,8 @@ export const part53: Record<string, string> = {
   'Public is public, and it lasts': 'Публичное остаётся публичным, и надолго',
   'Social Production is run by the people in it. These are the few things everyone agrees to.':
     'Social Production управляют сами участники. Вот немногое, с чем соглашаются все.',
+  'This device hasn’t accepted the community agreement yet. Everyone here agrees to it.':
+    'На этом устройстве соглашение сообщества ещё не принято. Его принимают все участники.',
   'Treat people decently': 'Относитесь к людям достойно',
   'You can leave': 'Вы можете уйти',
   'Your recovery phrase is your account': 'Ваша фраза восстановления — это ваш аккаунт',

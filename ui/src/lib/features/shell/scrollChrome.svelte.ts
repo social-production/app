@@ -8,6 +8,11 @@ export function isFeedSurface(path: string): boolean {
   );
 }
 
+/** Pages whose bars also slide away on scroll, though they aren't feeds (owner, 2026-12-02). */
+export function slidesBars(path: string): boolean {
+  return isFeedSurface(path) || ['/about', '/network'].includes(path);
+}
+
 /** How far (px) you scroll one way before the bars move; small jitters don't flicker them. */
 const TRAVEL = 24;
 /** Near the top the bars always show. */

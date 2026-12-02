@@ -82,7 +82,8 @@ pub fn router(state: AppState) -> Router {
         .with_state(state)
 }
 
-/// The seed's archivist key: the one key a launch network lets give founding seats (ADR 0135).
+/// The seed's archivist key: the one key the launch network will let give founding seats
+/// (ADR 0135, on `claude/launch-dna`).
 /// Public, like any agent key; read once to write it into the launch DNA.
 async fn founding_key(State(state): State<AppState>) -> Result<String, (StatusCode, String)> {
     let key = state

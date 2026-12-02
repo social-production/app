@@ -13,8 +13,14 @@
     type AccountStep,
   } from '#lib/services/account.ts';
   import { explain } from '#lib/services/errors.ts';
+  import CommunityAgreement from '#lib/components/account/CommunityAgreement.svelte';
 
+  import { agreedOnThisDevice, rememberAgreement } from './agreement.ts';
   import ProgressSteps from './ProgressSteps.svelte';
+
+  /** A device that hasn't accepted this wording of the agreement asks once (ADR 0133). */
+  const needsAgreement = !agreedOnThisDevice();
+  let agreed = $state(false);
 
   let text = $state('');
   let working = $state(false);
@@ -45,6 +51,7 @@
     working = true;
     error = undefined;
     moved = false;
+    if (needsAgreement) rememberAgreement();
     try {
       await signInWithPhrase(words, (s) => (progress = s), { reclaim });
     } catch (e) {
@@ -72,8 +79,25 @@
       <textarea bind:value={text} rows="5" autocapitalize="none" spellcheck="false"></textarea>
     </label>
     <p class="helper-text">{words.length}/24 words · {hint}</p>
+    {#if needsAgreement}
+      <div class="stack" data-step="agree">
+        <p class="field-label">{t('Community agreement')}</p>
+        <p class="ob-note">
+          {t(
+            'This device hasn’t accepted the community agreement yet. Everyone here agrees to it.',
+          )}
+        </p>
+        <CommunityAgreement />
+        <label class="agree-box">
+          <input type="checkbox" bind:checked={agreed} />
+          <span>{t('I agree to the community agreement')}</span>
+        </label>
+      </div>
+    {/if}
     <div class="button-row">
-      <button class="button-primary" disabled={!valid} type="submit">{t('Log in')}</button>
+      <button class="button-primary" disabled={!valid || (needsAgreement && !agreed)} type="submit"
+        >{t('Log in')}</button
+      >
     </div>
     {#if error}<p class="status-note">{error}</p>{/if}
     {#if moved}
