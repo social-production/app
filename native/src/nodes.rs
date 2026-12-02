@@ -134,6 +134,10 @@ pub fn start_light(handle: tauri::AppHandle) {
 async fn announce_light(handle: &tauri::AppHandle) -> anyhow::Result<()> {
     use tauri::Manager;
     use tauri_plugin_hc::HolochainExt;
+    // A log-in restoring its history must be the only writer (ADR 0128); try next hour.
+    if crate::account::OPENING.load(std::sync::atomic::Ordering::SeqCst) {
+        anyhow::bail!("an account is being opened");
+    }
     let dir = handle.path().app_data_dir()?.join("holochain");
     let runtime = handle.holochain()?.try_runtime()?;
     let dnas = dnas(&runtime).await;
