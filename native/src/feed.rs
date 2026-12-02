@@ -85,7 +85,11 @@ async fn one_round(
             .app_data_dir()
             .ok()
             .map(|d| d.join("holochain"));
-        let announce = round.is_multiple_of(240);
+        let announce = if round.is_multiple_of(240) {
+            Some(crate::nodes::dnas(&runtime).await)
+        } else {
+            None
+        };
         if let Err(e) = Box::pin(crate::nodes::round(
             &calls,
             &cells.directory,

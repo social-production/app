@@ -10,29 +10,30 @@ use holochain_types::prelude::CellId;
 
 use crate::{helping, storage};
 
-/// What this desktop says about itself.
-pub fn note(data_dir: &Path) -> NodeNote {
+/// What this desktop says about itself; `dnas` are the networks it is in now, whose shared
+/// databases are the network data it holds (`archive::network_bytes`).
+pub fn note(data_dir: &Path, dnas: &[String]) -> NodeNote {
     NodeNote {
         kind: "desktop".into(),
         storage: storage::mode(data_dir).name().into(),
         version: env!("CARGO_PKG_VERSION").into(),
-        held_bytes: folder_bytes(data_dir),
+        held_bytes: archive::network_bytes(data_dir, dnas),
         index: storage::mode(data_dir).runs_index(),
         help: helping::read(data_dir).enabled,
         hosted: 0,
     }
 }
 
-/// Announce this desktop (when `announce`) and refresh the network summary in `people`.
+/// Announce this desktop (when given the DNAs it is in) and refresh the network summary in `people`.
 pub async fn round(
     calls: &impl Calls,
     directory: &CellId,
     people: &PeopleIndex,
     data_dir: Option<PathBuf>,
-    announce: bool,
+    announce: Option<Vec<String>>,
 ) -> anyhow::Result<usize> {
-    if let (true, Some(dir)) = (announce, data_dir) {
-        let text = serde_json::to_string(&note(&dir))?;
+    if let (Some(dnas), Some(dir)) = (announce, data_dir) {
+        let text = serde_json::to_string(&note(&dir, &dnas))?;
         let _: serde::de::IgnoredAny = calls
             .call(directory, "health", "announce_node", text)
             .await?;
@@ -100,4 +101,18 @@ pub fn set_device_storage(
     storage::save(&dir, &mode, limit_gb)?;
     app.request_restart();
     Ok(())
+}
+
+/// The DNAs (spaces and chats included) of every app on this desktop: the networks it is in.
+pub async fn dnas(runtime: &tauri_plugin_hc::Runtime) -> Vec<String> {
+    use holochain::conductor::api::CellInfo;
+    let apps = runtime.list_apps().await.unwrap_or_default();
+    apps.iter()
+        .flat_map(|a| a.cell_info.values().flatten())
+        .filter_map(|c| match c {
+            CellInfo::Provisioned(c) => Some(c.cell_id.dna_hash().to_string()),
+            CellInfo::Cloned(c) => Some(c.cell_id.dna_hash().to_string()),
+            CellInfo::Stem(_) => None,
+        })
+        .collect()
 }

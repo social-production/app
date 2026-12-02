@@ -13,6 +13,7 @@ npm run build -w ui
 
 # native/ embeds ui/build and the packed hApp at compile time, so pack first.
 bash scripts/build-happ.sh
+bash scripts/check-dna-hashes.sh
 
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings

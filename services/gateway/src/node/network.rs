@@ -5,7 +5,7 @@
 use std::path::Path;
 
 use archive::network::NodeNote;
-use holochain::conductor::api::{AdminRequest, AdminResponse};
+use holochain::conductor::api::{AdminRequest, AdminResponse, CellInfo};
 
 use super::archivist::{provisioned, AsArchivist};
 use super::Node;
@@ -20,14 +20,15 @@ impl Node {
             agent: app.agent_pub_key.clone(),
         };
         if announce {
+            let (hosted, dnas) = self.current_apps().await.unwrap_or_default();
             let note = NodeNote {
                 kind: "seed".into(),
                 storage: "everything".into(),
-                version: self.happ_version.clone(),
-                held_bytes: folder_bytes(&self.data_root),
+                version: env!("CARGO_PKG_VERSION").into(),
+                held_bytes: archive::network_bytes(&self.data_root, &dnas),
                 index: true,
                 help: false,
-                hosted: self.hosted_accounts().await.unwrap_or(0),
+                hosted,
             };
             let _: serde::de::IgnoredAny = archive::Calls::call(
                 &calls,
@@ -41,37 +42,35 @@ impl Node {
         archive::network_round(&calls, &directory, self.people.network()).await
     }
 
-    /// Browser accounts this seed hosts for the current hApp version.
-    async fn hosted_accounts(&self) -> anyhow::Result<u32> {
+    /// Browser accounts this seed hosts for the current hApp version, and the DNAs (spaces and
+    /// chats included) of every app of that version: the networks it is in now.
+    async fn current_apps(&self) -> anyhow::Result<(u32, Vec<String>)> {
         let AdminResponse::AppsListed(apps) = self
             .admin(AdminRequest::ListApps {
                 status_filter: None,
             })
             .await?
         else {
-            return Ok(0);
+            return Ok((0, Vec::new()));
         };
         let suffix = format!("-{}", self.happ_version);
-        let count = apps
+        let current: Vec<_> = apps
+            .iter()
+            .filter(|a| a.installed_app_id.ends_with(&suffix))
+            .collect();
+        let hosted = current
             .iter()
             .filter(|a| a.installed_app_id.starts_with("person-"))
-            .filter(|a| a.installed_app_id.ends_with(&suffix))
             .count();
-        Ok(u32::try_from(count).unwrap_or(u32::MAX))
+        let dnas = current
+            .iter()
+            .flat_map(|a| a.cell_info.values().flatten())
+            .filter_map(|c| match c {
+                CellInfo::Provisioned(c) => Some(c.cell_id.dna_hash().to_string()),
+                CellInfo::Cloned(c) => Some(c.cell_id.dna_hash().to_string()),
+                CellInfo::Stem(_) => None,
+            })
+            .collect();
+        Ok((u32::try_from(hosted).unwrap_or(u32::MAX), dnas))
     }
-}
-
-/// Bytes in `dir` and below (files only; unreadable entries count as nothing).
-pub(crate) fn folder_bytes(dir: &Path) -> u64 {
-    let Ok(entries) = std::fs::read_dir(dir) else {
-        return 0;
-    };
-    entries
-        .flatten()
-        .map(|entry| match entry.metadata() {
-            Ok(meta) if meta.is_dir() => folder_bytes(&entry.path()),
-            Ok(meta) => meta.len(),
-            Err(_) => 0,
-        })
-        .sum()
 }
