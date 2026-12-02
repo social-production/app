@@ -182,6 +182,17 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 late, cloud session): Network numbers fixed + reset guard (PR, see git log)
+- **Data held** now counts only the DHT databases of the networks a node is in now
+  (`archive::network_bytes`: files under a `dht` folder named after a current DNA hash). The seed takes the DNAs
+  of every app of its hApp version (hosted people, archivist, their clones); the desktop of all its apps. Its
+  "This device" card still shows the whole folder (what the app uses on disk). Layout assumption: Holochain names
+  DHT databases after the DNA hash; if the live seed reports 0 bytes after the deploy, that assumption is wrong.
+- **Version** is the app version (`CARGO_PKG_VERSION`, 0.0.1 for now), as desktops already sent.
+- **Reset guard (ADR 0131):** `scripts/check-dna-hashes.sh` in the fast check compares `hc dna hash` with
+  `happ/dna-hashes.txt`; an intended reset runs it with `--write`. Recorded hashes give integrity version acc0102c,
+  the live seed's, so they match the live networks.
+
 ## START HERE (2026-12-02 night, cloud session): the Network page (ADR 0132, PR #393, live 6:15 pm)
 - Owner picked mockup B (three tabs). Nodes announce hourly (`health/announce_node`, a JSON note in a link tag;
   `list_nodes` newest per node, 26 h); `archive::network` sums them (`/index/network`, and the desktop's

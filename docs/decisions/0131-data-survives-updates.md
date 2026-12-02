@@ -20,8 +20,10 @@ everything else lives in coordinators, which update in place (seed: `release.rs`
   variant instead of failing the whole read.
 - Behaviour that may change goes in coordinators or in data (a `Charter` setting, a vote), not in
   validation.
-- CI compares each DNA's hash with main's (`hc dna hash`) and fails unless the PR carries a
-  `reset` label, so no reset happens by accident.
+- CI compares each DNA's hash (`hc dna hash`) with `happ/dna-hashes.txt` and fails if they
+  differ, so no reset happens by accident; an intended reset updates the file
+  (`scripts/check-dna-hashes.sh --write`) and so shows in the PR's diff. Built 2 Dec (a file
+  rather than a PR label, so the check also runs locally).
 
 **2. When integrity must change: one announced, migrated reset.**
 - Changes are batched (the launch reset is the first: real founders, chat invitations,
