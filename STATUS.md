@@ -192,6 +192,8 @@ frames under `project/*.dc.html`).
   uses its parent's). `lib/maps/pins.ts` now clusters spots, not single markers.
 - Checked: svelte-check, eslint, boundaries, sizes, ux-map; a preview build against the live gateway as maya_k
   near Fitzroy, light and dark (the Brunswick Library stack: 3 things, list, pick).
+- Same PR: the map capsule's distance always shows at the right end of the place button (before Filters);
+  only the place name truncates (`.capsule-where` / `.capsule-km` in `ux/mapcapsule.css`).
 
 ## START HERE (2026-12-02 afternoon, cloud session): activity map, share and highlight (PR #382, live 12:40 pm)
 - Activity sheet: Show on map selects the page's own pin (`map.show(place, location.pathname)`); every

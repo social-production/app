@@ -81,7 +81,9 @@
       type="button"
       onclick={() => (placeOpen = true)}
     >
-      <ToolbarIcon name="search" /><span>{where} · {distance}</span>
+      <ToolbarIcon name="search" /><span class="capsule-where">{where}</span><span
+        class="capsule-km">{distance}</span
+      >
     </button>
     <button
       aria-haspopup="dialog"
