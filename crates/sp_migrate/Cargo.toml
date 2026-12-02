@@ -1,0 +1,11 @@
+[package]
+name = "sp_migrate"
+description = "Moving a person's own records into a new network (ADR 0131): swap old hashes for new ones inside entries and link tags, and say which references are still waiting. Pure, no HDK; used by the migrate coordinator zome."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

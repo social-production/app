@@ -35,6 +35,11 @@ coordinator:
       path: ../../target/wasm32-unknown-unknown/zome/health.wasm
       dependencies:
         - name: health_integrity
+    # Moves a person's own records into a new network at a reset (ADR 0131). Coordinator only.
+    - name: migrate
+      path: ../../target/wasm32-unknown-unknown/zome/migrate.wasm
+      dependencies:
+        - name: health_integrity
     - name: identity
       path: ../../target/wasm32-unknown-unknown/zome/identity.wasm
       dependencies:

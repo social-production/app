@@ -85,6 +85,11 @@ pub async fn dna_with(name: &str, seed: String) -> DnaFile {
 
 /// The directory DNA with the given agents as founders (a different network per list).
 pub async fn directory_with_founders(founders: &[AgentPubKey]) -> DnaFile {
+    directory_with_founders_on(founders, None).await
+}
+
+/// `directory_with_founders` on its own network seed (a second network, as after a reset).
+pub async fn directory_with_founders_on(founders: &[AgentPubKey], seed: Option<&str>) -> DnaFile {
     let props = DirectoryProperties {
         kind: "directory".into(),
         founders: founders
@@ -96,7 +101,10 @@ pub async fn directory_with_founders(founders: &[AgentPubKey]) -> DnaFile {
             })
             .collect(),
     };
-    let modifiers = DnaModifiersOpt::none().with_properties(props);
+    let mut modifiers = DnaModifiersOpt::none().with_properties(props);
+    if let Some(seed) = seed {
+        modifiers = modifiers.with_network_seed(seed.to_string());
+    }
     SweetDnaFile::from_bundle_with_overrides(&dna_path("directory"), modifiers)
         .await
         .expect("load directory dna")

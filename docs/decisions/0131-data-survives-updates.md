@@ -60,3 +60,50 @@ with a changed integrity zome, migrates all three, and checks every item and ref
 - A reset still costs each person one app start while online; someone who never opens the app
   in 30 days loses what only they had signed (their data on other people's devices is gone with
   the old network).
+
+## Amendment (2026-12-02, while building): migrated records carry their original action
+Building `export_own`/`import_own` showed two things the decision above missed.
+
+**Time rules break on replay.** About twenty validation rules read the action's own timestamp:
+the weekly vouch cap, new members' project cap, votes and challenges that must come before an
+outcome, roles that close when an activity ends, the board's record gap. Replayed at migration
+time, a year of vouches lands in one second and breaks the weekly cap; a vote cast before an
+outcome is now written after the migrated outcome and is "late". So:
+- Each migrated record carries **proof of its original**: the old signed action (same agent key,
+  so validators check its signature) and the old entry. The new integrity validates a migrated
+  record **as of the original action's timestamp**, and checks that the new entry is the old one
+  with only hashes swapped.
+- That is new integrity (a `Migrated` wrapper the validators understand), so it ships with the
+  launch reset like the tolerant entry types. Every reset after that can migrate.
+
+**Most references are action hashes.** Entries point at each other by `ActionHash` (124 uses,
+against 5 `EntryHash` and 9 `AnyLinkableHash`), and DNA hashes appear where a listing names a
+clone. All three change in a new network. The migration therefore:
+- swaps hashes generically: any 39-byte hash inside an entry's MessagePack, a link's base, target
+  or tag that is in the old→new map is replaced (agent keys stay; they don't change);
+- finds another person's new hash through a `Migrated` link from the old hash to the new one,
+  **trusted only when its author is the old record's author**, so nobody can redirect someone
+  else's record. Until the launch integrity adds a proper link type, the health zome's generic
+  link carries it (its links already need no validation beyond the author);
+- leaves a record for later if it still points at a hash nobody has migrated, and retries it on
+  the next start;
+- recreates each project and chat clone with the **same** network seed (not one derived from
+  it): the DNA hash changes with the integrity anyway, and entries that name a space by its seed
+  (listings, links, reports) then need no swap.
+
+**Built before the reset (2 Dec):**
+- `crates/sp_migrate`: the in-place hash swap and which references wait (unit-tested).
+- `zomes/migrate/coordinator`, in all three DNAs: `export_own` (pages of your own chain, with
+  the integrity zome names so indexes can differ), `import_own` (writes them again oldest
+  first, swaps hashes, links each old hash to its new one with proof, reports what waits) and
+  `resolve`. A coordinator, so no DNA hash changed (the CI guard confirms).
+- `tests/scenarios/tests/migrate.rs`: two people on an old and a new network; Bob's comment on
+  Ann's bug waits until Ann moves, then follows her proof link; both see the bug, the comment and
+  Ann's heartbeat on the new network.
+
+**Still to build:** the driver that runs this for every cell of an app (seed for its hosted
+accounts, desktop on first start of a new version, a retry of what waited on each start); the
+launch integrity's `Migrated` wrapper so time rules judge replayed history at its original time,
+and then the full scenario of section 3 (plan, votes, activity, chat) across a changed integrity
+zome. Holochain 0.7 also has `CloseChain`/`OpenChain` actions with a migration target, which the
+driver should write so the old chain says where it went.
