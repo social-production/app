@@ -20,8 +20,9 @@ nodes were announced (ADR 0094, 0124).
   and new apps read each other.
 - `list_nodes` returns each node's newest note from the last 26 hours. A coordinator change only.
 - **Who announces:** the seed's archivist (kind seed, its data folder's size, hosted accounts)
-  and each desktop's archivist when it runs the index (its storage mode and data folder). Light
-  desktops and phones announce from the person's own cell when the page is built (next step).
+  and each desktop's archivist when it runs the index (its storage mode and data folder). A light
+  desktop announces from the person's own agent, hourly, once an account is on it (2 Dec,
+  `nodes::start_light`); phones will do the same.
 - **The index sums them:** `archive::network_round` reads the nodes and the announced servers
   every minute (with the people round) into `archive::NetworkSummary`: nodes by kind, full
   nodes, total data (the largest copy while every full node keeps everything), the fewest copies
