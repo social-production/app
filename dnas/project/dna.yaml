@@ -7,6 +7,9 @@ integrity:
   # Part of the DNA hash: keeps the three networks distinct while they share zomes.
   properties:
     kind: project
+    # The test network's data wipes: changing this starts all three networks empty (the
+    # owner's 2026-12-02 wipe and reseed). Remove at launch with the test founders.
+    wipe: "2026-12-02"
     # Where the Network software service starts (ADR 0126); members vote to move it.
     software_repository: https://github.com/social-production/app
   zomes:
