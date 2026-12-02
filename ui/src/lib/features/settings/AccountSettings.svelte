@@ -126,7 +126,7 @@
       value=""
       hint={t('Closes your account for good. Here is exactly what goes and what stays.')}
     >
-      <LeaveSummary />
+      <LeaveSummary hosted={!inNativeApp()} />
       <input
         autocomplete="off"
         bind:value={confirmName}

@@ -10,6 +10,8 @@ export const part54: Record<string, string> = {
   'Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.':
     'Публичные посты, комментарии, голоса и пространства, которые вы создали, под прежним именем. Их копии есть на устройствах других людей, а пространства зависят от голосов.',
   Stays: 'Останется',
+  'The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good.':
+    'Seed-узел хранит ваши ключи и личные чаты ещё {n} дней, а затем удаляет их навсегда.',
   'This device forgets your keys and your private chats.':
     'Это устройство забудет ваши ключи и личные чаты.',
   'Your account is closed for good: nobody, you included, can sign in or post as you again.':

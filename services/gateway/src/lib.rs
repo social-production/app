@@ -55,6 +55,11 @@ pub async fn serve(
         config: Arc::new(config),
         node,
     };
+    tokio::spawn(forget_leavers(
+        state.node.clone(),
+        state.store.clone(),
+        state.config.happ_path.clone(),
+    ));
     let listener = tokio::net::TcpListener::bind(state.config.bind_addr).await?;
     let bound = listener.local_addr()?;
     tracing::info!(addr = %bound, "gateway listening");
@@ -105,3 +110,29 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
 }
 
 const ARCHIVE_EVERY: std::time::Duration = std::time::Duration::from_secs(15);
+
+/// Hourly: forget hosted browser accounts that deactivated more than 30 days ago (ADR 0133):
+/// their app (keys in use, private chats) and every sign-in record. Their public work stays.
+async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::PathBuf) {
+    loop {
+        tokio::time::sleep(std::time::Duration::from_hours(1)).await;
+        let agents = match Box::pin(node.past_grace(&happ)).await {
+            Ok(agents) => agents,
+            Err(e) => {
+                tracing::warn!(error = %e, "deactivated-account sweep failed");
+                continue;
+            }
+        };
+        for agent in agents {
+            let b64 = holo_hash::AgentPubKeyB64::from(agent.clone()).to_string();
+            let removed = Box::pin(node.retire_hosted(&agent)).await;
+            let forgot = store.forget_person(&b64).await;
+            tracing::info!(
+                agent = %b64,
+                removed = ?removed.as_ref().ok(),
+                forgot = forgot.is_ok(),
+                "forgot a deactivated browser account past its grace period"
+            );
+        }
+    }
+}
