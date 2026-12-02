@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Network page (PR #393, 2 Dec 2026, 6:15 pm Melbourne):** More › Network shows nodes online by
+  kind, data, copies, sharding progress and the without-the-seed checks; desktops choose their storage
+  and run a bootstrap and relay from it.
 - **Fresh test network (2 Dec 2026, 2:55 pm Melbourne):** wiped (#387) and reseeded as a Melbourne
   economy: a skatepark in Plan, rubbish and courier services, software with pull requests, a kitchen,
   meetups, requests, posts and threads. Calm network error with quiet retries (#386).

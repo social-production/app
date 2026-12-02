@@ -182,7 +182,7 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## START HERE (2026-12-02 night, cloud session): the Network page (ADR 0132, PR in flight)
+## START HERE (2026-12-02 night, cloud session): the Network page (ADR 0132, PR #393, live 6:15 pm)
 - Owner picked mockup B (three tabs). Nodes announce hourly (`health/announce_node`, a JSON note in a link tag;
   `list_nodes` newest per node, 26 h); `archive::network` sums them (`/index/network`, and the desktop's
   `feed_index` route `network`); the summary sits beside people in `PeopleIndex` (no signature churn).
@@ -192,6 +192,9 @@ frames under `project/*.dc.html`).
 - UI: `/network` (More menu + desktop top bar), `features/network/` (NetworkPage, DeviceStorageCard, NetworkServers
   and HelpNetwork moved from Settings), `components/network/NetworkOverview.svelte`, `ux/network.css`, `ru/part51.ts`.
   `tests/desktop/smoke.mjs` reads the servers from the page's Help tab now (`#network-servers`).
+- **Live check (maya_k, 390 light):** `/index/network` answers (1 seed, 9 hosted, copies 1 · "too few", 0 of 5
+  desktops, no servers); the page shows it. **To fix:** the seed's "total data" (2.3 GB) is its whole data folder
+  (every hosted account, lair, old networks), not the network's data; the seed's version is the hApp hash.
 - Not yet: light desktops and phones announcing from the person's cell; enforcing the storage limit (with sharding).
 - Checked: `tests/scenarios/tests/health.rs` 4/4 (new `announced_nodes_list_once_each_newest_first`), archive unit
   tests, clippy (native, archive, gateway, health), svelte-check, eslint, sizes, boundaries, ux-map; preview at 390
