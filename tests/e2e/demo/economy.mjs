@@ -41,6 +41,8 @@ export async function pullRequest(page, url, { title, number, link, about }) {
   const propose = page.getByRole('button', { name: /Propose a change/ });
   if (await propose.waitFor({ timeout: 20_000 }).then(() => true, () => false)) await propose.click();
   else {
+    // Add ▾ lives on the Activities tab's calendar.
+    await page.getByRole('radio', { name: /^Activities/ }).click({ timeout: 10_000 }).catch(() => {});
     await page.getByRole('button', { name: 'Add', exact: true }).click();
     await page.getByRole('dialog', { name: 'Add' }).getByRole('button', { name: /Pull request/ }).click();
   }

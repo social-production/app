@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Fresh test network (2 Dec 2026, 2:55 pm Melbourne):** wiped (#387) and reseeded as a Melbourne
+  economy: a skatepark in Plan, rubbish and courier services, software with pull requests, a kitchen,
+  meetups, requests, posts and threads. Calm network error with quiet retries (#386).
 - **Map stacks and pin pictures (PR #384, 2 Dec 2026, ~2:10 pm Melbourne):** things at one spot
   stack behind one pin and a tap lists them; only the zooming circles show numbers; pins show
   their space's picture; the map's distance stays visible beside Filters.
