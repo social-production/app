@@ -18,6 +18,40 @@ export interface PinContext {
   navigate: (href: string) => void;
   /** A tapped pin: the map selects it and shows its card. */
   select: (markerId: string) => void;
+  /** A tapped stack: the map lists what's at that spot. */
+  selectSpot: (markerIds: string[]) => void;
+}
+
+/** A pin's extras: its picture, and the things behind it at the same spot. */
+export interface PinLook {
+  picture?: string | null;
+  /** The others at this spot, drawn as heads stacked behind (owner, 2026-12-02: option B). */
+  behind?: { kind: string; picture: string | null }[];
+  /** Tapping a stack lists its spot instead of selecting the front pin. */
+  onTap?: () => void;
+  /** A stack's name for screen readers ("3 things here"). */
+  label?: string;
+}
+
+const cssUrl = (url: string): string => `url("${url.replace(/["\\\n]/g, encodeURIComponent)}")`;
+
+function headParts(element: HTMLElement, look: PinLook): void {
+  const face = element.querySelector('.sp-pin__face');
+  const head = element.querySelector('.sp-pin__head');
+  if (look.picture && head) {
+    const img = document.createElement('img');
+    img.alt = '';
+    img.src = look.picture;
+    head.querySelector('svg')?.replaceWith(img);
+    head.classList.add('has-picture');
+  }
+  (look.behind ?? []).slice(0, 2).forEach((other, index, all) => {
+    const back = document.createElement('span');
+    back.className = `sp-pin__back sp-pin__back--${all.length - index}`;
+    back.style.setProperty('--pin', `var(--kind-${other.kind})`);
+    if (other.picture) back.style.backgroundImage = cssUrl(other.picture);
+    face?.insertBefore(back, head);
+  });
 }
 
 export function isPastMarker(item: MapMarker, now = Date.now()): boolean {
@@ -29,8 +63,7 @@ export function buildMarkerElement(
   item: MapMarker,
   highlighted: boolean,
   ctx: PinContext,
-  /** Other things at this exact spot, counted on the pin's badge. */
-  sameSpot = 0,
+  look: PinLook = {},
 ): HTMLButtonElement {
   const kind = kindOfMarker(item);
   const small = kind === 'proposal' || item.entityType === 'activity';
@@ -43,21 +76,21 @@ export function buildMarkerElement(
     highlighted ? 'sp-pin--selected' : '',
     isPastMarker(item) ? 'sp-pin--past' : '',
     item.entityType === 'help_request' && item.precision === 'approximate' ? 'sp-pin--about' : '',
+    look.behind?.length ? 'sp-pin--stack' : '',
   ]
     .filter(Boolean)
     .join(' ');
   element.setAttribute('aria-label', item.label);
   element.dataset.markerId = item.id;
   element.style.setProperty('--pin', `var(--kind-${kind})`);
-  // The badge counts a meetup's sessions here when there are two or more (Map cards mockup
-  // v2), or the other things sharing this spot.
-  const sessions = item.children?.length ?? 0;
-  const count = sameSpot > 0 ? sameSpot + 1 : sessions >= 2 ? sessions : 0;
+  // Numbers are only on the round clusters now (owner, 2026-12-02): several things at one
+  // spot stack their heads behind the front one instead of counting on a badge.
   element.innerHTML =
     (highlighted ? `<span class="sp-pin__name"></span>` : '') +
-    `<span class="sp-pin__head"><svg viewBox="0 0 24 24" aria-hidden="true">${KIND_GLYPHS[kind]}</svg>` +
-    (count > 0 ? `<span class="sp-pin__count">${count}</span>` : '') +
-    `</span><span class="sp-pin__tail"></span>`;
+    `<span class="sp-pin__face"><span class="sp-pin__head"><svg viewBox="0 0 24 24" aria-hidden="true">${KIND_GLYPHS[kind]}</svg></span></span>` +
+    `<span class="sp-pin__tail"></span>`;
+  headParts(element, look);
+  if (look.label) element.setAttribute('aria-label', look.label);
   const name = element.querySelector('.sp-pin__name');
   if (name) name.textContent = truncate(item.label, 32);
   const tooltipHtml = buildTooltipHtml(item);
@@ -70,7 +103,8 @@ export function buildMarkerElement(
     event.preventDefault();
     event.stopPropagation();
     ctx.tooltip.hide();
-    ctx.select(item.id);
+    if (look.onTap) look.onTap();
+    else ctx.select(item.id);
   });
   return element;
 }

@@ -3,6 +3,7 @@
  * the camera to the radius, and adopting a zoomed viewport's radius (`syncRadius*`,
  * `mountMapIfNeeded`, the viewport handler). `onViewportLoad` asks the loader for markers.
  */
+import { t } from '#lib/i18n/index.ts';
 import { tick } from 'svelte';
 import {
   GLOBAL_RADIUS_VALUE,
@@ -10,7 +11,12 @@ import {
   shouldAdoptViewportRadius,
   viewportRadiusDisplayValue,
 } from '#lib/domain/mapRadius.ts';
-import { createMapAdapter, type MapAdapter, type MapViewportChange } from '#lib/maps/adapter.ts';
+import {
+  createMapAdapter,
+  type MapAdapter,
+  type MapViewportChange,
+  type PinPictures,
+} from '#lib/maps/adapter.ts';
 import { CARTO_FAILURE } from '#lib/maps/load.ts';
 import {
   DEFAULT_CAMERA_CENTER,
@@ -79,8 +85,23 @@ export class MapView {
 
   /** A tapped pin opens its card (Map Redesign); a tap on the map closes it. */
   select(markerId: string | null): void {
+    this.s.spotIds = null;
     this.s.selectedId = markerId;
     this.highlight(markerId);
+  }
+
+  /** A tapped stack: list what's at that spot. */
+  selectSpot(markerIds: string[]): void {
+    this.select(null);
+    this.s.spotIds = markerIds;
+  }
+
+  private pictures: PinPictures = {};
+
+  /** Pins draw their space's picture; kept until the map mounts. */
+  setPictures(pictures: PinPictures): void {
+    this.pictures = pictures;
+    this.adapter?.setPictures?.(pictures);
   }
 
   highlight(markerId: string | null, center = false): void {
@@ -180,6 +201,11 @@ export class MapView {
     this.adapter.setErrorHandler?.((message) => (this.s.mapTileError = explain(message)));
     this.adapter.onViewportChange?.((v) => this.onViewport(v));
     this.adapter.onMarkerSelect?.((id) => this.select(id));
+    this.adapter.onSpotSelect?.(
+      (ids) => this.selectSpot(ids),
+      (n) => t('{n} things here', { n }),
+    );
+    this.adapter.setPictures?.(this.pictures);
     try {
       await this.adapter.mount(container, { center, zoom: centered ? LOCAL_ZOOM : WORLD_ZOOM });
       this.mounted = true;

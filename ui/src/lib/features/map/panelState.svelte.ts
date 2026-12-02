@@ -53,6 +53,8 @@ export class MapPanelState {
   highlightedId = $state<string | null>(null);
   /** The pin whose card is open (Map Redesign). */
   selectedId = $state<string | null>(null);
+  /** A tapped stack's things, listed to pick from (owner, 2026-12-02: option B). */
+  spotIds = $state<string[] | null>(null);
   mapFullscreen = $state(false);
   isMobile = $state(false);
   isCompactMap = $state(false);

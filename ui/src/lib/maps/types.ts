@@ -43,6 +43,9 @@ export interface MapMarker {
   meetup?: boolean;
 }
 
+/** Each marker's picture (its space's, or its parent's for a session), by marker id. */
+export type PinPictures = Record<string, string>;
+
 export interface MapAdapter {
   /** Mount the map into a container element. */
   mount(container: HTMLElement, viewport: MapViewport): Promise<void> | void;
@@ -63,6 +66,13 @@ export interface MapAdapter {
   onViewportChange?(handler: ((change: MapViewportChange) => void) | null): void;
   /** A tapped pin, or `null` for a tap on the map itself. */
   onMarkerSelect?(handler: ((markerId: string | null) => void) | null): void;
+  /** A tapped stack: several things at one spot (their ids, front first). */
+  onSpotSelect?(
+    handler: ((markerIds: string[]) => void) | null,
+    label?: (count: number) => string,
+  ): void;
+  /** Pins show their space's picture where it has one. */
+  setPictures?(pictures: PinPictures): void;
   /** Recompute map dimensions after the container becomes visible or resizes. */
   resize?(): void;
   /** Optional hook for tile/style load failures. */

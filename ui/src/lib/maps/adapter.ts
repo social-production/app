@@ -3,7 +3,13 @@
 import { MapLibreAdapter } from './maplibre.ts';
 import type { MapAdapter } from './types.ts';
 
-export type { MapAdapter, MapMarker, MapViewport, MapViewportChange } from './types.ts';
+export type {
+  MapAdapter,
+  MapMarker,
+  MapViewport,
+  MapViewportChange,
+  PinPictures,
+} from './types.ts';
 
 type Factory = (navigate: (href: string) => void) => MapAdapter;
 

@@ -24,6 +24,37 @@
   transition: transform 0.15s ease;
 }
 
+.sp-pin__head img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Things at one spot (owner, 2026-12-02: option B): up to two more heads peek out behind the
+   front one, up and to the right, in their own colour or picture. */
+.sp-pin__face {
+  position: relative;
+  display: grid;
+}
+
+.sp-pin__back {
+  position: absolute;
+  inset: 0;
+  border: 2.5px solid var(--page-bg);
+  border-radius: 50%;
+  background: var(--pin) center / cover;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.2);
+}
+
+.sp-pin__back--1 {
+  transform: translate(7px, -5px);
+}
+
+.sp-pin__back--2 {
+  transform: translate(14px, -10px);
+}
+
 .sp-pin__head svg {
   width: 17px;
   height: 17px;
@@ -97,23 +128,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   transform: translateX(-50%);
-}
-
-.sp-pin__count {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border: 2px solid var(--page-bg);
-  border-radius: 999px;
-  background: var(--text-main);
-  color: var(--page-bg);
-  font-size: 10.5px;
-  font-weight: 700;
-  line-height: 14px;
-  text-align: center;
 }
 
 .sp-cluster {
