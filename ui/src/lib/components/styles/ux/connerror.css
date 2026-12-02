@@ -1,0 +1,84 @@
+/* Can't reach the network (option B, owner 2026-12-02): centred and calm, no boxed panel and
+   no red text; the technical reason hides under Details. */
+.connection-error {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 18vh 24px 120px;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.connection-error-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: var(--text-soft);
+}
+
+.connection-error-icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.connection-error h1 {
+  margin: 6px 0 0;
+  font-size: 22px;
+}
+
+.connection-error p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.connection-error-retry {
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand, var(--page-bg));
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.connection-error-signin {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.connection-error-details {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.connection-error-details summary {
+  cursor: pointer;
+}
+
+.connection-error-details code {
+  display: block;
+  margin-top: 6px;
+  word-break: break-word;
+}

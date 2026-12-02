@@ -434,6 +434,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/loading/`
 
+- `ConnectionError.svelte`: Can't reach the network, after the quiet retries (option B, owner 2026-12-02):
 - `LoadingLine.svelte`: Owner's fix 3b: a thin brand line under the top bar while a page's data loads. Render it beside a skeleton; several at once draw as one (they share t…
 - `OpeningScreen.svelte`: Owner's fix 3c (option A): the logo in its green tile, breathing, the name and one line saying what is happening; after 8 s a note that a slow networ…
 - `SkeletonDetail.svelte`: A detail page while it loads (owner, 2026-11-18:
@@ -806,6 +807,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `commentreply.css`: Comments with their author's photo, one composer that a bar points at a comment, the comment being answered outlined, and "Sending…" (Profiles and Co…
 - `commentrow.css`: "Commented" rows and the context line over a followed person's card (Profiles and Comments mockups §1, §3; ADR 0107).
 - `comments.css`: Comments on posts (ADR 0100): flat, Twitter-style rows. An avatar column, the name and time, the comment; replies sit at the same level under their p…
+- `connerror.css`: Can't reach the network (option B, owner 2026-12-02):
 - `controls.css`: Bare icon buttons and floating controls (ADR 0098):
 - `create.css`: A new proposal (Creating Through Plans mockup, ADR 0059):
 - `createevent.css`: A private event's create steps (Polish Pass mockups, 2026-11-16):

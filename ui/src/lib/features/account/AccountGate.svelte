@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
 
   import { connect, signOut } from '#lib/services/account.ts';
@@ -9,6 +8,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
+  import ConnectionError from '#lib/components/loading/ConnectionError.svelte';
   import OpeningScreen from '#lib/components/loading/OpeningScreen.svelte';
 
   import '#lib/components/styles/onboarding.css';
@@ -34,22 +34,11 @@
 {#if connection.current.status === 'connected' || (guests && connection.current.status === 'signed-out')}
   {@render children()}
 {:else if connection.current.status === 'offline'}
-  <div class="onboarding">
-    <section class="page">
-      <section class="hero-card">
-        <h1>{t("Can't reach the network")}</h1>
-        <p class="status-note">{connection.current.reason}</p>
-        <div class="button-row">
-          <button class="button-primary" type="button" onclick={() => connect()}
-            >{t('Try again')}</button
-          >
-          <button class="button-secondary" type="button" onclick={() => signOut()}
-            >{t('Sign in again')}</button
-          >
-        </div>
-      </section>
-    </section>
-  </div>
+  <ConnectionError
+    reason={connection.current.reason}
+    onRetry={() => void connect()}
+    onSignIn={() => void signOut()}
+  />
 {:else}
   <OpeningScreen />
 {/if}
