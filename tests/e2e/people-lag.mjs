@@ -17,6 +17,9 @@ async function signUp(name) {
     const n = Number(label.match(/Word #(\d+)/)?.[1]);
     if (n) await page.getByLabel(`Word #${n}`, { exact: true }).fill(words[n - 1]);
   }
+  await page.getByRole('button', { name: 'Next' }).click();
+  // The community agreement (ADR 0133).
+  await page.getByLabel('I agree to the community agreement').check();
   await page.getByRole('button', { name: 'Create account' }).click();
   await page.getByRole('link', { name: 'Settings' }).waitFor({ timeout: 120_000 });
   return page;
