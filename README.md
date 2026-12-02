@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Activity map and share (PR #382, 2 Dec 2026, 12:40 pm Melbourne):** Show on map from an
+  activity opens the map at 2 km with its project selected; Share opens the app's share sheet; an
+  opened activity is marked with a ring like a linked reply.
 - **Feed card facts (PR #380, 2 Dec 2026, 12:04 pm Melbourne):** a card's next session is a date
   tile with Join; its place and source code are plain lines under it.
 - **Take part tabs (PR #376, 2 Dec 2026, 10:38 am Melbourne):** a software project's Take part
