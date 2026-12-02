@@ -216,11 +216,3 @@
   font-weight: 600;
   cursor: pointer;
 }
-
-/* The Code tab's own "Propose a change" under open pull requests. */
-.shell .software-panel .pr-propose-more {
-  justify-self: start;
-  margin-top: 10px;
-  background: var(--panel-hover);
-  color: var(--text-main);
-}

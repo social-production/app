@@ -22,6 +22,7 @@
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
   import type { DetailState } from './detailState.svelte.ts';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
+  import CodeAddDock from './software/CodeAddDock.svelte';
   import SoftwarePanel from './software/SoftwarePanel.svelte';
   import { openSoftwareLink } from './software/softwareLink.ts';
   import SoftwareWizard from './software/SoftwareWizard.svelte';
@@ -153,6 +154,12 @@
     {#if sw.governance}<SoftwareWizard {sw} />{/if}
   {/if}
   {#if software && state.pane === 'code'}
+    <CodeAddDock
+      {canCreate}
+      canPropose={!!sw.governance?.canPropose}
+      onActivity={() => (pickPane('activities'), state.openComposer(composerDay, planWindow))}
+      onPullRequest={() => sw.open('create-pr')}
+    />
     {#if sw.governance}
       <SoftwarePanel {sw} />
     {:else}

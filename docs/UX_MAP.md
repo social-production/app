@@ -705,6 +705,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/software/`
 
+- `CodeAddDock.svelte`: The Take part dock's + on the Code tab (owner, 2026-12-02):
 - `PullRequestSheet.svelte`: A pull request's three steps as the one vote sheet (owner, 2026-11-18):
 - `SoftwarePanel.svelte`: web's ProjectSoftwareGovernancePanel (ADR 0086) as drawn (Invites, Help Requests and Software Screens, 3):
 - `SoftwareWizard.svelte`: web's SoftwareGovernanceWizard (ADR 0086):
