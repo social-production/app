@@ -6,8 +6,8 @@ export const part53: Record<string, string> = {
   'Deactivate any time; your name stops showing and nobody can act as you.':
     'Деактивируйте аккаунт в любой момент: ваше имя перестанет показываться, и никто не сможет действовать от вашего имени.',
   'I agree to the community agreement': 'Я принимаю соглашение сообщества',
-  'No threats and no harassment. Moderators the members elect can hide posts and pause accounts.':
-    'Никаких угроз и никакой травли. Модераторы, которых выбирают участники, могут скрывать посты и приостанавливать аккаунты.',
+  'No threats and no harassment. Anyone can report a post, and the members vote on whether it stays.':
+    'Никаких угроз и никакой травли. Любой может пожаловаться на пост, а участники голосуют, оставить ли его.',
   'Nobody can reset it for you, not even the people who run the seed. Keep it somewhere safe.':
     'Никто не сможет сбросить её за вас, даже те, кто держит seed-узел. Храните её в надёжном месте.',
   'One real person, one account': 'Один настоящий человек — один аккаунт',
