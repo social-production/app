@@ -51,7 +51,8 @@ with a changed integrity zome, migrates all three, and checks every item and ref
 ## Consequences
 - The launch reset (LAUNCH.md §3) is the first migrated one; the test network keeps wiping until
   then.
-- Entry types get the tolerant-read rules now, coordinator-side, with no reset.
+- The tolerant-read rules change integrity code (the entry types live there), so they ship with
+  the launch reset; from then on most changes stay coordinator-only.
 - Writing `export_own`/`import_own` for every entry type is the bulk of the work: about two
   sessions for projects and governance, one for chats and the directory, one for the scenario.
 - A reset still costs each person one app start while online; someone who never opens the app
