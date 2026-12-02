@@ -37,21 +37,27 @@ No more wipes once real people are in.
   with hash swap, proof links between old and new hashes) and a scenario of two people moving.
   **Found:** replayed history breaks time rules (weekly vouch cap, late votes), so migrated
   records carry their original signed action and the launch integrity judges them at that time
-  (ADR 0131 amendment). **Next:** the driver on the seed and the desktop.
+  (ADR 0131 amendment). **Next:** the driver on the seed and the desktop, needed only for the
+  first reset after launch (the launch itself starts fresh, section 3).
 
 ## 3. One planned launch reset (after 2)
 Every change below needs a reset anyway, so they ship together, once:
-- Real founder keys replace the test founders (whose phrases are public in the repo).
+- The test founders (whose phrases are public in the repo) go; the first two accounts become
+  founders instead.
 - Chats check the invitation when someone joins (D5 gap 1).
 - Deactivation's reader rules (D2).
 - Blocking's private `Block` entry (ADR 0133), if the owner approves it.
 - The `wipe` marker in the three dna.yaml files goes.
 - Distribution rules (section 6), if their records are integrity data.
-- **Decided (owner, 2 Dec):** the founders are the owner and the owner's wife, before anyone else is told.
-  Not "the first two accounts made": a P2P network has no trustworthy first, anyone could race to
-  it. Instead each makes an account now (an agent key comes from the 24 words, so it is the same
-  on every network), copies **Settings › Account › Your key**, and those two keys go into the
-  launch DNA's founders; at launch they log in with their words and are founders from the start.
+- **Decided (owner, 2 Dec, restated):** the first two accounts made on the launch network are its
+  founders; the owner and the owner's wife make them before anyone else is told. If someone else
+  gets there first, the owner resets again. No founder key is written into the launch code.
+  How (proposal, ADR to come): the launch DNA names no founders, only the seed's own key; the
+  seed gives a founding seat to the first two accounts it signs up, and the directory's rules
+  accept at most two seats from that key, checked on the seed's own chain, so the order is real.
+- **Decided (owner, 2 Dec):** nothing moves to the launch network. Today's data is test data, so
+  the launch is a fresh start, not a migration. The migrate zome and driver (section 2) stay for
+  the first reset after launch, when real people's data must survive.
 
 ## 4. Desktops that update themselves (C1)
 - Tauri's updater fed from GitHub Releases, signed with a free Tauri key.
