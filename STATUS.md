@@ -185,7 +185,7 @@ frames under `project/*.dc.html`).
 ## START HERE (2026-12-02 night, cloud session): the launch plan
 - **Plan: `docs/plans/LAUNCH.md`** (owner: a group wants to use it for real; phones and desktops, few
   browser accounts). Order: Network page (mockup https://claude.ai/artifact/72vxffqxq7Hf7YcKRgEQur, awaiting the
-  owner's pick) → keep data across updates (C2, ADR 0130) → one launch reset (real founders, chat invitations,
+  owner's pick) → keep data across updates (C2, ADR 0131) → one launch reset (real founders, chat invitations,
   deactivation, distribution rules) → desktop updater → pre-invite checks → Android → distribution rules → seedless.
 - **Owner's PC (3 Dec):** the desktop log-in with an existing phrase (ADR 0128) still needs its real check.
 
