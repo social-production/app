@@ -101,8 +101,18 @@ clone. All three change in a new network. The migration therefore:
   Ann's bug waits until Ann moves, then follows her proof link; both see the bug, the comment and
   Ann's heartbeat on the new network.
 
-**Still to build:** the driver that runs this for every cell of an app (seed for its hosted
-accounts, desktop on first start of a new version, a retry of what waited on each start); the
+- `archive::migrate_cell` (shared by the seed and the desktop): moves one cell, keeping no state
+  between runs. It exports the old chain, asks `resolve` which records already moved, and
+  imports the rest in chunks. A refused chunk is retried one record at a time and the refusals
+  are counted. Scenario `migrate_driver.rs`: a second run finishes what waited, and nothing
+  moves twice.
+
+**Still to build:** wiring the driver in. Today a version change deletes the old apps (seed:
+`release.rs::remove_stale_apps`; desktop: the person's app has one fixed id), which would throw
+away the data before it moves. At the launch reset the old apps stay for 30 days beside the
+new, and every start runs `migrate_cell` for each pair of cells (the seed for each hosted
+person, the desktop for its person and archivist), creating each clone again with the same seed.
+Then the
 launch integrity's `Migrated` wrapper so time rules judge replayed history at its original time,
 and then the full scenario of section 3 (plan, votes, activity, chat) across a changed integrity
 zome. Holochain 0.7 also has `CloseChain`/`OpenChain` actions with a migration target, which the
