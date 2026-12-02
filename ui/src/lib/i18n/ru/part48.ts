@@ -9,4 +9,5 @@ export const part48: Record<string, string> = {
   "Didn't happen": 'Не состоялось',
   'Nobody signed up': 'Никто не записался',
   'Not enough people': 'Не хватило людей',
+  'Past sessions': 'Прошедшие занятия',
 };

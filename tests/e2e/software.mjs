@@ -215,7 +215,7 @@ log('bob asked for merge capability and ann voted on it from her rail');
 await ann.screenshot({ path: `${out}/software-history-390.png` });
 await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.getByRole('radio', { name: /^Activities/ }).click();
-await ann.getByRole('radio', { name: /^Past · / }).click();
+await ann.getByRole('button', { name: /^Past sessions/ }).click();
 await ann.locator('.unified-history .history-card', { hasText: 'Merge confirmation' }).waitFor();
 log('History and Past activity list the software decisions');
 

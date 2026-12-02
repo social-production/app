@@ -27,30 +27,48 @@
   line-height: 1;
 }
 
-/* Upcoming / Past: neutral, the selected one a soft filled pill. */
-.shell .take-part-views .views-pills {
+/* Past sessions fold up under the upcoming ones (option 2): a quiet row with a count and a
+   chevron; opened, the past cards show under it. */
+.shell .take-part-views .past-fold {
   display: flex;
-  gap: 6px;
-  margin: 4px 0 12px;
-}
-
-.shell .take-part-views .views-pills button {
-  min-height: 36px;
-  padding: 0 14px;
-  border: 1px solid var(--panel-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--text-soft);
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 18px 0 10px;
+  padding: 14px 2px;
+  border: none;
+  border-top: 1px solid var(--panel-border);
+  background: none;
+  color: var(--text-main);
   font: inherit;
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
-.shell .take-part-views .views-pills button.on {
-  border-color: transparent;
-  background: var(--panel-hover);
-  color: var(--text-main);
+.shell .take-part-views .past-fold small {
+  margin-left: 8px;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+.shell .take-part-views .past-fold svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 2;
+  transition: transform 0.15s ease;
+}
+
+.shell .take-part-views .past-fold[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.shell .take-part-views .past-tab,
+.shell .take-part-views .past-tab .card-rail-section {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 /* The day dot under a date with sessions: the accent, not a warning colour. */

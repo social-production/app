@@ -8,6 +8,7 @@
   import DecisionHistoryCard from '#lib/components/governance/DecisionHistoryCard.svelte';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import type { Activity } from '#lib/domain/activities.ts';
+  import { dayOfActivity } from '#lib/domain/activityCalendar.ts';
   import { activityQuickPicks } from '#lib/domain/activityForm.ts';
   import { dayWindow, planOpen, scheduleDays } from '#lib/domain/eventSchedule.ts';
   import { inProgress, isSoftwareProject } from '#lib/domain/software.ts';
@@ -15,6 +16,7 @@
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import { page } from '$app/state';
+  import { tick } from 'svelte';
 
   import { tellActivity } from './phaseNotice.ts';
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
@@ -86,18 +88,29 @@
     ].sort((a, b) => b.at - a.at),
   );
 
-  // Upcoming and Past as two quiet pills beside the heading (Take part mockup B, owner
-  // 2026-12-02), in place of web's fold at the bottom.
+  // Past sessions fold up under the upcoming ones (Take part option 2, owner 2026-12-02):
+  // `state.showing === 'past'` means the fold is open.
   const hasPast = $derived(pastTimeline.length > 0);
-  const showingPast = $derived(hasPast && state.showing === 'past');
-  const views = $derived([
-    { value: 'upcoming' as const, label: t('Upcoming') },
-    { value: 'past' as const, label: `${t('Past')} · ${pastTimeline.length}` },
-  ]);
-  /** Switching views never re-opens an activity opened before (it stayed highlighted). */
-  function show(view: 'upcoming' | 'past'): void {
-    state.showing = view;
+  const pastOpen = $derived(hasPast && state.showing === 'past');
+  /** Opening or closing the fold never re-opens an activity opened before. */
+  function togglePast(): void {
+    state.showing = pastOpen ? 'upcoming' : 'past';
     state.highlighted = null;
+  }
+  /** Opens the fold and brings a past session's card into view. */
+  function reveal(id: string): void {
+    state.showing = 'past';
+    void tick().then(() =>
+      document
+        .getElementById(`history-card-${id}`)
+        ?.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+    );
+  }
+  /** A tapped day that had sessions shows them, past ones included. */
+  function pickDay(iso: string): void {
+    state.selectedDay = iso;
+    const hit = state.past.find((a) => dayOfActivity(a) === iso);
+    if (hit) reveal(hit.id);
   }
 
   // A software project's Take part splits into Activities and Code, each with a count.
@@ -117,6 +130,7 @@
   });
 
   function focus(id: string): void {
+    if (state.past.some((a) => a.id === id)) return reveal(id);
     state.highlighted = id;
     document.getElementById(`activity-card-${id}`)?.scrollIntoView({ block: 'center' });
   }
@@ -146,20 +160,7 @@
       </div>
     {/if}
   {:else}
-    <section class="scheduling-panel" class:showing-past={showingPast}>
-      {#if hasPast}
-        <div class="views-pills" role="radiogroup" aria-label={t('Activities shown')}>
-          {#each views as view (view.value)}
-            <button
-              type="button"
-              role="radio"
-              aria-checked={state.showing === view.value}
-              class:on={state.showing === view.value}
-              onclick={() => show(view.value)}>{view.label}</button
-            >
-          {/each}
-        </div>
-      {/if}
+    <section class="scheduling-panel">
       <ActivityCalendar
         week
         activities={state.activities}
@@ -168,7 +169,7 @@
         {planDays}
         {canCreate}
         createActive={state.composing}
-        onDay={(iso) => (state.selectedDay = iso)}
+        onDay={pickDay}
         onActivity={focus}
         onCreate={() =>
           state.composing ? (state.composing = false) : state.openComposer(composerDay, planWindow)}
@@ -184,37 +185,42 @@
             ]
           : undefined}
       />
-      {#if !showingPast}
-        <section class="card-rail-section live-section">
-          {#if state.error && !state.composing}
-            <p class="validation-copy" role="alert">{state.error}</p>
-          {/if}
-          {#if !state.loaded}
-            <SkeletonRows count={2} />
-          {:else if state.live.length === 0}
-            <div class="empty-card">
-              {planDays.length > 0
-                ? t('No activity scheduled yet. Click a marked plan day to add the first activity.')
-                : t('No activities scheduled yet.')}
-            </div>
-          {:else}
-            <ActivityAgenda
-              activities={state.live}
-              names={state.names}
-              {me}
-              planStageOf={(id) => stages.find((s) => s.id === id)?.label ?? null}
-              highlighted={state.highlighted}
-              readOnly={!me}
-              canSuggest={!!project?.amMember}
-              onCommit={state.commit}
-              onSuggest={state.suggest}
-              onDecline={state.decline}
-              searchPeople={state.searchPeople}
-            />
-          {/if}
-        </section>
-      {:else}
-        <section class="history-section past-tab" aria-label={t('Past activity')}>
+      <section class="card-rail-section live-section">
+        {#if state.error && !state.composing}
+          <p class="validation-copy" role="alert">{state.error}</p>
+        {/if}
+        {#if !state.loaded}
+          <SkeletonRows count={2} />
+        {:else if state.live.length === 0}
+          <div class="empty-card">
+            {planDays.length > 0
+              ? t('No activity scheduled yet. Click a marked plan day to add the first activity.')
+              : t('No activities scheduled yet.')}
+          </div>
+        {:else}
+          <ActivityAgenda
+            activities={state.live}
+            names={state.names}
+            {me}
+            planStageOf={(id) => stages.find((s) => s.id === id)?.label ?? null}
+            highlighted={state.highlighted}
+            readOnly={!me}
+            canSuggest={!!project?.amMember}
+            onCommit={state.commit}
+            onSuggest={state.suggest}
+            onDecline={state.decline}
+            searchPeople={state.searchPeople}
+          />
+        {/if}
+      </section>
+      {#if hasPast}
+        <button class="past-fold" type="button" aria-expanded={pastOpen} onclick={togglePast}>
+          <span>{t('Past sessions')}<small>{pastTimeline.length}</small></span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
+        </button>
+      {/if}
+      {#if pastOpen}
+        <section class="history-section past-tab" aria-label={t('Past sessions')}>
           {#if sw.history.length === 0}
             {@render past(state.past)}
           {:else}

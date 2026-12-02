@@ -181,7 +181,7 @@ await bob.keyboard.press('Escape');
 log('bob took a role in a five-minute activity');
 await bob.waitForTimeout(Math.max(0, end.getTime() - Date.now()) + 5_000);
 await takePart(bob);
-await bob.getByRole('radio', { name: /^Past · / }).click();
+await bob.getByRole('button', { name: /^Past sessions/ }).click();
 await quickRow(bob).click();
 await quickSheet.getByRole('button', { name: 'Completed', exact: true }).click();
 await quickSheet.getByText('1/1 completed · 0 uncompleted').waitFor({ timeout: 60_000 });
