@@ -4,6 +4,7 @@
 mod archivist;
 mod bundle;
 mod hosting;
+mod network;
 mod public;
 mod release;
 mod restore;
@@ -42,6 +43,8 @@ pub struct Node {
     pub index: ProjectIndex,
     /// Names and bios of everyone in the directory, for search (refreshed every minute).
     pub people: PeopleIndex,
+    /// The conductor's data folder, measured for the Network page (ADR 0132).
+    data_root: std::path::PathBuf,
 }
 
 impl std::fmt::Debug for Node {
@@ -82,6 +85,7 @@ impl Node {
             coordinators: Arc::new(info.coordinators),
             index: ProjectIndex::default(),
             people: PeopleIndex::default(),
+            data_root: data_root.clone(),
         };
         node.ensure_app_interface(config.app_ws_port).await?;
         let removed = Box::pin(node.remove_stale_apps()).await?;

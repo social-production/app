@@ -283,6 +283,7 @@
       signInHref={resolve('/onboarding')}
       settingsHref={resolve('/settings')}
       aboutHref={resolve('/about')}
+      networkHref={resolve('/network')}
       {isActive}
       theme={appearance.theme}
       onTheme={(theme) => setAppearance({ theme })}

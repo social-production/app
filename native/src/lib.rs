@@ -11,6 +11,7 @@ mod feed;
 mod helping;
 mod keystore;
 mod network;
+mod nodes;
 mod places;
 mod relay;
 mod retire;
@@ -49,6 +50,8 @@ pub fn run() {
             feed::feed_index,
             helping::help_network_state,
             helping::set_help_network,
+            nodes::device_storage,
+            nodes::set_device_storage,
             places::locations,
             servers::network_servers,
             servers::reset_network_servers,

@@ -10,6 +10,7 @@ use holochain_types::prelude::*;
 use serde::{Deserialize, Serialize};
 use tokio::sync::RwLock;
 
+use crate::network::NetworkIndex;
 use crate::Calls;
 
 #[derive(Clone, Debug, Serialize)]
@@ -36,10 +37,18 @@ struct Profile {
     bio: String,
 }
 
+/// The directory's index: its people, and the nodes heard from lately (the Network page, ADR
+/// 0132), both read from the directory by the same archivist.
 #[derive(Clone, Debug, Default)]
-pub struct PeopleIndex(Arc<RwLock<Vec<PersonCard>>>);
+pub struct PeopleIndex(Arc<RwLock<Vec<PersonCard>>>, NetworkIndex);
 
 impl PeopleIndex {
+    /// The nodes' summary for the Network page.
+    #[must_use]
+    pub fn network(&self) -> &NetworkIndex {
+        &self.1
+    }
+
     /// People whose name or bio contains `query` (case-insensitive), best match first.
     pub async fn search(&self, query: &str, limit: usize) -> Vec<PersonCard> {
         rank(&self.0.read().await, query, limit)

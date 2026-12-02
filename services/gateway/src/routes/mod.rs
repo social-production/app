@@ -70,6 +70,7 @@ pub fn router(state: AppState) -> Router {
         .route("/index/scopes", get(index::scopes))
         .route("/index/map-markers", get(map::map_markers))
         .route("/index/region", get(region::region))
+        .route("/index/network", get(index::network))
         .route("/public/read", post(public::read))
         .route("/locations/search", get(locations::search))
         .route("/locations/reverse", get(locations::reverse))

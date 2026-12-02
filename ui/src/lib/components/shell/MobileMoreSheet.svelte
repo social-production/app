@@ -24,6 +24,8 @@
     signInHref: ResolvedPathname;
     settingsHref: ResolvedPathname;
     aboutHref: ResolvedPathname;
+    /** More › Network (ADR 0132). */
+    networkHref: ResolvedPathname;
     isActive: (href: string) => boolean;
     theme: Theme;
     onTheme: (theme: Theme) => void;
@@ -36,6 +38,7 @@
     signInHref,
     settingsHref,
     aboutHref,
+    networkHref,
     isActive,
     theme,
     onTheme,
@@ -126,6 +129,44 @@
           <span>{t('Sign in / Sign up')}</span>
         </a>
       {/if}
+      <a
+        class:active-link={isActive(networkHref)}
+        class="float-panel-item"
+        href={networkHref}
+        onclick={onClose}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24"
+          ><circle
+            cx="12"
+            cy="5.5"
+            r="2.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          /><circle
+            cx="5.5"
+            cy="17.5"
+            r="2.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          /><circle
+            cx="18.5"
+            cy="17.5"
+            r="2.2"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          /><path
+            d="M10.9 7.4 6.6 15.6M13.1 7.4l4.3 8.2M7.7 17.5h8.6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          /></svg
+        >
+        <span>{t('Network')}</span>
+      </a>
       <a
         class:active-link={isActive(aboutHref)}
         class="float-panel-item"

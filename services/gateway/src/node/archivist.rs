@@ -14,9 +14,9 @@ use holochain_types::app::{AppBundleSource, InstallAppPayload};
 use super::Node;
 
 /// The node's zome calls as the archivist's agent, for `archive`'s rounds.
-struct AsArchivist<'n> {
-    node: &'n Node,
-    agent: AgentPubKey,
+pub(super) struct AsArchivist<'n> {
+    pub(super) node: &'n Node,
+    pub(super) agent: AgentPubKey,
 }
 
 impl Calls for AsArchivist<'_> {

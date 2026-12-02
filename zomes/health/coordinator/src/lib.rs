@@ -13,6 +13,12 @@ const SERVER_FRESH_US: i64 = 14 * 24 * 3600 * 1_000_000;
 const INDEX_NODES: &str = "index_nodes";
 /// An index node not re-announced for this long is not listed (desktops announce daily).
 const INDEX_FRESH_US: i64 = 2 * 24 * 3600 * 1_000_000;
+/// Every node says what it is about once a day (the Network page, ADR 0132).
+const NODES: &str = "nodes";
+/// A node not heard from for this long is not counted as online.
+const NODE_FRESH_US: i64 = 26 * 3600 * 1_000_000;
+/// A node's note is a short JSON object (`{"kind":"desktop","storage":"everything",…}`).
+const NODE_NOTE_MAX: usize = 400;
 /// An announcement is a short JSON note (`{"bootstrap":…,"relay":…}`), kept in the link tag.
 const SERVER_NOTE_MAX: usize = 280;
 
@@ -126,4 +132,46 @@ pub fn list_index_nodes(_: ()) -> ExternResult<Vec<AgentPubKey>> {
         }
     }
     Ok(agents)
+}
+
+/// Say what this node is (ADR 0132): a link from the nodes anchor to the author, the JSON note
+/// in its tag, as `announce_server`. Desktops and seeds call it daily; no reset.
+#[hdk_extern]
+pub fn announce_node(note: String) -> ExternResult<ActionHash> {
+    if note.is_empty() || note.len() > NODE_NOTE_MAX {
+        return Err(wasm_error!(WasmErrorInner::Guest(format!(
+            "a node note must be 1-{NODE_NOTE_MAX} bytes"
+        ))));
+    }
+    let anchor = Path::from(NODES).path_entry_hash()?;
+    let me = agent_info()?.agent_initial_pubkey;
+    create_link(anchor, me, LinkTypes::AllHeartbeats, LinkTag::new(note))
+}
+
+/// Nodes heard from in the last 26 hours, each once (its newest note), newest first.
+#[hdk_extern]
+pub fn list_nodes(_: ()) -> ExternResult<Vec<Announced>> {
+    let anchor = Path::from(NODES).path_entry_hash()?;
+    let mut links = get_links(
+        LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
+        GetStrategy::default(),
+    )?;
+    let since = sys_time()?.as_micros() - NODE_FRESH_US;
+    links.retain(|link| link.timestamp.as_micros() >= since);
+    links.sort_by_key(|link| std::cmp::Reverse(link.timestamp));
+    let mut nodes: Vec<Announced> = Vec::new();
+    for link in links {
+        if nodes.iter().any(|n| n.author == link.author) {
+            continue;
+        }
+        let Ok(note) = String::from_utf8(link.tag.into_inner()) else {
+            continue;
+        };
+        nodes.push(Announced {
+            note,
+            author: link.author,
+            at: link.timestamp,
+        });
+    }
+    Ok(nodes)
 }

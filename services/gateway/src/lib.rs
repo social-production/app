@@ -95,6 +95,10 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
             if let Err(e) = Box::pin(node.people_round(&happ)).await {
                 tracing::warn!(error = %e, "people index round failed");
             }
+            // The Network page's numbers; the seed says what it is once an hour (ADR 0132).
+            if let Err(e) = Box::pin(node.network_round(&happ, round % 240 == 0)).await {
+                tracing::warn!(error = %e, "network round failed");
+            }
         }
         tokio::time::sleep(ARCHIVE_EVERY).await;
     }

@@ -6,7 +6,8 @@ the owner's seed node stays up as one node among many, not the thing everything 
 This plan orders what is left. Each item ends as a PR; owner decisions are marked **Decide**.
 
 ## 1. Network page (first, mockup before building)
-A page from More › **Network** for everyone; desktops get the controls.
+A page from More › **Network** for everyone; desktops get the controls. **Owner picked mockup B**
+(three tabs: Network, This device, Help), 2 Dec; ADR 0132.
 - **What everyone sees:**
   - nodes online now, by kind: desktops holding everything, desktops holding a slice, phones,
     seed and community nodes, and browser accounts hosted on a seed;
@@ -53,23 +54,26 @@ Every change below needs a reset anyway, so they ship together, once:
   same crate (ADR 0021). The mobile conductor already cross-compiles in CI (ADR 0020).
 - **Android (D4):** an Android target in `native/`, a build in CI, sideloadable APK first, Play
   Store after the store checklist. Push without the seed (D3) is decided when it lands.
-- **iPhone:** blocked upstream by the keystore issue (ADR 0020). iPhone people use the browser
-  through a seed until it is fixed, or a thin iOS client that talks to a desktop.
+- **iPhone:** blocked upstream (ADR 0020: `sysinfo 0.38` doesn't build for iOS). We don't have to
+  wait: we already vendor a patched Holochain (ADR 0053), so a patched `sysinfo 0.38` with the
+  iOS fixes can go in the same way (ADR 0020's option b). Fallbacks: a thin iOS client that
+  talks to a desktop, or the browser through a seed.
+- **Owner, 2 Dec:** phones come last, after everything else here.
 - Browser sign-up stays, but the page nudges people to the app (section 1).
 
 ## 6. Distribution rules
 A project's Distribution phase decides how what it produces reaches people (software is simply
 "published"; vegetables or tools need rules). Today a distribution plan is free text. It should
 pick a rule the members vote on:
-- **First come, first served** (owner): requests are filled in order until it runs out.
-- **Lottery** (owner): requests in a window, then a random draw.
-- **Decide** (to discuss):
-  - **Equal shares:** split evenly per person or household who asked.
-  - **By need:** members rank requests against stated need (a vote or a small panel).
-  - **Rotation:** whoever missed out last time goes first next time.
-  - **Commitment:** people who commit ahead (a standing order) are filled first.
-  - **Open commons:** take what you need, on trust (a pantry, a seed library).
-  - Not offered: anything priced or weighted by hours worked (owner: no labour-time accounting).
+Owner's rules (2 Dec):
+- **First come, first served:** requests are filled in order until it runs out.
+- **Lottery:** requests in a window, then a random draw.
+- **Equal shares:** everyone who signals before a cut-off date gets an equal share; the date is
+  set when the production and distribution are ready.
+- **Open commons:** take what you need, on trust (a library, a pantry, a seed library).
+- **Rotation:** a tie-breaker after the other methods; whoever missed out last time goes first.
+- Still to discuss: by need, and standing orders. Not offered: anything priced or weighted by
+  hours worked.
 - The rule shows on the project's Take part tab with the queue or the draw, so it's clear.
 
 ## 7. Before inviting the group

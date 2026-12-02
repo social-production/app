@@ -44,6 +44,11 @@ export function pausedIndex(): Promise<string[]> {
   return fromIndex('paused', {}, (g) => gatewayApi.paused(g));
 }
 
+/** The Network page's numbers: nodes, data, copies, servers (GET /index/network, ADR 0132). */
+export function networkIndex<T>(): Promise<T> {
+  return fromIndex('network', {}, (g) => gatewayApi.network<T>(g));
+}
+
 /** web's place routes on the home node's gateway (GET /locations/*, ADR 0079). The native
  * app runs them on the device instead, so places work with no gateway (ADR 0093). */
 export function locationLookup<T>(

@@ -9,7 +9,7 @@
     type NetworkServers,
   } from '#lib/services/network.ts';
 
-  import HelpNetworkSettings from './HelpNetworkSettings.svelte';
+  import HelpNetwork from './HelpNetwork.svelte';
 
   /** Desktop only (ADR 0091): which bootstrap/relay server this node uses, and a field to
    * add one (a community copy, docs/RUN-A-BOOTSTRAP.md). Saving restarts the app. */
@@ -39,7 +39,7 @@
 </script>
 
 {#if servers}
-  <section class="settings-section" id="settings-network">
+  <section class="settings-section" id="network-servers">
     <h2>{t('Network')}</h2>
     <p class="section-intro">
       {t(
@@ -91,7 +91,7 @@
           {/snippet}
         </SettingPanel>
       {/if}
-      <HelpNetworkSettings />
+      <HelpNetwork />
     </div>
   </section>
 {/if}

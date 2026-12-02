@@ -250,6 +250,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/invites` | `ui/src/routes/invites/+page.svelte` | `account/AccountGate`, `invites/InvitesPage` |
 | `/map` | `ui/src/routes/map/+page.svelte` | `map/MapHost` |
 | `/messages` | `ui/src/routes/messages/+page.svelte` | `account/AccountGate`, `messages/MessagesPage`, `projects/members/ProjectMembers` |
+| `/network` | `ui/src/routes/network/+page.svelte` | `network/NetworkPage` |
 | `/notifications` | `ui/src/routes/notifications/+page.svelte` | `account/AccountGate`, `notifications/NotificationsPage` |
 | `/onboarding` | `ui/src/routes/onboarding/+page.svelte` | `account/OnboardingPage` |
 | `/people` | `ui/src/routes/people/+page.svelte` | `account/AccountGate`, `people/PeoplePage` |
@@ -468,6 +469,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ReportMenu.svelte`: web's ReportMenu: the ⋮ trigger (with "Under review" / "Hidden" beside it while a report is open) and its dialog: Copy link and Report, or the open r…
 - `RestrictionNotice.svelte`: web's ModerationRestrictionNotice: on a hidden item's own page the title (and a thread's or post's body) blurs behind the serious-harm notice until t…
 
+#### `ui/src/lib/components/network/`
+
+- `NetworkOverview.svelte`: The Network page's Network tab (mockup B, owner 2026-12-02; ADR 0132):
+
 #### `ui/src/lib/components/overlay/`
 
 - `ConfirmDialog.svelte`: web's ConfirmHost (askConfirm): a small alert dialog with Keep and a confirm button.
@@ -603,6 +608,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PublicChatList.svelte`: Messages' Public tab: the chats of the spaces you're in, each with its own picture, or its type's tile when it has none.
 - `PublicChatView.svelte`: web's MessagesPage with a project chat open from the Public tab:
 
+#### `ui/src/lib/features/network/`
+
+- `DeviceStorageCard.svelte`: The Network page's This device tab (mockup B, ADR 0132; ADR 0037's Storage setting):
+- `HelpNetwork.svelte`: Desktop only (ADR 0094): run a bootstrap server others can reach, and announce it in the directory, so people can still find each other if the built-…
+- `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
+- `NetworkServers.svelte`: Desktop only (ADR 0091): which bootstrap/relay server this node uses, and a field to add one (a community copy, docs/RUN-A-BOOTSTRAP.md). Saving rest…
+
 #### `ui/src/lib/features/notifications/`
 
 - `NotificationsPage.svelte`: web's NotificationsPage: the list, newest first, with "Mark all read".
@@ -721,8 +733,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AppearanceSettings.svelte`: web's Appearance section: language, type size, theme, accent colour and font, kept on this device, and the Display timezone (ADR 0114 for the languag…
 - `DeviceSettings.svelte`: Settings > Devices: this device, paired devices, pairing.
 - `FollowSettings.svelte`: web's "Follow requests" and "Privacy" settings.
-- `HelpNetworkSettings.svelte`: Desktop only (ADR 0094): run a bootstrap server others can reach, and announce it in the directory, so people can still find each other if the built-…
-- `NetworkSettings.svelte`: Desktop only (ADR 0091): which bootstrap/relay server this node uses, and a field to add one (a community copy, docs/RUN-A-BOOTSTRAP.md). Saving rest…
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
@@ -857,6 +867,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `members.css`: The member list page (Detail Pages Cleanup §6).
 - `menus.css`: The create menu and the phone's More menu (ADR 0098):
 - `messages.css`: Messages (owner approved 2026-11-13): a soft Personal / Public switch, larger rows with unread in bold and a count, and a conversation header of roun…
+- `network.css`: The Network page (mockup B, owner 2026-12-02; ADR 0132):
 - `newmessage.css`: New message and New group, as Telegram's (owner, 2026-11-14):
 - `nextsession.css`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
 - `notifications.css`: Notifications (owner approved 2026-11-13):

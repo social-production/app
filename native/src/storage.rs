@@ -7,7 +7,7 @@ use std::path::Path;
 
 use serde::Deserialize;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Deserialize, serde::Serialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Mode {
     Light,
@@ -25,15 +25,45 @@ impl Mode {
         }
     }
 
+    /// The name the Network page uses (ADR 0132).
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Light => "light",
+            Self::Slice => "slice",
+            Self::Everything => "everything",
+        }
+    }
+
     /// "Share a slice" and "keep everything" hold the commons, so they build the index.
     pub fn runs_index(self) -> bool {
         self != Self::Light
     }
 }
 
-#[derive(Deserialize)]
+#[derive(Deserialize, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 struct Saved {
     mode: Mode,
+    /// "Use at most N GB" (ADR 0037), shown on the Network page; enforced once sharding lands.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    limit_gb: Option<u32>,
+}
+
+fn saved(data_dir: &Path) -> Option<Saved> {
+    let bytes = std::fs::read(data_dir.join("storage.json")).ok()?;
+    serde_json::from_slice::<Saved>(&bytes).ok()
+}
+
+/// The saved storage limit, if any.
+pub fn limit_gb(data_dir: &Path) -> Option<u32> {
+    saved(data_dir).and_then(|s| s.limit_gb)
+}
+
+/// Save the Network page's choice (`light`, `slice` or `everything`) and limit.
+pub fn save(data_dir: &Path, mode: &str, limit_gb: Option<u32>) -> Result<(), String> {
+    let mode = Mode::parse(mode).ok_or_else(|| format!("unknown storage mode {mode}"))?;
+    let json = serde_json::to_vec_pretty(&Saved { mode, limit_gb }).map_err(|e| e.to_string())?;
+    std::fs::write(data_dir.join("storage.json"), json).map_err(|e| e.to_string())
 }
 
 const fn default_mode() -> Mode {
@@ -47,13 +77,9 @@ const fn default_mode() -> Mode {
 /// This device's mode: `SP_STORAGE`, then `storage.json`, then the product default.
 pub fn mode(data_dir: &Path) -> Mode {
     let env = std::env::var("SP_STORAGE").ok();
-    let saved = || {
-        let bytes = std::fs::read(data_dir.join("storage.json")).ok()?;
-        serde_json::from_slice::<Saved>(&bytes).ok().map(|s| s.mode)
-    };
     env.as_deref()
         .and_then(Mode::parse)
-        .or_else(saved)
+        .or_else(|| saved(data_dir).map(|s| s.mode))
         .unwrap_or_else(default_mode)
 }
 

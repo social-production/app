@@ -126,6 +126,8 @@ export const gatewayApi = {
   people: <T>(g: string, query: Record<string, string>) => get<T>(g, '/index/people', query),
   scopes: <T>(g: string, query: Record<string, string>) => get<T>(g, '/index/scopes', query),
   paused: (g: string) => get<string[]>(g, '/index/paused', {}),
+  /** The Network page's numbers (ADR 0132). */
+  network: <T>(g: string) => get<T>(g, '/index/network', {}),
   /** web's map markers and Region feed over the index (ADR 0082–0084). */
   places: <T>(g: string, route: 'map-markers' | 'region', query: Record<string, string>) =>
     get<T>(g, `/index/${route}`, query),

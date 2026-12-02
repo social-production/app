@@ -90,3 +90,45 @@ async fn announced_servers_reach_other_agents() {
     assert!(heartbeats.is_empty(), "announcements are not heartbeats");
     common::shut_down(conductors).await;
 }
+
+/// The Network page (ADR 0132): each node's newest note reaches the others, once per node.
+#[tokio::test(flavor = "multi_thread")]
+async fn announced_nodes_list_once_each_newest_first() {
+    let dna = common::load_dna("directory").await;
+    let mut conductors = SweetConductorBatch::standard(2).await;
+    let apps = conductors
+        .setup_app("sp", &[dna])
+        .await
+        .expect("install app");
+    conductors.exchange_peer_info().await;
+    let cells = apps.cells_flattened();
+    let (alice, bob) = (cells[0].zome("health"), cells[1].zome("health"));
+
+    let old = r#"{"kind":"desktop","storage":"slice"}"#;
+    let new = r#"{"kind":"desktop","storage":"everything","heldBytes":412}"#;
+    let _: ActionHash = conductors[0]
+        .call(&alice, "announce_node", old.to_string())
+        .await;
+    let _: ActionHash = conductors[0]
+        .call(&alice, "announce_node", new.to_string())
+        .await;
+    let _: ActionHash = conductors[1]
+        .call(&bob, "announce_node", r#"{"kind":"seed"}"#.to_string())
+        .await;
+    let too_long: Result<ActionHash, _> = conductors[0]
+        .call_fallible(&alice, "announce_node", "x".repeat(401))
+        .await;
+    assert!(too_long.is_err(), "long notes are refused");
+    await_consistency(&cells).await.expect("consistency");
+
+    let heard: Vec<Announced> = conductors[1].call(&bob, "list_nodes", ()).await;
+    assert_eq!(heard.len(), 2, "one entry per node");
+    let alice_note = heard
+        .iter()
+        .find(|a| &a.author == cells[0].agent_pubkey())
+        .expect("alice listed");
+    assert_eq!(alice_note.note, new, "a node's newest note wins");
+    let servers: Vec<Announced> = conductors[1].call(&bob, "list_servers", ()).await;
+    assert!(servers.is_empty(), "node notes are not servers");
+    common::shut_down(conductors).await;
+}
