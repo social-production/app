@@ -48,5 +48,8 @@ pub async fn network(
         .summary()
         .await
         .map(Json)
-        .ok_or((axum::http::StatusCode::SERVICE_UNAVAILABLE, "network_not_ready"))
+        .ok_or((
+            axum::http::StatusCode::SERVICE_UNAVAILABLE,
+            "network_not_ready",
+        ))
 }

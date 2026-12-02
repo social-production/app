@@ -210,7 +210,13 @@ mod tests {
             node(2, &desktop("everything", 410)),
             node(3, &desktop("light", 10)),
             node(4, &seed),
-            node(5, &NodeNote { kind: "phone".into(), ..NodeNote::default() }),
+            node(
+                5,
+                &NodeNote {
+                    kind: "phone".into(),
+                    ..NodeNote::default()
+                },
+            ),
         ];
         let s = summarize(7, &nodes, &[]);
         assert_eq!(s.nodes.everything, 2);
@@ -228,7 +234,9 @@ mod tests {
 
     #[test]
     fn shards_from_thirty_full_nodes() {
-        let nodes: Vec<Announced> = (0..30).map(|n| node(n, &desktop("everything", 1))).collect();
+        let nodes: Vec<Announced> = (0..30)
+            .map(|n| node(n, &desktop("everything", 1)))
+            .collect();
         let s = summarize(0, &nodes, &[]);
         assert!(s.sharding);
         assert_eq!(s.fewest_copies, 0);
