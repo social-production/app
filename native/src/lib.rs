@@ -68,6 +68,8 @@ pub fn run() {
                 network::log_stats(handle.clone());
                 if index {
                     feed::start(handle.clone());
+                } else {
+                    nodes::start_light(handle.clone());
                 }
                 let handle = handle.clone();
                 tauri::async_runtime::spawn(async move {

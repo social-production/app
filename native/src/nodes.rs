@@ -116,3 +116,31 @@ pub async fn dnas(runtime: &tauri_plugin_hc::Runtime) -> Vec<String> {
         })
         .collect()
 }
+
+/// A light desktop runs no index, so no archivist says what it is: the person's own agent
+/// announces it instead, hourly, once there is an account on this device (ADR 0132).
+pub fn start_light(handle: tauri::AppHandle) {
+    tauri::async_runtime::spawn(async move {
+        tokio::time::sleep(std::time::Duration::from_mins(2)).await;
+        loop {
+            if let Err(e) = Box::pin(announce_light(&handle)).await {
+                log::info!("light desktop not announced: {e:#}");
+            }
+            tokio::time::sleep(std::time::Duration::from_hours(1)).await;
+        }
+    });
+}
+
+async fn announce_light(handle: &tauri::AppHandle) -> anyhow::Result<()> {
+    use tauri::Manager;
+    use tauri_plugin_hc::HolochainExt;
+    let dir = handle.path().app_data_dir()?.join("holochain");
+    let runtime = handle.holochain()?.try_runtime()?;
+    let dnas = dnas(&runtime).await;
+    let (person, directory) = crate::ask::person(handle).await?;
+    let text = serde_json::to_string(&note(&dir, &dnas))?;
+    let _: serde::de::IgnoredAny = person
+        .call(&directory, "health", "announce_node", text)
+        .await?;
+    Ok(())
+}

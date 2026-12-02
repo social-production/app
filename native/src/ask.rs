@@ -47,7 +47,7 @@ pub async fn ask_desktops(
 }
 
 /// The person's own agent and directory cell on this device.
-async fn person(app: &AppHandle) -> anyhow::Result<(OnDevice, CellId)> {
+pub(crate) async fn person(app: &AppHandle) -> anyhow::Result<(OnDevice, CellId)> {
     let runtime = app.holochain()?.try_runtime()?;
     let info = runtime
         .list_apps()
