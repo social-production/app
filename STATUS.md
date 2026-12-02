@@ -182,6 +182,13 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 night, cloud session): the launch plan
+- **Plan: `docs/plans/LAUNCH.md`** (owner: a group wants to use it for real; phones and desktops, few
+  browser accounts). Order: Network page (mockup https://claude.ai/artifact/72vxffqxq7Hf7YcKRgEQur, awaiting the
+  owner's pick) → keep data across updates (C2, ADR 0131) → one launch reset (real founders, chat invitations,
+  deactivation, distribution rules) → desktop updater → pre-invite checks → Android → distribution rules → seedless.
+- **Owner's PC (3 Dec):** the desktop log-in with an existing phrase (ADR 0128) still needs its real check.
+
 ## START HERE (2026-12-02 evening, cloud session): network wiped and reseeded as a Melbourne economy
 - **Also live (#390, 4:03 pm):** the Take part dock keeps its + on a software project's Code tab
   (`software/CodeAddDock.svelte`, Add ▾ Activity / Pull request; Activity switches to Activities and opens the wizard);
