@@ -108,8 +108,8 @@ The rules above apply to those now; anything bought with pooled resources waits 
 ## 6a. Asset holding and tracking (to discuss with the owner, 3 Dec)
 How a project holds and accounts for money and means of production: what it owns and who looks
 after it, how inputs are funded and spent, how members see every movement, and how this fits
-"nothing priced or weighted by hours worked". **Decide** in a long discussion before any design;
-then an ADR, a mockup, and where it sits in the launch order.
+"nothing priced or weighted by hours worked". **3 Dec:** the owner answered 28 questions;
+the model is ADR 0136 (proposed). Next: a few open points, then mockups, then its launch-order slot.
 
 ## 7. Before inviting the group
 - Desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
