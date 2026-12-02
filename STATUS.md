@@ -183,6 +183,9 @@ frames under `project/*.dc.html`).
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
 ## START HERE (2026-12-02 evening, cloud session): network wiped and reseeded as a Melbourne economy
+- **Also live (#390, 4:03 pm):** the Take part dock keeps its + on a software project's Code tab
+  (`software/CodeAddDock.svelte`, Add ▾ Activity / Pull request; Activity switches to Activities and opens the wizard);
+  #388's extra button under open pull requests was removed again. Smoked live as ann_founder on Courier routes app.
 - **Merged:** #386 (Take part tabs never re-open an activity; calm network error, option B
   https://claude.ai/artifact/BbxnrJ6L5cZN3ypxeCe3nk, with quiet retries 1/2/4 s and on `online`), #387 (**wipe**: a
   `wipe: "2026-12-02"` property in all three dna.yaml; new hashes live 2:55 pm), #388 (Code tab keeps "+ Propose a change"
