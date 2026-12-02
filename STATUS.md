@@ -188,8 +188,11 @@ frames under `project/*.dc.html`).
   DNAs (`export_own`, `import_own`, `resolve`; proof links are health `AllHeartbeats` links tagged `migrated:` +
   the old signed action, trusted only when the link's author signed it), `tests/scenarios/tests/migrate.rs`
   (passed, 268 s). DNA hashes unchanged (guard).
+- Driver `archive::migrate_cell` (stateless, repeatable; scenario `migrate_driver.rs` passed, 297 s). Not wired
+  in yet: a version change still deletes old apps (seed `remove_stale_apps`, desktop's fixed app id), so wiring
+  goes with the launch reset (keep old apps 30 days, run the driver each start).
 - Found: replayed history breaks ~20 time rules; the launch integrity must validate migrated records at their
-  original time (ADR 0131 amendment). Next: the driver (seed, desktop), then the launch integrity.
+  original time (ADR 0131 amendment).
 
 ## START HERE (2026-12-02 late, cloud session): Network numbers fixed + reset guard (PR, see git log)
 - **Data held** now counts only the DHT databases of the networks a node is in now
