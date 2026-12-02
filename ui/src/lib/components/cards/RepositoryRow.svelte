@@ -5,7 +5,7 @@
   import { repositorySource } from './repositorySource.ts';
 
   /** A software space's site on its card (owner, 1 Dec, mockup option C): its repository, as a
-   * soft row that opens it. Shows nothing until the space has one. */
+   * plain icon line under the place (feed card facts option B, owner 2026-12-02) that opens it. Shows nothing until the space has one. */
   let { id }: { id: string } = $props();
 
   const source = repositorySource();
@@ -19,7 +19,13 @@
     );
   });
 
-  const label = $derived((url ?? '').replace(/^https?:\/\//, '').replace(/\/$/, ''));
+  // "owner/repo" for GitHub-style hosts, else the link without its scheme.
+  const label = $derived(
+    (url ?? '')
+      .replace(/^https?:\/\/(www\.)?(github\.com|gitlab\.com|codeberg\.org)\//, '')
+      .replace(/^https?:\/\//, '')
+      .replace(/\/$/, ''),
+  );
 </script>
 
 {#if url}
@@ -32,24 +38,24 @@
 
 <style>
   .repository-row {
+    position: relative;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 8px;
-    min-height: 40px;
-    margin: 2px 0 6px;
-    padding: 8px 12px;
-    border-radius: 12px;
-    background: color-mix(in srgb, var(--text-main) 5%, transparent);
-    color: var(--text-main);
-    font-size: 14px;
-    font-weight: 500;
+    min-height: 32px;
+    color: var(--text-soft);
+    font-size: 14.5px;
     text-decoration: none;
+  }
+
+  .repository-row:hover {
+    color: var(--text-main);
   }
 
   .repository-icon {
     display: inline-flex;
     flex: none;
-    color: var(--text-soft);
   }
 
   .repository-url {

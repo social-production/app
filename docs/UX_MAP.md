@@ -325,7 +325,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `FoldedText.svelte`: A long text that folds after about six lines, with "Show more" (Plan, Phase and Feedback Screens, 1).
 - `HelpRequestCard.svelte`: web's public-feed HelpRequestCard (styles/cards.css, `.help-request-card`):
 - `LinkedPostBody.svelte`: web's LinkedPostBody: a post's body with its URLs and app paths as links. A post ending with a link to something in the app shows it as a quoted card…
-- `NextSession.svelte`: A card's next planned activity (owner, 2026-11-24, from the Meetup mockup's card):
+- `NextSession.svelte`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
 - `NotificationCard.svelte`: web's inbox NotificationCard as drawn (Remaining Screens §2):
 - `PersonalPostCard.svelte`: web's PersonalPostCard (personal feed and profiles, ADR 0070):
 - `PersonalSpaceCard.svelte`: A personal-feed item (Home's people you follow, a profile):
@@ -852,7 +852,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `menus.css`: The create menu and the phone's More menu (ADR 0098):
 - `messages.css`: Messages (owner approved 2026-11-13): a soft Personal / Public switch, larger rows with unread in bold and a count, and a conversation header of roun…
 - `newmessage.css`: New message and New group, as Telegram's (owner, 2026-11-14):
-- `nextsession.css`: A card's next planned activity (owner, 2026-11-24, from the Meetup mockup's card):
+- `nextsession.css`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
 - `notifications.css`: Notifications (owner approved 2026-11-13):
 - `onboarding.css`: Sign-up and log-in (owner approved 2026-11-13):
 - `passkeysheet.css`: The passkey offer sheet (mockup option C):
