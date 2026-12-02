@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Map stacks and pin pictures (PR #384, 2 Dec 2026, ~2:10 pm Melbourne):** things at one spot
+  stack behind one pin and a tap lists them; only the zooming circles show numbers; pins show
+  their space's picture; the map's distance stays visible beside Filters.
 - **Activity map and share (PR #382, 2 Dec 2026, 12:40 pm Melbourne):** Show on map from an
   activity opens the map at 2 km with its project selected; Share opens the app's share sheet; an
   opened activity is marked with a ring like a linked reply.

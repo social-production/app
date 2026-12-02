@@ -182,7 +182,7 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## START HERE (2026-12-02 late afternoon, cloud session): map stacks and pin pictures (PR in flight)
+## START HERE (2026-12-02 late afternoon, cloud session): map stacks and pin pictures (PR #384, live ~2:10 pm)
 - Owner: pin numbers were confusing (a round count zoomed in, a badge on a pin only selected it, and the
   others at one spot couldn't be reached). Mockup https://claude.ai/artifact/T5aoHE5VjqdWakrR9YsLE1, option B.
 - Now only the round clusters carry a number, and a number always zooms in. Things at one spot (about 10 m)
@@ -194,6 +194,8 @@ frames under `project/*.dc.html`).
   near Fitzroy, light and dark (the Brunswick Library stack: 3 things, list, pick).
 - Same PR: the map capsule's distance always shows at the right end of the place button (before Filters);
   only the place name truncates (`.capsule-where` / `.capsule-km` in `ux/mapcapsule.css`).
+- Merged 2:06 pm; live smoke as maya_k near Fitzroy: Brunswick Library stack lists 3, a pick opens its card
+  with that pin in front, 5 pins with pictures, the distance shows beside Filters.
 
 ## START HERE (2026-12-02 afternoon, cloud session): activity map, share and highlight (PR #382, live 12:40 pm)
 - Activity sheet: Show on map selects the page's own pin (`map.show(place, location.pathname)`); every
