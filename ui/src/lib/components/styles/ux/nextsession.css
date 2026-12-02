@@ -1,52 +1,107 @@
-/* A card's next planned activity (owner, 2026-11-24, from the Meetup mockup's card): a soft
-   row like the place row, with the time in the brand's green, above the card's link layer. */
+/* A card's next planned activity as a date tile (feed card facts option C, owner
+   2026-12-02): a soft card with a "THU 3" tile, the session's name and time, who's going and
+   Join; above the card's link layer. */
 .shell .next-session {
   position: relative;
   z-index: 1;
   display: flex;
   align-items: center;
-  gap: 8px;
-  max-width: 100%;
-  min-height: 36px;
-  margin-top: 6px;
-  padding: 7px 12px 7px 10px;
-  border-radius: 12px;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
   background: var(--panel-hover);
   color: var(--text-main);
-  font-size: 13.5px;
   text-decoration: none;
 }
 
-.shell .next-session svg {
+.shell .next-session .next-tile {
+  display: flex;
   flex: none;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: var(--text-soft);
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--brand-soft);
 }
 
-.shell .next-session-text {
+.shell .next-session .next-tile small {
+  color: var(--brand-strong);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.shell .next-session .next-tile b {
+  color: var(--text-main);
+  font-size: 20px;
+  line-height: 1.1;
+}
+
+.shell .next-session .next-copy {
+  display: grid;
   flex: 1;
+  gap: 2px;
   min-width: 0;
+}
+
+.shell .next-session .next-copy b {
   overflow: hidden;
+  font-size: 15px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.shell .next-session b {
-  color: var(--brand-strong);
-  font-weight: 700;
+.shell .next-session .next-copy small {
+  overflow: hidden;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.shell .next-session-going,
-.shell .next-session-more {
+.shell .next-session .next-join {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand, var(--page-bg));
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* The place and the code link under it: plain icon lines (option B), no boxes. */
+.shell .card-facts {
+  gap: 2px;
+}
+
+.shell .card-facts .card-place,
+.shell .card-facts .card-when {
+  min-height: 32px;
+  padding: 0;
+  background: none;
+  color: var(--text-soft);
+  font-size: 14.5px;
+  font-weight: 400;
+}
+
+.shell .card-facts .card-place svg,
+.shell .card-facts .card-when svg {
   color: var(--text-soft);
 }
 
-.shell .next-session-more {
-  flex: none;
-  font-size: 12.5px;
+.shell .card-facts .card-place:hover {
+  background: none;
+  color: var(--text-main);
+}
+
+.shell .card-facts .card-place .card-place-go {
+  display: none;
 }

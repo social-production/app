@@ -64,3 +64,33 @@ export function nextGoing(next: NextActivity): string {
 /** "+2 more" sessions after this one. */
 export const nextMore = (next: NextActivity): string =>
   next.more > 0 ? plural(next.more, '+{n} more', '+{n} more') : '';
+
+/** The date tile's parts (feed card facts option C, owner 2026-12-02): "THU" over "3", the
+ * time, and "Now", "Today" or "Tomorrow" when it's that close. */
+export function nextTile(
+  next: NextActivity,
+  nowMs = Date.now(),
+): { weekday: string; day: string; time: string; soon: string } {
+  const start = next.startsAt / 1000;
+  const zone = displayZone();
+  const weekday = new Date(start)
+    .toLocaleDateString(locale(), { weekday: 'short', timeZone: zone })
+    .replace('.', '')
+    .toUpperCase();
+  const day = new Date(start).toLocaleDateString(locale(), { day: 'numeric', timeZone: zone });
+  const time = new Date(start).toLocaleTimeString(locale(), {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: zone,
+  });
+  const today = dayOf(nowMs);
+  const soon =
+    start <= nowMs && next.endsAt / 1000 > nowMs
+      ? t('Now')
+      : dayOf(start) === today
+        ? t('Today')
+        : dayOf(start) === dayOf(nowMs + DAY_MS)
+          ? t('Tomorrow')
+          : '';
+  return { weekday, day, time, soon };
+}

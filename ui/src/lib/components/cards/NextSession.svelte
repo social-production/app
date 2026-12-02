@@ -1,27 +1,28 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { nextGoing, nextMore, nextWhen, type NextActivity } from '#lib/domain/nextSession.ts';
+  import { nextGoing, nextMore, nextTile, type NextActivity } from '#lib/domain/nextSession.ts';
 
   /**
-   * A card's next planned activity (owner, 2026-11-24, from the Meetup mockup's card): "Next
-   * Thu 6:00 pm · 2 of 4 going", on a soft row that opens the activity on its page.
+   * A card's next planned activity as a date tile (feed card facts option C, owner
+   * 2026-12-02): "THU 3", the session's name and time, who's going, and Join, which opens the
+   * activity on its page to take a role.
    */
   import '#lib/components/styles/ux/nextsession.css';
 
   let { next, href }: { next: NextActivity; href: string } = $props();
 
+  const tile = $derived(nextTile(next));
   const going = $derived(nextGoing(next));
   const more = $derived(nextMore(next));
+  const sub = $derived([tile.soon, going, more].filter(Boolean).join(' · '));
 </script>
 
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the card's resolved page -->
 <a class="next-session" href={`${href}?activity=${encodeURIComponent(next.id)}`}>
-  <svg aria-hidden="true" viewBox="0 0 24 24"
-    ><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 9h16M8 3v4M16 3v4" /></svg
-  >
-  <span class="next-session-text">
-    {t('Next')} <b>{nextWhen(next)}</b>
-    {#if going}<span class="next-session-going">· {going}</span>{/if}
+  <span class="next-tile" aria-hidden="true"><small>{tile.weekday}</small><b>{tile.day}</b></span>
+  <span class="next-copy">
+    <b>{next.title} · {tile.time}</b>
+    {#if sub}<small>{sub}</small>{/if}
   </span>
-  {#if more}<span class="next-session-more">{more}</span>{/if}
+  <span class="next-join">{t('Join')}</span>
 </a>

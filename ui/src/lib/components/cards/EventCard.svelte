@@ -55,8 +55,8 @@
     {#if card.latestUpdate}
       <p class="latest-summary">Latest: {card.latestUpdate}</p>
     {/if}
-    <CardFacts {when} place={card.locationLabel} target={href} />
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
+    <CardFacts {when} place={card.locationLabel} target={href} />
     <FeedActions
       commentHref={`${href}?tab=chat`}
       commentCount={card.commentCount}

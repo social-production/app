@@ -49,12 +49,13 @@
     >
     <a class="title" href={resolve('/projects/[id]', { id: card.id })}>{card.title}</a>
     <p class="summary">{card.summary}</p>
-    {#if card.subtype === 'software'}<RepositoryRow id={card.id} />{/if}
     {#if card.latestUpdate}
       <p class="latest-summary">Latest: {card.latestUpdate}</p>
     {/if}
-    <CardFacts place={card.locationLabel} target={href} />
+    <!-- The next session as a date tile, then the place and code as plain lines (option C + B). -->
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
+    <CardFacts place={card.locationLabel} target={href} />
+    {#if card.subtype === 'software'}<RepositoryRow id={card.id} />{/if}
     <FeedActions
       commentHref={`${href}?tab=chat`}
       commentCount={card.commentCount}
