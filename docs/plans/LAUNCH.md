@@ -1,0 +1,89 @@
+# Launch: from test network to a group using it for real
+
+Owner, 2026-12-02: a group the owner is part of wants to use the platform. People should be on
+phones and desktops (very few browser accounts), desktops should hold the network properly, and
+the owner's seed node stays up as one node among many, not the thing everything depends on.
+This plan orders what is left. Each item ends as a PR; owner decisions are marked **Decide**.
+
+## 1. Network page (first, mockup before building)
+A page from More › **Network** for everyone; desktops get the controls.
+- **What everyone sees:**
+  - nodes online now, by kind: desktops holding everything, desktops holding a slice, phones,
+    seed and community nodes, and browser accounts hosted on a seed;
+  - total data in the network;
+  - how many copies of each public space exist (healthy at 3+ while small, 20+ once sharded);
+  - whether the network shards yet: everything is a full copy until about 30 always-on full
+    nodes (ADR 0037);
+  - the bootstrap and relay servers people can reach, who runs them;
+  - how ready the network is to run without the seed (the switch-off rule in SEEDLESS.md).
+- **What a desktop adds:**
+  - what this device holds and how much space it uses;
+  - Storage: light / share a slice / keep everything, and a "use at most N GB" limit;
+  - Help the network: run a bootstrap and relay server (today in Settings, ADR 0094; moves here).
+- **What a browser account sees:** that its keys and chats live on a seed, and how to move to the
+  app.
+- **Backend (D1):** the `health` heartbeat carries the node kind, app version, storage mode and
+  data held; the index counts heartbeats from the last day. Coordinator-only, no reset.
+
+## 2. Keep data across updates (C2) — the biggest blocker
+No more wipes once real people are in.
+- Reads accept old and new entry shapes, so most changes ship as coordinator updates.
+- When integrity must change: a rare, announced reset where each person's app exports their own
+  data from the old network and writes it into the new one.
+- ADR first, then the export/import and a scenario that proves a project, a chat and a profile
+  survive a reset.
+
+## 3. One planned launch reset (after 2)
+Every change below needs a reset anyway, so they ship together, once:
+- Real founder keys replace the test founders (whose phrases are public in the repo).
+- Chats check the invitation when someone joins (D5 gap 1).
+- Deactivation's reader rules (D2).
+- The `wipe` marker in the three dna.yaml files goes.
+- Distribution rules (section 6), if their records are integrity data.
+- **Decide:** who the launch founders are.
+
+## 4. Desktops that update themselves (C1)
+- Tauri's updater fed from GitHub Releases, signed with a free Tauri key.
+- **Owner:** create the update key and store it as a GitHub secret (Claude writes the steps).
+- Optional, for non-technical installs: Apple developer account (US$99 a year) and a Windows
+  code-signing certificate. Without them people see an "unknown app" warning on first install.
+
+## 5. Phones as the main client
+- **No new repositories.** `native/` is a Tauri 2 app, and Tauri 2 builds Android and iOS from the
+  same crate (ADR 0021). The mobile conductor already cross-compiles in CI (ADR 0020).
+- **Android (D4):** an Android target in `native/`, a build in CI, sideloadable APK first, Play
+  Store after the store checklist. Push without the seed (D3) is decided when it lands.
+- **iPhone:** blocked upstream by the keystore issue (ADR 0020). iPhone people use the browser
+  through a seed until it is fixed, or a thin iOS client that talks to a desktop.
+- Browser sign-up stays, but the page nudges people to the app (section 1).
+
+## 6. Distribution rules
+A project's Distribution phase decides how what it produces reaches people (software is simply
+"published"; vegetables or tools need rules). Today a distribution plan is free text. It should
+pick a rule the members vote on:
+- **First come, first served** (owner): requests are filled in order until it runs out.
+- **Lottery** (owner): requests in a window, then a random draw.
+- **Decide** (to discuss):
+  - **Equal shares:** split evenly per person or household who asked.
+  - **By need:** members rank requests against stated need (a vote or a small panel).
+  - **Rotation:** whoever missed out last time goes first next time.
+  - **Commitment:** people who commit ahead (a standing order) are filled first.
+  - **Open commons:** take what you need, on trust (a pantry, a seed library).
+  - Not offered: anything priced or weighted by hours worked (owner: no labour-time accounting).
+- The rule shows on the project's Take part tab with the queue or the draw, so it's clear.
+
+## 7. Before inviting the group
+- Desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
+- Terms people accept at sign-up; deleting your account in the app; blocking a person works.
+- Requests can be withdrawn by the asker and declined by members (the reseed found neither).
+- The weekly vouch limit fits a group joining at once.
+- Real-phone checks: QR camera, iOS Safari install, Android.
+- A second gateway while browser accounts remain (hosted agents use the seed's memory).
+
+## 8. Running without the seed (after the group is in)
+The switch-off rule stays as in SEEDLESS.md: about 5 desktops online most of the day for a few
+weeks, two bootstrap/relay servers run by different people, and every hosted account moved.
+
+## Order
+1 (mockup, then build) → 2 → 3 → 4 → 7 → invite the group → 5 → 6 → 8. Items in 7 that need no
+reset can land any time.
