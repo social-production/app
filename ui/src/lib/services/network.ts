@@ -1,11 +1,14 @@
 /** This device's bootstrap/relay servers, in the desktop app (ADR 0091). */
 export {
+  deviceStorage,
   helpNetworkState,
   inNativeApp,
   networkServers,
   resetNetworkServer,
   saveNetworkServer,
+  setDeviceStorage,
   setHelpNetwork,
+  type DeviceStorage,
   type HelpSettings,
   type HelpState,
   type NetworkServer,

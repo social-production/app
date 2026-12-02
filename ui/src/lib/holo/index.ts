@@ -37,11 +37,14 @@ export {
 export { ACCOUNT_MOVED, GatewayError } from './gateway.ts';
 export { inNativeApp } from './nodes.ts';
 export {
+  deviceStorage,
   helpNetworkState,
   networkServers,
   resetNetworkServer,
   saveNetworkServer,
+  setDeviceStorage,
   setHelpNetwork,
+  type DeviceStorage,
   type HelpSettings,
   type HelpState,
   type NetworkServer,

@@ -1,0 +1,282 @@
+/* The Network page (mockup B, owner 2026-12-02; ADR 0132): cards for the network's health,
+   sharding, readiness and servers, and a desktop's storage. */
+.shell .network-page {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 12px 120px;
+}
+
+.shell .network-head h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.shell .network-head p,
+.shell .net-card p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .net-card {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.shell .net-card h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.shell .net-card h3 {
+  margin: 8px 0 0;
+  font-size: 14px;
+}
+
+.shell .net-hero {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.shell .net-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+}
+
+.shell .net-dot i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--brand) 20%, transparent);
+}
+
+.shell .net-dot.warn i {
+  background: var(--warning, #d08a2c);
+}
+
+.shell .net-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.shell .net-stats div {
+  display: grid;
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+}
+
+.shell .net-stats b {
+  font-size: 22px;
+}
+
+.shell .net-stats small {
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+.shell .net-bar {
+  display: flex;
+  overflow: hidden;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--panel-hover);
+}
+
+.shell .net-bar i {
+  display: block;
+  height: 100%;
+}
+
+.shell .net-kinds {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.shell .net-kinds li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shell .net-kinds li span:nth-child(2) {
+  flex: 1;
+}
+
+.shell .net-kinds em {
+  color: var(--text-soft);
+  font-style: normal;
+}
+
+.shell .net-kinds .sw {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.shell .k-everything {
+  background: var(--brand);
+}
+
+.shell .k-slice {
+  background: var(--kind-help, #4a7fd1);
+}
+
+.shell .k-light {
+  background: var(--kind-proposal, #8b9198);
+}
+
+.shell .k-phones {
+  background: var(--kind-meetup, #d08a2c);
+}
+
+.shell .k-seeds {
+  background: var(--kind-service, #8a5cc7);
+}
+
+.shell .k-hosted {
+  background: var(--text-soft);
+}
+
+.shell .net-meter {
+  overflow: hidden;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel-hover);
+}
+
+.shell .net-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--brand);
+}
+
+.shell .net-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--panel-border);
+  font-size: 14px;
+}
+
+.shell .net-row em {
+  color: var(--text-soft);
+  font-style: normal;
+  text-align: right;
+}
+
+.shell .net-row em.ok {
+  color: var(--brand-strong);
+}
+
+.shell .net-row em.warn {
+  color: var(--warning, #b7791f);
+}
+
+.shell .net-address {
+  overflow-wrap: anywhere;
+}
+
+.shell .net-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--panel-border);
+  font-size: 14px;
+}
+
+.shell .net-check:first-of-type {
+  border-top: 0;
+}
+
+.shell .net-check i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.shell .net-check i.done {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.shell .net-check small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+.shell .net-notice {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, #d08a2c 16%, var(--panel));
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .net-save {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand, var(--page-bg));
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shell .net-limit {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.shell .net-limit input {
+  width: 100%;
+  accent-color: var(--brand);
+}
+
+.shell .net-error {
+  color: var(--danger, #c8312f);
+}

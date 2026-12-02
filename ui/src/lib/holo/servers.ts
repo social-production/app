@@ -95,3 +95,26 @@ export async function shareServers(ws: AppWebsocket): Promise<void> {
   const heard = await call<Announced[]>('list_servers');
   await invoke<number>('remember_servers', { notes: heard.map((a) => a.note) });
 }
+
+/** What this desktop holds and how it's set (the Network page's This device tab, ADR 0132). */
+export interface DeviceStorage {
+  mode: 'light' | 'slice' | 'everything';
+  heldBytes: number;
+  limitGb: number | null;
+  /** Set by `SP_STORAGE` when the app started; the page can't change it. */
+  fixed: boolean;
+  version: string;
+}
+
+/** This desktop's storage, or null outside the app. */
+export function deviceStorage(): Promise<DeviceStorage | null> {
+  return invoke<DeviceStorage>('device_storage').catch(() => null);
+}
+
+/** Save the Storage choice and limit, then restart the app to apply it. */
+export async function setDeviceStorage(
+  mode: DeviceStorage['mode'],
+  limitGb: number | null,
+): Promise<void> {
+  await invoke<null>('set_device_storage', { mode, limitGb });
+}

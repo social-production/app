@@ -1,0 +1,81 @@
+<script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
+  import { resolve } from '$app/paths';
+  import NetworkOverview from '#lib/components/network/NetworkOverview.svelte';
+  import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
+  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import type { NetworkSummary } from '#lib/domain/network.ts';
+  import { explain } from '#lib/services/errors.ts';
+  import { inNativeApp, networkSummary } from '#lib/services/network.ts';
+  import { connection } from '#lib/stores/connection.svelte.ts';
+
+  import DeviceStorageCard from './DeviceStorageCard.svelte';
+  import NetworkServers from './NetworkServers.svelte';
+
+  import '#lib/components/styles/settings.css';
+
+  /**
+   * More › Network (mockup B, owner 2026-12-02; ADR 0132): the network's health for everyone,
+   * and on a desktop two more tabs, This device (Storage) and Help (bootstrap and relay).
+   */
+  type Tab = 'network' | 'device' | 'help';
+  const native = inNativeApp();
+  let tab = $state<Tab>('network');
+  let summary = $state<NetworkSummary | null>(null);
+  let error = $state<string>();
+  const hosted = $derived(!native && connection.current.status === 'connected');
+
+  $effect(() => {
+    networkSummary().then(
+      (s) => (summary = s),
+      (e: unknown) => (error = explain(e)),
+    );
+  });
+
+  const tabs: { value: Tab; label: string }[] = [
+    { value: 'network', label: 'Network' },
+    { value: 'device', label: 'This device' },
+    { value: 'help', label: 'Help' },
+  ];
+</script>
+
+<section class="network-page">
+  <header class="network-head">
+    <h1>{t('Network')}</h1>
+    <p>{t('How the network is doing, and what this device holds.')}</p>
+  </header>
+
+  {#if native}
+    <SegmentedChoice
+      value={tab}
+      ariaLabel={t('Network')}
+      options={tabs}
+      onChange={(v) => (tab = v)}
+    />
+  {:else if hosted}
+    <div class="net-notice">
+      <b>{t('Your account lives on a seed node.')}</b>
+      {t(
+        'Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network.',
+      )}
+      <a class="net-save" href={resolve('/about')}>{t('Get the app')}</a>
+    </div>
+  {/if}
+
+  {#if tab === 'network'}
+    {#if summary}
+      <NetworkOverview {summary} />
+    {:else if error}
+      <p class="net-error" role="alert">
+        {t('The network’s numbers aren’t available right now.')}
+        {error}
+      </p>
+    {:else}
+      <SkeletonRows count={3} />
+    {/if}
+  {:else if tab === 'device'}
+    <DeviceStorageCard />
+  {:else}
+    <NetworkServers />
+  {/if}
+</section>

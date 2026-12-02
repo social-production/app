@@ -154,6 +154,11 @@
 
     <nav class="utility-nav" aria-label={t('Utilities')}>
       {#if !p.compact}
+        <a
+          class:active-link={p.isActive('/network')}
+          class="utility-link"
+          href={resolve('/network')}>{t('Network')}</a
+        >
         <a class:active-link={p.isActive('/about')} class="utility-link" href={resolve('/about')}
           >{t('About')}</a
         >

@@ -54,3 +54,50 @@ pub fn folder_bytes(dir: &Path) -> u64 {
         })
         .sum()
 }
+
+/// The Network page's "This device" tab (ADR 0132).
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DeviceStorage {
+    pub mode: String,
+    pub held_bytes: u64,
+    /// "Use at most N GB" (ADR 0037); `None` means no limit.
+    pub limit_gb: Option<u32>,
+    /// Set by `SP_STORAGE`, so the page can't change it.
+    pub fixed: bool,
+    pub version: String,
+}
+
+fn data_dir(app: &tauri::AppHandle) -> Result<PathBuf, String> {
+    use tauri::Manager;
+    app.path()
+        .app_data_dir()
+        .map(|d| d.join("holochain"))
+        .map_err(|e| e.to_string())
+}
+
+/// What this device holds and how it's set.
+#[tauri::command]
+pub fn device_storage(app: tauri::AppHandle) -> Result<DeviceStorage, String> {
+    let dir = data_dir(&app)?;
+    Ok(DeviceStorage {
+        mode: storage::mode(&dir).name().into(),
+        held_bytes: folder_bytes(&dir),
+        limit_gb: storage::limit_gb(&dir),
+        fixed: std::env::var("SP_STORAGE").is_ok(),
+        version: env!("CARGO_PKG_VERSION").into(),
+    })
+}
+
+/// Save the Storage choice and limit, then restart (the mode decides what starts).
+#[tauri::command]
+pub fn set_device_storage(
+    app: tauri::AppHandle,
+    mode: String,
+    limit_gb: Option<u32>,
+) -> Result<(), String> {
+    let dir = data_dir(&app)?;
+    storage::save(&dir, &mode, limit_gb)?;
+    app.request_restart();
+    Ok(())
+}

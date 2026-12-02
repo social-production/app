@@ -1,13 +1,12 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { inNativeApp } from '#lib/services/network.ts';
+  import { resolve } from '$app/paths';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import AccountSettings from './AccountSettings.svelte';
   import AppearanceSettings from './AppearanceSettings.svelte';
   import DeviceSettings from './DeviceSettings.svelte';
   import FollowSettings from './FollowSettings.svelte';
-  import NetworkSettings from './NetworkSettings.svelte';
   import NotificationSettings from './NotificationSettings.svelte';
   import ProfileSettings from './ProfileSettings.svelte';
   import RegionalSettings from './RegionalSettings.svelte';
@@ -16,7 +15,6 @@
 
   /** web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account). */
   let requestCount = $state(0);
-  const native = inNativeApp();
   const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
 </script>
 
@@ -29,9 +27,8 @@
       <a class="nav-item" href="#settings-regional">{t('Regional')}</a>
       <a class="nav-item" href="#settings-notifications">{t('Notifications')}</a>
       <a class="nav-item" href="#settings-devices">{t('Devices')}</a>
-      {#if native}
-        <a class="nav-item" href="#settings-network">{t('Network')}</a>
-      {/if}
+      <!-- The network's servers and Help moved to the Network page (ADR 0132). -->
+      <a class="nav-item" href={resolve('/network')}>{t('Network')}</a>
       {#if requestCount > 0}
         <a class="nav-item" href="#settings-follow-requests">{t('Follow requests')}</a>
       {/if}
@@ -51,7 +48,6 @@
         <RegionalSettings {me} />
         <NotificationSettings />
         <DeviceSettings {me} />
-        <NetworkSettings />
         <FollowSettings {me} onRequests={(n) => (requestCount = n)} />
         <AccountSettings {me} />
       {/if}
