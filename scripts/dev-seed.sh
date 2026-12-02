@@ -21,7 +21,8 @@ dev, root = sys.argv[1], sys.argv[2]
 founders = json.load(open(f"{root}/tests/e2e/fixtures/dev-founders.json"))
 dna = open(f"{root}/dnas/directory/dna.yaml").read().replace("../../target", f"{root}/target")
 block = "".join(f"      - name: {f['name']}\n        agent: {f['agent']}\n" for f in founders)
-dna = re.sub(r"(    founders:\n)(      - name: .*\n        agent: .*\n)+", lambda m: m.group(1) + block, dna)
+# The launch DNA lists none (`founders: []`, ADR 0135); test networks list some.
+dna = re.sub(r"    founders:( \[\])?\n(      - name: .*\n        agent: .*\n)*", lambda m: "    founders:\n" + block, dna)
 open(f"{dev}/directory/dna.yaml", "w").write(dna)
 happ = open(f"{root}/happ/happ.yaml").read()
 happ = happ.replace("../dnas/directory/sp_directory.dna", f"{dev}/directory/sp_directory.dna")
