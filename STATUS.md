@@ -182,6 +182,17 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02, ~8:30 pm Melbourne): what merged tonight, live checks
+- #395 (version, data held, reset guard), #396 (migrate zome + Holochain 0.7 `dht-<dna>.db` count), #397
+  (driver), #398 (Decline for service members) are all merged and green.
+- **Live, 8:29 pm:** `/index/network` shows version 0.0.1, but **data held still reads 0**. Unknown whether the
+  seed had redeployed with #396 (it announces on start, then hourly). Check `totalBytes` again; if it is still 0
+  after a seed restart, log `current_apps()`'s DNA count and list the seed's `databases` folder names.
+- **Decline, live (founder one, 390 light + dark):** the rubbish service's Requests sheet: tap a card open, then
+  Plan request / Decline; Decline opens the optional reason, then Keep it / Decline request. The duplicate
+  "old mattress" request by priya_r is now Declined, with the reason "A duplicate of the earlier mattress
+  request; that one is booked." Request cards show times in the device's zone (UTC in headless Chromium).
+
 ## START HERE (2026-12-02 night, cloud session): data survives resets, first half (ADR 0131)
 - `crates/sp_migrate` (39-byte hashes swapped in place in entry bytes and link tags; action and DNA hashes must
   be known, unknown entry hashes stay since anchors are content hashes), `zomes/migrate/coordinator` in all three
