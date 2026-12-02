@@ -182,6 +182,29 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-02 evening, cloud session): network wiped and reseeded as a Melbourne economy
+- **Merged:** #386 (Take part tabs never re-open an activity; calm network error, option B
+  https://claude.ai/artifact/BbxnrJ6L5cZN3ypxeCe3nk, with quiet retries 1/2/4 s and on `online`), #387 (**wipe**: a
+  `wipe: "2026-12-02"` property in all three dna.yaml; new hashes live 2:55 pm), #388 (Code tab keeps "+ Propose a change"
+  under open pull requests; before, a second PR could only start from the Activities calendar's Add).
+- **Reseeded** with `tests/e2e/demo-economy.mjs` (+ `demo/economy.mjs`; `demo-economy-fixup.mjs` redid the steps the
+  first run missed). Owner's brief: a real-looking economy, no fixed roles (people have personalities; anyone does anything).
+  - Founders: the four in dna.yaml; `founders.cjs` named the dev founders ann_founder/bob_founder and vouched maya_k, tomas_b,
+    priya_r (Full, moderators), sam_w, ngaio_t. **jun_l and dee_m are unvouched**: the founders hit the weekly vouch limit.
+    New people's phrases are in the scratchpad's demo-accounts.json (copies: .keep/.pre-wipe).
+  - Channels #neighbourhood #skate #transport #software #gardening #theory #jokes; private community brunswick-housing-coop.
+  - Coburg Lake skatepark (Plan, plan vote open, chat); Inner North street and rubbish removal (service, Thursday round,
+    3 requests: Priya's mattress request is in **twice**, a request can only be planned, not declined); Northside bike
+    couriers (service, Saturday dispatch, a meals request); Courier routes app (software, 2 open PRs); Fitzroy repair map
+    (software + Mapping night); Footscray community kitchen (left in **Distribution Plan**, which needs a distribution plan
+    before Activity); Brunswick tool library bookings (software service); links skatepark↔rubbish, couriers↔kitchen,
+    couriers↔routes; Skatepark design night (event) and Value form reading group (Thursday meetup); proposals: Carlton
+    mural, Richmond bike lane count, Northcote pollinator strip; requests: couch Brunswick→Coburg, lift to RMH; threads
+    "Value-form Marxism vs traditional (worldview) Marxism" (#theory, comments + reply) and weekly vs fortnightly rubbish;
+    two joke posts, three photo posts (two with two photos); DMs maya↔tomas; group chat "Skatepark crew".
+- **The owner and their wife need to set usernames again** (the wipe cleared hosted names and vouches).
+- Smoked live as maya_k: Global feed (skatepark card, Jun's two-photo post, kitchen), map near Fitzroy (one cluster of 12).
+
 ## START HERE (2026-12-02 late afternoon, cloud session): map stacks and pin pictures (PR #384, live ~2:10 pm)
 - Owner: pin numbers were confusing (a round count zoomed in, a badge on a pin only selected it, and the
   others at one spot couldn't be reached). Mockup https://claude.ai/artifact/T5aoHE5VjqdWakrR9YsLE1, option B.
