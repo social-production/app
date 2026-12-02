@@ -7,6 +7,9 @@ integrity:
   # Part of the DNA hash: changing anything here starts a new network.
   properties:
     kind: directory
+    # The test network's data wipes: changing this starts all three networks empty (the
+    # owner's 2026-12-02 wipe and reseed). Remove at launch with the test founders.
+    wipe: "2026-12-02"
     # Founders start with Full standing so the vouch chain can begin
     # (docs/GOVERNANCE.md#standing). Test network founders (2026-10-18); the real
     # launch uses fresh keys for a fresh network. The two test founders are
