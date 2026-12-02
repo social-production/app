@@ -203,9 +203,28 @@
 }
 
 .shell .activity-ui .agenda-row:hover,
-.shell .activity-ui .agenda-row:focus-visible,
-.shell .activity-ui .activity-card-shell.agenda.highlighted .agenda-row {
+.shell .activity-ui .agenda-row:focus-visible {
   background: color-mix(in srgb, var(--brand-soft) 70%, var(--panel-hover));
+}
+
+/* An activity opened from a link or the map is marked like a linked reply in a thread: a ring
+   that pulses once, the card's own colour kept (owner, 2026-12-02: the green fill was ugly). */
+.shell .activity-ui .activity-card-shell.agenda.highlighted .agenda-row:not(:hover) {
+  background: var(--panel-hover);
+}
+
+.shell .activity-ui .activity-card-shell.agenda.highlighted {
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 2px var(--brand),
+    0 0 0 6px color-mix(in srgb, var(--brand) 18%, transparent);
+  animation: linked-pulse 1.6s ease-out 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell .activity-ui .activity-card-shell.agenda.highlighted {
+    animation: none;
+  }
 }
 
 .shell .activity-ui .agenda-time {

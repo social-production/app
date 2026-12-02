@@ -45,20 +45,23 @@
     (e.currentTarget.querySelector('input') as HTMLInputElement | null)?.blur();
   }}
 >
-  <span>{t('Other distance')}</span>
-  <input
-    type="text"
-    inputmode="numeric"
-    enterkeyhint="done"
-    aria-label={t('Other distance in km')}
-    placeholder="—"
-    value={shown}
-    onfocus={() => {
-      draft = custom ? value : '';
-      editing = true;
-    }}
-    oninput={(e) => (draft = e.currentTarget.value)}
-    onblur={commit}
-  />
-  <span>{t('km')}</span>
+  <!-- The whole row is the field: a tap anywhere on it types the distance (owner, 2026-12-02). -->
+  <label class="radius-other-hit">
+    <span>{t('Other distance')}</span>
+    <input
+      type="text"
+      inputmode="numeric"
+      enterkeyhint="done"
+      aria-label={t('Other distance in km')}
+      placeholder="—"
+      value={shown}
+      onfocus={() => {
+        draft = custom ? value : '';
+        editing = true;
+      }}
+      oninput={(e) => (draft = e.currentTarget.value)}
+      onblur={commit}
+    />
+    <span>{t('km')}</span>
+  </label>
 </form>
