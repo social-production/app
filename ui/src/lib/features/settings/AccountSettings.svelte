@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import LeaveSummary from '#lib/components/account/LeaveSummary.svelte';
   import CopyKey from '#lib/components/CopyKey.svelte';
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
@@ -123,10 +124,9 @@
     <SettingPanel
       label={t('Deactivate account')}
       value=""
-      hint={t(
-        'You will be signed out and cannot sign in again. Posts, threads, and vouches stay under this username.',
-      )}
+      hint={t('Closes your account for good. Here is exactly what goes and what stays.')}
     >
+      <LeaveSummary />
       <input
         autocomplete="off"
         bind:value={confirmName}

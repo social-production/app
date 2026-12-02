@@ -286,6 +286,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/account/`
 
 - `CommunityAgreement.svelte`: The community agreement's points, numbered (ADR 0133), for sign-up and About.
+- `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
 
 #### `ui/src/lib/components/activities/`
 
@@ -858,6 +859,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `invites.css`: Invites as drawn (Invites, Help Requests and Software Screens, 1):
 - `item.css`: A post or thread page's own item (ADR 0100):
 - `itemplain.css`: Detail Pages Cleanup §3–4 and Profiles and Comments §4, as drawn (owner, 17 Nov:
+- `leave.css`: Deactivate account: what goes and what stays (ADR 0133, mockup "Leaving").
 - `linkcomposer.css`: Link a project in the create flows' look (Owner Notes Mockups §5):
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
 - `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
