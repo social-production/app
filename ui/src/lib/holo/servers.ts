@@ -118,3 +118,21 @@ export async function setDeviceStorage(
 ): Promise<void> {
   await invoke<null>('set_device_storage', { mode, limitGb });
 }
+
+/** Whether this desktop has a newer version to install (LAUNCH.md §4). */
+export interface UpdateState {
+  current: string;
+  available: string | null;
+  /** False for builds without the update key, which never update themselves. */
+  enabled: boolean;
+}
+
+/** This desktop's update state, or null outside the app (or if the check failed). */
+export function checkUpdate(): Promise<UpdateState | null> {
+  return invoke<UpdateState>('check_update').catch(() => null);
+}
+
+/** Download the newer version, verify its signature, install it and restart. */
+export async function installUpdate(): Promise<void> {
+  await invoke<null>('install_update');
+}

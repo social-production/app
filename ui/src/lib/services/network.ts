@@ -1,8 +1,10 @@
 /** This device's bootstrap/relay servers, in the desktop app (ADR 0091). */
 export {
+  checkUpdate,
   deviceStorage,
   helpNetworkState,
   inNativeApp,
+  installUpdate,
   networkServers,
   resetNetworkServer,
   saveNetworkServer,
@@ -13,6 +15,7 @@ export {
   type HelpState,
   type NetworkServer,
   type NetworkServers,
+  type UpdateState,
 } from '#lib/holo/index.ts';
 
 import { networkIndex } from '#lib/holo/index.ts';

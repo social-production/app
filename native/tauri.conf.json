@@ -23,6 +23,15 @@
     ],
     "iOS": {
       "minimumSystemVersion": "13.0"
+    },
+    "createUpdaterArtifacts": true
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/social-production/app/releases/download/desktop-latest/latest.json"
+      ],
+      "pubkey": ""
     }
   }
 }
