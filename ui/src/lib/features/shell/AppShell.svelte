@@ -35,7 +35,7 @@
   import { provideShellContexts } from './shellContexts.ts';
   import RightRailPanel from './RightRailPanel.svelte';
   import ScopeDiscoverSheet from './ScopeDiscoverSheet.svelte';
-  import { isFeedSurface, ScrollChrome } from './scrollChrome.svelte.ts';
+  import { isFeedSurface, ScrollChrome, slidesBars } from './scrollChrome.svelte.ts';
   import '#lib/components/shell/shell.css';
   import '#lib/components/styles/additions.css';
   import '#lib/components/styles/ux/index.css';
@@ -148,7 +148,7 @@
   const toggleCreate = (): void => void ((moreOpen = false), (createOpen = !createOpen));
   // Phone feeds slide the bars away while you scroll down (scrollChrome.svelte.ts).
   const scroll = new ScrollChrome(() => ({
-    on: compact && feed && !immersive,
+    on: compact && !authSurface && !map.open && slidesBars(page.url.pathname) && !immersive,
     path: page.url.pathname,
   }));
   const slid = $derived(scroll.hidden && !leftOpen && !rightOpen && !moreOpen);
