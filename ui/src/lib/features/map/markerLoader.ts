@@ -140,8 +140,9 @@ export class MarkerLoader {
       onMissing(request.label);
       return false;
     }
-    // A global radius would leave the camera on the whole world; look around the place.
-    if (this.s.radiusKm === GLOBAL_RADIUS_VALUE) this.s.radiusKm = '10';
+    // Opened from a page or card: look close around the place, 2 km (owner, 2026-12-02). The
+    // saved radius is untouched until the person changes it.
+    this.s.radiusKm = '2';
     await this.applyAnchor({ ...place, displayLabel: request.label }, { persist: false });
     // Opened from a card or page: that thing's own pin opens selected, card and all.
     const select = request.select;

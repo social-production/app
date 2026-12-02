@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { shareLink } from '#lib/components/overlay/shareLink.ts';
   import { t } from '#lib/i18n/index.ts';
   import { inZone } from '#lib/domain/zone.ts';
   import type { Snippet } from 'svelte';
@@ -78,12 +79,26 @@
     if (!map || event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
     open = false;
-    map.show(a.place);
+    // The page's own pin opens selected, with its next session (owner, 2026-12-02).
+    map.show(a.place, location.pathname);
   }
 
-  /** web's shareLink: the system share sheet, else the link copied. */
+  /** The app's share sheet, as on feed cards (owner, 2026-12-02); outside the shell, web's
+   * shareLink: the device's share sheet, else the link copied. */
+  const sheet = shareLink();
   async function share(): Promise<void> {
-    const url = `${location.origin}${location.pathname}?activity=${a.id}`;
+    const path = `${location.pathname}?activity=${a.id}`;
+    if (sheet) {
+      // One sheet at a time: the share panel would open under the activity's.
+      open = false;
+      sheet.open({
+        kind: location.pathname.startsWith('/events/') ? 'event' : 'project',
+        title: a.title,
+        path,
+      });
+      return;
+    }
+    const url = `${location.origin}${path}`;
     try {
       if (navigator.share) await navigator.share({ url, title: a.title });
       else {
