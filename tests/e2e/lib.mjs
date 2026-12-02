@@ -99,10 +99,17 @@ export async function signUp(page, name) {
   return words;
 }
 
+/** A device that hasn't accepted the community agreement asks on the log-in form (ADR 0133). */
+export async function agreeIfAsked(page) {
+  const box = page.getByLabel('I agree to the community agreement');
+  if (await box.count()) await box.check();
+}
+
 export async function phraseSignIn(page, words) {
   await onboarding(page);
   await page.getByRole('tab', { name: 'Log in' }).click();
   await page.getByLabel('Recovery phrase').fill(words.join(' '));
+  await agreeIfAsked(page);
   await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await signedIn(page);
   await page.waitForURL((url) => !url.pathname.startsWith('/onboarding'));

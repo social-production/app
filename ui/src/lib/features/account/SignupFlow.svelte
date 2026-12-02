@@ -10,8 +10,8 @@
   } from '#lib/services/account.ts';
   import { explain } from '#lib/services/errors.ts';
   import CommunityAgreement from '#lib/components/account/CommunityAgreement.svelte';
-  import { AGREEMENT_VERSION } from '#lib/domain/agreement.ts';
 
+  import { rememberAgreement } from './agreement.ts';
   import ProgressSteps from './ProgressSteps.svelte';
 
   const words = newPhrase();
@@ -41,12 +41,7 @@
   );
 
   async function finish(): Promise<void> {
-    // Accepting is remembered on this device, not the network (ADR 0133): no reset to reword.
-    try {
-      localStorage.setItem('sp.agreement', String(AGREEMENT_VERSION));
-    } catch {
-      // private mode: nothing to remember
-    }
+    rememberAgreement();
     step = 'working';
     error = undefined;
     try {
