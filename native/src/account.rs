@@ -64,6 +64,7 @@ pub async fn open_account(
     if find(&runtime).await?.is_some() {
         return Err("This device already has an account. Sign out first.".into());
     }
+    let _opening = Opening::start();
     let agent = import(&runtime, seed).await?;
     install(&runtime, &agent, restore).await?;
     Box::pin(settle(&runtime)).await?;
@@ -74,6 +75,26 @@ pub async fn open_account(
     Box::pin(bind(&app, &window)).await?;
     let agent = holo_hash::AgentPubKeyB64::from(agent).to_string();
     Ok(Opened { agent })
+}
+
+/// Set while an account is being created or restored (ADR 0128): nothing else may write to its
+/// chain then, or a log-in could fork it (`nodes::start_light` waits).
+pub static OPENING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// Holds `OPENING` for the length of `open_account`, however it ends.
+struct Opening;
+
+impl Opening {
+    fn start() -> Self {
+        OPENING.store(true, std::sync::atomic::Ordering::SeqCst);
+        Self
+    }
+}
+
+impl Drop for Opening {
+    fn drop(&mut self) {
+        OPENING.store(false, std::sync::atomic::Ordering::SeqCst);
+    }
 }
 
 /// Remove the account from this device (its chain stays on the network; the words bring it
