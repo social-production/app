@@ -28,7 +28,8 @@ export async function activity(page, url, { title, role = 'Helping hands', note,
   const item = page.locator('.phase-menu-item', { hasText: 'Activity' });
   if (await item.count()) await item.first().click();
   await createActivity(page, { title, usual: true, stage: true, role, note, start, end });
-  await page.getByRole('heading', { name: title }).first().waitFor({ timeout: 90_000 });
+  // The agenda row names it (not a heading).
+  await page.getByText(title).first().waitFor({ timeout: 90_000 });
 }
 
 /** A pull request on the software space at `url`. */
