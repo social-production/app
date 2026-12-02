@@ -84,14 +84,27 @@ Owner's rules (2 Dec):
 - Still to discuss: by need, and standing orders. Not offered: anything priced or weighted by
   hours worked.
 - The rule shows on the project's Take part tab with the queue or the draw, so it's clear.
-- **Mockup (2 Dec), for the owner:** https://claude.ai/artifact/BrhGTeMNNDexmZVQLzaHLB. The rule is
+- **Mockup approved (owner, 2 Dec):** https://claude.ai/artifact/BrhGTeMNNDexmZVQLzaHLB. The rule is
   part of the Distribution plan members vote on; the lottery's draw is seeded from the hash of all
   entries, so every member's app gets the same winners; rotation puts last time's misses first.
+
+**What can be distributed today (owner, 2 Dec).** Asset holding and tracking don't exist yet: a
+project can't hold money or means of production, so there is no way to fund inputs. Until that
+is designed, distribution is in practice limited to:
+- software and other digital work (simply published);
+- informal goods and help that volunteers bring themselves (food, shelter, tools they own).
+The rules above apply to those now; anything bought with pooled resources waits for assets.
+
+## 6a. Asset holding and tracking (to discuss with the owner, 3 Dec)
+How a project holds and accounts for money and means of production: what it owns and who looks
+after it, how inputs are funded and spent, how members see every movement, and how this fits
+"nothing priced or weighted by hours worked". **Decide** in a long discussion before any design;
+then an ADR, a mockup, and where it sits in the launch order.
 
 ## 7. Before inviting the group
 - Desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
 - Terms people accept at sign-up; deleting your account in the app; blocking a person works.
-  **2 Dec:** none existed (deactivation did). Mockup and ADR 0133 (proposed) await the owner:
+  **2 Dec:** none existed (deactivation did). Mockup and ADR 0133 **approved** (without "hate"):
   https://claude.ai/artifact/LeWUKdxsAYNN6eqEQQU4Y3. Blocking needs a new private entry, so it
   ships with the launch reset (§3); terms and the Leave page need none. Gap: the seed keeps a
   deactivated browser account's keys and chats.
