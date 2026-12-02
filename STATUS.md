@@ -87,6 +87,7 @@ The owner's list of 2026-11-15. They are references, not gospel: the built scree
 on since, and later owner answers in this file win. Read them with the Artifact tool
 (`action: read`, `path: "index.html"`, then strip `data:` images; a Design canvas keeps its
 frames under `project/*.dc.html`).
+0. **About and Network (2026-12-02, approved: A, goal 10)**: https://claude.ai/artifact/6G5s9UkL4Xt41BaMyFWFre
 0. **Owner Notes Mockups (2026-11-24 overnight, waiting for answers)**:
    https://claude.ai/artifact/Q2Ror2gkjt9TAqHcpNknmB (§1–11 of the 23 Nov notes).
 0. **Loading, Region and Sign-up Fixes (2026-11-17, approved 12:55 am: "Artifacts look
@@ -182,6 +183,25 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-03, ~1 am Melbourne): founders, About and Network, log-in agreement
+- **Merged:** #411 (the agreement says members vote on reported posts: "no moderator hides posts", owner;
+  `AGREEMENT_VERSION` 2), #412 (LAUNCH.md: the first two accounts are founders; the launch starts fresh, nothing
+  transfers), #413 (About and Network slide their bars away on scroll), #414 (log-in shows the agreement on a device
+  that hasn't accepted the current version; tests tick it with `agreeIfAsked`), #415 (`GET /founding-key`: the
+  seed's archivist key), #416 (About mockup A: tabs as a dock with icons, card definitions written for the cards;
+  Network counts always-on computers, heard in 150+ of the last 168 hours, with a goal of 10, owner's number).
+- **Mockup approved:** https://claude.ai/artifact/6G5s9UkL4Xt41BaMyFWFre (About A; Network with 10, not 3).
+- **Founders (ADR 0135), on `claude/launch-dna`, NOT merged:** it's an integrity change, so it merges with the
+  launch reset. The launch DNA names the seed's key (`founding_key`) and `founding_seats: 2`; the seed seats the
+  first two browser sign-ups (`identity.give_founding_seat`, from `/account/open` signup); integrity counts seats on
+  the seed's own chain; `StandingProof::Seat`. Scenario `tests/scenarios/tests/founding.rs`. Still to do on that
+  branch before launch: write the key from `/founding-key` into `dnas/directory/dna.yaml`, drop the test founders
+  and the three `wipe` markers, run `scripts/check-dna-hashes.sh --write`.
+- **Launch reset still to build:** chats checking the invitation at join (D5 gap 1), deactivation's reader rules
+  (D2), blocking's `Block` entry (ADR 0133). Owner: nothing transfers at launch, so the migration driver is for the
+  first reset after launch.
+- **Tomorrow with the owner:** the asset-holding discussion (LAUNCH.md §6a; questions in the chat of 3 Dec).
+
 ## START HERE (2026-12-02, midnight Melbourne): owner's decisions, sign-up agreement live, desktop smoke lesson
 - **Owner approved** blocking, terms and leaving (ADR 0133 accepted), with one change: the agreement says **"no
   threats and no harassment", never "hate"** (too broad, a door to censorship). Distribution rules approved,
