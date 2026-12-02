@@ -1,0 +1,53 @@
+/* Deactivate account: what goes and what stays (ADR 0133, mockup "Leaving"). */
+.leave-summary {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.leave-summary h4 {
+  margin: 6px 0 0;
+  color: var(--text-main);
+  font-size: 14px;
+}
+
+.leave-summary ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leave-summary li {
+  display: flex;
+  gap: 10px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.leave-summary li i {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.leave-summary li.go i {
+  background: color-mix(in srgb, var(--danger) 16%, transparent);
+  color: var(--danger);
+}
+
+.leave-summary p {
+  margin: 4px 0 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
