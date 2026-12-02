@@ -44,6 +44,7 @@ Every change below needs a reset anyway, so they ship together, once:
 - Real founder keys replace the test founders (whose phrases are public in the repo).
 - Chats check the invitation when someone joins (D5 gap 1).
 - Deactivation's reader rules (D2).
+- Blocking's private `Block` entry (ADR 0133), if the owner approves it.
 - The `wipe` marker in the three dna.yaml files goes.
 - Distribution rules (section 6), if their records are integrity data.
 - **Decide:** who the launch founders are.
@@ -84,8 +85,16 @@ Owner's rules (2 Dec):
 ## 7. Before inviting the group
 - Desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
 - Terms people accept at sign-up; deleting your account in the app; blocking a person works.
-- Requests can be withdrawn by the asker and declined by members (the reseed found neither).
-- The weekly vouch limit fits a group joining at once.
+  **2 Dec:** none existed (deactivation did). Mockup and ADR 0133 (proposed) await the owner:
+  https://claude.ai/artifact/LeWUKdxsAYNN6eqEQQU4Y3. Blocking needs a new private entry, so it
+  ships with the launch reset (§3); terms and the Leave page need none. Gap: the seed keeps a
+  deactivated browser account's keys and chats.
+- Service members can decline a request (done 2 Dec, #398; askers could already cancel).
+- The weekly vouch limit fits a group joining at once. **Checked 2 Dec: it fits.** The cap is 5
+  vouches per person per 30 days (`sp_governance::VOUCH_CAP`), and Full takes 2. Four founders
+  make 10 people Full; those 10 can vouch 50 more at once, so a group of 30–40 is all Full in two
+  rounds. Everyone votes from day one anyway (ADR 0118); Full adds vouching, bot marks and lifts
+  the new-member cap of 10 things a week. No change needed.
 - Real-phone checks: QR camera, iOS Safari install, Android.
 - A second gateway while browser accounts remain (hosted agents use the seed's memory).
 
