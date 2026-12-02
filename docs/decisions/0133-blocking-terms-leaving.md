@@ -24,7 +24,8 @@ of these has to promise only what the network can keep.
 - Spaces they're in still show; votes are untouched (theirs count, yours count). They aren't told.
 - From a profile's ⋯ menu ("Block rex_q"), with a sheet that says what it does and what it can't
   (they can still read what's public). Settings › Blocked people lists and unblocks. Reporting
-  stays separate: it goes to the elected moderators (ADR 0071, 0095).
+  stays separate: members vote on each report (ADR 0071); no moderator hides posts (owner,
+  2026-12-02).
 
 **Terms: a short community agreement at sign-up.** Two layouts for the owner: (A) a step before
 Create account with five points and a checkbox, or (B) one checkbox on the sign-up form linking
@@ -48,6 +49,6 @@ them for good." Lair keeps the key itself (it never deletes), unusable with noth
 
 ## Consequences
 - Blocking hides, it doesn't protect from someone determined: they can make another account. The
-  bot marks and moderators are what handle that.
+  bot marks and member-voted reports are what handle that.
 - Folding content away is done by each reader's app, so a blocked person's content still reaches
   everyone else as before.
