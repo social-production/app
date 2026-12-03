@@ -4,6 +4,7 @@
 //! ordinary proposals (`governance::propose` with `ProposalKind::Asset`); `read.rs` replays them.
 
 mod decisions;
+mod funds;
 mod read;
 mod requests;
 
@@ -11,7 +12,8 @@ use hdk::prelude::*;
 use project_integrity::{Asset, Donation, EntryTypes, Fund, HandOver, LinkTypes, Receipt};
 use space_scope::{enter, guest, touch, In};
 
-pub use read::{AssetView, FundView, PaymentView};
+pub use funds::FundView;
+pub use read::{AssetView, PaymentView};
 pub use requests::RequestView;
 
 /// Record an asset in the current space (its manager). It counts once a vote takes it in.
@@ -93,7 +95,7 @@ pub fn inventory(call: In<()>) -> ExternResult<Vec<AssetView>> {
 #[hdk_extern]
 pub fn funds(call: In<()>) -> ExternResult<Vec<FundView>> {
     enter(call)?;
-    read::funds()
+    funds::funds()
 }
 
 /// One fund's payments and refunds, oldest first.

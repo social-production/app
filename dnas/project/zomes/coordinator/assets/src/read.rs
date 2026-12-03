@@ -1,14 +1,11 @@
-//! Reading assets and funds back with where they stand (ADR 0136): a fund's stage and bar from
-//! its payments and both spaces' decisions (`sp_asset::fund`), an asset's from its manager's.
+//! Reading assets and payments back (ADR 0136): an asset's standing from its manager's
+//! decisions. Funds are in `funds.rs`.
 
 use hdk::prelude::*;
-use project_integrity::{
-    Asset, AssetMotion, AssetSource, Donation, Donor, Fund, LinkTypes, Receipt,
-};
-use sp_asset::fund::{band, stage, Band, Facts, Stage};
+use project_integrity::{Asset, AssetMotion, AssetSource, Donation, Donor, LinkTypes};
 use sp_governance::Verdict;
 
-use crate::decisions::{self, sides, Decision};
+use crate::decisions;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct AssetView {
@@ -24,23 +21,6 @@ pub struct AssetView {
 }
 
 #[derive(Serialize, Deserialize, Debug)]
-pub struct FundView {
-    pub id: ActionHash,
-    pub fund: Fund,
-    pub author: AgentPubKey,
-    pub created_at: Timestamp,
-    /// The total after any passed resize.
-    pub total: u64,
-    pub raised: u64,
-    pub donors: u32,
-    /// `proposed`, `raising`, `buying`, `check_receipt`, `done`, `refunded` or `rejected`.
-    pub stage: String,
-    /// `low`, `mid`, `high` or `full`: the bar's colour.
-    pub band: String,
-    pub receipt: Option<ActionHash>,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
 pub struct PaymentView {
     pub id: ActionHash,
     pub by: AgentPubKey,
@@ -52,7 +32,7 @@ pub struct PaymentView {
     pub refund_of: Option<ActionHash>,
 }
 
-fn records<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
+pub fn records<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     base: impl Into<AnyLinkableHash>,
     link_type: LinkTypes,
 ) -> ExternResult<Vec<(ActionHash, AgentPubKey, Timestamp, T)>> {
@@ -93,91 +73,6 @@ pub fn payments(fund: &ActionHash) -> ExternResult<Vec<PaymentView>> {
             refund_of: d.refund_of,
         })
         .collect())
-}
-
-pub fn funds() -> ExternResult<Vec<FundView>> {
-    let now = sys_time()?.as_micros();
-    let mut out = Vec::new();
-    for (id, author, created_at, fund) in records::<Fund>(space_scope::base()?, LinkTypes::Funds)? {
-        out.push(fund_view(id, author, created_at, fund, now)?);
-    }
-    out.reverse();
-    Ok(out)
-}
-
-fn fund_view(
-    id: ActionHash,
-    author: AgentPubKey,
-    created_at: Timestamp,
-    fund: Fund,
-    now: i64,
-) -> ExternResult<FundView> {
-    let both = if fund.space == fund.manager {
-        vec![decisions::of(&fund.space)?]
-    } else {
-        vec![decisions::of(&fund.space)?, decisions::of(&fund.manager)?]
-    };
-    let paid = payments(&id)?;
-    let gross: u64 = paid
-        .iter()
-        .filter(|p| p.refund_of.is_none())
-        .map(|p| p.amount)
-        .sum();
-    let back: u64 = paid
-        .iter()
-        .filter(|p| p.refund_of.is_some())
-        .map(|p| p.amount)
-        .sum();
-    let donors =
-        u32::try_from(paid.iter().filter(|p| p.refund_of.is_none()).count()).unwrap_or(u32::MAX);
-    let total = resized(&both, &id).unwrap_or(fund.total);
-    let receipts = records::<Receipt>(id.clone(), LinkTypes::AssetHistory)?;
-    let receipt = receipts.last().map(|r| r.0.clone());
-    let receipt_approved = receipt.as_ref().is_some_and(|r| {
-        sides(
-            &both,
-            |m| matches!(m, AssetMotion::Receipt { receipt } if receipt == r),
-        ) == Some(true)
-    });
-    let facts = Facts {
-        approved: sides(
-            &both,
-            |m| matches!(m, AssetMotion::Fund { fund, .. } if fund == &id),
-        ),
-        raised: gross.saturating_sub(back),
-        total,
-        deadline: fund.deadline.as_micros(),
-        receipt_posted: receipt.is_some(),
-        receipt_approved,
-    };
-    Ok(FundView {
-        id,
-        fund,
-        author,
-        created_at,
-        total,
-        raised: facts.raised,
-        donors,
-        stage: stage_id(stage(facts, now)).into(),
-        band: band_id(band(facts.raised, total)).into(),
-        receipt,
-    })
-}
-
-/// The newest passed resize of `fund` on any side.
-fn resized(sides: &[Vec<Decision>], fund: &ActionHash) -> Option<u64> {
-    sides
-        .iter()
-        .flatten()
-        .filter(|d| d.status == Verdict::Passed)
-        .filter_map(|d| match d.motion() {
-            Some(AssetMotion::Resize { fund: f, total, .. }) if f == fund => {
-                Some((d.closed_at, *total))
-            }
-            _ => None,
-        })
-        .max_by_key(|(at, _)| *at)
-        .map(|(_, total)| total)
 }
 
 pub fn inventory() -> ExternResult<Vec<AssetView>> {
@@ -233,25 +128,4 @@ pub fn inventory() -> ExternResult<Vec<AssetView>> {
         });
     }
     Ok(out)
-}
-
-fn stage_id(s: Stage) -> &'static str {
-    match s {
-        Stage::Proposed => "proposed",
-        Stage::Raising => "raising",
-        Stage::Buying => "buying",
-        Stage::CheckReceipt => "check_receipt",
-        Stage::Done => "done",
-        Stage::Refunded => "refunded",
-        Stage::Rejected => "rejected",
-    }
-}
-
-fn band_id(b: Band) -> &'static str {
-    match b {
-        Band::Low => "low",
-        Band::Mid => "mid",
-        Band::High => "high",
-        Band::Full => "full",
-    }
 }

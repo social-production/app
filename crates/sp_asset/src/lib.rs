@@ -3,6 +3,7 @@
 
 pub mod fund;
 pub mod holding;
+pub mod refund;
 pub mod request;
 
 /// Longest item, asset or holding body name.

@@ -1,13 +1,14 @@
 //! Funds (ADR 0136): a fund is approved, paid in full (one payment recorded once, a private
-//! donor's name sealed), bought, and its receipt approved, which makes the asset count; donated
-//! goods count once members accept them.
+//! donor's name sealed), its price lowered and the surplus refunded to the newest donor, bought,
+//! and its receipt approved, which makes the asset count; donated goods count once members
+//! accept them.
 
 use holochain::prelude::*;
 
 mod common;
 
 use common::assets::{
-    Asset, AssetView, Donation, Donor, Fund, FundView, Motion, ProposalKind, Receipt, Source,
+    Asset, AssetView, Donation, Donor, Fund, FundView, Motion, Owed, ProposalKind, Receipt, Source,
     VoteInput,
 };
 use common::net::Net;
@@ -29,14 +30,15 @@ async fn a_fund_is_approved_paid_bought_and_becomes_an_asset() {
         membership: m0.expect("the founder is a member"),
         holder: ActionHash::from_raw_36(vec![7; 36]),
     };
-    let id = raise(&net, &s).await;
+    let (id, newest) = raise(&net, &s).await;
+    shrink(&net, &id, newest).await;
     let receipt = buy(&net, &id).await;
     record(&net, &s, id, receipt).await;
     net.shut_down().await;
 }
 
-/// Start, approve and fill the fund.
-async fn raise(net: &Net, s: &Setup) -> ActionHash {
+/// Start, approve and fill the fund; returns it and its newest donation.
+async fn raise(net: &Net, s: &Setup) -> (ActionHash, ActionHash) {
     let fund = |deadline: i64| Fund {
         space: s.space.clone(),
         membership: s.membership.clone(),
@@ -76,16 +78,49 @@ async fn raise(net: &Net, s: &Setup) -> ActionHash {
         .await;
     assert!(again.is_err(), "one payment is recorded once");
     assert_eq!(stage(net).await, ("raising".into(), "high".into(), 30_000));
-    pay(net, 0, &id, 10_000, Donor::Private(vec![1, 2, 3]), "pi_2").await;
+    let newest = pay(net, 0, &id, 10_000, Donor::Private(vec![1, 2, 3]), "pi_2").await;
     assert_eq!(stage(net).await, ("buying".into(), "full".into(), 40_000));
-    id
+    (id, newest)
+}
+
+/// The price falls to 350: nothing is owed until members vote to refund the surplus, then the
+/// newest donor is owed 50 until the body pays it back.
+async fn shrink(net: &Net, id: &ActionHash, newest: ActionHash) {
+    let resize = Motion::Resize {
+        fund: id.clone(),
+        total: 35_000,
+        proof: "https://example.org/seedlings-sale".into(),
+    };
+    pass(net, resize).await;
+    let f = fund(net).await;
+    assert_eq!((f.total, f.raised, f.owed.len()), (35_000, 40_000, 0));
+    let surplus = Motion::Surplus {
+        fund: id.clone(),
+        to: None,
+        reason: "The nursery had a sale.".into(),
+    };
+    pass(net, surplus).await;
+    let owed = Owed {
+        donation: newest.clone(),
+        amount: 5_000,
+    };
+    assert_eq!(fund(net).await.owed, vec![owed]);
+    let mut back = donation(id, 5_000, Donor::Private(vec![1, 2, 3]), "re_1");
+    back.refund_of = Some(newest);
+    let _: ActionHash = net.call(0, "assets", "record_payment", back).await;
+    net.settle().await;
+    let f = fund(net).await;
+    assert_eq!(
+        (f.raised, f.owed.len(), f.stage.as_str()),
+        (35_000, 0, "buying")
+    );
 }
 
 /// Post the receipt and approve it.
 async fn buy(net: &Net, id: &ActionHash) -> ActionHash {
     let receipt = Receipt {
         fund: id.clone(),
-        amount: 40_000,
+        amount: 35_000,
         note: "Nursery invoice".into(),
         files: vec![EntryHash::from_raw_36(vec![3; 36])],
     };
@@ -144,10 +179,18 @@ fn donation(fund: &ActionHash, amount: u64, donor: Donor, reference: &str) -> Do
     }
 }
 
-async fn pay(net: &Net, i: usize, fund: &ActionHash, amount: u64, donor: Donor, reference: &str) {
+async fn pay(
+    net: &Net,
+    i: usize,
+    fund: &ActionHash,
+    amount: u64,
+    donor: Donor,
+    reference: &str,
+) -> ActionHash {
     let d = donation(fund, amount, donor, reference);
-    let _: ActionHash = net.call(i, "assets", "record_payment", d).await;
+    let id: ActionHash = net.call(i, "assets", "record_payment", d).await;
     net.settle().await;
+    id
 }
 
 /// Agent 0 proposes (with its own Yes) and agent 1 votes Yes.
@@ -164,11 +207,15 @@ async fn pass(net: &Net, motion: Motion) {
     net.settle().await;
 }
 
-async fn stage(net: &Net) -> (String, String, u64) {
+async fn fund(net: &Net) -> FundView {
     let funds: Vec<FundView> = net.call(1, "assets", "funds", ()).await;
-    let f = funds.first().expect("one fund");
+    funds.into_iter().next().expect("one fund")
+}
+
+async fn stage(net: &Net) -> (String, String, u64) {
+    let f = fund(net).await;
     assert!(f.donors <= 2);
-    (f.stage.clone(), f.band.clone(), f.raised)
+    (f.stage, f.band, f.raised)
 }
 
 async fn statuses(net: &Net) -> Vec<AssetView> {

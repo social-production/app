@@ -111,6 +111,16 @@ pub enum Motion {
         fund: ActionHash,
         source: Option<ActionHash>,
     },
+    Resize {
+        fund: ActionHash,
+        total: u64,
+        proof: String,
+    },
+    Surplus {
+        fund: ActionHash,
+        to: Option<ActionHash>,
+        reason: String,
+    },
     Receipt {
         receipt: ActionHash,
     },
@@ -132,10 +142,18 @@ pub struct VoteInput {
 
 #[derive(Deserialize, Debug)]
 pub struct FundView {
+    pub total: u64,
     pub raised: u64,
+    pub owed: Vec<Owed>,
     pub donors: u32,
     pub stage: String,
     pub band: String,
+}
+
+#[derive(Deserialize, Debug, PartialEq)]
+pub struct Owed {
+    pub donation: ActionHash,
+    pub amount: u64,
 }
 
 #[derive(Deserialize, Debug)]
