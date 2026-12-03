@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Owner fixes (PR #426, 3 Dec 2026, evening):** the activity rail opens every time, map
+  distances count from your own pin, About tabs hide on scroll, session times no longer run into
+  titles.
 - **Desktop updates, ready to switch on (PR #401, 2 Dec 2026):** once the update key is set
   (`docs/DESKTOP_UPDATES.md`), desktops show "Update to … and restart" on Network › This device.
   Light desktops now count on the Network page (#402).

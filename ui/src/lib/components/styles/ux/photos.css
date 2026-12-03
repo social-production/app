@@ -221,3 +221,19 @@
 .photo-viewer .scrim {
   background: rgb(0 0 0 / 0.94);
 }
+
+/* More than four: the fourth tile says how many more (mockup option A, owner 2026-12-03). */
+.shell .post-photos button {
+  position: relative;
+}
+
+.shell .post-photo-more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.45);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+}

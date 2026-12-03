@@ -39,10 +39,10 @@ export function createThread(title: string, body: string, tags: string[]): Promi
 }
 
 /** `media::PHOTOS_MAX`: photos on one post (ADR 0101). */
-export const POST_PHOTOS_MAX = 4;
+export const POST_PHOTOS_MAX = 10;
 
 /**
- * web's createPost: a public note on your personal feed, with up to four photos (ADR 0101).
+ * web's createPost: a public note on your personal feed, with up to ten photos (ADR 0101).
  * The photos are written after the post; if that fails the post stands without them.
  */
 export async function createPost(body: string, photos: File[] = []): Promise<string> {

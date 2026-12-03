@@ -110,7 +110,7 @@ pub fn delete_message(call: In<ActionHash>) -> ExternResult<()> {
     Ok(())
 }
 
-/// Add up to four photos to your own post, once (ADR 0101); their parts are uploaded first.
+/// Add up to ten photos to your own post, once (ADR 0101); their parts are uploaded first.
 #[hdk_extern]
 pub fn set_post_media(call: In<Vec<Attachment>>) -> ExternResult<ActionHash> {
     let attachments = enter(call)?;
