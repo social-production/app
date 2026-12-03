@@ -5,6 +5,7 @@ pub mod fund;
 pub mod holding;
 pub mod refund;
 pub mod request;
+pub mod transfer;
 
 /// Longest item, asset or holding body name.
 pub const NAME_MAX: usize = 120;

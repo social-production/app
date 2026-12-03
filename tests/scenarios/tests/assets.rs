@@ -1,13 +1,16 @@
 //! Holding bodies (ADR 0136): a body applies with the holding agreement, the network marks it
 //! Support or Oppose (a newer mark replaces the older), and its purchasers change hands: any
-//! purchaser adds, only the founder removes or hands the founder role over.
+//! purchaser adds, only the founder removes or hands the founder role over. Until the network
+//! approves it, a body holds nothing: no assets recorded to it, none transferred to it.
 
 use holochain::prelude::*;
 use serde::Serialize;
 
 mod common;
 
-use common::assets::{BodyView, HoldingBody, MarkInput, PurchaserInput};
+use common::assets::{
+    Asset, BodyView, HoldingBody, MarkInput, Motion, ProposalKind, PurchaserInput, Source,
+};
 use common::net::Net;
 
 fn body() -> HoldingBody {
@@ -61,6 +64,7 @@ async fn a_holding_body_applies_is_marked_and_changes_purchasers() {
     net.settle().await;
     marks(&net, &id).await;
     purchasers(&net, &id).await;
+    holds_nothing_yet(&net, &id).await;
     net.shut_down().await;
 }
 
@@ -104,4 +108,37 @@ async fn purchasers(net: &Net, id: &ActionHash) {
     let v = view(net, 2, id).await;
     assert_eq!(v.founder, agent(1), "the founder role was handed over");
     assert_eq!(v.purchasers, vec![agent(1), agent(2)]);
+}
+
+/// A pending body can't be given assets, directly or by transfer; a holder this node can't read
+/// yet isn't refused (the directory may lag).
+async fn holds_nothing_yet(net: &Net, body: &ActionHash) {
+    let membership: Option<ActionHash> = net.call(0, "project", "my_membership", ()).await;
+    let asset = |holder: &ActionHash| Asset {
+        manager: net.space.clone().expect("a commons space"),
+        membership: membership.clone().expect("the founder is a member"),
+        holder: holder.clone(),
+        name: "Circular saw".into(),
+        category: "tools".into(),
+        counting: "each".into(),
+        count: 1,
+        unit: None,
+        description: String::new(),
+        place: None,
+        photos: Vec::new(),
+        source: Source::Donated,
+    };
+    let r: Result<ActionHash, _> = net.try_call(0, "assets", "record_asset", asset(body)).await;
+    let why = r.expect_err("a pending body holds no assets");
+    assert!(why.contains("isn't approved"), "{why}");
+    let unread = ActionHash::from_raw_36(vec![7; 36]);
+    let id: ActionHash = net.call(0, "assets", "record_asset", asset(&unread)).await;
+    net.settle().await;
+    let move_it = ProposalKind::Asset(Motion::Transfer {
+        asset: id,
+        to: body.clone(),
+    });
+    let r: Result<ActionHash, _> = net.try_call(0, "governance", "propose", move_it).await;
+    let why = r.expect_err("assets move only to an approved body");
+    assert!(why.contains("only an approved holding body"), "{why}");
 }

@@ -13,6 +13,8 @@ pub struct AssetView {
     pub asset: Asset,
     pub author: AgentPubKey,
     pub at: Timestamp,
+    /// The legal holder now, after any passed transfer.
+    pub holder: ActionHash,
     /// `awaiting` (not yet taken in), `held` or `written_off`.
     pub status: String,
     /// How many are lent out now.
@@ -118,6 +120,7 @@ pub fn inventory() -> ExternResult<Vec<AssetView>> {
             "awaiting"
         };
         out.push(AssetView {
+            holder: crate::bodies::holder_now(&here, &id, &asset.holder),
             id,
             asset,
             author,

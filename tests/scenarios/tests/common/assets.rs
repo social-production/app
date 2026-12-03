@@ -127,6 +127,10 @@ pub enum Motion {
     Accept {
         asset: ActionHash,
     },
+    Transfer {
+        asset: ActionHash,
+        to: ActionHash,
+    },
 }
 
 #[derive(Serialize, Debug)]

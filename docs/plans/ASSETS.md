@@ -34,12 +34,22 @@ network now (resets are fine until launch) and shipped with the launch reset. Ea
   bought / moved), `Fund`, `Donation` (written by a purchaser once the provider confirms;
   `Donor::Private` is sealed to the body; a refund cites its donation), `Receipt`, `HandOver`.
   Every decision is a proposal, `ProposalKind::Asset(AssetMotion)`: Request, Fund, Resize,
-  Surplus, Receipt, HandOver, Accept, Damage, WriteOff, Manage. Two-sided ones are two halves
+  Surplus, Receipt, HandOver, Accept, Damage, WriteOff, Manage, Transfer. Two-sided ones are two halves
   like links (ADR 0042): the requester proposes in its own space and mirrors into the manager;
   a person borrowing for themselves proposes straight in the manager. Integrity checks each half
   on its own; readers pair them and pick the first to pass.
 - **Not checkable by integrity** (other networks): that a payment's writer is a purchaser, that
   the holder is approved, that a private event's half matches. Readers check them.
+- **Refunds (phase 3):** a fund's reader lists `owed`, the refunds its body still owes
+  (`sp_asset::refund::owed`): everything left of each donation when the fund failed or was
+  rejected; after a lower price only once a Surplus vote chose `refund`, the newest donations
+  first. A Surplus that moves the money elsewhere shows as `surplus: "move"`, `surplus_to`.
+- **Holding bodies (phase 3):** coordinators ask the caller's directory cell
+  (`holding/get_holding`). A fund or asset can't name a body that is listed but not approved; a
+  `Transfer` (the manager moves the legal holding) needs an approved body sharing a
+  jurisdiction (`sp_asset::transfer`). A body this node can't read yet is not refused (the
+  directory may lag), so a client must check it too. Scenarios cover the refusals; approval
+  takes a week-long network vote, so the approved path is unit-tested only.
 - **Open:** a fund raised by a private event (its record would sit in the event's clone while
   the manager is in the commons). For now a private event can request, not raise a fund.
 

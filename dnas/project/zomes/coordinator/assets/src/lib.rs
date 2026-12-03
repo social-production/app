@@ -3,6 +3,7 @@
 //! request lists its payments, receipts and hand-overs (`AssetHistory`). Decisions about them are
 //! ordinary proposals (`governance::propose` with `ProposalKind::Asset`); `read.rs` replays them.
 
+mod bodies;
 mod decisions;
 mod funds;
 mod read;
@@ -23,6 +24,7 @@ pub fn record_asset(call: In<Asset>) -> ExternResult<ActionHash> {
     if asset.manager != space_scope::current()? {
         return Err(guest("Record assets in the project that manages them."));
     }
+    bodies::may_receive(&asset.holder)?;
     let hash = create_entry(EntryTypes::Asset(asset))?;
     create_link(space_scope::base()?, hash.clone(), LinkTypes::Assets, ())?;
     touch()?;
@@ -36,6 +38,7 @@ pub fn start_fund(call: In<Fund>) -> ExternResult<ActionHash> {
     if fund.space != space_scope::current()? {
         return Err(guest("Start a fund from the project raising it."));
     }
+    bodies::may_receive(&fund.holder)?;
     let manager = fund.manager.clone();
     let hash = create_entry(EntryTypes::Fund(fund))?;
     create_link(space_scope::base()?, hash.clone(), LinkTypes::Funds, ())?;
@@ -110,4 +113,18 @@ pub fn fund_payments(call: In<ActionHash>) -> ExternResult<Vec<PaymentView>> {
 pub fn requests(call: In<()>) -> ExternResult<Vec<RequestView>> {
     enter(call)?;
     requests::list()
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct TransferInput {
+    pub asset: ActionHash,
+    pub to: ActionHash,
+}
+
+/// Whether an asset may move to another holding body; `governance::propose` asks before filing
+/// a `Transfer`.
+#[hdk_extern]
+pub fn check_transfer(call: In<TransferInput>) -> ExternResult<()> {
+    let input = enter(call)?;
+    bodies::may_transfer(&input.asset, &input.to)
 }

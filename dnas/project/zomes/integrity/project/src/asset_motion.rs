@@ -78,6 +78,12 @@ pub enum AssetMotion {
         asset: ActionHash,
         to: ActionHash,
     },
+    /// Move its legal holding to another approved body (a directory `HoldingBody`, another
+    /// network, so the coordinator checks its standing): how a frozen body's assets leave it.
+    Transfer {
+        asset: ActionHash,
+        to: ActionHash,
+    },
 }
 
 impl AssetMotion {
@@ -164,6 +170,10 @@ pub fn check_cited(m: &AssetMotion, space: &ActionHash) -> ExternResult<Result<(
         AssetMotion::Accept { asset } | AssetMotion::WriteOff { asset, .. } => ok(
             manager_of(asset)?.as_ref() == Some(space),
             "the asset's manager decides",
+        ),
+        AssetMotion::Transfer { asset, to } => ok(
+            matches!(entry_at(asset)?, Some(EntryTypes::Asset(a)) if &a.manager == space && &a.holder != to),
+            "the asset's manager moves it to another holding body",
         ),
         AssetMotion::Manage { asset, to } => ok(
             manager_of(asset)?.as_ref() == Some(space) && to != space && charter_at(to)?.is_some(),

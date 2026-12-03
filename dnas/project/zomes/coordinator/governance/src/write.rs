@@ -40,6 +40,9 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
         if motion.mirrored() {
             return crate::asset_write::propose(motion);
         }
+        if let project_integrity::AssetMotion::Transfer { asset, to } = &motion {
+            calls::check_transfer(asset, to)?;
+        }
         return propose_member(ProposalKind::Asset(motion));
     }
     propose_member(kind)
