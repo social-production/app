@@ -32,9 +32,11 @@
     input.value = '';
   };
 
-  // web's "View <name> profile photo": the picture opens full screen in the PhotoViewer.
+  // web's "View <name> profile photo": the picture opens full screen in the PhotoViewer, and so
+  // does the cover (owner, 2026-12-03).
   const avatar = $derived(person.profile?.avatar ?? null);
-  let photoOpen = $state(false);
+  let shown = $state<'photo' | 'cover' | null>(null);
+  const photoOpen = $derived(shown === 'photo');
   const photoUrl = $derived(
     photoOpen && avatar
       ? URL.createObjectURL(new Blob([avatar.bytes.slice()], { type: avatar.mime }))
@@ -61,6 +63,14 @@
 
 <section class="hero-section" class:has-cover={!!cover}>
   <div class="profile-cover" style:background-image={cover ? `url(${cover})` : null}>
+    {#if cover}
+      <button
+        class="cover-open"
+        type="button"
+        aria-label={`View ${person.profile?.name || displayName(person)} cover photo`}
+        onclick={() => (shown = 'cover')}
+      ></button>
+    {/if}
     {#if onCoverFile}{@render camera('Change cover photo', onCoverFile, 'cover-cam')}{/if}
   </div>
   <div class="hero-topline">
@@ -71,7 +81,7 @@
             class="avatar-open"
             type="button"
             aria-label={`View ${person.profile?.name || displayName(person)} profile photo`}
-            onclick={() => (photoOpen = true)}
+            onclick={() => (shown = 'photo')}
           >
             <AvatarBadge size="md" name={person.profile?.name ?? ''} {avatar} />
           </button>
@@ -121,7 +131,8 @@
 </section>
 
 <PhotoViewer
-  url={photoUrl}
-  alt={`${person.profile?.name || displayName(person)} profile photo`}
-  onClose={() => (photoOpen = false)}
+  url={shown === 'cover' ? cover : photoUrl}
+  alt={`${person.profile?.name || displayName(person)} ${shown === 'cover' ? 'cover' : 'profile'} photo`}
+  round={shown === 'photo'}
+  onClose={() => (shown = null)}
 />
