@@ -43,6 +43,8 @@ async fn a_holding_body_applies_is_marked_and_changes_purchasers() {
     let refused: Result<ActionHash, _> = holding(&net, 0, "apply_holding", wrong).await;
     assert!(refused.is_err(), "the current agreement must be signed");
     let id: ActionHash = holding(&net, 0, "apply_holding", body()).await.unwrap();
+    // Marks and purchaser changes cite the body (and the change before), so each waits for it.
+    net.settle().await;
     for (i, mark) in [
         (0, "support"),
         (1, "support"),
@@ -75,17 +77,21 @@ async fn a_holding_body_applies_is_marked_and_changes_purchasers() {
     let _: ActionHash = holding(&net, 0, "change_purchasers", change("add", 1))
         .await
         .unwrap();
+    net.settle().await;
     let _: ActionHash = holding(&net, 1, "change_purchasers", change("add", 2))
         .await
         .unwrap();
+    net.settle().await;
     let r: Result<ActionHash, _> = holding(&net, 1, "change_purchasers", change("remove", 2)).await;
     assert!(r.is_err(), "only the founder removes");
     let _: ActionHash = holding(&net, 0, "change_purchasers", change("hand_over", 1))
         .await
         .unwrap();
+    net.settle().await;
     let _: ActionHash = holding(&net, 1, "change_purchasers", change("remove", 0))
         .await
         .unwrap();
+    net.settle().await;
     net.settle().await;
     let view: Option<BodyView> = holding(&net, 2, "get_holding", id).await.unwrap();
     let view = view.unwrap();
