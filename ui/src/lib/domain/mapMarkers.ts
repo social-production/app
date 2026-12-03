@@ -1,6 +1,7 @@
 /** web's `MapMarkerItem` (`services/adapters/types.ts` `getMapMarkers`), from the gateway's
  * `/index/map-markers` (ADR 0082, 0083): snake case and microseconds in, web's camel case and
  * ISO times out, so the ported panel reads them as web's does. */
+import { haversineKm } from '#lib/maps/geo.ts';
 import type { MapMarker } from '#lib/maps/types.ts';
 
 export type MarkerEntity = 'event' | 'meetup' | 'project' | 'help_request' | 'activity';
@@ -172,3 +173,19 @@ export const byDistance = (items: MapMarkerItem[]): MapMarkerItem[] => {
     (a, b) => a.distanceKm - b.distanceKm || (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0),
   );
 };
+
+/**
+ * Distances from the person's own place (their pin or location), not from wherever the map was
+ * looking when it asked: a pan or a "show on map" queries around another point (owner,
+ * 2026-12-03).
+ */
+export const measuredFrom = (
+  items: MapMarkerItem[],
+  from: { lat: number | null; lon: number | null },
+): MapMarkerItem[] =>
+  from.lat == null || from.lon == null
+    ? items
+    : items.map((i) => ({
+        ...i,
+        distanceKm: haversineKm(from.lat as number, from.lon as number, i.latitude, i.longitude),
+      }));

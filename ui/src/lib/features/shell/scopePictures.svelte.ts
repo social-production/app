@@ -31,9 +31,17 @@ export class ScopePictures {
 
   /** A project's or event's picture (ADR 0117), by its image hash. */
   ofHash = (hash: string): string | null => {
+    // A bad hash must never throw here: this runs inside the shell's reactive reads, and one
+    // throw stops every later update (the activity rail stopped opening; owner, 2026-12-03).
+    if (typeof hash !== 'string') return null;
     if (!this.hashesAsked.has(hash)) {
       this.hashesAsked.add(hash);
-      void scopeImageUrl(hash).then((url) => (this.byHash[hash] = url));
+      void Promise.resolve()
+        .then(() => scopeImageUrl(hash))
+        .then(
+          (url) => (this.byHash[hash] = url),
+          () => undefined,
+        );
     }
     return this.byHash[hash] ?? null;
   };

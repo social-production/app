@@ -189,9 +189,11 @@
 }
 
 .shell .activity-ui .agenda-row {
-  grid-template-columns: 52px minmax(0, 1fr);
+  /* The time column grows to its widest line ("10:00 AM"), so a long time never runs into the
+     title beside it (owner, 2026-12-03). */
+  grid-template-columns: minmax(52px, max-content) minmax(0, 1fr);
   align-items: start;
-  gap: 5px 10px;
+  gap: 5px 12px;
   min-height: 0;
   padding: 12px 14px;
   border-radius: 18px;
@@ -230,8 +232,9 @@
 .shell .activity-ui .agenda-time {
   grid-row: 1 / span 2;
   min-width: 0;
-  padding-right: 0;
-  border-right: none;
+  max-width: 84px;
+  padding-right: 12px;
+  border-right: 1px solid var(--panel-border);
   font-size: 14px;
   font-weight: 700;
 }
