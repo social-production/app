@@ -1,0 +1,101 @@
+//! Holding bodies (ADR 0136): apply with the holding agreement, mark Support or Oppose, and
+//! manage purchasers. Standing is replayed by every reader (`read.rs`), counting only marks by
+//! people whose votes count when they marked (not found to be bots, ADR 0118).
+
+mod project;
+mod read;
+
+use hdk::prelude::*;
+use holding_integrity::{
+    Change, HoldingBody, LinkTypes, Purchasers, BODIES_PATH, NEUTRAL, OPPOSE, SUPPORT,
+};
+
+pub use project::OpenProjectInput;
+pub use read::{BodyView, Mark};
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct MarkInput {
+    pub body: ActionHash,
+    /// "support", "oppose" or "neutral" (withdraws the mark).
+    pub mark: String,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct PurchaserInput {
+    pub body: ActionHash,
+    /// `add`, `remove` or `hand_over`.
+    pub change: String,
+    pub agent: AgentPubKey,
+}
+
+pub(crate) fn guest_error(message: impl Into<String>) -> WasmError {
+    wasm_error!(WasmErrorInner::Guest(message.into()))
+}
+
+/// Apply as a holding body: the caller is its founder and first purchaser.
+#[hdk_extern]
+pub fn apply_holding(body: HoldingBody) -> ExternResult<ActionHash> {
+    let hash = create_entry(holding_integrity::EntryTypes::HoldingBody(body))?;
+    let path = Path::from(BODIES_PATH).path_entry_hash()?;
+    create_link(path, hash.clone(), LinkTypes::Bodies, ())?;
+    Ok(hash)
+}
+
+#[hdk_extern]
+pub fn mark_holding(input: MarkInput) -> ExternResult<ActionHash> {
+    let tag = match input.mark.as_str() {
+        "support" => SUPPORT,
+        "oppose" => OPPOSE,
+        "neutral" => NEUTRAL,
+        _ => return Err(guest_error("a mark is support, oppose or neutral")),
+    };
+    let me = agent_info()?.agent_initial_pubkey;
+    create_link(input.body, me, LinkTypes::BodyMarks, LinkTag::new([tag]))
+}
+
+/// Add a purchaser (any purchaser), remove one or hand over the founder role (the founder).
+#[hdk_extern]
+pub fn change_purchasers(input: PurchaserInput) -> ExternResult<ActionHash> {
+    let change = match input.change.as_str() {
+        "add" => Change::Add,
+        "remove" => Change::Remove,
+        "hand_over" => Change::HandOver,
+        _ => return Err(guest_error("add, remove or hand_over")),
+    };
+    let tip = read::purchasers(&input.body)?;
+    let mut list = tip.purchasers.clone();
+    let mut founder = tip.founder.clone();
+    match change {
+        Change::Add => list.push(input.agent.clone()),
+        Change::Remove => list.retain(|k| k != &input.agent),
+        Change::HandOver => founder = input.agent.clone(),
+    }
+    let entry = Purchasers {
+        body: input.body.clone(),
+        prev: tip.at,
+        change,
+        target: input.agent,
+        founder,
+        purchasers: list,
+    };
+    let hash = create_entry(holding_integrity::EntryTypes::Purchasers(entry))?;
+    create_link(input.body, hash.clone(), LinkTypes::BodyPurchasers, ())?;
+    Ok(hash)
+}
+
+/// Every body, newest first, with its standing now.
+#[hdk_extern]
+pub fn list_holding(_: ()) -> ExternResult<Vec<BodyView>> {
+    read::all()
+}
+
+#[hdk_extern]
+pub fn get_holding(body: ActionHash) -> ExternResult<Option<BodyView>> {
+    read::one(&body)
+}
+
+/// Open the body's asset management project once it is approved (`project.rs`).
+#[hdk_extern]
+pub fn open_holding_project(input: OpenProjectInput) -> ExternResult<ActionHash> {
+    project::open(input)
+}

@@ -165,13 +165,10 @@ pub fn card_activity(a: &ActivityView) -> super::markers::CardActivity {
 pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
     let created_at = view.created_at.as_micros();
     let mut l = view.listing;
-    let mirror = project
-        .as_ref()
-        .and_then(|p| p.charter.as_ref())
-        .and_then(|c| c.place.as_ref());
+    let charter = project.as_ref().and_then(|p| p.charter.as_ref());
+    let mirror = charter.and_then(|c| c.place.as_ref());
     let place = mirror.and_then(super::markers::PlaceMirror::physical);
     let online = mirror.is_some_and(|m| m.online);
-    let charter = project.as_ref().and_then(|p| p.charter.as_ref());
     let art = |h: Option<&EntryHash>| h.map(|h| EntryHashB64::from(h.clone()).to_string());
     let picture = art(charter.and_then(|c| c.picture.as_ref()));
     let cover = art(charter.and_then(|c| c.cover.as_ref()));
@@ -225,5 +222,6 @@ pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
         online,
         picture,
         cover,
+        fund: None,
     }
 }

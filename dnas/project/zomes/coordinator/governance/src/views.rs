@@ -104,17 +104,31 @@ pub struct ProposalView {
     pub can_challenge: bool,
 }
 
-/// Every proposal except plans, links and software requests (they have their own boards),
-/// newest first.
+/// Every proposal except plans, links, software requests and asset decisions (they have their
+/// own boards), newest first.
 pub fn list_proposals() -> ExternResult<Vec<ProposalView>> {
+    listed(|k| {
+        !matches!(
+            k,
+            ProposalKind::Plan(_)
+                | ProposalKind::Link(_)
+                | ProposalKind::Software(_)
+                | ProposalKind::Asset(_)
+        )
+    })
+}
+
+/// Asset decisions only (ADR 0136): the Assets tab and the fund and request sheets read them.
+pub fn asset_decisions() -> ExternResult<Vec<ProposalView>> {
+    listed(|k| matches!(k, ProposalKind::Asset(_)))
+}
+
+fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView>> {
     let me = agent_info()?.agent_initial_pubkey;
     let roll = Roll::load()?;
     let mut out = Vec::new();
     for p in reads::proposals()? {
-        if matches!(
-            p.entry.kind,
-            ProposalKind::Plan(_) | ProposalKind::Link(_) | ProposalKind::Software(_)
-        ) {
+        if !keep(&p.entry.kind) {
             continue;
         }
         let t = tally_view(&p, &me, &roll)?;

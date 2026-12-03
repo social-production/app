@@ -46,6 +46,7 @@ pub fn check_scope_kind(mode: &str, kind: &ProposalKind) -> Result<(), String> {
             requests,
             reason,
         ),
+        ProposalKind::Asset(_) if scope => Err("channels and communities hold no assets".into()),
         ProposalKind::Convert { .. } if scope => {
             Err("channels and communities don't convert".into())
         }

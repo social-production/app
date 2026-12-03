@@ -1,6 +1,6 @@
 # 0136. Asset holding: holding bodies, asset management projects, receipted funds
 
-Status: **accepted** (2026-12-03, owner approved the mockups: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD; feed fund line = thin bar under the line). Build plan: `docs/plans/ASSETS.md`.
+Status: **accepted** (2026-12-03, owner approved the mockups: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD; feed fund line = thin bar under the line). Build plan, and how the records were built: `docs/plans/ASSETS.md`.
 Replaces the open item in `docs/plans/LAUNCH.md` §6a. Asset management was left out of web
 parity (ADR 0095, PARITY.md); this is its own design, not a port of web's `platform/assets`.
 
@@ -20,10 +20,15 @@ Moderators, submitting legal name, legal form, jurisdiction(s), registration num
 signing the network's **standard holding agreement** (one built-in text everyone signs, so all
 bodies are bound alike): assets are never sold, their use is decided by the network's votes, and
 on losing support they are handed to another approved body in the same jurisdiction. The whole
-network votes on the application (Platform-style). Members can change their Support/Oppose at
-any time; a body that loses its approval is **frozen**: its assets stay listed and tracked, but it
-can't be picked for new funds or receive assets, and its assets may only be transferred out to
-another approved body. Refusing is a breach of the agreement and a legal matter for the members.
+network votes on the application (Platform-style). The vote never closes: members can change
+their Support/Oppose at any time, and the body is approved whenever it meets the network's
+quorum with 66% support. Like a moderator seat, a body that stops meeting it (support drops, or
+the weekly-active count rises and with it the quorum) gets a **one-week grace period** in which it
+still works and can win support back; after that it is **frozen**: its assets stay listed and
+tracked, but it can't be picked for new funds or receive assets, and its assets may only be
+transferred out to another approved body. A frozen body is approved again as soon as it meets
+the vote again (owner, 2026-12-03: no week-long application window and no final refusal;
+`sp_asset::approval` replays the marks, checking at each mark and each week boundary). Refusing is a breach of the agreement and a legal matter for the members.
 The long-term aim is one global holding body; until then, several bodies in different countries.
 
 **Asset management projects.** A project type like any other: anyone can join or leave, members
@@ -118,7 +123,8 @@ funds; borrowers accept a waiver in the app when a lend is approved.
   competing requests; a hand-over half done; a broken item vote; donation posts in the feed.
 
 ## Open
-- Entry types: new types should grow the network without a reset (ADR 0131); check before build.
+- Entry types: built as new integrity types, a dev reset (fine before launch; ADR 0131's
+  migration covers real data later).
 - How the payment provider's confirmation reaches the network (the body's own node, or the seed
   relaying the provider's webhook signed by the body).
 

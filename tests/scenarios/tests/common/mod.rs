@@ -5,6 +5,7 @@ use std::path::PathBuf;
 use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
 
+pub mod assets;
 pub mod chats;
 pub mod links;
 pub mod migrate;

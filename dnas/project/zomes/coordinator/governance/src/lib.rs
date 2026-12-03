@@ -4,6 +4,7 @@
 //! requests (ADR 0086), and the applied state the project view is built from.
 
 mod apply;
+mod asset_write;
 mod calls;
 mod challenge_write;
 mod count;
@@ -52,6 +53,13 @@ pub fn propose(call: In<ProposalKind>) -> ExternResult<ActionHash> {
     let out = write::propose(kind)?;
     touch()?;
     Ok(out)
+}
+
+/// Asset decisions in this space (ADR 0136), newest first, with their tallies.
+#[hdk_extern]
+pub fn asset_decisions(call: In<()>) -> ExternResult<Vec<ProposalView>> {
+    enter(call)?;
+    views::asset_decisions()
 }
 
 #[hdk_extern]

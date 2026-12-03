@@ -225,9 +225,21 @@ frames under `project/*.dc.html`).
   (https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD); the feed fund line is the thin bar under
   the line. Agreement draft `docs/legal/HOLDING_AGREEMENT.md`. Build plan `docs/plans/ASSETS.md`.
 - **Phase 1 done:** `crates/sp_asset` (pure rules, 11 tests; no zome uses it yet, no hash change).
-- **Next: phase 2**, integrity: holding bodies and purchasers in the directory, an `assets`
-  integrity zome in the project DNA (new zome = dev reset, fine until launch). Then coordinators
-  + scenarios, UI, demo seed data showing every state, then Stripe Connect.
+- **Phases 2–3 on `claude/assets-records`** (one PR, so the dev network resets once; directory
+  and project hashes change, conversation doesn't): directory `holding_integrity` + `holding`
+  coordinator (apply, Support/Oppose, purchasers as a chain of snapshots, standing with a 7-day
+  application vote); project records in `project_integrity` (Asset, Fund, Donation, Receipt,
+  HandOver) with decisions as `ProposalKind::Asset`, filed through `governance::propose`
+  (mirrors and personal requests through `asset_write.rs`); new `assets` coordinator (record,
+  start fund, record payment, receipt, hand-over, inventory and funds with stage and bar).
+  Scenarios `assets.rs` (holding bodies), `asset_funds.rs`, `asset_requests.rs`: all three pass
+  locally (3 Dec, ~12–20 min each); PR #424's fast check is green. Not merged yet: the network
+  resets once, when the rest of phase 3 is in. Design notes: `docs/plans/ASSETS.md` "As built".
+- **Lesson:** in a scenario, wait (`settle`) after any record another agent's next record cites
+  (a body before marks, each purchaser change before the next), or validation can't find it.
+- **Still to do in phase 3:** request flow (both halves, first to pass, hand-over and return),
+  write-offs, resize/surplus refunds, frozen-body transfers, AM project auto-created on approval,
+  index summaries for feed cards. Then UI, demo seed, Stripe Connect.
 - Owner's rules for assets: private events request on the same terms as everyone; only the
   founder removes purchasers or hands over the founder role; donate from every fund row and feed
   card; donations can be shared as posts quoting the fund with its bar.

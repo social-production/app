@@ -1,0 +1,18 @@
+[package]
+name = "holding_integrity"
+description = "Directory DNA rules for holding bodies: applications, purchasers and the network's support (ADR 0136)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdi = { workspace = true }
+holochain_serialized_bytes = { workspace = true }
+serde = { workspace = true }
+sp_asset = { workspace = true }
+
+[lints]
+workspace = true

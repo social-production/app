@@ -13,6 +13,7 @@ use crate::cards::{
     Profile, ProjectView,
 };
 use crate::event_time::{event_facts, EventFacts, PlanBoard};
+use crate::funds::{fund_of, FundView};
 use crate::spaces::{space_of_seed, Scoped};
 use crate::{Calls, ProjectCard, ProjectIndex};
 
@@ -118,7 +119,12 @@ async fn read_card(
         .call(commons, "discussion", "moderation", at(()))
         .await
         .ok();
+    let funds: Vec<FundView> = calls
+        .call(commons, "assets", "funds", at(()))
+        .await
+        .unwrap_or_default();
     let mut card = card(view, project);
+    card.fund = fund_of(funds);
     card.moderation = moderation_of(moderation);
     card.help = help.then(|| help_of(&activities));
     card.activities = activities.iter().map(card_activity).collect();
