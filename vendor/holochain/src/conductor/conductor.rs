@@ -1744,13 +1744,30 @@ mod restore_impls {
             self: Arc<Self>,
             installed_app_id: InstalledAppId,
         ) {
+            // Social Production patch (ADR 0137): a failed attempt (e.g. SQLite "database is
+            // locked" while another cell writes) is retried in process, as a conductor restart
+            // would, for as long as the app is still awaiting restore. A log-in waits for the
+            // restore with no fallback (ADR 0128), so a stopped orchestrator hung it for good.
             self.task_manager().add_conductor_task_ignored(
                 "restore_orchestrator",
                 move || async move {
-                    if let Err(err) =
-                        run_restore_orchestrator(self, installed_app_id.clone()).await
-                    {
-                        tracing::error!(?err, %installed_app_id, "Restore orchestrator stopped due to an error. A conductor restart will retry the restore");
+                    loop {
+                        let Err(err) =
+                            run_restore_orchestrator(self.clone(), installed_app_id.clone()).await
+                        else {
+                            break;
+                        };
+                        tracing::warn!(?err, %installed_app_id, "Restore attempt failed; retrying");
+                        tokio::time::sleep(RESTORE_RETRY_DELAY).await;
+                        let awaiting = match self.get_state().await {
+                            Ok(state) => state.get_app(&installed_app_id).is_ok_and(|app| {
+                                matches!(app.status, AppStatus::AwaitingRestore)
+                            }),
+                            Err(_) => false,
+                        };
+                        if !awaiting {
+                            break;
+                        }
                     }
                     Ok(())
                 },
