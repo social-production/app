@@ -36,6 +36,16 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
     if let ProposalKind::Link(link) = kind {
         return link_write::propose(link);
     }
+    if let ProposalKind::Asset(motion) = kind {
+        if motion.mirrored() {
+            return crate::asset_write::propose(motion);
+        }
+        return propose_member(ProposalKind::Asset(motion));
+    }
+    propose_member(kind)
+}
+
+fn propose_member(kind: ProposalKind) -> ExternResult<ActionHash> {
     let membership =
         calls::my_membership()?.ok_or_else(|| guest("Join the project to propose changes."))?;
     let charter =

@@ -1,6 +1,6 @@
 # 0136. Asset holding: holding bodies, asset management projects, receipted funds
 
-Status: **accepted** (2026-12-03, owner approved the mockups: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD; feed fund line = thin bar under the line). Build plan: `docs/plans/ASSETS.md`.
+Status: **accepted** (2026-12-03, owner approved the mockups: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD; feed fund line = thin bar under the line). Build plan, and how the records were built: `docs/plans/ASSETS.md`.
 Replaces the open item in `docs/plans/LAUNCH.md` §6a. Asset management was left out of web
 parity (ADR 0095, PARITY.md); this is its own design, not a port of web's `platform/assets`.
 
@@ -118,7 +118,8 @@ funds; borrowers accept a waiver in the app when a lend is approved.
   competing requests; a hand-over half done; a broken item vote; donation posts in the feed.
 
 ## Open
-- Entry types: new types should grow the network without a reset (ADR 0131); check before build.
+- Entry types: built as new integrity types, a dev reset (fine before launch; ADR 0131's
+  migration covers real data later).
 - How the payment provider's confirmation reaches the network (the body's own node, or the seed
   relaying the provider's webhook signed by the body).
 

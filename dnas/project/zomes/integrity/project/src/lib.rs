@@ -9,10 +9,14 @@
 
 mod activity;
 mod applied;
+mod asset;
+mod asset_motion;
 mod availability;
 mod challenge;
 mod charter;
+mod fund;
 mod governance;
+mod handover;
 mod history;
 mod kind_rules;
 mod kinds;
@@ -21,6 +25,7 @@ mod links;
 mod organizer;
 mod place;
 mod plan;
+mod records;
 mod scope_item;
 mod software;
 mod space;
@@ -31,8 +36,12 @@ use hdi::prelude::*;
 
 pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
+pub use asset::{Asset, Source as AssetSource};
+pub use asset_motion::{AssetMotion, AssetRequest};
 pub use availability::{AvailabilityRule, Booking};
+pub use fund::{Donation, Donor, Fund, Receipt};
 pub use governance::SNAPSHOT_MAX;
+pub use handover::{HandOver, Side as HandOverSide};
 pub use history::{ActivityCompletion, ActivityRating};
 pub use kind_rules::check_scope_kind;
 pub use kinds::{ImageChange, ProposalKind};
@@ -40,6 +49,7 @@ pub use link::{LinkRequest, ProjectRef};
 pub use organizer::{audience, organized, Invite, Organizer, OrganizerRole};
 pub use place::Place;
 pub use plan::{check as check_plan, Plan, PlanStage, Rating};
+pub use records::{Challenge, Outcome, Proposal, Vote, VoteChoice};
 pub use scope_item::SEED_MAX as SCOPE_ITEM_SEED_MAX;
 pub use software::{software_repository, SoftwareRequest};
 pub use space::{
@@ -73,63 +83,6 @@ pub struct Charter {
     pub pins: Option<Vec<ActionHash>>,
 }
 
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Proposal {
-    /// The space it decides for: its charter's create hash (ADR 0065).
-    pub space: ActionHash,
-    pub kind: ProposalKind,
-    /// The proposer's own `Members` link. Only a link request mirrored from another project
-    /// may come from someone who isn't a member here (ADR 0042).
-    pub membership: Option<ActionHash>,
-    /// `Members` links counted as the population N (ADR 0033).
-    pub members: Vec<ActionHash>,
-    /// The proposer's `Organizer` record in an organizer-controlled event (ADR 0061).
-    #[serde(default)]
-    pub organizer: Option<ActionHash>,
-}
-
-#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
-pub enum VoteChoice {
-    Yes,
-    No,
-    /// Recorded but not counted (web's "neutral").
-    Neutral,
-}
-
-/// Final once cast: one per agent per proposal (ADR 0033).
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Vote {
-    pub proposal: ActionHash,
-    /// The voter's `Members` link; `None` only on a #platform project, where any Full member
-    /// may vote and the recount keeps only Full standing (ADR 0109).
-    pub membership: Option<ActionHash>,
-    pub choice: VoteChoice,
-}
-
-/// Closes a proposal. Validators recompute the result from the cited votes, against the
-/// snapshot plus the members the cited challenges add (ADR 0040).
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Outcome {
-    pub proposal: ActionHash,
-    pub votes: Vec<ActionHash>,
-    pub passed: bool,
-    #[serde(default)]
-    pub challenges: Vec<ActionHash>,
-}
-
-/// Memberships from before a proposal that its snapshot left out (ADR 0040).
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Challenge {
-    pub proposal: ActionHash,
-    /// The challenger's own `Members` link.
-    pub membership: ActionHash,
-    pub omitted: Vec<ActionHash>,
-}
-
 /// The tag byte of a `Signals` link.
 pub const DEMAND: u8 = 0;
 pub const OPPOSE: u8 = 1;
@@ -155,6 +108,11 @@ pub enum EntryTypes {
     Organizer(Organizer),
     AvailabilityRule(AvailabilityRule),
     Invite(Invite),
+    Asset(Asset),
+    Fund(Fund),
+    Donation(Donation),
+    Receipt(Receipt),
+    HandOver(HandOver),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -201,6 +159,12 @@ pub enum LinkTypes {
     Lineage,
     /// Space → an `Invite` record (ADR 0111).
     Invites,
+    /// A manager space → an asset it records (ADR 0136).
+    Assets,
+    /// A space → a fund it raises, and the manager → the fund.
+    Funds,
+    /// A fund → a payment, refund or receipt; an asset or request → a hand-over or a change.
+    AssetHistory,
 }
 
 #[hdk_extern]
@@ -230,6 +194,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             EntryTypes::Organizer(o) => organizer::validate(&o, &action),
             EntryTypes::AvailabilityRule(r) => availability::validate_rule(&r, &action),
             EntryTypes::Invite(i) => organizer::validate_invite(&i, &action),
+            EntryTypes::Asset(a) => asset::validate(&a, &action),
+            EntryTypes::Fund(f) => fund::validate_fund(&f, &action),
+            EntryTypes::Donation(d) => fund::validate_donation(&d),
+            EntryTypes::Receipt(r) => fund::validate_receipt(&r),
+            EntryTypes::HandOver(h) => handover::validate(&h, &action),
         },
         // Charters change through proposals; votes are final; outcomes are history.
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })

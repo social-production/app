@@ -1,0 +1,19 @@
+[package]
+name = "holding"
+description = "Directory coordinator for holding bodies: apply, Support/Oppose, purchasers (ADR 0136)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hdk = { workspace = true }
+serde = { workspace = true }
+holding_integrity = { workspace = true }
+sp_asset = { workspace = true }
+sp_governance = { workspace = true }
+
+[lints]
+workspace = true
