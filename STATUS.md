@@ -195,7 +195,11 @@ frames under `project/*.dc.html`).
   HandOver) with decisions as `ProposalKind::Asset`, filed through `governance::propose`
   (mirrors and personal requests through `asset_write.rs`); new `assets` coordinator (record,
   start fund, record payment, receipt, hand-over, inventory and funds with stage and bar).
-  Scenario `tests/scenarios/tests/assets.rs`. Design notes: `docs/plans/ASSETS.md` "As built".
+  Scenarios `assets.rs` (holding bodies), `asset_funds.rs`, `asset_requests.rs`: all three pass
+  locally (3 Dec, ~12–20 min each); PR #424's fast check is green. Not merged yet: the network
+  resets once, when the rest of phase 3 is in. Design notes: `docs/plans/ASSETS.md` "As built".
+- **Lesson:** in a scenario, wait (`settle`) after any record another agent's next record cites
+  (a body before marks, each purchaser change before the next), or validation can't find it.
 - **Still to do in phase 3:** request flow (both halves, first to pass, hand-over and return),
   write-offs, resize/surplus refunds, frozen-body transfers, AM project auto-created on approval,
   index summaries for feed cards. Then UI, demo seed, Stripe Connect.
