@@ -336,7 +336,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PersonalPostCard.svelte`: web's PersonalPostCard (personal feed and profiles, ADR 0070):
 - `PersonalSpaceCard.svelte`: A personal-feed item (Home's people you follow, a profile):
 - `PlaceRow.svelte`: A detail page's place (Plan, Phase and Feedback Screens §1):
-- `PostPhotos.svelte`: A post's photos (ADR 0101): one to four, in a rounded grid under its text. They load when the post scrolls into view. A photo opens full screen, wher…
+- `PostPhotos.svelte`: A post's photos (ADR 0101): up to ten, the first four in a rounded grid under its text and "+N" on the fourth when there are more (Twitter's layout,…
 - `PrivateMark.svelte`: web's PrivateMark: lock + "Private" for items only invited people or members can see.
 - `ProjectActivityCard.svelte`: web's `ProjectActivityCard`: an upcoming project activity in the Region feed. The wrapper carries the ported styles' root class (web's were scoped to…
 - `ProjectCard.svelte`: web's public-feed ProjectCard (classes styled by styles/cards.css, `.project-card`).
@@ -673,7 +673,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/discussions/`
 
-- `CreatePost.svelte`: web's CreatePostPage: one public note for your personal feed (ADR 0070), with up to four photos (ADR 0101), each resized to fit 1 MB as chat photos a…
+- `CreatePost.svelte`: web's CreatePostPage: one public note for your personal feed (ADR 0070), with up to ten photos (ADR 0101), each resized to fit 1 MB as chat photos ar…
 - `CreateThread.svelte`: web's CreateThreadPage: Basics (title, opening post) → Tags (ADR 0070).
 - `DiscussionActions.svelte`: A post or thread page's actions (ADR 0100):
 - `DiscussionPage.svelte`: web's ThreadDetailPage and PostDetailPage (ADR 0070):
@@ -881,6 +881,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `onboarding.css`: Sign-up and log-in (owner approved 2026-11-13):
 - `passkeysheet.css`: The passkey offer sheet (mockup option C):
 - `people.css`: The People list (Remaining Screens, 6): plain rows with a larger face, no card.
+- `photo-strip.css`: The full-screen viewer's slide between photos and a post's thumbnail strip (mockup option A, owner 2026-12-03).
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):

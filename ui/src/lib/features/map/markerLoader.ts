@@ -6,7 +6,7 @@
 import { t } from '#lib/i18n/index.ts';
 import { tick } from 'svelte';
 import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
-import { byDistance, pinOf } from '#lib/domain/mapMarkers.ts';
+import { byDistance, measuredFrom, pinOf } from '#lib/domain/mapMarkers.ts';
 import { GLOBAL_RADIUS_VALUE, effectiveRadiusKm } from '#lib/domain/mapRadius.ts';
 import { emptyPlaceValue, type PlaceValue } from '#lib/domain/places.ts';
 import { ipPlaceHint, devicePlace, searchPlaces } from '#lib/services/locations.ts';
@@ -64,7 +64,7 @@ export class MarkerLoader {
       const area = { lat, lon, radiusKm, window: s.windowFilter, filter: s.entityFilter };
       // The feed's cards for the same area; the map still works if they don't come.
       const cards = mapCards(area).catch(() => ({}));
-      const items = await getMapMarkers({
+      const found = await getMapMarkers({
         ...area,
         ...(s.showCustomDates && s.dateFrom ? { dateFrom: s.dateFrom } : {}),
         ...(s.showCustomDates && s.dateTo ? { dateTo: s.dateTo } : {}),
@@ -72,6 +72,7 @@ export class MarkerLoader {
       });
       s.cards = await cards;
       if (token !== this.token) return;
+      const items = measuredFrom(found, this.home());
       // Pins: everything (a session at its meetup's spot nests in the meetup's pin, one held
       // elsewhere keeps its own). The list: the feed's cards, a session folded into its parent's.
       const meetups = new Set(items.filter((i) => i.entityType === 'meetup').map((i) => i.id));
@@ -101,6 +102,14 @@ export class MarkerLoader {
     s.entityFilter = 'all';
     s.persistFilters();
     await this.load(coords);
+  }
+
+  /** The person's own place: their saved pin or location, else the map's anchor. A place
+   * another page opened moves the anchor, not this. */
+  private home(): { lat: number | null; lon: number | null } {
+    const saved = readDefaultLocation(this.s.me)?.place;
+    const place = saved?.latitude != null ? saved : this.s.place;
+    return { lat: place.latitude, lon: place.longitude };
   }
 
   private persistCenter(device?: boolean): void {

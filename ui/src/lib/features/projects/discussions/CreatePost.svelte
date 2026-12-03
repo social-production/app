@@ -19,7 +19,7 @@
   import '#lib/components/styles/ux/photos.css';
 
   /**
-   * web's CreatePostPage: one public note for your personal feed (ADR 0070), with up to four
+   * web's CreatePostPage: one public note for your personal feed (ADR 0070), with up to ten
    * photos (ADR 0101), each resized to fit 1 MB as chat photos are.
    */
   let body = $state(page.url.searchParams.get('prefill')?.trim() ?? '');

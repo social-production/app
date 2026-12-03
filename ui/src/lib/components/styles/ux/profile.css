@@ -21,6 +21,15 @@
   position: relative;
 }
 
+/* Tapping the cover opens it full screen (owner, 2026-12-03); its camera button sits above. */
+.shell .profile-page .cover-open {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .shell .profile-page .hero-cam {
   position: absolute;
   z-index: 2;

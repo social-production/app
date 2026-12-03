@@ -11,8 +11,9 @@ use crate::{anchor, files, guest, own, reads, scope};
 
 /// The tag of the chat link that lists a post's photos.
 pub const TAG: &[u8] = b"media";
-/// Photos on one post (Twitter's four).
-pub const PHOTOS_MAX: usize = 4;
+/// Photos on one post: as many as a chat message holds (`sp_attachment::ATTACHMENTS_MAX`), so the
+/// integrity check that already applies to the message is the only limit (owner, 2026-12-03).
+pub const PHOTOS_MAX: usize = 10;
 
 /// The space's founder: the author of its charter.
 fn founder(space: &ActionHash) -> ExternResult<Option<AgentPubKey>> {
