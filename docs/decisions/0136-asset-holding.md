@@ -81,14 +81,25 @@ funds; borrowers accept a waiver in the app when a lend is approved.
   Requesting and starting funds only in Activity; the tab still shows for a project that holds
   assets after moving back a phase. An asset management project's Assets tab is its inventory.
 
-## Open (to settle before building)
-- Making the agreement binding: the app can record who signed which version, but enforceability
-  (and members' right to sue) depends on each body's constitution under its own law, e.g. an
-  asset-lock clause or holding on trust for the network. Needs legal advice per jurisdiction.
-- A hidden donor's username is public data on a P2P network unless it is encrypted to the
-  holding body.
-- Who confirms a donation arrived (the holding body, per donation?), and the default deadline.
+## Settled 3 Dec
+- **Agreement:** one built-in text, `docs/legal/HOLDING_AGREEMENT.md` (draft v1). The body signs it
+  in the app and copies its clauses into its constitution; a lawyer per country checks it.
+- **Private donors:** their username is encrypted so only the holding body can read it (for
+  refunds); everyone else sees "a private donor" and the amount.
+- **Donations:** made in the app, paid straight into the holding body's bank through a payment
+  provider the body links (e.g. Stripe), which confirms each payment; the bar counts only
+  confirmed money. Without a provider, the body ticks each donation off.
+- **Deadline:** the person starting a fund picks it, and it is part of what members vote on.
+- **Personal borrowing:** only the managing project votes (assumed; there is no second project).
+- **When:** built now on the dev network (resets are fine until launch) and shipped with the
+  launch reset.
+- **Pages:** Assets sits in the left rail with Platform, Moderators and Network, with its own
+  icon; adding a holding body starts a guide. Mockup: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD
+
+## Open
 - Entry types: new types should grow the network without a reset (ADR 0131); check before build.
+- How the payment provider's confirmation reaches the network (the body's own node, or the seed
+  relaying the provider's webhook signed by the body).
 
 ## Consequences
 Distribution of anything bought with pooled resources becomes possible. A large feature:
