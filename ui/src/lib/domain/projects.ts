@@ -1,6 +1,6 @@
 /** Mirrors the project DNA's zome and the gateway's project index. */
-
 import { t } from '#lib/i18n/index.ts';
+import type { FundLine } from './funds.ts';
 import type { ProjectUpdate } from './governance.ts';
 import type { NextActivity } from './nextSession.ts';
 import {
@@ -85,6 +85,8 @@ export interface ProjectCard {
   /** A channel's or community's picture and cover hashes (ADR 0109). */
   picture?: string;
   cover?: string;
+  /** The fund under way with the soonest deadline (ADR 0136). */
+  fund?: FundLine;
 }
 
 export interface Project {
@@ -133,13 +135,11 @@ export interface RequestSettings {
 export type EventAudience = 'public' | 'private_community' | 'invite_only';
 export type EventGovernance = 'collaborative' | 'organizer_controlled';
 
-/** A private event's page id is its seed (`<creator>.private|organized.<nonce>`); a listed
- * project's is its listing id, which has no dot. */
+/** A private event's page id is its seed; a listed project's is its listing id (no dot). */
 export const isPrivateSeed = (id: string): boolean =>
   /^[^.]+\.(private|organized)\.[^.]+$/.test(id);
 
-/** web's audience: the DNA reads only "private or not" from the seed (ADR 0061); a private
- * event tagged with a community is that community's (ADR 0069). */
+/** web's audience: private or not from the seed (ADR 0061), a community's if tagged (0069). */
 export function audienceOf(wire: string, charter: Charter | null): EventAudience {
   if (wire === 'public') return 'public';
   return charter?.tags.some((t) => t.startsWith('@')) ? 'private_community' : 'invite_only';

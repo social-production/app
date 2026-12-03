@@ -53,6 +53,7 @@ fn card(id: &str, mode: &str, place: Option<CardPlace>) -> ProjectCard {
         online: false,
         picture: None,
         cover: None,
+        fund: None,
     }
 }
 

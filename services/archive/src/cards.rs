@@ -225,5 +225,6 @@ pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
         online,
         picture,
         cover,
+        fund: None,
     }
 }

@@ -2,7 +2,8 @@
 //! Support or Oppose (a newer mark replaces the older), and its purchasers change hands: any
 //! purchaser adds, only the founder removes or hands the founder role over. Approval is a
 //! standing vote: until enough people support it, a body holds nothing (no assets recorded to
-//! it, none transferred to it); once they do, it does.
+//! it, none transferred to it); once they do, it does, and a purchaser opens its asset
+//! management project.
 
 use holochain::prelude::*;
 use serde::Serialize;
@@ -10,7 +11,8 @@ use serde::Serialize;
 mod common;
 
 use common::assets::{
-    Asset, BodyView, HoldingBody, MarkInput, Motion, ProposalKind, PurchaserInput, Source,
+    Asset, BodyView, HoldingBody, ListingInput, MarkInput, Motion, ProposalKind, PurchaserInput,
+    Source,
 };
 use common::net::Net;
 
@@ -64,9 +66,12 @@ async fn a_holding_body_applies_is_marked_and_changes_purchasers() {
     // Marks and purchaser changes cite the body (and the change before), so each waits for it.
     net.settle().await;
     holds(&net, &id, false).await;
+    let listing = am_listing(&net, 2).await;
+    opens(&net, 0, &id, &listing, Some("approves")).await;
     marks(&net, &id).await;
     purchasers(&net, &id).await;
     holds(&net, &id, true).await;
+    project(&net, &id, &listing).await;
     net.shut_down().await;
 }
 
@@ -152,4 +157,57 @@ async fn holds(net: &Net, body: &ActionHash, approved: bool) {
         (Err(why), false) => assert!(why.contains("only an approved holding body"), "{why}"),
         _ => panic!("a transfer to a body approved={approved}: {r:?}"),
     }
+}
+
+/// An asset management project's listing, written by agent `i`.
+async fn am_listing(net: &Net, i: usize) -> ActionHash {
+    let me = holo_hash::AgentPubKeyB64::from(net.cells[i].0.agent_pubkey().clone());
+    let input = ListingInput {
+        network_seed: format!("{me}.space.northside-assets"),
+        title: "Northside Commons assets".into(),
+        summary: "Looking after Northside Commons' tools and spaces.".into(),
+        mode: "collective-service".into(),
+        subtype: "asset-management".into(),
+        location_label: String::new(),
+        phase: "Proposal".into(),
+        tags: Vec::new(),
+    };
+    let zome = net.cells[i].0.zome("identity");
+    let id: ActionHash = Box::pin(net.conductors[i].call(&zome, "create_listing", input)).await;
+    net.settle().await;
+    id
+}
+
+/// Agent `i` opens the body's project; `refused` is part of the reason it must give.
+async fn opens(
+    net: &Net,
+    i: usize,
+    body: &ActionHash,
+    listing: &ActionHash,
+    refused: Option<&str>,
+) {
+    let input = OpenProject {
+        body: body.clone(),
+        listing: listing.clone(),
+    };
+    let r: Result<ActionHash, _> = holding(net, i, "open_holding_project", input).await;
+    match (r, refused) {
+        (Ok(_), None) => net.settle().await,
+        (Err(why), Some(part)) => assert!(why.contains(part), "{why}"),
+        (r, _) => panic!("agent {i} opening the project: {r:?}"),
+    }
+}
+
+/// Once approved: a former purchaser can't open it, a purchaser does, and only once.
+async fn project(net: &Net, body: &ActionHash, listing: &ActionHash) {
+    opens(net, 0, body, listing, Some("purchasers")).await;
+    opens(net, 2, body, listing, None).await;
+    assert_eq!(view(net, 1, body).await.project.as_ref(), Some(listing));
+    opens(net, 1, body, listing, Some("already open")).await;
+}
+
+#[derive(Serialize, Debug)]
+struct OpenProject {
+    body: ActionHash,
+    listing: ActionHash,
 }

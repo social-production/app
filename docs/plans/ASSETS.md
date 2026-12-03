@@ -52,6 +52,17 @@ network now (resets are fine until launch) and shipped with the launch reset. Ea
   with a one-week grace period before a body that loses it is frozen, as for moderator seats
   (`sp_asset::approval`, ADR 0136). The `assets` scenario covers both paths: refused while
   pending, then approved by the vote, after which a record and a transfer to it go through.
+- **The asset management project (phase 3):** a project like any other, of type
+  `asset-management` (an existing subtype, so `sp_core` is unchanged). Once the body is approved
+  a purchaser founds it and calls `holding/open_holding_project`, which links the body to its
+  listing (`BodyProject`); `get_holding` shows it as `project`, the earliest link by anyone who
+  has been a purchaser, so two racing purchasers agree and a removal later doesn't move it. The
+  call refuses a non-purchaser, a body not approved, and a second project. The UI founds it
+  the way the Network software is founded (phase 4).
+- **Feed fund line (phase 3):** the archivist reads each space's `assets/funds` and puts the
+  fund under way with the soonest deadline on its card (`fund`: item, raised, total, currency,
+  donors, deadline, stage, bar band; `services/archive/src/funds.rs`). Finished funds leave
+  the card. The UI type is `FundLine` (`ui/src/lib/domain/funds.ts`); phase 4 draws it.
 - **Open:** a fund raised by a private event (its record would sit in the event's clone while
   the manager is in the commons). For now a private event can request, not raise a fund.
 

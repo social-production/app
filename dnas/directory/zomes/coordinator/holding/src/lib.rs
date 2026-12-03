@@ -2,6 +2,7 @@
 //! manage purchasers. Standing is replayed by every reader (`read.rs`), counting only marks by
 //! people whose votes count when they marked (not found to be bots, ADR 0118).
 
+mod project;
 mod read;
 
 use hdk::prelude::*;
@@ -9,6 +10,7 @@ use holding_integrity::{
     Change, HoldingBody, LinkTypes, Purchasers, BODIES_PATH, NEUTRAL, OPPOSE, SUPPORT,
 };
 
+pub use project::OpenProjectInput;
 pub use read::{BodyView, Mark};
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -90,4 +92,10 @@ pub fn list_holding(_: ()) -> ExternResult<Vec<BodyView>> {
 #[hdk_extern]
 pub fn get_holding(body: ActionHash) -> ExternResult<Option<BodyView>> {
     read::one(&body)
+}
+
+/// Open the body's asset management project once it is approved (`project.rs`).
+#[hdk_extern]
+pub fn open_holding_project(input: OpenProjectInput) -> ExternResult<ActionHash> {
+    project::open(input)
 }

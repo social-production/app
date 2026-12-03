@@ -63,6 +63,9 @@ pub struct ProjectCard {
     pub picture: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cover: Option<String>,
+    /// The fund under way with the soonest deadline (ADR 0136); absent when none is.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fund: Option<super::funds::FundCard>,
 }
 
 /// The moderation state of an item a report took down.

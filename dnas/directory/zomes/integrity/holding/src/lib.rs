@@ -54,6 +54,9 @@ pub enum LinkTypes {
     BodyPurchasers,
     /// A body → the agent marking it; tag `[OPPOSE]`, `[SUPPORT]` or `[NEUTRAL]`.
     BodyMarks,
+    /// A body → its asset management project's directory listing, by a purchaser once the
+    /// body is approved. Readers take the earliest by someone who was a purchaser.
+    BodyProject,
 }
 
 #[hdk_extern]
@@ -148,6 +151,15 @@ fn validate_link(
             }
             if !matches!(tag, [OPPOSE | SUPPORT | NEUTRAL]) {
                 return invalid("a mark is support, oppose or neutral");
+            }
+            valid()
+        }
+        LinkTypes::BodyProject => {
+            if !tag.is_empty() || action.target_address.clone().into_action_hash().is_none() {
+                return invalid("a body's project link points at a listing, with no tag");
+            }
+            if body_at(&action.base_address)?.is_none() {
+                return invalid("a project link is from a holding body");
             }
             valid()
         }

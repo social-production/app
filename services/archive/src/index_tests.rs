@@ -32,6 +32,7 @@ fn card(title: &str, demand: u32, at: i64) -> ProjectCard {
         online: false,
         picture: None,
         cover: None,
+        fund: None,
     }
 }
 

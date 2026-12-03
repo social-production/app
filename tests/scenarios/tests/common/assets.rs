@@ -35,6 +35,20 @@ pub struct BodyView {
     pub standing: String,
     pub support: u32,
     pub oppose: u32,
+    pub project: Option<ActionHash>,
+}
+
+/// Mirrors the identity zome's `Listing` (a project's directory listing).
+#[derive(Serialize, Debug)]
+pub struct ListingInput {
+    pub network_seed: String,
+    pub title: String,
+    pub summary: String,
+    pub mode: String,
+    pub subtype: String,
+    pub location_label: String,
+    pub phase: String,
+    pub tags: Vec<String>,
 }
 
 /// Mirrors `project_integrity::{Fund, Donation, Donor, Receipt, Asset, AssetSource, AssetMotion}`.

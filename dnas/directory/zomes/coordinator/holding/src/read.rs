@@ -30,6 +30,8 @@ pub struct BodyView {
     pub support: u32,
     pub oppose: u32,
     pub my_mark: Option<Mark>,
+    /// The directory listing of its asset management project, once a purchaser opens it.
+    pub project: Option<ActionHash>,
 }
 
 /// The purchaser list now and the change it comes from (`None`: the body itself).
@@ -37,6 +39,8 @@ pub struct Tip {
     pub at: Option<ActionHash>,
     pub founder: AgentPubKey,
     pub purchasers: Vec<AgentPubKey>,
+    /// Everyone who has been a purchaser, so a project opened by one removed later stays.
+    pub ever: Vec<AgentPubKey>,
 }
 
 pub fn all() -> ExternResult<Vec<BodyView>> {
@@ -96,6 +100,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         .max_by_key(|m| m.at)
         .and_then(|m| m.support)
         .map(|s| if s { Mark::Support } else { Mark::Oppose });
+    let project = crate::project::of(id, &tip.ever)?;
     Ok(Some(BodyView {
         id: id.clone(),
         body,
@@ -107,6 +112,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         support: tally.support,
         oppose: tally.oppose,
         my_mark,
+        project,
     }))
 }
 
@@ -171,13 +177,23 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
     let mut tip = Tip {
         at: None,
         purchasers: vec![founder.clone()],
+        ever: vec![founder.clone()],
         founder,
     };
     while let Some((_, hash, p)) = changes.iter().find(|(_, _, p)| p.prev == tip.at) {
+        let mut ever = std::mem::take(&mut tip.ever);
+        ever.extend(
+            p.purchasers
+                .iter()
+                .filter(|a| !ever.contains(a))
+                .cloned()
+                .collect::<Vec<_>>(),
+        );
         tip = Tip {
             at: Some(hash.clone()),
             founder: p.founder.clone(),
             purchasers: p.purchasers.clone(),
+            ever,
         };
     }
     Ok(tip)
