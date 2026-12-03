@@ -5,12 +5,14 @@
 
 mod decisions;
 mod read;
+mod requests;
 
 use hdk::prelude::*;
 use project_integrity::{Asset, Donation, EntryTypes, Fund, HandOver, LinkTypes, Receipt};
 use space_scope::{enter, guest, touch, In};
 
 pub use read::{AssetView, FundView, PaymentView};
+pub use requests::RequestView;
 
 /// Record an asset in the current space (its manager). It counts once a vote takes it in.
 #[hdk_extern]
@@ -99,4 +101,11 @@ pub fn funds(call: In<()>) -> ExternResult<Vec<FundView>> {
 pub fn fund_payments(call: In<ActionHash>) -> ExternResult<Vec<PaymentView>> {
     let fund = enter(call)?;
     read::payments(&fund)
+}
+
+/// Requests for assets in the current space: either half, with who won and the hand-over.
+#[hdk_extern]
+pub fn requests(call: In<()>) -> ExternResult<Vec<RequestView>> {
+    enter(call)?;
+    requests::list()
 }

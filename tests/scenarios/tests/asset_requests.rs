@@ -1,0 +1,160 @@
+//! Requests for assets between two spaces (ADR 0136): the requester proposes in its own space
+//! and mirrors it into the manager, each side votes on its half, the first request to pass for
+//! overlapping dates wins, and both sides sign and vote on the hand-over.
+
+use holochain::prelude::*;
+
+mod common;
+
+use common::assets::*;
+use common::links::Pair;
+
+const DAY_US: i64 = 24 * 60 * 60 * 1_000_000;
+
+/// Space 0 (agent 0) borrows from space 1 (agent 1), which manages the asset.
+const ASKS: usize = 0;
+const HOLDS: usize = 1;
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
+    let pair = Pair::new().await;
+    let manager = pair.spaces[HOLDS].clone();
+    let m: Vec<ActionHash> = vec![member(&pair, ASKS).await, member(&pair, HOLDS).await];
+    let asset = Asset {
+        manager: manager.clone(),
+        membership: m[HOLDS].clone(),
+        holder: ActionHash::from_raw_36(vec![7; 36]),
+        name: "Ladder".into(),
+        category: "tools".into(),
+        counting: "each".into(),
+        count: 1,
+        unit: None,
+        description: String::new(),
+        place: None,
+        photos: Vec::new(),
+        source: Source::Donated,
+    };
+    let refused: Result<ActionHash, _> =
+        try_call(&pair, ASKS, HOLDS, "assets", "record_asset", &asset).await;
+    assert!(
+        refused.is_err(),
+        "only the manager's members record its assets"
+    );
+    let asset: ActionHash = pair
+        .call(HOLDS, HOLDS, "assets", "record_asset", asset)
+        .await;
+    pair.settle().await;
+
+    let now = Timestamp::now().as_micros();
+    let lend = |source| AssetRequest {
+        asset: asset.clone(),
+        away: None,
+        count: 1,
+        use_up: false,
+        from: Timestamp::from_micros(now + DAY_US),
+        until: Some(Timestamp::from_micros(now + 5 * DAY_US)),
+        for_user: false,
+        note: "For the build day".into(),
+        source,
+    };
+    let first = request(&pair, lend(None)).await;
+    let second = request(&pair, lend(None)).await;
+    // Each side votes Yes; the first request passes first, so the second loses.
+    for half in [&first, &second] {
+        pair.vote(HOLDS, HOLDS, &half.1, "Yes").await;
+    }
+    let held: Vec<RequestView> = pair.call(HOLDS, HOLDS, "assets", "requests", ()).await;
+    let won: Vec<&ActionHash> = held.iter().filter(|r| r.won).map(|r| &r.id).collect();
+    assert_eq!(won, vec![&first.1], "the first to pass wins");
+    assert!(held.iter().all(|r| r.status == "passed"));
+
+    let sign = |side, membership: &ActionHash, request: &ActionHash| HandOver {
+        request: request.clone(),
+        side,
+        membership: Some(membership.clone()),
+        note: String::new(),
+        photos: Vec::new(),
+    };
+    let sent: ActionHash = pair
+        .call(
+            HOLDS,
+            HOLDS,
+            "assets",
+            "sign_hand_over",
+            sign(Side::Sent, &m[HOLDS], &first.1),
+        )
+        .await;
+    let _: ActionHash = pair
+        .call(
+            ASKS,
+            ASKS,
+            "assets",
+            "sign_hand_over",
+            sign(Side::Received, &m[ASKS], &first.0),
+        )
+        .await;
+    pair.settle().await;
+    let vote = ProposalKind::Asset(Motion::HandOver { hand_over: sent });
+    let _: ActionHash = pair.call(HOLDS, HOLDS, "governance", "propose", vote).await;
+    pair.settle().await;
+    let held: Vec<RequestView> = pair.call(HOLDS, HOLDS, "assets", "requests", ()).await;
+    let r = held.iter().find(|r| r.id == first.1).unwrap();
+    assert!(
+        r.sent.is_some() && r.received.is_some(),
+        "both sides signed"
+    );
+    assert!(r.handed_over, "the manager's members confirmed it");
+    pair.shut_down().await;
+}
+
+async fn member(pair: &Pair, p: usize) -> ActionHash {
+    let m: Option<ActionHash> = pair.call(p, p, "project", "my_membership", ()).await;
+    m.expect("a founder is a member of their space")
+}
+
+/// Agent 0 files the request in its space (with its own Yes) and mirrors it into the manager.
+/// Returns (the requester's half, the manager's half).
+async fn request(pair: &Pair, r: AssetRequest) -> (ActionHash, ActionHash) {
+    let mine: ActionHash = pair
+        .call(
+            ASKS,
+            ASKS,
+            "governance",
+            "propose",
+            ProposalKind::Asset(Motion::Request(r.clone())),
+        )
+        .await;
+    let mirror = AssetRequest {
+        source: Some(mine.clone()),
+        ..r
+    };
+    let theirs: ActionHash = pair
+        .call(
+            ASKS,
+            HOLDS,
+            "governance",
+            "propose",
+            ProposalKind::Asset(Motion::Request(mirror)),
+        )
+        .await;
+    pair.settle().await;
+    (mine, theirs)
+}
+
+async fn try_call<I: serde::Serialize + std::fmt::Debug>(
+    pair: &Pair,
+    agent: usize,
+    project: usize,
+    zome: &str,
+    func: &str,
+    payload: I,
+) -> Result<ActionHash, String> {
+    let zome = pair.cells[agent].zome(zome);
+    let input = common::net::Scoped {
+        space: pair.spaces[project].clone(),
+        input: payload,
+    };
+    Box::pin(pair.conductors[agent].call_fallible(&zome, func, input))
+        .await
+        .map_err(|e| format!("{e:?}"))
+}

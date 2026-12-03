@@ -7,6 +7,7 @@ use space_scope::{guest, In};
 
 #[derive(Deserialize, Debug, Clone)]
 pub struct Decision {
+    pub id: ActionHash,
     pub kind: ProposalKind,
     pub status: Verdict,
     pub closed_at: Option<Timestamp>,
