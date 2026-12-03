@@ -194,7 +194,15 @@ frames under `project/*.dc.html`).
     `services/archive/src/funds.rs`; UI type `FundLine`). Nothing draws it yet (phase 4).
   - Checked: scenarios `assets` (20 min), `asset_funds`, `asset_requests` locally; `archive`
     unit tests; clippy on the changed crates; sizes and boundaries; CI green.
-- **Reseed:** RESEED_RESULT
+- **Reseeded** (11 pm–12:50 am) with `tests/e2e/demo-economy.mjs`: 22 of 25 parts first time,
+  the same 17 indexed items as on 2 Dec (the kitchen again stops in Distribution Plan). Redone
+  by hand: the DMs, the "Skatepark crew" group chat and the three service requests (jun_l twice,
+  ngaio_t). **Lesson:** a service's members get the Requests inbox, not "Request", so book as a
+  non-member (priya_r and dee_m are members of the rubbish service now). The scratchpad's
+  `founders.cjs` needed the agreement tick at log-in (it now ticks it); it named everyone, the
+  founders vouched maya_k, tomas_b, priya_r, sam_w, ngaio_t (Full, volunteered as moderators);
+  jun_l and dee_m are unvouched again (weekly vouch limit). Smoked as maya_k at 390, light and
+  dark: Global feed with 33 cards, no page errors.
 - **Next (assets phase 4, UI):** left-rail Assets tables, set-up guide by country, holding body
   page (apply, Support/Oppose, purchasers, "Open the asset management project" founding it the
   way the Network software is founded), inventory and funds, request/fund/hand-over/donate
