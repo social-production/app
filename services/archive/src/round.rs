@@ -12,8 +12,8 @@ use crate::cards::{
     card, card_activity, help_of, moderation_of, ActivityView, ListingView, ModerationView,
     Profile, ProjectView,
 };
-use crate::funds::{fund_of, FundView};
 use crate::event_time::{event_facts, EventFacts, PlanBoard};
+use crate::funds::{fund_of, FundView};
 use crate::spaces::{space_of_seed, Scoped};
 use crate::{Calls, ProjectCard, ProjectIndex};
 

@@ -100,7 +100,11 @@ mod tests {
 
     #[test]
     fn finished_funds_leave_the_card() {
-        let done = vec![view(1, "done", 1), view(2, "refunded", 2), view(3, "rejected", 3)];
+        let done = vec![
+            view(1, "done", 1),
+            view(2, "refunded", 2),
+            view(3, "rejected", 3),
+        ];
         assert_eq!(fund_of(done), None);
         assert_eq!(fund_of(Vec::new()), None);
     }
