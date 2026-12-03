@@ -183,6 +183,32 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-03, late night Melbourne): assets phases 2–3 live (PR #424, network reset)
+- **Live (PR #424, merged 10:41 pm; seed back on the new hashes 10:54 pm):** holding bodies,
+  assets and funds are recorded on the network (ADR 0136, `docs/plans/ASSETS.md` "As built").
+  Directory `uhC0k41FqYR_…` and project `uhC0kSjzkRhW…` are new; conversation is unchanged.
+  - A body's approval is an open-ended network vote with a week's grace before freezing.
+  - Once approved, a purchaser opens its asset management project (`holding/open_holding_project`
+    links the body to the project's listing; `get_holding` returns `project`).
+  - The feed index puts the fund under way with the soonest deadline on a card (`fund`,
+    `services/archive/src/funds.rs`; UI type `FundLine`). Nothing draws it yet (phase 4).
+  - Checked: scenarios `assets` (20 min), `asset_funds`, `asset_requests` locally; `archive`
+    unit tests; clippy on the changed crates; sizes and boundaries; CI green.
+- **Reseeded** (11 pm–12:50 am) with `tests/e2e/demo-economy.mjs`: 22 of 25 parts first time,
+  the same 17 indexed items as on 2 Dec (the kitchen again stops in Distribution Plan). Redone
+  by hand: the DMs, the "Skatepark crew" group chat and the three service requests (jun_l twice,
+  ngaio_t). **Lesson:** a service's members get the Requests inbox, not "Request", so book as a
+  non-member (priya_r and dee_m are members of the rubbish service now). The scratchpad's
+  `founders.cjs` needed the agreement tick at log-in (it now ticks it); it named everyone, the
+  founders vouched maya_k, tomas_b, priya_r, sam_w, ngaio_t (Full, volunteered as moderators);
+  jun_l and dee_m are unvouched again (weekly vouch limit). Smoked as maya_k at 390, light and
+  dark: Global feed with 33 cards, no page errors.
+- **Next (assets phase 4, UI):** left-rail Assets tables, set-up guide by country, holding body
+  page (apply, Support/Oppose, purchasers, "Open the asset management project" founding it the
+  way the Network software is founded), inventory and funds, request/fund/hand-over/donate
+  sheets, the feed fund line. Mockups approved 3 Dec: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD.
+- **The owner and their wife need to set usernames again** (the reset cleared hosted names).
+
 ## START HERE (2026-12-03, night Melbourne): owner fixes, 10-photo posts, rail tabs and full-screen photos live
 - **Live (PR #426, merged 7:28 pm):** the activity rail opens every time. A project's picture
   reached `ScopePictures.ofHash` as raw bytes; the throw inside the shell's reactive update froze
@@ -200,11 +226,7 @@ frames under `project/*.dc.html`).
   post's viewer (it read `.url` of null while sliding out; the viewer now stays mounted). maya_k
   now has a demo photo and cover for checking this. Note: browser tests skip the crop sheet
   (`navigator.webdriver`), so uploads in Playwright save straight away.
-- **Assets PR #424 (unmerged on purpose):** holding-body approval is now an open-ended vote with
-  a one-week grace before freezing, like moderator seats (`sp_asset::approval`, ADR 0136). The
-  `assets`, `asset_funds` and `asset_requests` scenarios pass locally; clippy clean on the changed
-  crates. Still to do in phase 3: open the asset management project on approval, fund summaries
-  for feed cards.
+- **Assets PR #424:** merged later that night (see above).
 - Lesson: `vite preview` must be restarted after each `npm run build`, or the page fails to load
   its chunks.
 
