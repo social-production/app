@@ -183,6 +183,18 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-03, evening Melbourne): desktop log-in hang fixed (ADR 0137)
+- **The red Linux desktop smoke on main since 2 Dec ~1 pm was real, not the live network.** It failed
+  again on a re-run with the seed up 4.7 h. The app log showed `Restore orchestrator stopped due to an
+  error ... database is locked`: Holochain stops a restore at its first error until a conductor
+  restart, and since ADR 0128 the log-in waits for the restore with no fallback, so it hung for good.
+  Fix: `claude/fix-desktop-restore` patches vendored `holochain` to retry the orchestrator every 5 s
+  while the app is `AwaitingRestore` (ADR 0137, `vendor/README.md`). The gateway gets the same fix.
+- The earlier lesson below ("don't trust a red desktop smoke during merges") still holds, but read the
+  app log for `Restore orchestrator stopped` before blaming the network.
+- Checked: `cargo check -p holochain`, the `restore` scenario, the desktop workflow run on demand on
+  the branch.
+
 ## START HERE (2026-12-03, afternoon Melbourne): asset holding approved, build started
 - **Assets (ADR 0136, accepted):** the owner approved the mockups
   (https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD); the feed fund line is the thin bar under
