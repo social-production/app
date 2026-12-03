@@ -1,6 +1,6 @@
 # 0136. Asset holding: holding bodies, asset management projects, receipted funds
 
-Status: **proposed** (2026-12-03, from the owner's answers to 28 questions; mockups next).
+Status: **accepted** (2026-12-03, owner approved the mockups: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD; feed fund line = thin bar under the line). Build plan: `docs/plans/ASSETS.md`.
 Replaces the open item in `docs/plans/LAUNCH.md` §6a. Asset management was left out of web
 parity (ADR 0095, PARITY.md); this is its own design, not a port of web's `platform/assets`.
 
