@@ -61,7 +61,7 @@
     },
     {
       id: 'requests' as Tab,
-      icon: 'inbox',
+      icon: 'message',
       label: t('Requests'),
       count: help.length + requests.length,
       hot: help.some(unseen) || requests.some(unseen),
