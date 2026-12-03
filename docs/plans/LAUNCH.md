@@ -109,7 +109,8 @@ The rules above apply to those now; anything bought with pooled resources waits 
 How a project holds and accounts for money and means of production: what it owns and who looks
 after it, how inputs are funded and spent, how members see every movement, and how this fits
 "nothing priced or weighted by hours worked". **3 Dec:** the owner answered 28 questions;
-the model is ADR 0136 (proposed). Next: a few open points, then mockups, then its launch-order slot.
+the model is ADR 0136, **accepted** with mockups; build plan `docs/plans/ASSETS.md`. Built on the
+dev network now, shipped with the launch reset.
 
 ## 7. Before inviting the group
 - Desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
