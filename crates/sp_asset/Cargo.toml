@@ -1,0 +1,11 @@
+[package]
+name = "sp_asset"
+description = "Rules for asset holding (ADR 0136): funds, requests, holding bodies and purchasers. Its own crate: any change to sp_core changes every DNA's hash."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

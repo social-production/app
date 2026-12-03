@@ -183,6 +183,18 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-03, afternoon Melbourne): asset holding approved, build started
+- **Assets (ADR 0136, accepted):** the owner approved the mockups
+  (https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD); the feed fund line is the thin bar under
+  the line. Agreement draft `docs/legal/HOLDING_AGREEMENT.md`. Build plan `docs/plans/ASSETS.md`.
+- **Phase 1 done:** `crates/sp_asset` (pure rules, 11 tests; no zome uses it yet, no hash change).
+- **Next: phase 2**, integrity: holding bodies and purchasers in the directory, an `assets`
+  integrity zome in the project DNA (new zome = dev reset, fine until launch). Then coordinators
+  + scenarios, UI, demo seed data showing every state, then Stripe Connect.
+- Owner's rules for assets: private events request on the same terms as everyone; only the
+  founder removes purchasers or hands over the founder role; donate from every fund row and feed
+  card; donations can be shared as posts quoting the fund with its bar.
+
 ## START HERE (2026-12-03, ~1 am Melbourne): founders, About and Network, log-in agreement
 - **Merged:** #411 (the agreement says members vote on reported posts: "no moderator hides posts", owner;
   `AGREEMENT_VERSION` 2), #412 (LAUNCH.md: the first two accounts are founders; the launch starts fresh, nothing

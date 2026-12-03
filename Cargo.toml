@@ -54,6 +54,7 @@ sp_group = { path = "crates/sp_group" }
 sp_scope = { path = "crates/sp_scope" }
 sp_index = { path = "crates/sp_index" }
 sp_migrate = { path = "crates/sp_migrate" }
+sp_asset = { path = "crates/sp_asset" }
 archive = { path = "services/archive" }
 geo = { path = "services/geo" }
 push = { path = "services/push" }

@@ -9123,6 +9123,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "sp_asset"
+version = "0.0.1"
+
+[[package]]
 name = "sp_attachment"
 version = "0.0.1"
 dependencies = [
