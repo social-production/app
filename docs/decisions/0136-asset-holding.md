@@ -39,8 +39,9 @@ date) or **used up**. The requesting project's members and the managing project'
 approve. A longer loan is a new request both sides approve. Two requests for the same thing are
 both shown as competing votes; the first to reach the threshold wins. A project can only request
 from a body whose jurisdiction covers the project's location.
-Who can request: projects of every type, public events, and users. Private events may book a
-space for an agreed day but can't take other assets.
+Who can request: projects of every type, public events, users and private events. Private
+events may book spaces and borrow (tables, chairs, a gazebo) but can't take used-up materials,
+so nothing the network made can end up as someone's private property.
 
 **Hand-overs.** Any member on each side signs "sent" / "received" (with a photo), and then a
 quorum vote on each side confirms it happened. Moving between places is either a fund or a
@@ -95,6 +96,15 @@ funds; borrowers accept a waiver in the app when a lend is approved.
   launch reset.
 - **Pages:** Assets sits in the left rail with Platform, Moderators and Network, with its own
   icon; adding a holding body starts a guide. Mockup: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD
+
+- **Purchasers:** only some people can spend from a holding body's bank account: its founder,
+  and whoever an existing purchaser adds. Their usernames are public on the body's page, they are
+  notified when a fund is full and must buy, and the receipt names who bought. Democratic control
+  stays with the network's approval of the body (Support/Oppose), not a vote per purchaser.
+- **Guide by country:** the setup guide opens on the viewer's country, or the United States
+  where there's no guide yet; first guides: US, UK, Canada, Australia, Germany.
+- **Fund bars** are coloured by how close they are: red-orange under a third, amber to two thirds,
+  lime below full, green when funded (with the figure beside it, not colour alone).
 
 ## Open
 - Entry types: new types should grow the network without a reset (ADR 0131); check before build.
