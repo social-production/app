@@ -18,11 +18,18 @@ const HOLDS: usize = 1;
 #[tokio::test(flavor = "multi_thread")]
 async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
     let pair = Pair::new().await;
-    let manager = pair.spaces[HOLDS].clone();
-    let m: Vec<ActionHash> = vec![member(&pair, ASKS).await, member(&pair, HOLDS).await];
+    let m = [member(&pair, ASKS).await, member(&pair, HOLDS).await];
+    let asset = ladder(&pair, &m[HOLDS]).await;
+    let first = compete(&pair, &asset).await;
+    hand_over(&pair, &m, &first).await;
+    pair.shut_down().await;
+}
+
+/// The manager records a donated ladder; the asking side can't record it there.
+async fn ladder(pair: &Pair, membership: &ActionHash) -> ActionHash {
     let asset = Asset {
-        manager: manager.clone(),
-        membership: m[HOLDS].clone(),
+        manager: pair.spaces[HOLDS].clone(),
+        membership: membership.clone(),
         holder: ActionHash::from_raw_36(vec![7; 36]),
         name: "Ladder".into(),
         category: "tools".into(),
@@ -34,8 +41,7 @@ async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
         photos: Vec::new(),
         source: Source::Donated,
     };
-    let refused: Result<ActionHash, _> =
-        try_call(&pair, ASKS, HOLDS, "assets", "record_asset", &asset).await;
+    let refused = try_call(pair, ASKS, HOLDS, "assets", "record_asset", &asset).await;
     assert!(
         refused.is_err(),
         "only the manager's members record its assets"
@@ -44,9 +50,13 @@ async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
         .call(HOLDS, HOLDS, "assets", "record_asset", asset)
         .await;
     pair.settle().await;
+    asset
+}
 
+/// Two overlapping lends; the manager passes both, the first passed wins. Returns its halves.
+async fn compete(pair: &Pair, asset: &ActionHash) -> (ActionHash, ActionHash) {
     let now = Timestamp::now().as_micros();
-    let lend = |source| AssetRequest {
+    let lend = AssetRequest {
         asset: asset.clone(),
         away: None,
         count: 1,
@@ -55,11 +65,10 @@ async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
         until: Some(Timestamp::from_micros(now + 5 * DAY_US)),
         for_user: false,
         note: "For the build day".into(),
-        source,
+        source: None,
     };
-    let first = request(&pair, lend(None)).await;
-    let second = request(&pair, lend(None)).await;
-    // Each side votes Yes; the first request passes first, so the second loses.
+    let first = request(pair, lend.clone()).await;
+    let second = request(pair, lend).await;
     for half in [&first, &second] {
         pair.vote(HOLDS, HOLDS, &half.1, "Yes").await;
     }
@@ -67,7 +76,11 @@ async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
     let won: Vec<&ActionHash> = held.iter().filter(|r| r.won).map(|r| &r.id).collect();
     assert_eq!(won, vec![&first.1], "the first to pass wins");
     assert!(held.iter().all(|r| r.status == "passed"));
+    first
+}
 
+/// Each side signs against its own half; the manager votes the hand-over happened.
+async fn hand_over(pair: &Pair, m: &[ActionHash; 2], first: &(ActionHash, ActionHash)) {
     let sign = |side, membership: &ActionHash, request: &ActionHash| HandOver {
         request: request.clone(),
         side,
@@ -75,36 +88,26 @@ async fn a_request_passes_on_both_sides_wins_and_is_handed_over() {
         note: String::new(),
         photos: Vec::new(),
     };
+    let sent = sign(Side::Sent, &m[HOLDS], &first.1);
     let sent: ActionHash = pair
-        .call(
-            HOLDS,
-            HOLDS,
-            "assets",
-            "sign_hand_over",
-            sign(Side::Sent, &m[HOLDS], &first.1),
-        )
+        .call(HOLDS, HOLDS, "assets", "sign_hand_over", sent)
         .await;
-    let _: ActionHash = pair
-        .call(
-            ASKS,
-            ASKS,
-            "assets",
-            "sign_hand_over",
-            sign(Side::Received, &m[ASKS], &first.0),
-        )
-        .await;
+    let got = sign(Side::Received, &m[ASKS], &first.0);
+    let _: ActionHash = pair.call(ASKS, ASKS, "assets", "sign_hand_over", got).await;
     pair.settle().await;
     let vote = ProposalKind::Asset(Motion::HandOver { hand_over: sent });
     let _: ActionHash = pair.call(HOLDS, HOLDS, "governance", "propose", vote).await;
     pair.settle().await;
     let held: Vec<RequestView> = pair.call(HOLDS, HOLDS, "assets", "requests", ()).await;
-    let r = held.iter().find(|r| r.id == first.1).unwrap();
+    let r = held
+        .iter()
+        .find(|r| r.id == first.1)
+        .expect("the winning request");
     assert!(
         r.sent.is_some() && r.received.is_some(),
         "both sides signed"
     );
     assert!(r.handed_over, "the manager's members confirmed it");
-    pair.shut_down().await;
 }
 
 async fn member(pair: &Pair, p: usize) -> ActionHash {
