@@ -39,9 +39,9 @@ date) or **used up**. The requesting project's members and the managing project'
 approve. A longer loan is a new request both sides approve. Two requests for the same thing are
 both shown as competing votes; the first to reach the threshold wins. A project can only request
 from a body whose jurisdiction covers the project's location.
-Who can request: projects of every type, public events, users and private events. Private
-events may book spaces and borrow (tables, chairs, a gazebo) but can't take used-up materials,
-so nothing the network made can end up as someone's private property.
+Who can request: projects of every type, public and private events, and users, all on the same
+terms (a private event can use up food and drink like anyone else; anything built on network
+land stays the network's).
 
 **Hand-overs.** Any member on each side signs "sent" / "received" (with a photo), and then a
 quorum vote on each side confirms it happened. Moving between places is either a fund or a
@@ -99,12 +99,23 @@ funds; borrowers accept a waiver in the app when a lend is approved.
 
 - **Purchasers:** only some people can spend from a holding body's bank account: its founder,
   and whoever an existing purchaser adds. Their usernames are public on the body's page, they are
-  notified when a fund is full and must buy, and the receipt names who bought. Democratic control
+  notified when a fund is full and must buy, and the receipt names who bought. Only the founder
+  removes purchasers, and can hand the founder role to another purchaser. Democratic control
   stays with the network's approval of the body (Support/Oppose), not a vote per purchaser.
 - **Guide by country:** the setup guide opens on the viewer's country, or the United States
   where there's no guide yet; first guides: US, UK, Canada, Australia, Germany.
 - **Fund bars** are coloured by how close they are: red-orange under a third, amber to two thirds,
   lime below full, green when funded (with the figure beside it, not colour alone).
+
+- **Donating from everywhere:** every fund row (project, asset management project, holding
+  body, the Funds tab) and every feed card whose item has an open fund shows its bar and a Donate
+  button. The donate sheet offers set amounts (including "the rest"), shows the bar with your
+  share, a "show my username" switch and a "share it as a post" switch with a message: the post
+  quotes the fund with its live bar and its own Donate button.
+- **Seed data:** the build ships a demo set that shows every state: holding bodies approved, in a
+  network vote and frozen; asset management projects with tools, materials, a space and a loan
+  to a user; funds raising (each bar colour), full and buying, receipt to approve, refunded;
+  competing requests; a hand-over half done; a broken item vote; donation posts in the feed.
 
 ## Open
 - Entry types: new types should grow the network without a reset (ADR 0131); check before build.
