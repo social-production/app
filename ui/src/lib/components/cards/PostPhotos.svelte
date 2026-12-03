@@ -107,18 +107,18 @@
     </div>
   {/if}
 </div>
-{#if viewing}
-  <PhotoViewer
-    url={viewing.url}
-    alt={viewing.name}
-    index={viewing.index}
-    count={photos.length}
-    thumbs={photos.length > 1 ? thumbs : undefined}
-    onStep={(delta) => void view((viewing?.index ?? 0) + delta)}
-    onClose={() => (viewing = null)}
-    footer={postHref ? postFooter : undefined}
-  />
-{/if}
+<!-- Always mounted: the viewer hides itself without a url. Wrapping it in {#if viewing} read
+     viewing.url after closing, while the photo was still sliding out (owner's report, 3 Dec). -->
+<PhotoViewer
+  url={viewing?.url ?? null}
+  alt={viewing?.name ?? t('Photo')}
+  index={viewing?.index ?? 0}
+  count={photos.length}
+  thumbs={photos.length > 1 ? thumbs : undefined}
+  onStep={(delta) => void view((viewing?.index ?? 0) + delta)}
+  onClose={() => (viewing = null)}
+  footer={postHref ? postFooter : undefined}
+/>
 
 {#snippet postFooter()}
   <p class="photo-caption">{caption}</p>

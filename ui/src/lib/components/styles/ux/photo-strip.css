@@ -1,6 +1,20 @@
 /* The full-screen viewer's slide between photos and a post's thumbnail strip (mockup option A,
    owner 2026-12-03). */
 
+/* Full screen hides the page completely (owner, 2026-12-03: the ported 82% scrim, and the 94%
+   override, both left the page showing through). Doubled class so it wins whichever stylesheet
+   loads last. */
+.photo-viewer .scrim.scrim {
+  background: #000;
+}
+
+/* A profile photo stays a circle, as on the profile. */
+.photo-viewer .frame > img.round {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
 /* Stepping slides the photos across: both sit in one cell while one leaves and one arrives. */
 .photo-viewer .frame > img {
   grid-area: 1 / 1;

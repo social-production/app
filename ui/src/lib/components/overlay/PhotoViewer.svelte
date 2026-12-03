@@ -29,6 +29,8 @@
     footer?: Snippet | undefined;
     /** Each photo's small picture (null until it loads), for the strip along the bottom. */
     thumbs?: (string | null)[] | undefined;
+    /** A profile photo: a circle, as on the profile. */
+    round?: boolean;
   }
 
   let {
@@ -40,7 +42,25 @@
     onStep,
     footer,
     thumbs,
+    round = false,
   }: Props = $props();
+  const strip = $derived(!!thumbs && count > 1);
+  /** Each photo's size on screen: as big as the room allows (small profile pictures and
+   * project pictures used to sit tiny in the middle), at most 4x so they don't blur. */
+  let fits = $state<Record<string, { w: number; h: number }>>({});
+
+  function size(img: HTMLImageElement | undefined): void {
+    if (!img || !url || !img.naturalWidth) return;
+    const room = { w: innerWidth - 32, h: innerHeight - (strip ? 206 : 112) };
+    const [w, h] = round
+      ? [
+          Math.min(img.naturalWidth, img.naturalHeight),
+          Math.min(img.naturalWidth, img.naturalHeight),
+        ]
+      : [img.naturalWidth, img.naturalHeight];
+    const k = Math.min(room.w / w, room.h / h, 4);
+    fits[url] = { w: Math.round(w * k), h: Math.round(h * k) };
+  }
   let swipe: { x: number; y: number } | null = null;
   /** How far a finger has dragged the photo sideways; the slide takes over on release. */
   let drag = $state(0);
@@ -131,7 +151,7 @@
   }
 </script>
 
-<svelte:window onkeydown={keydown} />
+<svelte:window onkeydown={keydown} onresize={() => size(image)} />
 
 {#if url}
   <div class="photo-viewer" role="presentation" use:portal>
@@ -146,7 +166,7 @@
       aria-label={alt}
       aria-modal="true"
       class="frame"
-      class:has-strip={!!thumbs && count > 1}
+      class:has-strip={strip}
       role="dialog"
       tabindex="-1"
       use:gestures
@@ -164,7 +184,11 @@
           src={url}
           class:dragging={drag !== 0}
           class:zoomed={view.scale !== 1}
+          class:round
+          style:width={fits[url] ? `${fits[url].w}px` : null}
+          style:height={fits[url] ? `${fits[url].h}px` : null}
           style={`transform: translate(${view.x + drag}px, ${view.y}px) scale(${view.scale})`}
+          onload={(e) => size(e.currentTarget as HTMLImageElement)}
           ondblclick={zoomToggle}
           in:fly={slide(direction)}
           out:fly={slide(-direction)}
