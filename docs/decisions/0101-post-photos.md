@@ -13,7 +13,7 @@ that chat already carries photos as 1 MB chunk entries listed by a `ChatMessage`
 
 ## Decision
 - **A post's photos are one chat message by the post's author**, with no text and one to
-  four photos (`media::PHOTOS_MAX`, Twitter's four), listed in the space's chat with the
+  ten photos (`media::PHOTOS_MAX`; four until 2026-12-03, raised to a chat message's ten), listed in the space's chat with the
   link tag `media`. Coordinator only: the entry, its chunks and the link are the chat's own
   types, so every validation rule of ADR 0056 still applies and **the DNA hashes do not
   change** (checked against the live seed's `/readyz`).
@@ -23,9 +23,10 @@ that chat already carries photos as 1 MB chunk entries listed by a `ChatMessage`
 - **A media message is not a comment:** `list_messages` skips links tagged `media` (from
   anyone) and the caller's own media messages, so comment lists and the index's comment
   count leave it out.
-- UI: the create form picks up to four photos (resized to fit 1 MB as chat photos are) and
+- UI: the create form picks up to ten photos (resized to fit 1 MB as chat photos are) and
   writes them after the post is created. `PostPhotos.svelte` shows them in a rounded grid
-  under the text, on the post's page (a photo opens full screen) and on the feed row. It
+  under the text (Twitter's layouts: 1, 2 side by side, 3 with one tall, 4+ as 2×2 with "+N"
+  on the last; mockup https://claude.ai/artifact/6y93tZTjYxWUkCzyc2fo9B option A), on the post's page (a photo opens full screen) and on the feed row. It
   reads when the row scrolls into view and keeps each photo for the session.
 
 ## Consequences

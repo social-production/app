@@ -1,6 +1,8 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
+  import { cubicOut } from 'svelte/easing';
+  import { fly } from 'svelte/transition';
 
   import { portal } from '#lib/components/actions/portal.ts';
 
@@ -8,11 +10,14 @@
 
   import '#lib/components/styles/photo-viewer.css';
   import '#lib/components/styles/ux/photos.css';
+  import '#lib/components/styles/ux/photo-strip.css';
 
   /** web's components/shared/PhotoViewer: a full-screen photo, wheel or pinch to zoom, drag
    * to pan, Escape or × to close. With several photos (a post's, Profiles and Comments
    * mockups §5) it counts them and swipes or arrows between them; double-tap zooms, a swipe
-   * down closes, and `footer` sits along the bottom. */
+   * down closes, and `footer` sits along the bottom. Stepping slides the photos across, the
+   * photo following your finger first, and `thumbs` adds a strip to jump along (post photos
+   * mockup option A, owner 2026-12-03). */
   interface Props {
     url: string | null;
     alt?: string;
@@ -22,16 +27,47 @@
     count?: number;
     onStep?: ((delta: number) => void) | undefined;
     footer?: Snippet | undefined;
+    /** Each photo's small picture (null until it loads), for the strip along the bottom. */
+    thumbs?: (string | null)[] | undefined;
   }
 
-  let { url, alt = 'Photo', onClose, index = 0, count = 1, onStep, footer }: Props = $props();
+  let {
+    url,
+    alt = 'Photo',
+    onClose,
+    index = 0,
+    count = 1,
+    onStep,
+    footer,
+    thumbs,
+  }: Props = $props();
   let swipe: { x: number; y: number } | null = null;
+  /** How far a finger has dragged the photo sideways; the slide takes over on release. */
+  let drag = $state(0);
+  /** +1 when moving to a later photo, -1 to an earlier one: which side each slides to. */
+  let direction = $state(1);
+  const still =
+    typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slide = (side: number) => ({
+    x: side * (typeof innerWidth === 'number' ? innerWidth : 400),
+    duration: still ? 0 : 420,
+    opacity: 0.4,
+    easing: cubicOut,
+  });
 
   function step(delta: number): void {
     const next = index + delta;
     if (!onStep || next < 0 || next >= count) return;
     view.reset();
+    direction = Math.sign(delta) || 1;
     onStep(delta);
+  }
+
+  function follow(event: TouchEvent): void {
+    const [only] = event.touches;
+    if (!swipe || !only || count < 2) return;
+    const dx = only.clientX - swipe.x;
+    if (Math.abs(dx) > Math.abs(only.clientY - swipe.y)) drag = dx;
   }
 
   function touchStart(event: TouchEvent): void {
@@ -49,6 +85,7 @@
     if (!swipe || !end || view.scale > 1) return;
     const [dx, dy] = [end.clientX - swipe.x, end.clientY - swipe.y];
     swipe = null;
+    drag = 0;
     if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
     else if (dy > 90) close();
   }
@@ -82,7 +119,7 @@
   // Svelte 5 attaches wheel and touchmove passively; zooming needs preventDefault.
   function gestures(node: HTMLElement): { destroy: () => void } {
     const wheel = (e: WheelEvent): void => view.wheel(e);
-    const move = (e: TouchEvent): void => view.touchMove(e);
+    const move = (e: TouchEvent): void => (view.touchMove(e), follow(e));
     node.addEventListener('wheel', wheel, { passive: false });
     node.addEventListener('touchmove', move, { passive: false });
     return {
@@ -109,6 +146,7 @@
       aria-label={alt}
       aria-modal="true"
       class="frame"
+      class:has-strip={!!thumbs && count > 1}
       role="dialog"
       tabindex="-1"
       use:gestures
@@ -119,13 +157,19 @@
       ontouchstart={touchStart}
       ontouchend={touchEnd}
     >
-      <img
-        bind:this={image}
-        {alt}
-        src={url}
-        style={`transform: translate(${view.x}px, ${view.y}px) scale(${view.scale})`}
-        ondblclick={zoomToggle}
-      />
+      {#key url}
+        <img
+          bind:this={image}
+          {alt}
+          src={url}
+          class:dragging={drag !== 0}
+          class:zoomed={view.scale !== 1}
+          style={`transform: translate(${view.x + drag}px, ${view.y}px) scale(${view.scale})`}
+          ondblclick={zoomToggle}
+          in:fly={slide(direction)}
+          out:fly={slide(-direction)}
+        />
+      {/key}
       <button aria-label={t('Close photo')} class="close" type="button" onclick={close}>×</button>
       {#if count > 1}
         <span class="photo-count">{index + 1} / {count}</span>
@@ -145,10 +189,25 @@
             onclick={() => step(1)}>›</button
           >
         {/if}
-        <span class="photo-dots" aria-hidden="true">
-          {#each Array.from({ length: count }, (_v, i) => i) as i (i)}<i class:on={i === index}
-            ></i>{/each}
-        </span>
+        {#if thumbs}
+          <div class="photo-strip" class:with-footer={!!footer}>
+            {#each thumbs as thumb, i (i)}
+              <button
+                type="button"
+                class:on={i === index}
+                aria-label={t('Photo {n} of {total}', { n: i + 1, total: count })}
+                aria-current={i === index}
+                onclick={() => step(i - index)}
+                >{#if thumb}<img src={thumb} alt="" />{/if}</button
+              >
+            {/each}
+          </div>
+        {:else}
+          <span class="photo-dots" aria-hidden="true">
+            {#each Array.from({ length: count }, (_v, i) => i) as i (i)}<i class:on={i === index}
+              ></i>{/each}
+          </span>
+        {/if}
       {/if}
       {#if footer}<div class="photo-footer">{@render footer()}</div>{/if}
     </div>

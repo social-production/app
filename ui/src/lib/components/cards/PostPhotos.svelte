@@ -11,7 +11,8 @@
   import '#lib/components/styles/ux/photos.css';
 
   /**
-   * A post's photos (ADR 0101): one to four, in a rounded grid under its text. They load
+   * A post's photos (ADR 0101): up to ten, the first four in a rounded grid under its text and
+   * "+N" on the fourth when there are more (Twitter's layout, mockup option A, 2026-12-03). They load
    * when the post scrolls into view. A photo opens full screen, where you swipe between them
    * (Profiles and Comments mockups §5); in the feed (`postHref`) a bar along the bottom shows
    * the text and opens the post.
@@ -30,6 +31,10 @@
   const source = postPhotoSource();
   let photos = $state<ChatAttachment[]>([]);
   let viewing = $state<{ url: string; name: string; index: number } | null>(null);
+  /** Every photo's address once asked for, for the viewer's strip. */
+  let thumbs = $state<(string | null)[]>([]);
+  const shown = $derived(photos.slice(0, 4));
+  const hidden = $derived(photos.length - shown.length);
 
   function load(node: HTMLElement): { destroy: () => void } {
     const read = (): void => {
@@ -62,9 +67,21 @@
     );
   }
 
+  function loadThumbs(): void {
+    if (thumbs.length === photos.length) return;
+    thumbs = photos.map(() => null);
+    photos.forEach((photo, i) => {
+      void source.url(post, photo).then(
+        (url) => (thumbs[i] = url),
+        () => undefined,
+      );
+    });
+  }
+
   async function view(index: number): Promise<void> {
     const photo = photos[index];
     if (!photo) return;
+    loadThumbs();
     const url = await source.url(post, photo).catch(() => null);
     if (url) viewing = { url, name: photo.name, index };
   }
@@ -72,13 +89,19 @@
 
 <div class="post-photos-anchor" use:load>
   {#if photos.length > 0}
-    <div class="post-photos" class:open data-count={photos.length}>
-      {#each photos as photo, i (i)}
+    <div class="post-photos" class:open data-count={shown.length}>
+      {#each shown as photo, i (i)}
         <button type="button" aria-label={`View photo ${i + 1}`} onclick={() => void view(i)}>
           <img
             alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })}
             use:src={photo}
           />
+          {#if hidden > 0 && i === shown.length - 1}
+            <span
+              class="post-photo-more"
+              aria-label={plural(hidden, '{n} more photo', '{n} more photos')}>+{hidden}</span
+            >
+          {/if}
         </button>
       {/each}
     </div>
@@ -90,6 +113,7 @@
     alt={viewing.name}
     index={viewing.index}
     count={photos.length}
+    thumbs={photos.length > 1 ? thumbs : undefined}
     onStep={(delta) => void view((viewing?.index ?? 0) + delta)}
     onClose={() => (viewing = null)}
     footer={postHref ? postFooter : undefined}

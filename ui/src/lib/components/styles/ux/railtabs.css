@@ -28,11 +28,12 @@
 .right-rail .rail-tabs-panel .rail-tabs button {
   display: flex;
   flex: 1;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 42px;
-  padding: 0 6px;
+  gap: 2px;
+  min-height: 56px;
+  padding: 6px 4px;
   border: none;
   border-radius: 0;
   background: transparent;
@@ -54,11 +55,34 @@
   color: var(--brand-strong);
 }
 
+/* The dock's icon and badge (mockup option A, owner 2026-12-03). */
+.right-rail .rail-tabs-panel .rail-tab-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 26px;
+}
+
+.right-rail .rail-tabs-panel .rail-tab-icon .toolbar-icon {
+  width: 21px;
+  height: 21px;
+}
+
+.right-rail .rail-tabs-panel .rail-tab-label {
+  font-size: 12px;
+  line-height: 1.2;
+}
+
 .right-rail .rail-tabs-panel .rail-tab-count {
+  position: absolute;
+  top: -4px;
+  left: calc(50% + 4px);
+  border: 2px solid var(--float-background, var(--panel));
   min-width: 18px;
   padding: 0 6px;
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text-soft) 18%, transparent);
+  background: color-mix(in srgb, var(--text-soft) 18%, var(--float-background, var(--panel)));
   color: var(--text-soft);
   font-size: 11.5px;
   font-weight: 700;
