@@ -1,64 +1,25 @@
 //! Holding bodies and their purchasers (ADR 0136). The network approves a body and keeps it
 //! under control through Support/Oppose; purchasers are the people with access to its bank.
 
-use crate::APPROVAL_BASIS_POINTS;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Standing {
-    /// Its application is still in the network vote.
+    /// Not yet approved: the network is still marking it.
     Pending,
-    /// The application failed.
-    Refused,
     Approved,
-    /// Support fell below the threshold: it can't be picked for funds or receive assets, and
-    /// its assets may only move to another approved body in the same jurisdiction.
+    /// Approved but now short of the quorum or of 66% support, until `ends` (`approval.rs`).
+    /// It keeps its approval meanwhile.
+    Grace {
+        ends: i64,
+    },
+    /// It lost approval: it can't be picked for funds or receive assets, and its assets may
+    /// only move to an approved body in the same jurisdiction. The votes can bring it back.
     Frozen,
-}
-
-/// `applied` is the application vote's result (`None` while voting); `support` and `oppose`
-/// count the current Support/Oppose marks.
-#[must_use]
-pub fn standing(applied: Option<bool>, support: u32, oppose: u32) -> Standing {
-    match applied {
-        None => Standing::Pending,
-        Some(false) => Standing::Refused,
-        Some(true) => {
-            let total = u64::from(support) + u64::from(oppose);
-            if total == 0 || u64::from(support) * 10_000 >= u64::from(APPROVAL_BASIS_POINTS) * total
-            {
-                Standing::Approved
-            } else {
-                Standing::Frozen
-            }
-        }
-    }
-}
-
-/// How long the network votes on a body's application.
-pub const APPLICATION_MICROS: i64 = 7 * 24 * 60 * 60 * 1_000_000;
-
-/// The application's result at `now` for a body applied at `applied_at`: `None` while the vote
-/// is open; then whether the marks at the close reached the threshold and `quorum` marks.
-#[must_use]
-pub fn application(
-    applied_at: i64,
-    now: i64,
-    support: u32,
-    oppose: u32,
-    quorum: u32,
-) -> Option<bool> {
-    if now < applied_at.saturating_add(APPLICATION_MICROS) {
-        return None;
-    }
-    let total = u64::from(support) + u64::from(oppose);
-    let share = u64::from(support) * 10_000 >= u64::from(APPROVAL_BASIS_POINTS) * total;
-    Some(total > 0 && total >= u64::from(quorum) && share)
 }
 
 /// Only an approved body can be picked for a fund or receive assets.
 #[must_use]
 pub fn can_receive(standing: Standing) -> bool {
-    standing == Standing::Approved
+    matches!(standing, Standing::Approved | Standing::Grace { .. })
 }
 
 /// The holding agreement version bodies sign now (`docs/legal/HOLDING_AGREEMENT.md`).
@@ -143,16 +104,6 @@ mod tests {
     use super::*;
 
     #[test]
-    fn applications() {
-        let week = APPLICATION_MICROS;
-        assert_eq!(application(0, week - 1, 9, 0, 1), None);
-        assert_eq!(application(0, week, 2, 1, 3), Some(true));
-        assert_eq!(application(0, week, 2, 1, 4), Some(false));
-        assert_eq!(application(0, week, 1, 1, 1), Some(false));
-        assert_eq!(application(0, week, 0, 0, 0), Some(false));
-    }
-
-    #[test]
     fn bodies() {
         let j = |v: &[&str]| v.iter().map(|s| (*s).to_string()).collect::<Vec<_>>();
         assert!(is_jurisdiction("AU") && is_jurisdiction("AU-VIC") && is_jurisdiction("US-OR"));
@@ -165,14 +116,9 @@ mod tests {
 
     #[test]
     fn standings() {
-        assert_eq!(standing(None, 0, 0), Standing::Pending);
-        assert_eq!(standing(Some(false), 9, 0), Standing::Refused);
-        assert_eq!(standing(Some(true), 0, 0), Standing::Approved);
-        assert_eq!(standing(Some(true), 84, 16), Standing::Approved);
-        assert_eq!(standing(Some(true), 66, 34), Standing::Approved);
-        assert_eq!(standing(Some(true), 41, 59), Standing::Frozen);
         assert!(can_receive(Standing::Approved));
-        assert!(!can_receive(Standing::Frozen));
+        assert!(can_receive(Standing::Grace { ends: 1 }));
+        assert!(!can_receive(Standing::Pending) && !can_receive(Standing::Frozen));
     }
 
     #[test]

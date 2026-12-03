@@ -10,8 +10,9 @@ impl Standing {
     pub fn parse(label: &str) -> Option<Self> {
         match label {
             "pending" => Some(Self::Pending),
-            "refused" => Some(Self::Refused),
             "approved" => Some(Self::Approved),
+            // Readers show when it ends separately; it still counts as approved.
+            "grace" => Some(Self::Grace { ends: 0 }),
             "frozen" => Some(Self::Frozen),
             _ => None,
         }

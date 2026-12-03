@@ -1,6 +1,7 @@
 //! Asset holding (ADR 0136): holding bodies legally hold assets, asset management projects look
 //! after them, and funds raise the exact quoted price of one item. Pure rules, no HDK.
 
+pub mod approval;
 pub mod fund;
 pub mod holding;
 pub mod refund;

@@ -9160,6 +9160,9 @@ dependencies = [
 [[package]]
 name = "sp_asset"
 version = "0.0.1"
+dependencies = [
+ "sp_active",
+]
 
 [[package]]
 name = "sp_attachment"

@@ -1,7 +1,8 @@
 //! Holding bodies (ADR 0136): a body applies with the holding agreement, the network marks it
 //! Support or Oppose (a newer mark replaces the older), and its purchasers change hands: any
-//! purchaser adds, only the founder removes or hands the founder role over. Until the network
-//! approves it, a body holds nothing: no assets recorded to it, none transferred to it.
+//! purchaser adds, only the founder removes or hands the founder role over. Approval is a
+//! standing vote: until enough people support it, a body holds nothing (no assets recorded to
+//! it, none transferred to it); once they do, it does.
 
 use holochain::prelude::*;
 use serde::Serialize;
@@ -62,9 +63,10 @@ async fn a_holding_body_applies_is_marked_and_changes_purchasers() {
         .expect("apply");
     // Marks and purchaser changes cite the body (and the change before), so each waits for it.
     net.settle().await;
+    holds(&net, &id, false).await;
     marks(&net, &id).await;
     purchasers(&net, &id).await;
-    holds_nothing_yet(&net, &id).await;
+    holds(&net, &id, true).await;
     net.shut_down().await;
 }
 
@@ -87,7 +89,10 @@ async fn marks(net: &Net, id: &ActionHash) {
         (3, 0),
         "a newer mark replaces the older"
     );
-    assert_eq!(v.standing, "pending", "the network votes for a week");
+    assert_eq!(
+        v.standing, "approved",
+        "three of three active people support it"
+    );
 }
 
 async fn purchasers(net: &Net, id: &ActionHash) {
@@ -110,9 +115,9 @@ async fn purchasers(net: &Net, id: &ActionHash) {
     assert_eq!(v.purchasers, vec![agent(1), agent(2)]);
 }
 
-/// A pending body can't be given assets, directly or by transfer; a holder this node can't read
-/// yet isn't refused (the directory may lag).
-async fn holds_nothing_yet(net: &Net, body: &ActionHash) {
+/// Whether the body can be given an asset, directly or by transfer (`approved`). A holder
+/// this node can't read yet isn't refused (the directory may lag).
+async fn holds(net: &Net, body: &ActionHash, approved: bool) {
     let membership: Option<ActionHash> = net.call(0, "project", "my_membership", ()).await;
     let asset = |holder: &ActionHash| Asset {
         manager: net.space.clone().expect("a commons space"),
@@ -129,8 +134,11 @@ async fn holds_nothing_yet(net: &Net, body: &ActionHash) {
         source: Source::Donated,
     };
     let r: Result<ActionHash, _> = net.try_call(0, "assets", "record_asset", asset(body)).await;
-    let why = r.expect_err("a pending body holds no assets");
-    assert!(why.contains("isn't approved"), "{why}");
+    match (&r, approved) {
+        (Ok(_), true) => {}
+        (Err(why), false) => assert!(why.contains("isn't approved"), "{why}"),
+        _ => panic!("recording to a body approved={approved}: {r:?}"),
+    }
     let unread = ActionHash::from_raw_36(vec![7; 36]);
     let id: ActionHash = net.call(0, "assets", "record_asset", asset(&unread)).await;
     net.settle().await;
@@ -139,6 +147,9 @@ async fn holds_nothing_yet(net: &Net, body: &ActionHash) {
         to: body.clone(),
     });
     let r: Result<ActionHash, _> = net.try_call(0, "governance", "propose", move_it).await;
-    let why = r.expect_err("assets move only to an approved body");
-    assert!(why.contains("only an approved holding body"), "{why}");
+    match (&r, approved) {
+        (Ok(_), true) => {}
+        (Err(why), false) => assert!(why.contains("only an approved holding body"), "{why}"),
+        _ => panic!("a transfer to a body approved={approved}: {r:?}"),
+    }
 }

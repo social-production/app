@@ -4,7 +4,8 @@ use std::collections::BTreeMap;
 
 use hdk::prelude::*;
 use holding_integrity::{HoldingBody, LinkTypes, Purchasers, BODIES_PATH, OPPOSE, SUPPORT};
-use sp_asset::holding::{application, standing, Standing};
+use sp_asset::approval::{replay, Mark as Counted};
+use sp_asset::holding::Standing;
 use sp_governance::quorum::required_votes;
 
 use crate::guest_error;
@@ -20,12 +21,12 @@ pub struct BodyView {
     pub id: ActionHash,
     pub body: HoldingBody,
     pub applied_at: Timestamp,
-    /// When the application vote closes.
-    pub closes_at: Timestamp,
     pub founder: AgentPubKey,
     pub purchasers: Vec<AgentPubKey>,
-    /// "pending", "refused", "approved" or "frozen".
+    /// "pending", "approved", "grace" (short of approval until `grace_ends`) or "frozen".
+    /// Approval is a standing vote, never closed (`sp_asset::approval`).
     pub standing: String,
+    pub grace_ends: Option<Timestamp>,
     pub support: u32,
     pub oppose: u32,
     pub my_mark: Option<Mark>,
@@ -58,42 +59,54 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         return Ok(None);
     };
     let tip = purchasers(id)?;
-    let now = sys_time()?;
-    let closes = applied_at.as_micros() + sp_asset::holding::APPLICATION_MICROS;
+    let now = sys_time()?.as_micros();
     let links = get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyMarks)?,
         GetStrategy::Network,
     )?;
-    let (s_close, o_close, _) = tally(&links, closes)?;
-    let (support, oppose, marks) = tally(&links, now.as_micros())?;
-    let quorum = required_votes(weekly_active(Timestamp::from_micros(
-        closes.min(now.as_micros()),
-    ))?);
-    let applied = application(
-        applied_at.as_micros(),
-        now.as_micros(),
-        s_close,
-        o_close,
-        quorum,
-    );
+    let marks = counted(&links)?;
+    // The quorum at a moment: `required_votes` of the weekly active count then, read once
+    // per moment the replay checks.
+    let mut cache = BTreeMap::new();
+    let mut failed = None;
+    let (standing, tally) = replay(&marks, applied_at.as_micros(), now, |at| {
+        *cache.entry(at).or_insert_with(|| {
+            weekly_active(Timestamp::from_micros(at)).map_or_else(
+                |e| {
+                    failed = Some(e);
+                    u32::MAX
+                },
+                required_votes,
+            )
+        })
+    });
+    if let Some(e) = failed {
+        return Err(e);
+    }
     let me = agent_info()?.agent_initial_pubkey;
-    let label = match standing(applied, support, oppose) {
-        Standing::Pending => "pending",
-        Standing::Refused => "refused",
-        Standing::Approved => "approved",
-        Standing::Frozen => "frozen",
+    let (label, grace_ends) = match standing {
+        Standing::Pending => ("pending", None),
+        Standing::Approved => ("approved", None),
+        Standing::Grace { ends } => ("grace", Some(Timestamp::from_micros(ends))),
+        Standing::Frozen => ("frozen", None),
     };
+    let my_mark = marks
+        .iter()
+        .filter(|m| m.who == me)
+        .max_by_key(|m| m.at)
+        .and_then(|m| m.support)
+        .map(|s| if s { Mark::Support } else { Mark::Oppose });
     Ok(Some(BodyView {
         id: id.clone(),
         body,
         applied_at,
-        closes_at: Timestamp::from_micros(closes),
         founder: tip.founder,
         purchasers: tip.purchasers,
         standing: label.into(),
-        support,
-        oppose,
-        my_mark: marks.get(&me).copied(),
+        grace_ends,
+        support: tally.support,
+        oppose: tally.oppose,
+        my_mark,
     }))
 }
 
@@ -109,33 +122,28 @@ fn body(id: &ActionHash) -> ExternResult<Option<(HoldingBody, AgentPubKey, Times
     Ok(body.map(|b| (b, action.author().clone(), action.timestamp())))
 }
 
-/// Each marker's latest mark at or before `at`, counting only people whose votes counted then.
-fn tally(links: &[Link], at: i64) -> ExternResult<(u32, u32, BTreeMap<AgentPubKey, Mark>)> {
-    let mut latest: BTreeMap<AgentPubKey, (i64, Option<Mark>)> = BTreeMap::new();
-    for l in links.iter().filter(|l| l.timestamp.as_micros() <= at) {
+/// Every mark on the body by its own marker, while their votes counted (not found to be a
+/// bot then; ADR 0118).
+fn counted(links: &[Link]) -> ExternResult<Vec<Counted<AgentPubKey>>> {
+    let mut out = Vec::new();
+    for l in links {
         if l.target.clone().into_agent_pub_key().as_ref() != Some(&l.author) {
             continue;
         }
-        let mark = match l.tag.0.first() {
-            Some(&SUPPORT) => Some(Mark::Support),
-            Some(&OPPOSE) => Some(Mark::Oppose),
-            _ => None,
-        };
-        let t = l.timestamp.as_micros();
-        if latest.get(&l.author).is_none_or(|(prev, _)| *prev < t)
-            && counts(&l.author, l.timestamp)?
-        {
-            latest.insert(l.author.clone(), (t, mark));
+        if !counts(&l.author, l.timestamp)? {
+            continue;
         }
+        out.push(Counted {
+            who: l.author.clone(),
+            at: l.timestamp.as_micros(),
+            support: match l.tag.0.first() {
+                Some(&SUPPORT) => Some(true),
+                Some(&OPPOSE) => Some(false),
+                _ => None,
+            },
+        });
     }
-    let marks: BTreeMap<_, _> = latest
-        .into_iter()
-        .filter_map(|(k, (_, m))| m.map(|m| (k, m)))
-        .collect();
-    let support = marks.values().filter(|m| **m == Mark::Support).count();
-    let oppose = marks.len() - support;
-    let n = |c: usize| u32::try_from(c).unwrap_or(u32::MAX);
-    Ok((n(support), n(oppose), marks))
+    Ok(out)
 }
 
 /// Follow the purchaser chain from the body: at each step the earliest change citing the last.

@@ -48,8 +48,10 @@ network now (resets are fine until launch) and shipped with the launch reset. Ea
   (`holding/get_holding`). A fund or asset can't name a body that is listed but not approved; a
   `Transfer` (the manager moves the legal holding) needs an approved body sharing a
   jurisdiction (`sp_asset::transfer`). A body this node can't read yet is not refused (the
-  directory may lag), so a client must check it too. Scenarios cover the refusals; approval
-  takes a week-long network vote, so the approved path is unit-tested only.
+  directory may lag), so a client must check it too. Approval is an open-ended network vote
+  with a one-week grace period before a body that loses it is frozen, as for moderator seats
+  (`sp_asset::approval`, ADR 0136). The `assets` scenario covers both paths: refused while
+  pending, then approved by the vote, after which a record and a transfer to it go through.
 - **Open:** a fund raised by a private event (its record would sit in the event's clone while
   the manager is in the commons). For now a private event can request, not raise a fund.
 
