@@ -183,6 +183,25 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-03, night Melbourne): owner fixes live, photos and rail tabs in review
+- **Live (PR #426, merged 7:28 pm):** the activity rail opens every time. A project's picture
+  reached `ScopePictures.ofHash` as raw bytes; the throw inside the shell's reactive update froze
+  it, so clicks did nothing after the first scroll. `services/activityRail.ts` converts the hash
+  and `ofHash` no longer throws. Also: map distances from your saved pin, About tabs hide with the
+  bars and a tab change scrolls to the top, session cards' time column fits "10:00 AM". Live smoke
+  at 1280: 8/8 rail toggles, no page errors.
+- **PR #427 (open):** posts hold 10 photos (coordinator `media::PHOTOS_MAX`, no reset), feed grid
+  shows four with "+N", the viewer slides and has a thumbnail strip, rail tabs are dock-style
+  icons with count badges (mockup https://claude.ai/artifact/6y93tZTjYxWUkCzyc2fo9B, option A for
+  both, owner-approved). After it deploys, post 5–10 photos as a demo account and check the grid.
+- **Assets PR #424 (unmerged on purpose):** holding-body approval is now an open-ended vote with
+  a one-week grace before freezing, like moderator seats (`sp_asset::approval`, ADR 0136). The
+  `assets`, `asset_funds` and `asset_requests` scenarios pass locally; clippy clean on the changed
+  crates. Still to do in phase 3: open the asset management project on approval, fund summaries
+  for feed cards.
+- Lesson: `vite preview` must be restarted after each `npm run build`, or the page fails to load
+  its chunks.
+
 ## START HERE (2026-12-03, evening Melbourne): desktop log-in hang fixed (ADR 0137)
 - **The red Linux desktop smoke on main since 2 Dec ~1 pm was real, not the live network.** It failed
   again on a re-run with the seed up 4.7 h. The app log showed `Restore orchestrator stopped due to an
