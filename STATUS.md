@@ -183,17 +183,23 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## START HERE (2026-12-03, night Melbourne): owner fixes live, photos and rail tabs in review
+## START HERE (2026-12-03, night Melbourne): owner fixes, 10-photo posts, rail tabs and full-screen photos live
 - **Live (PR #426, merged 7:28 pm):** the activity rail opens every time. A project's picture
   reached `ScopePictures.ofHash` as raw bytes; the throw inside the shell's reactive update froze
   it, so clicks did nothing after the first scroll. `services/activityRail.ts` converts the hash
   and `ofHash` no longer throws. Also: map distances from your saved pin, About tabs hide with the
   bars and a tab change scrolls to the top, session cards' time column fits "10:00 AM". Live smoke
   at 1280: 8/8 rail toggles, no page errors.
-- **PR #427 (open):** posts hold 10 photos (coordinator `media::PHOTOS_MAX`, no reset), feed grid
-  shows four with "+N", the viewer slides and has a thumbnail strip, rail tabs are dock-style
-  icons with count badges (mockup https://claude.ai/artifact/6y93tZTjYxWUkCzyc2fo9B, option A for
-  both, owner-approved). After it deploys, post 5–10 photos as a demo account and check the grid.
+- **Live (PR #427, merged 7:52 pm):** posts hold 10 photos (coordinator `media::PHOTOS_MAX`, no
+  reset), feed grid shows four with "+N", the viewer slides and has a thumbnail strip, rail tabs
+  are dock-style icons with count badges (mockup https://claude.ai/artifact/6y93tZTjYxWUkCzyc2fo9B,
+  option A for both, owner-approved). Live: maya_k's 6-photo post shows 4 tiles, "+2", strip of 6.
+- **Live (PR #428, merged 8:56 pm):** the full-screen viewer has a solid black backdrop (the page
+  showed through), sizes each picture to fit the screen (up to 4× for small ones), shows profile
+  photos as circles, and a profile's cover opens full screen too. Fixes #427's error on closing a
+  post's viewer (it read `.url` of null while sliding out; the viewer now stays mounted). maya_k
+  now has a demo photo and cover for checking this. Note: browser tests skip the crop sheet
+  (`navigator.webdriver`), so uploads in Playwright save straight away.
 - **Assets PR #424 (unmerged on purpose):** holding-body approval is now an open-ended vote with
   a one-week grace before freezing, like moderator seats (`sp_asset::approval`, ADR 0136). The
   `assets`, `asset_funds` and `asset_requests` scenarios pass locally; clippy clean on the changed

@@ -14,6 +14,10 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Photos (PRs #427–#428, 3 Dec 2026, night):** posts hold up to 10 photos (four in the feed
+  with "+N"); full screen they slide, have a thumbnail strip, fill a solid black screen, and
+  profile photos show as circles. Profile covers open full screen. The activity rail's tabs are
+  icons with count badges.
 - **Owner fixes (PR #426, 3 Dec 2026, evening):** the activity rail opens every time, map
   distances count from your own pin, About tabs hide on scroll, session times no longer run into
   titles.
