@@ -66,6 +66,13 @@ network now (resets are fine until launch) and shipped with the launch reset. Ea
 - **Open:** a fund raised by a private event (its record would sit in the event's clone while
   the manager is in the commons). For now a private event can request, not raise a fund.
 
+## No holding body yet (owner, 4 Dec)
+There is no approved holding body at launch: the owner won't have an Australian company ready.
+So when someone tries to record an asset or start a fund and no approved body covers their
+jurisdiction, the screen says so plainly ("No holding body can hold assets in your area yet")
+and offers to start one: the set-up guide for their country, then apply. Nothing is refused
+silently, and the rest of the app works without assets.
+
 ## Phases
 1. `sp_asset` rules + unit tests.
 2. Integrity: directory (`holding_integrity`) and project (`project_integrity` records and
