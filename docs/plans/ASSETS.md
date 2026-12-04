@@ -64,8 +64,9 @@ network now (resets are fine until launch) and shipped with the launch reset. Ea
   donors, deadline, stage, bar band; `services/archive/src/funds.rs`). Finished funds leave
   the card. The UI type is `FundLine` (`ui/src/lib/domain/funds.ts`); phase 4 draws it.
 - **Private spaces (ADR 0138, 4 Dec):** they borrow through a named custodian with one public
-  request in the managing project; the manager alone confirms returns; overdue loans block the
-  custodian and the space from new borrowing, with a warning; write-off from 30 days overdue by
+  request in the managing project; the manager alone confirms returns; overdue loans are flagged
+  (a warning before requesting, a flag lenders see), never blocked; people borrow the same way and
+  see their loans on a private My assets page in More; write-off from 30 days overdue by
   vote; private spaces raise funds held by a public body. Replaces the two-sided private half
   and the earlier open question about private funds. Built in phase 4.
 
