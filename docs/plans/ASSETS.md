@@ -63,8 +63,11 @@ network now (resets are fine until launch) and shipped with the launch reset. Ea
   fund under way with the soonest deadline on its card (`fund`: item, raised, total, currency,
   donors, deadline, stage, bar band; `services/archive/src/funds.rs`). Finished funds leave
   the card. The UI type is `FundLine` (`ui/src/lib/domain/funds.ts`); phase 4 draws it.
-- **Open:** a fund raised by a private event (its record would sit in the event's clone while
-  the manager is in the commons). For now a private event can request, not raise a fund.
+- **Private spaces (ADR 0138, 4 Dec):** they borrow through a named custodian with one public
+  request in the managing project; the manager alone confirms returns; overdue loans block the
+  custodian and the space from new borrowing, with a warning; write-off from 30 days overdue by
+  vote; private spaces raise funds held by a public body. Replaces the two-sided private half
+  and the earlier open question about private funds. Built in phase 4.
 
 ## No holding body yet (owner, 4 Dec)
 There is no approved holding body at launch: the owner won't have an Australian company ready.
