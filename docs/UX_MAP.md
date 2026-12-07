@@ -233,6 +233,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | --- | --- | --- |
 | `/` | `ui/src/routes/+page.svelte` | `account/NotifyOffer`, `account/PasskeyOffer`, `projects/ProjectFeed` |
 | `/about` | `ui/src/routes/about/+page.svelte` | `about/AboutPage` |
+| `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
+| `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage` |
+| `/assets/guide` | `ui/src/routes/assets/guide/+page.svelte` | `account/AccountGate`, `assets/HoldingGuidePage` |
 | `/channels/[slug]` | `ui/src/routes/channels/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/communities/[slug]` | `ui/src/routes/communities/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/create/channel` | `ui/src/routes/create/channel/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
@@ -303,6 +306,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MiniCalendar.svelte`: A small month calendar (Activity creation mockup v2):
 - `RolesEditor.svelte`: web's ProjectActivityRolesEditor: one row per role, with an optional suggested person.
 - `TimeWheel.svelte`: A scroll wheel for a time (Activity creation mockup v2):
+
+#### `ui/src/lib/components/assets/`
+
+- `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
+- `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 
 #### `ui/src/lib/components/board/`
 
@@ -568,6 +576,14 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `SignupFlow.svelte`: The 24 words on the clipboard, in order, for pasting into a document or password manager.
 - `Welcome.svelte`: web's onboarding page: Sign up / Log in chips over one panel.
 
+#### `ui/src/lib/features/assets/`
+
+- `AssetsPage.svelte`: More › Assets (ADR 0136, approved mockup 3 Dec):
+- `HoldingApplyForm.svelte`: The holding body application (approved mockup):
+- `HoldingBodyPage.svelte`: A holding body's page (approved mockup "Body", 3 Dec; ADR 0136).
+- `HoldingGuidePage.svelte`: Set up a holding body (approved mockup "Guide", 3 Dec):
+- `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
+
 #### `ui/src/lib/features/calls/`
 
 - `CallHost.svelte`: web/src/lib/calls/CallHost.svelte: the full-screen call (ring, ringback, timer) and its "Tap to return" pill. Mounted once by the root layout; takes…
@@ -813,6 +829,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
+- `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
