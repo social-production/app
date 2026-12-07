@@ -13,6 +13,7 @@ pub struct HoldingBody {
     pub jurisdictions: Vec<String>,
     pub agreement: u32,
     pub constitution: Option<String>,
+    pub pay: Option<String>,
 }
 
 #[derive(Serialize, Debug)]
@@ -36,6 +37,14 @@ pub struct BodyView {
     pub support: u32,
     pub oppose: u32,
     pub project: Option<ActionHash>,
+    pub pay: Option<String>,
+}
+
+/// Mirrors the holding zome's `PayInput` (ADR 0139).
+#[derive(Serialize, Debug)]
+pub struct PayInput {
+    pub body: ActionHash,
+    pub pay: Option<String>,
 }
 
 /// Mirrors the identity zome's `Listing` (a project's directory listing).

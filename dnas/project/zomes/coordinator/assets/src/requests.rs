@@ -8,6 +8,7 @@ use sp_asset::request::overlaps;
 use sp_governance::Verdict;
 
 use crate::decisions::{self, Decision};
+use crate::loans;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct RequestView {
@@ -22,6 +23,16 @@ pub struct RequestView {
     pub received: Option<ActionHash>,
     /// A hand-over vote here passed.
     pub handed_over: bool,
+    /// Who asked: the custodian (ADR 0138).
+    pub author: AgentPubKey,
+    /// The manager's "received back" hand-over, once signed.
+    pub returned: Option<ActionHash>,
+    /// A passed lend's `booked`, `out`, `overdue`, `returned` or `written_off`.
+    pub state: Option<String>,
+    pub days_overdue: i64,
+    /// While open: overdue loans of the custodian or the space it is for, which lenders see as
+    /// a flag while they vote (it never blocks).
+    pub flags: u32,
 }
 
 fn span(r: &AssetRequest) -> (i64, i64) {
@@ -60,6 +71,13 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
                 .map(|(id, _)| id.clone())
         };
         let (sent, received) = (side(HandOverSide::Sent), side(HandOverSide::Received));
+        let returned = side(HandOverSide::Returned);
+        let (state, days_overdue) = loans::state_of(&d.id, r, d.status, &here)?;
+        let flags = if d.status == Verdict::Open {
+            loans::flag_count(&d.author, r.for_space.as_ref().map(|f| f.seed.as_str()))?
+        } else {
+            0
+        };
         let handed_over = here.iter().any(|v| {
             v.status == Verdict::Passed
                 && matches!(v.motion(), Some(AssetMotion::HandOver { hand_over })
@@ -79,6 +97,11 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
             sent,
             received,
             handed_over,
+            author: d.author.clone(),
+            returned,
+            state,
+            days_overdue,
+            flags,
         });
     }
     Ok(out)

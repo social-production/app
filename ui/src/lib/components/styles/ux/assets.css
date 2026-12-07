@@ -493,6 +493,10 @@
   background: var(--text-soft);
 }
 
+.shell .as-table small.as-flag {
+  color: var(--warning);
+}
+
 .shell .as-bar {
   display: block;
   overflow: hidden;
@@ -524,4 +528,37 @@
   display: flex;
   gap: 8px;
   margin-top: 8px;
+}
+
+/* How to pay a holding body (ADR 0139). */
+.shell .hb-pay {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.shell .hb-pay-edit {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.shell .hb-pay-edit input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
 }

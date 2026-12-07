@@ -10,6 +10,7 @@
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
+  import HoldingPay from './HoldingPay.svelte';
   import HoldingPurchasers from './HoldingPurchasers.svelte';
 
   import '#lib/components/styles/ux/assets.css';
@@ -145,6 +146,7 @@
     </dl>
 
     <HoldingPurchasers {body} {me} onChanged={load} />
+    <HoldingPay {body} purchaser={!!purchaser} onChanged={load} />
 
     <h2>{t('Asset management')}</h2>
     {#if body.project}

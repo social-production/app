@@ -28,6 +28,13 @@ pub struct PurchaserInput {
     pub agent: AgentPubKey,
 }
 
+#[derive(Serialize, Deserialize, Debug)]
+pub struct PayInput {
+    pub body: ActionHash,
+    /// A payment page or bank details; `None` clears them.
+    pub pay: Option<String>,
+}
+
 pub(crate) fn guest_error(message: impl Into<String>) -> WasmError {
     wasm_error!(WasmErrorInner::Guest(message.into()))
 }
@@ -69,6 +76,7 @@ pub fn change_purchasers(input: PurchaserInput) -> ExternResult<ActionHash> {
         Change::Add => list.push(input.agent.clone()),
         Change::Remove => list.retain(|k| k != &input.agent),
         Change::HandOver => founder = input.agent.clone(),
+        Change::Pay => {}
     }
     let entry = Purchasers {
         body: input.body.clone(),
@@ -77,9 +85,31 @@ pub fn change_purchasers(input: PurchaserInput) -> ExternResult<ActionHash> {
         target: input.agent,
         founder,
         purchasers: list,
+        pay: tip.pay,
     };
+    write_change(entry)
+}
+
+/// A purchaser replaces the body's payment details (ADR 0139).
+#[hdk_extern]
+pub fn set_holding_pay(input: PayInput) -> ExternResult<ActionHash> {
+    let tip = read::purchasers(&input.body)?;
+    let entry = Purchasers {
+        body: input.body,
+        prev: tip.at,
+        change: Change::Pay,
+        target: agent_info()?.agent_initial_pubkey,
+        founder: tip.founder,
+        purchasers: tip.purchasers,
+        pay: input.pay.map(|p| p.trim().to_string()).filter(|p| !p.is_empty()),
+    };
+    write_change(entry)
+}
+
+fn write_change(entry: Purchasers) -> ExternResult<ActionHash> {
+    let body = entry.body.clone();
     let hash = create_entry(holding_integrity::EntryTypes::Purchasers(entry))?;
-    create_link(input.body, hash.clone(), LinkTypes::BodyPurchasers, ())?;
+    create_link(body, hash.clone(), LinkTypes::BodyPurchasers, ())?;
     Ok(hash)
 }
 

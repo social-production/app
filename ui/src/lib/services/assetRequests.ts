@@ -1,7 +1,10 @@
 import type { HoldingBody } from '#lib/domain/holding.ts';
+import type { LoanItem } from '#lib/domain/loans.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
 import { listHoldingBodies } from './holding.ts';
+import { loanFlags } from './loans.ts';
+import { myAgent } from './people.ts';
 import { cellFor, getProject } from './projects.ts';
 
 /** Requesting an asset (ADR 0136): the requester's half, then its mirror in the manager. */
@@ -16,6 +19,9 @@ export interface Manager {
 export interface RequestInput {
   /** The requesting project or event. */
   space: string;
+  /** Its network seed and title: how its loans are found and named (ADR 0138). */
+  spaceSeed: string;
+  spaceName: string;
   manager: string;
   asset: string;
   count: number;
@@ -57,6 +63,7 @@ function motion(r: RequestInput, source: ActionHash | null) {
         from: micros(r.from),
         until: r.until === null ? null : micros(r.until),
         for_user: false,
+        for_space: { seed: r.spaceSeed, name: r.spaceName },
         note: r.note.trim(),
         source,
       },
@@ -76,4 +83,9 @@ export async function requestAsset(r: RequestInput): Promise<void> {
     motion(r, null),
   );
   await callCell<ActionHash>(await cellFor(r.manager), 'governance', 'propose', motion(r, mine));
+}
+
+/** Your and this space's overdue loans: a warning before you ask, never a block (ADR 0138). */
+export async function myFlags(space: string, seed: string): Promise<LoanItem[]> {
+  return loanFlags(space, await myAgent(), seed);
 }

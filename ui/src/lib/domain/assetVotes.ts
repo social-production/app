@@ -16,6 +16,7 @@ const LABELS: Record<string, string> = {
   Accept: 'Accept a gift',
   Damage: 'Record damage',
   WriteOff: 'Write off an asset',
+  WriteOffLoan: 'Write off an overdue loan',
   Manage: 'Pass on its management',
   Transfer: 'Move it to another holding body',
 };
@@ -30,6 +31,8 @@ const OUTCOMES: Record<string, string> = {
   Accept: 'If this passes, the gift enters the records.',
   Damage: 'If this passes, the damage is recorded. Nobody is penalised.',
   WriteOff: 'If this passes, the asset leaves the records.',
+  WriteOffLoan:
+    'If this passes, the loan is written off and its overdue flag clears. Nobody is penalised.',
   Manage: 'If this passes, another group manages it.',
   Transfer: 'If this passes, another holding body holds it.',
 };

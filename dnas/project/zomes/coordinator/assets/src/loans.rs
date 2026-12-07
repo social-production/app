@@ -63,7 +63,6 @@ fn read(
         LinkQuery::try_new(base, LinkTypes::Loans)?,
         GetStrategy::Network,
     )?;
-    let now = sys_time()?.as_micros();
     let mut out = Vec::new();
     for l in links {
         let Some(hash) = l.target.into_action_hash() else {
@@ -86,7 +85,7 @@ fn read(
             continue;
         }
         let here = decisions::of(&p.space)?;
-        out.push(view(hash, p.space, author, r, &here, now)?);
+        out.push(view(hash, p.space, author, r, &here)?);
     }
     out.sort_by_key(|v| std::cmp::Reverse(v.from));
     Ok(out)
@@ -111,24 +110,50 @@ pub fn ended(id: &ActionHash, here: &[Decision]) -> ExternResult<(bool, bool)> {
     Ok((returned, written_off))
 }
 
+/// A request's loan state and days overdue, from this manager's decisions.
+pub fn state_of(
+    id: &ActionHash,
+    r: &AssetRequest,
+    status: Verdict,
+    here: &[Decision],
+) -> ExternResult<(Option<String>, i64)> {
+    let (returned, written_off) = ended(id, here)?;
+    let now = sys_time()?.as_micros();
+    let Some(until) = r.until.map(|t| t.as_micros()) else {
+        return Ok((None, 0));
+    };
+    if status != Verdict::Passed || r.use_up {
+        return Ok((None, 0));
+    }
+    let st = state(r.from.as_micros(), until, returned, written_off, now);
+    let late = match st {
+        sp_asset::loan::LoanState::Overdue => days_overdue(until, now),
+        _ => 0,
+    };
+    Ok((Some(st.id().to_string()), late))
+}
+
+/// How many overdue loans flag a request by `custodian` for `seed` (ADR 0138).
+pub fn flag_count(custodian: &AgentPubKey, seed: Option<&str>) -> ExternResult<u32> {
+    let input = FlagsInput {
+        custodian: custodian.clone(),
+        for_space: seed.map(str::to_string),
+    };
+    Ok(u32::try_from(flags(input)?.len()).unwrap_or(u32::MAX))
+}
+
 fn view(
     id: ActionHash,
     manager: ActionHash,
     custodian: AgentPubKey,
     r: AssetRequest,
     here: &[Decision],
-    now: i64,
 ) -> ExternResult<LoanView> {
     let status = here
         .iter()
         .find(|d| d.id == id)
         .map_or(Verdict::Open, |d| d.status);
-    let (returned, written_off) = ended(&id, here)?;
-    let lend = status == Verdict::Passed && !r.use_up;
-    let until = r.until.map(|t| t.as_micros());
-    let st = until
-        .filter(|_| lend)
-        .map(|u| state(r.from.as_micros(), u, returned, written_off, now));
+    let (st, late) = state_of(&id, &r, status, here)?;
     let asset_name = get(r.asset.clone(), GetOptions::network())?
         .and_then(|rec| rec.entry().to_app_option::<Asset>().ok().flatten())
         .map(|a| a.name)
@@ -150,11 +175,8 @@ fn view(
             Verdict::Open => "open",
         }
         .into(),
-        state: st.map(|s| s.id().to_string()),
-        days_overdue: match (st, until) {
-            (Some(sp_asset::loan::LoanState::Overdue), Some(u)) => days_overdue(u, now),
-            _ => 0,
-        },
+        state: st,
+        days_overdue: late,
     })
 }
 
@@ -181,6 +203,10 @@ pub struct FlagsInput {
 /// warning before requesting and to the lenders while they vote; it never blocks.
 #[hdk_extern]
 pub fn loan_flags(input: FlagsInput) -> ExternResult<Vec<LoanView>> {
+    flags(input)
+}
+
+fn flags(input: FlagsInput) -> ExternResult<Vec<LoanView>> {
     let mut out = overdue(of_agent(input.custodian)?);
     if let Some(seed) = &input.for_space {
         for l in overdue(of_space(seed)?) {

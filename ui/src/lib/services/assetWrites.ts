@@ -89,3 +89,32 @@ export async function recordGift(g: GiftInput): Promise<void> {
   });
   await callCell<ActionHash>(cell, 'governance', 'propose', { Asset: { Accept: { asset } } });
 }
+
+/**
+ * The managing project signs a hand-over of request `request` (its own half) and proposes it:
+ * `Sent` when the item leaves, `Returned` when it is back (ADR 0138: the manager alone
+ * confirms a return).
+ */
+export async function signHandOver(
+  manager: string,
+  request: string,
+  side: 'Sent' | 'Returned',
+  note: string,
+): Promise<void> {
+  const cell = await cellFor(manager);
+  const hand_over = await callCell<ActionHash>(cell, 'assets', 'sign_hand_over', {
+    request: stringToHash(request),
+    side,
+    membership: await membership(cell),
+    note: note.trim(),
+    photos: [],
+  });
+  await callCell<ActionHash>(cell, 'governance', 'propose', { Asset: { HandOver: { hand_over } } });
+}
+
+/** From 30 days overdue, the managing project may vote a loan written off (ADR 0138). */
+export async function writeOffLoan(manager: string, request: string, reason: string): Promise<void> {
+  await callCell<ActionHash>(await cellFor(manager), 'governance', 'propose', {
+    Asset: { WriteOffLoan: { request: stringToHash(request), reason: reason.trim() } },
+  });
+}

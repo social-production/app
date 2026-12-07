@@ -10,6 +10,8 @@
   import { myAgent } from '#lib/services/people.ts';
   import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
 
+  import MyLoans from './MyLoans.svelte';
+
   import '#lib/components/styles/ux/assets.css';
 
   /**
@@ -74,6 +76,8 @@
       <a class="assets-cta" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
     </div>
   {/if}
+
+  <MyLoans />
 
   <div class="assets-section-head">
     <h2>{t('Holding bodies')}</h2>

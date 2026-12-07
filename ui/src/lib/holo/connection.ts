@@ -230,8 +230,16 @@ export async function connection(): Promise<{ ws: AppWebsocket; session?: Device
   return deviceSession ? { ws, session: deviceSession } : { ws };
 }
 
-/** Calls not about one space: founding one, and file parts (found by their own hash). */
-const UNSCOPED = new Set(['create_charter', 'upload_chunk', 'get_chunk']);
+/** Calls not about one space: founding one, file parts (found by their own hash), and loans
+ * read by person or seed wherever they are (ADR 0138). */
+const UNSCOPED = new Set([
+  'create_charter',
+  'upload_chunk',
+  'get_chunk',
+  'my_loans',
+  'space_loans',
+  'loan_flags',
+]);
 
 /** A zome call on a specific cell (a space in the commons, or a private or chat clone). A
  * call about a space in the commons names it: `{ space, input }` (ADR 0065). */

@@ -20,6 +20,11 @@ pub const BODIES_PATH: &str = "holding";
 /// Longest link to the body's constitution.
 pub const CONSTITUTION_MAX: usize = 500;
 
+/// Payment details (ADR 0139): none, or a short link or bank details.
+pub fn pay_ok(pay: Option<&str>) -> bool {
+    pay.is_none_or(|p| !p.trim().is_empty() && p.chars().count() <= CONSTITUTION_MAX)
+}
+
 /// A body's application. Its author is its founder and first purchaser.
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
@@ -34,6 +39,10 @@ pub struct HoldingBody {
     /// Where its constitution can be read.
     #[serde(default)]
     pub constitution: Option<String>,
+    /// How to pay it (ADR 0139): its own payment page or bank details. Purchaser changes carry
+    /// it on, and a `Pay` change replaces it.
+    #[serde(default)]
+    pub pay: Option<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -106,6 +115,9 @@ fn validate_body(b: &HoldingBody) -> ExternResult<ValidateCallbackResult> {
         .is_none_or(|c| !c.trim().is_empty() && c.chars().count() <= CONSTITUTION_MAX);
     if !link_ok {
         return invalid("the constitution link is too long");
+    }
+    if !pay_ok(b.pay.as_deref()) {
+        return invalid("payment details are at most 500 characters");
     }
     valid()
 }

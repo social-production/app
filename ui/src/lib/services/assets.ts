@@ -1,5 +1,10 @@
 import type { AssetItem, AssetRequestItem, FundItem } from '#lib/domain/assets.ts';
-import { callCell, hashToString, type ActionHash } from '#lib/holo/index.ts';
+import {
+  callCell,
+  hashToString,
+  type ActionHash,
+  type AgentPubKey,
+} from '#lib/holo/index.ts';
 
 import { cellFor, type ProjectRef } from './projects.ts';
 
@@ -51,10 +56,17 @@ interface RequestWire {
     for_user: boolean;
     note: string;
     source: ActionHash | null;
+    for_space?: { seed: string; name: string } | null;
   };
   status: string;
   won: boolean;
   handed_over: boolean;
+  author: AgentPubKey;
+  sent: ActionHash | null;
+  returned: ActionHash | null;
+  state: string | null;
+  days_overdue: number;
+  flags: number;
 }
 
 const ms = (micros: number) => Math.floor(micros / 1000);
@@ -109,5 +121,12 @@ export async function assetRequests(project: ProjectRef): Promise<AssetRequestIt
     won: w.won,
     handedOver: w.handed_over,
     mirrored: w.request.source !== null,
+    custodian: hashToString(w.author),
+    forSpace: w.request.for_space?.name ?? null,
+    returned: w.returned ? hashToString(w.returned) : null,
+    sent: w.sent ? hashToString(w.sent) : null,
+    state: w.state,
+    daysOverdue: w.days_overdue,
+    flags: w.flags,
   }));
 }
