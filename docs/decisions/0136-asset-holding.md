@@ -94,7 +94,8 @@ funds; borrowers accept a waiver in the app when a lend is approved.
   refunds); everyone else sees "a private donor" and the amount.
 - **Donations:** made in the app, paid straight into the holding body's bank through a payment
   provider the body links (e.g. Stripe), which confirms each payment; the bar counts only
-  confirmed money. Without a provider, the body ticks each donation off.
+  confirmed money. Without a provider, the body ticks each donation off. ADR 0139: no platform
+  account; each body links its own way to pay, and purchasers record payments.
 - **Deadline:** the person starting a fund picks it, and it is part of what members vote on.
 - **Personal borrowing:** only the managing project votes (assumed; there is no second project).
 - **When:** built now on the dev network (resets are fine until launch) and shipped with the
