@@ -101,7 +101,10 @@ pub fn set_holding_pay(input: PayInput) -> ExternResult<ActionHash> {
         target: agent_info()?.agent_initial_pubkey,
         founder: tip.founder,
         purchasers: tip.purchasers,
-        pay: input.pay.map(|p| p.trim().to_string()).filter(|p| !p.is_empty()),
+        pay: input
+            .pay
+            .map(|p| p.trim().to_string())
+            .filter(|p| !p.is_empty()),
     };
     write_change(entry)
 }

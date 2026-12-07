@@ -16,6 +16,8 @@
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
 
+  import DonateSheet from './DonateSheet.svelte';
+  import LoanSheet from './LoanSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RecordPaymentSheet from './RecordPaymentSheet.svelte';
   import RequestAssetSheet from './RequestAssetSheet.svelte';
@@ -43,6 +45,8 @@
   let query = $state('');
   let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
   let paying = $state<FundItem | null>(null);
+  let donating = $state<FundItem | null>(null);
+  let loan = $state<AssetRequestItem | null>(null);
   let buyFor = $state(new Set<string>());
 
   $effect(() => {
@@ -82,6 +86,12 @@
   const withUs = $derived(
     requests.filter((r) => r.status === 'passed' && r.won && (r.useUp || (r.until ?? 0) > now)),
   );
+  const lent = $derived(
+    requests.filter(
+      (r) =>
+        r.status === 'passed' && !r.useUp && ['booked', 'out', 'overdue'].includes(r.state ?? ''),
+    ),
+  );
   const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage) || f.owed.length > 0));
   const shown = $derived(
     query.trim()
@@ -89,7 +99,7 @@
       : assets,
   );
   const close = () => (sheet = null);
-  const done = () => ((sheet = null), (paying = null), reload++);
+  const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -106,6 +116,16 @@
         <RequestRows requests={waiting} {names} {voteHref} />
       {:else}
         <p class="assets-soft">{t('Nothing is waiting for a vote.')}</p>
+      {/if}
+
+      {#if lent.length}
+        <h2>{t('Lent out · {n}', { n: lent.length })}</h2>
+        <RequestRows
+          requests={lent}
+          {names}
+          {voteHref}
+          onLoan={project.amMember ? (r) => (loan = r) : undefined}
+        />
       {/if}
 
       <h2>{t('Inventory · {n}', { n: assets.length })}</h2>
@@ -157,7 +177,12 @@
 
     <h2>{t('Funds · {n}', { n: live.length })}</h2>
     {#if live.length}
-      <FundRows funds={live} recordable={buyFor} onRecord={(f) => (paying = f)} />
+      <FundRows
+        funds={live}
+        recordable={buyFor}
+        onRecord={(f) => (paying = f)}
+        onDonate={(f) => (donating = f)}
+      />
     {:else}
       <p class="assets-soft">
         {manager
@@ -193,6 +218,7 @@
   <RequestAssetSheet
     open={sheet === 'request'}
     space={project.id}
+    spaceSeed={project.networkSeed}
     spaceTitle={charter.title}
     onClose={close}
     onDone={done}
@@ -214,3 +240,13 @@
   onClose={() => (paying = null)}
   onDone={done}
 />
+<DonateSheet fund={donating} onClose={() => (donating = null)} />
+{#if manager}
+  <LoanSheet
+    request={loan}
+    name={loan ? (names.get(loan.asset) ?? t('An asset')) : ''}
+    manager={project.id}
+    onClose={() => (loan = null)}
+    onDone={done}
+  />
+{/if}

@@ -1,10 +1,5 @@
 import type { AssetItem, AssetRequestItem, FundItem } from '#lib/domain/assets.ts';
-import {
-  callCell,
-  hashToString,
-  type ActionHash,
-  type AgentPubKey,
-} from '#lib/holo/index.ts';
+import { callCell, hashToString, type ActionHash, type AgentPubKey } from '#lib/holo/index.ts';
 
 import { cellFor, type ProjectRef } from './projects.ts';
 

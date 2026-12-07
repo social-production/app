@@ -586,7 +586,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingApplyForm.svelte`: The holding body application (approved mockup):
 - `HoldingBodyPage.svelte`: A holding body's page (approved mockup "Body", 3 Dec; ADR 0136).
 - `HoldingGuidePage.svelte`: Set up a holding body (approved mockup "Guide", 3 Dec):
+- `HoldingPay.svelte`: How to pay a holding body (ADR 0139): its own payment page or bank details, shown while it is approved or in grace. Any purchaser replaces them; the…
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
+- `MyLoans.svelte`: Your loans (ADR 0138), only on your own screen:
 
 #### `ui/src/lib/features/calls/`
 
@@ -695,6 +697,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
+- `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
+- `LoanSheet.svelte`: A lend's next step for its manager (ADR 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
 - `RequestAssetSheet.svelte`: Request an asset (approved mockup "Request", 3 Dec; ADR 0136):

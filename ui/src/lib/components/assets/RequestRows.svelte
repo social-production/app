@@ -11,7 +11,7 @@
     names: Map<string, string>;
     voteHref: (id: string) => string;
     /** The manager opens a passed lend's hand-over and return (ADR 0138). */
-    onLoan?: (r: AssetRequestItem) => void;
+    onLoan?: ((r: AssetRequestItem) => void) | undefined;
   }
 
   let { requests, names, voteHref, onLoan }: Props = $props();

@@ -115,9 +115,16 @@ export async function signHandOver(
 }
 
 /** From 30 days overdue, the managing project may vote a loan written off (ADR 0138). */
-export async function writeOffLoan(manager: string, request: string, reason: string): Promise<void> {
+export async function writeOffLoan(
+  manager: string,
+  request: string,
+  reason: string,
+): Promise<void> {
   await callCell<ActionHash>(await cellFor(manager), 'governance', 'propose', {
     Asset: { WriteOffLoan: { request: stringToHash(request), reason: reason.trim() } },
+  });
+}
+
 /** The holding bodies whose purchasers include you: you record their funds' payments. */
 export async function myPurchasing(): Promise<Set<string>> {
   const [me, bodies] = await Promise.all([myAgent(), listHoldingBodies()]);

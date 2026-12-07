@@ -65,7 +65,9 @@
         >{t('Pay {body}', { body: body?.legalName ?? '' })}</a
       >
     {:else if pay}
-      <p class="as-field-line">{t('Pay {body} by bank transfer:', { body: body?.legalName ?? '' })}</p>
+      <p class="as-field-line">
+        {t('Pay {body} by bank transfer:', { body: body?.legalName ?? '' })}
+      </p>
       <p class="hb-pay">{pay}</p>
     {:else}
       <p class="as-sheet-note">
