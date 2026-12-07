@@ -183,6 +183,16 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~1 am Melbourne): #434 live, Assets tab next
+- **#434 merged 12:33 am** and smoked live as maya_k at 390, light and dark (`/assets`, the guide).
+- **Branch `claude/assets-tab` (no reset):** projects and events get an Assets tab
+  (`features/projects/assets/AssetsTab.svelte`, `services/assets.ts`, `domain/assets.ts`). An
+  asset management project shows requests waiting for a vote, its inventory (search past 6) and
+  funds; other spaces show what they have borrowed ("With us"), open requests and funds. Read-only
+  so far: the Request / Start a fund / Record a gift sheets are next. ProjectDetail's panels now use
+  `TabPanel.svelte`. Checked: svelte-check, eslint, sizes, boundaries, ux-map; preview against
+  live at 390, light and dark (six tabs fit).
+
 ## START HERE (2026-12-08, ~12:30 am Melbourne): assets UI part 1 (holding bodies), loans backend in flight
 - **This branch (`claude/assets-ui`, no reset):** More › Assets (`/assets`; desktop top bar
   "Assets" when signed in) lists holding bodies with a joined Support | Oppose vote each; a body's

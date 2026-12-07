@@ -309,7 +309,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/assets/`
 
+- `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
+- `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is.
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
+- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 
 #### `ui/src/lib/components/board/`
@@ -684,8 +687,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProposeEditSheet.svelte`: Propose edit with the space's cover and picture on top (Owner Notes Mockups §2, ADR 0117):
 - `RegionControls.svelte`: web's PublicFeed Region controls (place search, device location, radius, online list), as the top of the feed's filter sheet (Polish Pass mockups, 20…
 - `SpaceArtHeader.svelte`: A project's, service's or event's cover at the top of its page (ADR 0117), edge to edge like a profile (Details Header Mockups, B).
+- `TabPanel.svelte`: A detail tab's panel that stays mounted while hidden (its state survives switching).
 - `ValuePhase.svelte`: web's ProductiveLifecyclePhaseOne (also CollectiveServicePhaseOne):
 - `WhereShared.svelte`: Propose edit's "Where it's shared" (ADR 0126):
+
+#### `ui/src/lib/features/projects/assets/`
+
+- `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
 
 #### `ui/src/lib/features/projects/discussions/`
 

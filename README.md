@@ -14,6 +14,11 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Assets, screens (PR #434, 8 Dec 2026, 12:33 am Melbourne; Assets tab in the next PR):**
+  More › Assets lists holding bodies to Support or Oppose, each with its own page (purchasers,
+  opening its asset management project) and a set-up guide by country. Where no body covers
+  you yet, it points to starting one. Projects and events get an Assets tab (inventory, funds,
+  requests).
 - **Assets, records (PR #424, 3 Dec 2026, 10:41 pm Melbourne, network reset):** holding bodies
   apply and the network keeps voting on them; approved bodies hold assets and funds, open an
   asset management project, and lend, hand over and refund through votes. Feed cards carry a

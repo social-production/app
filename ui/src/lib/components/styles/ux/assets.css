@@ -403,3 +403,113 @@
   margin: 0;
   accent-color: var(--brand);
 }
+
+/* A project's Assets tab (mockups "Group" and "ProjectAssets"): sections of compact tables. */
+.shell .assets-tab {
+  display: grid;
+  gap: 10px;
+  padding: 4px 14px 120px;
+}
+
+.shell .assets-tab h2 {
+  margin: 12px 0 0;
+  font-size: 15px;
+}
+
+.shell .as-table {
+  width: 100%;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: var(--panel);
+  font-size: 13.5px;
+}
+
+.shell .as-table th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--panel-border);
+  background: var(--panel-hover);
+  color: var(--text-soft);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.shell .as-table td {
+  padding: 9px 10px;
+  vertical-align: top;
+}
+
+.shell .as-table tr + tr td {
+  border-top: 1px solid var(--panel-border);
+}
+
+.shell .as-table td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.shell .as-table .num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.shell .as-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.shell .as-st i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.shell .as-st.as-use i {
+  background: var(--pin, #6aa9f0);
+}
+
+.shell .as-st.as-bad i {
+  background: var(--danger);
+}
+
+.shell .as-st.as-off i {
+  background: var(--text-soft);
+}
+
+.shell .as-bar {
+  display: block;
+  overflow: hidden;
+  height: 5px;
+  margin-top: 6px;
+  border-radius: 3px;
+  background: var(--panel-hover);
+}
+
+.shell .as-bar i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+.shell .as-bar i.as-band-low {
+  background: #e8846a;
+}
+
+.shell .as-bar i.as-band-mid {
+  background: var(--warning);
+}
+
+.shell .as-bar i.as-band-high {
+  background: #9cc95e;
+}
