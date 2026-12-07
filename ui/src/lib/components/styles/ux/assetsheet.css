@@ -156,3 +156,41 @@
 .overlay-root.assets-sheet .as-st.as-off i {
   background: var(--text-soft);
 }
+
+.overlay-root.assets-sheet .as-price {
+  grid-template-columns: 2fr 1fr;
+}
+
+.overlay-root.assets-sheet .as-field-line {
+  margin: -4px 0 12px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.overlay-root.assets-sheet .as-sheet-small {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-flow {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px 14px 12px 34px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel-hover);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.overlay-root.assets-sheet .as-flow li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.overlay-root.assets-sheet .as-field input[type='file'] {
+  padding: 10px 12px;
+}

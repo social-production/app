@@ -695,7 +695,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
+- `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RequestAssetSheet.svelte`: Request an asset (approved mockup "Request", 3 Dec; ADR 0136):
+- `StartFundSheet.svelte`: Start a fund (approved mockup "Fund", 3 Dec; ADR 0136):
 
 #### `ui/src/lib/features/projects/discussions/`
 
