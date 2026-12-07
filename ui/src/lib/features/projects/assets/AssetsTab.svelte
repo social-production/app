@@ -15,7 +15,9 @@
   import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
   import { explain } from '#lib/services/errors.ts';
 
+  import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RequestAssetSheet from './RequestAssetSheet.svelte';
+  import StartFundSheet from './StartFundSheet.svelte';
 
   import '#lib/components/styles/ux/assets.css';
 
@@ -37,7 +39,7 @@
   let loaded = $state(false);
   let error = $state<string>();
   let query = $state('');
-  let asking = $state(false);
+  let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
   let reload = $state(0);
 
   const manager = $derived(charter.subtype === 'asset-management');
@@ -75,6 +77,8 @@
       ? assets.filter((a) => a.name.toLowerCase().includes(query.trim().toLowerCase()))
       : assets,
   );
+  const close = () => (sheet = null);
+  const done = () => ((sheet = null), reload++);
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -115,8 +119,11 @@
     {:else}
       {#if project.amMember}
         <div class="as-actions">
-          <button class="assets-cta" type="button" onclick={() => (asking = true)}
+          <button class="assets-cta" type="button" onclick={() => (sheet = 'request')}
             >{t('Request an asset')}</button
+          >
+          <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
+            >{t('Start a fund')}</button
           >
         </div>
         <p class="assets-soft small">
@@ -147,6 +154,22 @@
           : t('No funds under way.')}
       </p>
     {/if}
+    {#if manager && project.amMember}
+      <h2>{t('Add')}</h2>
+      <p class="assets-soft">
+        {t(
+          'A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.',
+        )}
+      </p>
+      <div class="as-actions">
+        <button class="assets-cta" type="button" onclick={() => (sheet = 'gift')}
+          >{t('Record a gift')}</button
+        >
+        <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
+          >{t('Start a fund')}</button
+        >
+      </div>
+    {/if}
     <p class="assets-soft small">
       <a class="assets-link" href={resolve('/assets')}
         >{t('Holding bodies and the network’s assets')}</a
@@ -157,10 +180,20 @@
 
 {#if !manager}
   <RequestAssetSheet
-    open={asking}
+    open={sheet === 'request'}
     space={project.id}
     spaceTitle={charter.title}
-    onClose={() => (asking = false)}
-    onDone={() => ((asking = false), reload++)}
+    onClose={close}
+    onDone={done}
   />
+{:else}
+  <RecordGiftSheet open={sheet === 'gift'} space={project.id} onClose={close} onDone={done} />
 {/if}
+<StartFundSheet
+  open={sheet === 'fund'}
+  space={project.id}
+  spaceTitle={charter.title}
+  isManager={manager}
+  onClose={close}
+  onDone={done}
+/>

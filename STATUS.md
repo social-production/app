@@ -183,6 +183,24 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~2:30 am Melbourne): #437 live; Start a fund and Record a gift
+- **#437 merged 1:59 am** and smoked live as maya_k (Carlton laneway mural › Assets › Request an
+  asset: empty state with a Close bar, light and dark). The first CI run died when GitHub's runner
+  lost contact; rerunning the job passed.
+- **Branch `claude/assets-funds` (no reset):** "Start a fund" (`StartFundSheet.svelte`) beside
+  Request on any project's Assets tab, and in an asset management project's new "Add" section
+  next to "Record a gift" (`RecordGiftSheet.svelte`), as the approved mockups "Fund" and "Group"
+  show. `services/assetWrites.ts`: `startFund` (`assets/start_fund` with `project/my_membership`,
+  then the `Fund` proposal in the space, mirrored into the manager when they differ) and
+  `recordGift` (`record_asset` with `Source::Donated` and an optional photo through
+  `putScopeImage`, then an `Accept` proposal). The currency comes from the body's first
+  jurisdiction (`domain/fundForm.ts`).
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map. The fund sheet's full form was seen at
+  390, light and dark, in a throwaway build whose `assetManagers()` returned one fake manager (live
+  has none; the source was restored before committing). Record a gift only shows in an asset
+  management project, so it hasn't been seen yet; the phase 5 demo data will show it.
+- **Donate** needs the payment provider (phase 6, Stripe, the owner's account): not built.
+
 ## Update (2026-12-08, ~2 am Melbourne): #435 live; Request an asset sheet
 - **#435 merged 12:46 am** (Assets tab, read-only).
 - **Branch `claude/assets-request` (no reset):** members of a non-manager space get "Request an
