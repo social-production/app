@@ -1,0 +1,405 @@
+/* Assets (ADR 0136, approved mockups 3 Dec): the holding bodies list, a body's page and the
+   set-up guide. One column like the Network page; rows are rounded cards. */
+.shell .assets-page {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 16px 12px 120px;
+}
+
+.shell .assets-page h2 {
+  margin: 12px 0 0;
+  font-size: 16px;
+}
+
+.shell .assets-head {
+  display: grid;
+  gap: 4px;
+}
+
+.shell .assets-head h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.shell .assets-head p,
+.shell .assets-soft,
+.shell .assets-empty {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .assets-soft.small {
+  font-size: 12.5px;
+}
+
+.shell .assets-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.shell .assets-notice {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--brand-soft);
+  color: var(--text-main);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .assets-cta {
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shell .assets-cta:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.shell .assets-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.shell .assets-link {
+  justify-self: start;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.shell .hb-list,
+.shell .hb-people {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shell .hb-row {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.shell .hb-main {
+  display: grid;
+  gap: 2px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.shell .hb-main b {
+  font-size: 15.5px;
+}
+
+.shell .hb-main span {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.shell .hb-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.shell .hb-standing {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.shell .hb-standing i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.shell .hb-standing.hb-pending i,
+.shell .hb-standing.hb-grace i {
+  background: var(--warning);
+}
+
+.shell .hb-standing.hb-frozen i {
+  background: var(--text-soft);
+}
+
+.shell .hb-meter {
+  display: inline-block;
+  overflow: hidden;
+  width: 64px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--panel-hover);
+}
+
+.shell .hb-meter.wide {
+  width: 100%;
+  height: 6px;
+}
+
+.shell .hb-meter i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+.shell .hb-share {
+  color: var(--text-soft);
+}
+
+.shell .hb-vote {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+}
+
+.shell .hb-vote button {
+  flex: 1;
+  min-height: 40px;
+  border: none;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell .hb-vote.big button {
+  min-height: 46px;
+  font-size: 15px;
+}
+
+.shell .hb-vote button + button {
+  border-left: 1px solid var(--panel-border);
+}
+
+.shell .hb-vote button.on {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.shell .hb-vote button:last-child.on {
+  background: var(--vote-down, var(--danger));
+}
+
+.shell .hb-support {
+  display: grid;
+  gap: 8px;
+}
+
+.shell .hb-support-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.shell .hb-facts-list {
+  display: grid;
+  margin: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+}
+
+.shell .hb-facts-list > div {
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 8px;
+  padding: 11px 14px;
+  font-size: 14px;
+}
+
+.shell .hb-facts-list > div + div {
+  border-top: 1px solid var(--panel-border);
+}
+
+.shell .hb-facts-list dt {
+  color: var(--text-soft);
+}
+
+.shell .hb-facts-list dd {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.shell .hb-facts-list a,
+.shell .hb-people a {
+  color: var(--brand-strong);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shell .hb-people li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  background: var(--panel);
+  font-size: 14px;
+}
+
+.shell .hb-people-actions {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.shell .hb-people-actions button {
+  min-height: 36px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell .hb-people-actions button.danger {
+  color: var(--danger);
+}
+
+.shell .assets-key {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+
+.shell .assets-key > div {
+  padding: 12px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.shell .assets-key dt {
+  font-weight: 700;
+}
+
+.shell .assets-key dd {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+}
+
+.shell .hb-select,
+.shell .hb-form input:not([type='checkbox']) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+}
+
+.shell .hb-steps,
+.shell .hb-clauses {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .hb-steps li b {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.shell .hb-steps span {
+  color: var(--text-soft);
+}
+
+.shell .hb-form {
+  display: grid;
+  gap: 12px;
+}
+
+.shell .hb-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 13.5px;
+}
+
+.shell .hb-form label > span {
+  color: var(--text-soft);
+}
+
+.shell .hb-form small {
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.shell .hb-form label.hb-sign {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.shell .hb-form label.hb-sign span {
+  color: var(--text-main);
+}
+
+.shell .hb-sign input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}

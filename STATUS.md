@@ -183,6 +183,29 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## START HERE (2026-12-08, ~12:30 am Melbourne): assets UI part 1 (holding bodies), loans backend in flight
+- **This branch (`claude/assets-ui`, no reset):** More › Assets (`/assets`; desktop top bar
+  "Assets" when signed in) lists holding bodies with a joined Support | Oppose vote each; a body's
+  page (`/assets/bodies/[id]`: support bar, grace notice, details, purchasers with add / remove /
+  make founder, "Open the asset management project" for a purchaser once approved); the set-up
+  guide (`/assets/guide`: steps for the home place's country, US fallback, agreement v1, and the
+  application). Where no approved body covers you, the page says so and points to the guide
+  (owner, 4 Dec: none in Australia at launch). Code: `features/assets/*`, `components/assets/*`,
+  `services/holding.ts`, `domain/holding{,Guides}.ts`, `styles/ux/assets.css`.
+  - Checked: svelte-check, eslint, prettier, boundaries, sizes, ux-map; a preview build against
+    the live gateway as maya_k at 390, light and dark (list and guide). The body page isn't seen
+    yet: live has no holding body, and applying from a demo account would put a fake one on the
+    live network. Check it on a local seed (`scripts/cloud-seed.sh`) or after a real application.
+- **In flight (`claude/assets-0138`, worktree wt-a138, network reset):** ADR 0138 backend:
+  borrowing for a space with a named custodian, the `Loans` index, `my_loans` / `space_loans` /
+  `loan_flags`, manager-signed returns, `WriteOffLoan` after 30 days overdue by vote, inventory
+  `lost`. Scenario `loans` written; running with `asset_requests`.
+- **Still to build (assets):** Assets tab tables (assets, asset management, funds), the asset
+  management project's inventory, funds and requests, the project Assets tab, request / fund /
+  hand-over / return / donate sheets with overdue warnings and flags, the private My assets page in
+  More, the feed fund bar; then demo asset data (phase 5) and payments (phase 6, Stripe, needs
+  the owner's account). Not designed yet: a private event's loans falling due when it ends.
+
 ## START HERE (2026-12-03, late night Melbourne): assets phases 2–3 live (PR #424, network reset)
 - **Live (PR #424, merged 10:41 pm; seed back on the new hashes 10:54 pm):** holding bodies,
   assets and funds are recorded on the network (ADR 0136, `docs/plans/ASSETS.md` "As built").
