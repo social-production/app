@@ -35,6 +35,10 @@ export interface FundItem {
   stage: string;
   /** `low`, `mid`, `high` or `full`. */
   band: string;
+  /** The holding body's id: its purchasers record payments. */
+  holder: string;
+  /** Refunds the body still owes. */
+  owed: { donation: string; amount: number }[];
 }
 
 export interface AssetRequestItem {

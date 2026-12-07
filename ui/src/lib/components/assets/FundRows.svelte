@@ -3,8 +3,20 @@
   import { shortDate } from '#lib/domain/botReview.ts';
   import { money, STAGE_LABELS, type FundItem } from '#lib/domain/assets.ts';
 
-  /** Funds as rows: title, use, deadline and a bar coloured by how full it is. */
-  let { funds }: { funds: FundItem[] } = $props();
+  /**
+   * Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable`
+   * names the holding bodies you buy for: their funds get "Record a payment" (ADR 0139).
+   */
+  interface Props {
+    funds: FundItem[];
+    recordable?: Set<string>;
+    onRecord?: (fund: FundItem) => void;
+  }
+
+  let { funds, recordable, onRecord }: Props = $props();
+
+  const open = (f: FundItem) =>
+    ['raising', 'buying'].includes(f.stage) || f.owed.length > 0 || f.stage === 'refunded';
 
   const pct = (f: FundItem) =>
     f.total > 0 ? Math.min(100, Math.round((f.raised / f.total) * 100)) : 0;
@@ -27,6 +39,11 @@
           <span class="as-bar" aria-hidden="true"
             ><i class={`as-band-${f.band}`} style={`width:${pct(f)}%`}></i></span
           >
+          {#if onRecord && recordable?.has(f.holder) && open(f)}
+            <button class="as-row-action" type="button" onclick={() => onRecord(f)}
+              >{f.owed.length ? t('Record a payment or refund') : t('Record a payment')}</button
+            >
+          {/if}
         </td>
         <td
           ><span class="as-st as-here"

@@ -183,6 +183,19 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~3:15 am Melbourne): Record a payment; owner OK with resets
+- **Owner, 8 Dec:** "Keep building, there is no problem with resets." So the reset work (the
+  body's `pay` field + Donate, ADR 0138 loans UI) all goes on `claude/assets-0138` (#436) for
+  one reset and one reseed.
+- **Branch `claude/assets-payments-ui` (no reset):** purchasers of a fund's holding body get
+  "Record a payment" (or "…or refund" when the fund owes refunds) under the fund's row
+  (`RecordPaymentSheet.svelte`; `assetWrites.ts` `recordPayment`, `myPurchasing`). A named donor
+  is found by username (`listPeople` + `namesOf`); a private donor is recorded with no name, as
+  the body's own account keeps it under the reference (ADR 0139). Funds that still owe refunds
+  stay listed. `FundItem` gained `holder` and `owed`.
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map; a throwaway build with one fake fund
+  and me as its purchaser, at 390 light and dark (row action, payment and refund modes).
+
 ## Update (2026-12-08, ~2:45 am Melbourne): #438 live; payments decided (ADR 0139)
 - **#438 merged 2:16 am** and smoked live as maya_k (Start a fund beside Request; empty state).
 - **Owner, 8 Dec:** no Stripe account, and payments may only link to the people who set up and
