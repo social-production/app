@@ -29,9 +29,12 @@ test against.
   pretends to be a real legal body.
 
 ## Consequences
-- The body's record gains a `pay` field (a link or bank details). It is an integrity change to the
-  directory DNA, so it ships with the next directory reset (the launch network) rather than its
-  own reset. Until then, Donate tells donors to ask the body's purchasers how to pay.
+- The body's record gains a `pay` field (a link or bank details), given when it applies. Bodies
+  never update, so later changes travel on its purchaser chain (`Change::Pay`, any current
+  purchaser); readers take the newest. It is an integrity change to the directory DNA and ships
+  with the ADR 0138 loans reset (8 Dec 2026, owner: "no problem with resets"), not the launch
+  network. Details show only while the body is approved or in grace; without them Donate tells
+  donors to ask the body's purchasers how to pay.
 - Purchasers get a "Record a payment" sheet on each fund (and a refund action for what the fund
   owes): this needs no reset and is built now.
 - Phase 6 no longer needs the owner's account.
