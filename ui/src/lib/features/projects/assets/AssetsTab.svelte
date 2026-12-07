@@ -15,6 +15,8 @@
   import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
   import { explain } from '#lib/services/errors.ts';
 
+  import RequestAssetSheet from './RequestAssetSheet.svelte';
+
   import '#lib/components/styles/ux/assets.css';
 
   /**
@@ -35,11 +37,14 @@
   let loaded = $state(false);
   let error = $state<string>();
   let query = $state('');
+  let asking = $state(false);
+  let reload = $state(0);
 
   const manager = $derived(charter.subtype === 'asset-management');
 
   $effect(() => {
     const id = project.id;
+    void reload;
     Promise.all([
       manager ? inventory(id) : Promise.resolve([]),
       projectFunds(id),
@@ -108,6 +113,16 @@
         </p>
       {/if}
     {:else}
+      {#if project.amMember}
+        <div class="as-actions">
+          <button class="assets-cta" type="button" onclick={() => (asking = true)}
+            >{t('Request an asset')}</button
+          >
+        </div>
+        <p class="assets-soft small">
+          {t('Look for what the network already has first. Requests open in Take part.')}
+        </p>
+      {/if}
       <h2>{t('With us · {n}', { n: withUs.length })}</h2>
       {#if withUs.length}
         <RequestRows requests={withUs} {names} {voteHref} />
@@ -139,3 +154,13 @@
     </p>
   {/if}
 </section>
+
+{#if !manager}
+  <RequestAssetSheet
+    open={asking}
+    space={project.id}
+    spaceTitle={charter.title}
+    onClose={() => (asking = false)}
+    onDone={() => ((asking = false), reload++)}
+  />
+{/if}

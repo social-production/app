@@ -1,0 +1,158 @@
+/* The asset sheets (approved mockup "Request", 3 Dec). Portaled outside `.shell`, so rules
+   scope under the sheet's root class. */
+.overlay-root.assets-sheet .overlay-body {
+  padding: 4px 18px 16px;
+}
+
+.overlay-root.assets-sheet .as-sheet-lead,
+.overlay-root.assets-sheet .as-sheet-note {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-sheet-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+
+.overlay-root.assets-sheet .as-sheet-error {
+  margin: 0 0 12px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.overlay-root.assets-sheet .as-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.overlay-root.assets-sheet .as-field > span {
+  color: var(--text-soft);
+}
+
+.overlay-root.assets-sheet .as-field input,
+.overlay-root.assets-sheet .as-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+}
+
+.overlay-root.assets-sheet .as-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.overlay-root.assets-sheet .as-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.overlay-root.assets-sheet .as-pick {
+  display: grid;
+  overflow: hidden;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  list-style: none;
+}
+
+.overlay-root.assets-sheet .as-pick li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+}
+
+.overlay-root.assets-sheet .as-pick li + li {
+  border-top: 1px solid var(--panel-border);
+}
+
+.overlay-root.assets-sheet .as-pick li.on {
+  background: var(--brand-soft);
+}
+
+.overlay-root.assets-sheet .as-pick label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.overlay-root.assets-sheet .as-pick input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.overlay-root.assets-sheet .as-pick-name {
+  flex: 1;
+}
+
+.overlay-root.assets-sheet .as-pick-count {
+  width: 56px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  text-align: right;
+}
+
+.overlay-root.assets-sheet .as-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.overlay-root.assets-sheet .as-st i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.overlay-root.assets-sheet .as-st.as-use i {
+  background: var(--pin, #6aa9f0);
+}
+
+.overlay-root.assets-sheet .as-st.as-bad i {
+  background: var(--danger);
+}
+
+.overlay-root.assets-sheet .as-st.as-off i {
+  background: var(--text-soft);
+}

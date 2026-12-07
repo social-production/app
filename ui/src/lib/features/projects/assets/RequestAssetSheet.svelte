@@ -1,0 +1,179 @@
+<script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
+  import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
+  import AssetPicker from '#lib/components/assets/AssetPicker.svelte';
+  import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import type { AssetItem, AssetRequestItem } from '#lib/domain/assets.ts';
+  import { clashes, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
+  import { assetManagers, requestAsset, type Manager } from '#lib/services/assetRequests.ts';
+  import { assetRequests, inventory } from '#lib/services/assets.ts';
+  import { explain } from '#lib/services/errors.ts';
+
+  import '#lib/components/styles/ux/assetsheet.css';
+
+  /**
+   * Request an asset (approved mockup "Request", 3 Dec; ADR 0136): pick an asset management
+   * project, then what you need, whether it comes back and when. Your members vote on your half
+   * and the managing project's members on theirs; the first request to pass for those dates wins.
+   */
+  interface Props {
+    open: boolean;
+    space: string;
+    spaceTitle: string;
+    onClose: () => void;
+    onDone: () => void;
+  }
+
+  let { open, space, spaceTitle, onClose, onDone }: Props = $props();
+
+  let managers = $state<Manager[] | null>(null);
+  let manager = $state<string | null>(null);
+  let assets = $state<AssetItem[]>([]);
+  let theirs = $state<AssetRequestItem[]>([]);
+  let picked = $state<Record<string, number>>({});
+  let kind = $state<'lend' | 'use'>('lend');
+  let from = $state(dayStart(1));
+  let until = $state(dayStart(8));
+  let note = $state('');
+  let waiver = $state(false);
+  let busy = $state(false);
+  let error = $state<string>();
+
+  $effect(() => {
+    if (!open || managers) return;
+    assetManagers().then(
+      (m) => {
+        managers = m;
+        if (m.length === 1 && m[0]) manager = m[0].id;
+      },
+      (e: unknown) => (error = explain(e)),
+    );
+  });
+
+  $effect(() => {
+    const id = manager;
+    picked = {};
+    if (!id) return;
+    Promise.all([inventory(id), assetRequests(id)]).then(
+      ([a, r]) => {
+        assets = a.filter((x) => x.status === 'held');
+        theirs = r;
+      },
+      (e: unknown) => (error = explain(e)),
+    );
+  });
+
+  const chosen = $derived(Object.entries(picked).filter(([, n]) => n > 0));
+  const span = $derived({ from: fromDay(from), until: kind === 'lend' ? fromDay(until) : null });
+  const competing = $derived(clashes(theirs, Object.keys(picked), span.from, span.until));
+  const ready = $derived(
+    !!manager && chosen.length > 0 && waiver && (kind === 'use' || (span.until ?? 0) > span.from),
+  );
+
+  async function submit(): Promise<void> {
+    if (!ready || !manager || busy) return;
+    busy = true;
+    error = undefined;
+    try {
+      for (const [asset, count] of chosen) {
+        await requestAsset({
+          space,
+          manager,
+          asset,
+          count,
+          useUp: kind === 'use',
+          from: span.from,
+          until: span.until,
+          note,
+        });
+      }
+      onDone();
+    } catch (e) {
+      error = explain(e);
+    } finally {
+      busy = false;
+    }
+  }
+</script>
+
+{#snippet actions()}
+  <div class="sheet-actions">
+    <button class="sheet-submit" type="button" disabled={!ready || busy} onclick={submit}
+      >{chosen.length > 1 ? t('Request {n} assets', { n: chosen.length }) : t('Request it')}</button
+    >
+  </div>
+{/snippet}
+
+<OverlaySheet
+  {open}
+  title={t('Request an asset')}
+  rootClass="assets-sheet"
+  footer={managers?.length === 0 ? undefined : actions}
+  {onClose}
+>
+  <p class="as-sheet-lead">
+    {t('For {title}. Your members and the group that keeps it both vote.', { title: spaceTitle })}
+  </p>
+
+  {#if managers && managers.length === 0}
+    <p class="as-sheet-note">
+      {t('No asset management project is open yet: an approved holding body opens one.')}
+    </p>
+  {:else}
+    <label class="as-field">
+      <span>{t('Asset management project')}</span>
+      <select bind:value={manager}>
+        <option value={null}>{t('Choose one')}</option>
+        {#each managers ?? [] as m (m.id)}
+          <option value={m.id}>{m.title} · {m.body.legalName}</option>
+        {/each}
+      </select>
+    </label>
+
+    {#if manager}
+      <AssetPicker {assets} {picked} onPick={(id, n) => (picked = { ...picked, [id]: n })} />
+    {/if}
+
+    <div class="as-field">
+      <span>{t('Will they come back?')}</span>
+      <SegmentedChoice
+        value={kind}
+        ariaLabel={t('Will they come back?')}
+        options={[
+          { value: 'lend', label: 'Lend · they return' },
+          { value: 'use', label: 'Used up' },
+        ]}
+        onChange={(v) => (kind = v)}
+      />
+    </div>
+    <div class="as-dates">
+      <label class="as-field"><span>{t('From')}</span><input type="date" bind:value={from} /></label
+      >
+      {#if kind === 'lend'}
+        <label class="as-field"
+          ><span>{t('Return by')}</span><input type="date" bind:value={until} min={from} /></label
+        >
+      {/if}
+    </div>
+    <label class="as-field">
+      <span>{t('What it’s for (optional)')}</span>
+      <input bind:value={note} maxlength="280" />
+    </label>
+    <label class="as-check">
+      <input type="checkbox" bind:checked={waiver} />
+      <span
+        >{t(
+          'We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.',
+        )}</span
+      >
+    </label>
+    {#if competing > 0}
+      <p class="as-sheet-note">
+        {t(
+          'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.',
+        )}
+      </p>
+    {/if}
+  {/if}
+  {#if error}<p class="as-sheet-error" role="alert">{error}</p>{/if}
+</OverlaySheet>

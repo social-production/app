@@ -1,0 +1,79 @@
+import type { HoldingBody } from '#lib/domain/holding.ts';
+import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
+
+import { listHoldingBodies } from './holding.ts';
+import { cellFor, getProject } from './projects.ts';
+
+/** Requesting an asset (ADR 0136): the requester's half, then its mirror in the manager. */
+
+export interface Manager {
+  /** The asset management project's listing id. */
+  id: string;
+  title: string;
+  body: HoldingBody;
+}
+
+export interface RequestInput {
+  /** The requesting project or event. */
+  space: string;
+  manager: string;
+  asset: string;
+  count: number;
+  useUp: boolean;
+  /** Milliseconds. */
+  from: number;
+  until: number | null;
+  note: string;
+}
+
+/** The asset management projects of approved holding bodies (each body opens one). */
+export async function assetManagers(): Promise<Manager[]> {
+  const bodies = (await listHoldingBodies()).filter(
+    (b) => b.project && (b.standing === 'approved' || b.standing === 'grace'),
+  );
+  const found = await Promise.all(
+    bodies.map(async (body) => {
+      const id = body.project as string;
+      const title = await getProject(id).then(
+        (p) => p.charter?.title ?? body.legalName,
+        () => body.legalName,
+      );
+      return { id, title, body };
+    }),
+  );
+  return found.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+const micros = (ms: number) => ms * 1000;
+
+function motion(r: RequestInput, source: ActionHash | null) {
+  return {
+    Asset: {
+      Request: {
+        asset: stringToHash(r.asset),
+        away: null,
+        count: r.count,
+        use_up: r.useUp,
+        from: micros(r.from),
+        until: r.until === null ? null : micros(r.until),
+        for_user: false,
+        note: r.note.trim(),
+        source,
+      },
+    },
+  };
+}
+
+/**
+ * File the request in the requesting space (with the proposer's Yes) and mirror it into the
+ * manager, where its members vote on their half. Filing the mirror again returns the first.
+ */
+export async function requestAsset(r: RequestInput): Promise<void> {
+  const mine = await callCell<ActionHash>(
+    await cellFor(r.space),
+    'governance',
+    'propose',
+    motion(r, null),
+  );
+  await callCell<ActionHash>(await cellFor(r.manager), 'governance', 'propose', motion(r, mine));
+}

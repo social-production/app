@@ -183,6 +183,22 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~2 am Melbourne): #435 live; Request an asset sheet
+- **#435 merged 12:46 am** (Assets tab, read-only).
+- **Branch `claude/assets-request` (no reset):** members of a non-manager space get "Request an
+  asset" on its Assets tab (`RequestAssetSheet.svelte`, `AssetPicker.svelte`,
+  `services/assetRequests.ts`, `domain/assetRequestForm.ts`). Managers are the approved/grace
+  holding bodies' `project`s. Submitting files the request in the space, then its mirror in the
+  manager (`source` = the first). Overlapping requests get a "first to pass wins" note.
+  `{Asset:…}` proposals now show in Take part as the generic vote card (`domain/assetVotes.ts`);
+  before this they fell through to "Move to <phase>" and would have thrown.
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map; preview against live at 390, light
+  and dark. Live has no holding body, so only the sheet's empty state (Close bar) was seen; the
+  full form needs the phase 5 demo asset data.
+- **Still to build:** Start a fund / donate / record a gift; hand-over, return and write-off with
+  overdue flags (needs #436, which resets the project DNA); My assets in More; the network-wide
+  Assets / Asset management / Funds tables; the feed fund bar; phase 5 demo data; phase 6 Stripe.
+
 ## Update (2026-12-08, ~1 am Melbourne): #434 live, Assets tab next
 - **#434 merged 12:33 am** and smoked live as maya_k at 390, light and dark (`/assets`, the guide).
 - **Branch `claude/assets-tab` (no reset):** projects and events get an Assets tab

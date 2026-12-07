@@ -1,3 +1,4 @@
+import { assetVote, type AssetMotionWire } from '#lib/domain/assetVotes.ts';
 import type { Proposal, ProposalKind, VoteChoice } from '#lib/domain/governance.ts';
 import type { LeadChange } from '#lib/domain/planLeadNotifications.ts';
 import type { PlanKind } from '#lib/domain/plans.ts';
@@ -15,7 +16,8 @@ import { artIn, artOut } from './scopeImages.ts';
 type KindWire =
   | Exclude<ProposalKind, { Phase: unknown } | { RemoveMember: unknown }>
   | { Phase: { to: string; plan: ActionHash | null; reason: string } }
-  | { RemoveMember: { agent: AgentPubKey } };
+  | { RemoveMember: { agent: AgentPubKey } }
+  | { Asset: AssetMotionWire };
 
 interface ProposalWire {
   id: ActionHash;
@@ -51,6 +53,7 @@ function kindOf(kind: KindWire): ProposalKind {
   }
   if ('RemoveMember' in kind)
     return { RemoveMember: { agent: hashToString(kind.RemoveMember.agent) } };
+  if ('Asset' in kind) return { Software: assetVote(kind.Asset) };
   if (!('Phase' in kind)) return kind;
   const { to, plan, reason } = kind.Phase;
   return { Phase: { to, plan: plan ? hashToString(plan) : null, reason } };
