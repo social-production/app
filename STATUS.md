@@ -183,6 +183,25 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~9:45 am Melbourne): #440 live; reset batch UI on #436
+- **#440 merged 9:22 am** (Record a payment). Smoked live: `/readyz` and `/index/projects` fine,
+  the UI redeployed, and a project's Assets tab renders at 390 light and dark.
+- **`claude/assets-0138` (#436, the reset batch), UI now built on top of the backend:**
+  - holding bodies carry `pay` (a pay link or bank details) on the purchaser chain
+    (`set_holding_pay`; `HoldingPay.svelte` on the body page; optional at apply);
+  - Donate on a raising fund (`DonateSheet.svelte`): the body's own pay link or bank details and
+    the fund's title as the reference, or "ask its purchasers" when there are none;
+  - an asset management project lists "Lent out" with each loan's state; members open
+    `LoanSheet.svelte` to sign it handed over, back, or (30+ days overdue) propose a write-off;
+  - requests waiting for a vote show the requester's overdue-loan flags (never a block);
+  - `MyLoans.svelte` on More › Assets: your own loans, only on your screen (`my_loans` via the
+    commons cell);
+  - `assetVotes` labels `WriteOffLoan`.
+- Checked: svelte-check, eslint + prettier, sizes, boundaries, ux-map, `cargo fmt`. Asset
+  scenarios (`assets`, `loans`, `asset_requests`, `asset_funds`) running; then DNA hashes, PR
+  ready, merge, reseed (`founders.cjs`, `demo-economy.mjs`), and the owner and their wife set
+  their usernames again.
+
 ## Update (2026-12-08, ~3:15 am Melbourne): Record a payment; owner OK with resets
 - **Owner, 8 Dec:** "Keep building, there is no problem with resets." So the reset work (the
   body's `pay` field + Donate, ADR 0138 loans UI) all goes on `claude/assets-0138` (#436) for

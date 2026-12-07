@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Recording payments (PR #440, 8 Dec 2026, 9:22 am Melbourne):** a holding body's purchasers
+  record each donation their account shows, or a refund, under the fund's row. The network
+  never holds money (ADR 0139).
 - **Asset requests (PR #437, 8 Dec 2026, 1:59 am Melbourne):** members ask an asset management
   project for an asset from their project's Assets tab (Lend or Used up, dates, waiver); both
   groups vote, and the first request to pass for those dates wins. Asset votes show in Take part.
