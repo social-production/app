@@ -183,6 +183,50 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~2:45 am Melbourne): #438 live; payments decided (ADR 0139)
+- **#438 merged 2:16 am** and smoked live as maya_k (Start a fund beside Request; empty state).
+- **Owner, 8 Dec:** no Stripe account, and payments may only link to the people who set up and
+  were approved for a holding body. No holding company exists yet. So ADR 0139: no platform
+  account; each body puts its own pay link or bank details on its record (a directory integrity
+  field: **add it to `claude/launch-dna`**, which resets the directory anyway); purchasers record
+  payments by hand; demo assets only on the local dev network, never on live.
+- Next (no reset): purchasers' "Record a payment" on a fund, My assets, the network-wide tables,
+  the feed fund bar.
+
+## Update (2026-12-08, ~2:30 am Melbourne): #437 live; Start a fund and Record a gift
+- **#437 merged 1:59 am** and smoked live as maya_k (Carlton laneway mural › Assets › Request an
+  asset: empty state with a Close bar, light and dark). The first CI run died when GitHub's runner
+  lost contact; rerunning the job passed.
+- **Branch `claude/assets-funds` (no reset):** "Start a fund" (`StartFundSheet.svelte`) beside
+  Request on any project's Assets tab, and in an asset management project's new "Add" section
+  next to "Record a gift" (`RecordGiftSheet.svelte`), as the approved mockups "Fund" and "Group"
+  show. `services/assetWrites.ts`: `startFund` (`assets/start_fund` with `project/my_membership`,
+  then the `Fund` proposal in the space, mirrored into the manager when they differ) and
+  `recordGift` (`record_asset` with `Source::Donated` and an optional photo through
+  `putScopeImage`, then an `Accept` proposal). The currency comes from the body's first
+  jurisdiction (`domain/fundForm.ts`).
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map. The fund sheet's full form was seen at
+  390, light and dark, in a throwaway build whose `assetManagers()` returned one fake manager (live
+  has none; the source was restored before committing). Record a gift only shows in an asset
+  management project, so it hasn't been seen yet; the phase 5 demo data will show it.
+- **Donate** needs the payment provider (phase 6, Stripe, the owner's account): not built.
+
+## Update (2026-12-08, ~2 am Melbourne): #435 live; Request an asset sheet
+- **#435 merged 12:46 am** (Assets tab, read-only).
+- **Branch `claude/assets-request` (no reset):** members of a non-manager space get "Request an
+  asset" on its Assets tab (`RequestAssetSheet.svelte`, `AssetPicker.svelte`,
+  `services/assetRequests.ts`, `domain/assetRequestForm.ts`). Managers are the approved/grace
+  holding bodies' `project`s. Submitting files the request in the space, then its mirror in the
+  manager (`source` = the first). Overlapping requests get a "first to pass wins" note.
+  `{Asset:…}` proposals now show in Take part as the generic vote card (`domain/assetVotes.ts`);
+  before this they fell through to "Move to <phase>" and would have thrown.
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map; preview against live at 390, light
+  and dark. Live has no holding body, so only the sheet's empty state (Close bar) was seen; the
+  full form needs the phase 5 demo asset data.
+- **Still to build:** Start a fund / donate / record a gift; hand-over, return and write-off with
+  overdue flags (needs #436, which resets the project DNA); My assets in More; the network-wide
+  Assets / Asset management / Funds tables; the feed fund bar; phase 5 demo data; phase 6 Stripe.
+
 ## Update (2026-12-08, ~1 am Melbourne): #434 live, Assets tab next
 - **#434 merged 12:33 am** and smoked live as maya_k at 390, light and dark (`/assets`, the guide).
 - **Branch `claude/assets-tab` (no reset):** projects and events get an Assets tab

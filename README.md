@@ -14,7 +14,10 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
-- **Assets, screens (PR #434, 8 Dec 2026, 12:33 am Melbourne; Assets tab in the next PR):**
+- **Asset requests (PR #437, 8 Dec 2026, 1:59 am Melbourne):** members ask an asset management
+  project for an asset from their project's Assets tab (Lend or Used up, dates, waiver); both
+  groups vote, and the first request to pass for those dates wins. Asset votes show in Take part.
+- **Assets, screens (PR #434, 8 Dec 2026, 12:33 am Melbourne; Assets tab in #435):**
   More › Assets lists holding bodies to Support or Oppose, each with its own page (purchasers,
   opening its asset management project) and a set-up guide by country. Where no body covers
   you yet, it points to starting one. Projects and events get an Assets tab (inventory, funds,

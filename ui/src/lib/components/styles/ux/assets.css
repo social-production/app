@@ -71,6 +71,12 @@
   cursor: pointer;
 }
 
+.shell .assets-cta.alt {
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--text-main);
+}
+
 .shell .assets-cta:disabled {
   opacity: 0.5;
   cursor: default;
@@ -512,4 +518,10 @@
 
 .shell .as-bar i.as-band-high {
   background: #9cc95e;
+}
+
+.shell .as-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
 }

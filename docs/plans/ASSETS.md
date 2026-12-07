@@ -88,6 +88,8 @@ silently, and the rest of the app works without assets.
    Canada, Australia, Germany), holding body page, AM project inventory and funds, project
    Assets tab, request (search or browse a group), fund, hand-over and donate sheets, the feed
    fund line (thin bar under the line) and donation posts. `scripts/ux-map.py` after.
-5. Demo seed data showing every state (ADR 0136, Seed data), loaded on the dev network.
-6. Payments: a holding body links Stripe Connect; the seed relays its signed webhook so the bar
-   fills by itself. Needs a Stripe account; until then purchasers tick donations off by hand.
+5. Demo seed data showing every state (ADR 0136, Seed data), loaded on the dev network only,
+   never on live (ADR 0139).
+6. Payments (ADR 0139): no platform account. Purchasers record payments and refunds by hand
+   (now); the body's own `pay` link or bank details on its record (with the launch network's
+   directory reset); later, optionally, a body's own signed webhook.
