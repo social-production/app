@@ -197,10 +197,11 @@ frames under `project/*.dc.html`).
   - `MyLoans.svelte` on More › Assets: your own loans, only on your screen (`my_loans` via the
     commons cell);
   - `assetVotes` labels `WriteOffLoan`.
-- Checked: svelte-check, eslint + prettier, sizes, boundaries, ux-map, `cargo fmt`. Asset
-  scenarios (`assets`, `loans`, `asset_requests`, `asset_funds`) running; then DNA hashes, PR
-  ready, merge, reseed (`founders.cjs`, `demo-economy.mjs`), and the owner and their wife set
-  their usernames again.
+- Checked: svelte-check, eslint + prettier, sizes, boundaries, ux-map, `cargo fmt`; the asset
+  scenarios `assets`, `loans`, `asset_requests` and `asset_funds` all pass; a throwaway fake-data
+  build at 390 light and dark (Lent out, Loan sheet, Donate, My loans). New hashes recorded:
+  directory and project change (one reset). Next: CI, merge, reseed (`founders.cjs`,
+  `demo-economy.mjs`); the owner and their wife set their usernames again.
 
 ## Update (2026-12-08, ~3:15 am Melbourne): Record a payment; owner OK with resets
 - **Owner, 8 Dec:** "Keep building, there is no problem with resets." So the reset work (the

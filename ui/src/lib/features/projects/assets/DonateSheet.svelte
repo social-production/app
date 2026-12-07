@@ -2,6 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { money, type FundItem } from '#lib/domain/assets.ts';
+  import { shortDate } from '#lib/domain/botReview.ts';
   import { payIsLink, type HoldingBody } from '#lib/domain/holding.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getHoldingBody } from '#lib/services/holding.ts';
@@ -54,7 +55,7 @@
       {t('{title}: {left} still to raise by {date}.', {
         title: fund.title,
         left: money(Math.max(0, fund.total - fund.raised), fund.currency),
-        date: new Date(fund.deadline).toLocaleDateString(),
+        date: shortDate(fund.deadline),
       })}
     </p>
     {#if body === undefined}
