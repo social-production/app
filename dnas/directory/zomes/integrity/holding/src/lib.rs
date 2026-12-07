@@ -21,6 +21,7 @@ pub const BODIES_PATH: &str = "holding";
 pub const CONSTITUTION_MAX: usize = 500;
 
 /// Payment details (ADR 0139): none, or a short link or bank details.
+#[must_use]
 pub fn pay_ok(pay: Option<&str>) -> bool {
     pay.is_none_or(|p| !p.trim().is_empty() && p.chars().count() <= CONSTITUTION_MAX)
 }

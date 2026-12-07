@@ -40,6 +40,25 @@ fn span(r: &AssetRequest) -> (i64, i64) {
     (from, r.until.map_or(i64::MAX, |u| u.as_micros()))
 }
 
+/// An earlier passed request for the same asset and overlapping dates wins over this one.
+fn beaten(requests: &[(&Decision, &AssetRequest)], d: &Decision, r: &AssetRequest) -> bool {
+    requests.iter().any(|(o, other)| {
+        o.id != d.id
+            && o.status == Verdict::Passed
+            && other.asset == r.asset
+            && overlaps(span(other), span(r))
+            && (o.closed_at, &o.id) < (d.closed_at, &d.id)
+    })
+}
+
+fn status_name(v: Verdict) -> &'static str {
+    match v {
+        Verdict::Passed => "passed",
+        Verdict::Rejected => "rejected",
+        Verdict::Open => "open",
+    }
+}
+
 pub fn list() -> ExternResult<Vec<RequestView>> {
     let here = decisions::of(&space_scope::current()?)?;
     let requests: Vec<(&Decision, &AssetRequest)> = here
@@ -51,14 +70,7 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
         .collect();
     let mut out = Vec::new();
     for (d, r) in &requests {
-        let passed = d.status == Verdict::Passed;
-        let beaten = requests.iter().any(|(o, other)| {
-            o.id != d.id
-                && o.status == Verdict::Passed
-                && other.asset == r.asset
-                && overlaps(span(other), span(r))
-                && (o.closed_at, &o.id) < (d.closed_at, &d.id)
-        });
+        let won = d.status == Verdict::Passed && !beaten(&requests, d, r);
         // Each side signs against its own half; the manager's half names the other as `source`.
         let mut signed = hand_overs(&d.id)?;
         if let Some(source) = &r.source {
@@ -86,14 +98,9 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
         out.push(RequestView {
             id: d.id.clone(),
             request: (*r).clone(),
-            status: match d.status {
-                Verdict::Passed => "passed",
-                Verdict::Rejected => "rejected",
-                Verdict::Open => "open",
-            }
-            .into(),
+            status: status_name(d.status).into(),
             closed_at: d.closed_at,
-            won: passed && !beaten,
+            won,
             sent,
             received,
             handed_over,
