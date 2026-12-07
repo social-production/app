@@ -159,6 +159,13 @@
           class="utility-link"
           href={resolve('/network')}>{t('Network')}</a
         >
+        {#if p.signedIn}
+          <a
+            class:active-link={p.isActive('/assets')}
+            class="utility-link"
+            href={resolve('/assets')}>{t('Assets')}</a
+          >
+        {/if}
         <a class:active-link={p.isActive('/about')} class="utility-link" href={resolve('/about')}
           >{t('About')}</a
         >

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import type { ResolvedPathname } from '$app/types';
+  import { resolve } from '$app/paths';
 
   import type { Avatar } from '#lib/domain/people.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -166,6 +167,23 @@
           /></svg
         >
         <span>{t('Network')}</span>
+      </a>
+      <a
+        class:active-link={isActive(resolve('/assets'))}
+        class="float-panel-item"
+        href={resolve('/assets')}
+        onclick={onClose}
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24"
+          ><path
+            d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.5v8"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          /></svg
+        >
+        <span>{t('Assets')}</span>
       </a>
       <a
         class:active-link={isActive(aboutHref)}

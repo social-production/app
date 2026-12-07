@@ -18,6 +18,7 @@
   const all: { id: DetailTabId; label: string; short?: string; icon: string }[] = [
     { id: 'context', label: t('Details'), icon: 'list' },
     { id: 'participation', label: t('Participation'), short: t('Take part'), icon: 'people' },
+    { id: 'assets', label: t('Assets'), icon: 'box' },
     { id: 'chat', label: t('Chat'), icon: 'message' },
     { id: 'links', label: t('Links'), icon: 'link' },
     { id: 'history', label: t('History'), icon: 'clock' },
