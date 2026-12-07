@@ -1,5 +1,7 @@
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
+import { listHoldingBodies } from './holding.ts';
+import { listPeople, myAgent, namesOf } from './people.ts';
 import { cellFor } from './projects.ts';
 
 /** Starting a fund and recording a gift (ADR 0136; approved mockups "Fund" and "Group"). */
@@ -116,5 +118,47 @@ export async function signHandOver(
 export async function writeOffLoan(manager: string, request: string, reason: string): Promise<void> {
   await callCell<ActionHash>(await cellFor(manager), 'governance', 'propose', {
     Asset: { WriteOffLoan: { request: stringToHash(request), reason: reason.trim() } },
+/** The holding bodies whose purchasers include you: you record their funds' payments. */
+export async function myPurchasing(): Promise<Set<string>> {
+  const [me, bodies] = await Promise.all([myAgent(), listHoldingBodies()]);
+  return new Set(bodies.filter((b) => b.purchasers.includes(me)).map((b) => b.id));
+}
+
+export interface PaymentInput {
+  /** The fund's space (where it is listed). */
+  space: string;
+  fund: string;
+  /** Cents. */
+  amount: number;
+  /** A username, or empty for a private donor. */
+  donor: string;
+  /** The payment's id in the body's account, so one payment is recorded once. */
+  reference: string;
+  /** For a refund: the donation paid back. */
+  refundOf: string | null;
+}
+
+async function agentNamed(name: string): Promise<string> {
+  const people = await listPeople();
+  const names = await namesOf(people);
+  const found = people.find((a) => names[a]?.toLowerCase() === name.trim().toLowerCase());
+  if (!found) throw new Error(`No one is called ${name.trim()}.`);
+  return found;
+}
+
+/**
+ * A purchaser records a payment their body's account shows (ADR 0139), or a refund. A private
+ * donor's name isn't recorded here: the body's own account keeps it under the reference.
+ */
+export async function recordPayment(p: PaymentInput): Promise<void> {
+  const donor = p.donor.trim()
+    ? { Named: stringToHash(await agentNamed(p.donor)) }
+    : { Private: new Uint8Array() };
+  await callCell<ActionHash>(await cellFor(p.space), 'assets', 'record_payment', {
+    fund: stringToHash(p.fund),
+    amount: p.amount,
+    donor,
+    reference: p.reference.trim(),
+    refund_of: p.refundOf ? stringToHash(p.refundOf) : null,
   });
 }

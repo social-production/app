@@ -311,7 +311,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
 - `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
-- `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is.
+- `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
@@ -696,6 +696,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
+- `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
 - `RequestAssetSheet.svelte`: Request an asset (approved mockup "Request", 3 Dec; ADR 0136):
 - `StartFundSheet.svelte`: Start a fund (approved mockup "Fund", 3 Dec; ADR 0136):
 

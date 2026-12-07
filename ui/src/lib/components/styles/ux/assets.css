@@ -530,6 +530,7 @@
   margin-top: 8px;
 }
 
+<<<<<<< HEAD
 /* How to pay a holding body (ADR 0139). */
 .shell .hb-pay {
   margin: 0;
@@ -561,4 +562,19 @@
   color: var(--text-main);
   font: inherit;
   font-size: 15px;
+=======
+.shell .as-row-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-top: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+>>>>>>> origin/main
 }
