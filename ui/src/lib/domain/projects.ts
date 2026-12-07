@@ -269,7 +269,7 @@ export const REQUEST_MODES: { value: RequestMode; label: string; summary: string
 export type LocationChoice = 'physical' | 'online' | 'later';
 
 /** A detail page's tabs (web's detailTabs.ts); each appears once its milestone lands. */
-export type DetailTabId = 'context' | 'participation' | 'chat' | 'links' | 'history';
+export type DetailTabId = 'context' | 'participation' | 'assets' | 'chat' | 'links' | 'history';
 
 /** web's ProposeEditSheet: only the fields that change (null otherwise). A new place under the
  * same label is a location change too, since an edit's place rides with its label (ADR 0078). */

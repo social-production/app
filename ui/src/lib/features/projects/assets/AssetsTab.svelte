@@ -1,0 +1,141 @@
+<script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
+  import { resolve } from '$app/paths';
+  import AssetRows from '#lib/components/assets/AssetRows.svelte';
+  import FundRows from '#lib/components/assets/FundRows.svelte';
+  import RequestRows from '#lib/components/assets/RequestRows.svelte';
+  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import {
+    LIVE_STAGES,
+    type AssetItem,
+    type AssetRequestItem,
+    type FundItem,
+  } from '#lib/domain/assets.ts';
+  import type { Charter, Project } from '#lib/domain/projects.ts';
+  import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
+  import { explain } from '#lib/services/errors.ts';
+
+  import '#lib/components/styles/ux/assets.css';
+
+  /**
+   * A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec). An
+   * asset management project shows what waits for a vote, its inventory and its funds; any other
+   * project or event what it has borrowed, its requests and its funds.
+   */
+  interface Props {
+    project: Project;
+    charter: Charter;
+  }
+
+  let { project, charter }: Props = $props();
+
+  let assets = $state<AssetItem[]>([]);
+  let funds = $state<FundItem[]>([]);
+  let requests = $state<AssetRequestItem[]>([]);
+  let loaded = $state(false);
+  let error = $state<string>();
+  let query = $state('');
+
+  const manager = $derived(charter.subtype === 'asset-management');
+
+  $effect(() => {
+    const id = project.id;
+    Promise.all([
+      manager ? inventory(id) : Promise.resolve([]),
+      projectFunds(id),
+      assetRequests(id),
+    ]).then(
+      ([a, f, r]) => {
+        assets = a;
+        funds = f;
+        requests = r;
+        loaded = true;
+      },
+      (e: unknown) => {
+        error = explain(e);
+        loaded = true;
+      },
+    );
+  });
+
+  const names = $derived(new Map(assets.map((a) => [a.id, a.name])));
+  const waiting = $derived(requests.filter((r) => r.status === 'open'));
+  const now = Date.now();
+  const withUs = $derived(
+    requests.filter((r) => r.status === 'passed' && r.won && (r.useUp || (r.until ?? 0) > now)),
+  );
+  const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage)));
+  const shown = $derived(
+    query.trim()
+      ? assets.filter((a) => a.name.toLowerCase().includes(query.trim().toLowerCase()))
+      : assets,
+  );
+  const voteHref = (id: string) =>
+    `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
+</script>
+
+<section class="assets-tab">
+  {#if !loaded}
+    <SkeletonRows count={3} />
+  {:else}
+    {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
+
+    {#if manager}
+      <h2>{t('Waiting for a vote · {n}', { n: waiting.length })}</h2>
+      {#if waiting.length}
+        <RequestRows requests={waiting} {names} {voteHref} />
+      {:else}
+        <p class="assets-soft">{t('Nothing is waiting for a vote.')}</p>
+      {/if}
+
+      <h2>{t('Inventory · {n}', { n: assets.length })}</h2>
+      {#if assets.length > 6}
+        <input
+          class="hb-select"
+          type="search"
+          aria-label={t('Search the inventory')}
+          placeholder={t('Search {n} assets', { n: assets.length })}
+          bind:value={query}
+        />
+      {/if}
+      {#if shown.length}
+        <AssetRows assets={shown} />
+      {:else}
+        <p class="assets-soft">
+          {t(
+            'Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest.',
+          )}
+        </p>
+      {/if}
+    {:else}
+      <h2>{t('With us · {n}', { n: withUs.length })}</h2>
+      {#if withUs.length}
+        <RequestRows requests={withUs} {names} {voteHref} />
+      {:else}
+        <p class="assets-soft">
+          {t('Nothing borrowed yet. Look for what the network already has before buying.')}
+        </p>
+      {/if}
+      {#if waiting.length}
+        <h2>{t('Requests · {n}', { n: waiting.length })}</h2>
+        <RequestRows requests={waiting} {names} {voteHref} />
+      {/if}
+    {/if}
+
+    <h2>{t('Funds · {n}', { n: live.length })}</h2>
+    {#if live.length}
+      <FundRows funds={live} />
+    {:else}
+      <p class="assets-soft">
+        {manager
+          ? t('No funds under way. Each fund ends with a new asset kept here.')
+          : t('No funds under way.')}
+      </p>
+    {/if}
+    <p class="assets-soft small">
+      <a class="assets-link" href={resolve('/assets')}
+        >{t('Holding bodies and the network’s assets')}</a
+      >
+    </p>
+  {/if}
+</section>
