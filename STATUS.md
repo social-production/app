@@ -183,6 +183,16 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~2:45 am Melbourne): #438 live; payments decided (ADR 0139)
+- **#438 merged 2:16 am** and smoked live as maya_k (Start a fund beside Request; empty state).
+- **Owner, 8 Dec:** no Stripe account, and payments may only link to the people who set up and
+  were approved for a holding body. No holding company exists yet. So ADR 0139: no platform
+  account; each body puts its own pay link or bank details on its record (a directory integrity
+  field: **add it to `claude/launch-dna`**, which resets the directory anyway); purchasers record
+  payments by hand; demo assets only on the local dev network, never on live.
+- Next (no reset): purchasers' "Record a payment" on a fund, My assets, the network-wide tables,
+  the feed fund bar.
+
 ## Update (2026-12-08, ~2:30 am Melbourne): #437 live; Start a fund and Record a gift
 - **#437 merged 1:59 am** and smoked live as maya_k (Carlton laneway mural › Assets › Request an
   asset: empty state with a Close bar, light and dark). The first CI run died when GitHub's runner
