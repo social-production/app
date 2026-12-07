@@ -7,7 +7,7 @@
 
 use hdi::prelude::*;
 use sp_asset::request::{check_dates, Use};
-use sp_core::limits::{text_ok, LONG_TEXT_MAX};
+use sp_core::limits::{text_ok, LONG_TEXT_MAX, SHORT_TEXT_MAX};
 
 use crate::asset::entry_at;
 use crate::{charter_at, EntryTypes, ProjectRef};
@@ -23,11 +23,24 @@ pub struct AssetRequest {
     pub from: Timestamp,
     /// The fixed return date of a lend.
     pub until: Option<Timestamp>,
-    /// A person borrowing for themselves: only the manager votes.
+    /// A named custodian borrows straight from the manager (for themselves, or for the space in
+    /// `for_space`, ADR 0138): only the manager votes, and the proposer is the custodian.
     pub for_user: bool,
+    /// The space the loan is for, by seed and name: the private space a custodian borrows for,
+    /// or the requesting space of a mirrored half. The name is all the manager shows of it.
+    #[serde(default)]
+    pub for_space: Option<BorrowFor>,
     pub note: String,
     /// `Some(s)`: this half mirrors request `s` of the requesting space.
     pub source: Option<ActionHash>,
+}
+
+/// The space a loan is for (ADR 0138): its network seed (how its loans are found) and the name
+/// shown on the loan.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct BorrowFor {
+    pub seed: String,
+    pub name: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -73,6 +86,11 @@ pub enum AssetMotion {
         used_up: bool,
         reason: String,
     },
+    /// A loan 30 days overdue is lost (ADR 0138): the manager votes it written off.
+    WriteOffLoan {
+        request: ActionHash,
+        reason: String,
+    },
     /// Give its management to another space; the legal holder stays.
     Manage {
         asset: ActionHash,
@@ -109,13 +127,19 @@ pub fn check(m: &AssetMotion) -> Result<(), String> {
             if r.count == 0 || r.note.chars().count() > LONG_TEXT_MAX {
                 return Err("a request asks for at least one".into());
             }
-            Ok(())
+            match &r.for_space {
+                Some(f) if f.seed.is_empty() || !text_ok(&f.name, SHORT_TEXT_MAX) => {
+                    Err("a loan for a space names it".into())
+                }
+                _ => Ok(()),
+            }
         }
         AssetMotion::Resize { total, proof, .. } if *total > 0 && text(proof) => Ok(()),
         AssetMotion::Resize { .. } => Err("a bigger fund needs proof of the new price".into()),
         AssetMotion::Surplus { reason, .. }
         | AssetMotion::Damage { note: reason, .. }
         | AssetMotion::WriteOff { reason, .. }
+        | AssetMotion::WriteOffLoan { reason, .. }
             if !text(reason) =>
         {
             Err("say what happened".into())
@@ -125,7 +149,11 @@ pub fn check(m: &AssetMotion) -> Result<(), String> {
 }
 
 /// What it cites exists, and it is proposed in a space it concerns.
-pub fn check_cited(m: &AssetMotion, space: &ActionHash) -> ExternResult<Result<(), String>> {
+pub fn check_cited(
+    m: &AssetMotion,
+    space: &ActionHash,
+    at: Timestamp,
+) -> ExternResult<Result<(), String>> {
     let fund_spaces = |hash: &ActionHash| -> ExternResult<Option<[ActionHash; 2]>> {
         Ok(match entry_at(hash)? {
             Some(EntryTypes::Fund(f)) => Some([f.space, f.manager]),
@@ -141,6 +169,9 @@ pub fn check_cited(m: &AssetMotion, space: &ActionHash) -> ExternResult<Result<(
     let ok = |b: bool, why: &str| if b { Ok(()) } else { Err(why.to_string()) };
     Ok(match m {
         AssetMotion::Request(r) => return check_request(r, space),
+        AssetMotion::WriteOffLoan { request, .. } => {
+            return crate::loans::check_write_off(request, space, at)
+        }
         AssetMotion::Fund { fund, .. } => ok(
             fund_spaces(fund)?.is_some_and(|s| s.contains(space)),
             "a fund is approved by its two spaces",

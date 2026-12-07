@@ -145,6 +145,10 @@ pub enum Motion {
         asset: ActionHash,
         to: ActionHash,
     },
+    WriteOffLoan {
+        request: ActionHash,
+        reason: String,
+    },
 }
 
 #[derive(Serialize, Debug)]
@@ -190,14 +194,32 @@ pub struct AssetRequest {
     pub from: Timestamp,
     pub until: Option<Timestamp>,
     pub for_user: bool,
+    pub for_space: Option<BorrowFor>,
     pub note: String,
     pub source: Option<ActionHash>,
+}
+
+/// Mirrors `project_integrity::BorrowFor`.
+#[derive(Serialize, Debug, Clone)]
+pub struct BorrowFor {
+    pub seed: String,
+    pub name: String,
+}
+
+/// Mirrors the assets zome's `LoanView` (the fields checked).
+#[derive(Deserialize, Debug)]
+pub struct LoanView {
+    pub request: ActionHash,
+    pub status: String,
+    pub state: Option<String>,
+    pub days_overdue: i64,
 }
 
 #[derive(Serialize, Debug)]
 pub enum Side {
     Sent,
     Received,
+    Returned,
 }
 
 #[derive(Serialize, Debug)]

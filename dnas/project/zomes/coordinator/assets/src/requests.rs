@@ -84,7 +84,7 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
     Ok(out)
 }
 
-fn hand_overs(request: &ActionHash) -> ExternResult<Vec<(ActionHash, HandOver)>> {
+pub(crate) fn hand_overs(request: &ActionHash) -> ExternResult<Vec<(ActionHash, HandOver)>> {
     let links = get_links(
         LinkQuery::try_new(request.clone(), LinkTypes::AssetHistory)?,
         GetStrategy::Network,

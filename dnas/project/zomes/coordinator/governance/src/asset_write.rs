@@ -19,6 +19,10 @@ pub fn propose(motion: AssetMotion) -> ExternResult<ActionHash> {
             }
         }
     }
+    let request = match &motion {
+        AssetMotion::Request(r) => Some(r.clone()),
+        _ => None,
+    };
     let membership = crate::calls::my_membership()?;
     let members = crate::voters::snapshot(
         &crate::roll::Roll::load()?,
@@ -35,7 +39,21 @@ pub fn propose(motion: AssetMotion) -> ExternResult<ActionHash> {
         organizer: None,
     }))?;
     create_link(space_scope::base()?, hash.clone(), LinkTypes::Proposals, ())?;
+    if let Some(r) = &request {
+        index_loan(&hash, r)?;
+    }
     Ok(hash)
+}
+
+/// The custodian's and the space's `Loans` links (ADR 0138), so their loans are found anywhere.
+fn index_loan(hash: &ActionHash, r: &project_integrity::AssetRequest) -> ExternResult<()> {
+    let me = agent_info()?.agent_initial_pubkey;
+    create_link(me, hash.clone(), LinkTypes::Loans, ())?;
+    if let Some(space) = &r.for_space {
+        let path = Path::from(sp_asset::loan::space_key(&space.seed)).path_entry_hash()?;
+        create_link(path, hash.clone(), LinkTypes::Loans, ())?;
+    }
+    Ok(())
 }
 
 fn same_source(a: &AssetMotion, b: &AssetMotion) -> bool {

@@ -34,7 +34,7 @@ pub fn validate_proposal(
             return invalid("a phase move cites a plan proposal");
         }
     }
-    if let Err(reason) = check_cited(p)? {
+    if let Err(reason) = check_cited(p, action.timestamp())? {
         return invalid(&reason);
     }
     let at = Some(action.timestamp());
@@ -77,11 +77,11 @@ pub fn validate_proposal(
 }
 
 /// What a link or a software request cites must exist as it says (ADR 0042, 0086).
-fn check_cited(p: &Proposal) -> ExternResult<Result<(), String>> {
+fn check_cited(p: &Proposal, at: Timestamp) -> ExternResult<Result<(), String>> {
     match &p.kind {
         ProposalKind::Link(link) => crate::link::check(link, &p.space),
         ProposalKind::Software(request) => crate::software::check_cited(request, &p.space),
-        ProposalKind::Asset(motion) => crate::asset_motion::check_cited(motion, &p.space),
+        ProposalKind::Asset(motion) => crate::asset_motion::check_cited(motion, &p.space, at),
         _ => Ok(Ok(())),
     }
 }

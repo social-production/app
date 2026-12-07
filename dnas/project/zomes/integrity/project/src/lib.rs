@@ -22,6 +22,7 @@ mod kind_rules;
 mod kinds;
 mod link;
 mod links;
+mod loans;
 mod organizer;
 mod place;
 mod plan;
@@ -37,7 +38,7 @@ use hdi::prelude::*;
 pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
-pub use asset_motion::{AssetMotion, AssetRequest};
+pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor};
 pub use availability::{AvailabilityRule, Booking};
 pub use fund::{Donation, Donor, Fund, Receipt};
 pub use governance::SNAPSHOT_MAX;
@@ -165,6 +166,8 @@ pub enum LinkTypes {
     Funds,
     /// A fund → a payment, refund or receipt; an asset or request → a hand-over or a change.
     AssetHistory,
+    /// A borrower path (a custodian or a space, ADR 0138) → a manager-side request.
+    Loans,
 }
 
 #[hdk_extern]

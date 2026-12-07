@@ -14,6 +14,8 @@ use crate::{invalid, EntryTypes, ProposalKind};
 pub enum Side {
     Sent,
     Received,
+    /// Back with the manager (ADR 0138): only the manager's members sign it and vote on it.
+    Returned,
 }
 
 #[hdk_entry_helper]
@@ -44,7 +46,8 @@ pub fn validate(
     };
     let author = action.author();
     let Some(membership) = &h.membership else {
-        return if request.for_user && record.action().author() == author {
+        return if request.for_user && h.side != Side::Returned && record.action().author() == author
+        {
             Ok(ValidateCallbackResult::Valid)
         } else {
             invalid("only a person borrowing for themselves signs without a membership")
@@ -58,6 +61,15 @@ pub fn validate(
         (None, Some(EntryTypes::Asset(a))) => Some(a.manager),
         _ => None,
     };
+    // A custodian's request is proposed in the manager itself.
+    let manager = manager.or_else(|| request.for_user.then(|| p.space.clone()));
+    if h.side == Side::Returned {
+        return if request.use_up || space.is_none() || space != manager {
+            invalid("the manager's members sign a loan's return")
+        } else {
+            Ok(ValidateCallbackResult::Valid)
+        };
+    }
     if space.as_ref() == Some(&p.space) || (space.is_some() && space == manager) {
         Ok(ValidateCallbackResult::Valid)
     } else {
