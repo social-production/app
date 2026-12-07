@@ -13,9 +13,11 @@
   } from '#lib/domain/assets.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
   import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
+  import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
 
   import RecordGiftSheet from './RecordGiftSheet.svelte';
+  import RecordPaymentSheet from './RecordPaymentSheet.svelte';
   import RequestAssetSheet from './RequestAssetSheet.svelte';
   import StartFundSheet from './StartFundSheet.svelte';
 
@@ -40,6 +42,15 @@
   let error = $state<string>();
   let query = $state('');
   let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
+  let paying = $state<FundItem | null>(null);
+  let buyFor = $state(new Set<string>());
+
+  $effect(() => {
+    myPurchasing().then(
+      (s) => (buyFor = s),
+      () => undefined,
+    );
+  });
   let reload = $state(0);
 
   const manager = $derived(charter.subtype === 'asset-management');
@@ -71,14 +82,14 @@
   const withUs = $derived(
     requests.filter((r) => r.status === 'passed' && r.won && (r.useUp || (r.until ?? 0) > now)),
   );
-  const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage)));
+  const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage) || f.owed.length > 0));
   const shown = $derived(
     query.trim()
       ? assets.filter((a) => a.name.toLowerCase().includes(query.trim().toLowerCase()))
       : assets,
   );
   const close = () => (sheet = null);
-  const done = () => ((sheet = null), reload++);
+  const done = () => ((sheet = null), (paying = null), reload++);
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -146,7 +157,7 @@
 
     <h2>{t('Funds · {n}', { n: live.length })}</h2>
     {#if live.length}
-      <FundRows funds={live} />
+      <FundRows funds={live} recordable={buyFor} onRecord={(f) => (paying = f)} />
     {:else}
       <p class="assets-soft">
         {manager
@@ -195,5 +206,11 @@
   spaceTitle={charter.title}
   isManager={manager}
   onClose={close}
+  onDone={done}
+/>
+<RecordPaymentSheet
+  fund={paying}
+  space={project.id}
+  onClose={() => (paying = null)}
   onDone={done}
 />

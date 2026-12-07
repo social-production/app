@@ -32,12 +32,14 @@ interface FundWire {
     currency: string;
     use_up: boolean;
     deadline: number;
+    holder: ActionHash;
   };
   total: number;
   raised: number;
   donors: number;
   stage: string;
   band: string;
+  owed: { donation: ActionHash; amount: number }[];
 }
 
 interface RequestWire {
@@ -91,6 +93,8 @@ export async function projectFunds(project: ProjectRef): Promise<FundItem[]> {
     deadline: ms(w.fund.deadline),
     stage: w.stage,
     band: w.band,
+    holder: hashToString(w.fund.holder),
+    owed: w.owed.map((o) => ({ donation: hashToString(o.donation), amount: o.amount })),
   }));
 }
 
