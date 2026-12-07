@@ -513,3 +513,9 @@
 .shell .as-bar i.as-band-high {
   background: #9cc95e;
 }
+
+.shell .as-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
