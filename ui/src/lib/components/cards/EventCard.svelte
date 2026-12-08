@@ -10,6 +10,7 @@
   import FeedActions from './FeedActions.svelte';
   import FeedCardTop from './FeedCardTop.svelte';
   import FeedSurface from './FeedSurface.svelte';
+  import FundLine from './FundLine.svelte';
   import NextSession from './NextSession.svelte';
   import SignalStrip from './SignalStrip.svelte';
 
@@ -56,6 +57,7 @@
       <p class="latest-summary">Latest: {card.latestUpdate}</p>
     {/if}
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
+    {#if card.fund}<FundLine fund={card.fund} {href} />{/if}
     <CardFacts {when} place={card.locationLabel} target={href} />
     <FeedActions
       commentHref={`${href}?tab=chat`}

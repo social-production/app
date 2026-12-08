@@ -1,0 +1,257 @@
+//! Replaying a body: its purchaser chain and its Support/Oppose marks (ADR 0136).
+
+use std::collections::BTreeMap;
+
+use hdk::prelude::*;
+use holding_integrity::{HoldingBody, LinkTypes, Purchasers, BODIES_PATH, OPPOSE, SUPPORT};
+use sp_asset::approval::{replay, Mark as Counted};
+use sp_asset::holding::Standing;
+use sp_governance::quorum::required_votes;
+
+use crate::guest_error;
+
+#[derive(Serialize, Deserialize, Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Mark {
+    Support,
+    Oppose,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct BodyView {
+    pub id: ActionHash,
+    pub body: HoldingBody,
+    pub applied_at: Timestamp,
+    pub founder: AgentPubKey,
+    pub purchasers: Vec<AgentPubKey>,
+    /// "pending", "approved", "grace" (short of approval until `grace_ends`) or "frozen".
+    /// Approval is a standing vote, never closed (`sp_asset::approval`).
+    pub standing: String,
+    pub grace_ends: Option<Timestamp>,
+    pub support: u32,
+    pub oppose: u32,
+    pub my_mark: Option<Mark>,
+    /// The directory listing of its asset management project, once a purchaser opens it.
+    pub project: Option<ActionHash>,
+    /// How to pay it, only while it is approved or in grace (ADR 0139).
+    pub pay: Option<String>,
+}
+
+/// The purchaser list now and the change it comes from (`None`: the body itself).
+pub struct Tip {
+    pub at: Option<ActionHash>,
+    pub founder: AgentPubKey,
+    pub purchasers: Vec<AgentPubKey>,
+    /// Everyone who has been a purchaser, so a project opened by one removed later stays.
+    pub ever: Vec<AgentPubKey>,
+    /// The payment details now (ADR 0139).
+    pub pay: Option<String>,
+}
+
+pub fn all() -> ExternResult<Vec<BodyView>> {
+    let path = Path::from(BODIES_PATH).path_entry_hash()?;
+    let mut out = Vec::new();
+    for link in get_links(
+        LinkQuery::try_new(path, LinkTypes::Bodies)?,
+        GetStrategy::Network,
+    )? {
+        if let Some(hash) = link.target.into_action_hash() {
+            out.extend(one(&hash)?);
+        }
+    }
+    out.sort_by_key(|b| std::cmp::Reverse(b.applied_at));
+    Ok(out)
+}
+
+pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
+    let Some((mut body, _, applied_at)) = body(id)? else {
+        return Ok(None);
+    };
+    // The record's first details may be stale; the purchaser chain carries the current ones.
+    body.pay = None;
+    let tip = purchasers(id)?;
+    let now = sys_time()?.as_micros();
+    let links = get_links(
+        LinkQuery::try_new(id.clone(), LinkTypes::BodyMarks)?,
+        GetStrategy::Network,
+    )?;
+    let marks = counted(&links)?;
+    // The quorum at a moment: `required_votes` of the weekly active count then, read once
+    // per moment the replay checks.
+    let mut cache = BTreeMap::new();
+    let mut failed = None;
+    let (standing, tally) = replay(&marks, applied_at.as_micros(), now, |at| {
+        *cache.entry(at).or_insert_with(|| {
+            weekly_active(Timestamp::from_micros(at)).map_or_else(
+                |e| {
+                    failed = Some(e);
+                    u32::MAX
+                },
+                required_votes,
+            )
+        })
+    });
+    if let Some(e) = failed {
+        return Err(e);
+    }
+    let me = agent_info()?.agent_initial_pubkey;
+    let (label, grace_ends) = match standing {
+        Standing::Pending => ("pending", None),
+        Standing::Approved => ("approved", None),
+        Standing::Grace { ends } => ("grace", Some(Timestamp::from_micros(ends))),
+        Standing::Frozen => ("frozen", None),
+    };
+    let my_mark = marks
+        .iter()
+        .filter(|m| m.who == me)
+        .max_by_key(|m| m.at)
+        .and_then(|m| m.support)
+        .map(|s| if s { Mark::Support } else { Mark::Oppose });
+    let project = crate::project::of(id, &tip.ever)?;
+    let pay = matches!(standing, Standing::Approved | Standing::Grace { .. })
+        .then(|| tip.pay.clone())
+        .flatten();
+    Ok(Some(BodyView {
+        id: id.clone(),
+        body,
+        applied_at,
+        founder: tip.founder,
+        purchasers: tip.purchasers,
+        standing: label.into(),
+        grace_ends,
+        support: tally.support,
+        oppose: tally.oppose,
+        my_mark,
+        project,
+        pay,
+    }))
+}
+
+fn body(id: &ActionHash) -> ExternResult<Option<(HoldingBody, AgentPubKey, Timestamp)>> {
+    let Some(record) = get(id.clone(), GetOptions::network())? else {
+        return Ok(None);
+    };
+    let body: Option<HoldingBody> = record
+        .entry()
+        .to_app_option()
+        .map_err(|e| guest_error(e.to_string()))?;
+    let action = record.action();
+    Ok(body.map(|b| (b, action.author().clone(), action.timestamp())))
+}
+
+/// Every mark on the body by its own marker, while their votes counted (not found to be a
+/// bot then; ADR 0118).
+fn counted(links: &[Link]) -> ExternResult<Vec<Counted<AgentPubKey>>> {
+    let mut out = Vec::new();
+    for l in links {
+        if l.target.clone().into_agent_pub_key().as_ref() != Some(&l.author) {
+            continue;
+        }
+        if !counts(&l.author, l.timestamp)? {
+            continue;
+        }
+        out.push(Counted {
+            who: l.author.clone(),
+            at: l.timestamp.as_micros(),
+            support: match l.tag.0.first() {
+                Some(&SUPPORT) => Some(true),
+                Some(&OPPOSE) => Some(false),
+                _ => None,
+            },
+        });
+    }
+    Ok(out)
+}
+
+/// Follow the purchaser chain from the body: at each step the earliest change citing the last.
+pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
+    let Some((b, founder, _)) = body(id)? else {
+        return Err(guest_error("no such holding body"));
+    };
+    let links = get_links(
+        LinkQuery::try_new(id.clone(), LinkTypes::BodyPurchasers)?,
+        GetStrategy::Network,
+    )?;
+    let mut changes: Vec<(Timestamp, ActionHash, Purchasers)> = Vec::new();
+    for l in links {
+        let Some(hash) = l.target.into_action_hash() else {
+            continue;
+        };
+        let Some(record) = get(hash.clone(), GetOptions::network())? else {
+            continue;
+        };
+        if let Ok(Some(p)) = record.entry().to_app_option::<Purchasers>() {
+            changes.push((record.action().timestamp(), hash, p));
+        }
+    }
+    changes.sort_by_key(|(t, _, _)| *t);
+    let mut tip = Tip {
+        at: None,
+        purchasers: vec![founder.clone()],
+        ever: vec![founder.clone()],
+        founder,
+        pay: b.pay,
+    };
+    while let Some((_, hash, p)) = changes.iter().find(|(_, _, p)| p.prev == tip.at) {
+        let mut ever = std::mem::take(&mut tip.ever);
+        ever.extend(
+            p.purchasers
+                .iter()
+                .filter(|a| !ever.contains(a))
+                .cloned()
+                .collect::<Vec<_>>(),
+        );
+        tip = Tip {
+            at: Some(hash.clone()),
+            founder: p.founder.clone(),
+            purchasers: p.purchasers.clone(),
+            ever,
+            pay: p.pay.clone(),
+        };
+    }
+    Ok(tip)
+}
+
+#[derive(Serialize, Debug)]
+struct StandingAt {
+    agent: AgentPubKey,
+    at: Timestamp,
+}
+
+fn counts(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
+    let q = StandingAt {
+        agent: agent.clone(),
+        at,
+    };
+    decode(call(
+        CallTargetCell::Local,
+        ZomeName::from("identity"),
+        "full_standing_before".into(),
+        None,
+        q,
+    )?)
+}
+
+#[derive(Deserialize, Debug)]
+struct WeeklyActive {
+    count: u32,
+}
+
+fn weekly_active(at: Timestamp) -> ExternResult<u32> {
+    let r = call(
+        CallTargetCell::Local,
+        ZomeName::from("identity"),
+        "weekly_active".into(),
+        None,
+        Some(at),
+    )?;
+    decode::<WeeklyActive>(r).map(|w| w.count)
+}
+
+fn decode<T: serde::de::DeserializeOwned + std::fmt::Debug>(
+    r: ZomeCallResponse,
+) -> ExternResult<T> {
+    match r {
+        ZomeCallResponse::Ok(io) => io.decode().map_err(|e| guest_error(e.to_string())),
+        other => Err(guest_error(format!("identity: {other:?}"))),
+    }
+}

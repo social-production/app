@@ -28,6 +28,27 @@ fn project<T: DeserializeOwned + std::fmt::Debug>(func: &str) -> ExternResult<T>
     decode(response, func)
 }
 
+/// Whether an asset may move to the holding body `to` (`assets/check_transfer`, ADR 0136).
+pub fn check_transfer(asset: &ActionHash, to: &ActionHash) -> ExternResult<()> {
+    #[derive(Serialize, Debug)]
+    struct TransferInput {
+        asset: ActionHash,
+        to: ActionHash,
+    }
+    let input = TransferInput {
+        asset: asset.clone(),
+        to: to.clone(),
+    };
+    let response = call(
+        CallTargetCell::Local,
+        ZomeName::from("assets"),
+        "check_transfer".into(),
+        None,
+        space_scope::pass(input)?,
+    )?;
+    decode(response, "assets/check_transfer")
+}
+
 pub fn my_membership() -> ExternResult<Option<ActionHash>> {
     project("my_membership")
 }

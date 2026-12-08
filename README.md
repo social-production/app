@@ -14,6 +14,48 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Payment options per holding body (PR #447, 8 Dec 2026, 4:48 pm Melbourne; no reset):** a body
+  lists any of a Stripe link, a PayPal link, another payment page and bank details when it applies;
+  its founder and purchasers change them on its page; Donate shows each one set (ADR 0140).
+- **Assets › Mine and the rail's Assets row (PR #445, 8 Dec 2026, 4:24 pm Melbourne; no reset):**
+  a private first tab: what's with you, what waits for a vote, the bodies you buy for, and your
+  named donations. It opens there when you have anything. The left rail lists Assets under
+  Platform and Moderators. Everything left before launch: `docs/plans/LAUNCH.md`.
+- **Hand-overs for both sides (PR #443, 8 Dec 2026, 2:34 pm Melbourne; no reset):** a loan's
+  hand-over sheet shows each step (sent, received, back) with who signed, when and photos; the
+  borrowing project signs "received". A holding body's page lists its assets and every fund it
+  holds; requesting an asset can search the whole network.
+- **Network asset tables (PR #442, 8 Dec 2026, 12:55 pm Melbourne; no reset):** More › Assets
+  has Assets, Asset management, Holding bodies and Funds tabs (search, filters, pages); feed cards
+  with a fund show its progress and Donate.
+- **Loans and how to pay (PR #436, 8 Dec 2026, 11:03 am Melbourne; network reset):** an asset
+  management project lists what it has lent; its members sign each item handed over and back,
+  and can vote to write off a loan 30 days overdue. Overdue loans flag (never block) the
+  borrower's next request. Holding bodies show their own payment link or bank details, and a
+  fund's Donate button points there with the fund's name as the reference. More › Assets shows
+  your own loans, to you only.
+- **Recording payments (PR #440, 8 Dec 2026, 9:22 am Melbourne):** a holding body's purchasers
+  record each donation their account shows, or a refund, under the fund's row. The network
+  never holds money (ADR 0139).
+- **Asset requests (PR #437, 8 Dec 2026, 1:59 am Melbourne):** members ask an asset management
+  project for an asset from their project's Assets tab (Lend or Used up, dates, waiver); both
+  groups vote, and the first request to pass for those dates wins. Asset votes show in Take part.
+- **Assets, screens (PR #434, 8 Dec 2026, 12:33 am Melbourne; Assets tab in #435):**
+  More › Assets lists holding bodies to Support or Oppose, each with its own page (purchasers,
+  opening its asset management project) and a set-up guide by country. Where no body covers
+  you yet, it points to starting one. Projects and events get an Assets tab (inventory, funds,
+  requests).
+- **Assets, records (PR #424, 3 Dec 2026, 10:41 pm Melbourne, network reset):** holding bodies
+  apply and the network keeps voting on them; approved bodies hold assets and funds, open an
+  asset management project, and lend, hand over and refund through votes. Feed cards carry a
+  project's fund (the screens come next).
+- **Photos (PRs #427–#428, 3 Dec 2026, night):** posts hold up to 10 photos (four in the feed
+  with "+N"); full screen they slide, have a thumbnail strip, fill a solid black screen, and
+  profile photos show as circles. Profile covers open full screen. The activity rail's tabs are
+  icons with count badges.
+- **Owner fixes (PR #426, 3 Dec 2026, evening):** the activity rail opens every time, map
+  distances count from your own pin, About tabs hide on scroll, session times no longer run into
+  titles.
 - **Desktop updates, ready to switch on (PR #401, 2 Dec 2026):** once the update key is set
   (`docs/DESKTOP_UPDATES.md`), desktops show "Update to … and restart" on Network › This device.
   Light desktops now count on the Network page (#402).

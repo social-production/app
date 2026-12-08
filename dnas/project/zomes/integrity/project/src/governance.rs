@@ -34,11 +34,11 @@ pub fn validate_proposal(
             return invalid("a phase move cites a plan proposal");
         }
     }
-    if let Err(reason) = check_cited(p)? {
+    if let Err(reason) = check_cited(p, action.timestamp())? {
         return invalid(&reason);
     }
     let at = Some(action.timestamp());
-    let mirrored = matches!(&p.kind, ProposalKind::Link(l) if l.source.is_some());
+    let mirrored = p.kind.mirrored();
     if !mirrored {
         let grant = p.organizer.as_ref();
         if let Some(refused) =
@@ -77,10 +77,11 @@ pub fn validate_proposal(
 }
 
 /// What a link or a software request cites must exist as it says (ADR 0042, 0086).
-fn check_cited(p: &Proposal) -> ExternResult<Result<(), String>> {
+fn check_cited(p: &Proposal, at: Timestamp) -> ExternResult<Result<(), String>> {
     match &p.kind {
         ProposalKind::Link(link) => crate::link::check(link, &p.space),
         ProposalKind::Software(request) => crate::software::check_cited(request, &p.space),
+        ProposalKind::Asset(motion) => crate::asset_motion::check_cited(motion, &p.space, at),
         _ => Ok(Ok(())),
     }
 }
@@ -127,6 +128,7 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
         }
         ProposalKind::Plan(plan) => crate::plan::check(plan),
         ProposalKind::Software(request) => crate::software::check(request),
+        ProposalKind::Asset(motion) => crate::asset_motion::check(motion),
         ProposalKind::Return { to, reason } => {
             if Phase::parse(to).is_none() {
                 return Err("unknown phase".into());
@@ -219,7 +221,7 @@ fn passes_unvoted(
     proposal_record: &Record,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<bool> {
-    let mirrored = matches!(&proposal.kind, ProposalKind::Link(l) if l.source.is_some());
+    let mirrored = proposal.kind.mirrored();
     if !mirrored && crate::organized()? {
         return Ok(true);
     }

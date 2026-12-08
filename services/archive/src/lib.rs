@@ -13,6 +13,7 @@ use serde::Serialize;
 pub mod api;
 mod cards;
 mod event_time;
+mod funds;
 mod held;
 mod index;
 mod markers;
@@ -26,6 +27,7 @@ mod round;
 mod spaces;
 
 pub use event_time::utc_micros;
+pub use funds::FundCard;
 pub use held::network_bytes;
 pub use index::{ProjectCard, ProjectIndex, Who};
 pub use markers::{Marker, MarkerQuery};

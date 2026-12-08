@@ -1,0 +1,175 @@
+<script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
+  import { resolve } from '$app/paths';
+  import BackButton from '#lib/components/BackButton.svelte';
+  import StandingDot from '#lib/components/assets/StandingDot.svelte';
+  import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import { supportShare, type HoldingBody } from '#lib/domain/holding.ts';
+  import { explain } from '#lib/services/errors.ts';
+  import { getHoldingBody, markHoldingBody, openHoldingProject } from '#lib/services/holding.ts';
+  import { myAgent } from '#lib/services/people.ts';
+  import { shortDate as formatDate } from '#lib/domain/botReview.ts';
+
+  import HoldingMoney from './HoldingMoney.svelte';
+  import HoldingPay from './HoldingPay.svelte';
+  import HoldingPurchasers from './HoldingPurchasers.svelte';
+
+  import '#lib/components/styles/ux/assets.css';
+
+  /** A holding body's page (approved mockup "Body", 3 Dec; ADR 0136). */
+  interface Props {
+    id: string;
+  }
+
+  let { id }: Props = $props();
+
+  let body = $state<HoldingBody | null>();
+  let me = $state('');
+  let error = $state<string>();
+  let busy = $state(false);
+
+  async function load(): Promise<void> {
+    try {
+      body = await getHoldingBody(id);
+    } catch (e) {
+      error = explain(e);
+    }
+  }
+
+  $effect(() => {
+    void load();
+    myAgent().then(
+      (a) => (me = a),
+      () => undefined,
+    );
+  });
+
+  async function run(task: () => Promise<unknown>): Promise<void> {
+    busy = true;
+    error = undefined;
+    try {
+      await task();
+      await load();
+    } catch (e) {
+      error = explain(e);
+    } finally {
+      busy = false;
+    }
+  }
+
+  const mark = (m: 'support' | 'oppose') =>
+    run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
+
+  async function openProject(b: HoldingBody): Promise<void> {
+    await run(async () => {
+      const listing = await openHoldingProject(b);
+      location.assign(resolve('/projects/[id]', { id: listing }));
+    });
+  }
+
+  const share = $derived(body ? supportShare(body) : 0);
+  const purchaser = $derived(!!body && body.purchasers.includes(me));
+</script>
+
+<section class="assets-page hb-page">
+  <BackButton />
+  {#if body === undefined}
+    {#if !error}<SkeletonRows count={4} />{/if}
+  {:else if body === null}
+    <p class="assets-empty">{t('This holding body isn’t listed (yet).')}</p>
+  {:else}
+    <header class="assets-head">
+      <StandingDot standing={body.standing} long />
+      <h1>{body.legalName}</h1>
+      <p>{body.form} · {body.jurisdictions.join(', ')}</p>
+    </header>
+
+    <div class="hb-support">
+      <div class="hb-support-line">
+        <span
+          >{t('{n}% support · {votes} votes', {
+            n: share,
+            votes: body.support + body.oppose,
+          })}</span
+        >
+        <span class="assets-soft">{t('frozen below 66%')}</span>
+      </div>
+      <span class="hb-meter wide" aria-hidden="true"><i style={`width:${share}%`}></i></span>
+      {#if body.standing === 'grace' && body.graceEnds}
+        <p class="assets-soft">
+          {t('Short of support: frozen on {date} unless it gets back to 66%.', {
+            date: formatDate(body.graceEnds),
+          })}
+        </p>
+      {/if}
+      <div class="hb-vote big" role="group" aria-label={t('Your vote')}>
+        <button
+          type="button"
+          class:on={body.myMark === 'support'}
+          aria-pressed={body.myMark === 'support'}
+          disabled={busy}
+          onclick={() => void mark('support')}>{t('Support')}</button
+        >
+        <button
+          type="button"
+          class:on={body.myMark === 'oppose'}
+          aria-pressed={body.myMark === 'oppose'}
+          disabled={busy}
+          onclick={() => void mark('oppose')}>{t('Oppose')}</button
+        >
+      </div>
+    </div>
+
+    {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
+
+    <h2>{t('Details')}</h2>
+    <dl class="hb-facts-list">
+      <div>
+        <dt>{t('Registration')}</dt>
+        <dd>{body.registration}</dd>
+      </div>
+      <div>
+        <dt>{t('May hold in')}</dt>
+        <dd>{body.jurisdictions.join(', ')}</dd>
+      </div>
+      <div>
+        <dt>{t('Agreement')}</dt>
+        <dd>
+          {t('v{n} · applied {date}', { n: body.agreement, date: formatDate(body.appliedAt) })}
+          {#if body.constitution}
+            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external link -->
+            <a href={body.constitution} rel="noopener noreferrer" target="_blank"
+              >{t('Constitution')}</a
+            >
+          {/if}
+        </dd>
+      </div>
+    </dl>
+
+    <HoldingPurchasers {body} {me} onChanged={load} />
+    <HoldingPay {body} purchaser={!!purchaser} onChanged={load} />
+
+    <h2>{t('Asset management')}</h2>
+    {#if body.project}
+      <a class="assets-cta" href={resolve('/projects/[id]', { id: body.project })}
+        >{t('Open the asset management project')}</a
+      >
+      <HoldingMoney body={{ ...body, project: body.project }} />
+    {:else if purchaser && body.standing === 'approved'}
+      <p class="assets-soft">
+        {t('The network approved this body. Open its project to start recording assets.')}
+      </p>
+      <button
+        class="assets-cta"
+        type="button"
+        disabled={busy}
+        onclick={() => body && void openProject(body)}
+        >{t('Open the asset management project')}</button
+      >
+    {:else}
+      <p class="assets-soft">
+        {t('Once the network approves it, a purchaser opens its asset management project.')}
+      </p>
+    {/if}
+  {/if}
+</section>

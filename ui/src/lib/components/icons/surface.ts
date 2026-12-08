@@ -12,6 +12,7 @@ export type SurfaceIconId =
   | 'channel'
   | 'community'
   | 'platform'
+  | 'assets'
   | 'shield'
   | 'user'
   | 'document';

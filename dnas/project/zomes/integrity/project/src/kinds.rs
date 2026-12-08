@@ -2,7 +2,7 @@
 
 use hdi::prelude::*;
 
-use crate::{LinkRequest, Place, Plan, SoftwareRequest};
+use crate::{AssetMotion, LinkRequest, Place, Plan, SoftwareRequest};
 
 /// A scope's picture or cover after an edit (ADR 0109): a directory `ScopeImage`, or none.
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -73,4 +73,19 @@ pub enum ProposalKind {
     Convert {
         reason: String,
     },
+    /// Requests, funds, hand-overs and write-offs of assets (ADR 0136).
+    Asset(AssetMotion),
+}
+
+impl ProposalKind {
+    /// A half mirrored from another space, or a person's own request: it may come from someone
+    /// who isn't a member here (ADR 0042, 0136).
+    #[must_use]
+    pub fn mirrored(&self) -> bool {
+        match self {
+            Self::Link(l) => l.source.is_some(),
+            Self::Asset(m) => m.mirrored(),
+            _ => false,
+        }
+    }
 }

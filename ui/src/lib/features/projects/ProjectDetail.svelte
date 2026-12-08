@@ -16,6 +16,7 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
+  import AssetsTab from './assets/AssetsTab.svelte';
   import ContextPanel from './ContextPanel.svelte';
   import { DetailState } from './detailState.svelte.ts';
   import LinksTab from './LinksTab.svelte';
@@ -27,6 +28,7 @@
   import ProjectDock from './ProjectDock.svelte';
   import ProjectHistory from './ProjectHistory.svelte';
   import ProposeEditSheet from './ProposeEditSheet.svelte';
+  import TabPanel from './TabPanel.svelte';
 
   import '#lib/components/styles/detail.css';
 
@@ -115,7 +117,7 @@
   });
 
   function tabFromParam(value: string | null): DetailTabId {
-    const tabs: DetailTabId[] = ['participation', 'chat', 'links', 'history'];
+    const tabs: DetailTabId[] = ['participation', 'assets', 'chat', 'links', 'history'];
     return tabs.find((t) => t === value) ?? 'context';
   }
 
@@ -175,16 +177,11 @@
       <section class="hero-card" class:chat-tab-active={chatFull}>
         <DetailTopTabs
           active={tab}
-          available={['context', 'participation', 'chat', 'links', 'history']}
+          available={['context', 'participation', 'assets', 'chat', 'links', 'history']}
           ariaLabel={event ? t('Event detail tabs') : t('Project detail tabs')}
           onSelect={(t) => (tab = t)}
         />
-        <div
-          class="tab-panel context-tab"
-          class:tab-panel-hidden={tab !== 'context'}
-          hidden={tab !== 'context'}
-          inert={tab !== 'context'}
-        >
+        <TabPanel shown={tab === 'context'} className="context-tab">
           <ContextPanel
             {project}
             {charter}
@@ -195,13 +192,8 @@
             onMembers={() => (sheet = 'members')}
             onPhase={() => (tab = 'participation')}
           />
-        </div>
-        <div
-          class="tab-panel participation-tab"
-          class:tab-panel-hidden={tab !== 'participation'}
-          hidden={tab !== 'participation'}
-          inert={tab !== 'participation'}
-        >
+        </TabPanel>
+        <TabPanel shown={tab === 'participation'} className="participation-tab">
           <ParticipationDock
             {detail}
             active={tab === 'participation'}
@@ -209,14 +201,12 @@
             onRevealDone={clearVoteLink}
           />
           <ParticipationPanel {detail} {revealPlan} onRevealDone={clearVoteLink} />
-        </div>
+        </TabPanel>
+        {#if tab === 'assets'}
+          <div class="tab-panel"><AssetsTab {project} {charter} /></div>
+        {/if}
         {#if chatOpened}
-          <div
-            class="tab-panel chat-tab"
-            class:tab-panel-hidden={tab !== 'chat'}
-            hidden={tab !== 'chat'}
-            inert={tab !== 'chat'}
-          >
+          <TabPanel shown={tab === 'chat'} className="chat-tab">
             <ProjectChat
               projectId={id}
               seed={project.networkSeed}
@@ -227,17 +217,12 @@
               onWrote={clearCommentLink}
               copy={event ? EVENT_CHAT : undefined}
             />
-          </div>
+          </TabPanel>
         {/if}
         {#if linksOpened}
-          <div
-            class="tab-panel"
-            class:tab-panel-hidden={tab !== 'links'}
-            hidden={tab !== 'links'}
-            inert={tab !== 'links'}
-          >
+          <TabPanel shown={tab === 'links'}>
             <LinksTab {detail} highlight={linkRequest} />
-          </div>
+          </TabPanel>
         {/if}
         {#if tab === 'history'}
           <div class="tab-panel">

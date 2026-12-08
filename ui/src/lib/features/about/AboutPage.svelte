@@ -34,25 +34,32 @@
     { why: aboutWhy, how: aboutHow, decisions: aboutDecisions, network: aboutNetwork }[active],
   );
 
-  // Each section opens with its titled parts as summary cards (ADR 0103): the title and
-  // the first sentence of its text, so no words are added.
+  // Each section opens with its titled parts as summary cards (ADR 0103), each with a short
+  // definition written for the card (owner's mockup, 2026-12-02).
   const summaries = $derived(
     blocks
-      .filter((b) => b.title && b.paragraphs.length > 0)
-      .map((b) => ({ title: b.title ?? '', lead: firstSentence(b.paragraphs[0] ?? '') })),
+      .filter((b) => b.title && b.card)
+      .map((b) => ({ title: b.title ?? '', lead: b.card ?? '' })),
   );
 
-  function firstSentence(text: string): string {
-    const end = text.search(/[.!?](\s|$)/);
-    return end < 0 ? text : text.slice(0, end + 1);
-  }
+  /** The dock's icons, as the bottom nav draws them (24 × 24 stroke paths). */
+  const icons: Record<AboutTabId, string> = {
+    why: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 1-1 1.7M12 17h.01',
+    how: 'M4 12h4l3-7 3 14 3-7h3',
+    decisions: 'M5 12l4 4 10-10',
+    network:
+      'M6 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM18 8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM12 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM8 7.5l3 8M16 7.5l-3 8M8.5 6h7',
+  };
 
   function selectSection(id: AboutTabId): void {
     const next = new URL(page.url.href);
     if (id === 'why') next.searchParams.delete('section');
     else next.searchParams.set('section', id);
+    // A new tab starts at its top (owner, 2026-12-03).
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- this page's own path
-    void goto(`${next.pathname}${next.search}`, { replace: true, reset: false });
+    void goto(`${next.pathname}${next.search}`, { replace: true, reset: false }).then(() =>
+      window.scrollTo({ top: 0 }),
+    );
   }
 </script>
 
@@ -83,6 +90,9 @@
             type="button"
             onclick={() => selectSection(tab.id)}
           >
+            <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"
+              ><path d={icons[tab.id]}></path></svg
+            >
             <span class="tab-label-full">{t(tab.label)}</span>
             <span class="tab-label-compact">{tab.short}</span>
           </button>

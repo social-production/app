@@ -1,0 +1,136 @@
+import {
+  AGREEMENT_VERSION,
+  type HoldingApplication,
+  type HoldingBody,
+  type Standing,
+} from '#lib/domain/holding.ts';
+import {
+  callZome,
+  hashToString,
+  stringToHash,
+  type ActionHash,
+  type AgentPubKey,
+} from '#lib/holo/index.ts';
+
+import { createProject } from './projects.ts';
+
+/** Holding bodies (ADR 0136), in the directory cell's `holding` zome. */
+const holding = <T>(fn: string, payload?: unknown) =>
+  callZome<T>('directory', 'holding', fn, payload);
+
+interface BodyWire {
+  id: ActionHash;
+  body: {
+    legal_name: string;
+    form: string;
+    registration: string;
+    jurisdictions: string[];
+    agreement: number;
+    constitution: string | null;
+  };
+  applied_at: number;
+  pay: string | null;
+  founder: AgentPubKey;
+  purchasers: AgentPubKey[];
+  standing: Standing;
+  grace_ends: number | null;
+  support: number;
+  oppose: number;
+  my_mark: 'Support' | 'Oppose' | null;
+  project: ActionHash | null;
+}
+
+const ms = (micros: number) => Math.floor(micros / 1000);
+
+function fromWire(w: BodyWire): HoldingBody {
+  return {
+    id: hashToString(w.id),
+    legalName: w.body.legal_name,
+    form: w.body.form,
+    registration: w.body.registration,
+    jurisdictions: w.body.jurisdictions,
+    agreement: w.body.agreement,
+    constitution: w.body.constitution,
+    appliedAt: ms(w.applied_at),
+    founder: hashToString(w.founder),
+    purchasers: w.purchasers.map(hashToString),
+    standing: w.standing,
+    graceEnds: w.grace_ends === null ? null : ms(w.grace_ends),
+    support: w.support,
+    oppose: w.oppose,
+    myMark: w.my_mark === null ? null : w.my_mark === 'Support' ? 'support' : 'oppose',
+    project: w.project ? hashToString(w.project) : null,
+    pay: w.pay,
+  };
+}
+
+export async function listHoldingBodies(): Promise<HoldingBody[]> {
+  return (await holding<BodyWire[]>('list_holding', null)).map(fromWire);
+}
+
+export async function getHoldingBody(id: string): Promise<HoldingBody | null> {
+  const w = await holding<BodyWire | null>('get_holding', stringToHash(id));
+  return w ? fromWire(w) : null;
+}
+
+/** Apply: the caller signs the holding agreement and becomes founder and first purchaser. */
+export async function applyHoldingBody(a: HoldingApplication): Promise<string> {
+  const id = await holding<ActionHash>('apply_holding', {
+    legal_name: a.legalName.trim(),
+    form: a.form.trim(),
+    registration: a.registration.trim(),
+    jurisdictions: a.jurisdictions,
+    agreement: AGREEMENT_VERSION,
+    constitution: a.constitution?.trim() || null,
+    pay: a.pay?.trim() || null,
+  });
+  return hashToString(id);
+}
+
+/** Support, Oppose, or withdraw the mark (`neutral`). */
+export async function markHoldingBody(
+  id: string,
+  mark: 'support' | 'oppose' | 'neutral',
+): Promise<void> {
+  await holding<ActionHash>('mark_holding', { body: stringToHash(id), mark });
+}
+
+export async function changePurchasers(
+  id: string,
+  change: 'add' | 'remove' | 'hand_over',
+  agent: string,
+): Promise<void> {
+  await holding<ActionHash>('change_purchasers', {
+    body: stringToHash(id),
+    change,
+    agent: stringToHash(agent),
+  });
+}
+
+/** A purchaser replaces the body's payment details (ADR 0139); empty clears them. */
+export async function setHoldingPay(id: string, pay: string): Promise<void> {
+  await holding<ActionHash>('set_holding_pay', {
+    body: stringToHash(id),
+    pay: pay.trim() || null,
+  });
+}
+
+/** A purchaser opens the approved body's asset management project; returns its listing id. */
+export async function openHoldingProject(body: HoldingBody): Promise<string> {
+  const listing = await createProject({
+    title: `${body.legalName} assets`,
+    description: `Looking after the tools, spaces and materials ${body.legalName} holds for the network.`,
+    mode: 'collective-service',
+    subtype: 'asset-management',
+    location_label: '',
+    phase: 'Proposal',
+    tags: [],
+    picture: null,
+    cover: null,
+  });
+  await holding<ActionHash>('open_holding_project', {
+    body: stringToHash(body.id),
+    listing: stringToHash(listing),
+  });
+  return listing;
+}

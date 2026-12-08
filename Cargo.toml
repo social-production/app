@@ -54,11 +54,13 @@ sp_group = { path = "crates/sp_group" }
 sp_scope = { path = "crates/sp_scope" }
 sp_index = { path = "crates/sp_index" }
 sp_migrate = { path = "crates/sp_migrate" }
+sp_asset = { path = "crates/sp_asset" }
 archive = { path = "services/archive" }
 geo = { path = "services/geo" }
 push = { path = "services/push" }
 health_integrity = { path = "zomes/health/integrity" }
 identity_integrity = { path = "dnas/directory/zomes/integrity/identity" }
+holding_integrity = { path = "dnas/directory/zomes/integrity/holding" }
 project_integrity = { path = "dnas/project/zomes/integrity/project" }
 space_scope = { path = "dnas/project/zomes/coordinator/space_scope" }
 discussion_integrity = { path = "dnas/project/zomes/integrity/discussion" }

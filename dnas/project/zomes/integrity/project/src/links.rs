@@ -40,12 +40,16 @@ pub fn validate_create(
         | LinkTypes::ActivityToSuggestions
         | LinkTypes::ActivityToRatings
         | LinkTypes::Organizers
-        | LinkTypes::Invites => Ok(ValidateCallbackResult::Valid),
+        | LinkTypes::Invites
+        | LinkTypes::Assets
+        | LinkTypes::Funds
+        | LinkTypes::AssetHistory => Ok(ValidateCallbackResult::Valid),
         LinkTypes::Recent if is_space(&action.target_address)? => Ok(ValidateCallbackResult::Valid),
         LinkTypes::Recent => invalid("a recent-activity link points at a space"),
         LinkTypes::ScopeItems => crate::scope_item::validate(action),
         LinkTypes::Availability => crate::availability::validate_link(action),
         LinkTypes::Lineage => validate_lineage(action),
+        LinkTypes::Loans => crate::loans::validate_link(action),
     }
 }
 

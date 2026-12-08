@@ -1,0 +1,120 @@
+import type { HandOverStep } from './handOver.ts';
+
+/**
+ * Assets, funds and requests in a project (ADR 0136). Money is in the currency's smallest unit
+ * (cents); times are milliseconds.
+ */
+
+export interface AssetItem {
+  id: string;
+  name: string;
+  category: string;
+  /** `each`, `quantity` or `booked`. */
+  counting: string;
+  count: number;
+  unit: string | null;
+  description: string;
+  placeLabel: string;
+  /** `awaiting` (not yet taken in), `held` or `written_off`. */
+  status: string;
+  /** How many are lent out now. */
+  lent: number;
+  damageReports: number;
+  donated: boolean;
+}
+
+export interface FundItem {
+  id: string;
+  title: string;
+  description: string;
+  total: number;
+  raised: number;
+  currency: string;
+  donors: number;
+  useUp: boolean;
+  deadline: number;
+  /** `proposed`, `raising`, `buying`, `check_receipt`, `done`, `refunded` or `rejected`. */
+  stage: string;
+  /** `low`, `mid`, `high` or `full`. */
+  band: string;
+  /** The holding body's id: its purchasers record payments. */
+  holder: string;
+  /** Refunds the body still owes. */
+  owed: { donation: string; amount: number }[];
+}
+
+export interface AssetRequestItem {
+  id: string;
+  asset: string;
+  count: number;
+  useUp: boolean;
+  from: number;
+  until: number | null;
+  forUser: boolean;
+  note: string;
+  /** `open`, `passed` or `rejected`. */
+  status: string;
+  won: boolean;
+  handedOver: boolean;
+  /** The manager's half of a request made by another space. */
+  mirrored: boolean;
+  /** Who asked: the custodian (ADR 0138). */
+  custodian: string;
+  /** The space it is for, by name. */
+  forSpace: string | null;
+  /** The manager's "received back" hand-over, once signed. */
+  returned: string | null;
+  sent: string | null;
+  received: string | null;
+  /** Every signed hand-over of either half, oldest first. */
+  steps: HandOverStep[];
+  /** A passed lend's `booked`, `out`, `overdue`, `returned` or `written_off`. */
+  state: string | null;
+  daysOverdue: number;
+  /** While open: the custodian's or space's overdue loans (a flag, never a block). */
+  flags: number;
+}
+
+/** What an asset's status line says: "3 here", "In use", "Broken?", "Written off". */
+export function assetState(a: AssetItem): { label: string; tone: 'here' | 'use' | 'bad' | 'off' } {
+  if (a.status === 'written_off') return { label: 'Written off', tone: 'off' };
+  if (a.status === 'awaiting') return { label: 'Not yet here', tone: 'off' };
+  if (a.damageReports > 0) return { label: 'Broken?', tone: 'bad' };
+  const here = Math.max(0, a.count - a.lent);
+  if (here === 0) return { label: 'In use', tone: 'use' };
+  if (a.counting === 'each' && a.count > 1) return { label: `${here} here`, tone: 'here' };
+  return { label: 'Here', tone: 'here' };
+}
+
+/** "34 of 60", "3", "—" for a booked space. */
+export function assetQuantity(a: AssetItem): string {
+  if (a.counting === 'booked') return '—';
+  const unit = a.unit ? ` ${a.unit}` : '';
+  return `${a.count}${unit}`;
+}
+
+/** Funds still under way (not finished or failed). */
+export const LIVE_STAGES = ['proposed', 'raising', 'buying', 'check_receipt'];
+
+/** "$288" from 28800 cents in AUD. */
+export function money(cents: number, currency: string): string {
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: 'currency',
+      currency,
+      maximumFractionDigits: cents % 100 === 0 ? 0 : 2,
+    }).format(cents / 100);
+  } catch {
+    return `${(cents / 100).toFixed(2)} ${currency}`;
+  }
+}
+
+export const STAGE_LABELS: Record<string, string> = {
+  proposed: 'Voting',
+  raising: 'Raising',
+  buying: 'Buying',
+  check_receipt: 'Check receipt',
+  done: 'Done',
+  refunded: 'Refunded',
+  rejected: 'Not agreed',
+};

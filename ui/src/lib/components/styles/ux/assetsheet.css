@@ -1,0 +1,346 @@
+/* The asset sheets (approved mockup "Request", 3 Dec). Portaled outside `.shell`, so rules
+   scope under the sheet's root class. */
+.overlay-root.assets-sheet .overlay-body {
+  padding: 4px 18px 16px;
+}
+
+.overlay-root.assets-sheet .as-sheet-lead,
+.overlay-root.assets-sheet .as-sheet-note {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-sheet-note {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+
+.overlay-root.assets-sheet .as-sheet-error {
+  margin: 0 0 12px;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+.overlay-root.assets-sheet .as-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.overlay-root.assets-sheet .as-field > span {
+  color: var(--text-soft);
+}
+
+.overlay-root.assets-sheet .as-field input,
+.overlay-root.assets-sheet .as-field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+}
+
+.overlay-root.assets-sheet .as-dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.overlay-root.assets-sheet .as-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.overlay-root.assets-sheet .as-pick {
+  display: grid;
+  overflow: hidden;
+  margin: 0 0 14px;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 14px;
+  list-style: none;
+}
+
+.overlay-root.assets-sheet .as-pick li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+}
+
+.overlay-root.assets-sheet .as-pick li + li {
+  border-top: 1px solid var(--panel-border);
+}
+
+.overlay-root.assets-sheet .as-pick li.on {
+  background: var(--brand-soft);
+}
+
+.overlay-root.assets-sheet .as-pick label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.overlay-root.assets-sheet .as-pick input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.overlay-root.assets-sheet .as-pick-name {
+  flex: 1;
+}
+
+.overlay-root.assets-sheet .as-pick-count {
+  width: 56px;
+  height: 32px;
+  padding: 0 6px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  text-align: right;
+}
+
+.overlay-root.assets-sheet .as-st {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.overlay-root.assets-sheet .as-st i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.overlay-root.assets-sheet .as-st.as-use i {
+  background: var(--pin, #6aa9f0);
+}
+
+.overlay-root.assets-sheet .as-st.as-bad i {
+  background: var(--danger);
+}
+
+.overlay-root.assets-sheet .as-st.as-off i {
+  background: var(--text-soft);
+}
+
+.overlay-root.assets-sheet .as-price {
+  grid-template-columns: 2fr 1fr;
+}
+
+.overlay-root.assets-sheet .as-field-line {
+  margin: -4px 0 12px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.overlay-root.assets-sheet .as-sheet-small {
+  margin: 0 0 12px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-flow {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 12px 14px 12px 34px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel-hover);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.overlay-root.assets-sheet .as-flow li::marker {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.overlay-root.assets-sheet .as-field input[type='file'] {
+  padding: 10px 12px;
+}
+
+/* ADR 0138: overdue loans warn, never block. */
+.overlay-root.assets-sheet .as-sheet-warn {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid color-mix(in srgb, var(--warning) 35%, var(--panel-border));
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warning) 10%, var(--panel));
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.assets-sheet .as-sheet-warn ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+/* ADR 0139: how to pay a fund's holding body. */
+.overlay-root.assets-sheet .hb-pay {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.overlay-root.assets-sheet .as-pay-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0 0 12px;
+  border-radius: 12px;
+  background: var(--brand);
+  color: var(--page-bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.overlay-root.assets-sheet .as-row-action {
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The hand-over timeline (approved mockup "Handover", 3 Dec). */
+.overlay-root.assets-sheet .ho-line {
+  margin: 0 0 14px;
+  padding: 14px 16px 2px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel);
+  list-style: none;
+}
+
+.overlay-root.assets-sheet .ho-line li {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.overlay-root.assets-sheet .ho-dot {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--panel-border);
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.overlay-root.assets-sheet .ho-line li.done .ho-dot {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.overlay-root.assets-sheet .ho-line b {
+  display: block;
+  font-size: 14.5px;
+}
+
+.overlay-root.assets-sheet .ho-line small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.overlay-root.assets-sheet .ho-line .ho-note {
+  color: var(--text-main);
+}
+
+.overlay-root.assets-sheet .ho-photo {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  margin-top: 8px;
+  border-radius: 10px;
+}
+
+.overlay-root.assets-sheet .ho-sign {
+  margin-bottom: 12px;
+  padding: 14px 16px 2px;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+}
+
+.overlay-root.assets-sheet .ho-sign > b {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+/* "Search all assets" results: a whole row is one button. */
+.overlay-root.assets-sheet .as-pick-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.overlay-root.assets-sheet .as-pick-name small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 12px;
+}

@@ -27,11 +27,34 @@ export interface NetworkSummary {
   readyDesktops: number;
   readyServers: number;
   versions: string[];
+  /** Seeds heard nearly every hour of the last week (missing from older indexes). */
+  alwaysOnSeeds?: number;
+  /** Desktops keeping everything, heard nearly every hour of the last week. */
+  alwaysOnDesktops?: number;
+  alwaysOnGoal?: number;
 }
 
-/** Nodes heard from in the last day, every kind. */
-export const nodesOnline = (n: NodeCounts): number =>
-  n.everything + n.slice + n.light + n.phones + n.seeds;
+/** Computers that keep the data up: always on and keeping everything (owner, 2026-12-02). */
+export interface AlwaysOn {
+  seeds: number;
+  desktops: number;
+  total: number;
+  goal: number;
+  /** Desktops heard in the last day that aren't always on. */
+  sometimes: number;
+}
+
+export function alwaysOn(s: NetworkSummary): AlwaysOn {
+  const seeds = s.alwaysOnSeeds ?? 0;
+  const desktops = s.alwaysOnDesktops ?? 0;
+  return {
+    seeds,
+    desktops,
+    total: seeds + desktops,
+    goal: s.alwaysOnGoal ?? 10,
+    sometimes: Math.max(0, s.desktopsOnline - desktops),
+  };
+}
 
 /** "412 MB", "1.4 GB": bytes for people. */
 export function bytesLabel(bytes: number): string {
@@ -39,9 +62,6 @@ export function bytesLabel(bytes: number): string {
   if (bytes < 1024 ** 3) return `${Math.round(bytes / 1024 ** 2)} MB`;
   return `${(bytes / 1024 ** 3).toFixed(1)} GB`;
 }
-
-/** The copies a public space has: healthy at 3 or more while every full node keeps it all. */
-export const copiesHealthy = (s: NetworkSummary): boolean => s.sharding || s.fewestCopies >= 3;
 
 /** A server's address from its announcement (`{"bootstrap":…}`), or its raw note. */
 export function serverAddress(note: string): string {

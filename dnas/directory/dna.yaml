@@ -18,6 +18,9 @@ integrity:
       path: ../../target/wasm32-unknown-unknown/zome/health_integrity.wasm
     - name: identity_integrity
       path: ../../target/wasm32-unknown-unknown/zome/identity_integrity.wasm
+    # Holding bodies, their purchasers and the network's Support/Oppose (ADR 0136).
+    - name: holding_integrity
+      path: ../../target/wasm32-unknown-unknown/zome/holding_integrity.wasm
 coordinator:
   zomes:
     - name: health
@@ -33,6 +36,11 @@ coordinator:
       path: ../../target/wasm32-unknown-unknown/zome/identity.wasm
       dependencies:
         - name: identity_integrity
+    # Holding bodies: apply, Support/Oppose, purchasers (ADR 0136).
+    - name: holding
+      path: ../../target/wasm32-unknown-unknown/zome/holding.wasm
+      dependencies:
+        - name: holding_integrity
     # No integrity of its own: notices are signals, never stored (ADR 0108).
     - name: notices
       path: ../../target/wasm32-unknown-unknown/zome/notices.wasm

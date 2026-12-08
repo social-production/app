@@ -91,74 +91,6 @@
   font-size: 12.5px;
 }
 
-.shell .net-bar {
-  display: flex;
-  overflow: hidden;
-  height: 10px;
-  border-radius: 5px;
-  background: var(--panel-hover);
-}
-
-.shell .net-bar i {
-  display: block;
-  height: 100%;
-}
-
-.shell .net-kinds {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 14px;
-}
-
-.shell .net-kinds li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.shell .net-kinds li span:nth-child(2) {
-  flex: 1;
-}
-
-.shell .net-kinds em {
-  color: var(--text-soft);
-  font-style: normal;
-}
-
-.shell .net-kinds .sw {
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-}
-
-.shell .k-everything {
-  background: var(--brand);
-}
-
-.shell .k-slice {
-  background: var(--kind-help, #4a7fd1);
-}
-
-.shell .k-light {
-  background: var(--kind-proposal, #8b9198);
-}
-
-.shell .k-phones {
-  background: var(--kind-meetup, #d08a2c);
-}
-
-.shell .k-seeds {
-  background: var(--kind-service, #8a5cc7);
-}
-
-.shell .k-hosted {
-  background: var(--text-soft);
-}
-
 .shell .net-meter {
   overflow: hidden;
   height: 8px;
@@ -217,9 +149,11 @@
   display: grid;
   flex: none;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
+  min-width: 44px;
+  height: 28px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  border-radius: 999px;
   background: var(--panel-hover);
   color: var(--text-soft);
   font-size: 12px;
@@ -230,6 +164,20 @@
 .shell .net-check i.done {
   background: var(--brand-soft);
   color: var(--brand-strong);
+}
+
+.shell .net-calm {
+  display: inline-block;
+  justify-self: start;
+  align-self: flex-start;
+  width: fit-content;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .shell .net-check small {

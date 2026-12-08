@@ -49,6 +49,7 @@ export const toolbarIcons: Record<string, string> = {
     '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" /> <path d="M12 7.5V12l3 2.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" /> <path d="M5 5l14 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none" />',
   layers:
     '<path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /> <path d="M3.5 12 12 16.5 20.5 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /> <path d="M3.5 16 12 20.5 20.5 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />',
+  box: '<path d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" /> <path d="M3.5 8 12 12.5 20.5 8M12 12.5v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />',
   user: '<circle cx="12" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8" /> <path d="M5.5 19.5c.9-2.8 2.8-4.5 6.5-4.5s5.6 1.7 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />',
   bell: '<path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 1 0-14 0v5l-2 2v1h18v-1l-2-2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />',
   message:

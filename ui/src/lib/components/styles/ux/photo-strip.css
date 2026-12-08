@@ -1,0 +1,80 @@
+/* The full-screen viewer's slide between photos and a post's thumbnail strip (mockup option A,
+   owner 2026-12-03). */
+
+/* Full screen hides the page completely (owner, 2026-12-03: the ported 82% scrim, and the 94%
+   override, both left the page showing through). Doubled class so it wins whichever stylesheet
+   loads last. */
+.photo-viewer .scrim.scrim {
+  background: #000;
+}
+
+/* A profile photo stays a circle, as on the profile. */
+.photo-viewer .frame > img.round {
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Stepping slides the photos across: both sit in one cell while one leaves and one arrives. */
+.photo-viewer .frame > img {
+  grid-area: 1 / 1;
+  transition: transform 0.12s ease-out;
+}
+
+.photo-viewer .frame > img.dragging,
+.photo-viewer .frame > img.zoomed {
+  transition: none;
+}
+
+/* A post's photos get a strip of thumbnails in place of the dots. */
+.photo-viewer .frame.has-strip {
+  padding: 56px 0 calc(150px + var(--shell-safe-bottom, 0px));
+}
+
+.photo-viewer .frame.has-strip > img {
+  max-height: calc(100dvh - 206px - var(--shell-safe-bottom, 0px));
+}
+
+.photo-viewer .photo-strip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(18px + var(--shell-safe-bottom, 0px));
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.photo-viewer .photo-strip.with-footer {
+  bottom: calc(96px + var(--shell-safe-bottom, 0px));
+}
+
+.photo-viewer .photo-strip button {
+  flex: 0 0 44px;
+  height: 44px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 0.12);
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.photo-viewer .photo-strip button.on {
+  border-color: #fff;
+  opacity: 1;
+}
+
+.photo-viewer .photo-strip img {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+}

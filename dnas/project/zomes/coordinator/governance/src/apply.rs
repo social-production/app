@@ -179,23 +179,14 @@ fn fold(decisions: Vec<Decision>, charter: Option<&Charter>, approved: &[Approve
                 let Some(c) = charter else { continue };
                 phase = step_back(&mut out, c, phase, &to);
             }
-            // An approved plan changes nothing by itself; phase moves cite it. A link needs
-            // both projects' approval, which the Links tab pairs (ADR 0042). Software
-            // decisions are replayed on their own (`software`, ADR 0086).
-            ProposalKind::Plan(_) | ProposalKind::Link(_) | ProposalKind::Software(_) => {}
+            // Replayed elsewhere: plans (cited by moves), links, software, assets (ADR 0136).
+            ProposalKind::Plan(_)
+            | ProposalKind::Link(_)
+            | ProposalKind::Software(_)
+            | ProposalKind::Asset(_) => {}
             ProposalKind::RemoveMember { agent } => out.removed.push((agent, d.at)),
-            ProposalKind::RequestSettings {
-                enabled,
-                mode,
-                off_schedule,
-                ..
-            } => {
-                out.requests = Some(AppliedRequests {
-                    enabled,
-                    mode,
-                    off_schedule,
-                    at: d.at,
-                });
+            kind @ ProposalKind::RequestSettings { .. } => {
+                out.requests = request_settings(kind, d.at);
             }
         }
     }
@@ -208,6 +199,25 @@ fn fold(decisions: Vec<Decision>, charter: Option<&Charter>, approved: &[Approve
     }
     out.updates.reverse(); // newest first, as web lists them
     out
+}
+
+/// Passed request settings (ADR 0076), split out of `fold` for size.
+fn request_settings(kind: ProposalKind, at: Timestamp) -> Option<AppliedRequests> {
+    let ProposalKind::RequestSettings {
+        enabled,
+        mode,
+        off_schedule,
+        ..
+    } = kind
+    else {
+        return None;
+    };
+    Some(AppliedRequests {
+        enabled,
+        mode,
+        off_schedule,
+        at,
+    })
 }
 
 /// What a passed phase move changed.

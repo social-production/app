@@ -338,6 +338,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "assets"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "project_integrity",
+ "serde",
+ "sp_asset",
+ "sp_governance",
+ "space_scope",
+]
+
+[[package]]
 name = "async-broadcast"
 version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3211,6 +3223,7 @@ dependencies = [
  "hdk",
  "project_integrity",
  "serde",
+ "sp_asset",
  "sp_discussion",
  "sp_governance",
  "sp_help",
@@ -3497,6 +3510,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f"
 dependencies = [
  "digest 0.11.3",
+]
+
+[[package]]
+name = "holding"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "holding_integrity",
+ "serde",
+ "sp_asset",
+ "sp_governance",
+]
+
+[[package]]
+name = "holding_integrity"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "serde",
+ "sp_asset",
 ]
 
 [[package]]
@@ -7518,7 +7552,9 @@ dependencies = [
  "holo_hash",
  "holochain_serialized_bytes",
  "serde",
+ "serde_bytes",
  "sp_activity",
+ "sp_asset",
  "sp_core",
  "sp_discussion",
  "sp_event",
@@ -9120,6 +9156,13 @@ name = "sp_activity"
 version = "0.0.1"
 dependencies = [
  "sp_core",
+]
+
+[[package]]
+name = "sp_asset"
+version = "0.0.1"
+dependencies = [
+ "sp_active",
 ]
 
 [[package]]

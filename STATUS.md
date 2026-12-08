@@ -87,6 +87,7 @@ The owner's list of 2026-11-15. They are references, not gospel: the built scree
 on since, and later owner answers in this file win. Read them with the Artifact tool
 (`action: read`, `path: "index.html"`, then strip `data:` images; a Design canvas keeps its
 frames under `project/*.dc.html`).
+0. **About and Network (2026-12-02, approved: A, goal 10)**: https://claude.ai/artifact/6G5s9UkL4Xt41BaMyFWFre
 0. **Owner Notes Mockups (2026-11-24 overnight, waiting for answers)**:
    https://claude.ai/artifact/Q2Ror2gkjt9TAqHcpNknmB (§1–11 of the 23 Nov notes).
 0. **Loading, Region and Sign-up Fixes (2026-11-17, approved 12:55 am: "Artifacts look
@@ -182,6 +183,319 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~4:55 pm Melbourne): payment options live (PR #447, merged 4:48 pm, no reset)
+- UI live 4:48 pm. Smoked live as maya_k at 390 dark: the set-up guide's form shows the four payment
+  fields and refuses a non-Stripe address in the Stripe field. The body page and Donate need an
+  approved body, which live doesn't have (checked with stubbed data before merging).
+- **Next (from LAUNCH.md's list):** define `--warning`; asset names for borrowers; the body's
+  insurance line and purchase counts; the in-app payment window and automatic confirmation
+  (ADR 0140 items 2–3); "Getting it there" (reset, on `claude/launch-dna`).
+
+## Update (2026-12-08, ~5 pm Melbourne): payment options per holding body (PR #447)
+- **Owner, 8 Dec:** a body lists its ways to be paid when it applies and its founder or purchasers
+  change them from its page; Donate shows "either or both depending what they have set up".
+- Built: `domain/payOptions.ts` (Stripe link, PayPal link, another page, bank details; one
+  `kind: value` per line in the existing `pay` text, so no reset; old single-value text still
+  reads), `components/assets/PayOptionsFields.svelte` (apply form and body page), Donate shows one
+  button per link plus bank details, Mine's "You buy for" links to the body's payment options.
+  ADR 0140 records the decision; the in-app window and automatic confirmation are still to build.
+- Checked: svelte-check, lint, sizes, boundaries, ux-map; screenshots at 390 light/dark with a
+  stubbed approved body (body page, editor, Donate).
+
+## Update (2026-12-08, ~4:30 pm Melbourne): Mine tab live (PR #445, no reset); launch list; ADR 0140 proposed
+- **#445 merged 4:24 pm**, UI live 4:24 pm. Smoked live as maya_k at 390 (light and dark) and 1280:
+  the rail shows Platform, Moderators, Assets; maya_k has nothing on Mine, so the page opens on
+  Holding bodies, and Mine shows its empty state. Checked before merging: svelte-check, lint,
+  boundaries, sizes, ux-map, and screenshots with stubbed data (live has no holding body).
+- **Mine** (`features/assets/MineTab.svelte`, `MineGiving.svelte`, `services/myAssets.ts`,
+  `styles/ux/assetmine.css`): With me (Hand-over link, Show past), Waiting for a vote, You buy for,
+  Your donations (named only, read from `fund_payments` of every network fund). It replaces
+  `MyLoans.svelte`. No More sheet entry (owner: the tab is enough). Russian in `ru/part56.ts`.
+- **Bug left:** `--warning` is never defined, so `.as-flag` and other `var(--warning)` uses show
+  no colour. Mine uses a fallback; define the token in the theme.
+- **The full launch list is now at the top of `docs/plans/LAUNCH.md`** (assets, launch reset,
+  before inviting, after).
+- **ADR 0140 (proposed): donating inside the app.** A body's `pay` field may hold its own Stripe
+  Payment Link, which opens in an in-app window with the fund's reference. A purchaser's desktop
+  confirms payments with a read-only key that stays on that device. No reset. **Waiting on the
+  owner:** Stripe links first, PayPal, or both.
+
+## Update (2026-12-08, ~2:55 pm Melbourne): hand-over, body money, search all assets live (PR #443, no reset)
+- **#443 merged 2:34 pm**; UI live 2:35 pm, seed node restarted 2:47 pm on the same DNA hashes
+  (directory `uhC0kaFuVbR_…`, project `uhC0k0IAOlWm…`); `/index/projects` back to 17 by 2:50 pm.
+  Smoked as maya_k at 390, light and dark: the mural's Assets tab renders; the request sheet shows
+  its "no asset management project yet" note (live has no holding body).
+- Checked before merging: scenarios `assets`, `asset_requests`, `asset_funds`, `loans` (cloud,
+  ~15 min each), workspace clippy (without `native`, which needs a built frontend), DNA hash
+  guard, svelte-check, lint, boundaries, sizes, ux-map. **Lesson:** a full disk makes the linker
+  die with exit 135; delete a merged worktree's `target/` (14 GB) first.
+- **Hand-over sheet** (mockup "Handover"): replaces LoanSheet for both sides. A timeline
+  (approved → sent → received → back with its group) shows who signed, when, notes and photos;
+  then this side's next step with a photo: the manager signs sent / it's back (or writes off from
+  30 days late), the **borrowing project now signs "received"** from its "With us" rows.
+- **Coordinator-only change (no DNA hash change):** `assets/src/handovers.rs`. A hand-over signed
+  on a mirrored half is linked from the requesting half too, and `requests` returns `steps` (side,
+  signer, time, note, photos) for both halves, so the borrower sees the manager's "sent".
+  Scenario `asset_requests` now checks the borrower's half sees both signatures. Hand-overs
+  signed before this change are only on the manager's side.
+- **Holding body page** (mockup "Body"): "Managers · N assets" (assets and how many are out) and
+  "Money" (every fund it holds, Donate while raising).
+- **Request sheet** (mockup "Request"): "Search all assets" / "Browse a group"; a search result
+  opens its group with the asset ticked.
+- **Not built from the boards:** "Getting it there" (collect / delivery / fund it) needs a new
+  request field, so a reset; the body's insurance line and purchase counts per purchaser.
+
+## Update (2026-12-08, ~1:05 pm Melbourne): network-wide asset tables live (PR #442, no reset)
+- **#442 merged 12:55 pm, live 12:56 pm.** Smoked as maya_k at 390: More › Assets opens on
+  Holders (no holding body on live yet) and all four tabs fit; the feed loads.
+- **More › Assets** now has four tabs (approved mockups "Main" and "MainPhone"): **Assets** (every
+  asset management project's inventory in one table with search, type / status / group filters and
+  10-row pages; on a phone the managing project sits under the name), **Asset management** (each
+  project, its legal holder, asset and fund counts), **Holding bodies** (the list as before) and
+  **Funds** (every fund under way with Donate). On phones two tabs take short labels (Managers,
+  Holders) so all four fit at 390px. Read by `services/networkAssets.ts`: managers, then each
+  one's inventory and funds (few managers, so no index).
+- **Feed fund line** (mockup Feed, "Bar under the line"): project and event cards with a fund show
+  "<item> · raised of total", a Donate link (raising only) and a bar coloured by band; a funded
+  fund shows "funded, being bought". Donate opens the project's Assets tab with `?donate=<fund>`,
+  which opens the Donate sheet. `DonateSheet` moved to `components/assets` (body passed in).
+- **Checked:** svelte-check, lint, boundaries, sizes, ux-map; fake-data build screenshots at 390
+  light/dark and 1280 (tables, tabs, pager, feed fund line). Live has no holding body, so the
+  tables show their empty states there.
+
+## Update (2026-12-08, ~12:15 pm Melbourne): #436 live (network reset), reseeded
+- **#436 merged 11:03 am** (loans, returns, write-offs, holding-body payment details, and their
+  screens). Directory and project DNAs changed; the seed node was on the new network by 11:16 am
+  (`/readyz` directory `uhC0kaFuVbR_…`, project `uhC0k0IAOlWm…`).
+- **Reseeded:** `founders.cjs` named the dev founders, vouched maya_k, tomas_b, priya_r, sam_w and
+  ngaio_t (Full, volunteered as moderators); jun_l and dee_m stay unvouched (weekly limit).
+  `tests/e2e/demo-economy.mjs` made 22 of 25 parts and the same 17 indexed items as before (the
+  kitchen again stops at Distribution Plan). A one-off script redid the rest: jun_l booked the two
+  rubbish requests and ngaio_t the courier one (non-members, since members get the inbox), the
+  maya_k/tomas_b DM and the "Skatepark crew" group chat. **Lesson:** run `demo-economy.mjs` from a
+  checkout with `node_modules` (ESM ignores `NODE_PATH`).
+- **Smoked** as maya_k at 390, light and dark: Global feed 22 cards, no page errors; More › Assets
+  and the mural's Assets tab (Request an asset, Start a fund) render.
+- **The owner and their wife must set their usernames again** (directory reset).
+- **Still to build:** network-wide Assets, Asset management and Funds tables and the feed fund
+  bar (no reset); demo asset data on the local dev network only; designing loans that fall due
+  when a private event ends; `claude/launch-dna` waits for "launch".
+
+## Update (2026-12-08, ~9:45 am Melbourne): #440 live; reset batch UI on #436
+- **#440 merged 9:22 am** (Record a payment). Smoked live: `/readyz` and `/index/projects` fine,
+  the UI redeployed, and a project's Assets tab renders at 390 light and dark.
+- **`claude/assets-0138` (#436, the reset batch), UI now built on top of the backend:**
+  - holding bodies carry `pay` (a pay link or bank details) on the purchaser chain
+    (`set_holding_pay`; `HoldingPay.svelte` on the body page; optional at apply);
+  - Donate on a raising fund (`DonateSheet.svelte`): the body's own pay link or bank details and
+    the fund's title as the reference, or "ask its purchasers" when there are none;
+  - an asset management project lists "Lent out" with each loan's state; members open
+    `LoanSheet.svelte` to sign it handed over, back, or (30+ days overdue) propose a write-off;
+  - requests waiting for a vote show the requester's overdue-loan flags (never a block);
+  - `MyLoans.svelte` on More › Assets: your own loans, only on your screen (`my_loans` via the
+    commons cell);
+  - `assetVotes` labels `WriteOffLoan`.
+- Checked: svelte-check, eslint + prettier, sizes, boundaries, ux-map, `cargo fmt`; the asset
+  scenarios `assets`, `loans`, `asset_requests` and `asset_funds` all pass; a throwaway fake-data
+  build at 390 light and dark (Lent out, Loan sheet, Donate, My loans). New hashes recorded:
+  directory and project change (one reset). Next: CI, merge, reseed (`founders.cjs`,
+  `demo-economy.mjs`); the owner and their wife set their usernames again.
+
+## Update (2026-12-08, ~3:15 am Melbourne): Record a payment; owner OK with resets
+- **Owner, 8 Dec:** "Keep building, there is no problem with resets." So the reset work (the
+  body's `pay` field + Donate, ADR 0138 loans UI) all goes on `claude/assets-0138` (#436) for
+  one reset and one reseed.
+- **Branch `claude/assets-payments-ui` (no reset):** purchasers of a fund's holding body get
+  "Record a payment" (or "…or refund" when the fund owes refunds) under the fund's row
+  (`RecordPaymentSheet.svelte`; `assetWrites.ts` `recordPayment`, `myPurchasing`). A named donor
+  is found by username (`listPeople` + `namesOf`); a private donor is recorded with no name, as
+  the body's own account keeps it under the reference (ADR 0139). Funds that still owe refunds
+  stay listed. `FundItem` gained `holder` and `owed`.
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map; a throwaway build with one fake fund
+  and me as its purchaser, at 390 light and dark (row action, payment and refund modes).
+
+## Update (2026-12-08, ~2:45 am Melbourne): #438 live; payments decided (ADR 0139)
+- **#438 merged 2:16 am** and smoked live as maya_k (Start a fund beside Request; empty state).
+- **Owner, 8 Dec:** no Stripe account, and payments may only link to the people who set up and
+  were approved for a holding body. No holding company exists yet. So ADR 0139: no platform
+  account; each body puts its own pay link or bank details on its record (a directory integrity
+  field: **add it to `claude/launch-dna`**, which resets the directory anyway); purchasers record
+  payments by hand; demo assets only on the local dev network, never on live.
+- Next (no reset): purchasers' "Record a payment" on a fund, My assets, the network-wide tables,
+  the feed fund bar.
+
+## Update (2026-12-08, ~2:30 am Melbourne): #437 live; Start a fund and Record a gift
+- **#437 merged 1:59 am** and smoked live as maya_k (Carlton laneway mural › Assets › Request an
+  asset: empty state with a Close bar, light and dark). The first CI run died when GitHub's runner
+  lost contact; rerunning the job passed.
+- **Branch `claude/assets-funds` (no reset):** "Start a fund" (`StartFundSheet.svelte`) beside
+  Request on any project's Assets tab, and in an asset management project's new "Add" section
+  next to "Record a gift" (`RecordGiftSheet.svelte`), as the approved mockups "Fund" and "Group"
+  show. `services/assetWrites.ts`: `startFund` (`assets/start_fund` with `project/my_membership`,
+  then the `Fund` proposal in the space, mirrored into the manager when they differ) and
+  `recordGift` (`record_asset` with `Source::Donated` and an optional photo through
+  `putScopeImage`, then an `Accept` proposal). The currency comes from the body's first
+  jurisdiction (`domain/fundForm.ts`).
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map. The fund sheet's full form was seen at
+  390, light and dark, in a throwaway build whose `assetManagers()` returned one fake manager (live
+  has none; the source was restored before committing). Record a gift only shows in an asset
+  management project, so it hasn't been seen yet; the phase 5 demo data will show it.
+- **Donate** needs the payment provider (phase 6, Stripe, the owner's account): not built.
+
+## Update (2026-12-08, ~2 am Melbourne): #435 live; Request an asset sheet
+- **#435 merged 12:46 am** (Assets tab, read-only).
+- **Branch `claude/assets-request` (no reset):** members of a non-manager space get "Request an
+  asset" on its Assets tab (`RequestAssetSheet.svelte`, `AssetPicker.svelte`,
+  `services/assetRequests.ts`, `domain/assetRequestForm.ts`). Managers are the approved/grace
+  holding bodies' `project`s. Submitting files the request in the space, then its mirror in the
+  manager (`source` = the first). Overlapping requests get a "first to pass wins" note.
+  `{Asset:…}` proposals now show in Take part as the generic vote card (`domain/assetVotes.ts`);
+  before this they fell through to "Move to <phase>" and would have thrown.
+- Checked: svelte-check, eslint, sizes, boundaries, ux-map; preview against live at 390, light
+  and dark. Live has no holding body, so only the sheet's empty state (Close bar) was seen; the
+  full form needs the phase 5 demo asset data.
+- **Still to build:** Start a fund / donate / record a gift; hand-over, return and write-off with
+  overdue flags (needs #436, which resets the project DNA); My assets in More; the network-wide
+  Assets / Asset management / Funds tables; the feed fund bar; phase 5 demo data; phase 6 Stripe.
+
+## Update (2026-12-08, ~1 am Melbourne): #434 live, Assets tab next
+- **#434 merged 12:33 am** and smoked live as maya_k at 390, light and dark (`/assets`, the guide).
+- **Branch `claude/assets-tab` (no reset):** projects and events get an Assets tab
+  (`features/projects/assets/AssetsTab.svelte`, `services/assets.ts`, `domain/assets.ts`). An
+  asset management project shows requests waiting for a vote, its inventory (search past 6) and
+  funds; other spaces show what they have borrowed ("With us"), open requests and funds. Read-only
+  so far: the Request / Start a fund / Record a gift sheets are next. ProjectDetail's panels now use
+  `TabPanel.svelte`. Checked: svelte-check, eslint, sizes, boundaries, ux-map; preview against
+  live at 390, light and dark (six tabs fit).
+
+## START HERE (2026-12-08, ~12:30 am Melbourne): assets UI part 1 (holding bodies), loans backend in flight
+- **This branch (`claude/assets-ui`, no reset):** More › Assets (`/assets`; desktop top bar
+  "Assets" when signed in) lists holding bodies with a joined Support | Oppose vote each; a body's
+  page (`/assets/bodies/[id]`: support bar, grace notice, details, purchasers with add / remove /
+  make founder, "Open the asset management project" for a purchaser once approved); the set-up
+  guide (`/assets/guide`: steps for the home place's country, US fallback, agreement v1, and the
+  application). Where no approved body covers you, the page says so and points to the guide
+  (owner, 4 Dec: none in Australia at launch). Code: `features/assets/*`, `components/assets/*`,
+  `services/holding.ts`, `domain/holding{,Guides}.ts`, `styles/ux/assets.css`.
+  - Checked: svelte-check, eslint, prettier, boundaries, sizes, ux-map; a preview build against
+    the live gateway as maya_k at 390, light and dark (list and guide). The body page isn't seen
+    yet: live has no holding body, and applying from a demo account would put a fake one on the
+    live network. Check it on a local seed (`scripts/cloud-seed.sh`) or after a real application.
+- **In flight (`claude/assets-0138`, worktree wt-a138, network reset):** ADR 0138 backend:
+  borrowing for a space with a named custodian, the `Loans` index, `my_loans` / `space_loans` /
+  `loan_flags`, manager-signed returns, `WriteOffLoan` after 30 days overdue by vote, inventory
+  `lost`. Scenario `loans` written; running with `asset_requests`.
+- **Still to build (assets):** Assets tab tables (assets, asset management, funds), the asset
+  management project's inventory, funds and requests, the project Assets tab, request / fund /
+  hand-over / return / donate sheets with overdue warnings and flags, the private My assets page in
+  More, the feed fund bar; then demo asset data (phase 5) and payments (phase 6, Stripe, needs
+  the owner's account). Not designed yet: a private event's loans falling due when it ends.
+
+## START HERE (2026-12-03, late night Melbourne): assets phases 2–3 live (PR #424, network reset)
+- **Live (PR #424, merged 10:41 pm; seed back on the new hashes 10:54 pm):** holding bodies,
+  assets and funds are recorded on the network (ADR 0136, `docs/plans/ASSETS.md` "As built").
+  Directory `uhC0k41FqYR_…` and project `uhC0kSjzkRhW…` are new; conversation is unchanged.
+  - A body's approval is an open-ended network vote with a week's grace before freezing.
+  - Once approved, a purchaser opens its asset management project (`holding/open_holding_project`
+    links the body to the project's listing; `get_holding` returns `project`).
+  - The feed index puts the fund under way with the soonest deadline on a card (`fund`,
+    `services/archive/src/funds.rs`; UI type `FundLine`). Nothing draws it yet (phase 4).
+  - Checked: scenarios `assets` (20 min), `asset_funds`, `asset_requests` locally; `archive`
+    unit tests; clippy on the changed crates; sizes and boundaries; CI green.
+- **Reseeded** (about 11–11:50 pm) with `tests/e2e/demo-economy.mjs`: 22 of 25 parts first time,
+  the same 17 indexed items as on 2 Dec (the kitchen again stops in Distribution Plan). Redone
+  by hand: the DMs, the "Skatepark crew" group chat and the three service requests (jun_l twice,
+  ngaio_t). **Lesson:** a service's members get the Requests inbox, not "Request", so book as a
+  non-member (priya_r and dee_m are members of the rubbish service now). The scratchpad's
+  `founders.cjs` needed the agreement tick at log-in (it now ticks it); it named everyone, the
+  founders vouched maya_k, tomas_b, priya_r, sam_w, ngaio_t (Full, volunteered as moderators);
+  jun_l and dee_m are unvouched again (weekly vouch limit). Smoked as maya_k at 390, light and
+  dark: Global feed with 33 cards, no page errors.
+- **No holding body at launch (owner, 4 Dec):** with no approved body for a person's area, adding
+  an asset or fund points them to starting one (`docs/plans/ASSETS.md`). Owner: low usage for a
+  couple of days, so take it easy.
+- **Next (assets phase 4, UI):** left-rail Assets tables, set-up guide by country, holding body
+  page (apply, Support/Oppose, purchasers, "Open the asset management project" founding it the
+  way the Network software is founded), inventory and funds, request/fund/hand-over/donate
+  sheets, the feed fund line. Mockups approved 3 Dec: https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD.
+- **The owner and their wife need to set usernames again** (the reset cleared hosted names).
+
+## START HERE (2026-12-03, night Melbourne): owner fixes, 10-photo posts, rail tabs and full-screen photos live
+- **Live (PR #426, merged 7:28 pm):** the activity rail opens every time. A project's picture
+  reached `ScopePictures.ofHash` as raw bytes; the throw inside the shell's reactive update froze
+  it, so clicks did nothing after the first scroll. `services/activityRail.ts` converts the hash
+  and `ofHash` no longer throws. Also: map distances from your saved pin, About tabs hide with the
+  bars and a tab change scrolls to the top, session cards' time column fits "10:00 AM". Live smoke
+  at 1280: 8/8 rail toggles, no page errors.
+- **Live (PR #427, merged 7:52 pm):** posts hold 10 photos (coordinator `media::PHOTOS_MAX`, no
+  reset), feed grid shows four with "+N", the viewer slides and has a thumbnail strip, rail tabs
+  are dock-style icons with count badges (mockup https://claude.ai/artifact/6y93tZTjYxWUkCzyc2fo9B,
+  option A for both, owner-approved). Live: maya_k's 6-photo post shows 4 tiles, "+2", strip of 6.
+- **Live (PR #428, merged 8:56 pm):** the full-screen viewer has a solid black backdrop (the page
+  showed through), sizes each picture to fit the screen (up to 4× for small ones), shows profile
+  photos as circles, and a profile's cover opens full screen too. Fixes #427's error on closing a
+  post's viewer (it read `.url` of null while sliding out; the viewer now stays mounted). maya_k
+  now has a demo photo and cover for checking this. Note: browser tests skip the crop sheet
+  (`navigator.webdriver`), so uploads in Playwright save straight away.
+- **Assets PR #424:** merged later that night (see above).
+- Lesson: `vite preview` must be restarted after each `npm run build`, or the page fails to load
+  its chunks.
+
+## START HERE (2026-12-03, evening Melbourne): desktop log-in hang fixed (ADR 0137)
+- **The red Linux desktop smoke on main since 2 Dec ~1 pm was real, not the live network.** It failed
+  again on a re-run with the seed up 4.7 h. The app log showed `Restore orchestrator stopped due to an
+  error ... database is locked`: Holochain stops a restore at its first error until a conductor
+  restart, and since ADR 0128 the log-in waits for the restore with no fallback, so it hung for good.
+  Fix: `claude/fix-desktop-restore` patches vendored `holochain` to retry the orchestrator every 5 s
+  while the app is `AwaitingRestore` (ADR 0137, `vendor/README.md`). The gateway gets the same fix.
+- The earlier lesson below ("don't trust a red desktop smoke during merges") still holds, but read the
+  app log for `Restore orchestrator stopped` before blaming the network.
+- Checked: `cargo check -p holochain`, the `restore` scenario, the desktop workflow run on demand on
+  the branch.
+
+## START HERE (2026-12-03, afternoon Melbourne): asset holding approved, build started
+- **Assets (ADR 0136, accepted):** the owner approved the mockups
+  (https://claude.ai/artifact/CYDs5cb9U3s2Fi1QLHvQoD); the feed fund line is the thin bar under
+  the line. Agreement draft `docs/legal/HOLDING_AGREEMENT.md`. Build plan `docs/plans/ASSETS.md`.
+- **Phase 1 done:** `crates/sp_asset` (pure rules, 11 tests; no zome uses it yet, no hash change).
+- **Phases 2–3 on `claude/assets-records`** (one PR, so the dev network resets once; directory
+  and project hashes change, conversation doesn't): directory `holding_integrity` + `holding`
+  coordinator (apply, Support/Oppose, purchasers as a chain of snapshots, standing with a 7-day
+  application vote); project records in `project_integrity` (Asset, Fund, Donation, Receipt,
+  HandOver) with decisions as `ProposalKind::Asset`, filed through `governance::propose`
+  (mirrors and personal requests through `asset_write.rs`); new `assets` coordinator (record,
+  start fund, record payment, receipt, hand-over, inventory and funds with stage and bar).
+  Scenarios `assets.rs` (holding bodies), `asset_funds.rs`, `asset_requests.rs`: all three pass
+  locally (3 Dec, ~12–20 min each); PR #424's fast check is green. Not merged yet: the network
+  resets once, when the rest of phase 3 is in. Design notes: `docs/plans/ASSETS.md` "As built".
+- **Lesson:** in a scenario, wait (`settle`) after any record another agent's next record cites
+  (a body before marks, each purchaser change before the next), or validation can't find it.
+- **Still to do in phase 3:** request flow (both halves, first to pass, hand-over and return),
+  write-offs, resize/surplus refunds, frozen-body transfers, AM project auto-created on approval,
+  index summaries for feed cards. Then UI, demo seed, Stripe Connect.
+- Owner's rules for assets: private events request on the same terms as everyone; only the
+  founder removes purchasers or hands over the founder role; donate from every fund row and feed
+  card; donations can be shared as posts quoting the fund with its bar.
+
+## START HERE (2026-12-03, ~1 am Melbourne): founders, About and Network, log-in agreement
+- **Merged:** #411 (the agreement says members vote on reported posts: "no moderator hides posts", owner;
+  `AGREEMENT_VERSION` 2), #412 (LAUNCH.md: the first two accounts are founders; the launch starts fresh, nothing
+  transfers), #413 (About and Network slide their bars away on scroll), #414 (log-in shows the agreement on a device
+  that hasn't accepted the current version; tests tick it with `agreeIfAsked`), #415 (`GET /founding-key`: the
+  seed's archivist key), #416 (About mockup A: tabs as a dock with icons, card definitions written for the cards;
+  Network counts always-on computers, heard in 150+ of the last 168 hours, with a goal of 10, owner's number).
+- **Mockup approved:** https://claude.ai/artifact/6G5s9UkL4Xt41BaMyFWFre (About A; Network with 10, not 3).
+- **Founders (ADR 0135), on `claude/launch-dna`, NOT merged:** it's an integrity change, so it merges with the
+  launch reset. The launch DNA names the seed's key (`founding_key`) and `founding_seats: 2`; the seed seats the
+  first two browser sign-ups (`identity.give_founding_seat`, from `/account/open` signup); integrity counts seats on
+  the seed's own chain; `StandingProof::Seat`. Scenario `tests/scenarios/tests/founding.rs`. Still to do on that
+  branch before launch: write the key from `/founding-key` into `dnas/directory/dna.yaml`, drop the test founders
+  and the three `wipe` markers, run `scripts/check-dna-hashes.sh --write`.
+- **Launch reset still to build:** chats checking the invitation at join (D5 gap 1), deactivation's reader rules
+  (D2), blocking's `Block` entry (ADR 0133). Owner: nothing transfers at launch, so the migration driver is for the
+  first reset after launch.
+- **Tomorrow with the owner:** the asset-holding discussion (LAUNCH.md §6a; questions in the chat of 3 Dec).
+
 ## START HERE (2026-12-02, midnight Melbourne): owner's decisions, sign-up agreement live, desktop smoke lesson
 - **Owner approved** blocking, terms and leaving (ADR 0133 accepted), with one change: the agreement says **"no
   threats and no harassment", never "hate"** (too broad, a door to censorship). Distribution rules approved,

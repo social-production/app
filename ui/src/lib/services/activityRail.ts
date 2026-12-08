@@ -40,7 +40,7 @@ interface GlanceWire {
     description: string;
     mode: CharterMode;
     subtype: string;
-    picture?: string | null;
+    picture?: Uint8Array | null;
   } | null;
   am_member: boolean;
   phase: string;
@@ -159,7 +159,8 @@ async function railProject(seed: string): Promise<RailProject | null> {
     creator: hashToString(project.creator),
     mode: project.charter.mode,
     subtype: project.charter.subtype,
-    picture: project.charter.picture ?? null,
+    // The wire gives the hash's bytes; cards look pictures up by its text form.
+    picture: project.charter.picture ? hashToString(project.charter.picture) : null,
     amMember: project.am_member,
     phase: project.phase,
     phaseLabel: (id) => t(labels.get(id) ?? id),

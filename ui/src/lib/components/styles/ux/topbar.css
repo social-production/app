@@ -172,3 +172,9 @@
 .shell.shell-chrome-slid .create-fab-shell:not(.menu-open) {
   transform: translateY(var(--shell-bottom-nav-base));
 }
+
+/* The About page's sticky tabs slide away with the bars too, and come back with them (owner,
+   2026-12-03). */
+.shell.shell-chrome-slid .about-page .tab-row {
+  transform: translate3d(0, calc(-100% - var(--topbar-height, 56px) - 24px), 0);
+}

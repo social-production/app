@@ -4,6 +4,7 @@
   import { page } from '$app/state';
 
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
+  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import RailCleared from '#lib/components/rail/RailCleared.svelte';
   import RailHistory from '#lib/components/rail/RailHistory.svelte';
   import RailRow from '#lib/components/rail/RailRow.svelte';
@@ -46,13 +47,21 @@
   const tabs = $derived([
     {
       id: 'coming' as Tab,
+      icon: 'calendar',
       label: t('Coming up'),
       count: activities.length,
       hot: activities.some(unseen),
     },
-    { id: 'votes' as Tab, label: t('Votes'), count: votes.length, hot: votes.length > 0 },
+    {
+      id: 'votes' as Tab,
+      icon: 'check',
+      label: t('Votes'),
+      count: votes.length,
+      hot: votes.length > 0,
+    },
     {
       id: 'requests' as Tab,
+      icon: 'message',
       label: t('Requests'),
       count: help.length + requests.length,
       hot: help.some(unseen) || requests.some(unseen),
@@ -84,11 +93,16 @@
         role="tab"
         aria-selected={tab === tb.id}
         class:on={tab === tb.id}
+        aria-label={tb.count > 0 ? `${tb.label}, ${tb.count}` : tb.label}
         onclick={() => (tab = tb.id)}
-        >{t(tb.label)}{#if tb.count > 0}<span class="rail-tab-count" class:hot={tb.hot}
-            >{tb.count}</span
-          >{/if}</button
       >
+        <!-- The dock's look (mockup option A, owner 2026-12-03): icon, its count on the corner. -->
+        <span class="rail-tab-icon">
+          <ToolbarIcon name={tb.icon} />
+          {#if tb.count > 0}<span class="rail-tab-count" class:hot={tb.hot}>{tb.count}</span>{/if}
+        </span>
+        <span class="rail-tab-label">{tb.label}</span>
+      </button>
     {/each}
   </div>
 
