@@ -26,7 +26,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 **B. The launch reset (`claude/launch-dna`, merge only when the owner says "launch")**
 1. Founding seats: the first two accounts become founders, and no founders are written into the
    code. Built; hashes recorded.
-2. Blocking a person: the private `Block` entry (ADR 0133). **Reset.**
+2. Blocking a person: the private `Block` entry (ADR 0133). **Reset.** Built on `claude/launch-dna`
+   (entry, `block`/`unblock`/`my_blocks`, folding in chats, comments and feeds, Settings list).
 3. Chats check the invitation when someone joins (D5 gap 1). **Reset.**
 4. Deactivation's reader rules (D2). **Reset.**
 5. The test `wipe` markers go. Done on the branch.
