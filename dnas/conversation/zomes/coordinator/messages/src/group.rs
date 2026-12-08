@@ -4,7 +4,7 @@
 
 use hdk::prelude::*;
 use messages_integrity::{
-    EntryTypes, Invite, Leave, LinkTypes, Manager, Picture, Removal, Title, PICTURE_MAX,
+    admitted, Admission, EntryTypes, Invite, Leave, LinkTypes, Manager, Picture, Removal, Title, PICTURE_MAX,
 };
 use sp_core::conversation::{check_title, ChatKind, MEMBERS_MAX};
 
@@ -73,6 +73,26 @@ pub fn start_chat(input: StartInput) -> ExternResult<()> {
         }
     }
     invite(&chat, input.members, None)
+}
+
+/// The membrane proof `agent` joins this chat with (SEEDLESS D5): your signature over the chat
+/// and them, from a manager (the creator of a direct chat). It travels in the inbox invitation.
+#[hdk_extern]
+pub fn admit(agent: AgentPubKey) -> ExternResult<SerializedBytes> {
+    let chat = load()?;
+    let by = if chat.me == chat.creator && chat.kind == ChatKind::Direct {
+        None
+    } else {
+        chat.my_authority()?
+    };
+    let seed = dna_info()?.modifiers.network_seed;
+    let signature = sign(chat.me.clone(), admitted(&seed, &agent))?;
+    let admission = Admission {
+        inviter: chat.me,
+        by,
+        signature,
+    };
+    SerializedBytes::try_from(admission).map_err(|e| wasm_error!(e))
 }
 
 /// web's `rename_group_conversation`.

@@ -8,6 +8,7 @@ export {
   type AccountStep,
 } from './account.ts';
 export {
+  admitWith,
   clonedSeeds,
   commonsCell,
   conversationCell,

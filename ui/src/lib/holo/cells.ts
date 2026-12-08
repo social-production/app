@@ -10,6 +10,11 @@ import { spaceInSeed, tagSpace } from './spaces.ts';
  * sharing one lookup keeps them from cloning it twice. */
 const known = new Map<string, Promise<CellId>>();
 
+/** Each chat's admission from its invitation, by seed: the proof a joiner clones it with. */
+const admissions = new Map<string, Uint8Array>();
+export const admitWith = (seed: string, proof: Uint8Array): void =>
+  void admissions.set(seed, proof);
+
 /**
  * The person's cell for one project. Public projects, events and help requests all live in
  * one shared network, the commons (ADR 0065): the project role's base cell, which every
@@ -84,6 +89,7 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
   const existing = (await ws.appInfo())?.cell_info[role]?.find(
     (c) => c.type === CellType.Cloned && c.value.dna_modifiers.network_seed === networkSeed,
   );
+  const proof = admissions.get(networkSeed);
   let cellId: CellId;
   if (existing?.type === CellType.Cloned) {
     cellId = existing.value.cell_id;
@@ -92,6 +98,7 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
       ws.createCloneCell({
         role_name: role,
         modifiers: { network_seed: networkSeed },
+        ...(proof ? { membrane_proof: proof } : {}),
         name: title.slice(0, 100),
       }),
     );

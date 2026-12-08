@@ -3,6 +3,8 @@
 //! people they invited write there. The uncloned base cell is everyone's inbox: an `Inbox` link
 //! on a person's key carries an invitation (the chat's seed), encrypted to them.
 
+mod admission;
+pub use admission::{admitted, Admission};
 mod group;
 pub use group::{Manager, Picture, PICTURE_MAX};
 mod attachments;
@@ -239,8 +241,8 @@ pub fn network() -> ExternResult<Network> {
 }
 
 #[hdk_extern]
-pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
-    Ok(ValidateCallbackResult::Valid)
+pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
+    admission::self_check(&data)
 }
 
 #[hdk_extern]
@@ -282,6 +284,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 invalid("only the link's author can remove it")
             }
         }
+        FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
+            membrane_proof,
+            action,
+        }) => admission::validate_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }

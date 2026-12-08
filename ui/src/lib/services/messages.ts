@@ -8,6 +8,7 @@ import type {
   NewChat,
 } from '#lib/domain/messages.ts';
 import {
+  admitWith,
   callCell,
   callZome,
   conversationCell,
@@ -28,6 +29,7 @@ interface InvitationWire {
   from: AgentPubKey;
   seed: string;
   at: number;
+  proof: Uint8Array | null;
 }
 
 interface SummaryWire {
@@ -67,6 +69,7 @@ const chat = async <T>(seed: string, fn: string, payload?: unknown): Promise<T> 
 /** Everything in your inbox, each once: chat and private-event seeds (ADR 0043, 0061). */
 export async function inboxInvitations(): Promise<{ seed: string; from: string; at: number }[]> {
   const wire = await inbox<InvitationWire[]>('inbox');
+  for (const i of wire) if (i.proof) admitWith(i.seed, i.proof);
   return wire.map((i) => ({ seed: i.seed, from: hashToString(i.from), at: i.at }));
 }
 
@@ -119,12 +122,8 @@ export async function chatSummary(seed: string, invitedAt: number): Promise<Chat
   };
 }
 
-/**
- * Start a chat (web's start_direct_conversation / create_group_conversation): clone it,
- * invite everyone, send each of them (and yourself, for your other devices) the seed through
- * the inbox, then post the first message (a service request posts its own, ADR 0076).
- * Returns the chat's id.
- */
+/** Start a chat (web's start_direct/create_group_conversation): invite everyone, send each
+ * (and yourself, for your other devices) the seed, then post the first message. Returns its id. */
 export async function startChat(
   kind: ChatKind,
   members: string[],
@@ -136,9 +135,7 @@ export async function startChat(
   const me = await myAgent();
   const seed = given ?? newChatSeed(me, kind);
   await chat<null>(seed, 'start_chat', { members: members.map(stringToHash), title });
-  for (const to of [me, ...members]) {
-    await inbox<null>('send_invite', { to: stringToHash(to), seed });
-  }
+  for (const to of [me, ...members]) await invite(seed, to, to !== me);
   if (body !== null) await postChatMessage(seed, body, null);
   return seed;
 }
@@ -200,7 +197,13 @@ export async function renameGroup(seed: string, title: string): Promise<void> {
 /** web's add_group_member: invite them in the chat, then send them its seed. */
 export async function addGroupMember(seed: string, agent: string): Promise<void> {
   await chat<null>(seed, 'add_member', stringToHash(agent));
-  await inbox<null>('send_invite', { to: stringToHash(agent), seed });
+  await invite(seed, agent, true);
+}
+
+/** Send `to` the chat's seed through the inbox, with the admission they join with (D5). */
+async function invite(seed: string, to: string, admit: boolean): Promise<void> {
+  const proof = admit ? await chat<Uint8Array>(seed, 'admit', stringToHash(to)) : null;
+  await inbox<null>('send_invite', { to: stringToHash(to), seed, proof });
 }
 
 export async function removeGroupMember(seed: string, agent: string): Promise<void> {

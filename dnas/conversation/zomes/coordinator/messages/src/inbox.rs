@@ -17,6 +17,9 @@ pub struct InviteInput {
     pub to: AgentPubKey,
     /// The chat's (or private event's) clone network seed.
     pub seed: String,
+    /// The chat's `admit` for them, which they join with (none for a private event).
+    #[serde(default)]
+    pub proof: Option<SerializedBytes>,
 }
 
 /// A chat someone invited you to (you included: your own chats are in your inbox too).
@@ -25,7 +28,12 @@ pub struct Invitation {
     pub from: AgentPubKey,
     pub seed: String,
     pub at: Timestamp,
+    /// The membrane proof to join the chat with, from any invitation that carried one.
+    pub proof: Option<SerializedBytes>,
 }
+
+/// What an invitation seals: the seed and, for a chat, the admission.
+type Sealed = (String, Option<SerializedBytes>);
 
 fn inbox_only() -> ExternResult<()> {
     match network()? {
@@ -43,11 +51,8 @@ pub fn send_invite(input: InviteInput) -> ExternResult<()> {
         return Err(guest("That isn't a chat or a private event."));
     }
     let me = agent_info()?.agent_initial_pubkey;
-    let sealed = ed_25519_x_salsa20_poly1305_encrypt(
-        me.clone(),
-        input.to.clone(),
-        input.seed.into_bytes().into(),
-    )?;
+    let plain = ExternIO::encode::<Sealed>((input.seed, input.proof)).map_err(|e| wasm_error!(e))?;
+    let sealed = ed_25519_x_salsa20_poly1305_encrypt(me.clone(), input.to.clone(), plain.0.into())?;
     let tag = ExternIO::encode(sealed).map_err(|e| wasm_error!(e))?.0;
     if tag.len() > INBOX_TAG_MAX {
         return Err(guest("That chat's name is too long to send."));
@@ -56,11 +61,11 @@ pub fn send_invite(input: InviteInput) -> ExternResult<()> {
     Ok(())
 }
 
-fn open(me: &AgentPubKey, from: &AgentPubKey, tag: &[u8]) -> Option<String> {
+fn open(me: &AgentPubKey, from: &AgentPubKey, tag: &[u8]) -> Option<Sealed> {
     let sealed: XSalsa20Poly1305EncryptedData = ExternIO(tag.to_vec()).decode().ok()?;
     let data = ed_25519_x_salsa20_poly1305_decrypt(me.clone(), from.clone(), sealed).ok()?;
-    let seed = String::from_utf8(data.as_ref().to_vec()).ok()?;
-    invitable(&seed).then_some(seed)
+    let (seed, proof): Sealed = ExternIO(data.as_ref().to_vec()).decode().ok()?;
+    invitable(&seed).then_some((seed, proof))
 }
 
 /// A chat seed, or a private event's (`<creator>.private|organized.<nonce>`).
@@ -81,15 +86,18 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
     )?;
     found.extend(links.into_iter().map(|l| (l.author, l.tag.0, l.timestamp)));
     found.sort_by_key(|(_, _, at)| *at);
-    let mut seen = BTreeSet::new();
-    Ok(found
-        .into_iter()
-        .filter_map(|(from, tag, at)| {
-            let seed = open(&me, &from, &tag)?;
-            seen.insert(seed.clone())
-                .then_some(Invitation { from, seed, at })
-        })
-        .collect())
+    let mut out: Vec<Invitation> = Vec::new();
+    for (from, tag, at) in found {
+        let Some((seed, proof)) = open(&me, &from, &tag) else {
+            continue;
+        };
+        match out.iter_mut().find(|i| i.seed == seed) {
+            // Your note to yourself may come first; the inviter's carries the admission.
+            Some(first) => first.proof = first.proof.take().or(proof),
+            None => out.push(Invitation { from, seed, at, proof }),
+        }
+    }
+    Ok(out)
 }
 
 /// Invitations you sent yourself, from your own chain (shown before gossip).

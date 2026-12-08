@@ -28,7 +28,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    code. Built; hashes recorded.
 2. Blocking a person: the private `Block` entry (ADR 0133). **Reset.** Built on `claude/launch-dna`
    (entry, `block`/`unblock`/`my_blocks`, folding in chats, comments and feeds, Settings list).
-3. Chats check the invitation when someone joins (D5 gap 1). **Reset.**
+3. Chats check the invitation when someone joins (D5 gap 1). **Reset.** Built on `claude/launch-dna`:
+   a signed `Admission` is the chat's membrane proof (SEEDLESS D5).
 4. Deactivation's reader rules (D2). **Reset.**
 5. The test `wipe` markers go. Done on the branch.
 6. Distribution rules in the Distribution plan: first come, lottery, equal shares, open commons,

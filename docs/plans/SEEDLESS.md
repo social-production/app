@@ -240,6 +240,7 @@ Android can add "help while charging" later.
   - **Already true:** each chat is its own network that only its members join. The archivist and the guest reader never hold chats (`public.rs`).
   - **Gap 1, joining (to fix):** the membrane isn't checked when someone joins (ADR 0043). Anyone who learned a chat's secret seed could join and read it.
   - **Fix for gap 1:** a membrane proof, the invitation, checked at genesis. This is a conversation integrity change, so it means a conversation reset.
+  - **Built on `claude/launch-dna` (2026-12-08):** the proof is an `Admission`, a manager's signature over the chat's seed and the joiner's key (the chat's `admit`), carried in the encrypted inbox invitation. Genesis checks the signature on the joiner's device; peers check it again on the joiner's `AgentValidationPkg`, with the inviter's right to invite (`chat_admission` scenario). Still open: someone removed from a group keeps their admission, so a modified node could still sync the chat (the app stops showing it).
   - **Gap 2, hosted accounts:** browser accounts keep their keys and chats on the seed, so the operator could read them. Moving to a desktop or phone ends that.
   - **Later:** invitations sent by remote call when the recipient is online, to hide who invited whom.
 
