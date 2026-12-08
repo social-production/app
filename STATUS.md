@@ -204,11 +204,17 @@ frames under `project/*.dc.html`).
   needs an invitation…") instead of joining. **Local seed:** `messages.mjs` passes (DMs, groups,
   invited joins), and an outsider opening a group's link gets no clone (Messages ignores a chat it
   doesn't list) and can still start chats afterwards.
-- **Lesson (local seeds):** the dev founders' first log-ins are restores and only work while the
-  people index is empty. Once anyone else has signed up, a founder with no profile gets "No account
-  with this phrase" (ADR 0128, same on main). Sign the founders in first, or restart the seed.
-- Still to do before "launch": the B6 UI at 390px on a local seed; the desktop's Stripe polling
-  (no reset).
+- **Gap (local seeds, same on main since ADR 0128):** the dev founders can't log in on a fresh
+  seed at all. A log-in only restores, and a never-used phrase has no history anywhere, so the
+  restore answers 503 "still on its way" for ever (or 404 once anyone else has a profile). So
+  every browser test that starts with `signInFounders` (chat, governance, event-flow,
+  demo-content, demo-economy…) can't run on a fresh seed. Use `signUp` accounts (everyone
+  votes), or add a dev-only way to create the founders' accounts from their phrases.
+- **B6 on a local seed (390px, light and dark):** the wizard's "How is it shared?" step, the
+  review, and Take part's share card (before asking, then "You're number 1") all read well. Doing
+  it found a bug on main too: second-phase plans never passed in proposal-born projects. Fixed
+  in #453 (merged into this branch), after which the whole flow passes.
+- Still to do before "launch": the desktop's Stripe polling (no reset).
 
 ## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
 - **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the
