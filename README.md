@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Payment options per holding body (PR #447, 8 Dec 2026, 4:48 pm Melbourne; no reset):** a body
+  lists any of a Stripe link, a PayPal link, another payment page and bank details when it applies;
+  its founder and purchasers change them on its page; Donate shows each one set (ADR 0140).
 - **Assets › Mine and the rail's Assets row (PR #445, 8 Dec 2026, 4:24 pm Melbourne; no reset):**
   a private first tab: what's with you, what waits for a vote, the bodies you buy for, and your
   named donations. It opens there when you have anything. The left rail lists Assets under

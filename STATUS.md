@@ -183,7 +183,15 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## Update (2026-12-08, ~5 pm Melbourne): payment options per holding body (PR, no reset)
+## Update (2026-12-08, ~4:55 pm Melbourne): payment options live (PR #447, merged 4:48 pm, no reset)
+- UI live 4:48 pm. Smoked live as maya_k at 390 dark: the set-up guide's form shows the four payment
+  fields and refuses a non-Stripe address in the Stripe field. The body page and Donate need an
+  approved body, which live doesn't have (checked with stubbed data before merging).
+- **Next (from LAUNCH.md's list):** define `--warning`; asset names for borrowers; the body's
+  insurance line and purchase counts; the in-app payment window and automatic confirmation
+  (ADR 0140 items 2–3); "Getting it there" (reset, on `claude/launch-dna`).
+
+## Update (2026-12-08, ~5 pm Melbourne): payment options per holding body (PR #447)
 - **Owner, 8 Dec:** a body lists its ways to be paid when it applies and its founder or purchasers
   change them from its page; Donate shows "either or both depending what they have set up".
 - Built: `domain/payOptions.ts` (Stripe link, PayPal link, another page, bank details; one
