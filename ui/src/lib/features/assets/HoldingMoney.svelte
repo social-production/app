@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { openPayment } from '#lib/services/holding.ts';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import DonateSheet from '#lib/components/assets/DonateSheet.svelte';
@@ -70,4 +71,9 @@
 {:else if assets}
   <p class="assets-soft">{t('No funds yet.')}</p>
 {/if}
-<DonateSheet fund={donating} body={donating ? body : undefined} onClose={() => (donating = null)} />
+<DonateSheet
+  fund={donating}
+  body={donating ? body : undefined}
+  onOpen={openPayment}
+  onClose={() => (donating = null)}
+/>

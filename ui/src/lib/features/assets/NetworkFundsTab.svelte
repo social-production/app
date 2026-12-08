@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { openPayment } from '#lib/services/holding.ts';
   import { t } from '#lib/i18n/index.ts';
   import FundRows from '#lib/components/assets/FundRows.svelte';
   import DonateSheet from '#lib/components/assets/DonateSheet.svelte';
@@ -25,5 +26,6 @@
 <DonateSheet
   fund={donating}
   body={donating ? (bodies.find((b) => b.id === donating?.holder) ?? null) : undefined}
+  onOpen={openPayment}
   onClose={() => (donating = null)}
 />

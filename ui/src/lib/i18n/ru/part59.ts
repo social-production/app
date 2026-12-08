@@ -53,4 +53,6 @@ export const part59: Record<string, string> = {
     'Добавьте пункты в устав, включая Vermögensbindung при ликвидации.',
   'At the Vereinsregister of your local Amtsgericht, through a notary.':
     'В Vereinsregister местного Amtsgericht, через нотариуса.',
+  'Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves.':
+    'Оплатили? Ваш код — {code}. Закупщики держателя сверят его с платежом и запишут его, и полоса сдвинется.',
 };
