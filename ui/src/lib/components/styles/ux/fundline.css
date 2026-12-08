@@ -1,0 +1,79 @@
+/* A feed card's fund under way (approved mockup "Feed", 3 Dec, "Bar under the line"); above
+   the card's link layer like the next session. */
+.shell .fund-line {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin-top: 6px;
+  color: var(--text-soft);
+  font-size: 14.5px;
+  text-decoration: none;
+}
+
+.shell .fund-line .fund-copy {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+}
+
+.shell .fund-line .fund-copy > span:first-of-type {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shell .fund-line svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shell .fund-line b {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.shell .fund-line .fund-give {
+  flex: none;
+  margin-left: auto;
+  color: var(--brand-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.shell .fund-line .fund-rail {
+  display: block;
+  overflow: hidden;
+  height: 3px;
+  margin: 2px 0 4px 28px;
+  border-radius: 2px;
+  background: var(--panel-border);
+}
+
+.shell .fund-line .fund-rail i {
+  display: block;
+  height: 100%;
+}
+
+.shell .fund-line .fund-low {
+  background: #e8846a;
+}
+
+.shell .fund-line .fund-mid {
+  background: var(--warning);
+}
+
+.shell .fund-line .fund-high {
+  background: #9cc95e;
+}
+
+.shell .fund-line .fund-full {
+  background: var(--brand);
+}

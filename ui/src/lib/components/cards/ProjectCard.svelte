@@ -9,6 +9,7 @@
   import FeedActions from './FeedActions.svelte';
   import FeedCardTop from './FeedCardTop.svelte';
   import FeedSurface from './FeedSurface.svelte';
+  import FundLine from './FundLine.svelte';
   import NextSession from './NextSession.svelte';
   import RepositoryRow from './RepositoryRow.svelte';
   import SignalStrip from './SignalStrip.svelte';
@@ -54,6 +55,7 @@
     {/if}
     <!-- The next session as a date tile, then the place and code as plain lines (option C + B). -->
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
+    {#if card.fund}<FundLine fund={card.fund} {href} />{/if}
     <CardFacts place={card.locationLabel} target={href} />
     {#if card.subtype === 'software'}<RepositoryRow id={card.id} />{/if}
     <FeedActions

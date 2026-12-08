@@ -183,6 +183,22 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~12:50 pm Melbourne): network-wide asset tables (`claude/assets-tables`, no reset)
+- **More › Assets** now has four tabs (approved mockups "Main" and "MainPhone"): **Assets** (every
+  asset management project's inventory in one table with search, type / status / group filters and
+  10-row pages; on a phone the managing project sits under the name), **Asset management** (each
+  project, its legal holder, asset and fund counts), **Holding bodies** (the list as before) and
+  **Funds** (every fund under way with Donate). On phones two tabs take short labels (Managers,
+  Holders) so all four fit at 390px. Read by `services/networkAssets.ts`: managers, then each
+  one's inventory and funds (few managers, so no index).
+- **Feed fund line** (mockup Feed, "Bar under the line"): project and event cards with a fund show
+  "<item> · raised of total", a Donate link (raising only) and a bar coloured by band; a funded
+  fund shows "funded, being bought". Donate opens the project's Assets tab with `?donate=<fund>`,
+  which opens the Donate sheet. `DonateSheet` moved to `components/assets` (body passed in).
+- **Checked:** svelte-check, lint, boundaries, sizes, ux-map; fake-data build screenshots at 390
+  light/dark and 1280 (tables, tabs, pager, feed fund line). Live has no holding body, so the
+  tables show their empty states there.
+
 ## Update (2026-12-08, ~12:15 pm Melbourne): #436 live (network reset), reseeded
 - **#436 merged 11:03 am** (loans, returns, write-offs, holding-body payment details, and their
   screens). Directory and project DNAs changed; the seed node was on the new network by 11:16 am

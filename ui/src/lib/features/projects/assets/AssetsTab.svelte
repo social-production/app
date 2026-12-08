@@ -1,7 +1,9 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
   import AssetRows from '#lib/components/assets/AssetRows.svelte';
+  import DonateSheet from '#lib/components/assets/DonateSheet.svelte';
   import FundRows from '#lib/components/assets/FundRows.svelte';
   import RequestRows from '#lib/components/assets/RequestRows.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
@@ -11,12 +13,13 @@
     type AssetRequestItem,
     type FundItem,
   } from '#lib/domain/assets.ts';
+  import type { HoldingBody } from '#lib/domain/holding.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
   import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
+  import { getHoldingBody } from '#lib/services/holding.ts';
 
-  import DonateSheet from './DonateSheet.svelte';
   import LoanSheet from './LoanSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RecordPaymentSheet from './RecordPaymentSheet.svelte';
@@ -46,6 +49,18 @@
   let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
   let paying = $state<FundItem | null>(null);
   let donating = $state<FundItem | null>(null);
+  let askedDonate = false;
+  let payee = $state<HoldingBody | null | undefined>(undefined);
+
+  $effect(() => {
+    const holder = donating?.holder;
+    payee = undefined;
+    if (holder)
+      getHoldingBody(holder).then(
+        (b) => (payee = b),
+        () => (payee = null),
+      );
+  });
   let loan = $state<AssetRequestItem | null>(null);
   let buyFor = $state(new Set<string>());
 
@@ -72,6 +87,10 @@
         funds = f;
         requests = r;
         loaded = true;
+        // A feed card's Donate opens here on that fund (`?donate=<fund>`).
+        const want = page.url.searchParams.get('donate');
+        if (want && !askedDonate) donating = f.find((x) => x.id === want) ?? null;
+        askedDonate = true;
       },
       (e: unknown) => {
         error = explain(e);
@@ -240,7 +259,7 @@
   onClose={() => (paying = null)}
   onDone={done}
 />
-<DonateSheet fund={donating} onClose={() => (donating = null)} />
+<DonateSheet fund={donating} body={payee} onClose={() => (donating = null)} />
 {#if manager}
   <LoanSheet
     request={loan}
