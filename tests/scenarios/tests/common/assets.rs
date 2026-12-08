@@ -248,4 +248,12 @@ pub struct RequestView {
     pub sent: Option<ActionHash>,
     pub received: Option<ActionHash>,
     pub handed_over: bool,
+    /// Both halves' signed hand-overs (only their ids are checked here).
+    #[serde(default)]
+    pub steps: Vec<StepView>,
+}
+
+#[derive(Deserialize, Debug)]
+pub struct StepView {
+    pub id: ActionHash,
 }
