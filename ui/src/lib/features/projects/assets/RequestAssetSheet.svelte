@@ -2,6 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import AssetPicker from '#lib/components/assets/AssetPicker.svelte';
+  import AssetSearchList from '#lib/components/assets/AssetSearchList.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import type { AssetItem, AssetRequestItem } from '#lib/domain/assets.ts';
   import { clashes, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
@@ -14,6 +15,7 @@
   } from '#lib/services/assetRequests.ts';
   import { assetRequests, inventory } from '#lib/services/assets.ts';
   import { explain } from '#lib/services/errors.ts';
+  import { networkAssets, type NetworkAsset } from '#lib/services/networkAssets.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
 
@@ -47,6 +49,24 @@
   let busy = $state(false);
   let error = $state<string>();
   let flags = $state<LoanItem[]>([]);
+  let mode = $state<'search' | 'browse'>('search');
+  let everything = $state<NetworkAsset[] | null>(null);
+  /** An asset chosen in search, ticked once its group's assets load. */
+  let wanted: string | null = null;
+
+  $effect(() => {
+    if (!open || mode !== 'search' || everything) return;
+    networkAssets().then(
+      (n) => (everything = n.assets),
+      () => (everything = []),
+    );
+  });
+
+  function choose(a: { id: string; manager: string }): void {
+    wanted = a.id;
+    manager = a.manager;
+    mode = 'browse';
+  }
 
   $effect(() => {
     if (!open) return;
@@ -75,6 +95,8 @@
       ([a, r]) => {
         assets = a.filter((x) => x.status === 'held');
         theirs = r;
+        if (wanted && assets.some((x) => x.id === wanted)) picked = { [wanted]: 1 };
+        wanted = null;
       },
       (e: unknown) => (error = explain(e)),
     );
@@ -157,18 +179,33 @@
       {t('No asset management project is open yet: an approved holding body opens one.')}
     </p>
   {:else}
-    <label class="as-field">
-      <span>{t('Asset management project')}</span>
-      <select bind:value={manager}>
-        <option value={null}>{t('Choose one')}</option>
-        {#each managers ?? [] as m (m.id)}
-          <option value={m.id}>{m.title} · {m.body.legalName}</option>
-        {/each}
-      </select>
-    </label>
+    <div class="as-field">
+      <SegmentedChoice
+        value={mode}
+        ariaLabel={t('How to find it')}
+        options={[
+          { value: 'search', label: 'Search all assets' },
+          { value: 'browse', label: 'Browse a group' },
+        ]}
+        onChange={(v) => (mode = v)}
+      />
+    </div>
+    {#if mode === 'search'}
+      <AssetSearchList rows={everything} onPick={choose} />
+    {:else}
+      <label class="as-field">
+        <span>{t('Asset management project')}</span>
+        <select bind:value={manager}>
+          <option value={null}>{t('Choose one')}</option>
+          {#each managers ?? [] as m (m.id)}
+            <option value={m.id}>{m.title} · {m.body.legalName}</option>
+          {/each}
+        </select>
+      </label>
 
-    {#if manager}
-      <AssetPicker {assets} {picked} onPick={(id, n) => (picked = { ...picked, [id]: n })} />
+      {#if manager}
+        <AssetPicker {assets} {picked} onPick={(id, n) => (picked = { ...picked, [id]: n })} />
+      {/if}
     {/if}
 
     <div class="as-field">

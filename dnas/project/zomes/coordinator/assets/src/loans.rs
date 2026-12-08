@@ -11,7 +11,7 @@ use sp_asset::loan::{days_overdue, space_key, state};
 use sp_governance::Verdict;
 
 use crate::decisions::{self, Decision};
-use crate::requests::hand_overs;
+use crate::handovers::hand_overs;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct LoanView {

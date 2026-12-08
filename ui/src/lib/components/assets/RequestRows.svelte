@@ -10,7 +10,8 @@
     /** Asset names by id, where this project holds them. */
     names: Map<string, string>;
     voteHref: (id: string) => string;
-    /** The manager opens a passed lend's hand-over and return (ADR 0138). */
+    /** Opens a passed request's hand-over: sent and back for the manager, received for the
+     * borrower (ADR 0136, 0138). */
     onLoan?: ((r: AssetRequestItem) => void) | undefined;
   }
 
@@ -44,9 +45,9 @@
               >{t('{n} overdue loan(s) elsewhere: a flag, not a block', { n: r.flags })}</small
             >
           {/if}
-          {#if onLoan && r.status === 'passed' && r.won && !r.useUp}
+          {#if onLoan && r.status === 'passed' && r.won}
             <button class="as-row-action" type="button" onclick={() => onLoan(r)}
-              >{t('Hand over or return')}</button
+              >{t('Hand-over')}</button
             >
           {/if}
         </td>

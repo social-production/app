@@ -1,0 +1,67 @@
+<script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
+  import { resolve } from '$app/paths';
+  import DonateSheet from '#lib/components/assets/DonateSheet.svelte';
+  import FundRows from '#lib/components/assets/FundRows.svelte';
+  import type { AssetItem, FundItem } from '#lib/domain/assets.ts';
+  import type { HoldingBody } from '#lib/domain/holding.ts';
+  import { inventory, projectFunds } from '#lib/services/assets.ts';
+  import { getProject } from '#lib/services/projects.ts';
+
+  /**
+   * A holding body's managers and money (approved mockup "Body", 3 Dec): its asset management
+   * project with how many assets it keeps and how many are out, then every fund it holds, each
+   * with Donate while it raises. Every dollar belongs to one fund; no balance is kept.
+   */
+  let { body }: { body: HoldingBody & { project: string } } = $props();
+
+  let title = $state('');
+  let assets = $state<AssetItem[] | null>(null);
+  let funds = $state<FundItem[]>([]);
+  let donating = $state<FundItem | null>(null);
+
+  $effect(() => {
+    const id = body.project;
+    getProject(id).then(
+      (p) => (title = p.charter?.title ?? ''),
+      () => undefined,
+    );
+    Promise.all([inventory(id), projectFunds(id)]).then(
+      ([a, f]) => ((assets = a), (funds = f)),
+      () => (assets = []),
+    );
+  });
+
+  const out = $derived((assets ?? []).filter((a) => a.lent > 0).length);
+</script>
+
+<h2>{t('Managers · {n} assets', { n: assets?.length ?? 0 })}</h2>
+<table class="as-table">
+  <thead>
+    <tr>
+      <th>{t('Asset management project')}</th>
+      <th class="num">{t('Assets')}</th>
+      <th class="num">{t('In use')}</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <a class="assets-link" href={resolve('/projects/[id]', { id: body.project })}
+          >{title || t('Asset management')}</a
+        >
+      </td>
+      <td class="num">{assets?.length ?? '…'}</td>
+      <td class="num">{assets ? out : '…'}</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>{t('Money')}</h2>
+<p class="assets-soft">{t('Every dollar belongs to one fund. No balance is kept.')}</p>
+{#if funds.length}
+  <FundRows {funds} onDonate={(f) => (donating = f)} />
+{:else if assets}
+  <p class="assets-soft">{t('No funds yet.')}</p>
+{/if}
+<DonateSheet fund={donating} body={donating ? body : undefined} onClose={() => (donating = null)} />

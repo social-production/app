@@ -109,6 +109,17 @@ async fn hand_over(pair: &Pair, m: &[ActionHash; 2], first: &(ActionHash, Action
         "both sides signed"
     );
     assert!(r.handed_over, "the manager's members confirmed it");
+    assert_eq!(r.steps.len(), 2, "the manager sees both signatures");
+    // The borrowing side reads the whole story on its own half too.
+    let asked: Vec<RequestView> = pair.call(ASKS, ASKS, "assets", "requests", ()).await;
+    let mine = asked
+        .iter()
+        .find(|r| r.id == first.0)
+        .expect("the requesting half");
+    assert!(
+        mine.sent.is_some() && mine.received.is_some(),
+        "the borrower sees the manager's sent"
+    );
 }
 
 async fn member(pair: &Pair, p: usize) -> ActionHash {

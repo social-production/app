@@ -1,3 +1,5 @@
+import type { HandOverStep } from './handOver.ts';
+
 /**
  * Assets, funds and requests in a project (ADR 0136). Money is in the currency's smallest unit
  * (cents); times are milliseconds.
@@ -63,6 +65,9 @@ export interface AssetRequestItem {
   /** The manager's "received back" hand-over, once signed. */
   returned: string | null;
   sent: string | null;
+  received: string | null;
+  /** Every signed hand-over of either half, oldest first. */
+  steps: HandOverStep[];
   /** A passed lend's `booked`, `out`, `overdue`, `returned` or `written_off`. */
   state: string | null;
   daysOverdue: number;

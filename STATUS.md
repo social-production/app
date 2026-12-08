@@ -183,7 +183,26 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## Update (2026-12-08, ~12:50 pm Melbourne): network-wide asset tables (`claude/assets-tables`, no reset)
+## Update (2026-12-08, ~1:40 pm Melbourne): hand-over, body money, search all assets (`claude/assets-handover`, no reset)
+- **Hand-over sheet** (mockup "Handover"): replaces LoanSheet for both sides. A timeline
+  (approved → sent → received → back with its group) shows who signed, when, notes and photos;
+  then this side's next step with a photo: the manager signs sent / it's back (or writes off from
+  30 days late), the **borrowing project now signs "received"** from its "With us" rows.
+- **Coordinator-only change (no DNA hash change):** `assets/src/handovers.rs`. A hand-over signed
+  on a mirrored half is linked from the requesting half too, and `requests` returns `steps` (side,
+  signer, time, note, photos) for both halves, so the borrower sees the manager's "sent".
+  Scenario `asset_requests` now checks the borrower's half sees both signatures. Hand-overs
+  signed before this change are only on the manager's side.
+- **Holding body page** (mockup "Body"): "Managers · N assets" (assets and how many are out) and
+  "Money" (every fund it holds, Donate while raising).
+- **Request sheet** (mockup "Request"): "Search all assets" / "Browse a group"; a search result
+  opens its group with the asset ticked.
+- **Not built from the boards:** "Getting it there" (collect / delivery / fund it) needs a new
+  request field, so a reset; the body's insurance line and purchase counts per purchaser.
+
+## Update (2026-12-08, ~1:05 pm Melbourne): network-wide asset tables live (PR #442, no reset)
+- **#442 merged 12:55 pm, live 12:56 pm.** Smoked as maya_k at 390: More › Assets opens on
+  Holders (no holding body on live yet) and all four tabs fit; the feed loads.
 - **More › Assets** now has four tabs (approved mockups "Main" and "MainPhone"): **Assets** (every
   asset management project's inventory in one table with search, type / status / group filters and
   10-row pages; on a phone the managing project sits under the name), **Asset management** (each

@@ -93,23 +93,24 @@ export async function recordGift(g: GiftInput): Promise<void> {
 }
 
 /**
- * The managing project signs a hand-over of request `request` (its own half) and proposes it:
- * `Sent` when the item leaves, `Returned` when it is back (ADR 0138: the manager alone
- * confirms a return).
+ * A side signs a hand-over of request `request` (its own half) and proposes it to its members:
+ * the manager `Sent` when the item leaves and `Returned` when it is back (ADR 0138: the manager
+ * alone confirms a return); the borrowing space `Received` when it arrives.
  */
 export async function signHandOver(
-  manager: string,
+  space: string,
   request: string,
-  side: 'Sent' | 'Returned',
+  side: 'Sent' | 'Received' | 'Returned',
   note: string,
+  photos: string[] = [],
 ): Promise<void> {
-  const cell = await cellFor(manager);
+  const cell = await cellFor(space);
   const hand_over = await callCell<ActionHash>(cell, 'assets', 'sign_hand_over', {
     request: stringToHash(request),
     side,
     membership: await membership(cell),
     note: note.trim(),
-    photos: [],
+    photos: photos.map(stringToHash),
   });
   await callCell<ActionHash>(cell, 'governance', 'propose', { Asset: { HandOver: { hand_over } } });
 }

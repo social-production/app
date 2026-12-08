@@ -6,6 +6,7 @@
 mod bodies;
 mod decisions;
 mod funds;
+mod handovers;
 mod loans;
 mod read;
 mod requests;
@@ -15,6 +16,7 @@ use project_integrity::{Asset, Donation, EntryTypes, Fund, HandOver, LinkTypes, 
 use space_scope::{enter, guest, touch, In};
 
 pub use funds::FundView;
+pub use handovers::StepView;
 pub use loans::LoanView;
 pub use read::{AssetView, PaymentView};
 pub use requests::RequestView;
@@ -82,9 +84,8 @@ pub fn post_receipt(call: In<Receipt>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn sign_hand_over(call: In<HandOver>) -> ExternResult<ActionHash> {
     let hand_over = enter(call)?;
-    let request = hand_over.request.clone();
-    let hash = create_entry(EntryTypes::HandOver(hand_over))?;
-    create_link(request, hash.clone(), LinkTypes::AssetHistory, ())?;
+    let hash = create_entry(EntryTypes::HandOver(hand_over.clone()))?;
+    handovers::link(&hand_over, &hash)?;
     touch()?;
     Ok(hash)
 }

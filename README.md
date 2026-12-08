@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Network asset tables (PR #442, 8 Dec 2026, 12:55 pm Melbourne; no reset):** More › Assets
+  has Assets, Asset management, Holding bodies and Funds tabs (search, filters, pages); feed cards
+  with a fund show its progress and Donate.
 - **Loans and how to pay (PR #436, 8 Dec 2026, 11:03 am Melbourne; network reset):** an asset
   management project lists what it has lent; its members sign each item handed over and back,
   and can vote to write off a loan 30 days overdue. Overdue loans flag (never block) the
