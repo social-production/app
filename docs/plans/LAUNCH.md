@@ -10,17 +10,18 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 `claude/launch-dna` with the launch reset. **Owner** = waits on the owner.
 
 **A. Assets: finish what the approved boards show**
-1. Mine tab and the left-rail Assets row: PR #445 (no reset).
+1. Mine tab and the left-rail Assets row: done (#445).
 2. Donating inside the app (ADR 0140, proposed). The donor pays the body's own Stripe link in an
    in-app window, and a purchaser's desktop confirms it with a read-only key. No reset.
-   **Owner:** Stripe links first, PayPal, or both.
+   Payment options per body (Stripe, PayPal, another page, bank details; the donor sees
+   whichever the body set up): done (#447). Still to build: the in-app window and auto-confirm.
 3. Getting it there: collect, delivery, or fund the delivery, on a request (board "Request").
    **Reset.**
-4. A body's page: its insurance line and how many purchases each purchaser made (board "Body").
-5. Asset names for borrowers on a project's Assets tab: today the borrower's half shows a
-   short id.
+4. A body's page: how many purchases each purchaser made: done (`claude/assets-polish`).
+   Its insurance line needs a new body field: **Reset** (B7).
+5. Asset names for borrowers on a project's Assets tab: done (`claude/assets-polish`).
 6. Private events borrowing assets: design first (mockup), then build.
-7. Russian for the rest of the asset screens (Mine is done).
+7. Russian for the rest of the asset screens: done (`claude/assets-polish`).
 8. Demo assets on the local dev network only (ADR 0139), so every state can be tested.
 
 **B. The launch reset (`claude/launch-dna`, merge only when the owner says "launch")**
@@ -32,7 +33,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 5. The test `wipe` markers go. Done on the branch.
 6. Distribution rules in the Distribution plan: first come, lottery, equal shares, open commons,
    rotation (§6; mockup approved). **Reset** if the rule is integrity data.
-7. Anything else that needs a reset: 3 above, and any asset fields found missing while building A.
+7. Anything else that needs a reset: A3, a holding body's insurance line (A4), and any asset
+   fields found missing while building A.
 8. After it: the owner and their wife sign up first. Then reseed the dev network only, never live
    (no demo data on the real network).
 
