@@ -2,6 +2,7 @@
 //! manage purchasers. Standing is replayed by every reader (`read.rs`), counting only marks by
 //! people whose votes count when they marked (not found to be bots, ADR 0118).
 
+mod keys;
 mod project;
 mod read;
 
@@ -131,4 +132,29 @@ pub fn get_holding(body: ActionHash) -> ExternResult<Option<BodyView>> {
 #[hdk_extern]
 pub fn open_holding_project(input: OpenProjectInput) -> ExternResult<ActionHash> {
     project::open(input)
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct KeyInput {
+    pub body: ActionHash,
+    /// A read-only restricted key from the body's own Stripe account.
+    pub key: String,
+}
+
+/// Seal the body's read-only payment key to each purchaser (ADR 0140). Returns how many.
+#[hdk_extern]
+pub fn set_payment_key(input: KeyInput) -> ExternResult<u32> {
+    keys::set(input.body, input.key)
+}
+
+/// The caller's own copy of the body's payment key, for the desktop's payment checks.
+#[hdk_extern]
+pub fn open_payment_key(body: ActionHash) -> ExternResult<Option<String>> {
+    keys::open(body)
+}
+
+/// Give purchasers who joined since the key was set their copy. Returns how many were sealed.
+#[hdk_extern]
+pub fn reshare_payment_key(body: ActionHash) -> ExternResult<u32> {
+    keys::reshare(body)
 }

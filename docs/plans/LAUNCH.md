@@ -37,7 +37,9 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    rotation (§6; mockup approved). **Reset.** Built on `claude/launch-dna` (ADR 0141): the rule
    in the plan, `Claims` links, the shared draw, the wizard step and the Take part card.
 7. The body's Stripe read-only key, sealed to each purchaser and held by every full node
-   (ADR 0140 item 3), so payment confirmation doesn't depend on the seed. **Reset.**
+   (ADR 0140 item 3), so payment confirmation doesn't depend on the seed. **Reset.** Built on
+   `claude/launch-dna`: `BodyKeys` links, set/open/reshare, the body page's Payment key section
+   (desktop only). The desktop's Stripe polling comes after, with no reset.
 8. Anything else that needs a reset: 3 above, and any asset fields found missing while building A.
 9. After it: the owner and their wife sign up first. Then reseed the dev network only, never live
    (no demo data on the real network).

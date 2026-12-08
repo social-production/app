@@ -53,6 +53,13 @@ What "inside the app" can mean without a network account:
      survives any one device or the seed going away, and a new purchaser gets it when any existing
      one next opens the app. It's a new private-to-purchasers record, so it ships with the launch
      reset.
+   - **Built (8 Dec, `claude/launch-dna`):** a `BodyKeys` link in the directory's holding zome,
+     from the body or a purchaser change to a purchaser on that list, written by a purchaser on
+     it; the tag is `(set_at, sealed key)`. `set_payment_key` seals to every current purchaser,
+     `open_payment_key` opens the caller's newest copy, `reshare_payment_key` seals the caller's
+     newest copy to purchasers who lack it (the body page calls it quietly on a desktop). The
+     key is never shown back; browsers don't get the section. Still to build: the desktop's
+     Stripe polling (`native/`) that uses it.
    - A purchaser who stops buying keeps the copy they already opened, so the body should roll the
      key in Stripe then (a read-only key can't move money); the app reseals the new key to the
      remaining purchasers.

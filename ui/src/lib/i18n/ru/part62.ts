@@ -63,4 +63,13 @@ export const part62: Record<string, string> = {
   'gets one': 'получает',
   waiting: 'ждёт',
   'and {n} more': 'и ещё {n}',
+  'Sealed to {n} purchasers.': 'Зашифровано для покупателей: {n}.',
+  'Payment key': 'Платёжный ключ',
+  'A read-only key is sealed to you, so this app can confirm Stripe payments.':
+    'Для вас зашифрован ключ только для чтения, поэтому приложение может подтверждать платежи Stripe.',
+  'Paste a restricted, read-only key from the body’s Stripe account. It is sealed to each purchaser; nobody else can read it.':
+    'Вставьте ограниченный ключ только для чтения из аккаунта Stripe организации. Он шифруется для каждого покупателя; никто другой его не прочтёт.',
+  'Restricted key': 'Ограниченный ключ',
+  'Replace the key': 'Заменить ключ',
+  'Seal the key': 'Зашифровать ключ',
 };

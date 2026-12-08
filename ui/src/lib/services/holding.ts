@@ -6,6 +6,7 @@ import {
 } from '#lib/domain/holding.ts';
 import {
   callZome,
+  inNativeApp,
   hashToString,
   stringToHash,
   type ActionHash,
@@ -133,4 +134,22 @@ export async function openHoldingProject(body: HoldingBody): Promise<string> {
     listing: stringToHash(listing),
   });
   return listing;
+}
+
+/** Whether this device can hold a body's payment key: only the desktop app (ADR 0140). */
+export const paymentKeyHere = (): boolean => inNativeApp();
+
+/** Seal the body's read-only Stripe key to every purchaser; returns how many copies. */
+export async function setPaymentKey(id: string, key: string): Promise<number> {
+  return holding<number>('set_payment_key', { body: stringToHash(id), key: key.trim() });
+}
+
+/** Whether a copy of the key is sealed to you (the key itself stays in the zome). */
+export async function havePaymentKey(id: string): Promise<boolean> {
+  return (await holding<string | null>('open_payment_key', stringToHash(id))) !== null;
+}
+
+/** Seal your copy to purchasers who joined since; quiet, on opening the body's page. */
+export async function resharePaymentKey(id: string): Promise<number> {
+  return holding<number>('reshare_payment_key', stringToHash(id));
 }

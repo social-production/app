@@ -5,6 +5,7 @@
 //! people who can spend from its bank account, are a chain of snapshots (`purchasers.rs`).
 //! Records are never updated or deleted.
 
+mod keys;
 mod purchasers;
 
 use hdi::prelude::*;
@@ -67,6 +68,9 @@ pub enum LinkTypes {
     /// A body → its asset management project's directory listing, by a purchaser once the
     /// body is approved. Readers take the earliest by someone who was a purchaser.
     BodyProject,
+    /// A body or its purchaser change → a purchaser; tag: the body's read-only payment key
+    /// sealed to them (ADR 0140 item 3).
+    BodyKeys,
 }
 
 #[hdk_extern]
@@ -167,6 +171,7 @@ fn validate_link(
             }
             valid()
         }
+        LinkTypes::BodyKeys => keys::validate(action),
         LinkTypes::BodyProject => {
             if !tag.is_empty() || action.target_address.clone().into_action_hash().is_none() {
                 return invalid("a body's project link points at a listing, with no tag");

@@ -89,3 +89,33 @@
   background: var(--panel);
   color: var(--text-main);
 }
+
+/* A purchaser's sealed payment key (ADR 0140 item 3). */
+.shell .hb-key {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0;
+}
+.shell .hb-key input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--text-main);
+  padding: 0 12px;
+}
+.shell .hb-key button {
+  flex: none;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 600;
+}
+.shell .hb-key button:disabled {
+  opacity: 0.5;
+}
