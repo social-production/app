@@ -1,5 +1,5 @@
 //! Joining a chat needs its invitation (SEEDLESS D5 gap 1): knowing the seed isn't enough. A
-//! joiner with no admission, or one they signed themselves, is turned away at genesis; the
+//! stranger with no admission, or one they signed themselves, is turned away at genesis; the
 //! creator's admission lets them in, and the app's own `admit` makes one that works.
 
 use holo_hash::AgentPubKeyB64;
@@ -22,6 +22,10 @@ async fn only_the_invited_join_a_chat() {
     let mut conductors = SweetConductorBatch::standard(2).await;
     let ann = SweetAgents::one(conductors[0].keystore()).await;
     let bob = SweetAgents::one(conductors[1].keystore()).await;
+    // Strangers on Bob's conductor: a refused join still registers its cell, so each refusal
+    // uses its own agent and app.
+    let eve = SweetAgents::one(conductors[1].keystore()).await;
+    let mal = SweetAgents::one(conductors[1].keystore()).await;
     let seed = format!(
         "{}.direct.abcdefghijklmnopqrstuv",
         AgentPubKeyB64::from(ann.clone())
@@ -36,6 +40,12 @@ async fn only_the_invited_join_a_chat() {
         .setup_app_for_agent("sp", bob.clone(), std::slice::from_ref(&inbox))
         .await
         .expect("bob installs");
+    for (id, agent) in [("eve", &eve), ("mal", &mal)] {
+        conductors[1]
+            .setup_app_for_agent(id, agent.clone(), std::slice::from_ref(&inbox))
+            .await
+            .expect("a stranger installs");
+    }
 
     let ann_chat = conductors[0]
         .create_clone_cell(&app, join(&seed, inbox.dna_hash().to_string(), None))
@@ -43,18 +53,18 @@ async fn only_the_invited_join_a_chat() {
         .expect("the creator needs no invitation");
 
     let none = conductors[1]
-        .create_clone_cell(&app, join(&seed, inbox.dna_hash().to_string(), None))
+        .create_clone_cell(&"eve".to_string(), join(&seed, inbox.dna_hash().to_string(), None))
         .await;
-    assert!(none.is_err(), "the seed alone doesn't let Bob in");
+    assert!(none.is_err(), "the seed alone lets nobody in");
 
-    let forged = common::chats::admission(&conductors, 1, &bob, &seed, &bob).await;
+    let forged = common::chats::admission(&conductors, 1, &mal, &seed, &mal).await;
     let own = conductors[1]
         .create_clone_cell(
-            &app,
+            &"mal".to_string(),
             join(&seed, inbox.dna_hash().to_string(), Some(forged)),
         )
         .await;
-    assert!(own.is_err(), "Bob can't admit himself");
+    assert!(own.is_err(), "nobody admits themselves");
 
     // Ann's app makes the admission, as it does when she invites him.
     let cell = conductors[0]
