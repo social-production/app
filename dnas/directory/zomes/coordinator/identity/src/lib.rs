@@ -2,6 +2,7 @@
 //! tests. Reads are best-effort views; integrity validation is what enforces the rules.
 
 mod active;
+mod blocks;
 mod board;
 mod board_api;
 mod bot_notices;
