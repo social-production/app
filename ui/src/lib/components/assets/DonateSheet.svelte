@@ -4,8 +4,6 @@
   import { money, type FundItem } from '#lib/domain/assets.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import { payIsLink, type HoldingBody } from '#lib/domain/holding.ts';
-  import { explain } from '#lib/services/errors.ts';
-  import { getHoldingBody } from '#lib/services/holding.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
 
@@ -16,24 +14,19 @@
    */
   interface Props {
     fund: FundItem | null;
+    /** The fund's holding body: `undefined` while loading, `null` if it can't be read. */
+    body: HoldingBody | null | undefined;
+    error?: string | undefined;
     onClose: () => void;
   }
 
-  let { fund, onClose }: Props = $props();
+  let { fund, body, error, onClose }: Props = $props();
 
-  let body = $state<HoldingBody | null | undefined>(undefined);
-  let error = $state<string>();
   let copied = $state(false);
 
   $effect(() => {
-    const holder = fund?.holder;
-    body = undefined;
+    void fund;
     copied = false;
-    if (!holder) return;
-    getHoldingBody(holder).then(
-      (b) => (body = b),
-      (e: unknown) => ((error = explain(e)), (body = null)),
-    );
   });
 
   const live = $derived(body?.standing === 'approved' || body?.standing === 'grace');

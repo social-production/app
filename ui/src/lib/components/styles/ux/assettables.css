@@ -1,0 +1,131 @@
+/* More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec). */
+
+.shell .nat-tabs {
+  display: flex;
+  gap: 20px;
+  margin: 18px 0 14px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--panel-border);
+  scrollbar-width: none;
+}
+
+.shell .nat-tabs button {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.shell .nat-tabs button.on {
+  border-bottom-color: var(--brand);
+  color: var(--text-main);
+}
+
+.shell .nat-tabs small {
+  margin-left: 5px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.shell .nat-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.shell .nat-filters input,
+.shell .nat-filters select {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+}
+
+.shell .nat-filters .nat-search {
+  flex: 1 1 100%;
+}
+
+.shell .nat-filters select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.shell .nat-table .soft {
+  color: var(--text-soft);
+}
+
+.shell .nat-table td {
+  vertical-align: middle;
+}
+
+.shell .nat-table .narrow {
+  display: none;
+}
+
+.shell .nat-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.shell .nat-pager span {
+  display: flex;
+  gap: 6px;
+}
+
+.shell .nat-pager button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.shell .nat-pager button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (min-width: 760px) {
+  .shell .nat-filters .nat-search {
+    flex: 2 1 240px;
+  }
+
+  .shell .nat-table td {
+    white-space: nowrap;
+  }
+}
+
+/* A phone keeps the name, status and quantity; the managing project goes under the name. */
+@media (max-width: 759px) {
+  .shell .nat-table .wide {
+    display: none;
+  }
+
+  .shell .nat-table .narrow {
+    display: block;
+  }
+}

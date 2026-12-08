@@ -1,28 +1,38 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
-  import HoldingBodyRow from '#lib/components/assets/HoldingBodyRow.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import { LIVE_STAGES } from '#lib/domain/assets.ts';
   import { byStanding, coveredIn, type HoldingBody } from '#lib/domain/holding.ts';
   import { countryCode, guideFor } from '#lib/domain/holdingGuides.ts';
   import { explain } from '#lib/services/errors.ts';
   import { listHoldingBodies, markHoldingBody } from '#lib/services/holding.ts';
+  import { networkAssets, type NetworkAssets } from '#lib/services/networkAssets.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
 
+  import HoldingBodiesTab from './HoldingBodiesTab.svelte';
+  import ManagersTab from './ManagersTab.svelte';
   import MyLoans from './MyLoans.svelte';
+  import NetworkAssetsTab from './NetworkAssetsTab.svelte';
+  import NetworkFundsTab from './NetworkFundsTab.svelte';
 
   import '#lib/components/styles/ux/assets.css';
+  import '#lib/components/styles/ux/assettables.css';
 
   /**
-   * More › Assets (ADR 0136, approved mockup 3 Dec): the holding bodies that hold the network's
-   * assets, each with a standing Support/Oppose vote, and the way to set one up. Where no
-   * approved body covers you yet (Australia at launch), it says so and points to starting one.
+   * More › Assets (ADR 0136, approved mockups "Main", "MainPhone" and "Bodies", 3 Dec): tabs for
+   * every asset, the asset management projects, the holding bodies and the funds under way, and
+   * the way to set up a body. Where no approved body covers you yet (Australia at launch), it
+   * says so and points to starting one.
    */
+  type Tab = 'assets' | 'managers' | 'bodies' | 'funds';
   let bodies = $state<HoldingBody[] | null>(null);
   let error = $state<string>();
   let busy = $state<string | null>(null);
   let country = $state<string | null>(null);
+  let net = $state<NetworkAssets | null>(null);
+  let tab = $state<Tab | null>(null);
 
   async function load(): Promise<void> {
     try {
@@ -35,6 +45,10 @@
 
   $effect(() => {
     void load();
+    networkAssets().then(
+      (n) => (net = n),
+      () => (net = { assets: [], funds: [], managers: [] }),
+    );
     myAgent().then(
       (me) => (country = countryCode(readDefaultLocation(me)?.place.country)),
       () => undefined,
@@ -52,6 +66,16 @@
       busy = null;
     }
   }
+
+  // With nothing held yet, open on the holding bodies: that's where the network starts.
+  const shownTab = $derived<Tab>(tab ?? (net && !net.managers.length ? 'bodies' : 'assets'));
+  const openFunds = $derived(net?.funds.filter((f) => LIVE_STAGES.includes(f.stage)) ?? []);
+  const tabs = $derived<{ id: Tab; label: string; count: string }[]>([
+    { id: 'assets', label: t('Assets'), count: String(net?.assets.length ?? '') },
+    { id: 'managers', label: t('Asset management'), count: String(net?.managers.length ?? '') },
+    { id: 'bodies', label: t('Holding bodies'), count: String(bodies?.length ?? '') },
+    { id: 'funds', label: t('Funds'), count: String(net ? openFunds.length : '') },
+  ]);
 
   const here = $derived(country ? guideFor(country) : null);
   const uncovered = $derived(!!bodies && (!country || !coveredIn(bodies, country)));
@@ -79,49 +103,38 @@
 
   <MyLoans />
 
-  <div class="assets-section-head">
-    <h2>{t('Holding bodies')}</h2>
-    {#if !uncovered}
-      <a class="assets-link" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
-    {/if}
+  <div class="nat-tabs" role="tablist" aria-label={t('Assets')}>
+    {#each tabs as x (x.id)}
+      <button
+        type="button"
+        role="tab"
+        aria-selected={shownTab === x.id}
+        class:on={shownTab === x.id}
+        onclick={() => (tab = x.id)}
+        >{x.label}{#if x.count}<small>{x.count}</small>{/if}</button
+      >
+    {/each}
   </div>
 
   {#if error}
     <p class="assets-error" role="alert">{error}</p>
   {/if}
-  {#if bodies === null}
-    {#if !error}<SkeletonRows count={3} />{/if}
-  {:else if bodies.length === 0}
-    <p class="assets-empty">{t('No holding bodies have applied yet.')}</p>
+  {#if shownTab === 'bodies'}
+    {#if bodies === null}
+      {#if !error}<SkeletonRows count={3} />{/if}
+    {:else}
+      <HoldingBodiesTab {bodies} {busy} onMark={(b, m) => void mark(b, m)} />
+      {#if !uncovered}
+        <a class="assets-link" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
+      {/if}
+    {/if}
+  {:else if net === null}
+    <SkeletonRows count={4} />
+  {:else if shownTab === 'assets'}
+    <NetworkAssetsTab assets={net.assets} managers={net.managers} />
+  {:else if shownTab === 'managers'}
+    <ManagersTab managers={net.managers} />
   {:else}
-    <ul class="hb-list">
-      {#each bodies as body (body.id)}
-        <HoldingBodyRow
-          {body}
-          href={resolve('/assets/bodies/[id]', { id: body.id })}
-          busy={busy === body.id}
-          onMark={(m) => void mark(body, m)}
-        />
-      {/each}
-    </ul>
+    <NetworkFundsTab funds={openFunds} bodies={bodies ?? []} />
   {/if}
-
-  <dl class="assets-key">
-    <div>
-      <dt>{t('Approved')}</dt>
-      <dd>{t('At least 66% of the network supports it. Funds and assets can be tied to it.')}</dd>
-    </div>
-    <div>
-      <dt>{t('Network vote')}</dt>
-      <dd>{t('A new application. The whole network votes, like a Platform decision.')}</dd>
-    </div>
-    <div>
-      <dt>{t('Frozen')}</dt>
-      <dd>
-        {t(
-          'Support fell below 66% for too long. Its assets stay listed and must move to another approved body in the same jurisdiction.',
-        )}
-      </dd>
-    </div>
-  </dl>
 </section>

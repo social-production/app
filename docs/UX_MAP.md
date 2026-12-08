@@ -311,8 +311,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
 - `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
+- `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
+- `NetworkAssetTable.svelte`: The network's assets as a table (approved mockup "Main"):
 - `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 
@@ -341,6 +343,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `FeedCardTop.svelte`: web's FeedCardTop with TagList (plain): tags left (3 on desktop, 1 on phones; "+N" opens web's ScopeSheet with them all), the stage right, with web's…
 - `FeedSurface.svelte`: web's FeedSurface: one feed row; the whole row links to `href`.
 - `FoldedText.svelte`: A long text that folds after about six lines, with "Show more" (Plan, Phase and Feedback Screens, 1).
+- `FundLine.svelte`: A card's fund under way (approved mockup "Feed", 3 Dec, "Bar under the line"):
 - `HelpRequestCard.svelte`: web's public-feed HelpRequestCard (styles/cards.css, `.help-request-card`):
 - `LinkedPostBody.svelte`: web's LinkedPostBody: a post's body with its URLs and app paths as links. A post ending with a link to something in the app shows it as a quoted card…
 - `NextSession.svelte`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
@@ -582,13 +585,17 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/assets/`
 
-- `AssetsPage.svelte`: More › Assets (ADR 0136, approved mockup 3 Dec):
+- `AssetsPage.svelte`: More › Assets (ADR 0136, approved mockups "Main", "MainPhone" and "Bodies", 3 Dec):
 - `HoldingApplyForm.svelte`: The holding body application (approved mockup):
+- `HoldingBodiesTab.svelte`: The Holding bodies tab of More › Assets (approved mockup "Bodies", 3 Dec):
 - `HoldingBodyPage.svelte`: A holding body's page (approved mockup "Body", 3 Dec; ADR 0136).
 - `HoldingGuidePage.svelte`: Set up a holding body (approved mockup "Guide", 3 Dec):
 - `HoldingPay.svelte`: How to pay a holding body (ADR 0139): its own payment page or bank details, shown while it is approved or in grace. Any purchaser replaces them; the…
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
+- `ManagersTab.svelte`: The Asset management tab of More › Assets:
 - `MyLoans.svelte`: Your loans (ADR 0138), only on your own screen:
+- `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
+- `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 
 #### `ui/src/lib/features/calls/`
 
@@ -697,7 +704,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
-- `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
 - `LoanSheet.svelte`: A lend's next step for its manager (ADR 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
@@ -848,6 +854,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
+- `assettables.css`: More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec).
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
@@ -887,6 +894,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `feedpills.css`: Feed rows' actions as the detail pages' soft pills (owner, 2026-11-24), under the row's text; the pills and their spread are item.css's.
 - `feedrow.css`: The feed row's header (ADR 0102) and the row's indent under it.
 - `filterbar.css`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
+- `fundline.css`: A feed card's fund under way (approved mockup "Feed", 3 Dec, "Bar under the line"); above the card's link layer like the next session.
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
 - `help.css`: A request's page as drawn (Invites, Help Requests and Software Screens, 2):
