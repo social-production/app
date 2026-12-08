@@ -532,7 +532,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
 - `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
-- `ShareRuleStep.svelte`: A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141):
+- `ShareRuleStep.svelte`: A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141, owner 9 Dec):
 
 #### `ui/src/lib/components/rail/`
 
@@ -734,8 +734,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/distribution/`
 
-- `ShareCard.svelte`: The project's distribution rule on Take part (mockup §2–4, approved 2 Dec; ADR 0141):
-- `ShareQueue.svelte`: The first places in a queue or a draw, with who goes first by rotation.
+- `ShareCard.svelte`: The project's distribution on Take part (mockup §2–4, approved 2 Dec; ADR 0141, owner 9 Dec):
+- `ShareQueue.svelte`: A hand-out's queue or draw, with who goes first by rotation and who has received one.
 
 #### `ui/src/lib/features/projects/help/`
 

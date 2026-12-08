@@ -1,6 +1,6 @@
-//! Distribution rules (ADR 0141): a distribution plan carries its rule; nothing is shared until
-//! the project moves into Activity citing it; then people claim a share while the rule takes
-//! claims, and after the draw every member's node works out the same winners.
+//! Distribution rules (ADR 0141): a distribution plan carries its rule; people join a standing
+//! interest list; a hand-out activity on the plan's stage draws from it the same way on every
+//! node, and whoever hands out ticks people off, which takes them off the list.
 
 use std::time::Duration;
 
@@ -19,8 +19,6 @@ struct Distribution {
     rule: String,
     item: String,
     quantity: Option<u32>,
-    closes_after: Option<u32>,
-    draw_after: Option<u32>,
     rotation: bool,
 }
 
@@ -40,12 +38,37 @@ enum Propose {
 #[derive(Deserialize, Debug, PartialEq)]
 struct View {
     approved: bool,
-    active: bool,
-    started: Option<Timestamp>,
+    waiting: usize,
+    on_list: bool,
+    hand_out: Option<HandOut>,
     order: Vec<AgentPubKey>,
     given: usize,
     decided: bool,
-    claimed: bool,
+    received: Vec<AgentPubKey>,
+}
+
+#[derive(Deserialize, Debug, PartialEq)]
+struct HandOut {
+    activity: ActionHash,
+}
+
+#[derive(Serialize, Debug)]
+struct NewActivity {
+    title: String,
+    starts_at: Timestamp,
+    ends_at: Timestamp,
+    online: bool,
+    place: String,
+    meeting_url: Option<String>,
+    note: String,
+    plan_stage: Option<String>,
+    roles: Vec<()>,
+}
+
+#[derive(Serialize, Debug)]
+struct HandOverInput {
+    activity: ActionHash,
+    agent: AgentPubKey,
 }
 
 fn plan(kind: PlanKind, title: &str) -> Plan {
@@ -114,19 +137,47 @@ async fn into_distribution() -> Net {
     net
 }
 
-/// Entries close and the draw `closes` and `draw` minutes after the activity starts.
-fn lottery(closes: u32, draw: u32) -> Propose {
+/// A lottery of two boxes each hand-out, with a hand-out stage.
+fn lottery() -> Propose {
+    let mut p = plan(PlanKind::Distribution, "Veggie boxes");
+    p.stages[0].title = "Saturday hand-out".into();
     Propose::Plan(RulePlan {
-        plan: plan(PlanKind::Distribution, "Veggie boxes"),
+        plan: p,
         distribution: Distribution {
             rule: "lottery".into(),
             item: "Veggie boxes".into(),
             quantity: Some(2),
-            closes_after: Some(closes),
-            draw_after: Some(draw),
             rotation: true,
         },
     })
+}
+
+fn in_secs(secs: i64) -> Timestamp {
+    Timestamp::from_micros(Timestamp::now().as_micros() + secs * 1_000_000)
+}
+
+fn hand_out(stage: Option<&str>, starts: i64) -> NewActivity {
+    NewActivity {
+        title: "Saturday hand-out".into(),
+        starts_at: in_secs(starts),
+        ends_at: in_secs(starts + 3600),
+        online: false,
+        place: "Allotment 4 gate".into(),
+        meeting_url: None,
+        note: "Bring a bag.".into(),
+        plan_stage: stage.map(str::to_string),
+        roles: vec![],
+    }
+}
+
+async fn tick(net: &Net, i: usize, activity: &ActionHash, agent: &AgentPubKey) -> bool {
+    let input = HandOverInput {
+        activity: activity.clone(),
+        agent: agent.clone(),
+    };
+    net.try_call::<_, ActionHash>(i, "governance", "hand_over", input)
+        .await
+        .is_ok()
 }
 
 async fn view(net: &Net, i: usize, plan: &ActionHash) -> View {
@@ -137,61 +188,72 @@ async fn view(net: &Net, i: usize, plan: &ActionHash) -> View {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn a_lottery_opens_with_the_activity_then_draws_the_same_winners_everywhere() {
+async fn a_hand_out_draws_from_the_list_and_ticks_people_off() {
     let net = into_distribution().await;
-    let early = net
-        .try_call::<_, ActionHash>(0, "governance", "propose", lottery(3, 1))
-        .await;
-    assert!(early.is_err(), "the draw comes after entries close");
-    let id: ActionHash = net
-        .call(0, "governance", "propose", lottery(3, 3))
-        .await;
+    let id: ActionHash = net.call(0, "governance", "propose", lottery()).await;
     net.settle().await;
+    let early = net
+        .try_call::<_, ActionHash>(1, "governance", "claim_share", id.clone())
+        .await;
+    assert!(early.is_err(), "the list opens once the plan is approved");
     pass(&net, &id).await;
 
-    step("not before the activity", async {
-        let soon = view(&net, 1, &id).await;
-        assert!(soon.approved && !soon.active && soon.started.is_none());
-        let before = net
-            .try_call::<_, ActionHash>(1, "governance", "claim_share", id.clone())
-            .await;
-        assert!(before.is_err(), "nothing is shared before it is made");
-    })
-    .await;
-    step("phase-5", move_citing(&net, "phase-5", Some(id.clone()))).await;
-    let started = view(&net, 0, &id).await.started.expect("the activity started");
-
-    step("entries", async {
+    step("the list", async {
         for i in 0..3 {
             let _: ActionHash = net.call(i, "governance", "claim_share", id.clone()).await;
         }
         let twice = net
             .try_call::<_, ActionHash>(2, "governance", "claim_share", id.clone())
             .await;
-        assert!(twice.is_err(), "one claim each");
+        assert!(twice.is_err(), "once on the list");
         let () = net
             .call(2, "governance", "withdraw_share", id.clone())
             .await;
         net.settle().await;
-        let open = view(&net, 2, &id).await;
-        assert!(open.active && !open.decided && !open.claimed);
-        assert_eq!(
-            (open.order.len(), open.given),
-            (2, 0),
-            "a withdrawn entry leaves"
-        );
+        let left = view(&net, 2, &id).await;
+        assert!(left.approved && !left.on_list && left.hand_out.is_none());
+        assert_eq!(left.waiting, 2, "leaving takes you off");
         let _: ActionHash = net.call(2, "governance", "claim_share", id.clone()).await;
         net.settle().await;
     })
     .await;
 
-    let closes = started.as_micros() + 3 * 60_000_000;
-    let wait = closes - Timestamp::now().as_micros() + 2_000_000;
-    tokio::time::sleep(Duration::from_micros(u64::try_from(wait).unwrap_or(0))).await;
-    let late = net
-        .try_call::<ActionHash, ()>(0, "governance", "withdraw_share", id.clone())
-        .await;
-    assert!(late.is_err(), "entries can't be withdrawn once they close");
+    step("phase-5", move_citing(&net, "phase-5", Some(id.clone()))).await;
+    let starts = 180;
+    let (activity, other) = step("hand-out planned", async {
+        let a: ActionHash = net
+            .call(
+                0,
+                "activities",
+                "create_activity",
+                hand_out(Some("distribution:0"), starts),
+            )
+            .await;
+        let b: ActionHash = net
+            .call(
+                0,
+                "activities",
+                "create_activity",
+                hand_out(Some("production:0"), starts),
+            )
+            .await;
+        net.settle().await;
+        (a, b)
+    })
+    .await;
+    let me1 = net.cells[1].1.agent_pubkey().clone();
+    assert!(
+        !tick(&net, 0, &activity, &me1).await,
+        "not before the hand-out starts"
+    );
+    let upcoming = view(&net, 1, &id).await;
+    assert!(!upcoming.decided);
+    assert_eq!(
+        upcoming.hand_out.map(|h| h.activity),
+        Some(activity.clone())
+    );
+
+    tokio::time::sleep(Duration::from_secs(u64::try_from(starts).unwrap_or(0) + 3)).await;
     let drawn: Vec<View> = vec![
         view(&net, 0, &id).await,
         view(&net, 1, &id).await,
@@ -202,6 +264,20 @@ async fn a_lottery_opens_with_the_activity_then_draws_the_same_winners_everywher
     assert!(
         drawn.iter().all(|v| v.order == drawn[0].order),
         "every node draws the same"
+    );
+    let winner = drawn[0].order[0].clone();
+    assert!(
+        !tick(&net, 0, &other, &winner).await,
+        "only a hand-out ticks people off"
+    );
+    assert!(tick(&net, 0, &activity, &winner).await);
+    net.settle().await;
+    let after = view(&net, 1, &id).await;
+    assert_eq!(after.received, vec![winner.clone()]);
+    assert_eq!(after.waiting, 2, "who received one leaves the list");
+    assert_eq!(
+        after.order, drawn[0].order,
+        "the hand-out's draw stays as it was"
     );
     net.shut_down().await;
 }

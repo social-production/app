@@ -1,20 +1,15 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import {
-    SHARE_DAYS_MAX,
-    SHARE_ITEM_MAX,
-    SHARE_RULES,
-    type ShareForm,
-  } from '#lib/domain/distribution.ts';
+  import { SHARE_ITEM_MAX, SHARE_RULES, type ShareForm } from '#lib/domain/distribution.ts';
   import ChoiceRows from '#lib/components/create/ChoiceRows.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
 
   import '#lib/components/styles/ux/share.css';
 
-  /** A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141): pick a rule, then the
-   * fields it needs. Sharing starts with the activity, so a cut-off or draw is days after it
-   * starts. Rotation breaks ties for every rule but open commons. */
+  /** A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141, owner 9 Dec): pick a
+   * rule, then the fields it needs. People join a standing list; each hand-out activity serves
+   * it by the rule. Rotation breaks a lottery's ties. */
   let { share = $bindable() }: { share: ShareForm } = $props();
 
   // A queue, dice, an equal split and a shelter.
@@ -63,60 +58,24 @@
         <label>
           <span>
             {#if share.rule === 'equal_shares'}{t(
-                'How many in all (optional)',
-              )}{:else}<RequiredLabel>{t('How many')}</RequiredLabel>{/if}
+                'How many each hand-out (optional)',
+              )}{:else}<RequiredLabel>{t('How many each hand-out')}</RequiredLabel>{/if}
           </span>
           <input bind:value={share.quantity} inputmode="numeric" placeholder="20" />
         </label>
       {/if}
     </div>
-    {#if share.rule === 'lottery' || share.rule === 'equal_shares'}
-      <div class="field-grid">
-        <label>
-          <span>
-            <RequiredLabel>
-              {share.rule === 'lottery' ? t('Entries close after') : t('Cut-off after')}
-            </RequiredLabel>
-          </span>
-          <span class="share-days">
-            <input
-              bind:value={share.closes}
-              inputmode="numeric"
-              placeholder="7"
-              aria-describedby="share-days-note"
-            />
-            <small>{t('days')}</small>
-          </span>
-        </label>
-        {#if share.rule === 'lottery'}
-          <label>
-            <span><RequiredLabel>{t('Draw after')}</RequiredLabel></span>
-            <span class="share-days">
-              <input
-                bind:value={share.draw}
-                inputmode="numeric"
-                placeholder="8"
-                aria-describedby="share-days-note"
-              />
-              <small>{t('days')}</small>
-            </span>
-          </label>
-        {/if}
-      </div>
-      <p class="helper-copy" id="share-days-note">
+    {#if share.rule !== 'commons'}
+      <p class="helper-copy">
         {t(
-          'Counted from when the project moves into its activity: that is when it is made and shared. Up to {n} days.',
-          { n: SHARE_DAYS_MAX },
+          'People join a list on Take part whenever they like. Each hand-out activity, planned on a stage of this plan, serves the list by this rule; whoever hands out ticks people off, which takes them off the list.',
         )}
       </p>
     {/if}
-    {#if share.rule === 'first_come'}
-      <p class="helper-copy">{t('Requests open when the project moves into its activity.')}</p>
-    {/if}
-    {#if share.rule !== 'commons'}
+    {#if share.rule === 'lottery'}
       <SettingSwitch
         label="Rotation breaks ties"
-        note={t('Whoever missed out last time goes first next time.')}
+        note={t('Whoever missed out at the last hand-out is drawn first.')}
         checked={share.rotation}
         onToggle={() => (share.rotation = !share.rotation)}
       />

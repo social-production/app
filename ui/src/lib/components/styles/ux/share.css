@@ -118,20 +118,11 @@
   gap: 12px;
   margin-top: 12px;
 }
-.share-days {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.share-days input {
-  flex: 1;
-  min-width: 0;
-}
-.share-days small {
+.share-queue li.got span {
   color: var(--text-soft);
+}
+.share-queue .share-tick {
+  min-height: 36px;
+  padding: 4px 12px;
   font-size: 13px;
-}
-.share-soon {
-  color: var(--text-soft);
-  font-size: 13.5px;
 }

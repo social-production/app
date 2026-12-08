@@ -41,7 +41,7 @@ pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
 pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
 pub use availability::{AvailabilityRule, Booking};
-pub use distribution::Distribution;
+pub use distribution::{Distribution, HAND_OUT_STAGE};
 pub use fund::{Donation, Donor, Fund, Receipt};
 pub use governance::SNAPSHOT_MAX;
 pub use handover::{HandOver, Side as HandOverSide};
@@ -170,8 +170,10 @@ pub enum LinkTypes {
     AssetHistory,
     /// A borrower path (a custodian or a space, ADR 0138) → a manager-side request.
     Loans,
-    /// A distribution plan proposal → the agent claiming a share (ADR 0141).
+    /// A distribution plan proposal → an agent on its interest list (ADR 0141).
     Claims,
+    /// A hand-out activity → someone ticked off as having received one (ADR 0141).
+    HandedOver,
 }
 
 #[hdk_extern]
@@ -229,8 +231,6 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
                 activity::validate_leave(&original_action.base_address, action.timestamp())
-            } else if matches!(link_type, LinkTypes::Claims) {
-                distribution::validate_withdraw(&original_action, action.timestamp())
             } else {
                 Ok(ValidateCallbackResult::Valid)
             }

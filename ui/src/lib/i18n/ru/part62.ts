@@ -88,25 +88,48 @@ export const part62: Record<string, string> = {
     'например: гражданская ответственность и инструменты, оплачивается из сбора, продление в марте',
   'This chat needs an invitation. Ask someone in it to invite you.':
     'Для этого чата нужно приглашение. Попросите кого-нибудь из участников пригласить вас.',
-  'Entries close after': 'Запись закрывается через',
-  'Cut-off after': 'Крайний срок через',
-  'Draw after': 'Розыгрыш через',
-  days: 'дн.',
-  'Counted from when the project moves into its activity: that is when it is made and shared. Up to {n} days.':
-    'Отсчёт идёт с перехода проекта к деятельности: тогда всё и производится, и распределяется. Не больше {n} дн.',
-  'Requests open when the project moves into its activity.':
-    'Заявки открываются, когда проект переходит к деятельности.',
-  'Opens when the activity starts': 'Откроется, когда начнётся деятельность',
-  'Entries close {closes} after the activity starts; the draw is {draw} after.':
-    'Запись закрывается через {closes} после начала деятельности; розыгрыш — через {draw}.',
-  'Signal for a share up to {closes} after the activity starts.':
-    'Откликнуться на долю можно в течение {closes} после начала деятельности.',
-  'Requests open when the activity starts, filled in order.':
-    'Заявки откроются с началом деятельности и будут выполняться по очереди.',
-  'Take what you need, on trust, once the activity starts.':
-    'Когда деятельность начнётся, берите что нужно, на доверии.',
-  "Shares open when the project's activity starts.":
-    'Доли открываются, когда начинается деятельность проекта.',
-  '1 day': '1 день',
-  '{n} minutes': '{n} мин.',
+  'Members vote on the plan, rule included. People join a list on Take part; each hand-out activity serves it by this rule.':
+    'Участники голосуют за план вместе с правилом. Люди записываются в список во вкладке «Участие»; каждая раздача обслуживает его по этому правилу.',
+  'Each hand-out serves the list in the order people joined it.':
+    'Каждая раздача обслуживает список в порядке записи.',
+  'When a hand-out starts, a random draw anyone can check picks who on the list gets one.':
+    'Когда раздача начинается, случайный розыгрыш, который может проверить каждый, выбирает, кто из списка получит.',
+  'Everyone on the list when a hand-out starts gets an equal share of it.':
+    'Каждый, кто в списке к началу раздачи, получает равную долю.',
+  'Take what you need, on trust: a library, a pantry, a seed library. No list.':
+    'Берите, что нужно, на доверии: библиотека, кладовая, библиотека семян. Без списка.',
+  'How many each hand-out': 'Сколько на каждой раздаче',
+  'How many each hand-out (optional)': 'Сколько на каждой раздаче (необязательно)',
+  'People join a list on Take part whenever they like. Each hand-out activity, planned on a stage of this plan, serves the list by this rule; whoever hands out ticks people off, which takes them off the list.':
+    'Люди записываются в список во вкладке «Участие», когда захотят. Каждая раздача, запланированная на этапе этого плана, обслуживает список по этому правилу; тот, кто раздаёт, отмечает получивших, и они выходят из списка.',
+  'Whoever missed out at the last hand-out is drawn first.':
+    'Кто не получил на прошлой раздаче, участвует в розыгрыше первым.',
+  '{n} each hand-out': 'по {n} на раздачу',
+  'Next hand-out: {title}, {when}': 'Следующая раздача: {title}, {when}',
+  'Hand-out under way: {title}': 'Идёт раздача: {title}',
+  'Last hand-out: {title}, {when}': 'Прошлая раздача: {title}, {when}',
+  'No hand-out planned yet': 'Раздача пока не запланирована',
+  'No list and no draw. Borrow, bring it back when you’re done, and say if something breaks.':
+    'Ни списка, ни розыгрыша. Берите, возвращайте, когда закончите, и сообщайте о поломках.',
+  'on the list': 'в списке',
+  'each hand-out': 'на раздачу',
+  'You received one. Join the list again for the next.':
+    'Вы получили. Запишитесь снова, чтобы получить в следующий раз.',
+  'There’s one for you at this hand-out.': 'На этой раздаче есть для вас.',
+  'Not this time. You stay on the list for the next hand-out.':
+    'Не в этот раз. Вы остаётесь в списке до следующей раздачи.',
+  'You’re number {n} on the list.': 'Вы {n}-й в списке.',
+  'The draw is when the hand-out starts. Everyone on the list by then is in it.':
+    'Розыгрыш — в начале раздачи. Участвуют все, кто к тому времени в списке.',
+  'Leave the list': 'Выйти из списка',
+  'I’d like one': 'Хочу получить',
+  'You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners.':
+    'Вы остаётесь в списке, пока не получите. Розыгрыш строится на всех записях, поэтому приложение любого участника получит тот же результат, и никто не может выбрать победителей.',
+  'You stay on the list until you receive one at a hand-out.':
+    'Вы остаётесь в списке, пока не получите на раздаче.',
+  'Leave the list?': 'Выйти из списка?',
+  'You’ll lose your place. You can join again later, at the back of the list.':
+    'Вы потеряете своё место. Позже можно записаться снова, в конец списка.',
+  received: 'получил(а)',
+  Undo: 'Отменить',
 };

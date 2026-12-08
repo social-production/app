@@ -12,47 +12,44 @@ weighted by hours worked. Still to discuss: by need, and standing orders.
 
 ## Decision
 - **The rule is part of the plan members vote on.** `Plan.distribution` (distribution plans
-  only) holds the rule, what is shared, how many, how long after the activity starts claims
-  close and a lottery is drawn (minutes; the wizard asks for days), and whether rotation breaks
-  ties. `sp_distribution::check_terms` (its own crate, so no other
-  DNA's hash moves) accepts each rule's settings and only those: first come needs how many;
-  a lottery how many, a closing time and a later draw; equal shares a cut-off; open commons
-  nothing, and no rotation. Each time is within a year of the start. A plan without a rule stays free text (software is simply
-  published).
-- **Nothing is shared before it is made (owner, 8 Dec).** The plan is chosen in the
-  Distribution Plan phase, but claims open only when the project moves into Activity
-  (`phase-5`) citing it, because that is when it is produced and handed out. Nobody knows that
-  date when the plan is voted, so its times count from that move: the passed `Outcome` of the
-  Phase proposal `{ to: "phase-5", plan: <this plan> }` is the round's start.
-- **A claim is a `Claims` link** from the plan proposal to the person, made by themselves:
-  entering a draw, joining the queue or signalling for an equal share. Its tag is the start's
-  `Outcome` hash. Integrity checks that outcome passed and moved this project into Activity
-  with this plan, then accepts the claim only from that start while the rule takes claims (a
-  lottery or equal shares until the cut-off; first come any time after the start; open commons
-  never) and lets it be withdrawn only while it still does, so nobody can change a draw or the
-  shares after they close. Anyone signed in can claim, member or not. The coordinator also
-  refuses claims while the project isn't in Activity with this plan.
-- **Everyone works out the same outcome.** The governance coordinator's `distribution` view
-  runs `sp_distribution::outcome`: first come is the queue in claim order; equal shares gives
-  everyone who claimed before the cut-off the same share; a lottery is undecided until its draw
-  time, then a Fisher–Yates shuffle seeded from the sorted hashes of every counted claim, so
-  every member's app gets the same winners and no one person chooses them.
-- **Rotation** puts whoever missed out on the project's previous round (the move into Activity
-  before this one) first, keeping each group's own order. It looks back one round (that earlier round's own
-  rotation isn't replayed), which keeps the view to two reads of claims.
-- **One round per move into Activity.** Readers count only claims tagged with the plan's latest
-  start, so a project that goes back and runs its activity again starts a fresh round; one that
-  shares on new terms votes a new distribution plan, so each round's rule is decided openly.
-- Take part shows the newest approved plan with a rule. Before the activity it says how it
-  will be shared and when ("Entries close 7 days after the activity starts"), with no button;
-  from the start, the stats, your place or result, the first eight in the queue or draw with
-  "missed out last time", and Enter / Withdraw.
+  only) holds the rule, what is shared, how many each hand-out has, and whether rotation breaks
+  a lottery's ties. `sp_distribution::check_terms` (its own crate, so no other DNA's hash
+  moves) accepts each rule's settings and only those: first come and a lottery need how many;
+  equal shares may say it; open commons has no count and no rotation. A plan without a rule
+  stays free text (software is simply published).
+- **Agreed in the plan, done at hand-outs (owner, 9 Dec).** Production can take several
+  activities, so moving into Activity is not when things are given out. A **hand-out** is an
+  activity planned on a stage of the distribution plan (`plan_stage` `distribution:<n>`, as
+  the activity wizard already offers). Each hand-out serves the list by the rule.
+- **A standing interest list.** "I'd like one" is a `Claims` link from the plan proposal to
+  the person, made by themselves, at any time once members have approved the plan (the
+  coordinator checks approval; integrity checks the rule keeps a list, so not open commons).
+  It stays until they receive one or leave; leaving asks first in the app, and joining again
+  goes to the back.
+- **Ticking off.** Whoever runs the hand-out (any member, citing their own `Members` link in
+  the tag) ticks someone off with a `HandedOver` link from the hand-out activity to them, once
+  it has started. Integrity checks the activity is a hand-out, the membership and the time. A
+  tick takes every claim of theirs made before it off the list; they can join again for the
+  next hand-out. A member can undo their own tick.
+- **Everyone works out the same hand-out.** The governance view runs `sp_distribution::outcome`
+  for the hand-out under way (else the next, else the last) over the list, leaving out those
+  ticked off at other hand-outs: first come serves the list in the order people joined (walk-ups
+  during the hand-out included); equal shares gives everyone on the list at the start the same
+  share; a lottery is undecided until the hand-out starts, then a Fisher–Yates shuffle seeded
+  from the sorted hashes of every entry by then and the hand-out's own hash, so every member's
+  app gets the same winners and each hand-out draws afresh.
+- **Rotation** (lottery) draws first whoever missed out at the hand-out before and is still
+  waiting. It looks back one hand-out (that one's own rotation isn't replayed).
+- Take part shows the newest approved plan with a rule: how many are on the list, the
+  hand-out (next, under way or last), your place or result, the queue or draw with Received /
+  Undo for members during the hand-out, and I'd like one / Leave the list.
 
 ## Consequences
 - Project integrity change: ships with the launch reset (LAUNCH B6).
-- Open commons shows its rule but no lending list yet: borrowing tools goes through assets and
-  loans (ADR 0136, 0138); a pantry's "take one" has no record.
-- First come shows who is next, not who has collected: hand-overs aren't recorded yet.
-- A lottery read before every claim has reached a member's node could show a different draw;
-  the draw should leave gossip a margin after entries close (a day later in the wizard's
-  placeholder).
+- Open commons shows its rule but no list: borrowing tools goes through assets and loans (ADR
+  0136, 0138); a pantry's "take one" has no record.
+- How many a hand-out really has can differ from the plan's number; the ticks are the record
+  of who received one.
+- A lottery read before every entry has reached a member's node could show a different draw;
+  joining shortly before a hand-out starts is the risk, and the draw is only shown from the
+  start.

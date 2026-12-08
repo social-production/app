@@ -11,6 +11,7 @@ mod count;
 mod decide;
 mod distribution;
 mod founding;
+mod handout;
 mod link_view;
 mod link_write;
 mod moves;
@@ -173,23 +174,37 @@ pub fn software(call: In<()>) -> ExternResult<SoftwareView> {
     software_view::view()
 }
 
-/// Ask for a share of a distribution plan (ADR 0141).
+/// Join a distribution plan's interest list (ADR 0141).
 #[hdk_extern]
 pub fn claim_share(call: In<ActionHash>) -> ExternResult<ActionHash> {
     let plan = enter(call)?;
     distribution::claim(plan)
 }
 
-/// Withdraw your claim on a distribution plan, while its rule allows.
+/// Leave a distribution plan's interest list.
 #[hdk_extern]
 pub fn withdraw_share(call: In<ActionHash>) -> ExternResult<()> {
     let plan = enter(call)?;
     distribution::withdraw(plan)
 }
 
-/// A distribution plan's rule with its queue or draw now, if it has a rule.
+/// A distribution plan's rule, its list and the hand-out it serves now, if it has a rule.
 #[hdk_extern]
 pub fn distribution(call: In<ActionHash>) -> ExternResult<Option<DistributionView>> {
     let plan = enter(call)?;
     distribution::view(plan)
+}
+
+/// Tick someone off at a hand-out: they received one and leave the list (ADR 0141).
+#[hdk_extern]
+pub fn hand_over(call: In<distribution::HandOverInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    distribution::hand_over(input)
+}
+
+/// Undo your own tick at a hand-out.
+#[hdk_extern]
+pub fn undo_hand_over(call: In<distribution::HandOverInput>) -> ExternResult<()> {
+    let input = enter(call)?;
+    distribution::undo_hand_over(input)
 }

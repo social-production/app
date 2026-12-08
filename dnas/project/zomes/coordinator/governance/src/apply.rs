@@ -19,9 +19,6 @@ pub struct State {
     pub approved: Vec<Approved>,
     /// Passed software proposals and when they passed (replayed by `software`, ADR 0086).
     pub software: Vec<(ActionHash, Timestamp)>,
-    /// Each passed move into Activity that cites a plan: (plan, its outcome, when), oldest
-    /// first. A distribution plan's claims open at its start (ADR 0141).
-    pub starts: Vec<(ActionHash, ActionHash, Timestamp)>,
 }
 
 impl State {
@@ -74,7 +71,6 @@ pub fn state(standing: &mut Standing, roll: &Roll) -> ExternResult<State> {
         .filter(|d| matches!(d.proposal.entry.kind, ProposalKind::Software(_)))
         .map(|d| (d.proposal.hash.clone(), d.at))
         .collect();
-    let starts = crate::distribution::starts(&decisions);
     let mut applied = fold(decisions, charter.as_ref(), &approved);
     if applied.subtype.is_none() {
         // While the production/operations plan is still being chosen, its leader sets the
@@ -91,7 +87,6 @@ pub fn state(standing: &mut Standing, roll: &Roll) -> ExternResult<State> {
         applied,
         approved,
         software,
-        starts,
     })
 }
 

@@ -183,26 +183,30 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## Update (2026-12-09, Melbourne): distribution happens only in Activity (`claude/launch-dna`, reset, not merged)
-- Owner: a distribution plan is chosen in the Distribution Plan phase, but things are only made
-  and handed out in Activity. So claims, the queue and the draw now open when the project moves
-  into Activity (`phase-5`) citing the plan (ADR 0141 updated, LAUNCH §6).
-- `sp_distribution::Terms` takes `closes_after` / `draw_after` in minutes after that start (up to
-  366 days; the wizard asks for days), and `claim_open` needs `at >= start`. `Round` has `start`.
-- Integrity: a claim's tag is the passed `Outcome` of the move into Activity that cites the plan.
-  Validation checks that outcome and counts the cut-off and draw from its time. Withdrawing reads
-  the same tag.
-- Coordinator: `Decision.outcome`; `State.starts` (each passed move into Activity citing a plan).
-  `claim_share` / `withdraw_share` are refused unless the project is in Activity with this plan.
-  Only this round's claims count, so running the activity again starts a fresh round. Rotation
-  looks back to the previous start. `DistributionView` adds `started`, `active`, `closes_after`,
-  `draw_after`; `closes` / `draw` are absolute once started.
-- UI: the wizard's lottery and equal-shares times read "Entries close after … days" and "Draw
-  after … days". Before Activity, Take part's share card says "Opens when the activity starts",
-  with the planned timing and no button. Russian strings are added.
-- Checks: `sp_distribution` unit tests, clippy -D warnings (`project_integrity`, `governance`,
-  `sp_distribution`), UI check/lint/boundaries/sizes, and the `distribution` scenario (see the
-  run note below). Not yet seen at 390px on a local seed.
+## Update (2026-12-09, Melbourne): distribution by standing list and hand-outs (`claude/launch-dna`, reset, not merged)
+- Owner (9 Dec): the rule is agreed in the Distribution Plan phase, but things are given out at
+  hand-outs. Production can take many activities, so "Activity started" isn't the moment. Interest is
+  a standing list; each hand-out serves it by the rule; whoever hands out ticks people off, and that
+  takes them off the list; leaving asks first. (A first attempt that opened claims when the project
+  moved into Activity, with days-after-start windows, was replaced the same day.)
+- `sp_distribution::Terms` is rule, item, quantity (each hand-out), rotation (lottery only).
+  `Round { rule, start, quantity, rotation }` is one hand-out: a lottery draws at its start (seed:
+  every entry by then plus the hand-out's hash); equal shares count the list at the start; first
+  come serves the list in join order, walk-ups included.
+- Integrity: `Claims` (plan → self, empty tag, rule keeps a list) any time, removable any time.
+  New `HandedOver` link (hand-out activity → recipient): the activity's `plan_stage` starts
+  `distribution:`, the tag is the author's own `Members` link, made once the activity has started.
+- Coordinator: `distribution.rs` (list, hand-outs, `claim_share` needs an approved plan,
+  `withdraw_share`, new `hand_over` / `undo_hand_over`) and `handout.rs` (the view: the hand-out
+  under way, else next, else last; `waiting`, `on_list`, `received`, `missed`).
+- UI: the plan step asks "How many each hand-out" (no dates). Take part's card: "I'd like one" /
+  "Leave the list" (confirm dialog), the hand-out line, and during a hand-out members get Received /
+  Undo on each row. Russian strings updated. Mockup: https://claude.ai/artifact/8ht42htpMmbFrYmVrKZqA6
+- Checks: `sp_distribution` tests, clippy -D warnings (`project_integrity`, `governance`,
+  `sp_distribution`), UI check/lint/boundaries/sizes, ux-map; the `distribution` scenario: see the
+  run note below. Not yet seen at 390px on a local seed.
+- Open for the owner: who may tick off (any member, or the hand-out's role holders), whether equal
+  shares should record amounts, and walk-ups for lottery/equal shares.
 
 ## Update (2026-12-09, ~12:50 am Melbourne): second-phase plans pass in proposal-born projects (PR #453, merged 12:41 am, no reset)
 - **Bug:** in a space founded as a proposal (every public project since ADR 0059), an approved

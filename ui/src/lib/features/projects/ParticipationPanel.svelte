@@ -46,7 +46,7 @@
 
 {#if project}
   <section class="lifecycle-shell overview-governance">
-    <ShareCard project={project.id} />
+    <ShareCard project={project.id} members={project.members} />
     <PhaseStepper
       steps={project.phases}
       current={project.phase}

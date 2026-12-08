@@ -166,10 +166,10 @@ Owner's rules (2 Dec):
 - **Mockup approved (owner, 2 Dec):** https://claude.ai/artifact/BrhGTeMNNDexmZVQLzaHLB. The rule is
   part of the Distribution plan members vote on; the lottery's draw is seeded from the hash of all
   entries, so every member's app gets the same winners; rotation puts last time's misses first.
-- **Only in Activity (owner, 8 Dec):** the plan is chosen in the Distribution Plan phase, but
-  claims, the queue and the draw open when the project moves into Activity citing it, since
-  that is when it is made and handed out. The cut-off and draw are days after that start
-  (ADR 0141).
+- **Hand-outs (owner, 9 Dec):** the rule is agreed in the Distribution Plan phase; people join
+  a standing interest list whenever they like; each hand-out (an activity on a stage of the
+  distribution plan) serves the list by the rule, and whoever hands out ticks people off, which
+  takes them off the list. Leaving the list asks first (ADR 0141).
 
 **What can be distributed today (owner, 2 Dec).** Asset holding and tracking don't exist yet: a
 project can't hold money or means of production, so there is no way to fund inputs. Until that

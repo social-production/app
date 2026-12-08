@@ -17,8 +17,6 @@ use crate::roll::Roll;
 /// A passed proposal, with its recounted (eligible) votes.
 pub struct Decision {
     pub at: Timestamp,
-    /// The `Outcome` that closed it.
-    pub outcome: ActionHash,
     pub proposal: Found<Proposal>,
     pub yes: u32,
     pub no: u32,
@@ -113,7 +111,6 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
             }
             passed.push(Decision {
                 at: outcome.at,
-                outcome: outcome.hash.clone(),
                 closed_by: outcome.author.clone(),
                 yes: 0,
                 no: 0,
@@ -128,7 +125,6 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
             };
             passed.push(Decision {
                 at: outcome.at,
-                outcome: outcome.hash.clone(),
                 closed_by: outcome.author.clone(),
                 yes: tally(VoteChoice::Yes),
                 no: tally(VoteChoice::No),
