@@ -167,7 +167,7 @@ async fn a_lottery_takes_entries_then_draws_the_same_winners_everywhere() {
     let wait = closes.as_micros() - Timestamp::now().as_micros() + 2_000_000;
     tokio::time::sleep(Duration::from_micros(u64::try_from(wait).unwrap_or(0))).await;
     let late = net
-        .try_call::<(), ()>(0, "governance", "withdraw_share", id.clone())
+        .try_call::<ActionHash, ()>(0, "governance", "withdraw_share", id.clone())
         .await;
     assert!(late.is_err(), "entries can't be withdrawn once they close");
     let drawn: Vec<View> = vec![
