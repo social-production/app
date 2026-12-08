@@ -4,6 +4,7 @@
 pub mod approval;
 pub mod fund;
 pub mod holding;
+pub mod loan;
 pub mod refund;
 pub mod request;
 pub mod transfer;

@@ -56,6 +56,18 @@ export interface AssetRequestItem {
   handedOver: boolean;
   /** The manager's half of a request made by another space. */
   mirrored: boolean;
+  /** Who asked: the custodian (ADR 0138). */
+  custodian: string;
+  /** The space it is for, by name. */
+  forSpace: string | null;
+  /** The manager's "received back" hand-over, once signed. */
+  returned: string | null;
+  sent: string | null;
+  /** A passed lend's `booked`, `out`, `overdue`, `returned` or `written_off`. */
+  state: string | null;
+  daysOverdue: number;
+  /** While open: the custodian's or space's overdue loans (a flag, never a block). */
+  flags: number;
 }
 
 /** What an asset's status line says: "3 here", "In use", "Broken?", "Written off". */

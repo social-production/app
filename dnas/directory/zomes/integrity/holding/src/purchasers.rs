@@ -15,6 +15,8 @@ pub enum Change {
     Remove,
     /// The founder hands the founder role to another purchaser.
     HandOver,
+    /// Any purchaser replaces the body's payment details (ADR 0139); `target` is the author.
+    Pay,
 }
 
 #[hdk_entry_helper]
@@ -27,17 +29,24 @@ pub struct Purchasers {
     /// The list after this change.
     pub founder: AgentPubKey,
     pub purchasers: Vec<AgentPubKey>,
+    /// The body's payment details after this change (ADR 0139).
+    #[serde(default)]
+    pub pay: Option<String>,
 }
 
 pub fn validate(p: &Purchasers, author: &AgentPubKey) -> ExternResult<ValidateCallbackResult> {
-    let Some((founder, list)) = before(p)? else {
+    let Some((founder, list, pay)) = before(p)? else {
         return invalid("a purchaser change follows its body or an earlier change of it");
     };
     let change = match p.change {
         Change::Add => PurchaserChange::Add,
         Change::Remove => PurchaserChange::Remove,
         Change::HandOver => PurchaserChange::HandOver,
+        Change::Pay => return validate_pay(p, author, &founder, &list),
     };
+    if p.pay != pay {
+        return invalid("a purchaser change keeps the payment details");
+    }
     if let Err(reason) = check_change(change, author, &founder, &p.target, &list) {
         return invalid(&reason);
     }
@@ -51,15 +60,38 @@ pub fn validate(p: &Purchasers, author: &AgentPubKey) -> ExternResult<ValidateCa
     valid()
 }
 
-/// The founder and purchasers before `p`.
-fn before(p: &Purchasers) -> ExternResult<Option<(AgentPubKey, Vec<AgentPubKey>)>> {
+/// A purchaser replaces the payment details; nobody else changes.
+fn validate_pay(
+    p: &Purchasers,
+    author: &AgentPubKey,
+    founder: &AgentPubKey,
+    list: &[AgentPubKey],
+) -> ExternResult<ValidateCallbackResult> {
+    if !list.contains(author) || &p.target != author {
+        return invalid("a purchaser sets the payment details");
+    }
+    if &p.founder != founder || p.purchasers != list {
+        return invalid("setting payment details changes nobody");
+    }
+    if !crate::pay_ok(p.pay.as_deref()) {
+        return invalid("payment details are at most 500 characters");
+    }
+    valid()
+}
+
+type Before = (AgentPubKey, Vec<AgentPubKey>, Option<String>);
+
+/// The founder, purchasers and payment details before `p`.
+fn before(p: &Purchasers) -> ExternResult<Option<Before>> {
     let Some(prev) = &p.prev else {
         let body = body_at(&AnyLinkableHash::from(p.body.clone()))?;
-        return Ok(body.map(|(_, founder)| (founder.clone(), vec![founder])));
+        return Ok(body.map(|(b, founder)| (founder.clone(), vec![founder], b.pay)));
     };
     let record = must_get_valid_record(prev.clone())?;
     Ok(match typed(&record)? {
-        Some(EntryTypes::Purchasers(q)) if q.body == p.body => Some((q.founder, q.purchasers)),
+        Some(EntryTypes::Purchasers(q)) if q.body == p.body => {
+            Some((q.founder, q.purchasers, q.pay))
+        }
         _ => None,
     })
 }
@@ -80,6 +112,7 @@ fn after(
             (founder, list)
         }
         Change::HandOver => (target.clone(), list),
+        Change::Pay => (founder, list),
     }
 }
 

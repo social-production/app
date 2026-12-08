@@ -6,6 +6,7 @@
 mod bodies;
 mod decisions;
 mod funds;
+mod loans;
 mod read;
 mod requests;
 
@@ -14,6 +15,7 @@ use project_integrity::{Asset, Donation, EntryTypes, Fund, HandOver, LinkTypes, 
 use space_scope::{enter, guest, touch, In};
 
 pub use funds::FundView;
+pub use loans::LoanView;
 pub use read::{AssetView, PaymentView};
 pub use requests::RequestView;
 

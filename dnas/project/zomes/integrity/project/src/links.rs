@@ -49,6 +49,7 @@ pub fn validate_create(
         LinkTypes::ScopeItems => crate::scope_item::validate(action),
         LinkTypes::Availability => crate::availability::validate_link(action),
         LinkTypes::Lineage => validate_lineage(action),
+        LinkTypes::Loans => crate::loans::validate_link(action),
     }
 }
 

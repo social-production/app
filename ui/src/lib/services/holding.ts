@@ -29,6 +29,7 @@ interface BodyWire {
     constitution: string | null;
   };
   applied_at: number;
+  pay: string | null;
   founder: AgentPubKey;
   purchasers: AgentPubKey[];
   standing: Standing;
@@ -59,6 +60,7 @@ function fromWire(w: BodyWire): HoldingBody {
     oppose: w.oppose,
     myMark: w.my_mark === null ? null : w.my_mark === 'Support' ? 'support' : 'oppose',
     project: w.project ? hashToString(w.project) : null,
+    pay: w.pay,
   };
 }
 
@@ -80,6 +82,7 @@ export async function applyHoldingBody(a: HoldingApplication): Promise<string> {
     jurisdictions: a.jurisdictions,
     agreement: AGREEMENT_VERSION,
     constitution: a.constitution?.trim() || null,
+    pay: a.pay?.trim() || null,
   });
   return hashToString(id);
 }
@@ -101,6 +104,14 @@ export async function changePurchasers(
     body: stringToHash(id),
     change,
     agent: stringToHash(agent),
+  });
+}
+
+/** A purchaser replaces the body's payment details (ADR 0139); empty clears them. */
+export async function setHoldingPay(id: string, pay: string): Promise<void> {
+  await holding<ActionHash>('set_holding_pay', {
+    body: stringToHash(id),
+    pay: pay.trim() || null,
   });
 }
 

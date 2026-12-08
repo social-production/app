@@ -2,6 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import type { AssetRequestItem } from '#lib/domain/assets.ts';
+  import { LOAN_STATES } from '#lib/domain/loans.ts';
 
   /** Requests to use assets: what, when, and a Vote link while one is open. */
   interface Props {
@@ -9,9 +10,18 @@
     /** Asset names by id, where this project holds them. */
     names: Map<string, string>;
     voteHref: (id: string) => string;
+    /** The manager opens a passed lend's hand-over and return (ADR 0138). */
+    onLoan?: ((r: AssetRequestItem) => void) | undefined;
   }
 
-  let { requests, names, voteHref }: Props = $props();
+  let { requests, names, voteHref, onLoan }: Props = $props();
+
+  const TONE: Record<string, string> = {
+    booked: 'as-use',
+    out: 'as-use',
+    overdue: 'as-bad',
+    written_off: 'as-off',
+  };
 
   const when = (r: AssetRequestItem) =>
     r.until ? `${shortDate(r.from)}–${shortDate(r.until)}` : shortDate(r.from);
@@ -29,11 +39,28 @@
               : ''}</small
           >
           {#if r.note}<small>{r.note}</small>{/if}
+          {#if r.status === 'open' && r.flags > 0}
+            <small class="as-flag"
+              >{t('{n} overdue loan(s) elsewhere: a flag, not a block', { n: r.flags })}</small
+            >
+          {/if}
+          {#if onLoan && r.status === 'passed' && r.won && !r.useUp}
+            <button class="as-row-action" type="button" onclick={() => onLoan(r)}
+              >{t('Hand over or return')}</button
+            >
+          {/if}
         </td>
         <td class="num">
           {#if r.status === 'open'}
             <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the caller resolves it -->
             <a class="assets-link" href={voteHref(r.id)} data-sveltekit-reload>{t('Vote')}</a>
+          {:else if r.state && LOAN_STATES[r.state]}
+            <span class="as-st {TONE[r.state] ?? ''}"
+              ><i aria-hidden="true"></i>{t(LOAN_STATES[r.state] ?? '')}{r.daysOverdue > 0 &&
+              r.state === 'overdue'
+                ? ` · ${t('{n} d', { n: r.daysOverdue })}`
+                : ''}</span
+            >
           {:else if r.handedOver}
             <span class="as-st as-use"><i aria-hidden="true"></i>{t('Handed over')}</span>
           {:else}

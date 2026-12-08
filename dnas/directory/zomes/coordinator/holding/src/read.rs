@@ -32,6 +32,8 @@ pub struct BodyView {
     pub my_mark: Option<Mark>,
     /// The directory listing of its asset management project, once a purchaser opens it.
     pub project: Option<ActionHash>,
+    /// How to pay it, only while it is approved or in grace (ADR 0139).
+    pub pay: Option<String>,
 }
 
 /// The purchaser list now and the change it comes from (`None`: the body itself).
@@ -41,6 +43,8 @@ pub struct Tip {
     pub purchasers: Vec<AgentPubKey>,
     /// Everyone who has been a purchaser, so a project opened by one removed later stays.
     pub ever: Vec<AgentPubKey>,
+    /// The payment details now (ADR 0139).
+    pub pay: Option<String>,
 }
 
 pub fn all() -> ExternResult<Vec<BodyView>> {
@@ -59,9 +63,11 @@ pub fn all() -> ExternResult<Vec<BodyView>> {
 }
 
 pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
-    let Some((body, _, applied_at)) = body(id)? else {
+    let Some((mut body, _, applied_at)) = body(id)? else {
         return Ok(None);
     };
+    // The record's first details may be stale; the purchaser chain carries the current ones.
+    body.pay = None;
     let tip = purchasers(id)?;
     let now = sys_time()?.as_micros();
     let links = get_links(
@@ -101,6 +107,9 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         .and_then(|m| m.support)
         .map(|s| if s { Mark::Support } else { Mark::Oppose });
     let project = crate::project::of(id, &tip.ever)?;
+    let pay = matches!(standing, Standing::Approved | Standing::Grace { .. })
+        .then(|| tip.pay.clone())
+        .flatten();
     Ok(Some(BodyView {
         id: id.clone(),
         body,
@@ -113,6 +122,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         oppose: tally.oppose,
         my_mark,
         project,
+        pay,
     }))
 }
 
@@ -154,7 +164,7 @@ fn counted(links: &[Link]) -> ExternResult<Vec<Counted<AgentPubKey>>> {
 
 /// Follow the purchaser chain from the body: at each step the earliest change citing the last.
 pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
-    let Some((_, founder, _)) = body(id)? else {
+    let Some((b, founder, _)) = body(id)? else {
         return Err(guest_error("no such holding body"));
     };
     let links = get_links(
@@ -179,6 +189,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
         purchasers: vec![founder.clone()],
         ever: vec![founder.clone()],
         founder,
+        pay: b.pay,
     };
     while let Some((_, hash, p)) = changes.iter().find(|(_, _, p)| p.prev == tip.at) {
         let mut ever = std::mem::take(&mut tip.ever);
@@ -194,6 +205,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
             founder: p.founder.clone(),
             purchasers: p.purchasers.clone(),
             ever,
+            pay: p.pay.clone(),
         };
     }
     Ok(tip)

@@ -8,6 +8,8 @@ use space_scope::{guest, In};
 #[derive(Deserialize, Debug, Clone)]
 pub struct Decision {
     pub id: ActionHash,
+    /// Who proposed it: a request's custodian (ADR 0138).
+    pub author: AgentPubKey,
     pub kind: ProposalKind,
     pub status: Verdict,
     pub closed_at: Option<Timestamp>,

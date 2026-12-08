@@ -17,8 +17,10 @@ pub struct AssetView {
     pub holder: ActionHash,
     /// `awaiting` (not yet taken in), `held` or `written_off`.
     pub status: String,
-    /// How many are lent out now.
+    /// How many are lent out now (started, not yet back; ADR 0138).
     pub lent: u32,
+    /// How many were lost on loans written off.
+    pub lost: u32,
     pub damage_reports: u32,
 }
 
@@ -100,17 +102,7 @@ pub fn inventory() -> ExternResult<Vec<AssetView>> {
         };
         let gone =
             passed(&|m| matches!(m, AssetMotion::WriteOff { asset, .. } if asset == &id)) > 0;
-        let lent: u32 = here
-            .iter()
-            .filter(|d| d.status == Verdict::Passed)
-            .filter_map(|d| match d.motion() {
-                Some(AssetMotion::Request(r)) if r.asset == id && !r.use_up => r
-                    .until
-                    .filter(|u| *u > now && r.from <= now)
-                    .map(|_| r.count),
-                _ => None,
-            })
-            .sum();
+        let (lent, lost) = out_and_lost(&here, &id, now)?;
         let damage = passed(&|m| matches!(m, AssetMotion::Damage { asset, .. } if asset == &id));
         let status = if gone {
             "written_off"
@@ -127,8 +119,33 @@ pub fn inventory() -> ExternResult<Vec<AssetView>> {
             at,
             status: status.into(),
             lent,
+            lost,
             damage_reports: u32::try_from(damage).unwrap_or(u32::MAX),
         });
     }
     Ok(out)
+}
+
+/// How many of an asset are out on loans that started and haven't come back, and how many were
+/// lost on loans written off.
+fn out_and_lost(
+    here: &[decisions::Decision],
+    asset: &ActionHash,
+    now: Timestamp,
+) -> ExternResult<(u32, u32)> {
+    let (mut out, mut lost) = (0, 0);
+    for d in here.iter().filter(|d| d.status == Verdict::Passed) {
+        let Some(AssetMotion::Request(r)) = d.motion() else {
+            continue;
+        };
+        if &r.asset != asset || r.use_up || r.from > now {
+            continue;
+        }
+        match crate::loans::ended(&d.id, here)? {
+            (_, true) => lost += r.count,
+            (true, false) => {}
+            (false, false) => out += r.count,
+        }
+    }
+    Ok((out, lost))
 }

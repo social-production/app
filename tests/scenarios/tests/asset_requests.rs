@@ -64,6 +64,7 @@ async fn compete(pair: &Pair, asset: &ActionHash) -> (ActionHash, ActionHash) {
         from: Timestamp::from_micros(now + DAY_US),
         until: Some(Timestamp::from_micros(now + 5 * DAY_US)),
         for_user: false,
+        for_space: None,
         note: "For the build day".into(),
         source: None,
     };

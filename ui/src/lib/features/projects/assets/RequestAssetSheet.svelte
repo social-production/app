@@ -5,7 +5,13 @@
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import type { AssetItem, AssetRequestItem } from '#lib/domain/assets.ts';
   import { clashes, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
-  import { assetManagers, requestAsset, type Manager } from '#lib/services/assetRequests.ts';
+  import type { LoanItem } from '#lib/domain/loans.ts';
+  import {
+    assetManagers,
+    myFlags,
+    requestAsset,
+    type Manager,
+  } from '#lib/services/assetRequests.ts';
   import { assetRequests, inventory } from '#lib/services/assets.ts';
   import { explain } from '#lib/services/errors.ts';
 
@@ -20,11 +26,13 @@
     open: boolean;
     space: string;
     spaceTitle: string;
+    /** The space's network seed: how its loans are found (ADR 0138). */
+    spaceSeed: string;
     onClose: () => void;
     onDone: () => void;
   }
 
-  let { open, space, spaceTitle, onClose, onDone }: Props = $props();
+  let { open, space, spaceTitle, spaceSeed, onClose, onDone }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
   let manager = $state<string | null>(null);
@@ -38,6 +46,15 @@
   let waiver = $state(false);
   let busy = $state(false);
   let error = $state<string>();
+  let flags = $state<LoanItem[]>([]);
+
+  $effect(() => {
+    if (!open) return;
+    myFlags(space, spaceSeed).then(
+      (f) => (flags = f),
+      () => (flags = []),
+    );
+  });
 
   $effect(() => {
     if (!open || managers) return;
@@ -78,6 +95,8 @@
       for (const [asset, count] of chosen) {
         await requestAsset({
           space,
+          spaceSeed,
+          spaceName: spaceTitle,
           manager,
           asset,
           count,
@@ -114,6 +133,24 @@
   <p class="as-sheet-lead">
     {t('For {title}. Your members and the group that keeps it both vote.', { title: spaceTitle })}
   </p>
+
+  {#if flags.length}
+    <div class="as-sheet-warn" role="status">
+      <b>{t('Still out past its return date')}</b>
+      <ul>
+        {#each flags as f (f.request)}
+          <li>
+            {t('{name}: due back {date} ({days} days late)', {
+              name: f.assetName || t('An asset'),
+              date: f.until ? new Date(f.until).toLocaleDateString() : '',
+              days: f.daysOverdue,
+            })}
+          </li>
+        {/each}
+      </ul>
+      <span>{t('You can still ask. The lenders will see this while they vote.')}</span>
+    </div>
+  {/if}
 
   {#if managers && managers.length === 0}
     <p class="as-sheet-note">

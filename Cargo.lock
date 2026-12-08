@@ -3223,6 +3223,7 @@ dependencies = [
  "hdk",
  "project_integrity",
  "serde",
+ "sp_asset",
  "sp_discussion",
  "sp_governance",
  "sp_help",

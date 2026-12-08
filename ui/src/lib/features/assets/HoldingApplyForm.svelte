@@ -19,6 +19,7 @@
   let registration = $state('');
   let where = $state('');
   let constitution = $state('');
+  let pay = $state('');
   let signed = $state(false);
   let busy = $state(false);
   let error = $state<string>();
@@ -40,6 +41,7 @@
         registration,
         jurisdictions: places,
         constitution: constitution || null,
+        pay: pay || null,
       });
       location.assign(resolve('/assets/bodies/[id]', { id }));
     } catch (err) {
@@ -75,6 +77,19 @@
   <label>
     <span>{t('Constitution (link)')}</span>
     <input bind:value={constitution} type="url" placeholder="https://" />
+  </label>
+  <label>
+    <span>{t('How people pay it (optional)')}</span>
+    <input
+      bind:value={pay}
+      maxlength="500"
+      placeholder={t('Your own payment page, or bank details')}
+    />
+    <small
+      >{t(
+        'Donations go straight to your own account: the network never handles money. Shown once the network approves the body; purchasers can change it.',
+      )}</small
+    >
   </label>
   <p class="assets-soft small">
     {t(

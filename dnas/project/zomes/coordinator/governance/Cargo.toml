@@ -9,6 +9,7 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+sp_asset = { workspace = true }
 sp_discussion = { workspace = true }
 hdk = { workspace = true }
 serde = { workspace = true }

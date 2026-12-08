@@ -24,6 +24,8 @@ export interface HoldingBody {
   myMark: 'support' | 'oppose' | null;
   /** Directory listing of its asset management project, once opened. */
   project: string | null;
+  /** How to pay it (a link or bank details), only while approved or in grace (ADR 0139). */
+  pay: string | null;
 }
 
 export interface HoldingApplication {
@@ -32,6 +34,8 @@ export interface HoldingApplication {
   registration: string;
   jurisdictions: string[];
   constitution: string | null;
+  /** Its own payment page or bank details (ADR 0139). */
+  pay: string | null;
 }
 
 /** The holding agreement version the app signs (`sp_asset::holding::AGREEMENT_VERSION`). */
@@ -75,3 +79,6 @@ export function byStanding(a: HoldingBody, b: HoldingBody): number {
   const rank: Record<Standing, number> = { approved: 0, grace: 1, pending: 2, frozen: 3 };
   return rank[a.standing] - rank[b.standing] || a.legalName.localeCompare(b.legalName);
 }
+
+/** Whether payment details are a link to open (else bank details to copy). */
+export const payIsLink = (pay: string): boolean => /^https:\/\/\S+$/.test(pay.trim());

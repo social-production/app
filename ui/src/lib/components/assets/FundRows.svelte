@@ -11,9 +11,11 @@
     funds: FundItem[];
     recordable?: Set<string>;
     onRecord?: (fund: FundItem) => void;
+    /** How to pay a raising fund's holding body. */
+    onDonate?: (fund: FundItem) => void;
   }
 
-  let { funds, recordable, onRecord }: Props = $props();
+  let { funds, recordable, onRecord, onDonate }: Props = $props();
 
   const open = (f: FundItem) =>
     ['raising', 'buying'].includes(f.stage) || f.owed.length > 0 || f.stage === 'refunded';
@@ -39,6 +41,11 @@
           <span class="as-bar" aria-hidden="true"
             ><i class={`as-band-${f.band}`} style={`width:${pct(f)}%`}></i></span
           >
+          {#if onDonate && f.stage === 'raising'}
+            <button class="as-row-action" type="button" onclick={() => onDonate(f)}
+              >{t('Donate')}</button
+            >
+          {/if}
           {#if onRecord && recordable?.has(f.holder) && open(f)}
             <button class="as-row-action" type="button" onclick={() => onRecord(f)}
               >{f.owed.length ? t('Record a payment or refund') : t('Record a payment')}</button

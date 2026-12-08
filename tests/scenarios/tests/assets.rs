@@ -3,7 +3,8 @@
 //! purchaser adds, only the founder removes or hands the founder role over. Approval is a
 //! standing vote: until enough people support it, a body holds nothing (no assets recorded to
 //! it, none transferred to it); once they do, it does, and a purchaser opens its asset
-//! management project.
+//! management project. Its payment details (ADR 0139) show only once it is approved, survive
+//! purchaser changes, and any purchaser replaces them.
 
 use holochain::prelude::*;
 use serde::Serialize;
@@ -11,8 +12,8 @@ use serde::Serialize;
 mod common;
 
 use common::assets::{
-    Asset, BodyView, HoldingBody, ListingInput, MarkInput, Motion, ProposalKind, PurchaserInput,
-    Source,
+    Asset, BodyView, HoldingBody, ListingInput, MarkInput, Motion, PayInput, ProposalKind,
+    PurchaserInput, Source,
 };
 use common::net::Net;
 
@@ -24,6 +25,7 @@ fn body() -> HoldingBody {
         jurisdictions: vec!["AU-VIC".into()],
         agreement: 1,
         constitution: None,
+        pay: Some("https://pay.example.org/northside".into()),
     }
 }
 
@@ -65,11 +67,17 @@ async fn a_holding_body_applies_is_marked_and_changes_purchasers() {
         .expect("apply");
     // Marks and purchaser changes cite the body (and the change before), so each waits for it.
     net.settle().await;
+    assert_eq!(
+        view(&net, 1, &id).await.pay,
+        None,
+        "a pending body shows no way to pay"
+    );
     holds(&net, &id, false).await;
     let listing = am_listing(&net, 2).await;
     opens(&net, 0, &id, &listing, Some("approves")).await;
     marks(&net, &id).await;
     purchasers(&net, &id).await;
+    pays(&net, &id).await;
     holds(&net, &id, true).await;
     project(&net, &id, &listing).await;
     net.shut_down().await;
@@ -118,6 +126,31 @@ async fn purchasers(net: &Net, id: &ActionHash) {
     let v = view(net, 2, id).await;
     assert_eq!(v.founder, agent(1), "the founder role was handed over");
     assert_eq!(v.purchasers, vec![agent(1), agent(2)]);
+}
+
+/// The details survived the purchaser changes; a non-purchaser can't replace them, a purchaser
+/// can.
+async fn pays(net: &Net, id: &ActionHash) {
+    let v = view(net, 2, id).await;
+    assert_eq!(v.pay.as_deref(), Some("https://pay.example.org/northside"));
+    let new = |pay: &str| PayInput {
+        body: id.clone(),
+        pay: Some(pay.into()),
+    };
+    let r: Result<ActionHash, _> =
+        holding(net, 0, "set_holding_pay", new("https://x.example")).await;
+    assert!(
+        r.is_err(),
+        "a removed purchaser can't change the payment details"
+    );
+    done(net, 2, "set_holding_pay", new("BSB 063-000 Acc 1234 5678")).await;
+    let v = view(net, 1, id).await;
+    assert_eq!(v.pay.as_deref(), Some("BSB 063-000 Acc 1234 5678"));
+    assert_eq!(
+        v.purchasers.len(),
+        2,
+        "setting payment details changes nobody"
+    );
 }
 
 /// Whether the body can be given an asset, directly or by transfer (`approved`). A holder
