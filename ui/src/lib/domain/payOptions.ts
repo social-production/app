@@ -77,3 +77,17 @@ export const PAY_LABELS: Record<PayKind, string> = {
   link: 'Pay on its payment page',
   bank: 'Bank transfer',
 };
+
+/** A short code the donor's payment carries, so purchasers can match it (ADR 0140). */
+export function donationCode(random: () => number = Math.random): string {
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  return Array.from({ length: 6 }, () => letters[Math.floor(random() * letters.length)]).join('');
+}
+
+/** A Stripe payment link with the code as its `client_reference_id`; other links unchanged. */
+export function withReference(url: string, code: string): string {
+  if (!STRIPE.test(url)) return url;
+  const u = new URL(url);
+  u.searchParams.set('client_reference_id', code);
+  return u.toString();
+}

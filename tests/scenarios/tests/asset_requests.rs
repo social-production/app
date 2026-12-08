@@ -120,6 +120,10 @@ async fn hand_over(pair: &Pair, m: &[ActionHash; 2], first: &(ActionHash, Action
         mine.sent.is_some() && mine.received.is_some(),
         "the borrower sees the manager's sent"
     );
+    assert_eq!(
+        mine.asset_name, "Ladder",
+        "the borrower sees the asset's name"
+    );
 }
 
 async fn member(pair: &Pair, p: usize) -> ActionHash {

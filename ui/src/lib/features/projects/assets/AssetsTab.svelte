@@ -18,7 +18,7 @@
   import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { getHoldingBody } from '#lib/services/holding.ts';
+  import { getHoldingBody, openPayment } from '#lib/services/holding.ts';
 
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
@@ -264,10 +264,10 @@
   onClose={() => (paying = null)}
   onDone={done}
 />
-<DonateSheet fund={donating} body={payee} onClose={() => (donating = null)} />
+<DonateSheet fund={donating} body={payee} onOpen={openPayment} onClose={() => (donating = null)} />
 <HandOverSheet
   request={loan}
-  name={loan ? (names.get(loan.asset) ?? t('an asset')) : ''}
+  name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('an asset'))) : ''}
   space={project.id}
   side={manager ? 'manager' : 'borrower'}
   onClose={() => (loan = null)}

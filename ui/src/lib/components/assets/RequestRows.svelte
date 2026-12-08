@@ -33,7 +33,11 @@
     {#each requests as r (r.id)}
       <tr>
         <td>
-          <b>{names.get(r.asset) ?? t('An asset')}{r.count > 1 ? ` ×${r.count}` : ''}</b>
+          <b
+            >{names.get(r.asset) ?? (r.assetName || t('An asset'))}{r.count > 1
+              ? ` ×${r.count}`
+              : ''}</b
+          >
           <small
             >{when(r)} · {r.useUp ? t('used up') : t('lend')}{r.forUser
               ? ` · ${t('for a person')}`

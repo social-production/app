@@ -134,3 +134,6 @@ export async function openHoldingProject(body: HoldingBody): Promise<string> {
   });
   return listing;
 }
+
+/** Open a holding body's payment page in the app window, or a pop-up (ADR 0140). */
+export { openPaymentWindow as openPayment } from '#lib/holo/index.ts';
