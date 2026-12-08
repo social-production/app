@@ -1,4 +1,4 @@
-import type { AssetItem, AssetRequestItem, FundItem } from '#lib/domain/assets.ts';
+import type { AssetItem, AssetRequestItem, FundItem, Getting } from '#lib/domain/assets.ts';
 import { callCell, hashToString, type ActionHash, type AgentPubKey } from '#lib/holo/index.ts';
 
 import { cellFor, type ProjectRef } from './projects.ts';
@@ -53,6 +53,7 @@ interface RequestWire {
     for_user: boolean;
     note: string;
     source: ActionHash | null;
+    getting?: Getting;
     for_space?: { seed: string; name: string } | null;
   };
   status: string;
@@ -125,6 +126,7 @@ export async function assetRequests(project: ProjectRef): Promise<AssetRequestIt
     until: w.request.until === null ? null : ms(w.request.until),
     forUser: w.request.for_user,
     note: w.request.note,
+    getting: w.request.getting ?? 'Collect',
     status: w.status,
     won: w.won,
     handedOver: w.handed_over,

@@ -72,4 +72,13 @@ export const part62: Record<string, string> = {
   'Restricted key': 'Ограниченный ключ',
   'Replace the key': 'Заменить ключ',
   'Seal the key': 'Зашифровать ключ',
+  'Getting it there': 'Как доставить',
+  'We collect': 'Заберём сами',
+  Delivery: 'Доставка',
+  'Fund it': 'Собрать на доставку',
+  'Delivery of {what}': 'Доставка: {what}',
+  'Once it passes, ask a delivery service from its Services page.':
+    'Когда запрос примут, попросите службу доставки на её странице в разделе «Службы».',
+  'Next you start a fund for the delivery, so people can chip in.':
+    'Дальше вы откроете сбор на доставку, чтобы люди могли скинуться.',
 };

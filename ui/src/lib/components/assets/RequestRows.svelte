@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
-  import type { AssetRequestItem } from '#lib/domain/assets.ts';
+  import { GETTING_LABELS, type AssetRequestItem } from '#lib/domain/assets.ts';
   import { LOAN_STATES } from '#lib/domain/loans.ts';
 
   /** Requests to use assets: what, when, and a Vote link while one is open. */
@@ -37,7 +37,7 @@
           <small
             >{when(r)} · {r.useUp ? t('used up') : t('lend')}{r.forUser
               ? ` · ${t('for a person')}`
-              : ''}</small
+              : ''}{r.getting !== 'Collect' ? ` · ${t(GETTING_LABELS[r.getting])}` : ''}</small
           >
           {#if r.note}<small>{r.note}</small>{/if}
           {#if r.status === 'open' && r.flags > 0}

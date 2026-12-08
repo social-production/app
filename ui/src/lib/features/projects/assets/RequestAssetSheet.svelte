@@ -4,7 +4,12 @@
   import AssetPicker from '#lib/components/assets/AssetPicker.svelte';
   import AssetSearchList from '#lib/components/assets/AssetSearchList.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import type { AssetItem, AssetRequestItem } from '#lib/domain/assets.ts';
+  import {
+    GETTING_LABELS,
+    type AssetItem,
+    type AssetRequestItem,
+    type Getting,
+  } from '#lib/domain/assets.ts';
   import { clashes, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
   import type { LoanItem } from '#lib/domain/loans.ts';
   import {
@@ -31,7 +36,8 @@
     /** The space's network seed: how its loans are found (ADR 0138). */
     spaceSeed: string;
     onClose: () => void;
-    onDone: () => void;
+    /** How it gets there, and what was asked for (a funded delivery goes on to Start a fund). */
+    onDone: (getting: Getting, what: string) => void;
   }
 
   let { open, space, spaceTitle, spaceSeed, onClose, onDone }: Props = $props();
@@ -45,6 +51,7 @@
   let from = $state(dayStart(1));
   let until = $state(dayStart(8));
   let note = $state('');
+  let getting = $state<Getting>('Collect');
   let waiver = $state(false);
   let busy = $state(false);
   let error = $state<string>();
@@ -126,9 +133,11 @@
           from: span.from,
           until: span.until,
           note,
+          getting,
         });
       }
-      onDone();
+      const first = assets.find((a) => a.id === chosen[0]?.[0]);
+      onDone(getting, first?.name ?? t('an asset'));
     } catch (e) {
       error = explain(e);
     } finally {
@@ -226,6 +235,25 @@
       {#if kind === 'lend'}
         <label class="as-field"
           ><span>{t('Return by')}</span><input type="date" bind:value={until} min={from} /></label
+        >
+      {/if}
+    </div>
+    <div class="as-field">
+      <span>{t('Getting it there')}</span>
+      <SegmentedChoice
+        value={getting}
+        ariaLabel={t('Getting it there')}
+        options={(['Collect', 'Delivery', 'Fund'] as const).map((v) => ({
+          value: v,
+          label: GETTING_LABELS[v],
+        }))}
+        onChange={(v) => (getting = v)}
+      />
+      {#if getting !== 'Collect'}
+        <small class="as-hint"
+          >{getting === 'Delivery'
+            ? t('Once it passes, ask a delivery service from its Services page.')
+            : t('Next you start a fund for the delivery, so people can chip in.')}</small
         >
       {/if}
     </div>

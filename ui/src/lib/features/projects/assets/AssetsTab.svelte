@@ -12,6 +12,7 @@
     type AssetItem,
     type AssetRequestItem,
     type FundItem,
+    type Getting,
   } from '#lib/domain/assets.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
@@ -119,6 +120,12 @@
   );
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
+  let fundFor = $state('');
+  /** A request that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
+  const requested = (getting: Getting, what: string) =>
+    getting === 'Fund'
+      ? ((fundFor = t('Delivery of {what}', { what })), (sheet = 'fund'), reload++)
+      : done();
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -245,7 +252,7 @@
     spaceSeed={project.networkSeed}
     spaceTitle={charter.title}
     onClose={close}
-    onDone={done}
+    onDone={requested}
   />
 {:else}
   <RecordGiftSheet open={sheet === 'gift'} space={project.id} onClose={close} onDone={done} />
@@ -255,6 +262,7 @@
   space={project.id}
   spaceTitle={charter.title}
   isManager={manager}
+  prefill={fundFor}
   onClose={close}
   onDone={done}
 />

@@ -344,3 +344,10 @@
   color: var(--text-soft);
   font-size: 12px;
 }
+
+/* "Getting it there": what happens next for a delivery or a funded delivery (LAUNCH A3). */
+.overlay-root.assets-sheet .as-field .as-hint {
+  color: var(--text-soft);
+  font-size: 12.5px;
+  line-height: 1.4;
+}

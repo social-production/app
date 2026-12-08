@@ -1,3 +1,4 @@
+import type { Getting } from '#lib/domain/assets.ts';
 import type { HoldingBody } from '#lib/domain/holding.ts';
 import type { LoanItem } from '#lib/domain/loans.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
@@ -30,6 +31,7 @@ export interface RequestInput {
   from: number;
   until: number | null;
   note: string;
+  getting: Getting;
 }
 
 /** The asset management projects of approved holding bodies (each body opens one). */
@@ -66,6 +68,7 @@ function motion(r: RequestInput, source: ActionHash | null) {
         for_space: { seed: r.spaceSeed, name: r.spaceName },
         note: r.note.trim(),
         source,
+        getting: r.getting,
       },
     },
   };

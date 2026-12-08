@@ -22,11 +22,13 @@
     spaceTitle: string;
     /** This space is an asset management project. */
     isManager: boolean;
+    /** What to raise money for, when another sheet sent you here (a request's delivery). */
+    prefill?: string;
     onClose: () => void;
     onDone: () => void;
   }
 
-  let { open, space, spaceTitle, isManager, onClose, onDone }: Props = $props();
+  let { open, space, spaceTitle, isManager, prefill = '', onClose, onDone }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
   let manager = $state<string | null>(null);
@@ -38,6 +40,10 @@
   let description = $state('');
   let busy = $state(false);
   let error = $state<string>();
+
+  $effect(() => {
+    if (open && prefill && !title) title = prefill;
+  });
 
   $effect(() => {
     if (!open || managers) return;

@@ -39,7 +39,7 @@ use hdi::prelude::*;
 pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
-pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor};
+pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
 pub use availability::{AvailabilityRule, Booking};
 pub use distribution::Distribution;
 pub use fund::{Donation, Donor, Fund, Receipt};

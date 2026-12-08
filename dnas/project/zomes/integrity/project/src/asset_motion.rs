@@ -33,6 +33,19 @@ pub struct AssetRequest {
     pub note: String,
     /// `Some(s)`: this half mirrors request `s` of the requesting space.
     pub source: Option<ActionHash>,
+    /// How it gets there (LAUNCH A3, ADR 0136 "Hand-overs").
+    #[serde(default)]
+    pub getting: Getting,
+}
+
+/// How a requested asset gets to the borrower: they collect it, they ask a delivery service
+/// (a service request once this passes), or they raise a fund for the delivery.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Getting {
+    #[default]
+    Collect,
+    Delivery,
+    Fund,
 }
 
 /// The space a loan is for (ADR 0138): its network seed (how its loans are found) and the name

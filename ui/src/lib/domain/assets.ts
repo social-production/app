@@ -43,6 +43,16 @@ export interface FundItem {
   owed: { donation: string; amount: number }[];
 }
 
+/** How a requested asset gets there (LAUNCH A3): collected, delivered by a service, or a fund
+ * raised for the delivery. */
+export type Getting = 'Collect' | 'Delivery' | 'Fund';
+
+export const GETTING_LABELS: Record<Getting, string> = {
+  Collect: 'We collect',
+  Delivery: 'Delivery',
+  Fund: 'Fund it',
+};
+
 export interface AssetRequestItem {
   id: string;
   asset: string;
@@ -52,6 +62,7 @@ export interface AssetRequestItem {
   until: number | null;
   forUser: boolean;
   note: string;
+  getting: Getting;
   /** `open`, `passed` or `rejected`. */
   status: string;
   won: boolean;
