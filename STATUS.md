@@ -183,6 +183,23 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-09, early morning Melbourne): launch branch B7, A3, A4 built; scenarios green (`claude/launch-dna`, not merged)
+- **B7 Stripe key sealed to purchasers (reset):** `BodyKeys` links; `set_payment_key`,
+  `open_payment_key`, `reshare_payment_key`; the body page's Payment key section (desktop only).
+  Scenario `payment_keys` passes. The desktop's Stripe polling is not built yet (no reset).
+- **A3 "Getting it there" (reset):** `AssetRequest.getting` (`Collect` / `Delivery` / `Fund`), the
+  request sheet's three-way choice (`components/assets/GettingChoice.svelte`), the rows' label, and
+  "Fund it" going on to Start a fund prefilled "Delivery of …".
+- **A4 insurance line (reset):** `insurance` on `HoldingBody` and each `Purchasers` change (carried
+  like `pay`), `set_holding_insurance`, the Details row with a purchaser's Change.
+- **Main merged in** (private borrowing #450, payment window #449); `RequestAssetSheet` split to
+  stay under 300 lines.
+- **Scenarios passed locally:** board, bot_reviews, governance (B4); asset_requests, assets (A3,
+  A4), payment_keys (B7), plans. `distribution` timed out in its 15-min setup step on this machine,
+  so its setup is now timed per stage; rerun in progress (see the next entry if it lands).
+- Still to do before "launch": distribution rerun, record DNA hashes (`check-dna-hashes.sh
+  --write`), the early-clone DuplicateCellId check on a local seed, B6 UI at 390px on a local seed.
+
 ## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
 - **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the
   deactivation; the active count, `active_among` and the board drop the account; project tallies drop a
