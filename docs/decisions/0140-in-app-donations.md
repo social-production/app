@@ -1,0 +1,72 @@
+# 0140: Donating inside the app, straight to a holding body's own account
+
+Status: proposed (owner, 8 Dec 2026: "users should be able to fund directly through the app to
+people's holding company funds"). Builds on ADR 0139; changes none of its rules.
+
+## Context
+ADR 0139 has Donate open a body's own payment page, or show its bank details, and a purchaser
+records each payment by hand. The owner now wants people to fund a fund **from inside the app**,
+with the money going straight to the holding body. ADR 0139's limits still hold:
+
+- the network has no payment account: the owner has no Stripe account and wants none;
+- money may only ever reach a body that set itself up and was approved;
+- there is no real holding body yet.
+
+What "inside the app" can mean without a network account:
+
+- **An embedded card form** (Stripe Elements, Embedded Checkout) needs a server that holds the
+  body's secret key to create each payment. That server would be the seed, which means the
+  owner's machine would hold every body's keys. That is too close to the platform account ADR 0139
+  ruled out.
+- **The body's own hosted checkout opened inside the app.** This is a Stripe Payment Link the
+  body makes in its own Stripe account, with "customer chooses the amount". It needs no server
+  and no secret key in the app. Stripe's checkout can't be framed inside another page, so it opens
+  in an in-app window: a Tauri webview window on desktop, a pop-up in the browser. It closes back
+  to the fund when paid.
+- **A PayPal button rendered in the page** (PayPal's JS SDK with the body's public client id).
+  It is truly inline, but it ties bodies to PayPal.
+
+## Proposal (recommended)
+1. **A body's `pay` field may hold its Stripe Payment Link.** The field is already free text
+   (ADR 0139), so this needs **no reset**. A body sets it at application or with `Change::Pay`.
+   The app recognises a `https://buy.stripe.com/…` link; any other link or bank details work as
+   today.
+2. **Donate › Pay now** (only while the body is approved or in grace):
+   - the sheet takes the amount and whether to give your name;
+   - it opens the body's link in an in-app window with `client_reference_id` set to the fund and
+     a random donation code;
+   - the donor pays on the body's own Stripe page (card, Apple Pay, Google Pay, whatever the body
+     turned on);
+   - back in the app, the fund shows "Paid · waiting for the body to confirm" under that code;
+   - the code and the named or private choice are written to the donor's own chain, so the
+     purchaser can match them. Private stays sealed for the body as today.
+3. **Confirmation stays with the body (ADR 0139):**
+   - Each purchaser can paste a **read-only restricted key** from the body's Stripe account into
+     their own desktop app. It is kept only on that device, never on a chain or the seed.
+   - Their app then lists the link's paid sessions and records each one with `record_payment`,
+     with Stripe's id as the reference. The existing rule of one record per reference stops
+     doubles.
+   - Without a key, or on a browser account, purchasers record by hand as now.
+   - The bar moves only on a purchaser's record, never on the donor's word.
+4. **Refunds** stay as built: the body refunds in Stripe and a purchaser records it.
+5. **No network fee, no network account, no card data in the app.** A body pays Stripe's own fees
+   (in Australia about 1.7% + 30c for domestic cards), which come out of what it receives. The
+   fund's total should include them, and the Start a fund sheet says so.
+
+## Alternatives
+- **PayPal inline button**: allowed as a second kind of `pay` link later, under the same
+  confirmation rule.
+- **Seed-held keys for embedded card forms**: rejected for now (see Context).
+- **Australian PayID / PayTo**: PayTo needs an accredited payment initiator, so it's out of reach.
+  PayID stays as bank details to copy.
+
+## Consequences
+- UI and desktop only: the Donate sheet, the in-app window (Tauri `WebviewWindow`), and the
+  purchaser's key in Settings › Holding body.
+- A coordinator call for the donor's pledge record (or a private entry, which would mean a
+  reset: decide when building).
+- A purchaser's desktop polls Stripe's API from Rust (`native/`), so the key never reaches the
+  web page.
+- Nothing works on live until a real body is approved and links its account. A body can use
+  Stripe's test mode to try it on the local dev network.
+- **Owner to decide:** Stripe links first (recommended), PayPal first, or both.

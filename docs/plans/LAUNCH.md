@@ -5,6 +5,60 @@ phones and desktops (very few browser accounts), desktops should hold the networ
 the owner's seed node stays up as one node among many, not the thing everything depends on.
 This plan orders what is left. Each item ends as a PR; owner decisions are marked **Decide**.
 
+## What's left until launch (8 Dec 2026)
+The whole list, in build order. **Reset** = needs an integrity change, so it ships on
+`claude/launch-dna` with the launch reset. **Owner** = waits on the owner.
+
+**A. Assets: finish what the approved boards show**
+1. Mine tab and the left-rail Assets row: PR #445 (no reset).
+2. Donating inside the app (ADR 0140, proposed). The donor pays the body's own Stripe link in an
+   in-app window, and a purchaser's desktop confirms it with a read-only key. No reset.
+   **Owner:** Stripe links first, PayPal, or both.
+3. Getting it there: collect, delivery, or fund the delivery, on a request (board "Request").
+   **Reset.**
+4. A body's page: its insurance line and how many purchases each purchaser made (board "Body").
+5. Asset names for borrowers on a project's Assets tab: today the borrower's half shows a
+   short id.
+6. Private events borrowing assets: design first (mockup), then build.
+7. Russian for the rest of the asset screens (Mine is done).
+8. Demo assets on the local dev network only (ADR 0139), so every state can be tested.
+
+**B. The launch reset (`claude/launch-dna`, merge only when the owner says "launch")**
+1. Founding seats: the first two accounts become founders, and no founders are written into the
+   code. Built; hashes recorded.
+2. Blocking a person: the private `Block` entry (ADR 0133). **Reset.**
+3. Chats check the invitation when someone joins (D5 gap 1). **Reset.**
+4. Deactivation's reader rules (D2). **Reset.**
+5. The test `wipe` markers go. Done on the branch.
+6. Distribution rules in the Distribution plan: first come, lottery, equal shares, open commons,
+   rotation (§6; mockup approved). **Reset** if the rule is integrity data.
+7. Anything else that needs a reset: 3 above, and any asset fields found missing while building A.
+8. After it: the owner and their wife sign up first. Then reseed the dev network only, never live
+   (no demo data on the real network).
+
+**C. Before inviting the group (§7)**
+1. **Owner:** the desktop log-in with an existing phrase, checked on the owner's PC (ADR 0128).
+2. **Owner:** make the desktop update key and add it as a GitHub secret (`docs/DESKTOP_UPDATES.md`).
+   Then the first signed release, and a check that an installed app updates itself.
+3. Optional (**Owner**): Apple developer account and a Windows signing certificate, which remove
+   the "unknown app" warning.
+4. Real-phone checks: QR camera, iOS Safari install, Android browser.
+5. A second gateway while browser accounts remain, so the seed isn't the only host.
+6. The seed still keeps a deactivated browser account's keys and chats: delete them on
+   deactivation.
+7. One full pass of every screen at 390px in light and dark, and on desktop, on the launch
+   network before anyone is told.
+8. Data across updates (ADR 0131): the migrate driver on the seed and the desktop. Needed only by
+   the first reset *after* launch, but it must work before real data exists.
+
+**D. After the group is in**
+1. Android app (Tauri Android target, sideloaded APK first). iPhone after the patched `sysinfo`
+   (ADR 0020).
+2. Running without the seed (§8, SEEDLESS.md): about 5 always-on desktops, two bootstrap/relay
+   servers run by different people, every hosted account moved.
+3. A real holding body (**Owner** or the group): its application, approval vote and pay link.
+   Assets on live start then.
+
 ## 1. Network page (first, mockup before building)
 A page from More › **Network** for everyone; desktops get the controls. **Owner picked mockup B**
 (three tabs: Network, This device, Help), 2 Dec; ADR 0132.
