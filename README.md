@@ -14,6 +14,8 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Distribution and access plans pass in projects that began as proposals (PR #453, 9 Dec 2026,
+  12:41 am Melbourne; no reset):** such projects can now leave their third phase.
 - **Private events borrow privately (PR #450, 8 Dec 2026, 6:25 pm Melbourne; no reset):** lenders
   see only "A private event"; organizer-run events approve their own requests at once.
 - **In-app donations window (PR #449, 8 Dec 2026, 6:13 pm Melbourne; no reset):** Donate opens a
