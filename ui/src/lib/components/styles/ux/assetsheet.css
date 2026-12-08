@@ -344,3 +344,16 @@
   color: var(--text-soft);
   font-size: 12px;
 }
+
+/* A private event's custodian note (private borrowing mockup, screen 2). */
+.overlay-root.assets-sheet .as-sheet-custodian {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--warning) 10%, var(--panel));
+  color: var(--text-main);
+  font-size: 14px;
+}
+.overlay-root.assets-sheet .as-sheet-custodian b {
+  color: var(--warning);
+}

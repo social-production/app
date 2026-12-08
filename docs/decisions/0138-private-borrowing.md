@@ -25,6 +25,11 @@ the network's.
    managing project for the space. The request names the space and the custodian; nothing else
    from inside the space is shown. The custodian is answerable for the item. Private spaces get
    the same terms as everyone else: no shorter loans or other extra limits.
+   **Owner, 8 Dec (mockup https://claude.ai/artifact/37D1s2rR1HTUL8E1Tq2kEF):** the lending group
+   sees only "A private event", never its name, and the request names it by a hash of its seed,
+   never the seed (which would let a reader join it); the custodian's own device shows the name.
+   Inside the event, a member-run event votes on the request as a public project does; an
+   organizer-run event's organizers approve it at once, with no vote, however many there are.
 3. **Returns are decided by the managing project alone.** It has the item in hand, so its members
    confirm "received back" by their own vote. The borrower's "sent" is optional.
 4. **Overdue is flagged, never a block.** Once a return date passes, the loan shows as overdue
