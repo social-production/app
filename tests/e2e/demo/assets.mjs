@@ -1,0 +1,165 @@
+// Steps for the demo asset set (ADR 0136 "Seed data", ADR 0139: dev network only). Each drives
+// the real screens, so a run is also a walk through the asset flows.
+import { BASE } from '../lib.mjs';
+
+const slow = { timeout: 120_000 };
+
+/** Apply as a holding body from the set-up guide; returns the body page's URL. */
+export async function applyBody(page, { name, form, reg, where, stripe, bank }) {
+  await page.goto(`${BASE}/assets/guide`);
+  const field = (label) => page.getByLabel(label, { exact: true });
+  await field('Legal name').fill(name);
+  await field('Legal form').fill(form);
+  await field('Registration number').fill(reg);
+  await field('Where it may hold assets').fill(where);
+  if (stripe) await field('Stripe payment link').fill(stripe);
+  if (bank) await field('Bank details').fill(bank);
+  await page.getByRole('checkbox', { name: /^On behalf of this body/ }).check();
+  await page.getByRole('button', { name: 'Send for a network vote' }).click();
+  await page.waitForURL(/\/assets\/bodies\//, slow);
+  return page.url();
+}
+
+/** Support or Oppose a body (a standing vote anyone in the network casts). */
+export async function markBody(page, url, mark) {
+  await page.goto(url);
+  const button = page.getByRole('button', { name: mark, exact: true });
+  await button.waitFor(slow);
+  if ((await button.getAttribute('aria-pressed')) === 'true') return;
+  await button.click();
+  await page.waitForFunction(
+    (label) =>
+      [...document.querySelectorAll('.hb-vote button')].some(
+        (b) => b.textContent?.trim() === label && b.getAttribute('aria-pressed') === 'true',
+      ),
+    mark,
+    slow,
+  );
+}
+
+/** Wait until the body page shows `standing` ("Approved", "Network vote", …), reloading. */
+export async function bodyShows(page, url, text) {
+  for (let i = 0; i < 40; i++) {
+    await page.goto(url);
+    await page.locator('.assets-head').waitFor(slow);
+    if (await page.locator('.assets-head', { hasText: text }).count()) return;
+    await page.waitForTimeout(3000);
+  }
+  throw new Error(`the body never showed "${text}"`);
+}
+
+/** A purchaser opens the approved body's asset management project; returns its URL. */
+export async function openManager(page, bodyUrl) {
+  await page.goto(bodyUrl);
+  const go = page.getByRole('link', { name: 'Open the asset management project' });
+  const open = page.getByRole('button', { name: 'Open the asset management project' });
+  await go.or(open).first().waitFor(slow);
+  if (await open.count()) await open.click();
+  else await go.click();
+  await page.waitForURL(/\/projects\//, slow);
+  await page.locator('.project-detail h1').waitFor(slow);
+  return page.url().split('?')[0];
+}
+
+export async function assetsTab(page, url) {
+  await page.goto(url);
+  await page.locator('.project-detail h1').waitFor(slow);
+  await page.getByRole('tab', { name: /^Assets/ }).click();
+  await page.locator('.assets-tab h2').first().waitFor(slow);
+}
+
+/** Record a gift in an asset management project (it counts once members vote it's here). */
+export async function recordGift(page, url, { name, kind, count = 1, unit, note }) {
+  await assetsTab(page, url);
+  await page.locator('.assets-tab').getByRole('button', { name: 'Record a gift' }).click();
+  const sheet = page.getByRole('dialog', { name: 'Record a gift' });
+  await sheet.getByLabel('What it is').fill(name);
+  if (kind) await sheet.getByLabel('Kind').selectOption({ label: kind });
+  if (unit) {
+    await sheet.getByRole('radio', { name: 'By quantity' }).click();
+    await sheet.getByLabel('Unit').fill(unit);
+  }
+  await sheet.getByLabel('How many').fill(String(count));
+  if (note) await sheet.getByLabel('Who gave it, and its condition (optional)').fill(note);
+  await sheet.getByRole('button', { name: 'Send for votes' }).click();
+  await sheet.waitFor({ state: 'hidden', ...slow });
+}
+
+/** Start a fund from any project's Assets tab. */
+export async function startFund(page, url, { title, link, price, usedUp, manager }) {
+  await assetsTab(page, url);
+  await page.locator('.assets-tab').getByRole('button', { name: 'Start a fund' }).first().click();
+  const sheet = page.getByRole('dialog', { name: 'Start a fund' });
+  await sheet.getByLabel('What to buy').fill(title);
+  await sheet.getByLabel('Link to the price').fill(link);
+  await sheet.getByLabel(/^Price/).fill(String(price));
+  if (usedUp) await sheet.getByRole('radio', { name: 'Used up' }).click();
+  const keeper = sheet.getByLabel('Kept by (asset management project)');
+  if (manager && (await keeper.count())) await keeper.selectOption({ label: manager });
+  await sheet.getByRole('button', { name: 'Send for votes' }).click();
+  await sheet.waitFor({ state: 'hidden', ...slow });
+}
+
+/** Vote Yes on every open vote in a project's dock (asset motions included), reloading. */
+export async function voteAllYes(page, url, { want = 1 } = {}) {
+  const row = () => page.locator('.vote-dock-row');
+  for (let i = 0; i < 30; i++) {
+    await page.goto(url);
+    await page.locator('.project-detail h1').waitFor(slow);
+    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+    await page.waitForTimeout(2000);
+    if ((await row().count()) && (await openVotes(page)) >= want) return;
+    await page.waitForTimeout(3000);
+  }
+  throw new Error('no open votes showed');
+}
+
+async function openVotes(page) {
+  await page.locator('.vote-dock-row').click();
+  const sheet = page.getByRole('dialog').last();
+  const total = Number((await page.locator('.vote-dock-count').textContent().catch(() => '1')) || 1);
+  let cast = 0;
+  for (let n = 0; n < total; n++) {
+    const yes = sheet.locator('.choice.yes');
+    if (await yes.count()) {
+      await yes.click();
+      cast++;
+      await page.waitForTimeout(1500);
+    }
+    const next = sheet.locator('.vote-next');
+    if (await next.count()) await next.click();
+    else break;
+  }
+  await page.keyboard.press('Escape');
+  return cast;
+}
+
+/** A purchaser records a donation on a fund in the manager's Assets tab. */
+export async function recordPayment(page, url, fund, { amount, donor, reference }) {
+  await assetsTab(page, url);
+  const row = page.locator('.assets-tab tr', { hasText: fund }).first();
+  await row.getByRole('button', { name: /^Record a payment/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Record a payment' });
+  await sheet.getByLabel(/^Amount/).fill(String(amount));
+  if (donor) await sheet.getByLabel('Donor’s username (empty for a private donor)').fill(donor);
+  await sheet.getByLabel('Reference in your account').fill(reference);
+  await sheet.getByRole('button', { name: 'Record the payment' }).click();
+  await sheet.waitFor({ state: 'hidden', ...slow });
+}
+
+/** Request an asset for a project, found by searching the network's assets. */
+export async function requestAsset(page, url, { asset, from = 1, days = 7, usedUp, why }) {
+  await assetsTab(page, url);
+  await page.locator('.assets-tab').getByRole('button', { name: 'Request an asset' }).first().click();
+  const sheet = page.getByRole('dialog', { name: 'Request an asset' });
+  await sheet.getByPlaceholder('What do you need?').fill(asset);
+  await sheet.locator('.as-pick-row', { hasText: asset }).first().click(slow);
+  if (usedUp) await sheet.getByRole('radio', { name: 'Used up' }).click();
+  const day = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+  await sheet.getByLabel('From', { exact: true }).fill(day(from));
+  const back = sheet.getByLabel('Return by');
+  if (await back.count()) await back.fill(day(from + days));
+  if (why) await sheet.getByLabel('What it’s for (optional)').fill(why);
+  await sheet.getByRole('button', { name: /^Request (it|\d+ assets)$/ }).click();
+  await sheet.waitFor({ state: 'hidden', ...slow });
+}
