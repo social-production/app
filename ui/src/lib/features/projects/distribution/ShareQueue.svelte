@@ -66,7 +66,7 @@
           disabled={busy}
           onclick={() => onAction('dispute', agent)}>{t('Dispute')}</button
         >
-      {:else if ticking && !got && agent !== me}
+      {:else if ticking && !got && agent !== me && tick?.by !== me}
         <button
           type="button"
           class="share-tick"
