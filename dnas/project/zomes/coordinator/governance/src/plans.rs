@@ -42,6 +42,13 @@ fn chosen_subtype(plan: &project_integrity::Plan) -> Option<String> {
     }
 }
 
+/// Whether a plan of `kind` counts in a space founded as `born`. A proposal (ADR 0059) keeps
+/// every kind: its first plan gives it a type, and its second-phase plans (distribution or
+/// access) are filed against that type (`plan_write`), so they must count too.
+fn counts(kind: PlanKind, born: &str) -> bool {
+    born == PROPOSAL || kind.allowed(born)
+}
+
 /// Approved plans of kinds this project's mode takes, in the order they closed.
 pub fn approved(
     decisions: &[Decision],
@@ -53,7 +60,7 @@ pub fn approved(
         let ProposalKind::Plan(plan) = &d.proposal.entry.kind else {
             continue;
         };
-        if !plan.kind.allowed(mode) {
+        if !counts(plan.kind, mode) {
             continue;
         }
         let ratings = rated(&d.proposal.hash, d.proposal.at, standing)?;
