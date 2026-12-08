@@ -32,7 +32,12 @@ async fn only_the_invited_join_a_chat() {
     );
     let inbox = common::load_dna("conversation").await;
     let app = "sp".to_string();
-    for (c, id, agent) in [(0, "sp", &ann), (1, "sp", &bob), (1, "eve", &eve), (1, "mal", &mal)] {
+    for (c, id, agent) in [
+        (0, "sp", &ann),
+        (1, "sp", &bob),
+        (1, "eve", &eve),
+        (1, "mal", &mal),
+    ] {
         conductors[c]
             .setup_app_for_agent(id, agent.clone(), std::slice::from_ref(&inbox))
             .await
