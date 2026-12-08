@@ -228,6 +228,10 @@ frames under `project/*.dc.html`).
   - Scenario `distribution`: node 0 takes the hand-out role; an outsider can't tick others;
     a winner disputes node 0's tick, node 0 can't re-tick, the winner ticks themselves; the other
     winner self-ticks; whoever missed out finds nothing left (`left == 0`).
+  - **Run (9 Dec night): `distribution` passed** (1 test, 26 min with the 3-minute hand-out wait).
+    The helpers then moved to `tests/common/distribution.rs` (file sizes); fmt and clippy
+    `-D warnings` on the scenarios are clean after the move. Not re-run after the move (no logic
+    changed).
 
 ## Update (2026-12-09, ~12:50 am Melbourne): second-phase plans pass in proposal-born projects (PR #453, merged 12:41 am, no reset)
 - **Bug:** in a space founded as a proposal (every public project since ADR 0059), an approved

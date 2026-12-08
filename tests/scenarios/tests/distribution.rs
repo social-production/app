@@ -10,10 +10,8 @@ use sp_governance::plans::PlanKind;
 
 mod common;
 
+use common::distribution::{hand_out, lottery, plan, DisputeInput, GiveInput, RoleInput, View};
 use common::net::Net;
-use common::distribution::{
-    hand_out, lottery, plan, DisputeInput, GiveInput, RoleInput, View,
-};
 use common::plans::{ProposalKind, VoteInput};
 use common::steps::step;
 

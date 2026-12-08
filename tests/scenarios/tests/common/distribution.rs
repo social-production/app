@@ -153,4 +153,3 @@ pub fn hand_out(stage: Option<&str>, starts: i64) -> NewActivity {
         }],
     }
 }
-
