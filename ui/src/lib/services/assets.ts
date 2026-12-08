@@ -60,7 +60,16 @@ interface RequestWire {
   handed_over: boolean;
   author: AgentPubKey;
   sent: ActionHash | null;
+  received: ActionHash | null;
   returned: ActionHash | null;
+  steps?: {
+    id: ActionHash;
+    side: 'Sent' | 'Received' | 'Returned';
+    signer: AgentPubKey;
+    at: number;
+    note: string;
+    photos: ActionHash[];
+  }[];
   state: string | null;
   days_overdue: number;
   flags: number;
@@ -124,6 +133,15 @@ export async function assetRequests(project: ProjectRef): Promise<AssetRequestIt
     forSpace: w.request.for_space?.name ?? null,
     returned: w.returned ? hashToString(w.returned) : null,
     sent: w.sent ? hashToString(w.sent) : null,
+    received: w.received ? hashToString(w.received) : null,
+    steps: (w.steps ?? []).map((x) => ({
+      id: hashToString(x.id),
+      side: x.side,
+      signer: hashToString(x.signer),
+      at: ms(x.at),
+      note: x.note,
+      photos: x.photos.map(hashToString),
+    })),
     state: w.state,
     daysOverdue: w.days_overdue,
     flags: w.flags,

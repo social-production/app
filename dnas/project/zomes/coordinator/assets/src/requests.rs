@@ -3,11 +3,12 @@
 //! who signed sent and received, and whether the hand-over votes passed.
 
 use hdk::prelude::*;
-use project_integrity::{AssetMotion, AssetRequest, HandOver, HandOverSide, LinkTypes};
+use project_integrity::{AssetMotion, AssetRequest, HandOverSide};
 use sp_asset::request::overlaps;
 use sp_governance::Verdict;
 
 use crate::decisions::{self, Decision};
+use crate::handovers::{self, StepView};
 use crate::loans;
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -27,6 +28,9 @@ pub struct RequestView {
     pub author: AgentPubKey,
     /// The manager's "received back" hand-over, once signed.
     pub returned: Option<ActionHash>,
+    /// Every signed hand-over of either half, oldest first: the hand-over timeline.
+    #[serde(default)]
+    pub steps: Vec<StepView>,
     /// A passed lend's `booked`, `out`, `overdue`, `returned` or `written_off`.
     pub state: Option<String>,
     pub days_overdue: i64,
@@ -72,16 +76,8 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
     for (d, r) in &requests {
         let won = d.status == Verdict::Passed && !beaten(&requests, d, r);
         // Each side signs against its own half; the manager's half names the other as `source`.
-        let mut signed = hand_overs(&d.id)?;
-        if let Some(source) = &r.source {
-            signed.extend(hand_overs(source)?);
-        }
-        let side = |s: HandOverSide| {
-            signed
-                .iter()
-                .find(|(_, h)| h.side == s)
-                .map(|(id, _)| id.clone())
-        };
+        let signed = signed_steps(&d.id, r.source.as_ref())?;
+        let side = |s: HandOverSide| signed.iter().find(|x| x.side == s).map(|x| x.id.clone());
         let (sent, received) = (side(HandOverSide::Sent), side(HandOverSide::Received));
         let returned = side(HandOverSide::Returned);
         let (state, days_overdue) = loans::state_of(&d.id, r, d.status, &here)?;
@@ -106,6 +102,7 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
             handed_over,
             author: d.author.clone(),
             returned,
+            steps: signed.clone(),
             state,
             days_overdue,
             flags,
@@ -114,24 +111,16 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
     Ok(out)
 }
 
-pub(crate) fn hand_overs(request: &ActionHash) -> ExternResult<Vec<(ActionHash, HandOver)>> {
-    let links = get_links(
-        LinkQuery::try_new(request.clone(), LinkTypes::AssetHistory)?,
-        GetStrategy::Network,
-    )?;
-    let mut out = Vec::new();
-    for l in links {
-        let Some(hash) = l.target.into_action_hash() else {
-            continue;
-        };
-        let Some(record) = get(hash.clone(), GetOptions::network())? else {
-            continue;
-        };
-        if let Ok(Some(h)) = record.entry().to_app_option::<HandOver>() {
-            if &h.request == request {
-                out.push((hash, h));
+/// Both halves' hand-overs, once each, oldest first.
+fn signed_steps(id: &ActionHash, source: Option<&ActionHash>) -> ExternResult<Vec<StepView>> {
+    let mut all: Vec<StepView> = handovers::steps(id)?.into_iter().map(|(s, _)| s).collect();
+    if let Some(source) = source {
+        for (s, _) in handovers::steps(source)? {
+            if !all.iter().any(|x| x.id == s.id) {
+                all.push(s);
             }
         }
     }
-    Ok(out)
+    all.sort_by_key(|s| s.at);
+    Ok(all)
 }

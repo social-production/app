@@ -183,7 +183,9 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## Update (2026-12-08, ~12:50 pm Melbourne): network-wide asset tables (`claude/assets-tables`, no reset)
+## Update (2026-12-08, ~1:05 pm Melbourne): network-wide asset tables live (PR #442, no reset)
+- **#442 merged 12:55 pm, live 12:56 pm.** Smoked as maya_k at 390: More › Assets opens on
+  Holders (no holding body on live yet) and all four tabs fit; the feed loads.
 - **More › Assets** now has four tabs (approved mockups "Main" and "MainPhone"): **Assets** (every
   asset management project's inventory in one table with search, type / status / group filters and
   10-row pages; on a phone the managing project sits under the name), **Asset management** (each

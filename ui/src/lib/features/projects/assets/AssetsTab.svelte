@@ -20,7 +20,7 @@
   import { explain } from '#lib/services/errors.ts';
   import { getHoldingBody } from '#lib/services/holding.ts';
 
-  import LoanSheet from './LoanSheet.svelte';
+  import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RecordPaymentSheet from './RecordPaymentSheet.svelte';
   import RequestAssetSheet from './RequestAssetSheet.svelte';
@@ -182,7 +182,12 @@
       {/if}
       <h2>{t('With us · {n}', { n: withUs.length })}</h2>
       {#if withUs.length}
-        <RequestRows requests={withUs} {names} {voteHref} />
+        <RequestRows
+          requests={withUs}
+          {names}
+          {voteHref}
+          onLoan={project.amMember ? (r) => (loan = r) : undefined}
+        />
       {:else}
         <p class="assets-soft">
           {t('Nothing borrowed yet. Look for what the network already has before buying.')}
@@ -260,12 +265,11 @@
   onDone={done}
 />
 <DonateSheet fund={donating} body={payee} onClose={() => (donating = null)} />
-{#if manager}
-  <LoanSheet
-    request={loan}
-    name={loan ? (names.get(loan.asset) ?? t('An asset')) : ''}
-    manager={project.id}
-    onClose={() => (loan = null)}
-    onDone={done}
-  />
-{/if}
+<HandOverSheet
+  request={loan}
+  name={loan ? (names.get(loan.asset) ?? t('an asset')) : ''}
+  space={project.id}
+  side={manager ? 'manager' : 'borrower'}
+  onClose={() => (loan = null)}
+  onDone={done}
+/>
