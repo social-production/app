@@ -26,6 +26,21 @@ interface DistributionWire {
   decided: boolean;
   received: AgentPubKey[];
   missed: AgentPubKey[];
+  ticks: {
+    tick: ActionHash;
+    who: AgentPubKey;
+    by: AgentPubKey;
+    amount: number;
+    disputed: boolean;
+    mine: boolean;
+    can_dispute: boolean;
+    my_dispute: boolean;
+  }[];
+  hands_out: boolean;
+  share: number;
+  left: number | null;
+  spare: number | null;
+  walk_ups: number;
 }
 
 const governance = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
@@ -64,6 +79,21 @@ export async function currentDistribution(project: ProjectRef): Promise<Distribu
     decided: w.decided,
     received: w.received.map(hashToString),
     missed: w.missed.map(hashToString),
+    ticks: w.ticks.map((k) => ({
+      tick: hashToString(k.tick),
+      who: hashToString(k.who),
+      by: hashToString(k.by),
+      amount: k.amount,
+      disputed: k.disputed,
+      mine: k.mine,
+      canDispute: k.can_dispute,
+      myDispute: k.my_dispute,
+    })),
+    handsOut: w.hands_out,
+    share: w.share,
+    left: w.left,
+    spare: w.spare,
+    walkUps: w.walk_ups,
   };
 }
 
@@ -77,25 +107,47 @@ export async function withdrawShare(project: ProjectRef, plan: string): Promise<
   await governance<null>(project, 'withdraw_share', stringToHash(plan));
 }
 
-const handOver = (activity: string, agent: string) => ({
-  activity: stringToHash(activity),
-  agent: stringToHash(agent),
-});
+/** Where a tick happens: the plan's hand-out activity. */
+export interface HandOutRef {
+  project: ProjectRef;
+  plan: string;
+  activity: string;
+}
 
-/** Tick someone off at a hand-out: they received one and leave the list. */
+/** Tick someone off at a hand-out (yourself, or anyone when you took a role there): they
+ * received one, or `amount`, and leave the list. */
 export async function markReceived(
-  project: ProjectRef,
-  activity: string,
+  at: HandOutRef,
   agent: string,
+  amount: number | null,
 ): Promise<void> {
-  await governance<ActionHash>(project, 'hand_over', handOver(activity, agent));
+  await governance<ActionHash>(at.project, 'hand_over', {
+    plan: stringToHash(at.plan),
+    activity: stringToHash(at.activity),
+    agent: stringToHash(agent),
+    amount,
+  });
 }
 
 /** Undo your own tick. */
-export async function undoReceived(
-  project: ProjectRef,
-  activity: string,
-  agent: string,
-): Promise<void> {
-  await governance<null>(project, 'undo_hand_over', handOver(activity, agent));
+export async function undoReceived(at: HandOutRef, agent: string): Promise<void> {
+  await governance<null>(at.project, 'undo_hand_over', {
+    activity: stringToHash(at.activity),
+    agent: stringToHash(agent),
+  });
+}
+
+const disputeInput = (at: HandOutRef, tick: string) => ({
+  activity: stringToHash(at.activity),
+  tick: stringToHash(tick),
+});
+
+/** "That didn't happen": dispute a tick. */
+export async function disputeTick(at: HandOutRef, tick: string): Promise<void> {
+  await governance<ActionHash>(at.project, 'dispute_hand_over', disputeInput(at, tick));
+}
+
+/** Withdraw your own dispute. */
+export async function undoDispute(at: HandOutRef, tick: string): Promise<void> {
+  await governance<null>(at.project, 'undo_dispute', disputeInput(at, tick));
 }

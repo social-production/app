@@ -734,8 +734,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/distribution/`
 
-- `ShareCard.svelte`: The project's distribution on Take part (mockup §2–4, approved 2 Dec; ADR 0141, owner 9 Dec):
-- `ShareQueue.svelte`: A hand-out's queue or draw, with who goes first by rotation and who has received one.
+- `ShareCard.svelte`: The project's distribution under the Activity calendar (ADR 0141, owner 9 Dec):
+- `ShareQueue.svelte`: A hand-out's queue or draw: who goes first by rotation, who has received one and how much, and disputed ticks. While a hand-out is under way, whoever…
+- `ShareYou.svelte`: Where you stand at the hand-out shown, and "I received one" while it's under way (the receiver ticks themselves; owner, 9 Dec).
+- `TakeDialog.svelte`: How much someone took at a hand-out, when it matters (owner, 9 Dec):
 
 #### `ui/src/lib/features/projects/help/`
 

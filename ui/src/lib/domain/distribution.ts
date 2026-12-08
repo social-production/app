@@ -39,12 +39,12 @@ export const SHARE_RULES: { value: ShareRule; label: string; hint: string }[] = 
   {
     value: 'lottery',
     label: 'Lottery',
-    hint: 'When a hand-out starts, a random draw anyone can check picks who on the list gets one.',
+    hint: 'When a hand-out starts, a random draw anyone can check picks who on the list gets one. Later arrivals get any left over.',
   },
   {
     value: 'equal_shares',
     label: 'Equal shares',
-    hint: 'Everyone on the list when a hand-out starts gets an equal share of it.',
+    hint: 'Everyone on the list when a hand-out starts gets an equal share of it. Later arrivals get any left over.',
   },
   {
     value: 'commons',
@@ -135,8 +135,54 @@ export interface DistributionView {
   order: string[];
   given: number;
   decided: boolean;
+  /** Ticks nobody disputed: who received one. */
   received: string[];
   missed: string[];
+  /** Every tick at the hand-out shown, disputed ones included. */
+  ticks: Tick[];
+  /** The caller took a role at that hand-out: they tick people off. */
+  handsOut: boolean;
+  /** How much one person gets by default (an equal share, else one). */
+  share: number;
+  /** Of the hand-out's quantity, how much nobody has taken. */
+  left: number | null;
+  /** What's left beyond the shares still owed: up for grabs. */
+  spare: number | null;
+  /** How many at the back of `order` joined after the start. */
+  walkUps: number;
+}
+
+/** governance `TickView`. */
+export interface Tick {
+  tick: string;
+  who: string;
+  by: string;
+  amount: number;
+  disputed: boolean;
+  mine: boolean;
+  canDispute: boolean;
+  myDispute: boolean;
+}
+
+/** What a queue row's button does. */
+export type QueueAction = 'tick' | 'undo' | 'dispute' | 'undispute';
+
+/** Ticks say how much was taken when shares differ or more is up for grabs (owner, 9 Dec). */
+export function amountsMatter(v: DistributionView): boolean {
+  return v.quantity !== null && (v.rule === 'equal_shares' || (v.spare ?? 0) > 0);
+}
+
+/** The standing tick for someone at the hand-out shown, else their latest disputed one. */
+export function tickFor(v: DistributionView, agent: string): Tick | undefined {
+  const theirs = v.ticks.filter((k) => k.who === agent);
+  return theirs.find((k) => !k.disputed) ?? theirs.at(-1);
+}
+
+/** Whether `agent` at `index` of the order may still take some: their share, or what's spare. */
+export function mayTake(v: DistributionView, index: number): number {
+  if (index < 0) return 0;
+  const spare = v.spare ?? Number.POSITIVE_INFINITY;
+  return index < v.given ? v.share + spare : spare;
 }
 
 export type HandOutState = 'none' | 'upcoming' | 'under-way' | 'done';
@@ -148,11 +194,12 @@ export function handOutState(v: DistributionView, nowMs: number): HandOutState {
   return nowMs * 1000 <= h.endsAt ? 'under-way' : 'done';
 }
 
-/** "about 2 each" for equal shares, when the hand-out's total is known. */
+/** "about 2" (each) for equal shares, when the hand-out's total is known. */
 export function shareEach(v: DistributionView): string | null {
   if (v.rule !== 'equal_shares' || v.quantity === null || v.order.length === 0) return null;
+  if (v.decided) return String(v.share);
   const each = v.quantity / v.order.length;
-  return t('about {n} each', { n: each >= 10 ? Math.floor(each) : Math.round(each * 10) / 10 });
+  return t('about {n}', { n: each >= 10 ? Math.floor(each) : Math.round(each * 10) / 10 });
 }
 
 /** "Fri 12 Dec, 6 pm", in the display time zone. */

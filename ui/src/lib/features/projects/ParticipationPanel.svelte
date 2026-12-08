@@ -10,7 +10,6 @@
   import ClosedSummary from './ClosedSummary.svelte';
   import type { DetailState } from './detailState.svelte.ts';
   import PhaseChangeSection from './PhaseChangeSection.svelte';
-  import ShareCard from './distribution/ShareCard.svelte';
   import PlanPhase from './PlanPhase.svelte';
   import ValuePhase from './ValuePhase.svelte';
 
@@ -46,7 +45,6 @@
 
 {#if project}
   <section class="lifecycle-shell overview-governance">
-    <ShareCard project={project.id} members={project.members} />
     <PhaseStepper
       steps={project.phases}
       current={project.phase}

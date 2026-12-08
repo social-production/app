@@ -11,21 +11,9 @@ use sp_governance::plans::PlanKind;
 use crate::apply::{self, Standing};
 use crate::reads::{self, Found};
 use crate::roll::Roll;
+use crate::ticks::{ticks, Tick};
 
 pub use crate::handout::{view, DistributionView};
-
-/// Someone ticked off at a hand-out.
-pub struct Handed {
-    pub activity: ActionHash,
-    pub who: AgentPubKey,
-    pub at: Timestamp,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct HandOverInput {
-    pub activity: ActionHash,
-    pub agent: AgentPubKey,
-}
 
 fn guest(message: &str) -> WasmError {
     wasm_error!(WasmErrorInner::Guest(message.into()))
@@ -57,39 +45,20 @@ pub fn hand_outs() -> ExternResult<Vec<Found<Activity>>> {
     Ok(out)
 }
 
-/// Everyone ticked off at these hand-outs.
-pub fn handed(hand_outs: &[Found<Activity>]) -> ExternResult<Vec<Handed>> {
-    let mut out = Vec::new();
-    for a in hand_outs {
-        let links = get_links(
-            LinkQuery::try_new(a.hash.clone(), LinkTypes::HandedOver)?,
-            GetStrategy::default(),
-        )?;
-        out.extend(links.into_iter().filter_map(|l| {
-            Some(Handed {
-                who: l.target.into_agent_pub_key()?,
-                activity: a.hash.clone(),
-                at: l.timestamp,
-            })
-        }));
-    }
-    Ok(out)
-}
-
-/// The claims still on the list: no one ticked their author off after them, except at
-/// `except` (a hand-out's own ticks don't take people off its own queue).
+/// The claims still on the list: no standing tick took their author off after them, except
+/// at `except` (a hand-out's own ticks don't take people off its own queue).
 pub fn waiting<'a>(
     claims: &'a [Link],
-    handed: &[Handed],
+    ticks: &[Tick],
     except: Option<&ActionHash>,
 ) -> Vec<&'a Link> {
     claims
         .iter()
         .filter(|c| c.target.clone().into_agent_pub_key().as_ref() == Some(&c.author))
         .filter(|c| {
-            !handed
-                .iter()
-                .any(|h| h.who == c.author && h.at > c.timestamp && Some(&h.activity) != except)
+            !ticks.iter().any(|t| {
+                t.stands() && t.who == c.author && t.at > c.timestamp && Some(&t.activity) != except
+            })
         })
         .collect()
 }
@@ -97,7 +66,7 @@ pub fn waiting<'a>(
 fn my_waiting(plan: &ActionHash) -> ExternResult<Vec<Link>> {
     let me = agent_info()?.agent_initial_pubkey;
     let all = claims(plan)?;
-    let ticks = handed(&hand_outs()?)?;
+    let ticks = ticks(&hand_outs()?)?;
     Ok(waiting(&all, &ticks, None)
         .into_iter()
         .filter(|l| l.author == me)
@@ -130,42 +99,6 @@ pub fn claim(plan: ActionHash) -> ExternResult<ActionHash> {
 pub fn withdraw(plan: ActionHash) -> ExternResult<()> {
     for link in my_waiting(&plan)? {
         delete_link(link.create_link_hash, GetOptions::default())?;
-    }
-    Ok(())
-}
-
-/// Tick someone off at a hand-out: they received one and leave the list.
-pub fn hand_over(input: HandOverInput) -> ExternResult<ActionHash> {
-    let membership =
-        crate::calls::my_membership()?.ok_or_else(|| guest("Only members hand things out."))?;
-    let already = get_links(
-        LinkQuery::try_new(input.activity.clone(), LinkTypes::HandedOver)?,
-        GetStrategy::default(),
-    )?
-    .into_iter()
-    .any(|l| l.target.into_agent_pub_key().as_ref() == Some(&input.agent));
-    if already {
-        return Err(guest("They're already ticked off at this hand-out."));
-    }
-    create_link(
-        input.activity,
-        input.agent,
-        LinkTypes::HandedOver,
-        LinkTag::new(membership.get_raw_39().to_vec()),
-    )
-}
-
-/// Undo your own tick (a mistake): they go back on the list where they were.
-pub fn undo_hand_over(input: HandOverInput) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
-    let links = get_links(
-        LinkQuery::try_new(input.activity, LinkTypes::HandedOver)?,
-        GetStrategy::default(),
-    )?;
-    for l in links {
-        if l.author == me && l.target.into_agent_pub_key().as_ref() == Some(&input.agent) {
-            delete_link(l.create_link_hash, GetOptions::default())?;
-        }
     }
     Ok(())
 }

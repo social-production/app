@@ -168,8 +168,10 @@ Owner's rules (2 Dec):
   entries, so every member's app gets the same winners; rotation puts last time's misses first.
 - **Hand-outs (owner, 9 Dec):** the rule is agreed in the Distribution Plan phase; people join
   a standing interest list whenever they like; each hand-out (an activity on a stage of the
-  distribution plan) serves the list by the rule, and whoever hands out ticks people off, which
-  takes them off the list. Leaving the list asks first (ADR 0141).
+  distribution plan) serves the list by the rule. Whoever took a role at the hand-out, or the
+  receiver, ticks people off (with how much they took), which takes them off the list; the other
+  side can dispute a tick. A lottery and equal shares take walk-ups for whatever is spare. It
+  sits under the Activity calendar. Leaving the list asks first (ADR 0141).
 
 **What can be distributed today (owner, 2 Dec).** Asset holding and tracking don't exist yet: a
 project can't hold money or means of production, so there is no way to fund inputs. Until that

@@ -205,8 +205,29 @@ frames under `project/*.dc.html`).
 - Checks: `sp_distribution` tests, clippy -D warnings (`project_integrity`, `governance`,
   `sp_distribution`), UI check/lint/boundaries/sizes, ux-map; the `distribution` scenario: see the
   run note below. Not yet seen at 390px on a local seed.
-- Open for the owner: who may tick off (any member, or the hand-out's role holders), whether equal
-  shares should record amounts, and walk-ups for lottery/equal shares.
+- **Answered (owner, 9 Dec night), built the same night:** only someone who took a role at the
+  hand-out, or the receiver, ticks people off; either side disputes the other's tick; a tick
+  records how much was taken when more is up for grabs; lottery and equal shares serve walk-ups
+  from what's spare; the card moved from the top of the lifecycle shell to under the Activity
+  calendar.
+  - `sp_distribution`: `tick_tag` / `parse_tick` (amount, then the cited `Assignments` link or
+    nothing for a self-tick), `fair_share`, and `Outcome.walk_ups` (later joiners go after the
+    draw or the start's list). 6 unit tests.
+  - Integrity `handed.rs`: `HandedOver` checks the role (`Assignments` on this activity, by the
+    author, before the tick) or self; new `Disputed` link (activity → tick): the receiver of a
+    role holder's tick, or a role holder for a self-tick.
+  - Coordinator: `ticks.rs` (ticks with who disputed them, write/undo/dispute/undo), `give.rs`
+    (`hand_over` takes the plan, checks the hand-out is under way, no re-tick over a dispute, and
+    the amount against `left` for role holders or share + `spare` for self), `handout.rs` view
+    adds `ticks`, `hands_out`, `share`, `left`, `spare`, `walk_ups`. New externs
+    `dispute_hand_over`, `undo_dispute`.
+  - UI: `ShareCard` (under the calendar in `ActivityPhase`), `ShareYou` ("I received one"),
+    `ShareQueue` (Received / Undo / Dispute / Withdraw dispute, "took n", "disputed", "arrived
+    later"), `TakeDialog` ("How much did … take?"). Seen at 390px light and dark on a throwaway
+    harness route with sample data (removed); not on a local seed.
+  - Scenario `distribution`: node 0 takes the hand-out role; an outsider can't tick others;
+    a winner disputes node 0's tick, node 0 can't re-tick, the winner ticks themselves; the other
+    winner self-ticks; whoever missed out finds nothing left (`left == 0`).
 
 ## Update (2026-12-09, ~12:50 am Melbourne): second-phase plans pass in proposal-born projects (PR #453, merged 12:41 am, no reset)
 - **Bug:** in a space founded as a proposal (every public project since ADR 0059), an approved

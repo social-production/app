@@ -92,16 +92,16 @@ export const part62: Record<string, string> = {
     'Участники голосуют за план вместе с правилом. Люди записываются в список во вкладке «Участие»; каждая раздача обслуживает его по этому правилу.',
   'Each hand-out serves the list in the order people joined it.':
     'Каждая раздача обслуживает список в порядке записи.',
-  'When a hand-out starts, a random draw anyone can check picks who on the list gets one.':
-    'Когда раздача начинается, случайный розыгрыш, который может проверить каждый, выбирает, кто из списка получит.',
-  'Everyone on the list when a hand-out starts gets an equal share of it.':
-    'Каждый, кто в списке к началу раздачи, получает равную долю.',
+  'When a hand-out starts, a random draw anyone can check picks who on the list gets one. Later arrivals get any left over.':
+    'Когда раздача начинается, случайный розыгрыш, который может проверить каждый, выбирает, кто из списка получит. Пришедшим позже — что останется.',
+  'Everyone on the list when a hand-out starts gets an equal share of it. Later arrivals get any left over.':
+    'Каждый, кто в списке к началу раздачи, получает равную долю. Пришедшим позже — что останется.',
   'Take what you need, on trust: a library, a pantry, a seed library. No list.':
     'Берите, что нужно, на доверии: библиотека, кладовая, библиотека семян. Без списка.',
   'How many each hand-out': 'Сколько на каждой раздаче',
   'How many each hand-out (optional)': 'Сколько на каждой раздаче (необязательно)',
-  'People join a list on Take part whenever they like. Each hand-out activity, planned on a stage of this plan, serves the list by this rule; whoever hands out ticks people off, which takes them off the list.':
-    'Люди записываются в список во вкладке «Участие», когда захотят. Каждая раздача, запланированная на этапе этого плана, обслуживает список по этому правилу; тот, кто раздаёт, отмечает получивших, и они выходят из списка.',
+  'People join a list on Take part whenever they like. Each hand-out activity, planned on a stage of this plan, serves the list by this rule. Whoever takes a role at the hand-out, or the receiver, ticks people off, which takes them off the list.':
+    'Люди записываются в список во вкладке «Участие», когда захотят. Каждая раздача, запланированная на этапе этого плана, обслуживает список по этому правилу. Отмечают получивших те, кто взял роль на раздаче, или сам получатель, и тогда человек выходит из списка.',
   'Whoever missed out at the last hand-out is drawn first.':
     'Кто не получил на прошлой раздаче, участвует в розыгрыше первым.',
   '{n} each hand-out': 'по {n} на раздачу',
@@ -132,4 +132,32 @@ export const part62: Record<string, string> = {
     'Вы потеряете своё место. Позже можно записаться снова, в конец списка.',
   received: 'получил(а)',
   Undo: 'Отменить',
+  Dispute: 'Оспорить',
+  'How much did you take?': 'Сколько вы взяли?',
+  'How much did {name} take?': 'Сколько взял(а) {name}?',
+  'I received one': 'Я получил(а)',
+  'No hand-out planned yet. Plan one on a stage of the distribution plan.':
+    'Раздача пока не запланирована. Запланируйте её на этапе плана распределения.',
+  'Say it didn’t happen?': 'Сказать, что этого не было?',
+  'That tick is disputed, so you stay on the list.':
+    'Эта отметка оспорена, поэтому вы остаётесь в списке.',
+  'Up to {n} left for them.': 'Для них осталось до {n}.',
+  'Withdraw dispute': 'Отозвать спор',
+  'You joined after the start. Nothing spare yet.':
+    'Вы записались после начала. Пока ничего не осталось.',
+  'You joined after the start: you get some if any is left.':
+    'Вы записались после начала: получите, если что-то останется.',
+  'You joined after the start: {n} up for grabs.': 'Вы записались после начала: свободно {n}.',
+  'You took a role at this hand-out: tick people off as they receive one.':
+    'У вас роль на этой раздаче: отмечайте людей, когда они получают.',
+  'You took {n}. Join the list again for the next hand-out.':
+    'Вы взяли {n}. Запишитесь снова на следующую раздачу.',
+  'You were ticked off as having received one. If you didn’t, this keeps you on the list.':
+    'Вас отметили как получившего. Если вы не получили, вы останетесь в списке.',
+  'about {n}': 'примерно {n}',
+  'arrived later · if any left': 'пришёл позже · если останется',
+  disputed: 'оспорено',
+  'took {n}': 'взял(а) {n}',
+  '{name} ticked themselves off. If they didn’t take one, this keeps them on the list.':
+    '{name} отметил(а) себя сам(а). Если он(а) ничего не взял(а), он(а) останется в списке.',
 };

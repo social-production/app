@@ -1,0 +1,117 @@
+//! Ticks and disputes at a hand-out (ADR 0141, owner 9 Dec). A `HandedOver` link from a hand-out
+//! activity to someone says they received one and how much; the receiver makes it, or someone
+//! who took a role at that hand-out, citing their `Assignments` link. A `Disputed` link from
+//! the activity to a tick says it didn't happen: the receiver disputes a role holder's tick,
+//! and a role holder disputes a receiver's own.
+
+use hdi::prelude::*;
+use sp_distribution::parse_tick;
+
+use crate::activity::activity_at;
+use crate::{invalid, Activity, LinkTypes, HAND_OUT_STAGE};
+
+fn hand_out(base: &AnyLinkableHash) -> ExternResult<Option<Activity>> {
+    let Some(hash) = base.clone().into_action_hash() else {
+        return Ok(None);
+    };
+    Ok(activity_at(&hash)?.filter(|a| {
+        a.plan_stage
+            .as_deref()
+            .is_some_and(|s| s.starts_with(HAND_OUT_STAGE))
+    }))
+}
+
+/// `role` (raw 39 bytes) is `author`'s own `Assignments` link on `activity`, made before `at`.
+fn holds_role(
+    role: &[u8],
+    author: &AgentPubKey,
+    activity: &AnyLinkableHash,
+    at: Timestamp,
+) -> ExternResult<bool> {
+    let Ok(hash) = ActionHash::try_from_raw_39(role.to_vec()) else {
+        return Ok(false);
+    };
+    let signed = must_get_action(hash)?;
+    let action = signed.action();
+    let assignments: ScopedLinkType = LinkTypes::Assignments.try_into()?;
+    let ActionData::CreateLink(link) = &action.data else {
+        return Ok(false);
+    };
+    Ok(link.zome_index == assignments.zome_index
+        && link.link_type == assignments.zome_type
+        && &link.base_address == activity
+        && action.author() == author
+        && action.timestamp() < at)
+}
+
+pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let Some(receiver) = action.target_address.clone().into_agent_pub_key() else {
+        return invalid("a tick names the person who received one");
+    };
+    let Some(activity) = hand_out(&action.base_address)? else {
+        return invalid("only an activity on the distribution plan hands things out");
+    };
+    if action.timestamp() < activity.starts_at {
+        return invalid("people are ticked off once the hand-out starts");
+    }
+    let Some((_, role)) = parse_tick(&action.tag.0) else {
+        return invalid("a tick says how much was taken");
+    };
+    match role {
+        None if &receiver == action.author() => Ok(ValidateCallbackResult::Valid),
+        None => invalid("only the receiver ticks without citing a role"),
+        Some(role)
+            if holds_role(
+                role,
+                action.author(),
+                &action.base_address,
+                action.timestamp(),
+            )? =>
+        {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        Some(_) => invalid("only whoever took a role at the hand-out ticks others off"),
+    }
+}
+
+pub fn validate_dispute(
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
+    let Some(tick_hash) = action.target_address.clone().into_action_hash() else {
+        return invalid("a dispute names a tick");
+    };
+    let signed = must_get_action(tick_hash)?;
+    let tick = signed.action();
+    let ticks: ScopedLinkType = LinkTypes::HandedOver.try_into()?;
+    let ActionData::CreateLink(link) = &tick.data else {
+        return invalid("a dispute names a tick");
+    };
+    if link.zome_index != ticks.zome_index
+        || link.link_type != ticks.zome_type
+        || link.base_address != action.base_address
+    {
+        return invalid("a dispute names a tick at its own hand-out");
+    }
+    let receiver = link.target_address.clone().into_agent_pub_key();
+    let self_tick = receiver.as_ref() == Some(tick.author());
+    match action.tag.0.as_slice() {
+        [] if !self_tick && receiver.as_ref() == Some(action.author()) => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        role if self_tick
+            && role.len() == 39
+            && tick.author() != action.author()
+            && holds_role(
+                role,
+                action.author(),
+                &action.base_address,
+                action.timestamp(),
+            )? =>
+        {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        _ => invalid(
+            "the receiver disputes someone else's tick; a role holder disputes a receiver's own",
+        ),
+    }
+}

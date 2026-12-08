@@ -21,6 +21,7 @@
   import { tellActivity } from './phaseNotice.ts';
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
   import type { DetailState } from './detailState.svelte.ts';
+  import ShareCard from './distribution/ShareCard.svelte';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
   import CodeAddDock from './software/CodeAddDock.svelte';
   import SoftwarePanel from './software/SoftwarePanel.svelte';
@@ -198,6 +199,7 @@
             ]
           : undefined}
       />
+      <ShareCard project={detail.id} />
       <section class="card-rail-section live-section">
         {#if state.error && !state.composing}
           <p class="validation-copy" role="alert">{state.error}</p>

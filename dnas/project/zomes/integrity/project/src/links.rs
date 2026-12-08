@@ -51,7 +51,8 @@ pub fn validate_create(
         LinkTypes::Lineage => validate_lineage(action),
         LinkTypes::Loans => crate::loans::validate_link(action),
         LinkTypes::Claims => crate::distribution::validate_claim(action),
-        LinkTypes::HandedOver => crate::distribution::validate_handed_over(action),
+        LinkTypes::HandedOver => crate::handed::validate_tick(action),
+        LinkTypes::Disputed => crate::handed::validate_dispute(action),
     }
 }
 

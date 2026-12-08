@@ -4,9 +4,11 @@
 
 mod outcome;
 mod terms;
+mod tick;
 
 pub use outcome::{outcome, seed_from, Claim, Outcome, Round};
-pub use terms::{check_terms, keeps_list, Rule, Terms};
+pub use terms::{check_terms, keeps_list, Rule, Terms, QUANTITY_MAX};
+pub use tick::{fair_share, parse_tick, tick_tag};
 
 #[cfg(test)]
 mod tests;

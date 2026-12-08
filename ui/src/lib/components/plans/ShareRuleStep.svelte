@@ -68,7 +68,7 @@
     {#if share.rule !== 'commons'}
       <p class="helper-copy">
         {t(
-          'People join a list on Take part whenever they like. Each hand-out activity, planned on a stage of this plan, serves the list by this rule; whoever hands out ticks people off, which takes them off the list.',
+          'People join a list on Take part whenever they like. Each hand-out activity, planned on a stage of this plan, serves the list by this rule. Whoever takes a role at the hand-out, or the receiver, ticks people off, which takes them off the list.',
         )}
       </p>
     {/if}

@@ -1,16 +1,13 @@
 //! A Distribution plan's rule (LAUNCH §6, ADR 0141) and the standing interest list it serves
 //! (owner, 9 Dec): a `Claims` link from the plan to its author says "I'd like one", any time,
 //! and its author can remove it any time. Hand-outs are activities on a stage of the
-//! distribution plan; whoever hands out ticks people off with a `HandedOver` link from the
-//! activity to them, which takes them off the list.
+//! distribution plan; ticking someone off (`handed`) takes them off the list.
 
 use hdi::prelude::*;
 use sp_distribution::{check_terms, keeps_list, Terms};
 use sp_governance::plans::PlanKind;
 
-use crate::activity::activity_at;
 use crate::invalid;
-use crate::links::{is_membership, membership_space};
 use crate::plan::{plan_of, Plan};
 
 /// An activity's `plan_stage` for a stage of the distribution plan: a hand-out.
@@ -74,45 +71,4 @@ pub fn validate_claim(
     } else {
         invalid("interest is shown on a distribution plan whose rule keeps a list")
     }
-}
-
-/// A member ticks someone off at a hand-out: the base is an activity on a stage of the
-/// distribution plan, the tag is the author's own `Members` link in its space, and it is made
-/// once the hand-out has started.
-pub fn validate_handed_over(
-    action: &TypedAction<CreateLinkData>,
-) -> ExternResult<ValidateCallbackResult> {
-    if action.target_address.clone().into_agent_pub_key().is_none() {
-        return invalid("a hand-over names the person who received it");
-    }
-    let activity = match action.base_address.clone().into_action_hash() {
-        Some(hash) => activity_at(&hash)?,
-        None => None,
-    };
-    let Some(activity) = activity else {
-        return invalid("a hand-over belongs to a hand-out activity");
-    };
-    if !activity
-        .plan_stage
-        .as_deref()
-        .is_some_and(|s| s.starts_with(HAND_OUT_STAGE))
-    {
-        return invalid("only an activity on the distribution plan hands things out");
-    }
-    let Ok(membership) = ActionHash::try_from_raw_39(action.tag.0.clone()) else {
-        return invalid("a hand-over cites its author's membership");
-    };
-    let space = membership_space(&activity.membership)?;
-    if !is_membership(
-        &membership,
-        action.author(),
-        Some(action.timestamp()),
-        space.as_ref(),
-    )? {
-        return invalid("only members hand things out");
-    }
-    if action.timestamp() < activity.starts_at {
-        return invalid("people are ticked off once the hand-out starts");
-    }
-    Ok(ValidateCallbackResult::Valid)
 }

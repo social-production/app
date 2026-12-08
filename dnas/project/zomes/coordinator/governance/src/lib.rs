@@ -11,6 +11,7 @@ mod count;
 mod decide;
 mod distribution;
 mod founding;
+mod give;
 mod handout;
 mod link_view;
 mod link_write;
@@ -23,6 +24,7 @@ mod reads;
 mod roll;
 mod software;
 mod software_view;
+mod ticks;
 mod values;
 mod views;
 mod voters;
@@ -195,16 +197,31 @@ pub fn distribution(call: In<ActionHash>) -> ExternResult<Option<DistributionVie
     distribution::view(plan)
 }
 
-/// Tick someone off at a hand-out: they received one and leave the list (ADR 0141).
+/// Tick someone off at a hand-out: they received one, or how much, and leave the list (ADR
+/// 0141). The receiver ticks themselves, or someone who took a role at the hand-out.
 #[hdk_extern]
-pub fn hand_over(call: In<distribution::HandOverInput>) -> ExternResult<ActionHash> {
+pub fn hand_over(call: In<give::GiveInput>) -> ExternResult<ActionHash> {
     let input = enter(call)?;
-    distribution::hand_over(input)
+    give::give(input)
 }
 
 /// Undo your own tick at a hand-out.
 #[hdk_extern]
-pub fn undo_hand_over(call: In<distribution::HandOverInput>) -> ExternResult<()> {
+pub fn undo_hand_over(call: In<ticks::TickInput>) -> ExternResult<()> {
     let input = enter(call)?;
-    distribution::undo_hand_over(input)
+    ticks::undo(&input)
+}
+
+/// Dispute a tick: "that didn't happen".
+#[hdk_extern]
+pub fn dispute_hand_over(call: In<ticks::DisputeInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    ticks::dispute(input)
+}
+
+/// Withdraw your own dispute.
+#[hdk_extern]
+pub fn undo_dispute(call: In<ticks::DisputeInput>) -> ExternResult<()> {
+    let input = enter(call)?;
+    ticks::undo_dispute(input)
 }

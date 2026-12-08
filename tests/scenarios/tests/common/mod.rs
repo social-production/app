@@ -7,6 +7,7 @@ use holochain::prelude::*;
 
 pub mod assets;
 pub mod chats;
+pub mod distribution;
 pub mod links;
 pub mod migrate;
 pub mod net;

@@ -17,6 +17,7 @@ mod charter;
 mod distribution;
 mod fund;
 mod governance;
+mod handed;
 mod handover;
 mod history;
 mod kind_rules;
@@ -174,6 +175,8 @@ pub enum LinkTypes {
     Claims,
     /// A hand-out activity → someone ticked off as having received one (ADR 0141).
     HandedOver,
+    /// A hand-out activity → a `HandedOver` tick its receiver or a role holder disputes.
+    Disputed,
 }
 
 #[hdk_extern]
