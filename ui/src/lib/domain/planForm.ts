@@ -19,6 +19,7 @@ import {
   type PlaceValue,
 } from './places.ts';
 import type { Plan, PlanKind } from './plans.ts';
+import * as share from './distribution.ts';
 import { LOCATION_LABEL_MAX, type ProjectSubtype, type RequestMode } from './projects.ts';
 
 export type PlanStepType =
@@ -27,6 +28,7 @@ export type PlanStepType =
   | 'repository'
   | 'location'
   | 'distribution-location'
+  | 'distribution-rule'
   | 'requests'
   | 'demand-note'
   | 'schedule-mode'
@@ -62,6 +64,8 @@ export interface PlanForm extends ScheduleForm {
   /** An operations plan's request mode; empty takes no requests (ADR 0059). */
   requests: RequestMode | '';
   stages: { title: string; details: string; startDate: string; endDate: string }[];
+  /** A distribution plan's rule (ADR 0141). */
+  share: share.ShareForm;
 }
 
 export function emptyPlanForm(subtype: ProjectSubtype): PlanForm {
@@ -77,6 +81,7 @@ export function emptyPlanForm(subtype: ProjectSubtype): PlanForm {
     recipients: '',
     requests: '',
     stages: [{ title: '', details: '', startDate: '', endDate: '' }],
+    share: share.emptyShareForm(),
     ...emptyScheduleForm(),
   };
 }
@@ -207,6 +212,7 @@ export function planSteps(kind: PlanKind, f: PlanForm): PlanStep[] {
       question: t('Where will distribution or access happen?'),
       helper: t('This can be the same address as the production plan location.'),
     });
+    if (kind === 'Distribution') steps.push(share.SHARE_STEP);
   }
   steps.push(DEMAND_NOTE, STAGES, REVIEW);
   return steps;
@@ -224,6 +230,8 @@ export function stepReady(step: PlanStepType, f: PlanForm): boolean {
     case 'location':
     case 'distribution-location':
       return !!f.location.trim();
+    case 'distribution-rule':
+      return share.shareReady(f.share);
     case 'schedule-date':
       return !!f.scheduledDate;
     case 'schedule-range':
@@ -245,6 +253,7 @@ export function planFromForm(kind: PlanKind, f: PlanForm): Plan {
   const software = producing && f.subtype === 'software';
   const event = kind === 'Event';
   const location = software ? null : orNull(fitLabel(f.location, LOCATION_LABEL_MAX));
+  const distribution = kind === 'Distribution' ? share.shareFromForm(f.share) : null;
   return {
     kind,
     title: f.title.trim(),
@@ -263,6 +272,7 @@ export function planFromForm(kind: PlanKind, f: PlanForm): Plan {
     })),
     ...(event ? { schedule: scheduleFromForm(f) } : {}),
     ...(kind === 'Organisation' && f.requests ? { requests: f.requests } : {}),
+    ...(distribution ? { distribution } : {}),
   };
 }
 

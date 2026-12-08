@@ -38,6 +38,9 @@ pub struct Plan {
     /// leads it out of the Plan phase, one of `sp_service::MODES`; none for no requests.
     #[serde(default)]
     pub requests: Option<String>,
+    /// Distribution plans only (LAUNCH §6, ADR 0141): the rule members vote on with the plan.
+    #[serde(default)]
+    pub distribution: Option<crate::distribution::Distribution>,
 }
 
 /// web's `EventPlanScheduleInput`, in UTC wall time (ADR 0057).
@@ -79,6 +82,7 @@ pub struct Rating {
 pub fn check(plan: &Plan) -> Result<(), String> {
     check_event_fields(plan)?;
     check_requests(plan)?;
+    crate::distribution::check(plan)?;
     crate::place::check_optional(plan.place.as_deref(), plan.location.as_deref())?;
     check_plan(&PlanFields {
         title: &plan.title,

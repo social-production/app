@@ -1,0 +1,120 @@
+/* Distribution rule on Take part (ADR 0141, mockup approved 2 Dec). */
+.share-card {
+  margin: 0 0 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  display: grid;
+  gap: 12px;
+}
+.share-card header b {
+  display: block;
+  font-size: 17px;
+}
+.share-card header small,
+.share-card p {
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+  margin: 0;
+}
+.share-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.share-stats span {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--panel-border);
+  min-width: 0;
+}
+.share-stats b {
+  display: block;
+  font-size: 18px;
+}
+.share-stats small {
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.share-card button {
+  height: 48px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--brand);
+  color: var(--page-bg);
+  font-weight: 600;
+  font-size: 15.5px;
+}
+.share-card button.ghost {
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+.share-card p.share-you {
+  color: var(--text-main);
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--brand);
+}
+.share-card p.share-miss {
+  color: var(--text-main);
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--brand-soft);
+}
+.share-card p.share-error {
+  color: var(--danger);
+}
+.share-card p.share-note {
+  font-size: 13px;
+}
+.share-queue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.share-queue li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+  border-top: 1px solid var(--panel-border);
+  font-size: 14px;
+}
+.share-queue li:first-child {
+  border-top: 0;
+}
+.share-queue li i {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--panel-border);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+}
+.share-queue li.me i {
+  background: var(--brand);
+  color: var(--page-bg);
+}
+.share-queue li span {
+  flex: 1;
+  min-width: 0;
+}
+.share-queue li em {
+  font-style: normal;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+.share-more {
+  font-size: 13px;
+}
+.share-fields {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}

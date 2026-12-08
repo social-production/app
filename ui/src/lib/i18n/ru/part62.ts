@@ -1,0 +1,66 @@
+/** Distribution rules (ADR 0141). */
+export const part62: Record<string, string> = {
+  'How is it shared?': 'Как это распределяется?',
+  'Members vote on the plan, rule included. It shows on Take part, with the queue or the draw.':
+    'Участники голосуют за план вместе с правилом. Оно видно во вкладке «Участие» вместе с очередью или розыгрышем.',
+  'First come, first served': 'В порядке очереди',
+  'Requests are filled in order until it runs out.':
+    'Запросы выполняются по порядку, пока не закончится.',
+  Lottery: 'Лотерея',
+  'People enter during a window, then a random draw, anyone can check, picks who gets one.':
+    'Люди записываются в течение срока, затем случайный розыгрыш, который может проверить каждый, определяет, кто получит.',
+  'Equal shares': 'Равные доли',
+  'Everyone who signals before a cut-off date gets an equal share. Set the date when production is ready.':
+    'Каждый, кто откликнулся до крайнего срока, получает равную долю. Срок назначают, когда производство готово.',
+  'Open commons': 'Открытое общее',
+  'Take what you need, on trust: a library, a pantry, a seed library. Borrowed things come back.':
+    'Берите, что нужно, на доверии: библиотека, кладовая, библиотека семян. Взятое возвращается.',
+  'Distribution rule': 'Правило распределения',
+  'No rule': 'Без правила',
+  'Simply published, or said in the description.': 'Просто опубликовано или описано в тексте.',
+  'What’s shared': 'Что распределяется',
+  'Veggie boxes': 'Ящики с овощами',
+  'How many in all (optional)': 'Сколько всего (необязательно)',
+  'How many': 'Сколько',
+  'Entries close': 'Запись до',
+  'Cut-off': 'Крайний срок',
+  Draw: 'Розыгрыш',
+  'Rotation breaks ties': 'Очерёдность при равенстве',
+  'Whoever missed out last time goes first next time.':
+    'Кто не получил в прошлый раз, идёт первым в следующий.',
+  'Still to talk about: by need, and standing orders. Nothing is priced or weighted by hours worked.':
+    'Ещё обсуждаем: по потребности и постоянные заказы. Ничего не оценивается в деньгах или часах работы.',
+  'How it’s shared': 'Как распределяется',
+  'about {n} each': 'примерно по {n}',
+  '{n} days': '{n} дн.',
+  '{n} hours': '{n} ч.',
+  'under an hour': 'меньше часа',
+  'Drawn {when}': 'Разыграно {when}',
+  'Entries close {closes} · draw {draw}': 'Запись до {closes} · розыгрыш {draw}',
+  'Signal by {when}': 'Откликнуться до {when}',
+  'Filled in the order people asked': 'Выдаётся в порядке запросов',
+  'Take what you need, on trust': 'Берите, что нужно, на доверии',
+  'No queue and no draw. Borrow, bring it back when you’re done, and say if something breaks.':
+    'Ни очереди, ни розыгрыша. Берите, возвращайте, когда закончите, и сообщайте о поломках.',
+  'in all': 'всего',
+  entered: 'записались',
+  asked: 'попросили',
+  left: 'осталось',
+  each: 'каждому',
+  'You’re number {n}: there’s one for you.': 'Вы {n}-й: для вас есть.',
+  'You got one.': 'Вам досталось.',
+  'You’re number {n} in the queue.': 'Вы {n}-й в очереди.',
+  'Not this time. You’re at the front of the rotation for the next one.':
+    'Не в этот раз. В следующий раз вы первый в очереди.',
+  'Missed out last time? You go first (rotation).':
+    'Не получили в прошлый раз? Вы идёте первым (очерёдность).',
+  'Enter the draw': 'Участвовать в розыгрыше',
+  'Signal for a share': 'Откликнуться на долю',
+  'Ask for one': 'Попросить',
+  'The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners.':
+    'Розыгрыш строится на всех записях, поэтому приложение любого участника получает тот же результат и никто не может выбрать победителей.',
+  'missed out last time · first': 'не получил в прошлый раз · первым',
+  'gets one': 'получает',
+  waiting: 'ждёт',
+  'and {n} more': 'и ещё {n}',
+};

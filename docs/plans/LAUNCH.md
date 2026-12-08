@@ -34,7 +34,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    readers are coordinator code (directory standing, the active count, the board, project tallies).
 5. The test `wipe` markers go. Done on the branch.
 6. Distribution rules in the Distribution plan: first come, lottery, equal shares, open commons,
-   rotation (§6; mockup approved). **Reset** if the rule is integrity data.
+   rotation (§6; mockup approved). **Reset.** Built on `claude/launch-dna` (ADR 0141): the rule
+   in the plan, `Claims` links, the shared draw, the wizard step and the Take part card.
 7. The body's Stripe read-only key, sealed to each purchaser and held by every full node
    (ADR 0140 item 3), so payment confirmation doesn't depend on the seed. **Reset.**
 8. Anything else that needs a reset: 3 above, and any asset fields found missing while building A.

@@ -531,6 +531,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
 - `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
+- `ShareRuleStep.svelte`: A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141):
 
 #### `ui/src/lib/components/rail/`
 
@@ -727,6 +728,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PostCommentView.svelte`: A post's comment opened as its own view (owner's screenshots, 2026-11-24, as on Twitter):
 - `PostHeader.svelte`: web's PostDetailPage header, laid out as the feed's post row opened up (ADR 0100):
 - `ThreadOverview.svelte`: web's ThreadOverviewPanel (ADR 0100). Detail Pages Cleanup §3: the shared header (the thread icon, the channel and "Thread · 12m"), the title, "Asked…
+
+#### `ui/src/lib/features/projects/distribution/`
+
+- `ShareCard.svelte`: The project's distribution rule on Take part (mockup §2–4, approved 2 Dec; ADR 0141):
+- `ShareQueue.svelte`: The first places in a queue or a draw, with who goes first by rotation.
 
 #### `ui/src/lib/features/projects/help/`
 
@@ -964,6 +970,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `searchoverlay.css`: The full-screen search (Chats, Search and Reports mockups §3).
 - `settingrows.css`: As drawn: who you are, then one row per setting with its value and a chevron.
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
+- `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
 - `sheetdock.css`: Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should both be on the dock". A sheet's footer is now the detail…
 - `sheetjoin.css`: Sheet docks as joined segments (owner, 2026-11-18:

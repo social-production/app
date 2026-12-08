@@ -50,6 +50,7 @@ pub fn validate_create(
         LinkTypes::Availability => crate::availability::validate_link(action),
         LinkTypes::Lineage => validate_lineage(action),
         LinkTypes::Loans => crate::loans::validate_link(action),
+        LinkTypes::Claims => crate::distribution::validate_claim(action),
     }
 }
 

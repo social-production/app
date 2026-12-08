@@ -3,6 +3,7 @@
  * steps are web's (web/src/lib/utils/planRubric.ts, ProjectLifecyclePlanPhaseContent.svelte).
  */
 
+import type { Distribution } from './distribution.ts';
 import { t } from '#lib/i18n/index.ts';
 import type { EventSchedule } from './eventSchedule.ts';
 import type { Place } from './places.ts';
@@ -38,6 +39,8 @@ export interface Plan {
   /** Operations plans only: how the service takes requests from the day this plan leads it
    * out of the Plan phase; none means it takes none until a vote says so (ADR 0059). */
   requests?: RequestMode | null;
+  /** Distribution plans only: the rule members vote on (ADR 0141). */
+  distribution?: Distribution | null;
 }
 
 export interface PlanCriterion {

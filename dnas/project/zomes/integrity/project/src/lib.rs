@@ -14,6 +14,7 @@ mod asset_motion;
 mod availability;
 mod challenge;
 mod charter;
+mod distribution;
 mod fund;
 mod governance;
 mod handover;
@@ -49,6 +50,7 @@ pub use kinds::{ImageChange, ProposalKind};
 pub use link::{LinkRequest, ProjectRef};
 pub use organizer::{audience, organized, Invite, Organizer, OrganizerRole};
 pub use place::Place;
+pub use distribution::Distribution;
 pub use plan::{check as check_plan, Plan, PlanStage, Rating};
 pub use records::{Challenge, Outcome, Proposal, Vote, VoteChoice};
 pub use scope_item::SEED_MAX as SCOPE_ITEM_SEED_MAX;
@@ -168,6 +170,8 @@ pub enum LinkTypes {
     AssetHistory,
     /// A borrower path (a custodian or a space, ADR 0138) → a manager-side request.
     Loans,
+    /// A distribution plan proposal → the agent claiming a share (ADR 0141).
+    Claims,
 }
 
 #[hdk_extern]
@@ -225,6 +229,8 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
                 activity::validate_leave(&original_action.base_address, action.timestamp())
+            } else if matches!(link_type, LinkTypes::Claims) {
+                distribution::validate_withdraw(&original_action.base_address, action.timestamp())
             } else {
                 Ok(ValidateCallbackResult::Valid)
             }

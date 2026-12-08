@@ -1,0 +1,11 @@
+[package]
+name = "sp_distribution"
+description = "Distribution rules (LAUNCH §6): first come, lottery, equal shares, open commons, rotation. Its own crate: any change to sp_core changes every DNA's hash."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

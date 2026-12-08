@@ -9,6 +9,7 @@ mod calls;
 mod challenge_write;
 mod count;
 mod decide;
+mod distribution;
 mod founding;
 mod link_view;
 mod link_write;
@@ -30,6 +31,7 @@ use hdk::prelude::*;
 use project_integrity::{Applied, ProposalKind, VoteChoice};
 use space_scope::{enter, touch, In};
 
+pub use distribution::DistributionView;
 pub use link_view::{HalfView, LinkSides, LinkView, LinksView, RequestView};
 pub use plan_lead::LeadChange;
 pub use plan_view::{CriterionKind, CriterionView, LeaderStatus, PlanBoard, PlanView};
@@ -169,4 +171,25 @@ pub fn plan_lead_changes(call: In<()>) -> ExternResult<Vec<LeadChange>> {
 pub fn software(call: In<()>) -> ExternResult<SoftwareView> {
     enter(call)?;
     software_view::view()
+}
+
+/// Ask for a share of a distribution plan (ADR 0141).
+#[hdk_extern]
+pub fn claim_share(call: In<ActionHash>) -> ExternResult<ActionHash> {
+    let plan = enter(call)?;
+    distribution::claim(plan)
+}
+
+/// Withdraw your claim on a distribution plan, while its rule allows.
+#[hdk_extern]
+pub fn withdraw_share(call: In<ActionHash>) -> ExternResult<()> {
+    let plan = enter(call)?;
+    distribution::withdraw(plan)
+}
+
+/// A distribution plan's rule with its queue or draw now, if it has a rule.
+#[hdk_extern]
+pub fn distribution(call: In<ActionHash>) -> ExternResult<Option<DistributionView>> {
+    let plan = enter(call)?;
+    distribution::view(plan)
 }

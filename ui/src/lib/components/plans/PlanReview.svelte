@@ -5,6 +5,7 @@
   import type { PlanForm, PlanStep, PlanStepType } from '#lib/domain/planForm.ts';
   import { stagesSummary } from '#lib/domain/planStages.ts';
   import { REQUEST_MODES } from '#lib/domain/projects.ts';
+  import { shareSummary } from '#lib/domain/distribution.ts';
 
   /**
    * The plan wizard's last step as one card (Edit, Plan and Meetup mockups §B, owner
@@ -47,6 +48,9 @@
   {/if}
   {#if has('repository') && form.repositoryUrl}
     {@render row('Repository', `${form.repositoryUrl} · ${SOFTWARE_LICENSE_LABEL}`, 'repository')}
+  {/if}
+  {#if has('distribution-rule')}
+    {@render row('How it’s shared', shareSummary(form.share), 'distribution-rule')}
   {/if}
   {#if has('requests')}{@render row('Requests', t(requests), 'requests')}{/if}
   {@render row('Support it answers', form.demandNote, 'demand-note')}
