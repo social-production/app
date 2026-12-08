@@ -90,16 +90,19 @@ async fn move_to(net: &Net, to: &str) {
     pass(net, &id).await;
 }
 
-/// Three founders take a project to its Distribution Plan phase.
+/// Three founders take a project to its Distribution Plan phase, each stage its own timed step.
 async fn into_distribution() -> Net {
-    let net = Net::new(3, 3, "distribution").await;
-    net.demand_all().await;
-    move_to(&net, "phase-2").await;
-    let production = ProposalKind::Plan(plan(PlanKind::Production, "Beds"));
-    let id: ActionHash = net.call(1, "governance", "propose", production).await;
-    net.settle().await;
-    pass(&net, &id).await;
-    move_to(&net, "phase-3").await;
+    let net = step("network", Net::new(3, 3, "distribution")).await;
+    step("demand", net.demand_all()).await;
+    step("phase-2", move_to(&net, "phase-2")).await;
+    step("production plan", async {
+        let production = ProposalKind::Plan(plan(PlanKind::Production, "Beds"));
+        let id: ActionHash = net.call(1, "governance", "propose", production).await;
+        net.settle().await;
+        pass(&net, &id).await;
+    })
+    .await;
+    step("phase-3", move_to(&net, "phase-3")).await;
     net
 }
 
@@ -126,7 +129,7 @@ async fn view(net: &Net, i: usize, plan: &ActionHash) -> View {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_lottery_takes_entries_then_draws_the_same_winners_everywhere() {
-    let net = step("into distribution", into_distribution()).await;
+    let net = into_distribution().await;
     let now = Timestamp::now().as_micros();
     let closes = Timestamp::from_micros(now + 180_000_000);
     let bad = lottery(closes, Timestamp::from_micros(now));
