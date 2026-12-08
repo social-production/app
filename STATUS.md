@@ -183,6 +183,14 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~6:30 pm Melbourne): private events borrow privately (PR #450, merged 6:25 pm, no reset)
+- A private event's public request says only "A private event" and names it by a SHA-256 of its
+  seed, never the seed; the custodian's My assets shows the real name. Organizer-run events: only
+  organizers request, approved at once; member-run events vote (owner, 8 Dec; ADR 0138).
+- Checked: CI green; live UI rebuilt, sign-up loads with no page errors, seed `/readyz` 200. Not
+  yet tried with a real private event on a local seed. The mockup's return date locked to the
+  event's end is not built.
+
 ## Update (2026-12-08, ~6:20 pm Melbourne): asset polish and the in-app payment window live (PR #449, merged 6:13 pm, no reset)
 - Borrowers see asset names on their Assets tab; purchases list per purchaser; Russian for the
   holding set-up guides. Donate opens the body's Stripe or PayPal page in an app window

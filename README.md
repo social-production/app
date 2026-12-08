@@ -14,6 +14,8 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Private events borrow privately (PR #450, 8 Dec 2026, 6:25 pm Melbourne; no reset):** lenders
+  see only "A private event"; organizer-run events approve their own requests at once.
 - **In-app donations window (PR #449, 8 Dec 2026, 6:13 pm Melbourne; no reset):** Donate opens a
   body's Stripe or PayPal page in an app window or pop-up with a donation code; borrowers see
   asset names; purchases list per purchaser.
