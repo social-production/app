@@ -183,6 +183,20 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-09, ~12:50 am Melbourne): second-phase plans pass in proposal-born projects (PR #453, merged 12:41 am, no reset)
+- **Bug:** in a space founded as a proposal (every public project since ADR 0059), an approved
+  distribution or access plan never counted: `plans::approved` kept only the kinds the founding
+  mode takes, and a proposal takes only the type-giving ones. The plan showed "100% approved", the
+  page kept saying it was "waiting on quorum", and the project could never leave phase 3.
+- **Fix:** coordinator only (`governance/src/plans.rs`, `counts`): a proposal keeps every kind.
+  Found and confirmed on a local seed (launch branch): before, no share card; after, the plan
+  counts and Take part shows it (first to ask is number 1, the second number 2).
+- **Smoke:** live seed `/readyz` 200 and the UI 200 through the deploy; the guest feed loads.
+- **Gap (local seeds, since ADR 0128):** the dev founders can't log in on a fresh seed (a log-in
+  only restores, and a never-used phrase has no history), so browser tests that start with
+  `signInFounders` can't run there. Use `signUp` accounts, or add a dev-only way to create the
+  founders' accounts from their phrases.
+
 ## Update (2026-12-08, ~6:30 pm Melbourne): private events borrow privately (PR #450, merged 6:25 pm, no reset)
 - A private event's public request says only "A private event" and names it by a SHA-256 of its
   seed, never the seed; the custodian's My assets shows the real name. Organizer-run events: only
