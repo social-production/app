@@ -13,7 +13,13 @@
    * project with how many assets it keeps and how many are out, then every fund it holds, each
    * with Donate while it raises. Every dollar belongs to one fund; no balance is kept.
    */
-  let { body }: { body: HoldingBody & { project: string } } = $props();
+  interface Props {
+    body: HoldingBody & { project: string };
+    /** Its funds, once read: the page counts each purchaser's purchases from them. */
+    onFunds?: (funds: FundItem[]) => void;
+  }
+
+  let { body, onFunds }: Props = $props();
 
   let title = $state('');
   let assets = $state<AssetItem[] | null>(null);
@@ -27,7 +33,7 @@
       () => undefined,
     );
     Promise.all([inventory(id), projectFunds(id)]).then(
-      ([a, f]) => ((assets = a), (funds = f)),
+      ([a, f]) => ((assets = a), (funds = f), onFunds?.(f)),
       () => (assets = []),
     );
   });

@@ -20,6 +20,8 @@
   --brand-badge: #2a4635;
   --accent-strong: var(--brand);
   --danger: #c0392b;
+  /* Amber for flags and "needs a look" states (overdue, under review, waiting). */
+  --warning: #f0b44c;
   --status-yellow: #f0d34f;
   --status-yellow-strong: #ffe89c;
   --status-yellow-soft: #4a4016;
@@ -157,6 +159,7 @@ body[data-theme='light'] {
   --chat-bubble-own-bg: color-mix(in srgb, var(--brand-soft) 72%, white 28%);
   --chat-bubble-own-border: color-mix(in srgb, var(--brand) 52%, var(--panel-border));
   --danger: #c0392b;
+  --warning: #a16207;
   --status-yellow: #d3ae1b;
   --status-yellow-strong: #7e6600;
   --status-yellow-soft: #fef9c3;

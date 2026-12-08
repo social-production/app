@@ -267,7 +267,7 @@
 <DonateSheet fund={donating} body={payee} onClose={() => (donating = null)} />
 <HandOverSheet
   request={loan}
-  name={loan ? (names.get(loan.asset) ?? t('an asset')) : ''}
+  name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('an asset'))) : ''}
   space={project.id}
   side={manager ? 'manager' : 'borrower'}
   onClose={() => (loan = null)}
