@@ -79,6 +79,3 @@ export function byStanding(a: HoldingBody, b: HoldingBody): number {
   const rank: Record<Standing, number> = { approved: 0, grace: 1, pending: 2, frozen: 3 };
   return rank[a.standing] - rank[b.standing] || a.legalName.localeCompare(b.legalName);
 }
-
-/** Whether payment details are a link to open (else bank details to copy). */
-export const payIsLink = (pay: string): boolean => /^https:\/\/\S+$/.test(pay.trim());

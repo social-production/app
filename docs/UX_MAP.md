@@ -317,6 +317,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `NetworkAssetTable.svelte`: The network's assets as a table (approved mockup "Main"):
+- `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
 - `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 
@@ -593,7 +594,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingBodyPage.svelte`: A holding body's page (approved mockup "Body", 3 Dec; ADR 0136).
 - `HoldingGuidePage.svelte`: Set up a holding body (approved mockup "Guide", 3 Dec):
 - `HoldingMoney.svelte`: A holding body's managers and money (approved mockup "Body", 3 Dec):
-- `HoldingPay.svelte`: How to pay a holding body (ADR 0139): its own payment page or bank details, shown while it is approved or in grace. Any purchaser replaces them; the…
+- `HoldingPay.svelte`: How to pay a holding body (ADR 0139, owner 8 Dec):
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
 - `ManagersTab.svelte`: The Asset management tab of More › Assets:
 - `MineGiving.svelte`: Mine's second column: the holding bodies you buy for and your named donations.
@@ -928,6 +929,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `notifications.css`: Notifications (owner approved 2026-11-13):
 - `onboarding.css`: Sign-up and log-in (owner approved 2026-11-13):
 - `passkeysheet.css`: The passkey offer sheet (mockup option C):
+- `payoptions.css`: A holding body's ways to be paid (owner, 8 Dec):
 - `people.css`: The People list (Remaining Screens, 6): plain rows with a larger face, no card.
 - `photo-strip.css`: The full-screen viewer's slide between photos and a post's thumbnail strip (mockup option A, owner 2026-12-03).
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…

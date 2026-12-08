@@ -3,9 +3,12 @@
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { money, type FundItem } from '#lib/domain/assets.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
-  import { payIsLink, type HoldingBody } from '#lib/domain/holding.ts';
+  import type { HoldingBody } from '#lib/domain/holding.ts';
+  import { PAY_LABELS, bankLines, parsePay, type PayKind } from '#lib/domain/payOptions.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
+
+  import '#lib/components/styles/ux/payoptions.css';
 
   /**
    * Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own
@@ -30,7 +33,9 @@
   });
 
   const live = $derived(body?.standing === 'approved' || body?.standing === 'grace');
-  const pay = $derived(live ? (body?.pay ?? '').trim() : '');
+  const options = $derived(live ? parsePay(body?.pay) : {});
+  const links = $derived((['stripe', 'paypal', 'link'] as PayKind[]).filter((k) => options[k]));
+  const pay = $derived(links.length > 0 || !!options.bank);
 
   async function copy(text: string): Promise<void> {
     try {
@@ -53,16 +58,22 @@
     </p>
     {#if body === undefined}
       <p class="as-sheet-small">{t('Loading…')}</p>
-    {:else if pay && payIsLink(pay)}
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the body's own page -->
-      <a class="sheet-submit as-pay-link" href={pay} rel="noopener noreferrer" target="_blank"
-        >{t('Pay {body}', { body: body?.legalName ?? '' })}</a
-      >
     {:else if pay}
-      <p class="as-field-line">
-        {t('Pay {body} by bank transfer:', { body: body?.legalName ?? '' })}
-      </p>
-      <p class="hb-pay">{pay}</p>
+      <p class="as-field-line">{t('Pay {body} directly:', { body: body?.legalName ?? '' })}</p>
+      <!-- eslint-disable svelte/no-navigation-without-resolve -- the body's own pages -->
+      {#each links as k, i (k)}
+        <a
+          class="as-pay-link {i === 0 ? 'sheet-submit' : 'sheet-cancel'}"
+          href={options[k]}
+          rel="noopener noreferrer"
+          target="_blank">{t(PAY_LABELS[k])}</a
+        >
+      {/each}
+      <!-- eslint-enable svelte/no-navigation-without-resolve -->
+      {#if options.bank}
+        <p class="as-field-line">{t('Or by bank transfer:')}</p>
+        <p class="hb-pay">{bankLines(options.bank)}</p>
+      {/if}
     {:else}
       <p class="as-sheet-note">
         {t('{body} hasn’t added payment details yet. Ask its purchasers how to pay.', {

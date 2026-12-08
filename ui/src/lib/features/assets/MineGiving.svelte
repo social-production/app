@@ -39,6 +39,10 @@
                   >{t('Record a payment')}</a
                 >
               {/if}
+              <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus its anchor -->
+              <a class="mine-act" href={resolve('/assets/bodies/[id]', { id: b.id }) + '#pay'}
+                >{t('Payment options')}</a
+              >
             </td>
             <td class="num">
               {#if b.waiting}

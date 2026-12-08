@@ -183,6 +183,17 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~5 pm Melbourne): payment options per holding body (PR, no reset)
+- **Owner, 8 Dec:** a body lists its ways to be paid when it applies and its founder or purchasers
+  change them from its page; Donate shows "either or both depending what they have set up".
+- Built: `domain/payOptions.ts` (Stripe link, PayPal link, another page, bank details; one
+  `kind: value` per line in the existing `pay` text, so no reset; old single-value text still
+  reads), `components/assets/PayOptionsFields.svelte` (apply form and body page), Donate shows one
+  button per link plus bank details, Mine's "You buy for" links to the body's payment options.
+  ADR 0140 records the decision; the in-app window and automatic confirmation are still to build.
+- Checked: svelte-check, lint, sizes, boundaries, ux-map; screenshots at 390 light/dark with a
+  stubbed approved body (body page, editor, Donate).
+
 ## Update (2026-12-08, ~4:30 pm Melbourne): Mine tab live (PR #445, no reset); launch list; ADR 0140 proposed
 - **#445 merged 4:24 pm**, UI live 4:24 pm. Smoked live as maya_k at 390 (light and dark) and 1280:
   the rail shows Platform, Moderators, Assets; maya_k has nothing on Mine, so the page opens on
