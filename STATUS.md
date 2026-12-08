@@ -183,7 +183,15 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
-## Update (2026-12-08, ~1:40 pm Melbourne): hand-over, body money, search all assets (`claude/assets-handover`, no reset)
+## Update (2026-12-08, ~2:55 pm Melbourne): hand-over, body money, search all assets live (PR #443, no reset)
+- **#443 merged 2:34 pm**; UI live 2:35 pm, seed node restarted 2:47 pm on the same DNA hashes
+  (directory `uhC0kaFuVbR_…`, project `uhC0k0IAOlWm…`); `/index/projects` back to 17 by 2:50 pm.
+  Smoked as maya_k at 390, light and dark: the mural's Assets tab renders; the request sheet shows
+  its "no asset management project yet" note (live has no holding body).
+- Checked before merging: scenarios `assets`, `asset_requests`, `asset_funds`, `loans` (cloud,
+  ~15 min each), workspace clippy (without `native`, which needs a built frontend), DNA hash
+  guard, svelte-check, lint, boundaries, sizes, ux-map. **Lesson:** a full disk makes the linker
+  die with exit 135; delete a merged worktree's `target/` (14 GB) first.
 - **Hand-over sheet** (mockup "Handover"): replaces LoanSheet for both sides. A timeline
   (approved → sent → received → back with its group) shows who signed, when, notes and photos;
   then this side's next step with a photo: the manager signs sent / it's back (or writes off from
