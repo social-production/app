@@ -71,6 +71,13 @@
       label={t('Moderators')}
       onclick={closePanels}
     />
+    <RailLinkRow
+      href={resolve('/assets')}
+      icon="assets"
+      label={t('Assets')}
+      active={here('/assets')}
+      onclick={closePanels}
+    />
   </div>
 
   <details class="rail-section" bind:open={channelsOpen}>

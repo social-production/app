@@ -596,7 +596,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingPay.svelte`: How to pay a holding body (ADR 0139): its own payment page or bank details, shown while it is approved or in grace. Any purchaser replaces them; the…
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
 - `ManagersTab.svelte`: The Asset management tab of More › Assets:
-- `MyLoans.svelte`: Your loans (ADR 0138), only on your own screen:
+- `MineGiving.svelte`: Mine's second column: the holding bodies you buy for and your named donations.
+- `MineTab.svelte`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec):
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 
@@ -855,6 +856,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
+- `assetmine.css`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec).
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
 - `assettables.css`: More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec).

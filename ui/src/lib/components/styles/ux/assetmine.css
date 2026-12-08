@@ -1,0 +1,106 @@
+/* Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec). */
+
+.shell .nat-tabs .mine-lock {
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.shell .mine-private {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+
+.shell .mine-overdue {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 4px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.shell .mine-overdue .mine-act {
+  color: var(--danger);
+}
+
+.shell .mine-act {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--brand-strong);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.shell .mine-table td {
+  vertical-align: top;
+}
+
+.shell .mine-table td small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.shell .mine-grid h2 {
+  margin: 22px 0 8px;
+  font-size: 15px;
+}
+
+.shell .mine-grid .assets-section-head h2 {
+  margin: 0;
+}
+
+.shell .mine-grid .assets-section-head {
+  margin: 22px 0 8px;
+}
+
+.shell .mine-grid > section > :first-child,
+.shell .mine-grid > section > .assets-section-head:first-child {
+  margin-top: 8px;
+}
+
+.shell .as-st.as-req i {
+  background: var(--warning, #d9a23a);
+}
+
+.shell .mine-bar {
+  height: 6px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--border-soft, rgba(127, 127, 127, 0.25));
+}
+
+.shell .mine-bar i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+@media (min-width: 1100px) {
+  .shell .mine-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+/* At phone width only Mine keeps its count, so all five tabs fit. */
+@media (max-width: 759px) {
+  .shell .nat-tabs {
+    gap: 14px;
+  }
+
+  .shell .nat-tabs button:not(.mine) small {
+    display: none;
+  }
+}
