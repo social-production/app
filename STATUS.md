@@ -183,6 +183,20 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
+- **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the
+  deactivation; the active count, `active_among` and the board drop the account; project tallies drop a
+  vote or rating cast after it (`Standing::before_leaving`); profiles say "Deactivated". Scenario: `board`
+  (`readers_leave_it_out`). Could ship to main on its own if wanted.
+- **B6 distribution rules (ADR 0141, reset):** `Plan.distribution` checked by the new `sp_distribution`
+  crate; `Claims` links; governance `claim_share` / `withdraw_share` / `distribution`; wizard step
+  "How is it shared?" and the Take part card (`features/projects/distribution`). Scenario
+  `distribution.rs` (lottery, same draw on every node). Not yet seen at 390px on a local seed.
+- Checks run: clippy (whole workspace), `npm run check`/`lint`, boundaries, sizes, `sp_distribution`
+  unit tests. Scenarios: see the latest run note below (board, governance, bot_reviews, distribution).
+- Still on the launch list: B7 (Stripe key sealed to purchasers), A3 "Getting it there", the
+  early-clone DuplicateCellId check on a local seed, then record hashes.
+
 ## Update (2026-12-08, ~4:55 pm Melbourne): payment options live (PR #447, merged 4:48 pm, no reset)
 - UI live 4:48 pm. Smoked live as maya_k at 390 dark: the set-up guide's form shows the four payment
   fields and refuses a non-Stripe address in the Stripe field. The body page and Donate need an
