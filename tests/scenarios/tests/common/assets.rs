@@ -179,6 +179,8 @@ pub struct FundView {
     pub donors: u32,
     pub stage: String,
     pub band: String,
+    #[serde(default)]
+    pub receipt_by: Option<AgentPubKey>,
 }
 
 #[derive(Deserialize, Debug, PartialEq)]
@@ -251,6 +253,8 @@ pub struct RequestView {
     /// Both halves' signed hand-overs (only their ids are checked here).
     #[serde(default)]
     pub steps: Vec<StepView>,
+    #[serde(default)]
+    pub asset_name: String,
 }
 
 #[derive(Deserialize, Debug)]

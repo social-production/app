@@ -17,10 +17,12 @@
   interface Props {
     body: HoldingBody;
     me: string;
+    /** Purchases made, by purchaser: funds done with their receipt. */
+    purchases?: Record<string, number>;
     onChanged: () => Promise<void>;
   }
 
-  let { body, me, onChanged }: Props = $props();
+  let { body, me, purchases = {}, onChanged }: Props = $props();
 
   let names = $state<Record<string, string>>({});
   let adding = $state(false);
@@ -68,6 +70,7 @@
     <li>
       <a href={resolve('/profile/[agent]', { agent })}>{nameOf(agent)}</a>
       {#if agent === body.founder}<span class="assets-soft">{t('founder')}</span>{/if}
+      <span class="assets-soft hb-buys">{t('{n} purchases', { n: purchases[agent] ?? 0 })}</span>
       {#if founder && agent !== me}
         <span class="hb-people-actions">
           <button type="button" onclick={() => (pending = { change: 'hand_over', agent })}

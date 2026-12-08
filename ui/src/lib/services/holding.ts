@@ -153,3 +153,6 @@ export async function havePaymentKey(id: string): Promise<boolean> {
 export async function resharePaymentKey(id: string): Promise<number> {
   return holding<number>('reshare_payment_key', stringToHash(id));
 }
+
+/** Open a holding body's payment page in the app window, or a pop-up (ADR 0140). */
+export { openPaymentWindow as openPayment } from '#lib/holo/index.ts';

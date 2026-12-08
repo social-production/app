@@ -41,6 +41,8 @@ export interface FundItem {
   holder: string;
   /** Refunds the body still owes. */
   owed: { donation: string; amount: number }[];
+  /** The purchaser who posted its receipt: they bought it. */
+  buyer: string | null;
 }
 
 /** How a requested asset gets there (LAUNCH A3): collected, delivered by a service, or a fund
@@ -84,6 +86,8 @@ export interface AssetRequestItem {
   daysOverdue: number;
   /** While open: the custodian's or space's overdue loans (a flag, never a block). */
   flags: number;
+  /** The asset's name from its managing project: the borrower's half has no inventory. */
+  assetName: string;
 }
 
 /** What an asset's status line says: "3 here", "In use", "Broken?", "Written off". */
@@ -129,3 +133,10 @@ export const STAGE_LABELS: Record<string, string> = {
   refunded: 'Refunded',
   rejected: 'Not agreed',
 };
+
+/** How many purchases each purchaser made: funds that are done, by who posted the receipt. */
+export function purchasesBy(funds: FundItem[]): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const f of funds) if (f.stage === 'done' && f.buyer) out[f.buyer] = (out[f.buyer] ?? 0) + 1;
+  return out;
+}

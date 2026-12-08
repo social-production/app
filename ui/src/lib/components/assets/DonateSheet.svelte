@@ -4,7 +4,14 @@
   import { money, type FundItem } from '#lib/domain/assets.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
-  import { PAY_LABELS, bankLines, parsePay, type PayKind } from '#lib/domain/payOptions.ts';
+  import {
+    PAY_LABELS,
+    bankLines,
+    donationCode,
+    parsePay,
+    withReference,
+    type PayKind,
+  } from '#lib/domain/payOptions.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
 
@@ -20,17 +27,34 @@
     /** The fund's holding body: `undefined` while loading, `null` if it can't be read. */
     body: HoldingBody | null | undefined;
     error?: string | undefined;
+    /** Opens a payment page in the app window (or a pop-up); false lets the link open it. */
+    onOpen?: (url: string, title: string) => Promise<boolean>;
     onClose: () => void;
   }
 
-  let { fund, body, error, onClose }: Props = $props();
+  let { fund, body, error, onOpen, onClose }: Props = $props();
 
   let copied = $state(false);
+  let code = $state('');
+  let opened = $state(false);
 
   $effect(() => {
     void fund;
     copied = false;
+    opened = false;
+    code = donationCode();
   });
+
+  const reference = $derived(fund ? `${fund.title} · ${code}` : '');
+  const href = (k: PayKind) => withReference(options[k] ?? '', code);
+
+  async function open(e: MouseEvent, k: PayKind): Promise<void> {
+    if (!onOpen) return void (opened = true);
+    e.preventDefault();
+    const url = href(k);
+    if (await onOpen(url, t('Donate'))) opened = true;
+    else window.open(url, '_blank', 'noopener');
+  }
 
   const live = $derived(body?.standing === 'approved' || body?.standing === 'grace');
   const options = $derived(live ? parsePay(body?.pay) : {});
@@ -64,9 +88,10 @@
       {#each links as k, i (k)}
         <a
           class="as-pay-link {i === 0 ? 'sheet-submit' : 'sheet-cancel'}"
-          href={options[k]}
+          href={href(k)}
           rel="noopener noreferrer"
-          target="_blank">{t(PAY_LABELS[k])}</a
+          target="_blank"
+          onclick={(e) => void open(e, k)}>{t(PAY_LABELS[k])}</a
         >
       {/each}
       <!-- eslint-enable svelte/no-navigation-without-resolve -->
@@ -84,10 +109,18 @@
     {#if pay}
       <div class="as-field">
         <span>{t('Reference')}</span>
-        <button class="as-row-action" type="button" onclick={() => copy(fund.title)}
-          >{fund.title} · {copied ? t('Copied') : t('Copy')}</button
+        <button class="as-row-action" type="button" onclick={() => copy(reference)}
+          >{reference} · {copied ? t('Copied') : t('Copy')}</button
         >
       </div>
+    {/if}
+    {#if opened}
+      <p class="as-sheet-note" role="status">
+        {t(
+          'Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves.',
+          { code },
+        )}
+      </p>
     {/if}
     <ol class="as-flow">
       <li>{t('Money goes straight to the holding body’s own account, never to the network.')}</li>

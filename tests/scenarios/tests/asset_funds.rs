@@ -135,6 +135,10 @@ async fn buy(net: &Net, id: &ActionHash) -> ActionHash {
     )
     .await;
     assert_eq!(stage(net).await.0, "done");
+    assert!(
+        fund(net).await.receipt_by.is_some(),
+        "the fund names who posted its receipt"
+    );
     receipt
 }
 

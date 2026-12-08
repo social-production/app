@@ -25,6 +25,9 @@ pub struct FundView {
     /// `low`, `mid`, `high` or `full`: the bar's colour.
     pub band: String,
     pub receipt: Option<ActionHash>,
+    /// Who posted the receipt: the purchaser who bought it, counted on the body's page.
+    #[serde(default)]
+    pub receipt_by: Option<AgentPubKey>,
     /// Refunds the holding body still owes: everyone when the fund failed, the newest donors
     /// when a lower price left more raised than needed.
     pub owed: Vec<Owed>,
@@ -72,14 +75,7 @@ fn fund_view(
     let donors =
         u32::try_from(paid.iter().filter(|p| p.refund_of.is_none()).count()).unwrap_or(u32::MAX);
     let total = resized(&both, &id).unwrap_or(fund.total);
-    let receipts = records::<Receipt>(id.clone(), LinkTypes::AssetHistory)?;
-    let receipt = receipts.last().map(|r| r.0.clone());
-    let receipt_approved = receipt.as_ref().is_some_and(|r| {
-        sides(
-            &both,
-            |m| matches!(m, AssetMotion::Receipt { receipt } if receipt == r),
-        ) == Some(true)
-    });
+    let (receipt, receipt_by, receipt_approved) = receipt_of(&id, &both)?;
     let facts = Facts {
         approved: sides(
             &both,
@@ -104,6 +100,7 @@ fn fund_view(
         stage: stage_id(at).into(),
         band: band_id(band(facts.raised, total)).into(),
         receipt,
+        receipt_by,
         owed: owed_now(&paid, at, (facts.raised, total), go == Some(Go::Refund)),
         surplus: go.as_ref().map(|g| match g {
             Go::Refund => "refund".into(),
@@ -114,6 +111,22 @@ fn fund_view(
             _ => None,
         },
     })
+}
+
+/// The fund's latest receipt, who posted it, and whether both sides approved it.
+fn receipt_of(
+    id: &ActionHash,
+    both: &[Vec<Decision>],
+) -> ExternResult<(Option<ActionHash>, Option<AgentPubKey>, bool)> {
+    let last = records::<Receipt>(id.clone(), LinkTypes::AssetHistory)?.pop();
+    let receipt = last.as_ref().map(|r| r.0.clone());
+    let approved = receipt.as_ref().is_some_and(|r| {
+        sides(
+            both,
+            |m| matches!(m, AssetMotion::Receipt { receipt } if receipt == r),
+        ) == Some(true)
+    });
+    Ok((receipt, last.map(|r| r.1), approved))
 }
 
 /// The decisions of the fund's space and, when another, its asset management project's.

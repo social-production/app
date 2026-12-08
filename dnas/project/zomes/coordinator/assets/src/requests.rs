@@ -37,6 +37,9 @@ pub struct RequestView {
     /// While open: overdue loans of the custodian or the space it is for, which lenders see as
     /// a flag while they vote (it never blocks).
     pub flags: u32,
+    /// The asset's name, so the borrowing project can show it (it holds no inventory of its own).
+    #[serde(default)]
+    pub asset_name: String,
 }
 
 fn span(r: &AssetRequest) -> (i64, i64) {
@@ -106,6 +109,7 @@ pub fn list() -> ExternResult<Vec<RequestView>> {
             state,
             days_overdue,
             flags,
+            asset_name: loans::asset_name(&r.asset)?,
         });
     }
     Ok(out)

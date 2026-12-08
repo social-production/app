@@ -314,6 +314,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search all assets"):
 - `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
+- `GettingChoice.svelte`: "Getting it there" on a request (LAUNCH A3):
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `NetworkAssetTable.svelte`: The network's assets as a table (approved mockup "Main"):

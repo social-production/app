@@ -2,14 +2,10 @@
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import AssetPicker from '#lib/components/assets/AssetPicker.svelte';
+  import GettingChoice from '#lib/components/assets/GettingChoice.svelte';
   import AssetSearchList from '#lib/components/assets/AssetSearchList.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import {
-    GETTING_LABELS,
-    type AssetItem,
-    type AssetRequestItem,
-    type Getting,
-  } from '#lib/domain/assets.ts';
+  import type { AssetItem, AssetRequestItem, Getting } from '#lib/domain/assets.ts';
   import { clashes, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
   import type { LoanItem } from '#lib/domain/loans.ts';
   import {
@@ -35,12 +31,25 @@
     spaceTitle: string;
     /** The space's network seed: how its loans are found (ADR 0138). */
     spaceSeed: string;
+    /** Who approves on this side: the members' vote, or an organizer-run event's organizers. */
+    approvers?: 'members' | 'organizers';
+    /** A private event: the lenders see only "A private event" and the custodian's name. */
+    hidden?: boolean;
     onClose: () => void;
     /** How it gets there, and what was asked for (a funded delivery goes on to Start a fund). */
     onDone: (getting: Getting, what: string) => void;
   }
 
-  let { open, space, spaceTitle, spaceSeed, onClose, onDone }: Props = $props();
+  let {
+    open,
+    space,
+    spaceTitle,
+    spaceSeed,
+    approvers = 'members',
+    hidden = false,
+    onClose,
+    onDone,
+  }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
   let manager = $state<string | null>(null);
@@ -162,8 +171,22 @@
   {onClose}
 >
   <p class="as-sheet-lead">
-    {t('For {title}. Your members and the group that keeps it both vote.', { title: spaceTitle })}
+    {approvers === 'organizers'
+      ? t('For {title}. As an organizer you approve it here; the group that keeps it votes.', {
+          title: spaceTitle,
+        })
+      : t('For {title}. Your members and the group that keeps it both vote.', {
+          title: spaceTitle,
+        })}
   </p>
+  {#if hidden}
+    <p class="as-sheet-custodian">
+      <b>{t('You’ll be the custodian.')}</b>
+      {t(
+        'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.',
+      )}
+    </p>
+  {/if}
 
   {#if flags.length}
     <div class="as-sheet-warn" role="status">
@@ -238,25 +261,7 @@
         >
       {/if}
     </div>
-    <div class="as-field">
-      <span>{t('Getting it there')}</span>
-      <SegmentedChoice
-        value={getting}
-        ariaLabel={t('Getting it there')}
-        options={(['Collect', 'Delivery', 'Fund'] as const).map((v) => ({
-          value: v,
-          label: GETTING_LABELS[v],
-        }))}
-        onChange={(v) => (getting = v)}
-      />
-      {#if getting !== 'Collect'}
-        <small class="as-hint"
-          >{getting === 'Delivery'
-            ? t('Once it passes, ask a delivery service from its Services page.')
-            : t('Next you start a fund for the delivery, so people can chip in.')}</small
-        >
-      {/if}
-    </div>
+    <GettingChoice value={getting} onChange={(v) => (getting = v)} />
     <label class="as-field">
       <span>{t('What it’s for (optional)')}</span>
       <input bind:value={note} maxlength="280" />

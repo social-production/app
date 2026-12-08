@@ -154,10 +154,7 @@ fn view(
         .find(|d| d.id == id)
         .map_or(Verdict::Open, |d| d.status);
     let (st, late) = state_of(&id, &r, status, here)?;
-    let asset_name = get(r.asset.clone(), GetOptions::network())?
-        .and_then(|rec| rec.entry().to_app_option::<Asset>().ok().flatten())
-        .map(|a| a.name)
-        .unwrap_or_default();
+    let asset_name = asset_name(&r.asset)?;
     Ok(LoanView {
         request: id,
         manager,
@@ -216,4 +213,12 @@ fn flags(input: FlagsInput) -> ExternResult<Vec<LoanView>> {
         }
     }
     Ok(out)
+}
+
+/// An asset's name, or empty if it can't be read: the borrower's half has no inventory of its own.
+pub fn asset_name(asset: &ActionHash) -> ExternResult<String> {
+    Ok(get(asset.clone(), GetOptions::network())?
+        .and_then(|rec| rec.entry().to_app_option::<Asset>().ok().flatten())
+        .map(|a| a.name)
+        .unwrap_or_default())
 }

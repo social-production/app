@@ -24,7 +24,7 @@
 
   const name = (l: LoanItem) => `${l.assetName}${l.count > 1 ? ` ×${l.count}` : ''}`;
   const forWho = (l: LoanItem) =>
-    l.forSpace ? t('for {space}', { space: l.forSpace }) : t('for me');
+    l.forSpace ? t('for {space}', { space: t(l.forSpace) }) : t('for me');
   const href = (l: LoanItem) => resolve('/projects/[id]', { id: l.manager }) + '?tab=assets';
   const dates = (l: LoanItem) => `${shortDate(l.from)}${l.until ? `–${shortDate(l.until)}` : ''}`;
   const tone = (l: LoanItem) =>

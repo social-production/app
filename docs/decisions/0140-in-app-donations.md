@@ -93,5 +93,10 @@ What "inside the app" can mean without a network account:
   another payment page, bank details) when it applies, and its founder or any purchaser changes them
   on its page (the Mine tab's "You buy for" links there). Donate shows each one that is set. They
   travel in the existing `pay` text, one `kind: value` per line (`ui/src/lib/domain/payOptions.ts`),
-  so no reset; older single-value text still reads. **Built (PR, 8 Dec).** Still to build: the
-  in-app window, the pledge record and the purchaser's automatic confirmation (items 2–3 above).
+  so no reset; older single-value text still reads. **Built (#447, 8 Dec).**
+- **Built (#449, 8 Dec):** the in-app window (item 2). Donate opens the body's Stripe or PayPal
+  page in an app window (`native/src/pay.rs`, which only opens those providers' https pages and
+  gives the window no app permissions) or a browser pop-up, with a six-character donation code
+  as Stripe's `client_reference_id` and in the bank reference. Still to build: the donor's pledge
+  record and the purchaser's automatic confirmation (item 3), which need a real Stripe account
+  in test mode to try.

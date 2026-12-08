@@ -197,6 +197,28 @@ frames under `project/*.dc.html`).
 - Still on the launch list: B7 (Stripe key sealed to purchasers), A3 "Getting it there", the
   early-clone DuplicateCellId check on a local seed, then record hashes.
 
+## Update (2026-12-08, ~6:30 pm Melbourne): private events borrow privately (PR #450, merged 6:25 pm, no reset)
+- A private event's public request says only "A private event" and names it by a SHA-256 of its
+  seed, never the seed; the custodian's My assets shows the real name. Organizer-run events: only
+  organizers request, approved at once; member-run events vote (owner, 8 Dec; ADR 0138).
+- Checked: CI green; live UI rebuilt, sign-up loads with no page errors, seed `/readyz` 200. Not
+  yet tried with a real private event on a local seed. The mockup's return date locked to the
+  event's end is not built.
+
+## Update (2026-12-08, ~6:20 pm Melbourne): asset polish and the in-app payment window live (PR #449, merged 6:13 pm, no reset)
+- Borrowers see asset names on their Assets tab; purchases list per purchaser; Russian for the
+  holding set-up guides. Donate opens the body's Stripe or PayPal page in an app window
+  (`native/src/pay.rs`, providers' https pages only) or a browser pop-up, with a six-character
+  donation code (ADR 0140 item 2).
+- Checked: CI green; scenarios `asset_funds`, `asset_requests`, `loans` pass locally
+  (`asset_requests` once timed out on a zome-call nonce under load, then passed); live UI build
+  is new, sign-up loads with no page errors, seed `/readyz` 200. `tests/e2e/demo-assets.mjs` not
+  yet run against a local seed.
+- In flight: PR #450 (private events borrow as "A private event"; organizer-run events approve
+  at once; owner's answers 8 Dec). `claude/launch-dna`: blocking UI (B2) and chat admissions
+  (B3) committed, not yet compiled or scenario-tested; ADR 0140 now seals a body's Stripe key to
+  its purchasers on every full node (LAUNCH B7, reset).
+
 ## Update (2026-12-08, ~4:55 pm Melbourne): payment options live (PR #447, merged 4:48 pm, no reset)
 - UI live 4:48 pm. Smoked live as maya_k at 390 dark: the set-up guide's form shows the four payment
   fields and refuses a non-Stripe address in the Stripe field. The body page and Donate need an

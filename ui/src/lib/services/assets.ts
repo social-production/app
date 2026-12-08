@@ -40,6 +40,7 @@ interface FundWire {
   stage: string;
   band: string;
   owed: { donation: ActionHash; amount: number }[];
+  receipt_by?: AgentPubKey | null;
 }
 
 interface RequestWire {
@@ -74,6 +75,7 @@ interface RequestWire {
   state: string | null;
   days_overdue: number;
   flags: number;
+  asset_name?: string;
 }
 
 const ms = (micros: number) => Math.floor(micros / 1000);
@@ -112,6 +114,7 @@ export async function projectFunds(project: ProjectRef): Promise<FundItem[]> {
     band: w.band,
     holder: hashToString(w.fund.holder),
     owed: w.owed.map((o) => ({ donation: hashToString(o.donation), amount: o.amount })),
+    buyer: w.receipt_by ? hashToString(w.receipt_by) : null,
   }));
 }
 
@@ -147,5 +150,6 @@ export async function assetRequests(project: ProjectRef): Promise<AssetRequestIt
     state: w.state,
     daysOverdue: w.days_overdue,
     flags: w.flags,
+    assetName: w.asset_name ?? '',
   }));
 }

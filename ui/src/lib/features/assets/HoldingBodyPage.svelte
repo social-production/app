@@ -4,6 +4,7 @@
   import BackButton from '#lib/components/BackButton.svelte';
   import StandingDot from '#lib/components/assets/StandingDot.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import { purchasesBy } from '#lib/domain/assets.ts';
   import { supportShare, type HoldingBody } from '#lib/domain/holding.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getHoldingBody, markHoldingBody, openHoldingProject } from '#lib/services/holding.ts';
@@ -28,6 +29,7 @@
   let me = $state('');
   let error = $state<string>();
   let busy = $state(false);
+  let purchases = $state<Record<string, number>>({});
 
   async function load(): Promise<void> {
     try {
@@ -147,7 +149,7 @@
       </div>
     </dl>
 
-    <HoldingPurchasers {body} {me} onChanged={load} />
+    <HoldingPurchasers {body} {me} {purchases} onChanged={load} />
     <HoldingPay {body} purchaser={!!purchaser} onChanged={load} />
     {#if purchaser}<HoldingKey {body} />{/if}
 
@@ -156,7 +158,10 @@
       <a class="assets-cta" href={resolve('/projects/[id]', { id: body.project })}
         >{t('Open the asset management project')}</a
       >
-      <HoldingMoney body={{ ...body, project: body.project }} />
+      <HoldingMoney
+        body={{ ...body, project: body.project }}
+        onFunds={(f) => (purchases = purchasesBy(f))}
+      />
     {:else if purchaser && body.standing === 'approved'}
       <p class="assets-soft">
         {t('The network approved this body. Open its project to start recording assets.')}
