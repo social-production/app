@@ -30,11 +30,24 @@
     spaceTitle: string;
     /** The space's network seed: how its loans are found (ADR 0138). */
     spaceSeed: string;
+    /** Who approves on this side: the members' vote, or an organizer-run event's organizers. */
+    approvers?: 'members' | 'organizers';
+    /** A private event: the lenders see only "A private event" and the custodian's name. */
+    hidden?: boolean;
     onClose: () => void;
     onDone: () => void;
   }
 
-  let { open, space, spaceTitle, spaceSeed, onClose, onDone }: Props = $props();
+  let {
+    open,
+    space,
+    spaceTitle,
+    spaceSeed,
+    approvers = 'members',
+    hidden = false,
+    onClose,
+    onDone,
+  }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
   let manager = $state<string | null>(null);
@@ -153,8 +166,22 @@
   {onClose}
 >
   <p class="as-sheet-lead">
-    {t('For {title}. Your members and the group that keeps it both vote.', { title: spaceTitle })}
+    {approvers === 'organizers'
+      ? t('For {title}. As an organizer you approve it here; the group that keeps it votes.', {
+          title: spaceTitle,
+        })
+      : t('For {title}. Your members and the group that keeps it both vote.', {
+          title: spaceTitle,
+        })}
   </p>
+  {#if hidden}
+    <p class="as-sheet-custodian">
+      <b>{t('You’ll be the custodian.')}</b>
+      {t(
+        'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.',
+      )}
+    </p>
+  {/if}
 
   {#if flags.length}
     <div class="as-sheet-warn" role="status">

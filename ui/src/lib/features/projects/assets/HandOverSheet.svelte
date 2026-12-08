@@ -114,7 +114,7 @@
 >
   {#if request}
     <p class="as-sheet-lead">
-      {request.forSpace ? t('For {space}', { space: request.forSpace }) : t('For a person')} ·
+      {request.forSpace ? t('For {space}', { space: t(request.forSpace) }) : t('For a person')} ·
       {request.useUp ? t('used up') : t('lend')}{request.count > 1 ? ` ×${request.count}` : ''} ·
       {shortDate(request.from)}{request.until
         ? ` – ${t('back by {date}', { date: shortDate(request.until) })}`

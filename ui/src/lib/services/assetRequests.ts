@@ -3,7 +3,8 @@ import type { LoanItem } from '#lib/domain/loans.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
 import { listHoldingBodies } from './holding.ts';
-import { loanFlags } from './loans.ts';
+import { isPrivateSeed } from '#lib/domain/projects.ts';
+import { loanFlags, loanKey, PRIVATE_EVENT } from './loans.ts';
 import { myAgent } from './people.ts';
 import { cellFor, getProject } from './projects.ts';
 
@@ -52,7 +53,11 @@ export async function assetManagers(): Promise<Manager[]> {
 
 const micros = (ms: number) => ms * 1000;
 
-function motion(r: RequestInput, source: ActionHash | null) {
+function motion(
+  r: RequestInput,
+  source: ActionHash | null,
+  forSpace: { seed: string; name: string },
+) {
   return {
     Asset: {
       Request: {
@@ -63,7 +68,7 @@ function motion(r: RequestInput, source: ActionHash | null) {
         from: micros(r.from),
         until: r.until === null ? null : micros(r.until),
         for_user: false,
-        for_space: { seed: r.spaceSeed, name: r.spaceName },
+        for_space: forSpace,
         note: r.note.trim(),
         source,
       },
@@ -76,13 +81,23 @@ function motion(r: RequestInput, source: ActionHash | null) {
  * manager, where its members vote on their half. Filing the mirror again returns the first.
  */
 export async function requestAsset(r: RequestInput): Promise<void> {
+  // Its own members see its name; a private event shows the lenders only "A private event" and a key they can't join by.
+  const hidden = isPrivateSeed(r.spaceSeed);
+  const seed = await loanKey(r.spaceSeed);
+  const inside = { seed, name: r.spaceName };
+  const forSpace = { seed, name: hidden ? PRIVATE_EVENT : r.spaceName };
   const mine = await callCell<ActionHash>(
     await cellFor(r.space),
     'governance',
     'propose',
-    motion(r, null),
+    motion(r, null, inside),
   );
-  await callCell<ActionHash>(await cellFor(r.manager), 'governance', 'propose', motion(r, mine));
+  await callCell<ActionHash>(
+    await cellFor(r.manager),
+    'governance',
+    'propose',
+    motion(r, mine, forSpace),
+  );
 }
 
 /** Your and this space's overdue loans: a warning before you ask, never a block (ADR 0138). */

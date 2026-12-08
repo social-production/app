@@ -14,7 +14,7 @@
     type FundItem,
   } from '#lib/domain/assets.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
-  import type { Charter, Project } from '#lib/domain/projects.ts';
+  import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
   import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -167,7 +167,9 @@
         </p>
       {/if}
     {:else}
-      {#if project.amMember}
+      {#if project.governance === 'organizer_controlled' && !project.amOrganizer}
+        <p class="assets-soft small">{t('The organizers request assets for this event.')}</p>
+      {:else if project.amMember}
         <div class="as-actions">
           <button class="assets-cta" type="button" onclick={() => (sheet = 'request')}
             >{t('Request an asset')}</button
@@ -243,6 +245,8 @@
     open={sheet === 'request'}
     space={project.id}
     spaceSeed={project.networkSeed}
+    approvers={project.governance === 'organizer_controlled' ? 'organizers' : 'members'}
+    hidden={isPrivateSeed(project.id)}
     spaceTitle={charter.title}
     onClose={close}
     onDone={done}
