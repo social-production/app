@@ -14,6 +14,12 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Loans and how to pay (PR #436, 8 Dec 2026, 11:03 am Melbourne; network reset):** an asset
+  management project lists what it has lent; its members sign each item handed over and back,
+  and can vote to write off a loan 30 days overdue. Overdue loans flag (never block) the
+  borrower's next request. Holding bodies show their own payment link or bank details, and a
+  fund's Donate button points there with the fund's name as the reference. More › Assets shows
+  your own loans, to you only.
 - **Recording payments (PR #440, 8 Dec 2026, 9:22 am Melbourne):** a holding body's purchasers
   record each donation their account shows, or a refund, under the fund's row. The network
   never holds money (ADR 0139).

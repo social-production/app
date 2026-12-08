@@ -183,6 +183,24 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~12:15 pm Melbourne): #436 live (network reset), reseeded
+- **#436 merged 11:03 am** (loans, returns, write-offs, holding-body payment details, and their
+  screens). Directory and project DNAs changed; the seed node was on the new network by 11:16 am
+  (`/readyz` directory `uhC0kaFuVbR_…`, project `uhC0k0IAOlWm…`).
+- **Reseeded:** `founders.cjs` named the dev founders, vouched maya_k, tomas_b, priya_r, sam_w and
+  ngaio_t (Full, volunteered as moderators); jun_l and dee_m stay unvouched (weekly limit).
+  `tests/e2e/demo-economy.mjs` made 22 of 25 parts and the same 17 indexed items as before (the
+  kitchen again stops at Distribution Plan). A one-off script redid the rest: jun_l booked the two
+  rubbish requests and ngaio_t the courier one (non-members, since members get the inbox), the
+  maya_k/tomas_b DM and the "Skatepark crew" group chat. **Lesson:** run `demo-economy.mjs` from a
+  checkout with `node_modules` (ESM ignores `NODE_PATH`).
+- **Smoked** as maya_k at 390, light and dark: Global feed 22 cards, no page errors; More › Assets
+  and the mural's Assets tab (Request an asset, Start a fund) render.
+- **The owner and their wife must set their usernames again** (directory reset).
+- **Still to build:** network-wide Assets, Asset management and Funds tables and the feed fund
+  bar (no reset); demo asset data on the local dev network only; designing loans that fall due
+  when a private event ends; `claude/launch-dna` waits for "launch".
+
 ## Update (2026-12-08, ~9:45 am Melbourne): #440 live; reset batch UI on #436
 - **#440 merged 9:22 am** (Record a payment). Smoked live: `/readyz` and `/index/projects` fine,
   the UI redeployed, and a project's Assets tab renders at 390 light and dark.
