@@ -11,6 +11,8 @@ export const part16: Record<string, Entry> = {
   'Add a location': 'Добавить место',
   Approved: 'Одобрено',
   'Asset management': 'Управление ресурсами',
+  Managers: 'Управляющие',
+  Holders: 'Держатели',
   'Calendar and direct': 'Календарь и напрямую',
   'Calendar only': 'Только календарь',
   'Call ended': 'Звонок завершён',

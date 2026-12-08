@@ -70,10 +70,21 @@
   // With nothing held yet, open on the holding bodies: that's where the network starts.
   const shownTab = $derived<Tab>(tab ?? (net && !net.managers.length ? 'bodies' : 'assets'));
   const openFunds = $derived(net?.funds.filter((f) => LIVE_STAGES.includes(f.stage)) ?? []);
-  const tabs = $derived<{ id: Tab; label: string; count: string }[]>([
+  // `short` is the phone label, so all four tabs fit at 390px.
+  const tabs = $derived<{ id: Tab; label: string; short?: string; count: string }[]>([
     { id: 'assets', label: t('Assets'), count: String(net?.assets.length ?? '') },
-    { id: 'managers', label: t('Asset management'), count: String(net?.managers.length ?? '') },
-    { id: 'bodies', label: t('Holding bodies'), count: String(bodies?.length ?? '') },
+    {
+      id: 'managers',
+      label: t('Asset management'),
+      short: t('Managers'),
+      count: String(net?.managers.length ?? ''),
+    },
+    {
+      id: 'bodies',
+      label: t('Holding bodies'),
+      short: t('Holders'),
+      count: String(bodies?.length ?? ''),
+    },
     { id: 'funds', label: t('Funds'), count: String(net ? openFunds.length : '') },
   ]);
 
@@ -111,7 +122,8 @@
         aria-selected={shownTab === x.id}
         class:on={shownTab === x.id}
         onclick={() => (tab = x.id)}
-        >{x.label}{#if x.count}<small>{x.count}</small>{/if}</button
+        >{#if x.short}<span class="long">{x.label}</span><span class="short">{x.short}</span
+          >{:else}{x.label}{/if}{#if x.count}<small>{x.count}</small>{/if}</button
       >
     {/each}
   </div>

@@ -2,7 +2,13 @@
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import NetworkAssetTable from '#lib/components/assets/NetworkAssetTable.svelte';
-  import { EMPTY_FILTER, STATUS_FILTERS, matches, pageOf } from '#lib/domain/assetTable.ts';
+  import {
+    EMPTY_FILTER,
+    STATUS_FILTERS,
+    PAGE_SIZE,
+    matches,
+    pageOf,
+  } from '#lib/domain/assetTable.ts';
   import { GIFT_CATEGORIES } from '#lib/domain/fundForm.ts';
   import type { ManagerRow, NetworkAsset } from '#lib/services/networkAssets.ts';
 
@@ -74,15 +80,17 @@
   <p class="assets-soft">{t('Nothing matches. Try another word or filter.')}</p>
 {:else}
   <NetworkAssetTable rows={shown.rows} {href} />
-  <div class="nat-pager">
-    <span>{t('{from}–{to} of {n}', { from: shown.from, to: shown.to, n: found.length })}</span>
-    <span>
-      <button type="button" disabled={shown.from <= 1} onclick={() => (page = page - 1)}
-        >{t('Previous')}</button
-      >
-      <button type="button" disabled={shown.to >= found.length} onclick={() => (page = page + 1)}
-        >{t('Next')}</button
-      >
-    </span>
-  </div>
+  {#if found.length > PAGE_SIZE}
+    <div class="nat-pager">
+      <span>{t('{from}–{to} of {n}', { from: shown.from, to: shown.to, n: found.length })}</span>
+      <span>
+        <button type="button" disabled={shown.from <= 1} onclick={() => (page = page - 1)}
+          >{t('Previous')}</button
+        >
+        <button type="button" disabled={shown.to >= found.length} onclick={() => (page = page + 1)}
+          >{t('Next')}</button
+        >
+      </span>
+    </div>
+  {/if}
 {/if}

@@ -36,6 +36,16 @@
   font-weight: 400;
 }
 
+.shell .nat-tabs .short {
+  display: none;
+}
+
+@media (max-width: 759px) {
+  .shell .nat-tabs .short {
+    display: inline;
+  }
+}
+
 .shell .nat-filters {
   display: flex;
   flex-wrap: wrap;
@@ -109,14 +119,9 @@
   cursor: default;
 }
 
-@media (min-width: 760px) {
-  .shell .nat-filters .nat-search {
-    flex: 2 1 240px;
-  }
-
-  .shell .nat-table td {
-    white-space: nowrap;
-  }
+/* Status never breaks; names and holders wrap so the table fits its column. */
+.shell .nat-table .as-st {
+  white-space: nowrap;
 }
 
 /* A phone keeps the name, status and quantity; the managing project goes under the name. */
@@ -127,5 +132,14 @@
 
   .shell .nat-table .narrow {
     display: block;
+  }
+
+  /* All four tabs fit at 390px: two take their short labels. */
+  .shell .nat-tabs {
+    gap: 16px;
+  }
+
+  .shell .nat-tabs .long {
+    display: none;
   }
 }
