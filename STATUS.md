@@ -197,8 +197,13 @@ frames under `project/*.dc.html`).
 - **Scenarios passed locally:** board, bot_reviews, governance (B4); asset_requests, assets (A3,
   A4), payment_keys (B7), plans, distribution (B6; its network start is no longer under the 15-min
   step limit, which a busy machine passes). DNA hashes recorded in `happ/dna-hashes.txt`.
-- Still to do before "launch": the early-clone DuplicateCellId check on a local seed, B6 UI at
-  390px on a local seed, the desktop's Stripe polling (no reset).
+- **Early chat clones (B3 follow-up):** a refused chat join leaves its clone registered (even
+  disabled, `AppError::DuplicateCellId` blocks the real join later), and admissions only loaded
+  with the invitations list, so reloading onto a chat page would have locked it. `resolveCell`
+  now looks the admission up in the inbox first and, with none, refuses in the app ("This chat
+  needs an invitation…") instead of joining. Not yet tried on a local seed.
+- Still to do before "launch": try that and the B6 UI at 390px on a local seed; the desktop's
+  Stripe polling (no reset).
 
 ## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
 - **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the

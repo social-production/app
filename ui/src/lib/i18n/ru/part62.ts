@@ -86,4 +86,6 @@ export const part62: Record<string, string> = {
   'None recorded': 'Не указана',
   'e.g. Public liability and tools, paid by a fund, renews March':
     'например: гражданская ответственность и инструменты, оплачивается из сбора, продление в марте',
+  'This chat needs an invitation. Ask someone in it to invite you.':
+    'Для этого чата нужно приглашение. Попросите кого-нибудь из участников пригласить вас.',
 };

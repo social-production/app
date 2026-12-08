@@ -1,6 +1,12 @@
-import { CellType, setSigningCredentials, type ActionHash, type CellId } from '@holochain/client';
+import {
+  CellType,
+  encodeHashToBase64,
+  setSigningCredentials,
+  type ActionHash,
+  type CellId,
+} from '@holochain/client';
 
-import { connect, connection, isGuest } from './connection.ts';
+import { callZome, connect, connection, isGuest } from './connection.ts';
 import { gatewayApi } from './gateway.ts';
 import { guestCell } from './guest.ts';
 import { spaceInSeed, tagSpace } from './spaces.ts';
@@ -84,12 +90,33 @@ function cloneOf(role: CloneRole, networkSeed: string, name: string): Promise<Ce
 
 type CloneRole = 'project' | 'conversation';
 
+/** Shown when a chat is opened before its invitation: joining without one is refused, and a
+ * refused join leaves its clone behind, which would block the real join later. */
+export const NEEDS_INVITATION = 'This chat needs an invitation. Ask someone in it to invite you.';
+
+/** The admission for `seed` from your inbox (it may not be loaded yet, e.g. after a reload). */
+async function invitationProof(seed: string): Promise<Uint8Array | undefined> {
+  const inbox = await callZome<{ seed: string; proof: Uint8Array | null }[]>(
+    'conversation',
+    'messages',
+    'inbox',
+  );
+  for (const i of inbox) if (i.proof) admitWith(i.seed, i.proof);
+  return admissions.get(seed);
+}
+
 async function resolveCell(role: CloneRole, networkSeed: string, title: string): Promise<CellId> {
   const { ws, session } = await connection();
-  const existing = (await ws.appInfo())?.cell_info[role]?.find(
+  const info = await ws.appInfo();
+  const existing = info?.cell_info[role]?.find(
     (c) => c.type === CellType.Cloned && c.value.dna_modifiers.network_seed === networkSeed,
   );
-  const proof = admissions.get(networkSeed);
+  let proof = admissions.get(networkSeed);
+  const mine = info ? networkSeed.startsWith(`${encodeHashToBase64(info.agent_pub_key)}.`) : false;
+  if (!existing && role === 'conversation' && !proof && !mine) {
+    proof = await invitationProof(networkSeed);
+    if (!proof) throw new Error(NEEDS_INVITATION);
+  }
   let cellId: CellId;
   if (existing?.type === CellType.Cloned) {
     cellId = existing.value.cell_id;
