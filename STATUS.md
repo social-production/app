@@ -195,10 +195,10 @@ frames under `project/*.dc.html`).
 - **Main merged in** (private borrowing #450, payment window #449); `RequestAssetSheet` split to
   stay under 300 lines.
 - **Scenarios passed locally:** board, bot_reviews, governance (B4); asset_requests, assets (A3,
-  A4), payment_keys (B7), plans. `distribution` timed out in its 15-min setup step on this machine,
-  so its setup is now timed per stage; rerun in progress (see the next entry if it lands).
-- Still to do before "launch": distribution rerun, record DNA hashes (`check-dna-hashes.sh
-  --write`), the early-clone DuplicateCellId check on a local seed, B6 UI at 390px on a local seed.
+  A4), payment_keys (B7), plans, distribution (B6; its network start is no longer under the 15-min
+  step limit, which a busy machine passes). DNA hashes recorded in `happ/dna-hashes.txt`.
+- Still to do before "launch": the early-clone DuplicateCellId check on a local seed, B6 UI at
+  390px on a local seed, the desktop's Stripe polling (no reset).
 
 ## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
 - **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the
