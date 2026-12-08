@@ -58,7 +58,9 @@ fn rule_of(plan: &AnyLinkableHash) -> ExternResult<Option<(Rule, Option<i64>)>> 
     }))
 }
 
-pub fn validate_claim(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+pub fn validate_claim(
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
     if action.target_address.clone().into_agent_pub_key().as_ref() != Some(action.author()) {
         return invalid("people claim a share for themselves");
     }
@@ -74,7 +76,10 @@ pub fn validate_claim(action: &TypedAction<CreateLinkData>) -> ExternResult<Vali
     }
 }
 
-pub fn validate_withdraw(base: &AnyLinkableHash, at: Timestamp) -> ExternResult<ValidateCallbackResult> {
+pub fn validate_withdraw(
+    base: &AnyLinkableHash,
+    at: Timestamp,
+) -> ExternResult<ValidateCallbackResult> {
     match rule_of(base)? {
         Some((rule, closes)) if !withdraw_open(rule, closes, at.as_micros()) => {
             invalid("claims can't be withdrawn once they close")

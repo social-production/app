@@ -40,7 +40,10 @@ fn bases(body: &ActionHash) -> ExternResult<Vec<AnyLinkableHash>> {
 fn copies(body: &ActionHash) -> ExternResult<Vec<(AgentPubKey, AgentPubKey, Sealed)>> {
     let mut out = Vec::new();
     for base in bases(body)? {
-        for l in get_links(LinkQuery::try_new(base, LinkTypes::BodyKeys)?, GetStrategy::Network)? {
+        for l in get_links(
+            LinkQuery::try_new(base, LinkTypes::BodyKeys)?,
+            GetStrategy::Network,
+        )? {
             let Some(to) = l.target.into_agent_pub_key() else {
                 continue;
             };
@@ -62,7 +65,12 @@ fn seal_to(
     let sealed =
         ed_25519_x_salsa20_poly1305_encrypt(me, to.clone(), key.as_bytes().to_vec().into())?;
     let tag = ExternIO::encode(Sealed { set_at, sealed }).map_err(|e| wasm_error!(e))?;
-    create_link(base.clone(), to.clone(), LinkTypes::BodyKeys, LinkTag(tag.0))?;
+    create_link(
+        base.clone(),
+        to.clone(),
+        LinkTypes::BodyKeys,
+        LinkTag(tag.0),
+    )?;
     Ok(())
 }
 
@@ -77,9 +85,14 @@ pub fn set(body: ActionHash, key: String) -> ExternResult<u32> {
     let me = agent_info()?.agent_initial_pubkey;
     let tip = purchasers(&body)?;
     if !tip.purchasers.contains(&me) {
-        return Err(guest_error("Only the body's purchasers hold its payment key."));
+        return Err(guest_error(
+            "Only the body's purchasers hold its payment key.",
+        ));
     }
-    let base = tip.at.clone().map_or_else(|| body.clone().into(), AnyLinkableHash::from);
+    let base = tip
+        .at
+        .clone()
+        .map_or_else(|| body.clone().into(), AnyLinkableHash::from);
     let set_at = sys_time()?;
     for p in &tip.purchasers {
         seal_to(&base, p, &key, set_at)?;
@@ -109,7 +122,10 @@ fn newest(body: &ActionHash) -> ExternResult<Option<(String, Timestamp)>> {
 
 /// The caller's copy of the key, for the desktop's payment checks; `None` without one.
 pub fn open(body: ActionHash) -> ExternResult<Option<String>> {
-    if !purchasers(&body)?.purchasers.contains(&agent_info()?.agent_initial_pubkey) {
+    if !purchasers(&body)?
+        .purchasers
+        .contains(&agent_info()?.agent_initial_pubkey)
+    {
         return Ok(None);
     }
     Ok(newest(&body)?.map(|(key, _)| key))
@@ -130,7 +146,10 @@ pub fn reshare(body: ActionHash) -> ExternResult<u32> {
         .filter(|(_, _, s)| s.set_at >= set_at)
         .map(|(to, _, _)| to)
         .collect();
-    let base = tip.at.clone().map_or_else(|| body.clone().into(), AnyLinkableHash::from);
+    let base = tip
+        .at
+        .clone()
+        .map_or_else(|| body.clone().into(), AnyLinkableHash::from);
     let mut sealed = 0;
     for p in tip.purchasers.iter().filter(|p| !have.contains(p)) {
         seal_to(&base, p, &key, set_at)?;

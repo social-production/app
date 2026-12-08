@@ -58,7 +58,9 @@ pub fn check_terms(t: &Terms<'_>) -> Result<Rule, String> {
     let rule = Rule::parse(t.rule).ok_or("unknown distribution rule")?;
     let item = t.item.trim();
     if item.is_empty() || item.chars().count() > ITEM_MAX {
-        return Err(format!("say what is shared, in up to {ITEM_MAX} characters"));
+        return Err(format!(
+            "say what is shared, in up to {ITEM_MAX} characters"
+        ));
     }
     if t.quantity.is_some_and(|q| q == 0 || q > QUANTITY_MAX) {
         return Err(format!("how many is 1 to {QUANTITY_MAX}"));

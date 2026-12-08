@@ -12,6 +12,8 @@ use crate::apply::{self, Standing};
 use crate::reads;
 use crate::roll::Roll;
 
+/// A wire view: its flags are independent facts the UI reads, not a state machine.
+#[allow(clippy::struct_excessive_bools)]
 #[derive(Serialize, Deserialize, Debug)]
 pub struct DistributionView {
     pub plan: ActionHash,
@@ -39,7 +41,9 @@ pub struct DistributionView {
 pub fn claim(plan: ActionHash) -> ExternResult<ActionHash> {
     let me = agent_info()?.agent_initial_pubkey;
     if claims(&plan)?.iter().any(|l| l.author == me) {
-        return Err(wasm_error!(WasmErrorInner::Guest("You already asked for a share.".into())));
+        return Err(wasm_error!(WasmErrorInner::Guest(
+            "You already asked for a share.".into()
+        )));
     }
     create_link(plan, me, LinkTypes::Claims, ())
 }
@@ -101,7 +105,9 @@ fn worked_out(
     let seed = seed_from(
         links
             .iter()
-            .filter(|l| sp_distribution::claim_open(round.rule, round.closes, l.timestamp.as_micros()))
+            .filter(|l| {
+                sp_distribution::claim_open(round.rule, round.closes, l.timestamp.as_micros())
+            })
             .map(|l| l.create_link_hash.get_raw_39().to_vec())
             .collect(),
     );
@@ -110,7 +116,10 @@ fn worked_out(
 
 /// Who missed out on the approved distribution proposed just before `before`, if any. Its own
 /// rotation isn't replayed, so this looks back one round only.
-fn missed_before(approved: &[ActionHash], before: Timestamp) -> ExternResult<BTreeSet<AgentPubKey>> {
+fn missed_before(
+    approved: &[ActionHash],
+    before: Timestamp,
+) -> ExternResult<BTreeSet<AgentPubKey>> {
     let mut latest: Option<(Timestamp, ActionHash, Round)> = None;
     for hash in approved {
         if let Some((_, round, at)) = rule_of(hash)? {

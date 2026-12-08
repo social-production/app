@@ -106,13 +106,22 @@ fn the_lottery_draws_once_and_the_same_everywhere() {
     assert_eq!(drawn, vec![1, 2, 3, 4]);
     let missed = BTreeSet::from([4]);
     let rotated = outcome(&round(Rule::Lottery, true), &c, &missed, 7, 200);
-    assert_eq!(rotated.order[0], 4, "who missed out last time is drawn first");
+    assert_eq!(
+        rotated.order[0], 4,
+        "who missed out last time is drawn first"
+    );
 }
 
 #[test]
 fn equal_shares_gives_everyone_before_the_cut_off() {
     let c = claims(&[(1, 10), (2, 20), (3, 120)]);
-    let o = outcome(&round(Rule::EqualShares, false), &c, &BTreeSet::new(), 0, 150);
+    let o = outcome(
+        &round(Rule::EqualShares, false),
+        &c,
+        &BTreeSet::new(),
+        0,
+        150,
+    );
     assert_eq!((o.order, o.given, o.decided), (vec![1, 2], 2, true));
 }
 

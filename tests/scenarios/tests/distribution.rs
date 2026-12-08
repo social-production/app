@@ -148,11 +148,17 @@ async fn a_lottery_takes_entries_then_draws_the_same_winners_everywhere() {
             .try_call::<_, ActionHash>(2, "governance", "claim_share", id.clone())
             .await;
         assert!(twice.is_err(), "one claim each");
-        let () = net.call(2, "governance", "withdraw_share", id.clone()).await;
+        let () = net
+            .call(2, "governance", "withdraw_share", id.clone())
+            .await;
         net.settle().await;
         let open = view(&net, 2, &id).await;
         assert!(open.approved && !open.decided && !open.claimed);
-        assert_eq!((open.order.len(), open.given), (2, 0), "a withdrawn entry leaves");
+        assert_eq!(
+            (open.order.len(), open.given),
+            (2, 0),
+            "a withdrawn entry leaves"
+        );
         let _: ActionHash = net.call(2, "governance", "claim_share", id.clone()).await;
         net.settle().await;
     })
