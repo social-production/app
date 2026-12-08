@@ -122,6 +122,14 @@
         stroke="currentColor"
         stroke-width="1.8"
       />
+    {:else if icon === 'assets'}
+      <path
+        d="M3.5 8 12 3.5 20.5 8v8L12 20.5 3.5 16zM3.5 8 12 12.5 20.5 8M12 12.5v8"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linejoin="round"
+      />
     {:else if icon === 'platform'}
       <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
       <path
