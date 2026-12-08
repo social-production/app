@@ -4,10 +4,10 @@
 
 use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
-use holochain::sweettest::{DnaWithRole, SweetAgents, SweetCell, SweetConductorBatch};
+use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch};
 
 /// The conversation integrity zome's `Admission`, signed over `(seed, joiner)`.
-#[derive(Serialize, Deserialize, SerializedBytes, Debug, Clone)]
+#[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Admission {
     pub inviter: AgentPubKey,
     pub by: Option<ActionHash>,
@@ -33,7 +33,8 @@ pub async fn admission(
         by: None,
         signature,
     };
-    std::sync::Arc::new(SerializedBytes::try_from(admission).expect("admission"))
+    let bytes = ExternIO::encode(admission).expect("admission").0;
+    std::sync::Arc::new(SerializedBytes::from(UnsafeBytes::from(bytes)))
 }
 
 /// Each conductor's agent gets the inbox (the base conversation cell) and the chat clone seeded
@@ -60,14 +61,14 @@ pub async fn chat_network(
             Some(admission(conductors, 0, &creator, &seed, &agent).await)
         };
         let app = conductors[i]
-            .setup_app_for_agent("sp", agent, &[inbox.clone()])
+            .setup_app_for_agent("sp", agent, std::slice::from_ref(&inbox))
             .await
             .expect("install app");
         let clone = conductors[i]
             .create_clone_cell(
                 &"sp".to_string(),
                 CreateCloneCellPayload {
-                    role_name: inbox.role(),
+                    role_name: inbox.dna_hash().to_string(),
                     modifiers: DnaModifiersOpt::none().with_network_seed(seed.clone()),
                     membrane_proof: proof,
                     name: Some("chat".into()),

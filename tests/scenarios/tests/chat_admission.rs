@@ -4,7 +4,7 @@
 
 use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
-use holochain::sweettest::{DnaWithRole, SweetAgents, SweetConductorBatch};
+use holochain::sweettest::{SweetAgents, SweetConductorBatch};
 
 mod common;
 
@@ -29,27 +29,30 @@ async fn only_the_invited_join_a_chat() {
     let inbox = common::load_dna("conversation").await;
     let app = "sp".to_string();
     conductors[0]
-        .setup_app_for_agent("sp", ann.clone(), &[inbox.clone()])
+        .setup_app_for_agent("sp", ann.clone(), std::slice::from_ref(&inbox))
         .await
         .expect("ann installs");
     conductors[1]
-        .setup_app_for_agent("sp", bob.clone(), &[inbox.clone()])
+        .setup_app_for_agent("sp", bob.clone(), std::slice::from_ref(&inbox))
         .await
         .expect("bob installs");
 
     let ann_chat = conductors[0]
-        .create_clone_cell(&app, join(&seed, inbox.role(), None))
+        .create_clone_cell(&app, join(&seed, inbox.dna_hash().to_string(), None))
         .await
         .expect("the creator needs no invitation");
 
     let none = conductors[1]
-        .create_clone_cell(&app, join(&seed, inbox.role(), None))
+        .create_clone_cell(&app, join(&seed, inbox.dna_hash().to_string(), None))
         .await;
     assert!(none.is_err(), "the seed alone doesn't let Bob in");
 
     let forged = common::chats::admission(&conductors, 1, &bob, &seed, &bob).await;
     let own = conductors[1]
-        .create_clone_cell(&app, join(&seed, inbox.role(), Some(forged)))
+        .create_clone_cell(
+            &app,
+            join(&seed, inbox.dna_hash().to_string(), Some(forged)),
+        )
         .await;
     assert!(own.is_err(), "Bob can't admit himself");
 
@@ -63,7 +66,11 @@ async fn only_the_invited_join_a_chat() {
     conductors[1]
         .create_clone_cell(
             &app,
-            join(&seed, inbox.role(), Some(std::sync::Arc::new(proof))),
+            join(
+                &seed,
+                inbox.dna_hash().to_string(),
+                Some(std::sync::Arc::new(proof)),
+            ),
         )
         .await
         .expect("Ann's admission lets Bob in");

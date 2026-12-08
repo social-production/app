@@ -18,6 +18,7 @@ pub struct Admission {
 }
 
 /// What the inviter signs: the chat's seed and the person they let in.
+#[must_use]
 pub fn admitted(seed: &str, agent: &AgentPubKey) -> (String, AgentPubKey) {
     (seed.to_string(), agent.clone())
 }
