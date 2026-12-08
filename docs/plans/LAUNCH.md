@@ -15,7 +15,9 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    in-app window, and a purchaser's desktop confirms it with a read-only key. No reset.
    **Owner:** Stripe links first, PayPal, or both.
 3. Getting it there: collect, delivery, or fund the delivery, on a request (board "Request").
-   **Reset.**
+   **Reset.** Built on `claude/launch-dna`: `AssetRequest.getting` (`Collect`, `Delivery`,
+   `Fund`), the sheet's three-way choice, the rows' label, and "Fund it" going straight on to
+   Start a fund for the delivery.
 4. A body's page: its insurance line and how many purchases each purchaser made (board "Body").
 5. Asset names for borrowers on a project's Assets tab: today the borrower's half shows a
    short id.
