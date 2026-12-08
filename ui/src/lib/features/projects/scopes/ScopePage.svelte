@@ -22,6 +22,7 @@
   import PlatformSource from './PlatformSource.svelte';
   import { ScopePins } from './scopePins.svelte.ts';
   import { provideCardPins } from '#lib/components/cards/cardPins.ts';
+  import { blockedSet } from '#lib/services/blocks.ts';
   import ScopeHeader from './ScopeHeader.svelte';
   import ScopeSettingsSheet from './ScopeSettingsSheet.svelte';
   import { ScopeState, redeemInvite, sendInvite } from './scopeState.svelte.ts';
@@ -113,6 +114,9 @@
     // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above
     await goto(`${page}#invite=${joined.id}`);
   }
+
+  let blocked = $state<ReadonlySet<string>>(new Set());
+  $effect(() => void blockedSet().then((b) => (blocked = b)));
 </script>
 
 {#snippet invitePanel()}
@@ -155,7 +159,7 @@
 
     <div class="stack">
       {#each pin.cards as card (card.id)}
-        <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} />
+        <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} {blocked} />
       {/each}
       {#if pin.notice}<p class="scope-pin-notice" role="status">{pin.notice}</p>{/if}
       {#if s.feed.loading && items.length === 0}
@@ -194,7 +198,7 @@
         </EmptyState>
       {:else}
         {#each items as card (card.id)}
-          <SpaceCard {card} onSignal={(next) => s.feed.signal(card, next)} />
+          <SpaceCard {card} onSignal={(next) => s.feed.signal(card, next)} {blocked} />
         {/each}
         <InfiniteSentinel
           disabled={!s.feed.hasMore || s.feed.loading}

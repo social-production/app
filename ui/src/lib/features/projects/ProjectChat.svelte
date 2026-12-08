@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { blockedSet } from '#lib/services/blocks.ts';
   import { t } from '#lib/i18n/index.ts';
   import ChatPanel from '#lib/components/chat/ChatPanel.svelte';
   import { ChatModeration } from '#lib/components/chat/chatModeration.svelte.ts';
@@ -47,6 +48,9 @@
       empty: t('No project chat yet.'),
     },
   }: Props = $props();
+
+  let blocked = $state<ReadonlySet<string>>(new Set());
+  $effect(() => void blockedSet().then((b) => (blocked = b)));
 
   // The page mounts this once per project, so the first id and names are the ones to keep.
   // svelte-ignore state_referenced_locally
@@ -139,6 +143,7 @@
   class:chat-shell-fullscreen={fullscreen}
 >
   <ChatPanel
+    {blocked}
     {lines}
     title={copy.title}
     placeholder={copy.placeholder}

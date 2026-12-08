@@ -18,6 +18,7 @@
   import EmptyFeedEnd from '#lib/components/empty/FeedEnd.svelte';
   import { keepRow, type FeedTypes } from '#lib/domain/feedTypes.ts';
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
+  import { blockedSet } from '#lib/services/blocks.ts';
 
   import FeedHeader from './FeedHeader.svelte';
   import HomeFeedEmpty from './HomeFeedEmpty.svelte';
@@ -77,6 +78,9 @@
   /** An activity's project page, with web's `?activity=`. */
   const activityHref = (a: RegionActivity): ResolvedPathname =>
     `${resolve('/projects/[id]', { id: a.parentId })}?activity=${a.id}` as ResolvedPathname;
+
+  let blocked = $state<ReadonlySet<string>>(new Set());
+  $effect(() => void blockedSet().then((b) => (blocked = b)));
 </script>
 
 <section class="feed-page">
@@ -108,9 +112,13 @@
         {:else if 'comment' in row}
           <CommentActivityCard comment={row.comment} />
         {:else if row.source === 'personal'}
-          <PersonalSpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} />
+          <PersonalSpaceCard
+            card={row.card}
+            onSignal={(next) => feed.signal(row.card, next)}
+            {blocked}
+          />
         {:else}
-          <SpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} />
+          <SpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} {blocked} />
         {/if}
       {/each}
       <InfiniteSentinel disabled={!feed.hasMore || feed.loading} onMore={() => void feed.more()} />

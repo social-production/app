@@ -14,6 +14,8 @@ import {
   sendNewChat,
   setChatPrefs,
 } from '#lib/services/messages.ts';
+import { blockedSince } from '#lib/services/blocks.ts';
+import { chatTurnedAway } from '#lib/domain/blocks.ts';
 import { explain } from '#lib/services/errors.ts';
 import { myAgent, namesOf } from '#lib/services/people.ts';
 
@@ -62,8 +64,14 @@ export class InboxState {
         const old = this.all.find((c) => c.id === invites[i]?.seed);
         return old ? [old] : [];
       });
-      // A collective request's holder chat is reached from its service, not Messages (ADR 0113).
-      const shown = rows.filter((c) => !(c.kind === 'group' && c.title?.startsWith(HOLDER_PREFIX)));
+      // A collective request's holder chat is reached from its service, not Messages (ADR 0113);
+      // chats from people you blocked are turned away (ADR 0133).
+      const blocked = await blockedSince();
+      const shown = rows.filter(
+        (c) =>
+          !(c.kind === 'group' && c.title?.startsWith(HOLDER_PREFIX)) &&
+          !chatTurnedAway(c, this.me, blocked),
+      );
       // web's byPinnedThenRecent.
       this.all = shown.sort((a, b) => +b.pinned - +a.pinned || lastActivity(b) - lastActivity(a));
       this.loaded = true;

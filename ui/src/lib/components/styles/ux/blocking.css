@@ -1,0 +1,99 @@
+/* Blocking (ADR 0133, approved mockup): the Block sheet, folded content and Blocked people. */
+.block-lead {
+  margin: 0 0 14px;
+  color: var(--text-soft);
+}
+.block-list {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+.block-list li {
+  display: flex;
+  gap: 10px;
+  line-height: 1.4;
+}
+.block-list i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--brand) 18%, transparent);
+  color: var(--brand);
+}
+.block-list i.no {
+  background: var(--panel-soft);
+  color: var(--text-soft);
+}
+.block-honest {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--text-main) 6%, transparent);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.block-also {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+.sheet-submit.block-danger {
+  background: var(--danger);
+  color: var(--page-bg);
+}
+.block-folded {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  padding: 10px 12px;
+  border: 1px dashed var(--panel-border);
+  border-radius: 12px;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+.block-folded span {
+  flex: 1;
+}
+.block-folded button {
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-main) 10%, transparent);
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 600;
+}
+.blocked-rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blocked-rows li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--panel-border);
+}
+.blocked-rows li:first-child {
+  border-top: 0;
+}
+.blocked-rows div {
+  flex: 1;
+  min-width: 0;
+}
+.blocked-rows small {
+  display: block;
+  color: var(--text-soft);
+}

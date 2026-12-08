@@ -1,4 +1,5 @@
 import { t } from '#lib/i18n/index.ts';
+import { blockedSet } from './blocks.ts';
 import {
   markRead,
   chatMentionNotifications,
@@ -72,7 +73,11 @@ export async function myNotifications(
     fromBotReviews(me, off, sharedPeople(spaces)),
     myServiceRequests().then((r) => requestNotifications(r, me)),
   ]);
-  const all = settled.flatMap((r) => (r.status === 'fulfilled' ? r.value : []));
+  // Nothing from people you blocked (ADR 0133).
+  const blocked = await blockedSet();
+  const all = settled
+    .flatMap((r) => (r.status === 'fulfilled' ? r.value : []))
+    .filter((n) => !blocked.has(n.actor));
   return { items: withReadMarks(all, marksOf(me)) };
 }
 

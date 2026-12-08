@@ -153,3 +153,13 @@ export function formatByteSize(bytes: number): string {
   if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
+
+/** Copy a message's text; returns the error to show, or ''. */
+export async function copyText(text: string): Promise<string> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return '';
+  } catch {
+    return 'Could not copy that message';
+  }
+}

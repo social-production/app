@@ -376,6 +376,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051) or a leave ("<name> left the group.").
 - `ChatPanel.svelte`: web's LiveChatPanel for text chats (ADR 0038, 0049; reports:
 - `ChatReportComposer.svelte`: web LiveChatPanel's ReportComposerModal for the message picked in the bubble menu.
+- `FoldedLine.svelte`: Something from a person you blocked, folded away until you choose Show (ADR 0133).
 - `MentionMenu.svelte`: web's MentionMenu: names matching the "@…" being typed, above the composer, nearest first. Names aren't unique here, so a name shown twice carries it…
 
 #### `ui/src/lib/components/create/`
@@ -660,6 +661,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/people/`
 
+- `BlockSheet.svelte`: "Block rex_q?" (ADR 0133, approved mockup):
 - `BotReviewCard.svelte`: web's ProfilePage `.bot-review-card`: an open review with its tally and votes, or a paused account's verdict and re-review (ADR 0074). The tally is t…
 - `EditProfileSheet.svelte`: Edit profile, opened over your profile (Profiles and Comments mockups §2):
 - `FollowButton.svelte`: web's profile "Follow" action: Follow → Requested (pending approval) or Following.
@@ -780,6 +782,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AccountSettings.svelte`: Desktop only: no other node lists the account yet (ADR 0092).
 - `AppearanceSettings.svelte`: web's Appearance section: language, type size, theme, accent colour and font, kept on this device, and the Display timezone (ADR 0114 for the languag…
+- `BlockedSettings.svelte`: Settings › Blocked people (ADR 0133, approved mockup):
 - `DeviceSettings.svelte`: Settings > Devices: this device, paired devices, pairing.
 - `FollowSettings.svelte`: web's "Follow requests" and "Privacy" settings.
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
@@ -862,6 +865,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
 - `assettables.css`: More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec).
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
+- `blocking.css`: Blocking (ADR 0133, approved mockup): the Block sheet, folded content and Blocked people.
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):

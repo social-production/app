@@ -13,6 +13,7 @@
   import type { CommentMentions } from './commentMentions.ts';
   import CommentComposer from './CommentComposer.svelte';
   import DiscussionComment from './DiscussionComment.svelte';
+  import FoldedLine from '#lib/components/chat/FoldedLine.svelte';
 
   import '#lib/components/styles/discussion.css';
 
@@ -44,6 +45,8 @@
     onOpen?: ((id: string) => void) | undefined;
     /** An opened comment: what the composer answers when no Reply was pressed. */
     parent?: { id: string; author: string } | null;
+    /** People you blocked: their comments fold away until you choose Show (ADR 0133). */
+    blocked?: ReadonlySet<string>;
   }
 
   let {
@@ -58,6 +61,7 @@
     onSignIn,
     onVote,
     onComment,
+    blocked,
     onModeration,
     mentions = null,
     onOpen,
@@ -121,20 +125,25 @@
 
   <div class="stack">
     {#each sorted as comment (comment.id)}
-      <DiscussionComment
-        {comment}
-        {space}
-        {names}
-        {highlighted}
-        {embedded}
-        {flat}
-        replyTarget={replying?.id ?? null}
-        {onVote}
-        onReply={startReply}
-        {onModeration}
-        {mentions}
-        {onOpen}
-      />
+      <FoldedLine
+        folded={!!blocked?.has(comment.author)}
+        label="1 comment from someone you blocked"
+      >
+        <DiscussionComment
+          {comment}
+          {space}
+          {names}
+          {highlighted}
+          {embedded}
+          {flat}
+          replyTarget={replying?.id ?? null}
+          {onVote}
+          onReply={startReply}
+          {onModeration}
+          {mentions}
+          {onOpen}
+        />
+      </FoldedLine>
     {/each}
   </div>
 </section>

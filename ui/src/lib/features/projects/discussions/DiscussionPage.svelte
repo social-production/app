@@ -123,6 +123,7 @@
             onComment={(parent, body) => state.comment(parent, body)}
             onModeration={(c, next) => state.setCommentModeration(c, next)}
             onOpen={kind === 'post' ? openComment : undefined}
+            blocked={state.blocked}
           />
         {/if}
       </FeedSurface>

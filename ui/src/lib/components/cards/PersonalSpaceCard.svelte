@@ -14,13 +14,14 @@
     card: ProjectCard;
     onSignal: (next: Stance | null) => Promise<void>;
     context?: FeedContext | null;
+    blocked?: ReadonlySet<string>;
   }
 
-  let { card, onSignal, context = null }: Props = $props();
+  let { card, onSignal, context = null, blocked }: Props = $props();
 </script>
 
 {#if card.mode === 'post'}
   <PersonalPostCard {card} authorName={card.creatorName || 'Unnamed'} {onSignal} />
 {:else}
-  <SpaceCard {card} {onSignal} {context} />
+  <SpaceCard {card} {onSignal} {context} {blocked} />
 {/if}

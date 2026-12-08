@@ -8,6 +8,7 @@ import {
   type ActionHash,
   type AgentPubKey,
 } from '#lib/holo/index.ts';
+import { blockedSet } from './blocks.ts';
 import { myAgent } from './people.ts';
 
 const identity = <T>(fn: string, payload?: unknown) =>
@@ -64,8 +65,10 @@ export async function decideFollow(follower: string, accept: boolean): Promise<v
   if (accept) void followAcceptedNotice(follower);
 }
 
+/** Requests waiting for you; requests from people you blocked are turned away (ADR 0133). */
 export async function followRequests(): Promise<FollowRow[]> {
-  return (await identity<RowWire[]>('follow_requests')).map(toRow);
+  const [rows, blocked] = await Promise.all([identity<RowWire[]>('follow_requests'), blockedSet()]);
+  return rows.map(toRow).filter((r) => !blocked.has(r.agent));
 }
 
 export async function setFollowApproval(on: boolean): Promise<void> {

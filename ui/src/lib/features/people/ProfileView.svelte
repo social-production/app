@@ -14,6 +14,8 @@
   import { claimFullStanding, getPerson, pairingOf, vouchFor } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
+  import BlockSheet from './BlockSheet.svelte';
+  import { ProfileBlock } from './blockState.svelte.ts';
   import BotReviewCard from './BotReviewCard.svelte';
   import EditProfileSheet from './EditProfileSheet.svelte';
   import FollowButton from './FollowButton.svelte';
@@ -50,6 +52,7 @@
   const hidden = $derived(!!follows.view && profileHidden(follows.view, agent, myAgent || null));
   const editor = $derived(new ProfileEditor(agent, load));
   const trust = $derived(new ProfileTrust(agent, load));
+  const block = $derived(new ProfileBlock(agent));
   // web: accounts found to be bots can't message, vouch or mark.
   const viewerPaused = $derived(me?.standing.level === 'Paused');
   const viewerFull = $derived(me?.standing.level === 'Full');
@@ -160,7 +163,7 @@
           {#if !own && me}
             <div class="action-row">
               <FollowButton
-                name={shown.profile?.name ?? 'them'}
+                name={shown.profile?.name ?? t('them')}
                 status={follows.view?.myStatus ?? null}
                 busy={follows.busy || !follows.view}
                 onToggle={() => void follows.toggle()}
@@ -194,10 +197,22 @@
             }}
             onVouch={() => run(() => vouchFor(agent))}
             onMark={() => me && trust.toggleMark(me.agent)}
+            blocked={block.blocked}
+            onBlock={() => block.choose()}
           />
         {/snippet}
       </ProfileHero>
       {#if own}<EditProfileSheet {editor} person={shown} />{/if}
+      {#if !own}
+        <BlockSheet
+          open={block.asking}
+          name={shown.profile?.name || t('them')}
+          busy={block.busy}
+          error={block.error}
+          onBlock={() => void block.toggle()}
+          onClose={() => (block.asking = false)}
+        />
+      {/if}
       {#if editor.error && !editor.open}
         <p class="warning-card" role="alert">{editor.error}</p>
       {/if}

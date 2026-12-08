@@ -11,10 +11,11 @@
   import ChatComposer from './ChatComposer.svelte';
   import ChatEmpty from './ChatEmpty.svelte';
   import ChatNote from './ChatNote.svelte';
+  import FoldedLine from './FoldedLine.svelte';
   import ChatReportComposer from './ChatReportComposer.svelte';
   import type { ChatReports } from './chatReports.ts';
   import { ReportingState } from './reportingState.svelte.ts';
-  import { messageDayKey, messageDayLabel, showsAuthor } from './chatFormat.ts';
+  import { copyText, messageDayKey, messageDayLabel, showsAuthor } from './chatFormat.ts';
   import { BubbleMenuState } from './bubbleMenuState.svelte.ts';
   import { centerIn, scrollToEnd, syncPanelHeight } from './chatViewport.ts';
   import '#lib/components/styles/chat.css';
@@ -54,6 +55,8 @@
     signIn?: (() => void) | null;
     /** A space's chat: web's Report and report votes in the bubble menu. */
     reports?: ChatReports | undefined;
+    /** People you blocked: their messages fold away until you choose Show (ADR 0133). */
+    blocked?: ReadonlySet<string>;
   }
 
   let p: Props = $props();
@@ -78,8 +81,7 @@
 
   const scrollToBottom = (): void => scrollToEnd(log);
 
-  // A new message (anyone's) scrolls the log to the bottom, as on web; a poll that brings
-  // nothing new leaves the reader where they are. A linked message is shown first instead.
+  // A new message scrolls to the bottom (web); a linked message is shown first instead.
   const count = $derived(p.lines.length);
   let shownLink: string | null = null;
   $effect(() => {
@@ -147,11 +149,7 @@
 
   async function copy(message: ChatLine): Promise<void> {
     menu.close();
-    try {
-      await navigator.clipboard.writeText(message.body);
-    } catch {
-      copyError = 'Could not copy that message';
-    }
+    copyError = await copyText(message.body);
   }
 
   async function send(body: string, files: File[]): Promise<void> {
@@ -217,25 +215,27 @@
               <span>{t(messageDayLabel(message.createdAt))}</span>
             </div>
           {/if}
-          {#if message.kind !== 'text'}
-            <ChatNote {message} />
-          {:else}
-            <ChatBubble
-              {message}
-              showAuthor={!p.hideAuthors && showsAuthor(message, previous)}
-              flashed={flashed === message.id}
-              highlighted={p.highlighted === message.id}
-              mentionAgent={p.mentionAgent}
-              canReply={!p.paused && !message.pending}
-              onOpenMenu={menu.show}
-              onReply={reply}
-              onJump={jump}
-              {register}
-              fileUrl={p.fileUrl}
-              onViewPhoto={(url, name, event) =>
-                (photo = { url, name, from: event.currentTarget as HTMLElement | null })}
-            />
-          {/if}
+          <FoldedLine folded={!!p.blocked?.has(message.author)}>
+            {#if message.kind !== 'text'}
+              <ChatNote {message} />
+            {:else}
+              <ChatBubble
+                {message}
+                showAuthor={!p.hideAuthors && showsAuthor(message, previous)}
+                flashed={flashed === message.id}
+                highlighted={p.highlighted === message.id}
+                mentionAgent={p.mentionAgent}
+                canReply={!p.paused && !message.pending}
+                onOpenMenu={menu.show}
+                onReply={reply}
+                onJump={jump}
+                {register}
+                fileUrl={p.fileUrl}
+                onViewPhoto={(url, name, event) =>
+                  (photo = { url, name, from: event.currentTarget as HTMLElement | null })}
+              />
+            {/if}
+          </FoldedLine>
         {/each}
       {/if}
     </div>
