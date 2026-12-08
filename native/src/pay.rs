@@ -1,5 +1,5 @@
 //! Donate › Pay opens a holding body's own payment page in an app window (ADR 0140), so the
-//! donor stays in the app. The page is the body's own (its Stripe or PayPal account): the app
+//! donor stays in the app. The page is the body's own (its Stripe or `PayPal` account): the app
 //! never sees card details, and the window gets no app permissions (no capability names it).
 
 use tauri::{AppHandle, Manager, Url, WebviewUrl, WebviewWindowBuilder};
@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn only_provider_pages_open() {
-        let ok = |s: &str| allowed(&s.parse().unwrap());
+        let ok = |s: &str| s.parse::<Url>().is_ok_and(|u| allowed(&u));
         assert!(ok("https://buy.stripe.com/test_abc?client_reference_id=x"));
         assert!(ok("https://www.paypal.com/donate?hosted_button_id=1"));
         assert!(!ok("http://buy.stripe.com/abc"));
