@@ -14,6 +14,10 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Hand-overs for both sides (PR #443, 8 Dec 2026, 2:34 pm Melbourne; no reset):** a loan's
+  hand-over sheet shows each step (sent, received, back) with who signed, when and photos; the
+  borrowing project signs "received". A holding body's page lists its assets and every fund it
+  holds; requesting an asset can search the whole network.
 - **Network asset tables (PR #442, 8 Dec 2026, 12:55 pm Melbourne; no reset):** More › Assets
   has Assets, Asset management, Holding bodies and Funds tabs (search, filters, pages); feed cards
   with a fund show its progress and Donate.
