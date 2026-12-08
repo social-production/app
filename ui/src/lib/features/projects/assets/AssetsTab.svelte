@@ -20,6 +20,7 @@
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getHoldingBody, openPayment } from '#lib/services/holding.ts';
+  import { syncStripe } from '#lib/services/stripeSync.ts';
 
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
@@ -72,6 +73,16 @@
     );
   });
   let reload = $state(0);
+  // A purchaser's desktop records the body's paid Stripe donations, once a visit (ADR 0140).
+  let synced = '';
+  $effect(() => {
+    if (!loaded || !buyFor.size || synced === project.id) return;
+    synced = project.id;
+    syncStripe(project.id, funds, buyFor).then(
+      (n) => (n ? reload++ : 0),
+      () => undefined,
+    );
+  });
 
   const manager = $derived(charter.subtype === 'asset-management');
 

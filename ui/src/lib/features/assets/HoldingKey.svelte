@@ -57,7 +57,7 @@
     {have
       ? t('A read-only key is sealed to you, so this app can confirm Stripe payments.')
       : t(
-          'Paste a restricted, read-only key from the body’s Stripe account. It is sealed to each purchaser; nobody else can read it.',
+          'Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds.',
         )}
   </p>
   <form

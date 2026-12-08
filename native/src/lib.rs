@@ -18,6 +18,7 @@ mod relay;
 mod retire;
 mod servers;
 mod storage;
+mod stripe;
 mod update;
 
 use tauri::{AppHandle, Listener, Manager};
@@ -29,6 +30,14 @@ const APP_ID: &str = "social-production";
 /// The hApp is compiled in, so the app needs no download (build it first: scripts/build-happ.sh).
 const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 
+/// Warnings from everything, and this app's own notes.
+fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
+    tauri_plugin_log::Builder::default()
+        .level(log::LevelFilter::Warn)
+        .level_for("native_lib", log::LevelFilter::Info)
+        .build()
+}
+
 /// Start the app.
 ///
 /// # Panics
@@ -36,12 +45,7 @@ const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-        .plugin(
-            tauri_plugin_log::Builder::default()
-                .level(log::LevelFilter::Warn)
-                .level_for("native_lib", log::LevelFilter::Info)
-                .build(),
-        )
+        .plugin(logging())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
@@ -59,6 +63,7 @@ pub fn run() {
             places::locations,
             servers::network_servers,
             servers::reset_network_servers,
+            stripe::stripe_paid,
             update::check_update,
             update::install_update,
         ])

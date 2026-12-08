@@ -14,7 +14,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 2. Donating inside the app (ADR 0140, proposed). The donor pays the body's own Stripe link in an
    in-app window, and a purchaser's desktop confirms it with a read-only key. No reset.
    Payment options per body (Stripe, PayPal, another page, bank details; the donor sees
-   whichever the body set up): done (#447). Still to build: the in-app window and auto-confirm.
+   whichever the body set up): done (#447). In-app window: done (#449). Auto-confirm: built on
+   `claude/launch-dna` (sealed key B7, desktop polling); not yet tried with a real Stripe account.
 3. Getting it there: collect, delivery, or fund the delivery, on a request (board "Request").
    **Reset.** Built on `claude/launch-dna`: `AssetRequest.getting` (`Collect`, `Delivery`,
    `Fund`), the sheet's three-way choice, the rows' label, and "Fund it" going straight on to

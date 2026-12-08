@@ -38,6 +38,7 @@ export {
 export { ACCOUNT_MOVED, GatewayError } from './gateway.ts';
 export { inNativeApp } from './nodes.ts';
 export { openPaymentWindow } from './payWindow.ts';
+export { stripePaid, type StripePaid } from './stripe.ts';
 export {
   checkUpdate,
   deviceStorage,

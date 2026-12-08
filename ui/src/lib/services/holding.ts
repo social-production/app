@@ -154,6 +154,11 @@ export async function setPaymentKey(id: string, key: string): Promise<number> {
   return holding<number>('set_payment_key', { body: stringToHash(id), key: key.trim() });
 }
 
+/** Your copy of the body's read-only key, for the desktop's Stripe check only; never shown. */
+export async function openPaymentKey(id: string): Promise<string | null> {
+  return holding<string | null>('open_payment_key', stringToHash(id));
+}
+
 /** Whether a copy of the key is sealed to you (the key itself stays in the zome). */
 export async function havePaymentKey(id: string): Promise<boolean> {
   return (await holding<string | null>('open_payment_key', stringToHash(id))) !== null;

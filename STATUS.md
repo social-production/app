@@ -227,7 +227,15 @@ frames under `project/*.dc.html`).
   review, and Take part's share card (before asking, then "You're number 1") all read well. Doing
   it found a bug on main too: second-phase plans never passed in proposal-born projects. Fixed
   in #453 (merged into this branch), after which the whole flow passes.
-- Still to do before "launch": the desktop's Stripe polling (no reset).
+- **Desktop Stripe polling (no reset):** Donate's Stripe link now names its fund
+  (`client_reference_id` = `<fund id>_<code>`); opening a project's Assets tab on a purchaser's
+  desktop records the paid Checkout Sessions for its funds once each (`native/src/stripe.rs`,
+  `services/stripeSync.ts`, ADR 0140). Checked: native unit tests (paid sessions with our
+  reference only; restricted keys only), clippy, UI check/lint/boundaries/sizes, the reference
+  round-trip. **Not checked:** a real Stripe account (the owner has none; a body's test-mode key
+  would do it on a desktop build).
+- Still to do before "launch": a Stripe test-mode run on a desktop build, and the owner's PC
+  checks (ADR 0128).
 
 ## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
 - **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the

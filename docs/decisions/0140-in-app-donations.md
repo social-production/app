@@ -58,8 +58,16 @@ What "inside the app" can mean without a network account:
      it; the tag is `(set_at, sealed key)`. `set_payment_key` seals to every current purchaser,
      `open_payment_key` opens the caller's newest copy, `reshare_payment_key` seals the caller's
      newest copy to purchasers who lack it (the body page calls it quietly on a desktop). The
-     key is never shown back; browsers don't get the section. Still to build: the desktop's
-     Stripe polling (`native/`) that uses it.
+     key is never shown back; browsers don't get the section.
+   - **Polling built (9 Dec, `claude/launch-dna`, no reset):** the Donate link's
+     `client_reference_id` is `<fund id>_<code>` (Stripe allows letters, digits, `-`, `_`), so a
+     payment names its fund. When a purchaser opens a project's Assets tab in the desktop app,
+     `services/stripeSync.ts` opens their copy of the key, asks `native/src/stripe.rs`
+     (`stripe_paid`: `GET /v1/checkout/sessions`, `status=complete`, the last 120 days, up to
+     1,000) for paid sessions, keeps those naming one of the tab's funds in its currency, and
+     records each one not yet recorded with `record_payment` (reference: the session id; donor:
+     private, since the body's Stripe account keeps who paid). The key needs one permission,
+     Checkout Sessions: Read. Not tried against a real Stripe account yet.
    - A purchaser who stops buying keeps the copy they already opened, so the body should roll the
      key in Stripe then (a read-only key can't move money); the app reseals the new key to the
      remaining purchasers.
