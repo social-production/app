@@ -53,7 +53,10 @@ async fn only_the_invited_join_a_chat() {
         .expect("the creator needs no invitation");
 
     let none = conductors[1]
-        .create_clone_cell(&"eve".to_string(), join(&seed, inbox.dna_hash().to_string(), None))
+        .create_clone_cell(
+            &"eve".to_string(),
+            join(&seed, inbox.dna_hash().to_string(), None),
+        )
         .await;
     assert!(none.is_err(), "the seed alone lets nobody in");
 
