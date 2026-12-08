@@ -14,6 +14,10 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Assets › Mine and the rail's Assets row (PR #445, 8 Dec 2026, 4:24 pm Melbourne; no reset):**
+  a private first tab: what's with you, what waits for a vote, the bodies you buy for, and your
+  named donations. It opens there when you have anything. The left rail lists Assets under
+  Platform and Moderators. Everything left before launch: `docs/plans/LAUNCH.md`.
 - **Hand-overs for both sides (PR #443, 8 Dec 2026, 2:34 pm Melbourne; no reset):** a loan's
   hand-over sheet shows each step (sent, received, back) with who signed, when and photos; the
   borrowing project signs "received". A holding body's page lists its assets and every fund it

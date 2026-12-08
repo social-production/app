@@ -183,6 +183,24 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~4:30 pm Melbourne): Mine tab live (PR #445, no reset); launch list; ADR 0140 proposed
+- **#445 merged 4:24 pm**, UI live 4:24 pm. Smoked live as maya_k at 390 (light and dark) and 1280:
+  the rail shows Platform, Moderators, Assets; maya_k has nothing on Mine, so the page opens on
+  Holding bodies, and Mine shows its empty state. Checked before merging: svelte-check, lint,
+  boundaries, sizes, ux-map, and screenshots with stubbed data (live has no holding body).
+- **Mine** (`features/assets/MineTab.svelte`, `MineGiving.svelte`, `services/myAssets.ts`,
+  `styles/ux/assetmine.css`): With me (Hand-over link, Show past), Waiting for a vote, You buy for,
+  Your donations (named only, read from `fund_payments` of every network fund). It replaces
+  `MyLoans.svelte`. No More sheet entry (owner: the tab is enough). Russian in `ru/part56.ts`.
+- **Bug left:** `--warning` is never defined, so `.as-flag` and other `var(--warning)` uses show
+  no colour. Mine uses a fallback; define the token in the theme.
+- **The full launch list is now at the top of `docs/plans/LAUNCH.md`** (assets, launch reset,
+  before inviting, after).
+- **ADR 0140 (proposed): donating inside the app.** A body's `pay` field may hold its own Stripe
+  Payment Link, which opens in an in-app window with the fund's reference. A purchaser's desktop
+  confirms payments with a read-only key that stays on that device. No reset. **Waiting on the
+  owner:** Stripe links first, PayPal, or both.
+
 ## Update (2026-12-08, ~2:55 pm Melbourne): hand-over, body money, search all assets live (PR #443, no reset)
 - **#443 merged 2:34 pm**; UI live 2:35 pm, seed node restarted 2:47 pm on the same DNA hashes
   (directory `uhC0kaFuVbR_…`, project `uhC0k0IAOlWm…`); `/index/projects` back to 17 by 2:50 pm.
