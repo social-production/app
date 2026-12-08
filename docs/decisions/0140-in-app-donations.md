@@ -1,7 +1,9 @@
 # 0140: Donating inside the app, straight to a holding body's own account
 
-Status: proposed (owner, 8 Dec 2026: "users should be able to fund directly through the app to
-people's holding company funds"). Builds on ADR 0139; changes none of its rules.
+Status: accepted in part (owner, 8 Dec 2026: "users should be able to fund directly through the app to
+people's holding company funds"; then: bodies list their options when they apply and change them on
+their page, and Donate shows "either or both depending what they have set up"). Builds on ADR 0139;
+changes none of its rules.
 
 ## Context
 ADR 0139 has Donate open a body's own payment page, or show its bank details, and a purchaser
@@ -69,4 +71,9 @@ What "inside the app" can mean without a network account:
   web page.
 - Nothing works on live until a real body is approved and links its account. A body can use
   Stripe's test mode to try it on the local dev network.
-- **Owner to decide:** Stripe links first (recommended), PayPal first, or both.
+- **Decided (owner, 8 Dec):** a body lists any of its ways to be paid (Stripe link, PayPal link,
+  another payment page, bank details) when it applies, and its founder or any purchaser changes them
+  on its page (the Mine tab's "You buy for" links there). Donate shows each one that is set. They
+  travel in the existing `pay` text, one `kind: value` per line (`ui/src/lib/domain/payOptions.ts`),
+  so no reset; older single-value text still reads. **Built (PR, 8 Dec).** Still to build: the
+  in-app window, the pledge record and the purchaser's automatic confirmation (items 2–3 above).

@@ -5,6 +5,8 @@
   import type { HoldingGuide } from '#lib/domain/holdingGuides.ts';
   import { explain } from '#lib/services/errors.ts';
   import { applyHoldingBody } from '#lib/services/holding.ts';
+  import PayOptionsFields from '#lib/components/assets/PayOptionsFields.svelte';
+  import { formatPay, payProblem, type PayOptions } from '#lib/domain/payOptions.ts';
 
   /** The holding body application (approved mockup): the applicant signs agreement v1 and
    * becomes its founder and first purchaser; the whole network then votes. */
@@ -19,14 +21,19 @@
   let registration = $state('');
   let where = $state('');
   let constitution = $state('');
-  let pay = $state('');
+  let pay = $state<PayOptions>({});
   let signed = $state(false);
   let busy = $state(false);
   let error = $state<string>();
 
   const places = $derived(parseJurisdictions(where));
   const ready = $derived(
-    signed && !!legalName.trim() && !!form.trim() && !!registration.trim() && places.length > 0,
+    signed &&
+      !payProblem(pay) &&
+      !!legalName.trim() &&
+      !!form.trim() &&
+      !!registration.trim() &&
+      places.length > 0,
   );
 
   async function submit(e: SubmitEvent): Promise<void> {
@@ -41,7 +48,7 @@
         registration,
         jurisdictions: places,
         constitution: constitution || null,
-        pay: pay || null,
+        pay: formatPay(pay),
       });
       location.assign(resolve('/assets/bodies/[id]', { id }));
     } catch (err) {
@@ -78,19 +85,12 @@
     <span>{t('Constitution (link)')}</span>
     <input bind:value={constitution} type="url" placeholder="https://" />
   </label>
-  <label>
-    <span>{t('How people pay it (optional)')}</span>
-    <input
-      bind:value={pay}
-      maxlength="500"
-      placeholder={t('Your own payment page, or bank details')}
-    />
-    <small
-      >{t(
-        'Donations go straight to your own account: the network never handles money. Shown once the network approves the body; purchasers can change it.',
-      )}</small
-    >
-  </label>
+  <PayOptionsFields bind:options={pay} />
+  <p class="assets-soft small">
+    {t(
+      'All optional. Shown once the network approves the body. You and any purchaser can change them later on its page.',
+    )}
+  </p>
   <p class="assets-soft small">
     {t(
       'You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying.',

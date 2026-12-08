@@ -1,0 +1,79 @@
+/**
+ * A holding body's ways to be paid (ADR 0139, owner 8 Dec): any of a Stripe payment link, a
+ * PayPal link, another payment page and bank details. They travel in the body's one `pay` text
+ * (at most 500 characters), one `kind: value` per line. Text saved before this, a bare link or
+ * bank details, still reads.
+ */
+
+export type PayKind = 'stripe' | 'paypal' | 'link' | 'bank';
+
+export type PayOptions = Partial<Record<PayKind, string>>;
+
+export const PAY_KINDS: PayKind[] = ['stripe', 'paypal', 'link', 'bank'];
+
+export const PAY_MAX = 500;
+
+const STRIPE = /^https:\/\/(buy|donate)\.stripe\.com\/\S+$/;
+const PAYPAL = /^https:\/\/(www\.)?(paypal\.com|paypal\.me)\/\S+$/;
+const LINK = /^https:\/\/\S+$/;
+
+/** Bank details keep their line breaks as " · " so each option stays on one line. */
+const oneLine = (s: string) =>
+  s
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .join(' · ');
+
+function kindOfLink(url: string): PayKind {
+  return STRIPE.test(url) ? 'stripe' : PAYPAL.test(url) ? 'paypal' : 'link';
+}
+
+export function parsePay(raw: string | null | undefined): PayOptions {
+  const text = (raw ?? '').trim();
+  if (!text) return {};
+  const out: PayOptions = {};
+  const lines = text.split('\n');
+  const tagged = lines.every((l) => /^(stripe|paypal|link|bank): /.test(l));
+  if (!tagged) {
+    if (LINK.test(text)) return { [kindOfLink(text)]: text };
+    return { bank: oneLine(text) };
+  }
+  for (const l of lines) {
+    const at = l.indexOf(': ');
+    out[l.slice(0, at) as PayKind] = l.slice(at + 2).trim();
+  }
+  return out;
+}
+
+export function formatPay(o: PayOptions): string | null {
+  const lines = PAY_KINDS.flatMap((k) => {
+    const v = k === 'bank' ? oneLine(o[k] ?? '') : (o[k] ?? '').trim();
+    return v ? [`${k}: ${v}`] : [];
+  });
+  return lines.length ? lines.join('\n') : null;
+}
+
+/** What's wrong with the options, if anything: an English message for `t()`. */
+export function payProblem(o: PayOptions): string | null {
+  const s = (o.stripe ?? '').trim();
+  const p = (o.paypal ?? '').trim();
+  const l = (o.link ?? '').trim();
+  if (s && !STRIPE.test(s)) return 'A Stripe link starts with https://buy.stripe.com/';
+  if (p && !PAYPAL.test(p))
+    return 'A PayPal link starts with https://paypal.me/ or https://www.paypal.com/';
+  if (l && !LINK.test(l)) return 'A payment page link starts with https://';
+  if ((formatPay(o) ?? '').length > PAY_MAX)
+    return 'All payment details together fit in 500 characters.';
+  return null;
+}
+
+/** Bank details as they were typed, one item per line. */
+export const bankLines = (s: string | undefined): string => (s ?? '').split(' · ').join('\n');
+
+export const PAY_LABELS: Record<PayKind, string> = {
+  stripe: 'Pay by card (Stripe)',
+  paypal: 'Pay with PayPal',
+  link: 'Pay on its payment page',
+  bank: 'Bank transfer',
+};

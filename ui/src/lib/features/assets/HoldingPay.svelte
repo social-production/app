@@ -1,12 +1,25 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { payIsLink, type HoldingBody } from '#lib/domain/holding.ts';
+  import PayOptionsFields from '#lib/components/assets/PayOptionsFields.svelte';
+  import type { HoldingBody } from '#lib/domain/holding.ts';
+  import {
+    PAY_KINDS,
+    PAY_LABELS,
+    bankLines,
+    formatPay,
+    parsePay,
+    payProblem,
+    type PayOptions,
+  } from '#lib/domain/payOptions.ts';
   import { explain } from '#lib/services/errors.ts';
   import { setHoldingPay } from '#lib/services/holding.ts';
 
+  import '#lib/components/styles/ux/payoptions.css';
+
   /**
-   * How to pay a holding body (ADR 0139): its own payment page or bank details, shown while
-   * it is approved or in grace. Any purchaser replaces them; the network never handles money.
+   * How to pay a holding body (ADR 0139, owner 8 Dec): any of a Stripe link, a PayPal link,
+   * another payment page and bank details, shown while it is approved or in grace. Its founder
+   * and purchasers change them; the network never handles money.
    */
   interface Props {
     body: HoldingBody;
@@ -17,17 +30,20 @@
   let { body, purchaser, onChanged }: Props = $props();
 
   let editing = $state(false);
-  let draft = $state('');
+  let draft = $state<PayOptions>({});
   let busy = $state(false);
   let error = $state<string>();
 
   const live = $derived(body.standing === 'approved' || body.standing === 'grace');
+  const options = $derived(parsePay(body.pay));
+  const set = $derived(PAY_KINDS.filter((k) => options[k]));
 
   async function save(): Promise<void> {
+    if (payProblem(draft)) return;
     busy = true;
     error = undefined;
     try {
-      await setHoldingPay(body.id, draft);
+      await setHoldingPay(body.id, formatPay(draft) ?? '');
       editing = false;
       onChanged();
     } catch (e) {
@@ -38,18 +54,30 @@
   }
 </script>
 
-<h2>{t('How to pay')}</h2>
-{#if !live}
-  <p class="assets-soft">{t('Shown once the network approves this body.')}</p>
-{:else if body.pay && payIsLink(body.pay)}
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the body's own page -->
-  <a class="assets-link" href={body.pay} rel="noopener noreferrer" target="_blank"
-    >{t('Its payment page')}</a
-  >
-{:else if body.pay}
-  <p class="hb-pay">{body.pay}</p>
-{:else}
+<h2 id="pay">{t('How to pay')}</h2>
+{#if editing}
+  <!-- the fields below show the current options -->
+{:else if !set.length}
   <p class="assets-soft">{t('No payment details yet.')}</p>
+{:else}
+  {#if !live}
+    <p class="assets-soft">{t('Donors see these once the network approves this body.')}</p>
+  {/if}
+  <ul class="hb-pay-list">
+    {#each set as k (k)}
+      <li>
+        <span>{t(PAY_LABELS[k])}</span>
+        {#if k === 'bank'}
+          <b class="hb-pay">{bankLines(options[k])}</b>
+        {:else}
+          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the body's own page -->
+          <a class="assets-link" href={options[k]} rel="noopener noreferrer" target="_blank"
+            >{options[k]}</a
+          >
+        {/if}
+      </li>
+    {/each}
+  </ul>
 {/if}
 <p class="assets-soft small">
   {t('Money goes straight to the body’s own account. Its purchasers record each payment.')}
@@ -57,12 +85,11 @@
 
 {#if purchaser}
   {#if editing}
-    <label class="hb-pay-edit">
-      <span>{t('Payment page or bank details')}</span>
-      <input bind:value={draft} maxlength="500" />
-    </label>
+    <PayOptionsFields bind:options={draft} />
     <div class="as-actions">
-      <button class="assets-cta" type="button" disabled={busy} onclick={save}>{t('Save')}</button>
+      <button class="assets-cta" type="button" disabled={busy || !!payProblem(draft)} onclick={save}
+        >{t('Save')}</button
+      >
       <button class="assets-cta alt" type="button" onclick={() => (editing = false)}
         >{t('Cancel')}</button
       >
@@ -71,8 +98,8 @@
     <button
       class="as-row-action"
       type="button"
-      onclick={() => ((draft = body.pay ?? ''), (editing = true))}
-      >{t('Change payment details')}</button
+      onclick={() => ((draft = { ...options, bank: bankLines(options.bank) }), (editing = true))}
+      >{set.length ? t('Change payment options') : t('Add payment options')}</button
     >
   {/if}
   {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
