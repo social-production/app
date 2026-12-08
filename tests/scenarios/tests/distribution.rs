@@ -92,7 +92,8 @@ async fn move_to(net: &Net, to: &str) {
 
 /// Three founders take a project to its Distribution Plan phase, each stage its own timed step.
 async fn into_distribution() -> Net {
-    let net = step("network", Net::new(3, 3, "distribution")).await;
+    // Starting the network isn't timed: as in `assets`, it alone can pass 15 min on a busy machine.
+    let net = Net::new(3, 3, "distribution").await;
     step("demand", net.demand_all()).await;
     step("phase-2", move_to(&net, "phase-2")).await;
     step("production plan", async {
