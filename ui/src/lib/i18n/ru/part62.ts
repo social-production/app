@@ -10,8 +10,8 @@ export const part62: Record<string, string> = {
   'People enter during a window, then a random draw, anyone can check, picks who gets one.':
     'Люди записываются в течение срока, затем случайный розыгрыш, который может проверить каждый, определяет, кто получит.',
   'Equal shares': 'Равные доли',
-  'Everyone who signals before a cut-off date gets an equal share. Set the date when production is ready.':
-    'Каждый, кто откликнулся до крайнего срока, получает равную долю. Срок назначают, когда производство готово.',
+  'Everyone who signals before a cut-off gets an equal share of what is made.':
+    'Каждый, кто откликнется до крайнего срока, получит равную долю сделанного.',
   'Open commons': 'Открытое общее',
   'Take what you need, on trust: a library, a pantry, a seed library. Borrowed things come back.':
     'Берите, что нужно, на доверии: библиотека, кладовая, библиотека семян. Взятое возвращается.',
@@ -88,4 +88,25 @@ export const part62: Record<string, string> = {
     'например: гражданская ответственность и инструменты, оплачивается из сбора, продление в марте',
   'This chat needs an invitation. Ask someone in it to invite you.':
     'Для этого чата нужно приглашение. Попросите кого-нибудь из участников пригласить вас.',
+  'Entries close after': 'Запись закрывается через',
+  'Cut-off after': 'Крайний срок через',
+  'Draw after': 'Розыгрыш через',
+  days: 'дн.',
+  'Counted from when the project moves into its activity: that is when it is made and shared. Up to {n} days.':
+    'Отсчёт идёт с перехода проекта к деятельности: тогда всё и производится, и распределяется. Не больше {n} дн.',
+  'Requests open when the project moves into its activity.':
+    'Заявки открываются, когда проект переходит к деятельности.',
+  'Opens when the activity starts': 'Откроется, когда начнётся деятельность',
+  'Entries close {closes} after the activity starts; the draw is {draw} after.':
+    'Запись закрывается через {closes} после начала деятельности; розыгрыш — через {draw}.',
+  'Signal for a share up to {closes} after the activity starts.':
+    'Откликнуться на долю можно в течение {closes} после начала деятельности.',
+  'Requests open when the activity starts, filled in order.':
+    'Заявки откроются с началом деятельности и будут выполняться по очереди.',
+  'Take what you need, on trust, once the activity starts.':
+    'Когда деятельность начнётся, берите что нужно, на доверии.',
+  "Shares open when the project's activity starts.":
+    'Доли открываются, когда начинается деятельность проекта.',
+  '1 day': '1 день',
+  '{n} minutes': '{n} мин.',
 };

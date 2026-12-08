@@ -183,6 +183,27 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-09, Melbourne): distribution happens only in Activity (`claude/launch-dna`, reset, not merged)
+- Owner: a distribution plan is chosen in the Distribution Plan phase, but things are only made
+  and handed out in Activity. So claims, the queue and the draw now open when the project moves
+  into Activity (`phase-5`) citing the plan (ADR 0141 updated, LAUNCH §6).
+- `sp_distribution::Terms` takes `closes_after` / `draw_after` in minutes after that start (up to
+  366 days; the wizard asks for days), and `claim_open` needs `at >= start`. `Round` has `start`.
+- Integrity: a claim's tag is the passed `Outcome` of the move into Activity that cites the plan.
+  Validation checks that outcome and counts the cut-off and draw from its time. Withdrawing reads
+  the same tag.
+- Coordinator: `Decision.outcome`; `State.starts` (each passed move into Activity citing a plan).
+  `claim_share` / `withdraw_share` are refused unless the project is in Activity with this plan.
+  Only this round's claims count, so running the activity again starts a fresh round. Rotation
+  looks back to the previous start. `DistributionView` adds `started`, `active`, `closes_after`,
+  `draw_after`; `closes` / `draw` are absolute once started.
+- UI: the wizard's lottery and equal-shares times read "Entries close after … days" and "Draw
+  after … days". Before Activity, Take part's share card says "Opens when the activity starts",
+  with the planned timing and no button. Russian strings are added.
+- Checks: `sp_distribution` unit tests, clippy -D warnings (`project_integrity`, `governance`,
+  `sp_distribution`), UI check/lint/boundaries/sizes, and the `distribution` scenario (see the
+  run note below). Not yet seen at 390px on a local seed.
+
 ## Update (2026-12-09, ~12:50 am Melbourne): second-phase plans pass in proposal-born projects (PR #453, merged 12:41 am, no reset)
 - **Bug:** in a space founded as a proposal (every public project since ADR 0059), an approved
   distribution or access plan never counted: `plans::approved` kept only the kinds the founding

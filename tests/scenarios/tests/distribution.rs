@@ -1,5 +1,6 @@
-//! Distribution rules (ADR 0141): a distribution plan carries its rule; people claim a share
-//! while the rule takes claims; after the draw every member's node works out the same winners.
+//! Distribution rules (ADR 0141): a distribution plan carries its rule; nothing is shared until
+//! the project moves into Activity citing it; then people claim a share while the rule takes
+//! claims, and after the draw every member's node works out the same winners.
 
 use std::time::Duration;
 
@@ -18,8 +19,8 @@ struct Distribution {
     rule: String,
     item: String,
     quantity: Option<u32>,
-    closes: Option<Timestamp>,
-    draw: Option<Timestamp>,
+    closes_after: Option<u32>,
+    draw_after: Option<u32>,
     rotation: bool,
 }
 
@@ -39,6 +40,8 @@ enum Propose {
 #[derive(Deserialize, Debug, PartialEq)]
 struct View {
     approved: bool,
+    active: bool,
+    started: Option<Timestamp>,
     order: Vec<AgentPubKey>,
     given: usize,
     decided: bool,
@@ -80,9 +83,13 @@ async fn pass(net: &Net, proposal: &ActionHash) {
 }
 
 async fn move_to(net: &Net, to: &str) {
+    move_citing(net, to, None).await;
+}
+
+async fn move_citing(net: &Net, to: &str, plan: Option<ActionHash>) {
     let kind = ProposalKind::Phase {
         to: to.into(),
-        plan: None,
+        plan,
         reason: "Ready.".into(),
     };
     let id: ActionHash = net.call(0, "governance", "propose", kind).await;
@@ -107,15 +114,16 @@ async fn into_distribution() -> Net {
     net
 }
 
-fn lottery(closes: Timestamp, draw: Timestamp) -> Propose {
+/// Entries close and the draw `closes` and `draw` minutes after the activity starts.
+fn lottery(closes: u32, draw: u32) -> Propose {
     Propose::Plan(RulePlan {
         plan: plan(PlanKind::Distribution, "Veggie boxes"),
         distribution: Distribution {
             rule: "lottery".into(),
             item: "Veggie boxes".into(),
             quantity: Some(2),
-            closes: Some(closes),
-            draw: Some(draw),
+            closes_after: Some(closes),
+            draw_after: Some(draw),
             rotation: true,
         },
     })
@@ -129,20 +137,29 @@ async fn view(net: &Net, i: usize, plan: &ActionHash) -> View {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-async fn a_lottery_takes_entries_then_draws_the_same_winners_everywhere() {
+async fn a_lottery_opens_with_the_activity_then_draws_the_same_winners_everywhere() {
     let net = into_distribution().await;
-    let now = Timestamp::now().as_micros();
-    let closes = Timestamp::from_micros(now + 180_000_000);
-    let bad = lottery(closes, Timestamp::from_micros(now));
     let early = net
-        .try_call::<_, ActionHash>(0, "governance", "propose", bad)
+        .try_call::<_, ActionHash>(0, "governance", "propose", lottery(3, 1))
         .await;
     assert!(early.is_err(), "the draw comes after entries close");
     let id: ActionHash = net
-        .call(0, "governance", "propose", lottery(closes, closes))
+        .call(0, "governance", "propose", lottery(3, 3))
         .await;
     net.settle().await;
     pass(&net, &id).await;
+
+    step("not before the activity", async {
+        let soon = view(&net, 1, &id).await;
+        assert!(soon.approved && !soon.active && soon.started.is_none());
+        let before = net
+            .try_call::<_, ActionHash>(1, "governance", "claim_share", id.clone())
+            .await;
+        assert!(before.is_err(), "nothing is shared before it is made");
+    })
+    .await;
+    step("phase-5", move_citing(&net, "phase-5", Some(id.clone()))).await;
+    let started = view(&net, 0, &id).await.started.expect("the activity started");
 
     step("entries", async {
         for i in 0..3 {
@@ -157,7 +174,7 @@ async fn a_lottery_takes_entries_then_draws_the_same_winners_everywhere() {
             .await;
         net.settle().await;
         let open = view(&net, 2, &id).await;
-        assert!(open.approved && !open.decided && !open.claimed);
+        assert!(open.active && !open.decided && !open.claimed);
         assert_eq!(
             (open.order.len(), open.given),
             (2, 0),
@@ -168,7 +185,8 @@ async fn a_lottery_takes_entries_then_draws_the_same_winners_everywhere() {
     })
     .await;
 
-    let wait = closes.as_micros() - Timestamp::now().as_micros() + 2_000_000;
+    let closes = started.as_micros() + 3 * 60_000_000;
+    let wait = closes - Timestamp::now().as_micros() + 2_000_000;
     tokio::time::sleep(Duration::from_micros(u64::try_from(wait).unwrap_or(0))).await;
     let late = net
         .try_call::<ActionHash, ()>(0, "governance", "withdraw_share", id.clone())

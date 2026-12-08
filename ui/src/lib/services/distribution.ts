@@ -16,10 +16,14 @@ interface DistributionWire {
   rule: ShareRule;
   item: string;
   quantity: number | null;
+  closes_after: number | null;
+  draw_after: number | null;
+  started: number | null;
   closes: number | null;
   draw: number | null;
   rotation: boolean;
   approved: boolean;
+  active: boolean;
   order: AgentPubKey[];
   given: number;
   decided: boolean;

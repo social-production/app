@@ -11,10 +11,13 @@ pub struct Claim<A> {
     pub at: i64,
 }
 
-/// A plan's checked settings (`check_terms`), for working out its outcome.
+/// A plan's checked settings (`check_terms`) for one run of its activity, for working out its
+/// outcome. Times are microseconds since the epoch: `closes` and `draw` are `terms::after` the
+/// `start`, and claims made before the start don't count.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Round {
     pub rule: Rule,
+    pub start: i64,
     pub quantity: Option<u32>,
     pub closes: Option<i64>,
     pub draw: Option<i64>,
@@ -45,6 +48,7 @@ pub fn outcome<A: Ord + Clone>(
 ) -> Outcome<A> {
     let Round {
         rule,
+        start,
         quantity,
         closes,
         draw,
@@ -52,7 +56,7 @@ pub fn outcome<A: Ord + Clone>(
     } = *round;
     let mut counted: Vec<Claim<A>> = claims
         .iter()
-        .filter(|c| crate::terms::claim_open(rule, closes, c.at))
+        .filter(|c| crate::terms::claim_open(rule, start, closes, c.at))
         .cloned()
         .collect();
     counted.sort_by(|a, b| a.at.cmp(&b.at).then_with(|| a.who.cmp(&b.who)));

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import {
+    afterStart,
     claimsOpen,
     ruleLabel,
     shareEach,
@@ -19,6 +20,7 @@
   /**
    * The project's distribution rule on Take part (mockup §2–4, approved 2 Dec; ADR 0141): the
    * lottery before and after its draw, the first-come queue, equal shares, or open commons.
+   * Before the project's activity starts it only says how it will be shared, and when.
    */
   let { project }: { project: string } = $props();
 
@@ -44,6 +46,21 @@
     void load();
   });
 
+  /** What the plan says about timing, before the activity starts. */
+  function plannedTiming(v: DistributionView): string {
+    const closes = v.closes_after === null ? '' : afterStart(v.closes_after);
+    if (v.rule === 'lottery' && v.draw_after !== null)
+      return t('Entries close {closes} after the activity starts; the draw is {draw} after.', {
+        closes,
+        draw: afterStart(v.draw_after),
+      });
+    if (v.rule === 'equal_shares')
+      return t('Signal for a share up to {closes} after the activity starts.', { closes });
+    if (v.rule === 'first_come')
+      return t('Requests open when the activity starts, filled in order.');
+    return t('Take what you need, on trust, once the activity starts.');
+  }
+
   async function act(): Promise<void> {
     if (!view || busy) return;
     busy = true;
@@ -61,6 +78,7 @@
   const position = $derived(view ? view.order.indexOf(me) : -1);
   const gotOne = $derived(position >= 0 && view !== null && position < view.given);
   const open = $derived(view ? claimsOpen(view, now) : false);
+  const soon = $derived(view ? plannedTiming(view) : '');
   const verb = $derived(
     view?.rule === 'lottery'
       ? t('Enter the draw')
@@ -74,7 +92,9 @@
   <section class="share-card" aria-label={t('How it’s shared')}>
     <header>
       <b>{view.item} · {ruleLabel(view.rule)}</b>
-      {#if view.rule === 'lottery' && view.closes && view.draw}
+      {#if !view.started}
+        <small>{t('Opens when the activity starts')}</small>
+      {:else if view.rule === 'lottery' && view.closes && view.draw}
         <small>
           {view.decided
             ? t('Drawn {when}', { when: shareWhen(view.draw) })
@@ -92,7 +112,9 @@
       {/if}
     </header>
 
-    {#if view.rule === 'commons'}
+    {#if !view.started}
+      <p class="share-soon">{soon}</p>
+    {:else if view.rule === 'commons'}
       <p>
         {t(
           'No queue and no draw. Borrow, bring it back when you’re done, and say if something breaks.',

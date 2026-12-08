@@ -1,12 +1,20 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { SHARE_ITEM_MAX, SHARE_RULES, type ShareForm } from '#lib/domain/distribution.ts';
+  import {
+    SHARE_DAYS_MAX,
+    SHARE_ITEM_MAX,
+    SHARE_RULES,
+    type ShareForm,
+  } from '#lib/domain/distribution.ts';
   import ChoiceRows from '#lib/components/create/ChoiceRows.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
 
+  import '#lib/components/styles/ux/share.css';
+
   /** A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141): pick a rule, then the
-   * fields it needs. Rotation breaks ties for every rule but open commons. */
+   * fields it needs. Sharing starts with the activity, so a cut-off or draw is days after it
+   * starts. Rotation breaks ties for every rule but open commons. */
   let { share = $bindable() }: { share: ShareForm } = $props();
 
   // A queue, dice, an equal split and a shelter.
@@ -67,18 +75,43 @@
         <label>
           <span>
             <RequiredLabel>
-              {share.rule === 'lottery' ? t('Entries close') : t('Cut-off')}
+              {share.rule === 'lottery' ? t('Entries close after') : t('Cut-off after')}
             </RequiredLabel>
           </span>
-          <input type="datetime-local" bind:value={share.closes} />
+          <span class="share-days">
+            <input
+              bind:value={share.closes}
+              inputmode="numeric"
+              placeholder="7"
+              aria-describedby="share-days-note"
+            />
+            <small>{t('days')}</small>
+          </span>
         </label>
         {#if share.rule === 'lottery'}
           <label>
-            <span><RequiredLabel>{t('Draw')}</RequiredLabel></span>
-            <input type="datetime-local" bind:value={share.draw} min={share.closes} />
+            <span><RequiredLabel>{t('Draw after')}</RequiredLabel></span>
+            <span class="share-days">
+              <input
+                bind:value={share.draw}
+                inputmode="numeric"
+                placeholder="8"
+                aria-describedby="share-days-note"
+              />
+              <small>{t('days')}</small>
+            </span>
           </label>
         {/if}
       </div>
+      <p class="helper-copy" id="share-days-note">
+        {t(
+          'Counted from when the project moves into its activity: that is when it is made and shared. Up to {n} days.',
+          { n: SHARE_DAYS_MAX },
+        )}
+      </p>
+    {/if}
+    {#if share.rule === 'first_come'}
+      <p class="helper-copy">{t('Requests open when the project moves into its activity.')}</p>
     {/if}
     {#if share.rule !== 'commons'}
       <SettingSwitch

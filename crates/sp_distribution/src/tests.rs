@@ -7,8 +7,8 @@ fn terms(rule: &str) -> Terms<'_> {
         rule,
         item: "Veggie boxes",
         quantity: Some(2),
-        closes: Some(100),
-        draw: Some(200),
+        closes_after: Some(60),
+        draw_after: Some(120),
         rotation: true,
     }
 }
@@ -17,27 +17,27 @@ fn terms(rule: &str) -> Terms<'_> {
 fn each_rule_takes_only_its_settings() {
     assert_eq!(check_terms(&terms("lottery")), Ok(Rule::Lottery));
     let early_draw = Terms {
-        draw: Some(50),
+        draw_after: Some(50),
         ..terms("lottery")
     };
     assert!(check_terms(&early_draw).is_err());
     let first = Terms {
-        closes: None,
-        draw: None,
+        closes_after: None,
+        draw_after: None,
         ..terms("first_come")
     };
     assert_eq!(check_terms(&first), Ok(Rule::FirstCome));
     assert!(check_terms(&terms("first_come")).is_err(), "no draw");
     let equal = Terms {
-        draw: None,
+        draw_after: None,
         quantity: None,
         ..terms("equal_shares")
     };
     assert_eq!(check_terms(&equal), Ok(Rule::EqualShares));
     let commons = Terms {
         quantity: None,
-        closes: None,
-        draw: None,
+        closes_after: None,
+        draw_after: None,
         rotation: false,
         ..terms("commons")
     };
@@ -53,6 +53,34 @@ fn each_rule_takes_only_its_settings() {
         ..terms("lottery")
     };
     assert!(check_terms(&blank).is_err());
+    let too_late = Terms {
+        draw_after: Some(AFTER_MAX + 1),
+        ..terms("lottery")
+    };
+    assert!(check_terms(&too_late).is_err());
+    let at_once = Terms {
+        closes_after: Some(0),
+        ..terms("lottery")
+    };
+    assert!(check_terms(&at_once).is_err());
+}
+
+#[test]
+fn nothing_opens_before_the_activity_starts() {
+    let start = 1_000;
+    assert_eq!(after(start, Some(2)), Some(start + 120_000_000));
+    assert_eq!(after(start, None), None);
+    assert!(!claim_open(Rule::FirstCome, start, None, start - 1));
+    assert!(claim_open(Rule::FirstCome, start, None, start));
+    let closes = after(start, Some(1));
+    assert!(claim_open(Rule::Lottery, start, closes, start + 60_000_000));
+    assert!(!claim_open(
+        Rule::Lottery,
+        start,
+        closes,
+        start + 60_000_001
+    ));
+    assert!(!withdraw_open(Rule::EqualShares, start, closes, start - 5));
 }
 
 fn claims(list: &[(u8, i64)]) -> Vec<Claim<u8>> {
@@ -62,6 +90,7 @@ fn claims(list: &[(u8, i64)]) -> Vec<Claim<u8>> {
 fn round(rule: Rule, rotation: bool) -> Round {
     Round {
         rule,
+        start: 0,
         quantity: Some(2),
         closes: Some(100),
         draw: Some(200),
@@ -71,7 +100,7 @@ fn round(rule: Rule, rotation: bool) -> Round {
 
 #[test]
 fn first_come_is_a_queue_and_rotation_goes_first() {
-    let c = claims(&[(3, 30), (1, 10), (2, 20), (1, 40)]);
+    let c = claims(&[(3, 30), (1, 10), (2, 20), (1, 40), (4, -5)]);
     let none = BTreeSet::new();
     let plain = Round {
         closes: None,

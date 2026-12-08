@@ -6,7 +6,7 @@ mod outcome;
 mod terms;
 
 pub use outcome::{outcome, seed_from, Claim, Outcome, Round};
-pub use terms::{check_terms, claim_open, withdraw_open, Rule, Terms};
+pub use terms::{after, check_terms, claim_open, withdraw_open, Rule, Terms, AFTER_MAX};
 
 #[cfg(test)]
 mod tests;

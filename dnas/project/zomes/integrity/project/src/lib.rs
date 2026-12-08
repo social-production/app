@@ -230,7 +230,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             } else if matches!(link_type, LinkTypes::Assignments) {
                 activity::validate_leave(&original_action.base_address, action.timestamp())
             } else if matches!(link_type, LinkTypes::Claims) {
-                distribution::validate_withdraw(&original_action.base_address, action.timestamp())
+                distribution::validate_withdraw(&original_action, action.timestamp())
             } else {
                 Ok(ValidateCallbackResult::Valid)
             }

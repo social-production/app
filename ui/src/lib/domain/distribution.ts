@@ -1,6 +1,8 @@
 /**
  * A distribution plan's rule (LAUNCH §6, ADR 0141, mockup approved 2 Dec): how what a project
- * makes reaches people. Members vote on it with the plan; Take part shows the queue or draw.
+ * makes reaches people. Members vote on it with the plan; nothing is shared until the project's
+ * activity starts (it is made then), so its cut-off and draw are days after that start, and Take
+ * part shows the queue or draw from then.
  */
 
 import { locale, t } from '#lib/i18n/index.ts';
@@ -8,13 +10,13 @@ import { inZone } from './zone.ts';
 
 export type ShareRule = 'first_come' | 'lottery' | 'equal_shares' | 'commons';
 
-/** project_integrity::Distribution; times in microseconds. */
+/** project_integrity::Distribution; the cut-off and draw in minutes after the activity starts. */
 export interface Distribution {
   rule: ShareRule;
   item: string;
   quantity: number | null;
-  closes: number | null;
-  draw: number | null;
+  closes_after: number | null;
+  draw_after: number | null;
   rotation: boolean;
 }
 
@@ -23,7 +25,7 @@ export interface ShareForm {
   rule: ShareRule | '';
   item: string;
   quantity: string;
-  /** `datetime-local` values. */
+  /** Days after the activity starts. */
   closes: string;
   draw: string;
   rotation: boolean;
@@ -45,7 +47,7 @@ export const SHARE_RULES: { value: ShareRule; label: string; hint: string }[] = 
   {
     value: 'equal_shares',
     label: 'Equal shares',
-    hint: 'Everyone who signals before a cut-off date gets an equal share. Set the date when production is ready.',
+    hint: 'Everyone who signals before a cut-off gets an equal share of what is made.',
   },
   {
     value: 'commons',
@@ -66,9 +68,17 @@ export function emptyShareForm(): ShareForm {
   return { rule: '', item: '', quantity: '', closes: '', draw: '', rotation: true };
 }
 
-const micros = (local: string): number | null => {
-  const ms = local ? new Date(local).getTime() : NaN;
-  return Number.isFinite(ms) ? ms * 1000 : null;
+/** Entries close and the draw happen within a year of the activity starting. */
+export const SHARE_DAYS_MAX = 366;
+
+const MINUTES_A_DAY = 1440;
+
+/** Days typed in the form, as the zome's minutes. */
+const minutes = (days: string): number | null => {
+  const n = Number(days);
+  return days.trim() && Number.isInteger(n) && n >= 1 && n <= SHARE_DAYS_MAX
+    ? n * MINUTES_A_DAY
+    : null;
 };
 
 const count = (text: string): number | null => {
@@ -85,12 +95,12 @@ export function shareReady(f: ShareForm): boolean {
     case 'first_come':
       return count(f.quantity) !== null;
     case 'lottery': {
-      const closes = micros(f.closes);
-      const draw = micros(f.draw);
+      const closes = minutes(f.closes);
+      const draw = minutes(f.draw);
       return count(f.quantity) !== null && closes !== null && draw !== null && closes <= draw;
     }
     case 'equal_shares':
-      return micros(f.closes) !== null && (f.quantity === '' || count(f.quantity) !== null);
+      return minutes(f.closes) !== null && (f.quantity === '' || count(f.quantity) !== null);
     case 'commons':
       return true;
   }
@@ -105,8 +115,8 @@ export function shareFromForm(f: ShareForm): Distribution | null {
     rule: f.rule,
     item: f.item.trim(),
     quantity: f.rule === 'commons' ? null : count(f.quantity),
-    closes: dated ? micros(f.closes) : null,
-    draw: lottery ? micros(f.draw) : null,
+    closes_after: dated ? minutes(f.closes) : null,
+    draw_after: lottery ? minutes(f.draw) : null,
     rotation: f.rule !== 'commons' && f.rotation,
   };
 }
@@ -127,10 +137,17 @@ export interface DistributionView {
   rule: ShareRule;
   item: string;
   quantity: number | null;
+  closes_after: number | null;
+  draw_after: number | null;
+  /** When the activity started this round (microseconds); null before it starts. */
+  started: number | null;
+  /** This round's cut-off and draw (microseconds), once started. */
   closes: number | null;
   draw: number | null;
   rotation: boolean;
   approved: boolean;
+  /** The project is in Activity with this plan: claims are taken only then. */
+  active: boolean;
   order: string[];
   given: number;
   decided: boolean;
@@ -140,7 +157,7 @@ export interface DistributionView {
 
 /** Whether claims are open now (the zome refuses one otherwise). */
 export function claimsOpen(v: DistributionView, nowMs: number): boolean {
-  if (!v.approved || v.rule === 'commons') return false;
+  if (!v.active || v.rule === 'commons') return false;
   if (v.rule === 'first_come') return true;
   return v.closes !== null && nowMs * 1000 <= v.closes;
 }
@@ -172,4 +189,12 @@ export function timeLeft(micros: number, nowMs: number): string {
   if (hours >= 48) return t('{n} days', { n: Math.floor(hours / 24) });
   if (hours >= 1) return t('{n} hours', { n: hours });
   return t('under an hour');
+}
+
+/** "3 days" after the activity starts, from the plan's minutes. */
+export function afterStart(minutes: number): string {
+  const days = Math.round(minutes / MINUTES_A_DAY);
+  if (days >= 1) return days === 1 ? t('1 day') : t('{n} days', { n: days });
+  const hours = Math.round(minutes / 60);
+  return hours >= 1 ? t('{n} hours', { n: hours }) : t('{n} minutes', { n: minutes });
 }
