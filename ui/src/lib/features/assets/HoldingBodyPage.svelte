@@ -10,6 +10,7 @@
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
+  import HoldingMoney from './HoldingMoney.svelte';
   import HoldingPay from './HoldingPay.svelte';
   import HoldingPurchasers from './HoldingPurchasers.svelte';
 
@@ -153,6 +154,7 @@
       <a class="assets-cta" href={resolve('/projects/[id]', { id: body.project })}
         >{t('Open the asset management project')}</a
       >
+      <HoldingMoney body={{ ...body, project: body.project }} />
     {:else if purchaser && body.standing === 'approved'}
       <p class="assets-soft">
         {t('The network approved this body. Open its project to start recording assets.')}

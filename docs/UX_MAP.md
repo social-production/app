@@ -591,6 +591,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingBodiesTab.svelte`: The Holding bodies tab of More › Assets (approved mockup "Bodies", 3 Dec):
 - `HoldingBodyPage.svelte`: A holding body's page (approved mockup "Body", 3 Dec; ADR 0136).
 - `HoldingGuidePage.svelte`: Set up a holding body (approved mockup "Guide", 3 Dec):
+- `HoldingMoney.svelte`: A holding body's managers and money (approved mockup "Body", 3 Dec):
 - `HoldingPay.svelte`: How to pay a holding body (ADR 0139): its own payment page or bank details, shown while it is approved or in grace. Any purchaser replaces them; the…
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
 - `ManagersTab.svelte`: The Asset management tab of More › Assets:
