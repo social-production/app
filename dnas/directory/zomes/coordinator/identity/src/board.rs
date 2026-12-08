@@ -126,6 +126,18 @@ pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>
             kind: Kind::Founding,
         });
     }
+    // A deactivated account leaves the board when it deactivates (ADR 0088).
+    for (who, list) in &mut acts {
+        if let Some(d) = crate::deactivation::since(who)?.map(|d| d.as_micros()) {
+            if d <= at {
+                list.push(Act {
+                    who: who.clone(),
+                    at: d,
+                    kind: Kind::Volunteer(false),
+                });
+            }
+        }
+    }
     // The quorum at any moment: `required_votes` of the rolling count then (ADR 0121).
     let first = acts.values().flatten().map(|a| a.at).min().unwrap_or(at);
     let window = Window::load(first.min(at), at)?;

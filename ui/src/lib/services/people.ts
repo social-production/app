@@ -15,6 +15,7 @@ interface StandingWire {
   founder: boolean;
   grant: ActionHash | null;
   vouchers: AgentPubKey[];
+  deactivated?: number | null;
 }
 
 export async function myAgent(): Promise<string> {
@@ -77,7 +78,12 @@ export async function founders(): Promise<{ name: string; agent: string }[]> {
 }
 
 function toStanding(wire: StandingWire): Standing {
-  return { level: wire.level, founder: wire.founder, vouchers: wire.vouchers.map(hashToString) };
+  return {
+    level: wire.level,
+    founder: wire.founder,
+    vouchers: wire.vouchers.map(hashToString),
+    deactivated: wire.deactivated != null,
+  };
 }
 
 export interface DeviceLink {

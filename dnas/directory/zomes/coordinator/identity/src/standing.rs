@@ -16,8 +16,11 @@ use crate::records::{action_targets, decode, links, live, own_latest};
 pub struct StandingView {
     /// Full (vouched, or a founder) or New is a label only; Paused means found to be a bot.
     pub level: StandingLevel,
-    /// Whether this agent's votes count now: everyone's do unless paused (ADR 0118).
+    /// Whether this agent's votes count now: everyone's do unless paused (ADR 0118) or
+    /// deactivated (ADR 0088).
     pub votes: bool,
+    /// When the account was deactivated, if it was (ADR 0088).
+    pub deactivated: Option<Timestamp>,
     pub founder: bool,
     pub grant: Option<ActionHash>,
     /// Distinct agents with a live vouch for this agent.
@@ -38,9 +41,11 @@ pub fn view(agent: &AgentPubKey, founders: &[AgentPubKey]) -> ExternResult<Stand
         .into_iter()
         .map(|(_, voucher)| voucher)
         .collect();
+    let deactivated = crate::deactivation::since(agent)?;
     Ok(StandingView {
         level,
-        votes: level != StandingLevel::Paused,
+        votes: level != StandingLevel::Paused && deactivated.is_none(),
+        deactivated,
         founder,
         grant,
         vouchers,
@@ -50,8 +55,11 @@ pub fn view(agent: &AgentPubKey, founders: &[AgentPubKey]) -> ExternResult<Stand
 /// Whether `agent`'s votes count at `at` (ADR 0118): everyone's do, from their first day,
 /// unless a bot review had found the account to be a bot then (ADR 0074). Full and New are
 /// only labels now (vouches), with no weight. Projects use this to filter voters when applying
-/// outcomes (ADR 0033).
+/// outcomes (ADR 0033). An account deactivated by `at` has no vote (ADR 0088).
 pub fn votes_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
+    if crate::deactivation::since(agent)?.is_some_and(|d| d <= at) {
+        return Ok(false);
+    }
     Ok(!crate::bot_review::paused_at(agent, at.as_micros())?)
 }
 

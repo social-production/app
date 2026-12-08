@@ -30,7 +30,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    (entry, `block`/`unblock`/`my_blocks`, folding in chats, comments and feeds, Settings list).
 3. Chats check the invitation when someone joins (D5 gap 1). **Reset.** Built on `claude/launch-dna`:
    a signed `Admission` is the chat's membrane proof (SEEDLESS D5).
-4. Deactivation's reader rules (D2). **Reset.**
+4. Deactivation's reader rules (D2). Built on `claude/launch-dna`, and **no reset after all**: the
+   readers are coordinator code (directory standing, the active count, the board, project tallies).
 5. The test `wipe` markers go. Done on the branch.
 6. Distribution rules in the Distribution plan: first come, lottery, equal shares, open commons,
    rotation (§6; mockup approved). **Reset** if the rule is integrity data.
@@ -103,7 +104,7 @@ Every change below needs a reset anyway, so they ship together, once:
 - The test founders (whose phrases are public in the repo) go; the first two accounts become
   founders instead.
 - Chats check the invitation when someone joins (D5 gap 1).
-- Deactivation's reader rules (D2).
+- ~~Deactivation's reader rules (D2)~~: coordinator-only in the end, built on the branch.
 - Blocking's private `Block` entry (ADR 0133), if the owner approves it.
 - The `wipe` marker in the three dna.yaml files goes.
 - Distribution rules (section 6), if their records are integrity data.

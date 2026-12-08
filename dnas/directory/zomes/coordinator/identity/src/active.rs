@@ -8,8 +8,8 @@ use hdk::prelude::*;
 use identity_integrity::{active_path, LinkTypes};
 use sp_active::{active_at, day_of, window_days, RECORD_GAP_US};
 
-use crate::bot_review;
 use crate::records::links;
+use crate::{bot_review, deactivation};
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq)]
 pub struct WeeklyActive {
@@ -45,11 +45,13 @@ fn wrote_since(since: i64) -> ExternResult<bool> {
     }))
 }
 
-/// The `Active` links of a span of days, with each author's bot review read once, so any
-/// moment in it can be counted without more reads (the board replays many moments).
+/// The `Active` links of a span of days, with each author's bot review and deactivation read
+/// once, so any moment in it can be counted without more reads (the board replays many moments).
 pub struct Window {
     links: Vec<(AgentPubKey, i64)>,
     reviews: BTreeMap<AgentPubKey, Option<sp_bot_review::State<AgentPubKey>>>,
+    /// When each deactivated author deactivated: from then on they leave the count (ADR 0088).
+    gone: BTreeMap<AgentPubKey, i64>,
 }
 
 impl Window {
@@ -66,40 +68,45 @@ impl Window {
             }
         }
         let mut reviews = BTreeMap::new();
+        let mut gone = BTreeMap::new();
         for (who, _) in &found {
             if !reviews.contains_key(who) {
                 reviews.insert(who.clone(), bot_review::state(who)?);
+                if let Some(d) = deactivation::since(who)? {
+                    gone.insert(who.clone(), d.as_micros());
+                }
             }
         }
         Ok(Self {
             links: found,
             reviews,
+            gone,
         })
+    }
+
+    /// Whether `who` counts at `at`: not deactivated by then, and not a bot when it wrote `t`.
+    fn counts(&self, who: &AgentPubKey, t: i64, at: i64) -> bool {
+        self.gone.get(who).is_none_or(|d| *d > at)
+            && !self
+                .reviews
+                .get(who)
+                .and_then(Option::as_ref)
+                .is_some_and(|s| s.paused_at(t))
     }
 
     /// Whether `who` was active (not as a bot) in the seven days before `at`.
     pub fn active(&self, who: &AgentPubKey, at: i64) -> bool {
         self.links.iter().any(|(w, t)| {
-            w == who
-                && *t > at - sp_active::WINDOW_US
-                && *t <= at
-                && !self
-                    .reviews
-                    .get(w)
-                    .and_then(Option::as_ref)
-                    .is_some_and(|s| s.paused_at(*t))
+            w == who && *t > at - sp_active::WINDOW_US && *t <= at && self.counts(w, *t, at)
         })
     }
 
     /// Distinct people active in the seven days before `at`, leaving out accounts found to
-    /// be bots when they wrote (ADR 0118: everyone votes, so everyone counts).
+    /// be bots when they wrote (ADR 0118: everyone votes, so everyone counts) and accounts
+    /// deactivated by `at` (ADR 0088).
     pub fn count(&self, at: i64) -> u32 {
         active_at(at, self.links.iter().cloned(), |who, t| {
-            !self
-                .reviews
-                .get(who)
-                .and_then(Option::as_ref)
-                .is_some_and(|s| s.paused_at(t))
+            self.counts(who, t, at)
         })
     }
 }

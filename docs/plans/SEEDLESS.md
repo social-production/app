@@ -230,7 +230,7 @@ Android can add "help while charging" later.
 **Phase D: the gauge and the leftovers (S each).**
 - D1 Readiness count (step 7): the `health` heartbeat carries the node type and app version, and a
   page counts full nodes seen in the last day and how many hold each public space.
-- D2 Deactivation's reader rules (ADR 0088), with the next directory reset.
+- D2 Deactivation's reader rules (ADR 0088). **Built** (8 Dec) in coordinators only, no reset.
 - D3 Push without the gateway. Desktops already use OS notifications. Android needs its own
   route (the app's notification while syncing, or a push service). Decide this when phones come.
 - D4 Android build in CI (step 9). iOS stays blocked upstream (ADR 0020).

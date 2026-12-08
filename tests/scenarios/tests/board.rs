@@ -1,6 +1,7 @@
 //! Platform moderators, the rolling weekly active count and deactivation (ADRs 0095, 0088,
 //! 0121). Anyone volunteers and votes (ADR 0118); the replay seats and removes moderators; one
-//! `Active` link per person an hour, from its day's path; a deactivated account's chain is closed.
+//! `Active` link per person an hour, from its day's path; a deactivated account's chain is closed,
+//! and readers leave it out of votes and the active count from then on.
 
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetCell, SweetConductorBatch};
@@ -228,5 +229,41 @@ async fn a_deactivated_chain_is_closed(net: &Net) {
     );
     net.settle().await;
     let seen: Option<Timestamp> = net.call(0, "deactivated_since", net.agent(3)).await;
-    assert!(seen.is_some());
+    let since = seen.expect("readers see it");
+    readers_leave_it_out(net, since).await;
+}
+
+#[derive(Serialize, Debug)]
+struct StandingAt {
+    agent: AgentPubKey,
+    at: Timestamp,
+}
+
+/// ADR 0088's readers: from its deactivation on, dan has no vote and leaves the active count.
+async fn readers_leave_it_out(net: &Net, since: Timestamp) {
+    let at = |t: i64| StandingAt {
+        agent: net.agent(3),
+        at: Timestamp::from_micros(t),
+    };
+    let before: bool = net
+        .call(0, "full_standing_before", at(since.as_micros() - 1))
+        .await;
+    let after: bool = net
+        .call(0, "full_standing_before", at(since.as_micros()))
+        .await;
+    assert_eq!(
+        (before, after),
+        (true, false),
+        "earlier votes stay, later ones don't"
+    );
+    let now: WeeklyActive = net.call(0, "weekly_active", None::<Timestamp>).await;
+    assert_eq!(now.count, 4, "dan leaves the active count");
+    let earlier: WeeklyActive = net
+        .call(
+            0,
+            "weekly_active",
+            Some(Timestamp::from_micros(since.as_micros() - 1)),
+        )
+        .await;
+    assert_eq!(earlier.count, 5, "but counted before it");
 }

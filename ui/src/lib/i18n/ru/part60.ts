@@ -31,4 +31,7 @@ export const part60: Record<string, string> = {
     'После разблокировки их материалы снова видны. Приглашения, отклонённые во время блокировки, не вернутся.',
   'This project is still loading. Try again in a moment.':
     'Проект ещё загружается. Попробуйте через минуту.',
+  Deactivated: 'Деактивирован',
+  'This account was deactivated. Its earlier posts and votes stay.':
+    'Этот аккаунт деактивирован. Его прежние публикации и голоса остаются.',
 };

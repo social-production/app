@@ -122,6 +122,18 @@ pub fn full_before(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
     decode(response, "identity/full_standing_before")
 }
 
+/// When `agent` deactivated its account, if it did, from the caller's directory cell (ADR 0088).
+pub fn deactivated_since(agent: &AgentPubKey) -> ExternResult<Option<Timestamp>> {
+    let response = call(
+        CallTargetCell::OtherRole("directory".into()),
+        ZomeName::from("identity"),
+        "deactivated_since".into(),
+        None,
+        agent.clone(),
+    )?;
+    decode(response, "identity/deactivated_since")
+}
+
 /// Whether `agent` was a platform moderator at `at`, from the caller's directory cell
 /// (ADR 0095): a #platform software project's merges count from moderators too.
 pub fn moderator_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {

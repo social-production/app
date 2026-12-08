@@ -138,7 +138,7 @@ pub fn rated(
     let mut values: BTreeMap<String, Vec<u8>> = BTreeMap::new();
     for r in latest_ratings(proposal)? {
         if let Some(value) = r.entry.rating {
-            if standing.full(&r.author, proposed_at)? {
+            if standing.full(&r.author, proposed_at)? && standing.before_leaving(&r.author, r.at)? {
                 values.entry(r.entry.criterion).or_default().push(value);
             }
         }

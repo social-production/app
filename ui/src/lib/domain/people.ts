@@ -20,6 +20,8 @@ export interface Standing {
   founder: boolean;
   /** Distinct people who vouched for this person. */
   vouchers: string[];
+  /** The account was deactivated (ADR 0088): its later votes count for nothing. */
+  deactivated: boolean;
 }
 
 export interface Person {
