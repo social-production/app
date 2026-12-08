@@ -27,6 +27,15 @@ pub fn pay_ok(pay: Option<&str>) -> bool {
     pay.is_none_or(|p| !p.trim().is_empty() && p.chars().count() <= CONSTITUTION_MAX)
 }
 
+/// Longest insurance line ("Public liability and tools, paid by fund #12, renews Mar").
+pub const INSURANCE_MAX: usize = 200;
+
+/// The insurance line (LAUNCH A4): none, or one short line.
+#[must_use]
+pub fn insurance_ok(insurance: Option<&str>) -> bool {
+    insurance.is_none_or(|i| !i.trim().is_empty() && i.chars().count() <= INSURANCE_MAX)
+}
+
 /// A body's application. Its author is its founder and first purchaser.
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
@@ -45,6 +54,9 @@ pub struct HoldingBody {
     /// it on, and a `Pay` change replaces it.
     #[serde(default)]
     pub pay: Option<String>,
+    /// What it is insured for and how it's paid (LAUNCH A4); carried and replaced like `pay`.
+    #[serde(default)]
+    pub insurance: Option<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -123,6 +135,9 @@ fn validate_body(b: &HoldingBody) -> ExternResult<ValidateCallbackResult> {
     }
     if !pay_ok(b.pay.as_deref()) {
         return invalid("payment details are at most 500 characters");
+    }
+    if !insurance_ok(b.insurance.as_deref()) {
+        return invalid("the insurance line is at most 200 characters");
     }
     valid()
 }

@@ -20,7 +20,9 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    `Fund`), the sheet's three-way choice, the rows' label, and "Fund it" going straight on to
    Start a fund for the delivery.
 4. A body's page: how many purchases each purchaser made: done (`claude/assets-polish`).
-   Its insurance line needs a new body field: **Reset** (B8).
+   Its insurance line needs a new body field: **Reset**. Built on `claude/launch-dna`:
+   `insurance` on the body and each purchaser change (carried like `pay`),
+   `set_holding_insurance`, and the Details row with a purchaser's Change.
 5. Asset names for borrowers on a project's Assets tab: done (`claude/assets-polish`).
 6. Private events borrowing assets: design first (mockup), then build.
 7. Russian for the rest of the asset screens: done (`claude/assets-polish`).
@@ -43,8 +45,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    (ADR 0140 item 3), so payment confirmation doesn't depend on the seed. **Reset.** Built on
    `claude/launch-dna`: `BodyKeys` links, set/open/reshare, the body page's Payment key section
    (desktop only). The desktop's Stripe polling comes after, with no reset.
-8. Anything else that needs a reset: a holding body's insurance line (A4), and any asset fields
-   found missing while building A.
+8. Anything else that needs a reset: A3 and A4 are built; add any asset fields found missing
+   while building A.
 9. After it: the owner and their wife sign up first. Then reseed the dev network only, never live
    (no demo data on the real network).
 

@@ -81,4 +81,9 @@ export const part62: Record<string, string> = {
     'Когда запрос примут, попросите службу доставки на её странице в разделе «Службы».',
   'Next you start a fund for the delivery, so people can chip in.':
     'Дальше вы откроете сбор на доставку, чтобы люди могли скинуться.',
+  Insurance: 'Страховка',
+  Change: 'Изменить',
+  'None recorded': 'Не указана',
+  'e.g. Public liability and tools, paid by a fund, renews March':
+    'например: гражданская ответственность и инструменты, оплачивается из сбора, продление в марте',
 };

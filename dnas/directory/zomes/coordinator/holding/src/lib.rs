@@ -30,6 +30,13 @@ pub struct PurchaserInput {
 }
 
 #[derive(Serialize, Deserialize, Debug)]
+pub struct InsuranceInput {
+    pub body: ActionHash,
+    /// One line; `None` clears it.
+    pub insurance: Option<String>,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
 pub struct PayInput {
     pub body: ActionHash,
     /// A payment page or bank details; `None` clears them.
@@ -87,6 +94,7 @@ pub fn change_purchasers(input: PurchaserInput) -> ExternResult<ActionHash> {
         founder,
         purchasers: list,
         pay: tip.pay,
+        insurance: tip.insurance,
     };
     write_change(entry)
 }
@@ -102,12 +110,31 @@ pub fn set_holding_pay(input: PayInput) -> ExternResult<ActionHash> {
         target: agent_info()?.agent_initial_pubkey,
         founder: tip.founder,
         purchasers: tip.purchasers,
-        pay: input
-            .pay
-            .map(|p| p.trim().to_string())
-            .filter(|p| !p.is_empty()),
+        pay: trimmed(input.pay),
+        insurance: tip.insurance,
     };
     write_change(entry)
+}
+
+/// A purchaser replaces the body's insurance line (LAUNCH A4).
+#[hdk_extern]
+pub fn set_holding_insurance(input: InsuranceInput) -> ExternResult<ActionHash> {
+    let tip = read::purchasers(&input.body)?;
+    let entry = Purchasers {
+        body: input.body,
+        prev: tip.at,
+        change: Change::Pay,
+        target: agent_info()?.agent_initial_pubkey,
+        founder: tip.founder,
+        purchasers: tip.purchasers,
+        pay: tip.pay,
+        insurance: trimmed(input.insurance),
+    };
+    write_change(entry)
+}
+
+fn trimmed(text: Option<String>) -> Option<String> {
+    text.map(|p| p.trim().to_string()).filter(|p| !p.is_empty())
 }
 
 fn write_change(entry: Purchasers) -> ExternResult<ActionHash> {

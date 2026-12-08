@@ -85,10 +85,18 @@ async fn purchasers_hold_the_payment_key() {
     assert_eq!(set(&net, 0, &id, "rk_test_abc123").await, Ok(1));
     net.settle().await;
     assert_eq!(open(&net, 0, &id).await.as_deref(), Some("rk_test_abc123"));
-    assert_eq!(open(&net, 1, &id).await, None, "a non-purchaser gets nothing");
+    assert_eq!(
+        open(&net, 1, &id).await,
+        None,
+        "a non-purchaser gets nothing"
+    );
 
     change(&net, &id, "add", 1).await;
-    assert_eq!(open(&net, 1, &id).await, None, "no copy until someone reshares");
+    assert_eq!(
+        open(&net, 1, &id).await,
+        None,
+        "no copy until someone reshares"
+    );
     let n: u32 = holding(&net, 0, "reshare_payment_key", id.clone())
         .await
         .expect("reshare");
@@ -109,7 +117,11 @@ async fn purchasers_hold_the_payment_key() {
     );
 
     change(&net, &id, "remove", 1).await;
-    assert_eq!(open(&net, 1, &id).await, None, "a removed purchaser can't open it");
+    assert_eq!(
+        open(&net, 1, &id).await,
+        None,
+        "a removed purchaser can't open it"
+    );
     assert_eq!(open(&net, 2, &id).await, None);
     net.shut_down().await;
 }

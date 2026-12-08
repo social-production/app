@@ -34,6 +34,8 @@ pub struct BodyView {
     pub project: Option<ActionHash>,
     /// How to pay it, only while it is approved or in grace (ADR 0139).
     pub pay: Option<String>,
+    /// The insurance line now (LAUNCH A4), shown whatever its standing.
+    pub insurance: Option<String>,
 }
 
 /// The purchaser list now and the change it comes from (`None`: the body itself).
@@ -45,6 +47,7 @@ pub struct Tip {
     pub ever: Vec<AgentPubKey>,
     /// The payment details now (ADR 0139).
     pub pay: Option<String>,
+    pub insurance: Option<String>,
 }
 
 pub fn all() -> ExternResult<Vec<BodyView>> {
@@ -68,6 +71,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
     };
     // The record's first details may be stale; the purchaser chain carries the current ones.
     body.pay = None;
+    body.insurance = None;
     let tip = purchasers(id)?;
     let now = sys_time()?.as_micros();
     let links = get_links(
@@ -123,6 +127,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         my_mark,
         project,
         pay,
+        insurance: tip.insurance,
     }))
 }
 
@@ -190,6 +195,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
         ever: vec![founder.clone()],
         founder,
         pay: b.pay,
+        insurance: b.insurance,
     };
     while let Some((_, hash, p)) = changes.iter().find(|(_, _, p)| p.prev == tip.at) {
         let mut ever = std::mem::take(&mut tip.ever);
@@ -206,6 +212,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
             purchasers: p.purchasers.clone(),
             ever,
             pay: p.pay.clone(),
+            insurance: p.insurance.clone(),
         };
     }
     Ok(tip)

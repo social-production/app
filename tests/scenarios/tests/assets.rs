@@ -12,8 +12,8 @@ use serde::Serialize;
 mod common;
 
 use common::assets::{
-    Asset, BodyView, HoldingBody, ListingInput, MarkInput, Motion, PayInput, ProposalKind,
-    PurchaserInput, Source,
+    Asset, BodyView, HoldingBody, InsuranceInput, ListingInput, MarkInput, Motion, PayInput,
+    ProposalKind, PurchaserInput, Source,
 };
 use common::net::Net;
 
@@ -150,6 +150,34 @@ async fn pays(net: &Net, id: &ActionHash) {
         v.purchasers.len(),
         2,
         "setting payment details changes nobody"
+    );
+    insures(net, id).await;
+}
+
+/// The insurance line: a purchaser sets it, a removed one can't, and it survives other changes.
+async fn insures(net: &Net, id: &ActionHash) {
+    let line = |s: &str| InsuranceInput {
+        body: id.clone(),
+        insurance: Some(s.into()),
+    };
+    let r: Result<ActionHash, _> = holding(net, 0, "set_holding_insurance", line("Nothing")).await;
+    assert!(r.is_err(), "a removed purchaser can't set the insurance");
+    done(
+        net,
+        1,
+        "set_holding_insurance",
+        line("Public liability, renews March"),
+    )
+    .await;
+    let v = view(net, 2, id).await;
+    assert_eq!(
+        v.insurance.as_deref(),
+        Some("Public liability, renews March")
+    );
+    assert_eq!(
+        v.pay.as_deref(),
+        Some("BSB 063-000 Acc 1234 5678"),
+        "the insurance line keeps the payment details"
     );
 }
 

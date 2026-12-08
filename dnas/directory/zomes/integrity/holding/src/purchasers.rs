@@ -15,7 +15,8 @@ pub enum Change {
     Remove,
     /// The founder hands the founder role to another purchaser.
     HandOver,
-    /// Any purchaser replaces the body's payment details (ADR 0139); `target` is the author.
+    /// Any purchaser replaces the body's payment details (ADR 0139) or insurance line
+    /// (LAUNCH A4); `target` is the author.
     Pay,
 }
 
@@ -32,10 +33,13 @@ pub struct Purchasers {
     /// The body's payment details after this change (ADR 0139).
     #[serde(default)]
     pub pay: Option<String>,
+    /// The body's insurance line after this change (LAUNCH A4).
+    #[serde(default)]
+    pub insurance: Option<String>,
 }
 
 pub fn validate(p: &Purchasers, author: &AgentPubKey) -> ExternResult<ValidateCallbackResult> {
-    let Some((founder, list, pay)) = before(p)? else {
+    let Some((founder, list, pay, insurance)) = before(p)? else {
         return invalid("a purchaser change follows its body or an earlier change of it");
     };
     let change = match p.change {
@@ -44,8 +48,8 @@ pub fn validate(p: &Purchasers, author: &AgentPubKey) -> ExternResult<ValidateCa
         Change::HandOver => PurchaserChange::HandOver,
         Change::Pay => return validate_pay(p, author, &founder, &list),
     };
-    if p.pay != pay {
-        return invalid("a purchaser change keeps the payment details");
+    if p.pay != pay || p.insurance != insurance {
+        return invalid("a purchaser change keeps the payment details and insurance");
     }
     if let Err(reason) = check_change(change, author, &founder, &p.target, &list) {
         return invalid(&reason);
@@ -76,21 +80,29 @@ fn validate_pay(
     if !crate::pay_ok(p.pay.as_deref()) {
         return invalid("payment details are at most 500 characters");
     }
+    if !crate::insurance_ok(p.insurance.as_deref()) {
+        return invalid("the insurance line is at most 200 characters");
+    }
     valid()
 }
 
-type Before = (AgentPubKey, Vec<AgentPubKey>, Option<String>);
+type Before = (
+    AgentPubKey,
+    Vec<AgentPubKey>,
+    Option<String>,
+    Option<String>,
+);
 
-/// The founder, purchasers and payment details before `p`.
+/// The founder, purchasers, payment details and insurance line before `p`.
 fn before(p: &Purchasers) -> ExternResult<Option<Before>> {
     let Some(prev) = &p.prev else {
         let body = body_at(&AnyLinkableHash::from(p.body.clone()))?;
-        return Ok(body.map(|(b, founder)| (founder.clone(), vec![founder], b.pay)));
+        return Ok(body.map(|(b, founder)| (founder.clone(), vec![founder], b.pay, b.insurance)));
     };
     let record = must_get_valid_record(prev.clone())?;
     Ok(match typed(&record)? {
         Some(EntryTypes::Purchasers(q)) if q.body == p.body => {
-            Some((q.founder, q.purchasers, q.pay))
+            Some((q.founder, q.purchasers, q.pay, q.insurance))
         }
         _ => None,
     })

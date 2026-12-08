@@ -31,6 +31,7 @@ interface BodyWire {
   };
   applied_at: number;
   pay: string | null;
+  insurance?: string | null;
   founder: AgentPubKey;
   purchasers: AgentPubKey[];
   standing: Standing;
@@ -62,6 +63,7 @@ function fromWire(w: BodyWire): HoldingBody {
     myMark: w.my_mark === null ? null : w.my_mark === 'Support' ? 'support' : 'oppose',
     project: w.project ? hashToString(w.project) : null,
     pay: w.pay,
+    insurance: w.insurance ?? null,
   };
 }
 
@@ -113,6 +115,14 @@ export async function setHoldingPay(id: string, pay: string): Promise<void> {
   await holding<ActionHash>('set_holding_pay', {
     body: stringToHash(id),
     pay: pay.trim() || null,
+  });
+}
+
+/** A purchaser replaces the body's insurance line (LAUNCH A4); empty clears it. */
+export async function setHoldingInsurance(id: string, insurance: string): Promise<void> {
+  await holding<ActionHash>('set_holding_insurance', {
+    body: stringToHash(id),
+    insurance: insurance.trim() || null,
   });
 }
 
