@@ -27,7 +27,11 @@ async fn blocks_are_private_and_undone() {
     let () = conductors[0].call(&ann, "block", bob_key.clone()).await;
     let () = conductors[0].call(&ann, "block", bob_key.clone()).await;
     let mine: Vec<BlockView> = conductors[0].call(&ann, "my_blocks", ()).await;
-    assert_eq!(agents(mine), vec![bob_key.clone()], "blocking twice keeps one block");
+    assert_eq!(
+        agents(mine),
+        vec![bob_key.clone()],
+        "blocking twice keeps one block"
+    );
 
     let me: Result<(), _> = conductors[0]
         .call_fallible(&ann, "block", ann_key.clone())
@@ -44,5 +48,9 @@ async fn blocks_are_private_and_undone() {
     assert!(after.is_empty(), "unblocking removes the block");
     let () = conductors[0].call(&ann, "block", bob_key.clone()).await;
     let again: Vec<BlockView> = conductors[0].call(&ann, "my_blocks", ()).await;
-    assert_eq!(agents(again), vec![bob_key], "a person can be blocked again");
+    assert_eq!(
+        agents(again),
+        vec![bob_key],
+        "a person can be blocked again"
+    );
 }

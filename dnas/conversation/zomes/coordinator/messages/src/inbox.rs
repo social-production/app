@@ -51,7 +51,8 @@ pub fn send_invite(input: InviteInput) -> ExternResult<()> {
         return Err(guest("That isn't a chat or a private event."));
     }
     let me = agent_info()?.agent_initial_pubkey;
-    let plain = ExternIO::encode::<Sealed>((input.seed, input.proof)).map_err(|e| wasm_error!(e))?;
+    let plain =
+        ExternIO::encode::<Sealed>((input.seed, input.proof)).map_err(|e| wasm_error!(e))?;
     let sealed = ed_25519_x_salsa20_poly1305_encrypt(me.clone(), input.to.clone(), plain.0.into())?;
     let tag = ExternIO::encode(sealed).map_err(|e| wasm_error!(e))?.0;
     if tag.len() > INBOX_TAG_MAX {
@@ -94,7 +95,12 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
         match out.iter_mut().find(|i| i.seed == seed) {
             // Your note to yourself may come first; the inviter's carries the admission.
             Some(first) => first.proof = first.proof.take().or(proof),
-            None => out.push(Invitation { from, seed, at, proof }),
+            None => out.push(Invitation {
+                from,
+                seed,
+                at,
+                proof,
+            }),
         }
     }
     Ok(out)

@@ -4,7 +4,8 @@
 
 use hdk::prelude::*;
 use messages_integrity::{
-    admitted, Admission, EntryTypes, Invite, Leave, LinkTypes, Manager, Picture, Removal, Title, PICTURE_MAX,
+    admitted, Admission, EntryTypes, Invite, Leave, LinkTypes, Manager, Picture, Removal, Title,
+    PICTURE_MAX,
 };
 use sp_core::conversation::{check_title, ChatKind, MEMBERS_MAX};
 

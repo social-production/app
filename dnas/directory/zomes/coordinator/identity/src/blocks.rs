@@ -19,8 +19,8 @@ fn live() -> ExternResult<Vec<(ActionHash, AgentPubKey, Timestamp)>> {
     )?;
     let deleted: Vec<ActionHash> = query(ChainQueryFilter::new().action_type(ActionType::Delete))?
         .into_iter()
-        .filter_map(|r| match r.action() {
-            Action::Delete(d) => Some(d.deletes_address.clone()),
+        .filter_map(|r| match &r.action().data {
+            ActionData::Delete(d) => Some(d.deletes_address.clone()),
             _ => None,
         })
         .collect();
@@ -29,7 +29,11 @@ fn live() -> ExternResult<Vec<(ActionHash, AgentPubKey, Timestamp)>> {
         .filter(|r| !deleted.contains(r.action_address()))
         .filter_map(|r| {
             let block = r.entry().to_app_option::<Block>().ok().flatten()?;
-            Some((r.action_address().clone(), block.agent, r.action().timestamp()))
+            Some((
+                r.action_address().clone(),
+                block.agent,
+                r.action().timestamp(),
+            ))
         })
         .collect())
 }

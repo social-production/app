@@ -34,31 +34,41 @@ async fn the_seed_seats_its_first_two_accounts() {
     let seed = cells[0].zome("identity");
 
     for agent in &agents[1..3] {
-        let seat: Option<ActionHash> =
-            conductors[0].call(&seed, "give_founding_seat", agent.clone()).await;
+        let seat: Option<ActionHash> = conductors[0]
+            .call(&seed, "give_founding_seat", agent.clone())
+            .await;
         assert!(seat.is_some(), "the first two accounts get a seat");
     }
-    let late: Option<ActionHash> =
-        conductors[0].call(&seed, "give_founding_seat", agents[3].clone()).await;
+    let late: Option<ActionHash> = conductors[0]
+        .call(&seed, "give_founding_seat", agents[3].clone())
+        .await;
     assert!(late.is_none(), "no third seat");
     await_consistency(&cells).await.expect("consistency");
 
     let third = cells[3].zome("identity");
-    let refused: Option<ActionHash> =
-        conductors[3].call(&third, "give_founding_seat", agents[3].clone()).await;
+    let refused: Option<ActionHash> = conductors[3]
+        .call(&third, "give_founding_seat", agents[3].clone())
+        .await;
     assert!(refused.is_none(), "only the seed's key gives seats");
 
     for (i, founder) in [(1, true), (2, true), (3, false)] {
-        let seen: StandingView = conductors[3].call(&third, "get_standing", agents[i].clone()).await;
+        let seen: StandingView = conductors[3]
+            .call(&third, "get_standing", agents[i].clone())
+            .await;
         assert_eq!(seen.founder, founder, "agent {i}");
-        let level = if founder { StandingLevel::Full } else { StandingLevel::New };
+        let level = if founder {
+            StandingLevel::Full
+        } else {
+            StandingLevel::New
+        };
         assert_eq!(seen.level, level, "agent {i}");
     }
 
     // A seated founder vouches with its seat as proof, so the vouch chain can begin.
     let first = cells[1].zome("identity");
-    let vouched: Result<ActionHash, _> =
-        conductors[1].call_fallible(&first, "vouch", agents[3].clone()).await;
+    let vouched: Result<ActionHash, _> = conductors[1]
+        .call_fallible(&first, "vouch", agents[3].clone())
+        .await;
     assert!(vouched.is_ok(), "a seated founder can vouch: {vouched:?}");
     common::shut_down(conductors).await;
 }

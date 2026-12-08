@@ -47,7 +47,10 @@ pub async fn chat_network(
         agents.push(SweetAgents::one(conductors[i].keystore()).await);
     }
     let creator = agents[0].clone();
-    let seed = format!("{}.{kind}.abcdefghijklmnopqrstuv", AgentPubKeyB64::from(creator.clone()));
+    let seed = format!(
+        "{}.{kind}.abcdefghijklmnopqrstuv",
+        AgentPubKeyB64::from(creator.clone())
+    );
     let inbox = super::load_dna("conversation").await;
     let mut cells = Vec::new();
     for (i, agent) in agents.into_iter().enumerate() {

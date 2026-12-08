@@ -22,7 +22,10 @@ async fn only_the_invited_join_a_chat() {
     let mut conductors = SweetConductorBatch::standard(2).await;
     let ann = SweetAgents::one(conductors[0].keystore()).await;
     let bob = SweetAgents::one(conductors[1].keystore()).await;
-    let seed = format!("{}.direct.abcdefghijklmnopqrstuv", AgentPubKeyB64::from(ann.clone()));
+    let seed = format!(
+        "{}.direct.abcdefghijklmnopqrstuv",
+        AgentPubKeyB64::from(ann.clone())
+    );
     let inbox = common::load_dna("conversation").await;
     let app = "sp".to_string();
     conductors[0]
@@ -58,7 +61,10 @@ async fn only_the_invited_join_a_chat() {
         .call(&cell.zome("messages"), "admit", bob.clone())
         .await;
     conductors[1]
-        .create_clone_cell(&app, join(&seed, inbox.role(), Some(std::sync::Arc::new(proof))))
+        .create_clone_cell(
+            &app,
+            join(&seed, inbox.role(), Some(std::sync::Arc::new(proof))),
+        )
         .await
         .expect("Ann's admission lets Bob in");
 }

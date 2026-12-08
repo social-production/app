@@ -12,7 +12,10 @@ pub struct Block {
     pub agent: AgentPubKey,
 }
 
-pub fn validate_create(block: &Block, action: &TypedAction<CreateData>) -> ExternResult<ValidateCallbackResult> {
+pub fn validate_create(
+    block: &Block,
+    action: &TypedAction<CreateData>,
+) -> ExternResult<ValidateCallbackResult> {
     if &block.agent == action.author() {
         return invalid("you can't block yourself");
     }
