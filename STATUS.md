@@ -201,9 +201,14 @@ frames under `project/*.dc.html`).
   disabled, `AppError::DuplicateCellId` blocks the real join later), and admissions only loaded
   with the invitations list, so reloading onto a chat page would have locked it. `resolveCell`
   now looks the admission up in the inbox first and, with none, refuses in the app ("This chat
-  needs an invitation…") instead of joining. Not yet tried on a local seed.
-- Still to do before "launch": try that and the B6 UI at 390px on a local seed; the desktop's
-  Stripe polling (no reset).
+  needs an invitation…") instead of joining. **Local seed:** `messages.mjs` passes (DMs, groups,
+  invited joins), and an outsider opening a group's link gets no clone (Messages ignores a chat it
+  doesn't list) and can still start chats afterwards.
+- **Lesson (local seeds):** the dev founders' first log-ins are restores and only work while the
+  people index is empty. Once anyone else has signed up, a founder with no profile gets "No account
+  with this phrase" (ADR 0128, same on main). Sign the founders in first, or restart the seed.
+- Still to do before "launch": the B6 UI at 390px on a local seed; the desktop's Stripe polling
+  (no reset).
 
 ## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
 - **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the
