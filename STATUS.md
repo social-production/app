@@ -183,6 +183,20 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-08, ~6:20 pm Melbourne): asset polish and the in-app payment window live (PR #449, merged 6:13 pm, no reset)
+- Borrowers see asset names on their Assets tab; purchases list per purchaser; Russian for the
+  holding set-up guides. Donate opens the body's Stripe or PayPal page in an app window
+  (`native/src/pay.rs`, providers' https pages only) or a browser pop-up, with a six-character
+  donation code (ADR 0140 item 2).
+- Checked: CI green; scenarios `asset_funds`, `asset_requests`, `loans` pass locally
+  (`asset_requests` once timed out on a zome-call nonce under load, then passed); live UI build
+  is new, sign-up loads with no page errors, seed `/readyz` 200. `tests/e2e/demo-assets.mjs` not
+  yet run against a local seed.
+- In flight: PR #450 (private events borrow as "A private event"; organizer-run events approve
+  at once; owner's answers 8 Dec). `claude/launch-dna`: blocking UI (B2) and chat admissions
+  (B3) committed, not yet compiled or scenario-tested; ADR 0140 now seals a body's Stripe key to
+  its purchasers on every full node (LAUNCH B7, reset).
+
 ## Update (2026-12-08, ~4:55 pm Melbourne): payment options live (PR #447, merged 4:48 pm, no reset)
 - UI live 4:48 pm. Smoked live as maya_k at 390 dark: the set-up guide's form shows the four payment
   fields and refuses a non-Stripe address in the Stripe field. The body page and Donate need an
