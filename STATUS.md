@@ -183,6 +183,15 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-09, Melbourne): distribution rework pending a mockup (`claude/launch-dna`)
+- Owner (9 Dec): the plan can't know quantities. The plan only picks the method; during Activity,
+  people register what was made from the + menu ("Produced for distribution": photo, amount and
+  unit, use-by), members vote to confirm it, confirmed batches add to a shared stock per item, and
+  each hand-out gives out what's in stock at its start. The quantity-in-plan build below is
+  superseded once this is approved.
+- Mockup: https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq. Open questions on it: one list or
+  one per item, one draw or one per item, use-by handling, who can register a batch.
+
 ## Update (2026-12-09, Melbourne): distribution by standing list and hand-outs (`claude/launch-dna`, reset, not merged)
 - Owner (9 Dec): the rule is agreed in the Distribution Plan phase, but things are given out at
   hand-outs. Production can take many activities, so "Activity started" isn't the moment. Interest is
