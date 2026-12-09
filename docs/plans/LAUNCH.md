@@ -216,7 +216,7 @@ dev network now, shipped with the launch reset.
   https://claude.ai/artifact/LeWUKdxsAYNN6eqEQQU4Y3. Blocking needs a new private entry, so it
   ships with the launch reset (§3); terms and the Leave page need none. Gap: the seed keeps a
   deactivated browser account's keys and chats.
-- Service members can decline a request (done 2 Dec, #398; askers could already cancel).
+- Service members can decline a request (done 2 Dec, #398; removed again 10 Dec at the owner's request: requests stay open until planned, ADR 0113; askers can still cancel).
 - The weekly vouch limit fits a group joining at once. **Checked 2 Dec: it fits.** The cap is 5
   vouches per person per 30 days (`sp_governance::VOUCH_CAP`), and Full takes 2. Four founders
   make 10 people Full; those 10 can vouch 50 more at once, so a group of 30–40 is all Full in two

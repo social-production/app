@@ -141,8 +141,8 @@ if (!(await card.count())) {
 // A highlighted request opens by itself; a click on its summary would fold it shut again.
 if ((await card.getAttribute('open')) === null) await card.locator('summary').click();
 await card.getByRole('button', { name: 'Plan request' }).waitFor({ timeout: 60_000 });
-// ADR 0113: no conversation until someone plans it. Members may decline (LAUNCH.md §7, #398).
-assert.equal(await card.getByRole('button', { name: 'Decline' }).count(), 1, 'members can decline');
+// ADR 0113: no conversation until someone plans it, and nobody declines (owner, 2026-12-10).
+assert.equal(await card.getByRole('button', { name: 'Decline' }).count(), 0, 'no Decline');
 assert.equal(await card.getByRole('link', { name: 'Open conversation' }).count(), 0, 'no chat yet');
 await card.getByRole('button', { name: 'Plan request' }).click();
 await bob.screenshot({ path: `${out}/phone390-collective-plan.png` });

@@ -987,7 +987,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `region.css`: Region's place line under the feed tabs (Polish Pass mockups).
 - `regionsettings.css`: Owner's fix 3d (2026-11-17): Settings › Regional's place and distance sheets, in the approved Region sheet's style. Sheets are portaled outside `.she…
 - `reportsheet.css`: Reporting (Chats, Search and Reports mockups §4).
-- `requestdecline.css`: A service member declines a request (LAUNCH.md §7):
+- `requestdecline.css`: A request whose time has passed fades on the Requests tab (approved mockup, 2026-12-09).
 - `requestsheet.css`: The Request service sheet: fields sit straight on the sheet, as soft borderless fields like the other modern sheets, not inside a bordered card.
 - `scopeart.css`: ADR 0109: the cover and picture themselves, and the controls that change them.
 - `scopes.css`: A channel's, community's or the Platform's header (Remaining Screens, 3):
