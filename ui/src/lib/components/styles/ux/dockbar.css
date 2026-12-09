@@ -204,7 +204,9 @@
    the phase moves after. Their words stay as names; the dock shows the icons. */
 .shell.shell.shell .dock-capsule.dock-capsule :is(.phase-menu-trigger, .round-plus-button) {
   display: inline-flex;
-  flex: 1 1 0;
+  /* A full cell's width: the capsule shrinks to fit its cells, so a growing 0-basis cell
+     would collapse to nothing. */
+  flex: 0 0 64px;
   align-items: center;
   justify-content: center;
   order: 1;
@@ -282,12 +284,4 @@
 /* A phase with nothing to add has no toolbar: Phase sits straight in the dock. */
 .shell.shell .dock-capsule #detail-participation-actions > .phase-nav-side {
   display: contents;
-}
-
-/* In the shrink-to-fit capsule an icon-only cell (Phase ▾, +) keeps a full tap width
-   instead of collapsing to its icon. */
-.shell.shell .dock-capsule .phase-menu-trigger.phase-menu-trigger,
-.shell.shell .dock-capsule .phase-shift-button.phase-shift-button,
-.shell.shell .dock-capsule .round-plus-button.round-plus-button {
-  min-width: 56px;
 }

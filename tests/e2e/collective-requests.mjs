@@ -117,6 +117,7 @@ await composer.getByRole('button', { name: 'Request', exact: true }).click();
 await cleo.getByRole('radio', { name: /^Requests/, checked: true }).waitFor({ timeout: 120_000 });
 await cleo.locator('.request-card-shell', { hasText: ask }).waitFor({ timeout: 60_000 });
 log('cleo, not a member, sent a request');
+await shots(cleo, `${out}/phone390-requests-mine`);
 
 // Bob (any member) plans it: web's Plan request opens the activity wizard with it filled in.
 const requestsTab = (page) => press(page, /^Requests/, null, 'radio');

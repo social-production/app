@@ -59,8 +59,8 @@ impl Node {
     ) -> anyhow::Result<Session> {
         let mut secret_bytes = [0_u8; CAP_SECRET_BYTES];
         rand::thread_rng().fill_bytes(&mut secret_bytes);
-        let cells = cell_ids(app);
-        self.grant(&cells, &signing_key, secret_bytes.into())
+        let cells = self
+            .grant(&cell_ids(app), &signing_key, secret_bytes.into())
             .await?;
         let token = self.app_token(&app.installed_app_id).await?;
         Ok(Session {
@@ -83,7 +83,7 @@ impl Node {
             .into_iter()
             .filter(|c| dna_hashes.contains(c.dna_hash()))
             .collect();
-        self.grant(&cells, signing_key, cap_secret).await?;
+        let cells = self.grant(&cells, signing_key, cap_secret).await?;
         // New clones (projects, chats) start from the stored coordinator too (ADR 0063).
         Box::pin(self.refresh_coordinators(app, Some(dna_hashes))).await?;
         Ok(cells.len())
@@ -94,7 +94,9 @@ impl Node {
         cells: &[CellId],
         signing_key: &AgentPubKey,
         secret: CapSecret,
-    ) -> anyhow::Result<()> {
+    ) -> anyhow::Result<Vec<CellId>> {
+        let mut granted = Vec::with_capacity(cells.len());
+        let mut failure = None;
         for cell_id in cells {
             let cap_grant = GrantZomeCallCapabilityGrant {
                 tag: "device-session".into(),
@@ -110,10 +112,23 @@ impl Node {
                 cell_id: cell_id.clone(),
                 cap_grant,
             };
-            self.admin(AdminRequest::GrantZomeCallCapability(Box::new(payload)))
-                .await?;
+            // One project or chat cell that will not run must not lock the person out of the
+            // rest: skip it and sign in with the others.
+            match self
+                .admin(AdminRequest::GrantZomeCallCapability(Box::new(payload)))
+                .await
+            {
+                Ok(_) => granted.push(cell_id.clone()),
+                Err(e) => {
+                    tracing::warn!(cell = ?cell_id, error = %e, "skipped a cell that would not take a grant");
+                    failure = Some(e);
+                }
+            }
         }
-        Ok(())
+        match failure {
+            Some(e) if granted.is_empty() => Err(e),
+            _ => Ok(granted),
+        }
     }
 
     /// Single-use, short-lived token to open an app websocket for this app.
@@ -167,8 +182,9 @@ fn cell_ids(app: &AppInfo) -> Vec<CellId> {
         .flatten()
         .filter_map(|cell| match cell {
             CellInfo::Provisioned(c) => Some(c.cell_id.clone()),
-            CellInfo::Cloned(c) => Some(c.cell_id.clone()),
-            CellInfo::Stem(_) => None, // not yet materialised (deferred memproofs)
+            CellInfo::Cloned(c) if c.enabled => Some(c.cell_id.clone()),
+            // Not yet materialised (deferred memproofs), or a clone switched off.
+            CellInfo::Cloned(_) | CellInfo::Stem(_) => None,
         })
         .collect()
 }
