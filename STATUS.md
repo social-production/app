@@ -23,8 +23,7 @@ says how much each person gets; anyone can ask without joining; tabs "Activities
   hand-out takes a durable back; it goes back in stock, the borrower stays ticked off); draw serves
   `left / each`; `take_back` extern. `sp_distribution::check_batch` checks each.
 - **Checked:** `cargo test -p sp_distribution`, clippy -D warnings on project_integrity, governance,
-  scenarios; UI check, lint, sizes, ux-map. New scenario step "lent and returned" written; **not run
-  yet**. Browser walkthrough re-running on a local seed with the new DNA.
+  scenarios; UI check, lint, sizes, ux-map. Scenario `distribution` (with the new "lent and returned" step) **passed** on three nodes. Browser walkthrough re-running on a local seed with the new DNA.
 - **Not done:** right rail "Coming up" doesn't list your list places (needs an agent→claims index;
   left for later); produce isn't in the Assets tables yet (waits for the first holding body).
 
