@@ -1,4 +1,5 @@
 <script lang="ts">
+  import BatchPic from './BatchPic.svelte';
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
@@ -97,8 +98,12 @@
   footer={actions}
   {onClose}
 >
-  <label class="as-field">
-    <span>{t('Photo')}</span>
+  <label class="batch-photo">
+    <BatchPic file={form.photo} big />
+    <span>
+      <b>{form.photo ? t('Change photo') : t('Add a photo')}</b>
+      <small>{t('Show what was made. Optional.')}</small>
+    </span>
     <input
       type="file"
       accept="image/*"

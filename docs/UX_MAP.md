@@ -736,7 +736,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/distribution/`
 
 - `BatchInfoSheet.svelte`: A batch that isn't on a list (mockup screens 5 and 10):
-- `BatchPic.svelte`: A batch's photo as a small tile, or a tinted tile while it loads or when there's none.
+- `BatchPic.svelte`: A batch's photo as a small tile; a crate drawn in the brand colour when there's none, or while it loads.
 - `BatchSheet.svelte`: "Produced for distribution" (mockup screens 4 and 9), from the + menu:
 - `FollowPick.svelte`: "What was made" in the batch form (owner, 9 Dec):
 - `ItemSheet.svelte`: One batch's sheet, opened from its row under the Activity calendar (ADR 0141, owner 9 Dec):

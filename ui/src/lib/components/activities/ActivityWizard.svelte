@@ -153,6 +153,13 @@
           stages={planStages}
           onChange={(next) => (form = next)}
         />
+        {#if form.planStage?.startsWith('distribution:')}
+          <p class="helper-copy">
+            {t(
+              'A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then.',
+            )}
+          </p>
+        {/if}
       {:else if step.type === 'who'}
         {#if session}<p class="helper-copy">
             {t('Leave it as Players for a session anyone can join.')}

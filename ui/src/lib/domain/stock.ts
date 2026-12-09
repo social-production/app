@@ -152,10 +152,9 @@ export function itemLine(s: StockItem, methodLabel: (r: ShareRule) => string): s
       : b.from !== null
         ? t('from {name}', { name: b.from.name })
         : '';
-  const parts = [amountLabel(left, b.unit), b.method ? methodLabel(b.method) : '', how];
-  if (s.view && s.view.rule !== 'commons') {
-    parts.push(t('{n} on the list', { n: s.view.waiting }));
-  }
+  const parts = [amountLabel(left, b.unit)];
+  if (s.view && s.view.rule !== 'commons') parts.push(t('{n} waiting', { n: s.view.waiting }));
+  parts.push(b.method ? methodLabel(b.method) : '', how);
   return parts.filter(Boolean).join(' · ');
 }
 

@@ -94,4 +94,8 @@ export const part63: Record<string, string> = {
   'Pick-up': 'Получение',
   'You’re #{n} on the list': 'Вы №{n} в списке',
   'Ask for one': 'Попросить',
+  'Show what was made. Optional.': 'Покажите, что сделано. Необязательно.',
+  'A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then.':
+    'Сессия на этапе распределения — это раздача: её роли обслуживают пункт, а люди из списков забирают то, что есть в запасе.',
+  '{n} waiting': 'ждут: {n}',
 };
