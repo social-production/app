@@ -26,6 +26,8 @@ export interface Batch {
   method: ShareRule | '';
   to: { project: string; seed: string; name: string; service: boolean } | null;
   from: { project: string; seed: string; name: string; batch: string } | null;
+  /** The earlier batch whose waiting list moves onto this one when it runs out. */
+  follows: string | null;
 }
 
 export type StockStatus =
@@ -95,6 +97,8 @@ export interface BatchForm {
   method: ShareRule | '';
   to: { id: string; name: string } | null;
   service: boolean;
+  /** An earlier batch of the same thing; null for something new. */
+  follows: string | null;
 }
 
 export function emptyBatchForm(methods: ShareRule[]): BatchForm {
@@ -107,6 +111,7 @@ export function emptyBatchForm(methods: ShareRule[]): BatchForm {
     method: methods.length === 1 ? (methods[0] ?? '') : '',
     to: null,
     service: false,
+    follows: null,
   };
 }
 
@@ -152,4 +157,13 @@ export function itemLine(s: StockItem, methodLabel: (r: ShareRule) => string): s
     parts.push(t('{n} on the list', { n: s.view.waiting }));
   }
   return parts.filter(Boolean).join(' · ');
+}
+
+/** Batches a new one may follow: in stock (or gone off) and shared by a method with a list. */
+export function followable(items: StockItem[]): StockItem[] {
+  return items.filter(
+    (s) =>
+      (s.status === 'in-stock' || s.status === 'gone-off') &&
+      ['first_come', 'lottery', 'equal_shares'].includes(s.batch.method),
+  );
 }

@@ -1,24 +1,24 @@
-//! Missing out moves you to the next batch of the same thing (owner, 9 Dec; ADR 0142). When a
-//! batch runs out (or a member marks it gone off) with people still on its list, they are on
-//! the list of the next batch of the same item and unit, keeping when they joined, so a first
-//! come queue serves them first. What counts is the state when a hand-out starts, so a draw
-//! never changes once made.
+//! Missing out moves you to the next batch (owner, 9 Dec; ADR 0142). Whoever registers a batch
+//! may say it follows an earlier one of the same thing. When the earlier batch runs out (or a
+//! member marks it gone off) with people still on its list, they are on the new batch's list,
+//! keeping when they joined, so a first come queue serves them first. What counts is the state
+//! when a hand-out starts, so a draw never changes once made.
 
 use hdk::prelude::*;
 use project_integrity::ProposalKind;
-use sp_distribution::keeps_list;
 
 use crate::distribution as list;
 use crate::reads;
 use crate::stock::{self, Shared};
 use crate::ticks::{self, Tick};
 
-/// A batch of the same thing in stock.
+/// How far back a chain of batches is followed.
+const CHAIN_MAX: usize = 24;
+
+/// A batch in the chain.
 struct Kin {
     hash: ActionHash,
-    since: Timestamp,
     amount: u32,
-    list: bool,
     /// When a member marked it gone off.
     gone_at: Option<Timestamp>,
     claims: Vec<Link>,
@@ -26,10 +26,26 @@ struct Kin {
 }
 
 impl Kin {
-    fn ticks_before(&self, cutoff: Timestamp) -> Vec<&Tick> {
+    fn load(hash: &ActionHash, s: &Shared, ticks: &[Tick]) -> ExternResult<Kin> {
+        let gone_at = if s.gone_off {
+            stock::use_by_check(hash)?.map(|(_, _, at)| at)
+        } else {
+            None
+        };
+        Ok(Kin {
+            hash: hash.clone(),
+            amount: s.batch.amount,
+            gone_at,
+            claims: list::claims(hash)?,
+            ticks: ticks.iter().filter(|t| &t.batch == hash).cloned().collect(),
+        })
+    }
+
+    fn ticks_before(&self, cutoff: Timestamp) -> Vec<Tick> {
         self.ticks
             .iter()
             .filter(|t| t.stands() && t.at < cutoff)
+            .cloned()
             .collect()
     }
 
@@ -40,98 +56,77 @@ impl Kin {
     }
 }
 
-fn key(item: &str, unit: &str) -> (String, String) {
-    (item.trim().to_lowercase(), unit.trim().to_lowercase())
-}
-
-/// Every batch in stock with the same item and unit as `d`, `batch` included, oldest first.
+/// A batch and the batches it follows, newest first. Only the first batch in stock that
+/// follows a batch takes its list on.
 pub struct Family(Vec<Kin>);
 
 impl Family {
     pub fn load(batch: &ActionHash, d: &Shared, ticks: &[Tick]) -> ExternResult<Family> {
-        let want = key(&d.batch.item, &d.batch.unit);
-        let mut out = Vec::new();
+        let mut follows: Vec<(Timestamp, ActionHash, ActionHash)> = Vec::new();
         for p in reads::proposals()? {
-            let ProposalKind::Batch(b) = &p.entry.kind else {
-                continue;
-            };
-            if key(&b.item, &b.unit) != want {
-                continue;
+            if let ProposalKind::Batch(b) = &p.entry.kind {
+                if let Some(parent) = &b.follows {
+                    follows.push((p.at, p.hash.clone(), parent.clone()));
+                }
             }
-            let Some(s) = (if &p.hash == batch {
-                Some(Shared {
-                    batch: d.batch.clone(),
-                    ..*d
-                })
-            } else {
-                stock::shared(&p.hash)?
-            }) else {
-                continue;
-            };
-            let gone_at = if s.gone_off {
-                stock::use_by_check(&p.hash)?.map(|(_, _, at)| at)
-            } else {
-                None
-            };
-            out.push(Kin {
-                claims: list::claims(&p.hash)?,
-                ticks: ticks
-                    .iter()
-                    .filter(|t| t.batch == p.hash)
-                    .cloned()
-                    .collect(),
-                hash: p.hash,
-                since: s.since,
-                amount: s.batch.amount,
-                list: keeps_list(s.rule),
-                gone_at,
-            });
         }
-        out.sort_by_key(|k| (k.since, k.hash.clone()));
-        Ok(Family(out))
+        follows.sort();
+        let mut chain = vec![Kin::load(batch, d, ticks)?];
+        let (mut child, mut since, mut parent) = (batch.clone(), d.since, d.batch.follows.clone());
+        while let Some(up) = parent {
+            if chain.len() >= CHAIN_MAX || chain.iter().any(|k| k.hash == up) {
+                break;
+            }
+            let mut first = None;
+            for (_, h, _) in follows.iter().filter(|(_, _, p)| p == &up) {
+                if h == &child || stock::shared(h)?.is_some() {
+                    first = Some(h.clone());
+                    break;
+                }
+            }
+            let Some(s) = stock::shared(&up)?.filter(|s| s.since <= since) else {
+                break;
+            };
+            if first.as_ref() != Some(&child) {
+                break;
+            }
+            chain.push(Kin::load(&up, &s, ticks)?);
+            (child, since, parent) = (up, s.since, s.batch.follows.clone());
+        }
+        Ok(Family(chain))
     }
 
-    /// `batch`'s own claims, plus those carried onto it at `cutoff`: still waiting on an
-    /// earlier batch that was done by then, when `batch` is the next one not done.
-    pub fn claims_at(&self, batch: &ActionHash, cutoff: Timestamp) -> Vec<Link> {
-        let Some(me) = self.0.iter().find(|k| &k.hash == batch) else {
-            return Vec::new();
-        };
-        let mut out = me.claims.clone();
-        for e in self
-            .0
-            .iter()
-            .filter(|e| e.since < me.since && e.done(cutoff))
-        {
-            let next = self
-                .0
-                .iter()
-                .find(|k| k.since > e.since && k.list && !k.done(cutoff));
-            if next.map(|k| &k.hash) != Some(batch) {
-                continue;
+    /// The batch's own claims, plus whoever was still waiting when each batch before it was
+    /// done, as things stood at `cutoff`.
+    pub fn claims_at(&self, cutoff: Timestamp) -> Vec<Link> {
+        let mut carried: Vec<Link> = Vec::new();
+        for (i, k) in self.0.iter().enumerate().rev() {
+            let mut all = k.claims.clone();
+            all.append(&mut carried);
+            let all = earliest_each(all);
+            if i == 0 {
+                return all;
             }
-            let before: Vec<Tick> = e.ticks_before(cutoff).into_iter().cloned().collect();
-            out.extend(
-                list::waiting(&e.claims, &before, None)
+            if k.done(cutoff) {
+                let before = k.ticks_before(cutoff);
+                carried = list::waiting(&all, &before, None)
                     .into_iter()
                     .filter(|c| c.timestamp < cutoff)
-                    .cloned(),
-            );
+                    .cloned()
+                    .collect();
+            }
         }
-        earliest_each(out)
+        Vec::new()
     }
 
-    /// Every batch in the family: leaving one list leaves them all.
+    /// The batch and those it follows: leaving its list leaves theirs too.
     pub fn hashes(&self) -> impl Iterator<Item = &ActionHash> {
         self.0.iter().map(|k| &k.hash)
     }
 }
 
 /// A batch's list with whoever was carried onto it (`carry`), as it stood at a time.
-pub struct Pool {
-    family: Family,
-    batch: ActionHash,
-}
+pub struct Pool(Family);
 
 impl Pool {
     /// The batch's list with its family, and the batch's own ticks.
@@ -142,15 +137,11 @@ impl Pool {
             .filter(|t| &t.batch == batch)
             .cloned()
             .collect();
-        let pool = Pool {
-            family: Family::load(batch, d, &everything)?,
-            batch: batch.clone(),
-        };
-        Ok((pool, own))
+        Ok((Pool(Family::load(batch, d, &everything)?), own))
     }
 
     pub fn at(&self, cutoff: Timestamp) -> Vec<Link> {
-        self.family.claims_at(&self.batch, cutoff)
+        self.0.claims_at(cutoff)
     }
 }
 

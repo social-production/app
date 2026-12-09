@@ -40,6 +40,7 @@ interface BatchWire {
   method: string;
   to: { project: RefWire; name: string; service: boolean } | null;
   from: { project: RefWire; name: string; batch: ActionHash } | null;
+  follows: ActionHash | null;
 }
 
 interface ArrivalWire {
@@ -83,6 +84,7 @@ function batchOf(w: BatchWire): Batch {
       name: w.from.name,
       batch: hashToString(w.from.batch),
     },
+    follows: w.follows ? hashToString(w.follows) : null,
   };
 }
 
@@ -208,6 +210,7 @@ export async function proposeBatch(here: Here, f: BatchForm, photo: string | nul
           }
         : null,
     from,
+    follows: !from && f.follows ? stringToHash(f.follows) : null,
   });
   const id = await governance<ActionHash>(here.id, 'propose', { Batch: wire(f.method, null) });
   if (f.to && f.method === 'deliver') {

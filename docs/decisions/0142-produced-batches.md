@@ -29,11 +29,14 @@ produced. Much of it also goes to other projects (warehouses), not straight to p
   (`ProposalKind::Arrival`, owner 9 Dec: arrival is voted); once it passes, the delivery is in
   stock there. Until then both projects show "On the way"; nothing expires (owner: members
   chase it up).
-- **Missing out carries over (owner, 9 Dec).** When a batch runs out or is marked gone off with
-  people still on its list, they are on the list of the next batch of the same item and unit
-  (`carry.rs`), keeping when they joined, so a first come queue serves them first. Only what
+- **Missing out carries over (owner, 9 Dec).** Registering a batch, a member picks "More
+  Veggie boxes · 8 Dec" (an earlier batch in stock whose method keeps a list) or "Something
+  new"; the form says the people still waiting will move over (`Batch.follows`). When the
+  earlier batch runs out or is marked gone off with people still on its list, they are on the
+  new batch's list (`carry.rs`), keeping when they joined, so a first come queue serves them
+  first. Only the first batch in stock that follows a batch takes its list on, and only what
   stood when a hand-out started counts, so a draw never changes once made. Leaving a list also
-  leaves the earlier lists that carried you onto it.
+  leaves the earlier lists that moved you onto it.
 
 ## Consequences
 - Project reset (integrity change), on the launch branch.
@@ -42,5 +45,4 @@ produced. Much of it also goes to other projects (warehouses), not straight to p
   leave it. To tidy later.
 - Cross-project delivery has no scenario yet; the single-project flow does
   (`tests/scenarios/tests/distribution.rs`).
-- "Same thing" means the same item name and unit, ignoring case and spaces; a batch named
-  differently starts its own list.
+- People move only along batches someone linked when registering; names are never matched.

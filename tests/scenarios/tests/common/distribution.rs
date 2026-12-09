@@ -25,6 +25,7 @@ pub struct Batch {
     pub method: String,
     pub to: Option<()>,
     pub from: Option<()>,
+    pub follows: Option<ActionHash>,
 }
 
 /// The `Plan` mirror plus its distribution rule.
@@ -155,6 +156,7 @@ pub fn boxes(method: &str, use_by: Option<i64>) -> Propose {
         method: method.into(),
         to: None,
         from: None,
+        follows: None,
     })
 }
 

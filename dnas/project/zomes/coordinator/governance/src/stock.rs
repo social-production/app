@@ -140,6 +140,11 @@ pub fn file(batch: Batch) -> ExternResult<Option<ActionHash>> {
         if !methods.contains(&batch.method) {
             return Err(guest("Pick one of the ways the distribution plan allows."));
         }
+        if let Some(earlier) = &batch.follows {
+            if batch_of(earlier)?.is_none() {
+                return Err(guest("It can only follow a batch of this project."));
+            }
+        }
         return Ok(None);
     };
     for p in reads::proposals()? {

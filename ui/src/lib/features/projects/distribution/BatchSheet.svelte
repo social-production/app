@@ -11,11 +11,14 @@
     batchReady,
     emptyBatchForm,
     type BatchForm,
+    type StockItem,
   } from '#lib/domain/stock.ts';
   import { explain } from '#lib/services/errors.ts';
   import { searchProjects } from '#lib/services/links.ts';
   import { putScopeImage } from '#lib/services/scopeImages.ts';
   import { proposeBatch, type Here } from '#lib/services/stock.ts';
+
+  import FollowPick from './FollowPick.svelte';
 
   import '#lib/components/styles/ux/assetsheet.css';
 
@@ -28,11 +31,22 @@
     open: boolean;
     here: Here;
     methods: ShareRule[];
+    /** Batches the new one may follow (`followable`). */
+    earlier: StockItem[];
     onClose: () => void;
     onDone: () => void;
   }
 
-  let { open, here, methods, onClose, onDone }: Props = $props();
+  let { open, here, methods, earlier, onClose, onDone }: Props = $props();
+
+  /** More of something in stock: same item and unit, its method if the plan still allows it. */
+  function pick(s: StockItem | null): void {
+    form.follows = s?.id ?? null;
+    if (!s) return void (form.item = '');
+    form.item = s.batch.item;
+    form.unit = s.batch.unit;
+    if (s.batch.method && methods.includes(s.batch.method)) form.method = s.batch.method;
+  }
 
   let form = $state<BatchForm>(emptyBatchForm([]));
   let query = $state('');
@@ -91,13 +105,18 @@
       onchange={(e) => (form.photo = e.currentTarget.files?.[0] ?? null)}
     />
   </label>
-  <label class="as-field"
-    ><span>{t('What')}</span><input
-      bind:value={form.item}
-      maxlength={ITEM_MAX}
-      placeholder={t('Veggie boxes')}
-    /></label
-  >
+  {#if earlier.length > 0}
+    <FollowPick {earlier} follows={form.follows} onPick={pick} />
+  {/if}
+  {#if form.follows === null}
+    <label class="as-field"
+      ><span>{t('What')}</span><input
+        bind:value={form.item}
+        maxlength={ITEM_MAX}
+        placeholder={t('Veggie boxes')}
+      /></label
+    >
+  {/if}
   <div class="as-dates">
     <label class="as-field"
       ><span>{t('Amount')}</span><input bind:value={form.amount} inputmode="numeric" /></label

@@ -95,15 +95,13 @@ pub fn claim(batch: ActionHash) -> ExternResult<ActionHash> {
     create_link(batch, me, LinkTypes::Claims, ())
 }
 
-/// Leave a batch's list (the app asks first), and any earlier batch of the same thing whose
-/// list carried you onto it (`carry`).
+/// Leave a batch's list (the app asks first), and those of the batches it follows, whose lists
+/// carried you onto it (`carry`).
 pub fn withdraw(batch: ActionHash) -> ExternResult<()> {
     let mut lists = vec![batch.clone()];
     if let Some(d) = stock::shared(&batch)? {
         let family = Family::load(&batch, &d, &ticks(&hand_outs()?)?)?;
         lists = family.hashes().cloned().collect();
-        let mine = lists.iter().position(|h| h == &batch).map_or(0, |i| i + 1);
-        lists.truncate(mine);
     }
     for list in lists {
         for link in my_waiting(&list)? {

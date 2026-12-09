@@ -196,8 +196,9 @@ the-quantity build from the night before, per the owner's mockup v4
   boundaries, sizes, ux-map; StockCard and the three sheets at 390px light and dark on a
   throwaway harness page with sample data (removed). Scenario `distribution.rs`: see below.
 - **Not covered:** cross-project delivery has no scenario; not seen on a real node.
-- **Owner's answers (9 Dec), built:** whoever misses out moves to the next batch of the same
-  item and unit (`carry.rs`, scenario step "next batch"); "It arrived" opens a members' vote
+- **Owner's answers (9 Dec), built:** registering a batch picks "More <earlier item>" or
+  "Something new"; whoever is still waiting on the earlier one when it runs out moves onto it
+  (`Batch.follows`, `carry.rs`, scenario step "next batch"); "It arrived" opens a members' vote
   (`ProposalKind::Arrival`; no scenario, it needs two projects).
 
 ## Update (2026-12-09, Melbourne): distribution rework pending a mockup (`claude/launch-dna`)

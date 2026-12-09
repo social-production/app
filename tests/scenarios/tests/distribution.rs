@@ -9,7 +9,7 @@ use sp_governance::plans::PlanKind;
 mod common;
 
 use common::distribution::{
-    agent, boxes, hand_out, methods, node_of, pass, plan, view, DisputeInput, GiveInput, RoleInput,
+    agent, boxes, hand_out, methods, node_of, pass, plan, view, Propose, DisputeInput, GiveInput, RoleInput,
     UseByInput, View,
 };
 use common::net::Net;
@@ -181,7 +181,7 @@ async fn a_hand_out_draws_from_the_list_and_ticks_people_off() {
         "only a hand-out ticks people off"
     );
     ticks_and_disputes(&net, &at, &order).await;
-    step("next batch", next_batches(&net, &order[2])).await;
+    step("next batch", next_batches(&net, &id, &order[2])).await;
     net.shut_down().await;
 }
 
@@ -260,12 +260,14 @@ async fn disputed_then_self_ticked(
     );
 }
 
-/// Whoever missed out is on the next batch of the same thing without asking (ADR 0142); a
+/// Whoever missed out is on the list of a batch that follows it, without asking (ADR 0142); a
 /// batch past its use-by date is marked gone off, and its list closes.
-async fn next_batches(net: &Net, missed: &AgentPubKey) {
-    let next: ActionHash = net
-        .call(1, "governance", "propose", boxes("lottery", None))
-        .await;
+async fn next_batches(net: &Net, first: &ActionHash, missed: &AgentPubKey) {
+    let mut follows = boxes("lottery", None);
+    if let Propose::Batch(b) = &mut follows {
+        b.follows = Some(first.clone());
+    }
+    let next: ActionHash = net.call(1, "governance", "propose", follows).await;
     net.settle().await;
     pass(net, &next).await;
     let carried = view(net, node_of(net, missed), &next).await;

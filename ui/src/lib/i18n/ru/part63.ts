@@ -11,8 +11,6 @@ export const part63: Record<string, string> = {
   'Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked.':
     'Доставки остаются здесь, пока участники не проголосуют, что они прибыли, чтобы оба проекта видели, чего не хватает. Затем они попадают в запасы этого проекта и делятся так, как вы выбрали.',
   'Did it arrive? {what}': 'Прибыло? {what}',
-  'If it runs out first, you move to the next batch of the same thing.':
-    'Если закончится раньше, вы перейдёте в список следующей партии того же продукта.',
   'Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}.':
     'Участники подтверждают, что это прибыло от {name}. Затем это в запасах здесь и распределяется так: {method}.',
   'Delivery service': 'Служба доставки',
@@ -85,4 +83,12 @@ export const part63: Record<string, string> = {
   '{n} on the list': 'в списке: {n}',
   '{n} on the way': 'в пути: {n}',
   '⚑ Past use-by': '⚑ Срок истёк',
+  'What was made': 'Что сделано',
+  'More {item}': 'Ещё: {item}',
+  'Something new': 'Что-то новое',
+  'It starts its own list.': 'У этого будет свой список.',
+  'The {n} people still waiting for {item} move onto this one’s list once it runs out, keeping their place.':
+    'Когда «{item}» закончится, ожидающие ({n}) перейдут в список этой партии и сохранят своё место.',
+  'Anyone still waiting for {item} when it runs out moves onto this one’s list.':
+    'Все, кто ещё будет ждать «{item}», когда оно закончится, перейдут в список этой партии.',
 };

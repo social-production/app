@@ -57,6 +57,9 @@ pub struct Batch {
     pub method: String,
     pub to: Option<Destination>,
     pub from: Option<Source>,
+    /// An earlier batch of the same thing: whoever is still waiting on it when it runs out moves
+    /// onto this one (owner, 9 Dec). The coordinator checks it is a batch here.
+    pub follows: Option<ActionHash>,
 }
 
 impl Batch {

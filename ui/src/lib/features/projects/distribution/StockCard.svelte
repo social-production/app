@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { ruleLabel, shareWhen, type ShareRule } from '#lib/domain/distribution.ts';
-  import { amountLabel, itemLabel, pastUseBy } from '#lib/domain/stock.ts';
+  import { amountLabel, followable, itemLabel, pastUseBy } from '#lib/domain/stock.ts';
   import { cachedPerson } from '#lib/services/people.ts';
   import type { Here } from '#lib/services/stock.ts';
 
@@ -190,6 +190,7 @@
   open={stock.registering}
   {here}
   methods={stock.methods}
+  earlier={followable(stock.items)}
   onClose={() => (stock.registering = false)}
   onDone={() => ((stock.registering = false), void stock.load())}
 />
