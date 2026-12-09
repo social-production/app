@@ -200,6 +200,8 @@ the-quantity build from the night before, per the owner's mockup v4
   "Something new"; whoever is still waiting on the earlier one when it runs out moves onto it
   (`Batch.follows`, `carry.rs`, scenario step "next batch"); "It arrived" opens a members' vote
   (`ProposalKind::Arrival`; no scenario, it needs two projects).
+- **Verified 9 Dec (after follows):** scenario `distribution.rs` passed (3 nodes, 28 min,
+  including "next batch"); clippy `-D warnings` on governance, project_integrity and scenarios.
 
 ## Update (2026-12-09, Melbourne): distribution rework pending a mockup (`claude/launch-dna`)
 - Owner (9 Dec): the plan can't know quantities. The plan only picks the method; during Activity,
