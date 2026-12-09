@@ -185,7 +185,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: android
-      - name: Upload (signed builds only: Android won't install an unsigned APK)
+      - name: Upload (signed builds only, since Android will not install an unsigned APK)
         if: env.SIGNED == 'true'
         run: |
           gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
