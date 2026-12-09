@@ -33,7 +33,6 @@ concurrency:
 env:
   VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
   CARGO_PROFILE_RELEASE_DEBUG: "0"
-  TAURI_CLI: "@tauri-apps/cli@2.12.6"
 
 jobs:
   bundle:
@@ -81,6 +80,9 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           shared-key: android
+      # The Tauri CLI is a root devDependency: Xcode's build phase calls `npm run tauri`. npm runs
+      # it from the repository root, and Tauri finds native/ from there.
+      - run: npm ci --ignore-scripts --workspaces=false
       - name: Number this build
         run: bash scripts/phone-version.sh "${{ github.run_number }}"
       - name: Signing key (when the owner has added it)
@@ -103,8 +105,7 @@ jobs:
             ln -sf "$bin/llvm-ranlib" "$RUNNER_TEMP/ndk-shims/$t-ranlib"
           done
           export PATH="$RUNNER_TEMP/ndk-shims:$PATH"
-          cd native
-          npx --yes "$TAURI_CLI" android build --ci --apk --aab --target aarch64 armv7 x86_64
+          npm run tauri -- android build --ci --apk --aab --target aarch64 armv7 x86_64
       - name: Collect
         run: |
           mkdir -p out
@@ -137,27 +138,27 @@ jobs:
         with:
           shared-key: ios
       - run: brew install xcodegen
+      # The Tauri CLI is a root devDependency: Xcode's build phase calls `npm run tauri`. npm runs
+      # it from the repository root, and Tauri finds native/ from there.
+      - run: npm ci --ignore-scripts --workspaces=false
       - name: Number this build
         run: bash scripts/phone-version.sh "${{ github.run_number }}"
       - name: The Xcode project
-        working-directory: native
         env:
           # Tauri won't generate the project without a team; a simulator build doesn't sign,
           # so a placeholder does until the owner's team ID is a repository variable.
           APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM || '0000000000' }}
         run: |
           # Generated each build: it needs a Mac, and the owner has none (ADR 0143).
-          npx --yes "$TAURI_CLI" ios init --ci
-          npx --yes "$TAURI_CLI" icon icons/icon.png --ios-color "#ffffff"
+          npm run tauri -- ios init --ci
+          npm run tauri -- icon native/icons/icon.png --ios-color "#ffffff"
       - name: Build for the simulator (no signing)
         if: env.SIGNED != 'true'
-        working-directory: native
         env:
           APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM || '0000000000' }}
-        run: npx --yes "$TAURI_CLI" ios build --ci --target aarch64-sim
+        run: npm run tauri -- ios build --ci --target aarch64-sim
       - name: Build, sign and upload to App Store Connect
         if: env.SIGNED == 'true'
-        working-directory: native
         env:
           APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM }}
           IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
@@ -169,8 +170,8 @@ jobs:
           mkdir -p ~/private_keys
           echo "${{ secrets.APPLE_API_PRIVATE_KEY }}" > ~/private_keys/AuthKey_$APPLE_API_KEY.p8
           export APPLE_API_KEY_PATH=~/private_keys/AuthKey_$APPLE_API_KEY.p8
-          npx --yes "$TAURI_CLI" ios build --ci --target aarch64 --export-method app-store-connect
-          ipa=$(find gen/apple/build -name '*.ipa' | head -1)
+          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect
+          ipa=$(find native/gen/apple/build -name '*.ipa' | head -1)
           xcrun altool --upload-app --type ios --file "$ipa" \
             --apiKey "$APPLE_API_KEY" --apiIssuer "$APPLE_API_ISSUER"
 
