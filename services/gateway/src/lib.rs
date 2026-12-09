@@ -3,6 +3,7 @@
 
 mod auth;
 mod config;
+mod dev_accounts;
 mod hex;
 mod node;
 mod notices;
@@ -30,6 +31,7 @@ pub async fn serve(
     let node = Box::pin(node::Node::start(&config, passphrase)).await?;
     tokio::spawn(background(node.clone(), config.happ_path.clone()));
     let store = store::Store::open(&config.data_dir).await?;
+    Box::pin(dev_accounts::create(&node, &store, &config.happ_path)).await?;
     // The UI's origin names this gateway to the push services (ADR 0108).
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
     let listeners = notices::Listeners::default();

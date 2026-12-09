@@ -5,10 +5,12 @@
 //! to their list (`announced.rs`), so new installs can still find people if Railway's
 //! bootstrap is gone.
 
+#[cfg(desktop)]
 use std::net::{Ipv4Addr, SocketAddr};
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 
+#[cfg(desktop)]
 use kitsune2_bootstrap_srv::{BootstrapSrv, Config};
 use serde::{Deserialize, Serialize};
 
@@ -38,10 +40,16 @@ pub struct HelpState {
     pub announce: Option<Server>,
 }
 
+/// The running server: none on phones, which never run one (ADR 0143).
+#[cfg(desktop)]
+type Srv = BootstrapSrv;
+#[cfg(mobile)]
+type Srv = ();
+
 struct Helping {
     state: HelpState,
     /// Kept alive for the app's lifetime: dropping it stops the server.
-    _server: Mutex<Option<BootstrapSrv>>,
+    _server: Mutex<Option<Srv>>,
 }
 
 static HELPING: OnceLock<Helping> = OnceLock::new();
@@ -129,9 +137,16 @@ fn own(port: u16, public_relay: &str) -> Server {
     }
 }
 
+/// Phones don't run the server (ADR 0143).
+#[cfg(mobile)]
+fn serve(_port: u16) -> Result<Srv, String> {
+    Err("Only the desktop app can help the network this way.".into())
+}
+
 /// Kitsune's bootstrap server and its relay on every IPv4 address at `port` (0: any free
 /// one). It starts its own threads and runtime; started from a plain thread, since it
 /// blocks on its runtime while binding.
+#[cfg(desktop)]
 fn serve(port: u16) -> Result<BootstrapSrv, String> {
     let mut config = Config::production();
     config.worker_thread_count = 2;

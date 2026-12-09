@@ -1,1 +1,2 @@
-/gen/
+# Tauri regenerates the schemas; gen/android and gen/apple are the phone projects (ADR 0143).
+/gen/schemas/

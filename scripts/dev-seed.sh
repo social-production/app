@@ -39,5 +39,8 @@ export BOOTSTRAP_URL=http://127.0.0.1:4433 RELAY_URL=http://127.0.0.1:4433
 export HAPP_PATH=$dev/social_production.happ RP_ID=localhost RP_ORIGIN=${RP_ORIGIN:-http://localhost:5173}
 export POW_BITS=${POW_BITS:-16} SIGNUPS_PER_IP_PER_DAY=${SIGNUPS_PER_IP_PER_DAY:-1000}
 export RUST_LOG=${RUST_LOG:-info,holochain=warn,kitsune2=warn}
+# The dev founders' accounts exist from the start, so tests can log them in (a log-in only
+# restores, ADR 0128). Needs `npm ci` (for @scure/bip39); without it the founders sign up instead.
+if seeds=$(node scripts/dev-seeds.mjs 2>/dev/null); then export SP_DEV_ACCOUNTS="$seeds"; fi
 # RELEASE=1 runs the optimised build, as production does (memory measurements, ADR 0053).
 cargo run ${RELEASE:+--release --features jemalloc} -q -p gateway

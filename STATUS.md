@@ -8,6 +8,40 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-09, ~3:50 pm Melbourne): dev founders log in on a fresh local seed (`claude/dev-founders`)
+- **Fix for the ADR 0128 gap below:** the gateway reads `SP_DEV_ACCOUNTS` (comma-separated hex
+  seeds) at start and creates a hosted account for each one it doesn't host yet
+  (`services/gateway/src/dev_accounts.rs`). Only `scripts/dev-seed.sh` sets it, from
+  `scripts/dev-seeds.mjs` (the phrases in `tests/e2e/fixtures/dev-founders.json`); the live seed
+  never does. `signInFounders` works again on a local seed.
+- **Checked:** a fresh `cloud-seed.sh` logged "dev account created" for both, with the fixture's
+  agent keys; both founders then logged in through the browser with those keys;
+  `cargo test -p gateway dev_accounts` and clippy `-D warnings` pass.
+- **Lesson:** the very first browser log-in after a fresh seed can pass the e2e helper's 120 s
+  wait (cold conductor); a second run passed at once.
+- **Disk:** `cloud-seed.sh` now builds without debug info (`CARGO_PROFILE_DEV_DEBUG=0`), since the
+  debug gateway build was 12 GB and filled the disk.
+- **Phone apps merged (PR #455, 689fce4):** seed node, bootstrap and UI redeployed; `/readyz`
+  answers with the conductor up and the UI loads. DNA hashes unchanged, so no reset.
+
+## Update (2026-12-09, Melbourne): phone apps (PR #455, merged; ADR 0143)
+- Owner: real Android and iPhone apps before launch, and **no launch until they're ready**.
+  Apple membership deferred (cost); keep the iPhone build ready for it.
+- Done: desktop-only parts gated (`cfg(desktop)`: updater, Help the network); `native/gen/android`
+  committed (icons, camera/mic/location permissions, release signing from `keystore.properties`);
+  `native/Info.ios.plist` (usage reasons); `.github/workflows/phones.yml` (main + nightly +
+  dispatch; Android APK + AAB, iOS simulator build until Apple secrets exist).
+- iOS compile fixes vendored: `sysinfo` 0.38.4, `netdev` 0.46.3, `libc` 0.2.191 (vendor/README).
+  `platforms.yml` iOS now builds with `--keep-going` to list every failing crate at once.
+- Checked: `cargo check -p native --target aarch64-linux-android` passes here; GitHub built the
+  Android APK and AAB (unsigned, 3 ABIs; the artifact is ~370 MB zipped, so the download APK
+  may want arm64 only). iOS: **the iPhone app builds for the simulator** (`** BUILD SUCCEEDED **`,
+  9 Dec; it needed SystemConfiguration in `bundle.iOS.frameworks`), and `platforms.yml`'s iOS
+  conductor build passes. Not yet run in a simulator or on a phone. DNA hashes with the
+  patched crates are identical to main's (all three, checked 9 Dec).
+- Owner to do later: Android upload key (GitHub secret), Google Play account ($25), Apple
+  Developer membership ($99/yr) + certificate, profile and App Store Connect key.
+
 ## Owner decisions (2026-10-19, cloud handoff)
 - **Port only from web.** Never invent screens, tabs or features that web doesn't have on that
   page. web's old site is the public repo github.com/social-production/web
@@ -272,37 +306,8 @@ the-quantity build from the night before, per the owner's mockup v4
   Found and confirmed on a local seed (launch branch): before, no share card; after, the plan
   counts and Take part shows it (first to ask is number 1, the second number 2).
 - **Smoke:** live seed `/readyz` 200 and the UI 200 through the deploy; the guest feed loads.
-- **Gap (local seeds, since ADR 0128):** the dev founders can't log in on a fresh seed (a log-in
-  only restores, and a never-used phrase has no history), so browser tests that start with
-  `signInFounders` can't run there. Use `signUp` accounts, or add a dev-only way to create the
-  founders' accounts from their phrases.
-## Update (2026-12-09, early morning Melbourne): launch branch B7, A3, A4 built; scenarios green (`claude/launch-dna`, not merged)
-- **B7 Stripe key sealed to purchasers (reset):** `BodyKeys` links; `set_payment_key`,
-  `open_payment_key`, `reshare_payment_key`; the body page's Payment key section (desktop only).
-  Scenario `payment_keys` passes. The desktop's Stripe polling is not built yet (no reset).
-- **A3 "Getting it there" (reset):** `AssetRequest.getting` (`Collect` / `Delivery` / `Fund`), the
-  request sheet's three-way choice (`components/assets/GettingChoice.svelte`), the rows' label, and
-  "Fund it" going on to Start a fund prefilled "Delivery of …".
-- **A4 insurance line (reset):** `insurance` on `HoldingBody` and each `Purchasers` change (carried
-  like `pay`), `set_holding_insurance`, the Details row with a purchaser's Change.
-- **Main merged in** (private borrowing #450, payment window #449); `RequestAssetSheet` split to
-  stay under 300 lines.
-- **Scenarios passed locally:** board, bot_reviews, governance (B4); asset_requests, assets (A3,
-  A4), payment_keys (B7), plans, distribution (B6; its network start is no longer under the 15-min
-  step limit, which a busy machine passes). DNA hashes recorded in `happ/dna-hashes.txt`.
-- **Early chat clones (B3 follow-up):** a refused chat join leaves its clone registered (even
-  disabled, `AppError::DuplicateCellId` blocks the real join later), and admissions only loaded
-  with the invitations list, so reloading onto a chat page would have locked it. `resolveCell`
-  now looks the admission up in the inbox first and, with none, refuses in the app ("This chat
-  needs an invitation…") instead of joining. **Local seed:** `messages.mjs` passes (DMs, groups,
-  invited joins), and an outsider opening a group's link gets no clone (Messages ignores a chat it
-  doesn't list) and can still start chats afterwards.
-- **Gap (local seeds, same on main since ADR 0128):** the dev founders can't log in on a fresh
-  seed at all. A log-in only restores, and a never-used phrase has no history anywhere, so the
-  restore answers 503 "still on its way" for ever (or 404 once anyone else has a profile). So
-  every browser test that starts with `signInFounders` (chat, governance, event-flow,
-  demo-content, demo-economy…) can't run on a fresh seed. Use `signUp` accounts (everyone
-  votes), or add a dev-only way to create the founders' accounts from their phrases.
+- **Gap (local seeds, since ADR 0128), fixed 9 Dec:** the dev founders couldn't log in on a fresh
+  seed; the seed now creates their accounts at start (`SP_DEV_ACCOUNTS`).
 - **B6 on a local seed (390px, light and dark):** the wizard's "How is it shared?" step, the
   review, and Take part's share card (before asking, then "You're number 1") all read well. Doing
   it found a bug on main too: second-phase plans never passed in proposal-born projects. Fixed

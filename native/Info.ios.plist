@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Merged into the iPhone app's Info.plist by Tauri (ADR 0143). iOS refuses camera,
+     microphone and location access, and App Review rejects the app, without these reasons. -->
+<plist version="1.0">
+<dict>
+  <key>NSCameraUsageDescription</key>
+  <string>To scan people's QR codes and to show your video in calls.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>So people can hear you in calls.</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>To show projects and events near you.</string>
+</dict>
+</plist>

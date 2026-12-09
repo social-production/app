@@ -7,9 +7,12 @@
 
 use serde::Serialize;
 use tauri::AppHandle;
+#[cfg(desktop)]
 use tauri_plugin_updater::UpdaterExt;
 
+#[cfg(desktop)]
 const PUBKEY: Option<&str> = option_env!("SP_UPDATER_PUBKEY");
+#[cfg(desktop)]
 const ENDPOINT: &str =
     "https://github.com/social-production/app/releases/download/desktop-latest/latest.json";
 
@@ -24,6 +27,7 @@ pub struct UpdateState {
     pub enabled: bool,
 }
 
+#[cfg(desktop)]
 fn updater(app: &AppHandle) -> Result<Option<tauri_plugin_updater::Updater>, String> {
     let Some(key) = PUBKEY.filter(|k| !k.is_empty()) else {
         return Ok(None);
@@ -37,7 +41,27 @@ fn updater(app: &AppHandle) -> Result<Option<tauri_plugin_updater::Updater>, Str
         .map_err(|e| e.to_string())
 }
 
+/// Phones get updates from their store (ADR 0143): nothing to check.
+#[cfg(mobile)]
+#[tauri::command]
+#[allow(clippy::unused_async)]
+pub async fn check_update(app: AppHandle) -> Result<UpdateState, String> {
+    Ok(UpdateState {
+        current: app.package_info().version.to_string(),
+        available: None,
+        enabled: false,
+    })
+}
+
+#[cfg(mobile)]
+#[tauri::command]
+#[allow(clippy::unused_async)]
+pub async fn install_update(_app: AppHandle) -> Result<(), String> {
+    Err("Update the app from your phone's app store.".into())
+}
+
 /// Whether a newer version is published.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn check_update(app: AppHandle) -> Result<UpdateState, String> {
     let current = app.package_info().version.to_string();
@@ -57,6 +81,7 @@ pub async fn check_update(app: AppHandle) -> Result<UpdateState, String> {
 }
 
 /// Download the newer version, check its signature, install it and restart.
+#[cfg(desktop)]
 #[tauri::command]
 pub async fn install_update(app: AppHandle) -> Result<(), String> {
     let Some(updater) = updater(&app)? else {

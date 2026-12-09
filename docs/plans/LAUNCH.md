@@ -66,12 +66,27 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 8. Data across updates (ADR 0131): the migrate driver on the seed and the desktop. Needed only by
    the first reset *after* launch, but it must work before real data exists.
 
+**P. Phone apps (owner, 9 Dec: before launch; ADR 0143)**
+Owner, 9 Dec: no launch until the phone apps are ready. The Apple membership waits until the
+owner can afford it; until then the iPhone build stays green for the simulator (no account
+needed) so it's ready to sign the day the membership starts. The phone apps share `ui/`,
+`native/` and the zomes with the website and desktop, so every change reaches them; the
+nightly `phones.yml` build catches anything that breaks them.
+1. Android: the Tauri Android target, phone-only code switched off (updater, Help the network,
+   feed index), a CI build (**APK and AAB build, unsigned, 9 Dec**), a signed APK on Get the app. **Owner:** an Android upload key as a
+   GitHub secret.
+2. iPhone: patched `sysinfo`, `netdev` and `libc`, the Tauri iOS target, a CI build on GitHub's
+   macOS machines. **Builds for the simulator (9 Dec).**
+   **Owner:** Apple Developer Program, distribution certificate and App Store Connect API key
+   as GitHub secrets.
+3. Both on the owner's own phones: sign up, log in with a phrase, chats, a project, notices.
+4. Store listings: privacy policy page, screenshots, description. **Owner:** Google Play account
+   and its 14-day closed test (12+ testers); App Store review.
+
 **D. After the group is in**
-1. Android app (Tauri Android target, sideloaded APK first). iPhone after the patched `sysinfo`
-   (ADR 0020).
-2. Running without the seed (§8, SEEDLESS.md): about 5 always-on desktops, two bootstrap/relay
+1. Running without the seed (§8, SEEDLESS.md): about 5 always-on desktops, two bootstrap/relay
    servers run by different people, every hosted account moved.
-3. A real holding body (**Owner** or the group): its application, approval vote and pay link.
+2. A real holding body (**Owner** or the group): its application, approval vote and pay link.
    Assets on live start then.
 
 ## 1. Network page (first, mockup before building)
