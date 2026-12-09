@@ -8,6 +8,19 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-09, ~6:30 pm Melbourne): distribution in the browser on a local seed (`claude/launch-dna`)
+- New `tests/e2e/distribution.mjs` (dev founders, local seed): proposal → production plan →
+  distribution plan ticking first come → Activity → "Produced for distribution" from the
+  calendar's Add menu → both confirm by vote → founder two taps "I'd like one" and is on the list.
+  **Passed** in two runs on one project (the first run reached Activity and registered the batch;
+  `DIST_URL=<project url>` resumes there). Screens at 390px, light and dark, look right.
+- Found and fixed: the batch sheet said "Added by ·" with no name for people with no profile
+  name (now "Added by a member"). Learned: whoever registers a batch has voted Yes already, and
+  the deciding vote turns the vote sheet straight into the item's list.
+- The first log-in on a brand-new local seed is slow inside the seed (cells warming up), past
+  the helper's 120 s; `signInFounders` now tries once more. Not seen on live.
+- Not covered yet: a hand-out ticking people off in the browser, and delivery between projects.
+
 ## Update (2026-12-09, ~3:50 pm Melbourne): dev founders log in on a fresh local seed (`claude/dev-founders`)
 - **Fix for the ADR 0128 gap below:** the gateway reads `SP_DEV_ACCOUNTS` (comma-separated hex
   seeds) at start and creates a hosted account for each one it doesn't host yet

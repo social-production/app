@@ -46,7 +46,10 @@
   $effect(() => {
     const authors = [...new Set(stock.items.map((s) => s.author))];
     void Promise.all(authors.map(cachedPerson)).then(
-      (people) => (names = Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? '']))),
+      (people) =>
+        (names = Object.fromEntries(
+          people.filter((p) => p.profile?.name).map((p) => [p.agent, p.profile?.name ?? '']),
+        )),
       () => undefined,
     );
   });
