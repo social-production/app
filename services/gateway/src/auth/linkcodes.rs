@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use rand::Rng;
 
 /// How long a code stays usable.
-pub const LIFETIME: Duration = Duration::from_secs(5 * 60);
+pub const LIFETIME: Duration = Duration::from_mins(5);
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Entry {
@@ -62,6 +62,7 @@ impl Default for LinkCodes {
 }
 
 impl LinkCodes {
+    #[must_use]
     pub fn new(lifetime: Duration) -> Self {
         Self {
             slots: Mutex::new(HashMap::new()),
@@ -187,8 +188,12 @@ fn random_code() -> String {
 }
 
 fn hex_secret() -> String {
+    use std::fmt::Write;
     let bytes: [u8; 16] = rand::thread_rng().gen();
-    bytes.iter().map(|b| format!("{b:02x}")).collect()
+    bytes.iter().fold(String::new(), |mut out, b| {
+        let _ = write!(out, "{b:02x}");
+        out
+    })
 }
 
 /// 256 short, distinct, easy-to-spell words: 16.7 million codes, guessed at most a few
