@@ -24,6 +24,8 @@
   import { ScopeArt } from './scopes/scopeArt.svelte.ts';
   import SpaceArtHeader from './SpaceArtHeader.svelte';
   import PrivateRow from './PrivateRow.svelte';
+  import ProducedFact from './distribution/ProducedFact.svelte';
+  import { producedRequest } from './distribution/openProduced.svelte.ts';
 
   /**
    * A project's or event's Details tab (Plan, Phase and Feedback Screens, 1): the channel
@@ -130,6 +132,12 @@
         title={t('{phase} phase', { phase: t(phase) })}
         sub={phaseLine}
         onclick={() => onPhase?.()}
+      />
+    {/if}
+    {#if project.phase === 'phase-5'}
+      <ProducedFact
+        project={project.id}
+        onOpen={() => ((producedRequest.open = true), onPhase?.())}
       />
     {/if}
   </DetailFacts>

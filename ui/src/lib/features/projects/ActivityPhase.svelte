@@ -20,6 +20,7 @@
   import type { DetailState } from './detailState.svelte.ts';
   import StockCard from './distribution/StockCard.svelte';
   import ProducedAddDock from './distribution/ProducedAddDock.svelte';
+  import { producedRequest } from './distribution/openProduced.svelte.ts';
   import PastSessions from './PastSessions.svelte';
   import { takePartAdds } from './takePartAdds.ts';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
@@ -115,6 +116,14 @@
   });
 
   /** Switching tabs never re-opens an activity opened before (owner, 2026-12-02). */
+  // The Details tab's produce row and the pick-up lines open the Produced tab.
+  $effect(() => {
+    if (producedRequest.open && produce) {
+      producedRequest.open = false;
+      pickPane('produced');
+    }
+  });
+
   function pickPane(pane: 'activities' | 'code' | 'produced'): void {
     state.pane = pane;
     state.highlighted = null;

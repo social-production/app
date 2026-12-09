@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  export type FactIconName = 'when' | 'where' | 'people' | 'phase' | 'lineage';
+  export type FactIconName = 'when' | 'where' | 'people' | 'phase' | 'lineage' | 'produce';
 </script>
 
 <script lang="ts">
@@ -24,6 +24,8 @@
   {:else if name === 'people'}
     <circle cx="9" cy="8.5" r="3.2" /><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5" />
     <path d="M15.5 5.6a3 3 0 0 1 0 5.8M17.5 14.4c1.7.6 2.7 2.2 3 4.6" />
+  {:else if name === 'produce'}
+    <path d="M3 9h18l-2 11H5L3 9Z" /><path d="M8 9a4 4 0 0 1 8 0M9 13v4M15 13v4M12 13v4" />
   {:else if name === 'phase'}
     <path d="M5 12h3l2.5-6 3 12 2.5-6h3" />
   {:else}

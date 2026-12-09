@@ -114,4 +114,7 @@ export const part63: Record<string, string> = {
   'gets {n}': 'получает {n}',
   'Took it back': 'Принято обратно',
   '{n} each': 'по {n} каждому',
+  '{n} more item': 'ещё {n} позиция',
+  '{n} more items': 'ещё {n} позиций',
+  'You’re on the list': 'Вы в списке',
 };
