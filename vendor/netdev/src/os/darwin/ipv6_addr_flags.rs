@@ -1,3 +1,6 @@
+// Social Production patch (ADR 0143): unused on iOS, where the lookup below is skipped.
+#![cfg_attr(target_os = "ios", allow(dead_code))]
+
 use std::net::Ipv6Addr;
 
 use crate::interface::ipv6_addr_flags::Ipv6AddrFlags;

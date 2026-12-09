@@ -96,3 +96,4 @@ holochain = { path = "vendor/holochain" }
 holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
 sysinfo = { path = "vendor/sysinfo" }
 netdev = { path = "vendor/netdev" }
+libc = { path = "vendor/libc" }

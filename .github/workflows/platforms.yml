@@ -24,7 +24,8 @@ jobs:
       - run: rustup target add aarch64-apple-ios
       - uses: Swatinem/rust-cache@v2
       - name: Conductor for iOS (interpreter, no JIT)
-        run: cargo build --release -p mobile-conductor --features wasmi --target aarch64-apple-ios
+        # --keep-going lists every crate that fails, not just the first.
+        run: cargo build --release --keep-going -p mobile-conductor --features wasmi --target aarch64-apple-ios
 
   android:
     runs-on: ubuntu-latest
