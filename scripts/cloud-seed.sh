@@ -18,4 +18,6 @@ shim=$(mktemp -d)/noipv6.so
 # The system compiler, so the shim loads into both system and Nix binaries.
 /usr/bin/cc -shared -fPIC -o "$shim" scripts/cloud/noipv6.c
 export RP_ORIGIN=${RP_ORIGIN:-http://localhost:4174}
+# A debug build of the gateway with debug info is ~12 GB and fills a cloud session's disk.
+export CARGO_PROFILE_DEV_DEBUG=${CARGO_PROFILE_DEV_DEBUG:-0} CARGO_INCREMENTAL=${CARGO_INCREMENTAL:-0}
 exec bash scripts/cloud-nix.sh env LD_PRELOAD="$shim" bash scripts/dev-seed.sh

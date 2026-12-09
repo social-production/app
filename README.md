@@ -14,6 +14,9 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Android and iPhone app builds (PR #455, 9 Dec 2026; no reset):** the desktop app's code now
+  builds an Android APK and Play bundle and an iPhone app (simulator for now) every night;
+  unsigned until the store accounts exist, so not offered yet.
 - **Distribution and access plans pass in projects that began as proposals (PR #453, 9 Dec 2026,
   12:41 am Melbourne; no reset):** such projects can now leave their third phase.
 - **Private events borrow privately (PR #450, 8 Dec 2026, 6:25 pm Melbourne; no reset):** lenders

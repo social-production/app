@@ -8,7 +8,23 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## Update (2026-12-09, Melbourne): phone apps (`claude/phone-apps`, not merged; ADR 0143)
+## Update (2026-12-09, ~3:50 pm Melbourne): dev founders log in on a fresh local seed (`claude/dev-founders`)
+- **Fix for the ADR 0128 gap below:** the gateway reads `SP_DEV_ACCOUNTS` (comma-separated hex
+  seeds) at start and creates a hosted account for each one it doesn't host yet
+  (`services/gateway/src/dev_accounts.rs`). Only `scripts/dev-seed.sh` sets it, from
+  `scripts/dev-seeds.mjs` (the phrases in `tests/e2e/fixtures/dev-founders.json`); the live seed
+  never does. `signInFounders` works again on a local seed.
+- **Checked:** a fresh `cloud-seed.sh` logged "dev account created" for both, with the fixture's
+  agent keys; both founders then logged in through the browser with those keys;
+  `cargo test -p gateway dev_accounts` and clippy `-D warnings` pass.
+- **Lesson:** the very first browser log-in after a fresh seed can pass the e2e helper's 120 s
+  wait (cold conductor); a second run passed at once.
+- **Disk:** `cloud-seed.sh` now builds without debug info (`CARGO_PROFILE_DEV_DEBUG=0`), since the
+  debug gateway build was 12 GB and filled the disk.
+- **Phone apps merged (PR #455, 689fce4):** seed node, bootstrap and UI redeployed; `/readyz`
+  answers with the conductor up and the UI loads. DNA hashes unchanged, so no reset.
+
+## Update (2026-12-09, Melbourne): phone apps (PR #455, merged; ADR 0143)
 - Owner: real Android and iPhone apps before launch, and **no launch until they're ready**.
   Apple membership deferred (cost); keep the iPhone build ready for it.
 - Done: desktop-only parts gated (`cfg(desktop)`: updater, Help the network); `native/gen/android`
@@ -210,10 +226,8 @@ frames under `project/*.dc.html`).
   Found and confirmed on a local seed (launch branch): before, no share card; after, the plan
   counts and Take part shows it (first to ask is number 1, the second number 2).
 - **Smoke:** live seed `/readyz` 200 and the UI 200 through the deploy; the guest feed loads.
-- **Gap (local seeds, since ADR 0128):** the dev founders can't log in on a fresh seed (a log-in
-  only restores, and a never-used phrase has no history), so browser tests that start with
-  `signInFounders` can't run there. Use `signUp` accounts, or add a dev-only way to create the
-  founders' accounts from their phrases.
+- **Gap (local seeds, since ADR 0128), fixed 9 Dec:** the dev founders couldn't log in on a fresh
+  seed; the seed now creates their accounts at start (`SP_DEV_ACCOUNTS`).
 
 ## Update (2026-12-08, ~6:30 pm Melbourne): private events borrow privately (PR #450, merged 6:25 pm, no reset)
 - A private event's public request says only "A private event" and names it by a SHA-256 of its
