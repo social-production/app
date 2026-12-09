@@ -8,7 +8,11 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## In flight (2026-12-09, claude/requests-docks)
+## Update (2026-12-09, 11:24 pm Melbourne): PR #458 merged and live (requests tab, device linking, log-in fix)
+- Live smoke after the seed redeployed: the feed loads at 390 px, `/link-device` shows a three-word code from the live seed, no page errors; `/readyz` conductor up; `badge-96.v1.png` and the new `sw.js` served. The owner's Android app needs a reopen to pick up the new service worker (notification icon).
+- **Next:** merge main into `claude/launch-dna` (conflicts: ActivityPhase panes 'produced' vs 'requests'; ru part numbering), and find why a clone went `CellNotRunning` on the launch seed.
+
+## Done (2026-12-09, claude/requests-docks)
 - Approved 9 Dec mockup: a collective service's Take part gets an Activities · Requests tab (counts, modern empty state, past requests fade, + → New request / Activity / Request settings); compact centred docks when the back button is off (threads keep the comment bar); QR/three-word device linking (ADR 0145: gateway `/account/link/*`, `/link-device`, Settings › Devices › Link a device / Show my code).
 - Checked: `npm run check`, lint, sizes, boundaries, ux-map, gateway clippy `-D warnings`. A real two-browser link against a local seed with these gateway routes (scratchpad script, `/link-device` → founder types the words → Link it → the guest is signed in as the founder; reusing the code is refused). It found and fixed two bugs: overlapping collect polls spent the code, and the key pair inside a deep `$state` proxy couldn't be stored in IndexedDB (`$state.raw`). Requests tab screenshots at 390 light/dark: empty, a non-member's own request, members' view.
 - **Seed log-in lockout fixed (gateway, also on main):** one cloned cell that won't run (`CellNotRunning`, seen on a local seed after the requests test) made `open_session`'s grant fail, so every log-in for that person failed. `cell_ids` now skips disabled clones and `grant` skips a cell that refuses a grant (logs a warning) unless none take one. Why that clone stopped isn't known yet (no conductor log line; likely the launch DNA's chat-invite admission, since this was the launch seed with main's UI).
