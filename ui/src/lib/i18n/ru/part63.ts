@@ -117,4 +117,6 @@ export const part63: Record<string, string> = {
   '{n} more item': 'ещё {n} позиция',
   '{n} more items': 'ещё {n} позиций',
   'You’re on the list': 'Вы в списке',
+  'Make it together, then share what’s made: plan sessions, register what was produced, and hand it out.':
+    'Делайте вместе и делитесь сделанным: планируйте сессии, регистрируйте произведённое и раздавайте его.',
 };

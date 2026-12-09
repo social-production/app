@@ -12,7 +12,7 @@ const DEFAULT: Record<string, string> = {
   'phase-2': 'Turn agreed values into a concrete production or operations plan.',
   'phase-3': 'Decide how outputs reach the people who need them.',
   'phase-4': 'Prepare inventory, materials, and acquisition steps before execution.',
-  'phase-5': 'Schedule and run the activities that deliver the approved plan.',
+  'phase-5': 'Make it together, then share what’s made: plan sessions, register what was produced, and hand it out.',
   'phase-6': 'Confirm execution is complete and ready for final closure.',
   'phase-7': 'The project has finished its lifecycle and is archived for reference.',
 };
