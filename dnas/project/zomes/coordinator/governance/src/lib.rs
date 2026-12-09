@@ -268,3 +268,10 @@ pub fn undo_dispute(call: In<ticks::DisputeInput>) -> ExternResult<()> {
     let input = enter(call)?;
     ticks::undo_dispute(input)
 }
+
+/// A durable thing came back at a hand-out (ADR 0144).
+#[hdk_extern]
+pub fn take_back(call: In<ticks::ReturnInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    ticks::take_back(input)
+}

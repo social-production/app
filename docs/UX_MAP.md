@@ -738,6 +738,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `BatchInfoSheet.svelte`: A batch that isn't on a list (mockup screens 5 and 10):
 - `BatchPic.svelte`: A batch's photo as a small tile; a crate drawn in the brand colour when there's none, or while it loads.
 - `BatchSheet.svelte`: "Produced for distribution" (mockup screens 4 and 9), from the + menu:
+- `BatchTerms.svelte`: What's produced is an asset (ADR 0144, owner 9 Dec):
 - `FollowPick.svelte`: "What was made" in the batch form (owner, 9 Dec):
 - `ItemSheet.svelte`: One batch's sheet, opened from its row under the Activity calendar (ADR 0141, owner 9 Dec):
 - `ProducedAddDock.svelte`: The Take part dock's + on the Produced tab (walkthrough, owner 9 Dec):

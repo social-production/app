@@ -98,4 +98,20 @@ export const part63: Record<string, string> = {
   'A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then.':
     'Сессия на этапе распределения — это раздача: её роли обслуживают пункт, а люди из списков забирают то, что есть в запасе.',
   '{n} waiting': 'ждут: {n}',
+  'Each person borrows': 'Каждый берёт на время',
+  'Each person gets': 'Каждый получает',
+  '1 up to the whole amount.': 'От 1 до всего количества.',
+  'When someone gets one': 'Когда кто-то получает',
+  'It’s theirs': 'Оставляют себе',
+  'Lent, comes back': 'На время, возвращают',
+  'For tools, bikes and other lasting things: the hand-out desk takes them back.':
+    'Для инструментов, велосипедов и других долговечных вещей: пункт раздачи принимает их обратно.',
+  'For food and other things that get used up.': 'Для еды и всего, что расходуется.',
+  'Legally held by': 'Юридический владелец',
+  'No holding body yet': 'Пока нет держателя',
+  'brought it back': 'вернул(а)',
+  'borrowing {n}': 'взял(а) на время {n}',
+  'gets {n}': 'получает {n}',
+  'Took it back': 'Принято обратно',
+  '{n} each': 'по {n} каждому',
 };

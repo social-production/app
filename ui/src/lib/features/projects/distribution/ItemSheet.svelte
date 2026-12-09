@@ -18,6 +18,7 @@
     disputeTick,
     markReceived,
     undoDispute,
+    takeBack,
     undoReceived,
     withdrawShare,
     type HandOutRef,
@@ -98,6 +99,7 @@
     if (action === 'tick') receive(agent);
     else if (action === 'undo') void run((at) => undoReceived(at, agent));
     else if (action === 'dispute') disputing = agent;
+    else if (action === 'back' && tick) void run((at) => takeBack(at, tick.tick));
     else if (tick) void run((at) => undoDispute(at, tick.tick));
   }
   const takeMax = $derived.by(() => {
@@ -120,6 +122,16 @@
     <section class="share-card" aria-label={t('How it’s shared')}>
       <header>
         <b>{view.amount} {view.unit} · {ruleLabel(view.rule)}</b>
+        {#if view.durable || view.each > 1}
+          <small
+            >{[
+              view.each > 1 ? t('{n} each', { n: view.each }) : '',
+              view.durable ? t('Lent, comes back') : '',
+            ]
+              .filter(Boolean)
+              .join(' · ')}</small
+          >
+        {/if}
         {#if view.rule === 'commons'}
           <small>{t('Take what you need, on trust')}</small>
         {:else if view.handOut}

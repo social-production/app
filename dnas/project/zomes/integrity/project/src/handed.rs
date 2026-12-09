@@ -80,6 +80,54 @@ pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     }
 }
 
+/// The tick `target` names, when it is a `HandedOver` link: its author and tag.
+fn tick_at(target: &AnyLinkableHash) -> ExternResult<Option<(AgentPubKey, CreateLinkData)>> {
+    let Some(hash) = target.clone().into_action_hash() else {
+        return Ok(None);
+    };
+    let signed = must_get_action(hash)?;
+    let ticks: ScopedLinkType = LinkTypes::HandedOver.try_into()?;
+    Ok(match &signed.action().data {
+        ActionData::CreateLink(l)
+            if l.zome_index == ticks.zome_index && l.link_type == ticks.zome_type =>
+        {
+            Some((signed.action().author().clone(), l.clone()))
+        }
+        _ => None,
+    })
+}
+
+/// A durable thing came back (ADR 0144): whoever took a role at a hand-out takes it back there.
+pub fn validate_return(
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
+    if hand_out(&action.base_address)?.is_none() {
+        return invalid("things come back at a hand-out");
+    }
+    let Some((_, tick)) = tick_at(&action.target_address)? else {
+        return invalid("a return names a tick");
+    };
+    let Some(tag) = parse_tick(&tick.tag.0) else {
+        return invalid("a return names a tick");
+    };
+    let batch = ActionHash::try_from_raw_39(tag.batch.to_vec())
+        .map(AnyLinkableHash::from)
+        .map_err(|_| wasm_error!(WasmErrorInner::Guest("a tick names a batch".into())))?;
+    if !crate::distribution::batch_at(&batch)?.is_some_and(|b| b.durable) {
+        return invalid("only durable things are lent and come back");
+    }
+    if holds_role(
+        &action.tag.0,
+        action.author(),
+        &action.base_address,
+        action.timestamp(),
+    )? {
+        Ok(ValidateCallbackResult::Valid)
+    } else {
+        invalid("whoever took a role at the hand-out takes things back")
+    }
+}
+
 pub fn validate_dispute(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {

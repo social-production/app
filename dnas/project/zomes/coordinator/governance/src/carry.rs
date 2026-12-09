@@ -51,7 +51,12 @@ impl Kin {
 
     /// Nothing left, or gone off, before `cutoff`.
     fn done(&self, cutoff: Timestamp) -> bool {
-        let taken: u32 = self.ticks_before(cutoff).iter().map(|t| t.amount).sum();
+        let taken: u32 = self
+            .ticks_before(cutoff)
+            .iter()
+            .filter(|t| !t.returned)
+            .map(|t| t.amount)
+            .sum();
         taken >= self.amount || self.gone_at.is_some_and(|at| at < cutoff)
     }
 }

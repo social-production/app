@@ -60,6 +60,15 @@ pub struct Batch {
     /// An earlier batch of the same thing: whoever is still waiting on it when it runs out moves
     /// onto this one (owner, 9 Dec). The coordinator checks it is a batch here.
     pub follows: Option<ActionHash>,
+    /// How much each person gets: one by default; whoever ticks people off is only asked when
+    /// someone takes a different amount (owner, 9 Dec).
+    pub each: u32,
+    /// What's produced is an asset (ADR 0144): the directory `HoldingBody` that holds its legal
+    /// title, picked per batch and confirmed in the batch vote (another network, so unchecked).
+    /// None until a body exists.
+    pub holder: Option<ActionHash>,
+    /// Durable things (tools, bikes) are lent and come back; consumables pass to whoever gets them.
+    pub durable: bool,
 }
 
 impl Batch {
@@ -69,6 +78,7 @@ impl Batch {
             item: &self.item,
             amount: self.amount,
             unit: &self.unit,
+            each: self.each,
             method: &self.method,
             goes_to: self.to.is_some(),
         }

@@ -41,6 +41,9 @@ interface BatchWire {
   to: { project: RefWire; name: string; service: boolean } | null;
   from: { project: RefWire; name: string; batch: ActionHash } | null;
   follows: ActionHash | null;
+  each: number;
+  holder: ActionHash | null;
+  durable: boolean;
 }
 
 interface ArrivalWire {
@@ -85,6 +88,9 @@ function batchOf(w: BatchWire): Batch {
       batch: hashToString(w.from.batch),
     },
     follows: w.follows ? hashToString(w.follows) : null,
+    each: w.each,
+    holder: w.holder ? hashToString(w.holder) : null,
+    durable: w.durable,
   };
 }
 
@@ -211,6 +217,9 @@ export async function proposeBatch(here: Here, f: BatchForm, photo: string | nul
         : null,
     from,
     follows: !from && f.follows ? stringToHash(f.follows) : null,
+    each: amountOf(f.each) ?? 1,
+    holder: f.holder ? stringToHash(f.holder) : null,
+    durable: f.durable,
   });
   const id = await governance<ActionHash>(here.id, 'propose', { Batch: wire(f.method, null) });
   if (f.to && f.method === 'deliver') {

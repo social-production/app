@@ -75,6 +75,8 @@ pub struct BatchTerms<'a> {
     pub item: &'a str,
     pub amount: u32,
     pub unit: &'a str,
+    /// How much each person gets: 1 to the amount (owner, 9 Dec: one by default).
+    pub each: u32,
     /// One of `Rule`'s ids; empty on a delivery that hasn't arrived yet (the receiving
     /// project picks its method when it does).
     pub method: &'a str,
@@ -94,6 +96,9 @@ pub fn check_batch(b: &BatchTerms<'_>) -> Result<Option<Rule>, String> {
     let unit = b.unit.trim();
     if unit.is_empty() || unit.chars().count() > UNIT_MAX {
         return Err(format!("give a unit, in up to {UNIT_MAX} characters"));
+    }
+    if b.each == 0 || b.each > b.amount {
+        return Err("each person gets 1 up to the whole amount".into());
     }
     if b.method.is_empty() {
         return Ok(None);

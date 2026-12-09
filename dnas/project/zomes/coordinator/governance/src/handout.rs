@@ -47,6 +47,11 @@ pub struct DistributionView {
     pub rotation: bool,
     /// How much nobody has taken yet, at any hand-out.
     pub in_stock: u32,
+    pub each: u32,
+    /// Lent and come back, rather than passed on (ADR 0144).
+    pub durable: bool,
+    /// The directory holding body with legal title, when one was picked.
+    pub holder: Option<ActionHash>,
     /// A member marked it gone off: it has no hand-outs any more.
     pub gone_off: bool,
     /// How many people are on the list now.
@@ -91,7 +96,12 @@ fn served(
     let round = Round {
         rule: d.rule,
         start: hand_out.entry.starts_at.as_micros(),
-        quantity: Some(left_at(d, hand_out, ticks)),
+        // Equal shares split what's left; otherwise each person gets the batch's `each`.
+        quantity: Some(if d.rule == Rule::EqualShares {
+            left_at(d, hand_out, ticks)
+        } else {
+            left_at(d, hand_out, ticks) / d.batch.each.max(1)
+        }),
         rotation: d.rotation,
     };
     let ends = hand_out.entry.ends_at;
@@ -120,7 +130,7 @@ fn served(
 fn left_at(d: &Shared, hand_out: &Found<Activity>, ticks: &[Tick]) -> u32 {
     let taken: u32 = ticks
         .iter()
-        .filter(|t| t.stands() && t.activity != hand_out.hash && t.at < hand_out.entry.starts_at)
+        .filter(|t| t.holds() && t.activity != hand_out.hash && t.at < hand_out.entry.starts_at)
         .map(|t| t.amount)
         .sum();
     d.batch.amount.saturating_sub(taken)
@@ -212,6 +222,15 @@ fn since(at: Timestamp) -> ExternResult<Vec<Found<Activity>>> {
         .collect())
 }
 
+/// Equal shares split what's left among those served; otherwise each gets the batch's `each`.
+fn share_of(d: &Shared, quantity: Option<u32>, given: usize) -> u32 {
+    if d.rule == Rule::EqualShares {
+        fair_share(true, quantity, given)
+    } else {
+        d.batch.each.max(1)
+    }
+}
+
 pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
     let Some(d) = stock::shared(&batch)? else {
         return Ok(None);
@@ -221,12 +240,10 @@ pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
     let hand_outs = since(d.since)?;
     let (pool, all) = Pool::load(&batch, &d)?;
     let people = on_list_now(&pool.at(now), &all);
-    let index = if keeps_list(d.rule) && !d.gone_off {
-        shown(&hand_outs, now)
-    } else {
-        None
-    };
-    let current = index.and_then(|i| hand_outs.get(i).map(|a| (i, a)));
+    let index = (keeps_list(d.rule) && !d.gone_off).then(|| shown(&hand_outs, now));
+    let current = index
+        .flatten()
+        .and_then(|i| hand_outs.get(i).map(|a| (i, a)));
     let (o, missed, at) = match current {
         Some((i, a)) => at_hand_out(&d, &hand_outs, i, a, &pool, &all, now.as_micros()),
         None => (None, BTreeSet::new(), Vec::new()),
@@ -238,12 +255,12 @@ pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
         walk_ups: 0,
     });
     let quantity = current.map(|(_, a)| left_at(&d, a, &all));
-    let share = fair_share(d.rule == Rule::EqualShares, quantity, o.given);
+    let share = share_of(&d, quantity, o.given);
     let hands_out = current.map_or(Ok(false), |(_, a)| {
         ticks::my_role(&a.hash).map(|r| r.is_some())
     })?;
     let counts = Counts::new(quantity, share, &o, &at);
-    let taken: u32 = all.iter().filter(|t| t.stands()).map(|t| t.amount).sum();
+    let taken: u32 = all.iter().filter(|t| t.holds()).map(|t| t.amount).sum();
     Ok(Some(DistributionView {
         waiting: people.len(),
         on_list: people.contains(&me),
@@ -270,6 +287,9 @@ pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
         item: d.batch.item,
         unit: d.batch.unit,
         amount: d.batch.amount,
+        each: d.batch.each,
+        durable: d.batch.durable,
+        holder: d.batch.holder,
         rotation: d.rotation,
     }))
 }

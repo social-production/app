@@ -183,6 +183,9 @@ pub enum LinkTypes {
     /// A batch past its use-by date → the member who checked it; tag `[0]` gone off, `[1]` still
     /// good. The latest check counts.
     UseBy,
+    /// A hand-out activity → a `HandedOver` tick of a durable batch that came back; tag: the
+    /// role link of whoever took it back at that hand-out (ADR 0144).
+    Returned,
 }
 
 #[hdk_extern]

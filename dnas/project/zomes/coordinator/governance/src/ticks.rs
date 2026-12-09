@@ -20,11 +20,17 @@ pub struct Tick {
     pub at: Timestamp,
     /// Who disputed it (nobody when it stands).
     pub disputed_by: Vec<AgentPubKey>,
+    /// A durable thing that came back (ADR 0144).
+    pub returned: bool,
 }
 
 impl Tick {
     pub fn stands(&self) -> bool {
         self.disputed_by.is_empty()
+    }
+    /// It stands and still holds stock: not disputed, not come back.
+    pub fn holds(&self) -> bool {
+        self.stands() && !self.returned
     }
     pub fn by_self(&self) -> bool {
         self.by == self.who
@@ -78,8 +84,21 @@ pub fn ticks(hand_outs: &[Found<Activity>]) -> ExternResult<Vec<Tick>> {
                 amount: tag.amount,
                 at: l.timestamp,
                 disputed_by,
+                returned: false,
             });
         }
+    }
+    // A thing may come back at a later hand-out than the one it went out at.
+    let mut back: Vec<ActionHash> = Vec::new();
+    for a in hand_outs {
+        back.extend(
+            links(&a.hash, LinkTypes::Returned)?
+                .into_iter()
+                .filter_map(|l| l.target.into_action_hash()),
+        );
+    }
+    for t in &mut out {
+        t.returned = back.contains(&t.link);
     }
     Ok(out)
 }
@@ -176,4 +195,23 @@ pub fn undo_dispute(input: DisputeInput) -> ExternResult<()> {
         }
     }
     Ok(())
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct ReturnInput {
+    /// The hand-out under way, where the caller took a role.
+    pub activity: ActionHash,
+    pub tick: ActionHash,
+}
+
+/// A durable thing came back (ADR 0144): a role holder at the hand-out under way takes it back.
+pub fn take_back(input: ReturnInput) -> ExternResult<ActionHash> {
+    let role = my_role(&input.activity)?
+        .ok_or_else(|| guest("Only whoever took a role at this hand-out takes things back."))?;
+    create_link(
+        input.activity,
+        input.tick,
+        LinkTypes::Returned,
+        LinkTag::new(role.get_raw_39().to_vec()),
+    )
 }

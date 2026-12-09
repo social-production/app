@@ -24,6 +24,8 @@ pub struct TickView {
     pub can_dispute: bool,
     /// The caller disputed it, so they can withdraw that.
     pub my_dispute: bool,
+    /// A durable thing that came back.
+    pub returned: bool,
 }
 
 pub fn tick_views(at: &[&Tick], me: &AgentPubKey, hands_out: bool) -> Vec<TickView> {
@@ -41,6 +43,7 @@ pub fn tick_views(at: &[&Tick], me: &AgentPubKey, hands_out: bool) -> Vec<TickVi
                 mine: &t.by == me,
                 can_dispute,
                 my_dispute,
+                returned: t.returned,
             }
         })
         .collect()
@@ -56,7 +59,11 @@ impl Counts {
     /// each of the first `given` still waiting.
     pub fn new(quantity: Option<u32>, share: u32, o: &Outcome<AgentPubKey>, at: &[&Tick]) -> Self {
         let standing: Vec<&&Tick> = at.iter().filter(|t| t.stands()).collect();
-        let taken: u32 = standing.iter().map(|t| t.amount).sum();
+        let taken: u32 = standing
+            .iter()
+            .filter(|t| !t.returned)
+            .map(|t| t.amount)
+            .sum();
         let owed = o
             .order
             .iter()

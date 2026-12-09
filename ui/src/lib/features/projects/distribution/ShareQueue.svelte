@@ -30,10 +30,13 @@
   function status(agent: string, i: number): string {
     const tick = tickFor(view, agent);
     if (tick?.disputed) return t('disputed');
+    if (tick?.returned) return t('brought it back');
+    if (tick && view.durable) return t('borrowing {n}', { n: tick.amount });
     if (tick) return amountsMatter(view) ? t('took {n}', { n: tick.amount }) : t('received');
     if (view.missed.includes(agent)) return t('missed out last time · first');
     if (i >= firstWalkUp) return t('arrived later · if any left');
-    return i < view.given ? t('gets one') : t('waiting');
+    if (i >= view.given) return t('waiting');
+    return view.each > 1 ? t('gets {n}', { n: view.each }) : t('gets one');
   }
 </script>
 
@@ -45,7 +48,14 @@
       <i aria-hidden="true">{i + 1}</i>
       <span>{agent === me ? t('You') : (names[agent] ?? t('Someone'))}</span>
       <em>{status(agent, i)}</em>
-      {#if live && tick?.mine && !tick.disputed}
+      {#if ticking && view.durable && got && !tick?.returned}
+        <button
+          type="button"
+          class="share-tick"
+          disabled={busy}
+          onclick={() => onAction('back', agent)}>{t('Took it back')}</button
+        >
+      {:else if live && tick?.mine && !tick.disputed}
         <button
           type="button"
           class="share-tick ghost"

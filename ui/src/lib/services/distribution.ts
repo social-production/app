@@ -16,6 +16,9 @@ interface DistributionWire {
   item: string;
   unit: string;
   amount: number;
+  each: number;
+  durable: boolean;
+  holder: ActionHash | null;
   rotation: boolean;
   in_stock: number;
   gone_off: boolean;
@@ -36,6 +39,7 @@ interface DistributionWire {
     mine: boolean;
     can_dispute: boolean;
     my_dispute: boolean;
+    returned: boolean;
   }[];
   hands_out: boolean;
   share: number;
@@ -64,6 +68,9 @@ function viewOf(w: DistributionWire): DistributionView {
     unit: w.unit,
     amount: w.amount,
     rotation: w.rotation,
+    each: w.each,
+    durable: w.durable,
+    holder: w.holder ? hashToString(w.holder) : null,
     inStock: w.in_stock,
     goneOff: w.gone_off,
     waiting: w.waiting,
@@ -88,6 +95,7 @@ function viewOf(w: DistributionWire): DistributionView {
       mine: k.mine,
       canDispute: k.can_dispute,
       myDispute: k.my_dispute,
+      returned: k.returned,
     })),
     handsOut: w.hands_out,
     share: w.share,
@@ -151,4 +159,9 @@ export async function disputeTick(at: HandOutRef, tick: string): Promise<void> {
 /** Withdraw your own dispute. */
 export async function undoDispute(at: HandOutRef, tick: string): Promise<void> {
   await governance<null>(at.project, 'undo_dispute', disputeInput(at, tick));
+}
+
+/** A lent thing came back (ADR 0144): whoever took a role at the hand-out under way takes it. */
+export async function takeBack(at: HandOutRef, tick: string): Promise<void> {
+  await governance<ActionHash>(at.project, 'take_back', disputeInput(at, tick));
 }

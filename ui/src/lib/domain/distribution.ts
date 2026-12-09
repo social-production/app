@@ -104,6 +104,12 @@ export interface DistributionView {
   unit: string;
   /** How much the batch held. */
   amount: number;
+  /** How much each person gets. */
+  each: number;
+  /** Lent and comes back (ADR 0144). */
+  durable: boolean;
+  /** The holding body with legal title, when one was picked. */
+  holder: string | null;
   rotation: boolean;
   /** How much nobody has taken yet, at any hand-out. */
   inStock: number;
@@ -143,10 +149,12 @@ export interface Tick {
   mine: boolean;
   canDispute: boolean;
   myDispute: boolean;
+  /** A lent thing that came back. */
+  returned: boolean;
 }
 
 /** What a queue row's button does. */
-export type QueueAction = 'tick' | 'undo' | 'dispute' | 'undispute';
+export type QueueAction = 'tick' | 'undo' | 'dispute' | 'undispute' | 'back';
 
 /** Ticks say how much was taken when shares differ or more is up for grabs (owner, 9 Dec). */
 export function amountsMatter(v: DistributionView): boolean {

@@ -19,6 +19,7 @@
   import { putScopeImage } from '#lib/services/scopeImages.ts';
   import { proposeBatch, type Here } from '#lib/services/stock.ts';
 
+  import BatchTerms from './BatchTerms.svelte';
   import FollowPick from './FollowPick.svelte';
 
   import '#lib/components/styles/ux/assetsheet.css';
@@ -134,6 +135,7 @@
       /></label
     >
   </div>
+  <BatchTerms bind:form />
   <label class="as-field"
     ><span>{t('Use by (optional)')}</span><input type="date" bind:value={form.useBy} /></label
   >

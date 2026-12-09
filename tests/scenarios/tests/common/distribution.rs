@@ -26,6 +26,9 @@ pub struct Batch {
     pub to: Option<()>,
     pub from: Option<()>,
     pub follows: Option<ActionHash>,
+    pub each: u32,
+    pub holder: Option<ActionHash>,
+    pub durable: bool,
 }
 
 /// The `Plan` mirror plus its distribution rule.
@@ -157,6 +160,9 @@ pub fn boxes(method: &str, use_by: Option<i64>) -> Propose {
         to: None,
         from: None,
         follows: None,
+        each: 1,
+        holder: None,
+        durable: false,
     })
 }
 

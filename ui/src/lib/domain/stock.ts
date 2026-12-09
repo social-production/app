@@ -28,6 +28,12 @@ export interface Batch {
   from: { project: string; seed: string; name: string; batch: string } | null;
   /** The earlier batch whose waiting list moves onto this one when it runs out. */
   follows: string | null;
+  /** How much each person gets (one by default). */
+  each: number;
+  /** The directory holding body with legal title (ADR 0144), when one was picked. */
+  holder: string | null;
+  /** Lent and comes back, rather than passed on. */
+  durable: boolean;
 }
 
 export type StockStatus =
@@ -99,6 +105,9 @@ export interface BatchForm {
   service: boolean;
   /** An earlier batch of the same thing; null for something new. */
   follows: string | null;
+  each: string;
+  holder: string | null;
+  durable: boolean;
 }
 
 export function emptyBatchForm(methods: ShareRule[]): BatchForm {
@@ -112,12 +121,22 @@ export function emptyBatchForm(methods: ShareRule[]): BatchForm {
     to: null,
     service: false,
     follows: null,
+    each: '1',
+    holder: null,
+    durable: false,
   };
 }
 
 export function amountOf(text: string): number | null {
   const n = Number(text);
   return text.trim() !== '' && Number.isInteger(n) && n >= 1 && n <= AMOUNT_MAX ? n : null;
+}
+
+/** Each person gets 1 up to the whole amount. */
+export function eachFits(f: BatchForm): boolean {
+  const amount = amountOf(f.amount);
+  const each = amountOf(f.each);
+  return amount !== null && each !== null && each <= amount;
 }
 
 /** What `sp_distribution::check_batch` asks for. */
@@ -130,6 +149,7 @@ export function batchReady(f: BatchForm): boolean {
     unit !== '' &&
     unit.length <= UNIT_MAX &&
     amountOf(f.amount) !== null &&
+    eachFits(f) &&
     f.method !== '' &&
     (f.method !== 'deliver' || f.to !== null)
   );

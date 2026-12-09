@@ -7,6 +7,7 @@ fn batch(method: &str) -> BatchTerms<'_> {
         item: "Veggie boxes",
         amount: 40,
         unit: "boxes",
+        each: 1,
         method,
         goes_to: false,
     }
@@ -170,4 +171,16 @@ fn a_tick_carries_its_amount_batch_and_role() {
     assert_eq!(fair_share(true, Some(2), 5), 1);
     assert_eq!(fair_share(false, Some(20), 3), 1);
     assert_eq!(fair_share(true, None, 3), 1);
+}
+
+#[test]
+fn each_person_gets_one_up_to_the_whole_batch() {
+    let b = |each| BatchTerms {
+        each,
+        ..batch("first_come")
+    };
+    assert!(check_batch(&b(1)).is_ok());
+    assert!(check_batch(&b(40)).is_ok());
+    assert!(check_batch(&b(0)).is_err());
+    assert!(check_batch(&b(41)).is_err());
 }
