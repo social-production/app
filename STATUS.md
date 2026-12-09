@@ -190,6 +190,7 @@ frames under `project/*.dc.html`).
   each hand-out gives out what's in stock at its start. The quantity-in-plan build below is
   superseded once this is approved.
 - Mockup: https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq. Open questions on it: one list or
+- Delivery (owner, 9 Dec): a batch going to another project gets there either by the project itself (a drop-off activity; its role holder marks it delivered) or by a delivery service requested from the Services page (the service marks it delivered). The receiving project's member confirms arrival. Mockup v3 screens 9-11.
   one per item, one draw or one per item, use-by handling, who can register a batch.
 
 ## Update (2026-12-09, Melbourne): distribution by standing list and hand-outs (`claude/launch-dna`, reset, not merged)
