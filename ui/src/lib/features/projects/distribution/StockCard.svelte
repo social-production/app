@@ -29,9 +29,11 @@
     onDropOff: () => void;
     /** Changes whenever the project's sessions do, to reload the stock. */
     changes?: number;
+    /** Tells the Produced tab how many batches and deliveries there are. */
+    onCount?: (n: number) => void;
   }
 
-  let { here, register, onDropOff, changes = 0 }: Props = $props();
+  let { here, register, onDropOff, changes = 0, onCount }: Props = $props();
 
   const stock = new StockState(() => here.id);
   let names = $state<Record<string, string>>({});
@@ -66,6 +68,7 @@
   const shown = $derived(
     stock.shown.filter((s) => s.status !== 'incoming' && s.status !== 'arriving'),
   );
+  $effect(() => onCount?.(shown.length + stock.incoming.length));
   const flagged = $derived(shown.filter((s) => pastUseBy(s, now)));
   const next = $derived(
     shown

@@ -695,6 +695,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LinksTab.svelte`: web's DetailLinksTab for projects (Polish Pass mockups, 2026-11-16):
 - `ParticipationDock.svelte`: web's Take part dock (ProjectDetailPage's participation DetailActionDock):
 - `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
+- `PastSessions.svelte`: Past sessions under the upcoming ones (Take part option 2, owner 2026-12-02), with a software project's decisions among them.
 - `PhaseChangeSection.svelte`: web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every move (advance or close, and each return) on one sheet with t…
 - `PlanPhase.svelte`: web's ProjectLifecyclePlanPhaseContent: the plans of one plan phase, members' assessment, and the wizard to add one while that phase is current.
 - `PostedWhere.svelte`: A new proposal's "Where is it posted?" (ADR 0126):
@@ -739,6 +740,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `BatchSheet.svelte`: "Produced for distribution" (mockup screens 4 and 9), from the + menu:
 - `FollowPick.svelte`: "What was made" in the batch form (owner, 9 Dec):
 - `ItemSheet.svelte`: One batch's sheet, opened from its row under the Activity calendar (ADR 0141, owner 9 Dec):
+- `ProducedAddDock.svelte`: The Take part dock's + on the Produced tab (walkthrough, owner 9 Dec):
 - `ShareQueue.svelte`: A hand-out's queue or draw: who goes first by rotation, who has received one and how much, and disputed ticks. While a hand-out is under way, whoever…
 - `ShareYou.svelte`: Where you stand at the hand-out shown, and "I received one" while it's under way (the receiver ticks themselves; owner, 9 Dec).
 - `StockCard.svelte`: What the project has produced, under the Activity calendar (ADR 0141, owner 9 Dec; mockup screens 2, 8 and 11):

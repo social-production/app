@@ -3,11 +3,8 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import ActivityAgenda from '#lib/components/activities/ActivityAgenda.svelte';
   import ActivityCalendar from '#lib/components/activities/ActivityCalendar.svelte';
-  import ActivityHistory from '#lib/components/activities/ActivityHistory.svelte';
   import ActivityWizard from '#lib/components/activities/ActivityWizard.svelte';
-  import DecisionHistoryCard from '#lib/components/governance/DecisionHistoryCard.svelte';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
-  import type { Activity } from '#lib/domain/activities.ts';
   import { dayOfActivity } from '#lib/domain/activityCalendar.ts';
   import { activityQuickPicks } from '#lib/domain/activityForm.ts';
   import { dayWindow, planOpen, scheduleDays } from '#lib/domain/eventSchedule.ts';
@@ -22,6 +19,8 @@
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
   import type { DetailState } from './detailState.svelte.ts';
   import StockCard from './distribution/StockCard.svelte';
+  import ProducedAddDock from './distribution/ProducedAddDock.svelte';
+  import PastSessions from './PastSessions.svelte';
   import { takePartAdds } from './takePartAdds.ts';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
   import CodeAddDock from './software/CodeAddDock.svelte';
@@ -79,23 +78,6 @@
   const software = $derived(isSoftwareProject(project?.charter));
   const sw = $derived(detail.software);
   $effect(() => openSoftwareLink(sw, page.url.searchParams));
-  // web's Past activity: ended activities and software decisions, newest first.
-  const pastTimeline = $derived(
-    [
-      ...state.past.map((a) => ({ id: a.id, at: a.startsAt, activity: a, entry: null })),
-      ...sw.history.map((e) => ({ id: `gov-${e.id}`, at: e.createdAt, activity: null, entry: e })),
-    ].sort((a, b) => b.at - a.at),
-  );
-
-  // Past sessions fold up under the upcoming ones (Take part option 2, owner 2026-12-02):
-  // `state.showing === 'past'` means the fold is open.
-  const hasPast = $derived(pastTimeline.length > 0);
-  const pastOpen = $derived(hasPast && state.showing === 'past');
-  /** Opening or closing the fold never re-opens an activity opened before. */
-  function togglePast(): void {
-    state.showing = pastOpen ? 'upcoming' : 'past';
-    state.highlighted = null;
-  }
   /** Opens the fold and brings a past session's card into view. */
   function reveal(id: string): void {
     state.showing = 'past';
@@ -112,11 +94,15 @@
     if (hit) reveal(hit.id);
   }
 
-  // A software project's Take part splits into Activities and Code, each with a count.
+  // A software project's Take part splits into Activities and Code; a project whose distribution
+  // plan allows any method into Activities and Produced (walkthrough, owner 9 Dec). Each counts.
   const openPrs = $derived(sw.governance?.pullRequests.filter(inProgress).length ?? 0);
+  const produce = $derived(!software && state.produced !== null);
   const panes = $derived([
     { value: 'activities' as const, label: t('Activities'), count: state.live.length },
-    { value: 'code' as const, label: t('Code'), count: openPrs },
+    software
+      ? { value: 'code' as const, label: t('Code'), count: openPrs }
+      : { value: 'produced' as const, label: t('Produced'), count: state.producedCount },
   ]);
   // A link to a pull request (or the wizard) opens the Code tab.
   $effect(() => {
@@ -129,7 +115,7 @@
   });
 
   /** Switching tabs never re-opens an activity opened before (owner, 2026-12-02). */
-  function pickPane(pane: 'activities' | 'code'): void {
+  function pickPane(pane: 'activities' | 'code' | 'produced'): void {
     state.pane = pane;
     state.highlighted = null;
   }
@@ -142,14 +128,14 @@
 </script>
 
 <section id="participation-activities" class="phase-surface activity-ui take-part-views">
-  {#if software}
+  {#if software || produce}
     <SegmentedChoice
       value={state.pane}
       ariaLabel={t('Take part')}
       options={panes}
       onChange={pickPane}
     />
-    {#if sw.governance}<SoftwareWizard {sw} />{/if}
+    {#if software && sw.governance}<SoftwareWizard {sw} />{/if}
   {/if}
   {#if software && state.pane === 'code'}
     <CodeAddDock
@@ -170,6 +156,12 @@
         </p>
       </div>
     {/if}
+  {:else if state.pane === 'produced' && produce}
+    <ProducedAddDock
+      {canCreate}
+      onActivity={() => (pickPane('activities'), state.openComposer(composerDay, planWindow))}
+      produced={project?.amMember ? state.produced : null}
+    />
   {:else}
     <section class="scheduling-panel">
       <ActivityCalendar
@@ -188,16 +180,6 @@
           software && sw.governance?.canPropose ? () => sw.open('create-pr') : null,
           project?.amMember ? state.produced : null,
         )}
-      />
-      <StockCard
-        here={{
-          id: detail.id,
-          seed: project?.networkSeed ?? '',
-          name: project?.charter?.title ?? '',
-        }}
-        register={(open) => (state.produced = open)}
-        onDropOff={() => state.openComposer(composerDay, planWindow)}
-        changes={state.activities.length}
       />
       <section class="card-rail-section live-section">
         {#if state.error && !state.composing}
@@ -227,38 +209,24 @@
           />
         {/if}
       </section>
-      {#if hasPast}
-        <button class="past-fold" type="button" aria-expanded={pastOpen} onclick={togglePast}>
-          <span>{t('Past sessions')}<small>{pastTimeline.length}</small></span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></svg>
-        </button>
-      {/if}
-      {#if pastOpen}
-        <section class="history-section past-tab" aria-label={t('Past sessions')}>
-          {#if sw.history.length === 0}
-            {@render past(state.past)}
-          {:else}
-            <!-- web's unified history: a software project's decisions among its activities. -->
-            <div class="unified-history">
-              {#each pastTimeline as row (row.id)}
-                {#if row.activity}
-                  {@render past([row.activity])}
-                {:else if row.entry && project?.charter}
-                  <DecisionHistoryCard
-                    entry={row.entry}
-                    names={{ ...detail.names, ...sw.names }}
-                    charter={project.charter}
-                    stageOf={() => project?.stage ?? ''}
-                    phaseLabel={detail.phaseLabel}
-                    onVote={(p, c) => detail.vote(p, c)}
-                  />
-                {/if}
-              {/each}
-            </div>
-          {/if}
-        </section>
-      {/if}
+      <PastSessions {state} {detail} {stages} {me} />
     </section>
+  {/if}
+  {#if !software}
+    <!-- Always mounted so the + menu knows whether the plan allows sharing; shown on Produced. -->
+    <div class="produced-pane" hidden={!(produce && state.pane === 'produced')}>
+      <StockCard
+        here={{
+          id: detail.id,
+          seed: project?.networkSeed ?? '',
+          name: project?.charter?.title ?? '',
+        }}
+        register={(open) => (state.produced = open)}
+        onDropOff={() => state.openComposer(composerDay, planWindow)}
+        changes={state.activities.length}
+        onCount={(n) => (state.producedCount = n)}
+      />
+    </div>
   {/if}
   {#if collectiveService}
     <CollectiveRequests
@@ -286,14 +254,3 @@
     />
   {/if}
 </section>
-
-{#snippet past(items: Activity[])}
-  <ActivityHistory
-    {items}
-    names={state.names}
-    {me}
-    planStageOf={(id) => stages.find((s) => s.id === id)?.label ?? null}
-    onCheckIn={state.checkIn}
-    onRate={state.rate}
-  />
-{/snippet}
