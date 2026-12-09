@@ -267,7 +267,7 @@
       {tabs}
       {isActive}
       moreActive={moreOpen}
-      collapsed={slid}
+      collapsed={slid || leftOpen || rightOpen}
       signUpHref={guest ? resolve('/onboarding') : null}
       onCreate={docksCreate ? toggleCreate : null}
       {createOpen}

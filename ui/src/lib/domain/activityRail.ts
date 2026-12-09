@@ -56,6 +56,8 @@ export interface RailItem {
   activityId?: string;
   voteKindLabel?: RailVoteKind;
   viewerParticipated?: boolean;
+  /** A sign-up for a session that hasn't ended yet: "You signed up", not "You participated". */
+  upcoming?: boolean;
   outcome?: 'passed' | 'failed' | 'open';
 }
 

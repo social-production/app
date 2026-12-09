@@ -8,6 +8,11 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-09, evening Melbourne): owner's 9 Dec UX list, quick fixes (`claude/ux-list-9dec`, no reset)
+- Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feedKeep.svelte.ts`) so back returns to the same cards and place.
+- Checked: svelte-check, lint, sizes, boundaries, ux-map; filter sheet, map capsule and sign-up at 390px light/dark against a preview without a seed. Not checked live: the link badge, back-to-feed and the dock on rails (need a seed with data).
+- **Not done:** changing a vote needs an integrity change (votes are final, ADR 0033): it rides on the launch reset. Notification icon: web push already sets it; the desktop app's OS notifications don't, waiting on the owner saying which device. Mockup still to make: service requests + "+" always centred, empty requests, docks without the back button, QR device linking (both flows).
+
 ## Update (2026-12-09, ~3:50 pm Melbourne): dev founders log in on a fresh local seed (`claude/dev-founders`)
 - **Fix for the ADR 0128 gap below:** the gateway reads `SP_DEV_ACCOUNTS` (comma-separated hex
   seeds) at start and creates a hosted account for each one it doesn't host yet

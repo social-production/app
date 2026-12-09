@@ -14,14 +14,17 @@
   const tile = $derived(nextTile(next));
   const going = $derived(nextGoing(next));
   const more = $derived(nextMore(next));
-  const sub = $derived([tile.soon, going, more].filter(Boolean).join(' · '));
+  // The time leads the second line so a long title can't push it out of view (owner, 9 Dec).
+  const sub = $derived(
+    [tile.soon ? `${tile.soon} ${tile.time}` : tile.time, going, more].filter(Boolean).join(' · '),
+  );
 </script>
 
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the card's resolved page -->
 <a class="next-session" href={`${href}?activity=${encodeURIComponent(next.id)}`}>
   <span class="next-tile" aria-hidden="true"><small>{tile.weekday}</small><b>{tile.day}</b></span>
   <span class="next-copy">
-    <b>{next.title} · {tile.time}</b>
+    <b>{next.title}</b>
     {#if sub}<small>{sub}</small>{/if}
   </span>
   <span class="next-join">{t('Join')}</span>

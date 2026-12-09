@@ -49,7 +49,7 @@ function mine(projects: RailProject[], me: string): Mine[] {
   });
 }
 
-function mineItem({ p, a, owned }: Mine, history: boolean): RailItem {
+function mineItem({ p, a, owned }: Mine, history: boolean, now = 0): RailItem {
   return {
     id: `help-${p.seed}`,
     seed: p.seed,
@@ -59,7 +59,7 @@ function mineItem({ p, a, owned }: Mine, history: boolean): RailItem {
     meta: owned ? t('Your request') : t('You signed up'),
     createdAt: a.startsAt,
     ...(history
-      ? { viewerParticipated: true }
+      ? { viewerParticipated: true, upcoming: a.endsAt > now }
       : { countLabel: helpCountLabel(committedOf(a), neededOf(a)), body: preview(p.description) }),
     projectMode: HELP_MODE,
   };
@@ -119,5 +119,5 @@ export function helpRailHistory(projects: RailProject[], me: string, now: number
   const owned = ended.filter((m) => m.owned).slice(0, PAST_LIMIT);
   const signed = ended.filter((m) => !m.owned).slice(0, PAST_LIMIT);
   const current = all.filter((m) => !m.owned && m.a.endsAt > now).slice(0, PAST_LIMIT);
-  return [...owned, ...signed, ...current].map((m) => mineItem(m, true));
+  return [...owned, ...signed, ...current].map((m) => mineItem(m, true, now));
 }

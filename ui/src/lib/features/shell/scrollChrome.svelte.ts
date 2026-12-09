@@ -8,9 +8,25 @@ export function isFeedSurface(path: string): boolean {
   );
 }
 
-/** Pages whose bars also slide away on scroll, though they aren't feeds (owner, 2026-12-02). */
+/** Pages whose bars also slide away on scroll, though they aren't feeds (owner, 2026-12-02;
+ * settings, assets, notifications and lists added 2026-12-09). Detail pages, chats, the map
+ * and the create forms keep them: their own docks sit on the bottom nav. */
+const SLIDING = [
+  '/about',
+  '/network',
+  '/settings',
+  '/assets',
+  '/assets/guide',
+  '/notifications',
+  '/people',
+  '/invites',
+  '/feedback',
+  '/search',
+  '/health',
+];
+
 export function slidesBars(path: string): boolean {
-  return isFeedSurface(path) || ['/about', '/network'].includes(path);
+  return isFeedSurface(path) || SLIDING.includes(path) || /^\/assets\/bodies\/[^/]+$/.test(path);
 }
 
 /** How far (px) you scroll one way before the bars move; small jitters don't flicker them. */

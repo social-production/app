@@ -8,6 +8,7 @@
   import { removedLabel } from '#lib/domain/moderation.ts';
   import { tellRemoved } from './outcomeNotices.ts';
   import { isEvent, isPrivateSeed, type DetailTabId, type Project } from '#lib/domain/projects.ts';
+  import { linkVotesWaiting } from '#lib/services/links.ts';
   import { eventInvites, type EventInvite } from '#lib/services/eventInvites.ts';
   import { placeSearch } from '#lib/services/locations.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
@@ -85,6 +86,17 @@
 
   $effect(() => {
     void detail.open();
+  });
+
+  // Link votes waiting for the viewer show on the Links tab (owner, 2026-12-09).
+  let linkVotes = $state(0);
+  $effect(() => {
+    if (!detail.project?.amMember) return;
+    void tab;
+    void linkVotesWaiting(id).then(
+      (n) => (linkVotes = n),
+      () => undefined,
+    );
   });
 
   // An event's Invited side (ADR 0111), read when the member list opens.
@@ -180,6 +192,7 @@
           available={['context', 'participation', 'assets', 'chat', 'links', 'history']}
           ariaLabel={event ? t('Event detail tabs') : t('Project detail tabs')}
           onSelect={(t) => (tab = t)}
+          badges={{ links: linkVotes }}
         />
         <TabPanel shown={tab === 'context'} className="context-tab">
           <ContextPanel
