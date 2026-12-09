@@ -142,7 +142,9 @@ jobs:
       - name: The Xcode project
         working-directory: native
         env:
-          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM }}
+          # Tauri won't generate the project without a team; a simulator build doesn't sign,
+          # so a placeholder does until the owner's team ID is a repository variable.
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM || '0000000000' }}
         run: |
           # Generated each build: it needs a Mac, and the owner has none (ADR 0143).
           npx --yes "$TAURI_CLI" ios init --ci
@@ -150,6 +152,8 @@ jobs:
       - name: Build for the simulator (no signing)
         if: env.SIGNED != 'true'
         working-directory: native
+        env:
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM || '0000000000' }}
         run: npx --yes "$TAURI_CLI" ios build --ci --target aarch64-sim
       - name: Build, sign and upload to App Store Connect
         if: env.SIGNED == 'true'
