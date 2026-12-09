@@ -14,7 +14,7 @@
    * QR code and three words, and signs in once a signed-in device scans or types them and
    * confirms.
    */
-  let wait = $state<LinkWait | null>(null);
+  let wait = $state.raw<LinkWait | null>(null);
   let since = $state(0);
   let expired = $state(false);
   let error = $state('');
@@ -35,22 +35,32 @@
     void start();
   });
 
-  // Ask every two seconds whether the other device confirmed.
+  // Ask every two seconds whether the other device confirmed, one question at a time: the
+  // answer that signs in takes a while, and a second question then would find the code spent.
   $effect(() => {
     const current = wait;
     if (!current || expired) return;
     let stopped = false;
-    const timer = setInterval(() => {
-      void collectLink(current).then(
-        (done) => {
-          if (done && !stopped) void goto(resolve('/'));
-        },
-        () => {},
-      );
-    }, 2000);
+    const ask = async (): Promise<void> => {
+      while (!stopped) {
+        await new Promise((done) => setTimeout(done, 2000));
+        if (stopped) return;
+        try {
+          if (await collectLink(current)) {
+            void goto(resolve('/'));
+            return;
+          }
+        } catch (e) {
+          if (stopped) return;
+          wait = null;
+          error = explain(e);
+          return;
+        }
+      }
+    };
+    void ask();
     return () => {
       stopped = true;
-      clearInterval(timer);
     };
   });
 </script>

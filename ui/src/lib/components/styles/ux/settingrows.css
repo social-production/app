@@ -221,6 +221,12 @@
   cursor: pointer;
 }
 
+/* A pill inside a link row is a span: centre its word like the button pills. */
+.shell .settings-scope span.set-pill {
+  display: inline-flex;
+  align-items: center;
+}
+
 /* A key as a row's value: whole, small, wrapping. */
 .shell .settings-scope .set-row-value.key {
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
