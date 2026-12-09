@@ -9,8 +9,8 @@ use sp_governance::plans::PlanKind;
 mod common;
 
 use common::distribution::{
-    agent, boxes, hand_out, methods, node_of, pass, plan, view, Propose, DisputeInput, GiveInput, RoleInput,
-    UseByInput, View,
+    agent, boxes, hand_out, methods, node_of, pass, plan, view, DisputeInput, GiveInput, Propose,
+    RoleInput, UseByInput, View,
 };
 use common::net::Net;
 use common::plans::ProposalKind;
