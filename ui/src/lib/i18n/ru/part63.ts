@@ -119,4 +119,6 @@ export const part63: Record<string, string> = {
   'You’re on the list': 'Вы в списке',
   'Make it together, then share what’s made: plan sessions, register what was produced, and hand it out.':
     'Делайте вместе и делитесь сделанным: планируйте сессии, регистрируйте произведённое и раздавайте его.',
+  'No list and no draw. Take what you need and leave the rest for others.':
+    'Без списка и жеребьёвки. Берите, что нужно, и оставьте остальное другим.',
 };

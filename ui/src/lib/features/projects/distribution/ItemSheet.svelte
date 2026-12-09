@@ -153,9 +153,11 @@
 
       {#if view.rule === 'commons'}
         <p>
-          {t(
-            'No list and no draw. Borrow, bring it back when you’re done, and say if something breaks.',
-          )}
+          {view.durable
+            ? t(
+                'No list and no draw. Borrow, bring it back when you’re done, and say if something breaks.',
+              )
+            : t('No list and no draw. Take what you need and leave the rest for others.')}
         </p>
       {:else}
         <div class="share-stats">
@@ -184,6 +186,7 @@
           </button>
         {:else}
           <button
+            class:ghost={view.handsOut && phase === 'under-way'}
             disabled={busy}
             type="button"
             onclick={() => void run(() => claimShare(project, view?.batch ?? ''))}
