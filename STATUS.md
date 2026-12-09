@@ -8,7 +8,7 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## Update (2026-12-09, ~6:30 pm Melbourne): distribution in the browser on a local seed (`claude/launch-dna`)
+## Update (2026-12-09, ~5:30 pm Melbourne): distribution in the browser on a local seed (`claude/launch-dna`)
 - New `tests/e2e/distribution.mjs` (dev founders, local seed): proposal → production plan →
   distribution plan ticking first come → Activity → "Produced for distribution" from the
   calendar's Add menu → both confirm by vote → founder two taps "I'd like one" and is on the list.
