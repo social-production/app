@@ -8,6 +8,21 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-09, Melbourne): phone apps (`claude/phone-apps`, not merged; ADR 0143)
+- Owner: real Android and iPhone apps before launch, and **no launch until they're ready**.
+  Apple membership deferred (cost); keep the iPhone build ready for it.
+- Done: desktop-only parts gated (`cfg(desktop)`: updater, Help the network); `native/gen/android`
+  committed (icons, camera/mic/location permissions, release signing from `keystore.properties`);
+  `native/Info.ios.plist` (usage reasons); `.github/workflows/phones.yml` (main + nightly +
+  dispatch; Android APK + AAB, iOS simulator build until Apple secrets exist).
+- iOS compile fixes vendored: `sysinfo` 0.38.4, `netdev` 0.46.3, `libc` 0.2.191 (vendor/README).
+  `platforms.yml` iOS now builds with `--keep-going` to list every failing crate at once.
+- Checked: `cargo check -p native --target aarch64-linux-android` passes here; GitHub Android
+  build (unsigned APK + AAB) passed. iOS still failing as of this note; DNA hashes with the
+  patched libc being compared with main.
+- Owner to do later: Android upload key (GitHub secret), Google Play account ($25), Apple
+  Developer membership ($99/yr) + certificate, profile and App Store Connect key.
+
 ## Owner decisions (2026-10-19, cloud handoff)
 - **Port only from web.** Never invent screens, tabs or features that web doesn't have on that
   page. web's old site is the public repo github.com/social-production/web

@@ -54,6 +54,11 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    the first reset *after* launch, but it must work before real data exists.
 
 **P. Phone apps (owner, 9 Dec: before launch; ADR 0143)**
+Owner, 9 Dec: no launch until the phone apps are ready. The Apple membership waits until the
+owner can afford it; until then the iPhone build stays green for the simulator (no account
+needed) so it's ready to sign the day the membership starts. The phone apps share `ui/`,
+`native/` and the zomes with the website and desktop, so every change reaches them; the
+nightly `phones.yml` build catches anything that breaks them.
 1. Android: the Tauri Android target, phone-only code switched off (updater, Help the network,
    feed index), a CI build, a signed APK on Get the app. **Owner:** an Android upload key as a
    GitHub secret.
