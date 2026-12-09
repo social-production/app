@@ -4,6 +4,7 @@
   import type { DetailTabId } from '#lib/domain/projects.ts';
 
   import '#lib/components/styles/detail.css';
+  import '#lib/components/styles/ux/detail.css';
 
   /** web's DetailTopTabs. `available` lists the tabs built so far (M3–M5 add the rest). */
   interface Props {
@@ -11,9 +12,11 @@
     available: DetailTabId[];
     ariaLabel: string;
     onSelect: (tab: DetailTabId) => void;
+    /** A count shown on a tab, such as link votes waiting for the viewer. */
+    badges?: Partial<Record<DetailTabId, number>>;
   }
 
-  let { active, available, ariaLabel, onSelect }: Props = $props();
+  let { active, available, ariaLabel, onSelect, badges = {} }: Props = $props();
 
   const all: { id: DetailTabId; label: string; short?: string; icon: string }[] = [
     { id: 'context', label: t('Details'), icon: 'list' },
@@ -47,6 +50,11 @@
       <span class="tab-icon" aria-hidden="true"><ToolbarIcon name={tab.icon} /></span>
       <span class="tab-label">{t(tab.label)}</span>
       {#if tab.short}<span class="tab-label-short">{tab.short}</span>{/if}
+      {#if badges[tab.id]}<span
+          class="tab-badge"
+          aria-label={t('{n} waiting for your vote', { n: badges[tab.id] ?? 0 })}
+          >{badges[tab.id]}</span
+        >{/if}
     </button>
   {/each}
 </div>

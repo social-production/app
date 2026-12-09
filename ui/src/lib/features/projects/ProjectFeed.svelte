@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
+  import { beforeNavigate } from '$app/navigation';
 
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
@@ -21,7 +22,7 @@
 
   import FeedHeader from './FeedHeader.svelte';
   import HomeFeedEmpty from './HomeFeedEmpty.svelte';
-  import { HomeFeedState } from './homeFeedState.svelte.ts';
+  import { homeFeed, leaveFeed, resumeFeed } from './feedKeep.svelte.ts';
 
   import '#lib/components/styles/feed.css';
 
@@ -31,7 +32,10 @@
    */
   let { search = '' }: { search?: string } = $props();
 
-  const feed = new HomeFeedState(() => search);
+  const { feed, box } = homeFeed();
+  $effect.pre(() => {
+    box.search = search;
+  });
   const signedIn = $derived(connection.current.status === 'connected');
   // The filters last across reloads, on this device.
   const saved = readFeedFilters('home', { type: [], sort: 'trending', window: 'all' });
@@ -56,6 +60,11 @@
     });
   });
 
+  // Coming back to the same feed: keep its cards and your place instead of reloading.
+  const feedKey = (): string => `${search}|${signedIn}|${page.url.search}`;
+  let first = true;
+  beforeNavigate(() => leaveFeed(feedKey(), window.scrollY));
+
   $effect(() => {
     void search;
     const viewer = signedIn;
@@ -63,6 +72,12 @@
     const key = link ? page.url.search : '';
     if (!hydrated) return;
     untrack(() => {
+      const back = first ? resumeFeed(feedKey()) : null;
+      first = false;
+      if (back !== null && feed.rows.length > 0) {
+        void tick().then(() => scrollTo({ top: back }));
+        return;
+      }
       if (link && key !== followed) {
         followed = key;
         void feed.openRegion(link, viewer);

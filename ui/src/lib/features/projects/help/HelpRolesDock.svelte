@@ -55,7 +55,11 @@
   }
   const filled = $derived(roles.filter((r) => !help.hasRoom(r)).length);
 
+  // Past its date, the request shows it's over instead of a Join that does nothing (owner, 9 Dec).
+  const past = $derived(!!help.activity && help.activity.endsAt / 1000 < Date.now());
+
   function label(role: ActivityRole): string {
+    if (past) return help.activity?.myRole === role.index ? t('You helped') : t('Past');
     if (help.pending === role.index) return t('Working...');
     if (help.activity?.myRole === role.index) return t('Leave');
     return help.hasRoom(role) ? t('Join') : t('Full');
@@ -67,7 +71,13 @@
   <div class="help-roles help-roles-page">
     <div class="detail-section-head">
       <h2>{t('Roles')}</h2>
-      <span>{filled} of {roles.length} filled</span>
+      <span
+        >{past
+          ? t('Past · {date}', {
+              date: new Date((help.activity?.endsAt ?? 0) / 1000).toLocaleDateString(),
+            })
+          : `${filled} of ${roles.length} filled`}</span
+      >
     </div>
     <div class="role-stack">
       {#each help.activity.roles as role (role.index)}
@@ -86,7 +96,8 @@
           <button
             class:selected={mine}
             class="signup"
-            disabled={help.pending === role.index ||
+            disabled={past ||
+              help.pending === role.index ||
               !help.activity.rolesOpen ||
               (!mine && !help.hasRoom(role))}
             type="button"

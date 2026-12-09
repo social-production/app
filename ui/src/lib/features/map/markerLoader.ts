@@ -7,6 +7,10 @@ import { t } from '#lib/i18n/index.ts';
 import { tick } from 'svelte';
 import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
 import { byDistance, measuredFrom, pinOf } from '#lib/domain/mapMarkers.ts';
+import { gatewayFilter, keepMapItems, type Belonging } from '#lib/domain/mapFilter.ts';
+import { scopeTag } from '#lib/domain/scopes.ts';
+import { myProjectSeeds } from '#lib/services/projects.ts';
+import { myScopes } from '#lib/stores/myScopes.svelte.ts';
 import { GLOBAL_RADIUS_VALUE, effectiveRadiusKm } from '#lib/domain/mapRadius.ts';
 import { emptyPlaceValue, type PlaceValue } from '#lib/domain/places.ts';
 import { ipPlaceHint, devicePlace, searchPlaces } from '#lib/services/locations.ts';
@@ -61,7 +65,8 @@ export class MarkerLoader {
     s.errorMessage = '';
     try {
       const radiusKm = this.radiusFor(coords);
-      const area = { lat, lon, radiusKm, window: s.windowFilter, filter: s.entityFilter };
+      const filter = gatewayFilter(s.entityFilter);
+      const area = { lat, lon, radiusKm, window: s.windowFilter, filter };
       // The feed's cards for the same area; the map still works if they don't come.
       const cards = mapCards(area).catch(() => ({}));
       const found = await getMapMarkers({
@@ -72,7 +77,14 @@ export class MarkerLoader {
       });
       s.cards = await cards;
       if (token !== this.token) return;
-      const items = measuredFrom(found, this.home());
+      const mine = s.whose === 'member' ? await this.belonging() : this.scopesOnly();
+      const items = keepMapItems(
+        measuredFrom(found, this.home()),
+        s.entityFilter,
+        s.whose,
+        s.cards,
+        mine,
+      );
       // Pins: everything (a session at its meetup's spot nests in the meetup's pin, one held
       // elsewhere keeps its own). The list: the feed's cards, a session folded into its parent's.
       const meetups = new Set(items.filter((i) => i.entityType === 'meetup').map((i) => i.id));
@@ -91,15 +103,35 @@ export class MarkerLoader {
     }
   }
 
+  private seeds: Promise<Set<string>> | null = null;
+
+  /** The projects you're in (read once per map), for "Whose: I'm a member". */
+  private async belonging(): Promise<Belonging> {
+    this.seeds ??= myProjectSeeds().then(
+      (all) => new Set(all),
+      () => new Set<string>(),
+    );
+    return { ...this.scopesOnly(), seeds: await this.seeds };
+  }
+
+  private scopesOnly(): Belonging {
+    const tags = [
+      ...myScopes.channels.map((c) => scopeTag('channel', c.slug)),
+      ...myScopes.communities.map((c) => scopeTag('community', c.slug)),
+    ];
+    return { seeds: new Set(), tags: new Set(tags) };
+  }
+
   /** First paint under a narrow saved filter came back empty: broaden once. */
   async loadBroadening(coords: Coords): Promise<void> {
     const s = this.s;
     await this.load(coords);
     if (s.listItems.length > 0) return;
     const narrow = ['today', 'week', 'month'].includes(s.windowFilter);
-    if (!narrow && s.entityFilter === 'all') return;
+    if (!narrow && s.entityFilter === 'all' && s.whose === 'all') return;
     s.windowFilter = 'all';
     s.entityFilter = 'all';
+    s.whose = 'all';
     s.persistFilters();
     await this.load(coords);
   }

@@ -141,3 +141,34 @@
   background: var(--panel-hover);
   color: var(--text-main);
 }
+
+/* Votes waiting for the viewer on a tab (owner, 2026-12-09). */
+.top-tab-row .top-tab {
+  position: relative;
+}
+
+.top-tab-row .tab-badge {
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--page-bg);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+}
+
+@media (max-width: 1080px) {
+  .top-tab-row .tab-badge {
+    position: absolute;
+    top: 2px;
+    left: calc(50% + 6px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+}

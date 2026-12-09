@@ -5,6 +5,7 @@
   import PillChoice from '#lib/components/PillChoice.svelte';
   import type { PlaceValue } from '#lib/domain/places.ts';
   import { shortPlace } from '#lib/domain/shortPlace.ts';
+  import { mapTypes, toggleMapType, type MapWhose } from '#lib/domain/mapFilter.ts';
 
   import { filterOptions, windowOptions, type MapPanelState } from './panelState.svelte.ts';
   import PlaceSheet from './PlaceSheet.svelte';
@@ -12,8 +13,9 @@
   /**
    * The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17): one
    * capsule at the bottom with "Place · distance" (one sheet for both), Filters (a dot when
-   * anything is narrowed; Upcoming or Include past lives there now) and the list. "My
-   * location" floats just above it on the right.
+   * anything is narrowed; Upcoming or Include past lives there now). The list is at the top
+   * of the cards, so the capsule no longer repeats it (owner, 2026-12-09). "My location"
+   * floats just above it on the right.
    */
   interface Props {
     s: MapPanelState;
@@ -22,15 +24,14 @@
     onRadius: (value: string) => void;
     onFilters: () => void;
     onUpcoming: () => void;
-    onList: () => void;
   }
 
-  let { s, onPlace, onLocate, onRadius, onFilters, onUpcoming, onList }: Props = $props();
+  let { s, onPlace, onLocate, onRadius, onFilters, onUpcoming }: Props = $props();
 
   let sheetOpen = $state(false);
   let placeOpen = $state(false);
   const narrowed = $derived(
-    s.windowFilter !== 'all' || s.entityFilter !== 'all' || !s.upcomingOnly,
+    s.windowFilter !== 'all' || s.entityFilter !== 'all' || s.whose !== 'all' || !s.upcomingOnly,
   );
   const distance = $derived(
     s.radiusKm === 'global'
@@ -60,6 +61,12 @@
         : o,
   );
   const shown = $derived(s.listItems.length);
+  const picked = $derived(mapTypes(s.entityFilter));
+  const whoseOptions: { value: MapWhose; label: string }[] = [
+    { value: 'all', label: t('Everyone’s') },
+    { value: 'scopes', label: t('My channels and communities') },
+    { value: 'member', label: t('Ones I’m in') },
+  ];
 </script>
 
 <div class="map-filter-top filter-panel-overlay" aria-label={t('Map filters')}>
@@ -94,16 +101,6 @@
       onclick={() => (sheetOpen = true)}
     >
       <ToolbarIcon name="filter" /><span>{t('Filters')}</span>
-    </button>
-    <button
-      aria-label={t('Open as list')}
-      title={t('Open as list')}
-      class="capsule-icon"
-      disabled={!s.hasCenter}
-      type="button"
-      onclick={onList}
-    >
-      <ToolbarIcon name="list" />
     </button>
   </div>
 </div>
@@ -163,12 +160,30 @@
     </section>
     <section>
       <h3>{t('Show')}</h3>
+      <!-- Several types at once; Everything on its own (owner, 2026-12-09). -->
+      <div class="pill-choice" role="group" aria-label={t('Map entity filter')}>
+        {#each types as option (option.value)}
+          {@const on = option.value === 'all' ? picked.length === 0 : picked.includes(option.value)}
+          <button
+            type="button"
+            aria-pressed={on}
+            class:on
+            onclick={() => {
+              s.entityFilter = toggleMapType(s.entityFilter, option.value);
+              onFilters();
+            }}>{option.label}</button
+          >
+        {/each}
+      </div>
+    </section>
+    <section>
+      <h3>{t('Whose')}</h3>
       <PillChoice
-        value={s.entityFilter}
-        ariaLabel={t('Map entity filter')}
-        options={types}
+        value={s.whose}
+        ariaLabel={t('Whose')}
+        options={whoseOptions}
         onChange={(v) => {
-          s.entityFilter = v;
+          s.whose = v;
           onFilters();
         }}
       />

@@ -5,6 +5,8 @@ export interface MapFilterPreferences {
   radiusKm: string;
   windowFilter: string;
   entityFilter: string;
+  /** "Whose" (owner, 2026-12-09): `all`, `scopes` or `member`. */
+  whose?: 'all' | 'scopes' | 'member';
   upcomingOnly: boolean;
   updatedAt: string;
 }
@@ -21,6 +23,7 @@ export function parseMapPreferences(raw: string | null): MapFilterPreferences | 
       radiusKm: p.radiusKm.trim(),
       windowFilter: typeof p.windowFilter === 'string' ? p.windowFilter : 'all',
       entityFilter: typeof p.entityFilter === 'string' ? p.entityFilter : 'all',
+      whose: p.whose === 'scopes' || p.whose === 'member' ? p.whose : 'all',
       upcomingOnly: p.upcomingOnly !== false,
       updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : new Date().toISOString(),
     };

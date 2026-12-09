@@ -3,6 +3,7 @@
  * results, and the layout flags. `MapView` drives the map from it, `MarkerLoader` fills it.
  */
 import { t } from '#lib/i18n/index.ts';
+import type { MapWhose } from '#lib/domain/mapFilter.ts';
 import { emptyPlaceValue, type PlaceValue } from '#lib/domain/places.ts';
 import type { MapMarkerItem } from '#lib/domain/mapMarkers.ts';
 import type { RegionCard } from '#lib/domain/regionFeed.ts';
@@ -36,6 +37,8 @@ export class MapPanelState {
   upcomingOnly = $state(true);
   windowFilter = $state('all');
   entityFilter = $state('all');
+  /** Everyone's, or only what's in your channels and communities, or what you're in. */
+  whose = $state<MapWhose>('all');
   dateFrom = $state('');
   dateTo = $state('');
   // The map opens loading, so the list shows skeletons rather than "Nothing here" at first.
@@ -84,6 +87,7 @@ export class MapPanelState {
       radiusKm: this.radiusKm,
       windowFilter: this.windowFilter,
       entityFilter: this.entityFilter,
+      whose: this.whose,
       upcomingOnly: this.upcomingOnly,
     });
   }
