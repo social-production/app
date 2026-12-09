@@ -14,6 +14,7 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Planning a request shows the new session on the Activities tab (PR #460, 10 Dec 2026, early morning Melbourne).** The requests browser test passes against the launch network.
 - **Requests tab, linking a device by three words, log-in fix (PR #458, 9 Dec 2026, 11:24 pm
   Melbourne; no reset):** collective services get an Activities · Requests tab; the bottom bar
   shrinks to its buttons when the back button is off; a signed-out browser signs in by showing a
