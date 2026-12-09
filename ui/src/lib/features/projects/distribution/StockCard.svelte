@@ -27,18 +27,27 @@
     register: (open: (() => void) | null) => void;
     /** Plan a drop-off activity for a delivery. */
     onDropOff: () => void;
+    /** Changes whenever the project's sessions do, to reload the stock. */
+    changes?: number;
   }
 
-  let { here, register, onDropOff }: Props = $props();
+  let { here, register, onDropOff, changes = 0 }: Props = $props();
 
   const stock = new StockState(() => here.id);
   let names = $state<Record<string, string>>({});
   let picks = $state<Record<string, ShareRule>>({});
   const now = Date.now();
 
+  // Reload when the project's sessions change (a new hand-out) and every half minute, so lists
+  // and the next hand-out stay current while the tab is open (walkthrough, 9 Dec).
   $effect(() => {
     void here.id;
+    void changes;
     void stock.load();
+  });
+  $effect(() => {
+    const timer = setInterval(() => void stock.load(), 30_000);
+    return () => clearInterval(timer);
   });
   $effect(() => {
     register(stock.methods.length > 0 ? () => (stock.registering = true) : null);

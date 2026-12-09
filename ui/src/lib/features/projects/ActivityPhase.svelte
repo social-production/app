@@ -197,6 +197,7 @@
         }}
         register={(open) => (state.produced = open)}
         onDropOff={() => state.openComposer(composerDay, planWindow)}
+        changes={state.activities.length}
       />
       <section class="card-rail-section live-section">
         {#if state.error && !state.composing}
