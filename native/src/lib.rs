@@ -35,7 +35,11 @@ const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 /// If Tauri cannot start (no display, broken bundle): there is nothing to fall back to.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
+    let builder = tauri::Builder::default();
+    // Phones get updates from their store (ADR 0143).
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    builder
         .plugin(
             tauri_plugin_log::Builder::default()
                 .level(log::LevelFilter::Warn)
@@ -43,7 +47,6 @@ pub fn run() {
                 .build(),
         )
         .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             account::account_retirement,
             account::account_state,

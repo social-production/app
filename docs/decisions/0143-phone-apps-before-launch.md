@@ -23,8 +23,18 @@ compile because Holochain 0.7's keystore needs `sysinfo 0.38`, which has no iOS 
 - **iPhone: the App Store from the start** (not TestFlight first). It needs the owner's Apple
   Developer Program membership ($99 USD a year). Builds run on GitHub's macOS machines; the
   owner has an iPhone and an Android phone to check on, and no Mac.
-- **iOS compile fix:** a patched `sysinfo 0.38` with the iOS fixes, applied with `[patch]` the
-  way we already vendor a patched Holochain (ADR 0053, ADR 0020 option b).
+- **iOS compile fix:** a patched `sysinfo 0.38.4` in `vendor/sysinfo`, applied with `[patch]`
+  the way we already vendor a patched Holochain (ADR 0053, ADR 0020 option b). `sysinfo 0.39`
+  turned out to fail on iOS the same way (checked 9 Dec), so waiting for upstream wouldn't help.
+  The patch defines `RTM_IFINFO2` locally on iOS (the `libc` crate leaves it out; the value is
+  the same as macOS) and makes `open_files` return `None` there (libproc isn't public on iOS).
+  `cargo check --target aarch64-apple-ios` of the patched crate passes on Linux.
+- **Builds:** `.github/workflows/phones.yml`, on main and nightly like the desktop. Android
+  builds an APK and an App Bundle (signed when the owner's key is in GitHub); the APK goes to
+  a rolling `android-latest` release for the About page. iOS generates the Xcode project on
+  GitHub's Mac (`tauri ios init`), builds for the simulator without signing secrets, and with
+  them signs and uploads to App Store Connect. `native/gen/android` is committed (with release
+  signing read from `keystore.properties`); `gen/apple` is generated each build.
 
 ## Consequences
 - Launch now waits on the stores: Apple's review (usually a few days, and it can ask for

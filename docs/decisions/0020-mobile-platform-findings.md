@@ -26,5 +26,8 @@ ADR 0011 requires phones to become nodes. M0 cross-compiles the embedded conduct
   thin client of the user's own desktop/community node until (a) or (b) lands.
 - Android stays on the M7 light-node path.
 
+- **Update (2026-12-09):** option (b) taken in ADR 0143: `vendor/sysinfo` patches 0.38.4 for
+  iOS. 0.39.0 also fails on iOS, so the line above about its fixes was wrong.
+
 ## Consequences
 The iOS phone-as-node goal carries a known upstream risk, and it's tracked here instead of being discovered at M7.
