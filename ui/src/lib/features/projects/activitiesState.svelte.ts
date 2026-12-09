@@ -54,7 +54,7 @@ export class ActivitiesState {
   /** The Activity phase's tab (ADR 0102): upcoming activities, or past ones. */
   showing = $state<'upcoming' | 'past'>('upcoming');
   /** A software project's Take part tab: its activities or its code (mockup B, 2026-12-02). */
-  pane = $state<'activities' | 'code' | 'produced'>('activities');
+  pane = $state<'activities' | 'code' | 'produced' | 'requests'>('activities');
   /** Batches plus incoming deliveries, for the Produced tab's count. */
   producedCount = $state(0);
   /** Hand-out sessions' pick-up lines, keyed by activity id. */

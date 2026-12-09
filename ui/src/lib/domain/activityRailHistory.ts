@@ -76,6 +76,7 @@ function currentSignups(projects: RailProject[], now: number): RailItem[] {
       projectMode: p.mode,
       activityId: a.id,
       viewerParticipated: true,
+      upcoming: true,
     }));
 }
 
@@ -227,6 +228,7 @@ export function historyOutcome(item: RailItem): string {
     if (item.outcome === 'failed') return t('Did not pass');
     return t('Still open');
   }
-  if (isHelpKind(item.kind)) return item.viewerParticipated ? 'You participated' : item.meta;
+  if (item.upcoming) return t('You signed up');
+  if (isHelpKind(item.kind)) return item.viewerParticipated ? t('You participated') : item.meta;
   return item.viewerParticipated ? t('You participated') : t('You did not participate');
 }

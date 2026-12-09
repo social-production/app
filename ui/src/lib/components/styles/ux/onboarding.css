@@ -172,10 +172,14 @@
 }
 
 /* Solid, not see-through: the button floats over the page, which scrolls under it (owner,
-   2026-11-25: the language link showed through the empty Log in button). */
+   2026-11-25: the language link showed through the empty Log in button). Until the form is
+   filled it is a plain grey pill, not a faded green one (owner, 9 Dec: "looks ugly"). */
 .shell .onboarding .button-primary:disabled {
-  background: color-mix(in srgb, var(--brand) 40%, var(--page-bg));
-  color: color-mix(in srgb, var(--on-brand) 75%, var(--page-bg));
+  background: var(--panel-hover);
+  color: var(--text-soft);
+  box-shadow: none;
+  border: 1px solid var(--panel-border);
+  cursor: default;
 }
 
 .shell .onboarding .button-secondary {
@@ -279,6 +283,13 @@
   }
 
   .shell:not(:has(.mobile-bottom-nav))
+    .onboarding
+    .button-row:has(.button-primary)
+    .button-primary:disabled {
+    box-shadow: var(--float-shadow);
+  }
+
+  .shell:not(:has(.mobile-bottom-nav))
     .onboarding:has([data-step='phrase'], [data-step='confirm'])
     .ob-head
     p,
@@ -329,4 +340,9 @@
   .shell:not(:has(.mobile-bottom-nav)) .onboarding ol.grid li {
     padding: 4px 8px;
   }
+}
+
+/* A long error (a node's message with keys in it) wraps instead of widening the page. */
+.onboarding .status-note {
+  overflow-wrap: anywhere;
 }

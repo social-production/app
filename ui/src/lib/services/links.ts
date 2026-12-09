@@ -230,6 +230,15 @@ export async function voteLink(projectId: string, half: string, choice: VoteChoi
   await castVote(projectId, half, choice);
 }
 
+/** Open link votes in this project still waiting for the viewer's vote (the Links tab badge). */
+export async function linkVotesWaiting(projectId: string): Promise<number> {
+  const sides = await governance<SidesWire>(projectId, 'link_sides');
+  if (!sides.am_member) return 0;
+  return sides.halves.filter(
+    (h) => h.status === 'Open' && !h.tally.settled && h.tally.my_vote === null,
+  ).length;
+}
+
 /** web's link composer search: projects by name, not this one. */
 export async function searchProjects(q: string, exclude: string): Promise<ProjectCard[]> {
   const { items } = await feed({ sort: 'recent', window: 'all', q, offset: 0 });

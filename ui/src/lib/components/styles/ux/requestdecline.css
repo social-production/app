@@ -22,3 +22,8 @@
   font: inherit;
   resize: vertical;
 }
+
+/* A request whose time has passed fades on the Requests tab (approved mockup, 2026-12-09). */
+.shell .rail-card.request-past {
+  opacity: 0.6;
+}

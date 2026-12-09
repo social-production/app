@@ -151,3 +151,15 @@ button.panel-toggle[data-active='true']:hover,
     transition: none;
   }
 }
+
+/* A sheet's main button before the form is complete: a quiet grey button, not a see-through
+   green one (owner, 2026-12-09, after sign-up's). */
+.shell .sheet-submit:disabled,
+.shell .sheet-actions .sheet-submit:disabled {
+  opacity: 1;
+  background: var(--panel-hover);
+  color: var(--text-soft);
+  border-color: var(--panel-border);
+  box-shadow: none;
+  cursor: default;
+}

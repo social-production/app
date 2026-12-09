@@ -8,4 +8,12 @@ export const part61: Record<string, string> = {
     'Для «{title}». Как организатор вы одобряете заявку здесь; группа, которая хранит вещь, голосует.',
   'The organizers request assets for this event.':
     'Активы для этого мероприятия запрашивают организаторы.',
+  'You helped': 'Вы помогли',
+  Past: 'Прошло',
+  'Past · {date}': 'Прошло · {date}',
+  '{n} waiting for your vote': '{n} ждут вашего голоса',
+  'Everyone’s': 'Все',
+  'My channels and communities': 'Мои каналы и сообщества',
+  'Ones I’m in': 'Где я участвую',
+  Whose: 'Чьё',
 };

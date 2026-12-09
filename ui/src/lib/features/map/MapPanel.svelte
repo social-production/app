@@ -131,6 +131,7 @@
       s.radiusKm = prefs.radiusKm;
       s.windowFilter = prefs.windowFilter || 'all';
       s.entityFilter = prefs.entityFilter || 'all';
+      s.whose = prefs.whose ?? 'all';
       s.upcomingOnly = prefs.upcomingOnly;
     }
     const pending = mapFocus.request;

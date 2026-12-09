@@ -47,7 +47,6 @@ export class ServiceRequestsState {
   busy = $state(false);
   error = $state('');
   /** Which sheet is open. */
-  listOpen = $state(false);
   composing = $state(false);
   settingsOpen = $state(false);
   form = $state<RequestForm>(emptyForm());

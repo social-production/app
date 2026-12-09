@@ -54,6 +54,14 @@
   overflow-wrap: anywhere;
 }
 
+.shell .link-vote-line .link-vote-other {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
 .shell .link-vote-line span {
   flex: none;
   color: var(--text-soft);

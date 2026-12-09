@@ -116,6 +116,20 @@ export const gatewayApi = {
   /** Whether the network has an account for `agent`; null while the node can't tell yet. */
   known: (g: string, agent: string) =>
     get<{ known: boolean | null }>(g, '/account/known', { agent }),
+  /** Linking a device by QR or three words (ADR 0145). */
+  linkWait: (g: string, body: { signingKey: number[]; device: string }) =>
+    post<{ code: string; poll: string }>(g, '/account/link/wait', body),
+  linkKey: (g: string, agent: string) => post<{ code: string }>(g, '/account/link/key', { agent }),
+  linkPeek: (g: string, code: string) =>
+    post<{ kind: 'session'; device: string } | { kind: 'key'; agent: string }>(
+      g,
+      '/account/link/peek',
+      { code },
+    ),
+  linkApprove: (g: string, body: Device & { code: string }) =>
+    post<unknown>(g, '/account/link/approve', body),
+  linkCollect: (g: string, poll: string) =>
+    post<GatewaySession | { pending: true }>(g, '/account/link/collect', { poll }),
   resume: (g: string, signingKey: number[]) => post<Resumed>(g, '/session/resume', { signingKey }),
   cells: (g: string, body: CellsBody) => post<{ granted: number }>(g, '/session/cells', body),
   pushKey: (g: string) => get<{ publicKey: string }>(g, '/push/key', {}),

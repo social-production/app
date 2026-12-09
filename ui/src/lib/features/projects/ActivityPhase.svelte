@@ -24,6 +24,7 @@
   import PastSessions from './PastSessions.svelte';
   import { takePartAdds } from './takePartAdds.ts';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
+  import { requestsDock } from './requests/requestsDock.svelte.ts';
   import CodeAddDock from './software/CodeAddDock.svelte';
   import SoftwarePanel from './software/SoftwarePanel.svelte';
   import { openSoftwareLink } from './software/softwareLink.ts';
@@ -95,16 +96,23 @@
     if (hit) reveal(hit.id);
   }
 
-  // A software project's Take part splits into Activities and Code; a project whose distribution
-  // plan allows any method into Activities and Produced (walkthrough, owner 9 Dec). Each counts.
+  // A software project's Take part splits into Activities and Code, a collective service's into
+  // Activities and Requests (approved mockup, 2026-12-09), and a project whose distribution plan
+  // allows any method gains Produced (walkthrough, owner 9 Dec). Each counts.
   const openPrs = $derived(sw.governance?.pullRequests.filter(inProgress).length ?? 0);
   const produce = $derived(!software && state.produced !== null);
-  const panes = $derived([
-    { value: 'activities' as const, label: t('Activities'), count: state.live.length },
-    software
-      ? { value: 'code' as const, label: t('Code'), count: openPrs }
-      : { value: 'produced' as const, label: t('Produced'), count: state.producedCount },
-  ]);
+  const panes = $derived(
+    [
+      { value: 'activities' as const, label: t('Activities'), count: state.live.length },
+      software ? { value: 'code' as const, label: t('Code'), count: openPrs } : null,
+      collectiveService
+        ? { value: 'requests' as const, label: t('Requests'), count: requestsDock.count }
+        : null,
+      produce
+        ? { value: 'produced' as const, label: t('Produced'), count: state.producedCount }
+        : null,
+    ].filter((pane) => pane !== null),
+  );
   // A link to a pull request (or the wizard) opens the Code tab.
   $effect(() => {
     if (sw.activeId) state.pane = 'code';
@@ -124,7 +132,7 @@
     }
   });
 
-  function pickPane(pane: 'activities' | 'code' | 'produced'): void {
+  function pickPane(pane: 'activities' | 'code' | 'produced' | 'requests'): void {
     state.pane = pane;
     state.highlighted = null;
   }
@@ -137,7 +145,7 @@
 </script>
 
 <section id="participation-activities" class="phase-surface activity-ui take-part-views">
-  {#if software || produce}
+  {#if software || produce || collectiveService}
     <SegmentedChoice
       value={state.pane}
       ariaLabel={t('Take part')}
@@ -171,7 +179,7 @@
       onActivity={() => (pickPane('activities'), state.openComposer(composerDay, planWindow))}
       produced={project?.amMember ? state.produced : null}
     />
-  {:else}
+  {:else if !(collectiveService && state.pane === 'requests')}
     <section class="scheduling-panel">
       <ActivityCalendar
         week
@@ -188,6 +196,7 @@
         adds={takePartAdds(
           software && sw.governance?.canPropose ? () => sw.open('create-pr') : null,
           project?.amMember ? state.produced : null,
+          collectiveService ? requestsDock.adds : [],
         )}
       />
       <section class="card-rail-section live-section">
@@ -246,6 +255,9 @@
       activities={state}
       {me}
       canPlan={canCreate}
+      shown={state.pane === 'requests'}
+      onShow={() => pickPane('requests')}
+      onActivity={() => (pickPane('activities'), state.openComposer(composerDay, planWindow))}
     />
   {/if}
   {#if canCreate}

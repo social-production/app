@@ -22,6 +22,7 @@ const PAGES = new Set([
   'communities',
   'platform',
   'invites',
+  'link-device',
 ]);
 
 /** Origins the app runs on besides this one: the desktop app's own and local development. */

@@ -14,6 +14,12 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Requests tab, linking a device by three words, log-in fix (PR #458, 9 Dec 2026, 11:24 pm
+  Melbourne; no reset):** collective services get an Activities · Requests tab; the bottom bar
+  shrinks to its buttons when the back button is off; a signed-out browser signs in by showing a
+  QR code or three words that a signed-in device scans or types (Settings › Devices); log-in no
+  longer fails when one of a person's cells on the seed won't run; Android notifications show the
+  Social Production mark.
 - **Android and iPhone app builds (PR #455, 9 Dec 2026; no reset):** the desktop app's code now
   builds an Android APK and Play bundle and an iPhone app (simulator for now) every night;
   unsigned until the store accounts exist, so not offered yet.

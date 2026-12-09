@@ -1,8 +1,10 @@
 /* Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device)
    hides every round back button; the system back gesture does the job. AppShell and app.html
    put the choice on <html>. The dock's capsule stays in the middle on its own. */
+/* `!important`: the comment bar shows its back button with a more specific rule (owner,
+   2026-12-09: "a thread still shows it"). */
 html[data-back-buttons='off'] .dock-back {
-  display: none;
+  display: none !important;
 }
 
 html[data-back-buttons='off'] .shell .dock-row.dock-row {
