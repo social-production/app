@@ -50,6 +50,7 @@ pub enum Propose {
 pub struct View {
     pub gone_off: bool,
     pub in_stock: u32,
+    pub each: u32,
     pub waiting: usize,
     pub on_list: bool,
     pub hand_out: Option<HandOut>,
@@ -65,7 +66,9 @@ pub struct View {
 pub struct TickView {
     pub tick: ActionHash,
     pub who: AgentPubKey,
+    pub amount: u32,
     pub disputed: bool,
+    pub returned: bool,
 }
 
 #[derive(Deserialize, Debug, PartialEq)]
@@ -224,4 +227,23 @@ pub async fn pass(net: &Net, proposal: &ActionHash) {
             .await;
         net.settle().await;
     }
+}
+
+/// Something lasting that's lent: four bikes by lottery, two each (ADR 0144).
+pub fn bikes() -> Propose {
+    let mut p = boxes("lottery", None);
+    if let Propose::Batch(b) = &mut p {
+        b.item = "Cargo bikes".into();
+        b.amount = 4;
+        b.unit = "bikes".into();
+        b.each = 2;
+        b.durable = true;
+    }
+    p
+}
+
+#[derive(Serialize, Debug)]
+pub struct ReturnInput {
+    pub activity: ActionHash,
+    pub tick: ActionHash,
 }

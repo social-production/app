@@ -9,9 +9,10 @@ use sp_governance::plans::PlanKind;
 mod common;
 
 use common::distribution::{
-    agent, boxes, hand_out, methods, node_of, pass, plan, view, DisputeInput, GiveInput, Propose,
-    RoleInput, UseByInput, View,
+    agent, boxes, hand_out, methods, node_of, pass, plan, view, DisputeInput, Propose, RoleInput,
+    UseByInput, View,
 };
+use common::lending::{lent_and_returned, tick};
 use common::net::Net;
 use common::plans::ProposalKind;
 use common::steps::step;
@@ -46,19 +47,6 @@ async fn into_distribution() -> Net {
     .await;
     step("phase-3", move_to(&net, "phase-3")).await;
     net
-}
-
-/// Node `i` ticks `agent` off at the hand-out `at` (batch, activity).
-async fn tick(net: &Net, i: usize, at: &(ActionHash, ActionHash), agent: &AgentPubKey) -> bool {
-    let input = GiveInput {
-        batch: at.0.clone(),
-        activity: at.1.clone(),
-        agent: agent.clone(),
-        amount: None,
-    };
-    net.try_call::<_, ActionHash>(i, "governance", "hand_over", input)
-        .await
-        .is_ok()
 }
 
 /// The plan of methods, approved, and the move to Activity citing it.
@@ -182,6 +170,7 @@ async fn a_hand_out_draws_from_the_list_and_ticks_people_off() {
     );
     ticks_and_disputes(&net, &at, &order).await;
     step("next batch", next_batches(&net, &id, &order[2])).await;
+    step("lent and returned", lent_and_returned(&net, &activity)).await;
     net.shut_down().await;
 }
 
