@@ -1,0 +1,200 @@
+name: phones
+
+# The Android and iPhone apps (ADR 0143): the same native/ crate as the desktop, built with
+# Tauri's mobile tooling. The phone is a full node (its own conductor and keys); the
+# self-updater and "Help the network" stay desktop-only (cfg(desktop) in native/src).
+#
+# Without the owner's signing secrets everything below still builds: Android makes an
+# unsigned APK and iOS builds for the simulator. With them, Android makes a signed APK (the
+# About page's download) and an App Bundle for Google Play, and iOS uploads to App Store
+# Connect. Like the desktop builds, this runs on main and nightly, not on PRs.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "53 16 * * *" # ~3:50 am Melbourne, after the desktop build starts
+  push:
+    branches: [main]
+    paths:
+      - Cargo.toml
+      - Cargo.lock
+      - native/**
+      - ui/**
+      - crates/**
+      - zomes/**
+      - dnas/**
+      - happ/**
+      - vendor/**
+      - .github/workflows/phones.yml
+
+concurrency:
+  group: phones-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
+  CARGO_PROFILE_RELEASE_DEBUG: "0"
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/cachix-action@v17
+        with:
+          name: holochain-ci
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: scenarios
+          save-if: false
+      - run: nix develop --accept-flake-config --command npm ci
+      - run: nix develop --accept-flake-config --command npm run build -w ui
+      - run: nix develop --accept-flake-config --command bash scripts/build-happ.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phone-bundle
+          path: |
+            ui/build
+            happ/social_production.happ
+          retention-days: 3
+
+  android:
+    needs: bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      SIGNED: ${{ secrets.ANDROID_KEYSTORE != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: phone-bundle
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: android
+      # The Tauri CLI is a root devDependency: Xcode's build phase calls `npm run tauri`. npm runs
+      # it from the repository root, and Tauri finds native/ from there.
+      - run: npm ci --ignore-scripts --workspaces=false
+      - name: Number this build
+        run: bash scripts/phone-version.sh "${{ github.run_number }}"
+      - name: Signing key (when the owner has added it)
+        if: env.SIGNED == 'true'
+        working-directory: native/gen/android
+        run: |
+          echo "${{ secrets.ANDROID_KEYSTORE }}" | base64 -d > "$RUNNER_TEMP/upload.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/upload.jks"
+            echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}"
+            echo "password=${{ secrets.ANDROID_KEY_PASSWORD }}"
+          } > keystore.properties
+      - name: Build the APK and the App Bundle
+        run: |
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          # Vendored OpenSSL's makefile calls <triple>-ranlib; the NDK only ships llvm-ranlib.
+          bin="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          mkdir -p "$RUNNER_TEMP/ndk-shims"
+          for t in aarch64-linux-android armv7a-linux-androideabi arm-linux-androideabi x86_64-linux-android; do
+            ln -sf "$bin/llvm-ranlib" "$RUNNER_TEMP/ndk-shims/$t-ranlib"
+          done
+          export PATH="$RUNNER_TEMP/ndk-shims:$PATH"
+          npm run tauri -- android build --ci --apk --aab --target aarch64 armv7 x86_64
+      - name: Collect
+        run: |
+          mkdir -p out
+          apk=$(find native/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          aab=$(find native/gen/android/app/build/outputs/bundle -name '*.aab' | head -1)
+          cp "$apk" out/social-production-android.apk
+          cp "$aab" out/social-production-android.aab
+          ls -l out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android
+          path: out/
+          retention-days: 7
+
+  ios:
+    needs: bundle
+    runs-on: macos-latest
+    timeout-minutes: 150
+    env:
+      SIGNED: ${{ secrets.IOS_CERTIFICATE != '' && secrets.APPLE_API_KEY != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: phone-bundle
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: ios
+      - run: brew install xcodegen
+      # The Tauri CLI is a root devDependency: Xcode's build phase calls `npm run tauri`. npm runs
+      # it from the repository root, and Tauri finds native/ from there.
+      - run: npm ci --ignore-scripts --workspaces=false
+      - name: Number this build
+        run: bash scripts/phone-version.sh "${{ github.run_number }}"
+      - name: The Xcode project
+        env:
+          # Tauri won't generate the project without a team; a simulator build doesn't sign,
+          # so a placeholder does until the owner's team ID is a repository variable.
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM || '0000000000' }}
+        run: |
+          # Generated each build: it needs a Mac, and the owner has none (ADR 0143).
+          npm run tauri -- ios init --ci
+          npm run tauri -- icon native/icons/icon.png --ios-color "#ffffff"
+      - name: Build for the simulator (no signing)
+        if: env.SIGNED != 'true'
+        env:
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM || '0000000000' }}
+        run: npm run tauri -- ios build --ci --target aarch64-sim
+      - name: Build, sign and upload to App Store Connect
+        if: env.SIGNED == 'true'
+        env:
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM }}
+          IOS_CERTIFICATE: ${{ secrets.IOS_CERTIFICATE }}
+          IOS_CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          IOS_MOBILE_PROVISION: ${{ secrets.IOS_MOBILE_PROVISION }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+        run: |
+          mkdir -p ~/private_keys
+          echo "${{ secrets.APPLE_API_PRIVATE_KEY }}" > ~/private_keys/AuthKey_$APPLE_API_KEY.p8
+          export APPLE_API_KEY_PATH=~/private_keys/AuthKey_$APPLE_API_KEY.p8
+          npm run tauri -- ios build --ci --target aarch64 --export-method app-store-connect
+          ipa=$(find native/gen/apple/build -name '*.ipa' | head -1)
+          xcrun altool --upload-app --type ios --file "$ipa" \
+            --apiKey "$APPLE_API_KEY" --apiIssuer "$APPLE_API_ISSUER"
+
+  # The About page's Android download points at this rolling prerelease, like desktop-latest.
+  publish:
+    needs: android
+    if: github.ref == 'refs/heads/main' && needs.android.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: android-latest
+      SIGNED: ${{ secrets.ANDROID_KEYSTORE != '' }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+      - name: Upload (signed builds only, since Android will not install an unsigned APK)
+        if: env.SIGNED == 'true'
+        run: |
+          gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 ||
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
+              --title "Android app" --notes "The Android app, rebuilt from main. Install the .apk; Google Play takes the .aab."
+          gh release upload "$TAG" social-production-android.apk social-production-android.aab --clobber -R "$GITHUB_REPOSITORY"
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"

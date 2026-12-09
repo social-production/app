@@ -10,12 +10,14 @@
     "build:happ": "bash scripts/build-happ.sh",
     "dev:ui": "npm run dev -w ui",
     "check": "bash scripts/check-all.sh",
-    "test:scenarios": "npm run build:happ && cargo test -p scenarios"
+    "test:scenarios": "npm run build:happ && cargo test -p scenarios",
+    "tauri": "tauri"
   },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "2.12.6",
     "playwright": "1.62.1"
   }
 }

@@ -94,3 +94,6 @@ codegen-units = 1
 lair_keystore_api = { path = "vendor/lair_keystore_api" }
 holochain = { path = "vendor/holochain" }
 holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
+sysinfo = { path = "vendor/sysinfo" }
+netdev = { path = "vendor/netdev" }
+libc = { path = "vendor/libc" }

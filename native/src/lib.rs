@@ -35,15 +35,7 @@ const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 /// If Tauri cannot start (no display, broken bundle): there is nothing to fall back to.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
-    tauri::Builder::default()
-        .plugin(
-            tauri_plugin_log::Builder::default()
-                .level(log::LevelFilter::Warn)
-                .level_for("native_lib", log::LevelFilter::Info)
-                .build(),
-        )
-        .plugin(tauri_plugin_notification::init())
-        .plugin(tauri_plugin_updater::Builder::new().build())
+    plugins(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
             account::account_retirement,
             account::account_state,
@@ -96,6 +88,21 @@ pub fn run() {
         })
         .run(tauri::generate_context!())
         .expect("failed to run the Social Production app");
+}
+
+/// The plugins every build has, plus the self-updater on desktops only: phones get updates
+/// from their store (ADR 0143).
+fn plugins(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    builder
+        .plugin(
+            tauri_plugin_log::Builder::default()
+                .level(log::LevelFilter::Warn)
+                .level_for("native_lib", log::LevelFilter::Info)
+                .build(),
+        )
+        .plugin(tauri_plugin_notification::init())
 }
 
 /// Open the UI. The window starts unbound: the UI asks `account_state`, which binds it to
