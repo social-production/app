@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use sp_governance::plans::PlanKind;
 
 use super::net::Net;
-use super::plans::{Plan, PlanStage};
+use super::plans::{Plan, PlanStage, VoteInput};
 
 #[derive(Serialize, Debug, Clone)]
 pub struct Distribution {
@@ -36,6 +36,7 @@ pub struct RulePlan {
 }
 
 #[derive(Serialize, Debug, Clone)]
+#[allow(clippy::large_enum_variant)]
 pub enum Propose {
     Plan(RulePlan),
     Batch(Batch),
@@ -201,4 +202,18 @@ pub async fn view(net: &Net, i: usize, batch: &ActionHash) -> View {
         .call(i, "governance", "distribution", batch.clone())
         .await;
     v.expect("a batch in stock")
+}
+
+/// Every node votes Yes.
+pub async fn pass(net: &Net, proposal: &ActionHash) {
+    for i in 0..3 {
+        let vote = VoteInput {
+            proposal: proposal.clone(),
+            choice: "Yes",
+        };
+        let _ = net
+            .try_call::<_, ActionHash>(i, "governance", "vote", vote)
+            .await;
+        net.settle().await;
+    }
 }

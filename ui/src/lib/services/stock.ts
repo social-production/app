@@ -23,7 +23,7 @@ import { cellFor, cellOf, type ProjectRef } from './projects.ts';
 /**
  * Produced batches (ADR 0141, owner 9 Dec): registering one, the stock under the Activity
  * calendar, use-by checks, and deliveries between projects (the sending project files the batch
- * and mirrors it into the receiving one, where a member says it arrived).
+ * and mirrors it into the receiving one, whose members vote that it arrived).
  */
 
 interface RefWire {
@@ -42,10 +42,15 @@ interface BatchWire {
   from: { project: RefWire; name: string; batch: ActionHash } | null;
 }
 
+interface ArrivalWire {
+  delivery: ActionHash;
+  method: string;
+}
+
 interface DecisionWire {
   id: ActionHash;
   author: AgentPubKey;
-  kind: { Batch: BatchWire };
+  kind: { Batch: BatchWire } | { Arrival: ArrivalWire };
   created_at: number;
   yes: number;
   no: number;
@@ -109,10 +114,26 @@ async function statusOf(w: DecisionWire, b: Batch, id: string): Promise<StockSta
   return 'in-stock';
 }
 
-async function itemOf(project: ProjectRef, w: DecisionWire): Promise<StockItem> {
+function tally(w: DecisionWire): StockItem['vote'] {
+  return {
+    yes: w.yes,
+    no: w.no,
+    required: w.required,
+    population: w.population,
+    myVote: w.my_vote as VoteChoice | null,
+  };
+}
+
+async function itemOf(
+  project: ProjectRef,
+  w: DecisionWire & { kind: { Batch: BatchWire } },
+  arrival: DecisionWire | undefined,
+): Promise<StockItem> {
   const id = hashToString(w.id);
   const batch = batchOf(w.kind.Batch);
   let status = await statusOf(w, batch, id);
+  const voting = status === 'incoming' && arrival && 'Arrival' in arrival.kind ? arrival : null;
+  if (voting) status = 'arriving';
   const inStock = status === 'in-stock' || status === 'incoming';
   const view = inStock ? await distributionOf(project, id) : null;
   if (status === 'incoming' && view) status = 'in-stock';
@@ -131,15 +152,10 @@ async function itemOf(project: ProjectRef, w: DecisionWire): Promise<StockItem> 
     author: hashToString(w.author),
     createdAt: w.created_at / 1000,
     status,
-    vote:
-      w.status === 'Open' && !batch.from
-        ? {
-            yes: w.yes,
-            no: w.no,
-            required: w.required,
-            population: w.population,
-            myVote: w.my_vote as VoteChoice | null,
-          }
+    vote: voting ? tally(voting) : w.status === 'Open' && !batch.from ? tally(w) : null,
+    arrival:
+      voting && 'Arrival' in voting.kind
+        ? { id: hashToString(voting.id), method: voting.kind.Arrival.method as ShareRule }
         : null,
     view,
     check: check && { goneOff: check[0], by: hashToString(check[1]), at: check[2] },
@@ -149,7 +165,18 @@ async function itemOf(project: ProjectRef, w: DecisionWire): Promise<StockItem> 
 /** Every batch, newest first, with its vote, list or delivery state. */
 export async function listStock(project: ProjectRef): Promise<StockItem[]> {
   const wire = await governance<DecisionWire[]>(project, 'batch_decisions');
-  const items = await Promise.all(wire.map((w) => itemOf(project, w)));
+  const open = new Map<string, DecisionWire>();
+  for (const w of wire) {
+    if ('Arrival' in w.kind && w.status === 'Open') {
+      open.set(hashToString(w.kind.Arrival.delivery), w);
+    }
+  }
+  const batches = wire.filter(
+    (w): w is DecisionWire & { kind: { Batch: BatchWire } } => 'Batch' in w.kind,
+  );
+  const items = await Promise.all(
+    batches.map((w) => itemOf(project, w, open.get(hashToString(w.id)))),
+  );
   return items.sort((a, b) => b.createdAt - a.createdAt);
 }
 
@@ -160,7 +187,7 @@ export interface Here {
 }
 
 /** Register a batch (with the proposer's Yes); a delivery is mirrored into the project it goes
- * to, where a member says it arrived. `photo` is a `putScopeImage` hash. */
+ * to, whose members vote that it arrived. `photo` is a `putScopeImage` hash. */
 export async function proposeBatch(here: Here, f: BatchForm, photo: string | null): Promise<void> {
   const amount = amountOf(f.amount);
   if (amount === null || f.method === '') throw new Error('Say how much, and how it’s shared.');
@@ -201,7 +228,9 @@ export async function checkUseBy(project: ProjectRef, batch: string, goneOff: bo
   });
 }
 
-/** A member here says a delivery arrived, and picks how it is shared. */
+/** A member here proposes a delivery arrived, and how it is shared; members vote on it. */
 export async function markArrived(project: ProjectRef, batch: string, method: ShareRule) {
-  await governance<ActionHash>(project, 'batch_arrived', { batch: stringToHash(batch), method });
+  await governance<ActionHash>(project, 'propose', {
+    Arrival: { delivery: stringToHash(batch), method },
+  });
 }

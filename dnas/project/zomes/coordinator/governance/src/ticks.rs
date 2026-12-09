@@ -9,6 +9,7 @@ use sp_distribution::{parse_tick, tick_tag};
 use crate::reads::Found;
 
 /// Someone ticked off at a hand-out.
+#[derive(Clone)]
 pub struct Tick {
     pub link: ActionHash,
     pub activity: ActionHash,

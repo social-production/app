@@ -1,7 +1,5 @@
-//! Distribution (ADR 0141): a distribution plan ticks the methods a project may use; a batch
-//! produced during Activity picks one and members confirm it; people join its standing interest
-//! list; a hand-out activity on the plan's stage draws from it the same way on every node. Whoever took a role at the hand-out, or the receiver, ticks people off, which takes them
-//! off the list; the other side can dispute a tick (owner, 9 Dec).
+//! Distribution (ADR 0141, 0142): the plan ticks methods; members confirm a batch; a hand-out
+//! draws its list the same way on every node; ticks, disputes, carry-over and use-by.
 
 use std::time::Duration;
 
@@ -11,25 +9,12 @@ use sp_governance::plans::PlanKind;
 mod common;
 
 use common::distribution::{
-    agent, boxes, hand_out, methods, node_of, plan, view, DisputeInput, GiveInput, RoleInput,
+    agent, boxes, hand_out, methods, node_of, pass, plan, view, DisputeInput, GiveInput, RoleInput,
     UseByInput, View,
 };
 use common::net::Net;
-use common::plans::{ProposalKind, VoteInput};
+use common::plans::ProposalKind;
 use common::steps::step;
-
-async fn pass(net: &Net, proposal: &ActionHash) {
-    for i in 0..3 {
-        let vote = VoteInput {
-            proposal: proposal.clone(),
-            choice: "Yes",
-        };
-        let _ = net
-            .try_call::<_, ActionHash>(i, "governance", "vote", vote)
-            .await;
-        net.settle().await;
-    }
-}
 
 async fn move_to(net: &Net, to: &str) {
     move_citing(net, to, None).await;
@@ -196,7 +181,7 @@ async fn a_hand_out_draws_from_the_list_and_ticks_people_off() {
         "only a hand-out ticks people off"
     );
     ticks_and_disputes(&net, &at, &order).await;
-    step("use-by", gone_off(&net)).await;
+    step("next batch", next_batches(&net, &order[2])).await;
     net.shut_down().await;
 }
 
@@ -275,18 +260,29 @@ async fn disputed_then_self_ticked(
     );
 }
 
-/// A batch past its use-by date: a member marks it gone off, and its list closes.
-async fn gone_off(net: &Net) {
+/// Whoever missed out is on the next batch of the same thing without asking (ADR 0142); a
+/// batch past its use-by date is marked gone off, and its list closes.
+async fn next_batches(net: &Net, missed: &AgentPubKey) {
+    let next: ActionHash = net
+        .call(1, "governance", "propose", boxes("lottery", None))
+        .await;
+    net.settle().await;
+    pass(net, &next).await;
+    let carried = view(net, node_of(net, missed), &next).await;
+    assert!(
+        carried.on_list && carried.waiting == 1,
+        "carried onto the next batch"
+    );
     let id: ActionHash = net
         .call(2, "governance", "propose", boxes("commons", Some(1)))
         .await;
     net.settle().await;
     pass(net, &id).await;
-    let check = UseByInput {
+    let gone_off = UseByInput {
         batch: id.clone(),
         gone_off: true,
     };
-    let _: ActionHash = net.call(0, "governance", "check_use_by", check).await;
+    let _: ActionHash = net.call(0, "governance", "check_use_by", gone_off).await;
     net.settle().await;
     assert!(view(net, 1, &id).await.gone_off);
 }

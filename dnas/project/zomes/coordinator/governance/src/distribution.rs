@@ -8,6 +8,7 @@ use hdk::prelude::*;
 use project_integrity::{Activity, LinkTypes, UnitEntryTypes, HAND_OUT_STAGE};
 use sp_distribution::keeps_list;
 
+use crate::carry::Family;
 use crate::reads::{self, Found};
 use crate::stock::{self, Shared};
 use crate::ticks::{guest, ticks, Tick};
@@ -94,10 +95,20 @@ pub fn claim(batch: ActionHash) -> ExternResult<ActionHash> {
     create_link(batch, me, LinkTypes::Claims, ())
 }
 
-/// Leave a batch's list (the app asks first).
+/// Leave a batch's list (the app asks first), and any earlier batch of the same thing whose
+/// list carried you onto it (`carry`).
 pub fn withdraw(batch: ActionHash) -> ExternResult<()> {
-    for link in my_waiting(&batch)? {
-        delete_link(link.create_link_hash, GetOptions::default())?;
+    let mut lists = vec![batch.clone()];
+    if let Some(d) = stock::shared(&batch)? {
+        let family = Family::load(&batch, &d, &ticks(&hand_outs()?)?)?;
+        lists = family.hashes().cloned().collect();
+        let mine = lists.iter().position(|h| h == &batch).map_or(0, |i| i + 1);
+        lists.truncate(mine);
+    }
+    for list in lists {
+        for link in my_waiting(&list)? {
+            delete_link(link.create_link_hash, GetOptions::default())?;
+        }
     }
     Ok(())
 }

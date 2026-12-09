@@ -186,6 +186,7 @@
                 'You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners.',
               )
             : t('You stay on the list until you receive one at a hand-out.')}
+          {t('If it runs out first, you move to the next batch of the same thing.')}
         </p>
       {/if}
     </section>

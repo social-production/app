@@ -196,8 +196,9 @@ the-quantity build from the night before, per the owner's mockup v4
   boundaries, sizes, ux-map; StockCard and the three sheets at 390px light and dark on a
   throwaway harness page with sample data (removed). Scenario `distribution.rs`: see below.
 - **Not covered:** cross-project delivery has no scenario; not seen on a real node.
-- **Open (owner):** move people who missed out to the next batch of the same thing? Should a
-  warehouse's "It arrived" be a vote?
+- **Owner's answers (9 Dec), built:** whoever misses out moves to the next batch of the same
+  item and unit (`carry.rs`, scenario step "next batch"); "It arrived" opens a members' vote
+  (`ProposalKind::Arrival`; no scenario, it needs two projects).
 
 ## Update (2026-12-09, Melbourne): distribution rework pending a mockup (`claude/launch-dna`)
 - Owner (9 Dec): the plan can't know quantities. The plan only picks the method; during Activity,

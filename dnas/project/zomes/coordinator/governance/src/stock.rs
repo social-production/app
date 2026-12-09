@@ -1,9 +1,11 @@
 //! What a project has produced to share (ADR 0141, owner 9 Dec): batches members confirmed, or
-//! deliveries a member here said arrived, each with the method it is shared by. A batch past its
+//! deliveries members here voted in, each with the method it is shared by. A batch past its
 //! use-by date is flagged until a member checks it; one marked gone off leaves the stock.
 
 use hdk::prelude::*;
-use project_integrity::{Batch, Distribution, EntryTypes, LinkTypes, Proposal, ProposalKind};
+use project_integrity::{
+    Arrival, Batch, Distribution, EntryTypes, LinkTypes, Proposal, ProposalKind,
+};
 use sp_distribution::Rule;
 use sp_governance::plans::PlanKind;
 use sp_governance::Verdict;
@@ -45,14 +47,31 @@ pub fn use_by_check(batch: &ActionHash) -> ExternResult<Option<(bool, AgentPubKe
         .map(|l| (l.tag.0.first() == Some(&0), l.author, l.timestamp)))
 }
 
-/// A delivery's arrival here: the method it is shared by, who said it arrived, and when.
+/// A delivery's arrival here, once members voted it in: the method it is shared by, who
+/// proposed it, and when the vote closed (owner, 9 Dec: arrival is a vote).
 pub fn arrival(batch: &ActionHash) -> ExternResult<Option<(Rule, AgentPubKey, Timestamp)>> {
-    let mut all = links(batch, LinkTypes::Arrived)?;
-    all.sort_by_key(|l| (l.timestamp, l.create_link_hash.clone()));
-    Ok(all.into_iter().find_map(|l| {
-        let rule = std::str::from_utf8(&l.tag.0).ok().and_then(Rule::parse)?;
-        Some((rule, l.author, l.timestamp))
-    }))
+    let me = agent_info()?.agent_initial_pubkey;
+    let roll = Roll::load()?;
+    let mut passed = Vec::new();
+    for p in reads::proposals()? {
+        let ProposalKind::Arrival(a) = &p.entry.kind else {
+            continue;
+        };
+        if &a.delivery != batch {
+            continue;
+        }
+        let t = tally_view(&p, &me, &roll)?;
+        if let (Verdict::Passed, Some(at), Some(rule)) =
+            (t.status, t.closed_at, Rule::parse(&a.method))
+        {
+            passed.push((at, rule, p.author.clone()));
+        }
+    }
+    passed.sort_by_key(|(at, _, _)| *at);
+    Ok(passed
+        .into_iter()
+        .next()
+        .map(|(at, rule, who)| (rule, who, at)))
 }
 
 /// The newest approved distribution plan's settings.
@@ -161,23 +180,29 @@ pub fn check_use_by(batch: ActionHash, gone_off: bool) -> ExternResult<ActionHas
     )
 }
 
-/// A member here says a delivery arrived, and picks how it is shared.
-pub fn arrived(batch: ActionHash, method: String) -> ExternResult<ActionHash> {
-    crate::calls::my_membership()?.ok_or_else(|| guest("Members say what arrived."))?;
+/// Before members vote that a delivery arrived: it is a delivery's mirror here, the method is
+/// one this project's plan allows (not delivery again), and no arrival vote is open or passed.
+pub fn check_arrival(a: &Arrival) -> ExternResult<()> {
+    let is_mirror = batch_of(&a.delivery)?.is_some_and(|(_, b)| b.from.is_some());
+    if !is_mirror {
+        return Err(guest("Only a delivery to this project arrives."));
+    }
     let methods = plan_terms()?.map(|d| d.methods).unwrap_or_default();
-    if !methods.contains(&method) || method == Rule::Deliver.id() {
+    if !methods.contains(&a.method) || a.method == Rule::Deliver.id() {
         return Err(guest("Pick one of the ways this project's plan allows."));
     }
-    if arrival(&batch)?.is_some() {
-        return Err(guest("Someone already said it arrived."));
-    }
     let me = agent_info()?.agent_initial_pubkey;
-    create_link(
-        batch,
-        me,
-        LinkTypes::Arrived,
-        LinkTag::new(method.into_bytes()),
-    )
+    let roll = Roll::load()?;
+    for p in reads::proposals()? {
+        if let ProposalKind::Arrival(other) = &p.entry.kind {
+            if other.delivery == a.delivery
+                && !matches!(tally_view(&p, &me, &roll)?.status, Verdict::Rejected)
+            {
+                return Err(guest("Members are already voting on this arrival."));
+            }
+        }
+    }
+    Ok(())
 }
 
 /// Whether a delivery from the sending project's `source` batch arrived here, and when.

@@ -42,7 +42,9 @@ pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
 pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
 pub use availability::{AvailabilityRule, Booking};
-pub use distribution::{batch_at, Batch, Destination, Distribution, Source, HAND_OUT_STAGE};
+pub use distribution::{
+    batch_at, Arrival, Batch, Destination, Distribution, Source, HAND_OUT_STAGE,
+};
 pub use fund::{Donation, Donor, Fund, Receipt};
 pub use governance::SNAPSHOT_MAX;
 pub use handover::{HandOver, Side as HandOverSide};
@@ -181,9 +183,6 @@ pub enum LinkTypes {
     /// A batch past its use-by date → the member who checked it; tag `[0]` gone off, `[1]` still
     /// good. The latest check counts.
     UseBy,
-    /// A delivered batch's mirror → the member who says it arrived; tag: the method it is shared
-    /// by here.
-    Arrived,
 }
 
 #[hdk_extern]

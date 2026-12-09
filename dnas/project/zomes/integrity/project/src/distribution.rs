@@ -146,18 +146,18 @@ pub fn validate_use_by(
     }
 }
 
-/// "It arrived": on a delivered batch's mirror, tagged with the method it is shared by here.
-pub fn validate_arrived(
-    action: &TypedAction<CreateLinkData>,
-) -> ExternResult<ValidateCallbackResult> {
-    let method = std::str::from_utf8(&action.tag.0)
-        .ok()
-        .and_then(Rule::parse);
-    if !to_self(action) || method.is_none_or(|r| r == Rule::Deliver) {
-        return invalid("an arrival picks how it is shared here");
-    }
-    match batch_at(&action.base_address)? {
-        Some(b) if b.from.is_some() => Ok(ValidateCallbackResult::Valid),
-        _ => invalid("only a delivery arrives"),
+/// Members vote that a delivery arrived here, and how it is shared (owner, 9 Dec). The
+/// coordinator checks `delivery` is a delivery's mirror in this project.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Arrival {
+    pub delivery: ActionHash,
+    pub method: String,
+}
+
+/// An arrival picks a method that keeps it here (not delivery again).
+pub fn check_arrival(a: &Arrival) -> Result<(), String> {
+    match Rule::parse(&a.method) {
+        Some(r) if r != Rule::Deliver => Ok(()),
+        _ => Err("an arrival picks how it is shared here".into()),
     }
 }

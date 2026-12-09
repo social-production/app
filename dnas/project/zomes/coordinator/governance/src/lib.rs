@@ -6,6 +6,7 @@
 mod apply;
 mod asset_write;
 mod calls;
+mod carry;
 mod challenge_write;
 mod count;
 mod decide;
@@ -218,19 +219,6 @@ pub fn check_use_by(call: In<UseByInput>) -> ExternResult<ActionHash> {
     stock::check_use_by(input.batch, input.gone_off)
 }
 
-#[derive(Serialize, Deserialize, Debug)]
-pub struct ArrivedInput {
-    pub batch: ActionHash,
-    pub method: String,
-}
-
-/// A member says a delivery arrived here, and picks how it is shared.
-#[hdk_extern]
-pub fn batch_arrived(call: In<ArrivedInput>) -> ExternResult<ActionHash> {
-    let input = enter(call)?;
-    stock::arrived(input.batch, input.method)
-}
-
 /// The latest use-by check of a batch: (gone off, who, when).
 #[hdk_extern]
 pub fn use_by_check(call: In<ActionHash>) -> ExternResult<Option<(bool, AgentPubKey, Timestamp)>> {
@@ -238,7 +226,7 @@ pub fn use_by_check(call: In<ActionHash>) -> ExternResult<Option<(bool, AgentPub
     stock::use_by_check(&batch)
 }
 
-/// When a delivery's mirror arrived here: (method, who, when).
+/// When members voted a delivery's mirror in: (method, who proposed it, when).
 #[hdk_extern]
 pub fn arrival(call: In<ActionHash>) -> ExternResult<Option<(String, AgentPubKey, Timestamp)>> {
     let batch = enter(call)?;

@@ -3,7 +3,7 @@
  * calendar"). Any member registers a batch from the + menu: a photo, what and how much, an
  * optional use-by date, and one of the plan's methods. Members confirm it by vote. Each batch
  * stays its own item, named with its date ("Veggie boxes · 14 Dec"), with its own list. A batch
- * delivered to another project shows "On the way" in both until a member there says it arrived.
+ * delivered to another project shows "On the way" in both until members there vote it arrived.
  */
 
 import { locale, t } from '#lib/i18n/index.ts';
@@ -36,8 +36,10 @@ export type StockStatus =
   /** Sent from here; the receiving project hasn't said it arrived. */
   | 'on-the-way'
   | 'delivered'
-  /** Sent here; nobody here has said it arrived. */
-  | 'incoming';
+  /** Sent here; nobody here has proposed it arrived. */
+  | 'incoming'
+  /** Sent here; members are voting that it arrived (owner, 9 Dec). */
+  | 'arriving';
 
 export interface StockItem {
   id: string;
@@ -56,6 +58,8 @@ export interface StockItem {
   } | null;
   /** Its list and hand-out, once in stock and shared by a method with a list or open commons. */
   view: DistributionView | null;
+  /** The open vote that a delivery arrived here, and the method it proposes. */
+  arrival: { id: string; method: ShareRule } | null;
   /** The latest use-by check. */
   check: { goneOff: boolean; by: string; at: number } | null;
 }

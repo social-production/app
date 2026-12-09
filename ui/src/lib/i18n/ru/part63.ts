@@ -8,8 +8,13 @@ export const part63: Record<string, string> = {
   'Ask a delivery service': 'Попросить службу доставки',
   'Confirm: {what}': 'Подтвердить: {what}',
   'Deliver to other projects': 'Доставка в другие проекты',
-  'Deliveries stay here until a member taps “It arrived”, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you pick.':
-    'Доставки остаются здесь, пока участник не нажмёт «Прибыло», чтобы оба проекта видели, чего не хватает. Затем они попадают в запасы этого проекта и делятся так, как вы выберете.',
+  'Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked.':
+    'Доставки остаются здесь, пока участники не проголосуют, что они прибыли, чтобы оба проекта видели, чего не хватает. Затем они попадают в запасы этого проекта и делятся так, как вы выбрали.',
+  'Did it arrive? {what}': 'Прибыло? {what}',
+  'If it runs out first, you move to the next batch of the same thing.':
+    'Если закончится раньше, вы перейдёте в список следующей партии того же продукта.',
+  'Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}.':
+    'Участники подтверждают, что это прибыло от {name}. Затем это в запасах здесь и распределяется так: {method}.',
   'Delivery service': 'Служба доставки',
   'Distribution methods': 'Способы распределения',
   'Each batch is its own item. Tap one to see its list.':

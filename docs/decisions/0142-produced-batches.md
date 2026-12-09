@@ -24,9 +24,16 @@ produced. Much of it also goes to other projects (warehouses), not straight to p
   (`UseBy` link, the latest counts). Nothing is dropped automatically.
 - **Delivery.** A batch with the deliver method names the receiving project (voted with the
   batch) and gets there by a drop-off activity or a delivery service. A mirror (`from` set, no
-  method, filed without a vote) shows as Incoming in the receiving project until one of its
-  members taps "It arrived" and picks a method from their own plan (`Arrived` link). Until then
-  both projects show "On the way"; nothing expires (owner: members chase it up).
+  method, filed without a vote) shows as Incoming in the receiving project. A member there taps
+  "It arrived" and picks a method from their own plan, which opens a vote
+  (`ProposalKind::Arrival`, owner 9 Dec: arrival is voted); once it passes, the delivery is in
+  stock there. Until then both projects show "On the way"; nothing expires (owner: members
+  chase it up).
+- **Missing out carries over (owner, 9 Dec).** When a batch runs out or is marked gone off with
+  people still on its list, they are on the list of the next batch of the same item and unit
+  (`carry.rs`), keeping when they joined, so a first come queue serves them first. Only what
+  stood when a hand-out started counts, so a draw never changes once made. Leaving a list also
+  leaves the earlier lists that carried you onto it.
 
 ## Consequences
 - Project reset (integrity change), on the launch branch.
@@ -35,5 +42,5 @@ produced. Much of it also goes to other projects (warehouses), not straight to p
   leave it. To tidy later.
 - Cross-project delivery has no scenario yet; the single-project flow does
   (`tests/scenarios/tests/distribution.rs`).
-- Open (owner): does someone who missed out move to the next batch of the same thing? Should a
-  warehouse's "It arrived" be a vote?
+- "Same thing" means the same item name and unit, ignoring case and spaces; a batch named
+  differently starts its own list.

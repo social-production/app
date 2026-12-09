@@ -177,8 +177,8 @@ Owner's rules (2 Dec):
   was made from the + menu (photo, amount and unit, optional use-by, one of the plan's methods);
   members confirm it by vote. Each batch is its own dated item with its own list and draw. Past
   use-by is flagged until a member checks it. A delivery names the receiving project and goes by
-  a drop-off activity or a delivery service; it stays "On the way" in both projects until a member
-  there taps "It arrived". Mockup: https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq.
+  a drop-off activity or a delivery service; it stays "On the way" in both projects until members
+  there vote it arrived. Whoever misses out moves to the next batch of the same thing. Mockup: https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq.
 
 **What can be distributed today (owner, 2 Dec).** Asset holding and tracking don't exist yet: a
 project can't hold money or means of production, so there is no way to fund inputs. Until that

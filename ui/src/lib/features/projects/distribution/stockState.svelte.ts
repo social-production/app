@@ -27,7 +27,9 @@ export class StockState {
 
   /** Batches still to come into stock, those here, and deliveries. */
   readonly shown = $derived(this.items.filter((s) => s.status !== 'rejected'));
-  readonly incoming = $derived(this.items.filter((s) => s.status === 'incoming'));
+  readonly incoming = $derived(
+    this.items.filter((s) => s.status === 'incoming' || s.status === 'arriving'),
+  );
   readonly open = $derived(this.items.find((s) => s.id === this.openId) ?? null);
   readonly methods = $derived<ShareRule[]>(this.plan?.methods ?? []);
   /** Methods a delivery arriving here may be shared by. */

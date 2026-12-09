@@ -17,7 +17,7 @@
    * A batch that isn't on a list (mockup screens 5 and 10): members confirm a new one with the
    * usual vote; one going to another project says how it gets there (a drop-off activity, or a
    * delivery service) and stays "On the way" in both projects until a member there says it
-   * arrived; nothing expires (owner, 9 Dec).
+   * arrived; nothing expires (owner, 9 Dec). A delivery here is voted in the same way.
    */
   interface Props {
     item: StockItem | null;
@@ -31,12 +31,15 @@
   let { item, busy, names, onVote, onDropOff, onClose }: Props = $props();
 
   const title = $derived(
-    item?.status === 'voting'
-      ? t('Confirm: {what}', { what: item ? itemLabel(item) : '' })
-      : item
-        ? itemLabel(item)
-        : '',
+    !item
+      ? ''
+      : item.status === 'voting'
+        ? t('Confirm: {what}', { what: itemLabel(item) })
+        : item.status === 'arriving'
+          ? t('Did it arrive? {what}', { what: itemLabel(item) })
+          : itemLabel(item),
   );
+  const voting = $derived(item?.status === 'voting' || item?.status === 'arriving');
   const to = $derived(item?.batch.to ?? null);
   /** Search for a delivery service: a request goes from its page. */
   function findService(): string {
@@ -54,7 +57,7 @@
   open={item !== null}
   {title}
   rootClass="item-sheet"
-  footer={item?.status === 'voting' ? vote : undefined}
+  footer={voting ? vote : undefined}
   {onClose}
 >
   {#if item}
@@ -70,10 +73,20 @@
         </small>
       </p>
     </div>
-    {#if item.status === 'voting' && item.vote}
+    {#if voting && item.vote}
       <VoteTally yes={item.vote.yes} no={item.vote.no} population={item.vote.population} />
       <p class="share-note">
-        {t('Members confirm it was made. Then it’s in stock as its own item, with its own list.')}
+        {item.arrival
+          ? t(
+              'Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}.',
+              {
+                name: item.batch.from?.name ?? '',
+                method: ruleLabel(item.arrival.method),
+              },
+            )
+          : t(
+              'Members confirm it was made. Then it’s in stock as its own item, with its own list.',
+            )}
       </p>
     {:else if to && item.status === 'on-the-way'}
       <h3 class="batch-h">{t('How will it get there?')}</h3>

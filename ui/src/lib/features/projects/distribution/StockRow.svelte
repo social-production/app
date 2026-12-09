@@ -35,6 +35,8 @@
         return { label: t('Gone off'), tone: 'quiet' };
       case 'incoming':
         return { label: t('Incoming'), tone: 'warn' };
+      case 'arriving':
+        return { label: item.vote?.myVote ? t('Voting') : t('Vote'), tone: 'warn' };
       default:
         if (!v || v.rule === 'commons') return { label: t('Take what you need'), tone: 'quiet' };
         if (v.inStock === 0) return { label: t('All given out'), tone: 'quiet' };

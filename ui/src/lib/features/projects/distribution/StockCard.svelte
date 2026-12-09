@@ -51,7 +51,9 @@
     );
   });
 
-  const shown = $derived(stock.shown.filter((s) => s.status !== 'incoming'));
+  const shown = $derived(
+    stock.shown.filter((s) => s.status !== 'incoming' && s.status !== 'arriving'),
+  );
   const flagged = $derived(shown.filter((s) => pastUseBy(s, now)));
   const next = $derived(
     shown
@@ -74,36 +76,46 @@
           <BatchPic photo={s.batch.photo} />
           <span class="stock-copy">
             <b>{amountLabel(s.batch.amount, s.batch.unit)} {s.batch.item}</b>
-            <small>{t('from {name}', { name: s.batch.from?.name ?? '' })}</small>
+            <small>
+              {t('from {name}', { name: s.batch.from?.name ?? '' })}
+              {#if s.arrival}· {ruleLabel(s.arrival.method)}{/if}
+            </small>
           </span>
         </span>
-        <div class="stock-arrive">
-          {#if stock.arrivalMethods.length > 1}
-            <select
-              class="stock-pick"
-              aria-label={t('How it’s shared here')}
-              bind:value={picks[s.id]}
-            >
-              {#each stock.arrivalMethods as m (m)}<option value={m}>{ruleLabel(m)}</option>{/each}
-            </select>
-          {/if}
-          <button
-            class="stock-chip join"
-            type="button"
-            disabled={stock.busy || stock.arrivalMethods.length === 0}
-            onclick={() => {
-              const m = picks[s.id] ?? stock.arrivalMethods[0];
-              if (m) void stock.arrived(s.id, m);
-            }}>{t('It arrived')}</button
+        {#if s.arrival}
+          <button class="stock-chip warn" type="button" onclick={() => (stock.openId = s.id)}
+            >{s.vote?.myVote ? t('Voting') : t('Vote')}</button
           >
-        </div>
+        {:else}
+          <div class="stock-arrive">
+            {#if stock.arrivalMethods.length > 1}
+              <select
+                class="stock-pick"
+                aria-label={t('How it’s shared here')}
+                bind:value={picks[s.id]}
+              >
+                {#each stock.arrivalMethods as m (m)}<option value={m}>{ruleLabel(m)}</option
+                  >{/each}
+              </select>
+            {/if}
+            <button
+              class="stock-chip join"
+              type="button"
+              disabled={stock.busy || stock.arrivalMethods.length === 0}
+              onclick={() => {
+                const m = picks[s.id] ?? stock.arrivalMethods[0];
+                if (m) void stock.arrived(s.id, m);
+              }}>{t('It arrived')}</button
+            >
+          </div>
+        {/if}
       </div>
     {/each}
     <p class="share-note">
       {stock.arrivalMethods.length === 0
         ? t('This project’s distribution plan needs a method other than delivery to take it in.')
         : t(
-            'Deliveries stay here until a member taps “It arrived”, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you pick.',
+            'Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked.',
           )}
     </p>
   </section>
@@ -170,7 +182,7 @@
   item={open && !(open.view && open.status === 'in-stock') ? open : null}
   busy={stock.busy}
   {names}
-  onVote={(c) => open && void stock.vote(open.id, c)}
+  onVote={(c) => open && void stock.vote(open.arrival?.id ?? open.id, c)}
   onDropOff={() => ((stock.openId = null), onDropOff())}
   onClose={() => (stock.openId = null)}
 />

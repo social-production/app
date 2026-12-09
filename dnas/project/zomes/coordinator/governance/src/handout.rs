@@ -8,6 +8,7 @@ use hdk::prelude::*;
 use project_integrity::Activity;
 use sp_distribution::{fair_share, keeps_list, outcome, seed_from, Claim, Outcome, Round, Rule};
 
+use crate::carry::Pool;
 use crate::distribution as list;
 use crate::give::{tick_views, Counts, TickView};
 use crate::reads::Found;
@@ -131,14 +132,15 @@ fn missed_before(
     d: &Shared,
     hand_outs: &[Found<Activity>],
     index: usize,
-    claims: &[Link],
+    pool: &Pool,
     ticks: &[Tick],
     now: i64,
 ) -> BTreeSet<AgentPubKey> {
     let Some(previous) = index.checked_sub(1).and_then(|i| hand_outs.get(i)) else {
         return BTreeSet::new();
     };
-    let Some(o) = served(d, previous, claims, ticks, &BTreeSet::new(), now) else {
+    let claims = pool.at(previous.entry.starts_at);
+    let Some(o) = served(d, previous, &claims, ticks, &BTreeSet::new(), now) else {
         return BTreeSet::new();
     };
     let got: BTreeSet<&AgentPubKey> = ticks
@@ -165,16 +167,16 @@ fn at_hand_out<'a>(
     hand_outs: &[Found<Activity>],
     i: usize,
     a: &Found<Activity>,
-    claims: &[Link],
+    pool: &Pool,
     ticks: &'a [Tick],
     now: i64,
 ) -> AtHandOut<'a> {
     let missed = if d.rotation {
-        missed_before(d, hand_outs, i, claims, ticks, now)
+        missed_before(d, hand_outs, i, pool, ticks, now)
     } else {
         BTreeSet::new()
     };
-    let o = served(d, a, claims, ticks, &missed, now);
+    let o = served(d, a, &pool.at(a.entry.starts_at), ticks, &missed, now);
     let at = ticks.iter().filter(|t| t.activity == a.hash).collect();
     (o, missed, at)
 }
@@ -216,10 +218,9 @@ pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
     };
     let me = agent_info()?.agent_initial_pubkey;
     let now = sys_time()?;
-    let claims = list::claims(&batch)?;
     let hand_outs = since(d.since)?;
-    let all = list::batch_ticks(&batch, &hand_outs)?;
-    let people = on_list_now(&claims, &all);
+    let (pool, all) = Pool::load(&batch, &d)?;
+    let people = on_list_now(&pool.at(now), &all);
     let index = if keeps_list(d.rule) && !d.gone_off {
         shown(&hand_outs, now)
     } else {
@@ -227,7 +228,7 @@ pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
     };
     let current = index.and_then(|i| hand_outs.get(i).map(|a| (i, a)));
     let (o, missed, at) = match current {
-        Some((i, a)) => at_hand_out(&d, &hand_outs, i, a, &claims, &all, now.as_micros()),
+        Some((i, a)) => at_hand_out(&d, &hand_outs, i, a, &pool, &all, now.as_micros()),
         None => (None, BTreeSet::new(), Vec::new()),
     };
     let o = o.unwrap_or(Outcome {

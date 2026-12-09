@@ -115,6 +115,7 @@ pub fn list_proposals() -> ExternResult<Vec<ProposalView>> {
                 | ProposalKind::Software(_)
                 | ProposalKind::Asset(_)
                 | ProposalKind::Batch(_)
+                | ProposalKind::Arrival(_)
         )
     })
 }
@@ -124,9 +125,9 @@ pub fn asset_decisions() -> ExternResult<Vec<ProposalView>> {
     listed(|k| matches!(k, ProposalKind::Asset(_)))
 }
 
-/// Produced batches (ADR 0141): the stock card reads them.
+/// Produced batches and arrival votes (ADR 0141, 0142): the stock card reads them.
 pub fn batch_decisions() -> ExternResult<Vec<ProposalView>> {
-    listed(|k| matches!(k, ProposalKind::Batch(_)))
+    listed(|k| matches!(k, ProposalKind::Batch(_) | ProposalKind::Arrival(_)))
 }
 
 fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView>> {
