@@ -52,6 +52,7 @@ pub async fn serve(
         signin_limit: Arc::new(auth::ratelimit::SignupLimit::new(200)),
         // A guest's project page polls its chat every few seconds: an hour is ~1,500 reads.
         read_limit: Arc::new(auth::ratelimit::SignupLimit::new(20_000)),
+        links: Arc::new(auth::linkcodes::LinkCodes::default()),
         started: std::time::Instant::now(),
         geo: Arc::new(geo::Geo::new(geo::Settings::from_env())?),
         config: Arc::new(config),

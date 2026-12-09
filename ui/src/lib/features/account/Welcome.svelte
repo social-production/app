@@ -1,6 +1,10 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { devicePasskeysAvailable, signInWithPasskey } from '#lib/services/account.ts';
+  import {
+    devicePasskeysAvailable,
+    inNativeApp,
+    signInWithPasskey,
+  } from '#lib/services/account.ts';
   import { explain } from '#lib/services/errors.ts';
 
   import { resolve } from '$app/paths';
@@ -85,6 +89,14 @@
           </div>
         {/if}
         {#if error}<p class="status-note">{error}</p>{/if}
+        {#if !inNativeApp()}
+          <!-- ADR 0145: sign in by scanning from a device that is already signed in. -->
+          <div class="button-row">
+            <a class="button-secondary" href={resolve('/link-device')}>
+              {t('Link with a signed-in device')}
+            </a>
+          </div>
+        {/if}
         <PhraseSignIn />
       {/if}
     </section>

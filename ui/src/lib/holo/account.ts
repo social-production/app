@@ -165,14 +165,14 @@ async function openWithPhrase(
   await keep({ gateway, keyPair, signingKey, ...session }, beforeShow);
 }
 
-interface NewSession extends GatewaySession {
+export interface NewSession extends GatewaySession {
   gateway: string;
   keyPair: KeyPair;
   signingKey: Uint8Array;
 }
 
 /** Remember this device's session (for reloads) and connect with it. */
-async function keep(input: NewSession, beforeShow?: BeforeShow): Promise<void> {
+export async function keep(input: NewSession, beforeShow?: BeforeShow): Promise<void> {
   const session: DeviceSession = {
     gateway: input.gateway,
     agent: input.agent,
@@ -186,7 +186,7 @@ async function keep(input: NewSession, beforeShow?: BeforeShow): Promise<void> {
   await attach(session, input.appWsUrl, input.token, beforeShow);
 }
 
-function requireGateway(): string {
+export function requireGateway(): string {
   const gateway = homeGateway();
   if (!gateway) throw new Error('No node configured (VITE_SP_GATEWAYS).');
   return gateway;

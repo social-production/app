@@ -11,7 +11,7 @@ self.addEventListener('push', (event) => {
     self.registration.showNotification(title, {
       body: notice.body || '',
       icon: '/icon-192.v4.png',
-      badge: '/icon-monochrome-512.v4.png',
+      badge: '/badge-96.v1.png',
       // One notification per link: a newer push about the same thing replaces the older one.
       tag: notice.link || notice.kind || 'sp',
       data: { link: notice.link || '/notifications' },

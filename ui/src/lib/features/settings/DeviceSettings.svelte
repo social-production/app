@@ -4,6 +4,7 @@
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
   import { taggedName, type Person } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
+  import { resolve } from '$app/paths';
   import {
     deviceRequests,
     devicesOf,
@@ -63,6 +64,22 @@
     )}
   </p>
   <div class="card stack flush">
+    <!-- ADR 0145: link by QR or three words instead of pasting keys. -->
+    <a class="set-row set-action link-row" href={resolve('/link-device')}>
+      <span class="set-row-label">
+        {t('Link a device')}
+        <small>{t('Scan its code or type its three words.')}</small>
+      </span>
+      <span class="set-pill">{t('Open')}</span>
+    </a>
+    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query -->
+    <a class="set-row set-action link-row" href={`${resolve('/link-device')}?mine=1`}>
+      <span class="set-row-label">
+        {t('Show my code')}
+        <small>{t('Pair this device from another one.')}</small>
+      </span>
+      <span class="set-pill">{t('Show')}</span>
+    </a>
     <SettingPanel
       label={t('Paired devices')}
       value={paired.length ? paired.map((d) => d.profile?.name ?? 'Unnamed').join(', ') : t('None')}

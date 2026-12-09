@@ -251,6 +251,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/health` | `ui/src/routes/health/+page.svelte` | `account/AccountGate`, `health/HealthPanel` |
 | `/help-requests/[id]` | `ui/src/routes/help-requests/[id]/+page.svelte` | `account/AccountGate`, `projects/help/HelpRequestDetail` |
 | `/invites` | `ui/src/routes/invites/+page.svelte` | `account/AccountGate`, `invites/InvitesPage` |
+| `/link-device` | `ui/src/routes/link-device/+page.svelte` | `settings/link/LinkDevicePage` |
 | `/map` | `ui/src/routes/map/+page.svelte` | `map/MapHost` |
 | `/messages` | `ui/src/routes/messages/+page.svelte` | `account/AccountGate`, `messages/MessagesPage`, `projects/members/ProjectMembers` |
 | `/network` | `ui/src/routes/network/+page.svelte` | `network/NetworkPage` |
@@ -689,6 +690,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LinksTab.svelte`: web's DetailLinksTab for projects (Polish Pass mockups, 2026-11-16):
 - `ParticipationDock.svelte`: web's Take part dock (ProjectDetailPage's participation DetailActionDock):
 - `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
+- `PastSessions.svelte`: Past sessions under the upcoming ones (Take part option 2, owner 2026-12-02), with a software project's decisions among them.
 - `PhaseChangeSection.svelte`: web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every move (advance or close, and each return) on one sheet with t…
 - `PlanPhase.svelte`: web's ProjectLifecyclePlanPhaseContent: the plans of one plan phase, members' assessment, and the wizard to add one while that phase is current.
 - `PostedWhere.svelte`: A new proposal's "Where is it posted?" (ADR 0126):
@@ -747,8 +749,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `CollectiveRequests.svelte`: A collective service's requests (web's CollectiveServicePhaseFive, ADR 0089):
 - `RequestComposer.svelte`: web's personal-request-form-sheet ("Request service").
+- `RequestList.svelte`: A collective service's Requests tab (approved mockup, 2026-12-09):
 - `RequestSettingsSheet.svelte`: web's personal-request-settings-sheet: the creator's settings apply at once. With `vote`, web's collective-request-settings-sheet: a change members v…
-- `RequestsSheet.svelte`: web's personal-requests-sheet: Requests (the creator) or Your requests (anyone else). A collective service's members plan a request into an activity…
 
 #### `ui/src/lib/features/projects/scopes/`
 
@@ -788,6 +790,15 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
+
+#### `ui/src/lib/features/settings/link/`
+
+- `LinkApprove.svelte`: Link a device, on a signed-in one (approved mockup, 2026-12-09):
+- `LinkCodeCard.svelte`: A linking code (approved mockup, 2026-12-09):
+- `LinkConfirm.svelte`: Confirming a scanned or typed code on the signed-in device (approved mockup, 2026-12-09).
+- `LinkDevicePage.svelte`: `/link-device` (ADR 0145, approved mockup 2026-12-09).
+- `LinkWaiting.svelte`: A signed-out browser asks to be linked (approved mockup, 2026-12-09, flow A):
+- `MyLinkCode.svelte`: This device's own code (approved mockup, 2026-12-09, flow B):
 
 #### `ui/src/lib/features/settings/qr/`
 
@@ -910,6 +921,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `itemplain.css`: Detail Pages Cleanup §3–4 and Profiles and Comments §4, as drawn (owner, 17 Nov:
 - `leave.css`: Deactivate account: what goes and what stays (ADR 0133, mockup "Leaving").
 - `linkcomposer.css`: Link a project in the create flows' look (Owner Notes Mockups §5):
+- `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
 - `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…

@@ -1,10 +1,9 @@
 <script lang="ts">
   import { serviceMenu } from './serviceMenu.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
-  import PhaseMenu, { type PhaseMenuItem } from '#lib/components/governance/PhaseMenu.svelte';
+  import AddMenu from '#lib/components/governance/AddMenu.svelte';
+  import type { PhaseMenuItem } from '#lib/components/governance/PhaseMenu.svelte';
   import PhaseWorkToolbar from '#lib/components/governance/PhaseWorkToolbar.svelte';
-  import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import RoundPlusButton from '#lib/components/RoundPlusButton.svelte';
   import type { RequestSettings } from '#lib/domain/projects.ts';
   import type { Activity } from '#lib/domain/activities.ts';
   import { plannersSeed, type ServiceRequest } from '#lib/domain/serviceRequests.ts';
@@ -22,7 +21,8 @@
   import type { DetailState } from '../detailState.svelte.ts';
   import RequestComposer from './RequestComposer.svelte';
   import RequestSettingsSheet from './RequestSettingsSheet.svelte';
-  import RequestsSheet from './RequestsSheet.svelte';
+  import RequestList from './RequestList.svelte';
+  import { requestsDock } from './requestsDock.svelte.ts';
   import { ServiceRequestsState } from './serviceRequestsState.svelte.ts';
 
   import '#lib/components/styles/collective-service.css';
@@ -30,9 +30,9 @@
 
   /**
    * A collective service's requests (web's CollectiveServicePhaseFive, ADR 0089): Request
-   * service for anyone signed in, the Requests sheet where any member plans a request into an
-   * activity (the page's activity wizard), and Settings ▾ → Request settings, a change the
-   * members vote on. A request stays open until planned, or reads Not met once its time passes
+   * service for anyone signed in, the Requests tab (approved mockup, 2026-12-09) where any member
+   * plans a request into an activity (the page's activity wizard), and Request settings, a change
+   * the members vote on, all from the dock's centred +. A request stays open until planned, or reads Not met once its time passes
    * (ADR 0113). Its record lives in a holder chat with the members, hidden from Messages; the
    * talk happens in the planners' chat, which grows with the activity's roles.
    */
@@ -44,9 +44,14 @@
     canPlan: boolean;
     /** Hands the page `accept`, called once its wizard wrote a planned activity. */
     register: (accept: (requestId: string) => void) => void;
+    /** The Requests tab is showing; it opens itself for a linked request. */
+    shown: boolean;
+    onShow: () => void;
+    /** Opens the page's activity wizard (the Requests tab's + → Activity). */
+    onActivity: () => void;
   }
 
-  let { detail, activities, me, canPlan, register }: Props = $props();
+  let { detail, activities, me, canPlan, register, shown, onShow, onActivity }: Props = $props();
 
   const project = $derived(detail.project);
   const member = $derived(!!me && !!project?.amMember);
@@ -62,32 +67,53 @@
   const highlighted = $derived(page.url.searchParams.get('request'));
   const others = $derived((project?.members ?? []).filter((m) => m !== me));
   const canRequest = $derived(settings.enabled && others.length > 0);
-  const showList = $derived(
-    member ? settings.enabled || requests.shown.length > 0 : requests.shown.length > 0,
+  const settingsItem = (): PhaseMenuItem => ({
+    id: 'request-settings',
+    glyph: '⚙',
+    label: t('Request settings'),
+    detail: t('Turn requests on or off, and change how people ask for this service.'),
+    onSelect: () => requests.openSettings(settings),
+  });
+  /** The calendar's + gains these (Activity comes from the calendar itself). */
+  const newItems = $derived<PhaseMenuItem[]>(
+    canRequest || !me
+      ? [
+          {
+            id: 'new-request',
+            glyph: '✉',
+            label: t('New request'),
+            detail: t('Ask the members for something; whoever plans it starts a chat with you.'),
+            onSelect: openRequest,
+          },
+        ]
+      : [],
   );
-  const requestItems = $derived<PhaseMenuItem[]>([
-    {
-      id: 'new-request',
-      glyph: '+',
-      label: t('New request'),
-      detail: t('Ask the members for something; whoever plans it starts a chat with you.'),
-      onSelect: openRequest,
-    },
-    {
-      id: 'requests',
-      glyph: '≡',
-      label: member ? t('Requests') : t('Your requests ({n})', { n: requests.shown.length }),
-      detail: member
-        ? t('Everyone’s requests to this service, to plan or decline.')
-        : t('What you asked for, and where each one stands.'),
-      onSelect: showRequests,
-    },
-  ]);
-
-  function showRequests(): void {
-    requests.listOpen = true;
-    void requests.load();
-  }
+  const settingsItems = $derived(member ? [settingsItem()] : []);
+  const requestAdds = $derived([...newItems, ...settingsItems]);
+  const activityItem = $derived<PhaseMenuItem[]>(
+    canPlan
+      ? [
+          {
+            id: 'activity',
+            glyph: '+',
+            label: t('Activity'),
+            detail: t('A session, shift or task people can sign up for.'),
+            onSelect: onActivity,
+          },
+        ]
+      : [],
+  );
+  const waiting = $derived(
+    member ? requests.shown.filter((r) => r.status === 'open').length : requests.shown.length,
+  );
+  $effect(() => {
+    requestsDock.adds = requestAdds;
+    requestsDock.count = waiting;
+  });
+  $effect(() => () => {
+    requestsDock.adds = [];
+    requestsDock.count = 0;
+  });
 
   $effect(() => {
     if (me) void requests.load();
@@ -98,7 +124,14 @@
     }
   });
   $effect(() => {
-    if (highlighted && me) requests.listOpen = true;
+    if (highlighted && me) onShow();
+  });
+  // ProjectDock's ⋯ → Settings still opens Request settings straight away.
+  $effect(() => {
+    if (serviceMenu.open) {
+      serviceMenu.open = false;
+      requests.openSettings(settings);
+    }
   });
 
   /** The page's wizard wrote the planned activity: the request is accepted in its holder
@@ -143,7 +176,6 @@
   $effect(() => register(accept));
 
   function plan(request: ServiceRequest): void {
-    requests.listOpen = false;
     activities.openForRequest(request, project?.charter?.location_label ?? '');
   }
 
@@ -163,7 +195,7 @@
       settings,
       members: project.members,
     });
-    if (sent) requests.listOpen = true;
+    if (sent) onShow();
   }
 
   async function voteSettings(): Promise<void> {
@@ -171,73 +203,26 @@
   }
 </script>
 
-<!-- One Request segment, never green (Join is the dock's call to action), owner-approved
-     mockup 2026-11-26: with a list to show as well it is "Request ▾"/"Requests ▾". -->
-<PhaseWorkToolbar>
-  {#snippet governance()}
-    {#if canRequest && showList}
-      <PhaseMenu
-        items={requestItems}
-        label={member ? t('Requests') : t('Request')}
-        sheetTitle={member ? t('Requests') : t('Request')}
-        labelledById="request-menu-title"
-        icon="inbox"
-      />
-    {:else if canRequest}
-      <RoundPlusButton
-        plus={false}
-        icon="inbox"
-        label={t('Request')}
-        ariaLabel={t('Request service')}
-        onclick={openRequest}
-      />
-    {:else if showList}
-      <RoundPlusButton
-        plus={false}
-        icon="inbox"
-        label={member ? t('Requests') : t('Your requests')}
-        ariaLabel={t('Show service requests')}
-        onclick={showRequests}
-      />
-    {/if}
-  {/snippet}
-</PhaseWorkToolbar>
-
-<RequestsSheet
-  state={requests}
-  reviewer={member}
-  requestsOff={!settings.enabled}
-  {highlighted}
-  onPlan={member && canPlan ? plan : undefined}
-  {chatOf}
-/>
+{#if shown}
+  <RequestList
+    state={requests}
+    reviewer={member}
+    requestsOff={!settings.enabled}
+    {highlighted}
+    onPlan={member && canPlan ? plan : undefined}
+    onNew={canRequest ? openRequest : undefined}
+    {chatOf}
+  />
+  <PhaseWorkToolbar>
+    <AddMenu items={[...newItems, ...activityItem, ...settingsItems]} single={t('New request')} />
+  </PhaseWorkToolbar>
+{/if}
 <RequestComposer
   state={requests}
   scheduleRequired={settings.mode === 'calendar'}
   onSend={() => void send()}
 />
 {#if member}
-  <OverlaySheet
-    open={serviceMenu.open}
-    title={t('Settings')}
-    labelledById="service-settings-menu"
-    rootClass="collective-service"
-    onClose={() => (serviceMenu.open = false)}
-  >
-    <div class="settings-menu">
-      <button
-        class="settings-option"
-        type="button"
-        onclick={() => {
-          serviceMenu.open = false;
-          requests.openSettings(settings);
-        }}
-      >
-        <strong>{t('Request settings')}</strong>
-        <span>{t('Turn requests on or off, and change how people ask for this service.')}</span>
-      </button>
-    </div>
-  </OverlaySheet>
   <RequestSettingsSheet
     state={requests}
     current={settings}
