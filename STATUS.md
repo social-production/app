@@ -8,6 +8,26 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-09, evening Melbourne): distribution walkthrough fixes + produce as assets (`claude/launch-dna`, ADR 0144)
+Owner approved the walkthrough fixes and answered: hand-outs are work sessions; everything produced
+is an asset; consumables pass, durables are lent; the holding body is picked per batch; each batch
+says how much each person gets; anyone can ask without joining; tabs "Activities · Produced".
+- **UI:** Take part splits into Activities · Produced (with counts) when the distribution plan has
+  methods; hand-out rows get a pick-up line ("Pick-up · Veggie boxes · You're #1 on the list")
+  that opens Produced; the Details tab shows "12 Veggie boxes · Ask for one"; batch form has a
+  photo tile with preview, "Each person gets", "It's theirs / Lent, comes back", "Legally held by";
+  rows read "12 boxes · 2 waiting"; crate glyph without a photo; activity wizard explains a
+  distribution-stage session is a hand-out; phase text "Make it together, then share what's made";
+  commons wording differs for food vs lent things; the desk can "Took it back".
+- **Network (reset):** `Batch.each/holder/durable`, `LinkTypes::Returned` (role holder at a
+  hand-out takes a durable back; it goes back in stock, the borrower stays ticked off); draw serves
+  `left / each`; `take_back` extern. `sp_distribution::check_batch` checks each.
+- **Checked:** `cargo test -p sp_distribution`, clippy -D warnings on project_integrity, governance,
+  scenarios; UI check, lint, sizes, ux-map. New scenario step "lent and returned" written; **not run
+  yet**. Browser walkthrough re-running on a local seed with the new DNA.
+- **Not done:** right rail "Coming up" doesn't list your list places (needs an agent→claims index;
+  left for later); produce isn't in the Assets tables yet (waits for the first holding body).
+
 ## Update (2026-12-09, ~5:30 pm Melbourne): distribution in the browser on a local seed (`claude/launch-dna`)
 - New `tests/e2e/distribution.mjs` (dev founders, local seed): proposal → production plan →
   distribution plan ticking first come → Activity → "Produced for distribution" from the
