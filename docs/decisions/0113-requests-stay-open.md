@@ -1,6 +1,8 @@
 # 0113. Collective requests stay open until planned; the planners' chat grows with the roles
 
 Status: **accepted** (2026-11-18, UX session; owner's design, 2026-11-18). Amends ADR 0089.
+**Amended 2026-12-02 (#398, LAUNCH.md §7):** members can decline a request again, with an optional
+reason the asker sees; "No declines" below no longer holds. Still to confirm with the owner.
 
 ## Context
 ADR 0089 put each collective service request in a group chat between the person asking and
