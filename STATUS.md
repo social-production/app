@@ -17,8 +17,8 @@ and continue from Next."
   dispatch; Android APK + AAB, iOS simulator build until Apple secrets exist).
 - iOS compile fixes vendored: `sysinfo` 0.38.4, `netdev` 0.46.3, `libc` 0.2.191 (vendor/README).
   `platforms.yml` iOS now builds with `--keep-going` to list every failing crate at once.
-- Checked: `cargo check -p native --target aarch64-linux-android` passes here; GitHub Android
-  build (unsigned APK + AAB) passed. iOS still failing as of this note; DNA hashes with the
+- Checked: `cargo check -p native --target aarch64-linux-android` passes here; GitHub's Android
+  conductor build passed; the full APK/AAB build hasn't finished a run yet (first one cancelled). iOS still failing as of this note; DNA hashes with the
   patched libc being compared with main.
 - Owner to do later: Android upload key (GitHub secret), Google Play account ($25), Apple
   Developer membership ($99/yr) + certificate, profile and App Store Connect key.
