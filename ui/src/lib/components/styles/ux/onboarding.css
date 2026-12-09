@@ -341,3 +341,8 @@
     padding: 4px 8px;
   }
 }
+
+/* A long error (a node's message with keys in it) wraps instead of widening the page. */
+.onboarding .status-note {
+  overflow-wrap: anywhere;
+}
