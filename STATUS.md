@@ -8,6 +8,13 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-10, ~1:40 am Melbourne): requests test passes on the launch seed
+- Main merged into `claude/launch-dna` (e81135e): Take part shows Activities plus Code, Requests and/or Produced as they apply (`takePartAdds` takes the request items too). Checks: svelte-check, lint, sizes, boundaries, gateway clippy.
+- `collective-requests.mjs` passes end to end with the launch branch's UI against a fresh launch seed. Fixed on the way: planning a request now switches to the Activities tab (the new session wasn't visible from Requests); the test opened a highlighted request's card by clicking its summary, which folded it shut; and it asserted "no Decline" from ADR 0113, though #398 (2 Dec, LAUNCH.md §7) brought declines back. ADR 0113 now notes that amendment, **to confirm with the owner**.
+- The `CellNotRunning` clone came from main's UI against the launch seed (it clones chats without an admission proof); with the launch UI no cell was skipped.
+- `group-options.mjs` is stale: Chat info is a page now, not a dialog.
+- Lesson: after about an hour of browser tests the local seed degrades (450 threads, 2.2 GB) and sign-ups time out; restart it (and clear `/tmp/nix-shell.*`, old seeds' data, which filled the disk).
+
 ## Update (2026-12-09, 11:24 pm Melbourne): PR #458 merged and live (requests tab, device linking, log-in fix)
 - Live smoke after the seed redeployed: the feed loads at 390 px, `/link-device` shows a three-word code from the live seed, no page errors; `/readyz` conductor up; `badge-96.v1.png` and the new `sw.js` served. The owner's Android app needs a reopen to pick up the new service worker (notification icon).
 - **Next:** merge main into `claude/launch-dna` (conflicts: ActivityPhase panes 'produced' vs 'requests'; ru part numbering), and find why a clone went `CellNotRunning` on the launch seed.
