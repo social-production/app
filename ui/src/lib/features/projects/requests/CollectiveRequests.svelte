@@ -176,6 +176,8 @@
   $effect(() => register(accept));
 
   function plan(request: ServiceRequest): void {
+    // The new session lands on the calendar, so show it there.
+    activities.pane = 'activities';
     activities.openForRequest(request, project?.charter?.location_label ?? '');
   }
 
