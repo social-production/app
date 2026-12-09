@@ -29,6 +29,11 @@ compile because Holochain 0.7's keystore needs `sysinfo 0.38`, which has no iOS 
   The patch defines `RTM_IFINFO2` locally on iOS (the `libc` crate leaves it out; the value is
   the same as macOS) and makes `open_files` return `None` there (libproc isn't public on iOS).
   `cargo check --target aarch64-apple-ios` of the patched crate passes on Linux.
+  Two more crates needed the same kind of fix, found on GitHub's Mac: `netdev` 0.46.3 (no
+  `in6_ifreq` in `libc` for iOS) and `libc` 0.2.191 itself (it drops the `net/route.h`
+  constants on iOS, which iroh's `netwatch` uses). The app also links Apple's
+  SystemConfiguration framework (`bundle.iOS.frameworks`). With these the iPhone app builds for
+  the simulator (9 Dec). None of the patches changes a DNA hash (compared with main).
 - **Builds:** `.github/workflows/phones.yml`, on main and nightly like the desktop. Android
   builds an APK and an App Bundle (signed when the owner's key is in GitHub); the APK goes to
   a rolling `android-latest` release for the About page. iOS generates the Xcode project on

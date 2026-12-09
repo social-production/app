@@ -60,9 +60,10 @@ needed) so it's ready to sign the day the membership starts. The phone apps shar
 `native/` and the zomes with the website and desktop, so every change reaches them; the
 nightly `phones.yml` build catches anything that breaks them.
 1. Android: the Tauri Android target, phone-only code switched off (updater, Help the network,
-   feed index), a CI build, a signed APK on Get the app. **Owner:** an Android upload key as a
+   feed index), a CI build (**APK and AAB build, unsigned, 9 Dec**), a signed APK on Get the app. **Owner:** an Android upload key as a
    GitHub secret.
-2. iPhone: patched `sysinfo 0.38`, the Tauri iOS target, a CI build on GitHub's macOS machines.
+2. iPhone: patched `sysinfo`, `netdev` and `libc`, the Tauri iOS target, a CI build on GitHub's
+   macOS machines. **Builds for the simulator (9 Dec).**
    **Owner:** Apple Developer Program, distribution certificate and App Store Connect API key
    as GitHub secrets.
 3. Both on the owner's own phones: sign up, log in with a phrase, chats, a project, notices.

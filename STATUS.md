@@ -19,8 +19,9 @@ and continue from Next."
   `platforms.yml` iOS now builds with `--keep-going` to list every failing crate at once.
 - Checked: `cargo check -p native --target aarch64-linux-android` passes here; GitHub built the
   Android APK and AAB (unsigned, 3 ABIs; the artifact is ~370 MB zipped, so the download APK
-  may want arm64 only). iOS: the whole app compiles for the simulator; the link needed
-  SystemConfiguration (added to `bundle.iOS.frameworks`), re-running. iOS still failing as of this note; DNA hashes with the
+  may want arm64 only). iOS: **the iPhone app builds for the simulator** (`** BUILD SUCCEEDED **`,
+  9 Dec; it needed SystemConfiguration in `bundle.iOS.frameworks`), and `platforms.yml`'s iOS
+  conductor build passes. Not yet run in a simulator or on a phone. DNA hashes with the
   patched crates are identical to main's (all three, checked 9 Dec).
 - Owner to do later: Android upload key (GitHub secret), Google Play account ($25), Apple
   Developer membership ($99/yr) + certificate, profile and App Store Connect key.
