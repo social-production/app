@@ -1,6 +1,6 @@
 //! Ticks at a hand-out and disputes of them (ADR 0141, owner 9 Dec). The receiver ticks
-//! themselves, or someone who took a role at the hand-out ticks them; either says how much they
-//! took. A disputed tick doesn't count, so its receiver stays on the list.
+//! themselves, or someone who took a role at the hand-out ticks them; either names the batch and
+//! says how much they took. A disputed tick doesn't count, so its receiver stays on the list.
 
 use hdk::prelude::*;
 use project_integrity::{Activity, LinkTypes};
@@ -12,6 +12,7 @@ use crate::reads::Found;
 pub struct Tick {
     pub link: ActionHash,
     pub activity: ActionHash,
+    pub batch: ActionHash,
     pub who: AgentPubKey,
     pub by: AgentPubKey,
     pub amount: u32,
@@ -32,6 +33,7 @@ impl Tick {
 #[derive(Serialize, Deserialize, Debug)]
 pub struct TickInput {
     pub activity: ActionHash,
+    pub batch: ActionHash,
     pub agent: AgentPubKey,
 }
 
@@ -52,9 +54,11 @@ pub fn ticks(hand_outs: &[Found<Activity>]) -> ExternResult<Vec<Tick>> {
     for a in hand_outs {
         let disputes = links(&a.hash, LinkTypes::Disputed)?;
         for l in links(&a.hash, LinkTypes::HandedOver)? {
-            let (Some(who), Some((amount, _))) =
-                (l.target.into_agent_pub_key(), parse_tick(&l.tag.0))
+            let (Some(who), Some(tag)) = (l.target.into_agent_pub_key(), parse_tick(&l.tag.0))
             else {
+                continue;
+            };
+            let Ok(batch) = ActionHash::try_from_raw_39(tag.batch.to_vec()) else {
                 continue;
             };
             let disputed_by = disputes
@@ -67,9 +71,10 @@ pub fn ticks(hand_outs: &[Found<Activity>]) -> ExternResult<Vec<Tick>> {
             out.push(Tick {
                 link: l.create_link_hash,
                 activity: a.hash.clone(),
+                batch,
                 who,
                 by: l.author,
-                amount,
+                amount: tag.amount,
                 at: l.timestamp,
                 disputed_by,
             });
@@ -98,7 +103,11 @@ pub fn write_tick(input: &TickInput, amount: u32) -> ExternResult<ActionHash> {
                 guest("Only whoever took a role at this hand-out ticks people off.")
             })?)
         };
-    let tag = tick_tag(amount, role.as_ref().map(HoloHash::get_raw_39));
+    let tag = tick_tag(
+        amount,
+        input.batch.get_raw_39(),
+        role.as_ref().map(HoloHash::get_raw_39),
+    );
     create_link(
         input.activity.clone(),
         input.agent.clone(),
@@ -111,7 +120,11 @@ pub fn write_tick(input: &TickInput, amount: u32) -> ExternResult<ActionHash> {
 pub fn undo(input: &TickInput) -> ExternResult<()> {
     let me = agent_info()?.agent_initial_pubkey;
     for l in links(&input.activity, LinkTypes::HandedOver)? {
-        if l.author == me && l.target.into_agent_pub_key().as_ref() == Some(&input.agent) {
+        let of_batch = parse_tick(&l.tag.0).is_some_and(|t| t.batch == input.batch.get_raw_39());
+        if l.author == me
+            && of_batch
+            && l.target.into_agent_pub_key().as_ref() == Some(&input.agent)
+        {
             delete_link(l.create_link_hash, GetOptions::default())?;
         }
     }

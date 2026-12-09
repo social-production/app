@@ -11,7 +11,7 @@ pub struct Claim<A> {
     pub at: i64,
 }
 
-/// One hand-out under a plan's checked settings (`check_terms`). `start` is when the hand-out
+/// One batch at one hand-out (`quantity`: what is left of it when the hand-out starts). `start` is when the hand-out
 /// activity starts (microseconds since the epoch): a lottery draws then, and equal shares count
 /// who was on the list then.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -69,7 +69,7 @@ pub fn outcome<A: Ord + Clone>(
     let mut order: Vec<A> = counted.into_iter().map(|c| c.who).collect();
     let quantity = quantity.map_or(usize::MAX, |q| usize::try_from(q).unwrap_or(usize::MAX));
     let (given, decided) = match rule {
-        Rule::Commons => (0, true),
+        Rule::Commons | Rule::Deliver => (0, true),
         Rule::EqualShares => (order.len(), started),
         Rule::FirstCome => (order.len().min(quantity), true),
         Rule::Lottery if started => {

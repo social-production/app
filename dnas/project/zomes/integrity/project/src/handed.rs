@@ -1,5 +1,5 @@
 //! Ticks and disputes at a hand-out (ADR 0141, owner 9 Dec). A `HandedOver` link from a hand-out
-//! activity to someone says they received one and how much; the receiver makes it, or someone
+//! activity to someone says they received some of a batch, and how much; the receiver makes it, or someone
 //! who took a role at that hand-out, citing their `Assignments` link. A `Disputed` link from
 //! the activity to a tick says it didn't happen: the receiver disputes a role holder's tick,
 //! and a role holder disputes a receiver's own.
@@ -54,10 +54,16 @@ pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     if action.timestamp() < activity.starts_at {
         return invalid("people are ticked off once the hand-out starts");
     }
-    let Some((_, role)) = parse_tick(&action.tag.0) else {
-        return invalid("a tick says how much was taken");
+    let Some(tag) = parse_tick(&action.tag.0) else {
+        return invalid("a tick says how much was taken, of which batch");
     };
-    match role {
+    let batch = ActionHash::try_from_raw_39(tag.batch.to_vec())
+        .map(AnyLinkableHash::from)
+        .map_err(|_| wasm_error!(WasmErrorInner::Guest("a tick names a batch".into())))?;
+    if crate::distribution::batch_at(&batch)?.is_none() {
+        return invalid("a tick names a batch");
+    }
+    match tag.role {
         None if &receiver == action.author() => Ok(ValidateCallbackResult::Valid),
         None => invalid("only the receiver ticks without citing a role"),
         Some(role)

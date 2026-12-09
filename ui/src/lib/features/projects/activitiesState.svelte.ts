@@ -46,6 +46,8 @@ export class ActivitiesState {
   activities = $state<Activity[]>([]);
   names = $state<Record<string, string>>({});
   loaded = $state(false);
+  /** Opens the stock card's batch form (ADR 0141), once the distribution plan allows a method. */
+  produced = $state<(() => void) | null>(null);
   error = $state('');
   composing = $state(false);
   /** The Activity phase's tab (ADR 0102): upcoming activities, or past ones. */

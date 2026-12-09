@@ -1,18 +1,17 @@
-//! What a hand-out gives out (ADR 0141): the plan's rule over the interest list, worked out the
-//! same way in every member's app. The view shows the hand-out under way, else the next one,
-//! else the last.
+//! What a hand-out gives out of one batch (ADR 0141): the batch's method over its interest list,
+//! worked out the same way in every member's app. The view shows the hand-out under way, else
+//! the next one, else the last, among those since the batch came into stock.
 
 use std::collections::BTreeSet;
 
 use hdk::prelude::*;
-use project_integrity::{Activity, Distribution};
-use sp_distribution::{
-    check_terms, fair_share, keeps_list, outcome, seed_from, Claim, Outcome, Round, Rule,
-};
+use project_integrity::Activity;
+use sp_distribution::{fair_share, keeps_list, outcome, seed_from, Claim, Outcome, Round, Rule};
 
 use crate::distribution as list;
 use crate::give::{tick_views, Counts, TickView};
 use crate::reads::Found;
+use crate::stock::{self, Shared};
 use crate::ticks::{self, Tick};
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -38,14 +37,17 @@ impl HandOutView {
 #[allow(clippy::struct_excessive_bools)]
 #[derive(Serialize, Deserialize, Debug)]
 pub struct DistributionView {
-    pub plan: ActionHash,
+    pub batch: ActionHash,
     pub rule: String,
     pub item: String,
-    /// How many each hand-out has.
-    pub quantity: Option<u32>,
+    pub unit: String,
+    /// How much the batch held.
+    pub amount: u32,
     pub rotation: bool,
-    /// Whether members approved the plan: the list opens then.
-    pub approved: bool,
+    /// How much nobody has taken yet, at any hand-out.
+    pub in_stock: u32,
+    /// A member marked it gone off: it has no hand-outs any more.
+    pub gone_off: bool,
     /// How many people are on the list now.
     pub waiting: usize,
     /// Whether the caller is on the list now.
@@ -66,7 +68,7 @@ pub struct DistributionView {
     pub hands_out: bool,
     /// How much one person gets by default (an equal share, else one).
     pub share: u32,
-    /// How much of the hand-out's quantity nobody has taken yet.
+    /// How much of what the batch had at that hand-out's start nobody has taken yet.
     pub left: Option<u32>,
     /// What's left beyond the shares still owed to those who get one: up for grabs.
     pub spare: Option<u32>,
@@ -78,18 +80,17 @@ pub struct DistributionView {
 
 /// The rule over the list, for one hand-out.
 fn served(
-    d: &Distribution,
+    d: &Shared,
     hand_out: &Found<Activity>,
     claims: &[Link],
     ticks: &[Tick],
     missed: &BTreeSet<AgentPubKey>,
     now: i64,
 ) -> Option<Outcome<AgentPubKey>> {
-    let rule = check_terms(&d.terms()).ok()?;
     let round = Round {
-        rule,
+        rule: d.rule,
         start: hand_out.entry.starts_at.as_micros(),
-        quantity: d.quantity,
+        quantity: Some(left_at(d, hand_out, ticks)),
         rotation: d.rotation,
     };
     let ends = hand_out.entry.ends_at;
@@ -113,10 +114,21 @@ fn served(
     Some(outcome(&round, &people, missed, seed_from(entries), now))
 }
 
+/// What the batch had left when `hand_out` started: its amount less standing ticks at earlier
+/// hand-outs.
+fn left_at(d: &Shared, hand_out: &Found<Activity>, ticks: &[Tick]) -> u32 {
+    let taken: u32 = ticks
+        .iter()
+        .filter(|t| t.stands() && t.activity != hand_out.hash && t.at < hand_out.entry.starts_at)
+        .map(|t| t.amount)
+        .sum();
+    d.batch.amount.saturating_sub(taken)
+}
+
 /// Who missed out at the hand-out before `index` (one round back; its own rotation isn't
 /// replayed).
 fn missed_before(
-    d: &Distribution,
+    d: &Shared,
     hand_outs: &[Found<Activity>],
     index: usize,
     claims: &[Link],
@@ -149,7 +161,7 @@ type AtHandOut<'a> = (
 
 /// One hand-out's outcome, who missed out at the one before, and its ticks.
 fn at_hand_out<'a>(
-    d: &Distribution,
+    d: &Shared,
     hand_outs: &[Found<Activity>],
     i: usize,
     a: &Found<Activity>,
@@ -190,18 +202,25 @@ fn on_list_now(claims: &[Link], ticks: &[Tick]) -> Vec<AgentPubKey> {
     people
 }
 
-pub fn view(plan: ActionHash) -> ExternResult<Option<DistributionView>> {
-    let Some(d) = list::rule_of(&plan)? else {
+/// The hand-outs that serve a batch in stock since `at`.
+fn since(at: Timestamp) -> ExternResult<Vec<Found<Activity>>> {
+    Ok(list::hand_outs()?
+        .into_iter()
+        .filter(|a| a.entry.ends_at >= at)
+        .collect())
+}
+
+pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
+    let Some(d) = stock::shared(&batch)? else {
         return Ok(None);
     };
-    let rule = check_terms(&d.terms()).ok();
     let me = agent_info()?.agent_initial_pubkey;
     let now = sys_time()?;
-    let claims = list::claims(&plan)?;
-    let hand_outs = list::hand_outs()?;
-    let all = ticks::ticks(&hand_outs)?;
+    let claims = list::claims(&batch)?;
+    let hand_outs = since(d.since)?;
+    let all = list::batch_ticks(&batch, &hand_outs)?;
     let people = on_list_now(&claims, &all);
-    let index = if rule.is_some_and(keeps_list) {
+    let index = if keeps_list(d.rule) && !d.gone_off {
         shown(&hand_outs, now)
     } else {
         None
@@ -217,14 +236,14 @@ pub fn view(plan: ActionHash) -> ExternResult<Option<DistributionView>> {
         decided: false,
         walk_ups: 0,
     });
-    let share = fair_share(rule == Some(Rule::EqualShares), d.quantity, o.given);
-    let hands_out = match current {
-        Some((_, a)) => ticks::my_role(&a.hash)?.is_some(),
-        None => false,
-    };
-    let counts = Counts::new(d.quantity, share, &o, &at);
+    let quantity = current.map(|(_, a)| left_at(&d, a, &all));
+    let share = fair_share(d.rule == Rule::EqualShares, quantity, o.given);
+    let hands_out = current.map_or(Ok(false), |(_, a)| {
+        ticks::my_role(&a.hash).map(|r| r.is_some())
+    })?;
+    let counts = Counts::new(quantity, share, &o, &at);
+    let taken: u32 = all.iter().filter(|t| t.stands()).map(|t| t.amount).sum();
     Ok(Some(DistributionView {
-        approved: list::approved(&plan)?,
         waiting: people.len(),
         on_list: people.contains(&me),
         hand_out: current.map(|(_, a)| HandOutView::of(a)),
@@ -243,10 +262,13 @@ pub fn view(plan: ActionHash) -> ExternResult<Option<DistributionView>> {
         given: o.given,
         decided: o.decided,
         missed: missed.into_iter().collect(),
-        plan,
-        rule: d.rule,
-        item: d.item,
-        quantity: d.quantity,
+        batch,
+        rule: d.rule.id().to_string(),
+        in_stock: d.batch.amount.saturating_sub(taken),
+        gone_off: d.gone_off,
+        item: d.batch.item,
+        unit: d.batch.unit,
+        amount: d.batch.amount,
         rotation: d.rotation,
     }))
 }

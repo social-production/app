@@ -24,6 +24,7 @@ mod reads;
 mod roll;
 mod software;
 mod software_view;
+mod stock;
 mod ticks;
 mod values;
 mod views;
@@ -176,25 +177,79 @@ pub fn software(call: In<()>) -> ExternResult<SoftwareView> {
     software_view::view()
 }
 
-/// Join a distribution plan's interest list (ADR 0141).
+/// Join a batch's interest list (ADR 0141).
 #[hdk_extern]
 pub fn claim_share(call: In<ActionHash>) -> ExternResult<ActionHash> {
-    let plan = enter(call)?;
-    distribution::claim(plan)
+    let batch = enter(call)?;
+    distribution::claim(batch)
 }
 
-/// Leave a distribution plan's interest list.
+/// Leave a batch's interest list.
 #[hdk_extern]
 pub fn withdraw_share(call: In<ActionHash>) -> ExternResult<()> {
-    let plan = enter(call)?;
-    distribution::withdraw(plan)
+    let batch = enter(call)?;
+    distribution::withdraw(batch)
 }
 
-/// A distribution plan's rule, its list and the hand-out it serves now, if it has a rule.
+/// A batch in stock: its method, its list and the hand-out that serves it now.
 #[hdk_extern]
 pub fn distribution(call: In<ActionHash>) -> ExternResult<Option<DistributionView>> {
-    let plan = enter(call)?;
-    distribution::view(plan)
+    let batch = enter(call)?;
+    distribution::view(batch)
+}
+
+/// Every produced batch with its vote (ADR 0141): the stock card.
+#[hdk_extern]
+pub fn batch_decisions(call: In<()>) -> ExternResult<Vec<views::ProposalView>> {
+    enter(call)?;
+    views::batch_decisions()
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct UseByInput {
+    pub batch: ActionHash,
+    pub gone_off: bool,
+}
+
+/// A member checks a batch past its use-by date: gone off, or still good.
+#[hdk_extern]
+pub fn check_use_by(call: In<UseByInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    stock::check_use_by(input.batch, input.gone_off)
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct ArrivedInput {
+    pub batch: ActionHash,
+    pub method: String,
+}
+
+/// A member says a delivery arrived here, and picks how it is shared.
+#[hdk_extern]
+pub fn batch_arrived(call: In<ArrivedInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    stock::arrived(input.batch, input.method)
+}
+
+/// The latest use-by check of a batch: (gone off, who, when).
+#[hdk_extern]
+pub fn use_by_check(call: In<ActionHash>) -> ExternResult<Option<(bool, AgentPubKey, Timestamp)>> {
+    let batch = enter(call)?;
+    stock::use_by_check(&batch)
+}
+
+/// When a delivery's mirror arrived here: (method, who, when).
+#[hdk_extern]
+pub fn arrival(call: In<ActionHash>) -> ExternResult<Option<(String, AgentPubKey, Timestamp)>> {
+    let batch = enter(call)?;
+    Ok(stock::arrival(&batch)?.map(|(r, who, at)| (r.id().to_string(), who, at)))
+}
+
+/// When the delivery of the sending project's batch `source` arrived here, if it did.
+#[hdk_extern]
+pub fn arrived_from(call: In<ActionHash>) -> ExternResult<Option<Timestamp>> {
+    let source = enter(call)?;
+    stock::arrived_from(&source)
 }
 
 /// Tick someone off at a hand-out: they received one, or how much, and leave the list (ADR

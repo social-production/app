@@ -1,113 +1,90 @@
 /**
- * A distribution plan's rule (LAUNCH §6, ADR 0141, mockup approved 2 Dec; owner 9 Dec): how what
- * a project makes reaches people. Members vote on the rule with the plan. Anyone can then join
- * a standing interest list ("I'd like one"). Each hand-out (an activity on a stage of the
- * distribution plan) serves the list by the rule, and whoever hands out ticks people off, which
- * takes them off the list.
+ * How a project shares what it makes (LAUNCH §6, ADR 0141, owner 9 Dec). The Distribution plan
+ * ticks every method the project may use. During Activity, members register what was made as
+ * batches (`stock.ts`), each picking one method; people join a batch's list ("I'd like one"),
+ * each hand-out (an activity on a stage of the distribution plan) serves it by that method, and
+ * whoever hands out ticks people off, which takes them off the list.
  */
 
 import { locale, t } from '#lib/i18n/index.ts';
 import { inZone } from './zone.ts';
 
-export type ShareRule = 'first_come' | 'lottery' | 'equal_shares' | 'commons';
+export type ShareRule = 'first_come' | 'lottery' | 'equal_shares' | 'commons' | 'deliver';
 
 /** project_integrity::Distribution. */
 export interface Distribution {
-  rule: ShareRule;
-  item: string;
-  /** How many each hand-out has. */
-  quantity: number | null;
+  methods: ShareRule[];
   rotation: boolean;
 }
 
 export interface ShareForm {
-  /** Empty: no rule (software is simply published; free text still says how). */
-  rule: ShareRule | '';
-  item: string;
-  quantity: string;
+  /** Empty: no methods (software is simply published; free text still says how). */
+  methods: ShareRule[];
   rotation: boolean;
 }
-
-export const SHARE_ITEM_MAX = 80;
 
 export const SHARE_RULES: { value: ShareRule; label: string; hint: string }[] = [
   {
     value: 'first_come',
     label: 'First come, first served',
-    hint: 'Each hand-out serves the list in the order people joined it.',
+    hint: 'Each hand-out serves an item’s list in the order people joined it.',
   },
   {
     value: 'lottery',
     label: 'Lottery',
-    hint: 'When a hand-out starts, a random draw anyone can check picks who on the list gets one. Later arrivals get any left over.',
+    hint: 'When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over.',
   },
   {
     value: 'equal_shares',
     label: 'Equal shares',
-    hint: 'Everyone on the list when a hand-out starts gets an equal share of it. Later arrivals get any left over.',
+    hint: 'Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over.',
   },
   {
     value: 'commons',
     label: 'Open commons',
-    hint: 'Take what you need, on trust: a library, a pantry, a seed library. No list.',
+    hint: 'No list: take what you need, on trust. A pantry, a library, a seed bank.',
+  },
+  {
+    value: 'deliver',
+    label: 'Deliver to other projects',
+    hint: 'Each batch names a project it goes to, such as a warehouse, which shares it by its own methods.',
   },
 ];
 
 export const SHARE_STEP = {
   id: 'distribution-rule',
-  question: t('How is it shared?'),
+  question: t('How can it be shared?'),
   helper: t(
-    'Members vote on the plan, rule included. People join a list on Take part; each hand-out activity serves it by this rule.',
+    'Tick all that apply. No amounts here: during Activity, whoever makes something adds it from the + menu, picks one of these, and members confirm it.',
   ),
 } as const;
 
 export function emptyShareForm(): ShareForm {
-  return { rule: '', item: '', quantity: '', rotation: true };
+  return { methods: [], rotation: true };
 }
 
-const count = (text: string): number | null => {
-  const n = Number(text);
-  return text.trim() !== '' && Number.isInteger(n) && n >= 1 && n <= 100000 ? n : null;
-};
-
-/** Each rule's own fields: what `sp_distribution::check_terms` asks for. */
-export function shareReady(f: ShareForm): boolean {
-  if (f.rule === '') return true;
-  const item = f.item.trim();
-  if (!item || item.length > SHARE_ITEM_MAX) return false;
-  switch (f.rule) {
-    case 'first_come':
-    case 'lottery':
-      return count(f.quantity) !== null;
-    case 'equal_shares':
-      return f.quantity.trim() === '' || count(f.quantity) !== null;
-    case 'commons':
-      return true;
-  }
+/** Tick or untick a method; rotation goes with a lottery. */
+export function toggleMethod(f: ShareForm, rule: ShareRule): ShareForm {
+  const methods = f.methods.includes(rule)
+    ? f.methods.filter((m) => m !== rule)
+    : SHARE_RULES.map((r) => r.value).filter((m) => m === rule || f.methods.includes(m));
+  return { methods, rotation: f.rotation };
 }
 
-/** The form as the zome takes it; null for no rule. */
+/** The form as the zome takes it; null for no methods. */
 export function shareFromForm(f: ShareForm): Distribution | null {
-  if (f.rule === '') return null;
-  return {
-    rule: f.rule,
-    item: f.item.trim(),
-    quantity: f.rule === 'commons' ? null : count(f.quantity),
-    rotation: f.rule === 'lottery' && f.rotation,
-  };
+  if (f.methods.length === 0) return null;
+  return { methods: f.methods, rotation: f.methods.includes('lottery') && f.rotation };
 }
 
 export function ruleLabel(rule: ShareRule): string {
   return t(SHARE_RULES.find((r) => r.value === rule)?.label ?? rule);
 }
 
-/** The review step's line: "Lottery · Veggie boxes · 20 each hand-out". */
+/** The review step's line: "Lottery, Deliver to other projects". */
 export function shareSummary(f: ShareForm): string {
-  if (f.rule === '') return t('No rule');
-  const n = f.quantity.trim();
-  return [ruleLabel(f.rule), f.item.trim(), n ? t('{n} each hand-out', { n }) : '']
-    .filter(Boolean)
-    .join(' · ');
+  if (f.methods.length === 0) return t('No methods');
+  return f.methods.map(ruleLabel).join(', ');
 }
 
 /** governance `HandOutView`. */
@@ -121,12 +98,16 @@ export interface HandOut {
 
 /** governance `DistributionView`, with agents as strings. */
 export interface DistributionView {
-  plan: string;
+  batch: string;
   rule: ShareRule;
   item: string;
-  quantity: number | null;
+  unit: string;
+  /** How much the batch held. */
+  amount: number;
   rotation: boolean;
-  approved: boolean;
+  /** How much nobody has taken yet, at any hand-out. */
+  inStock: number;
+  goneOff: boolean;
   /** How many are on the list now. */
   waiting: number;
   onList: boolean;
@@ -144,7 +125,7 @@ export interface DistributionView {
   handsOut: boolean;
   /** How much one person gets by default (an equal share, else one). */
   share: number;
-  /** Of the hand-out's quantity, how much nobody has taken. */
+  /** Of what the batch had at the hand-out's start, how much nobody has taken. */
   left: number | null;
   /** What's left beyond the shares still owed: up for grabs. */
   spare: number | null;
@@ -169,7 +150,7 @@ export type QueueAction = 'tick' | 'undo' | 'dispute' | 'undispute';
 
 /** Ticks say how much was taken when shares differ or more is up for grabs (owner, 9 Dec). */
 export function amountsMatter(v: DistributionView): boolean {
-  return v.quantity !== null && (v.rule === 'equal_shares' || (v.spare ?? 0) > 0);
+  return v.left !== null && (v.rule === 'equal_shares' || (v.spare ?? 0) > 0);
 }
 
 /** The standing tick for someone at the hand-out shown, else their latest disputed one. */
@@ -196,9 +177,9 @@ export function handOutState(v: DistributionView, nowMs: number): HandOutState {
 
 /** "about 2" (each) for equal shares, when the hand-out's total is known. */
 export function shareEach(v: DistributionView): string | null {
-  if (v.rule !== 'equal_shares' || v.quantity === null || v.order.length === 0) return null;
+  if (v.rule !== 'equal_shares' || v.order.length === 0) return null;
   if (v.decided) return String(v.share);
-  const each = v.quantity / v.order.length;
+  const each = v.inStock / v.order.length;
   return t('about {n}', { n: each >= 10 ? Math.floor(each) : Math.round(each * 10) / 10 });
 }
 

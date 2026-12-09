@@ -1,6 +1,6 @@
-//! Distribution rules (ADR 0141): a distribution plan carries its rule; people join a standing
-//! interest list; a hand-out activity on the plan's stage draws from it the same way on every
-//! node. Whoever took a role at the hand-out, or the receiver, ticks people off, which takes them
+//! Distribution (ADR 0141): a distribution plan ticks the methods a project may use; a batch
+//! produced during Activity picks one and members confirm it; people join its standing interest
+//! list; a hand-out activity on the plan's stage draws from it the same way on every node. Whoever took a role at the hand-out, or the receiver, ticks people off, which takes them
 //! off the list; the other side can dispute a tick (owner, 9 Dec).
 
 use std::time::Duration;
@@ -10,7 +10,10 @@ use sp_governance::plans::PlanKind;
 
 mod common;
 
-use common::distribution::{hand_out, lottery, plan, DisputeInput, GiveInput, RoleInput, View};
+use common::distribution::{
+    agent, boxes, hand_out, methods, node_of, plan, view, DisputeInput, GiveInput, RoleInput,
+    UseByInput, View,
+};
 use common::net::Net;
 use common::plans::{ProposalKind, VoteInput};
 use common::steps::step;
@@ -60,10 +63,10 @@ async fn into_distribution() -> Net {
     net
 }
 
-/// Node `i` ticks `agent` off at the hand-out `at` (plan, activity).
+/// Node `i` ticks `agent` off at the hand-out `at` (batch, activity).
 async fn tick(net: &Net, i: usize, at: &(ActionHash, ActionHash), agent: &AgentPubKey) -> bool {
     let input = GiveInput {
-        plan: at.0.clone(),
+        batch: at.0.clone(),
         activity: at.1.clone(),
         agent: agent.clone(),
         amount: None,
@@ -73,22 +76,36 @@ async fn tick(net: &Net, i: usize, at: &(ActionHash, ActionHash), agent: &AgentP
         .is_ok()
 }
 
-async fn view(net: &Net, i: usize, plan: &ActionHash) -> View {
-    let v: Option<View> = net
-        .call(i, "governance", "distribution", plan.clone())
-        .await;
-    v.expect("a plan with a rule")
+/// The plan of methods, approved, and the move to Activity citing it.
+async fn into_activity(net: &Net) {
+    let plan: ActionHash = net.call(0, "governance", "propose", methods()).await;
+    net.settle().await;
+    pass(net, &plan).await;
+    step("phase-5", move_citing(net, "phase-5", Some(plan))).await;
 }
 
-/// An approved lottery plan with all three nodes on its list (one leaves and rejoins).
-async fn the_list(net: &Net) -> ActionHash {
-    let id: ActionHash = net.call(0, "governance", "propose", lottery()).await;
+/// Node 1 registers two boxes by lottery; nobody joins its list until members confirm it, and
+/// a method the plan doesn't allow is refused.
+async fn the_batch(net: &Net) -> ActionHash {
+    let refused = net
+        .try_call::<_, ActionHash>(1, "governance", "propose", boxes("first_come", None))
+        .await;
+    assert!(refused.is_err(), "only the plan's methods");
+    let id: ActionHash = net
+        .call(1, "governance", "propose", boxes("lottery", None))
+        .await;
     net.settle().await;
     let early = net
-        .try_call::<_, ActionHash>(1, "governance", "claim_share", id.clone())
+        .try_call::<_, ActionHash>(2, "governance", "claim_share", id.clone())
         .await;
-    assert!(early.is_err(), "the list opens once the plan is approved");
+    assert!(early.is_err(), "the list opens once members confirm it");
     pass(net, &id).await;
+    id
+}
+
+/// A confirmed batch with all three nodes on its list (one leaves and rejoins).
+async fn the_list(net: &Net) -> ActionHash {
+    let id = the_batch(net).await;
     step("the list", async {
         for i in 0..3 {
             let _: ActionHash = net.call(i, "governance", "claim_share", id.clone()).await;
@@ -102,7 +119,8 @@ async fn the_list(net: &Net) -> ActionHash {
             .await;
         net.settle().await;
         let left = view(net, 2, &id).await;
-        assert!(left.approved && !left.on_list && left.hand_out.is_none());
+        assert!(!left.gone_off && !left.on_list && left.hand_out.is_none());
+        assert_eq!(left.in_stock, 2);
         assert_eq!(left.waiting, 2, "leaving takes you off");
         let _: ActionHash = net.call(2, "governance", "claim_share", id.clone()).await;
         net.settle().await;
@@ -142,21 +160,11 @@ async fn plan_hand_out(net: &Net, starts: i64) -> (ActionHash, ActionHash) {
     .await
 }
 
-fn agent(net: &Net, i: usize) -> AgentPubKey {
-    net.cells[i].1.agent_pubkey().clone()
-}
-
-fn node_of(net: &Net, who: &AgentPubKey) -> usize {
-    (0..3)
-        .find(|&i| &agent(net, i) == who)
-        .expect("one of ours")
-}
-
 #[tokio::test(flavor = "multi_thread")]
 async fn a_hand_out_draws_from_the_list_and_ticks_people_off() {
     let net = into_distribution().await;
+    into_activity(&net).await;
     let id = the_list(&net).await;
-    step("phase-5", move_citing(&net, "phase-5", Some(id.clone()))).await;
     let starts = 180;
     let (activity, other) = plan_hand_out(&net, starts).await;
     let at = (id.clone(), activity.clone());
@@ -188,6 +196,7 @@ async fn a_hand_out_draws_from_the_list_and_ticks_people_off() {
         "only a hand-out ticks people off"
     );
     ticks_and_disputes(&net, &at, &order).await;
+    step("use-by", gone_off(&net)).await;
     net.shut_down().await;
 }
 
@@ -264,4 +273,20 @@ async fn disputed_then_self_ticked(
         tick(net, node_of(net, a), at, a).await,
         "the receiver ticks themselves"
     );
+}
+
+/// A batch past its use-by date: a member marks it gone off, and its list closes.
+async fn gone_off(net: &Net) {
+    let id: ActionHash = net
+        .call(2, "governance", "propose", boxes("commons", Some(1)))
+        .await;
+    net.settle().await;
+    pass(net, &id).await;
+    let check = UseByInput {
+        batch: id.clone(),
+        gone_off: true,
+    };
+    let _: ActionHash = net.call(0, "governance", "check_use_by", check).await;
+    net.settle().await;
+    assert!(view(net, 1, &id).await.gone_off);
 }

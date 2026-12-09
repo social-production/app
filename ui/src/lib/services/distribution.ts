@@ -7,17 +7,18 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
-import { listPlans } from './plans.ts';
 import { cellFor, type ProjectRef } from './projects.ts';
 
 /** governance `DistributionView` as it comes over the wire (times in microseconds). */
 interface DistributionWire {
-  plan: ActionHash;
+  batch: ActionHash;
   rule: ShareRule;
   item: string;
-  quantity: number | null;
+  unit: string;
+  amount: number;
   rotation: boolean;
-  approved: boolean;
+  in_stock: number;
+  gone_off: boolean;
   waiting: number;
   on_list: boolean;
   hand_out: { activity: ActionHash; title: string; starts_at: number; ends_at: number } | null;
@@ -46,26 +47,25 @@ interface DistributionWire {
 const governance = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
   callCell<T>(await cellFor(project), 'governance', fn, payload);
 
-/** The newest approved distribution plan with a rule: its list and hand-out (ADR 0141). */
-export async function currentDistribution(project: ProjectRef): Promise<DistributionView | null> {
-  const board = await listPlans(project);
-  const plan = board.plans
-    .filter((p) => p.approved && p.plan.kind === 'Distribution' && p.plan.distribution)
-    .sort((a, b) => b.createdAt - a.createdAt)[0];
-  if (!plan) return null;
-  const w = await governance<DistributionWire | null>(
-    project,
-    'distribution',
-    stringToHash(plan.id),
-  );
-  if (!w) return null;
+/** A batch in stock: its method, its list and the hand-out serving it now (ADR 0141). */
+export async function distributionOf(
+  project: ProjectRef,
+  batch: string,
+): Promise<DistributionView | null> {
+  const w = await governance<DistributionWire | null>(project, 'distribution', stringToHash(batch));
+  return w && viewOf(w);
+}
+
+function viewOf(w: DistributionWire): DistributionView {
   return {
-    plan: hashToString(w.plan),
+    batch: hashToString(w.batch),
     rule: w.rule,
     item: w.item,
-    quantity: w.quantity,
+    unit: w.unit,
+    amount: w.amount,
     rotation: w.rotation,
-    approved: w.approved,
+    inStock: w.in_stock,
+    goneOff: w.gone_off,
     waiting: w.waiting,
     onList: w.on_list,
     handOut: w.hand_out && {
@@ -97,32 +97,32 @@ export async function currentDistribution(project: ProjectRef): Promise<Distribu
   };
 }
 
-/** "I'd like one": join the plan's interest list. */
-export async function claimShare(project: ProjectRef, plan: string): Promise<void> {
-  await governance<ActionHash>(project, 'claim_share', stringToHash(plan));
+/** "I'd like one": join a batch's interest list. */
+export async function claimShare(project: ProjectRef, batch: string): Promise<void> {
+  await governance<ActionHash>(project, 'claim_share', stringToHash(batch));
 }
 
-/** Leave the interest list. */
-export async function withdrawShare(project: ProjectRef, plan: string): Promise<void> {
-  await governance<null>(project, 'withdraw_share', stringToHash(plan));
+/** Leave a batch's interest list. */
+export async function withdrawShare(project: ProjectRef, batch: string): Promise<void> {
+  await governance<null>(project, 'withdraw_share', stringToHash(batch));
 }
 
-/** Where a tick happens: the plan's hand-out activity. */
+/** Where a tick happens: a batch at a hand-out activity. */
 export interface HandOutRef {
   project: ProjectRef;
-  plan: string;
+  batch: string;
   activity: string;
 }
 
 /** Tick someone off at a hand-out (yourself, or anyone when you took a role there): they
- * received one, or `amount`, and leave the list. */
+ * received one of the batch, or `amount`, and leave its list. */
 export async function markReceived(
   at: HandOutRef,
   agent: string,
   amount: number | null,
 ): Promise<void> {
   await governance<ActionHash>(at.project, 'hand_over', {
-    plan: stringToHash(at.plan),
+    batch: stringToHash(at.batch),
     activity: stringToHash(at.activity),
     agent: stringToHash(agent),
     amount,
@@ -133,6 +133,7 @@ export async function markReceived(
 export async function undoReceived(at: HandOutRef, agent: string): Promise<void> {
   await governance<null>(at.project, 'undo_hand_over', {
     activity: stringToHash(at.activity),
+    batch: stringToHash(at.batch),
     agent: stringToHash(agent),
   });
 }

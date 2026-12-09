@@ -1,18 +1,30 @@
-//! Distribution scenario shapes (ADR 0141): the plan with its rule, the view, hand-out
-//! activities and the tick and dispute inputs.
+//! Distribution scenario shapes (ADR 0141): the plan with its methods, a produced batch, the
+//! view, hand-out activities and the tick and dispute inputs.
 
 use holochain::prelude::*;
 use serde::{Deserialize, Serialize};
 use sp_governance::plans::PlanKind;
 
+use super::net::Net;
 use super::plans::{Plan, PlanStage};
 
 #[derive(Serialize, Debug, Clone)]
 pub struct Distribution {
-    pub rule: String,
-    pub item: String,
-    pub quantity: Option<u32>,
+    pub methods: Vec<String>,
     pub rotation: bool,
+}
+
+/// `project_integrity::Batch` as the scenarios file one.
+#[derive(Serialize, Debug, Clone)]
+pub struct Batch {
+    pub item: String,
+    pub amount: u32,
+    pub unit: String,
+    pub photo: Option<EntryHash>,
+    pub use_by: Option<Timestamp>,
+    pub method: String,
+    pub to: Option<()>,
+    pub from: Option<()>,
 }
 
 /// The `Plan` mirror plus its distribution rule.
@@ -26,11 +38,13 @@ pub struct RulePlan {
 #[derive(Serialize, Debug, Clone)]
 pub enum Propose {
     Plan(RulePlan),
+    Batch(Batch),
 }
 
 #[derive(Deserialize, Debug, PartialEq)]
 pub struct View {
-    pub approved: bool,
+    pub gone_off: bool,
+    pub in_stock: u32,
     pub waiting: usize,
     pub on_list: bool,
     pub hand_out: Option<HandOut>,
@@ -83,7 +97,7 @@ pub struct RoleInput {
 
 #[derive(Serialize, Debug)]
 pub struct GiveInput {
-    pub plan: ActionHash,
+    pub batch: ActionHash,
     pub activity: ActionHash,
     pub agent: AgentPubKey,
     pub amount: Option<u32>,
@@ -116,19 +130,37 @@ pub fn plan(kind: PlanKind, title: &str) -> Plan {
     }
 }
 
-/// A lottery of two boxes each hand-out, with a hand-out stage.
-pub fn lottery() -> Propose {
+/// A plan that shares by lottery (rotating) or open commons, with a hand-out stage.
+pub fn methods() -> Propose {
     let mut p = plan(PlanKind::Distribution, "Veggie boxes");
     p.stages[0].title = "Saturday hand-out".into();
     Propose::Plan(RulePlan {
         plan: p,
         distribution: Distribution {
-            rule: "lottery".into(),
-            item: "Veggie boxes".into(),
-            quantity: Some(2),
+            methods: vec!["lottery".into(), "commons".into()],
             rotation: true,
         },
     })
+}
+
+/// Two veggie boxes, shared by `method`, with a use-by date `use_by` seconds away.
+pub fn boxes(method: &str, use_by: Option<i64>) -> Propose {
+    Propose::Batch(Batch {
+        item: "Veggie boxes".into(),
+        amount: 2,
+        unit: "boxes".into(),
+        photo: None,
+        use_by: use_by.map(in_secs),
+        method: method.into(),
+        to: None,
+        from: None,
+    })
+}
+
+#[derive(Serialize, Debug)]
+pub struct UseByInput {
+    pub batch: ActionHash,
+    pub gone_off: bool,
 }
 
 pub fn in_secs(secs: i64) -> Timestamp {
@@ -152,4 +184,21 @@ pub fn hand_out(stage: Option<&str>, starts: i64) -> NewActivity {
             suggest: None,
         }],
     }
+}
+
+pub fn agent(net: &Net, i: usize) -> AgentPubKey {
+    net.cells[i].1.agent_pubkey().clone()
+}
+
+pub fn node_of(net: &Net, who: &AgentPubKey) -> usize {
+    (0..3)
+        .find(|&i| &agent(net, i) == who)
+        .expect("one of ours")
+}
+
+pub async fn view(net: &Net, i: usize, batch: &ActionHash) -> View {
+    let v: Option<View> = net
+        .call(i, "governance", "distribution", batch.clone())
+        .await;
+    v.expect("a batch in stock")
 }

@@ -42,7 +42,7 @@ pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
 pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
 pub use availability::{AvailabilityRule, Booking};
-pub use distribution::{Distribution, HAND_OUT_STAGE};
+pub use distribution::{batch_at, Batch, Destination, Distribution, Source, HAND_OUT_STAGE};
 pub use fund::{Donation, Donor, Fund, Receipt};
 pub use governance::SNAPSHOT_MAX;
 pub use handover::{HandOver, Side as HandOverSide};
@@ -171,12 +171,19 @@ pub enum LinkTypes {
     AssetHistory,
     /// A borrower path (a custodian or a space, ADR 0138) → a manager-side request.
     Loans,
-    /// A distribution plan proposal → an agent on its interest list (ADR 0141).
+    /// A batch proposal → an agent on its interest list (ADR 0141).
     Claims,
-    /// A hand-out activity → someone ticked off as having received one (ADR 0141).
+    /// A hand-out activity → someone ticked off as having received some of a batch; tag: amount,
+    /// batch, and the ticker's role link unless they ticked themselves (ADR 0141).
     HandedOver,
     /// A hand-out activity → a `HandedOver` tick its receiver or a role holder disputes.
     Disputed,
+    /// A batch past its use-by date → the member who checked it; tag `[0]` gone off, `[1]` still
+    /// good. The latest check counts.
+    UseBy,
+    /// A delivered batch's mirror → the member who says it arrived; tag: the method it is shared
+    /// by here.
+    Arrived,
 }
 
 #[hdk_extern]

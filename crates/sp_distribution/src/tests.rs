@@ -2,55 +2,67 @@ use std::collections::BTreeSet;
 
 use crate::*;
 
-fn terms(rule: &str) -> Terms<'_> {
-    Terms {
-        rule,
+fn batch(method: &str) -> BatchTerms<'_> {
+    BatchTerms {
         item: "Veggie boxes",
-        quantity: Some(2),
-        rotation: true,
+        amount: 40,
+        unit: "boxes",
+        method,
+        goes_to: false,
     }
 }
 
 #[test]
-fn each_rule_takes_only_its_settings() {
-    assert_eq!(check_terms(&terms("lottery")), Ok(Rule::Lottery));
-    assert_eq!(check_terms(&terms("first_come")), Ok(Rule::FirstCome));
-    let uncounted = Terms {
-        quantity: None,
-        ..terms("first_come")
-    };
-    assert!(
-        check_terms(&uncounted).is_err(),
-        "first come needs how many"
+fn a_plan_ticks_methods_once_each() {
+    let m = |ids: &[&str]| ids.iter().map(|s| (*s).to_string()).collect::<Vec<_>>();
+    assert_eq!(
+        check_methods(&m(&["lottery", "deliver"]), true),
+        Ok(vec![Rule::Lottery, Rule::Deliver])
     );
-    let equal = Terms {
-        quantity: None,
-        ..terms("equal_shares")
+    assert!(check_methods(&[], false).is_err(), "at least one");
+    assert!(check_methods(&m(&["lottery", "lottery"]), false).is_err());
+    assert!(check_methods(&m(&["by_need"]), false).is_err());
+    assert!(
+        check_methods(&m(&["first_come"]), true).is_err(),
+        "rotation needs a lottery"
+    );
+}
+
+#[test]
+fn a_batch_says_what_how_much_and_how() {
+    assert_eq!(check_batch(&batch("lottery")), Ok(Some(Rule::Lottery)));
+    assert_eq!(check_batch(&batch("")), Ok(None), "an undelivered arrival");
+    assert!(check_batch(&BatchTerms {
+        amount: 0,
+        ..batch("lottery")
+    })
+    .is_err());
+    assert!(check_batch(&BatchTerms {
+        item: " ",
+        ..batch("lottery")
+    })
+    .is_err());
+    assert!(check_batch(&BatchTerms {
+        unit: "",
+        ..batch("lottery")
+    })
+    .is_err());
+    assert!(
+        check_batch(&batch("deliver")).is_err(),
+        "delivery names a project"
+    );
+    let to = BatchTerms {
+        goes_to: true,
+        ..batch("deliver")
     };
-    assert_eq!(check_terms(&equal), Ok(Rule::EqualShares));
-    let commons = Terms {
-        quantity: None,
-        rotation: false,
-        ..terms("commons")
-    };
-    assert_eq!(check_terms(&commons), Ok(Rule::Commons));
-    assert!(!keeps_list(Rule::Commons) && keeps_list(Rule::Lottery));
-    let rotating = Terms {
-        rotation: true,
-        ..commons.clone()
-    };
-    assert!(check_terms(&rotating).is_err());
-    assert!(check_terms(&terms("by_need")).is_err());
-    let blank = Terms {
-        item: "  ",
-        ..terms("lottery")
-    };
-    assert!(check_terms(&blank).is_err());
-    let none = Terms {
-        quantity: Some(0),
-        ..terms("lottery")
-    };
-    assert!(check_terms(&none).is_err());
+    assert_eq!(check_batch(&to), Ok(Some(Rule::Deliver)));
+    assert!(check_batch(&BatchTerms {
+        goes_to: true,
+        ..batch("lottery")
+    })
+    .is_err());
+    assert!(!keeps_list(Rule::Commons) && !keeps_list(Rule::Deliver));
+    assert!(keeps_list(Rule::Lottery));
 }
 
 fn claims(list: &[(u8, i64)]) -> Vec<Claim<u8>> {
@@ -137,16 +149,23 @@ fn the_seed_ignores_the_order_claims_are_seen_in() {
 }
 
 #[test]
-fn a_tick_carries_its_amount_and_the_role_it_cites() {
+fn a_tick_carries_its_amount_batch_and_role() {
     let role = [7u8; 39];
-    assert_eq!(parse_tick(&tick_tag(3, None)), Some((3, None)));
+    let batch = [9u8; 39];
+    let own_tag = tick_tag(3, &batch, None);
+    let own = parse_tick(&own_tag).expect("own tick");
+    assert_eq!((own.amount, own.batch, own.role), (3, &batch[..], None));
+    let cited_tag = tick_tag(1, &batch, Some(&role));
+    let cited = parse_tick(&cited_tag).expect("cited tick");
+    assert_eq!(cited.role, Some(&role[..]));
     assert_eq!(
-        parse_tick(&tick_tag(1, Some(&role))),
-        Some((1, Some(&role[..])))
+        parse_tick(&tick_tag(0, &batch, None)),
+        None,
+        "nothing taken"
     );
-    assert_eq!(parse_tick(&tick_tag(0, None)), None, "nothing taken");
     assert_eq!(parse_tick(&[1, 0, 0]), None);
-    assert_eq!(parse_tick(&tick_tag(1, Some(&role[..5]))), None);
+    assert_eq!(parse_tick(&tick_tag(1, &batch[..5], None)), None);
+    assert_eq!(parse_tick(&tick_tag(1, &batch, Some(&role[..5]))), None);
     assert_eq!(fair_share(true, Some(20), 3), 6);
     assert_eq!(fair_share(true, Some(2), 5), 1);
     assert_eq!(fair_share(false, Some(20), 3), 1);

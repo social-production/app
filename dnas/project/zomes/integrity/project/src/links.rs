@@ -53,6 +53,8 @@ pub fn validate_create(
         LinkTypes::Claims => crate::distribution::validate_claim(action),
         LinkTypes::HandedOver => crate::handed::validate_tick(action),
         LinkTypes::Disputed => crate::handed::validate_dispute(action),
+        LinkTypes::UseBy => crate::distribution::validate_use_by(action),
+        LinkTypes::Arrived => crate::distribution::validate_arrived(action),
     }
 }
 

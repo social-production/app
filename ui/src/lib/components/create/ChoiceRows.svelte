@@ -17,7 +17,9 @@
   }
 
   interface Props {
-    value: V;
+    /** The chosen row; with `values`, every ticked row instead (several at once). */
+    value?: V | undefined;
+    values?: V[] | undefined;
     ariaLabel: string;
     options: Option[];
     onChange: (value: V) => void;
@@ -25,15 +27,16 @@
     under?: Snippet<[V]>;
   }
 
-  let { value, ariaLabel, options, onChange, under }: Props = $props();
+  let { value, values, ariaLabel, options, onChange, under }: Props = $props();
 </script>
 
-<div class="choice-rows" role="radiogroup" aria-label={ariaLabel}>
+<div class="choice-rows" role={values ? 'group' : 'radiogroup'} aria-label={ariaLabel}>
   {#each options as option (option.value)}
-    {@const on = option.value === value}
+    {@const on = values ? values.includes(option.value) : option.value === value}
     <button
       type="button"
-      role="radio"
+      role={values ? 'checkbox' : 'radio'}
+      class:many={!!values}
       class="choice-row"
       class:on
       aria-checked={on}

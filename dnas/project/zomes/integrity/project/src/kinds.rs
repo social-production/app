@@ -75,6 +75,9 @@ pub enum ProposalKind {
     },
     /// Requests, funds, hand-overs and write-offs of assets (ADR 0136).
     Asset(AssetMotion),
+    /// Something produced, ready to share (ADR 0141): members confirm it, or, as a delivery's
+    /// mirror, a member here says it arrived.
+    Batch(crate::Batch),
 }
 
 impl ProposalKind {
@@ -85,6 +88,7 @@ impl ProposalKind {
         match self {
             Self::Link(l) => l.source.is_some(),
             Self::Asset(m) => m.mirrored(),
+            Self::Batch(b) => b.from.is_some(),
             _ => false,
         }
     }

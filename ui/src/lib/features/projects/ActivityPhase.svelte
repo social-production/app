@@ -21,7 +21,8 @@
   import { tellActivity } from './phaseNotice.ts';
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
   import type { DetailState } from './detailState.svelte.ts';
-  import ShareCard from './distribution/ShareCard.svelte';
+  import StockCard from './distribution/StockCard.svelte';
+  import { takePartAdds } from './takePartAdds.ts';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
   import CodeAddDock from './software/CodeAddDock.svelte';
   import SoftwarePanel from './software/SoftwarePanel.svelte';
@@ -30,12 +31,8 @@
 
   import '#lib/components/styles/activities.css';
 
-  /**
-   * web's Activity phase (ProductiveLifecyclePhaseFive → ActivitySchedulingPanel): the calendar
-   * with Add activity, the composer, upcoming activities as agenda rows, and Past activity
-   * (check-ins and ratings). An event's (EventActivityPhase) marks its plan's days, takes
-   * activities only on them and only until the plan ends, from organizers when they run it.
-   */
+  /** web's Activity phase: calendar, composer, agenda, stock and Past activity. An event's marks
+   * its plan's days and takes activities only on them, until the plan ends. */
   let { detail, current }: { detail: DetailState; current: boolean } = $props();
 
   const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
@@ -187,19 +184,20 @@
         onActivity={focus}
         onCreate={() =>
           state.composing ? (state.composing = false) : state.openComposer(composerDay, planWindow)}
-        adds={software && sw.governance?.canPropose
-          ? [
-              {
-                id: 'pull-request',
-                glyph: '⑂',
-                label: t('Pull request'),
-                detail: t('Propose a change to the code for members to vote on.'),
-                onSelect: () => sw.open('create-pr'),
-              },
-            ]
-          : undefined}
+        adds={takePartAdds(
+          software && sw.governance?.canPropose ? () => sw.open('create-pr') : null,
+          project?.amMember ? state.produced : null,
+        )}
       />
-      <ShareCard project={detail.id} />
+      <StockCard
+        here={{
+          id: detail.id,
+          seed: project?.networkSeed ?? '',
+          name: project?.charter?.title ?? '',
+        }}
+        register={(open) => (state.produced = open)}
+        onDropOff={() => state.openComposer(composerDay, planWindow)}
+      />
       <section class="card-rail-section live-section">
         {#if state.error && !state.composing}
           <p class="validation-copy" role="alert">{state.error}</p>

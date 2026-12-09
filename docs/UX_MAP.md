@@ -532,7 +532,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
 - `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
-- `ShareRuleStep.svelte`: A distribution plan's rule (mockup §1, approved 2 Dec; ADR 0141, owner 9 Dec):
+- `ShareRuleStep.svelte`: A distribution plan's methods (ADR 0141, owner 9 Dec):
 
 #### `ui/src/lib/components/rail/`
 
@@ -679,7 +679,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/`
 
-- `ActivityPhase.svelte`: web's Activity phase (ProductiveLifecyclePhaseFive → ActivitySchedulingPanel):
+- `ActivityPhase.svelte`: web's Activity phase: calendar, composer, agenda, stock and Past activity. An event's marks its plan's days and takes activities only on them, until…
 - `ClosedSummary.svelte`: A closed project's Take part (Plan, Phase and Feedback Screens, 4):
 - `ContextPanel.svelte`: A project's or event's Details tab (Plan, Phase and Feedback Screens, 1):
 - `CreateEvent.svelte`: web's CreateEventPage: basics → audience → tags (public) or who + control (private) → location → plan (organizer-controlled) → overview. A public eve…
@@ -734,9 +734,14 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/distribution/`
 
-- `ShareCard.svelte`: The project's distribution under the Activity calendar (ADR 0141, owner 9 Dec):
+- `BatchInfoSheet.svelte`: A batch that isn't on a list (mockup screens 5 and 10):
+- `BatchPic.svelte`: A batch's photo as a small tile, or a tinted tile while it loads or when there's none.
+- `BatchSheet.svelte`: "Produced for distribution" (mockup screens 4 and 9), from the + menu:
+- `ItemSheet.svelte`: One batch's sheet, opened from its row under the Activity calendar (ADR 0141, owner 9 Dec):
 - `ShareQueue.svelte`: A hand-out's queue or draw: who goes first by rotation, who has received one and how much, and disputed ticks. While a hand-out is under way, whoever…
 - `ShareYou.svelte`: Where you stand at the hand-out shown, and "I received one" while it's under way (the receiver ticks themselves; owner, 9 Dec).
+- `StockCard.svelte`: What the project has produced, under the Activity calendar (ADR 0141, owner 9 Dec; mockup screens 2, 8 and 11):
+- `StockRow.svelte`: One batch under the calendar (mockup screen 2):
 - `TakeDialog.svelte`: How much someone took at a hand-out, when it matters (owner, 9 Dec):
 
 #### `ui/src/lib/features/projects/help/`
@@ -982,6 +987,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
+- `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
 - `timezone.css`: Settings > Display timezone: a filter box and one row per zone with its offset.

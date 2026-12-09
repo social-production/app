@@ -74,7 +74,7 @@ impl Counts {
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct GiveInput {
-    pub plan: ActionHash,
+    pub batch: ActionHash,
     pub activity: ActionHash,
     pub agent: AgentPubKey,
     pub amount: Option<u32>,
@@ -83,7 +83,7 @@ pub struct GiveInput {
 /// Tick someone off at the hand-out under way, within what's left for them.
 pub fn give(input: GiveInput) -> ExternResult<ActionHash> {
     let me = agent_info()?.agent_initial_pubkey;
-    let v = view(input.plan)?.ok_or_else(|| guest("This plan has no list."))?;
+    let v = view(input.batch.clone())?.ok_or_else(|| guest("This isn't in stock."))?;
     let now = sys_time()?;
     let under_way = v
         .hand_out
@@ -120,6 +120,7 @@ pub fn give(input: GiveInput) -> ExternResult<ActionHash> {
         _ => write_tick(
             &TickInput {
                 activity: input.activity,
+                batch: input.batch,
                 agent: input.agent,
             },
             amount,

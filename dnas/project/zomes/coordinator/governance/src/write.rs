@@ -45,6 +45,11 @@ pub fn propose(kind: ProposalKind) -> ExternResult<ActionHash> {
         }
         return propose_member(ProposalKind::Asset(motion));
     }
+    if let ProposalKind::Batch(batch) = &kind {
+        if let Some(mirror) = crate::stock::file(batch.clone())? {
+            return Ok(mirror);
+        }
+    }
     propose_member(kind)
 }
 

@@ -183,6 +183,22 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-09, Melbourne, later): produced batches built (ADR 0142)
+On `claude/launch-dna` (not merged: waits for the owner's "launch"). Replaces the plan-carries-
+the-quantity build from the night before, per the owner's mockup v4
+(https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq).
+- **Built:** plan ticks methods (incl. deliver); `ProposalKind::Batch` (photo, amount, unit,
+  use-by, method, destination); lists/ticks keyed by batch; `UseBy` and `Arrived` links; delivery
+  mirrors in the receiving project; UI: plan step multi-select, + menu "Produced for
+  distribution", StockCard under the calendar (Incoming + Produced, use-by flag), ItemSheet,
+  BatchInfoSheet (vote, how will it get there), BatchSheet (form); Russian part63.
+- **Checked:** sp_distribution tests + clippy; project coordinators clippy; `npm run check`,
+  boundaries, sizes, ux-map; StockCard and the three sheets at 390px light and dark on a
+  throwaway harness page with sample data (removed). Scenario `distribution.rs`: see below.
+- **Not covered:** cross-project delivery has no scenario; not seen on a real node.
+- **Open (owner):** move people who missed out to the next batch of the same thing? Should a
+  warehouse's "It arrived" be a vote?
+
 ## Update (2026-12-09, Melbourne): distribution rework pending a mockup (`claude/launch-dna`)
 - Owner (9 Dec): the plan can't know quantities. The plan only picks the method; during Activity,
   people register what was made from the + menu ("Produced for distribution": photo, amount and

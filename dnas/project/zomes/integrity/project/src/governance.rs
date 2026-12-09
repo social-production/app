@@ -129,6 +129,7 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
         ProposalKind::Plan(plan) => crate::plan::check(plan),
         ProposalKind::Software(request) => crate::software::check(request),
         ProposalKind::Asset(motion) => crate::asset_motion::check(motion),
+        ProposalKind::Batch(batch) => crate::distribution::check_batch_entry(batch),
         ProposalKind::Return { to, reason } => {
             if Phase::parse(to).is_none() {
                 return Err("unknown phase".into());

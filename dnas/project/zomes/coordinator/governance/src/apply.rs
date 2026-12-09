@@ -183,7 +183,8 @@ fn fold(decisions: Vec<Decision>, charter: Option<&Charter>, approved: &[Approve
             ProposalKind::Plan(_)
             | ProposalKind::Link(_)
             | ProposalKind::Software(_)
-            | ProposalKind::Asset(_) => {}
+            | ProposalKind::Asset(_)
+            | ProposalKind::Batch(_) => {}
             ProposalKind::RemoveMember { agent } => out.removed.push((agent, d.at)),
             kind @ ProposalKind::RequestSettings { .. } => {
                 out.requests = request_settings(kind, d.at);

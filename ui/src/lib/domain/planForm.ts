@@ -231,7 +231,8 @@ export function stepReady(step: PlanStepType, f: PlanForm): boolean {
     case 'distribution-location':
       return !!f.location.trim();
     case 'distribution-rule':
-      return share.shareReady(f.share);
+      // Any methods, or none (simply published), pass `sp_distribution::check_methods`.
+      return true;
     case 'schedule-date':
       return !!f.scheduledDate;
     case 'schedule-range':
