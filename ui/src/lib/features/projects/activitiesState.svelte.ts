@@ -1,3 +1,4 @@
+import type { Pickup } from '#lib/domain/stock.ts';
 import { t } from '#lib/i18n/index.ts';
 import { roleSuggestedNotice, roleTakenNotice } from '#lib/services/pushNotices.ts';
 import { wallMicros } from '#lib/domain/zone.ts';
@@ -56,6 +57,8 @@ export class ActivitiesState {
   pane = $state<'activities' | 'code' | 'produced'>('activities');
   /** Batches plus incoming deliveries, for the Produced tab's count. */
   producedCount = $state(0);
+  /** Hand-out sessions' pick-up lines, keyed by activity id. */
+  pickups = $state<Record<string, Pickup>>({});
   busy = $state(false);
   form = $state<ActivityForm>(newActivityForm());
   selectedDay = $state('');

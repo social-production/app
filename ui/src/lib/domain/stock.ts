@@ -167,3 +167,25 @@ export function followable(items: StockItem[]): StockItem[] {
       ['first_come', 'lottery', 'equal_shares'].includes(s.batch.method),
   );
 }
+
+/** What a hand-out session gives out, for the pick-up line on its row (owner, 9 Dec: a hand-out
+ * is a work session; this line is for the people collecting). */
+export interface Pickup {
+  items: string[];
+  /** Your place on the first list you're on (1-based), or 0 when you're on none. */
+  place: number;
+}
+
+/** Hand-out sessions keyed by activity id, with the items each gives out and your place. */
+export function pickups(items: StockItem[], me: string): Record<string, Pickup> {
+  const out: Record<string, Pickup> = {};
+  for (const s of items) {
+    const h = s.view?.handOut;
+    if (!h || !s.view) continue;
+    const p = (out[h.activity] ??= { items: [], place: 0 });
+    p.items.push(s.batch.item);
+    const at = s.view.order.indexOf(me);
+    if (at >= 0 && p.place === 0) p.place = at + 1;
+  }
+  return out;
+}

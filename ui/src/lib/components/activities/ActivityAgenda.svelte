@@ -2,6 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import type { Activity } from '#lib/domain/activities.ts';
   import { dayHeading, dayKey } from '#lib/domain/activityTime.ts';
+  import type { Pickup } from '#lib/domain/stock.ts';
 
   import ActivityCard from './ActivityCard.svelte';
 
@@ -24,6 +25,9 @@
     chipOf?: (a: Activity) => { label: string; tone: 'locked' | 'need' | 'full' | 'open' } | null;
     /** web's `onSelect`: a row tap requests the slot instead of opening the card. */
     onSelect?: ((id: string) => void) | null;
+    /** A hand-out session's pick-up line: what it gives out and your place on the list. */
+    pickupOf?: (a: Activity) => Pickup | null;
+    onPickup?: () => void;
   }
 
   let p: Props = $props();
@@ -49,6 +53,7 @@
       <h4 class="agenda-day-label">{t(day.label)}</h4>
       <div class="agenda-rows">
         {#each day.items as activity (activity.id)}
+          {@const up = p.pickupOf?.(activity) ?? null}
           <div id={`activity-card-${activity.id}`} class="rail-card">
             <ActivityCard
               {activity}
@@ -65,9 +70,52 @@
               chip={p.chipOf?.(activity) ?? null}
               onSelect={p.onSelect ? () => p.onSelect?.(activity.id) : null}
             />
+            {#if up}
+              <button type="button" class="pickup-line" onclick={() => p.onPickup?.()}>
+                <b>{t('Pick-up')}</b>
+                <span>{up.items.join(', ')}</span>
+                <em
+                  >{up.place > 0
+                    ? t('You’re #{n} on the list', { n: up.place })
+                    : t('Ask for one')}</em
+                >
+              </button>
+            {/if}
           </div>
         {/each}
       </div>
     </section>
   {/each}
 </div>
+
+<style>
+  .pickup-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 8px;
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px 12px;
+    border: 1px dashed color-mix(in srgb, var(--brand) 45%, var(--panel-border));
+    border-radius: var(--radius-sm);
+    background: var(--brand-soft);
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .pickup-line b {
+    color: var(--brand-strong);
+  }
+  .pickup-line span {
+    min-width: 0;
+    flex: 1;
+  }
+  .pickup-line em {
+    font-style: normal;
+    color: var(--brand-strong);
+    font-weight: 700;
+  }
+</style>

@@ -91,4 +91,7 @@ export const part63: Record<string, string> = {
     'Когда «{item}» закончится, ожидающие ({n}) перейдут в список этой партии и сохранят своё место.',
   'Anyone still waiting for {item} when it runs out moves onto this one’s list.':
     'Все, кто ещё будет ждать «{item}», когда оно закончится, перейдут в список этой партии.',
+  'Pick-up': 'Получение',
+  'You’re #{n} on the list': 'Вы №{n} в списке',
+  'Ask for one': 'Попросить',
 };

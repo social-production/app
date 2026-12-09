@@ -206,6 +206,8 @@
             onSuggest={state.suggest}
             onDecline={state.decline}
             searchPeople={state.searchPeople}
+            pickupOf={(a) => state.pickups[a.id] ?? null}
+            onPickup={() => pickPane('produced')}
           />
         {/if}
       </section>
@@ -224,7 +226,7 @@
         register={(open) => (state.produced = open)}
         onDropOff={() => state.openComposer(composerDay, planWindow)}
         changes={state.activities.length}
-        onCount={(n) => (state.producedCount = n)}
+        onCount={(n, ups) => ((state.producedCount = n), (state.pickups = ups))}
       />
     </div>
   {/if}

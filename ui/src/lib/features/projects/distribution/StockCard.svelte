@@ -1,7 +1,14 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { ruleLabel, shareWhen, type ShareRule } from '#lib/domain/distribution.ts';
-  import { amountLabel, followable, itemLabel, pastUseBy } from '#lib/domain/stock.ts';
+  import {
+    amountLabel,
+    followable,
+    itemLabel,
+    pastUseBy,
+    pickups,
+    type Pickup,
+  } from '#lib/domain/stock.ts';
   import { cachedPerson } from '#lib/services/people.ts';
   import type { Here } from '#lib/services/stock.ts';
 
@@ -30,7 +37,7 @@
     /** Changes whenever the project's sessions do, to reload the stock. */
     changes?: number;
     /** Tells the Produced tab how many batches and deliveries there are. */
-    onCount?: (n: number) => void;
+    onCount?: (n: number, pickups: Record<string, Pickup>) => void;
   }
 
   let { here, register, onDropOff, changes = 0, onCount }: Props = $props();
@@ -68,7 +75,7 @@
   const shown = $derived(
     stock.shown.filter((s) => s.status !== 'incoming' && s.status !== 'arriving'),
   );
-  $effect(() => onCount?.(shown.length + stock.incoming.length));
+  $effect(() => onCount?.(shown.length + stock.incoming.length, pickups(shown, stock.me)));
   const flagged = $derived(shown.filter((s) => pastUseBy(s, now)));
   const next = $derived(
     shown
