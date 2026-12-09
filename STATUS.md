@@ -8,6 +8,10 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## In flight (2026-12-09, claude/requests-docks)
+- Approved 9 Dec mockup: a collective service's Take part gets an Activities · Requests tab (counts, modern empty state, past requests fade, + → New request / Activity / Request settings); compact centred docks when the back button is off (threads keep the comment bar); QR/three-word device linking (ADR 0145: gateway `/account/link/*`, `/link-device`, Settings › Devices › Link a device / Show my code).
+- Checked: `npm run check`, lint, sizes, boundaries, ux-map. Running: gateway unit tests + clippy, `tests/e2e/collective-requests.mjs` (updated for the tab), link-page screenshots with mocked gateway routes. Not yet: a real two-browser link against a rebuilt seed.
+
 ## Update (2026-12-09, evening Melbourne): owner's 9 Dec UX list, quick fixes (`claude/ux-list-9dec`, no reset)
 - Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feedKeep.svelte.ts`) so back returns to the same cards and place.
 - Checked: svelte-check, lint, sizes, boundaries, ux-map; filter sheet, map capsule and sign-up at 390px light/dark against a preview without a seed. Not checked live: the link badge, back-to-feed and the dock on rails (need a seed with data).

@@ -4,6 +4,7 @@
 pub mod account;
 mod heap;
 pub mod index;
+pub mod link;
 mod locations;
 mod map;
 mod maps;
@@ -43,6 +44,8 @@ pub struct AppState {
     pub pusher: Arc<::push::Pusher>,
     /// Whose signals the seed node hears for push (ADR 0108).
     pub listeners: crate::notices::Listeners,
+    /// Codes for linking a device by QR or three words (ADR 0145).
+    pub links: Arc<crate::auth::linkcodes::LinkCodes>,
     /// When this process started (`/readyz` uptime).
     pub started: std::time::Instant,
 }
@@ -60,6 +63,11 @@ pub fn router(state: AppState) -> Router {
         .route("/account/login/finish", post(account::login_finish))
         .route("/account/retire", post(retire::retire))
         .route("/account/known", get(account::known))
+        .route("/account/link/wait", post(link::wait))
+        .route("/account/link/key", post(link::key))
+        .route("/account/link/peek", post(link::peek))
+        .route("/account/link/approve", post(link::approve))
+        .route("/account/link/collect", post(link::collect))
         .route("/session/resume", post(session::resume))
         .route("/session/cells", post(session::cells))
         .route("/push/key", get(web_push::key))

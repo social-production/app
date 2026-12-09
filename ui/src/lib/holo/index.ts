@@ -35,6 +35,16 @@ export {
   type Role,
 } from './connection.ts';
 export { ACCOUNT_MOVED, GatewayError } from './gateway.ts';
+export {
+  approveLink,
+  canSignInOthers,
+  collectLink,
+  myLinkCode,
+  peekLink,
+  waitForLink,
+  type LinkTarget,
+  type LinkWait,
+} from './linking.ts';
 export { inNativeApp } from './nodes.ts';
 export { openPaymentWindow } from './payWindow.ts';
 export {

@@ -1,7 +1,7 @@
 // Collective service requests (ADR 0089) end to end at phone width. The two founders take a
 // proposal to its Activity phase as a collective service (operations plan, votes), then vote requests on in
-// Settings ▾ → Request settings (reason, Start vote, a Yes from Take part). Cleo, who isn't a
-// member, sends a request; Bob (any member) opens Requests → Plan request, which opens the
+// + → Request settings (reason, Start vote, a Yes from Take part). Cleo, who isn't a member,
+// sends a request from + New request; Bob (any member) opens the Requests tab → Plan request, which opens the
 // activity wizard with the request filled in, and creates the activity with its role. Cleo's
 // request reads Accepted; the planned activity waits for its role, and Ann takes it from her
 // right rail's Project Activity row.
@@ -74,14 +74,14 @@ await until(bob, () => bob.locator('.plan-card.leading', { hasText: planTitle })
 await advanceTo(ann, bob, 'Activity');
 log('the operations plan made it a collective service as it reached Activity');
 
-/** The Participation tab, reloaded until `name`'s toolbar button shows; then press it, and
- * pick `item` from its menu when it is one (Request ▾ once there are requests to list). */
-async function press(page, name, item = null) {
+/** The Participation tab, reloaded until `name`'s button (or tab, `role` radio) shows; then
+ * press it, and pick `item` from its menu when it is one (Add ▾). */
+async function press(page, name, item = null, role = 'button') {
   for (let i = 0; i < 20; i++) {
     await page.goto(projectUrl);
     await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
     await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
-    const button = page.getByRole('button', { name, exact: true });
+    const button = page.getByRole(role, { name, exact: typeof name === 'string' });
     if (await button.waitFor({ timeout: 10_000 }).then(() => true, () => false)) {
       await button.click();
       if (item) await page.getByRole('dialog').getByRole('button', { name: item }).click();
@@ -92,9 +92,7 @@ async function press(page, name, item = null) {
 }
 
 // Requests start off (web's collective default); the members vote them on with a reason.
-await ann.getByRole('button', { name: 'More actions' }).click();
-await ann.getByRole('menuitem', { name: 'Service settings' }).click();
-await ann.getByRole('dialog', { name: 'Settings' }).getByRole('button', { name: /Request settings/ }).click();
+await press(ann, 'Add', /Request settings/);
 const settings = ann.getByRole('dialog', { name: 'Request settings' });
 await settings.getByLabel('Enable requests').check();
 await settings.getByPlaceholder(/Explain why the request flow should change/).fill('People keep asking.');
@@ -104,33 +102,37 @@ await bob.goto(projectUrl);
 await voteYes(bob);
 await bob.locator('.vote-sheet').getByText('Calendar and direct').first().waitFor({ timeout: 30_000 }).catch(() => {});
 log('ann started the request settings vote and bob voted yes from Take part');
+await press(ann, /^Requests/, null, 'radio');
+await shots(ann, `${out}/phone390-requests-empty`);
 
 const cleo = await device({ viewport: phone });
 await signUp(cleo, `cleo${stamp}`);
-await press(cleo, 'Request');
+await press(cleo, 'New request');
 const composer = cleo.getByRole('dialog');
 await composer.getByPlaceholder('Request title').waitFor({ timeout: 30_000 });
 await shots(cleo, `${out}/phone390-request-sheet`);
 await composer.getByPlaceholder('Request title').fill(ask);
 await composer.locator('textarea').first().fill('The back tyre keeps going flat.');
 await composer.getByRole('button', { name: 'Request', exact: true }).click();
-await cleo.getByRole('heading', { name: 'Your requests' }).waitFor({ timeout: 120_000 });
+await cleo.getByRole('radio', { name: /^Requests/, checked: true }).waitFor({ timeout: 120_000 });
 await cleo.locator('.request-card-shell', { hasText: ask }).waitFor({ timeout: 60_000 });
 log('cleo, not a member, sent a request');
 
 // Bob (any member) plans it: web's Plan request opens the activity wizard with it filled in.
-await press(bob, 'Requests');
+const requestsTab = (page) => press(page, /^Requests/, null, 'radio');
+await requestsTab(bob);
+await shots(bob, `${out}/phone390-requests-tab`);
 const card = bob.locator('.request-card-shell', { hasText: ask });
 // The request's group chat reaches the members by gossip; a new chat can take minutes.
 const asked = Date.now();
 for (let i = 0; i < 60 && !(await card.count()); i++) {
-  await press(bob, 'Requests');
+  await requestsTab(bob);
   await card.waitFor({ timeout: 10_000 }).catch(() => {});
 }
 log(`the request reached bob after ${Math.round((Date.now() - asked) / 1000)} s`);
 if (!(await card.count())) {
   await bob.screenshot({ path: `${out}/collective-requests-missing.png`, fullPage: true });
-  log('bob sees:', await bob.locator('.overlay-root').last().innerText().catch(() => 'no sheet'));
+  log('bob sees:', await bob.locator('main').innerText().catch(() => 'no tab'));
   await bob.goto(`${BASE}/messages`);
   await bob.waitForTimeout(8000);
   log('bob messages:', await bob.locator('main').innerText().catch(() => 'no messages'));
@@ -156,7 +158,7 @@ assert.match(await row(bob).locator('.agenda-chip').innerText(), /1 more needed/
 log('bob planned the request into an activity that waits for its role');
 
 for (let i = 0; i < 20; i++) {
-  await press(cleo, 'Request', /^Your requests/);
+  await requestsTab(cleo);
   const mine = cleo.locator('.request-card-shell', { hasText: ask });
   if (await mine.getByText('Accepted', { exact: true }).waitFor({ timeout: 10_000 }).then(() => true, () => false)) break;
   if (i === 19) throw new Error("cleo's request never read Accepted");
@@ -168,7 +170,7 @@ log("cleo's request reads Accepted");
 const cleoCard = cleo.locator('.request-card-shell', { hasText: ask });
 const talk = cleoCard.getByRole('link', { name: 'Open conversation' });
 for (let i = 0; i < 10 && !(await talk.count()); i++) {
-  await press(cleo, 'Request', /^Your requests/);
+  await requestsTab(cleo);
   await cleoCard.locator('summary').click();
   await talk.waitFor({ state: 'attached', timeout: 10_000 }).catch(() => {});
 }

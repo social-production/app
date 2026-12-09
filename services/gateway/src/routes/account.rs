@@ -209,7 +209,7 @@ fn too_many(message: &str) -> ApiError {
 }
 
 /// Host the person's agent (installing it on first use) and grant this device's key.
-async fn session(
+pub(crate) async fn session(
     state: &AppState,
     headers: &HeaderMap,
     agent: &str,

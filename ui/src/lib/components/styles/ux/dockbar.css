@@ -14,7 +14,8 @@
   flex-wrap: nowrap;
   align-items: center;
   gap: 0;
-  width: 100%;
+  /* As wide as its cells (owner, 2026-12-09: two buttons made a huge capsule). */
+  width: fit-content;
   max-width: 340px;
   margin: 0 auto;
   height: var(--shell-nav-capsule-height, 60px);
@@ -28,7 +29,8 @@
 .shell.shell
   .dock-capsule
   :is(button, a):not(.dock-more-card *, [role='menu'] *, [role='dialog'] *) {
-  flex: 1 1 0;
+  flex: 0 1 auto;
+  width: 64px;
   min-width: 0;
   height: 48px;
   min-height: 0;
@@ -45,7 +47,7 @@
 
 .shell.shell .dock-capsule .dock-more {
   display: flex;
-  flex: 1 1 0;
+  flex: 0 1 64px;
   justify-content: center;
   min-width: 0;
   order: 4;
