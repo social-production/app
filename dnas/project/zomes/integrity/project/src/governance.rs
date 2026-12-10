@@ -229,7 +229,7 @@ fn passes_unvoted(
     if !mirrored && crate::organized()? {
         return Ok(true);
     }
-    if crate::space::founding_plan(proposal, &proposal_record, action.author())? {
+    if crate::space::founding_plan(proposal, proposal_record, action.author())? {
         return Ok(true);
     }
     if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {

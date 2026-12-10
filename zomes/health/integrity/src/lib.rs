@@ -13,6 +13,8 @@ pub struct Heartbeat {
     pub note: String,
 }
 
+// A proof is a whole old record; entries are built once per validation, so the size is fine.
+#[allow(clippy::large_enum_variant)]
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "type")]
 #[hdk_entry_types]
