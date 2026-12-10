@@ -78,7 +78,7 @@ pub fn validate_status(
     {
         return invalid("a request status settles a service request");
     }
-    if !may_decide(&s.status, record.action().author() == author) {
+    if !may_decide(&s.status, migrate_proof::record_author(&record)? == *author) {
         return invalid("the person asking cancels; the people running the service decide");
     }
     if !member(author, s.invite.as_ref(), creator)? {

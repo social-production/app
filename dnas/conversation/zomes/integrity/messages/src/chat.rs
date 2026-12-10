@@ -247,7 +247,9 @@ pub fn validate_link(
     };
     // Whether the entry itself was allowed is the entry's own validation.
     allow(
-        is_type(signed.action(), want)? && signed.action().author() == action.author(),
+        is_type(signed.action(), want)?
+            && migrate_proof::author_of(signed.action_address())?
+                == migrate_proof::link_origin(action)?.author,
         "people list only their own entries, each under its own link",
     )
 }
@@ -261,7 +263,7 @@ fn validate_inbox(action: &TypedAction<CreateLinkData>) -> ExternResult<Validate
         return invalid("an invitation sits on a person's key");
     }
     let from = action.target_address.clone().into_agent_pub_key();
-    if from.as_ref() != Some(action.author()) {
+    if from != Some(migrate_proof::link_origin(action)?.author) {
         return invalid("an invitation points at its sender");
     }
     if action.tag.0.len() > INBOX_TAG_MAX {

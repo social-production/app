@@ -184,6 +184,21 @@ pub fn entry_origin<D, T: Serialize + std::fmt::Debug>(
     origin(&Header::typed(action, kind), &Content::Entry(&bytes))
 }
 
+/// The author and time of a create a validator holds as a whole entry-types enum (the bytes
+/// compared are the entry's own, as it is stored).
+pub fn app_origin<D, E>(action: &TypedAction<D>, kind: Kind, entry: &E) -> ExternResult<Origin>
+where
+    for<'e> Entry: TryFrom<&'e E, Error = WasmError>,
+{
+    match Entry::try_from(entry)? {
+        Entry::App(bytes) => origin(
+            &Header::typed(action, kind),
+            &Content::Entry(bytes.bytes()),
+        ),
+        _ => origin(&Header::typed(action, kind), &Content::Nothing),
+    }
+}
+
 /// The time of a link a validator holds.
 pub fn link_time(action: &TypedAction<CreateLinkData>) -> ExternResult<Timestamp> {
     Ok(link_origin(action)?.time)
