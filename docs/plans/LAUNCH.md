@@ -5,7 +5,7 @@ phones and desktops (very few browser accounts), desktops should hold the networ
 the owner's seed node stays up as one node among many, not the thing everything depends on.
 This plan orders what is left. Each item ends as a PR; owner decisions are marked **Decide**.
 
-## What's left until launch (8 Dec 2026)
+## What's left until launch (updated 10 Dec 2026)
 The whole list, in build order. **Reset** = needs an integrity change, so it ships on
 `claude/launch-dna` with the launch reset. **Owner** = waits on the owner.
 
@@ -20,9 +20,9 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 4. A body's page: how many purchases each purchaser made: done (`claude/assets-polish`).
    Its insurance line needs a new body field: **Reset** (B7).
 5. Asset names for borrowers on a project's Assets tab: done (`claude/assets-polish`).
-6. Private events borrowing assets: design first (mockup), then build.
+6. Private events borrowing assets: done (#450, 8 Dec).
 7. Russian for the rest of the asset screens: done (`claude/assets-polish`).
-8. Demo assets on the local dev network only (ADR 0139), so every state can be tested.
+8. Demo assets on the local dev network only (ADR 0139): done (`tests/e2e/demo-assets.mjs`, refuses any non-local URL).
 
 **B. The launch reset (`claude/launch-dna`, merge only when the owner says "launch")**
 1. Founding seats: the first two accounts become founders, and no founders are written into the
@@ -46,8 +46,8 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
    the "unknown app" warning.
 4. Real-phone checks: QR camera, iOS Safari install, Android browser.
 5. A second gateway while browser accounts remain, so the seed isn't the only host.
-6. The seed still keeps a deactivated browser account's keys and chats: delete them on
-   deactivation.
+6. The seed forgets a deactivated browser account's keys, chats and sign-ins 30 days after it
+   leaves: done (#409, ADR 0133).
 7. One full pass of every screen at 390px in light and dark, and on desktop, on the launch
    network before anyone is told.
 8. Data across updates (ADR 0131): the migrate driver on the seed and the desktop. Needed only by
