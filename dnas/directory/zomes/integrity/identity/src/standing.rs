@@ -7,7 +7,7 @@ pub fn validate_create(
     g: &StandingGrant,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = action.timestamp().as_micros();
+    let at = crate::create_time(action, g)?.as_micros();
     let result = match &g.evidence {
         Evidence::Vouches(hashes) => {
             let Some(facts) = load_vouches(hashes)? else {
@@ -16,7 +16,7 @@ pub fn validate_create(
             check_vouch_evidence(action.author(), &facts, at)
         }
         Evidence::SteadyActivity => {
-            let (start, times) = own_chain_times(action)?;
+            let (start, times) = own_chain_times(action, at)?;
             check_steady_activity(start, &times, at)
         }
     };
@@ -42,18 +42,15 @@ fn load_vouches(hashes: &[ActionHash]) -> ExternResult<Option<Vec<VouchFact<Agen
     Ok(Some(facts))
 }
 
-/// First action time and every action time on the author's chain before this grant.
-fn own_chain_times(action: &TypedAction<CreateData>) -> ExternResult<(i64, Vec<i64>)> {
+/// First action time and every action time on the author's chain before this grant, each at
+/// its original time if migrated (ADR 0131).
+fn own_chain_times(action: &TypedAction<CreateData>, at: i64) -> ExternResult<(i64, Vec<i64>)> {
     let filter = ChainFilter::new(crate::prev_action(action)?);
     let activity = must_get_agent_activity(action.author().clone(), filter)?;
-    let times: Vec<i64> = activity
-        .iter()
-        .map(|a| a.action.hashed.content.timestamp().as_micros())
+    let times: Vec<i64> = migrate_proof::activity_times(&activity)?
+        .into_iter()
+        .map(|(_, t)| t.as_micros())
         .collect();
-    let start = times
-        .iter()
-        .copied()
-        .min()
-        .unwrap_or(action.timestamp().as_micros());
+    let start = times.iter().copied().min().unwrap_or(at);
     Ok((start, times))
 }

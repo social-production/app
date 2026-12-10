@@ -44,15 +44,16 @@ pub fn validate_create(
     if !l.network_seed.starts_with(&own_seed) {
         return invalid("a listing's project must name its author as creator");
     }
+    let at = crate::create_time(action, l)?;
     if let Some(proof) = &l.creator_standing {
-        return match not_full(proof, action)? {
+        return match not_full(proof, action.author(), at)? {
             Some(reason) => invalid(&format!("creator: {reason}")),
             None => Ok(ValidateCallbackResult::Valid),
         };
     }
     let window = NEW_PROJECT_WINDOW_US;
-    let earlier = crate::earlier_creates(action, UnitEntryTypes::ProjectListing, window)?;
-    match check_new_member_project_cap(&earlier, action.timestamp().as_micros()) {
+    let earlier = crate::earlier_creates(action, UnitEntryTypes::ProjectListing, window, at)?;
+    match check_new_member_project_cap(&earlier, at.as_micros()) {
         Ok(()) => Ok(ValidateCallbackResult::Valid),
         Err(reason) => invalid(&reason),
     }

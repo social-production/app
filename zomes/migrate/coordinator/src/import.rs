@@ -5,8 +5,14 @@
 //! A record that still points at a hash nobody has moved waits for a later start. Records
 //! with nothing to carry over (genesis, capability grants, the migration's own links, deletes
 //! of anything not moved) are dropped.
+//!
+//! Each record written is preceded by a `MigratedFrom` proof (its old signed action and entry),
+//! so validators judge it at its original time (ADR 0131 amendment). A record that already
+//! came from an earlier network carries that first proof on: its old chain holds it right
+//! before the record, and the driver never splits the two between batches.
 
 use hdk::prelude::*;
+use migrate_proof::{MigratedFrom, MAGIC};
 use sp_migrate::HashMapping;
 
 use crate::proof;
@@ -38,8 +44,19 @@ pub fn run(batch: ImportBatch) -> ExternResult<ImportReport> {
         map.insert(old, new);
     }
     let mut report = ImportReport::default();
+    // An earlier network's proof, kept for the record right after it on the old chain.
+    let mut carried: Option<(u32, MigratedFrom)> = None;
     for record in &batch.records {
-        match step(record, &batch.zomes, &here, &mut map)? {
+        let seq = record.action().action_seq();
+        if let Some(proof) = proof_in(record) {
+            carried = Some((seq, proof));
+            report.dropped += 1;
+            continue;
+        }
+        let carry = carried
+            .take()
+            .and_then(|(at, proof)| (at + 1 == seq).then_some(proof));
+        match step(record, &batch.zomes, &here, &mut map, carry)? {
             Step::Moved(new, entry) => {
                 let old = record.action_address().clone();
                 map.insert(old.get_raw_39(), new.get_raw_39());
@@ -62,6 +79,7 @@ fn step(
     zomes: &[String],
     here: &[String],
     map: &mut HashMapping,
+    carried: Option<MigratedFrom>,
 ) -> ExternResult<Step> {
     let Some(write) = plan(record, zomes, here, map)? else {
         return Ok(Step::Drop);
@@ -69,6 +87,14 @@ fn step(
     let Ok(write) = write else {
         return Ok(Step::Wait);
     };
+    // Right before the record, so it is the record's previous action.
+    let proof = carried.unwrap_or_else(|| MigratedFrom {
+        magic: MAGIC.into(),
+        action: record.action().clone(),
+        signature: record.signature().clone(),
+        entry: app_bytes(record),
+    });
+    create_entry(health_integrity::EntryTypes::MigratedFrom(proof))?;
     let (new, entry) = match write {
         Write::Create(input) => {
             let entry = input.entry.clone();
@@ -195,6 +221,13 @@ fn follow(map: &mut HashMapping, old: &ActionHash) -> ExternResult<Option<Action
         map.insert(old.get_raw_39(), new.get_raw_39());
     }
     Ok(found)
+}
+
+/// The `MigratedFrom` a record holds, if it is one (from an earlier migration).
+fn proof_in(record: &Record) -> Option<MigratedFrom> {
+    let bytes = app_bytes(record)?;
+    let proof: MigratedFrom = decode(&bytes).ok()?;
+    (proof.magic == MAGIC).then_some(proof)
 }
 
 fn app_bytes(record: &Record) -> Option<Vec<u8>> {

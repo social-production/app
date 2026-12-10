@@ -61,7 +61,7 @@ pub use software::{software_repository, SoftwareRequest};
 pub use space::{
     charter_at, creator, creator_in_seed, space_creator, space_in_seed, SPACE_SEED_WORD,
 };
-pub(crate) use util::{invalid, typed_entry};
+pub(crate) use util::{create_time, invalid, typed_entry};
 pub use value::{Importance, Value};
 
 #[hdk_entry_helper]
@@ -242,7 +242,13 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             if original_action.author() != action.author() {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
-                activity::validate_leave(&original_action.base_address, action.timestamp())
+                activity::validate_leave(
+                    &original_action.base_address,
+                    migrate_proof::time(
+                        &migrate_proof::Header::typed(&action, migrate_proof::Kind::DeleteLink),
+                        &migrate_proof::Content::Nothing,
+                    )?,
+                )
             } else {
                 Ok(ValidateCallbackResult::Valid)
             }

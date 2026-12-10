@@ -22,7 +22,9 @@ pub use block::Block;
 pub use board::{active_path, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW};
 pub use bot_review::{MARK_BOT, MARK_CLEAR, VOTE_BOT, VOTE_REAL};
 use chain::same_author;
-pub(crate) use chain::{earlier_creates, invalid, prev_action, prev_action_of, typed_entry};
+pub(crate) use chain::{
+    create_time, earlier_creates, invalid, prev_action, prev_action_of, typed_entry,
+};
 pub use feedback::{FEEDBACK_DESCRIPTION_MAX, VOTE_DOWN, VOTE_UP};
 pub use feedback_comment::{FeedbackComment, FEEDBACK_COMMENT_MAX};
 pub use founders::{founder_agents, founding_key, DirectoryProperties, Founder, FoundingSeat};

@@ -34,6 +34,7 @@ pub fn validate(
     h: &HandOver,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, h)?;
     if h.note.chars().count() > SHORT_TEXT_MAX * 10 || h.photos.len() > PHOTOS_MAX {
         return invalid("a hand-over has a short note and a few photos");
     }
@@ -53,7 +54,7 @@ pub fn validate(
             invalid("only a person borrowing for themselves signs without a membership")
         };
     };
-    if !is_membership(membership, author, Some(action.timestamp()), None)? {
+    if !is_membership(membership, author, Some(at), None)? {
         return invalid("the signer's own membership");
     }
     let space = membership_space(membership)?;

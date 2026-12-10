@@ -12,35 +12,37 @@ pub fn validate_create(
     if &v.vouchee == action.author() {
         return invalid("agents cannot vouch for themselves");
     }
-    if let Some(reason) = not_full(&v.voucher_standing, action)? {
+    let at = crate::create_time(action, v)?;
+    if let Some(reason) = not_full(&v.voucher_standing, action.author(), at)? {
         return invalid(&format!("voucher: {reason}"));
     }
-    let earlier = crate::earlier_creates(action, UnitEntryTypes::Vouch, VOUCH_CAP_WINDOW_US)?;
-    match check_vouch_cap(&earlier, action.timestamp().as_micros()) {
+    let earlier = crate::earlier_creates(action, UnitEntryTypes::Vouch, VOUCH_CAP_WINDOW_US, at)?;
+    match check_vouch_cap(&earlier, at.as_micros()) {
         Ok(()) => Ok(ValidateCallbackResult::Valid),
         Err(e) => invalid(&e.to_string()),
     }
 }
 
-/// `None` when the proof shows the author was Full before this action.
+/// `None` when the proof shows `author` was Full before `at` (the action's time to judge).
 pub(crate) fn not_full(
     proof: &StandingProof,
-    action: &TypedAction<CreateData>,
+    author: &AgentPubKey,
+    at: Timestamp,
 ) -> ExternResult<Option<String>> {
     match proof {
-        StandingProof::Founder if is_founder(action.author())? => Ok(None),
+        StandingProof::Founder if is_founder(author)? => Ok(None),
         StandingProof::Founder => Ok(Some("not a founder".into())),
         StandingProof::Seat(hash) => match crate::founders::seat_holder(hash)? {
-            Some((agent, at)) if &agent == action.author() && at < action.timestamp() => Ok(None),
+            Some((agent, given)) if &agent == author && given < at => Ok(None),
             _ => Ok(Some("standing proof is not their founding seat".into())),
         },
         StandingProof::Grant(hash) => {
             let record = must_get_valid_record(hash.clone())?;
             let is_grant = matches!(typed_entry(&record)?, Some(EntryTypes::StandingGrant(_)));
-            if !is_grant || record.action().author() != action.author() {
+            if !is_grant || record.action().author() != author {
                 return Ok(Some("standing proof is not their own grant".into()));
             }
-            if record.action().timestamp() >= action.timestamp() {
+            if migrate_proof::record_time(&record)? >= at {
                 return Ok(Some("standing grant is newer than this action".into()));
             }
             Ok(None)
@@ -55,9 +57,6 @@ pub fn load(hash: &ActionHash) -> ExternResult<Option<(AgentPubKey, Vouch, i64)>
         return Ok(None);
     };
     let author = record.action().author().clone();
-    Ok(Some((
-        author,
-        vouch,
-        record.action().timestamp().as_micros(),
-    )))
+    let at = migrate_proof::record_time(&record)?.as_micros();
+    Ok(Some((author, vouch, at)))
 }

@@ -83,10 +83,44 @@ pub async fn migrate_cell(
         export.dna.get_raw_39().to_vec(),
         new.dna_hash().get_raw_39().to_vec(),
     )];
-    for chunk in left.chunks(IMPORT_CHUNK) {
-        import_chunk(to, new, &export.zomes, chunk, &known, &mut report).await;
+    let groups = keep_proofs_with_records(left, &export.zomes);
+    let mut chunk: Vec<Vec<Record>> = Vec::new();
+    for group in groups {
+        chunk.push(group);
+        if chunk.iter().map(Vec::len).sum::<usize>() >= IMPORT_CHUNK {
+            import_chunk(to, new, &export.zomes, &chunk, &known, &mut report).await;
+            chunk.clear();
+        }
+    }
+    if !chunk.is_empty() {
+        import_chunk(to, new, &export.zomes, &chunk, &known, &mut report).await;
     }
     Ok(report)
+}
+
+/// `MigratedFrom` is the health zome's second entry type (`migrate_proof::ENTRY_INDEX`).
+const PROOF_ENTRY_INDEX: u8 = 1;
+
+/// Records in groups that are never split between imports: a record that came from an even
+/// older network travels with the proof right before it on its chain (ADR 0131).
+fn keep_proofs_with_records(records: Vec<Record>, zomes: &[String]) -> Vec<Vec<Record>> {
+    let is_proof = |r: &Record| match &r.action().data {
+        ActionData::Create(c) => matches!(&c.entry_type, EntryType::App(d)
+            if zomes.get(usize::from(d.zome_index.0)).is_some_and(|z| z == "health")
+                && d.entry_index.0 == PROOF_ENTRY_INDEX),
+        _ => false,
+    };
+    let mut groups: Vec<Vec<Record>> = Vec::new();
+    let mut open_proof: Option<u32> = None;
+    for record in records {
+        let seq = record.action().action_seq();
+        match (open_proof, groups.last_mut()) {
+            (Some(at), Some(last)) if at + 1 == seq => last.push(record.clone()),
+            _ => groups.push(vec![record.clone()]),
+        }
+        open_proof = is_proof(&record).then_some(seq);
+    }
+    groups
 }
 
 async fn export_all(from: &impl Calls, old: &CellId) -> anyhow::Result<Export> {
@@ -103,13 +137,13 @@ async fn export_all(from: &impl Calls, old: &CellId) -> anyhow::Result<Export> {
     Ok(export)
 }
 
-/// Import `records` in one call; if the new network refuses one of them the whole call is
-/// undone, so try them one at a time and count the refused.
+/// Import `groups` in one call; if the new network refuses one of them the whole call is
+/// undone, so try them one group at a time and count the refused.
 async fn import_chunk(
     to: &impl Calls,
     new: &CellId,
     zomes: &[String],
-    records: &[Record],
+    groups: &[Vec<Record>],
     known: &[(Vec<u8>, Vec<u8>)],
     report: &mut CellReport,
 ) {
@@ -118,13 +152,14 @@ async fn import_chunk(
         records,
         known,
     };
+    let records: Vec<Record> = groups.concat();
     let all: anyhow::Result<ImportReport> =
-        to.call(new, "migrate", "import_own", batch(records)).await;
+        to.call(new, "migrate", "import_own", batch(&records)).await;
     if let Ok(done) = all {
         add(report, &done);
         return;
     }
-    for one in records.chunks(1) {
+    for one in groups.iter().map(Vec::as_slice) {
         let single: anyhow::Result<ImportReport> =
             to.call(new, "migrate", "import_own", batch(one)).await;
         match single {

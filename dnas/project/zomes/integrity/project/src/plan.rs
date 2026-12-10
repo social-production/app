@@ -156,6 +156,7 @@ pub fn validate_rating(
     r: &Rating,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, r)?;
     let Some((plan, space)) = plan_with_space(&r.proposal)? else {
         return invalid("a rating must be on a plan");
     };
@@ -165,12 +166,7 @@ pub fn validate_rating(
     if r.rating.is_some_and(|v| !rating_ok(v)) {
         return invalid("a rating is 1 to 5");
     }
-    if !is_membership(
-        &r.membership,
-        action.author(),
-        Some(action.timestamp()),
-        Some(&space),
-    )? {
+    if !is_membership(&r.membership, action.author(), Some(at), Some(&space))? {
         return invalid("only members can rate plans");
     }
     Ok(ValidateCallbackResult::Valid)

@@ -14,21 +14,17 @@ pub fn validate(
     c: &Challenge,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, c)?;
     let record = must_get_valid_record(c.proposal.clone())?;
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&record)? else {
         return invalid("a challenge must be on a proposal");
     };
-    let proposed_at = record.action().timestamp();
-    if action.timestamp() < proposed_at {
+    let proposed_at = migrate_proof::record_time(&record)?;
+    if at < proposed_at {
         return invalid("a challenge comes after its proposal");
     }
     let space = Some(&proposal.space);
-    if !is_membership(
-        &c.membership,
-        action.author(),
-        Some(action.timestamp()),
-        space,
-    )? {
+    if !is_membership(&c.membership, action.author(), Some(at), space)? {
         return invalid("only members can challenge a count");
     }
     if c.omitted.is_empty() || c.omitted.len() > SNAPSHOT_MAX {
@@ -69,7 +65,7 @@ pub fn added(
         let Some(EntryTypes::Challenge(c)) = crate::typed_entry(&record)? else {
             return Ok(Err("an outcome cites only challenges as challenges"));
         };
-        let late = record.action().timestamp() > outcome_at;
+        let late = migrate_proof::record_time(&record)? > outcome_at;
         if &c.proposal != proposal || late || !seen.insert(hash.clone()) {
             return Ok(Err(
                 "an outcome cites each earlier challenge on its proposal once",

@@ -41,17 +41,18 @@ fn holds_role(
         && link.link_type == assignments.zome_type
         && &link.base_address == activity
         && action.author() == author
-        && action.timestamp() < at)
+        && migrate_proof::action_time(action)? < at)
 }
 
 pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let at = migrate_proof::link_time(action)?;
     let Some(receiver) = action.target_address.clone().into_agent_pub_key() else {
         return invalid("a tick names the person who received one");
     };
     let Some(activity) = hand_out(&action.base_address)? else {
         return invalid("only an activity on the distribution plan hands things out");
     };
-    if action.timestamp() < activity.starts_at {
+    if at < activity.starts_at {
         return invalid("people are ticked off once the hand-out starts");
     }
     let Some(tag) = parse_tick(&action.tag.0) else {
@@ -66,14 +67,7 @@ pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     match tag.role {
         None if &receiver == action.author() => Ok(ValidateCallbackResult::Valid),
         None => invalid("only the receiver ticks without citing a role"),
-        Some(role)
-            if holds_role(
-                role,
-                action.author(),
-                &action.base_address,
-                action.timestamp(),
-            )? =>
-        {
+        Some(role) if holds_role(role, action.author(), &action.base_address, at)? => {
             Ok(ValidateCallbackResult::Valid)
         }
         Some(_) => invalid("only whoever took a role at the hand-out ticks others off"),
@@ -101,6 +95,7 @@ fn tick_at(target: &AnyLinkableHash) -> ExternResult<Option<(AgentPubKey, Create
 pub fn validate_return(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = migrate_proof::link_time(action)?;
     if hand_out(&action.base_address)?.is_none() {
         return invalid("things come back at a hand-out");
     }
@@ -116,12 +111,7 @@ pub fn validate_return(
     if !crate::distribution::batch_at(&batch)?.is_some_and(|b| b.durable) {
         return invalid("only durable things are lent and come back");
     }
-    if holds_role(
-        &action.tag.0,
-        action.author(),
-        &action.base_address,
-        action.timestamp(),
-    )? {
+    if holds_role(&action.tag.0, action.author(), &action.base_address, at)? {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("whoever took a role at the hand-out takes things back")
@@ -131,6 +121,7 @@ pub fn validate_return(
 pub fn validate_dispute(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = migrate_proof::link_time(action)?;
     let Some(tick_hash) = action.target_address.clone().into_action_hash() else {
         return invalid("a dispute names a tick");
     };
@@ -155,12 +146,7 @@ pub fn validate_dispute(
         role if self_tick
             && role.len() == 39
             && tick.author() != action.author()
-            && holds_role(
-                role,
-                action.author(),
-                &action.base_address,
-                action.timestamp(),
-            )? =>
+            && holds_role(role, action.author(), &action.base_address, at)? =>
         {
             Ok(ValidateCallbackResult::Valid)
         }

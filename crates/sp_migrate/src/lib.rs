@@ -123,6 +123,36 @@ impl HashMapping {
     }
 }
 
+/// Whether `new` is `old` with only hashes swapped, as `HashMapping::swap` would do it (ADR 0131
+/// amendment): the same length, the same bytes outside hashes, and each hash of a kind that
+/// can change (action, DNA, entry) replaced only by one of the same kind. Agent keys and
+/// external hashes must match exactly, so a migrated record can't name someone else.
+#[must_use]
+pub fn same_but_hashes(old: &[u8], new: &[u8]) -> bool {
+    if old.len() != new.len() {
+        return false;
+    }
+    let mut at = 0;
+    while at < old.len() {
+        if at + HASH_LEN <= old.len() {
+            if let Some(kind) = Kind::of(&old[at..]) {
+                let (a, b) = (&old[at..at + HASH_LEN], &new[at..at + HASH_LEN]);
+                let swappable = matches!(kind, Kind::Action | Kind::Dna | Kind::Entry);
+                if a != b && !(swappable && Kind::of(b) == Some(kind)) {
+                    return false;
+                }
+                at += HASH_LEN;
+                continue;
+            }
+        }
+        if old[at] != new[at] {
+            return false;
+        }
+        at += 1;
+    }
+    true
+}
+
 /// Hashes `bytes` points at that change in a new network (each once, in order).
 #[must_use]
 pub fn references(bytes: &[u8]) -> Vec<Vec<u8>> {

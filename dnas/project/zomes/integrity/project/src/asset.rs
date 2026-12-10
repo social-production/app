@@ -55,13 +55,14 @@ pub fn validate(
     a: &Asset,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, a)?;
     if let Err(reason) = check_fields(a) {
         return invalid(&reason);
     }
     if charter_at(&a.manager)?.is_none() {
         return invalid("an asset is managed by a space");
     }
-    let at = Some(action.timestamp());
+    let at = Some(at);
     if !is_membership(&a.membership, action.author(), at, Some(&a.manager))? {
         return invalid("only the manager's members record its assets");
     }

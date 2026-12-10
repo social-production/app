@@ -77,7 +77,10 @@ pub fn is_membership(
     Ok(is_members
         && in_space
         && action.author() == agent
-        && before.is_none_or(|t| action.timestamp() < t))
+        && match before {
+            Some(t) => migrate_proof::action_time(action)? < t,
+            None => true,
+        })
 }
 
 /// The space a `Members` link belongs to (its base), or `None` when `hash` isn't one.

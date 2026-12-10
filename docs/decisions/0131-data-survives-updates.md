@@ -117,3 +117,30 @@ launch integrity's `Migrated` wrapper so time rules judge replayed history at it
 and then the full scenario of section 3 (plan, votes, activity, chat) across a changed integrity
 zome. Holochain 0.7 also has `CloseChain`/`OpenChain` actions with a migration target, which the
 driver should write so the old chain says where it went.
+
+## Built for the launch reset (2026-12-10): migrated records keep their time
+- `migrate_proof` (`zomes/migrate/proof`, shared by every integrity zome): `MigratedFrom` holds
+  the old signed action and the old entry bytes. The health zome stores it as its second entry
+  type and accepts it only from the old record's own author, correctly signed, with the entry
+  matching its hash.
+- `import_own` writes a `MigratedFrom` right before each record it moves, so the proof is the
+  record's previous action. A record that came from an even older network carries its first
+  proof on (the driver never splits a proof from the record after it).
+- `migrate_proof::time` gives a validator the time to judge a record at: the original's, when the
+  previous action is a sound proof by the same author, of the same kind of action, whose entry or
+  tag is this record's with only action, DNA or entry hashes swapped (`sp_migrate::same_but_hashes`;
+  agent keys must match). Otherwise the record's own time: a proof that doesn't fit is ignored,
+  never a reason to refuse.
+- Every time rule uses it: vouches and their cap, standing grants and steady activity, founding
+  seats, new members' project cap, hourly active links (on their original day's path), and in
+  projects memberships, roles open until an activity ends, hand-outs, ratings, check-ins, funds,
+  assets, hand-overs, values, plans, proposals, votes before outcomes and challenges.
+  Agent-activity windows read migrated actions at their original times too
+  (`migrate_proof::activity_times`).
+- Cost: a migrated record is stored with its proof (about twice its size), and a time rule
+  fetches the previous action once.
+- Known edge: a window that starts between a proof and its record counts that record at its new
+  time; at worst one action written in the same instant as a migration waits an hour.
+- Scenario `migrate_time.rs`: Bob takes a role before an activity ends; both move after it ended;
+  the role moves (it would be refused at its new time).
+

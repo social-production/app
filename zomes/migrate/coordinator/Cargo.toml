@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 hdk = { workspace = true }
 serde = { workspace = true }
 health_integrity = { workspace = true }
+migrate_proof = { workspace = true }
 sp_migrate = { workspace = true }
 
 [lints]

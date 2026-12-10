@@ -25,11 +25,12 @@ pub fn validate_rating(
     r: &ActivityRating,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, r)?;
     let Some(activity) = activity_at(&r.activity)? else {
         return invalid("a rating is for an activity");
     };
     if let Some(stars) = r.stars {
-        let at = action.timestamp().as_micros();
+        let at = at.as_micros();
         if let Err(reason) = check_rating(stars, &r.comment, activity.ends_at.as_micros(), at) {
             return invalid(&reason);
         }
@@ -61,10 +62,11 @@ pub fn validate_completion(
     c: &ActivityCompletion,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, c)?;
     let Some(activity) = activity_at(&c.activity)? else {
         return invalid("a check-in is for an activity");
     };
-    if roles_open(activity.ends_at.as_micros(), action.timestamp().as_micros()) {
+    if roles_open(activity.ends_at.as_micros(), at.as_micros()) {
         return invalid("an activity is checked in once it has ended");
     }
     if !takes_part(

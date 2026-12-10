@@ -57,7 +57,8 @@ pub fn validate_create_link(
 /// An `Active` link is from its own day's path, with no tag, at most one an hour per person
 /// (ADR 0121: the rolling count is right to the hour without a link per action).
 fn validate_active(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
-    let at = action.timestamp().as_micros();
+    // A migrated link counts at its original hour (ADR 0131), on its original day's path.
+    let at = migrate_proof::link_time(action)?.as_micros();
     let path = AnyLinkableHash::from(active_path(sp_active::day_of(at)).path_entry_hash()?);
     if action.base_address != path || !action.tag.0.is_empty() {
         return invalid("an active link is from its own day's path, with no tag");
@@ -65,11 +66,12 @@ fn validate_active(action: &TypedAction<CreateLinkData>) -> ExternResult<Validat
     let since = Timestamp::from_micros(at - sp_active::RECORD_GAP_US);
     let filter = ChainFilter::until_timestamp(prev_action_of(action.prev_action())?, since);
     let active: ScopedLinkType = LinkTypes::Active.try_into()?;
-    let earlier = must_get_agent_activity(action.author().clone(), filter)?
+    let activity = must_get_agent_activity(action.author().clone(), filter)?;
+    let earlier = migrate_proof::activity_times(&activity)?
         .into_iter()
-        .any(|a| match &a.action.hashed.content.data {
+        .any(|(a, t)| match &a.data {
             ActionData::CreateLink(l) => {
-                a.action.hashed.content.timestamp().as_micros() > at - sp_active::RECORD_GAP_US
+                t.as_micros() > at - sp_active::RECORD_GAP_US
                     && l.zome_index == active.zome_index
                     && l.link_type == active.zome_type
             }

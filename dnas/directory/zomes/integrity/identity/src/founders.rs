@@ -79,8 +79,10 @@ pub fn validate_seat(
         return crate::invalid("the founding key cannot seat itself");
     }
     let seats = DirectoryProperties::try_from_dna_properties()?.founding_seats;
-    let since_start = action.timestamp().as_micros();
-    let earlier = crate::earlier_creates(action, crate::UnitEntryTypes::FoundingSeat, since_start)?;
+    let at = crate::create_time(action, seat)?;
+    let since_start = at.as_micros();
+    let unit = crate::UnitEntryTypes::FoundingSeat;
+    let earlier = crate::earlier_creates(action, unit, since_start, at)?;
     if earlier.len() >= seats as usize {
         return crate::invalid("every founding seat is already given");
     }
@@ -103,5 +105,5 @@ pub fn seat_holder(hash: &ActionHash) -> ExternResult<Option<(AgentPubKey, Times
     let Some(crate::EntryTypes::FoundingSeat(seat)) = crate::typed_entry(&record)? else {
         return Ok(None);
     };
-    Ok(Some((seat.agent, record.action().timestamp())))
+    Ok(Some((seat.agent, migrate_proof::record_time(&record)?)))
 }

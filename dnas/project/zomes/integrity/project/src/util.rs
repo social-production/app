@@ -18,3 +18,11 @@ pub(crate) fn typed_entry(record: &Record) -> ExternResult<Option<EntryTypes>> {
     };
     EntryTypes::deserialize_from_type(def.zome_index, def.entry_index, entry)
 }
+
+/// The time to judge a create at (ADR 0131: a migrated record's original time).
+pub(crate) fn create_time<T: Serialize + std::fmt::Debug>(
+    action: &TypedAction<CreateData>,
+    entry: &T,
+) -> ExternResult<Timestamp> {
+    migrate_proof::entry_time(action, migrate_proof::Kind::Create, entry)
+}

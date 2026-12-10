@@ -3461,6 +3461,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "sp_core",
 ]
@@ -4508,6 +4509,7 @@ dependencies = [
  "hdi",
  "holo_hash",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "serde_bytes",
  "sp_active",
@@ -5709,6 +5711,17 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "health_integrity",
+ "migrate_proof",
+ "serde",
+ "sp_migrate",
+]
+
+[[package]]
+name = "migrate_proof"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
  "serde",
  "sp_migrate",
 ]
@@ -7548,6 +7561,7 @@ dependencies = [
  "hdi",
  "holo_hash",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "serde_bytes",
  "sp_activity",

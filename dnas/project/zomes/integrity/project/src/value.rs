@@ -32,6 +32,7 @@ pub fn validate_value(
     v: &Value,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, v)?;
     if crate::organized()? {
         return invalid("organizer-controlled events don't use values");
     }
@@ -39,12 +40,7 @@ pub fn validate_value(
         return invalid("a value is 1–160 characters, trimmed");
     }
     // The membership chooses the value's space.
-    if !is_membership(
-        &v.membership,
-        action.author(),
-        Some(action.timestamp()),
-        None,
-    )? {
+    if !is_membership(&v.membership, action.author(), Some(at), None)? {
         return invalid("only members can add values");
     }
     Ok(ValidateCallbackResult::Valid)
@@ -54,6 +50,7 @@ pub fn validate_importance(
     i: &Importance,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, i)?;
     if crate::organized()? {
         return invalid("organizer-controlled events don't use values");
     }
@@ -63,12 +60,7 @@ pub fn validate_importance(
     if !importance_ok(i.importance) {
         return invalid("importance is 1 to 10");
     }
-    if !is_membership(
-        &i.membership,
-        action.author(),
-        Some(action.timestamp()),
-        Some(&space),
-    )? {
+    if !is_membership(&i.membership, action.author(), Some(at), Some(&space))? {
         return invalid("only members can rate values");
     }
     Ok(ValidateCallbackResult::Valid)

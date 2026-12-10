@@ -95,3 +95,25 @@ fn short_or_plain_bytes_pass_through() {
     assert_eq!(map.swap(&text).bytes, text);
     assert!(map.swap(&ACTION).waiting.is_empty());
 }
+
+#[test]
+fn same_but_hashes_allows_only_swapped_hashes() {
+    let old_action = [&[0x84, 0x29, 0x24][..], &[1; 36]].concat();
+    let new_action = [&[0x84, 0x29, 0x24][..], &[2; 36]].concat();
+    let agent = [&[0x84, 0x20, 0x24][..], &[3; 36]].concat();
+    let other_agent = [&[0x84, 0x20, 0x24][..], &[4; 36]].concat();
+    let old = [&b"vote:"[..], &old_action, &agent, b"yes"].concat();
+    let swapped = [&b"vote:"[..], &new_action, &agent, b"yes"].concat();
+    assert!(super::same_but_hashes(&old, &old));
+    assert!(super::same_but_hashes(&old, &swapped));
+    let changed_text = [&b"vote:"[..], &new_action, &agent, b"no!"].concat();
+    assert!(!super::same_but_hashes(&old, &changed_text));
+    let other_person = [&b"vote:"[..], &new_action, &other_agent, b"yes"].concat();
+    assert!(
+        !super::same_but_hashes(&old, &other_person),
+        "agent keys never change"
+    );
+    let kind_changed = [&b"vote:"[..], &agent, &agent, b"yes"].concat();
+    assert!(!super::same_but_hashes(&old, &kind_changed));
+    assert!(!super::same_but_hashes(&old, &old[1..]));
+}

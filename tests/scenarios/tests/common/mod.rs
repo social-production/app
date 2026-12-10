@@ -64,7 +64,7 @@ fn sqlite_workers() -> usize {
         .count()
 }
 
-fn dna_path(name: &str) -> PathBuf {
+pub fn dna_path(name: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
         .join("../../dnas")
         .join(name)

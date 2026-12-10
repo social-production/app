@@ -77,7 +77,7 @@ pub(crate) fn personal_settings(mode: &str, kind: &crate::ProposalKind) -> bool 
 /// passes without votes, so the service starts in Activity like any service that ran its course.
 pub(crate) fn founding_plan(
     proposal: &crate::Proposal,
-    proposed: &Action,
+    proposed_record: &Record,
     closer: &AgentPubKey,
 ) -> ExternResult<bool> {
     use sp_governance::plans::PlanKind;
@@ -89,7 +89,9 @@ pub(crate) fn founding_plan(
         return Ok(false);
     };
     let founder = space.action().author();
-    let after = proposed.timestamp().as_micros() - space.action().timestamp().as_micros();
+    let proposed = proposed_record.action();
+    let after = migrate_proof::record_time(proposed_record)?.as_micros()
+        - migrate_proof::record_time(&space)?.as_micros();
     Ok(sp_scope::is_network_software(&c.mode, &c.title, &c.tags)
         && proposed.author() == founder
         && closer == founder

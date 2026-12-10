@@ -93,6 +93,7 @@ pub fn validate_activity(
     a: &Activity,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, a)?;
     if let Err(reason) = check_activity(&spec(a)) {
         return invalid(&reason);
     }
@@ -105,12 +106,7 @@ pub fn validate_activity(
         }
     }
     // The membership chooses the activity's space.
-    if !is_membership(
-        &a.membership,
-        action.author(),
-        Some(action.timestamp()),
-        None,
-    )? {
+    if !is_membership(&a.membership, action.author(), Some(at), None)? {
         return invalid("only members can add activities");
     }
     let space = membership_space(&a.membership)?;
@@ -138,6 +134,7 @@ pub fn validate_suggestion(
     s: &RoleSuggestion,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = crate::create_time(action, s)?;
     let Some(activity) = activity_at(&s.activity)? else {
         return invalid("a suggestion is for an activity's role");
     };
@@ -148,12 +145,7 @@ pub fn validate_suggestion(
         return invalid("suggest someone else for this role");
     }
     let space = membership_space(&activity.membership)?;
-    if !is_membership(
-        &s.membership,
-        action.author(),
-        Some(action.timestamp()),
-        space.as_ref(),
-    )? {
+    if !is_membership(&s.membership, action.author(), Some(at), space.as_ref())? {
         return invalid("only project members can suggest a role");
     }
     Ok(ValidateCallbackResult::Valid)
@@ -176,6 +168,7 @@ pub fn validate_decline(
 pub fn validate_assignment(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let at = migrate_proof::link_time(action)?;
     if action.target_address.clone().into_agent_pub_key().as_ref() != Some(action.author()) {
         return invalid("people take roles as themselves");
     }
@@ -195,15 +188,10 @@ pub fn validate_assignment(
         return invalid("an assignment cites its author's membership");
     };
     let space = membership_space(&activity.membership)?;
-    if !is_membership(
-        &membership,
-        action.author(),
-        Some(action.timestamp()),
-        space.as_ref(),
-    )? {
+    if !is_membership(&membership, action.author(), Some(at), space.as_ref())? {
         return invalid("only members can take roles");
     }
-    open_at(&activity, action.timestamp())
+    open_at(&activity, at)
 }
 
 /// Leaving a role: only before the activity ends (web's `ensure_activity_roles_unlocked`).
