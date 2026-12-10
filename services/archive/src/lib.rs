@@ -12,6 +12,7 @@ use serde::Serialize;
 
 pub mod api;
 mod cards;
+mod carry;
 mod event_time;
 mod funds;
 mod held;
@@ -26,6 +27,7 @@ pub mod relay;
 mod round;
 mod spaces;
 
+pub use carry::carry_cell;
 pub use event_time::utc_micros;
 pub use funds::FundCard;
 pub use held::network_bytes;

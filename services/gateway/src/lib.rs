@@ -97,6 +97,7 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
             moved = m.cells.moved,
             waiting = m.cells.waiting,
             refused = m.cells.refused,
+            carried = m.carried.moved,
             "hosted accounts migrated"
         ),
         Ok(_) => {}

@@ -5,11 +5,17 @@
 //! `import_own` writes those records again (each person can only sign their own), swapping
 //! old hashes for new ones, and links every old hash to its new one with proof (`proof.rs`),
 //! so other people's records that point at it can follow. `resolve` reads those links.
+//!
+//! Records of people who never update are carried across by anyone who holds them (ADR 0146):
+//! `chain_of` reads their chain here and `import_own` writes it there as carried copies.
 
 use hdk::prelude::*;
 
+mod held;
 mod import;
 mod proof;
+
+pub use held::ChainPage;
 
 /// One page of `export_own`: chain positions `from` to `from + limit - 1`.
 #[derive(Serialize, Deserialize, Debug)]
@@ -72,6 +78,18 @@ pub fn export_own(page: ExportPage) -> ExternResult<Export> {
 #[hdk_extern]
 pub fn import_own(batch: ImportBatch) -> ExternResult<ImportReport> {
     import::run(batch)
+}
+
+/// Someone's records on this (old) network, to carry across for them (ADR 0146).
+#[hdk_extern]
+pub fn chain_of(page: ChainPage) -> ExternResult<Export> {
+    held::chain_of(page)
+}
+
+/// Who wrote around `bases` (links from them, and the records they are), to walk outwards.
+#[hdk_extern]
+pub fn link_authors(bases: Vec<AnyLinkableHash>) -> ExternResult<Vec<AgentPubKey>> {
+    held::link_authors(bases)
 }
 
 /// Where each old action hash moved, if its author has migrated it (`None` otherwise).

@@ -2,11 +2,13 @@
 //! hApp whose DNAs changed, each person it hosts gets an app on the new version with the same
 //! clones, and `archive::migrate_cell` moves their own records into it. The old app stays for
 //! 30 days (`release.rs`); once nothing of it is left waiting it is disabled, so it stops
-//! running but keeps its data.
+//! running but keeps its data. Each network is also walked once for the records of everyone
+//! else (`archive::carry_cell`, ADR 0146), so nobody's things wait for them to come back.
 
+use std::collections::HashSet;
 use std::path::Path;
 
-use archive::{migrate_cell, CellReport};
+use archive::{carry_cell, migrate_cell, CellReport};
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload};
@@ -20,6 +22,8 @@ pub struct Migration {
     pub accounts: usize,
     pub finished: usize,
     pub cells: CellReport,
+    /// Other people's records carried across for them (ADR 0146), once per network.
+    pub carried: CellReport,
 }
 
 impl Node {
@@ -27,11 +31,13 @@ impl Node {
     /// someone later in the first pass moves in the second. Safe to repeat on every start.
     pub async fn migrate_hosted(&self, happ: &Path) -> anyhow::Result<Migration> {
         let mut total = Migration::default();
+        let mut carried: HashSet<DnaHash> = HashSet::new();
         for _ in 0..2 {
             let mut pass = Migration::default();
             for old in self.unfinished_old_apps().await? {
                 pass.accounts += 1;
-                match Box::pin(self.migrate_account(&old, happ)).await {
+                let moved = self.migrate_account(&old, happ, &mut carried, &mut total.carried);
+                match Box::pin(moved).await {
                     Ok(report) => {
                         let done = report.waiting == 0 && report.refused == 0;
                         add(&mut pass.cells, &report);
@@ -73,7 +79,14 @@ impl Node {
     }
 
     /// One person: their app on this version, the same clones, then each cell's records.
-    async fn migrate_account(&self, old: &AppInfo, happ: &Path) -> anyhow::Result<CellReport> {
+    /// Each network is also walked once for everyone else's records (`carried` names those done).
+    async fn migrate_account(
+        &self,
+        old: &AppInfo,
+        happ: &Path,
+        carried: &mut HashSet<DnaHash>,
+        others: &mut CellReport,
+    ) -> anyhow::Result<CellReport> {
         let agent = old.agent_pub_key.clone();
         let mut new = Box::pin(self.ensure_hosted(&agent, happ, false)).await?;
         let calls = AsArchivist {
@@ -93,6 +106,12 @@ impl Node {
                 };
                 let moved = Box::pin(migrate_cell(&calls, &from, &calls, &to)).await?;
                 add(&mut report, &moved);
+                if carried.insert(to.dna_hash().clone()) {
+                    match Box::pin(carry_cell(&calls, &from, &calls, &to)).await {
+                        Ok(theirs) => add(others, &theirs),
+                        Err(e) => tracing::warn!(error = %e, "carrying others' records"),
+                    }
+                }
             }
         }
         Ok(report)

@@ -259,6 +259,7 @@ dependencies = [
  "sp_core",
  "sp_discussion",
  "sp_index",
+ "sp_migrate",
  "sp_place",
  "sp_scope",
  "tokio",

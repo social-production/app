@@ -6,7 +6,7 @@
 //! one was installed. The unversioned app of the test network before launch is not carried.
 
 use anyhow::anyhow;
-use archive::{migrate_cell, CellReport};
+use archive::{carry_cell, migrate_cell, CellReport};
 use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload, InstallAppPayload};
@@ -123,6 +123,11 @@ async fn move_app(
                 CellInfo::Stem(_) => continue,
             };
             let r = Box::pin(migrate_cell(&from, &a, &to, &b)).await?;
+            // Then everyone else this device holds records of (ADR 0146); what they moved
+            // themselves is skipped, and none of it holds up finishing one's own.
+            if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b)).await {
+                log::warn!("carrying others' records: {e}");
+            }
             sum.moved += r.moved;
             sum.already += r.already;
             sum.waiting += r.waiting;

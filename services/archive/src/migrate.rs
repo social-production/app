@@ -22,11 +22,11 @@ struct ExportPage {
 }
 
 #[derive(Deserialize, Debug)]
-struct Export {
-    dna: DnaHash,
-    zomes: Vec<String>,
-    records: Vec<Record>,
-    next: Option<u32>,
+pub(crate) struct Export {
+    pub(crate) dna: DnaHash,
+    pub(crate) zomes: Vec<String>,
+    pub(crate) records: Vec<Record>,
+    pub(crate) next: Option<u32>,
 }
 
 #[derive(Serialize, Debug)]
@@ -67,6 +67,16 @@ pub async fn migrate_cell(
     new: &CellId,
 ) -> anyhow::Result<CellReport> {
     let export = export_all(from, old).await?;
+    import_export(to, new, &export).await
+}
+
+/// Write `export`'s records into `new`, skipping what already moved there. The records are
+/// one person's chain, their own or someone else's being carried (ADR 0146).
+pub(crate) async fn import_export(
+    to: &impl Calls,
+    new: &CellId,
+    export: &Export,
+) -> anyhow::Result<CellReport> {
     let mut report = CellReport::default();
     let mut left = Vec::new();
     for chunk in export.records.chunks(RESOLVE_CHUNK) {
