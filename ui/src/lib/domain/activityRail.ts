@@ -59,6 +59,8 @@ export interface RailItem {
   /** A sign-up for a session that hasn't ended yet: "You signed up", not "You participated". */
   upcoming?: boolean;
   outcome?: 'passed' | 'failed' | 'open';
+  /** A hand-out session's pick-up line: what's handed out and your place (0: not on a list). */
+  pickup?: { items: string[]; place: number };
 }
 
 /** What one project gives the rail. */
