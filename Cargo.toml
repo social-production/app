@@ -94,6 +94,27 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 
+# Tests and debug builds compile every zome's WASM with Cranelift on each conductor start.
+# Unoptimised, that takes minutes per conductor, so the compiler is optimised even in dev.
+[profile.dev.package.cranelift-codegen]
+opt-level = 3
+[profile.dev.package.cranelift-frontend]
+opt-level = 3
+[profile.dev.package.cranelift-entity]
+opt-level = 3
+[profile.dev.package.cranelift-bforest]
+opt-level = 3
+[profile.dev.package.cranelift-assembler-x64]
+opt-level = 3
+[profile.dev.package.regalloc2]
+opt-level = 3
+[profile.dev.package.wasmer-compiler]
+opt-level = 3
+[profile.dev.package.wasmer-compiler-cranelift]
+opt-level = 3
+[profile.dev.package.wasmparser]
+opt-level = 3
+
 # Workspace-wide patches of upstream crates; each has a row in vendor/README.md and an ADR.
 [patch.crates-io]
 lair_keystore_api = { path = "vendor/lair_keystore_api" }
