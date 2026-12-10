@@ -77,3 +77,14 @@ mistaken for a guarantee.
 Not yet: a scenario with a private chat and a cloned project (the code is the same path).
 
 This changes integrity, so it ships with the launch reset.
+
+## Update (owner, 2026-12-10): always-on nodes hold every public project, within their limit
+"Always on nodes have choice to hold certain amount of data, and later when there are lots they
+will naturally shard and share data."
+- Public projects, events and requests are spaces in the commons (ADR 0065), one network the
+  archivists already keep whole, so every public project is carried even if all its members
+  vanish. Nothing has to be joined per project. Private ones are clones only their members hold,
+  so only members can carry them.
+- Each always-on node's "use at most N GB" limit (ADR 0037) can't shrink it to a share yet:
+  Holochain 0.7 has only a full or an empty arc. Until Holochain's sharding lands, every always-on
+  node keeps (and carries) a full copy; the Network page says so.
