@@ -8,6 +8,22 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-10, Melbourne): records carried for people who never return (ADR 0146, `claude/carry-reads`, launch reset, not merged)
+- Owner: "that should be built now". After a rule update, the first node back carries everyone
+  else's records across as signed copies, still theirs; private chats by their members.
+- Branches: `claude/launch-migrate` (moved records keep their time) → `claude/migrate-drive`
+  (seed/desktop run the move on start; every integrity rule reads the original author;
+  `archive::carry_cell`) → `claude/carry-reads` (coordinators show the original author and
+  time through the new `migrate_origin` crate). Merge `claude/carry-reads` into
+  `claude/launch-dna` once its scenarios pass.
+- Checked: clippy -D warnings on all five integrity zomes, all coordinators, archive, gateway
+  and native. Scenarios on `claude/migrate-drive`: `migrate_carry` (new: Ann never updates,
+  Bob's node carries her bug and heartbeat, his comment attaches, Ann's later run writes
+  nothing), `migrate`, `migrate_driver`, `migrate_time`: all pass.
+- Not yet: a scenario with a private chat and a cloned project; a real seed/desktop update end
+  to end; the full scenario suite on the new rules (the detached run on `claude/launch-dna`
+  died with the container); new DNA hashes to record.
+
 ## Update (2026-12-09, 11:24 pm Melbourne): PR #458 merged and live (requests tab, device linking, log-in fix)
 - Live smoke after the seed redeployed: the feed loads at 390 px, `/link-device` shows a three-word code from the live seed, no page errors; `/readyz` conductor up; `badge-96.v1.png` and the new `sw.js` served. The owner's Android app needs a reopen to pick up the new service worker (notification icon).
 - **Next:** merge main into `claude/launch-dna` (conflicts: ActivityPhase panes 'produced' vs 'requests'; ru part numbering), and find why a clone went `CellNotRunning` on the launch seed.
