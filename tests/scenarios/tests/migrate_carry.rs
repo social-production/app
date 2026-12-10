@@ -22,8 +22,13 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
     };
     let (from, to) = (old[1].cell_id(), new[1].cell_id());
     let own = migrate_cell(&bob, from, &bob, to).await.expect("Bob's own");
-    assert!(own.waiting > 0, "Bob's comment waits for Ann's bug: {own:?}");
-    let carried = carry_cell(&bob, from, &bob, to).await.expect("carrying");
+    assert!(
+        own.waiting > 0,
+        "Bob's comment waits for Ann's bug: {own:?}"
+    );
+    let carried = carry_cell(&bob, from, &bob, to, &[])
+        .await
+        .expect("carrying");
     assert!(
         carried.moved > 0 && carried.refused == 0,
         "Bob carries Ann's records: {carried:?}"
@@ -47,6 +52,10 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
     let back = migrate_cell(&ann, old[0].cell_id(), &ann, new[0].cell_id())
         .await
         .expect("Ann's own");
-    assert_eq!((back.moved, back.waiting, back.refused), (0, 0, 0), "{back:?}");
+    assert_eq!(
+        (back.moved, back.waiting, back.refused),
+        (0, 0, 0),
+        "{back:?}"
+    );
     common::shut_down(conductors).await;
 }

@@ -43,17 +43,24 @@ struct ChainPage {
     limit: u32,
 }
 
-/// Carry everyone reachable from `old`'s own records into `new`. The report counts their
-/// records (one's own show up as `already`).
+/// Carry everyone reachable from `old`'s own records, and from `start`, into `new`. The
+/// report counts their records (one's own show up as `already`). An archivist, which writes
+/// nothing of its own, starts from everyone in the directory ([`everyone`]).
 pub async fn carry_cell(
     from: &impl Calls,
     old: &CellId,
     to: &impl Calls,
     new: &CellId,
+    start: &[AgentPubKey],
 ) -> anyhow::Result<CellReport> {
     let mut seen: BTreeSet<AgentPubKey> = BTreeSet::new();
     let mut queue: VecDeque<AgentPubKey> = VecDeque::from([old.agent_pubkey().clone()]);
     seen.insert(old.agent_pubkey().clone());
+    for person in start {
+        if seen.insert(person.clone()) {
+            queue.push_back(person.clone());
+        }
+    }
     let mut chains: Vec<Export> = Vec::new();
     while let Some(author) = queue.pop_front() {
         let Ok(chain) = chain_of(from, old, &author).await else {
@@ -94,6 +101,13 @@ pub async fn carry_cell(
         chains = still;
     }
     Ok(report)
+}
+
+/// Everyone with a profile in the old `directory`: where an archivist starts carrying.
+pub async fn everyone(from: &impl Calls, directory: &CellId) -> Vec<AgentPubKey> {
+    from.call(directory, "identity", "list_people", ())
+        .await
+        .unwrap_or_default()
 }
 
 async fn chain_of(from: &impl Calls, old: &CellId, author: &AgentPubKey) -> anyhow::Result<Export> {

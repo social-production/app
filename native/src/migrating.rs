@@ -6,7 +6,7 @@
 //! one was installed. The unversioned app of the test network before launch is not carried.
 
 use anyhow::anyhow;
-use archive::{carry_cell, members_only, migrate_cell, CellReport};
+use archive::{carry_cell, everyone, members_only, migrate_cell, CellReport};
 use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload, InstallAppPayload};
@@ -86,7 +86,7 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
         if !matches!(old.status, AppStatus::Enabled) {
             continue;
         }
-        let report = Box::pin(move_app(runtime, old, current.clone(), members_only)).await?;
+        let report = Box::pin(move_app(runtime, old, current.clone(), members_only, &[])).await?;
         log::info!("migrated {}: {report:?}", old.installed_app_id);
         if report.waiting == 0 && report.refused == 0 {
             runtime.disable_app(old.installed_app_id.clone()).await?;
@@ -110,7 +110,18 @@ pub async fn carry_public(runtime: Runtime, current: AppInfo) {
                 runtime.uninstall_app(id.clone()).await?;
                 continue;
             }
-            let report = Box::pin(move_app(&runtime, &old, current.clone(), |_, _| true)).await?;
+            let from = OnDevice {
+                runtime: runtime.clone(),
+                app_id: id.clone(),
+                agent: old.agent_pub_key.clone(),
+            };
+            // The archivist wrote nothing itself, so it starts from everyone in the directory.
+            let people = match provisioned(&old, "directory") {
+                Ok(directory) => everyone(&from, &directory).await,
+                Err(_) => Vec::new(),
+            };
+            let carry = move_app(&runtime, &old, current.clone(), |_, _| true, &people);
+            let report = Box::pin(carry).await?;
             log::info!("public records carried from {id}: {report:?}");
         }
         Ok(())
@@ -128,6 +139,7 @@ async fn move_app(
     old: &AppInfo,
     mut new: AppInfo,
     carries: fn(&str, &str) -> bool,
+    start: &[AgentPubKey],
 ) -> anyhow::Result<CellReport> {
     let from = OnDevice {
         runtime: runtime.clone(),
@@ -158,7 +170,7 @@ async fn move_app(
             // Then everyone else's records here (ADR 0146); what they moved themselves is
             // skipped, and none of it holds up finishing one's own.
             if carries(role, &seed) {
-                if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b)).await {
+                if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b, start)).await {
                     log::warn!("carrying others' records: {e}");
                 }
             }

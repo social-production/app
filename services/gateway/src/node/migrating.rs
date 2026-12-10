@@ -9,7 +9,7 @@
 use std::collections::HashSet;
 use std::path::Path;
 
-use archive::{carry_cell, members_only, migrate_cell, CellReport};
+use archive::{carry_cell, everyone, members_only, migrate_cell, CellReport};
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload};
@@ -72,6 +72,10 @@ impl Node {
                 node: self,
                 agent: old.agent_pub_key.clone(),
             };
+            let people = match provisioned_in(&old, "directory") {
+                Ok(directory) => everyone(&calls, &directory).await,
+                Err(_) => Vec::new(),
+            };
             for (role, cells) in &old.cell_info {
                 for cell in cells {
                     let (from, to) = match cell {
@@ -84,7 +88,7 @@ impl Node {
                         }
                         CellInfo::Stem(_) => continue,
                     };
-                    match Box::pin(carry_cell(&calls, &from, &calls, &to)).await {
+                    match Box::pin(carry_cell(&calls, &from, &calls, &to, &people)).await {
                         Ok(theirs) => add(&mut total, &theirs),
                         Err(e) => tracing::warn!(error = %e, "carrying public records"),
                     }
@@ -165,7 +169,7 @@ impl Node {
                 add(&mut report, &moved);
                 // Public networks are the archivist's to carry (`carry_public`).
                 if members_only(role, &seed) && carried.insert(to.dna_hash().clone()) {
-                    match Box::pin(carry_cell(&calls, &from, &calls, &to)).await {
+                    match Box::pin(carry_cell(&calls, &from, &calls, &to, &[])).await {
                         Ok(theirs) => add(others, &theirs),
                         Err(e) => tracing::warn!(error = %e, "carrying others' records"),
                     }
