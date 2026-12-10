@@ -8,6 +8,29 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-10, evening Melbourne): red nightly fixed, storage note, profile, store drafts
+- **Nightly scenarios were red** (4/8 shards today, 2/8 yesterday), all `BadNonce("Expired")`: a
+  call waited in a busy runner's conductor past its 5-minute nonce. PR #470 (merged) makes the
+  vendored sweettest sign such a call again (twice at most; test-only, `vendor/README.md`).
+  Watch tonight's nightly to confirm.
+- **Linux desktop smoke flaky** (about half its runs since 9 Dec): live-network reads time out.
+  Today's failure was the own profile blank for 60 s; PR #469 (merged) draws the profile before
+  standing loads. The other failures ("signed-in" after phrase log-in, "seed never listed")
+  are live-network slowness and still open.
+- **PR #468 (merged):** the Network page says every always-on node keeps a full copy until
+  Holochain shards (0.7 has only full or empty arcs, so `limit_gb` can't shrink a node yet) and
+  warns when a desktop holds more than its limit. ADR 0037 + 0146 updated (owner: always-on nodes
+  hold public projects within their choice). Public projects already live in the commons the
+  archivists keep whole, so they are carried across updates without joining anything.
+- **PR #471 (open, owner to approve):** `docs/store/` privacy policy and store listing drafts.
+- **Launch branch:** Coming up shows a hand-out session's pick-up line with your list place
+  (type check only, not viewed). New `migrate_carry_chat` scenario on `claude/carry-public`, not
+  yet run. Full launch-branch run (`runall.sh` in /home/user/wt-c2) in progress; six files
+  (activities, asset_funds, asset_requests, assets, attachments, blocks) failed to compile from
+  a mid-run helper edit and must be re-run.
+- Already done, found while checking: the seed forgets deactivated browser accounts after 30
+  days (`node/leaving.rs`); the iPhone app builds for the simulator nightly (phones.yml `ios`).
+
 ## Update (2026-12-10, Melbourne): feed return + migrated records keep their time
 - PR #465 merged and live: going back to the feed scrolls the card you opened to the top (after SvelteKit's own scroll restore, in `ProjectFeed.svelte` `returnTo`); `PostPhotos.svelte` keeps photo lists/URLs for the session so they don't reload. Checked at 390px on live: the opened card lands 8px from the top.
 - `claude/launch-migrate` (ADR 0131: migrated records judged at their original time via `MigratedFrom` proofs) is fast-forwarded into `claude/launch-dna`. Scenarios `migrate`, `migrate_driver`, `migrate_time` pass; clippy -D warnings clean. Full scenario run on launch-dna + new DNA hashes in flight.
