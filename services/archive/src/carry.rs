@@ -7,6 +7,11 @@
 //! written on the new one as carried copies. Records already moved (by their author or an
 //! earlier carrier) are skipped, so it is safe to repeat and cheap once everyone has moved.
 //! Records that point at something not yet carried wait for the next pass.
+//!
+//! Who carries what: the always-on nodes (the seed's and desktops' archivists, which already
+//! keep everything public) carry every public network they hold; a person's own devices carry
+//! only private chats and private projects, which nobody outside them holds
+//! ([`members_only`]).
 
 use std::collections::{BTreeSet, VecDeque};
 
@@ -22,6 +27,14 @@ const PEOPLE_MAX: usize = 5_000;
 /// Passes over the people with records still waiting on each other's.
 const PASSES: usize = 3;
 const BASES_CHUNK: usize = 200;
+
+/// A network only its members hold, so each member's own device carries it: every chat (the
+/// conversation role) and every private project or event (its seed says so, ADR 0061).
+/// Everything else is public and the always-on nodes carry it.
+#[must_use]
+pub fn members_only(role: &str, network_seed: &str) -> bool {
+    role == "conversation" || sp_event::Audience::of_seed(network_seed).is_private()
+}
 
 #[derive(Serialize, Debug)]
 struct ChainPage {

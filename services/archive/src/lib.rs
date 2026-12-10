@@ -27,7 +27,7 @@ pub mod relay;
 mod round;
 mod spaces;
 
-pub use carry::carry_cell;
+pub use carry::{carry_cell, members_only};
 pub use event_time::utc_micros;
 pub use funds::FundCard;
 pub use held::network_bytes;

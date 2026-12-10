@@ -15,6 +15,7 @@ serde_json = "1"
 serde_urlencoded = "0.7"
 sp_core = { workspace = true }
 sp_discussion = { workspace = true }
+sp_event = { workspace = true }
 sp_index = { workspace = true }
 sp_migrate = { workspace = true }
 sp_place = { workspace = true }

@@ -103,6 +103,17 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
         Ok(_) => {}
         Err(e) => tracing::warn!(error = %e, "migration of hosted accounts failed"),
     }
+    // And everything public, carried by the archivist for people who never come back (ADR 0146).
+    match Box::pin(node.carry_public(&happ)).await {
+        Ok(c) if c.moved > 0 || c.waiting > 0 => tracing::info!(
+            carried = c.moved,
+            waiting = c.waiting,
+            refused = c.refused,
+            "public records carried"
+        ),
+        Ok(_) => {}
+        Err(e) => tracing::warn!(error = %e, "carrying public records failed"),
+    }
     let mut last = usize::MAX;
     for round in 0_u64.. {
         match Box::pin(node.archive_round(&happ, round)).await {

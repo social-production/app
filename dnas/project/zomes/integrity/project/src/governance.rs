@@ -220,33 +220,6 @@ pub fn validate_vote(
     invalid("only members can vote")
 }
 
-/// Proposals that pass at once, without votes: an organizer's (ADR 0061), the Network
-/// software's founding plan (ADR 0130), a personal service creator's request settings (ADR 0076).
-fn passes_unvoted(
-    proposal: &Proposal,
-    proposal_record: &Record,
-    o: &Outcome,
-    action: &TypedAction<CreateData>,
-) -> ExternResult<bool> {
-    let mirrored = proposal.kind.mirrored();
-    if !mirrored && crate::organized()? {
-        return Ok(true);
-    }
-    let closer = crate::create_origin(action, o)?.author;
-    if crate::space::founding_plan(proposal, proposal_record, &closer)? {
-        return Ok(true);
-    }
-    if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {
-        return Ok(false);
-    }
-    let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
-        return Ok(false);
-    };
-    let proposer = migrate_proof::record_author(proposal_record)?;
-    let by_founder = proposer == founder && closer == founder;
-    Ok(crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder)
-}
-
 /// The claimed result must be what the cited votes (one per voter, neutrals not counted) give
 /// against the proposal's snapshot, enlarged by the members its cited challenges add (ADR 0040).
 pub fn validate_outcome(
@@ -259,7 +232,10 @@ pub fn validate_outcome(
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&proposal_record)? else {
         return invalid("an outcome must close a proposal");
     };
-    if o.passed && o.votes.is_empty() && passes_unvoted(&proposal, &proposal_record, o, action)? {
+    if o.passed
+        && o.votes.is_empty()
+        && crate::space::passes_unvoted(&proposal, &proposal_record, o, action)?
+    {
         return Ok(ValidateCallbackResult::Valid);
     }
     let mut voters = BTreeSet::new();

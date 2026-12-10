@@ -64,8 +64,8 @@ impl Calls for OnDevice {
     }
 }
 
-/// The archivist's app for the bundled hApp, installed (and the previous one removed) if
-/// needed, with its two cells.
+/// The archivist's app for the bundled hApp, installed if needed, with its two cells. The
+/// previous version's app carries its public records across first (`migrating::carry_public`).
 pub async fn open(runtime: &Runtime) -> anyhow::Result<(OnDevice, Cells)> {
     let id = format!("{PREFIX}{}", integrity_version().await?);
     let apps = runtime.list_apps().await?;
@@ -74,6 +74,8 @@ pub async fn open(runtime: &Runtime) -> anyhow::Result<(OnDevice, Cells)> {
         None => Box::pin(install(runtime, &id, &apps)).await?,
     };
     Box::pin(crate::coordinators::refresh(runtime, &app)).await?;
+    // A previous version's archivist stays 30 days to carry public records across (ADR 0146).
+    tauri::async_runtime::spawn(crate::migrating::carry_public(runtime.clone(), app.clone()));
     let cells = Cells {
         directory: provisioned(&app, "directory")?,
         commons: provisioned(&app, "project")?,
@@ -107,9 +109,6 @@ async fn install(runtime: &Runtime, id: &str, apps: &[AppInfo]) -> anyhow::Resul
     };
     Box::pin(runtime.install_app(payload)).await?;
     let app = runtime.enable_app(id.into()).await?;
-    for old in older {
-        runtime.uninstall_app(old.installed_app_id.clone()).await?;
-    }
     log::info!("archivist installed as {id}");
     Ok(app)
 }

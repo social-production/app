@@ -6,7 +6,7 @@
 //! one was installed. The unversioned app of the test network before launch is not carried.
 
 use anyhow::anyhow;
-use archive::{carry_cell, migrate_cell, CellReport};
+use archive::{carry_cell, members_only, migrate_cell, CellReport};
 use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload, InstallAppPayload};
@@ -86,7 +86,7 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
         if !matches!(old.status, AppStatus::Enabled) {
             continue;
         }
-        let report = Box::pin(move_app(runtime, old, current.clone())).await?;
+        let report = Box::pin(move_app(runtime, old, current.clone(), members_only)).await?;
         log::info!("migrated {}: {report:?}", old.installed_app_id);
         if report.waiting == 0 && report.refused == 0 {
             runtime.disable_app(old.installed_app_id.clone()).await?;
@@ -95,11 +95,39 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// Each cell of `old` into its counterpart in `new`, creating the same clones.
+/// The archivist's networks (everything public this desktop keeps) carried across for everyone
+/// (ADR 0146), from its previous version's app, which stays 30 days for it. Spawned when the
+/// archivist opens; cheap once everyone has moved.
+pub async fn carry_public(runtime: Runtime, current: AppInfo) {
+    let result: anyhow::Result<()> = Box::pin(async {
+        let now = Timestamp::now().as_micros();
+        for old in runtime.list_apps().await? {
+            let id = &old.installed_app_id;
+            if !id.starts_with("archivist-") || id == &current.installed_app_id {
+                continue;
+            }
+            if now - current.installed_at.as_micros() >= KEEP_OLD_MICROS {
+                runtime.uninstall_app(id.clone()).await?;
+                continue;
+            }
+            let report = Box::pin(move_app(&runtime, &old, current.clone(), |_, _| true)).await?;
+            log::info!("public records carried from {id}: {report:?}");
+        }
+        Ok(())
+    })
+    .await;
+    if let Err(e) = result {
+        log::warn!("carrying public records: {e:#}");
+    }
+}
+
+/// Each cell of `old` into its counterpart in `new`, creating the same clones. Others' records
+/// are carried too in the networks `carries` picks (role, network seed).
 async fn move_app(
     runtime: &Runtime,
     old: &AppInfo,
     mut new: AppInfo,
+    carries: fn(&str, &str) -> bool,
 ) -> anyhow::Result<CellReport> {
     let from = OnDevice {
         runtime: runtime.clone(),
@@ -114,19 +142,25 @@ async fn move_app(
     let mut sum = CellReport::default();
     for (role, cells) in &old.cell_info {
         for cell in cells {
-            let (a, b) = match cell {
-                CellInfo::Provisioned(c) => (c.cell_id.clone(), provisioned(&new, role)?),
+            let (a, b, seed) = match cell {
+                CellInfo::Provisioned(c) => (
+                    c.cell_id.clone(),
+                    provisioned(&new, role)?,
+                    c.dna_modifiers.network_seed.clone(),
+                ),
                 CellInfo::Cloned(c) => {
                     let b = Box::pin(same_clone(runtime, &mut new, role, c)).await?;
-                    (c.cell_id.clone(), b)
+                    (c.cell_id.clone(), b, c.dna_modifiers.network_seed.clone())
                 }
                 CellInfo::Stem(_) => continue,
             };
             let r = Box::pin(migrate_cell(&from, &a, &to, &b)).await?;
-            // Then everyone else this device holds records of (ADR 0146); what they moved
-            // themselves is skipped, and none of it holds up finishing one's own.
-            if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b)).await {
-                log::warn!("carrying others' records: {e}");
+            // Then everyone else's records here (ADR 0146); what they moved themselves is
+            // skipped, and none of it holds up finishing one's own.
+            if carries(role, &seed) {
+                if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b)).await {
+                    log::warn!("carrying others' records: {e}");
+                }
             }
             sum.moved += r.moved;
             sum.already += r.already;

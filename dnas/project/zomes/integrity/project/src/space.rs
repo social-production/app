@@ -7,7 +7,7 @@
 use hdi::prelude::*;
 use holo_hash::{ActionHashB64, AgentPubKeyB64};
 
-use crate::{typed_entry, Charter, EntryTypes};
+use crate::{typed_entry, Charter, EntryTypes, Outcome, Proposal, ProposalKind};
 
 /// The clone's creator, from the network seed; `None` in the commons (the base cell).
 pub fn creator() -> ExternResult<Option<AgentPubKey>> {
@@ -96,4 +96,31 @@ pub(crate) fn founding_plan(
         && proposer == founder
         && closer == &founder
         && (0..=sp_scope::NETWORK_SOFTWARE_FOUNDING_MICROS).contains(&after))
+}
+
+/// Proposals that pass at once, without votes: an organizer's (ADR 0061), the Network
+/// software's founding plan (ADR 0130), a personal service creator's request settings (ADR 0076).
+pub(crate) fn passes_unvoted(
+    proposal: &Proposal,
+    proposal_record: &Record,
+    o: &Outcome,
+    action: &TypedAction<CreateData>,
+) -> ExternResult<bool> {
+    let mirrored = proposal.kind.mirrored();
+    if !mirrored && crate::organized()? {
+        return Ok(true);
+    }
+    let closer = crate::create_origin(action, o)?.author;
+    if founding_plan(proposal, proposal_record, &closer)? {
+        return Ok(true);
+    }
+    if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {
+        return Ok(false);
+    }
+    let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
+        return Ok(false);
+    };
+    let proposer = migrate_proof::record_author(proposal_record)?;
+    let by_founder = proposer == founder && closer == founder;
+    Ok(personal_settings(&charter.mode, &proposal.kind) && by_founder)
 }

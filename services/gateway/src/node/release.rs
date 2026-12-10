@@ -30,6 +30,11 @@ impl Node {
             .filter(|a| a.installed_app_id.ends_with(&suffix))
             .map(|a| (a.agent_pub_key.clone(), a.installed_at))
             .collect();
+        let archivist = format!("archivist-{}", self.happ_version);
+        let current_archivist = apps
+            .iter()
+            .find(|a| a.installed_app_id == archivist)
+            .map(|a| a.installed_at);
         let mut removed = 0;
         for app in apps {
             let id = app.installed_app_id;
@@ -38,7 +43,10 @@ impl Node {
                 && current
                     .get(&app.agent_pub_key)
                     .is_some_and(|at| kept_long_enough(*at, now));
-            let stale = old && (person_done || id.starts_with("archivist-"));
+            // The old archivist stays as long as a person's old app, to carry public records.
+            let archivist_done = id.starts_with("archivist-")
+                && current_archivist.is_some_and(|at| kept_long_enough(at, now));
+            let stale = old && (person_done || archivist_done);
             if stale || id == "sp-demo" || id.starts_with("warmup-") {
                 self.admin(AdminRequest::UninstallApp {
                     installed_app_id: id,

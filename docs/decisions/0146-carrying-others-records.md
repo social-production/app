@@ -27,12 +27,16 @@ old action is signed by the original author (the same proof own migration uses, 
   Reads that count per person (votes, members) already keep one per author, so a rare race
   that carries a record twice changes no count; lists drop duplicates by original hash.
 - **The author comes back.** Their own migration finds its records already moved and moves
-  only what nobody carried (private notes, settings). Their key is the same, so their later
+  only what nobody carried (private entries such as their device settings). Their key is the same, so their later
   edits of a carried record pass the "only the author" rules through `author`.
-- **What is carried, by whom.** Public spaces (directory, commons, every public project and
-  event) by the seed and by desktops that hold them; a private project or a private chat only
-  by its own members, since nobody else holds it. The first member to update carries the whole
-  conversation, everyone's messages with their signatures and dates.
+- **What is carried, by whom** (owner, 2026-12-10: "always-on nodes ... would be mostly
+  responsible as well as seed nodes for carrying everything over that is public"). Everything
+  public (the directory with everyone's profiles, notes, vouches and feedback; the commons;
+  every public project and event) is carried by the always-on nodes: the seed's archivist and
+  each desktop's archivist, which already keep it all. A person's own devices carry only what
+  nobody outside its members holds: their chats and their private projects and events
+  (`archive::members_only`). The first member to update carries the whole conversation,
+  everyone's messages with their signatures and dates.
 - **Chain rules.** Rules that read the author's own chain (rate limits, standing, the board's
   record gap) read the carried copies' original times through `activity_times`, as for own
   migration; a carried record is never refused only because the carrier's chain is busy.
@@ -60,8 +64,10 @@ mistaken for a guarantee.
   network (`get_agent_activity`), and `link_authors` names who linked from a hash.
   `archive::carry_cell` walks outwards from one's own chain (people named in records, people
   who linked from what records point at), up to 5 000 people a run, and writes each chain
-  through `import_own`, three passes so cross-references settle. The seed runs it once per
-  network per start after moving its hosted accounts; the desktop after moving its own.
+  through `import_own`, three passes so cross-references settle. The seed's archivist
+  (`Node::carry_public`) and each desktop's (`migrating::carry_public`) carry every network
+  they hold on every start while their previous version's app is kept (30 days); hosted
+  accounts and a person's devices carry only their members-only networks.
 - **Reads:** coordinators read authors and times through `migrate_origin` (`get_links`,
   `author`, `time`, `origin`, `action`). Each check costs one more local lookup per record.
 - **Test:** `tests/scenarios/tests/migrate_carry.rs`: Ann reports a bug and Bob comments; only

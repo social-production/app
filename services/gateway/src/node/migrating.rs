@@ -2,13 +2,14 @@
 //! hApp whose DNAs changed, each person it hosts gets an app on the new version with the same
 //! clones, and `archive::migrate_cell` moves their own records into it. The old app stays for
 //! 30 days (`release.rs`); once nothing of it is left waiting it is disabled, so it stops
-//! running but keeps its data. Each network is also walked once for the records of everyone
-//! else (`archive::carry_cell`, ADR 0146), so nobody's things wait for them to come back.
+//! running but keeps its data. Everyone else's records are carried too (`archive::carry_cell`,
+//! ADR 0146), so nobody's things wait for them to come back: private chats and projects by a
+//! member's account, everything public by the seed's archivist (`carry_public`).
 
 use std::collections::HashSet;
 use std::path::Path;
 
-use archive::{carry_cell, migrate_cell, CellReport};
+use archive::{carry_cell, members_only, migrate_cell, CellReport};
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload};
@@ -59,6 +60,58 @@ impl Node {
         Ok(total)
     }
 
+    /// The seed's archivist carries every public network it holds across (ADR 0146): its old
+    /// app's cells, the same clones on the new version, then everyone's records in each. Run on
+    /// every start while an old archivist app is kept (30 days); cheap once all have moved.
+    pub async fn carry_public(&self, happ: &Path) -> anyhow::Result<CellReport> {
+        let current = self.archivist_app(happ).await?;
+        let mut total = CellReport::default();
+        for old in self.old_archivists().await? {
+            let mut new = current.clone();
+            let calls = AsArchivist {
+                node: self,
+                agent: old.agent_pub_key.clone(),
+            };
+            for (role, cells) in &old.cell_info {
+                for cell in cells {
+                    let (from, to) = match cell {
+                        CellInfo::Provisioned(c) => {
+                            (c.cell_id.clone(), provisioned_in(&new, role)?)
+                        }
+                        CellInfo::Cloned(c) => {
+                            let to = Box::pin(self.same_clone(&mut new, role, c)).await?;
+                            (c.cell_id.clone(), to)
+                        }
+                        CellInfo::Stem(_) => continue,
+                    };
+                    match Box::pin(carry_cell(&calls, &from, &calls, &to)).await {
+                        Ok(theirs) => add(&mut total, &theirs),
+                        Err(e) => tracing::warn!(error = %e, "carrying public records"),
+                    }
+                }
+            }
+        }
+        Ok(total)
+    }
+
+    async fn old_archivists(&self) -> anyhow::Result<Vec<AppInfo>> {
+        let AdminResponse::AppsListed(apps) = self
+            .admin(AdminRequest::ListApps {
+                status_filter: None,
+            })
+            .await?
+        else {
+            return Ok(Vec::new());
+        };
+        let current = format!("archivist-{}", self.happ_version);
+        Ok(apps
+            .into_iter()
+            .filter(|a| a.installed_app_id.starts_with("archivist-"))
+            .filter(|a| a.installed_app_id != current)
+            .filter(|a| matches!(a.status, AppStatus::Enabled))
+            .collect())
+    }
+
     /// Hosted people's apps of other hApp versions that are still enabled (not yet finished).
     async fn unfinished_old_apps(&self) -> anyhow::Result<Vec<AppInfo>> {
         let AdminResponse::AppsListed(apps) = self
@@ -96,17 +149,22 @@ impl Node {
         let mut report = CellReport::default();
         for (role, cells) in &old.cell_info {
             for cell in cells {
-                let (from, to) = match cell {
-                    CellInfo::Provisioned(c) => (c.cell_id.clone(), provisioned_in(&new, role)?),
+                let (from, to, seed) = match cell {
+                    CellInfo::Provisioned(c) => (
+                        c.cell_id.clone(),
+                        provisioned_in(&new, role)?,
+                        c.dna_modifiers.network_seed.clone(),
+                    ),
                     CellInfo::Cloned(c) => {
                         let to = Box::pin(self.same_clone(&mut new, role, c)).await?;
-                        (c.cell_id.clone(), to)
+                        (c.cell_id.clone(), to, c.dna_modifiers.network_seed.clone())
                     }
                     CellInfo::Stem(_) => continue,
                 };
                 let moved = Box::pin(migrate_cell(&calls, &from, &calls, &to)).await?;
                 add(&mut report, &moved);
-                if carried.insert(to.dna_hash().clone()) {
+                // Public networks are the archivist's to carry (`carry_public`).
+                if members_only(role, &seed) && carried.insert(to.dna_hash().clone()) {
                     match Box::pin(carry_cell(&calls, &from, &calls, &to)).await {
                         Ok(theirs) => add(others, &theirs),
                         Err(e) => tracing::warn!(error = %e, "carrying others' records"),

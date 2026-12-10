@@ -259,6 +259,7 @@ dependencies = [
  "serde_urlencoded",
  "sp_core",
  "sp_discussion",
+ "sp_event",
  "sp_index",
  "sp_migrate",
  "sp_place",
