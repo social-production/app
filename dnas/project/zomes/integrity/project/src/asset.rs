@@ -55,7 +55,8 @@ pub fn validate(
     a: &Asset,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, a)?;
+    let origin = crate::create_origin(action, a)?;
+    let at = origin.time;
     if let Err(reason) = check_fields(a) {
         return invalid(&reason);
     }
@@ -63,7 +64,7 @@ pub fn validate(
         return invalid("an asset is managed by a space");
     }
     let at = Some(at);
-    if !is_membership(&a.membership, action.author(), at, Some(&a.manager))? {
+    if !is_membership(&a.membership, &origin.author, at, Some(&a.manager))? {
         return invalid("only the manager's members record its assets");
     }
     if let Err(reason) = check_source(a)? {

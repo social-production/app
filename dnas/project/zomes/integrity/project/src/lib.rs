@@ -61,7 +61,7 @@ pub use software::{software_repository, SoftwareRequest};
 pub use space::{
     charter_at, creator, creator_in_seed, space_creator, space_in_seed, SPACE_SEED_WORD,
 };
-pub(crate) use util::{create_time, invalid, typed_entry};
+pub(crate) use util::{create_origin, invalid, typed_entry};
 pub use value::{Importance, Value};
 
 #[hdk_entry_helper]
@@ -199,7 +199,9 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
-            EntryTypes::Charter(c) => charter::validate_create(&c, action.author()),
+            EntryTypes::Charter(c) => {
+                charter::validate_create(&c, &create_origin(&action, &c)?.author)
+            }
             EntryTypes::Proposal(p) => governance::validate_proposal(&p, &action),
             EntryTypes::Vote(v) => governance::validate_vote(&v, &action),
             EntryTypes::Outcome(o) => governance::validate_outcome(&o, &action),
@@ -239,16 +241,12 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type,
             ..
         }) => {
-            if original_action.author() != action.author() {
+            let added = must_get_action(action.link_add_address.clone())?;
+            let removal = migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?;
+            if migrate_proof::action_author(added.action())? != removal.author {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
-                activity::validate_leave(
-                    &original_action.base_address,
-                    migrate_proof::time(
-                        &migrate_proof::Header::typed(&action, migrate_proof::Kind::DeleteLink),
-                        &migrate_proof::Content::Nothing,
-                    )?,
-                )
+                activity::validate_leave(&original_action.base_address, removal.time)
             } else {
                 Ok(ValidateCallbackResult::Valid)
             }

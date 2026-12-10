@@ -53,7 +53,7 @@ pub fn validate(
     if creator()?.as_ref() == Some(&o.agent) {
         return invalid("the creator is already an organizer");
     }
-    if is_organizer(action.author(), o.grant.as_ref())? {
+    if is_organizer(&crate::create_origin(action, o)?.author, o.grant.as_ref())? {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("only organizers can add organizers")
@@ -104,10 +104,11 @@ pub fn validate_invite(
     i: &Invite,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if &i.agent == action.author() {
+    let inviter = crate::create_origin(action, i)?.author;
+    if i.agent == inviter {
         return invalid("you can't invite yourself");
     }
-    if audience()?.is_private() && !is_organizer(action.author(), i.grant.as_ref())? {
+    if audience()?.is_private() && !is_organizer(&inviter, i.grant.as_ref())? {
         return invalid("only organizers can invite people to a private event");
     }
     Ok(ValidateCallbackResult::Valid)

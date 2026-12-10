@@ -27,7 +27,7 @@ pub fn validate_anchor(
         Some(hash) => crate::space_creator(&hash)?,
         None => None,
     };
-    if founder.as_ref() == Some(action.author()) {
+    if founder == Some(migrate_proof::link_origin(action)?.author) {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("only a space's creator links its charter")

@@ -126,8 +126,9 @@ pub fn batch_at(hash: &AnyLinkableHash) -> ExternResult<Option<Batch>> {
     }
 }
 
-fn to_self(action: &TypedAction<CreateLinkData>) -> bool {
-    action.target_address.clone().into_agent_pub_key().as_ref() == Some(action.author())
+fn to_self(action: &TypedAction<CreateLinkData>) -> ExternResult<bool> {
+    let author = migrate_proof::link_origin(action)?.author;
+    Ok(action.target_address.clone().into_agent_pub_key() == Some(author))
 }
 
 /// "I'd like one": on a batch whose method keeps a list, or a delivery that arrived here (its
@@ -135,7 +136,7 @@ fn to_self(action: &TypedAction<CreateLinkData>) -> bool {
 pub fn validate_claim(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if !to_self(action) || !action.tag.0.is_empty() {
+    if !to_self(action)? || !action.tag.0.is_empty() {
         return invalid("people ask for a share for themselves, with no tag");
     }
     match batch_at(&action.base_address)? {
@@ -150,7 +151,7 @@ pub fn validate_claim(
 pub fn validate_use_by(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if !to_self(action) || !matches!(action.tag.0.as_slice(), [0 | 1]) {
+    if !to_self(action)? || !matches!(action.tag.0.as_slice(), [0 | 1]) {
         return invalid("a check is gone off or still good, signed by its author");
     }
     match batch_at(&action.base_address)? {

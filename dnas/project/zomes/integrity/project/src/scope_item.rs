@@ -28,7 +28,7 @@ pub fn validate(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCa
     if seed.len() > SEED_MAX || !Audience::of_seed(seed).is_private() {
         return invalid("only private events are listed on a private community");
     }
-    if creator_in_seed(seed).as_ref() != Some(action.author()) {
+    if creator_in_seed(seed) != Some(migrate_proof::link_origin(action)?.author) {
         return invalid("only an event's creator lists it on a community");
     }
     Ok(ValidateCallbackResult::Valid)

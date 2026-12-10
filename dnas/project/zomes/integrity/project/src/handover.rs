@@ -34,7 +34,8 @@ pub fn validate(
     h: &HandOver,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, h)?;
+    let origin = crate::create_origin(action, h)?;
+    let at = origin.time;
     if h.note.chars().count() > SHORT_TEXT_MAX * 10 || h.photos.len() > PHOTOS_MAX {
         return invalid("a hand-over has a short note and a few photos");
     }
@@ -45,9 +46,11 @@ pub fn validate(
     let ProposalKind::Asset(AssetMotion::Request(request)) = &p.kind else {
         return invalid("a hand-over carries out a request");
     };
-    let author = action.author();
+    let author = &origin.author;
     let Some(membership) = &h.membership else {
-        return if request.for_user && h.side != Side::Returned && record.action().author() == author
+        return if request.for_user
+            && h.side != Side::Returned
+            && &migrate_proof::record_author(&record)? == author
         {
             Ok(ValidateCallbackResult::Valid)
         } else {

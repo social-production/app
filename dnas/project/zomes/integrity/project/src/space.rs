@@ -40,7 +40,7 @@ pub fn space_in_seed(seed: &str) -> Option<ActionHash> {
 /// a charter.
 pub fn charter_at(space: &ActionHash) -> ExternResult<Option<(Charter, AgentPubKey)>> {
     let record = must_get_valid_record(space.clone())?;
-    let author = record.action().author().clone();
+    let author = migrate_proof::record_author(&record)?;
     match typed_entry(&record)? {
         Some(EntryTypes::Charter(c)) => Ok(Some((c, author))),
         _ => Ok(None),
@@ -88,12 +88,12 @@ pub(crate) fn founding_plan(
     let Some(EntryTypes::Charter(c)) = typed_entry(&space)? else {
         return Ok(false);
     };
-    let founder = space.action().author();
-    let proposed = proposed_record.action();
+    let founder = migrate_proof::record_author(&space)?;
+    let proposer = migrate_proof::record_author(proposed_record)?;
     let after = migrate_proof::record_time(proposed_record)?.as_micros()
         - migrate_proof::record_time(&space)?.as_micros();
     Ok(sp_scope::is_network_software(&c.mode, &c.title, &c.tags)
-        && proposed.author() == founder
-        && closer == founder
+        && proposer == founder
+        && closer == &founder
         && (0..=sp_scope::NETWORK_SOFTWARE_FOUNDING_MICROS).contains(&after))
 }

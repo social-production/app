@@ -17,7 +17,7 @@ pub fn request_at(
     Ok(match crate::typed_entry(&record)? {
         Some(EntryTypes::Proposal(p)) => match p.kind {
             ProposalKind::Asset(AssetMotion::Request(r)) => {
-                Some((p.space, record.action().author().clone(), r))
+                Some((p.space, migrate_proof::record_author(&record)?, r))
             }
             _ => None,
         },
@@ -50,7 +50,9 @@ pub fn validate_link(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
         return invalid("a loan link has no tag");
     }
     match request_at(&hash)? {
-        Some((_, author, _)) if &author == action.author() => Ok(ValidateCallbackResult::Valid),
+        Some((_, author, _)) if author == migrate_proof::link_origin(action)?.author => {
+            Ok(ValidateCallbackResult::Valid)
+        }
         _ => invalid("a loan link is made by the request's proposer"),
     }
 }

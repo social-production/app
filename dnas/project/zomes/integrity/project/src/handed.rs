@@ -40,12 +40,15 @@ fn holds_role(
     Ok(link.zome_index == assignments.zome_index
         && link.link_type == assignments.zome_type
         && &link.base_address == activity
-        && action.author() == author
-        && migrate_proof::action_time(action)? < at)
+        && {
+            let origin = migrate_proof::action_origin(action)?;
+            &origin.author == author && origin.time < at
+        })
 }
 
 pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
-    let at = migrate_proof::link_time(action)?;
+    let origin = migrate_proof::link_origin(action)?;
+    let at = origin.time;
     let Some(receiver) = action.target_address.clone().into_agent_pub_key() else {
         return invalid("a tick names the person who received one");
     };
@@ -65,9 +68,9 @@ pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
         return invalid("a tick names a batch");
     }
     match tag.role {
-        None if &receiver == action.author() => Ok(ValidateCallbackResult::Valid),
+        None if receiver == origin.author => Ok(ValidateCallbackResult::Valid),
         None => invalid("only the receiver ticks without citing a role"),
-        Some(role) if holds_role(role, action.author(), &action.base_address, at)? => {
+        Some(role) if holds_role(role, &origin.author, &action.base_address, at)? => {
             Ok(ValidateCallbackResult::Valid)
         }
         Some(_) => invalid("only whoever took a role at the hand-out ticks others off"),
@@ -85,7 +88,7 @@ fn tick_at(target: &AnyLinkableHash) -> ExternResult<Option<(AgentPubKey, Create
         ActionData::CreateLink(l)
             if l.zome_index == ticks.zome_index && l.link_type == ticks.zome_type =>
         {
-            Some((signed.action().author().clone(), l.clone()))
+            Some((migrate_proof::action_author(signed.action())?, l.clone()))
         }
         _ => None,
     })
@@ -95,7 +98,8 @@ fn tick_at(target: &AnyLinkableHash) -> ExternResult<Option<(AgentPubKey, Create
 pub fn validate_return(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = migrate_proof::link_time(action)?;
+    let origin = migrate_proof::link_origin(action)?;
+    let at = origin.time;
     if hand_out(&action.base_address)?.is_none() {
         return invalid("things come back at a hand-out");
     }
@@ -111,7 +115,7 @@ pub fn validate_return(
     if !crate::distribution::batch_at(&batch)?.is_some_and(|b| b.durable) {
         return invalid("only durable things are lent and come back");
     }
-    if holds_role(&action.tag.0, action.author(), &action.base_address, at)? {
+    if holds_role(&action.tag.0, &origin.author, &action.base_address, at)? {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("whoever took a role at the hand-out takes things back")
@@ -121,7 +125,8 @@ pub fn validate_return(
 pub fn validate_dispute(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = migrate_proof::link_time(action)?;
+    let origin = migrate_proof::link_origin(action)?;
+    let at = origin.time;
     let Some(tick_hash) = action.target_address.clone().into_action_hash() else {
         return invalid("a dispute names a tick");
     };
@@ -138,15 +143,16 @@ pub fn validate_dispute(
         return invalid("a dispute names a tick at its own hand-out");
     }
     let receiver = link.target_address.clone().into_agent_pub_key();
-    let self_tick = receiver.as_ref() == Some(tick.author());
+    let ticker = migrate_proof::action_author(tick)?;
+    let self_tick = receiver.as_ref() == Some(&ticker);
     match action.tag.0.as_slice() {
-        [] if !self_tick && receiver.as_ref() == Some(action.author()) => {
+        [] if !self_tick && receiver.as_ref() == Some(&origin.author) => {
             Ok(ValidateCallbackResult::Valid)
         }
         role if self_tick
             && role.len() == 39
-            && tick.author() != action.author()
-            && holds_role(role, action.author(), &action.base_address, at)? =>
+            && ticker != origin.author
+            && holds_role(role, &origin.author, &action.base_address, at)? =>
         {
             Ok(ValidateCallbackResult::Valid)
         }

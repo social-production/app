@@ -93,7 +93,8 @@ pub fn validate_activity(
     a: &Activity,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, a)?;
+    let origin = crate::create_origin(action, a)?;
+    let at = origin.time;
     if let Err(reason) = check_activity(&spec(a)) {
         return invalid(&reason);
     }
@@ -106,24 +107,24 @@ pub fn validate_activity(
         }
     }
     // The membership chooses the activity's space.
-    if !is_membership(&a.membership, action.author(), Some(at), None)? {
+    if !is_membership(&a.membership, &origin.author, Some(at), None)? {
         return invalid("only members can add activities");
     }
     let space = membership_space(&a.membership)?;
     if let Some(booking) = &a.booking {
-        return crate::availability::validate_booking(a, booking, space.as_ref(), action.author());
+        return crate::availability::validate_booking(a, booking, space.as_ref(), &origin.author);
     }
     // A help request's one activity is its creator's (ADR 0067).
     if let Some(space) = space {
         if let Some((charter, creator)) = crate::charter_at(&space)? {
-            if charter.mode == sp_help::MODE && &creator != action.author() {
+            if charter.mode == sp_help::MODE && creator != origin.author {
                 return invalid("only the person asking adds a help request's activity");
             }
         }
     }
     let organizer = a.organizer.as_ref();
     if let Some(refused) =
-        crate::organizer::require_in_organized(action.author(), organizer, "add activities")?
+        crate::organizer::require_in_organized(&origin.author, organizer, "add activities")?
     {
         return Ok(refused);
     }
@@ -134,18 +135,19 @@ pub fn validate_suggestion(
     s: &RoleSuggestion,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, s)?;
+    let origin = crate::create_origin(action, s)?;
+    let at = origin.time;
     let Some(activity) = activity_at(&s.activity)? else {
         return invalid("a suggestion is for an activity's role");
     };
     if usize::from(s.role) >= activity.roles.len() {
         return invalid("no such role");
     }
-    if &s.person == action.author() {
+    if s.person == origin.author {
         return invalid("suggest someone else for this role");
     }
     let space = membership_space(&activity.membership)?;
-    if !is_membership(&s.membership, action.author(), Some(at), space.as_ref())? {
+    if !is_membership(&s.membership, &origin.author, Some(at), space.as_ref())? {
         return invalid("only project members can suggest a role");
     }
     Ok(ValidateCallbackResult::Valid)
@@ -156,8 +158,9 @@ pub fn validate_decline(
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
     let record = must_get_valid_record(d.suggestion.clone())?;
+    let decliner = crate::create_origin(action, d)?.author;
     match crate::typed_entry(&record)? {
-        Some(EntryTypes::RoleSuggestion(s)) if &s.person == action.author() => {
+        Some(EntryTypes::RoleSuggestion(s)) if s.person == decliner => {
             Ok(ValidateCallbackResult::Valid)
         }
         _ => invalid("only the suggested person can decline"),
@@ -168,8 +171,9 @@ pub fn validate_decline(
 pub fn validate_assignment(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = migrate_proof::link_time(action)?;
-    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(action.author()) {
+    let origin = migrate_proof::link_origin(action)?;
+    let at = origin.time;
+    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(&origin.author) {
         return invalid("people take roles as themselves");
     }
     let Some(activity_hash) = action.base_address.clone().into_action_hash() else {
@@ -188,7 +192,7 @@ pub fn validate_assignment(
         return invalid("an assignment cites its author's membership");
     };
     let space = membership_space(&activity.membership)?;
-    if !is_membership(&membership, action.author(), Some(at), space.as_ref())? {
+    if !is_membership(&membership, &origin.author, Some(at), space.as_ref())? {
         return invalid("only members can take roles");
     }
     open_at(&activity, at)

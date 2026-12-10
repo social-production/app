@@ -20,11 +20,12 @@ pub fn validate_proposal(
     p: &Proposal,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, p)?;
+    let origin = crate::create_origin(action, p)?;
+    let at = origin.time;
     if let Err(reason) = check_kind(&p.kind) {
         return invalid(&reason);
     }
-    if let Err(reason) = check_space(p, action.author())? {
+    if let Err(reason) = check_space(p, &origin.author)? {
         return invalid(&reason);
     }
     if let ProposalKind::Phase {
@@ -43,7 +44,7 @@ pub fn validate_proposal(
     if !mirrored {
         let grant = p.organizer.as_ref();
         if let Some(refused) =
-            crate::organizer::require_in_organized(action.author(), grant, "propose")?
+            crate::organizer::require_in_organized(&origin.author, grant, "propose")?
         {
             return Ok(refused);
         }
@@ -54,7 +55,7 @@ pub fn validate_proposal(
         return invalid("an organizer-controlled event can't return to Proposal");
     }
     match &p.membership {
-        Some(m) if !is_membership(m, action.author(), at, Some(&p.space))? => {
+        Some(m) if !is_membership(m, &origin.author, at, Some(&p.space))? => {
             return invalid("only members can propose");
         }
         None if !mirrored => return invalid("only members can propose"),
@@ -67,7 +68,7 @@ pub fn validate_proposal(
     let mut seen = BTreeSet::new();
     for hash in &p.members {
         let signed = must_get_action(hash.clone())?;
-        let member = signed.action().author().clone();
+        let member = migrate_proof::action_author(signed.action())?;
         if !seen.insert(member.clone()) || !is_membership(hash, &member, at, Some(&p.space))? {
             return invalid(
                 "the member snapshot lists one membership per member, made before the proposal",
@@ -201,7 +202,8 @@ pub fn validate_vote(
     v: &Vote,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, v)?;
+    let origin = crate::create_origin(action, v)?;
+    let at = origin.time;
     let Some(EntryTypes::Proposal(proposal)) =
         crate::typed_entry(&must_get_valid_record(v.proposal.clone())?)?
     else {
@@ -209,7 +211,7 @@ pub fn validate_vote(
     };
     let at = Some(at);
     let member = match &v.membership {
-        Some(m) => is_membership(m, action.author(), at, Some(&proposal.space))?,
+        Some(m) => is_membership(m, &origin.author, at, Some(&proposal.space))?,
         None => false,
     };
     if member || (v.membership.is_none() && crate::space::platform_tagged(&proposal.space)?) {
@@ -223,13 +225,15 @@ pub fn validate_vote(
 fn passes_unvoted(
     proposal: &Proposal,
     proposal_record: &Record,
+    o: &Outcome,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<bool> {
     let mirrored = proposal.kind.mirrored();
     if !mirrored && crate::organized()? {
         return Ok(true);
     }
-    if crate::space::founding_plan(proposal, proposal_record, action.author())? {
+    let closer = crate::create_origin(action, o)?.author;
+    if crate::space::founding_plan(proposal, proposal_record, &closer)? {
         return Ok(true);
     }
     if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {
@@ -238,7 +242,8 @@ fn passes_unvoted(
     let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
         return Ok(false);
     };
-    let by_founder = proposal_record.action().author() == &founder && action.author() == &founder;
+    let proposer = migrate_proof::record_author(proposal_record)?;
+    let by_founder = proposer == founder && closer == founder;
     Ok(crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder)
 }
 
@@ -248,12 +253,13 @@ pub fn validate_outcome(
     o: &Outcome,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, o)?;
+    let origin = crate::create_origin(action, o)?;
+    let at = origin.time;
     let proposal_record = must_get_valid_record(o.proposal.clone())?;
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&proposal_record)? else {
         return invalid("an outcome must close a proposal");
     };
-    if o.passed && o.votes.is_empty() && passes_unvoted(&proposal, &proposal_record, action)? {
+    if o.passed && o.votes.is_empty() && passes_unvoted(&proposal, &proposal_record, o, action)? {
         return Ok(ValidateCallbackResult::Valid);
     }
     let mut voters = BTreeSet::new();
@@ -264,7 +270,10 @@ pub fn validate_outcome(
             return invalid("an outcome cites only votes");
         };
         let late = migrate_proof::record_time(&record)? > at;
-        if vote.proposal != o.proposal || late || !voters.insert(record.action().author().clone()) {
+        if vote.proposal != o.proposal
+            || late
+            || !voters.insert(migrate_proof::record_author(&record)?)
+        {
             return invalid("an outcome cites one earlier vote per voter on its proposal");
         }
         match vote.choice {

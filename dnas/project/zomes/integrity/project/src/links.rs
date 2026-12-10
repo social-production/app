@@ -10,8 +10,8 @@ pub fn validate_create(
     link_type: LinkTypes,
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let target_is_author =
-        action.target_address.clone().into_agent_pub_key().as_ref() == Some(action.author());
+    let target_is_author = action.target_address.clone().into_agent_pub_key()
+        == Some(migrate_proof::link_origin(action)?.author);
     match link_type {
         LinkTypes::ProjectCharter => crate::charter::validate_anchor(action),
         LinkTypes::Members | LinkTypes::Signals if !is_space(&action.base_address)? => {
@@ -74,13 +74,10 @@ pub fn is_membership(
     };
     let is_members = link.zome_index == members.zome_index && link.link_type == members.zome_type;
     let in_space = space.is_none_or(|s| link.base_address == AnyLinkableHash::from(s.clone()));
-    Ok(is_members
-        && in_space
-        && action.author() == agent
-        && match before {
-            Some(t) => migrate_proof::action_time(action)? < t,
-            None => true,
-        })
+    Ok(is_members && in_space && {
+        let origin = migrate_proof::action_origin(action)?;
+        &origin.author == agent && before.is_none_or(|t| origin.time < t)
+    })
 }
 
 /// The space a `Members` link belongs to (its base), or `None` when `hash` isn't one.

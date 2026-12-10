@@ -25,7 +25,8 @@ pub fn validate_rating(
     r: &ActivityRating,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, r)?;
+    let origin = crate::create_origin(action, r)?;
+    let at = origin.time;
     let Some(activity) = activity_at(&r.activity)? else {
         return invalid("a rating is for an activity");
     };
@@ -39,7 +40,7 @@ pub fn validate_rating(
         r.assignment.as_ref(),
         &r.activity,
         &activity,
-        action.author(),
+        &origin.author,
     )? {
         return invalid("Only participants or the requester can rate activities");
     }
@@ -62,7 +63,8 @@ pub fn validate_completion(
     c: &ActivityCompletion,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, c)?;
+    let origin = crate::create_origin(action, c)?;
+    let at = origin.time;
     let Some(activity) = activity_at(&c.activity)? else {
         return invalid("a check-in is for an activity");
     };
@@ -73,7 +75,7 @@ pub fn validate_completion(
         c.assignment.as_ref(),
         &c.activity,
         &activity,
-        action.author(),
+        &origin.author,
     )? {
         return invalid("only assigned participants can set participant completion");
     }
@@ -107,5 +109,7 @@ fn is_own_assignment(
     let is_assignment =
         link.zome_index == assignments.zome_index && link.link_type == assignments.zome_type;
     let base = link.base_address.clone().into_action_hash();
-    Ok(is_assignment && taken.action().author() == author && base.as_ref() == Some(activity))
+    Ok(is_assignment
+        && &migrate_proof::action_author(taken.action())? == author
+        && base.as_ref() == Some(activity))
 }
