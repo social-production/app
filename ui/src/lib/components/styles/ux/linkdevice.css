@@ -122,8 +122,14 @@
 }
 
 .shell .link-device .qr-scan {
+  /* In the page's flow, under its title and tabs: the full-screen scanner's absolute
+     placement covered both and left the hint under From photo (owner's Android, 10 Dec). */
+  position: relative;
+  height: min(72vh, 560px);
+  min-height: 460px;
   border-radius: 22px;
   overflow: hidden;
+  background: #1b1d20;
 }
 
 /* Settings › Devices: the two link rows open the link page. */

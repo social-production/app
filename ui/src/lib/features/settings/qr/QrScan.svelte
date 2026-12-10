@@ -13,8 +13,10 @@
   interface Props {
     me: string;
     onGo: (path: string) => void;
+    /** What to point at, when it isn't any Social Production code (linking a device). */
+    hint?: { title: string; text: string } | undefined;
   }
-  let { me, onGo }: Props = $props();
+  let { me, onGo, hint }: Props = $props();
 
   /** The app's public site, where codes made on the desktop app or elsewhere also point. */
   const HOMES = ['https://ui-production-333c.up.railway.app'];
@@ -105,7 +107,8 @@
   {/if}
   {#if !found}
     <p class="qr-scan-hint" role="status">
-      {#if problem}{t(PROBLEMS[problem])}{:else}{t('Point at a Social Production code')}<small
+      {#if problem}{t(PROBLEMS[problem])}{:else if hint}{hint.title}<small>{hint.text}</small
+        >{:else}{t('Point at a Social Production code')}<small
           >{t("A profile, project, event or channel opens when it's read.")}</small
         >{/if}
     </p>
