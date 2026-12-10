@@ -17,7 +17,7 @@ pub const PHOTOS_MAX: usize = 10;
 
 /// The space's founder: the author of its charter.
 fn founder(space: &ActionHash) -> ExternResult<Option<AgentPubKey>> {
-    Ok(reads::record(space)?.map(|r| r.action().author().clone()))
+    Ok(reads::record(space)?.map(|r| migrate_origin::author(&r)))
 }
 
 /// Add the photos to your own post, once.
@@ -66,7 +66,7 @@ pub fn get() -> ExternResult<Vec<Attachment>> {
     if founder == agent_info()?.agent_initial_pubkey {
         ids.extend(own::media()?);
     }
-    let mut links = get_links(
+    let mut links = migrate_origin::get_links(
         LinkQuery::try_new(space, LinkTypes::ChatMessages)?,
         GetStrategy::default(),
     )?;
@@ -85,7 +85,7 @@ pub fn get() -> ExternResult<Vec<Attachment>> {
         let Some(record) = reads::record(&id)? else {
             continue;
         };
-        if record.action().author() != &founder {
+        if migrate_origin::author(&record) != founder {
             continue;
         }
         if let Some(message) = reads::decode(&record)? {

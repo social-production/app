@@ -4,7 +4,7 @@ use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 
 pub fn links(base: impl Into<AnyLinkableHash>, link_type: LinkTypes) -> ExternResult<Vec<Link>> {
-    get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::default())
+    migrate_origin::get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::default())
 }
 
 pub fn action_targets(links: Vec<Link>) -> Vec<ActionHash> {

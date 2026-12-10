@@ -142,8 +142,8 @@ fn view(id: ActionHash) -> ExternResult<Option<ListingView>> {
     Ok(
         decode::<ProjectListing>(&record)?.map(|listing| ListingView {
             id,
-            creator: original.action().author().clone(),
-            created_at: original.action().timestamp(),
+            creator: migrate_origin::author(&original),
+            created_at: migrate_origin::time(&original),
             listing,
         }),
     )

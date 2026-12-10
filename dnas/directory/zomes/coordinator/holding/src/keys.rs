@@ -27,7 +27,7 @@ fn key_ok(key: &str) -> bool {
 /// The body and each of its purchaser changes: where sealed copies hang.
 fn bases(body: &ActionHash) -> ExternResult<Vec<AnyLinkableHash>> {
     let mut out = vec![AnyLinkableHash::from(body.clone())];
-    for l in get_links(
+    for l in migrate_origin::get_links(
         LinkQuery::try_new(body.clone(), LinkTypes::BodyPurchasers)?,
         GetStrategy::Network,
     )? {
@@ -40,7 +40,7 @@ fn bases(body: &ActionHash) -> ExternResult<Vec<AnyLinkableHash>> {
 fn copies(body: &ActionHash) -> ExternResult<Vec<(AgentPubKey, AgentPubKey, Sealed)>> {
     let mut out = Vec::new();
     for base in bases(body)? {
-        for l in get_links(
+        for l in migrate_origin::get_links(
             LinkQuery::try_new(base, LinkTypes::BodyKeys)?,
             GetStrategy::Network,
         )? {

@@ -72,7 +72,7 @@ pub fn full_since(agent: &AgentPubKey) -> ExternResult<Option<i64>> {
     let Some(grant) = grant_of(agent)? else {
         return Ok(None);
     };
-    Ok(get(grant, GetOptions::default())?.map(|r| r.action().timestamp().as_micros()))
+    Ok(get(grant, GetOptions::default())?.map(|r| migrate_origin::time(&r).as_micros()))
 }
 
 /// Delete the caller's vouches for `vouchee` (a bot mark replaces a vouch, as on web).
@@ -191,7 +191,7 @@ fn vouches_for(agent: &AgentPubKey) -> ExternResult<Vec<(ActionHash, AgentPubKey
         let Some(v) = decode::<Vouch>(&record)? else {
             continue;
         };
-        let voucher = record.action().author().clone();
+        let voucher = migrate_origin::author(&record);
         if &v.vouchee == agent && !out.iter().any(|(_, a)| a == &voucher) {
             out.push((hash, voucher));
         }
@@ -221,13 +221,13 @@ pub(crate) fn own_entry_times(unit: UnitEntryTypes) -> ExternResult<Vec<i64>> {
         .action_type(ActionType::Create);
     Ok(query(filter)?
         .iter()
-        .map(|r| r.action().timestamp().as_micros())
+        .map(|r| migrate_origin::time(r).as_micros())
         .collect())
 }
 
 fn own_action_times() -> ExternResult<Vec<i64>> {
     Ok(query(ChainQueryFilter::new())?
         .iter()
-        .map(|r| r.action().timestamp().as_micros())
+        .map(|r| migrate_origin::time(r).as_micros())
         .collect())
 }

@@ -41,7 +41,7 @@ fn my_reviewed_accounts() -> ExternResult<BTreeMap<AgentPubKey, i64>> {
             .any(|t| t.zome_index == link.zome_index && t.zome_type == link.link_type);
         if let (true, Some(account)) = (ours, link.base_address.clone().into_agent_pub_key()) {
             out.entry(account)
-                .or_insert(record.action().timestamp().as_micros());
+                .or_insert(migrate_origin::time(&record).as_micros());
         }
     }
     Ok(out)

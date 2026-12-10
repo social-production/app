@@ -17,7 +17,7 @@ pub use crate::handout::{view, DistributionView};
 
 /// Every `Claims` link on the batch: the list's raw material.
 pub fn claims(batch: &ActionHash) -> ExternResult<Vec<Link>> {
-    get_links(
+    migrate_origin::get_links(
         LinkQuery::try_new(batch.clone(), LinkTypes::Claims)?,
         GetStrategy::default(),
     )

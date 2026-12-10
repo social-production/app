@@ -7,6 +7,7 @@ name = "activities"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_activity",
@@ -343,6 +344,7 @@ name = "assets"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_asset",
@@ -2140,6 +2142,7 @@ version = "0.0.1"
 dependencies = [
  "discussion_integrity",
  "hdk",
+ "migrate_origin",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -3223,6 +3226,7 @@ name = "governance"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_asset",
@@ -3454,6 +3458,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "health_integrity",
+ "migrate_origin",
  "serde",
 ]
 
@@ -3522,6 +3527,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "holding_integrity",
+ "migrate_origin",
  "serde",
  "sp_asset",
  "sp_governance",
@@ -4491,6 +4497,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "identity_integrity",
+ "migrate_origin",
  "serde",
  "sp_active",
  "sp_board",
@@ -5682,6 +5689,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "messages_integrity",
+ "migrate_origin",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -5718,6 +5726,14 @@ dependencies = [
  "migrate_proof",
  "serde",
  "sp_migrate",
+]
+
+[[package]]
+name = "migrate_origin"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "migrate_proof",
 ]
 
 [[package]]
@@ -7549,6 +7565,7 @@ name = "project"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_discussion",
@@ -9290,6 +9307,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "holo_hash",
+ "migrate_origin",
  "project_integrity",
  "serde",
 ]

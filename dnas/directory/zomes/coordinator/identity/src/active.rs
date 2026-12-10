@@ -37,7 +37,7 @@ fn wrote_since(since: i64) -> ExternResult<bool> {
     let filter = ChainQueryFilter::new().action_type(ActionType::CreateLink);
     Ok(query(filter)?.iter().any(|r| match &r.action().data {
         ActionData::CreateLink(l) => {
-            r.action().timestamp().as_micros() > since
+            migrate_origin::time(r).as_micros() > since
                 && l.zome_index == active.zome_index
                 && l.link_type == active.zome_type
         }

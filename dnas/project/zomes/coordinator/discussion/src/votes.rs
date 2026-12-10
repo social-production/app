@@ -23,7 +23,7 @@ pub struct VoteView {
 }
 
 fn links_on(message: &ActionHash) -> ExternResult<Vec<Link>> {
-    get_links(
+    migrate_origin::get_links(
         LinkQuery::try_new(message.clone(), LinkTypes::MessageVotes)?,
         GetStrategy::default(),
     )

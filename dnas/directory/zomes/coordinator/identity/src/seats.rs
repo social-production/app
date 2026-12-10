@@ -25,11 +25,11 @@ pub fn seated() -> ExternResult<Vec<(AgentPubKey, ActionHash)>> {
         let Some(record) = live(hash.clone())? else {
             continue;
         };
-        if record.action().author() != &key {
+        if migrate_origin::author(&record) != key {
             continue;
         }
         if let Some(seat) = decode::<FoundingSeat>(&record)? {
-            seats.push((record.action().timestamp(), seat.agent, hash));
+            seats.push((migrate_origin::time(&record), seat.agent, hash));
         }
     }
     seats.sort_by_key(|(at, ..)| *at);

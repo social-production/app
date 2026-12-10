@@ -81,8 +81,8 @@ impl Ledger {
     }
 
     fn view(&self, report: &Found<Report>, message: &Record) -> ExternResult<ReportView> {
-        let author = message.action().author();
-        let created = message.action().timestamp().as_micros();
+        let author = &migrate_origin::author(message);
+        let created = migrate_origin::time(message).as_micros();
         let reason = Reason::parse(&report.entry.reason).unwrap_or(Reason::Spam);
         let mut ballots = Vec::new();
         let mut mine = None;
@@ -195,7 +195,7 @@ pub fn report_message(input: MessageReportInput) -> ExternResult<ModerationView>
     ledger.chat.require_member()?;
     let invite = ledger.chat.my_invite()?;
     let record = message(&input.message)?;
-    if record.action().author() == &ledger.chat.me {
+    if migrate_origin::author(&record) == ledger.chat.me {
         return Err(guest("You can't report yourself"));
     }
     if ledger.status(&record)?.report.is_some() {
@@ -224,7 +224,7 @@ pub fn vote_report(input: ReportVoteInput) -> ExternResult<ModerationView> {
         return Err(guest("This report isn't here yet. Try again in a moment."));
     };
     let record = message(&report.entry.message)?;
-    if record.action().author() == &ledger.chat.me {
+    if migrate_origin::author(&record) == ledger.chat.me {
         return Err(guest("Not eligible to vote on this report"));
     }
     let open = ledger

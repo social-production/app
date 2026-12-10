@@ -81,7 +81,7 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
     inbox_only()?;
     let me = agent_info()?.agent_initial_pubkey;
     let mut found: Vec<(AgentPubKey, Vec<u8>, Timestamp)> = own_links_to(&me)?;
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(me.clone(), LinkTypes::Inbox)?,
         GetStrategy::default(),
     )?;
@@ -119,7 +119,7 @@ fn own_links_to(me: &AgentPubKey) -> ExternResult<Vec<(AgentPubKey, Vec<u8>, Tim
                     && c.link_type == scoped.zome_type
                     && c.base_address == base =>
             {
-                Some((me.clone(), c.tag.0.clone(), r.action().timestamp()))
+                Some((me.clone(), c.tag.0.clone(), migrate_origin::time(r)))
             }
             _ => None,
         })

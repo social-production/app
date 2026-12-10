@@ -94,8 +94,8 @@ pub fn comments_of(agent: AgentPubKey) -> ExternResult<Vec<CommentNoteView>> {
         if let Some(note) = decode::<CommentNote>(&record)? {
             out.push(CommentNoteView {
                 id,
-                author: record.action().author().clone(),
-                created_at: record.action().timestamp(),
+                author: migrate_origin::author(&record),
+                created_at: migrate_origin::time(&record),
                 note,
             });
         }

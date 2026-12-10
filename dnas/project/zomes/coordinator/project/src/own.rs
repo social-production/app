@@ -56,7 +56,7 @@ fn live_timed(link_type: LinkTypes) -> ExternResult<Vec<(ActionHash, CreateLinkD
                 Some((
                     r.action_address().clone(),
                     c.clone(),
-                    r.action().timestamp(),
+                    migrate_origin::time(r),
                 ))
             }
             _ => None,

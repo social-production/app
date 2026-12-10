@@ -60,7 +60,7 @@ pub fn ledger() -> ExternResult<Ledger> {
         let Ok(Some(o)) = record.entry().to_app_option::<Organizer>() else {
             continue;
         };
-        let granter = record.action().author();
+        let granter = &migrate_origin::author(&record);
         let fresh = ledger.active.iter().all(|(_, seen)| seen.agent != o.agent);
         if fresh && ledger.organizer(creator.as_ref(), granter) {
             ledger.active.push((hash, o));

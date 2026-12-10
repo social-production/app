@@ -49,7 +49,7 @@ pub fn guest(message: &str) -> WasmError {
 }
 
 fn links(base: &ActionHash, kind: LinkTypes) -> ExternResult<Vec<Link>> {
-    get_links(
+    migrate_origin::get_links(
         LinkQuery::try_new(base.clone(), kind)?,
         GetStrategy::default(),
     )

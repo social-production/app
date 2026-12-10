@@ -72,7 +72,7 @@ pub fn remove_rule(rule: ActionHash) -> ExternResult<()> {
     ensure_creator()?;
     let query = LinkQuery::try_new(reads::anchor()?, LinkTypes::Availability)?;
     let mine = agent_info()?.agent_initial_pubkey;
-    let links = get_links(query, GetStrategy::Local)?;
+    let links = migrate_origin::get_links(query, GetStrategy::Local)?;
     let mut found = false;
     for link in links {
         if link.author == mine && link.target.clone().into_action_hash().as_ref() == Some(&rule) {
@@ -92,7 +92,7 @@ pub fn list_rules() -> ExternResult<Vec<RuleView>> {
     let creator = calls::glance()?.creator;
     let query = LinkQuery::try_new(reads::anchor()?, LinkTypes::Availability)?;
     let mut out = Vec::new();
-    for link in get_links(query, GetStrategy::default())? {
+    for link in migrate_origin::get_links(query, GetStrategy::default())? {
         let Some(hash) = link.target.into_action_hash() else {
             continue;
         };

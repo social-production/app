@@ -79,10 +79,10 @@ struct SignalCounts {
 
 pub(crate) fn engagement() -> ExternResult<Engagement> {
     let space = anchor()?;
-    let charter = must_get_action(space.clone())?;
+    let charter = must_get_valid_record(space.clone())?;
     let members: Vec<ActionHash> = scope::call_project("member_snapshot")?;
     let signals: SignalCounts = scope::call_project("signal_counts")?;
-    let author = charter.action().author().clone();
+    let author = migrate_origin::author(&charter);
     let commenters: BTreeSet<AgentPubKey> = report_links::on(&space, LinkTypes::ChatMessages)?
         .into_iter()
         .map(|s| s.author)
@@ -92,7 +92,7 @@ pub(crate) fn engagement() -> ExternResult<Engagement> {
     let commenters = count(commenters.len());
     Ok(Engagement {
         author,
-        created_at: charter.action().timestamp().as_micros(),
+        created_at: migrate_origin::time(&charter).as_micros(),
         members: count(members.len()),
         commenters,
         signallers,
@@ -122,7 +122,7 @@ pub(crate) fn reports_on(base: &ActionHash) -> ExternResult<Vec<(Record, Report)
             }
         }
     }
-    out.sort_by_key(|(r, _)| r.action().timestamp());
+    out.sort_by_key(|(r, _)| migrate_origin::time(r));
     out.dedup_by(|a, b| a.0.action_address() == b.0.action_address());
     Ok(out)
 }
@@ -164,10 +164,10 @@ fn view(record: &Record, report: &Report, e: &Engagement) -> ExternResult<Report
     );
     Ok(ReportView {
         id: record.action_address().clone(),
-        reporter: record.action().author().clone(),
+        reporter: migrate_origin::author(record),
         reason: report.reason.clone(),
         description: report.description.clone(),
-        created_at: record.action().timestamp(),
+        created_at: migrate_origin::time(record),
         resolution: out.resolution.id().to_string(),
         yes: out.yes,
         no: out.no,
@@ -230,7 +230,9 @@ pub(crate) fn status_of(
 pub fn submit(input: &ReportInput) -> ExternResult<ModerationView> {
     check_report(&input.reason, &input.description).map_err(|r| guest(&r))?;
     let space = anchor()?;
-    if must_get_action(space.clone())?.action().author() == &agent_info()?.agent_initial_pubkey {
+    if migrate_origin::author(&must_get_valid_record(space.clone())?)
+        == agent_info()?.agent_initial_pubkey
+    {
         return Err(guest("You can't report yourself"));
     }
     if status()?.report.is_some() {

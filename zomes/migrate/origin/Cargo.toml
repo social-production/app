@@ -1,0 +1,13 @@
+[package]
+name = "migrate_origin"
+description = "ADR 0146: what readers show for a record carried across an update by someone else, or moved by its own author: its original author and time."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+hdk = { workspace = true }
+migrate_proof = { workspace = true }
+
+[lints]
+workspace = true

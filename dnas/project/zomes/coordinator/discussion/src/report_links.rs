@@ -18,7 +18,7 @@ pub struct Seen {
 /// Every link of `link_type` on `base`, each once (reports' links are never deleted).
 pub fn on(base: &ActionHash, link_type: LinkTypes) -> ExternResult<Vec<Seen>> {
     let mut found: BTreeMap<ActionHash, Seen> = BTreeMap::new();
-    for link in get_links(
+    for link in migrate_origin::get_links(
         LinkQuery::try_new(base.clone(), link_type)?,
         GetStrategy::default(),
     )? {
@@ -47,8 +47,8 @@ pub fn on(base: &ActionHash, link_type: LinkTypes) -> ExternResult<Vec<Seen>> {
         found
             .entry(record.action_address().clone())
             .or_insert_with(|| Seen {
-                author: record.action().author().clone(),
-                at: record.action().timestamp(),
+                author: migrate_origin::author(&record),
+                at: migrate_origin::time(&record),
                 target: c.target_address.clone(),
                 tag: c.tag.0.clone(),
             });

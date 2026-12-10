@@ -38,11 +38,17 @@ impl Roll {
         let spans = details
             .into_inner()
             .into_iter()
-            .map(|(create, deletes)| Span {
-                hash: create.as_hash().clone(),
-                agent: create.action().author().clone(),
-                at: create.action().timestamp(),
-                left: deletes.iter().map(|d| d.action().timestamp()).min(),
+            .map(|(create, deletes)| {
+                let origin = migrate_origin::action(create.action());
+                Span {
+                    hash: create.as_hash().clone(),
+                    agent: origin.author,
+                    at: origin.time,
+                    left: deletes
+                        .iter()
+                        .map(|d| migrate_origin::action(d.action()).time)
+                        .min(),
+                }
             })
             .collect();
         let platform = crate::calls::base_charter()?
@@ -64,7 +70,7 @@ impl Roll {
         if let Some(span) = self.spans.iter().find(|s| &s.hash == hash) {
             return Ok(Some(span.agent.clone()));
         }
-        Ok(get(hash.clone(), GetOptions::default())?.map(|r| r.action().author().clone()))
+        Ok(get(hash.clone(), GetOptions::default())?.map(|r| migrate_origin::author(&r)))
     }
 
     /// The member of link `hash`, if it was a live membership at `at`.

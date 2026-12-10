@@ -293,7 +293,7 @@ fn merge(mut c: Charter, a: &Applied) -> Charter {
 
 /// The current space's links of `link_type` (members, signals, organizers hang off it).
 pub(crate) fn links(link_type: LinkTypes) -> ExternResult<Vec<Link>> {
-    get_links(
+    migrate_origin::get_links(
         LinkQuery::try_new(space_scope::base()?, link_type)?,
         GetStrategy::default(),
     )

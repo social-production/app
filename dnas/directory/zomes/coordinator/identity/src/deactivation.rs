@@ -25,7 +25,7 @@ pub fn since(agent: &AgentPubKey) -> ExternResult<Option<Timestamp>> {
                 if l.zome_index == deactivated.zome_index
                     && l.link_type == deactivated.zome_type =>
             {
-                Some(r.action().timestamp())
+                Some(migrate_origin::time(r))
             }
             _ => None,
         }));

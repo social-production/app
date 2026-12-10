@@ -5,6 +5,7 @@ members = [
   "zomes/*/integrity",
   "zomes/*/coordinator",
   "zomes/migrate/proof",
+  "zomes/migrate/origin",
   "dnas/*/zomes/integrity/*",
   "dnas/*/zomes/coordinator/*",
   "services/archive",
@@ -57,6 +58,7 @@ sp_scope = { path = "crates/sp_scope" }
 sp_index = { path = "crates/sp_index" }
 sp_migrate = { path = "crates/sp_migrate" }
 migrate_proof = { path = "zomes/migrate/proof" }
+migrate_origin = { path = "zomes/migrate/origin" }
 sp_asset = { path = "crates/sp_asset" }
 archive = { path = "services/archive" }
 geo = { path = "services/geo" }

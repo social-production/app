@@ -43,7 +43,7 @@ pub fn post_heartbeat(note: String) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn list_heartbeats(_: ()) -> ExternResult<Vec<ActionHash>> {
     let anchor = Path::from(ANCHOR).path_entry_hash()?;
-    let mut links = get_links(
+    let mut links = migrate_origin::get_links(
         LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
         GetStrategy::default(),
     )?;
@@ -90,7 +90,7 @@ pub struct Announced {
 #[hdk_extern]
 pub fn list_servers(_: ()) -> ExternResult<Vec<Announced>> {
     let anchor = Path::from(SERVERS).path_entry_hash()?;
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
         GetStrategy::default(),
     )?;
@@ -126,7 +126,7 @@ pub fn announce_index(_: ()) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn list_index_nodes(_: ()) -> ExternResult<Vec<AgentPubKey>> {
     let anchor = Path::from(INDEX_NODES).path_entry_hash()?;
-    let mut links = get_links(
+    let mut links = migrate_origin::get_links(
         LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
         GetStrategy::default(),
     )?;
@@ -161,7 +161,7 @@ pub fn announce_node(note: String) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn list_nodes(_: ()) -> ExternResult<Vec<Announced>> {
     let anchor = Path::from(NODES).path_entry_hash()?;
-    let mut links = get_links(
+    let mut links = migrate_origin::get_links(
         LinkQuery::try_new(anchor, LinkTypes::AllHeartbeats)?,
         GetStrategy::default(),
     )?;

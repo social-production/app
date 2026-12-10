@@ -19,7 +19,8 @@ fn targets(
     base: impl Into<AnyLinkableHash>,
     link_type: LinkTypes,
 ) -> ExternResult<Vec<(Timestamp, ActionHash)>> {
-    let links = get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::default())?;
+    let links =
+        migrate_origin::get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::default())?;
     Ok(links
         .into_iter()
         .filter_map(|l| l.target.into_action_hash().map(|h| (l.timestamp, h)))
@@ -48,8 +49,8 @@ pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     let Some(record) = get(hash.clone(), GetOptions::default())? else {
         return Ok(None);
     };
-    let author = record.action().author().clone();
-    let at = record.action().timestamp();
+    let author = migrate_origin::author(&record);
+    let at = migrate_origin::time(&record);
     Ok(decode::<T>(&record)?.map(|entry| Found {
         hash,
         author,

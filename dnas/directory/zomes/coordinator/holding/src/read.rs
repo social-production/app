@@ -53,7 +53,7 @@ pub struct Tip {
 pub fn all() -> ExternResult<Vec<BodyView>> {
     let path = Path::from(BODIES_PATH).path_entry_hash()?;
     let mut out = Vec::new();
-    for link in get_links(
+    for link in migrate_origin::get_links(
         LinkQuery::try_new(path, LinkTypes::Bodies)?,
         GetStrategy::Network,
     )? {
@@ -74,7 +74,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
     body.insurance = None;
     let tip = purchasers(id)?;
     let now = sys_time()?.as_micros();
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyMarks)?,
         GetStrategy::Network,
     )?;
@@ -139,8 +139,8 @@ fn body(id: &ActionHash) -> ExternResult<Option<(HoldingBody, AgentPubKey, Times
         .entry()
         .to_app_option()
         .map_err(|e| guest_error(e.to_string()))?;
-    let action = record.action();
-    Ok(body.map(|b| (b, action.author().clone(), action.timestamp())))
+    let origin = migrate_origin::origin(&record);
+    Ok(body.map(|b| (b, origin.author, origin.time)))
 }
 
 /// Every mark on the body by its own marker, while their votes counted (not found to be a
@@ -172,7 +172,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
     let Some((b, founder, _)) = body(id)? else {
         return Err(guest_error("no such holding body"));
     };
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyPurchasers)?,
         GetStrategy::Network,
     )?;
@@ -185,7 +185,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
             continue;
         };
         if let Ok(Some(p)) = record.entry().to_app_option::<Purchasers>() {
-            changes.push((record.action().timestamp(), hash, p));
+            changes.push((migrate_origin::time(&record), hash, p));
         }
     }
     changes.sort_by_key(|(t, _, _)| *t);

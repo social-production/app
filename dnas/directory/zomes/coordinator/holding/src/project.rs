@@ -16,7 +16,7 @@ pub struct OpenProjectInput {
 
 /// The listing of the body's project, if one is open.
 pub fn of(body: &ActionHash, ever: &[AgentPubKey]) -> ExternResult<Option<ActionHash>> {
-    let mut links = get_links(
+    let mut links = migrate_origin::get_links(
         LinkQuery::try_new(body.clone(), LinkTypes::BodyProject)?,
         GetStrategy::Network,
     )?;

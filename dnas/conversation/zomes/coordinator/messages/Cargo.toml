@@ -9,6 +9,7 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+migrate_origin = { workspace = true }
 hdk = { workspace = true }
 serde = { workspace = true }
 serde_bytes = "0.11"

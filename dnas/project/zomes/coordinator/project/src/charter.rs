@@ -37,5 +37,5 @@ pub fn base() -> ExternResult<Option<(Charter, Timestamp)>> {
         .entry()
         .to_app_option::<Charter>()
         .map_err(|e| wasm_error!(e))?;
-    Ok(charter.map(|c| (c, record.action().timestamp())))
+    Ok(charter.map(|c| (c, migrate_origin::time(&record))))
 }

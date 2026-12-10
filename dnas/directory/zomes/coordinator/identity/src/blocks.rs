@@ -32,7 +32,7 @@ fn live() -> ExternResult<Vec<(ActionHash, AgentPubKey, Timestamp)>> {
             Some((
                 r.action_address().clone(),
                 block.agent,
-                r.action().timestamp(),
+                migrate_origin::time(&r),
             ))
         })
         .collect())

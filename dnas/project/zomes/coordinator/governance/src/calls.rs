@@ -86,7 +86,7 @@ pub fn base_charter() -> ExternResult<Option<Charter>> {
 /// Who founded the space this call is for (its charter's author).
 pub fn base_creator() -> ExternResult<Option<AgentPubKey>> {
     let space = space_scope::current()?;
-    Ok(get(space, GetOptions::default())?.map(|r| r.action().author().clone()))
+    Ok(get(space, GetOptions::default())?.map(|r| migrate_origin::author(&r)))
 }
 
 #[derive(Deserialize, Debug)]

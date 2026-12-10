@@ -191,10 +191,7 @@ where
     for<'e> Entry: TryFrom<&'e E, Error = WasmError>,
 {
     match Entry::try_from(entry)? {
-        Entry::App(bytes) => origin(
-            &Header::typed(action, kind),
-            &Content::Entry(bytes.bytes()),
-        ),
+        Entry::App(bytes) => origin(&Header::typed(action, kind), &Content::Entry(bytes.bytes())),
         _ => origin(&Header::typed(action, kind), &Content::Nothing),
     }
 }

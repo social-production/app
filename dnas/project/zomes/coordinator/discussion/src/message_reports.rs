@@ -55,7 +55,7 @@ fn repliers() -> ExternResult<BTreeMap<ActionHash, BTreeSet<AgentPubKey>>> {
 }
 
 fn voters(message: &ActionHash) -> ExternResult<u32> {
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(message.clone(), LinkTypes::MessageVotes)?,
         GetStrategy::default(),
     )?;
@@ -69,14 +69,14 @@ fn engagement_of(
     space: &Engagement,
     replied: &BTreeMap<ActionHash, BTreeSet<AgentPubKey>>,
 ) -> ExternResult<Engagement> {
-    let author = record.action().author().clone();
+    let author = migrate_origin::author(record);
     let id = record.action_address();
     let replies = replied
         .get(id)
         .map_or(0, |who| count(who.iter().filter(|a| **a != author).count()));
     Ok(Engagement {
         author,
-        created_at: record.action().timestamp().as_micros(),
+        created_at: migrate_origin::time(record).as_micros(),
         score: popularity_score(voters(id)?, replies),
         ..space.clone()
     })
@@ -136,7 +136,7 @@ pub fn submit(input: &MessageReportInput) -> ExternResult<ModerationView> {
     let Some((record, _)) = message_at(&input.message)? else {
         return Err(guest("This message isn't here yet. Try again in a moment."));
     };
-    if record.action().author() == &agent_info()?.agent_initial_pubkey {
+    if migrate_origin::author(&record) == agent_info()?.agent_initial_pubkey {
         return Err(guest("You can't report yourself"));
     }
     if status(&input.message)?.report.is_some() {
