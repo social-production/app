@@ -8,6 +8,11 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-10, Melbourne): feed return + migrated records keep their time
+- PR #465 merged and live: going back to the feed scrolls the card you opened to the top (after SvelteKit's own scroll restore, in `ProjectFeed.svelte` `returnTo`); `PostPhotos.svelte` keeps photo lists/URLs for the session so they don't reload. Checked at 390px on live: the opened card lands 8px from the top.
+- `claude/launch-migrate` (ADR 0131: migrated records judged at their original time via `MigratedFrom` proofs) is fast-forwarded into `claude/launch-dna`. Scenarios `migrate`, `migrate_driver`, `migrate_time` pass; clippy -D warnings clean. Full scenario run on launch-dna + new DNA hashes in flight.
+- PR #464 (link-device scan sheet) is live.
+
 ## Update (2026-12-10, ~1:40 am Melbourne): requests test passes on the launch seed
 - Main merged into `claude/launch-dna` (e81135e): Take part shows Activities plus Code, Requests and/or Produced as they apply (`takePartAdds` takes the request items too). Checks: svelte-check, lint, sizes, boundaries, gateway clippy.
 - `collective-requests.mjs` passes end to end with the launch branch's UI against a fresh launch seed. Fixed on the way: planning a request now switches to the Activities tab (the new session wasn't visible from Requests); the test opened a highlighted request's card by clicking its summary, which folded it shut; and it asserted "no Decline" from ADR 0113, though #398 (2 Dec, LAUNCH.md §7) brought declines back. ADR 0113 now notes that amendment, **to confirm with the owner**.
