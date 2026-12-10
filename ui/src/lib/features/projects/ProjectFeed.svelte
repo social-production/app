@@ -63,7 +63,31 @@
   // Coming back to the same feed: keep its cards and your place instead of reloading.
   const feedKey = (): string => `${search}|${signedIn}|${page.url.search}`;
   let first = true;
-  beforeNavigate(() => leaveFeed(feedKey(), window.scrollY));
+  let stack: HTMLDivElement | undefined = $state();
+  let opened: string | null = null;
+  beforeNavigate(() => leaveFeed(feedKey(), window.scrollY, opened));
+
+  /** The card you tapped, so coming back puts it at the top (owner, 2026-12-10). */
+  function noteOpened(event: MouseEvent): void {
+    let el = event.target instanceof Element ? event.target : null;
+    while (el && el.parentElement !== stack) el = el.parentElement;
+    const at = el && stack ? Array.prototype.indexOf.call(stack.children, el) : -1;
+    opened = rows[at]?.key ?? null;
+  }
+
+  /** Back on the feed: the card you opened just under the top bar, else where you were. */
+  function returnTo(back: { y: number; card: string | null }): void {
+    const at = back.card ? rows.findIndex((row) => row.key === back.card) : -1;
+    const card = at >= 0 ? stack?.children[at] : undefined;
+    if (!card) return void scrollTo({ top: back.y });
+    const y = card.getBoundingClientRect().top + window.scrollY;
+    // Scrolling down slides the top bar away; scrolling up brings it back over the card.
+    const bar = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--topbar-height'),
+    );
+    const top = y - 8 - (y - 8 < window.scrollY ? (Number.isFinite(bar) ? bar : 56) : 0);
+    scrollTo({ top: Math.max(0, top) });
+  }
 
   $effect(() => {
     void search;
@@ -75,7 +99,8 @@
       const back = first ? resumeFeed(feedKey()) : null;
       first = false;
       if (back !== null && feed.rows.length > 0) {
-        void tick().then(() => scrollTo({ top: back }));
+        // After SvelteKit puts back the old scroll position, which would undo this.
+        void tick().then(() => requestAnimationFrame(() => returnTo(back)));
         return;
       }
       if (link && key !== followed) {
@@ -103,7 +128,7 @@
     bind:open={sheetOpen}
   />
 
-  <div class="stack">
+  <div class="stack" bind:this={stack} onclickcapture={noteOpened}>
     {#if feed.loading && rows.length === 0 && !feed.error}
       <LoadingLine /><SkeletonRows count={4} />
     {:else if feed.error || rows.length === 0 || (feed.shownScope === 'region' && !feed.region.hasCenter)}

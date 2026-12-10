@@ -1,3 +1,17 @@
+<script lang="ts" module>
+  import type { ChatAttachment as Photo } from '#lib/domain/chat.ts';
+
+  /** Lists and addresses already read this session, so a post seen before shows its photos at
+   * once instead of an empty space that fills in (owner, 2026-12-10: "images reload under
+   * posts"), and coming back to the feed finds cards at the height they had. */
+  // Plain maps on purpose: nothing re-renders from them; they only seed a card's first state.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const knownLists = new Map<string, Photo[]>();
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const knownUrls = new Map<string, string>();
+  const urlKey = (photo: Photo): string => photo.chunks.join('.');
+</script>
+
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { plural } from '#lib/i18n/index.ts';
@@ -29,7 +43,8 @@
   let { post, open = false, postHref = null, caption = '', commentCount = 0 }: Props = $props();
 
   const source = postPhotoSource();
-  let photos = $state<ChatAttachment[]>([]);
+  // svelte-ignore state_referenced_locally
+  let photos = $state<ChatAttachment[]>(knownLists.get(post) ?? []);
   let viewing = $state<{ url: string; name: string; index: number } | null>(null);
   /** Every photo's address once asked for, for the viewer's strip. */
   let thumbs = $state<(string | null)[]>([]);
@@ -39,10 +54,17 @@
   function load(node: HTMLElement): { destroy: () => void } {
     const read = (): void => {
       void source.list(post).then(
-        (list) => (photos = list),
+        (list) => {
+          knownLists.set(post, list);
+          photos = list;
+        },
         () => undefined,
       );
     };
+    if (knownLists.has(post)) {
+      read();
+      return { destroy: () => undefined };
+    }
     if (typeof IntersectionObserver === 'undefined') {
       read();
       return { destroy: () => undefined };
@@ -61,8 +83,16 @@
   }
 
   function src(node: HTMLImageElement, photo: ChatAttachment): void {
+    const known = knownUrls.get(urlKey(photo));
+    if (known) {
+      node.src = known;
+      return;
+    }
     void source.url(post, photo).then(
-      (url) => (node.src = url),
+      (url) => {
+        knownUrls.set(urlKey(photo), url);
+        node.src = url;
+      },
       () => undefined,
     );
   }
