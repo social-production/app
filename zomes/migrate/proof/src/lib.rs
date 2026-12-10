@@ -261,4 +261,4 @@ fn app_entry(bytes: Vec<u8>) -> Entry {
 pub const ENTRY_INDEX: u8 = 1;
 
 mod chain;
-pub use chain::{action_author, action_origin, action_time, activity_times};
+pub use chain::{action_author, action_origin, action_time, activity_times, author_of};

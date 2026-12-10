@@ -71,3 +71,9 @@ pub fn action_origin(action: &Action) -> ExternResult<Origin> {
         _ => Ok(own),
     }
 }
+
+/// The author of the record at `hash`, as the rules judge it (a carried copy is its
+/// original author's, ADR 0146).
+pub fn author_of(hash: &ActionHash) -> ExternResult<AgentPubKey> {
+    Ok(record_origin(&must_get_valid_record(hash.clone())?)?.author)
+}
