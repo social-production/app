@@ -76,17 +76,16 @@ impl SweetConductorHandle {
         let mut attempt = 0;
         loop {
             attempt += 1;
-            let result = self
-                .0
-                .easy_call_zome(
-                    provenance,
-                    cap_secret,
-                    zome.cell_id().clone(),
-                    zome.name().clone(),
-                    fn_name.clone(),
-                    &payload,
-                )
-                .await;
+            // Boxed, so the retry loop doesn't make every test's call future large.
+            let result = Box::pin(self.0.easy_call_zome(
+                provenance,
+                cap_secret,
+                zome.cell_id().clone(),
+                zome.name().clone(),
+                fn_name.clone(),
+                &payload,
+            ))
+            .await;
             match result {
                 Err(e) if attempt < 3 && format!("{e:?}").contains("BadNonce") => {
                     eprintln!("sweettest: {fn_name} was refused unrun ({e:?}); retrying");
