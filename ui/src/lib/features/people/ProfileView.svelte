@@ -9,9 +9,15 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { acceptedCount, shownRows } from '#lib/domain/follows.ts';
   import { profileHidden } from '#lib/domain/privacy.ts';
-  import { VOUCHES_FOR_FULL, type Person } from '#lib/domain/people.ts';
+  import { VOUCHES_FOR_FULL, type Person, type Standing } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { claimFullStanding, getPerson, pairingOf, vouchFor } from '#lib/services/people.ts';
+  import {
+    claimFullStanding,
+    getPerson,
+    getProfileOnly,
+    pairingOf,
+    vouchFor,
+  } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import BotReviewCard from './BotReviewCard.svelte';
@@ -32,6 +38,8 @@
   let { agent, children }: { agent: string; children?: Snippet | undefined } = $props();
 
   let person = $state<Person>();
+  /** Standing until its reads come back; the hero doesn't show it (it lives in Trust). */
+  const PENDING: Standing = { level: 'Full', founder: false, vouchers: [] };
   let me = $state<Person>();
   let devices = $state(1);
   let busy = $state(false);
@@ -61,6 +69,13 @@
   });
 
   async function load(): Promise<void> {
+    // The name and picture first: standing reads links over the network, which can take a
+    // minute on a slow network, and the page shouldn't wait on it (desktop smoke, 2026-12-10).
+    void getProfileOnly(agent)
+      .then((profile) => {
+        if (!person && profile) person = { agent, profile, standing: PENDING };
+      })
+      .catch(() => undefined);
     try {
       const [p, pairing, mine] = await Promise.all([
         getPerson(agent),

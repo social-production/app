@@ -30,6 +30,11 @@ export async function getPerson(agent: string): Promise<Person> {
   return { agent, profile, standing: toStanding(standing) };
 }
 
+/** Just the profile, which a page can show before standing's network reads come back. */
+export async function getProfileOnly(agent: string): Promise<Profile | null> {
+  return identity<Profile | null>('get_profile', stringToHash(agent));
+}
+
 /** The signed-in person as chats show them. */
 export async function viewer(): Promise<{ agent: string; name: string; paused: boolean }> {
   const person = await getPerson(await myAgent());
