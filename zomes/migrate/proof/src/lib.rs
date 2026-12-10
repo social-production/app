@@ -8,6 +8,10 @@
 //! person, of the same kind of action, whose content is this record's with only hashes
 //! swapped; otherwise the record's own time. A proof that doesn't fit is simply ignored, so it
 //! can never make a record invalid, only judged at its own time.
+//!
+//! A proof may be signed by someone else than the record's writer: a *carried copy* (ADR 0146),
+//! written by a node that brings another person's record across. [`origin`] then gives that
+//! person as the author to judge the record as, with the original time.
 
 use hdi::prelude::*;
 
@@ -90,26 +94,63 @@ impl<'a> Header<'a> {
     }
 }
 
-/// The time to judge a record at: its original's if it carries a fitting proof, else its own.
-pub fn time(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Timestamp> {
+/// Who wrote a record and when, as the rules judge it.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Origin {
+    pub author: AgentPubKey,
+    pub time: Timestamp,
+}
+
+/// The original's author and time if the record carries a fitting proof, else its own.
+pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin> {
+    let own = Origin {
+        author: header.author.clone(),
+        time: header.timestamp,
+    };
     let Some(prev) = header.prev_action else {
-        return Ok(header.timestamp);
+        return Ok(own);
     };
     let Some(proof) = proof_at(prev)? else {
-        return Ok(header.timestamp);
+        return Ok(own);
     };
     Ok(if fits(&proof, header, content)? {
-        proof.action.timestamp()
+        Origin {
+            author: proof.action.author().clone(),
+            time: proof.action.timestamp(),
+        }
     } else {
-        header.timestamp
+        own
     })
+}
+
+/// The time to judge a record at: its original's if it carries a fitting proof, else its own.
+pub fn time(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Timestamp> {
+    Ok(origin(header, content)?.time)
+}
+
+/// The author to judge a record as: the original's (a carried copy, ADR 0146) or its own.
+pub fn author(header: &Header<'_>, content: &Content<'_>) -> ExternResult<AgentPubKey> {
+    Ok(origin(header, content)?.author)
 }
 
 /// The time of a fetched record (its entry or tag is in it).
 pub fn record_time(record: &Record) -> ExternResult<Timestamp> {
+    Ok(record_origin(record)?.time)
+}
+
+/// The author of a fetched record, as the rules judge it.
+pub fn record_author(record: &Record) -> ExternResult<AgentPubKey> {
+    Ok(record_origin(record)?.author)
+}
+
+/// The author and time of a fetched record (its entry or tag is in it).
+pub fn record_origin(record: &Record) -> ExternResult<Origin> {
     let action = record.action();
     let Some(header) = Header::of(action) else {
-        return Ok(action.timestamp());
+        return Ok(Origin {
+            author: action.author().clone(),
+            time: action.timestamp(),
+        });
     };
     let bytes = match record.entry().as_option() {
         Some(Entry::App(bytes)) => Some(bytes.bytes().clone()),
@@ -120,7 +161,7 @@ pub fn record_time(record: &Record) -> ExternResult<Timestamp> {
         (_, Some(bytes)) => Content::Entry(bytes),
         _ => Content::Nothing,
     };
-    time(&header, &content)
+    origin(&header, &content)
 }
 
 /// The time of a record a validator holds as a typed action and its typed entry.
@@ -133,12 +174,32 @@ pub fn entry_time<D, T: Serialize + std::fmt::Debug>(
     time(&Header::typed(action, kind), &Content::Entry(&bytes))
 }
 
+/// The author and time of a record a validator holds as a typed action and its typed entry.
+pub fn entry_origin<D, T: Serialize + std::fmt::Debug>(
+    action: &TypedAction<D>,
+    kind: Kind,
+    entry: &T,
+) -> ExternResult<Origin> {
+    let bytes = encode(entry).map_err(|e| wasm_error!(e))?;
+    origin(&Header::typed(action, kind), &Content::Entry(&bytes))
+}
+
 /// The time of a link a validator holds.
 pub fn link_time(action: &TypedAction<CreateLinkData>) -> ExternResult<Timestamp> {
-    time(
+    Ok(link_origin(action)?.time)
+}
+
+/// The author and time of a link a validator holds.
+pub fn link_origin(action: &TypedAction<CreateLinkData>) -> ExternResult<Origin> {
+    origin(
         &Header::typed(action, Kind::CreateLink),
         &Content::Tag(&action.tag.0),
     )
+}
+
+/// The author and time of a delete or delete-link a validator holds.
+pub fn removal_origin<D>(action: &TypedAction<D>, kind: Kind) -> ExternResult<Origin> {
+    origin(&Header::typed(action, kind), &Content::Nothing)
 }
 
 /// A `MigratedFrom` at `hash`, if that's what the record there is.
@@ -153,10 +214,7 @@ pub fn proof_at(hash: &ActionHash) -> ExternResult<Option<MigratedFrom>> {
     let Ok(proof) = decode::<_, MigratedFrom>(bytes.bytes()) else {
         return Ok(None);
     };
-    Ok(
-        (proof.magic == MAGIC && record.action().author() == proof.action.author())
-            .then_some(proof),
-    )
+    Ok((proof.magic == MAGIC).then_some(proof))
 }
 
 /// Whether the proof is sound by itself: signed by its author, entry matching its hash.
@@ -179,10 +237,7 @@ pub fn sound(proof: &MigratedFrom) -> ExternResult<bool> {
 
 fn fits(proof: &MigratedFrom, header: &Header<'_>, content: &Content<'_>) -> ExternResult<bool> {
     let old = &proof.action;
-    if old.author() != header.author
-        || Kind::of(old) != Some(header.kind)
-        || old.timestamp() > header.timestamp
-    {
+    if Kind::of(old) != Some(header.kind) || old.timestamp() > header.timestamp {
         return Ok(false);
     }
     let same = match (content, &old.data, &proof.entry) {
@@ -205,49 +260,5 @@ fn app_entry(bytes: Vec<u8>) -> Entry {
 /// `MigratedFrom` is the health zome's second entry type.
 pub const ENTRY_INDEX: u8 = 1;
 
-/// Each action of an agent-activity list (oldest first) with the time to judge it at, leaving
-/// out the migration proofs themselves. Only an action right after a proof is fetched again.
-pub fn activity_times(activity: &[AgentActivity]) -> ExternResult<Vec<(Action, Timestamp)>> {
-    let health = dna_info()?
-        .zome_names
-        .iter()
-        .position(|z| z.0 == "health")
-        .and_then(|i| u8::try_from(i).ok());
-    let is_proof = |a: &Action| match &a.data {
-        ActionData::Create(c) => matches!(&c.entry_type, EntryType::App(d)
-            if Some(d.zome_index.0) == health && d.entry_index.0 == ENTRY_INDEX),
-        _ => false,
-    };
-    let mut sorted: Vec<&SignedActionHashed> = activity.iter().map(|a| &a.action).collect();
-    sorted.sort_by_key(|a| a.hashed.content.action_seq());
-    let mut out = Vec::with_capacity(sorted.len());
-    let mut after_proof = false;
-    for signed in sorted {
-        let action = &signed.hashed.content;
-        if is_proof(action) {
-            after_proof = true;
-            continue;
-        }
-        let at = if after_proof {
-            record_time(&must_get_valid_record(signed.as_hash().clone())?)?
-        } else {
-            action.timestamp()
-        };
-        after_proof = false;
-        out.push((action.clone(), at));
-    }
-    Ok(out)
-}
-
-/// The time of a fetched action without its entry: a link (its tag is in the action) or a
-/// delete. Creates and updates need their entry, so they keep their own time here.
-pub fn action_time(action: &Action) -> ExternResult<Timestamp> {
-    let Some(header) = Header::of(action) else {
-        return Ok(action.timestamp());
-    };
-    match &action.data {
-        ActionData::CreateLink(link) => time(&header, &Content::Tag(&link.tag.0)),
-        ActionData::Delete(_) | ActionData::DeleteLink(_) => time(&header, &Content::Nothing),
-        _ => Ok(action.timestamp()),
-    }
-}
+mod chain;
+pub use chain::{action_author, action_origin, action_time, activity_times};

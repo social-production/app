@@ -38,9 +38,9 @@ pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateC
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     match op.flattened::<EntryTypes, LinkTypes>()? {
-        FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
-        | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => {
-            validate_create(&app_entry, action.author())
+        FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, .. })
+        | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, .. }) => {
+            validate_create(&app_entry)
         }
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::Update(OpUpdate::Entry { .. })
@@ -54,18 +54,14 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     }
 }
 
-fn validate_create(
-    entry: &EntryTypes,
-    author: &AgentPubKey,
-) -> ExternResult<ValidateCallbackResult> {
+fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {
     match entry {
-        // Only your own old record proves anything, and it must be signed and whole.
-        EntryTypes::MigratedFrom(proof)
-            if proof.action.author() == author && migrate_proof::sound(proof)? =>
-        {
+        // Your own old record, or someone else's you carry across (ADR 0146): either way it
+        // must be signed by its author and whole.
+        EntryTypes::MigratedFrom(proof) if migrate_proof::sound(proof)? => {
             Ok(ValidateCallbackResult::Valid)
         }
-        EntryTypes::MigratedFrom(_) => invalid("a migration proof must be your own signed record"),
+        EntryTypes::MigratedFrom(_) => invalid("a migration proof must be a signed, whole record"),
         EntryTypes::Heartbeat(beat) if text_ok(&beat.note, NOTE_MAX) => {
             Ok(ValidateCallbackResult::Valid)
         }
