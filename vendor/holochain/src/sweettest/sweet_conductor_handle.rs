@@ -69,16 +69,31 @@ impl SweetConductorHandle {
         I: Serialize + std::fmt::Debug,
         O: serde::de::DeserializeOwned + std::fmt::Debug,
     {
-        self.0
-            .easy_call_zome(
-                provenance,
-                cap_secret,
-                zome.cell_id().clone(),
-                zome.name().clone(),
-                fn_name,
-                payload,
-            )
-            .await
+        // Social Production patch: on a loaded CI runner a call can wait in its conductor
+        // longer than its nonce lives (5 min) and be refused unrun with `BadNonce("Expired")`.
+        // Nothing ran, so sign it again with a fresh nonce (twice at most).
+        let fn_name = fn_name.into();
+        let mut attempt = 0;
+        loop {
+            attempt += 1;
+            let result = self
+                .0
+                .easy_call_zome(
+                    provenance,
+                    cap_secret,
+                    zome.cell_id().clone(),
+                    zome.name().clone(),
+                    fn_name.clone(),
+                    &payload,
+                )
+                .await;
+            match result {
+                Err(e) if attempt < 3 && format!("{e:?}").contains("BadNonce") => {
+                    eprintln!("sweettest: {fn_name} was refused unrun ({e:?}); retrying");
+                }
+                other => return other,
+            }
+        }
     }
 
     /// Intentionally private clone function, only to be used internally
