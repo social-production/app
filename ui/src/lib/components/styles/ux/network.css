@@ -229,6 +229,14 @@
   color: var(--danger, #c8312f);
 }
 
+/* Over the "use at most" limit: Holochain 0.7 keeps whole copies until sharding (ADR 0037). */
+.shell .net-warn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--warning, #b7791f) 14%, transparent);
+  color: var(--ink, inherit);
+}
+
 /* This device's version line and, when a newer version is published, its update button
    (LAUNCH.md §4). */
 .shell .net-update {

@@ -47,6 +47,10 @@ export const part51: Record<string, string> = {
   'Your account lives on a seed node.': 'Ваш аккаунт хранится на seed-узле.',
   'Your own data and spaces you joined are always kept, whatever the limit.':
     'Ваши данные и пространства, в которые вы вступили, хранятся всегда, при любом лимите.',
+  'This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit.':
+    'Этот компьютер хранит больше вашего лимита. Пока сеть маленькая, каждый постоянно включённый узел хранит полную копию; когда их станет около 30, каждый будет хранить долю в пределах своего лимита.',
+  'While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them.':
+    'Пока сеть маленькая, каждый постоянно включённый узел хранит полную копию. Когда их станет около 30, каждый будет хранить долю в пределах своего лимита, а остальное узлы распределят между собой.',
   'a desktop': 'компьютер',
   'bootstrap and relay servers': 'серверов bootstrap и relay',
   'copies of each space (fewest)': 'копий пространства (минимум)',
