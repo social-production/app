@@ -42,7 +42,7 @@ ip-api.com. We don't keep your location. A place you add to a project or event i
 
 ## Camera and microphone
 The camera is used only when you scan a QR code, take a photo to post, or join a video call. The
-microphone is used only in calls and voice messages. Calls go directly between devices where
+microphone is used only in calls. Calls go directly between devices where
 possible.
 
 ## Notifications
