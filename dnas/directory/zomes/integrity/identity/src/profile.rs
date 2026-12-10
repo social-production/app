@@ -34,7 +34,8 @@ pub fn validate_update(
     action: &TypedAction<UpdateData>,
 ) -> ExternResult<ValidateCallbackResult> {
     let original = must_get_action(action.original_action_address.clone())?;
-    if original.action().author() != action.author() {
+    let editor = migrate_proof::entry_origin(action, migrate_proof::Kind::Update, p)?.author;
+    if migrate_proof::action_author(original.action())? != editor {
         return invalid("only the profile's owner can update it");
     }
     validate_fields(p)

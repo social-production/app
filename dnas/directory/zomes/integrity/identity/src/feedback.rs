@@ -24,10 +24,10 @@ pub fn validate_fields(f: &Feedback) -> ExternResult<ValidateCallbackResult> {
 fn is_feedback(hash: Option<ActionHash>) -> ExternResult<Option<AgentPubKey>> {
     let Some(hash) = hash else { return Ok(None) };
     let record = must_get_valid_record(hash)?;
-    Ok(
-        matches!(typed_entry(&record)?, Some(EntryTypes::Feedback(_)))
-            .then(|| record.action().author().clone()),
-    )
+    if !matches!(typed_entry(&record)?, Some(EntryTypes::Feedback(_))) {
+        return Ok(None);
+    }
+    Ok(Some(migrate_proof::record_author(&record)?))
 }
 
 /// The "feedback" anchor links each item from its author; a vote names its voter.
@@ -35,7 +35,9 @@ pub fn validate_listing_link(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
     match is_feedback(action.target_address.clone().into_action_hash())? {
-        Some(author) if &author == action.author() => Ok(ValidateCallbackResult::Valid),
+        Some(author) if author == migrate_proof::link_origin(action)?.author => {
+            Ok(ValidateCallbackResult::Valid)
+        }
         _ => invalid("only a feedback item's author lists it"),
     }
 }
@@ -44,7 +46,7 @@ pub fn validate_vote_link(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
     let voter = action.target_address.clone().into_agent_pub_key();
-    if voter.as_ref() != Some(action.author()) {
+    if voter != Some(migrate_proof::link_origin(action)?.author) {
         return invalid("agents can only vote as themselves");
     }
     if !matches!(action.tag.0.as_slice(), [VOTE_UP | VOTE_DOWN]) {

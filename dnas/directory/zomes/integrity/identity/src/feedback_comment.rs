@@ -23,7 +23,7 @@ fn comment_of(hash: Option<ActionHash>) -> ExternResult<Option<(FeedbackComment,
     let Some(hash) = hash else { return Ok(None) };
     let record = must_get_valid_record(hash)?;
     Ok(match typed_entry(&record)? {
-        Some(EntryTypes::FeedbackComment(c)) => Some((c, record.action().author().clone())),
+        Some(EntryTypes::FeedbackComment(c)) => Some((c, migrate_proof::record_author(&record)?)),
         _ => None,
     })
 }
@@ -49,9 +49,10 @@ pub fn validate_create(c: &FeedbackComment) -> ExternResult<ValidateCallbackResu
 pub fn validate_comment_link(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let writer = migrate_proof::link_origin(action)?.author;
     match comment_of(action.target_address.clone().into_action_hash())? {
         Some((c, author))
-            if &author == action.author()
+            if author == writer
                 && action.base_address.clone().into_action_hash().as_ref() == Some(&c.feedback) =>
         {
             Ok(ValidateCallbackResult::Valid)
@@ -64,7 +65,9 @@ pub fn validate_comment_link(
 pub fn validate_like_link(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(action.author()) {
+    if action.target_address.clone().into_agent_pub_key()
+        != Some(migrate_proof::link_origin(action)?.author)
+    {
         return invalid("agents can only like as themselves");
     }
     if comment_of(action.base_address.clone().into_action_hash())?.is_none() {

@@ -9,14 +9,16 @@ pub fn validate_create(
     v: &Vouch,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if &v.vouchee == action.author() {
+    let origin = crate::create_origin(action, v)?;
+    if v.vouchee == origin.author {
         return invalid("agents cannot vouch for themselves");
     }
-    let at = crate::create_time(action, v)?;
-    if let Some(reason) = not_full(&v.voucher_standing, action.author(), at)? {
+    let at = origin.time;
+    if let Some(reason) = not_full(&v.voucher_standing, &origin.author, at)? {
         return invalid(&format!("voucher: {reason}"));
     }
-    let earlier = crate::earlier_creates(action, UnitEntryTypes::Vouch, VOUCH_CAP_WINDOW_US, at)?;
+    let earlier =
+        crate::earlier_creates(action, UnitEntryTypes::Vouch, VOUCH_CAP_WINDOW_US, &origin)?;
     match check_vouch_cap(&earlier, at.as_micros()) {
         Ok(()) => Ok(ValidateCallbackResult::Valid),
         Err(e) => invalid(&e.to_string()),
@@ -39,7 +41,7 @@ pub(crate) fn not_full(
         StandingProof::Grant(hash) => {
             let record = must_get_valid_record(hash.clone())?;
             let is_grant = matches!(typed_entry(&record)?, Some(EntryTypes::StandingGrant(_)));
-            if !is_grant || record.action().author() != author {
+            if !is_grant || &migrate_proof::record_author(&record)? != author {
                 return Ok(Some("standing proof is not their own grant".into()));
             }
             if migrate_proof::record_time(&record)? >= at {
@@ -56,7 +58,7 @@ pub fn load(hash: &ActionHash) -> ExternResult<Option<(AgentPubKey, Vouch, i64)>
     let Some(EntryTypes::Vouch(vouch)) = typed_entry(&record)? else {
         return Ok(None);
     };
-    let author = record.action().author().clone();
-    let at = migrate_proof::record_time(&record)?.as_micros();
+    let origin = migrate_proof::record_origin(&record)?;
+    let (author, at) = (origin.author, origin.time.as_micros());
     Ok(Some((author, vouch, at)))
 }

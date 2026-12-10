@@ -23,7 +23,7 @@ pub use board::{active_path, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOL
 pub use bot_review::{MARK_BOT, MARK_CLEAR, VOTE_BOT, VOTE_REAL};
 use chain::same_author;
 pub(crate) use chain::{
-    create_time, earlier_creates, invalid, prev_action, prev_action_of, typed_entry,
+    create_origin, earlier_creates, invalid, prev_action, prev_action_of, typed_entry,
 };
 pub use feedback::{FEEDBACK_DESCRIPTION_MAX, VOTE_DOWN, VOTE_UP};
 pub use feedback_comment::{FeedbackComment, FEEDBACK_COMMENT_MAX};
@@ -204,13 +204,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::AgentActivity(OpActivity::CloseChain { action, .. }) => {
             board::validate_close_chain(&prev_action_of(action.prev_action())?)
         }
-        FlatOp::Link(OpLink::DeleteLink {
-            original_action,
-            action,
-            ..
-        }) => same_author(
-            original_action.author(),
-            action.author(),
+        FlatOp::Link(OpLink::DeleteLink { action, .. }) => same_author(
+            &migrate_proof::action_author(
+                must_get_action(action.link_add_address.clone())?.action(),
+            )?,
+            &migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?.author,
             "only the link author can remove it",
         ),
         _ => Ok(ValidateCallbackResult::Valid),
@@ -254,8 +252,8 @@ fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCal
         return invalid("only vouches, device links, covers, notes and blocks can be withdrawn");
     }
     same_author(
-        original.action().author(),
-        action.author(),
+        &migrate_proof::record_author(&original)?,
+        &migrate_proof::removal_origin(action, migrate_proof::Kind::Delete)?.author,
         "only the author can withdraw this",
     )
 }
@@ -272,7 +270,7 @@ fn validate_create_link(
         | LinkTypes::AgentToCover
         | LinkTypes::AgentToComments => {
             let base = action.base_address.clone().into_agent_pub_key();
-            if base.as_ref() == Some(action.author()) {
+            if base == Some(migrate_proof::link_origin(action)?.author) {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid(

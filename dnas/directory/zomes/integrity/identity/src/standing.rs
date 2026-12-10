@@ -7,14 +7,17 @@ pub fn validate_create(
     g: &StandingGrant,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let at = crate::create_time(action, g)?.as_micros();
+    let origin = crate::create_origin(action, g)?;
+    let at = origin.time.as_micros();
     let result = match &g.evidence {
         Evidence::Vouches(hashes) => {
             let Some(facts) = load_vouches(hashes)? else {
                 return invalid("a cited record is not a vouch");
             };
-            check_vouch_evidence(action.author(), &facts, at)
+            check_vouch_evidence(&origin.author, &facts, at)
         }
+        // A carried grant's activity is on its author's old chain, judged there (ADR 0146).
+        Evidence::SteadyActivity if &origin.author != action.author() => Ok(()),
         Evidence::SteadyActivity => {
             let (start, times) = own_chain_times(action, at)?;
             check_steady_activity(start, &times, at)

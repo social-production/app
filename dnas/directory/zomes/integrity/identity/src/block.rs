@@ -16,7 +16,9 @@ pub fn validate_create(
     block: &Block,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if &block.agent == action.author() {
+    // A carried block is its original author's (ADR 0146).
+    let author = migrate_proof::entry_origin(action, migrate_proof::Kind::Create, block)?.author;
+    if block.agent == author {
         return invalid("you can't block yourself");
     }
     Ok(ValidateCallbackResult::Valid)

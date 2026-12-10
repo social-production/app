@@ -72,17 +72,18 @@ pub fn validate_seat(
     let Some(key) = founding_key()? else {
         return crate::invalid("this network gives no founding seats");
     };
-    if action.author() != &key {
+    // A carried seat is still the founding key's own (ADR 0146).
+    let origin = crate::create_origin(action, seat)?;
+    if origin.author != key {
         return crate::invalid("only the founding key gives founding seats");
     }
     if seat.agent == key {
         return crate::invalid("the founding key cannot seat itself");
     }
     let seats = DirectoryProperties::try_from_dna_properties()?.founding_seats;
-    let at = crate::create_time(action, seat)?;
-    let since_start = at.as_micros();
+    let since_start = origin.time.as_micros();
     let unit = crate::UnitEntryTypes::FoundingSeat;
-    let earlier = crate::earlier_creates(action, unit, since_start, at)?;
+    let earlier = crate::earlier_creates(action, unit, since_start, &origin)?;
     if earlier.len() >= seats as usize {
         return crate::invalid("every founding seat is already given");
     }
@@ -94,7 +95,9 @@ pub fn validate_seat_link(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
     match founding_key()? {
-        Some(key) if action.author() == &key => Ok(ValidateCallbackResult::Valid),
+        Some(key) if migrate_proof::link_origin(action)?.author == key => {
+            Ok(ValidateCallbackResult::Valid)
+        }
         _ => crate::invalid("only the founding key lists founding seats"),
     }
 }

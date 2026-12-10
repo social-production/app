@@ -40,19 +40,20 @@ pub fn validate_create(
     if let Err(reason) = check(l) {
         return invalid(&reason);
     }
-    let own_seed = format!("{}.", AgentPubKeyB64::from(action.author().clone()));
+    let origin = crate::create_origin(action, l)?;
+    let own_seed = format!("{}.", AgentPubKeyB64::from(origin.author.clone()));
     if !l.network_seed.starts_with(&own_seed) {
         return invalid("a listing's project must name its author as creator");
     }
-    let at = crate::create_time(action, l)?;
+    let at = origin.time;
     if let Some(proof) = &l.creator_standing {
-        return match not_full(proof, action.author(), at)? {
+        return match not_full(proof, &origin.author, at)? {
             Some(reason) => invalid(&format!("creator: {reason}")),
             None => Ok(ValidateCallbackResult::Valid),
         };
     }
     let window = NEW_PROJECT_WINDOW_US;
-    let earlier = crate::earlier_creates(action, UnitEntryTypes::ProjectListing, window, at)?;
+    let earlier = crate::earlier_creates(action, UnitEntryTypes::ProjectListing, window, &origin)?;
     match check_new_member_project_cap(&earlier, at.as_micros()) {
         Ok(()) => Ok(ValidateCallbackResult::Valid),
         Err(reason) => invalid(&reason),
@@ -65,7 +66,8 @@ pub fn validate_update(
     action: &TypedAction<UpdateData>,
 ) -> ExternResult<ValidateCallbackResult> {
     let original = must_get_valid_record(action.original_action_address.clone())?;
-    if original.action().author() != action.author() {
+    let editor = migrate_proof::entry_origin(action, migrate_proof::Kind::Update, l)?.author;
+    if migrate_proof::record_author(&original)? != editor {
         return invalid("only the project's creator can update its listing");
     }
     let Some(EntryTypes::ProjectListing(before)) = typed_entry(&original)? else {
