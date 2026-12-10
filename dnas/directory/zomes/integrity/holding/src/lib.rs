@@ -96,7 +96,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
             EntryTypes::HoldingBody(b) => validate_body(&b),
-            EntryTypes::Purchasers(p) => purchasers::validate(&p, action.author()),
+            EntryTypes::Purchasers(p) => {
+                let origin = migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &p)?;
+                purchasers::validate(&p, &origin.author)
+            }
         },
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. }) => {
@@ -146,7 +149,8 @@ fn validate_link(
     link_type: LinkTypes,
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let author = action.author();
+    // A carried link is judged as its original author's (ADR 0146).
+    let author = &migrate_proof::link_origin(action)?.author;
     let tag = action.tag.0.as_slice();
     match link_type {
         LinkTypes::Bodies => {
@@ -166,7 +170,7 @@ fn validate_link(
             let record = must_get_valid_record(hash)?;
             match purchasers::typed(&record)? {
                 Some(EntryTypes::Purchasers(p))
-                    if record.action().author() == author
+                    if migrate_proof::record_author(&record)? == *author
                         && AnyLinkableHash::from(p.body.clone()) == action.base_address =>
                 {
                     valid()
@@ -206,7 +210,7 @@ pub fn body_at(hash: &AnyLinkableHash) -> ExternResult<Option<(HoldingBody, Agen
     };
     let record = must_get_valid_record(hash)?;
     Ok(match purchasers::typed(&record)? {
-        Some(EntryTypes::HoldingBody(b)) => Some((b, record.action().author().clone())),
+        Some(EntryTypes::HoldingBody(b)) => Some((b, migrate_proof::record_author(&record)?)),
         _ => None,
     })
 }

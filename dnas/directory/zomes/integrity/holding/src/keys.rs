@@ -33,8 +33,10 @@ pub fn validate(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCa
     let Some(to) = action.target_address.clone().into_agent_pub_key() else {
         return invalid("a sealed key is for a purchaser");
     };
+    // A carried key is its original sealer's (ADR 0146).
+    let author = migrate_proof::link_origin(action)?.author;
     match list_at(&action.base_address)? {
-        Some(list) if list.contains(action.author()) && list.contains(&to) => valid(),
+        Some(list) if list.contains(&author) && list.contains(&to) => valid(),
         Some(_) => invalid("purchasers seal the key to purchasers"),
         None => invalid("a sealed key hangs from a body or its purchaser change"),
     }
