@@ -116,7 +116,7 @@ async fn install(runtime: &Runtime, id: &str, apps: &[AppInfo]) -> anyhow::Resul
 
 /// The gateway's integrity version (`services/gateway/src/node/bundle.rs`): first 8 hex of
 /// sha256 over the sorted DNA hashes, so the archivist changes only with integrity.
-async fn integrity_version() -> anyhow::Result<String> {
+pub(crate) async fn integrity_version() -> anyhow::Result<String> {
     static VERSION: OnceLock<String> = OnceLock::new();
     if let Some(v) = VERSION.get() {
         return Ok(v.clone());

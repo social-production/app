@@ -10,6 +10,7 @@ mod coordinators;
 mod feed;
 mod helping;
 mod keystore;
+mod migrating;
 mod network;
 mod nodes;
 mod pay;
@@ -26,7 +27,6 @@ use tauri_plugin_hc::{
     HolochainExt, HolochainPluginConfig, WindowOptions, EVENT_READY, EVENT_SETUP_FAILED,
 };
 
-const APP_ID: &str = "social-production";
 /// The hApp is compiled in, so the app needs no download (build it first: scripts/build-happ.sh).
 const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 

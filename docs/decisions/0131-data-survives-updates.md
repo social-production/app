@@ -107,7 +107,7 @@ clone. All three change in a new network. The migration therefore:
   are counted. Scenario `migrate_driver.rs`: a second run finishes what waited, and nothing
   moves twice.
 
-**Still to build:** wiring the driver in. Today a version change deletes the old apps (seed:
+**Still to build (done 2026-12-10, below):** wiring the driver in. Today a version change deletes the old apps (seed:
 `release.rs::remove_stale_apps`; desktop: the person's app has one fixed id), which would throw
 away the data before it moves. At the launch reset the old apps stay for 30 days beside the
 new, and every start runs `migrate_cell` for each pair of cells (the seed for each hosted
@@ -144,3 +144,22 @@ driver should write so the old chain says where it went.
 - Scenario `migrate_time.rs`: Bob takes a role before an activity ends; both move after it ended;
   the role moves (it would be refused at its new time).
 
+
+## Wired in (2026-12-10): seed and desktop move accounts on start
+- **Seed** (`services/gateway/src/node/migrating.rs`): after warm-up, every hosted person's app of
+  another hApp version that is still enabled gets an app on this version for the same agent,
+  the same clones (same network seed and properties), and `migrate_cell` for every cell pair;
+  two passes, so a record waiting on someone later in the first pass moves in the second. An
+  old app with nothing waiting is disabled (it stops running, its data stays).
+  `release.rs::remove_stale_apps` removes a person's old app only 30 days after their new one
+  was installed.
+- **Desktop** (`native/src/migrating.rs`): the person's app id now names its integrity version
+  (`social-production-<v>`, like the archivist's). On the first start of a new version the
+  account is installed again for the same agent (no restore: a new network has no history
+  yet), and every start moves what is still on older versions in the background, disables
+  what is done and removes old apps after 30 days.
+- **The launch itself starts clean**: the seed's `wipe::GENERATION` is bumped to `launch`, and
+  the desktop removes the pre-launch unversioned `social-production` app. So test data does not
+  move to the launch network; every later update moves data.
+- Not yet tested end to end on a running seed or desktop: `migrate_driver.rs` covers
+  `migrate_cell`; the install, clone and disable steps around it are new.

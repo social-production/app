@@ -19,7 +19,7 @@ use tokio::sync::Mutex;
 use tokio::time::Instant;
 
 use crate::archivist::{provisioned, OnDevice};
-use crate::APP_ID;
+use crate::migrating::app_id;
 
 const WAIT: Duration = Duration::from_secs(4);
 /// The whole ask, finding desktops included.
@@ -49,16 +49,17 @@ pub async fn ask_desktops(
 /// The person's own agent and directory cell on this device.
 pub(crate) async fn person(app: &AppHandle) -> anyhow::Result<(OnDevice, CellId)> {
     let runtime = app.holochain()?.try_runtime()?;
+    let id = app_id().await?;
     let info = runtime
         .list_apps()
         .await?
         .into_iter()
-        .find(|a| a.installed_app_id == APP_ID)
+        .find(|a| a.installed_app_id == id)
         .ok_or_else(|| anyhow!("no account on this device"))?;
     let directory = provisioned(&info, "directory")?;
     let person = OnDevice {
         runtime,
-        app_id: APP_ID.into(),
+        app_id: id,
         agent: info.agent_pub_key.clone(),
     };
     Ok((person, directory))
@@ -95,7 +96,7 @@ async fn ask(app: &AppHandle, route: &str, query: String) -> anyhow::Result<Opti
     }
     let mut signals = person
         .runtime
-        .subscribe_to_app_signals(APP_ID.into())
+        .subscribe_to_app_signals(person.app_id.clone())
         .await?;
     let id: u64 = rand::random();
     let input = AskInput {

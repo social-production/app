@@ -11,8 +11,9 @@ use holochain_types::app::AppStatus;
 use tauri::{AppHandle, WebviewWindow};
 use tauri_plugin_hc::{HolochainExt, Runtime};
 
+use crate::migrating::app_id;
 use crate::retire::Retirement;
-use crate::{APP_ID, HAPP};
+use crate::HAPP;
 
 const POLL: Duration = Duration::from_millis(500);
 
@@ -25,6 +26,8 @@ pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool
     let Some(info) = find(&runtime).await? else {
         return Ok(false);
     };
+    // After an update that changed the network: move what is still on the old one (ADR 0131).
+    tauri::async_runtime::spawn(crate::migrating::move_records(runtime.clone()));
     Box::pin(refresh(&runtime, &info)).await;
     Box::pin(bind(&app, &window)).await?;
     Ok(true)
@@ -106,8 +109,11 @@ pub async fn sign_out(app: AppHandle, window: WebviewWindow) -> Result<(), Strin
     Box::pin(plugin.rebind_window(window.label(), None))
         .await
         .map_err(text)?;
-    if find(&runtime).await?.is_some() {
-        runtime.uninstall_app(APP_ID.into()).await.map_err(text)?;
+    if let Some(app) = find(&runtime).await? {
+        runtime
+            .uninstall_app(app.installed_app_id)
+            .await
+            .map_err(text)?;
     }
     Ok(())
 }
@@ -136,16 +142,24 @@ fn agent_of(seed: &[u8; 32]) -> Result<AgentPubKey, String> {
     Ok(AgentPubKey::from_raw_32(public.to_vec()))
 }
 
+/// The person's app for this version; on the first start after an update that changed the
+/// network, the account is carried over from the previous version (ADR 0131).
 async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
+    let id = app_id().await.map_err(text)?;
     let apps = runtime.list_apps().await.map_err(text)?;
-    Ok(apps.into_iter().find(|app| app.installed_app_id == APP_ID))
+    if let Some(app) = apps.iter().find(|app| app.installed_app_id == id) {
+        return Ok(Some(app.clone()));
+    }
+    Box::pin(crate::migrating::carry_over(runtime, &apps))
+        .await
+        .map_err(text)
 }
 
 async fn install(runtime: &Runtime, agent: &AgentPubKey, restore: bool) -> Result<(), String> {
     let payload = InstallAppPayload {
         source: AppBundleSource::Bytes(HAPP.to_vec().into()),
         agent_key: Some(agent.clone()),
-        installed_app_id: Some(APP_ID.into()),
+        installed_app_id: Some(app_id().await.map_err(text)?),
         network_seed: None,
         roles_settings: None,
         ignore_genesis_failure: false,
@@ -166,12 +180,18 @@ async fn settle(runtime: &Runtime) -> Result<(), String> {
         match app.status {
             AppStatus::Enabled => return Ok(()),
             AppStatus::Disabled(_) => {
-                runtime.enable_app(APP_ID.into()).await.map_err(text)?;
+                runtime
+                    .enable_app(app.installed_app_id)
+                    .await
+                    .map_err(text)?;
             }
             AppStatus::AwaitingRestore => tokio::time::sleep(POLL).await,
             AppStatus::Unrecoverable(_, reason) => {
                 log::warn!("restore failed for good: {reason:?}");
-                runtime.uninstall_app(APP_ID.into()).await.map_err(text)?;
+                runtime
+                    .uninstall_app(app.installed_app_id)
+                    .await
+                    .map_err(text)?;
                 return Err("This account can't be restored: the network holds proof that it was used on two devices at once.".into());
             }
             AppStatus::AwaitingMemproofs => {
@@ -192,7 +212,8 @@ async fn refresh(runtime: &Runtime, info: &AppInfo) {
 /// app id is empty again, and only the rebind event sets it.
 async fn bind(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
     let plugin = app.holochain().map_err(text)?;
-    Box::pin(plugin.rebind_window(window.label(), Some(APP_ID.into())))
+    let id = app_id().await.map_err(text)?;
+    Box::pin(plugin.rebind_window(window.label(), Some(id)))
         .await
         .map_err(text)
 }
