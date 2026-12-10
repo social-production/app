@@ -107,7 +107,7 @@ async fn a_role_taken_before_the_end_survives_a_migration_after_it() {
         online: false,
         place: "Shed".into(),
         meeting_url: None,
-        note: String::new(),
+        note: "Weeding the beds".into(),
         plan_stage: None,
         roles,
     };
