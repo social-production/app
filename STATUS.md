@@ -11,18 +11,20 @@ and continue from Next."
 ## Update (2026-12-10, Melbourne): records carried for people who never return (ADR 0146, `claude/carry-reads`, launch reset, not merged)
 - Owner: "that should be built now". After a rule update, the first node back carries everyone
   else's records across as signed copies, still theirs; private chats by their members.
-- Branches: `claude/launch-migrate` (moved records keep their time) → `claude/migrate-drive`
-  (seed/desktop run the move on start; every integrity rule reads the original author;
-  `archive::carry_cell`) → `claude/carry-reads` (coordinators show the original author and
-  time through the new `migrate_origin` crate). Merge `claude/carry-reads` into
-  `claude/launch-dna` once its scenarios pass.
-- Checked: clippy -D warnings on all five integrity zomes, all coordinators, archive, gateway
-  and native. Scenarios on `claude/migrate-drive`: `migrate_carry` (new: Ann never updates,
-  Bob's node carries her bug and heartbeat, his comment attaches, Ann's later run writes
-  nothing), `migrate`, `migrate_driver`, `migrate_time`: all pass.
-- Not yet: a scenario with a private chat and a cloned project; a real seed/desktop update end
-  to end; the full scenario suite on the new rules (the detached run on `claude/launch-dna`
-  died with the container); new DNA hashes to record.
+- Merged into `claude/launch-dna` (fast-forward, still unmerged to main until "launch").
+  Pieces: moved records keep their time (ADR 0131); seed and desktop run the move on start;
+  every integrity rule reads the original author; `archive::carry_cell` carries everyone
+  reachable; coordinators show the original author and time (`migrate_origin`).
+- Checked: clippy -D warnings on all integrity zomes, coordinators, archive, gateway, native.
+  Scenarios pass: `migrate_carry` (new: Ann never updates; Bob's node carries her bug and
+  heartbeat; his comment attaches; Ann's later run writes nothing), `migrate`,
+  `migrate_driver`, `migrate_time`, `feedback`, `feedback_comments`, `messages`, `projects`.
+- Launch DNA hashes now: directory uhC0k3mQJzRoh0OxNnIBR2At4dJPGCeaImlVq5i_19x9MQBMemTh2,
+  project uhC0khgI05FuJ4nheDexD0o_7a_LLxM8r_JUq7DpA4WIE5RtTfJxb,
+  conversation uhC0kHtSsRQLeQhjFWkIltKToUfjj6mQQ0JilU_AP2spAlVoFxJPx.
+- Running: the full scenario suite on this branch in 8 batches (detached).
+- Not yet: a scenario carrying a private chat and a cloned project; a real seed/desktop update
+  end to end.
 
 ## Update (2026-12-09, 11:24 pm Melbourne): PR #458 merged and live (requests tab, device linking, log-in fix)
 - Live smoke after the seed redeployed: the feed loads at 390 px, `/link-device` shows a three-word code from the live seed, no page errors; `/readyz` conductor up; `badge-96.v1.png` and the new `sw.js` served. The owner's Android app needs a reopen to pick up the new service worker (notification icon).
