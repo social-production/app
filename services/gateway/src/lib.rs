@@ -73,7 +73,8 @@ pub async fn serve(
     Ok(())
 }
 
-/// After start: compile the zomes, swap in new coordinators, then keep the archivist
+/// After start: compile the zomes, swap in new coordinators, move hosted accounts after an
+/// integrity change, then keep the archivist
 /// joining new projects and refreshing the feed index.
 async fn background(node: node::Node, happ: std::path::PathBuf) {
     let started = std::time::Instant::now();
@@ -87,6 +88,19 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
     match node.update_coordinators().await {
         Ok(cells) => tracing::info!(cells, "coordinators up to date"),
         Err(e) => tracing::warn!(error = %e, "coordinator update failed"),
+    }
+    // After an integrity change: hosted accounts move to the new network (ADR 0131).
+    match Box::pin(node.migrate_hosted(&happ)).await {
+        Ok(m) if m.accounts > 0 => tracing::info!(
+            accounts = m.accounts,
+            finished = m.finished,
+            moved = m.cells.moved,
+            waiting = m.cells.waiting,
+            refused = m.cells.refused,
+            "hosted accounts migrated"
+        ),
+        Ok(_) => {}
+        Err(e) => tracing::warn!(error = %e, "migration of hosted accounts failed"),
     }
     let mut last = usize::MAX;
     for round in 0_u64.. {

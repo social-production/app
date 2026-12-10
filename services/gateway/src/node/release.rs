@@ -3,13 +3,15 @@
 //! cells. Reinstalling instead would re-run genesis on an existing chain.
 
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
-use holochain::prelude::DnaHash;
+use holochain::prelude::{DnaHash, Timestamp};
 use holochain_types::app::{AppStatus, CoordinatorSource, UpdateCoordinatorsPayload};
 
 use super::Node;
 
 impl Node {
-    /// Remove hosted apps of other hApp versions (old networks) so their cells stop running.
+    /// Remove apps of other hApp versions (old networks). A person's old app stays for 30 days
+    /// after their app on this version was installed, so `migrate_hosted` can move their
+    /// records and nothing is lost if a move has to be tried again (ADR 0131).
     pub async fn remove_stale_apps(&self) -> anyhow::Result<usize> {
         let AdminResponse::AppsListed(apps) = self
             .admin(AdminRequest::ListApps {
@@ -20,11 +22,23 @@ impl Node {
             return Ok(0);
         };
         let suffix = format!("-{}", self.happ_version);
+        let now = Timestamp::now();
+        // When each person's app on this version was installed.
+        let current: std::collections::HashMap<_, _> = apps
+            .iter()
+            .filter(|a| a.installed_app_id.starts_with("person-"))
+            .filter(|a| a.installed_app_id.ends_with(&suffix))
+            .map(|a| (a.agent_pub_key.clone(), a.installed_at))
+            .collect();
         let mut removed = 0;
         for app in apps {
             let id = app.installed_app_id;
-            let hosted = id.starts_with("person-") || id.starts_with("archivist-");
-            let stale = hosted && !id.ends_with(&suffix);
+            let old = !id.ends_with(&suffix);
+            let person_done = id.starts_with("person-")
+                && current
+                    .get(&app.agent_pub_key)
+                    .is_some_and(|at| kept_long_enough(*at, now));
+            let stale = old && (person_done || id.starts_with("archivist-"));
             if stale || id == "sp-demo" || id.starts_with("warmup-") {
                 self.admin(AdminRequest::UninstallApp {
                     installed_app_id: id,
@@ -126,5 +140,31 @@ impl Node {
             }
         }
         Ok(updated)
+    }
+}
+
+/// How long a person's old app is kept beside their new one (ADR 0131).
+const KEEP_OLD_MICROS: i64 = 30 * 24 * 60 * 60 * 1_000_000;
+
+fn kept_long_enough(new_installed: Timestamp, now: Timestamp) -> bool {
+    now.as_micros() - new_installed.as_micros() >= KEEP_OLD_MICROS
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{kept_long_enough, Timestamp, KEEP_OLD_MICROS};
+
+    #[test]
+    fn old_apps_stay_thirty_days_after_the_new_one() {
+        let at = Timestamp::from_micros(1_000);
+        let day = KEEP_OLD_MICROS / 30;
+        assert!(!kept_long_enough(
+            at,
+            Timestamp::from_micros(1_000 + 29 * day)
+        ));
+        assert!(kept_long_enough(
+            at,
+            Timestamp::from_micros(1_000 + 30 * day)
+        ));
     }
 }
