@@ -4,7 +4,7 @@
 
 use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
-use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch};
+use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};
 
 /// The conversation integrity zome's `Admission`, signed over `(seed, joiner)`.
 #[derive(Serialize, Deserialize, Debug, Clone)]
@@ -83,4 +83,74 @@ pub async fn chat_network(
     }
     conductors.exchange_peer_info().await;
     (cells, seed)
+}
+
+/// The conversation DNA's properties plus a release name: a second network for the same chat.
+#[derive(Serialize, Debug)]
+struct Release {
+    kind: String,
+    release: String,
+}
+
+/// One chat on two conversation networks, before and after a reset (ADR 0131/0146): the same
+/// agents and seed, the new DNA set apart by its properties. Returns (old chats, new chats).
+pub async fn chat_before_and_after(
+    conductors: &mut SweetConductorBatch,
+    kind: &str,
+) -> (Vec<SweetCell>, Vec<SweetCell>) {
+    let mut agents = Vec::new();
+    for i in 0..conductors.len() {
+        agents.push(SweetAgents::one(conductors[i].keystore()).await);
+    }
+    let creator = agents[0].clone();
+    let seed = format!(
+        "{}.{kind}.abcdefghijklmnopqrstuv",
+        AgentPubKeyB64::from(creator.clone())
+    );
+    let old = super::load_dna("conversation").await;
+    let props = Release {
+        kind: "conversation".into(),
+        release: "after".into(),
+    };
+    let new = SweetDnaFile::from_bundle_with_overrides(
+        &super::dna_path("conversation"),
+        DnaModifiersOpt::none().with_properties(SerializedBytes::from(UnsafeBytes::from(
+            ExternIO::encode(props).expect("props").0,
+        ))),
+    )
+    .await
+    .expect("new conversation dna");
+    let (mut before, mut after) = (Vec::new(), Vec::new());
+    for (i, agent) in agents.into_iter().enumerate() {
+        let proof = if i == 0 {
+            None
+        } else {
+            Some(admission(conductors, 0, &creator, &seed, &agent).await)
+        };
+        for (app, dna, cells) in [("old", &old, &mut before), ("new", &new, &mut after)] {
+            conductors[i]
+                .setup_app_for_agent(app, agent.clone(), std::slice::from_ref(dna))
+                .await
+                .expect("install app");
+            let clone = conductors[i]
+                .create_clone_cell(
+                    &app.to_string(),
+                    CreateCloneCellPayload {
+                        role_name: dna.dna_hash().to_string(),
+                        modifiers: DnaModifiersOpt::none().with_network_seed(seed.clone()),
+                        membrane_proof: proof.clone(),
+                        name: Some("chat".into()),
+                    },
+                )
+                .await
+                .expect("join the chat");
+            cells.push(
+                conductors[i]
+                    .get_sweet_cell(clone.cell_id)
+                    .expect("chat cell"),
+            );
+        }
+    }
+    conductors.exchange_peer_info().await;
+    (before, after)
 }
