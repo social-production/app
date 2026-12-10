@@ -47,14 +47,27 @@ counted again on the new network, where a vote was allowed anyway. What remains 
 (for example a back-dated role on an activity that ended). Recorded here so it is not
 mistaken for a guarantee.
 
-## Building it (in order)
-1. `migrate_proof::author` and carried-copy detection; unit tests.
-2. Every integrity rule reads `author` (about 160 places in 5 zomes); scenarios unchanged.
-3. `export_held`: a coordinator function that pages the public records a node holds for a
-   space (by the links each space already has), and the private ones for a member.
-4. `archive::carry_space`, run by the seed and desktops after their own migration.
-5. Reads show the original author (about 40 places in coordinators).
-6. Scenario: Ann founds a project, Bob comments and votes, Ann never updates; after the reset
-   Bob's node carries Ann's project and Bob's own things attach to it.
+## As built (2026-12-10)
+- **Rules:** `migrate_proof::{origin, entry_origin, app_origin, link_origin, removal_origin,
+  record_origin, author_of}` give every integrity rule the original author and time; all five
+  zomes read them. Rules that count the author's own chain (vouch and project caps, founding
+  seats, steady activity, the hourly active link) skip a carried copy: it was held to them on
+  its author's old chain, and the carrier's chain says nothing about the author's.
+- **Which copy wins:** `resolve` prefers the author's own move; otherwise the earliest carried
+  copy, and a carrier's old → new link only counts when the new record really sits right after
+  a proof of that old action. So nobody can point someone else's old record at their own.
+- **Finding records:** the migrate coordinator's `chain_of` reads anyone's chain on the old
+  network (`get_agent_activity`), and `link_authors` names who linked from a hash.
+  `archive::carry_cell` walks outwards from one's own chain (people named in records, people
+  who linked from what records point at), up to 5 000 people a run, and writes each chain
+  through `import_own`, three passes so cross-references settle. The seed runs it once per
+  network per start after moving its hosted accounts; the desktop after moving its own.
+- **Reads:** coordinators read authors and times through `migrate_origin` (`get_links`,
+  `author`, `time`, `origin`, `action`). Each check costs one more local lookup per record.
+- **Test:** `tests/scenarios/tests/migrate_carry.rs`: Ann reports a bug and Bob comments; only
+  Bob updates; his node carries Ann's bug and heartbeat, his comment attaches, and when Ann
+  comes back later her run writes nothing.
+
+Not yet: a scenario with a private chat and a cloned project (the code is the same path).
 
 This changes integrity, so it ships with the launch reset.
