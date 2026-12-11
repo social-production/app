@@ -216,11 +216,42 @@ fn follow(map: &mut HashMapping, old: &ActionHash) -> ExternResult<Option<Action
     if let Some(new) = map.get(old.get_raw_39()) {
         return Ok(Some(ActionHash::from_raw_39(new.to_vec())));
     }
-    let found = proof::moved_to(old)?;
+    let found = match proof::moved_to(old)? {
+        Some(new) => Some(new),
+        None => moved_elsewhere(old),
+    };
     if let Some(new) = &found {
         map.insert(old.get_raw_39(), new.get_raw_39());
     }
     Ok(found)
+}
+
+/// Networks whose records others point at across networks: a directory listing names its
+/// project's space, which moved in the commons (the app's `project` role).
+const OTHER_ROLES: [&str; 2] = ["project", "directory"];
+
+/// `old`'s new hash as another network of this app knows it (`None` if none does, or the
+/// app has no such role, as in a carrier's own single-network app).
+fn moved_elsewhere(old: &ActionHash) -> Option<ActionHash> {
+    OTHER_ROLES.into_iter().find_map(|role| {
+        let response = call(
+            CallTargetCell::OtherRole(role.into()),
+            ZomeName::from("migrate"),
+            "resolve".into(),
+            None,
+            vec![old.clone()],
+        )
+        .ok()?;
+        match response {
+            ZomeCallResponse::Ok(io) => io
+                .decode::<Vec<Option<ActionHash>>>()
+                .ok()?
+                .into_iter()
+                .next()
+                .flatten(),
+            _ => None,
+        }
+    })
 }
 
 /// The `MigratedFrom` a record holds, if it is one (from an earlier migration).

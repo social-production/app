@@ -2,9 +2,9 @@
 //! another member, with its creator and title intact. Found by the local-seed update test:
 //! reading a moved charter looked up its proof with a strict fetch that aborted the call.
 
+use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetAgents, SweetConductorBatch};
-use holo_hash::AgentPubKeyB64;
 use serde::{Deserialize, Serialize};
 
 mod common;
@@ -71,14 +71,20 @@ async fn a_moved_project_opens_for_its_members() {
         .call(&before[0].zome("project"), "create_charter", charter())
         .await;
     await_consistency(&before).await.expect("consistency");
-    let _: () = conductors[1].call(&before[1].zome("project"), "join", ()).await;
+    let _: () = conductors[1]
+        .call(&before[1].zome("project"), "join", ())
+        .await;
     await_consistency(&before).await.expect("consistency");
 
     for i in 0..2 {
         let mine = export(&conductors, i, &before[i]).await;
         let records = mine.records.clone();
         let report = Box::pin(import(&conductors, i, &after[i], &mine, records, &dnas)).await;
-        assert!(report.waiting.is_empty(), "agent {i} waits on {:?}", report.waiting);
+        assert!(
+            report.waiting.is_empty(),
+            "agent {i} waits on {:?}",
+            report.waiting
+        );
         assert!(!report.moved.is_empty(), "agent {i} moved nothing");
         await_consistency(&after).await.expect("consistency");
     }
@@ -89,7 +95,10 @@ async fn a_moved_project_opens_for_its_members() {
             .call(&after[i].zome("project"), "get_project", ())
             .await;
         assert_eq!(seen.creator, agents[0], "agent {i} sees Ann as the creator");
-        assert_eq!(seen.charter.map(|c| c.title).as_deref(), Some("Tool library"));
+        assert_eq!(
+            seen.charter.map(|c| c.title).as_deref(),
+            Some("Tool library")
+        );
         assert_eq!(seen.members.len(), 2, "agent {i} sees both members");
     }
     common::shut_down(conductors).await;

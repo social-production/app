@@ -33,7 +33,11 @@ impl Node {
     pub async fn migrate_hosted(&self, happ: &Path) -> anyhow::Result<Migration> {
         let mut total = Migration::default();
         let mut carried: HashSet<DnaHash> = HashSet::new();
-        for _ in 0..2 {
+        for round in 0..4 {
+            if round > 0 {
+                // Let the moves just made (other people's, other networks') reach this node.
+                tokio::time::sleep(std::time::Duration::from_secs(15)).await;
+            }
             let mut pass = Migration::default();
             for old in self.unfinished_old_apps().await? {
                 pass.accounts += 1;

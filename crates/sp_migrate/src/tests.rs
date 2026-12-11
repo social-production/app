@@ -117,3 +117,50 @@ fn same_but_hashes_allows_only_swapped_hashes() {
     assert!(!super::same_but_hashes(&old, &kind_changed));
     assert!(!super::same_but_hashes(&old, &old[1..]));
 }
+
+/// A listing-like entry naming a space in its network seed: `<agent>.space.<action hash>`.
+fn seed_entry(agent: &[u8], space: &[u8]) -> Vec<u8> {
+    let text = [
+        super::text::encode(agent),
+        b".space.".to_vec(),
+        super::text::encode(space),
+    ]
+    .concat();
+    let mut e = vec![0x91, 0xd9, u8::try_from(text.len()).expect("short seed")];
+    e.extend(text);
+    e
+}
+
+#[test]
+fn text_hashes_round_trip() {
+    let h = hash(ACTION, 7);
+    let text = super::text::encode(&h);
+    assert_eq!(text.len(), super::text::TEXT_LEN);
+    assert!(text.starts_with(b"uhCkk"));
+    assert_eq!(super::text::decode(&text), Some(h));
+    assert_eq!(
+        super::text::decode(b"uhCkk not a hash at all, just words here......."),
+        None
+    );
+}
+
+#[test]
+fn hashes_written_as_text_are_swapped_and_waited_for() {
+    let (agent, old, new) = (hash(AGENT, 1), hash(ACTION, 2), hash(ACTION, 3));
+    let before = seed_entry(&agent, &old);
+    let waiting = HashMapping::new().swap(&before);
+    assert_eq!(
+        waiting.waiting,
+        vec![old.clone()],
+        "the space must move first"
+    );
+    let mut map = HashMapping::new();
+    map.insert(&old, &new);
+    let after = map.swap(&before);
+    assert!(after.waiting.is_empty());
+    assert_eq!(after.bytes, seed_entry(&agent, &new));
+    assert!(super::same_but_hashes(&before, &after.bytes));
+    // The agent in the seed must stay: swapping it is not "only hashes".
+    let other = seed_entry(&hash(AGENT, 9), &new);
+    assert!(!super::same_but_hashes(&before, &other));
+}

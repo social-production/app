@@ -86,7 +86,17 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
         if !matches!(old.status, AppStatus::Enabled) {
             continue;
         }
-        let report = Box::pin(move_app(runtime, old, current.clone(), members_only, &[])).await?;
+        let mut report = CellReport::default();
+        for round in 0..3 {
+            if round > 0 {
+                // A project's listing waits for the project, which moves in another network.
+                tokio::time::sleep(std::time::Duration::from_secs(15)).await;
+            }
+            report = Box::pin(move_app(runtime, old, current.clone(), members_only, &[])).await?;
+            if report.waiting == 0 {
+                break;
+            }
+        }
         log::info!("migrated {}: {report:?}", old.installed_app_id);
         if report.waiting == 0 && report.refused == 0 {
             runtime.disable_app(old.installed_app_id.clone()).await?;
