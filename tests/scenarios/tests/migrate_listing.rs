@@ -84,8 +84,45 @@ async fn a_listing_names_its_projects_new_space() {
     let mut net = Net::with_charter(2, 1, "migrate-listing", charter("productive")).await;
     let ann = net.cells[0].1.agent_pubkey().clone();
     let old_space = net.space.clone().expect("a commons space");
+    list(&net, &ann, &old_space).await;
+    net.settle().await;
+
+    let new = new_network(&mut net).await;
+    move_ann(&net, &new).await;
+
+    let found: Vec<Option<ActionHash>> = net.conductors[0]
+        .call(
+            &new[0].1.zome("migrate"),
+            "resolve",
+            vec![old_space.clone()],
+        )
+        .await;
+    let new_space = found
+        .into_iter()
+        .next()
+        .flatten()
+        .expect("the charter moved");
+    let dirs: Vec<SweetCell> = new.iter().map(|c| c.0.clone()).collect();
+    await_consistency(&dirs).await.expect("consistency");
+    let listed: Vec<ListingView> = net.conductors[1]
+        .call(&new[1].0.zome("identity"), "list_projects", ())
+        .await;
+    let seeds: Vec<_> = listed
+        .iter()
+        .map(|l| l.listing.network_seed.clone())
+        .collect();
+    assert_eq!(
+        seeds,
+        vec![seed_of(&ann, &new_space)],
+        "the listing names the new space"
+    );
+    common::shut_down(net.conductors).await;
+}
+
+/// Ann lists her project in the directory, naming its space in the seed.
+async fn list(net: &Net, ann: &AgentPubKey, old_space: &ActionHash) {
     let listing = ListingInput {
-        network_seed: seed_of(&ann, &old_space),
+        network_seed: seed_of(ann, old_space),
         title: "Tool library".into(),
         summary: "Lend tools".into(),
         mode: "productive".into(),
@@ -94,12 +131,13 @@ async fn a_listing_names_its_projects_new_space() {
         phase: String::new(),
         tags: Vec::new(),
     };
-    let _: ActionHash = net.conductors[0]
-        .call(&net.cells[0].0.zome("identity"), "create_listing", listing)
-        .await;
-    net.settle().await;
+    let zome = net.cells[0].0.zome("identity");
+    let call = net.conductors[0].call(&zome, "create_listing", listing);
+    let _: ActionHash = Box::pin(call).await;
+}
 
-    let new = new_network(&mut net).await;
+/// Ann moves her directory (the listing waits), then her project, then the listing again.
+async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
     // Ann's directory moves first: its listing waits for the project's charter.
     let (old_dir, new_dir) = (&net.cells[0].0, &new[0].0);
     let dir_dnas = (old_dir.dna_hash().clone(), new_dir.dna_hash().clone());
@@ -144,32 +182,4 @@ async fn a_listing_names_its_projects_new_space() {
         "still waiting: {:?}",
         second.waiting
     );
-
-    let found: Vec<Option<ActionHash>> = net.conductors[0]
-        .call(
-            &new[0].1.zome("migrate"),
-            "resolve",
-            vec![old_space.clone()],
-        )
-        .await;
-    let new_space = found
-        .into_iter()
-        .next()
-        .flatten()
-        .expect("the charter moved");
-    let dirs: Vec<SweetCell> = new.iter().map(|c| c.0.clone()).collect();
-    await_consistency(&dirs).await.expect("consistency");
-    let listed: Vec<ListingView> = net.conductors[1]
-        .call(&new[1].0.zome("identity"), "list_projects", ())
-        .await;
-    let seeds: Vec<_> = listed
-        .iter()
-        .map(|l| l.listing.network_seed.clone())
-        .collect();
-    assert_eq!(
-        seeds,
-        vec![seed_of(&ann, &new_space)],
-        "the listing names the new space"
-    );
-    common::shut_down(net.conductors).await;
 }

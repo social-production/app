@@ -44,7 +44,7 @@ fn charter() -> Charter {
 #[tokio::test(flavor = "multi_thread")]
 async fn a_moved_project_opens_for_its_members() {
     let mut conductors = SweetConductorBatch::standard(2).await;
-    let agents = vec![
+    let agents = [
         SweetAgents::one(conductors[0].keystore()).await,
         SweetAgents::one(conductors[1].keystore()).await,
     ];
