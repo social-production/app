@@ -80,6 +80,7 @@ async fn a_moved_project_opens_for_its_members() {
         let report = Box::pin(import(&conductors, i, &after[i], &mine, records, &dnas)).await;
         assert!(report.waiting.is_empty(), "agent {i} waits on {:?}", report.waiting);
         assert!(!report.moved.is_empty(), "agent {i} moved nothing");
+        await_consistency(&after).await.expect("consistency");
     }
     await_consistency(&after).await.expect("consistency");
 
