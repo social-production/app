@@ -6,9 +6,12 @@
 //! Each check reads the action before the record (where a proof would be), so reads of
 //! records nobody moved cost one extra local lookup. If that lookup fails the record is shown
 //! as it is, never hidden.
+//!
+//! Lookups here use `get`, never `must_get_*`: in a zome call a failed `must_get_*` aborts the
+//! whole call (the guest can't catch it), so one neighbour not yet moved would break a page.
 
 use hdk::prelude::*;
-use migrate_proof::Origin;
+use migrate_proof::{MigratedFrom, Origin};
 
 /// `get_links`, with each link's author and time its original's.
 pub fn get_links(query: LinkQuery, strategy: GetStrategy) -> ExternResult<Vec<Link>> {
@@ -24,8 +27,8 @@ pub fn get_links(query: LinkQuery, strategy: GetStrategy) -> ExternResult<Vec<Li
 
 /// A link's original author and time, when it is a moved or carried copy.
 fn link_origin(link: &Link) -> Option<Origin> {
-    let signed = must_get_action(link.create_link_hash.clone()).ok()?;
-    let origin = migrate_proof::action_origin(signed.action()).ok()?;
+    let record = get(link.create_link_hash.clone(), GetOptions::default()).ok()??;
+    let origin = migrate_proof::action_origin_by(record.action(), &proof).ok()?;
     (origin.author != link.author || origin.time != link.timestamp).then_some(origin)
 }
 
@@ -44,7 +47,7 @@ pub fn time(record: &Record) -> Timestamp {
 /// Who first wrote `record`, and when.
 #[must_use]
 pub fn origin(record: &Record) -> Origin {
-    migrate_proof::record_origin(record).unwrap_or_else(|_| Origin {
+    migrate_proof::record_origin_by(record, &proof).unwrap_or_else(|_| Origin {
         author: record.action().author().clone(),
         time: record.action().timestamp(),
     })
@@ -54,8 +57,16 @@ pub fn origin(record: &Record) -> Origin {
 /// like hand these back without their records).
 #[must_use]
 pub fn action(action: &Action) -> Origin {
-    migrate_proof::action_origin(action).unwrap_or_else(|_| Origin {
+    migrate_proof::action_origin_by(action, &proof).unwrap_or_else(|_| Origin {
         author: action.author().clone(),
         time: action.timestamp(),
     })
+}
+
+/// The proof at `hash`, if it can be found now; a lookup that fails reads as "no proof".
+fn proof(hash: &ActionHash) -> ExternResult<Option<MigratedFrom>> {
+    Ok(get(hash.clone(), GetOptions::default())
+        .ok()
+        .flatten()
+        .and_then(|record| migrate_proof::proof_in(&record)))
 }

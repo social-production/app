@@ -2,7 +2,7 @@
 
 use hdi::prelude::*;
 
-use crate::{origin, record_origin, Content, Header, Origin, ENTRY_INDEX};
+use crate::{origin_by, proof_at, record_origin, Content, Header, Lookup, Origin, ENTRY_INDEX};
 
 /// Each action of an agent-activity list (oldest first) with the time to judge it at, leaving
 /// out the migration proofs themselves. Only an action right after a proof is fetched again.
@@ -58,6 +58,11 @@ pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
 /// The author and time of a fetched action without its entry: a link or a delete. Creates and
 /// updates need their entry, so they keep their own here.
 pub fn action_origin(action: &Action) -> ExternResult<Origin> {
+    action_origin_by(action, &proof_at)
+}
+
+/// [`action_origin`], finding the proof with `find` (see [`origin_by`]).
+pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origin> {
     let own = Origin {
         author: action.author().clone(),
         time: action.timestamp(),
@@ -66,8 +71,10 @@ pub fn action_origin(action: &Action) -> ExternResult<Origin> {
         return Ok(own);
     };
     match &action.data {
-        ActionData::CreateLink(link) => origin(&header, &Content::Tag(&link.tag.0)),
-        ActionData::Delete(_) | ActionData::DeleteLink(_) => origin(&header, &Content::Nothing),
+        ActionData::CreateLink(link) => origin_by(&header, &Content::Tag(&link.tag.0), find),
+        ActionData::Delete(_) | ActionData::DeleteLink(_) => {
+            origin_by(&header, &Content::Nothing, find)
+        }
         _ => Ok(own),
     }
 }

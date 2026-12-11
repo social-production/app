@@ -103,6 +103,19 @@ pub struct Origin {
 
 /// The original's author and time if the record carries a fitting proof, else its own.
 pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin> {
+    origin_by(header, content, &proof_at)
+}
+
+/// What a proof lookup returns: the `MigratedFrom` at an action hash, if that's what is there.
+pub type Lookup<'f> = &'f dyn Fn(&ActionHash) -> ExternResult<Option<MigratedFrom>>;
+
+/// [`origin`], finding the proof with `find`: validators must get it (`proof_at`); readers
+/// may not find it yet and then show the record as it is (`migrate_origin`).
+pub fn origin_by(
+    header: &Header<'_>,
+    content: &Content<'_>,
+    find: Lookup<'_>,
+) -> ExternResult<Origin> {
     let own = Origin {
         author: header.author.clone(),
         time: header.timestamp,
@@ -110,7 +123,7 @@ pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin
     let Some(prev) = header.prev_action else {
         return Ok(own);
     };
-    let Some(proof) = proof_at(prev)? else {
+    let Some(proof) = find(prev)? else {
         return Ok(own);
     };
     Ok(if fits(&proof, header, content)? {
@@ -145,6 +158,11 @@ pub fn record_author(record: &Record) -> ExternResult<AgentPubKey> {
 
 /// The author and time of a fetched record (its entry or tag is in it).
 pub fn record_origin(record: &Record) -> ExternResult<Origin> {
+    record_origin_by(record, &proof_at)
+}
+
+/// [`record_origin`], finding the proof with `find` (see [`origin_by`]).
+pub fn record_origin_by(record: &Record, find: Lookup<'_>) -> ExternResult<Origin> {
     let action = record.action();
     let Some(header) = Header::of(action) else {
         return Ok(Origin {
@@ -161,7 +179,7 @@ pub fn record_origin(record: &Record) -> ExternResult<Origin> {
         (_, Some(bytes)) => Content::Entry(bytes),
         _ => Content::Nothing,
     };
-    origin(&header, &content)
+    origin_by(&header, &content, find)
 }
 
 /// The time of a record a validator holds as a typed action and its typed entry.
@@ -216,17 +234,22 @@ pub fn removal_origin<D>(action: &TypedAction<D>, kind: Kind) -> ExternResult<Or
 
 /// A `MigratedFrom` at `hash`, if that's what the record there is.
 pub fn proof_at(hash: &ActionHash) -> ExternResult<Option<MigratedFrom>> {
-    let record = must_get_valid_record(hash.clone())?;
+    Ok(proof_in(&must_get_valid_record(hash.clone())?))
+}
+
+/// The `MigratedFrom` in `record`, if that's what it is.
+#[must_use]
+pub fn proof_in(record: &Record) -> Option<MigratedFrom> {
     if !matches!(record.action().data, ActionData::Create(_)) {
-        return Ok(None);
+        return None;
     }
     let Some(Entry::App(bytes)) = record.entry().as_option() else {
-        return Ok(None);
+        return None;
     };
     let Ok(proof) = decode::<_, MigratedFrom>(bytes.bytes()) else {
-        return Ok(None);
+        return None;
     };
-    Ok((proof.magic == MAGIC).then_some(proof))
+    (proof.magic == MAGIC).then_some(proof)
 }
 
 /// Whether the proof is sound by itself: signed by its author, entry matching its hash.
@@ -273,4 +296,6 @@ fn app_entry(bytes: Vec<u8>) -> Entry {
 pub const ENTRY_INDEX: u8 = 1;
 
 mod chain;
-pub use chain::{action_author, action_origin, action_time, activity_times, author_of};
+pub use chain::{
+    action_author, action_origin, action_origin_by, action_time, activity_times, author_of,
+};
