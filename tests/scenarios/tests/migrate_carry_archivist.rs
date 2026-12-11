@@ -75,7 +75,7 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
         people.contains(old[0].agent_pubkey()),
         "Ann is in the directory: {people:?}"
     );
-    let carried = carry_cell(&archivist, from, &archivist, to, &people)
+    let carried = Box::pin(carry_cell(&archivist, from, &archivist, to, &people))
         .await
         .expect("carrying");
     assert!(
@@ -91,7 +91,7 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
     after(&conductors, &new, &new_bug).await;
 
     // A second run (the next start) finds everything there and carries nothing new.
-    let again = carry_cell(&archivist, from, &archivist, to, &people)
+    let again = Box::pin(carry_cell(&archivist, from, &archivist, to, &people))
         .await
         .expect("carrying again");
     assert_eq!((again.moved, again.refused), (0, 0), "{again:?}");
