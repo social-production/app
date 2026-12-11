@@ -105,8 +105,9 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
     }
     // And everything public, carried by the archivist for people who never come back (ADR 0146).
     match Box::pin(node.carry_public(&happ)).await {
-        Ok(c) if c.moved > 0 || c.waiting > 0 => tracing::info!(
+        Ok(c) if c.moved > 0 || c.waiting > 0 || c.already > 0 => tracing::info!(
             carried = c.moved,
+            already = c.already,
             waiting = c.waiting,
             refused = c.refused,
             "public records carried"
