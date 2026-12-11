@@ -8,6 +8,18 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-11, ~1 pm Melbourne): full scenario run on the launch branch passes (`claude/launch-dna`, not merged)
+- All 62 scenario files pass on the launch code (95 tests), including the new `migrate_carry_chat` (one member carries a
+  whole private chat for a member who never returns). `scope_pictures::a_channel_takes_a_picture_and_votes_on_a_new_cover`
+  failed once (cover `None` after the vote) and passed alone: the same flaky timing it has shown on main.
+- Earlier "hangs" (governance, invites, network_software stopped at a 45-min cap) were Cranelift compiling every zome
+  unoptimised on each conductor start (gdb: all threads in cranelift). PR #473 (merged) builds the WASM compiler with
+  `opt-level = 3` in dev: one 3-agent test went from >20 min to 5 min. Tonight's nightly is the first with it and #470.
+- Launch DNA hashes (`hc dna hash`, packed from this branch's zomes): directory `uhC0k3mQJzRoh0OxNnIBR2At4dJPGCeaImlVq5i_19x9MQBMemTh2`,
+  project `uhC0khgI05FuJ4nheDexD0o_7a_LLxM8r_JUq7DpA4WIE5RtTfJxb`, conversation `uhC0kHtSsRQLeQhjFWkIltKToUfjj6mQQ0JilU_AP2spAlVoFxJPx`.
+- Still to do before launch (no owner input): an end-to-end update on a local seed (old → new network, someone who never
+  returns), an archivist `carry_public` scenario, and trying the launch features on a local node.
+
 ## Update (2026-12-10, Melbourne): records carried for people who never return (ADR 0146, `claude/carry-reads`, launch reset, not merged)
 - Owner: "that should be built now". After a rule update, the first node back carries everyone
   else's records across as signed copies, still theirs; private chats by their members.
