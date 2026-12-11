@@ -77,7 +77,9 @@ async fn a_moved_project_opens_for_its_members() {
     for i in 0..2 {
         let mine = export(&conductors, i, &before[i]).await;
         let records = mine.records.clone();
-        let _ = Box::pin(import(&conductors, i, &after[i], &mine, records, &dnas)).await;
+        let report = Box::pin(import(&conductors, i, &after[i], &mine, records, &dnas)).await;
+        assert!(report.waiting.is_empty(), "agent {i} waits on {:?}", report.waiting);
+        assert!(!report.moved.is_empty(), "agent {i} moved nothing");
     }
     await_consistency(&after).await.expect("consistency");
 
