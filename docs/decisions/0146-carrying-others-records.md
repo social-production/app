@@ -70,11 +70,18 @@ mistaken for a guarantee.
   accounts and a person's devices carry only their members-only networks.
 - **Reads:** coordinators read authors and times through `migrate_origin` (`get_links`,
   `author`, `time`, `origin`, `action`). Each check costs one more local lookup per record.
+  These look the proof up with `get`, never `must_get_*`: in a zome call a failed `must_get_*`
+  aborts the whole call and the guest can't catch it, so one neighbour not yet moved broke a
+  whole project page (found by the local-seed update test, 11 Dec). Validation keeps
+  `must_get_valid_record` (`migrate_proof::origin`); reads pass their own lookup
+  (`origin_by`, `record_origin_by`, `action_origin_by`).
 - **Test:** `tests/scenarios/tests/migrate_carry.rs`: Ann reports a bug and Bob comments; only
   Bob updates; his node carries Ann's bug and heartbeat, his comment attaches, and when Ann
   comes back later her run writes nothing.
 
-Not yet: a scenario with a private chat and a cloned project (the code is the same path).
+Also `migrate_carry_chat.rs` (one member carries a whole private chat for one who never
+returns) and `migrate_carry_archivist.rs` (an archivist, who wrote nothing, starts from
+everyone in the old directory).
 
 This changes integrity, so it ships with the launch reset.
 
