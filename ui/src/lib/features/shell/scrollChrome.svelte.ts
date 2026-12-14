@@ -22,6 +22,7 @@ const SLIDING = [
   '/invites',
   '/feedback',
   '/search',
+  '/delete-account',
   '/health',
 ];
 

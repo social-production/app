@@ -42,7 +42,8 @@
     }
   }
 
-  // web's Deactivate account (ADR 0088): the app has no password, so you type your name.
+  // web's Deactivate account (ADR 0088), called Delete account since both app stores require
+  // the word (owner gave the call, 2026-12-14). The app has no password: you type your name.
   let confirmName = $state('');
   let deactivating = $state(false);
   let deactivateError = $state<string>();
@@ -122,7 +123,7 @@
     </SettingPanel>
 
     <SettingPanel
-      label={t('Deactivate account')}
+      label={t('Delete account')}
       value=""
       hint={t('Closes your account for good. Here is exactly what goes and what stays.')}
     >
@@ -142,7 +143,7 @@
             type="button"
             onclick={() => void deactivate()}
           >
-            {deactivating ? t('Deactivating…') : t('Deactivate account')}
+            {deactivating ? t('Deleting…') : t('Delete account')}
           </button>
         </div>
       {/snippet}

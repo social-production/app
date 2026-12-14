@@ -128,7 +128,7 @@
     }
   });
 
-  $effect(() => settleBootSplash(connection.current.status));
+  $effect(() => settleBootSplash(connection.current.status, page.url.pathname));
   $effect(showDeactivatedReason);
   $effect(() => {
     const current = connection.current;
