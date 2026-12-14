@@ -152,20 +152,20 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
     }
 }
 
-/// The Platform channel takes one proposal: an edit of its pins and nothing else (ADR 0129).
-fn platform_pins_only(kind: &ProposalKind) -> Result<(), String> {
+/// The Platform channel's edits (ADR 0129, 0148): its pins, description, picture and cover.
+/// Its name and tags stay fixed (tags use the name), and it has no place.
+fn platform_edits_only(kind: &ProposalKind) -> Result<(), String> {
     match kind {
         ProposalKind::Edit {
             title: None,
-            description: None,
             location: None,
             place: None,
-            picture: None,
-            cover: None,
             tags: None,
-            pins: Some(_),
+            ..
         } => Ok(()),
-        _ => Err("the Platform channel takes only pin changes".into()),
+        _ => Err(
+            "the Platform channel takes only edits of its pins, description and pictures".into(),
+        ),
     }
 }
 
@@ -175,8 +175,8 @@ fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), St
         return Ok(Err("a proposal decides for a space".into()));
     };
     if sp_scope::is_platform(&charter.mode, &charter.title) {
-        // Its pins are the one thing the network decides there (ADR 0129).
-        return Ok(platform_pins_only(&p.kind));
+        // The network decides its pins, description and pictures (ADR 0129, 0148).
+        return Ok(platform_edits_only(&p.kind));
     }
     if let Err(reason) = check_scope_kind(&charter.mode, &p.kind) {
         return Ok(Err(reason));

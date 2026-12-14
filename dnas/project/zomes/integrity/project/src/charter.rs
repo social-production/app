@@ -34,12 +34,12 @@ pub fn validate_anchor(
     }
 }
 
-/// Which spaces have a picture and cover: channels and communities (ADR 0109; the Platform
-/// keeps its globe), and since ADR 0117 projects, services, proposals and events. Help
-/// requests, threads and posts don't.
-pub fn takes_art(mode: &str, title: &str) -> bool {
+/// Which spaces have a picture and cover: channels and communities (ADR 0109; the Platform's
+/// by a network vote since ADR 0148), and since ADR 0117 projects, services, proposals and
+/// events. Help requests, threads and posts don't.
+pub fn takes_art(mode: &str, _title: &str) -> bool {
     if sp_scope::is_scope(mode) {
-        return !sp_scope::is_platform(mode, title);
+        return true;
     }
     mode != sp_help::MODE && !sp_discussion::is_discussion(mode)
 }
@@ -140,8 +140,8 @@ mod tests {
             assert!(!takes_art(mode, "seeds"), "{mode}");
         }
         assert!(
-            !takes_art("channel", "platform"),
-            "the Platform keeps its globe"
+            takes_art("channel", "platform"),
+            "the Platform's picture is voted on (ADR 0148)"
         );
     }
 }
