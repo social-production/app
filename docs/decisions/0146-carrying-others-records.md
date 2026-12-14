@@ -83,4 +83,19 @@ Also `migrate_carry_chat.rs` (one member carries a whole private chat for one wh
 returns) and `migrate_carry_archivist.rs` (an archivist, who wrote nothing, starts from
 everyone in the old directory).
 
+- **Hashes written as text** (14 Dec): a public project's directory listing names its space
+  inside its network seed, as text (`<creator>.space.<charter hash>`). `sp_migrate` swaps a
+  hash written as text (`u` + base64url of its 39 bytes) as well as raw ones, and waits for it
+  the same way; the charter lives on the project network, so `import_own` asks the app's other
+  roles (`resolve` in project and directory) for hashes this network doesn't know.
+  `migrate_listing.rs` checks it.
+- **Retries:** the seed runs up to four rounds 15 s apart, and a desktop three, so a record
+  waiting on someone later in the same start moves in the same start. The log counts only
+  what still waits after the last round, and names each network's moved, already, waiting,
+  dropped and refused.
+- **Checked end to end** (14 Dec): a local seed on version 1, Ann starts a public project and
+  writes in its chat, Bob (not a member) replies; the seed restarts on version 2; the project
+  opens from the feed at its new address and both messages show with their original times.
+  `migrate_listing.rs` also has the same chat as a network test.
+
 This changes integrity, so it ships with the launch reset.
