@@ -108,7 +108,12 @@ jobs:
             ln -sf "$bin/llvm-ranlib" "$RUNNER_TEMP/ndk-shims/$t-ranlib"
           done
           export PATH="$RUNNER_TEMP/ndk-shims:$PATH"
-          npm run tauri -- android build --ci --apk --aab --target aarch64 armv7 x86_64
+          # Maven Central sometimes answers "429 too many requests": try again after a pause.
+          for try in 1 2 3; do
+            npm run tauri -- android build --ci --apk --aab --target aarch64 armv7 x86_64 && break
+            [ "$try" = 3 ] && exit 1
+            echo "Android build failed (try $try), retrying in $((try * 120)) s"; sleep $((try * 120))
+          done
       - name: Collect
         run: |
           mkdir -p out
