@@ -8,6 +8,24 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, ~2 am Melbourne): photos, app-store requirements, private-event loans (owner asleep, gave Claude the calls)
+- **Photos (PR #474, merged ~1:30 am, no reset):** the feed holds back each post until its first
+  photos have decoded (up to 6 s), so text and photos arrive together and no alt text flashes;
+  in the full-screen viewer a tap hides the count, close button, strip and caption, a second tap
+  brings them back; double-tap still zooms. Live smoke: feed renders, no page errors, the new
+  viewer CSS is served. Not yet tried with real post photos on a phone.
+- **App-store requirements (PR #475, `claude/store-ready`, ADR 0147):** "Deactivate account" is
+  now **Delete account**; a public `/delete-account` page (shows signed out, no network wait);
+  Android backup and device transfer off; Apple's privacy manifest (`native/ios/`, added to the
+  generated Xcode project by `scripts/ios-privacy.sh`); `ITSAppUsesNonExemptEncryption=false`;
+  the Android build caches Gradle and retries when Maven Central answers 429.
+- **Private event loans are due when the event ends (PR #476, ADR 0138 §6).**
+- **Launch branch:** the full scenario suite is running on `claude/launch-dna` (results in the
+  session scratchpad, `results-launch.txt`); next, a local seed on that branch to try the launch
+  features, load the demo assets and do the full screen pass.
+- **Still needs the owner:** privacy policy + support pages (drafts in #471), store accounts,
+  signing keys, real-phone screenshots, Play's 14-day closed test.
+
 ## Update (2026-12-10, evening Melbourne): red nightly fixed, storage note, profile, store drafts
 - **Nightly scenarios were red** (4/8 shards today, 2/8 yesterday), all `BadNonce("Expired")`: a
   call waited in a busy runner's conductor past its 5-minute nonce. PR #470 (merged) makes the
