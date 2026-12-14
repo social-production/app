@@ -33,6 +33,8 @@ export function postPhotoSource(): PostPhotoSource {
 export const knownLists = new Map<string, ChatAttachment[]>();
 export const knownUrls = new Map<string, string>();
 export const urlKey = (photo: ChatAttachment): string => photo.chunks.join('.');
+/** Posts whose shown photos are read and decoded: their cards paint whole. */
+export const readyPosts = new Set<string>();
 
 /** How many photos a post shows in the feed (the rest open full screen). */
 const SHOWN = 4;
@@ -56,15 +58,17 @@ async function warmOne(source: PostPhotoSource, post: string): Promise<void> {
       await decoded(url);
     }),
   );
+  readyPosts.add(post);
 }
 
 /** Fetch these posts' photos before their cards show (owner, 2026-12-14: "load the feed
- * completely including images instead of rushing it"). Gives up after `waitMs` so one slow
- * photo never holds the feed back; that card then shows its photos as they arrive. */
+ * completely including images instead of rushing it"; 2026-12-15: still saw text before its
+ * photo, so the wait is long). Gives up only after `waitMs`, so a photo that never arrives
+ * can't hold a feed forever; that card then shows its photos as they come. */
 export function warmPostPhotos(
   source: PostPhotoSource,
   posts: string[],
-  waitMs = 6000,
+  waitMs = 20000,
 ): Promise<void> {
   const all = Promise.all(posts.map((p) => warmOne(source, p).catch(() => undefined)));
   const late = new Promise<void>((done) => setTimeout(done, waitMs));
