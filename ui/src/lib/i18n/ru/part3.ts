@@ -64,8 +64,8 @@ export const part3: Record<string, Entry> = {
   Date: 'Дата',
   'Date range': 'Диапазон дат',
   Dates: 'Даты',
-  'Deactivate account': 'Деактивировать аккаунт',
-  'Deactivating…': 'Деактивация…',
+  'Delete account': 'Удалить аккаунт',
+  'Deleting…': 'Удаление…',
   Decided: 'Решено',
   Decisions: 'Решения',
   'Decisions that need your vote show up here. Once you vote, they move to History.':

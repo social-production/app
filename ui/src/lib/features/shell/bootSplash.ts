@@ -6,10 +6,14 @@
  */
 import { t } from '#lib/i18n/index.ts';
 
-export function settleBootSplash(status: string): (() => void) | undefined {
+/** Pages that read nothing from the network, which the app stores link to: they show at once
+ * (ADR 0147), whatever the connection is doing. */
+const STATIC_PAGES = ['/delete-account'];
+
+export function settleBootSplash(status: string, path = ''): (() => void) | undefined {
   const splash = document.getElementById('boot-splash');
   if (!splash) return undefined;
-  if (status === 'connecting') {
+  if (status === 'connecting' && !STATIC_PAGES.includes(path)) {
     const timer = setTimeout(() => {
       const note = document.createElement('p');
       note.textContent = t('Still connecting. This can take a minute on a slow network.');
