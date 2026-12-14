@@ -14,12 +14,18 @@ and continue from Next."
   in the full-screen viewer a tap hides the count, close button, strip and caption, a second tap
   brings them back; double-tap still zooms. Live smoke: feed renders, no page errors, the new
   viewer CSS is served. Not yet tried with real post photos on a phone.
-- **App-store requirements (PR #475, `claude/store-ready`, ADR 0147):** "Deactivate account" is
+- **App-store requirements (PR #475, merged ~3 am, ADR 0147; phone build green on Android and iPhone; live `/delete-account` smoked):** "Deactivate account" is
   now **Delete account**; a public `/delete-account` page (shows signed out, no network wait);
   Android backup and device transfer off; Apple's privacy manifest (`native/ios/`, added to the
   generated Xcode project by `scripts/ios-privacy.sh`); `ITSAppUsesNonExemptEncryption=false`;
   the Android build caches Gradle and retries when Maven Central answers 429.
-- **Private event loans are due when the event ends (PR #476, ADR 0138 §6).**
+- **Private event loans are due when the event ends (PR #476, merged, ADR 0138 §6).**
+- **Photos, second pass (PR #477, `claude/photos-wait`):** the owner still saw text first and a
+  plain tile on live. The wait is now in the post card itself (home, profiles, every personal
+  feed), up to 20 s, with a skeleton card meanwhile; a photo still missing after that pulses.
+- **Platform channel edits (`claude/platform-edit`, ADR 0148, project DNA):** the pencil on
+  #platform proposes its description, picture and cover to everyone active; its name stays. Not
+  compiled yet; goes into `claude/launch-dna` after the launch run, with the pins scenario.
 - **Launch branch:** the full scenario suite is running on `claude/launch-dna` (results in the
   session scratchpad, `results-launch.txt`); next, a local seed on that branch to try the launch
   features, load the demo assets and do the full screen pass.
