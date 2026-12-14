@@ -49,28 +49,40 @@ const confirm = async (title, button) => {
   await ask.getByRole("button", { name: button, exact: true }).click();
   await ask.waitFor({ state: "detached", timeout: 60_000 });
 };
-await volunteer.or(stepDown).waitFor({ timeout: 60_000 });
+const withdraw = sheet.getByRole("button", { name: "Withdraw", exact: true });
+await volunteer.or(stepDown).or(withdraw).waitFor({ timeout: 60_000 });
+// A founder starts seated (founding seats, ADR 0135); a rerun may find them a candidate.
+// Your own row is marked; dev founders have no profile on a local node, so it reads "Unnamed".
+await sheet.locator(".board-row.you").first().waitFor();
+if (shots) await ann.screenshot({ path: `${shots}/moderators.png` });
 if (await stepDown.count()) {
-  // A rerun against the same node: start from off the board.
   await stepDown.click();
   await confirm("Step down as moderator?", "Step down");
-  await volunteer.waitFor({ timeout: 60_000 });
+  await sheet.getByText("You stepped down.").waitFor({ timeout: 60_000 });
+  log("a seated founder steps down");
+} else if (await withdraw.count()) {
+  await withdraw.click();
+  await confirm("Withdraw your candidacy?", "Withdraw");
 }
+await volunteer.waitFor({ timeout: 60_000 });
 await volunteer.click();
 await confirm("Volunteer as moderator?", "Volunteer");
-// Nobody was active last week on a fresh node, so the quorum is 0 and they are seated.
-await sheet.getByText("You're seated.").waitFor({ timeout: 60_000 });
-await sheet.getByRole("heading", { name: /^Seated\s*\d+$/ }).waitFor({ timeout: 60_000 });
-// Your own row is marked; dev founders have no profile on a local node, so it reads "Unnamed".
-await sheet.locator(".board-row.you").waitFor();
-if (shots) await ann.screenshot({ path: `${shots}/moderators.png` });
-log("volunteering seats them while the quorum is 0");
-
-await stepDown.click();
-await confirm("Step down as moderator?", "Step down");
-await sheet.getByText("You stepped down.").waitFor({ timeout: 60_000 });
+// Founders were active this week, so a seat needs votes now: they stand as a candidate (or,
+// on a node where nobody was active, are seated at once).
+await sheet
+  .getByText("You're seated.")
+  .or(sheet.getByText(/needs \d+ more votes?/))
+  .first()
+  .waitFor({ timeout: 60_000 });
+if (await stepDown.count()) {
+  await stepDown.click();
+  await confirm("Step down as moderator?", "Step down");
+} else {
+  await withdraw.click();
+  await confirm("Withdraw your candidacy?", "Withdraw");
+}
 await volunteer.waitFor({ timeout: 60_000 });
-log("stepping down leaves the board");
+log("volunteering, then leaving the board again");
 
 const bob = await device({ viewport: { width: 390, height: 844 } });
 const name = `Leaver${stamp}`;
