@@ -74,6 +74,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      # Caches Gradle's downloads between runs: Maven Central refused a nightly with "too many
+      # requests" on 14 Dec, and a cached build asks it for almost nothing.
+      - uses: gradle/actions/setup-gradle@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-linux-android,armv7-linux-androideabi,x86_64-linux-android
