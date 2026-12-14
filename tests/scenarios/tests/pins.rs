@@ -105,7 +105,7 @@ async fn a_channel_pins_and_unpins_by_vote() {
 const PLATFORM_DESCRIPTION: &str = "The channel for the whole network. Follow it to see platform-wide projects, events, and governance.";
 
 #[tokio::test(flavor = "multi_thread")]
-async fn the_platform_takes_only_pin_edits() {
+async fn the_platform_keeps_its_name_but_takes_other_edits() {
     let platform = Charter {
         title: "platform".into(),
         description: PLATFORM_DESCRIPTION.into(),
@@ -113,14 +113,26 @@ async fn the_platform_takes_only_pin_edits() {
         ..charter("channel")
     };
     let net = Net::with_charter(3, 3, "platform-pins", platform).await;
-    let other = ProposalKind::Edit {
-        title: None,
-        description: Some("Mine now".into()),
+    // Tags use its name, so a new name is refused (ADR 0148).
+    let renamed = ProposalKind::Edit {
+        title: Some("mine".into()),
+        description: None,
         location: None,
-        pins: Some(vec![]),
+        pins: None,
     };
-    let refused: Result<ActionHash, String> = net.try_call(0, "governance", "propose", other).await;
-    assert!(refused.is_err(), "only pins: {refused:?}");
+    let refused: Result<ActionHash, String> =
+        net.try_call(0, "governance", "propose", renamed).await;
+    assert!(refused.is_err(), "the name stays: {refused:?}");
+
+    // Its description is the network's to change, by the same vote as its pins.
+    let described = ProposalKind::Edit {
+        title: None,
+        description: Some("Where the whole network meets.".into()),
+        location: None,
+        pins: None,
+    };
+    let proposal: ActionHash = net.call(0, "governance", "propose", described).await;
+    pass(&net, &proposal, &[1, 2]).await;
 
     // None pins the Network software; an empty list unpins it.
     assert_eq!(pins(&net, 0).await, None);

@@ -183,7 +183,8 @@
             {/if}
             {t('Moderators')}
           </button>
-        {:else}
+        {/if}
+        {#if s.gov}
           <button
             aria-label={t('Settings')}
             title={t('Settings')}

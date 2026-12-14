@@ -236,6 +236,7 @@
         handle={scope.handle}
         description={s.project?.charter?.description ?? scope.description}
         isMember={!!s.project?.amMember}
+        everyone={s.platform}
         gov={s.gov}
         memberName={s.memberName}
         {art}
