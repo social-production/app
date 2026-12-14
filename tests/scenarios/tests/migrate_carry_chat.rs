@@ -41,13 +41,10 @@ async fn messages(c: &SweetConductorBatch, i: usize, cell: &SweetCell) -> Vec<Me
     c[i].call(&cell.zome("messages"), "list_messages", ()).await
 }
 
-#[tokio::test(flavor = "multi_thread")]
-async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
-    let mut conductors = SweetConductorBatch::standard(2).await;
-    let (old, new) = chat_before_and_after(&mut conductors, "direct").await;
-    let (ann, bob) = (old[0].agent_pubkey().clone(), old[1].agent_pubkey().clone());
+/// Ann starts a chat with Bob and asks something; Bob replies to her message.
+async fn talk(conductors: &SweetConductorBatch, old: &[SweetCell]) {
     let start = StartInput {
-        members: vec![bob.clone()],
+        members: vec![old[1].agent_pubkey().clone()],
         title: None,
     };
     let () = conductors[0]
@@ -64,7 +61,7 @@ async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
             post("Apples on Saturday?", None),
         )
         .await;
-    await_consistency(&old).await.expect("consistency");
+    await_consistency(old).await.expect("consistency");
     let _: ActionHash = conductors[1]
         .call(
             &old[1].zome("messages"),
@@ -72,7 +69,15 @@ async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
             post("Yes, 10 am", Some(hers)),
         )
         .await;
-    await_consistency(&old).await.expect("consistency");
+    await_consistency(old).await.expect("consistency");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
+    let mut conductors = SweetConductorBatch::standard(2).await;
+    let (old, new) = chat_before_and_after(&mut conductors, "direct").await;
+    let (ann, bob) = (old[0].agent_pubkey().clone(), old[1].agent_pubkey().clone());
+    talk(&conductors, &old).await;
 
     // Bob updates: his own records first, then everyone else's that only members hold.
     let calls = AsAgent {
@@ -83,7 +88,7 @@ async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
     let own = migrate_cell(&calls, from, &calls, to)
         .await
         .expect("Bob's own");
-    let carried = carry_cell(&calls, from, &calls, to, &[])
+    let carried = Box::pin(carry_cell(&calls, from, &calls, to, &[]))
         .await
         .expect("carrying");
     assert!(

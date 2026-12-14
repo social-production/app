@@ -33,7 +33,11 @@ impl Node {
     pub async fn migrate_hosted(&self, happ: &Path) -> anyhow::Result<Migration> {
         let mut total = Migration::default();
         let mut carried: HashSet<DnaHash> = HashSet::new();
-        for _ in 0..2 {
+        for round in 0..4 {
+            if round > 0 {
+                // Let the moves just made (other people's, other networks') reach this node.
+                tokio::time::sleep(std::time::Duration::from_secs(15)).await;
+            }
             let mut pass = Migration::default();
             for old in self.unfinished_old_apps().await? {
                 pass.accounts += 1;
@@ -51,6 +55,8 @@ impl Node {
                 }
             }
             add(&mut total.cells, &pass.cells);
+            // A record retried next round was counted as waiting this one: keep only the last.
+            total.cells.waiting = pass.cells.waiting;
             total.accounts = total.accounts.max(pass.accounts);
             total.finished += pass.finished;
             if pass.accounts == pass.finished {
@@ -166,6 +172,9 @@ impl Node {
                     CellInfo::Stem(_) => continue,
                 };
                 let moved = Box::pin(migrate_cell(&calls, &from, &calls, &to)).await?;
+                tracing::info!(%agent, role, moved = moved.moved, already = moved.already,
+                    waiting = moved.waiting, dropped = moved.dropped, refused = moved.refused,
+                    "account network moved");
                 add(&mut report, &moved);
                 // Public networks are the archivist's to carry (`carry_public`).
                 if members_only(role, &seed) && carried.insert(to.dna_hash().clone()) {

@@ -26,7 +26,7 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
         own.waiting > 0,
         "Bob's comment waits for Ann's bug: {own:?}"
     );
-    let carried = carry_cell(&bob, from, &bob, to, &[])
+    let carried = Box::pin(carry_cell(&bob, from, &bob, to, &[]))
         .await
         .expect("carrying");
     assert!(
