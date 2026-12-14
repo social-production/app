@@ -183,12 +183,14 @@ async fn the_platform_channel_is_fixed() {
             net.try_call(0, "project", "create_charter", bad).await;
         assert!(refused.is_err(), "only web's charter: {refused:?}");
     }
+    // Its name is fixed (tags use it); its description, pictures and pins take votes (ADR 0148,
+    // tested in pins.rs).
     let edit = ProposalKind::Edit {
-        title: None,
-        description: Some("Mine now".into()),
+        title: Some("Mine now".into()),
+        description: None,
         location: None,
     };
     let proposed: Result<ActionHash, String> = net.try_call(0, "governance", "propose", edit).await;
-    assert!(proposed.is_err(), "no proposals on the Platform channel");
+    assert!(proposed.is_err(), "the Platform channel keeps its name");
     net.shut_down().await;
 }

@@ -8,6 +8,19 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, Melbourne): full launch suite green; Platform channel edits merged (`claude/launch-dna`, not merged)
+- Full scenario suite on this branch (one file at a time, scratchpad `runlaunch.sh`, `results-launch.txt`):
+  64 of 65 files passed. `scope_pictures` failed once on timing (a passed edit not yet on node 1); the test now
+  re-reads for up to 2 minutes (also on main, PR #478) and passed on re-run.
+- Merged `claude/platform-edit` (ADR 0148): the Platform channel's description, picture, cover and pins take a
+  vote of everyone active; its name stays. `pins` and `scope_pictures` pass; `scopes`' old "no proposals"
+  check now checks the name is refused (re-run below).
+- Launch DNA hashes now (only project changed): directory `uhC0keIgwyh7OFybGDLQv8R62T3Uoov9yc8BTK4cqVCl4aBq_mRDa`,
+  project `uhC0kpyqNxbZgu3yGoEa1yIkW-LnLCxxBQ4CS1vZNTQrGjXxMfb3k`,
+  conversation `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- UI check, lint, sizes, boundaries pass on the merged branch.
+- Next on this branch: a local seed to try the launch features, demo assets (local only) and the full screen pass.
+
 ## Update (2026-12-14, evening Melbourne): an update works end to end on a local seed (`claude/launch-dna`, not merged)
 - Local seed v1 → v2 (scratchpad `upd-all.sh`: v1, `upd-make.mjs`, v2, `upd-check2.mjs`): Ann starts a public
   project and writes in its chat, Bob (not a member) replies; after the restart on v2 both accounts finish
