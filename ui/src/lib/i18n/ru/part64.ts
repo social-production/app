@@ -51,4 +51,6 @@ export const part64: Record<string, string> = {
   'It shows on its log-in screen under Link with a signed-in device.':
     'Он показан на экране входа в разделе «Войти через другое устройство».',
   'Due back when the event ends.': 'Вернуть, когда событие закончится.',
+  'Hide photo details': 'Скрыть подписи к фото',
+  'Show photo details': 'Показать подписи к фото',
 };

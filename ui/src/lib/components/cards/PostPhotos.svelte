@@ -1,17 +1,3 @@
-<script lang="ts" module>
-  import type { ChatAttachment as Photo } from '#lib/domain/chat.ts';
-
-  /** Lists and addresses already read this session, so a post seen before shows its photos at
-   * once instead of an empty space that fills in (owner, 2026-12-10: "images reload under
-   * posts"), and coming back to the feed finds cards at the height they had. */
-  // Plain maps on purpose: nothing re-renders from them; they only seed a card's first state.
-  // eslint-disable-next-line svelte/prefer-svelte-reactivity
-  const knownLists = new Map<string, Photo[]>();
-  // eslint-disable-next-line svelte/prefer-svelte-reactivity
-  const knownUrls = new Map<string, string>();
-  const urlKey = (photo: Photo): string => photo.chunks.join('.');
-</script>
-
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { plural } from '#lib/i18n/index.ts';
@@ -20,7 +6,7 @@
 
   import type { ResolvedPathname } from '$app/types';
 
-  import { postPhotoSource } from './postPhotoSource.ts';
+  import { knownLists, knownUrls, postPhotoSource, urlKey } from './postPhotoSource.ts';
 
   import '#lib/components/styles/ux/photos.css';
 
@@ -82,19 +68,25 @@
     return { destroy: () => seen.disconnect() };
   }
 
-  function src(node: HTMLImageElement, photo: ChatAttachment): void {
-    const known = knownUrls.get(urlKey(photo));
-    if (known) {
-      node.src = known;
-      return;
-    }
+  /** Each shown photo's address; a photo without one yet is a plain tile, never alt text. */
+  let urls = $state<Record<string, string>>({});
+  // Only stops asking twice; nothing renders from it.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const asked = new Set<string>();
+
+  function src(photo: ChatAttachment): string | undefined {
+    const key = urlKey(photo);
+    const known = urls[key] ?? knownUrls.get(key);
+    if (known || asked.has(key)) return known;
+    asked.add(key);
     void source.url(post, photo).then(
       (url) => {
-        knownUrls.set(urlKey(photo), url);
-        node.src = url;
+        knownUrls.set(key, url);
+        urls[key] = url;
       },
       () => undefined,
     );
+    return undefined;
   }
 
   function loadThumbs(): void {
@@ -121,11 +113,13 @@
   {#if photos.length > 0}
     <div class="post-photos" class:open data-count={shown.length}>
       {#each shown as photo, i (i)}
+        {@const url = src(photo)}
         <button type="button" aria-label={`View photo ${i + 1}`} onclick={() => void view(i)}>
-          <img
-            alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })}
-            use:src={photo}
-          />
+          {#if url}
+            <img alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })} src={url} />
+          {:else}
+            <span class="post-photo-wait" aria-hidden="true"></span>
+          {/if}
           {#if hidden > 0 && i === shown.length - 1}
             <span
               class="post-photo-more"
