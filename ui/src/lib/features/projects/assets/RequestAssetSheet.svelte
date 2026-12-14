@@ -5,7 +5,7 @@
   import AssetSearchList from '#lib/components/assets/AssetSearchList.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import type { AssetItem, AssetRequestItem } from '#lib/domain/assets.ts';
-  import { clashes, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
+  import { clashes, dayOf, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
   import type { LoanItem } from '#lib/domain/loans.ts';
   import {
     assetManagers,
@@ -13,6 +13,7 @@
     requestAsset,
     type Manager,
   } from '#lib/services/assetRequests.ts';
+  import { lastSessionEnd } from '#lib/services/activities.ts';
   import { assetRequests, inventory } from '#lib/services/assets.ts';
   import { explain } from '#lib/services/errors.ts';
   import { networkAssets, type NetworkAsset } from '#lib/services/networkAssets.ts';
@@ -113,6 +114,16 @@
       },
       (e: unknown) => (error = explain(e)),
     );
+  });
+
+  /** A private event's loans are due when it ends (ADR 0138 §6): its last session's end day. */
+  let eventEnd = $state<string | null>(null);
+  $effect(() => {
+    if (!open || !hidden) return;
+    lastSessionEnd(space).then((ms) => {
+      eventEnd = ms ? dayOf(ms) : null;
+      if (eventEnd) until = eventEnd;
+    });
   });
 
   const chosen = $derived(Object.entries(picked).filter(([, n]) => n > 0));
@@ -252,8 +263,14 @@
       >
       {#if kind === 'lend'}
         <label class="as-field"
-          ><span>{t('Return by')}</span><input type="date" bind:value={until} min={from} /></label
+          ><span>{t('Return by')}</span><input
+            type="date"
+            bind:value={until}
+            min={from}
+            disabled={!!eventEnd}
+          /></label
         >
+        {#if eventEnd}<p class="as-sheet-note">{t('Due back when the event ends.')}</p>{/if}
       {/if}
     </div>
     <label class="as-field">

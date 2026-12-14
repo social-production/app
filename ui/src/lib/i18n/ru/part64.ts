@@ -50,4 +50,5 @@ export const part64: Record<string, string> = {
   'Point at the code on the other device': 'Наведите на код на другом устройстве',
   'It shows on its log-in screen under Link with a signed-in device.':
     'Он показан на экране входа в разделе «Войти через другое устройство».',
+  'Due back when the event ends.': 'Вернуть, когда событие закончится.',
 };
