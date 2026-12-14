@@ -60,7 +60,12 @@ impl Node {
         let mut secret_bytes = [0_u8; CAP_SECRET_BYTES];
         rand::thread_rng().fill_bytes(&mut secret_bytes);
         let cells = self
-            .grant(&cell_ids(app), &signing_key, secret_bytes.into())
+            .grant(
+                &cell_ids(app),
+                &signing_key,
+                secret_bytes.into(),
+                &provisioned_ids(app),
+            )
             .await?;
         let token = self.app_token(&app.installed_app_id).await?;
         Ok(Session {
@@ -83,7 +88,7 @@ impl Node {
             .into_iter()
             .filter(|c| dna_hashes.contains(c.dna_hash()))
             .collect();
-        let cells = self.grant(&cells, signing_key, cap_secret).await?;
+        let cells = self.grant(&cells, signing_key, cap_secret, &[]).await?;
         // New clones (projects, chats) start from the stored coordinator too (ADR 0063).
         Box::pin(self.refresh_coordinators(app, Some(dna_hashes))).await?;
         Ok(cells.len())
@@ -94,6 +99,7 @@ impl Node {
         cells: &[CellId],
         signing_key: &AgentPubKey,
         secret: CapSecret,
+        required: &[CellId],
     ) -> anyhow::Result<Vec<CellId>> {
         let mut granted = Vec::with_capacity(cells.len());
         let mut failure = None;
@@ -113,12 +119,15 @@ impl Node {
                 cap_grant,
             };
             // One project or chat cell that will not run must not lock the person out of the
-            // rest: skip it and sign in with the others.
+            // rest: skip it and sign in with the others. A `required` (provisioned) cell is
+            // never skipped: a deactivated account's directory chain is closed and refuses the
+            // grant, which is what keeps it signed out (ADR 0088).
             match self
                 .admin(AdminRequest::GrantZomeCallCapability(Box::new(payload)))
                 .await
             {
                 Ok(_) => granted.push(cell_id.clone()),
+                Err(e) if required.contains(cell_id) => return Err(e),
                 Err(e) => {
                     tracing::warn!(cell = ?cell_id, error = %e, "skipped a cell that would not take a grant");
                     failure = Some(e);
@@ -185,6 +194,17 @@ fn cell_ids(app: &AppInfo) -> Vec<CellId> {
             CellInfo::Cloned(c) if c.enabled => Some(c.cell_id.clone()),
             // Not yet materialised (deferred memproofs), or a clone switched off.
             CellInfo::Cloned(_) | CellInfo::Stem(_) => None,
+        })
+        .collect()
+}
+
+fn provisioned_ids(app: &AppInfo) -> Vec<CellId> {
+    app.cell_info
+        .values()
+        .flatten()
+        .filter_map(|cell| match cell {
+            CellInfo::Provisioned(c) => Some(c.cell_id.clone()),
+            _ => None,
         })
         .collect()
 }

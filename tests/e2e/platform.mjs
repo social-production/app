@@ -2,7 +2,7 @@
 // Founder two follows /platform (the first follow writes the fixed channel), opens Moderators,
 // volunteers (with nobody active last week the quorum is 0, so they are seated at once, as on
 // web), then steps down. A new person sees the board from the rail's link without Volunteer
-// (New standing), deactivates their account from Settings, and can't sign in again: logging in
+// (everyone starts Full), deletes their account from Settings, and can't sign in again: logging in
 // needs a capability grant on the directory chain, which deactivation closed (ADR 0088).
 //   node tests/e2e/platform.mjs http://localhost:4174 [screenshot dir]
 import assert from "node:assert/strict";
@@ -53,7 +53,7 @@ const withdraw = sheet.getByRole("button", { name: "Withdraw", exact: true });
 await volunteer.or(stepDown).or(withdraw).waitFor({ timeout: 60_000 });
 // A founder starts seated (founding seats, ADR 0135); a rerun may find them a candidate.
 // Your own row is marked; dev founders have no profile on a local node, so it reads "Unnamed".
-await sheet.locator(".board-row.you").first().waitFor();
+if (!(await volunteer.count())) await sheet.locator(".board-row.you").first().waitFor();
 if (shots) await ann.screenshot({ path: `${shots}/moderators.png` });
 if (await stepDown.count()) {
   await stepDown.click();
@@ -97,11 +97,11 @@ await bob
   .waitFor({
     timeout: 60_000,
   });
-assert.equal(
-  await bob.getByRole("button", { name: "Volunteer as moderator" }).count(),
-  0,
-);
-log("a New member sees the board without Volunteer");
+// Everyone starts Full (ADR 0118), so a newcomer may volunteer too.
+await bob
+  .getByRole("button", { name: "Volunteer as moderator" })
+  .waitFor({ timeout: 60_000 });
+log("a newcomer sees the board and may volunteer");
 
 await bob.goto(`${BASE}/settings`);
 await bob.getByRole("button", { name: "Delete account" }).click();
