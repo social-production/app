@@ -59,11 +59,10 @@ log('signed back in with the phrase (no passkey)');
 // 2. A device with a passkey store: phrase sign-in, save a passkey, then use it.
 const b = await device({ passkeys: true });
 await phraseSignIn(b, words);
-assert.equal(await keyOf(b), annKey, 'same identity on a second device');
-await b.goto(BASE);
-await signedIn(b);
-await b.getByRole('button', { name: 'Save a passkey' }).click();
+// The passkey offer is a sheet over the page right after sign-in (PasskeyOffer.svelte).
+await b.getByRole('button', { name: 'Save passkey' }).click();
 await b.getByText('Sign in faster on this device').waitFor({ state: 'detached', timeout: 60_000 });
+assert.equal(await keyOf(b), annKey, 'same identity on a second device');
 await signOut(b);
 await onboarding(b);
 await b.getByRole('tab', { name: 'Log in' }).click();
