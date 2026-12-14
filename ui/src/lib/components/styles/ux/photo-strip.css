@@ -78,3 +78,31 @@
   margin: 0;
   object-fit: cover;
 }
+
+/* Tapping the photo or the dark around it leaves only the photo (owner, 2026-12-14): the ×,
+   the count, the arrows, the strip or dots and any caption fade out until the next tap. */
+.photo-viewer .close,
+.photo-viewer .photo-count,
+.photo-viewer .photo-step,
+.photo-viewer .photo-strip,
+.photo-viewer .photo-dots,
+.photo-viewer .photo-footer {
+  transition:
+    opacity 0.18s ease,
+    visibility 0.18s;
+}
+
+.photo-viewer.bare .close,
+.photo-viewer.bare .photo-count,
+.photo-viewer.bare .photo-step,
+.photo-viewer.bare .photo-strip,
+.photo-viewer.bare .photo-dots,
+.photo-viewer.bare .photo-footer {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.photo-viewer .scrim {
+  cursor: default;
+}
