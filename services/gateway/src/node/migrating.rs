@@ -55,6 +55,8 @@ impl Node {
                 }
             }
             add(&mut total.cells, &pass.cells);
+            // A record retried next round was counted as waiting this one: keep only the last.
+            total.cells.waiting = pass.cells.waiting;
             total.accounts = total.accounts.max(pass.accounts);
             total.finished += pass.finished;
             if pass.accounts == pass.finished {

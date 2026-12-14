@@ -11,7 +11,7 @@ use serde::{Deserialize, Serialize};
 mod common;
 
 use common::migrate::{export, import};
-use common::net::{charter, Net};
+use common::net::{charter, Net, Scoped};
 
 #[derive(Serialize, Debug)]
 struct ListingInput {
@@ -23,6 +23,18 @@ struct ListingInput {
     location_label: String,
     phase: String,
     tags: Vec<String>,
+}
+
+#[derive(Serialize, Debug)]
+struct PostInput {
+    body: String,
+    reply_to: Option<ActionHash>,
+    attachments: Vec<()>,
+}
+
+#[derive(Deserialize, Debug)]
+struct MessageView {
+    body: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -44,7 +56,7 @@ fn seed_of(creator: &AgentPubKey, space: &ActionHash) -> String {
 }
 
 /// The same agents on a new directory and project network; returns (directory, project) cells.
-async fn new_network(net: &mut Net) -> Vec<(SweetCell, SweetCell)> {
+async fn new_network(net: &mut Net, seed: &str) -> Vec<(SweetCell, SweetCell)> {
     let agents: Vec<AgentPubKey> = net
         .cells
         .iter()
@@ -52,7 +64,7 @@ async fn new_network(net: &mut Net) -> Vec<(SweetCell, SweetCell)> {
         .collect();
     let directory = common::directory_with_founders_on(&agents[..1], Some("after the reset")).await;
     let modifiers = DnaModifiersOpt::<SerializedBytes>::none()
-        .with_network_seed(format!("{}migrate-listing-new", common::COMMONS));
+        .with_network_seed(format!("{}{seed}", common::COMMONS));
     let project = SweetDnaFile::from_bundle_with_overrides(&common::dna_path("project"), modifiers)
         .await
         .expect("load project dna");
@@ -87,7 +99,7 @@ async fn a_listing_names_its_projects_new_space() {
     list(&net, &ann, &old_space).await;
     net.settle().await;
 
-    let new = new_network(&mut net).await;
+    let new = new_network(&mut net, "migrate-listing-new").await;
     move_ann(&net, &new).await;
 
     let found: Vec<Option<ActionHash>> = net.conductors[0]
@@ -182,4 +194,44 @@ async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
         "still waiting: {:?}",
         second.waiting
     );
+}
+
+/// Found by the local-seed update test (14 Dec): Bob's message in Ann's public project chat
+/// was missing after the update. Bob moves first (his message waits for Ann's space), then
+/// Ann, then Bob again, as the seed's rounds do.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_public_chat_keeps_everyones_messages() {
+    let mut net = Net::with_charter(2, 1, "migrate-chat", charter("productive")).await;
+    let old_space = net.space.clone().expect("a commons space");
+    for (i, body) in [(0, "Before the update"), (1, "Reply before the update")] {
+        let post = PostInput { body: body.into(), reply_to: None, attachments: Vec::new() };
+        let _: ActionHash = net.call(i, "discussion", "post_message", post).await;
+        net.settle().await;
+    }
+    let new = new_network(&mut net, "migrate-chat-new").await;
+    let mut waiting: Vec<Option<Vec<Record>>> = vec![None, None];
+    for i in [1, 0, 1] {
+        let (old, to) = (&net.cells[i].1, &new[i].1);
+        let dnas = (old.dna_hash().clone(), to.dna_hash().clone());
+        let all = export(&net.conductors, i, old).await;
+        let records = waiting[i].take().unwrap_or_else(|| all.records.clone());
+        let report = Box::pin(import(&net.conductors, i, to, &all, records, &dnas)).await;
+        let rest = all.records.iter().filter(|r| report.waiting.contains(r.action_address()));
+        waiting[i] = Some(rest.cloned().collect());
+        let projects: Vec<SweetCell> = new.iter().map(|c| c.1.clone()).collect();
+        await_consistency(&projects).await.expect("consistency");
+    }
+    assert!(waiting.iter().flatten().all(Vec::is_empty), "still waiting: {waiting:?}");
+    let found: Vec<Option<ActionHash>> = net.conductors[0]
+        .call(&new[0].1.zome("migrate"), "resolve", vec![old_space])
+        .await;
+    let space = found.into_iter().next().flatten().expect("the charter moved");
+    for i in 0..2 {
+        let zome = new[i].1.zome("discussion");
+        let call = net.conductors[i].call(&zome, "list_messages", Scoped { space: space.clone(), input: () });
+        let seen: Vec<MessageView> = Box::pin(call).await;
+        let bodies: Vec<&str> = seen.iter().map(|m| m.body.as_str()).collect();
+        assert_eq!(bodies, ["Before the update", "Reply before the update"], "agent {i}");
+    }
+    common::shut_down(net.conductors).await;
 }
