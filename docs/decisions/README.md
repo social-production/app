@@ -147,4 +147,5 @@ One file per decision. To change a decision, write a new ADR that supersedes the
 - [0144](./0144-produce-as-assets.md) What's produced is an asset: a batch says how much each person gets, whether it's used up or lent and brought back (`Returned` link), and which approved holding body holds its title (optional until one exists); hand-outs are work sessions with a pick-up line; Take part splits into Activities · Produced; accepted
 - [0145](./0145-link-devices-by-code.md) Link a device by QR code or three words: the gateway keeps five-minute, one-use codes in memory; a signed-out browser waits under a code and a signed-in browser of the same account approves it, which signs it in to the same hosted agent (no fork); any device can show its key as a code for pairing (ADR 0024); accepted
 - [0146](0146-carrying-others-records.md) Any node carries others' records across an update, as proven copies
+- [0147](0147-app-store-readiness.md) What the app stores require, and what's built
 - [0148](0148-platform-channel-edits.md) The network edits the Platform channel's description, picture and cover by its open vote; its name stays fixed; reset (launch branch); accepted

@@ -78,6 +78,64 @@ and continue from Next."
 - Running: the full scenario suite on this branch in 8 batches (detached).
 - Not yet: a scenario carrying a private chat and a cloned project; a real seed/desktop update
   end to end.
+## Update (2026-12-15, ~2 am Melbourne): photos, app-store requirements, private-event loans (owner asleep, gave Claude the calls)
+- **Photos (PR #474, merged ~1:30 am, no reset):** the feed holds back each post until its first
+  photos have decoded (up to 6 s), so text and photos arrive together and no alt text flashes;
+  in the full-screen viewer a tap hides the count, close button, strip and caption, a second tap
+  brings them back; double-tap still zooms. Live smoke: feed renders, no page errors, the new
+  viewer CSS is served. Not yet tried with real post photos on a phone.
+- **App-store requirements (PR #475, merged ~3 am, ADR 0147; phone build green on Android and iPhone; live `/delete-account` smoked):** "Deactivate account" is
+  now **Delete account**; a public `/delete-account` page (shows signed out, no network wait);
+  Android backup and device transfer off; Apple's privacy manifest (`native/ios/`, added to the
+  generated Xcode project by `scripts/ios-privacy.sh`); `ITSAppUsesNonExemptEncryption=false`;
+  the Android build caches Gradle and retries when Maven Central answers 429.
+- **Private event loans are due when the event ends (PR #476, merged, ADR 0138 §6).**
+- **Photos, second pass (PR #477, `claude/photos-wait`):** the owner still saw text first and a
+  plain tile on live. The wait is now in the post card itself (home, profiles, every personal
+  feed), up to 20 s, with a skeleton card meanwhile; a photo still missing after that pulses.
+- **Platform channel edits (`claude/platform-edit`, ADR 0148, project DNA):** the pencil on
+  #platform proposes its description, picture and cover to everyone active; its name stays. Not
+  compiled yet; goes into `claude/launch-dna` after the launch run, with the pins scenario.
+- **Launch branch:** the full scenario suite is running on `claude/launch-dna` (results in the
+  session scratchpad, `results-launch.txt`); next, a local seed on that branch to try the launch
+  features, load the demo assets and do the full screen pass.
+- **Still needs the owner:** privacy policy + support pages (drafts in #471), store accounts,
+  signing keys, real-phone screenshots, Play's 14-day closed test.
+
+## Update (2026-12-10, evening Melbourne): red nightly fixed, storage note, profile, store drafts
+- **Nightly scenarios were red** (4/8 shards today, 2/8 yesterday), all `BadNonce("Expired")`: a
+  call waited in a busy runner's conductor past its 5-minute nonce. PR #470 (merged) makes the
+  vendored sweettest sign such a call again (twice at most; test-only, `vendor/README.md`).
+  Watch tonight's nightly to confirm.
+- **Linux desktop smoke flaky** (about half its runs since 9 Dec): live-network reads time out.
+  Today's failure was the own profile blank for 60 s; PR #469 (merged) draws the profile before
+  standing loads. The other failures ("signed-in" after phrase log-in, "seed never listed")
+  are live-network slowness and still open.
+- **PR #468 (merged):** the Network page says every always-on node keeps a full copy until
+  Holochain shards (0.7 has only full or empty arcs, so `limit_gb` can't shrink a node yet) and
+  warns when a desktop holds more than its limit. ADR 0037 + 0146 updated (owner: always-on nodes
+  hold public projects within their choice). Public projects already live in the commons the
+  archivists keep whole, so they are carried across updates without joining anything.
+- **PR #471 (open, owner to approve):** `docs/store/` privacy policy and store listing drafts.
+- **Launch branch:** Coming up shows a hand-out session's pick-up line with your list place
+  (type check only, not viewed). New `migrate_carry_chat` scenario on `claude/carry-public`, not
+  yet run. Full launch-branch run (`runall.sh` in /home/user/wt-c2) in progress; six files
+  (activities, asset_funds, asset_requests, assets, attachments, blocks) failed to compile from
+  a mid-run helper edit and must be re-run.
+- Already done, found while checking: the seed forgets deactivated browser accounts after 30
+  days (`node/leaving.rs`); the iPhone app builds for the simulator nightly (phones.yml `ios`).
+
+## Update (2026-12-10, Melbourne): feed return + migrated records keep their time
+- PR #465 merged and live: going back to the feed scrolls the card you opened to the top (after SvelteKit's own scroll restore, in `ProjectFeed.svelte` `returnTo`); `PostPhotos.svelte` keeps photo lists/URLs for the session so they don't reload. Checked at 390px on live: the opened card lands 8px from the top.
+- `claude/launch-migrate` (ADR 0131: migrated records judged at their original time via `MigratedFrom` proofs) is fast-forwarded into `claude/launch-dna`. Scenarios `migrate`, `migrate_driver`, `migrate_time` pass; clippy -D warnings clean. Full scenario run on launch-dna + new DNA hashes in flight.
+- PR #464 (link-device scan sheet) is live.
+
+## Update (2026-12-10, ~1:40 am Melbourne): requests test passes on the launch seed
+- Main merged into `claude/launch-dna` (e81135e): Take part shows Activities plus Code, Requests and/or Produced as they apply (`takePartAdds` takes the request items too). Checks: svelte-check, lint, sizes, boundaries, gateway clippy.
+- `collective-requests.mjs` passes end to end with the launch branch's UI against a fresh launch seed. Fixed on the way: planning a request now switches to the Activities tab (the new session wasn't visible from Requests); the test opened a highlighted request's card by clicking its summary, which folded it shut; and it asserted "no Decline" from ADR 0113, though #398 (2 Dec, LAUNCH.md §7) brought declines back. ADR 0113 now notes that amendment, **to confirm with the owner**.
+- The `CellNotRunning` clone came from main's UI against the launch seed (it clones chats without an admission proof); with the launch UI no cell was skipped.
+- `group-options.mjs` is stale: Chat info is a page now, not a dialog.
+- Lesson: after about an hour of browser tests the local seed degrades (450 threads, 2.2 GB) and sign-ups time out; restart it (and clear `/tmp/nix-shell.*`, old seeds' data, which filled the disk).
 
 ## Update (2026-12-09, 11:24 pm Melbourne): PR #458 merged and live (requests tab, device linking, log-in fix)
 - Live smoke after the seed redeployed: the feed loads at 390 px, `/link-device` shows a three-word code from the live seed, no page errors; `/readyz` conductor up; `badge-96.v1.png` and the new `sw.js` served. The owner's Android app needs a reopen to pick up the new service worker (notification icon).

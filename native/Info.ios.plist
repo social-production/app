@@ -10,5 +10,10 @@
   <string>So people can hear you in calls.</string>
   <key>NSLocationWhenInUseUsageDescription</key>
   <string>To show projects and events near you.</string>
+  <!-- Export compliance (ADR 0147): only standard, published encryption (TLS, QUIC, libsodium),
+       used for the network's own security. Saves the question on every upload; the owner
+       confirms the same answer once in App Store Connect. -->
+  <key>ITSAppUsesNonExemptEncryption</key>
+  <false/>
 </dict>
 </plist>

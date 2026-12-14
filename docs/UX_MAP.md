@@ -245,6 +245,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/create/post` | `ui/src/routes/create/post/+page.svelte` | `account/AccountGate`, `projects/discussions/CreatePost` |
 | `/create/project` | `ui/src/routes/create/project/+page.svelte` | `account/AccountGate`, `projects/CreateProject` |
 | `/create/thread` | `ui/src/routes/create/thread/+page.svelte` | `account/AccountGate`, `projects/discussions/CreateThread` |
+| `/delete-account` | `ui/src/routes/delete-account/+page.svelte` | `account/DeleteAccountPage` |
 | `/events/[id]` | `ui/src/routes/events/[id]/+page.svelte` | `account/AccountGate`, `projects/ProjectDetail` |
 | `/feedback` | `ui/src/routes/feedback/+page.svelte` | `account/AccountGate`, `feedback/FeedbackPage` |
 | `/feedback/[id]` | `ui/src/routes/feedback/[id]/+page.svelte` | `account/AccountGate`, `feedback/FeedbackItemPage` |
@@ -582,6 +583,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/account/`
 
 - `AccountGate.svelte`: `guests`: signed-out people see the page too (web's public pages; reads go through the gateway, holo/guest.ts).
+- `DeleteAccountPage.svelte`: The public "how to delete your account" page both app stores ask for (ADR 0147).
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
 - `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
 - `PasskeyOffer.svelte`: The passkey offer after signing up or signing in (mockup option C, owner 2026-11-19):
@@ -917,6 +919,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `cropper.css`: The crop screen (Edit, Plan and Meetup mockups §A, owner 2026-11-24):
 - `daytime.css`: A small month calendar and time wheels (Activity creation mockup v2, owner 2026-11-25).
 - `decisionsheet.css`: The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green kind line over a plain headline, the proposal unboxed, o…
+- `deleteaccount.css`: The public account-deletion page (ADR 0147).
 - `detail.css`: Detail pages (ADR 0099): overrides of the ported detail.css. Tabs are plain words with an underline on phones (as on Twitter's profile page) and a ro…
 - `detailchat.css`: Owner's fix 3a (2026-11-17): the Chat tab of projects, events and requests looks like Messenger. The page's tabs name the chat, so there's no "# proj…
 - `detailfacts.css`: Detail Pages Cleanup §3–4: a detail page's facts as one grouped card of rows.

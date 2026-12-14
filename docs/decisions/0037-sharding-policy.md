@@ -53,3 +53,16 @@ Every full node gets a **Storage** setting, with a default that depends on the p
 ## Update (owner, 2026-10-27)
 A person can always choose to be a full node (whole network plus the feed index), whatever the
 default becomes; sharding comes later.
+
+## Update (owner, 2026-12-10): always-on nodes hold public projects within their limit
+"Always on nodes have choice to hold certain amount of data, and later when there are lots they
+will naturally shard and share data."
+- Public projects, events and requests already live in the commons (ADR 0065), one network that
+  every always-on node (seed and "keep everything" desktops) keeps in full, so they hold every
+  public project and carry it across updates (ADR 0146). Private ones are clones only their
+  members hold.
+- Holochain 0.7 only has a full or an empty arc (`target_arc_factor` 1 or 0; anything above 1 is
+  refused "until sharding is implemented"). So the "use at most N GB" limit is saved and shown,
+  but can't shrink a node to a share yet. The Network page says so, and warns when a desktop
+  holds more than its limit. When Holochain's sharding lands, the limit sizes the arc as planned
+  above.

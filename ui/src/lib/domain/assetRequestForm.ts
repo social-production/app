@@ -9,6 +9,13 @@ export function dayStart(days: number): string {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/** The local "YYYY-MM-DD" of a moment in milliseconds. */
+export function dayOf(ms: number): string {
+  const d = new Date(ms);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
 /** Milliseconds at local midnight of a "YYYY-MM-DD" date (NaN-safe: 0). */
 export function fromDay(day: string): number {
   const [y, m, d] = day.split('-').map(Number);

@@ -47,4 +47,10 @@ export const part64: Record<string, string> = {
   'fern otter lamp': 'fern otter lamp',
   'that device': 'то устройство',
   '{device} is signed in.': 'На устройстве «{device}» выполнен вход.',
+  'Point at the code on the other device': 'Наведите на код на другом устройстве',
+  'It shows on its log-in screen under Link with a signed-in device.':
+    'Он показан на экране входа в разделе «Войти через другое устройство».',
+  'Due back when the event ends.': 'Вернуть, когда событие закончится.',
+  'Hide photo details': 'Скрыть подписи к фото',
+  'Show photo details': 'Показать подписи к фото',
 };

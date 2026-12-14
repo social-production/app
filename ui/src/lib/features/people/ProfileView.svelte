@@ -9,9 +9,15 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import { acceptedCount, shownRows } from '#lib/domain/follows.ts';
   import { profileHidden } from '#lib/domain/privacy.ts';
-  import { VOUCHES_FOR_FULL, type Person } from '#lib/domain/people.ts';
+  import { VOUCHES_FOR_FULL, type Person, type Standing } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { claimFullStanding, getPerson, pairingOf, vouchFor } from '#lib/services/people.ts';
+  import {
+    claimFullStanding,
+    getPerson,
+    getProfileOnly,
+    pairingOf,
+    vouchFor,
+  } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import BlockSheet from './BlockSheet.svelte';
@@ -29,11 +35,11 @@
 
   import '#lib/components/styles/profile.css';
 
-  /** web's profile page: hero with standing chip, and the Message and Vouch actions for others. */
-  /** `children`: what the route shows under the header (the person's feed). */
+  /** web's profile page (hero, Message, Vouch); `children` is the person's feed under it. */
   let { agent, children }: { agent: string; children?: Snippet | undefined } = $props();
 
   let person = $state<Person>();
+  const PENDING: Standing = { level: 'Full', founder: false, vouchers: [], deactivated: false };
   let me = $state<Person>();
   let devices = $state(1);
   let busy = $state(false);
@@ -64,6 +70,12 @@
   });
 
   async function load(): Promise<void> {
+    // Name and picture first: standing reads can take a minute on a slow network (2026-12-10).
+    void getProfileOnly(agent)
+      .then((profile) => {
+        if (!person && profile) person = { agent, profile, standing: PENDING };
+      })
+      .catch(() => undefined);
     try {
       const [p, pairing, mine] = await Promise.all([
         getPerson(agent),

@@ -68,7 +68,14 @@
       onChange={(v) => (tab = v)}
     />
     {#if tab === 'scan'}
-      <QrScan {me} onGo={scanned} />
+      <QrScan
+        {me}
+        onGo={scanned}
+        hint={{
+          title: t('Point at the code on the other device'),
+          text: t('It shows on its log-in screen under Link with a signed-in device.'),
+        }}
+      />
     {:else if tab === 'type'}
       <form
         class="link-type"

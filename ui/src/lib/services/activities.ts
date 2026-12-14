@@ -141,6 +141,12 @@ export async function listActivities(project: ProjectRef): Promise<Activity[]> {
   return (await activities<ActivityWire[]>(project, 'list_activities')).map(toActivity);
 }
 
+/** When a space's last session ends, in milliseconds (0 when it has none or can't be read). */
+export async function lastSessionEnd(project: ProjectRef): Promise<number> {
+  const list = await listActivities(project).catch(() => []);
+  return Math.max(0, ...list.map((a) => a.endsAt)) / 1000;
+}
+
 export async function createActivity(project: ProjectRef, a: NewActivity): Promise<string> {
   const id = await activities<ActionHash>(project, 'create_activity', {
     title: a.title,

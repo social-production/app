@@ -6,8 +6,9 @@
 
   import type { ResolvedPathname } from '$app/types';
 
-  import { postPhotoSource } from './postPhotoSource.ts';
+  import { knownLists, knownUrls, postPhotoSource, urlKey } from './postPhotoSource.ts';
 
+  import '#lib/components/styles/ux/loading.css';
   import '#lib/components/styles/ux/photos.css';
 
   /**
@@ -29,7 +30,8 @@
   let { post, open = false, postHref = null, caption = '', commentCount = 0 }: Props = $props();
 
   const source = postPhotoSource();
-  let photos = $state<ChatAttachment[]>([]);
+  // svelte-ignore state_referenced_locally
+  let photos = $state<ChatAttachment[]>(knownLists.get(post) ?? []);
   let viewing = $state<{ url: string; name: string; index: number } | null>(null);
   /** Every photo's address once asked for, for the viewer's strip. */
   let thumbs = $state<(string | null)[]>([]);
@@ -39,10 +41,17 @@
   function load(node: HTMLElement): { destroy: () => void } {
     const read = (): void => {
       void source.list(post).then(
-        (list) => (photos = list),
+        (list) => {
+          knownLists.set(post, list);
+          photos = list;
+        },
         () => undefined,
       );
     };
+    if (knownLists.has(post)) {
+      read();
+      return { destroy: () => undefined };
+    }
     if (typeof IntersectionObserver === 'undefined') {
       read();
       return { destroy: () => undefined };
@@ -60,11 +69,25 @@
     return { destroy: () => seen.disconnect() };
   }
 
-  function src(node: HTMLImageElement, photo: ChatAttachment): void {
+  /** Each shown photo's address; a photo without one yet is a plain tile, never alt text. */
+  let urls = $state<Record<string, string>>({});
+  // Only stops asking twice; nothing renders from it.
+  // eslint-disable-next-line svelte/prefer-svelte-reactivity
+  const asked = new Set<string>();
+
+  function src(photo: ChatAttachment): string | undefined {
+    const key = urlKey(photo);
+    const known = urls[key] ?? knownUrls.get(key);
+    if (known || asked.has(key)) return known;
+    asked.add(key);
     void source.url(post, photo).then(
-      (url) => (node.src = url),
+      (url) => {
+        knownUrls.set(key, url);
+        urls[key] = url;
+      },
       () => undefined,
     );
+    return undefined;
   }
 
   function loadThumbs(): void {
@@ -91,11 +114,13 @@
   {#if photos.length > 0}
     <div class="post-photos" class:open data-count={shown.length}>
       {#each shown as photo, i (i)}
+        {@const url = src(photo)}
         <button type="button" aria-label={`View photo ${i + 1}`} onclick={() => void view(i)}>
-          <img
-            alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })}
-            use:src={photo}
-          />
+          {#if url}
+            <img alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })} src={url} />
+          {:else}
+            <span class="post-photo-wait sk" aria-hidden="true"></span>
+          {/if}
           {#if hidden > 0 && i === shown.length - 1}
             <span
               class="post-photo-more"

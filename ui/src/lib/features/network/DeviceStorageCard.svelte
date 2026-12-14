@@ -114,6 +114,19 @@
       <input type="range" min="1" max="200" step="1" bind:value={limit} disabled={device.fixed} />
     </label>
     <p>{t('Your own data and spaces you joined are always kept, whatever the limit.')}</p>
+    {#if device.heldBytes > limitBytes}
+      <p class="net-warn" role="status">
+        {t(
+          'This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit.',
+        )}
+      </p>
+    {:else}
+      <p>
+        {t(
+          'While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them.',
+        )}
+      </p>
+    {/if}
     {#if error}<p class="net-error" role="alert">{error}</p>{/if}
     {#if changed}
       <button class="net-save" type="button" disabled={busy} onclick={() => void save()}>
