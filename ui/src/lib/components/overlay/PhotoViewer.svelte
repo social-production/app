@@ -115,6 +115,30 @@
     else view.scale = 2;
   }
 
+  /** Tap the photo or the dark around it to hide everything but the photo; tap again to bring
+   * it back (owner, 2026-12-14). A tap waits a moment so a double-tap can zoom instead. */
+  let bare = $state(false);
+  let tapTimer: ReturnType<typeof setTimeout> | undefined;
+  let pressed: { x: number; y: number } | null = null;
+
+  function press(event: PointerEvent): void {
+    pressed = { x: event.clientX, y: event.clientY };
+  }
+
+  function tap(event: MouseEvent): void {
+    const moved = pressed
+      ? Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > 8
+      : false;
+    if (moved) return;
+    clearTimeout(tapTimer);
+    tapTimer = setTimeout(() => (bare = !bare), 250);
+  }
+
+  function doubleTap(): void {
+    clearTimeout(tapTimer);
+    zoomToggle();
+  }
+
   const view = new ZoomPan();
   let image = $state<HTMLImageElement>();
 
@@ -123,6 +147,8 @@
   });
 
   function close(): void {
+    clearTimeout(tapTimer);
+    bare = false;
     view.reset();
     onClose();
   }
@@ -154,13 +180,13 @@
 <svelte:window onkeydown={keydown} onresize={() => size(image)} />
 
 {#if url}
-  <div class="photo-viewer" role="presentation" use:portal>
+  <div class="photo-viewer" class:bare role="presentation" use:portal>
     <button
       class="scrim"
       type="button"
-      aria-label={t('Close photo')}
-      title={t('Close photo')}
-      onclick={close}
+      aria-label={bare ? t('Show photo details') : t('Hide photo details')}
+      onpointerdown={press}
+      onclick={tap}
     ></button>
     <div
       aria-label={alt}
@@ -170,7 +196,7 @@
       role="dialog"
       tabindex="-1"
       use:gestures
-      onpointerdown={(e) => view.pointerDown(e)}
+      onpointerdown={(e) => (press(e), view.pointerDown(e))}
       onpointermove={(e) => view.pointerMove(e)}
       onpointerup={() => view.pointerUp()}
       onpointercancel={() => view.pointerUp()}
@@ -178,6 +204,8 @@
       ontouchend={touchEnd}
     >
       {#key url}
+        <!-- Tapping the photo hides the controls; the keyboard's way is the scrim button. -->
+        <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
         <img
           bind:this={image}
           {alt}
@@ -189,7 +217,8 @@
           style:height={fits[url] ? `${fits[url].h}px` : null}
           style={`transform: translate(${view.x + drag}px, ${view.y}px) scale(${view.scale})`}
           onload={(e) => size(e.currentTarget as HTMLImageElement)}
-          ondblclick={zoomToggle}
+          onclick={tap}
+          ondblclick={doubleTap}
           in:fly={slide(direction)}
           out:fly={slide(-direction)}
         />

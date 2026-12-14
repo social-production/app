@@ -26,3 +26,47 @@ export function providePostPhotoSource(source: PostPhotoSource): void {
 export function postPhotoSource(): PostPhotoSource {
   return getContext<PostPhotoSource | undefined>(KEY) ?? NONE;
 }
+
+/** Lists and addresses already read this session, so a post seen before shows its photos at
+ * once instead of an empty space that fills in (owner, 2026-12-10: "images reload under
+ * posts"), and coming back to the feed finds cards at the height they had. */
+export const knownLists = new Map<string, ChatAttachment[]>();
+export const knownUrls = new Map<string, string>();
+export const urlKey = (photo: ChatAttachment): string => photo.chunks.join('.');
+
+/** How many photos a post shows in the feed (the rest open full screen). */
+const SHOWN = 4;
+
+/** Read one picture fully, so it paints the moment its card appears. */
+function decoded(url: string): Promise<void> {
+  if (typeof Image === 'undefined') return Promise.resolve();
+  const img = new Image();
+  img.src = url;
+  return img.decode().catch(() => undefined);
+}
+
+async function warmOne(source: PostPhotoSource, post: string): Promise<void> {
+  const list = knownLists.get(post) ?? (await source.list(post));
+  knownLists.set(post, list);
+  await Promise.all(
+    list.slice(0, SHOWN).map(async (photo) => {
+      const known = knownUrls.get(urlKey(photo));
+      const url = known ?? (await source.url(post, photo));
+      knownUrls.set(urlKey(photo), url);
+      await decoded(url);
+    }),
+  );
+}
+
+/** Fetch these posts' photos before their cards show (owner, 2026-12-14: "load the feed
+ * completely including images instead of rushing it"). Gives up after `waitMs` so one slow
+ * photo never holds the feed back; that card then shows its photos as they arrive. */
+export function warmPostPhotos(
+  source: PostPhotoSource,
+  posts: string[],
+  waitMs = 6000,
+): Promise<void> {
+  const all = Promise.all(posts.map((p) => warmOne(source, p).catch(() => undefined)));
+  const late = new Promise<void>((done) => setTimeout(done, waitMs));
+  return Promise.race([all.then(() => undefined), late]);
+}
