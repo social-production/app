@@ -1,0 +1,55 @@
+/* The public account-deletion page (ADR 0147). */
+.delete-account-page .page {
+  max-width: 640px;
+  margin-inline: auto;
+  padding-inline: 16px;
+  padding-bottom: 96px;
+}
+.delete-account-page h2 {
+  font-size: 1.05rem;
+  margin: 28px 0 10px;
+}
+.da-lede {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--text-main);
+}
+.da-steps {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 10px;
+}
+.da-steps li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  line-height: 1.45;
+}
+.da-steps b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--page-bg);
+  font-size: 0.85rem;
+}
+.da-go {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--panel-border);
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 600;
+}
+.da-note {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-soft);
+  margin-top: 14px;
+}
