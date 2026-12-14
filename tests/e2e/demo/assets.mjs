@@ -83,7 +83,7 @@ export async function recordGift(page, url, { name, kind, count = 1, unit, note 
   await sheet.getByLabel('How many').fill(String(count));
   if (note) await sheet.getByLabel('Who gave it, and its condition (optional)').fill(note);
   await sheet.getByRole('button', { name: 'Send for votes' }).click();
-  await sheet.waitFor({ state: 'hidden', ...slow });
+  await closed(sheet);
 }
 
 /** Start a fund from any project's Assets tab. */
@@ -98,7 +98,15 @@ export async function startFund(page, url, { title, link, price, usedUp, manager
   const keeper = sheet.getByLabel('Kept by (asset management project)');
   if (manager && (await keeper.count())) await keeper.selectOption({ label: manager });
   await sheet.getByRole('button', { name: 'Send for votes' }).click();
-  await sheet.waitFor({ state: 'hidden', ...slow });
+  await closed(sheet);
+}
+
+/** Wait for a sheet to close; if it doesn't, say what it shows (its error, usually). */
+async function closed(sheet) {
+  await sheet.waitFor({ state: 'hidden', ...slow }).catch(async (e) => {
+    const text = (await sheet.innerText().catch(() => '')).replace(/\n+/g, ' | ');
+    throw new Error(`the sheet stayed open: ${text.slice(-400)}`, { cause: e });
+  });
 }
 
 /** Vote Yes on every open vote in a project's dock (asset motions included), reloading. */
