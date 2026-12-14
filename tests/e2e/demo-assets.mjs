@@ -26,7 +26,8 @@ async function part(name, run) {
     log(`✓ ${name} (${Math.round((Date.now() - start) / 1000)} s)`);
   } catch (err) {
     failed.push(name);
-    log(`✗ ${name}: ${String(err?.message ?? err).split('\n')[0]}`);
+    const at = String(err?.stack ?? '').split('\n').find((l) => l.includes('tests/e2e/')) ?? '';
+    log(`✗ ${name}: ${String(err?.message ?? err).split('\n')[0]} ${at.trim()}`);
   }
 }
 

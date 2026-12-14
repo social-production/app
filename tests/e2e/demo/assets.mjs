@@ -7,7 +7,8 @@ const slow = { timeout: 120_000 };
 /** Apply as a holding body from the set-up guide; returns the body page's URL. */
 export async function applyBody(page, { name, form, reg, where, stripe, bank }) {
   await page.goto(`${BASE}/assets/guide`);
-  const field = (label) => page.getByLabel(label, { exact: true });
+  // A label's name includes its hint (<small>), so match its start.
+  const field = (label) => page.getByLabel(new RegExp(`^${label}`));
   await field('Legal name').fill(name);
   await field('Legal form').fill(form);
   await field('Registration number').fill(reg);
