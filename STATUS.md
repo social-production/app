@@ -8,6 +8,25 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-14, evening Melbourne): an update works end to end on a local seed (`claude/launch-dna`, not merged)
+- Local seed v1 → v2 (scratchpad `upd-all.sh`: v1, `upd-make.mjs`, v2, `upd-check2.mjs`): Ann starts a public
+  project and writes in its chat, Bob (not a member) replies; after the restart on v2 both accounts finish
+  (moved 26, waiting 0, refused 0), the project opens from the feed at its new address and both messages show
+  with their original times.
+- Fixed on the way: a listing names its space as text in its network seed, so `sp_migrate` now swaps and waits on
+  hashes written as text, and `import_own` asks the app's other roles for hashes it doesn't know
+  (`migrate_listing.rs`, which also has the public-chat case). The seed retries four rounds; its log now names each
+  network's moved/already/waiting/dropped and counts only what still waits after the last round.
+- A "missing reply" was the test closing Bob's browser while the message still said "Sending…"; the script now waits.
+- Passed: migrate_listing (2), migrate_project, migrate, migrate_time, migrate_carry, migrate_carry_chat,
+  migrate_carry_archivist; sp_migrate unit tests; clippy on gateway/migrate/archive/scenarios.
+- Launch DNA hashes now: directory `uhC0keIgwyh7OFybGDLQv8R62T3Uoov9yc8BTK4cqVCl4aBq_mRDa`,
+  project `uhC0k0-rRfJQEV3XCAd0CVUBVKG-GnKCzI7uNDkISRToJA_ejpZmI`,
+  conversation `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- Not yet: the full scenario suite on these exact hashes (only the migration files re-ran); a desktop update.
+- Next (no owner input): try the launch features on a local node (blocking, founding seats, chat invite check,
+  Stripe keys, delivery/insurance), then the full screen pass.
+
 ## Update (2026-12-11, evening Melbourne): update test found a read bug, fixed
 - A local seed run v1 → v2 (scratchpad `upd-*.sh/mjs`) moved both founders' records, but opening the
   moved project failed: coordinator reads looked up migration proofs with `must_get_valid_record`,
