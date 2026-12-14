@@ -172,6 +172,9 @@ impl Node {
                     CellInfo::Stem(_) => continue,
                 };
                 let moved = Box::pin(migrate_cell(&calls, &from, &calls, &to)).await?;
+                tracing::info!(%agent, role, moved = moved.moved, already = moved.already,
+                    waiting = moved.waiting, dropped = moved.dropped, refused = moved.refused,
+                    "account network moved");
                 add(&mut report, &moved);
                 // Public networks are the archivist's to carry (`carry_public`).
                 if members_only(role, &seed) && carried.insert(to.dna_hash().clone()) {
