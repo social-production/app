@@ -89,6 +89,20 @@ async fn charter_of(net: &Net, i: usize) -> ScopeCharter {
     view.and_then(|v| v.charter).expect("the charter")
 }
 
+/// Reads the charter until its description is `want`: a passed edit can reach another node a
+/// little after `settle` on a busy machine (the nightly saw it once, and so did a launch run).
+async fn description_soon(net: &Net, i: usize, want: &str) -> String {
+    let mut got = String::new();
+    for _ in 0..30 {
+        got = charter_of(net, i).await.description;
+        if got == want {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_secs(4)).await;
+    }
+    got
+}
+
 async fn vote(net: &Net, i: usize, proposal: &ActionHash) -> Result<ActionHash, String> {
     let input = VoteInput {
         proposal: proposal.clone(),
@@ -185,7 +199,7 @@ async fn anyone_votes_on_a_platform_project() {
         .expect("a Full non-member votes");
     net.settle().await;
     assert_eq!(
-        charter_of(&net, 1).await.description,
+        description_soon(&net, 1, "For the whole network.").await,
         "For the whole network."
     );
     net.shut_down().await;
