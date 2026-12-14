@@ -12,6 +12,8 @@
   import ProjectActivityCard from '#lib/components/cards/ProjectActivityCard.svelte';
   import SpaceCard from '#lib/components/cards/SpaceCard.svelte';
   import InfiniteSentinel from '#lib/components/InfiniteSentinel.svelte';
+  import { postPhotoSource, warmPostPhotos } from '#lib/components/cards/postPhotoSource.ts';
+  import { SvelteSet } from 'svelte/reactivity';
   import { regionLink, type RegionActivity } from '#lib/domain/regionFeed.ts';
 
   import { connection } from '#lib/stores/connection.svelte.ts';
@@ -44,7 +46,28 @@
   let filter = $state<FeedTypes>(saved.type);
   $effect(() => keepFeedFilters('home', { type: filter, sort: feed.sort, window: feed.window }));
   let sheetOpen = $state(false);
-  const rows = $derived(feed.rows.filter((row) => keepRow(row, filter)));
+  const allRows = $derived(feed.rows.filter((row) => keepRow(row, filter)));
+  // Posts show once their photos are here, so a card never paints its text first and its
+  // photo a moment later (owner, 2026-12-14). Cards show in order up to the first post still
+  // waiting; `warmPostPhotos` gives up after a few seconds so a slow photo never holds the feed.
+  const photos = postPhotoSource();
+  const warmed = new SvelteSet<string>();
+  const postOf = (row: (typeof allRows)[number]): string | null =>
+    'card' in row && row.card.mode === 'post' ? row.card.id : null;
+  const rows = $derived.by(() => {
+    const waiting = allRows.findIndex((row) => {
+      const post = postOf(row);
+      return post !== null && !warmed.has(post);
+    });
+    return waiting < 0 ? allRows : allRows.slice(0, waiting);
+  });
+  $effect(() => {
+    const fresh = allRows
+      .map(postOf)
+      .filter((p): p is string => p !== null && !untrack(() => warmed.has(p)));
+    if (fresh.length === 0) return;
+    void warmPostPhotos(photos, fresh).then(() => fresh.forEach((p) => warmed.add(p)));
+  });
   const narrowed = $derived(filter.length > 0 || feed.window !== 'all');
 
   // The Region centre is read once the connection settles (your default place is kept under
@@ -129,9 +152,9 @@
   />
 
   <div class="stack" bind:this={stack} onclickcapture={noteOpened}>
-    {#if feed.loading && rows.length === 0 && !feed.error}
+    {#if (feed.loading || allRows.length > 0) && rows.length === 0 && !feed.error}
       <LoadingLine /><SkeletonRows count={4} />
-    {:else if feed.error || rows.length === 0 || (feed.shownScope === 'region' && !feed.region.hasCenter)}
+    {:else if feed.error || allRows.length === 0 || (feed.shownScope === 'region' && !feed.region.hasCenter)}
       <HomeFeedEmpty
         error={feed.error}
         scope={feed.shownScope}
@@ -153,7 +176,11 @@
           <SpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} />
         {/if}
       {/each}
-      <InfiniteSentinel disabled={!feed.hasMore || feed.loading} onMore={() => void feed.more()} />
+      {#if rows.length < allRows.length}<SkeletonRows count={1} />{/if}
+      <InfiniteSentinel
+        disabled={!feed.hasMore || feed.loading || rows.length < allRows.length}
+        onMore={() => void feed.more()}
+      />
       {#if !feed.hasMore}<EmptyFeedEnd />{/if}
     {/if}
   </div>
