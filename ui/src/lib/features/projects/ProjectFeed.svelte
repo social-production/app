@@ -49,7 +49,7 @@
   const allRows = $derived(feed.rows.filter((row) => keepRow(row, filter)));
   // Posts show once their photos are here, so a card never paints its text first and its
   // photo a moment later (owner, 2026-12-14). Cards show in order up to the first post still
-  // waiting; `warmPostPhotos` gives up after a few seconds so a slow photo never holds the feed.
+  // waiting; `warmPostPhotos` gives up only after 20 s, so a lost photo can't hold the feed forever.
   const photos = postPhotoSource();
   const warmed = new SvelteSet<string>();
   const postOf = (row: (typeof allRows)[number]): string | null =>
