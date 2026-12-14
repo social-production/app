@@ -21,11 +21,12 @@ const annKey = await keyOf(a);
 
 await open(a, 'Settings');
 // Each profile field is a row that opens a small sheet (ADR 0105).
-await a.getByRole('button', { name: /^Home area:/ }).click();
-await a.getByRole('textbox', { name: 'Home area' }).fill('Brisbane, QLD');
+// (Home area is a place search since 24 Nov, which needs the geocoder; About you is plain text.)
+await a.getByRole('button', { name: /^About you/ }).click();
+await a.getByRole('textbox', { name: 'About you' }).fill('Grows tomatoes.');
 await a.getByRole('button', { name: 'Save profile' }).click();
 await a.getByText('Saved.').waitFor({ timeout: 60_000 });
-await a.getByRole('button', { name: 'Home area: Brisbane, QLD' }).waitFor();
+await a.getByRole('button', { name: /About you: Grows tomatoes/ }).waitFor();
 // A profile photo (a 4×4 PNG made here); the app resizes it and saves it at once.
 await a.locator('#settings-profile input[type=file]').setInputFiles({
   name: 'me.png',
