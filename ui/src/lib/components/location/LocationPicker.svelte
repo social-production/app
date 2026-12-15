@@ -4,7 +4,6 @@
   import { portal } from '#lib/components/actions/portal.ts';
   import {
     emptyPlaceValue,
-    isPickSelected,
     onlinePlaceValue,
     typedPlaceValue,
     type PlaceMode,
@@ -13,6 +12,8 @@
   } from '#lib/domain/places.ts';
   import { listStyleFor, locateTyped } from './placeTyped.ts';
   import PinOnMapButton from './PinOnMapButton.svelte';
+  import PlaceModeRow from './PlaceModeRow.svelte';
+  import PlaceQuickPicks from './PlaceQuickPicks.svelte';
   import '#lib/components/styles/location.css';
 
   /** web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map. */
@@ -225,19 +226,7 @@
 
 <div class="location-picker" class:compact class:elevated>
   {#if modes.length > 1}
-    <div class="mode-row" role="group" aria-label={t('Location type')}>
-      {#each modes as mode (mode)}
-        <button
-          class="mode-chip"
-          class:active={value.mode === mode}
-          {disabled}
-          type="button"
-          onclick={() => selectMode(mode)}
-        >
-          {mode === 'physical' ? t('Physical') : mode === 'online' ? t('Online') : t('TBD')}
-        </button>
-      {/each}
-    </div>
+    <PlaceModeRow {modes} current={value.mode} {disabled} onSelect={selectMode} />
   {/if}
 
   {#if value.mode === 'physical'}
@@ -258,7 +247,7 @@
       {#if searchError}<p class="error" role="alert">{searchError}</p>{/if}
       {#if !compact && query.trim() && query.trim() !== value.displayLabel.trim()}
         <button class="use-typed-name" type="button" onclick={() => commitTyped(query)}>
-          Use “{query.trim()}” as the place name
+          {t('Use “{name}” as the place name', { name: query.trim() })}
         </button>
       {/if}
       {#if listOpen && suggestions.length > 0}
@@ -274,25 +263,7 @@
       <PinOnMapButton {value} {disabled} {search} onPlace={setValue} />
     {/if}
     {#if quickPicks.length > 0}
-      <div
-        class="quick-picks"
-        class:compact-picks={elevated}
-        role="group"
-        aria-label={t('Suggested locations')}
-      >
-        {#each quickPicks.slice(0, elevated ? 3 : quickPicks.length) as choice (choice.id)}
-          <button
-            class="quick-pick"
-            class:active={isPickSelected(choice, value)}
-            {disabled}
-            type="button"
-            onclick={() => selectQuickPick(choice)}
-          >
-            <span class="quick-pick-label">{t(choice.label)}</span>
-            <span class="quick-pick-source">{t(choice.sourceLabel)}</span>
-          </button>
-        {/each}
-      </div>
+      <PlaceQuickPicks picks={quickPicks} {value} {elevated} {disabled} onPick={selectQuickPick} />
     {/if}
   {:else if value.mode !== 'online'}
     <p class="tbd-label">{t('Location will be decided later.')}</p>
