@@ -283,9 +283,11 @@ const row = (page) => page.locator(".stock-row", { hasText: item }).first();
 for (let i = 0; ; i++) {
   await bob.goto(ann.url().split("#")[0]);
   await takePart(bob);
+  // The Produced tab appears once the batch has reached this node.
   await bob
     .getByRole("button", { name: /^Produced/ })
-    .click({ timeout: 120_000 });
+    .click({ timeout: 20_000 })
+    .catch(() => {});
   if (
     await row(bob)
       .waitFor({ timeout: 15_000 })

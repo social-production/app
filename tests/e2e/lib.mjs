@@ -24,6 +24,8 @@ export async function device({ passkeys = false, viewport } = {}) {
     ...(process.env.UX_SCHEME ? { colorScheme: process.env.UX_SCHEME } : {}),
     // UX_SCALE=2: sharper screenshots, for the README's pictures.
     ...(process.env.UX_SCALE ? { deviceScaleFactor: Number(process.env.UX_SCALE) } : {}),
+    // UX_TZ=Australia/Melbourne: times as a Melbourne reader sees them.
+    ...(process.env.UX_TZ ? { timezoneId: process.env.UX_TZ } : {}),
   });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
