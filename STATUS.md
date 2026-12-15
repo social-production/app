@@ -8,6 +8,27 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, afternoon Melbourne): launch features tried on the local seed, first screen pass
+- **Blocking:** block from a profile's ⋯ menu, listed in Settings › Blocked people, their DM gone
+  from the inbox, back after Unblock. The Block sheet had no side margins and a green button:
+  fixed (`rootClass="block-sheet"`, `sheet-submit danger`).
+- **Chat invitations:** a DM between two demo accounts opened and delivered on this network.
+- **Insurance:** a purchaser adds it on the body's Details; it shows at once.
+- **Delivery:** "Fund it" on a request opens Start a fund with "Delivery of …"; it now also
+  fills in the group that keeps it and marks it used up (it was "Choose one" and "Lend").
+- **Browse a group** in Request an asset said "Nothing here can be requested yet" while the
+  group's requests (slow) loaded; its assets now show as they land, with "Loading its assets…"
+  (also PR #483 for main).
+- **Link a device** opened directly had an unstyled scanner (its CSS was only imported by the
+  Settings QR panel); fixed, and a short box (360×640) gets a smaller frame (also PR #484).
+- **Screen pass (390, light and dark):** home, map, messages, notifications, assets, a holding
+  body, platform, settings, about, network, search, feedback, a project's tabs, link-device; no
+  page errors. Left as is: `/create` has no index page (nothing links to it); the map shows one
+  dot while its list says "Nothing on the map anywhere" (look into); the Support/Oppose row over
+  the dock on a project you haven't signalled is by design (ADR 0125).
+- **Not tried here:** Stripe keys (the Payment key section is desktop-only), founding seats with
+  a truly empty network (needs a fresh seed), desktop width.
+
 ## Update (2026-12-15, morning Melbourne): demo assets load on the launch seed; four asset bugs fixed (`claude/launch-dna`, not merged)
 - `tests/e2e/demo-assets.mjs` now runs clean on a local launch seed (`cloud-seed.sh`, dev network only, ADR 0139):
   bodies approved/grace, gifts voted in, funds with payments, an event borrowing a ladder. It resumes from
