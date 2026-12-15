@@ -6,12 +6,12 @@
   import { phaseProgressLabel, phaseSummary } from '#lib/domain/phaseCopy.ts';
   import { planKindFor, planPhaseOf } from '#lib/domain/plans.ts';
 
-  import ActivityPhase from './ActivityPhase.svelte';
-  import ClosedSummary from './ClosedSummary.svelte';
+  import ActivityPhase from '../phases/ActivityPhase.svelte';
+  import ClosedSummary from '../phases/ClosedSummary.svelte';
   import type { DetailState } from './detailState.svelte.ts';
-  import PhaseChangeSection from './PhaseChangeSection.svelte';
-  import PlanPhase from './PlanPhase.svelte';
-  import ValuePhase from './ValuePhase.svelte';
+  import PhaseChangeSection from '../phases/PhaseChangeSection.svelte';
+  import PlanPhase from '../phases/PlanPhase.svelte';
+  import ValuePhase from '../phases/ValuePhase.svelte';
 
   /**
    * web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title,

@@ -11,7 +11,7 @@ import { namesOf } from '#lib/services/people.ts';
 import { joinProject } from '#lib/services/projects.ts';
 import { loadSoftware, proposeSoftware } from '#lib/services/software.ts';
 
-import { tellApprovals } from '../outcomeNotices.ts';
+import { tellApprovals } from '../detail/outcomeNotices.ts';
 
 /** The five things web's SoftwareGovernanceWizard does. */
 export type SoftwareMode =

@@ -10,7 +10,7 @@
   } from '#lib/components/governance/PhaseMoveSheet.svelte';
   import { planGateMessage, signalGateMet } from '#lib/domain/phaseCopy.ts';
 
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
 
   /**
    * web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every

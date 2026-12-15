@@ -2,6 +2,8 @@
   import { t } from '#lib/i18n/index.ts';
   import type { HelpRoleDraft } from '#lib/domain/helpRequests.ts';
 
+  import '#lib/components/styles/ux/requestroles.css';
+
   /**
    * A request's roles (Polish Pass mockups, 2026-11-16): each role a soft card with its title,
    * details and how many people, edited in place; "Add a role" under them.
@@ -18,11 +20,11 @@
   const people = (n: number) => (n === 1 ? 'person' : 'people');
 </script>
 
-<div class="roles-step">
+<div class="req-roles">
   {#each roles as role, index (index)}
-    <section class="role-card" aria-label={role.label || `Role ${index + 1}`}>
+    <section class="req-role" aria-label={role.label || `Role ${index + 1}`}>
       <input
-        class="role-title"
+        class="req-role-title"
         value={role.label}
         oninput={(e) => onSet(index, { label: e.currentTarget.value })}
         maxlength="100"
@@ -31,14 +33,14 @@
         placeholder={t('Role, e.g. Driver')}
       />
       <textarea
-        class="role-details"
+        class="req-role-details"
         value={role.description}
         oninput={(e) => onSet(index, { description: e.currentTarget.value })}
         rows="2"
         aria-label={t('Role details')}
         placeholder={t('What this person does')}></textarea>
-      <div class="role-foot">
-        <div class="role-count" role="group" aria-label={t('How many people')}>
+      <div class="req-role-foot">
+        <div class="req-role-count" role="group" aria-label={t('How many people')}>
           <button
             type="button"
             aria-label={t('One fewer')}
@@ -57,15 +59,15 @@
             aria-label={t('One more')}
             onclick={() => onSet(index, { slots: role.slots + 1 })}>+</button
           >
-          <span>{people(role.slots)}</span>
+          <span class="req-role-unit">{t(people(role.slots))}</span>
         </div>
         {#if roles.length > 1}
-          <button class="role-remove" type="button" onclick={() => onRemove(index)}
+          <button class="req-role-remove" type="button" onclick={() => onRemove(index)}
             >{t('Remove')}</button
           >
         {/if}
       </div>
     </section>
   {/each}
-  <button class="role-add" type="button" onclick={onAdd}>{t('+ Add a role')}</button>
+  <button class="req-role-add" type="button" onclick={onAdd}>{t('+ Add a role')}</button>
 </div>

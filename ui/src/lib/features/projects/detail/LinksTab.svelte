@@ -7,7 +7,7 @@
   import LinksPast from '#lib/components/links/LinksPast.svelte';
 
   import type { DetailState } from './detailState.svelte.ts';
-  import QrCardSheet from './qrcard/QrCardSheet.svelte';
+  import QrCardSheet from '../qrcard/QrCardSheet.svelte';
   import { LinksState } from './linksState.svelte.ts';
 
   import '#lib/components/styles/links.css';

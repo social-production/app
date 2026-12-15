@@ -21,7 +21,7 @@
 
   import PhotoViewer from '#lib/components/overlay/PhotoViewer.svelte';
 
-  import { ScopeArt } from './scopes/scopeArt.svelte.ts';
+  import { ScopeArt } from '../scopes/scopeArt.svelte.ts';
   import SpaceArtHeader from './SpaceArtHeader.svelte';
   import PrivateRow from './PrivateRow.svelte';
 
@@ -69,6 +69,12 @@
   );
   const timeLabel = $derived(leading?.schedule ? scheduleLine(leading.schedule, zoneOf) : '');
   const place = $derived((leading?.location || charter.location_label).trim());
+  /** The charter's own spot, when the place shown is the charter's: the map opens there. */
+  const spot = $derived(
+    !leading?.location && charter.place?.latitude != null && charter.place.longitude != null
+      ? { latitude: charter.place.latitude, longitude: charter.place.longitude }
+      : null,
+  );
   const update = $derived(project.updates[0] ?? null);
   /** web strips a leading "Update:" so the line doesn't say it twice. */
   const latest = $derived(update?.body.replace(/^\s*update:\s*/i, '') ?? null);
@@ -106,7 +112,7 @@
       />
     {/if}
     {#if timeLabel}<FactRow icon="when" title={timeLabel} />{/if}
-    <PlaceFact {place} />
+    <PlaceFact {place} {spot} />
     {#if count > 0}
       <FactRow
         icon="people"

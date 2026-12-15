@@ -9,7 +9,12 @@
   /** A detail page's place as a facts row that opens the app's map on it; "online" stays a
    * plain row (Detail Pages Cleanup §3). It reads short ("Princes Park, Carlton North"), as on
    * the feed card; the map still searches the full address (walkthrough, 2026-12-15). */
-  let { place }: { place: string } = $props();
+  interface Props {
+    place: string;
+    /** The place's own spot, when known: the map opens there instead of searching the name. */
+    spot?: { latitude: number; longitude: number } | null;
+  }
+  let { place, spot = null }: Props = $props();
   const map = placeOnMap();
 
   const where = $derived(place.trim());
@@ -18,7 +23,7 @@
   function show(e: MouseEvent): void {
     if (!map || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault();
-    map.show(where, page.url.pathname);
+    map.show(where, page.url.pathname, spot);
   }
 </script>
 

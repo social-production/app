@@ -24,7 +24,7 @@ import {
 
 import type { EventStepId } from '#lib/domain/eventCreate.ts';
 
-import { ScopeArt } from './scopes/scopeArt.svelte.ts';
+import { ScopeArt } from '../scopes/scopeArt.svelte.ts';
 
 type Step = { id: EventStepId; title: string; question?: string };
 

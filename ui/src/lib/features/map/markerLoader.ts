@@ -176,7 +176,7 @@ export class MarkerLoader {
     const place: PlaceValue | null =
       request.latitude != null && request.longitude != null
         ? { ...emptyPlaceValue(), latitude: request.latitude, longitude: request.longitude }
-        : ((await searchPlaces(request.label, 1).catch(() => []))[0] ?? null);
+        : await this.findLabel(request.label);
     if (place?.latitude == null || place.longitude == null) {
       onMissing(request.label);
       return false;
@@ -195,6 +195,15 @@ export class MarkerLoader {
       : undefined;
     if (match) this.view.select(match.id);
     return true;
+  }
+
+  /** A place name's spot: the whole name, then without its first part, so a name the person
+   * gave a pinned spot ("Bob's shed, 12 Smith Street, Fitzroy") still finds the street. */
+  private async findLabel(label: string): Promise<PlaceValue | null> {
+    const first = (await searchPlaces(label, 1).catch(() => []))[0] ?? null;
+    const rest = label.split(',').slice(1).join(',').trim();
+    if (first || !rest) return first;
+    return (await searchPlaces(rest, 1).catch(() => []))[0] ?? null;
   }
 
   /** The first centre and markers. A place another page asked for goes first: it used to

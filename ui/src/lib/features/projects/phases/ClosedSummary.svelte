@@ -2,7 +2,7 @@
   import { locale, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
 
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
 
   /**
    * A closed project's Take part (Plan, Phase and Feedback Screens, 4): the closing reason
