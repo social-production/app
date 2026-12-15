@@ -4,9 +4,10 @@
 
   import '#lib/components/styles/ux/loading.css';
 
-  /** Owner's fix 3c (option A): the logo in its green tile, breathing, the name and one line
-   * saying what is happening; after 8 s a note that a slow network can take a minute. */
-  let { message = 'Connecting to the network' }: { message?: string } = $props();
+  /** Owner's fix 3c (option A), without the status line (owner, 2026-12-15): the logo in its
+   * green tile, breathing, the name and the dots, laid out exactly like app.html's boot splash
+   * so the hand-over doesn't move. After 8 s a note at the bottom says a slow network can take
+   * a minute. */
 
   let slow = $state(false);
   $effect(() => {
@@ -19,7 +20,6 @@
   <span class="opening-logo"><img alt="" src={brandIcon} /></span>
   <strong>{t('Social Production')}</strong>
   <span class="opening-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-  <p>{t(message)}…</p>
   {#if slow}<p class="opening-slow">
       {t('Still connecting. This can take a minute on a slow network.')}
     </p>{/if}
