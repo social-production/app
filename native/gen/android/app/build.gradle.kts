@@ -33,6 +33,11 @@ android {
         targetSdk = 37
         versionCode = tauriProperties.getProperty("tauri.android.versionCode", "1").toInt()
         versionName = tauriProperties.getProperty("tauri.android.versionName", "1.0")
+        // Google's push (ADR 0150): the app's Firebase settings, from the owner's secrets in CI.
+        // Empty means the app uses UnifiedPush only. None of these is a sending key.
+        for (name in listOf("FCM_APP_ID", "FCM_PROJECT_ID", "FCM_API_KEY", "FCM_SENDER_ID")) {
+            buildConfigField("String", name, "\"${System.getenv("SP_$name") ?: ""}\"")
+        }
     }
     signingConfigs {
         if (keystoreProperties.containsKey("storeFile")) {
@@ -95,6 +100,11 @@ dependencies {
     implementation("androidx.activity:activity-ktx:1.10.1")
     implementation("com.google.android.material:material:1.12.0")
     implementation("androidx.lifecycle:lifecycle-process:2.10.0")
+    // Push (ADR 0150): Google's, UnifiedPush, and libsodium to open sealed notices.
+    implementation("com.google.firebase:firebase-messaging:24.1.2")
+    implementation("org.unifiedpush.android:connector:3.3.4")
+    implementation("com.goterl:lazysodium-android:5.2.0@aar")
+    implementation("net.java.dev.jna:jna:5.17.0@aar")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.1.4")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.0")

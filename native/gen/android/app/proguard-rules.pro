@@ -19,3 +19,11 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Push (ADR 0150): the web app calls PushBridge through window.SpPush, and libsodium is reached
+# through JNA, which looks classes up by name.
+-keepclassmembers class org.socialproduction.app.push.PushBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
+-keep class com.sun.jna.** { *; }
+-keep class com.goterl.lazysodium.** { *; }
+-dontwarn java.awt.**

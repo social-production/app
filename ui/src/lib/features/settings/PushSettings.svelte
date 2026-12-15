@@ -1,7 +1,13 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
-  import { loadPush, push, setPushDetails, setPushOn } from '#lib/stores/push.svelte.ts';
+  import {
+    loadPush,
+    push,
+    setPushDetails,
+    setPushOn,
+    setUnifiedPush,
+  } from '#lib/stores/push.svelte.ts';
 
   /** Push notifications on this device (ADR 0108), under the categories they follow. */
   $effect(() => {
@@ -11,9 +17,11 @@
   const pushNote = $derived(
     push.where === 'browser'
       ? 'Get the categories above on this device, even when the app is closed.'
-      : push.where === 'desktop'
-        ? t('Your computer shows the categories above while the app runs in the background.')
-        : 'This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.',
+      : push.where === 'phone'
+        ? t('Get the categories above on this phone, even when the app is closed.')
+        : push.where === 'desktop'
+          ? t('Your computer shows the categories above while the app runs in the background.')
+          : 'This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.',
   );
 </script>
 
@@ -33,5 +41,16 @@
     disabled={push.busy || !push.on}
     onToggle={() => void setPushDetails(!push.details)}
   />
+  {#if push.where === 'phone' && push.unifiedPush}
+    <SettingSwitch
+      label={t('Use UnifiedPush')}
+      note={t(
+        'Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service.',
+      )}
+      checked={push.useUnifiedPush}
+      disabled={push.busy}
+      onToggle={() => setUnifiedPush(!push.useUnifiedPush)}
+    />
+  {/if}
 </div>
 {#if push.problem}<p class="section-intro push-problem" role="alert">{push.problem}</p>{/if}

@@ -90,8 +90,12 @@ export function withDevice(route: Route | null, id: string, key: Uint8Array): Ro
 
 /** List the relays and this device in the person's route and register `token` (a Web Push
  *  subscription as JSON, or a UnifiedPush endpoint) with each relay. Returns how many took it. */
-export async function joinRelays(platform: 'web' | 'unifiedpush', token: string): Promise<number> {
-  const key = await deviceKey();
+export async function joinRelays(
+  platform: 'web' | 'unifiedpush' | 'android' | 'ios',
+  token: string,
+  device?: { id: string; publicKey: Uint8Array },
+): Promise<number> {
+  const key = device ?? (await deviceKey());
   const relays = pickRelays(
     await callZome<RelayView[]>('directory', 'relays', 'list_relays', null),
   );
