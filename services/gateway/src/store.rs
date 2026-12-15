@@ -97,6 +97,34 @@ impl Store {
         Ok(())
     }
 
+    /// Accounts with push notifications on in some browser (ADR 0108), kept awake (ADR 0149).
+    pub async fn push_agents(&self) -> anyhow::Result<std::collections::HashSet<String>> {
+        let rows = sqlx::query("select distinct agent from push_subscriptions")
+            .fetch_all(&self.pool)
+            .await?;
+        Ok(rows.iter().map(|r| r.get("agent")).collect())
+    }
+
+    /// Hosted accounts with no open page since `cutoff` (unix seconds), to put to sleep (ADR 0149).
+    pub async fn idle_since(&self, cutoff: i64) -> anyhow::Result<Vec<String>> {
+        let rows =
+            sqlx::query("select agent from persons where retired_at is null and last_seen < ?")
+                .bind(cutoff)
+                .fetch_all(&self.pool)
+                .await?;
+        Ok(rows.iter().map(|r| r.get("agent")).collect())
+    }
+
+    /// The person's page is open (`/session/alive`): note it so their app stays awake.
+    pub async fn touch(&self, agent: &str) -> anyhow::Result<()> {
+        sqlx::query("update persons set last_seen = ? where agent = ?")
+            .bind(now())
+            .bind(agent)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
+    }
+
     pub async fn upsert_person(&self, agent: &str) -> anyhow::Result<()> {
         let now = now();
         sqlx::query(

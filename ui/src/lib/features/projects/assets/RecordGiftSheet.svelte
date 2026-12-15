@@ -94,7 +94,9 @@
   </p>
   {#if holder === null}
     <p class="as-sheet-note">
-      {t('This project isn’t linked to an approved holding body, so it can’t take in assets.')}
+      {t(
+        'This project isn’t linked to an approved holding body, so it can’t take in commons items.',
+      )}
     </p>
   {:else}
     <label class="as-field"

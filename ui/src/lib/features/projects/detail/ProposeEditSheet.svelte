@@ -13,8 +13,8 @@
   import type { PlaceSearch } from '#lib/domain/places.ts';
   import type { Charter, CharterDraft } from '#lib/domain/projects.ts';
 
-  import { ScopeArt } from './scopes/scopeArt.svelte.ts';
-  import ScopeSheetArt from './scopes/ScopeSheetArt.svelte';
+  import { ScopeArt } from '../scopes/scopeArt.svelte.ts';
+  import ScopeSheetArt from '../scopes/ScopeSheetArt.svelte';
 
   /**
    * Propose edit with the space's cover and picture on top (Owner Notes Mockups §2, ADR 0117):
@@ -86,7 +86,7 @@
   open={!!confirming}
   title={t('Make it public?')}
   body={t(
-    "Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and shared assets. Members vote on it like any edit (66%). A public proposal can never become private again.",
+    "Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again.",
   )}
   confirmLabel={t('Propose going public')}
   onSettle={(yes) => {

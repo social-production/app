@@ -17,11 +17,11 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
-  import AssetsTab from './assets/AssetsTab.svelte';
+  import AssetsTab from '../assets/AssetsTab.svelte';
   import ContextPanel from './ContextPanel.svelte';
   import { DetailState } from './detailState.svelte.ts';
   import LinksTab from './LinksTab.svelte';
-  import MembersPage from './members/MembersPage.svelte';
+  import MembersPage from '../members/MembersPage.svelte';
   import { ModerationLoader } from './moderationState.svelte.ts';
   import ParticipationDock from './ParticipationDock.svelte';
   import ParticipationPanel from './ParticipationPanel.svelte';

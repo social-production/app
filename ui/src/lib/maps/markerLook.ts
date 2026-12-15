@@ -2,41 +2,6 @@
 import { formatMarkerScheduleRange } from '#lib/domain/markerTime.ts';
 import type { MapMarker } from './types.ts';
 
-const MARKER_COLORS: Record<string, string> = {
-  project: '#16a34a',
-  help_request: '#e07a5f',
-  meetup: '#138a7d',
-  activity: '#2563eb',
-};
-const EVENT_COLOR = '#5b21b6';
-const EVENT_ACTIVITY_COLOR = '#a78bfa';
-
-const PROJECT_MODE_PROJECT_COLORS: Record<string, string> = {
-  'collective-service': '#a16207',
-  'personal-service': '#7c2d12',
-};
-const PRODUCTIVE_PROJECT_COLOR = '#166534';
-
-const PROJECT_MODE_ACTIVITY_COLORS: Record<string, string> = {
-  'collective-service': '#eab308',
-  'personal-service': '#ea580c',
-};
-const PRODUCTIVE_ACTIVITY_COLOR = '#22c55e';
-
-export function resolveMarkerColor(item: MapMarker): string {
-  const mode = item.projectMode ?? 'productive';
-  if (item.entityType === 'project') {
-    return PROJECT_MODE_PROJECT_COLORS[mode] ?? PRODUCTIVE_PROJECT_COLOR;
-  }
-  if (item.entityType === 'activity' && item.activitySource === 'project') {
-    return PROJECT_MODE_ACTIVITY_COLORS[mode] ?? PRODUCTIVE_ACTIVITY_COLOR;
-  }
-  if (item.entityType === 'activity' && item.activitySource === 'event') {
-    return EVENT_ACTIVITY_COLOR;
-  }
-  return MARKER_COLORS[item.entityType ?? 'event'] ?? EVENT_COLOR;
-}
-
 function escapeHtml(value: string) {
   return value
     .replaceAll('&', '&amp;')

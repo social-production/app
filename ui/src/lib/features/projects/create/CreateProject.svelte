@@ -7,9 +7,9 @@
   import PolicyNotice from '#lib/components/create/PolicyNotice.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
   import { tagCounts } from '#lib/domain/scopes.ts';
-  import ScopeSheetArt from './scopes/ScopeSheetArt.svelte';
-  import ScopeTagsStep from './scopes/ScopeTagsStep.svelte';
-  import PostedWhere from './PostedWhere.svelte';
+  import ScopeSheetArt from '../scopes/ScopeSheetArt.svelte';
+  import ScopeTagsStep from '../scopes/ScopeTagsStep.svelte';
+  import PostedWhere from '../detail/PostedWhere.svelte';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';

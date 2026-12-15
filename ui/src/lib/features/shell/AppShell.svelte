@@ -9,14 +9,10 @@
   import MobileBottomNav from '#lib/components/shell/MobileBottomNav.svelte';
   import MobileMoreSheet from '#lib/components/shell/MobileMoreSheet.svelte';
   import Topbar from '#lib/components/shell/Topbar.svelte';
-  import { connect } from '#lib/services/account.ts';
-  import { getPerson } from '#lib/services/people.ts';
-  import { applyAppearance, appearance, setAppearance } from '#lib/stores/appearance.svelte.ts';
-  import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
+  import { appearance, setAppearance } from '#lib/stores/appearance.svelte.ts';
   import '#lib/stores/displayZone.svelte.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
-  import { settleBootSplash } from './bootSplash.ts';
   import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
   import { myScopes } from '#lib/stores/myScopes.svelte.ts';
   import { openSearch } from '#lib/stores/searchOverlay.svelte.ts';
@@ -24,14 +20,13 @@
   import { viewer } from '#lib/stores/viewer.svelte.ts';
   import { countActionable } from '#lib/domain/activityRail.ts';
   import { activityRail } from '#lib/stores/activityRail.svelte.ts';
-  import { refreshActivityRail, startActivityRail } from './activityRailLoop.ts';
+  import { refreshActivityRail } from './activityRailLoop.ts';
   import AuthActionNotice from './AuthActionNotice.svelte';
-  import { startBell } from './bellLoop.ts';
+  import { railLinks } from './myScopesLoop.ts';
+  import { startShellLoops } from './shellLoops.svelte.ts';
   import { MapToggle } from './mapToggle.svelte.ts';
   import { createLinks, surfaceLinks } from './createLinks.ts';
   import { navTabs } from './navTabs.ts';
-  import { refuseIfDeactivated, showDeactivatedReason } from './deactivated.ts';
-  import { railLinks, startMyScopes } from './myScopesLoop.ts';
   import { provideShellContexts } from './shellContexts.ts';
   import RightRailPanel from './RightRailPanel.svelte';
   import ScopeDiscoverSheet from './ScopeDiscoverSheet.svelte';
@@ -40,7 +35,11 @@
   import '#lib/components/styles/additions.css';
   import '#lib/components/styles/ux/index.css';
 
-  /** The app frame, ported from web/src/lib/app/shell/AppShell.svelte (same classes and layout). */
+  /**
+   * The app frame: top bar, left and right rails, the map overlay, the bottom nav and More
+   * sheet on phones, and the + menu. Background loops live in shellLoops.svelte.ts. Ported from
+   * web/src/lib/app/shell/AppShell.svelte (same classes and layout).
+   */
   let { children, mapPanel }: { children: Snippet; mapPanel?: Snippet<[() => void]> } = $props();
   provideShellContexts();
 
@@ -85,37 +84,10 @@
     return () => media.removeEventListener('change', apply);
   });
 
-  // web's root layout: apply the appearance settings (and fix 3f's back buttons, read in apply).
-  $effect(() => {
-    const query = window.matchMedia('(prefers-color-scheme: dark)');
-    const apply = (): void => (applyAppearance(query.matches), applyBackButtons());
-    void [appearance.theme, appearance.accent, appearance.font, appearance.textSize];
-    apply();
-    query.addEventListener('change', apply);
-    return () => query.removeEventListener('change', apply);
-  });
+  startShellLoops();
 
-  // Connect in the background on every page; public pages work signed out (as on web).
-  $effect(() => {
-    void connect();
-  });
-
-  $effect(() => {
-    if (signedIn) return untrack(() => startBell(() => page.url.pathname.startsWith('/messages')));
-  });
-
-  // web's left rail lists the channels and communities you joined (ADR 0068).
-  $effect(() => {
-    if (signedIn) return untrack(() => startMyScopes());
-  });
-
-  // web's activity rail: its badge counts cards you haven't opened or cleared, and the first
+  // The activity rail's badge counts cards you haven't opened or cleared, and the first
   // desktop load opens it when there is something to do (until you toggle it yourself).
-  $effect(() => {
-    const current = connection.current;
-    if (current.status !== 'connected') return;
-    return untrack(() => startActivityRail(current.agent));
-  });
   const railCount = $derived(
     countActionable(activityRail.items, activityRail.dismissed, activityRail.seen),
   );
@@ -126,17 +98,6 @@
     if (railCount > 0 && !authSurface && !page.url.pathname.startsWith('/messages')) {
       untrack(() => (rightOpen = true));
     }
-  });
-
-  $effect(() => settleBootSplash(connection.current.status, page.url.pathname));
-  $effect(showDeactivatedReason);
-  $effect(() => {
-    const current = connection.current;
-    if (current.status !== 'connected') return;
-    void getPerson(current.agent).then(({ profile: me }) =>
-      Object.assign(viewer, { name: me?.name ?? t('Profile'), avatar: me?.avatar ?? null }),
-    );
-    void refuseIfDeactivated(current.agent);
   });
 
   // web's isFeedDiscoveryPath: the "+" sits on feeds, never on onboarding or over the map.

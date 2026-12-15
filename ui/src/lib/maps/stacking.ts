@@ -2,8 +2,6 @@
  * pin; other things at that spot keep their place and share a counted pin (pins.ts). */
 import type { MapMarker } from './types.ts';
 
-const OVERLAP_PIXEL_THRESHOLD = 40;
-
 function scheduleSortKey(item: MapMarker): number {
   if (!item.scheduledAt) {
     return Number.MAX_SAFE_INTEGER;
@@ -72,27 +70,4 @@ export function stackOverlappingCoordinates(nextMarkers: MapMarker[]): Stacked {
     else stackGroup(group, out);
   }
   return out;
-}
-
-export function detectCrowdedMarkerIds(
-  project: (lngLat: [number, number]) => { x: number; y: number },
-  nextMarkers: MapMarker[],
-  forceExpandedIds: Set<string> = new Set(),
-): Set<string> {
-  const crowded = new Set<string>();
-  const projected = nextMarkers
-    .filter((item) => !forceExpandedIds.has(item.id))
-    .map((item) => ({ id: item.id, ...project([item.longitude, item.latitude]) }));
-  const thresholdSq = OVERLAP_PIXEL_THRESHOLD * OVERLAP_PIXEL_THRESHOLD;
-  projected.forEach((a, i) => {
-    for (const b of projected.slice(i + 1)) {
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      if (dx * dx + dy * dy <= thresholdSq) {
-        crowded.add(a.id);
-        crowded.add(b.id);
-      }
-    }
-  });
-  return crowded;
 }

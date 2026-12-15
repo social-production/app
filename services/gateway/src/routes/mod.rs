@@ -2,6 +2,7 @@
 //! the browser uses to open its app websocket (docs/IDENTITY.md).
 
 pub mod account;
+mod awake;
 mod heap;
 pub mod index;
 pub mod link;
@@ -69,6 +70,7 @@ pub fn router(state: AppState) -> Router {
         .route("/account/link/approve", post(link::approve))
         .route("/account/link/collect", post(link::collect))
         .route("/session/resume", post(session::resume))
+        .route("/session/alive", post(awake::alive))
         .route("/session/cells", post(session::cells))
         .route("/push/key", get(web_push::key))
         .route("/push/subscribe", post(web_push::subscribe))

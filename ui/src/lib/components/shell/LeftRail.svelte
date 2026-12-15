@@ -74,7 +74,7 @@
     <RailLinkRow
       href={resolve('/assets')}
       icon="assets"
-      label={t('Assets')}
+      label={t('Commons')}
       active={here('/assets')}
       onclick={closePanels}
     />

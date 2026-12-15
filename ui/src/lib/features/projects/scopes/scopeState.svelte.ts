@@ -22,7 +22,7 @@ import { findScope, foundPlatform, myScopes } from '#lib/services/scopes.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { showMyScopes } from '#lib/stores/myScopes.svelte.ts';
 
-import { FeedState } from '../feedState.svelte.ts';
+import { FeedState } from '../feed/feedState.svelte.ts';
 import { ScopeGovernance } from './scopeGovernance.svelte.ts';
 
 /** One channel's or community's page (web's ScopePageData): the scope, its members, its feed. */

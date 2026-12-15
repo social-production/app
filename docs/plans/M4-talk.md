@@ -84,7 +84,7 @@ chat mentions and replies.
   title and member count from `get_project`, last message and unread from `list_messages`.
 - Read marks for project chats are per person and project in `localStorage`
   (`markProjectChatRead`), written from Messages and from the project's Chat tab
-  (`features/projects/ProjectChat.svelte`, web's `LinkedChatReadMarker`).
+  (`features/projects/detail/ProjectChat.svelte`, web's `LinkedChatReadMarker`).
 - UI: Personal/Public tabs in `features/messages/MessagesPage.svelte` (unread badges on both),
   `publicState.svelte.ts`, `PublicChatView.svelte` (`?project=<seed>`, header "Project chat · N
   members"); `ChatRow` takes web's `chat-kind` label ("Project").
@@ -135,7 +135,7 @@ chat mentions and replies.
   `bodyParts` gains mention parts, `ChatBubble` links them through `mentionAgent`.
 - Ranking: `domain/mentions.ts` (`rankMentions`, `mentionTarget`); per chat view
   `components/chat/mentionSource.svelte.ts` (`MentionSource`), fed by `services/messages.ts`
-  `mentionPool`. Wired in `features/projects/ProjectChat.svelte`,
+  `mentionPool`. Wired in `features/projects/detail/ProjectChat.svelte`,
   `features/messages/ConversationView.svelte` and `PublicChatView.svelte`.
 - Notifications: kind `mention` in `domain/notifications.ts` (`subject` project or thread;
   `chatMentionNotifications` for direct and group chats); `services/notifications.ts` reads

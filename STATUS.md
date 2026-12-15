@@ -8,6 +8,57 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, late Melbourne): owner's 15 Dec list, speed, README, clean-up (#493–#498)
+Owner's calls on the walkthrough questions: keep the Assets tab for meetups; no "Join" word on
+the button; tapping Joined asks to leave; everyone sees Join on a role but must be a member to
+take it; fix typed places and add placing a pin by hand.
+- #493 (live): Joined → "Leave …?" confirm (Members stays under ⋯); a non-member taking a role is
+  asked "Join {project} first?"; a typed place gets the search's first hit as an approximate spot;
+  "Place it on the map" under every place search (sheet with a fixed centre pin, opens on the
+  place or near the typed name); the suggestion list closes when you tap away (it used to stick);
+  the developer `/health` page is removed (desktops use /network).
+- #494 (live): README rewritten (what it is, screenshots in `docs/screenshots/`, how it works, get
+  the app, layout, roadmap); the old changelog is `docs/CHANGELOG.md`. Add deploy lines there now.
+- #495 (live): speed. On live a tap on a feed card waited ~0.9 s for the page's ~50 code files
+  before any data read, then read the listing 6 times and each member twice. Now the common pages'
+  code preloads when idle (`features/shell/warmRoutes.ts`), listings are shared for 60 s and
+  people for 10 s (`services/projects.ts`, `services/people.ts`). Live after: title 1.9 s (was
+  2.2–2.9 s), 19 reads (was 31), first read 51 ms after the tap.
+- #497 (live): the project page shows once the project is read; member names fill in after.
+- #498 (live): the UI's Caddy sends `immutable` year-long caching for `/_app/immutable/*`,
+  `no-cache` for the rest, and zstd. Live after: a returning visit shows the first feed card in
+  ~0.5 s (first visit ~2.8 s); before, every open re-checked ~60 files (1.1 MB).
+- #496 (live): removed 8 unused components and 20 unused functions (733 lines).
+- Cold start on live (guest): first feed card ~2.7 s; the root error node loads before the home
+  node (a Kit start-up waterfall) and there's ~0.5 s between the home code arriving and the first
+  feed read. Not tackled yet (repeat visits are fast now, see #498).
+- `claude/launch-dna` has main merged up to #495 (commit c958ff0); the join-first dialog moved
+  into `JoinFirst.svelte` there to keep ActivityPhase under 300 lines.
+- Branch clean-up: 345 branches are fully merged into main, but this cloud session can't delete
+  branches (the GitHub proxy refuses deletes). The owner can turn on Settings › General ›
+  "Automatically delete head branches" and delete merged branches from the Branches page.
+- Other repos: `web` and `web-backend` still run the live FastAPI site (archive them after the
+  cutover); `assets` holds only logo files (the app has its own icons; archive when convenient).
+
+## Update (2026-12-15, ~9 pm Melbourne): walkthroughs + screen pass, fixes live (#491)
+Walked through, on a local launch seed, a service (Bike co-op: request, plan, accept), a hiking
+group (weekly meetup + a dated day hike), a newcomer (Cleo) finding both, a help request, and a
+screen pass of 28 routes plus every tab of an event and a project at 390 px (no sideways scroll,
+no page errors). #491 fixed what was clear:
+- Services, meetups, software and asset projects each explain their own Activity phase.
+- An accepted request says "Planned for {when}"; a weekly meetup marks its usual day on the
+  calendar; meetup feed cards show "Thursdays · 6:00 PM" (index `usual_at`).
+- Non-members no longer see "tap a marked day"; "Click" is "Tap".
+- Sign-up username problems are plain red text; the Assets tab keeps the detail dock; Details
+  shows a short place; the share sheet's Copy link button has a name again (screen readers).
+Still open from the walkthroughs (need a call, not done):
+- A newcomer on a meetup/event joins with an icon-only person+ button; a word ("Join") reads better.
+- A hike proposal shows the Assets tab and a values step; heavy for a casual walk.
+- Feed card for a request-booked session shows "Join" to everyone.
+- Typed places with no map pick are missing from the map.
+- Detail pages take 9–17 s on a cold page load against the local seed (boot + connect included).
+Live smoke after the seed redeploy: 17 cards, 0 errors. Main is merged into `claude/launch-dna`.
+
 ## Update (2026-12-15, evening Melbourne): owner's fixes, Assets faster on main
 - Merged on main and into this branch: #488 (holding bodies in ~3 s: one standing read for all
   markers, one bodies read, manager reads side by side), #487 (home-area notice on Assets),
@@ -216,7 +267,7 @@ and continue from Next."
 - Dock: Take part's icon cells (Phase ▾, +) were `flex: 1 1 0` and collapsed to 23px in the fit-content capsule; now a fixed 64px cell (checked at 390 light/dark). The log-in fix was checked too: after the same requests test the seed logged "skipped a cell that would not take a grant" and both founders logged in.
 
 ## Update (2026-12-09, evening Melbourne): owner's 9 Dec UX list, quick fixes (`claude/ux-list-9dec`, no reset)
-- Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feedKeep.svelte.ts`) so back returns to the same cards and place.
+- Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feed/feedKeep.svelte.ts`) so back returns to the same cards and place.
 - Checked: svelte-check, lint, sizes, boundaries, ux-map; filter sheet, map capsule and sign-up at 390px light/dark against a preview without a seed. Not checked live: the link badge, back-to-feed and the dock on rails (need a seed with data).
 - **Not done:** changing a vote needs an integrity change (votes are final, ADR 0033): it rides on the launch reset. Notification icon: web push already sets it; the desktop app's OS notifications don't, waiting on the owner saying which device. Mockup still to make: service requests + "+" always centred, empty requests, docks without the back button, QR device linking (both flows).
 
@@ -3360,7 +3411,7 @@ When CI is green: merge, smoke live `collective-requests.mjs` and `shell.mjs`, u
   whole request's. The card opens web's generic vote sheet (label Link/Sever, the other
   project's title, both sides' "Title: 50% · 1 yes / 0 no" lines, why). `domain/linkHistory.ts`
   builds them as `Software`-shaped proposals, like the software votes; the new
-  `features/projects/ProjectHistory.svelte` reads them with `LinksState` when the tab opens
+  `features/projects/detail/ProjectHistory.svelte` reads them with `LinksState` when the tab opens
   (the same reads as the Links tab) and casts a link vote on this project's half.
   `LinksState` now names the proposers of active and historical links too.
 - **Checked:** `npm run check -w ui` (0), `npm run lint -w ui`, boundaries, sizes. Against a
@@ -3944,7 +3995,7 @@ Branch `claude/social-production-handoff-dsam61`. **UI only.**
 
 ## Done 2026-11-04: web's "Share +" on project and event pages, and share notifications, PR #94 merged 07:33 UTC (6:33 pm Melbourne), live ~07:45 UTC
 Branch `claude/social-production-handoff-dsam61`. **UI only, no DNA change.**
-- `features/projects/DetailShare.svelte` in `ProjectDock` after the votes, as web's
+- `features/projects/detail/DetailShare.svelte` in `ProjectDock` after the votes, as web's
   `ProjectOverviewHeader`/`EventOverviewHeader` place it: projects show it to anyone signed in
   (web's `viewerCanShare`) and refuse non-members on Send with web-backend's "Only project
   members can perform this action"; public events show it to members; private events to
@@ -4165,7 +4216,7 @@ web-backend's home feed (`services/feeds/builder.py`, `selects.py`): items tagge
 channel or community you joined, plus `private_community` events of communities you're in.
 - **Gateway (no DNA change):** `/index/projects?tag=` takes several tags, comma-separated (any
   of them; `TAGS_MAX` 500); `Index::page` takes `tags: &[&str]` (unit test covers two tags).
-- **UI:** `features/projects/homeFeedState.svelte.ts`: on Home, `myScopes()` → the public
+- **UI:** `features/projects/feed/homeFeedState.svelte.ts`: on Home, `myScopes()` → the public
   scopes' tags go to the index; private communities' events come from `communityEventCards`
   (filtered by the search box, not by the time window) and join the public rows.
 - **Tests:** `tests/e2e/closed-communities.mjs` now ends with two seeing the community event
@@ -4791,7 +4842,7 @@ STATUS Next (M5a leftovers). **No zome change** (gateway + UI), so merging reset
 - **Home scope (ADR 0055):** web's scope menu (Home / Global; Region waits on M6) and audience
   menu (Following only / Following + popular, signed in), with web's `combineFeeds` default
   on. Home = joined channels/communities (none until M5d) merged with the projects of people
-  you follow (`domain/homeFeed.ts` `mergeHomeFeed`, `features/projects/homeFeedState.svelte.ts`).
+  you follow (`domain/homeFeed.ts` `mergeHomeFeed`, `features/projects/feed/homeFeedState.svelte.ts`).
   Personal rows use web's `PersonalActivityCard` + `PersonalFeedIdentity` (new, styles via
   PORTS), and so does the profile feed. Gateway: `/index/projects?creator=` takes a
   comma-separated list (≤500). Scope/audience kept per device (`sp_feed_scope`,
@@ -5297,7 +5348,7 @@ web's Links tab (ADR 0042, `docs/plans/M3-governance.md` "M3e"), ported from web
   `Proposal.membership` is now optional). Each project votes on its half under its own rules;
   the link is active once both pass. Severing works the same way, from either side.
 - `governance` zome: `propose` (link halves), `link_sides`, `list_links(others)`; pairing rules in
-  `sp_governance::links`. UI: `features/projects/LinksTab.svelte`, `components/links/*`,
+  `sp_governance::links`. UI: `features/projects/detail/LinksTab.svelte`, `components/links/*`,
   `services/links.ts`, `styles/links.css` (PORTS).
 - **Integrity change**: merging resets projects again (people stay).
 - Also fixed: two reads of a project not opened before (the Links tab reads a linked project's

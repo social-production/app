@@ -155,10 +155,10 @@
     <HoldingPay {body} purchaser={!!purchaser} onChanged={load} />
     {#if purchaser}<HoldingKey {body} />{/if}
 
-    <h2>{t('Asset management')}</h2>
+    <h2>{t('Commons management')}</h2>
     {#if body.project}
       <a class="assets-cta" href={resolve('/projects/[id]', { id: body.project })}
-        >{t('Open the asset management project')}</a
+        >{t('Open the commons management project')}</a
       >
       <HoldingMoney
         body={{ ...body, project: body.project }}
@@ -166,18 +166,18 @@
       />
     {:else if purchaser && body.standing === 'approved'}
       <p class="assets-soft">
-        {t('The network approved this body. Open its project to start recording assets.')}
+        {t('The network approved this body. Open its project to start recording the commons.')}
       </p>
       <button
         class="assets-cta"
         type="button"
         disabled={busy}
         onclick={() => body && void openProject(body)}
-        >{t('Open the asset management project')}</button
+        >{t('Open the commons management project')}</button
       >
     {:else}
       <p class="assets-soft">
-        {t('Once the network approves it, a purchaser opens its asset management project.')}
+        {t('Once the network approves it, a purchaser opens its commons management project.')}
       </p>
     {/if}
   {/if}

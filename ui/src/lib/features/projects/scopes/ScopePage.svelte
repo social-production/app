@@ -13,7 +13,7 @@
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
   import { parseInvite, scopeTag, type ScopeKind } from '#lib/domain/scopes.ts';
 
-  import FeedFilterBar from '../FeedFilterBar.svelte';
+  import FeedFilterBar from '../feed/FeedFilterBar.svelte';
 
   import { BoardState } from './boardState.svelte.ts';
   import { ScopeArt } from './scopeArt.svelte.ts';

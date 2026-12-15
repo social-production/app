@@ -17,7 +17,7 @@
   import { projectSubtype } from '#lib/domain/projects.ts';
   import { placeSearch } from '#lib/services/locations.ts';
 
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
 
   import '#lib/components/styles/plans.css';
 

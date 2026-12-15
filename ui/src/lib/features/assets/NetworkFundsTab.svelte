@@ -20,7 +20,7 @@
   <FundRows {funds} onDonate={(f) => (donating = f)} />
 {:else}
   <p class="assets-soft">
-    {t('No funds under way. Any project can start one from its Assets tab.')}
+    {t('No funds under way. Any project can start one from its Commons tab.')}
   </p>
 {/if}
 <DonateSheet

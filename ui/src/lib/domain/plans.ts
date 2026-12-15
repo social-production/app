@@ -109,7 +109,7 @@ export const PLAN_KIND_LABELS: Record<PlanKind, string> = Object.fromEntries(
 export const SUBTYPE_LABELS: Record<ProjectSubtype, string> = {
   standard: 'Standard',
   software: 'Software',
-  'asset-management': 'Asset management',
+  'asset-management': 'Commons management',
   meetup: 'Meetup',
 };
 

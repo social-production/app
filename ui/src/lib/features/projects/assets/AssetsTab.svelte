@@ -83,7 +83,6 @@
       () => undefined,
     );
   });
-
   const manager = $derived(charter.subtype === 'asset-management');
 
   $effect(() => {
@@ -148,7 +147,6 @@
     <SkeletonRows count={3} />
   {:else}
     {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
-
     {#if manager}
       <h2>{t('Requests waiting for a vote · {n}', { n: waiting.length })}</h2>
       {#if waiting.length}
@@ -156,7 +154,6 @@
       {:else}
         <p class="assets-soft">{t('No requests are waiting for a vote.')}</p>
       {/if}
-
       {#if lent.length}
         <h2>{t('Lent out · {n}', { n: lent.length })}</h2>
         <RequestRows
@@ -173,7 +170,7 @@
           class="hb-select"
           type="search"
           aria-label={t('Search the inventory')}
-          placeholder={t('Search {n} assets', { n: assets.length })}
+          placeholder={t('Search {n} items', { n: assets.length })}
           bind:value={query}
         />
       {/if}
@@ -188,11 +185,13 @@
       {/if}
     {:else}
       {#if project.governance === 'organizer_controlled' && !project.amOrganizer}
-        <p class="assets-soft small">{t('The organizers request assets for this event.')}</p>
+        <p class="assets-soft small">
+          {t('The organizers borrow from the commons for this event.')}
+        </p>
       {:else if project.amMember}
         <div class="as-actions">
           <button class="assets-cta" type="button" onclick={() => (sheet = 'request')}
-            >{t('Request an asset')}</button
+            >{t('Borrow from the commons')}</button
           >
           <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
             >{t('Start a fund')}</button
@@ -232,7 +231,7 @@
     {:else}
       <p class="assets-soft">
         {manager
-          ? t('No funds under way. Each fund ends with a new asset kept here.')
+          ? t('No funds under way. Each fund ends with a new commons item kept here.')
           : t('No funds under way.')}
       </p>
     {/if}
@@ -254,7 +253,7 @@
     {/if}
     <p class="assets-soft small">
       <a class="assets-link" href={resolve('/assets')}
-        >{t('Holding bodies and the network’s assets')}</a
+        >{t('Holding bodies and the network’s commons')}</a
       >
     </p>
   {/if}
@@ -292,7 +291,7 @@
 <DonateSheet fund={donating} body={payee} onOpen={openPayment} onClose={() => (donating = null)} />
 <HandOverSheet
   request={loan}
-  name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('an asset'))) : ''}
+  name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('a commons item'))) : ''}
   space={project.id}
   side={manager ? 'manager' : 'borrower'}
   onClose={() => (loan = null)}

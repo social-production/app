@@ -3,7 +3,7 @@
   import AddMenu from '#lib/components/governance/AddMenu.svelte';
   import PhaseWorkToolbar from '#lib/components/governance/PhaseWorkToolbar.svelte';
 
-  import { takePartAdds } from '../takePartAdds.ts';
+  import { takePartAdds } from '../phases/takePartAdds.ts';
 
   /**
    * The Take part dock's + on the Produced tab (walkthrough, owner 9 Dec): the same Add ▾ as

@@ -25,7 +25,7 @@
 <table class="as-table nat-table">
   <thead>
     <tr>
-      <th>{t('Asset')}</th>
+      <th>{t('Item')}</th>
       <th class="wide">{t('Type')}</th>
       <th class="num wide">{t('Qty')}</th>
       <th>{t('Status')}</th>

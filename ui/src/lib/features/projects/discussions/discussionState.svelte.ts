@@ -9,8 +9,8 @@ import { getPerson, myAgent } from '#lib/services/people.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { noteComment } from '#lib/services/profileNotes.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-import { overHeld, withSignal, type HeldSignal } from '../heldSignal.ts';
-import { ModerationLoader } from '../moderationState.svelte.ts';
+import { overHeld, withSignal, type HeldSignal } from '../detail/heldSignal.ts';
+import { ModerationLoader } from '../detail/moderationState.svelte.ts';
 
 /** Every comment in the tree with `id` changed by `change`. */
 function mapTree(

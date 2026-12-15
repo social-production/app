@@ -6,7 +6,12 @@ import { getContext, setContext } from 'svelte';
  */
 export interface PlaceOnMap {
   /** `select` is the page of the thing at the place: its pin opens selected. */
-  show: (label: string, select?: string) => void;
+  show: (
+    label: string,
+    select?: string,
+    /** The place's own spot, when known: the map opens there instead of searching the name. */
+    spot?: { latitude: number; longitude: number } | null,
+  ) => void;
 }
 
 const KEY = Symbol('place-on-map');

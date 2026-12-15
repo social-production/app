@@ -42,16 +42,6 @@ export function excerptOf(body: string): string {
 /** Threads and posts hold comments; every other space holds a chat. */
 export const inChat = (mode: CharterMode): boolean => mode !== 'thread' && mode !== 'post';
 
-/**
- * The row's context line: t('Maya Kim commented'), "You replied to Priya R.", "Tomas B. commented
- * in the chat". `you` when the viewer wrote it.
- */
-export function commentContext(c: CommentActivity, you: boolean): string {
-  const who = you ? 'You' : c.authorName;
-  if (c.replyToName) return `${who} replied to ${c.replyToName}`;
-  return inChat(c.space.mode) ? `${who} commented in the chat` : `${who} commented`;
-}
-
 /** The type word on the quoted card. */
 export function spaceKind(mode: CharterMode): string {
   const words: Partial<Record<CharterMode, string>> = {

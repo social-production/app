@@ -3,10 +3,8 @@
  * `bootstrap/activity_rail.py`), derived on this device from the projects open on its node,
  * as notifications are (ADR 0046). Times are Holochain microseconds.
  */
-import { locale, t } from '#lib/i18n/index.ts';
-import { displayZone } from './zone.ts';
+import { t } from '#lib/i18n/index.ts';
 import { committedOf, minimumOf, type Activity } from './activities.ts';
-import { zoneOf } from './activityTime.ts';
 import type { Proposal, VoteChoice } from './governance.ts';
 import type { SideStatus } from './links.ts';
 import type { PlanView } from './plans.ts';
@@ -279,22 +277,6 @@ export function countActionable(
   seen: readonly string[],
 ): number {
   return items.filter((i) => !dismissed.includes(i.id) && !seen.includes(i.id)).length;
-}
-
-/** web's `formatLocalDateTime`: "Tue, Oct 27, 2026, 6:00 PM AEDT" (the Display timezone). */
-export function railTime(micros: number): string {
-  const date = new Date(micros / 1000);
-  const formatted = date.toLocaleString(locale(), {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: displayZone(),
-  });
-  const zone = zoneOf(date);
-  return zone ? `${formatted} ${zone}` : formatted;
 }
 
 export { railKicker } from './railKicker.ts';

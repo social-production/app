@@ -1,8 +1,8 @@
 /** Russian for Assets › Mine, the private tab (approved mockup "Mine", 2026-12-08). */
 export const part56: Record<string, string> = {
   Mine: 'Моё',
-  'Only you see this tab. Groups see a loan only on their own Assets tab.':
-    'Эту вкладку видите только вы. Группы видят заём только на своей вкладке «Активы».',
+  'Only you see this tab. Groups see what they borrowed only on their own Commons tab.':
+    'Эту вкладку видите только вы. Группы видят взятое только на своей вкладке «Общее достояние».',
   'Nothing borrowed, bought or given yet. Borrow from the network before buying.':
     'Вы пока ничего не брали, не покупали и не дарили. Прежде чем покупать, возьмите у сети.',
   '{n} overdue · {name}': 'Просрочено: {n} · {name}',

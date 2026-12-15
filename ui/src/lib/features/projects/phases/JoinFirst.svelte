@@ -3,7 +3,7 @@
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
 
   import type { ActivitiesState } from './activitiesState.svelte.ts';
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
 
   /** Everyone sees Join on a role; only members take one, so a non-member is asked to join
    * the project first, and one tap does both (owner, 2026-12-15). */

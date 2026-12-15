@@ -12,6 +12,7 @@ mod release;
 mod restore;
 mod seeds;
 mod signals;
+mod sleeping;
 
 use std::collections::BTreeMap;
 use std::path::Path;

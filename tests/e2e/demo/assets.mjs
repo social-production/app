@@ -52,8 +52,8 @@ export async function bodyShows(page, url, text) {
 /** A purchaser opens the approved body's asset management project; returns its URL. */
 export async function openManager(page, bodyUrl) {
   await page.goto(bodyUrl);
-  const go = page.getByRole('link', { name: 'Open the asset management project' });
-  const open = page.getByRole('button', { name: 'Open the asset management project' });
+  const go = page.getByRole('link', { name: 'Open the commons management project' });
+  const open = page.getByRole('button', { name: 'Open the commons management project' });
   await go.or(open).first().waitFor(slow);
   if (await open.count()) await open.click();
   else await go.click();
@@ -95,7 +95,7 @@ export async function startFund(page, url, { title, link, price, usedUp, manager
   await sheet.getByLabel('Link to the price').fill(link);
   await sheet.getByLabel(/^Price/).fill(String(price));
   if (usedUp) await sheet.getByRole('radio', { name: 'Used up' }).click();
-  const keeper = sheet.getByLabel('Kept by (asset management project)');
+  const keeper = sheet.getByLabel('Kept by (commons management project)');
   if (manager && (await keeper.count())) await keeper.selectOption({ label: manager });
   await sheet.getByRole('button', { name: 'Send for votes' }).click();
   await closed(sheet);
@@ -167,8 +167,8 @@ export async function recordPayment(page, url, fund, { amount, donor, reference 
 /** Request an asset for a project, found by searching the network's assets. */
 export async function requestAsset(page, url, { asset, from = 1, days = 7, usedUp, why }) {
   await assetsTab(page, url);
-  await page.locator('.assets-tab').getByRole('button', { name: 'Request an asset' }).first().click();
-  const sheet = page.getByRole('dialog', { name: 'Request an asset' });
+  await page.locator('.assets-tab').getByRole('button', { name: 'Borrow from the commons' }).first().click();
+  const sheet = page.getByRole('dialog', { name: 'Borrow from the commons' });
   await sheet.getByPlaceholder('What do you need?').fill(asset);
   await sheet.locator('.as-pick-row', { hasText: asset }).first().click(slow);
   if (usedUp) await sheet.getByRole('radio', { name: 'Used up' }).click();

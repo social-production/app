@@ -43,6 +43,39 @@
   fill: var(--page-bg);
 }
 
+/* "My location": a round button in the map's corner. */
+.pin-sheet .pin-locate {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--panel-border);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--brand-strong);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  cursor: pointer;
+}
+
+.pin-sheet .pin-locate:disabled {
+  opacity: 0.6;
+}
+
+/* The map's name for the spot under the pin. */
+.pin-sheet .pin-name {
+  min-height: 1.4em;
+  margin: 10px 16px 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.pin-sheet .pin-name-soft {
+  color: var(--text-soft);
+}
+
 /* The link under the place search. */
 .pin-on-map {
   display: inline-flex;

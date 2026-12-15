@@ -35,7 +35,9 @@
 <dl class="assets-key">
   <div>
     <dt>{t('Approved')}</dt>
-    <dd>{t('At least 66% of the network supports it. Funds and assets can be tied to it.')}</dd>
+    <dd>
+      {t('At least 66% of the network supports it. Funds and commons items can be tied to it.')}
+    </dd>
   </div>
   <div>
     <dt>{t('Network vote')}</dt>
@@ -45,7 +47,7 @@
     <dt>{t('Frozen')}</dt>
     <dd>
       {t(
-        'Support fell below 66% for too long. Its assets stay listed and must move to another approved body in the same jurisdiction.',
+        'Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction.',
       )}
     </dd>
   </div>

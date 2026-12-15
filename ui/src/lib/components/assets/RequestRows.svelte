@@ -34,7 +34,7 @@
       <tr>
         <td>
           <b
-            >{names.get(r.asset) ?? (r.assetName || t('An asset'))}{r.count > 1
+            >{names.get(r.asset) ?? (r.assetName || t('A commons item'))}{r.count > 1
               ? ` ×${r.count}`
               : ''}</b
           >
@@ -46,7 +46,7 @@
           {#if r.note}<small>{r.note}</small>{/if}
           {#if r.status === 'open' && r.flags > 0}
             <small class="as-flag"
-              >{t('{n} overdue loan(s) elsewhere: a flag, not a block', { n: r.flags })}</small
+              >{t('{n} overdue item(s) elsewhere: a flag, not a block', { n: r.flags })}</small
             >
           {/if}
           {#if onLoan && r.status === 'passed' && r.won}

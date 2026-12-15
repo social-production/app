@@ -1,0 +1,41 @@
+name: prune-branches
+
+# Deletes branches whose every commit is already on main (the owner approved this on
+# 2026-12-15). Never touches main, a branch with an open pull request, or any branch named
+# in KEEP. Runs when this file changes on main, every Sunday, or on demand (Run workflow).
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prune-branches.yml']
+  schedule:
+    - cron: '41 17 * * 0' # ~4:40 am Monday, Melbourne
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KEEP: 'main claude/launch-dna claude/phone-apps claude/platform-edit claude/launch-migrate'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Delete merged branches
+        run: |
+          set -euo pipefail
+          open=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" --jq '.[].head.ref')
+          deleted=0
+          for ref in $(git branch -r --merged origin/main --format='%(refname:lstrip=3)'); do
+            [ "$ref" = HEAD ] && continue
+            case " $KEEP " in *" $ref "*) echo "keep $ref (listed)"; continue ;; esac
+            if printf '%s\n' "$open" | grep -qxF "$ref"; then echo "keep $ref (open PR)"; continue; fi
+            echo "delete $ref"
+            git push -q origin --delete "$ref" && deleted=$((deleted + 1))
+          done
+          echo "Deleted $deleted merged branches."

@@ -92,17 +92,6 @@ export interface ProjectUpdate {
 /** Needs 66% yes, as on web (sp_governance::Threshold::DEFAULT). */
 export const APPROVAL_PERCENT = 66;
 
-export function kindName(
-  kind: ProposalKind,
-): 'edit' | 'update' | 'phase' | 'return' | 'remove' | 'settings' | 'software' {
-  if ('Edit' in kind) return 'edit';
-  if ('RequestSettings' in kind) return 'settings';
-  if ('RemoveMember' in kind) return 'remove';
-  if ('Software' in kind) return 'software';
-  if ('Return' in kind) return 'return';
-  return 'Update' in kind ? 'update' : 'phase';
-}
-
 /** A move or a return: web allows one open phase vote at a time. */
 export function isPhaseChange(
   kind: ProposalKind,
@@ -116,19 +105,6 @@ export function pinsOnly(kind: ProposalKind): boolean {
   const e = kind.Edit;
   const others = [e.title, e.description, e.location, e.picture, e.cover, e.tags];
   return Array.isArray(e.pins) && others.every((v) => v === null || v === undefined);
-}
-
-/** The sheet title for a proposal (web's pending-vote labels). */
-export function proposalLabel(kind: ProposalKind, phaseLabel: (id: string) => string): string {
-  if ('Edit' in kind) return pinsOnly(kind) ? t('Change pins') : t('Edit project');
-  if ('Update' in kind) return t('Post update');
-  if ('RemoveMember' in kind) return t('Remove member');
-  if ('RequestSettings' in kind) return t('Request settings');
-  if ('Software' in kind) return kind.Software.label;
-  // web's phaseChangeDecisionTitle('return', …).
-  if ('Return' in kind) return t('Return to {phase}', { phase: phaseLabel(kind.Return.to) });
-  if ('Convert' in kind) return t('Convert to a new proposal');
-  return t('Move to {phase}', { phase: phaseLabel(kind.Phase.to) });
 }
 
 /** web's VoteDecisionBody outcome sentence. */
@@ -157,11 +133,4 @@ export function outcomeSentence(
       ? `${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}`
       : (names[0] ?? 'details');
   return `If this passes, the ${list} ${names.length > 1 ? 'change' : 'changes'}. Everything else stays as it is.`;
-}
-
-/** "2 yes · 1 no · 67%", or web's "No one has voted yet". */
-export function tallyLine(p: Pick<Proposal, 'yes' | 'no'>): string {
-  const total = p.yes + p.no;
-  if (total === 0) return t('No one has voted yet');
-  return `${p.yes} yes · ${p.no} no · ${Math.round((p.yes / total) * 100)}%`;
 }

@@ -183,7 +183,7 @@
             stroke-linejoin="round"
           /></svg
         >
-        <span>{t('Assets')}</span>
+        <span>{t('Commons')}</span>
       </a>
       <a
         class:active-link={isActive(aboutHref)}

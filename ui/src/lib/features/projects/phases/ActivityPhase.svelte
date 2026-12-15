@@ -15,21 +15,21 @@
   import { page } from '$app/state';
   import { tick } from 'svelte';
 
-  import { tellActivity } from './phaseNotice.ts';
+  import { tellActivity } from '../detail/phaseNotice.ts';
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
-  import type { DetailState } from './detailState.svelte.ts';
-  import StockCard from './distribution/StockCard.svelte';
-  import ProducedAddDock from './distribution/ProducedAddDock.svelte';
-  import { producedRequest } from './distribution/openProduced.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
+  import StockCard from '../distribution/StockCard.svelte';
+  import ProducedAddDock from '../distribution/ProducedAddDock.svelte';
+  import { producedRequest } from '../distribution/openProduced.svelte.ts';
   import JoinFirst from './JoinFirst.svelte';
   import PastSessions from './PastSessions.svelte';
   import { takePartAdds } from './takePartAdds.ts';
-  import CollectiveRequests from './requests/CollectiveRequests.svelte';
-  import { requestsDock } from './requests/requestsDock.svelte.ts';
-  import CodeAddDock from './software/CodeAddDock.svelte';
-  import SoftwarePanel from './software/SoftwarePanel.svelte';
-  import { openSoftwareLink } from './software/softwareLink.ts';
-  import SoftwareWizard from './software/SoftwareWizard.svelte';
+  import CollectiveRequests from '../requests/CollectiveRequests.svelte';
+  import { requestsDock } from '../requests/requestsDock.svelte.ts';
+  import CodeAddDock from '../software/CodeAddDock.svelte';
+  import SoftwarePanel from '../software/SoftwarePanel.svelte';
+  import { openSoftwareLink } from '../software/softwareLink.ts';
+  import SoftwareWizard from '../software/SoftwareWizard.svelte';
 
   import '#lib/components/styles/activities.css';
 

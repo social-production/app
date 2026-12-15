@@ -2,7 +2,7 @@
 
 The P2P rebuild of Social Production. It runs in parallel with the live FastAPI site
 (`../web`, `../web-backend`) until parity, then replaces it. Start with
-`docs/ARCHITECTURE.md`. The reasons behind every choice are in `docs/decisions/`.
+`docs/ARCHITECTURE.md`; where to change what is `docs/CODE_MAP.md`. The reasons behind every choice are in `docs/decisions/`.
 
 ## Layout
 - `crates/sp_*`: pure Rust rules (governance maths, limits, index). No HDK. Unit-test here first.

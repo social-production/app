@@ -63,6 +63,12 @@ pub async fn serve(
         state.store.clone(),
         state.config.happ_path.clone(),
     ));
+    tokio::spawn(sleep_idle(
+        state.node.clone(),
+        state.store.clone(),
+        state.config.sleep_after_minutes,
+        state.config.push_sleep_after_days,
+    ));
     let listener = tokio::net::TcpListener::bind(state.config.bind_addr).await?;
     let bound = listener.local_addr()?;
     tracing::info!(addr = %bound, "gateway listening");
@@ -163,6 +169,21 @@ async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::
                 forgot = forgot.is_ok(),
                 "forgot a deactivated browser account past its grace period"
             );
+        }
+    }
+}
+
+/// Every minute: browser accounts with no open page for a while sleep (ADR 0149).
+async fn sleep_idle(node: node::Node, store: store::Store, minutes: u32, push_days: u32) {
+    if minutes == 0 {
+        return;
+    }
+    loop {
+        tokio::time::sleep(std::time::Duration::from_mins(1)).await;
+        match Box::pin(node.sleep_idle(&store, minutes, push_days)).await {
+            Ok(0) => {}
+            Ok(slept) => tracing::info!(slept, minutes, "idle browser accounts put to sleep"),
+            Err(e) => tracing::warn!(error = %e, "idle-account sweep failed"),
         }
     }
 }

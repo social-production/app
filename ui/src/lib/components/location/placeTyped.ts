@@ -26,20 +26,33 @@ export async function locateTyped(
   return { ...hit, mode: 'physical', displayLabel: label, precision: 'approximate' };
 }
 
-/** A spot dropped on the map keeps the place's name, or gets a plain one. */
+/** A spot dropped on the map, named from the map (owner, 2026-12-15). */
 export function pinnedPlace(
   value: PlaceValue,
   spot: { latitude: number; longitude: number },
+  named: PlaceValue | null,
   fallbackLabel: string,
 ): PlaceValue {
   return {
     ...value,
     mode: 'physical',
     isOnline: false,
-    displayLabel: value.displayLabel.trim() || fallbackLabel,
+    displayLabel: pinnedLabel(value, named, fallbackLabel),
+    region: named?.region ?? value.region,
+    country: named?.country ?? value.country,
     providerPlaceId: null,
     latitude: spot.latitude,
     longitude: spot.longitude,
     precision: 'exact',
   };
+}
+
+/** A pinned spot's name: the map's own name for it ("12 Smith Street, Fitzroy"), after a name
+ * the person typed that the search couldn't find ("Bob's shed, 12 Smith Street, Fitzroy"). */
+function pinnedLabel(value: PlaceValue, named: PlaceValue | null, fallback: string): string {
+  const typed = value.displayLabel.trim();
+  const found = named?.displayLabel.trim() ?? '';
+  if (!found) return typed || fallback;
+  const ownName = value.latitude == null || value.precision === 'approximate';
+  return typed && ownName && !found.startsWith(typed) ? `${typed}, ${found}` : found;
 }
