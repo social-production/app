@@ -15,8 +15,7 @@
   import PinOnMapButton from './PinOnMapButton.svelte';
   import '#lib/components/styles/location.css';
 
-  /** web's LocationPicker (ADR 0080), synced to the value while not typed in. A typed name
-   * gets a spot from the first hit; the spot can be placed by hand on the map (2026-12-15). */
+  /** web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map. */
   interface Props {
     value: PlaceValue;
     onChange: (value: PlaceValue) => void;
@@ -97,7 +96,7 @@
       const found = await search(trimmed, 8);
       if (ticket !== asked) return;
       suggestions = found;
-      listOpen = found.length > 0;
+      listOpen = found.length > 0 && document.activeElement === input;
       if (listOpen) requestAnimationFrame(() => void position());
     } catch (error) {
       if (ticket !== asked) return;
@@ -143,7 +142,6 @@
 
   function oninput() {
     editing = true;
-    // The last list stays up while you type, so it doesn't blink on every key.
     if (query.trim().length < 2) listOpen = false;
     runSearch(query);
     const trimmed = query.trim();
@@ -153,8 +151,8 @@
   }
 
   function onblur() {
-    if (listOpen || searching) return;
-    editing = false;
+    // Suggestion taps keep focus (mousedown is prevented), so a blur means you left.
+    closeList();
     const trimmed = query.trim();
     if (trimmed === value.displayLabel.trim() && value.latitude != null) return;
     if (preserveCoordsWhileEditing) {
@@ -272,7 +270,9 @@
         {/if}
       {/if}
     </div>
-    <PinOnMapButton {value} {disabled} hide={preserveCoordsWhileEditing} onPlace={setValue} />
+    {#if !preserveCoordsWhileEditing}
+      <PinOnMapButton {value} {disabled} {search} onPlace={setValue} />
+    {/if}
     {#if quickPicks.length > 0}
       <div
         class="quick-picks"

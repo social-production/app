@@ -467,8 +467,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/location/`
 
-- `LocationPicker.svelte`: web's LocationPicker (ADR 0080), synced to the value while not typed in.
-- `PinOnMapButton.svelte`: Under the place search: place the spot by hand on the map (owner, 2026-12-15). The map's own place filters hide it.
+- `LocationPicker.svelte`: web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map.
+- `PinOnMapButton.svelte`: Under the place search: place the spot by hand on the map (owner, 2026-12-15). The map's own place filters leave it out.
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 
 #### `ui/src/lib/components/map/`
