@@ -44,16 +44,17 @@
       })();
     </script>
     <!-- The opening screen before the app's code arrives (owner's fix 3c, option A of the
-         mockup): the breathing logo, the name, green dots and one line; the app removes it once the first connection settles. -->
+         mockup): the breathing logo, the name and green dots, no status line (owner, 2026-12-15); the app removes it once the first connection settles. -->
     <style>
       #boot-splash {
         position: fixed;
         inset: 0;
         z-index: 2000;
-        display: grid;
-        place-content: center;
-        justify-items: center;
-        gap: 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
         background: #ffffff;
         color: #18181b;
         font:
@@ -71,38 +72,34 @@
       #boot-splash .logo {
         display: grid;
         place-items: center;
-        width: 76px;
-        height: 76px;
-        margin-bottom: 6px;
-        border-radius: 22px;
+        width: 84px;
+        height: 84px;
+        margin-bottom: 18px;
+        border-radius: 24px;
         background: #2f8a57;
         box-shadow: 0 10px 30px rgb(47 138 87 / 0.35);
         animation: boot-breathe 2.4s ease-in-out infinite;
       }
       #boot-splash .logo i {
-        width: 72px;
-        height: 72px;
+        width: 80px;
+        height: 80px;
         background: #ffffff;
         -webkit-mask: url('%sveltekit.assets%/icon-monochrome-512.v4.png') center / contain
           no-repeat;
         mask: url('%sveltekit.assets%/icon-monochrome-512.v4.png') center / contain no-repeat;
       }
       #boot-splash strong {
-        font-size: 19px;
-      }
-      #boot-splash p {
-        margin: 0;
-        color: #71717a;
-        font-size: 13px;
+        font-size: 20px;
+        line-height: 1.2;
       }
       #boot-splash .dots {
         display: flex;
-        gap: 6px;
-        margin-top: 4px;
+        gap: 7px;
+        margin-top: 16px;
       }
       #boot-splash .dots i {
-        width: 7px;
-        height: 7px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
         background: #2f8a57;
         opacity: 0.3;
@@ -127,9 +124,6 @@
       }
       [data-theme='dark'] #boot-splash .logo i {
         background: #102017;
-      }
-      [data-theme='dark'] #boot-splash p {
-        color: #bbc0c9;
       }
       @keyframes boot-breathe {
         50% {
@@ -156,27 +150,7 @@
       <span class="logo"><i></i></span>
       <strong>Social Production</strong>
       <span class="dots"><i></i><i></i><i></i></span>
-      <p>Connecting to the network…</p>
     </div>
-    <!-- The opening screen in the chosen language (owner, 2026-11-19), worked out as the app
-         does (i18n/index.ts): this device's choice, else the main language. The app's own
-         catalogue isn't loaded yet, so the line is here for each language. -->
-    <script>
-      (function () {
-        var lines = { ru: 'Подключение к сети…' };
-        var lang = '';
-        try {
-          lang = localStorage.getItem('sp_language') || '';
-        } catch (e) {}
-        if (!lang)
-          lang = (navigator.languages && navigator.languages[0]) || navigator.language || '';
-        lang = lang.toLowerCase().split('-')[0];
-        if (lang === 'en' || !lines[lang]) return;
-        document.documentElement.lang = lang;
-        var p = document.querySelector('#boot-splash p');
-        if (p && p.firstChild) p.firstChild.nodeValue = lines[lang];
-      })();
-    </script>
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>

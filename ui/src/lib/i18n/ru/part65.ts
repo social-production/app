@@ -13,4 +13,6 @@ export const part65: Record<string, string> = {
     '30 дней касаются аккаунтов, созданных в браузере: их ключи хранит узел-сид. Аккаунт из приложения для телефона или компьютера хранит ключи только на ваших устройствах, поэтому при удалении они стираются сразу.',
   'Lost your 24 words and can’t sign in? Without them nobody can act for your account, the people who run the network included. Your posts stay as they are, and your account counts as inactive after 7 days.':
     'Потеряли 24 слова и не можете войти? Без них никто не может действовать от имени вашего аккаунта, включая тех, кто поддерживает сеть. Ваши публикации остаются, а аккаунт через 7 дней считается неактивным.',
+  Larger: 'Крупнее',
+  Largest: 'Самый крупный',
 };

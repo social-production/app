@@ -278,21 +278,30 @@ html {
 
 html {
   --body-font-size: 13px;
+  --text-scale: 1;
 }
 
 html[data-text-size='small'] {
-  --body-font-size: 12px;
+  --text-scale: 0.9;
 }
 
 html[data-text-size='large'] {
-  --body-font-size: 16px;
+  --text-scale: 1.12;
+}
+
+html[data-text-size='larger'] {
+  --text-scale: 1.25;
+}
+
+html[data-text-size='largest'] {
+  --text-scale: 1.4;
 }
 
 body {
   overflow-x: clip;
   overflow-y: clip;
   font-family: var(--font-body, 'Roboto', 'Segoe UI', sans-serif);
-  font-size: var(--body-font-size);
+  font-size: calc(var(--body-font-size) * var(--text-scale, 1));
   line-height: 1.45;
   /* No square flash on tap (owner, 2026-11-23): buttons are round and show their own press. */
   -webkit-tap-highlight-color: transparent;

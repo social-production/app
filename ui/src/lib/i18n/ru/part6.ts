@@ -53,8 +53,8 @@ export const part6: Record<string, Entry> = {
   Maximum: 'Максимум',
   'Maya Kim commented': 'Maya Kim прокомментировала',
   Medium: 'Средний',
-  'Medium is the usual size. Small and Large change body text across the app.':
-    'Средний — обычный размер. Мелкий и крупный меняют основной текст во всём приложении.',
+  'Changes the size of all text in the app, feed cards included.':
+    'Меняет размер всего текста в приложении, включая карточки ленты.',
   'Meeting link': 'Ссылка на встречу',
   'Member removed': 'Участник удалён',
   Members: 'Участники',

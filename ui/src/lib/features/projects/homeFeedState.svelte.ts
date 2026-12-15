@@ -132,7 +132,23 @@ export class HomeFeedState {
       (this.signedIn && this.personal.hasMore),
   );
 
+  /** False from the start of a reload until every part of it (public, the people you follow,
+   * your channels, comments, privacy checks) is in, so the first cards you see are the ones
+   * that stay at the top (owner, 2026-12-15: a flash of cards, then different ones on top). */
+  settled = $state(false);
+  #reloads = 0;
+
   async reload(signedIn: boolean): Promise<void> {
+    const round = ++this.#reloads;
+    this.settled = false;
+    try {
+      await this.load(signedIn);
+    } finally {
+      if (round === this.#reloads) this.settled = true;
+    }
+  }
+
+  private async load(signedIn: boolean): Promise<void> {
     this.signedIn = signedIn;
     this.personal.sort = this.public.sort;
     this.personal.window = this.public.window;
