@@ -5,7 +5,7 @@
  */
 
 import { locale, t } from '#lib/i18n/index.ts';
-import { meetupLine, meetupSummary, weeklyFromForm } from './meetupSchedule.ts';
+import { meetupLine, meetupSummary, weeklyDays, weeklyFromForm } from './meetupSchedule.ts';
 import { fromWall, inZone, wall } from './zone.ts';
 
 /** project_integrity::EventSchedule. */
@@ -104,6 +104,7 @@ export function scheduleBounds(s: EventSchedule): { start: number; end: number }
 
 /** The local days the schedule covers (web's plan days, where activities can be scheduled). */
 export function scheduleDays(s: EventSchedule): string[] {
+  if (s.mode === 'weekly') return weeklyDays(s);
   const bounds = scheduleBounds(s);
   if (!bounds) return [];
   const days: string[] = [];

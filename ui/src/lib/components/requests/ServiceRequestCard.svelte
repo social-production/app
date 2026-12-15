@@ -13,10 +13,13 @@
     request: ServiceRequest;
     requester: string;
     highlighted?: boolean;
+    /** The session it was planned into (walkthrough, 2026-12-15: the requester saw "Accepted"
+     * and "No time requested", never when it would happen). */
+    planned?: { startsAt: number; endsAt: number } | null;
     children?: Snippet;
   }
 
-  let { request, requester, highlighted = false, children }: Props = $props();
+  let { request, requester, highlighted = false, planned = null, children }: Props = $props();
 
   // svelte-ignore state_referenced_locally
   let open = $state(highlighted);
@@ -46,9 +49,13 @@
         : 'locked',
   );
   const when = $derived(
-    request.startsAt && request.endsAt
-      ? dateLine(request.startsAt, request.endsAt)
-      : 'No time requested',
+    planned
+      ? t('Planned for {when}', { when: dateLine(planned.startsAt, planned.endsAt) })
+      : request.status === 'accepted'
+        ? t('Planned')
+        : request.startsAt && request.endsAt
+          ? dateLine(request.startsAt, request.endsAt)
+          : t('No time requested'),
   );
 </script>
 

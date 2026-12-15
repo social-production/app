@@ -76,13 +76,14 @@ export interface ProjectCard {
     signupCount: number;
     slotsNeeded: number;
   };
-  /** An event's start from its leading plan (web's `scheduledAt`; Holochain micros). */
+  /** An event's start, or a weekly meetup's first usual day, from its leading plan (micros). */
   scheduledAt?: number;
+  usualAt?: number;
   /** The soonest activity not over yet (gateway `next_activity`; owner, 2026-11-24). */
   nextActivity?: NextActivity | null;
   /** web's moderationState while a report is open: `under_review` or `hidden` (ADR 0071). */
   moderation?: string;
-  /** A channel's or community's picture and cover hashes (ADR 0109). */
+  /** Picture and cover hashes (ADR 0109). */
   picture?: string;
   cover?: string;
   /** The fund under way with the soonest deadline (ADR 0136). */
@@ -271,8 +272,7 @@ export type LocationChoice = 'physical' | 'online' | 'later';
 /** A detail page's tabs (web's detailTabs.ts); each appears once its milestone lands. */
 export type DetailTabId = 'context' | 'participation' | 'assets' | 'chat' | 'links' | 'history';
 
-/** web's ProposeEditSheet: only the fields that change (null otherwise). A new place under the
- * same label is a location change too, since an edit's place rides with its label (ADR 0078). */
+/** Only the fields that change; a new place under the same label counts (ADR 0078). */
 export function charterEdit(draft: CharterDraft, c: Charter) {
   const changed = (next: string, now: string): string | null =>
     next.trim() === now.trim() ? null : next;

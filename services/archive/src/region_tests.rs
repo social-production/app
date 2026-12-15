@@ -46,6 +46,7 @@ fn card(id: &str, mode: &str, place: Option<CardPlace>) -> ProjectCard {
         comment_count: 0,
         help: None,
         scheduled_at: None,
+        usual_at: None,
         moderation: None,
         place,
         activities: Vec::new(),

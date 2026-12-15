@@ -215,6 +215,7 @@ pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
         comment_count: 0,
         help: None,
         scheduled_at: None,
+        usual_at: None,
         moderation: None,
         place,
         activities: Vec::new(),
