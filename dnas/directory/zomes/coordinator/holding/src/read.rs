@@ -63,36 +63,19 @@ pub fn all() -> ExternResult<Vec<BodyView>> {
 }
 
 pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
-    let Some((mut body, _, applied_at)) = body(id)? else {
+    let Some((mut body, founder, applied_at)) = body(id)? else {
         return Ok(None);
     };
+    let tip = tip_of(id, body.clone(), founder)?;
     // The record's first details may be stale; the purchaser chain carries the current ones.
     body.pay = None;
-    let tip = purchasers(id)?;
     let now = sys_time()?.as_micros();
     let links = get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyMarks)?,
         GetStrategy::Network,
     )?;
     let marks = counted(&links)?;
-    // The quorum at a moment: `required_votes` of the weekly active count then, read once
-    // per moment the replay checks.
-    let mut cache = BTreeMap::new();
-    let mut failed = None;
-    let (standing, tally) = replay(&marks, applied_at.as_micros(), now, |at| {
-        *cache.entry(at).or_insert_with(|| {
-            weekly_active(Timestamp::from_micros(at)).map_or_else(
-                |e| {
-                    failed = Some(e);
-                    u32::MAX
-                },
-                required_votes,
-            )
-        })
-    });
-    if let Some(e) = failed {
-        return Err(e);
-    }
+    let (standing, tally) = standing_of(&marks, applied_at.as_micros(), now)?;
     let me = agent_info()?.agent_initial_pubkey;
     let (label, grace_ends) = match standing {
         Standing::Pending => ("pending", None),
@@ -123,6 +106,31 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         my_mark,
         project,
         pay,
+    }))
+}
+
+/// The body's standing now. The quorum at a moment is `required_votes` of the weekly active count
+/// then. The replay asks at every mark and week boundary, which don't depend on the answers:
+/// collect them with a dry run, then read every count at once.
+fn standing_of(
+    marks: &[Counted<AgentPubKey>],
+    from: i64,
+    now: i64,
+) -> ExternResult<(Standing, sp_asset::approval::Tally)> {
+    let mut moments = Vec::new();
+    replay(marks, from, now, |at| {
+        moments.push(at);
+        0
+    });
+    moments.sort_unstable();
+    moments.dedup();
+    let counts = weekly_active_many(&moments)?;
+    let quorum: BTreeMap<i64, u32> = moments
+        .into_iter()
+        .zip(counts.into_iter().map(required_votes))
+        .collect();
+    Ok(replay(marks, from, now, |at| {
+        quorum.get(&at).copied().unwrap_or(u32::MAX)
     }))
 }
 
@@ -167,6 +175,11 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
     let Some((b, founder, _)) = body(id)? else {
         return Err(guest_error("no such holding body"));
     };
+    tip_of(id, b, founder)
+}
+
+/// The purchaser chain's tip, from a body already read.
+fn tip_of(id: &ActionHash, b: HoldingBody, founder: AgentPubKey) -> ExternResult<Tip> {
     let links = get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyPurchasers)?,
         GetStrategy::Network,
@@ -231,20 +244,20 @@ fn counts(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
     )?)
 }
 
-#[derive(Deserialize, Debug)]
-struct WeeklyActive {
-    count: u32,
-}
-
-fn weekly_active(at: Timestamp) -> ExternResult<u32> {
+fn weekly_active_many(ats: &[i64]) -> ExternResult<Vec<u32>> {
+    if ats.is_empty() {
+        return Ok(Vec::new());
+    }
     let r = call(
         CallTargetCell::Local,
         ZomeName::from("identity"),
-        "weekly_active".into(),
+        "weekly_active_many".into(),
         None,
-        Some(at),
+        ats.iter()
+            .map(|a| Timestamp::from_micros(*a))
+            .collect::<Vec<_>>(),
     )?;
-    decode::<WeeklyActive>(r).map(|w| w.count)
+    decode(r)
 }
 
 fn decode<T: serde::de::DeserializeOwned + std::fmt::Debug>(

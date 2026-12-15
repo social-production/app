@@ -129,3 +129,14 @@ pub fn count_at(at: Option<Timestamp>) -> ExternResult<WeeklyActive> {
         count: Window::load(at, at)?.count(at),
     })
 }
+
+/// The weekly active count at each of `ats`, from one read of the activity links and their
+/// authors' standing: a holding body's replay asks at every mark and week boundary.
+pub fn count_many(ats: Vec<Timestamp>) -> ExternResult<Vec<u32>> {
+    let micros: Vec<i64> = ats.iter().map(Timestamp::as_micros).collect();
+    let (Some(lo), Some(hi)) = (micros.iter().min(), micros.iter().max()) else {
+        return Ok(Vec::new());
+    };
+    let window = Window::load(*lo, *hi)?;
+    Ok(micros.iter().map(|at| window.count(*at)).collect())
+}
