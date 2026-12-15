@@ -5,7 +5,7 @@
  */
 
 import { locale, t } from '#lib/i18n/index.ts';
-import { fromWall, inZone } from './zone.ts';
+import { fromWall, inZone, wall } from './zone.ts';
 import type { EventSchedule, ScheduleForm } from './eventSchedule.ts';
 
 const pad = (n: number): string => String(n).padStart(2, '0');
@@ -57,4 +57,20 @@ export function meetupLine(s: EventSchedule): string {
 export function meetupSummary(f: ScheduleForm): string {
   if (f.scheduleMode !== 'weekly') return t('Whenever members set a session');
   return f.startTime ? `${weekdayName(f.weeklyDay)} · ${f.startTime}` : weekdayName(f.weeklyDay);
+}
+
+/** A weekly meetup's next `weeks` usual days from this week, as local `yyyy-mm-dd`, so its
+ * calendar marks every Thursday rather than nothing (walkthrough, 2026-12-15). */
+export function weeklyDays(s: EventSchedule, weeks = 26, now = Date.now()): string[] {
+  if (s.mode !== 'weekly' || !s.start_date) return [];
+  const WEEK = 7 * 24 * 60 * 60 * 1000;
+  let at = Date.parse(`${s.start_date}T${s.start_time ?? '12:00'}:00Z`);
+  // From the first usual day on or after today (a meetup planned months ago still marks ahead).
+  if (at < now - WEEK) at += Math.floor((now - at) / WEEK) * WEEK;
+  const days: string[] = [];
+  for (let i = 0; i < weeks; i++) {
+    const d = wall(at + i * WEEK);
+    days.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
+  }
+  return days;
 }

@@ -15,4 +15,18 @@ export const part65: Record<string, string> = {
     'Потеряли 24 слова и не можете войти? Без них никто не может действовать от имени вашего аккаунта, включая тех, кто поддерживает сеть. Ваши публикации остаются, а аккаунт через 7 дней считается неактивным.',
   Larger: 'Крупнее',
   Largest: 'Самый крупный',
+  'Run the service: anyone can ask for help in Requests, and members plan each request into a session.':
+    'Работа сервиса: любой может попросить о помощи во вкладке «Запросы», а участники превращают каждый запрос в занятие.',
+  'Meet up: every session is on the calendar, so join one or add the next.':
+    'Встречи: каждая встреча есть в календаре — присоединяйтесь или добавьте следующую.',
+  'Build it together: plan work sessions, open pull requests and merge them.':
+    'Создавайте вместе: планируйте рабочие сессии, открывайте и сливайте пул-реквесты.',
+  'Look after the assets: record gifts, run funds and lend things out.':
+    'Заботьтесь об имуществе: записывайте дары, ведите сборы и выдавайте вещи.',
+  'Make it together, then share what’s made: plan sessions, register what was produced, and hand it out.':
+    'Делайте вместе и делитесь сделанным: планируйте занятия, записывайте произведённое и раздавайте его.',
+  'Planned for {when}': 'Запланировано: {when}',
+  Planned: 'Запланировано',
+  'No session yet. Tap a marked day to add the next one.':
+    'Встреч пока нет. Нажмите на отмеченный день, чтобы добавить следующую.',
 };

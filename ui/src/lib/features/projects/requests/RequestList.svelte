@@ -25,9 +25,20 @@
     /** ADR 0113: a request stays open until planned, and its conversation is the planners'
      * chat (null until you are in one). */
     chatOf: (request: ServiceRequest) => string | null;
+    /** The activity a member planned the request into, when this device can see it. */
+    plannedOf?: (request: ServiceRequest) => { startsAt: number; endsAt: number } | null;
   }
 
-  let { state: sheet, reviewer, requestsOff, highlighted, onPlan, onNew, chatOf }: Props = $props();
+  let {
+    state: sheet,
+    reviewer,
+    requestsOff,
+    highlighted,
+    onPlan,
+    onNew,
+    chatOf,
+    plannedOf = () => null,
+  }: Props = $props();
 
   const requests = $derived(sheet.shown);
   const chatHref = (seed: string): string =>
@@ -72,6 +83,7 @@
             {request}
             requester={sheet.names[request.requester] ?? t('Someone')}
             highlighted={highlighted === request.id}
+            planned={plannedOf(request)}
           >
             {#if reviewer}
               {#if isPending(request.status) && !notMet(request) && onPlan}

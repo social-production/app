@@ -60,7 +60,7 @@
         ? ''
         : phaseProgressLabel(project.phases, project.phase, shown)}
       title={detail.phaseLabel(shown)}
-      summary={phaseSummary(project.charter?.mode, shown)}
+      summary={t(phaseSummary(project.charter?.mode, shown, project.charter?.subtype))}
     />
     <section class="phase-panel overview-phase-work">
       {#if planKind}

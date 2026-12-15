@@ -214,6 +214,7 @@
     onPlan={member && canPlan ? plan : undefined}
     onNew={canRequest ? openRequest : undefined}
     {chatOf}
+    plannedOf={(r) => plannedBy[r.id] ?? null}
   />
   <PhaseWorkToolbar>
     <AddMenu items={[...newItems, ...activityItem, ...settingsItems]} single={t('New request')} />
