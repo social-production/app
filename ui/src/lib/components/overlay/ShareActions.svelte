@@ -52,7 +52,7 @@
         /></svg
       >
     </span>
-    <span role="status">{t(copied || 'Copy link')}</span>
+    <span aria-live="polite">{t(copied || 'Copy link')}</span>
   </button>
   <!-- Always offered (owner, 2026-11-25); without the device's sheet it copies the link. -->
   <button class="share-action" type="button" onclick={via}>
