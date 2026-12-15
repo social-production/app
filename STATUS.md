@@ -8,6 +8,11 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-16, ~5 am Melbourne): README walkthrough live; activity wizard fix
+- **PR #511 merged:** the README walks through the Footscray community kitchen in five phone pictures (propose, decide, plan, do, share). Pictures from `tests/e2e/readme-shots.mjs` on a fresh local seed of this branch: `UX_TZ=Australia/Melbourne UX_SCALE=2 CHROMIUM_PATH=/opt/pw-browsers/chromium E2E_OUT=<dir> bash scripts/e2e-local.sh tests/e2e/readme-shots.mjs` (`WALK_URL` + `WALK_FROM=vote` resume an existing project). The Activities/Produced switch is `role=radio`, not a button.
+- **PR #510 merged (also here):** after creating an activity the wizard opened the next one on "Check and create" with an empty name; it now resets to step 1 whenever it closes. Live smoke: seed up, 18 cards, 0 errors.
+- **Seen locally, not fixed:** after ~40 min of heavy use the local seed's project cells hung with "Another zome function has triggered the `init()` callback… longer than 30 seconds" (disk 89–94% full, sqlx slow acquires). A restart cleared it. Watch for it on the live seed.
+
 ## Update (2026-12-16, ~3:30 am Melbourne): Android push merged into the launch branch; clean-up live
 - `claude/phone-push` merged into `claude/launch-dna`: Android receives relay pushes (FCM or
   UnifiedPush), opens sealed notices on the phone and rings calls full screen (ADR 0150). The
