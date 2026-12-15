@@ -677,7 +677,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile, one row per person.
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
-- `ProfileView.svelte`: web's profile page: hero with standing chip, and the Message and Vouch actions for others.
+- `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.
 - `TrustSheets.svelte`: web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm.
 
 #### `ui/src/lib/features/projects/`
