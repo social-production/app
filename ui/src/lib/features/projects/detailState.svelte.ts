@@ -148,8 +148,7 @@ export class DetailState {
     this.error = undefined;
     tellDecisions(this, settled, settled.length > 0);
     if (isSoftwareProject(project.charter)) void this.software.load();
-    const members = await Promise.all(project.members.map(getPerson));
-    this.members = members;
+    const members = (this.members = await Promise.all(project.members.map(getPerson)));
     const keys = [
       project.creator,
       ...proposals.map((p) => p.author),
