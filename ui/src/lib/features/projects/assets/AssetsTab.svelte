@@ -130,11 +130,11 @@
     {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
 
     {#if manager}
-      <h2>{t('Waiting for a vote · {n}', { n: waiting.length })}</h2>
+      <h2>{t('Requests waiting for a vote · {n}', { n: waiting.length })}</h2>
       {#if waiting.length}
         <RequestRows requests={waiting} {names} {voteHref} />
       {:else}
-        <p class="assets-soft">{t('Nothing is waiting for a vote.')}</p>
+        <p class="assets-soft">{t('No requests are waiting for a vote.')}</p>
       {/if}
 
       {#if lent.length}
