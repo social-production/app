@@ -128,19 +128,24 @@ async function openVotes(page) {
   const sheet = page.getByRole('dialog').last();
   const total = Number((await page.locator('.vote-dock-count').textContent().catch(() => '1')) || 1);
   let cast = 0;
-  for (let n = 0; n < total; n++) {
+  // A vote moves the sheet on to the next one not yet voted (or closes it), so press Next only
+  // past one already voted; those count too, so a rerun finds its votes done.
+  let seen = 0;
+  for (let n = 0; n < 2 * total && (await sheet.isVisible()); n++) {
     const yes = sheet.locator('.choice.yes');
     if (await yes.count()) {
       await yes.click();
       cast++;
       await page.waitForTimeout(1500);
+      continue;
     }
+    if (++seen >= total) break;
     const next = sheet.locator('.vote-next');
     if (await next.count()) await next.click();
     else break;
   }
   await page.keyboard.press('Escape');
-  return cast;
+  return Math.min(cast + seen, total);
 }
 
 /** A purchaser records a donation on a fund in the manager's Assets tab. */

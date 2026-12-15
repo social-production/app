@@ -228,6 +228,8 @@ export const part58: Record<string, string> = {
   'What you need': 'Что нужно',
   'Filter its assets': 'Фильтр активов',
   'Nothing here can be requested yet.': 'Здесь пока нечего запросить.',
+  'Requests waiting for a vote · {n}': 'Запросы ждут голосования · {n}',
+  'No requests are waiting for a vote.': 'Ни один запрос не ждёт голосования.',
   'Loading its assets…': 'Загружаем его активы…',
   'How many {name}': 'Сколько: {name}',
   'A member': 'Участник',
