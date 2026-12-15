@@ -59,9 +59,17 @@ function kindOf(kind: KindWire): ProposalKind {
   return { Phase: { to, plan: plan ? hashToString(plan) : null, reason } };
 }
 
-/** Every proposal in a project except plans (they have their own board), newest first. */
+/**
+ * Every proposal in a project except plans, links and software (they have their own boards),
+ * newest first. Asset decisions (gifts, funds, requests, hand-overs) come from their own list and
+ * join the same vote dock, so members can vote on them (ADR 0136).
+ */
 export async function listProposals(project: ProjectRef): Promise<Proposal[]> {
-  const wire = await governance<ProposalWire[]>(project, 'list_proposals');
+  const [general, assets] = await Promise.all([
+    governance<ProposalWire[]>(project, 'list_proposals'),
+    governance<ProposalWire[]>(project, 'asset_decisions').catch(() => []),
+  ]);
+  const wire = [...general, ...assets].sort((a, b) => b.created_at - a.created_at);
   return wire.map((p) => ({
     id: hashToString(p.id),
     author: hashToString(p.author),

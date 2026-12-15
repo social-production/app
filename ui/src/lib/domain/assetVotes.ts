@@ -43,10 +43,10 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 export function assetVote(motion: AssetMotionWire): SoftwareVote {
   const [variant = '', body = {}] = Object.entries(motion)[0] ?? [];
   const fields = body ?? {};
-  const label = t(LABELS[variant] ?? 'Asset decision');
+  // The kind line says it's about assets; the headline says which decision.
   return {
-    label,
-    title: label,
+    label: t('Assets'),
+    title: t(LABELS[variant] ?? 'Asset decision'),
     description: t(OUTCOMES[variant] ?? 'If this passes, the asset records change.'),
     reason: text(fields.note) || text(fields.reason) || text(fields.proof),
   };

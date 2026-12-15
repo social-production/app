@@ -38,6 +38,10 @@ export interface GiftInput {
 
 const micros = (ms: number) => ms * 1000;
 
+/** A space's own id (its charter hash), which the network compares, not its directory id. */
+const spaceId = (cell: Awaited<ReturnType<typeof cellFor>>) =>
+  callCell<ActionHash>(cell, 'project', 'space', null);
+
 async function membership(cell: Awaited<ReturnType<typeof cellFor>>): Promise<ActionHash> {
   const m = await callCell<ActionHash | null>(cell, 'project', 'my_membership', null);
   if (!m) throw new Error('Join this project first.');
@@ -50,10 +54,11 @@ async function membership(cell: Awaited<ReturnType<typeof cellFor>>): Promise<Ac
  */
 export async function startFund(f: FundInput): Promise<void> {
   const cell = await cellFor(f.space);
+  const managerCell = f.manager === f.space ? cell : await cellFor(f.manager);
   const fund = await callCell<ActionHash>(cell, 'assets', 'start_fund', {
-    space: stringToHash(f.space),
+    space: await spaceId(cell),
     membership: await membership(cell),
-    manager: stringToHash(f.manager),
+    manager: await spaceId(managerCell),
     holder: stringToHash(f.holder),
     title: f.title.trim(),
     description: f.description.trim(),
@@ -67,7 +72,7 @@ export async function startFund(f: FundInput): Promise<void> {
     Asset: { Fund: { fund, source: null } },
   });
   if (f.manager === f.space) return;
-  await callCell<ActionHash>(await cellFor(f.manager), 'governance', 'propose', {
+  await callCell<ActionHash>(managerCell, 'governance', 'propose', {
     Asset: { Fund: { fund, source: mine } },
   });
 }
@@ -76,7 +81,7 @@ export async function startFund(f: FundInput): Promise<void> {
 export async function recordGift(g: GiftInput): Promise<void> {
   const cell = await cellFor(g.manager);
   const asset = await callCell<ActionHash>(cell, 'assets', 'record_asset', {
-    manager: stringToHash(g.manager),
+    manager: await spaceId(cell),
     membership: await membership(cell),
     holder: stringToHash(g.holder),
     name: g.name.trim(),
