@@ -43,7 +43,8 @@ if (!process.env.WALK_URL) {
 
 /** The nth dot (1–10) of an importance scale inside `scope`. */
 const dot = (scope, n) => scope.locator('.dots button').nth(n - 1);
-const takePart = (page) => page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+const takePart = (page) =>
+  page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click({ timeout: 120_000 });
 const next = (wizard) => wizard.getByRole('button', { name: 'Continue' }).click();
 
 /** A step's picture: settle, then hide the boot shell and any toast. */
