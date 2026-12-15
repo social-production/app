@@ -71,7 +71,7 @@ Production/distribution/operations/access plans with criteria and assessments (w
   subtype.
 - UI from web: ProjectLifecyclePlanPhaseContent, PhaseEmptyState, CollapsiblePlanCard,
   PlanCriterionRatingRow, PlanWizardShell, PlanCreationWizard (with the direct-use and software
-  licence notices), in `components/plans/` and `features/projects/PlanPhase.svelte`, shown in the
+  licence notices), in `components/plans/` and `features/projects/phases/PlanPhase.svelte`, shown in the
   Participation tab for the selected phase. Styles: `styles/plans.css`, `styles/wizard.css`.
 - Tests: `tests/scenarios/tests/plans.rs` (an approved plan lets the project leave its plan phase;
   ratings pick the leader and its subtype shapes the phases); `tests/e2e/governance.mjs` files a
@@ -142,7 +142,7 @@ web's Proposal-phase values (ADR 0041).
   counted from members with Full standing when they voted). `list_plans` adds the prominent
   values to each plan's criteria (`CriterionView.kind`: `Rubric` | `Value`); `rate` accepts
   them; a plan's score averages every rated criterion (web's `plan_average_rating`).
-- **UI from web**: ProductiveLifecyclePhaseOne (`features/projects/ValuePhase.svelte`, shown for
+- **UI from web**: ProductiveLifecyclePhaseOne (`features/projects/phases/ValuePhase.svelte`, shown for
   the Proposal phase of productive and collective-service projects), ProjectValueCard
   (`components/values/ValueCard.svelte`), DiscreteScale, AddValueSheet (with a warning line for
   refusals, an app addition), and web's "Shared value" label on value criteria in the plan sheet.
@@ -171,7 +171,7 @@ web's Links tab (ADR 0042), ported from web-backend `detail_links.py` and web's
   project's halves with their tallies; `list_links(others)` pairs them with the other projects'
   `link_sides` and returns web's sections (active with any open sever vote, historical, pending,
   past votes). Link halves are left out of `list_proposals` and of the applied state.
-- **UI from web**: DetailLinksTab (`features/projects/LinksTab.svelte`, with web's Venue link),
+- **UI from web**: DetailLinksTab (`features/projects/detail/LinksTab.svelte`, with web's Venue link),
   DetailLinksSection, LinkCard, DetailLinkRequestsSection and its composer, and
   DetailLinkVoteHistorySection (`components/links/*`), styles in `styles/links.css` (PORTS).
   `services/links.ts` reads each linked project's side (cloning its cell), files the source half

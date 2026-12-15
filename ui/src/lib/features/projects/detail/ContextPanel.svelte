@@ -21,7 +21,7 @@
 
   import PhotoViewer from '#lib/components/overlay/PhotoViewer.svelte';
 
-  import { ScopeArt } from './scopes/scopeArt.svelte.ts';
+  import { ScopeArt } from '../scopes/scopeArt.svelte.ts';
   import SpaceArtHeader from './SpaceArtHeader.svelte';
   import PrivateRow from './PrivateRow.svelte';
 

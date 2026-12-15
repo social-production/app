@@ -14,7 +14,7 @@
   import DetailTopTabs from '#lib/components/DetailTopTabs.svelte';
   import { localDateTime } from '#lib/domain/helpRequests.ts';
   import type { DetailTabId } from '#lib/domain/projects.ts';
-  import ProjectChat from '../ProjectChat.svelte';
+  import ProjectChat from '../detail/ProjectChat.svelte';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
 
   import { resolve } from '$app/paths';

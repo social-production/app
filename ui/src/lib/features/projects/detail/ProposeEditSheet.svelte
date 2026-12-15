@@ -13,8 +13,8 @@
   import type { PlaceSearch } from '#lib/domain/places.ts';
   import type { Charter, CharterDraft } from '#lib/domain/projects.ts';
 
-  import { ScopeArt } from './scopes/scopeArt.svelte.ts';
-  import ScopeSheetArt from './scopes/ScopeSheetArt.svelte';
+  import { ScopeArt } from '../scopes/scopeArt.svelte.ts';
+  import ScopeSheetArt from '../scopes/ScopeSheetArt.svelte';
 
   /**
    * Propose edit with the space's cover and picture on top (Owner Notes Mockups §2, ADR 0117):
