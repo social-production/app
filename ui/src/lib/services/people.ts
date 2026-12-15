@@ -21,7 +21,20 @@ export async function myAgent(): Promise<string> {
   return hashToString(await identity<AgentPubKey>('my_agent'));
 }
 
-export async function getPerson(agent: string): Promise<Person> {
+/** A page asks for the same members from several places as it opens: share one read for a
+ * few seconds (speed test, 15 Dec 2026). Saving your profile clears it. */
+const people = new Map<string, { at: number; read: Promise<Person> }>();
+
+export function getPerson(agent: string): Promise<Person> {
+  const kept = people.get(agent);
+  if (kept && Date.now() - kept.at < 10_000) return kept.read;
+  const read = readPerson(agent);
+  read.catch(() => people.delete(agent));
+  people.set(agent, { at: Date.now(), read });
+  return read;
+}
+
+async function readPerson(agent: string): Promise<Person> {
   const key = stringToHash(agent);
   const [profile, standing] = await Promise.all([
     identity<Profile | null>('get_profile', key),
@@ -66,15 +79,18 @@ export interface ProfileInput {
 
 export async function saveProfile(input: ProfileInput): Promise<void> {
   await identity<ActionHash>('set_profile', input);
+  people.clear();
 }
 
 export async function vouchFor(agent: string): Promise<void> {
   await identity<ActionHash>('vouch', stringToHash(agent));
+  people.clear();
 }
 
 /** Turn received vouches (or steady activity) into Full standing. */
 export async function claimFullStanding(): Promise<void> {
   await identity<ActionHash>('claim_full_standing');
+  people.clear();
 }
 
 export async function founders(): Promise<{ name: string; agent: string }[]> {

@@ -9,6 +9,7 @@
   import ShareHost from '#lib/features/shell/ShareHost.svelte';
   import { resumePlace } from '#lib/features/shell/resumePlace.ts';
   import { followViewportTop } from '#lib/features/shell/viewportTop.ts';
+  import { warmRoutes } from '#lib/features/shell/warmRoutes.ts';
 
   import '../app.css';
 
@@ -18,6 +19,8 @@
   $effect(() => resumePlace());
   // iPhone: keeps a chat's top tabs in sight while the keyboard slides the page.
   $effect(() => followViewportTop());
+  // A tap on a feed card waits only for data: the common pages' code loads while idle.
+  $effect(() => warmRoutes());
 </script>
 
 <!-- Pages that need an account wrap themselves in AccountGate; the feed and about are public. -->
