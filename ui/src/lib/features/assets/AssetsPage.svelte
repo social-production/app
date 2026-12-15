@@ -39,9 +39,9 @@
   let tab = $state<Tab | null>(null);
   let mine = $state<Mine | null>(null);
 
-  async function load(): Promise<void> {
+  async function load(read = listHoldingBodies()): Promise<void> {
     try {
-      bodies = (await listHoldingBodies()).sort(byStanding);
+      bodies = (await read).sort(byStanding);
       error = undefined;
     } catch (e) {
       error = explain(e);
@@ -49,8 +49,10 @@
   }
 
   $effect(() => {
-    void load();
-    networkAssets()
+    // One read of the holding bodies feeds both the list and the network's assets.
+    const read = listHoldingBodies();
+    void load(read);
+    networkAssets(read)
       .catch(() => ({ assets: [], funds: [], managers: [] }))
       .then((n) => {
         net = n;

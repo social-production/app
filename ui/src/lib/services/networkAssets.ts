@@ -1,6 +1,9 @@
 import type { AssetItem, FundItem } from '#lib/domain/assets.ts';
 
-import { assetManagers, type Manager } from './assetRequests.ts';
+import type { HoldingBody } from '#lib/domain/holding.ts';
+
+import { managerTitle, managingBodies, type Manager } from './assetRequests.ts';
+import { listHoldingBodies } from './holding.ts';
 import { inventory, projectFunds } from './assets.ts';
 
 /**
@@ -40,21 +43,29 @@ async function quietly<T>(p: Promise<T[]>): Promise<T[]> {
   return p.catch(() => []);
 }
 
-export async function networkAssets(): Promise<NetworkAssets> {
-  const managers = await assetManagers();
+/** `bodies`: the holding bodies if the caller is reading them already (the Assets page). */
+export async function networkAssets(bodies?: Promise<HoldingBody[]>): Promise<NetworkAssets> {
+  const managing = managingBodies(await (bodies ?? listHoldingBodies()));
+  // A project's title, inventory and funds only need its id: read them side by side.
   const rows = await Promise.all(
-    managers.map(async (m) => {
-      const [a, f] = await Promise.all([quietly(inventory(m.id)), quietly(projectFunds(m.id))]);
-      const frozen = m.body.standing === 'frozen';
+    managing.map(async (body) => {
+      const id = body.project;
+      const [title, a, f] = await Promise.all([
+        managerTitle(body),
+        quietly(inventory(id)),
+        quietly(projectFunds(id)),
+      ]);
+      const m: Manager = { id, title, body };
+      const frozen = body.standing === 'frozen';
       return {
         assets: a.map((x) => ({
           ...x,
-          manager: m.id,
-          managerTitle: m.title,
-          holder: m.body.legalName,
+          manager: id,
+          managerTitle: title,
+          holder: body.legalName,
           frozen,
         })),
-        funds: f.map((x) => ({ ...x, manager: m.id, managerTitle: m.title })),
+        funds: f.map((x) => ({ ...x, manager: id, managerTitle: title })),
         row: { ...m, assets: a.length, funds: f.length },
       };
     }),
@@ -67,6 +78,6 @@ export async function networkAssets(): Promise<NetworkAssets> {
   return {
     assets: rows.flatMap((r) => r.assets).sort((a, b) => a.name.localeCompare(b.name)),
     funds: funds.sort((a, b) => a.deadline - b.deadline),
-    managers: rows.map((r) => r.row),
+    managers: rows.map((r) => r.row).sort((a, b) => a.title.localeCompare(b.title)),
   };
 }
