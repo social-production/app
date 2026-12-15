@@ -465,6 +465,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LocationPicker.svelte`: web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map.
 - `PinOnMapButton.svelte`: Under the place search: place the spot by hand on the map (owner, 2026-12-15). The map's own place filters leave it out.
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
+- `PlaceModeRow.svelte`: The Physical · Online · TBD chips above a place search (LocationPicker).
+- `PlaceQuickPicks.svelte`: Suggested places under a place search (your home area, recent places; LocationPicker).
 
 #### `ui/src/lib/components/map/`
 
@@ -477,6 +479,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ChatMarks.svelte`: web's pin and mute marks beside a chat's name (list rows and the chat header).
 - `ChatMenu.svelte`: One entry of web's chat menu: a link or an action; `danger` ones sit below a divider.
 - `ChatRow.svelte`: One row of web's Messages list: avatar, name, time, last message and unread count, with pin and mute marks. Right-click or a long press (450 ms) open…
+- `GroupAddPeople.svelte`: Add people, on a group's page for its managers:
+- `GroupFace.svelte`: A group's photo on its page; managers get a camera button and Change photo (ADR 0122).
 - `GroupInfoSheet.svelte`: A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25):
 - `GroupMemberRow.svelte`: One member on a group's page: face, name, Manager pill, and for a manager a ⋮ with a floating menu (Make manager or Stop managing, View profile, Remo…
 - `PinBar.svelte`: web's Telegram-style pin bar: shows the newest pin; each tap jumps to it and moves on to the next older one. People who may pin can unpin from here.
