@@ -35,4 +35,10 @@ export const part65: Record<string, string> = {
   'Only members take roles. You can leave any time.':
     'Роли берут только участники. Выйти можно в любой момент.',
   'Join and take the role': 'Вступить и взять роль',
+  'Place it on the map': 'Отметить на карте',
+  'Move the pin on the map': 'Передвинуть метку на карте',
+  'Pinned spot': 'Отмеченное место',
+  'Move the map until the pin sits on the spot.':
+    'Двигайте карту, пока метка не окажется на нужном месте.',
+  'Use this spot': 'Выбрать это место',
 };

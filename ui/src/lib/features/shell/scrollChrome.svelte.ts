@@ -23,7 +23,6 @@ const SLIDING = [
   '/feedback',
   '/search',
   '/delete-account',
-  '/health',
 ];
 
 export function slidesBars(path: string): boolean {

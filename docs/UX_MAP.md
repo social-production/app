@@ -249,7 +249,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/events/[id]` | `ui/src/routes/events/[id]/+page.svelte` | `account/AccountGate`, `projects/ProjectDetail` |
 | `/feedback` | `ui/src/routes/feedback/+page.svelte` | `account/AccountGate`, `feedback/FeedbackPage` |
 | `/feedback/[id]` | `ui/src/routes/feedback/[id]/+page.svelte` | `account/AccountGate`, `feedback/FeedbackItemPage` |
-| `/health` | `ui/src/routes/health/+page.svelte` | `account/AccountGate`, `health/HealthPanel` |
 | `/help-requests/[id]` | `ui/src/routes/help-requests/[id]/+page.svelte` | `account/AccountGate`, `projects/help/HelpRequestDetail` |
 | `/invites` | `ui/src/routes/invites/+page.svelte` | `account/AccountGate`, `invites/InvitesPage` |
 | `/link-device` | `ui/src/routes/link-device/+page.svelte` | `settings/link/LinkDevicePage` |
@@ -468,7 +467,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/location/`
 
-- `LocationPicker.svelte`: web's `components/shared/LocationPicker.svelte` (ADR 0080).
+- `LocationPicker.svelte`: web's LocationPicker (ADR 0080), synced to the value while not typed in.
+- `PinOnMapButton.svelte`: Under the place search: place the spot by hand on the map (owner, 2026-12-15). The map's own place filters hide it.
+- `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 
 #### `ui/src/lib/components/map/`
 
@@ -614,10 +615,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `FeedbackItemPage.svelte`: A feedback item on its own page, built like a post (Plan, Phase and Feedback Screens §7):
 - `FeedbackPage.svelte`: web's FeedbackPage: bugs and suggestions with votes, compose and detail. The filter and the order are in view (Plan, Phase and Feedback Screens, 7),…
-
-#### `ui/src/lib/features/health/`
-
-- `HealthPanel.svelte`: The /health page: node, network and cell checks.
 
 #### `ui/src/lib/features/invites/`
 
@@ -949,6 +946,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `photo-strip.css`: The full-screen viewer's slide between photos and a post's thumbnail strip (mockup option A, owner 2026-12-03).
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
+- `pinonmap.css`: "Place it on the map" (owner, 2026-12-15):
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).

@@ -4,7 +4,6 @@ import type { Entry } from '../languages.ts';
 export const part7: Record<string, Entry> = {
   Near: 'Рядом с',
   Network: 'Сеть',
-  'Network health': 'Состояние сети',
   'Network location': 'Сетевое местоположение',
   'Network vote': 'Голосование сети',
   'Network vote: any Full member can vote':

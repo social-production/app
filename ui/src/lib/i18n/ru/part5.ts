@@ -97,7 +97,6 @@ export const part5: Record<string, Entry> = {
   Language: 'Язык',
   Large: 'Крупный',
   Leave: 'Выйти',
-  'Leave a heartbeat note': 'Оставьте заметку о пульсе',
   'Leave group': 'Выйти из группы',
   'Leave this group?': 'Выйти из этой группы?',
   'Let people send written requests without calendar booking.':
