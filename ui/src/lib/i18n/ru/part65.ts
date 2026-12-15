@@ -41,4 +41,5 @@ export const part65: Record<string, string> = {
   'Move the map until the pin sits on the spot.':
     'Двигайте карту, пока метка не окажется на нужном месте.',
   'Use this spot': 'Выбрать это место',
+  'Help needed': 'Нужна помощь',
 };
