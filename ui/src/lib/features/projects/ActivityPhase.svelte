@@ -25,6 +25,7 @@
   import SoftwarePanel from './software/SoftwarePanel.svelte';
   import { openSoftwareLink } from './software/softwareLink.ts';
   import SoftwareWizard from './software/SoftwareWizard.svelte';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
 
   import '#lib/components/styles/activities.css';
 
@@ -126,6 +127,23 @@
     state.highlighted = id;
     document.getElementById(`activity-card-${id}`)?.scrollIntoView({ block: 'center' });
   }
+
+  // Everyone sees Join on a role; only members take one, so a non-member is asked to join
+  // the project first, and one tap does both (owner, 2026-12-15).
+  function commit(activity: string, role: number | null): Promise<void> {
+    if (role !== null && me && project && !project.amMember) {
+      state.joinFirst = { activity, role };
+      return Promise.resolve();
+    }
+    return state.commit(activity, role);
+  }
+  async function joinThenTake(yes: boolean): Promise<void> {
+    const wanted = state.joinFirst;
+    state.joinFirst = null;
+    if (!yes || !wanted) return;
+    await detail.toggleJoin();
+    if (detail.project?.amMember) await state.commit(wanted.activity, wanted.role);
+  }
 </script>
 
 <section id="participation-activities" class="phase-surface activity-ui take-part-views">
@@ -210,7 +228,7 @@
             highlighted={state.highlighted}
             readOnly={!me}
             canSuggest={!!project?.amMember}
-            onCommit={state.commit}
+            onCommit={commit}
             onSuggest={state.suggest}
             onDecline={state.decline}
             searchPeople={state.searchPeople}
@@ -249,3 +267,11 @@
     />
   {/if}
 </section>
+
+<ConfirmDialog
+  open={!!state.joinFirst}
+  title={t('Join {name} first?', { name: project?.charter?.title ?? t('this project') })}
+  body={t('Only members take roles. You can leave any time.')}
+  confirmLabel={t('Join and take the role')}
+  onSettle={(yes) => void joinThenTake(yes)}
+/>

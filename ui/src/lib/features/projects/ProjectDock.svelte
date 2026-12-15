@@ -100,16 +100,17 @@
         />
       {/if}
     {/snippet}
-    <!-- ADR 0125: back, Join (or the members), your stance in the middle, Share, ⋯. -->
+    <!-- ADR 0125: back, Join, your stance in the middle, Share, ⋯. Once joined, a tap asks
+         whether to leave (owner, 2026-12-15); Members stays under ⋯. -->
     {#if !project.amMember}
       <JoinActions {detail} />
     {:else}
       <button
         type="button"
         class="dock-icon dock-joined"
-        aria-label={t('Members')}
-        title={t('Members')}
-        onclick={onOpenMembers}
+        aria-label={t('Joined · leave?')}
+        title={t('Joined · leave?')}
+        onclick={() => detail.requestToggleJoin()}
       >
         <ToolbarIcon name="person-check" />
       </button>

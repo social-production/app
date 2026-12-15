@@ -29,4 +29,10 @@ export const part65: Record<string, string> = {
   Planned: 'Запланировано',
   'No session yet. Tap a marked day to add the next one.':
     'Встреч пока нет. Нажмите на отмеченный день, чтобы добавить следующую.',
+  'Joined · leave?': 'Вы участник · выйти?',
+  'Join {name} first?': 'Сначала вступить в «{name}»?',
+  'this project': 'этот проект',
+  'Only members take roles. You can leave any time.':
+    'Роли берут только участники. Выйти можно в любой момент.',
+  'Join and take the role': 'Вступить и взять роль',
 };
