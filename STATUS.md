@@ -8,6 +8,38 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, late Melbourne): owner's 15 Dec list, speed, README, clean-up (#493–#498)
+Owner's calls on the walkthrough questions: keep the Assets tab for meetups; no "Join" word on
+the button; tapping Joined asks to leave; everyone sees Join on a role but must be a member to
+take it; fix typed places and add placing a pin by hand.
+- #493 (live): Joined → "Leave …?" confirm (Members stays under ⋯); a non-member taking a role is
+  asked "Join {project} first?"; a typed place gets the search's first hit as an approximate spot;
+  "Place it on the map" under every place search (sheet with a fixed centre pin, opens on the
+  place or near the typed name); the suggestion list closes when you tap away (it used to stick);
+  the developer `/health` page is removed (desktops use /network).
+- #494 (live): README rewritten (what it is, screenshots in `docs/screenshots/`, how it works, get
+  the app, layout, roadmap); the old changelog is `docs/CHANGELOG.md`. Add deploy lines there now.
+- #495 (live): speed. On live a tap on a feed card waited ~0.9 s for the page's ~50 code files
+  before any data read, then read the listing 6 times and each member twice. Now the common pages'
+  code preloads when idle (`features/shell/warmRoutes.ts`), listings are shared for 60 s and
+  people for 10 s (`services/projects.ts`, `services/people.ts`). Live after: title 1.9 s (was
+  2.2–2.9 s), 19 reads (was 31), first read 51 ms after the tap.
+- #497 (live): the project page shows once the project is read; member names fill in after.
+- #498 (live): the UI's Caddy sends `immutable` year-long caching for `/_app/immutable/*`,
+  `no-cache` for the rest, and zstd. Live after: a returning visit shows the first feed card in
+  ~0.5 s (first visit ~2.8 s); before, every open re-checked ~60 files (1.1 MB).
+- #496 (live): removed 8 unused components and 20 unused functions (733 lines).
+- Cold start on live (guest): first feed card ~2.7 s; the root error node loads before the home
+  node (a Kit start-up waterfall) and there's ~0.5 s between the home code arriving and the first
+  feed read. Not tackled yet (repeat visits are fast now, see #498).
+- `claude/launch-dna` has main merged up to #495 (commit c958ff0); the join-first dialog moved
+  into `JoinFirst.svelte` there to keep ActivityPhase under 300 lines.
+- Branch clean-up: 345 branches are fully merged into main, but this cloud session can't delete
+  branches (the GitHub proxy refuses deletes). The owner can turn on Settings › General ›
+  "Automatically delete head branches" and delete merged branches from the Branches page.
+- Other repos: `web` and `web-backend` still run the live FastAPI site (archive them after the
+  cutover); `assets` holds only logo files (the app has its own icons; archive when convenient).
+
 ## Update (2026-12-15, ~9 pm Melbourne): walkthroughs + screen pass, fixes live (#491)
 Walked through, on a local launch seed, a service (Bike co-op: request, plan, accept), a hiking
 group (weekly meetup + a dated day hike), a newcomer (Cleo) finding both, a help request, and a

@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Leaving asks first, joining comes before taking a role, typed places land on the map and a pin can be placed by hand; faster project pages; README with screenshots (PRs #493–#498, 15 Dec 2026, late Melbourne).**
 - **The Assets page lists holding bodies faster, Browse a group shows its assets as they load, the device-link scanner is styled when opened directly (PRs #483–#485, 15 Dec 2026, afternoon Melbourne).**
 - **Asset forms record in the right project, asset votes are listed and named, posts wait for their photos (PRs #477–#481, 15 Dec 2026, morning Melbourne).**
 - **Photos load with their posts and hide their details on a tap in full screen (PR #474, 15 Dec 2026, ~1:30 am Melbourne).**
