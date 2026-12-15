@@ -346,3 +346,11 @@
 .onboarding .status-note {
   overflow-wrap: anywhere;
 }
+
+/* A username problem sits under its field as plain red text, not a box that looks like an input. */
+.onboarding .field-problem {
+  margin: 6px 2px 0;
+  color: var(--danger);
+  font-size: 13px;
+  line-height: 1.35;
+}
