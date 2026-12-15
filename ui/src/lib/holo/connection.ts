@@ -10,6 +10,7 @@ import {
 } from '@holochain/client';
 
 import { noteCall } from './active.ts';
+import { keepAwake } from './awake.ts';
 import { withHeadRetry } from './headRetry.ts';
 import { deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
@@ -166,6 +167,7 @@ export async function attach(
   client = await AppWebsocket.connect({ url: new URL(appWsUrl), token });
   relaySignals(client);
   deviceSession = session;
+  keepAwake(session.gateway, session.signingKey);
   // Project cells joined since sign-in were granted to this key too (/session/cells).
   for (const cells of Object.values((await client.appInfo())?.cell_info ?? {})) {
     for (const cell of cells) {
