@@ -52,7 +52,7 @@
 
   let managers = $state<Manager[] | null>(null);
   let manager = $state<string | null>(null);
-  let assets = $state<AssetItem[]>([]);
+  let assets = $state<AssetItem[] | null>(null);
   let theirs = $state<AssetRequestItem[]>([]);
   let picked = $state<Record<string, number>>({});
   let kind = $state<'lend' | 'use'>('lend');
@@ -79,7 +79,7 @@
   function choose(a: { id: string; manager: string }): void {
     mode = 'browse';
     // Its group may already be open (the only one): tick it now, as nothing reloads.
-    if (manager === a.manager && assets.some((x) => x.id === a.id)) picked = { [a.id]: 1 };
+    if (manager === a.manager && assets?.some((x) => x.id === a.id)) picked = { [a.id]: 1 };
     else [wanted, manager] = [a.id, a.manager];
   }
 
@@ -106,15 +106,15 @@
     const id = manager;
     picked = {};
     if (!id) return;
-    Promise.all([inventory(id), assetRequests(id)]).then(
-      ([a, r]) => {
-        assets = a.filter((x) => x.status === 'held');
-        theirs = r;
-        if (wanted && assets.some((x) => x.id === wanted)) picked = { [wanted]: 1 };
-        wanted = null;
-      },
-      (e: unknown) => (error = explain(e)),
-    );
+    [assets, theirs] = [null, []];
+    const failed = (e: unknown) => (error = explain(e));
+    // Each read shows as it lands: the group's requests can be slow, its assets shouldn't wait.
+    assetRequests(id).then((r) => (theirs = r), failed);
+    inventory(id).then((a) => {
+      assets = a.filter((x) => x.status === 'held');
+      if (wanted && assets.some((x) => x.id === wanted)) picked = { [wanted]: 1 };
+      wanted = null;
+    }, failed);
   });
 
   /** A private event's loans are due when it ends (ADR 0138 §6): its last session's end day. */

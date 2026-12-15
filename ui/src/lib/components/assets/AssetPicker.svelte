@@ -4,7 +4,8 @@
 
   /** Choose assets and how many from one asset management project (mockup "Request"). */
   interface Props {
-    assets: AssetItem[];
+    /** Null while the group's assets load. */
+    assets: AssetItem[] | null;
     picked: Record<string, number>;
     onPick: (id: string, count: number) => void;
   }
@@ -13,18 +14,20 @@
 
   let filter = $state('');
   const shown = $derived(
-    assets.filter((a) => a.name.toLowerCase().includes(filter.trim().toLowerCase())),
+    (assets ?? []).filter((a) => a.name.toLowerCase().includes(filter.trim().toLowerCase())),
   );
   const many = (a: AssetItem) => a.counting !== 'booked' && a.count > 1;
 </script>
 
 <div class="as-field">
   <span>{t('What you need')}</span>
-  {#if assets.length > 6}
+  {#if (assets?.length ?? 0) > 6}
     <input type="search" placeholder={t('Filter its assets')} bind:value={filter} />
   {/if}
 </div>
-{#if assets.length === 0}
+{#if assets === null}
+  <p class="as-sheet-note">{t('Loading its assets…')}</p>
+{:else if assets.length === 0}
   <p class="as-sheet-note">{t('Nothing here can be requested yet.')}</p>
 {:else}
   <ul class="as-pick">
