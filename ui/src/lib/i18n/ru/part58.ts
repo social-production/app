@@ -230,6 +230,11 @@ export const part58: Record<string, string> = {
   'Nothing here can be requested yet.': 'Здесь пока нечего запросить.',
   'Requests waiting for a vote · {n}': 'Запросы ждут голосования · {n}',
   'No requests are waiting for a vote.': 'Ни один запрос не ждёт голосования.',
+  'Add your home area to see whether a holding body covers it.':
+    'Укажите свой район, чтобы узнать, есть ли там держатель.',
+  'Assets and funds are held by a non-profit for the place they’re in.':
+    'Активы и фонды хранит некоммерческая организация того места, где они находятся.',
+  'Add your home area': 'Указать район',
   'Loading its assets…': 'Загружаем его активы…',
   'How many {name}': 'Сколько: {name}',
   'A member': 'Участник',
