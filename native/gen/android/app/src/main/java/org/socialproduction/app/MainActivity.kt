@@ -1,11 +1,37 @@
 package org.socialproduction.app
 
+import android.content.Intent
 import android.os.Bundle
+import android.webkit.WebView
 import androidx.activity.enableEdgeToEdge
+import org.socialproduction.app.push.PushBridge
+import org.socialproduction.app.push.PushState
+import org.socialproduction.app.push.Wakers
 
 class MainActivity : TauriActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
+    keepLink(intent)
+    Wakers.start(applicationContext)
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    keepLink(intent)
+  }
+
+  // Push (ADR 0150): the web app reads the notice key and token as window.SpPush.
+  override fun onWebViewCreate(webView: WebView) {
+    webView.addJavascriptInterface(PushBridge(this), "SpPush")
+  }
+
+  /** A tapped notification's link, for the web app to open. */
+  private fun keepLink(intent: Intent?) {
+    intent?.getStringExtra(LINK)?.let { PushState.setLink(applicationContext, it) }
+  }
+
+  companion object {
+    const val LINK = "sp_link"
   }
 }

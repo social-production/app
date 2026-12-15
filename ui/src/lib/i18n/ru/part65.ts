@@ -69,4 +69,11 @@ export const part65: Record<string, string> = {
   'Saved. This computer relays from its next start.':
     'Сохранено. Компьютер станет ретранслятором при следующем запуске.',
   'Save keys': 'Сохранить ключи',
+  'Get the categories above on this phone, even when the app is closed.':
+    'Получайте выбранные выше категории на этом телефоне, даже когда приложение закрыто.',
+  'Turn notifications off for the app in your phone’s settings.':
+    'Отключите уведомления для приложения в настройках телефона.',
+  'Use UnifiedPush': 'Использовать UnifiedPush',
+  'Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service.':
+    'Будить этот телефон через ваше приложение UnifiedPush (например, ntfy) вместо сервиса Google.',
 };

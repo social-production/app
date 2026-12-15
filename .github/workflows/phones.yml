@@ -65,6 +65,12 @@ jobs:
     timeout-minutes: 120
     env:
       SIGNED: ${{ secrets.ANDROID_KEYSTORE != '' }}
+      # Google's push (ADR 0150): the app's Firebase settings, not sending keys. Empty means
+      # the app wakes through UnifiedPush only.
+      SP_FCM_APP_ID: ${{ secrets.FCM_APP_ID }}
+      SP_FCM_PROJECT_ID: ${{ secrets.FCM_PROJECT_ID }}
+      SP_FCM_API_KEY: ${{ secrets.FCM_API_KEY }}
+      SP_FCM_SENDER_ID: ${{ secrets.FCM_SENDER_ID }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4

@@ -74,6 +74,14 @@ export { acceptSignals, onSignal, sendSignal } from './signals.ts';
 export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';
 export { osNotificationsAllowed, osNotify } from './osNotify.ts';
 export {
+  askPhoneNotifications,
+  phonePush,
+  registerPhone,
+  takePhoneLink,
+  usePhonePush,
+  type PhonePush,
+} from './phonePush.ts';
+export {
   pushIsOn,
   pushSupported,
   turnPushOff,
