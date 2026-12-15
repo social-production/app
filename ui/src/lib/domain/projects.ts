@@ -1,16 +1,8 @@
 /** Mirrors the project DNA's zome and the gateway's project index. */
-import { t } from '#lib/i18n/index.ts';
 import type { FundLine } from './funds.ts';
 import type { ProjectUpdate } from './governance.ts';
 import type { NextActivity } from './nextSession.ts';
-import {
-  fitLabel,
-  fromPlace,
-  editedPlace,
-  samePlace,
-  type Place,
-  type PlaceValue,
-} from './places.ts';
+import type { Place } from './places.ts';
 
 export type ProjectMode = 'productive' | 'collective-service' | 'personal-service';
 /** A charter's mode: a project's, "event" (ADR 0057), "help-request" (ADR 0067), a channel's
@@ -205,96 +197,12 @@ export function takesSignals(mode: CharterMode): boolean {
   return mode !== 'personal-service';
 }
 
-/** The fields the edit sheet changes (web's ProposeEditSheet). */
-export interface CharterDraft {
-  title: string;
-  description: string;
-  /** web's ProposeEditSheet location picker (ADR 0080). */
-  location: PlaceValue;
-  /** A new picture or cover (a `ScopeImage` hash; ADR 0117), when one was chosen. */
-  picture?: string | null;
-  cover?: string | null;
-  /** Where it's shared after the edit (ADR 0126); unchanged when left out. */
-  tags?: string[] | null;
-}
-
-export interface ProjectTypeOption {
-  value: ProjectMode;
-  label: string;
-  summary: string;
-}
-
-/** The create flow's type choices, worded as on web (features/projects/projectMode.ts). */
-export const PROJECT_TYPES: ProjectTypeOption[] = [
-  {
-    value: 'productive',
-    label: 'Project',
-    summary: t(
-      'Build or produce something new — e.g. construction, materials, tools, or software from scratch.',
-    ),
-  },
-  {
-    value: 'collective-service',
-    label: 'Service',
-    summary: t(
-      'Maintain, update, or operate something already in use — e.g. keep software running, dinner service, shared care.',
-    ),
-  },
-  {
-    value: 'personal-service',
-    label: t('Personal service'),
-    summary: t('One person offering time or skill through calendar slots and/or written requests.'),
-  },
-];
-
-/** web's `serviceRequestModeOptions` (the create flow's "Service request mode"). */
-export const REQUEST_MODES: { value: RequestMode; label: string; summary: string }[] = [
-  {
-    value: 'calendar',
-    label: t('Calendar booking'),
-    summary: t('Show availability on the calendar and let people request a slot.'),
-  },
-  {
-    value: 'direct',
-    label: t('Direct requests'),
-    summary: t('Let people send written requests without calendar booking.'),
-  },
-  {
-    value: 'both',
-    label: t('Calendar + direct'),
-    summary: t('Keep slot booking and allow standalone written requests.'),
-  },
-];
-
 /** Where a new project happens (web's location intent). */
 export type LocationChoice = 'physical' | 'online' | 'later';
 
 /** A detail page's tabs (web's detailTabs.ts); each appears once its milestone lands. */
 export type DetailTabId = 'context' | 'participation' | 'assets' | 'chat' | 'links' | 'history';
 
-/** Only the fields that change; a new place under the same label counts (ADR 0078). */
-export function charterEdit(draft: CharterDraft, c: Charter) {
-  const changed = (next: string, now: string): string | null =>
-    next.trim() === now.trim() ? null : next;
-  const label = fitLabel(draft.location.displayLabel, LOCATION_LABEL_MAX);
-  const place = editedPlace(draft.location, label, c);
-  const moved = label !== c.location_label.trim() || !samePlace(place, c.place);
-  return {
-    title: changed(draft.title, c.title),
-    description: changed(draft.description, c.description),
-    location: moved ? label : null,
-    place: moved ? place : null,
-    picture: draft.picture ? { Set: draft.picture } : null,
-    cover: draft.cover ? { Set: draft.cover } : null,
-    tags: draft.tags && draft.tags.join('\n') !== c.tags.join('\n') ? draft.tags : null,
-  };
-}
-
-/** The edit sheet opens on the charter as it is. */
-export function charterDraft(c: Charter): CharterDraft {
-  return {
-    title: c.title,
-    description: c.description,
-    location: fromPlace(c.place, c.location_label),
-  };
-}
+// The create flow's choices and the edit sheet's draft live beside this file.
+export * from './projectTypes.ts';
+export * from './charterDraft.ts';
