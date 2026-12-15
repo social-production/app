@@ -22,6 +22,8 @@ export async function device({ passkeys = false, viewport } = {}) {
   const context = await browser.newContext({
     ...(viewport ? { viewport } : {}),
     ...(process.env.UX_SCHEME ? { colorScheme: process.env.UX_SCHEME } : {}),
+    // UX_SCALE=2: sharper screenshots, for the README's pictures.
+    ...(process.env.UX_SCALE ? { deviceScaleFactor: Number(process.env.UX_SCALE) } : {}),
   });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);

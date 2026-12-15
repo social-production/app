@@ -1,0 +1,165 @@
+// The README's walkthrough pictures: one project, the Footscray community kitchen, from
+// proposal to sharing what it made, on a local seed node with the two dev founders.
+//   node tests/e2e/readme-shots.mjs http://localhost:4174 docs/screenshots/walkthrough
+// Each step saves a light phone shot (390 × 844, 2×) named after the step.
+import { mkdirSync } from 'node:fs';
+
+import { createActivity } from './activityWizard.mjs';
+import { BASE, addPlan, log } from './lib.mjs';
+import { advanceTo, approvePlan, createEvent, signInFounders, until } from './event-flow.mjs';
+
+const out = process.env.E2E_OUT ?? process.argv[3] ?? 'screens';
+mkdirSync(out, { recursive: true });
+const title = 'Footscray community kitchen';
+const item = 'Family meals';
+
+const { ann, bob } = await signInFounders({ width: 390, height: 844 });
+
+/** A username instead of "Unnamed" (Settings › Profile). */
+async function rename(page, name) {
+  await page.goto(`${BASE}/settings#settings-profile`);
+  await page.getByRole('button', { name: /^Username/ }).click();
+  await page.getByRole('textbox', { name: 'Username' }).fill(name);
+  await page.getByRole('button', { name: 'Save profile' }).click();
+  await page.getByText('Saved.').waitFor({ timeout: 60_000 });
+}
+await rename(ann, 'maya');
+await rename(bob, 'jordan');
+
+// The project's channel.
+await ann.goto(BASE);
+await ann.getByRole('button', { name: 'Create', exact: true }).click();
+await ann.getByRole('menuitem', { name: /Channel/ }).click();
+await ann.getByLabel(/Channel handle/).fill('food');
+await ann.getByLabel(/Description/).fill('Growing, cooking and sharing food.');
+await ann.getByRole('button', { name: 'Create channel' }).click();
+await ann.getByRole('heading', { name: 'food' }).waitFor({ timeout: 120_000 });
+
+/** The nth dot (1–10) of an importance scale inside `scope`. */
+const dot = (scope, n) => scope.locator('.dots button').nth(n - 1);
+const takePart = (page) => page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+const next = (wizard) => wizard.getByRole('button', { name: 'Continue' }).click();
+
+/** A step's picture: settle, then hide the boot shell and any toast. */
+async function shot(page, name) {
+  await page.waitForTimeout(2500);
+  await page.evaluate(() => document.querySelectorAll('#boot-shell, .toast-host').forEach((n) => n.remove()));
+  await page.screenshot({ path: `${out}/${name}.png` });
+  log(`saved ${name}`);
+}
+
+// 1. Propose: what it is, where, and why.
+const url = await createEvent(
+  ann,
+  bob,
+  title,
+  null,
+  'Cook big batches together once a week at Footscray Market and share the meals with anyone who needs one. Bring a knife, an apron or just yourself.',
+  'food',
+);
+await ann.goto(url);
+await shot(ann, '1-propose');
+
+// 2. Decide: the values plans will be judged against, rated by everyone.
+await ann.reload();
+await takePart(ann);
+for (const [value, score] of [
+  ['Nobody pays for a meal', 10],
+  ['Mostly local produce', 7],
+]) {
+  await ann.getByRole('button', { name: 'Add value' }).click();
+  const sheet = ann.getByRole('dialog', { name: 'Add value' });
+  await sheet.getByPlaceholder(/^Add a value/).fill(value);
+  await dot(sheet, score).click();
+  await sheet.getByRole('button', { name: 'Add value' }).click();
+  await sheet.waitFor({ state: 'hidden', timeout: 60_000 });
+  await ann.locator('.value-card', { hasText: value }).waitFor({ timeout: 60_000 });
+}
+await until(bob, () => bob.locator('.value-card', { hasText: 'Mostly local produce' }), 'the values');
+await takePart(bob);
+await dot(bob.locator('.value-card', { hasText: 'Nobody pays for a meal' }), 9).click();
+await ann.reload();
+await takePart(ann);
+await shot(ann, '2-decide');
+
+/** File a plan through the wizard's shared tail: who it answers, one stage, propose. */
+async function plan(kind, planTitle, about, stage, methods = null) {
+  await ann.reload();
+  await takePart(ann);
+  await addPlan(ann, kind);
+  const wizard = ann.getByRole('dialog', { name: new RegExp(kind, 'i') });
+  await wizard.getByLabel(/^Title/).first().fill(planTitle);
+  await wizard.getByLabel(/^Description/).first().fill(about);
+  if (!methods) await next(wizard); // → plan type
+  await next(wizard); // → where
+  await wizard.getByRole('textbox', { name: 'Place' }).fill('Footscray Market');
+  await next(wizard);
+  if (methods) {
+    const group = wizard.getByRole('group', { name: 'Distribution methods' });
+    for (const m of methods) await group.getByRole('checkbox', { name: m }).click();
+    await next(wizard);
+  }
+  await wizard.getByLabel('Support it answers').fill('Both values: free meals, local produce.');
+  await next(wizard);
+  await wizard.getByPlaceholder('Harvest Friday').fill(stage[0]);
+  await wizard.getByPlaceholder('What happens in this stage?').fill(stage[1]);
+  await next(wizard);
+  await wizard.getByRole('button', { name: 'Propose plan' }).click();
+  await ann.locator('.plan-card', { hasText: planTitle }).waitFor({ timeout: 120_000 });
+}
+
+// 3. Plan: a production plan, voted on against the values.
+await advanceTo(ann, bob, 'Plan');
+const cooking = 'Thursday batch cooking';
+await plan('Production plan', cooking, 'Buy from the market stalls on Thursday morning and cook soup, curry and bread for 60.', [
+  'Cook day',
+  'Shop at 9, cook from 10, pack by 2.',
+]);
+await shot(ann, '3-plan');
+await approvePlan(ann, bob, cooking);
+await advanceTo(ann, bob, 'Distribution Plan');
+const sharing = 'Meals for anyone';
+await plan('Distribution plan', sharing, 'Anyone can ask for a meal; first come, first served.', ['Hand-out', 'Meals go out from the market from 4.'], [
+  /First come, first served/,
+]);
+await approvePlan(ann, bob, sharing);
+await advanceTo(ann, bob, 'Activity');
+
+// 4. Do the work: sessions on the calendar, each with the roles it needs.
+await ann.reload();
+await takePart(ann);
+for (const [name, start, end, role] of [
+  ['Market shop', '09:00', '10:00', 'Shopper'],
+  ['Cook up', '10:00', '14:00', 'Cook'],
+  ['Hand-out', '16:00', '18:00', 'Server'],
+]) {
+  await ann.getByRole('button', { name: 'Add activity' }).click();
+  await createActivity(ann, { title: name, start, end, usual: true, role, maximum: 4 });
+  await ann.locator('.activity-card, .agenda-row', { hasText: name }).first().waitFor({ timeout: 120_000 });
+}
+await ann.reload();
+await takePart(ann);
+await shot(ann, '4-do');
+
+// 5. Share what's made: a batch everyone confirms, and a list of who'd like one.
+await ann.getByRole('button', { name: 'Add', exact: true }).click();
+await ann.getByRole('button', { name: /Produced for distribution/ }).click();
+const batch = ann.getByRole('dialog', { name: 'Produced for distribution' });
+await batch.getByRole('textbox', { name: 'What', exact: true }).fill(item);
+await batch.getByLabel('Amount').fill('60');
+await batch.getByLabel('Unit').fill('meals');
+await batch.getByRole('button', { name: 'Propose' }).click();
+await batch.waitFor({ state: 'hidden', timeout: 60_000 });
+const row = (page) => page.locator('.stock-row', { hasText: item });
+await until(bob, () => row(bob), 'the batch');
+await row(bob).locator('.stock-chip').click();
+await bob.getByRole('dialog', { name: new RegExp(`Confirm: .*${item}`) }).locator('.choice-bar .choice.yes').click();
+await bob.getByRole('dialog').getByRole('button', { name: 'I’d like one' }).first().click({ timeout: 120_000 });
+await bob.keyboard.press('Escape');
+await ann.reload();
+await takePart(ann);
+await ann.getByRole('button', { name: /^Produced/ }).click();
+await row(ann).waitFor({ timeout: 120_000 });
+await shot(ann, '5-share');
+log('done');
+process.exit(0);
