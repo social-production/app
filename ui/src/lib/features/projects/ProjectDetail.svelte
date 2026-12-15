@@ -247,8 +247,9 @@
             />
           </div>
         {/if}
-        <!-- Details, Links and History share the dock (owner, 2026-11-24). -->
-        {#if tab === 'context' || tab === 'links' || tab === 'history'}
+        <!-- Details, Assets, Links and History share the dock (owner, 2026-11-24); Assets
+             showed the app's own nav instead (walkthrough, 2026-12-15). -->
+        {#if tab === 'context' || tab === 'assets' || tab === 'links' || tab === 'history'}
           <ProjectDock
             {detail}
             onOpenMembers={() => (sheet = 'members')}
