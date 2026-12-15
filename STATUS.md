@@ -8,6 +8,25 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, ~9 pm Melbourne): walkthroughs + screen pass, fixes live (#491)
+Walked through, on a local launch seed, a service (Bike co-op: request, plan, accept), a hiking
+group (weekly meetup + a dated day hike), a newcomer (Cleo) finding both, a help request, and a
+screen pass of 28 routes plus every tab of an event and a project at 390 px (no sideways scroll,
+no page errors). #491 fixed what was clear:
+- Services, meetups, software and asset projects each explain their own Activity phase.
+- An accepted request says "Planned for {when}"; a weekly meetup marks its usual day on the
+  calendar; meetup feed cards show "Thursdays · 6:00 PM" (index `usual_at`).
+- Non-members no longer see "tap a marked day"; "Click" is "Tap".
+- Sign-up username problems are plain red text; the Assets tab keeps the detail dock; Details
+  shows a short place; the share sheet's Copy link button has a name again (screen readers).
+Still open from the walkthroughs (need a call, not done):
+- A newcomer on a meetup/event joins with an icon-only person+ button; a word ("Join") reads better.
+- A hike proposal shows the Assets tab and a values step; heavy for a casual walk.
+- Feed card for a request-booked session shows "Join" to everyone.
+- Typed places with no map pick are missing from the map.
+- Detail pages take 9–17 s on a cold page load against the local seed (boot + connect included).
+Live smoke after the seed redeploy: 17 cards, 0 errors. Main is merged into `claude/launch-dna`.
+
 ## Update (2026-12-15, evening Melbourne): Assets ~3 s, home-area notice, loading screen, steady feed, type sizes (#487–#489)
 - #487: Assets asks you to add your home area before saying whether a holding body covers it.
 - #488: holding bodies list in ~3 s (one standing read for every marker, one bodies read, manager
