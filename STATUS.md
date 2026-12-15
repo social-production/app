@@ -8,6 +8,23 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, ~4 pm Melbourne): Assets page faster, demo assets seed cleanly
+- **Assets page:** listing holding bodies took ~10 s of its 16–19 s on a local seed. Each body's
+  standing replay called identity's `weekly_active` once per mark and week boundary (8 days of
+  Active links plus bot-review and deactivation lookups each time). Now a dry replay collects the
+  moments and identity's new `weekly_active_many` loads the window once; the body record is also
+  read once instead of twice. Measured on a fresh local launch seed: holding bodies listed in
+  ~11 s (from 16–19). Coordinator only, no hash change; PR #485 brings it to main. `assets` and
+  `asset_requests` scenarios pass. Still slow: next suspects are `full_standing_before` per mark
+  and every read being `GetStrategy::Network`.
+- **Demo assets:** the seeding skipped every other vote (a vote already moves the sheet to the
+  next one, and the helper then pressed Next); it also gave up when its votes were already cast.
+  Fixed; a fresh seed now completes (funds, payments, the event borrowing the ladder).
+- **Manager Assets tab:** "Waiting for a vote" only ever listed requests from other projects, so
+  it said "Nothing is waiting" beside a gift and a fund still in their votes; now "Requests
+  waiting for a vote".
+- Fixed a type error on this branch (`fundFor` lacked `useUp`).
+
 ## Update (2026-12-15, afternoon Melbourne): launch features tried on the local seed, first screen pass
 - **Blocking:** block from a profile's ⋯ menu, listed in Settings › Blocked people, their DM gone
   from the inbox, back after Unblock. The Block sheet had no side margins and a green button:
