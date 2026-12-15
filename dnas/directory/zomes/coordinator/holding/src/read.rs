@@ -149,15 +149,23 @@ fn body(id: &ActionHash) -> ExternResult<Option<(HoldingBody, AgentPubKey, Times
 /// Every mark on the body by its own marker, while their votes counted (not found to be a
 /// bot then; ADR 0118).
 fn counted(links: &[Link]) -> ExternResult<Vec<Counted<AgentPubKey>>> {
-    let mut out = Vec::new();
-    for l in links {
-        if l.target.clone().into_agent_pub_key().as_ref() != Some(&l.author) {
-            continue;
-        }
-        if !counts(&l.author, l.timestamp)? {
-            continue;
-        }
-        out.push(Counted {
+    let own: Vec<&Link> = links
+        .iter()
+        .filter(|l| l.target.clone().into_agent_pub_key().as_ref() == Some(&l.author))
+        .collect();
+    let queries: Vec<StandingAt> = own
+        .iter()
+        .map(|l| StandingAt {
+            agent: l.author.clone(),
+            at: l.timestamp,
+        })
+        .collect();
+    let votes = counts_many(queries)?;
+    Ok(own
+        .into_iter()
+        .zip(votes)
+        .filter(|(_, v)| *v)
+        .map(|(l, _)| Counted {
             who: l.author.clone(),
             at: l.timestamp.as_micros(),
             support: match l.tag.0.first() {
@@ -165,9 +173,8 @@ fn counted(links: &[Link]) -> ExternResult<Vec<Counted<AgentPubKey>>> {
                 Some(&OPPOSE) => Some(false),
                 _ => None,
             },
-        });
-    }
-    Ok(out)
+        })
+        .collect())
 }
 
 /// Follow the purchaser chain from the body: at each step the earliest change citing the last.
@@ -230,17 +237,17 @@ struct StandingAt {
     at: Timestamp,
 }
 
-fn counts(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
-    let q = StandingAt {
-        agent: agent.clone(),
-        at,
-    };
+/// Whether each marker's vote counted when they marked (not found to be a bot then; ADR 0118).
+fn counts_many(queries: Vec<StandingAt>) -> ExternResult<Vec<bool>> {
+    if queries.is_empty() {
+        return Ok(Vec::new());
+    }
     decode(call(
         CallTargetCell::Local,
         ZomeName::from("identity"),
-        "full_standing_before".into(),
+        "full_standing_before_many".into(),
         None,
-        q,
+        queries,
     )?)
 }
 

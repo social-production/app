@@ -78,3 +78,10 @@ pub fn submit_active_link(day: i64) -> ExternResult<ActionHash> {
     let path = identity_integrity::active_path(day).path_entry_hash()?;
     create_link(path, me, identity_integrity::LinkTypes::Active, ())
 }
+
+/// `full_standing_before` for many (agent, moment) pairs at once (`standing::votes_at_many`).
+#[hdk_extern]
+pub fn full_standing_before_many(queries: Vec<crate::StandingAt>) -> ExternResult<Vec<bool>> {
+    let pairs: Vec<_> = queries.into_iter().map(|q| (q.agent, q.at)).collect();
+    crate::standing::votes_at_many(&pairs)
+}
