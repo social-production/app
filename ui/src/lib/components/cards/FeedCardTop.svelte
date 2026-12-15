@@ -93,7 +93,6 @@
     {#each visible as tag, index (tag.tag)}
       {@const icon = tagIcon(tag)}
       {#if index > 0}<span class="tag-sep" aria-hidden="true">,</span>{/if}
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- tagHref resolves -->
       <a class="tag-plain" href={tagHref(tag)}
         >{#if icon}<ScopeGlyph
             {icon}

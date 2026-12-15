@@ -37,7 +37,6 @@
 
   function go(path: string): void {
     onClose();
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- a path read from one of the app's own links
     void goto(path);
   }
 </script>

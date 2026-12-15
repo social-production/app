@@ -72,7 +72,6 @@
       </span>
       <span class="set-pill">{t('Open')}</span>
     </a>
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query -->
     <a class="set-row set-action link-row" href={`${resolve('/link-device')}?mine=1`}>
       <span class="set-row-label">
         {t('Show my code')}

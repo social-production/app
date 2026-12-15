@@ -211,7 +211,6 @@
                 title={t('No messages yet')}
                 text={t('Start a chat with someone you work with.')}
               >
-                <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query -->
                 <a class="empty-action" href={`${resolve('/messages')}?new=message`}
                   >{t('New message')}</a
                 >

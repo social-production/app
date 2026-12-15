@@ -71,7 +71,6 @@
 
 <div class="feed-actions item-actions feed-pills">
   {@render children()}
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved path + query -->
   <a class="item-pill" href={commentHref} aria-label={commentLabel}>
     <svg aria-hidden="true" viewBox="0 0 24 24" class="feed-action-icon"
       ><path

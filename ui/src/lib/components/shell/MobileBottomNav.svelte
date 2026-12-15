@@ -48,7 +48,6 @@
   class:chrome-collapsed={collapsed}
   aria-hidden={collapsed}
 >
-  <!-- eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname) -->
   {#snippet tabLink(tab: Tab)}
     <a
       aria-label={tab.label}
@@ -82,9 +81,7 @@
     </button>
   {/if}
   {#each tabs.slice(half) as tab (tab.href)}{@render tabLink(tab)}{/each}
-  <!-- eslint-enable svelte/no-navigation-without-resolve -->
   {#if signUpHref}
-    <!-- eslint-disable svelte/no-navigation-without-resolve -- resolved by the shell -->
     <a
       class="bottom-nav-item bottom-nav-signup"
       href={signUpHref}
@@ -93,7 +90,6 @@
       onclick={onNavigate}
       ><span class="bottom-nav-icon" aria-hidden="true"><ToolbarIcon name="person-plus" /></span></a
     >
-    <!-- eslint-enable svelte/no-navigation-without-resolve -->
   {/if}
 
   <button

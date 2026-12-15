@@ -38,7 +38,6 @@
       {@const s = a.frozen ? { label: 'Frozen holder', tone: 'off' } : assetState(a)}
       <tr>
         <td>
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the caller -->
           <a class="assets-link" href={href(a)}
             >{a.name}{a.counting === 'each' && a.count > 1 ? ` ×${a.count}` : ''}</a
           >

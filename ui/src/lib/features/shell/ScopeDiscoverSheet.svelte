@@ -165,7 +165,6 @@
       {#each filtered as scope (scope.id)}
         {@const isJoined = joined.has(scope.id)}
         <div class="scope-row">
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- scopeHref resolves -->
           <a class="scope-row-link" href={scopeHref(scope)} onclick={choose}>
             <span class="scope-icon" data-kind={scope.kind}>
               {#if scope.pictureUrl}<img
@@ -200,7 +199,6 @@
       {/each}
     {/if}
     {#if needle}
-      <!-- eslint-disable svelte/no-navigation-without-resolve -- resolved paths -->
       <a class="discover-start" href={resolve('/create/channel')} onclick={choose}>
         <span class="scope-icon">+</span>
         <span class="scope-copy">
@@ -208,7 +206,6 @@
           <span class="scope-meta">{t('Create a channel or a community')}</span>
         </span>
       </a>
-      <!-- eslint-enable svelte/no-navigation-without-resolve -->
     {/if}
     {#if joinError}<p class="empty-row" role="alert">{joinError}</p>{/if}
   </div>

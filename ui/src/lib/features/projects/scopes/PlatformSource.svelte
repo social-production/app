@@ -11,7 +11,6 @@
   const label = $derived(url.replace(/^https?:\/\//, '').replace(/\/$/, ''));
 </script>
 
-<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an outside site -->
 <a class="platform-source" href={url} rel="noreferrer" target="_blank" title={t('Source code')}>
   <span class="platform-source-icon" aria-hidden="true"><ToolbarIcon name="code" /></span>
   <span class="platform-source-url">{label}</span>

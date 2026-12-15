@@ -51,7 +51,6 @@
         picture: art.newPicture?.hash ?? null,
         cover: art.newCover?.hash ?? null,
       });
-      // eslint-disable-next-line svelte/no-navigation-without-resolve -- path() resolves it
       await goto(path(slug));
     } catch (e) {
       message = explain(e);

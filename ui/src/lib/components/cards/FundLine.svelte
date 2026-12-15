@@ -18,7 +18,6 @@
   );
 </script>
 
-<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the card's resolved page -->
 <a class="fund-line" href={`${href}?tab=assets&donate=${encodeURIComponent(fund.id)}`}>
   <span class="fund-copy">
     {#if funded}

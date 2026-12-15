@@ -71,7 +71,6 @@
   }
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- the repository's links are off the app -->
 {#if g}
   <section id="software-governance-panel" class="software-panel software-ux">
     <div class="repo-card">
@@ -209,4 +208,3 @@
     {/if}
   </section>
 {/if}
-<!-- eslint-enable svelte/no-navigation-without-resolve -->

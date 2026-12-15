@@ -139,7 +139,6 @@
         <dd>
           {t('v{n} · applied {date}', { n: body.agreement, date: formatDate(body.appliedAt) })}
           {#if body.constitution}
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external link -->
             <a href={body.constitution} rel="noopener noreferrer" target="_blank"
               >{t('Constitution')}</a
             >

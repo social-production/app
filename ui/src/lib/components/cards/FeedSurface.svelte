@@ -49,7 +49,6 @@
   style={accent ? `--row-accent: ${accent};` : undefined}
 >
   {#if href}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href arrives resolved (ResolvedPathname) -->
     <a aria-label={t('Open item')} class="surface-link" {href}></a>
   {/if}
   {#if contentRestricted}

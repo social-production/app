@@ -19,7 +19,6 @@
 </script>
 
 <li class="hb-row">
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- callers pass resolve() -->
   <a class="hb-main" {href}>
     <b>{body.legalName}</b>
     <span>{body.form} · {body.jurisdictions.join(', ')}</span>

@@ -18,7 +18,6 @@
     return next.startsWith('/') && !next.startsWith('//') ? next : resolve('/');
   };
   $effect(() => {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- a path on this site
     if (connection.current.status === 'connected') void goto(back(), { replaceState: true });
   });
 </script>
