@@ -45,9 +45,8 @@
   color: var(--text-soft);
   font-size: 0.9rem;
 }
-.sheet-submit.block-danger {
-  background: var(--danger);
-  color: var(--page-bg);
+.overlay-root.block-sheet .overlay-body {
+  padding: 14px 16px 12px;
 }
 .block-folded {
   display: flex;

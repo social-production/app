@@ -20,13 +20,19 @@
 {#snippet actions()}
   <div class="sheet-actions">
     <button class="sheet-cancel" type="button" onclick={onClose}>{t('Cancel')}</button>
-    <button class="sheet-submit block-danger" type="button" disabled={busy} onclick={onBlock}
+    <button class="sheet-submit danger" type="button" disabled={busy} onclick={onBlock}
       >{t('Block')}</button
     >
   </div>
 {/snippet}
 
-<OverlaySheet {open} title={t('Block {name}?', { name })} footer={actions} {onClose}>
+<OverlaySheet
+  {open}
+  title={t('Block {name}?', { name })}
+  footer={actions}
+  rootClass="block-sheet"
+  {onClose}
+>
   <p class="block-lead">{t('They won’t be told. You can unblock them any time in Settings.')}</p>
   <ul class="block-list">
     <li>
