@@ -254,10 +254,10 @@ await takePart(ann);
 const thursday = new Date();
 thursday.setDate(thursday.getDate() + 1);
 while (thursday.getDay() !== 4) thursday.setDate(thursday.getDate() + 1);
-// The week strip names each day by its date ("2026-12-17, 3 activities").
-const iso = `${thursday.getFullYear()}-${String(thursday.getMonth() + 1).padStart(2, "0")}-${String(thursday.getDate()).padStart(2, "0")}`;
+// Week-strip cells are named by day number, plus a count once something is planned.
 await ann
-  .getByRole("button", { name: new RegExp(`^${iso}`) })
+  .locator(".calendar-cell", { hasText: String(thursday.getDate()) })
+  .getByText(String(thursday.getDate()), { exact: true })
   .first()
   .click({ timeout: 120_000 });
 await ann
