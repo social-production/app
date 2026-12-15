@@ -80,7 +80,9 @@
   let seeded = false;
   $effect(() => {
     if (!open) {
+      // Closed by cancel or by creating: the next one starts at the first step.
       seeded = false;
+      index = 0;
       return;
     }
     if (seeded || !usual) return;
