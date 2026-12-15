@@ -8,6 +8,13 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-16, ~6 am Melbourne): clean-up #512–#513, organisation page
+
+- #512 (`features/projects/detail/detailLinks.ts`) and #513 (lint rule off, 103 comments gone) are live; the feed smoke after the seed redeployed showed 18 cards and 0 errors.
+- social-production/.github #1 merged: the org profile matches the app README (pictures load from `app/docs/screenshots`, so they stay current).
+- The 32 `svelte-ignore` comments were reviewed: all intentional (seeding state from props), left alone.
+- Next clean-up candidates (not touched by launch-dna): MapPanel, LeftRail, `notifications.ts`, `homeFeedState`.
+
 ## Update (2026-12-16, early Melbourne): #500–#506 live
 - Live after #506: seed up, 2 of 11 hosted apps enabled (the rest asleep), feed 18 cards, 0 errors.
 - #500's workflow deleted the merged branches (19 left, most with open work); it runs on every merge.
