@@ -8,6 +8,22 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-16, early Melbourne): push relays merged into the launch branch
+- `claude/push-relays` (ADR 0150) merged into `claude/launch-dna`, with main (#500–#506) merged
+  first. Main's folder restructure moved files: `JoinFirst.svelte` and `takePartAdds.ts` now live
+  in `features/projects/phases/`, `distribution/` stays under `features/projects/`.
+- Built on the branch: relay zomes, sealed fan-out, `services/push` relay (FCM/APNs/Web Push/
+  UnifiedPush), seed relay (`RELAY_*` env, docs/DEPLOYMENT.md), desktop relay (`push-relay.json`,
+  Network › Help panel), Network page relay list with votes, browser registration + service worker.
+- Browser accounts with push on now sleep like every other idle account (ADR 0149 updated;
+  `PUSH_SLEEP_AFTER_DAYS` removed on this branch).
+- Launch DNA hashes after this merge: directory `uhC0kANzlZDWLxIHTPRzTqNkRh0MOFukkf4EkeRBoWyO2sYPuTg7X`,
+  project `uhC0kpyqNxbZgu3yGoEa1yIkW-LnLCxxBQ4CS1vZNTQrGjXxMfb3k`, conversation
+  `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- Checked: UI check/lint/sizes/boundaries, clippy on gateway + native, `relays` scenario (2 tests)
+  on the relay branch. Not done: phone native receivers (need Firebase/Apple accounts); real
+  FCM/APNs delivery.
+
 ## Update (2026-12-15, late Melbourne): owner's 15 Dec list, speed, README, clean-up (#493–#498)
 Owner's calls on the walkthrough questions: keep the Assets tab for meetups; no "Join" word on
 the button; tapping Joined asks to leave; everyone sees Join on a role but must be a member to

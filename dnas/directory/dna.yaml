@@ -21,6 +21,9 @@ integrity:
     # Holding bodies, their purchasers and the network's Support/Oppose (ADR 0136).
     - name: holding_integrity
       path: ../../target/wasm32-unknown-unknown/zome/holding_integrity.wasm
+    # Push relays, their Support/Oppose and each person's route (ADR 0150).
+    - name: relays_integrity
+      path: ../../target/wasm32-unknown-unknown/zome/relays_integrity.wasm
 coordinator:
   zomes:
     - name: health
@@ -41,6 +44,11 @@ coordinator:
       path: ../../target/wasm32-unknown-unknown/zome/holding.wasm
       dependencies:
         - name: holding_integrity
+    # Push relays: apply, Support/Oppose, routes, device registration (ADR 0150).
+    - name: relays
+      path: ../../target/wasm32-unknown-unknown/zome/relays.wasm
+      dependencies:
+        - name: relays_integrity
     # No integrity of its own: notices are signals, never stored (ADR 0108).
     - name: notices
       path: ../../target/wasm32-unknown-unknown/zome/notices.wasm

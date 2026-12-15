@@ -97,14 +97,6 @@ impl Store {
         Ok(())
     }
 
-    /// Accounts with push notifications on in some browser (ADR 0108), kept awake (ADR 0149).
-    pub async fn push_agents(&self) -> anyhow::Result<std::collections::HashSet<String>> {
-        let rows = sqlx::query("select distinct agent from push_subscriptions")
-            .fetch_all(&self.pool)
-            .await?;
-        Ok(rows.iter().map(|r| r.get("agent")).collect())
-    }
-
     /// Hosted accounts with no open page since `cutoff` (unix seconds), to put to sleep (ADR 0149).
     pub async fn idle_since(&self, cutoff: i64) -> anyhow::Result<Vec<String>> {
         let rows =

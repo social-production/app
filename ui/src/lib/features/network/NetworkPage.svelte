@@ -11,6 +11,7 @@
 
   import DeviceStorageCard from './DeviceStorageCard.svelte';
   import NetworkServers from './NetworkServers.svelte';
+  import PushRelays from './PushRelays.svelte';
 
   import '#lib/components/styles/settings.css';
 
@@ -65,6 +66,7 @@
   {#if tab === 'network'}
     {#if summary}
       <NetworkOverview {summary} />
+      <PushRelays />
     {:else if error}
       <p class="net-error" role="alert">
         {t('The network’s numbers aren’t available right now.')}

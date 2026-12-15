@@ -36,6 +36,16 @@ pub async fn serve(
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
+    // The seed is the network's first push relay (ADR 0150).
+    let (fcm, apns) = node::relay_keys();
+    let relay =
+        push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?;
+    tracing::info!(platforms = ?relay.platforms(), "push relay");
+    tokio::spawn(node::relay_loop(
+        node.clone(),
+        config.happ_path.clone(),
+        Arc::new(relay),
+    ));
     let state = routes::AppState {
         store,
         pusher,
@@ -67,7 +77,6 @@ pub async fn serve(
         state.node.clone(),
         state.store.clone(),
         state.config.sleep_after_minutes,
-        state.config.push_sleep_after_days,
     ));
     let listener = tokio::net::TcpListener::bind(state.config.bind_addr).await?;
     let bound = listener.local_addr()?;
@@ -174,13 +183,13 @@ async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::
 }
 
 /// Every minute: browser accounts with no open page for a while sleep (ADR 0149).
-async fn sleep_idle(node: node::Node, store: store::Store, minutes: u32, push_days: u32) {
+async fn sleep_idle(node: node::Node, store: store::Store, minutes: u32) {
     if minutes == 0 {
         return;
     }
     loop {
         tokio::time::sleep(std::time::Duration::from_mins(1)).await;
-        match Box::pin(node.sleep_idle(&store, minutes, push_days)).await {
+        match Box::pin(node.sleep_idle(&store, minutes)).await {
             Ok(0) => {}
             Ok(slept) => tracing::info!(slept, minutes, "idle browser accounts put to sleep"),
             Err(e) => tracing::warn!(error = %e, "idle-account sweep failed"),

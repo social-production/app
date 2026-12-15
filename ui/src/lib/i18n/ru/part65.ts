@@ -49,4 +49,24 @@ export const part65: Record<string, string> = {
     'Не удалось определить ваше местоположение. Проверьте доступ к геолокации или двигайте карту сами.',
   person: 'человек',
   people: 'человек',
+  'Push relays': 'Push-ретрансляторы',
+  'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
+    'Постоянно включённые компьютеры, которые будят ваш телефон, когда что-то приходит, а приложение закрыто. Они передают запечатанные сигналы, которые не могут прочитать; сеть голосует, каким из них доверять.',
+  'No relays yet.': 'Ретрансляторов пока нет.',
+  '{area} · the first relay': '{area} · первый ретранслятор',
+  'Push relay': 'Push-ретранслятор',
+  'Has keys': 'Ключи есть',
+  'Wake people’s phones when their app is closed. Apply first; if the network approves this computer, you’ll be given the relay keys to paste here. Keep it on and online.':
+    'Будите телефоны людей, когда приложение закрыто. Сначала подайте заявку; если сеть одобрит этот компьютер, вам передадут ключи ретранслятора, чтобы вставить их сюда. Держите его включённым и в сети.',
+  'Relay name': 'Название ретранслятора',
+  'Where it runs': 'Где он работает',
+  'Where it runs, e.g. Melbourne': 'Где он работает, например Мельбурн',
+  'Relay keys': 'Ключи ретранслятора',
+  'Relay keys (after approval)': 'Ключи ретранслятора (после одобрения)',
+  'Applied. The network is voting on this computer.':
+    'Заявка подана. Сеть голосует за этот компьютер.',
+  'The keys aren’t valid JSON.': 'Ключи — не корректный JSON.',
+  'Saved. This computer relays from its next start.':
+    'Сохранено. Компьютер станет ретранслятором при следующем запуске.',
+  'Save keys': 'Сохранить ключи',
 };

@@ -30,9 +30,6 @@ pub struct Config {
     /// Minutes without an open page after which a browser account's app sleeps (ADR 0149).
     /// `0` keeps every account awake.
     pub sleep_after_minutes: u32,
-    /// Accounts with push notifications on stay awake so the seed can hear their notices; they
-    /// sleep only after this many days without an open page (ADR 0149).
-    pub push_sleep_after_days: u32,
 }
 
 impl Config {
@@ -53,7 +50,6 @@ impl Config {
             db_max_readers: env_num("DB_MAX_READERS", 16),
             restart_after_upgrade: env_or("RESTART_AFTER_UPGRADE", "1") != "0",
             sleep_after_minutes: env_num("SLEEP_AFTER_MINUTES", 10),
-            push_sleep_after_days: env_num("PUSH_SLEEP_AFTER_DAYS", 30),
         }
     }
 }

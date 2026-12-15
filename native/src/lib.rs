@@ -15,6 +15,9 @@ mod network;
 mod nodes;
 mod pay;
 mod places;
+mod push_relay;
+#[cfg(desktop)]
+mod push_relay_host;
 mod relay;
 mod retire;
 mod servers;
@@ -58,6 +61,9 @@ pub fn run() {
             nodes::set_device_storage,
             pay::open_payment,
             places::locations,
+            push_relay::apply_push_relay,
+            push_relay::push_relay_state,
+            push_relay::set_push_relay_keys,
             servers::network_servers,
             servers::reset_network_servers,
             stripe::stripe_paid,

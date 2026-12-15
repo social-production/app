@@ -10,6 +10,7 @@
   } from '#lib/services/network.ts';
 
   import HelpNetwork from './HelpNetwork.svelte';
+  import PushRelayApply from './PushRelayApply.svelte';
 
   /** Desktop only (ADR 0091): which bootstrap/relay server this node uses, and a field to
    * add one (a community copy, docs/RUN-A-BOOTSTRAP.md). Saving restarts the app. */
@@ -92,6 +93,7 @@
         </SettingPanel>
       {/if}
       <HelpNetwork />
+      <PushRelayApply />
     </div>
   </section>
 {/if}

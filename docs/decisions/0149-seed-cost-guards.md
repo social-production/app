@@ -20,12 +20,12 @@ accounts ("I don't like the idea of a limit").
   their records stay on the network, as with a closed phone app.
 - **Coming back wakes it.** `alive`, a resume or a sign-in enables the app again in a few
   seconds. A zome call that finds the app asleep wakes it and is tried once more.
-- **Until push relays land (ADR 0150), accounts with push on stay awake** (until `PUSH_SLEEP_AFTER_DAYS`, 30, without an
-  open page): a notification is a nudge sent straight to the person's node, and a sleeping
-  node can't hear it. The fix, a forwarding address so nudges for a sleeping account reach the
-  seed's always-on node, needs a network rules change and goes with the launch reset.
+- **Accounts with push on sleep too** (launch branch, 15 Dec): senders also send each notice,
+  sealed, to the person's push relays (ADR 0150), and the seed's relay wakes the browser through
+  Web Push without the account running. Before the launch reset (main), accounts with push on
+  stayed awake for up to `PUSH_SLEEP_AFTER_DAYS`; that variable is gone on the launch branch.
 
-Both numbers are environment variables, so the owner can change them on Railway.
+`SLEEP_AFTER_MINUTES` is an environment variable, so the owner can change it on Railway.
 
 ## Consequences
 

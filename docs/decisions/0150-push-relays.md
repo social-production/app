@@ -52,3 +52,15 @@ sends one small request per notice, and many relays share the load).
   exist.
 - Audio relays (TURN) for calls behind strict networks are the real bandwidth cost; they follow
   the same approved-relay idea later.
+
+## Progress (16 Dec 2026, launch branch)
+- Built and tested: the `relays` zomes in the directory DNA (apply, vote, routes, register),
+  the sender's sealed fan-out in `notices`, the shared relay in `services/push` (FCM, APNs with
+  VoIP for calls, Web Push and UnifiedPush), the seed's relay, an approved always-on desktop's
+  relay (keys in `push-relay.json`), browser registration and the service worker opening sealed
+  copies, the Network page's relay list with votes and the desktop's apply and keys panel.
+- Browser accounts with push on now sleep like the rest (ADR 0149).
+- Not built yet: the phone apps' native receivers (Android FCM and UnifiedPush, the iPhone's
+  notification extension, PushKit and CallKit). They need the owner's Firebase and Apple
+  accounts to test; the network side is ready for them.
+

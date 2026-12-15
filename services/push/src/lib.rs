@@ -6,6 +6,7 @@
 //! No Holochain here, so it builds and tests on its own: `cargo test -p push`.
 mod encrypt;
 mod pusher;
+pub mod relay;
 mod send;
 mod store;
 mod vapid;
