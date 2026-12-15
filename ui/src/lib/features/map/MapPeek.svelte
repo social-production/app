@@ -111,7 +111,6 @@
   </div>
   {#if own}
     <div class="map-peek-sessions">
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by markerHref -->
       <a class="map-peek-session" {href} onclick={onOpen}>
         <span class="map-peek-day"
           ><small>{day(item.scheduledAt, { weekday: 'short' })}</small><b
@@ -128,7 +127,6 @@
   {:else if shown.length > 0}
     <div class="map-peek-sessions">
       {#each shown as s (s.id)}
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by markerHref -->
         <a class="map-peek-session" href={hrefOf(s)} onclick={onOpen}>
           <span class="map-peek-day"
             ><small>{day(s.scheduledAt, { weekday: 'short' })}</small><b
@@ -153,7 +151,6 @@
         >{t('Directions')}</button
       >
     {/if}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by markerHref -->
     <a class="map-peek-primary" href={openHref} onclick={onOpen}>{t('Open')}</a>
   </div>
 </div>

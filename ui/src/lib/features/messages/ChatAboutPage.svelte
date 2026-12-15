@@ -156,7 +156,6 @@
       <div class="about-tiles">
         {#if p.space}
           {#if p.space.href}
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- spaceHref resolves it -->
             <a class="about-tile" href={p.space.href}><ToolbarIcon name="doc" />{t('Page')}</a>
           {/if}
         {:else if group}
@@ -236,7 +235,6 @@
       {#each links as { line, part }, i (i)}
         <div class="about-row">
           <span class="about-glyph"><ToolbarIcon name="link" /></span>
-          <!-- eslint-disable svelte/no-navigation-without-resolve -- a link written in the chat -->
           <a
             class="about-row-copy"
             href={part.href}
@@ -244,7 +242,6 @@
             rel="noopener noreferrer"
             ><b>{site(part.href ?? '', part.text)}</b><span>{part.href}</span></a
           >
-          <!-- eslint-enable svelte/no-navigation-without-resolve -->
           <button class="about-date" type="button" onclick={() => p.onJump(line.id)}
             >{day(line.createdAt)}</button
           >

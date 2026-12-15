@@ -53,7 +53,6 @@
     kind === 'post' ? (page.url.searchParams.get('reply') ?? linkedParent) : null,
   );
   function openComment(comment: string): void {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query
     void goto(`${resolve('/posts/[id]', { id })}?reply=${encodeURIComponent(comment)}`);
   }
 

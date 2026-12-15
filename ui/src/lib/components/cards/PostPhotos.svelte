@@ -147,7 +147,6 @@
 
 {#snippet postFooter()}
   <p class="photo-caption">{caption}</p>
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- postHref arrives resolved -->
   <a class="photo-open" href={postHref}
     >{t('Open post')}{commentCount
       ? ` · ${plural(commentCount, '{n} comment', '{n} comments')}`

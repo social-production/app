@@ -51,7 +51,6 @@
   function quote(): void {
     if (!subject) return;
     const link = encodeURIComponent(url);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the path is resolved here
     void goto(`${resolve('/create/post')}?quote=${link}`);
   }
 </script>

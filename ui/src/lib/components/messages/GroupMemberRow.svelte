@@ -34,7 +34,6 @@
 </script>
 
 <div class="group-row group-member" bind:this={row}>
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the page -->
   <a class="group-person" href={p.profile}>
     <AvatarBadge size="md" name={p.member.name} agent={p.member.agent} />
     <span class="group-person-copy">
@@ -67,7 +66,6 @@
             >{p.manager ? t('Stop managing') : t('Make manager')}</button
           >
         {/if}
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the page -->
         <a role="menuitem" href={p.profile}>{t('View profile')}</a>
         <button role="menuitem" class="danger" type="button" onclick={p.onRemove}
           >{t('Remove from group')}</button

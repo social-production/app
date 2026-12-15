@@ -129,7 +129,6 @@
   function dropParams(keys: string[]): void {
     const url = new URL(window.location.href);
     for (const key of keys) url.searchParams.delete(key);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the current page's own path
     void goto(`${url.pathname}${url.search}${url.hash}`, { replace: true, reset: false });
   }
 

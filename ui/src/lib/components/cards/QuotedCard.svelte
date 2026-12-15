@@ -27,7 +27,6 @@
 </script>
 
 <span class="quoted-card">
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a path written in the post -->
   <a class="quoted-link" {href} onclick={(e) => e.stopPropagation()}>
     <span class="quoted-glyph"
       ><SpaceGlyph mode={space?.mode ?? 'productive'} seed={space?.seed} /></span

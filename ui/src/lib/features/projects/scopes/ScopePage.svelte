@@ -110,7 +110,6 @@
     inviteOpen = false;
     if (joined.id === s.scope?.id) return;
     const page = resolve('/communities/[slug]', { slug: joined.slug });
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above
     await goto(`${page}#invite=${joined.id}`);
   }
 </script>
@@ -176,7 +175,6 @@
           title={t('Nothing for the whole network yet')}
           text={t('Projects and events tagged #platform show here.')}
         >
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query -->
           <a class="empty-action primary" href={`${resolve('/create/project')}?tag=platform`}
             >{t('Start a platform project')}</a
           >
@@ -189,7 +187,6 @@
             noun: t(noun),
           })}
         >
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query -->
           <a class="empty-action primary" href={threadHref}>{t('Start a thread')}</a>
         </EmptyState>
       {:else}

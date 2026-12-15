@@ -558,7 +558,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LeftRail.svelte`: Invites waiting for an answer (web's unreadCounts.invites).
 - `MobileBottomNav.svelte`: Signed out: Sign up in the middle of the bar, a plain icon cell like the rest (ADR 0126).
 - `MobileMoreSheet.svelte`: The phone "More" tab's menu (ADR 0098): a floating panel above the nav capsule with web's MobileMoreSheet links (profile or sign in, Settings, About)…
-- `RailLinkRow.svelte`: eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname)
+- `RailLinkRow.svelte`: (no description)
 - `SignInToCreate.svelte`: Signed out, the create + explains instead of jumping to sign-up (owner, 2026-11-23):
 - `SvgGlyph.svelte`: eslint-disable-next-line svelte/no-at-html-tags -- static, trusted markup from panelIcons.ts
 - `Topbar.svelte`: Top bar ported from web/src/lib/app/shell/AppShell.svelte; styles live in shell.css.

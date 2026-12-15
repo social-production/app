@@ -24,7 +24,6 @@
   $effect(() => {
     if (!away) return;
     const next = page.url.pathname + page.url.search;
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query
     void goto(`${resolve('/onboarding')}?next=${encodeURIComponent(next)}`, {
       replaceState: true,
     });

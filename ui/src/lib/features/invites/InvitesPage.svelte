@@ -40,7 +40,6 @@
       notifications.invites = invites.length;
       if (accept && invite.kind === 'community') {
         const page = resolve('/communities/[slug]', { slug: slugOf(invite.title) });
-        // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above
         await goto(`${page}#invite=${invite.seed}`);
       } else if (accept) await goto(resolve('/events/[id]', { id: invite.seed }));
     } catch (e) {

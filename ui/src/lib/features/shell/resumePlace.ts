@@ -79,7 +79,6 @@ export function resumePlace(): () => void {
   const last = read();
   const away = last && last.path !== '/' && !last.path.startsWith('/onboarding');
   if (atStart && last && away && Date.now() - last.at < FRESH_MS) {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- a path this app saved
     void goto(last.path, { replaceState: true }).then(() => scrollBack(last.y));
   }
   const onHide = (): void => {

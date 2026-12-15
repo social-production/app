@@ -57,7 +57,6 @@
   };
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- the pull request's links are off the app -->
 {#snippet link(href: string, label: string)}
   <a class="vote-link" href={externalUrl(href)} rel="noreferrer" target="_blank">
     <svg aria-hidden="true" viewBox="0 0 24 24"
@@ -119,4 +118,3 @@
     {/if}
   {/snippet}
 </OverlaySheet>
-<!-- eslint-enable svelte/no-navigation-without-resolve -->

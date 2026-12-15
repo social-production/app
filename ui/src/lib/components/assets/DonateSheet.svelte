@@ -84,7 +84,6 @@
       <p class="as-sheet-small">{t('Loading…')}</p>
     {:else if pay}
       <p class="as-field-line">{t('Pay {body} directly:', { body: body?.legalName ?? '' })}</p>
-      <!-- eslint-disable svelte/no-navigation-without-resolve -- the body's own pages -->
       {#each links as k, i (k)}
         <a
           class="as-pay-link {i === 0 ? 'sheet-submit' : 'sheet-cancel'}"
@@ -94,7 +93,6 @@
           onclick={(e) => void open(e, k)}>{t(PAY_LABELS[k])}</a
         >
       {/each}
-      <!-- eslint-enable svelte/no-navigation-without-resolve -->
       {#if options.bank}
         <p class="as-field-line">{t('Or by bank transfer:')}</p>
         <p class="hb-pay">{bankLines(options.bank)}</p>

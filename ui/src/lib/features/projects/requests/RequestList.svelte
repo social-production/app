@@ -107,7 +107,6 @@
             {/if}
             {@const seed = chatOf(request)}
             {#if seed}
-              <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved here -->
               <a class="conversation-link" href={chatHref(seed)}>{t('Open conversation')}</a>
             {/if}
           </ServiceRequestCard>

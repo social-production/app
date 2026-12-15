@@ -61,7 +61,6 @@
   });
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname) -->
 <div class="create-fab" class:slid={hidden && !open} class:docked>
   {#if !signedIn}
     <div class="create-fab-shell">
@@ -165,8 +164,6 @@
     </div>
   {/if}
 </div>
-
-<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <style>
   /* Docked: the bottom nav's + opens the menu, so the floating button stays hidden and the

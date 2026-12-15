@@ -69,7 +69,6 @@
       onclick={(e) => (e.stopPropagation(), onReply())}>{@render bubble()}</button
     >
   {:else}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the caller resolves it -->
     <a class="item-pill" href={replyHref} aria-label={label}>{@render bubble()}</a>
   {/if}
   {#if sheet}

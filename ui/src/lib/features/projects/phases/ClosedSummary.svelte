@@ -77,7 +77,6 @@
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
         </a>
       {:else if lineage?.converted && project.amMember}
-        <!-- eslint-disable svelte/no-navigation-without-resolve -- built from resolve() -->
         <a
           class="closed-start"
           href={`${resolve('/create/project')}?continues=${encodeURIComponent(detail.id)}`}
@@ -85,13 +84,11 @@
           <span><small>{t('Converted')}</small>{t('Start the new proposal')}</span>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
         </a>
-        <!-- eslint-enable svelte/no-navigation-without-resolve -->
       {/if}
       <button type="button" onclick={onActivity}>
         <span><small>{t('Past activity')}</small>{t('Its activities and roles')}</span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
       </button>
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- this page's own path -->
       <a href={historyHref}>
         <span><small>{t('Decisions')}</small>{decided} votes in History</span>
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>

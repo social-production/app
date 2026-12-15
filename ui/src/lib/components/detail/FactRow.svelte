@@ -37,7 +37,6 @@
 {/snippet}
 
 {#if href}
-  <!-- eslint-disable svelte/no-navigation-without-resolve -- callers pass resolved or external hrefs -->
   <a
     class="fact-row"
     {href}
@@ -45,7 +44,6 @@
     rel={external ? t('noopener noreferrer') : undefined}
     {onclick}>{@render body()}</a
   >
-  <!-- eslint-enable svelte/no-navigation-without-resolve -->
 {:else if onclick}
   <button class="fact-row" type="button" aria-label={label} {onclick}>{@render body()}</button>
 {:else}

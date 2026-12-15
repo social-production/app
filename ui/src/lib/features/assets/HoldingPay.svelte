@@ -70,7 +70,6 @@
         {#if k === 'bank'}
           <b class="hb-pay">{bankLines(options[k])}</b>
         {:else}
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the body's own page -->
           <a class="assets-link" href={options[k]} rel="noopener noreferrer" target="_blank"
             >{options[k]}</a
           >

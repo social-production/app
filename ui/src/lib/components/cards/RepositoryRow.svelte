@@ -29,7 +29,6 @@
 </script>
 
 {#if url}
-  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an outside site -->
   <a class="repository-row" href={url} rel="noreferrer" target="_blank" title={t('Source code')}>
     <span class="repository-icon" aria-hidden="true"><ToolbarIcon name="code" /></span>
     <span class="repository-url">{label}</span>

@@ -14,6 +14,10 @@ export default ts.config(
       'max-lines': ['error', { max: 300, skipBlankLines: true, skipComments: true }],
       'max-lines-per-function': ['error', { max: 60, skipBlankLines: true, skipComments: true }],
       'no-console': ['error', { allow: ['warn', 'error'] }],
+      // The app is served from the site root (no `paths.base`: seed node, Tauri and .webhapp
+      // alike), so `resolve()` never changes a path. Links to outside sites, paths written in
+      // posts and hrefs built by helpers made this rule need a reason-comment on ~100 lines.
+      'svelte/no-navigation-without-resolve': 'off',
     },
   },
   {

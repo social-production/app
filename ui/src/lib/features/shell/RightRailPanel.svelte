@@ -79,7 +79,6 @@
       window.location.assign(`${path}${item.query}`);
       return;
     }
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the path is resolved above
     await goto(`${path}${item.query}`);
   }
 </script>

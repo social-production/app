@@ -24,7 +24,6 @@
       {#each managers as m (m.id)}
         <tr>
           <td>
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved, plus a query -->
             <a class="assets-link" href={`${resolve('/projects/[id]', { id: m.id })}?tab=assets`}
               >{m.title}</a
             >

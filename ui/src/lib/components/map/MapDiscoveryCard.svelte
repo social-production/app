@@ -87,7 +87,6 @@
         </div>
       </div>
     </div>
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href arrives resolved (ResolvedPathname) -->
     <a class="title" class:past={isPast} data-sveltekit-preload-data="hover" {href}>{item.title}</a>
     <CardFacts when={scheduleTime} place={location} />
     {#if signups}

@@ -43,7 +43,6 @@
       code = found;
       return;
     }
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- a path from the scanner
     void goto(path);
   }
 </script>

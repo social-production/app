@@ -31,7 +31,6 @@
   let initialLoadDone = $state(false);
 
   // Pins and cards move inside the app (a page load would reconnect to Holochain).
-  // eslint-disable-next-line svelte/no-navigation-without-resolve -- hrefs come from the index's own routes
   const navigate = (href: string): void => void goto(href).then(onClose);
   const view = new MapView(s, navigate, (coords) => loader.schedule(coords));
   const loader = new MarkerLoader(s, view, () => mapContainer);
@@ -68,7 +67,6 @@
       window: s.windowFilter,
       filter: s.entityFilter,
     });
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved path + web's query
     void goto(`${resolve('/')}${query}`).then(onClose);
   }
 
