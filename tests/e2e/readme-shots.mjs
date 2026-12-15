@@ -267,8 +267,13 @@ await ann
 await shot(ann, "4-do");
 
 // 5. Share what's made: a batch everyone confirms, and a list of who'd like one.
+const row = (page) => page.locator(".stock-row", { hasText: item }).first();
 // WALK_FROM=vote: the batch is already proposed.
-if (from !== "vote") {
+if (from === "vote") {
+  await ann.getByRole("button", { name: /^Produced/ }).click();
+  await ann.waitForTimeout(8000);
+  await ann.screenshot({ path: `${out}/dbg-ann-produced.png` });
+} else {
   await ann.getByRole("button", { name: "Add", exact: true }).click();
   await ann.getByRole("button", { name: /Produced for distribution/ }).click();
   const batch = ann.getByRole("dialog", { name: "Produced for distribution" });
@@ -278,7 +283,6 @@ if (from !== "vote") {
   await batch.getByRole("button", { name: "Propose" }).click();
   await batch.waitFor({ state: "hidden", timeout: 60_000 });
 }
-const row = (page) => page.locator(".stock-row", { hasText: item }).first();
 // Bob reloads until the batch reaches him on the Produced tab.
 for (let i = 0; ; i++) {
   await bob.goto(ann.url().split("#")[0]);
@@ -297,7 +301,17 @@ for (let i = 0; ; i++) {
       )
   )
     break;
-  if (i > 30) throw new Error("timed out waiting for the batch");
+  if (i > 12) {
+    await bob.screenshot({ path: `${out}/dbg-bob.png` });
+    await ann.reload();
+    await takePart(ann);
+    await ann
+      .getByRole("button", { name: /^Produced/ })
+      .click()
+      .catch(() => {});
+    await ann.screenshot({ path: `${out}/dbg-ann.png` });
+    throw new Error("timed out waiting for the batch");
+  }
 }
 await row(bob).locator(".stock-chip").click();
 await bob
