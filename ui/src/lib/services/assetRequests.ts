@@ -35,20 +35,30 @@ export interface RequestInput {
   getting: Getting;
 }
 
+/** The bodies that can hold assets now (approved or in grace) and have opened their project. */
+export function managingBodies(bodies: HoldingBody[]): (HoldingBody & { project: string })[] {
+  return bodies.filter(
+    (b): b is HoldingBody & { project: string } =>
+      !!b.project && (b.standing === 'approved' || b.standing === 'grace'),
+  );
+}
+
+/** The asset management project's title, or the body's legal name. */
+export function managerTitle(body: HoldingBody & { project: string }): Promise<string> {
+  return getProject(body.project).then(
+    (p) => p.charter?.title ?? body.legalName,
+    () => body.legalName,
+  );
+}
+
 /** The asset management projects of approved holding bodies (each body opens one). */
 export async function assetManagers(): Promise<Manager[]> {
-  const bodies = (await listHoldingBodies()).filter(
-    (b) => b.project && (b.standing === 'approved' || b.standing === 'grace'),
-  );
   const found = await Promise.all(
-    bodies.map(async (body) => {
-      const id = body.project as string;
-      const title = await getProject(id).then(
-        (p) => p.charter?.title ?? body.legalName,
-        () => body.legalName,
-      );
-      return { id, title, body };
-    }),
+    managingBodies(await listHoldingBodies()).map(async (body) => ({
+      id: body.project,
+      title: await managerTitle(body),
+      body,
+    })),
   );
   return found.sort((a, b) => a.title.localeCompare(b.title));
 }
