@@ -1,6 +1,7 @@
 // Push on the phone apps (ADR 0150). Android's native side (`native/gen/android/.../push`)
 // keeps the notice key and the token Google or a UnifiedPush distributor gave it, and shows it
 // here as `window.SpPush`; this registers them with the person's relays, once per token.
+import { fromBase64Url } from './push.ts';
 import { joinRelays } from './relays.ts';
 
 interface Bridge {
@@ -41,12 +42,6 @@ export function phonePush(): PhonePush | null {
   }
 }
 
-function fromB64Url(text: string): Uint8Array {
-  const base64 = text.replace(/-/g, '+').replace(/_/g, '/');
-  const raw = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
-  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
-}
-
 /** Register this phone's token with the relays if it changed since the last time. */
 export async function registerPhone(): Promise<boolean> {
   const state = phonePush();
@@ -61,7 +56,7 @@ export async function registerPhone(): Promise<boolean> {
   if (last === mark) return true;
   const took = await joinRelays(state.platform, state.token, {
     id: state.device,
-    publicKey: fromB64Url(state.publicKey),
+    publicKey: fromBase64Url(state.publicKey),
   });
   if (took > 0) {
     try {
