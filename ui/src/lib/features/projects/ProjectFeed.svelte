@@ -56,6 +56,7 @@
   const postOf = (row: (typeof allRows)[number]): string | null =>
     'card' in row && row.card.mode === 'post' ? row.card.id : null;
   const rows = $derived.by(() => {
+    if (!feed.settled) return [];
     const waiting = allRows.findIndex((row) => {
       const post = postOf(row);
       return post !== null && !warmed.has(post);
@@ -156,7 +157,7 @@
   />
 
   <div class="stack" bind:this={stack} onclickcapture={noteOpened}>
-    {#if (feed.loading || allRows.length > 0) && rows.length === 0 && !feed.error}
+    {#if (!feed.settled || feed.loading || allRows.length > 0) && rows.length === 0 && !feed.error}
       <LoadingLine /><SkeletonRows count={4} />
     {:else if feed.error || allRows.length === 0 || (feed.shownScope === 'region' && !feed.region.hasCenter)}
       <HomeFeedEmpty

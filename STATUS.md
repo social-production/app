@@ -8,6 +8,16 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, evening Melbourne): owner's fixes, Assets faster on main
+- Merged on main and into this branch: #488 (holding bodies in ~3 s: one standing read for all
+  markers, one bodies read, manager reads side by side), #487 (home-area notice on Assets),
+  #489 (loading screen without "Connecting to the network…", the home feed waits until every
+  part of its load is in so the top doesn't reshuffle, Type size has five choices and scales
+  every font-size/line-height through a PostCSS step in `ui/vite.config.ts`).
+- Checked: UI check, lint, sizes, boundaries; feed at 390 px at Medium and Largest; live smoke
+  after #488's seed redeploy (17 cards, 0 errors).
+- Left: the network-wide asset lists still take ~11 s (the project side's asset decision tally).
+
 ## Update (2026-12-15, ~4 pm Melbourne): Assets page faster, demo assets seed cleanly
 - **Assets page:** listing holding bodies took ~10 s of its 16–19 s on a local seed. Each body's
   standing replay called identity's `weekly_active` once per mark and week boundary (8 days of

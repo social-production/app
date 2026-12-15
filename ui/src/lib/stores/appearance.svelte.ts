@@ -6,7 +6,8 @@ export const ACCENT_COLORS = ['green', 'blue', 'purple', 'orange', 'pink', 'teal
 export type AccentColor = (typeof ACCENT_COLORS)[number];
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type FontFamily = 'roboto' | 'system' | 'readable';
-export type TextSize = 'small' | 'medium' | 'large';
+export const TEXT_SIZES = ['small', 'medium', 'large', 'larger', 'largest'] as const;
+export type TextSize = (typeof TEXT_SIZES)[number];
 
 export interface Appearance {
   theme: ThemeMode;
@@ -31,7 +32,7 @@ export const appearance = $state<Appearance>({
   accent: read(KEYS.accent, ACCENT_COLORS, 'green'),
   // Roboto replaced Inter as the default (ADR 0125); a stored 'inter' falls back to it.
   font: read(KEYS.font, ['roboto', 'system', 'readable'], 'roboto'),
-  textSize: read(KEYS.textSize, ['small', 'medium', 'large'], 'medium'),
+  textSize: read(KEYS.textSize, TEXT_SIZES, 'medium'),
 });
 
 export function setAppearance(patch: Partial<Appearance>): void {

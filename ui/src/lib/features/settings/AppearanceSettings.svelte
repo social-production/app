@@ -38,6 +38,8 @@
     { value: 'small', label: t('Small') },
     { value: 'medium', label: t('Medium') },
     { value: 'large', label: t('Large') },
+    { value: 'larger', label: t('Larger') },
+    { value: 'largest', label: t('Largest') },
   ];
   const title = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 </script>
@@ -61,7 +63,7 @@
     />
     <SettingChoice
       label={t('Type size')}
-      hint={t('Medium is the usual size. Small and Large change body text across the app.')}
+      hint={t('Changes the size of all text in the app, feed cards included.')}
       value={appearance.textSize}
       options={sizes}
       onChange={(textSize) => setAppearance({ textSize })}
