@@ -166,7 +166,8 @@ async function agentNamed(name: string): Promise<string> {
 export async function recordPayment(p: PaymentInput): Promise<void> {
   const donor = p.donor.trim()
     ? { Named: stringToHash(await agentNamed(p.donor)) }
-    : { Private: new Uint8Array() };
+    : // The body's own account keeps who it was (ADR 0139); the network gets an opaque token.
+      { Private: crypto.getRandomValues(new Uint8Array(32)) };
   await callCell<ActionHash>(await cellFor(p.space), 'assets', 'record_payment', {
     fund: stringToHash(p.fund),
     amount: p.amount,

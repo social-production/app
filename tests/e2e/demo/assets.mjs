@@ -114,8 +114,8 @@ export async function voteAllYes(page, url, { want = 1 } = {}) {
   const row = () => page.locator('.vote-dock-row');
   for (let i = 0; i < 30; i++) {
     await page.goto(url);
+    // The vote dock sits under Details (Take part has its own toolbar).
     await page.locator('.project-detail h1').waitFor(slow);
-    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     await page.waitForTimeout(2000);
     if ((await row().count()) && (await openVotes(page)) >= want) return;
     await page.waitForTimeout(3000);
@@ -153,7 +153,10 @@ export async function recordPayment(page, url, fund, { amount, donor, reference 
   if (donor) await sheet.getByLabel('Donor’s username (empty for a private donor)').fill(donor);
   await sheet.getByLabel('Reference in your account').fill(reference);
   await sheet.getByRole('button', { name: 'Record the payment' }).click();
-  await sheet.waitFor({ state: 'hidden', ...slow });
+  // A rerun finds payments it already recorded: the sheet refuses them, which is fine here.
+  const again = sheet.getByText('That payment is already recorded.');
+  await Promise.race([closed(sheet), again.waitFor(slow)]);
+  if (await again.count()) await page.keyboard.press('Escape');
 }
 
 /** Request an asset for a project, found by searching the network's assets. */
@@ -169,6 +172,7 @@ export async function requestAsset(page, url, { asset, from = 1, days = 7, usedU
   const back = sheet.getByLabel('Return by');
   if (await back.count()) await back.fill(day(from + days));
   if (why) await sheet.getByLabel('What it’s for (optional)').fill(why);
+  await sheet.locator('label.as-check', { hasText: 'borrowing waiver' }).click();
   await sheet.getByRole('button', { name: /^Request (it|\d+ assets)$/ }).click();
   await sheet.waitFor({ state: 'hidden', ...slow });
 }

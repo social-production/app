@@ -106,14 +106,16 @@ const gifts = [
   { name: 'Compost', kind: 'materials', count: 200, unit: 'kg' },
   { name: 'Back room at the hall', kind: 'space', note: 'Tuesdays and Saturdays.' },
 ];
-await part('gifts recorded and voted in', async () => {
+const step = (done) => ((url[done] = true), writeFileSync(urlFile, JSON.stringify(url, null, 2)));
+
+if (!url.giftsIn) await part('gifts recorded and voted in', async () => {
   if (!url.gifts) for (const g of gifts) await a.recordGift(p.maya_k, url.manager, g);
-  url.gifts = true;
-  writeFileSync(urlFile, JSON.stringify(url, null, 2));
+  step('gifts');
   for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: gifts.length });
+  step('giftsIn');
 });
 
-await part('funds: one raising, one full', async () => {
+if (!url.paid) await part('funds: one raising, one full', async () => {
   if (!url.funds) await a.startFund(p.maya_k, url.manager, {
     title: 'Box trailer',
     link: 'https://example.com/box-trailer',
@@ -125,12 +127,13 @@ await part('funds: one raising, one full', async () => {
     price: 120,
     usedUp: true,
   });
-  url.funds = true;
-  writeFileSync(urlFile, JSON.stringify(url, null, 2));
-  for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: 2 });
+  step('funds');
+  if (!url.fundsIn) for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: 2 });
+  step('fundsIn');
   await a.recordPayment(p.maya_k, url.manager, 'Box trailer', { amount: 400, donor: 'priya_r', reference: 'pi_demo_1' });
   await a.recordPayment(p.maya_k, url.manager, 'Box trailer', { amount: 250, reference: 'pi_demo_2' });
   await a.recordPayment(p.maya_k, url.manager, 'Mulch for the hall garden', { amount: 120, donor: 'ngaio_t', reference: 'pi_demo_3' });
+  step('paid');
 });
 
 await part('an event borrows a ladder', async () => {
