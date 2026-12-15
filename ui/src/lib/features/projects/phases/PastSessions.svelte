@@ -5,7 +5,7 @@
   import type { Activity } from '#lib/domain/activities.ts';
 
   import type { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
 
   /** Past sessions under the upcoming ones (Take part option 2, owner 2026-12-02), with a
    * software project's decisions among them. */

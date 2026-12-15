@@ -17,8 +17,8 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
-  import type { ActivitiesState } from '../activitiesState.svelte.ts';
-  import type { DetailState } from '../detailState.svelte.ts';
+  import type { ActivitiesState } from '../phases/activitiesState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
   import RequestComposer from './RequestComposer.svelte';
   import RequestSettingsSheet from './RequestSettingsSheet.svelte';
   import RequestList from './RequestList.svelte';

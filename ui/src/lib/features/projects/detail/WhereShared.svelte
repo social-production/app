@@ -4,7 +4,7 @@
   import { tagScope } from '#lib/domain/scopes.ts';
   import { publicTags } from '#lib/services/privateProposals.ts';
 
-  import ScopeTagsStep from './scopes/ScopeTagsStep.svelte';
+  import ScopeTagsStep from '../scopes/ScopeTagsStep.svelte';
 
   import '#lib/components/styles/ux/privatepost.css';
 

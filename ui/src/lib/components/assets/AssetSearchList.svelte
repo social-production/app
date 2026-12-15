@@ -3,7 +3,7 @@
   import { assetState, type AssetItem } from '#lib/domain/assets.ts';
 
   /**
-   * Search every asset on the network (approved mockup "Request", "Search all assets"): the
+   * Search every asset on the network (approved mockup "Request", "Search the whole commons"): the
    * best matches with the group that keeps each. Choosing one opens that group with it ticked.
    */
   interface Row extends AssetItem {
@@ -26,11 +26,11 @@
 </script>
 
 <label class="as-field">
-  <span>{t('Search all assets')}</span>
+  <span>{t('Search the whole commons')}</span>
   <input type="search" placeholder={t('What do you need?')} bind:value={query} />
 </label>
 {#if rows === null}
-  <p class="as-sheet-small">{t('Looking through the network’s assets…')}</p>
+  <p class="as-sheet-small">{t('Looking through the network’s commons…')}</p>
 {:else if found.length === 0}
   <p class="as-sheet-note">{t('Nothing on the network matches yet.')}</p>
 {:else}

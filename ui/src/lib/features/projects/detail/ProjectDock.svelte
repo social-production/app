@@ -13,7 +13,7 @@
   import type { DetailState } from './detailState.svelte.ts';
   import DockMore from './DockMore.svelte';
   import JoinActions from './JoinActions.svelte';
-  import { serviceMenu } from './requests/serviceMenu.svelte.ts';
+  import { serviceMenu } from '../requests/serviceMenu.svelte.ts';
 
   /** web's Details dock: signals, Vote on edits and updates, Join, Share, and Update for
    * members. ADR 0099: Support and Oppose are a capsule above the actions until the person

@@ -72,7 +72,7 @@
     <input bind:value={registration} placeholder={example.reg} required />
   </label>
   <label>
-    <span>{t('Where it may hold assets')}</span>
+    <span>{t('Where it may hold the commons')}</span>
     <input bind:value={where} placeholder={example.where} required />
     <small
       >{t(

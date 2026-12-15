@@ -14,7 +14,7 @@
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import type { HelpState } from './helpState.svelte.ts';
-  import GuestShare from '../GuestShare.svelte';
+  import GuestShare from '../detail/GuestShare.svelte';
 
   /**
    * web's HelpRequestRolesSection as drawn (Invites, Help Requests and Software Screens, 2):

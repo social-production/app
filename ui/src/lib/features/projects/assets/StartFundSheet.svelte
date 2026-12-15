@@ -54,7 +54,7 @@
   const currency = $derived(chosen ? currencyFor(chosen.body.jurisdictions) : 'AUD');
   const cents = $derived(parseCents(price));
   const ready = $derived(!!chosen && title.trim() !== '' && link.trim() !== '' && cents > 0);
-  const keeper = $derived(chosen?.title ?? t('the asset management project'));
+  const keeper = $derived(chosen?.title ?? t('the commons management project'));
   const holder = $derived(chosen?.body.legalName ?? t('its holding body'));
 
   async function submit(): Promise<void> {
@@ -106,7 +106,7 @@
   </p>
   {#if managers && managers.length === 0}
     <p class="as-sheet-note">
-      {t('No asset management project is open yet: an approved holding body opens one.')}
+      {t('No commons management project is open yet: an approved holding body opens one.')}
     </p>
   {:else}
     <label class="as-field"
@@ -141,7 +141,7 @@
     </div>
     {#if !isManager}
       <label class="as-field">
-        <span>{t('Kept by (asset management project)')}</span>
+        <span>{t('Kept by (commons management project)')}</span>
         <select bind:value={manager}>
           <option value={null}>{t('Choose one')}</option>
           {#each managers ?? [] as m (m.id)}
@@ -181,7 +181,7 @@
           holder,
         })}
       </li>
-      <li>{t('Members approve the receipt and it joins {keeper}’s assets.', { keeper })}</li>
+      <li>{t('Members approve the receipt and it joins {keeper}’s commons.', { keeper })}</li>
     </ol>
     <p class="as-sheet-small">
       {t(

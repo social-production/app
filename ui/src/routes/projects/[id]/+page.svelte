@@ -1,6 +1,6 @@
 <script lang="ts">
   import AccountGate from '#lib/features/account/AccountGate.svelte';
-  import ProjectDetail from '#lib/features/projects/ProjectDetail.svelte';
+  import ProjectDetail from '#lib/features/projects/detail/ProjectDetail.svelte';
 
   import { page } from '$app/state';
 </script>

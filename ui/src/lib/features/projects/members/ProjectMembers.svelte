@@ -2,7 +2,7 @@
   import { isEvent } from '#lib/domain/projects.ts';
   import { eventInvites, type EventInvite } from '#lib/services/eventInvites.ts';
 
-  import { DetailState } from '../detailState.svelte.ts';
+  import { DetailState } from '../detail/detailState.svelte.ts';
   import MembersPage from './MembersPage.svelte';
 
   /**

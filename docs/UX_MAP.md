@@ -63,12 +63,12 @@ Strings go through `t()` (`lib/i18n/index.ts`). Russian lives in `lib/i18n/ru/pa
 
 The route table in the inventory gives every URL's page file and the feature it mounts.
 
-- **Home feed (`/`):** `features/projects/ProjectFeed.svelte`, with:
+- **Home feed (`/`):** `features/projects/feed/ProjectFeed.svelte`, with:
   - the header and filters: `FeedHeader`, `FeedFilterBar` and `FeedFilterSheet`;
   - Region controls: `RegionControls`;
   - the empty state: `HomeFeedEmpty`;
   - state: `homeFeedState`, `feedState` and `regionState`.
-- **Detail pages** (`/projects/[id]`, `/events/[id]`): `features/projects/ProjectDetail.svelte`.
+- **Detail pages** (`/projects/[id]`, `/events/[id]`): `features/projects/detail/ProjectDetail.svelte`.
   - Header: `SpaceArtHeader` (cover and picture) and `ContextPanel` (facts:
     `components/detail/*`).
   - Tabs: `components/DetailTopTabs.svelte`.
@@ -95,7 +95,7 @@ The route table in the inventory gives every URL's page file and the feature it 
   - Sheets: `ScopeSettingsSheet` and `ScopeVoteSheet`.
   - The moderator board: `components/board/*`.
 - **Create flows (`/create/*`):**
-  - Project: `features/projects/CreateProject.svelte` (`createState`).
+  - Project: `features/projects/create/CreateProject.svelte` (`createState`).
   - Event: `CreateEvent.svelte` (`eventCreateState`).
   - Request: `help/CreateHelpRequest.svelte`.
   - Post and thread: `discussions/CreatePost.svelte` and `CreateThread.svelte`.
@@ -114,7 +114,7 @@ The route table in the inventory gives every URL's page file and the feature it 
   - the hero: `components/people/ProfileHero.svelte`;
   - `ProfileMenu`, `EditProfileSheet` and `TrustSheets`;
   - the bot review card: `BotReviewCard`;
-  - the feed under it: `features/projects/ProfileFeed.svelte`.
+  - the feed under it: `features/projects/feed/ProfileFeed.svelte`.
 - **Other pages:**
   - Settings: `features/settings/SettingsPage.svelte`. Each section is its own `*Settings`
     file, built from `components/settings/*`.
@@ -133,8 +133,8 @@ The route table in the inventory gives every URL's page file and the feature it 
 | Dock | File | Used on |
 | --- | --- | --- |
 | The frame every detail dock sits in (portal target `#detail-participation-actions`) | `components/DetailActionDock.svelte` | all detail pages |
-| Project/event dock: Support/Oppose, Join, Share, ⋯ | `features/projects/ProjectDock.svelte` (+ `JoinActions`, `DetailShare`, `DockMore`) | project, event |
-| Take part dock (votes in progress, join) | `features/projects/ParticipationDock.svelte`, `components/governance/VoteDock.svelte` | Take part tab |
+| Project/event dock: Support/Oppose, Join, Share, ⋯ | `features/projects/detail/ProjectDock.svelte` (+ `JoinActions`, `DetailShare`, `DockMore`) | project, event |
+| Take part dock (votes in progress, join) | `features/projects/detail/ParticipationDock.svelte`, `components/governance/VoteDock.svelte` | Take part tab |
 | Take part toolbar: `+ Add`, Requests, Phase ▾ (portalled into the dock) | `components/governance/PhaseWorkToolbar.svelte`, `AddMenu.svelte`, `PhaseMenu.svelte` | Take part tab |
 | Phase moves and repository votes sheet | `components/governance/PhaseMoveSheet.svelte` | Phase ▾ |
 | Request roles dock | `features/projects/help/HelpRolesDock.svelte` | request detail |
@@ -231,7 +231,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 | URL | Page file | Mounts |
 | --- | --- | --- |
-| `/` | `ui/src/routes/+page.svelte` | `account/NotifyOffer`, `account/PasskeyOffer`, `projects/ProjectFeed` |
+| `/` | `ui/src/routes/+page.svelte` | `account/NotifyOffer`, `account/PasskeyOffer`, `projects/feed/ProjectFeed` |
 | `/about` | `ui/src/routes/about/+page.svelte` | `about/AboutPage` |
 | `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
 | `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage` |
@@ -240,13 +240,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/communities/[slug]` | `ui/src/routes/communities/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/create/channel` | `ui/src/routes/create/channel/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
 | `/create/community` | `ui/src/routes/create/community/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
-| `/create/event` | `ui/src/routes/create/event/+page.svelte` | `account/AccountGate`, `projects/CreateEvent` |
+| `/create/event` | `ui/src/routes/create/event/+page.svelte` | `account/AccountGate`, `projects/create/CreateEvent` |
 | `/create/help-request` | `ui/src/routes/create/help-request/+page.svelte` | `account/AccountGate`, `projects/help/CreateHelpRequest` |
 | `/create/post` | `ui/src/routes/create/post/+page.svelte` | `account/AccountGate`, `projects/discussions/CreatePost` |
-| `/create/project` | `ui/src/routes/create/project/+page.svelte` | `account/AccountGate`, `projects/CreateProject` |
+| `/create/project` | `ui/src/routes/create/project/+page.svelte` | `account/AccountGate`, `projects/create/CreateProject` |
 | `/create/thread` | `ui/src/routes/create/thread/+page.svelte` | `account/AccountGate`, `projects/discussions/CreateThread` |
 | `/delete-account` | `ui/src/routes/delete-account/+page.svelte` | `account/DeleteAccountPage` |
-| `/events/[id]` | `ui/src/routes/events/[id]/+page.svelte` | `account/AccountGate`, `projects/ProjectDetail` |
+| `/events/[id]` | `ui/src/routes/events/[id]/+page.svelte` | `account/AccountGate`, `projects/detail/ProjectDetail` |
 | `/feedback` | `ui/src/routes/feedback/+page.svelte` | `account/AccountGate`, `feedback/FeedbackPage` |
 | `/feedback/[id]` | `ui/src/routes/feedback/[id]/+page.svelte` | `account/AccountGate`, `feedback/FeedbackItemPage` |
 | `/help-requests/[id]` | `ui/src/routes/help-requests/[id]/+page.svelte` | `account/AccountGate`, `projects/help/HelpRequestDetail` |
@@ -260,9 +260,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/people` | `ui/src/routes/people/+page.svelte` | `account/AccountGate`, `people/PeoplePage` |
 | `/platform` | `ui/src/routes/platform/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/posts/[id]` | `ui/src/routes/posts/[id]/+page.svelte` | `account/AccountGate`, `projects/discussions/DiscussionPage` |
-| `/profile` | `ui/src/routes/profile/+page.svelte` | `account/AccountGate`, `people/OwnProfile`, `projects/ProfileFeed` |
-| `/profile/[agent]` | `ui/src/routes/profile/[agent]/+page.svelte` | `account/AccountGate`, `people/ProfileView`, `projects/ProfileFeed` |
-| `/projects/[id]` | `ui/src/routes/projects/[id]/+page.svelte` | `account/AccountGate`, `projects/ProjectDetail` |
+| `/profile` | `ui/src/routes/profile/+page.svelte` | `account/AccountGate`, `people/OwnProfile`, `projects/feed/ProfileFeed` |
+| `/profile/[agent]` | `ui/src/routes/profile/[agent]/+page.svelte` | `account/AccountGate`, `people/ProfileView`, `projects/feed/ProfileFeed` |
+| `/projects/[id]` | `ui/src/routes/projects/[id]/+page.svelte` | `account/AccountGate`, `projects/detail/ProjectDetail` |
 | `/search` | `ui/src/routes/search/+page.svelte` | `search/SearchPage` |
 | `/settings` | `ui/src/routes/settings/+page.svelte` | `account/AccountGate`, `settings/SettingsPage` |
 | `/threads/[id]` | `ui/src/routes/threads/[id]/+page.svelte` | `account/AccountGate`, `projects/discussions/DiscussionPage` |
@@ -311,7 +311,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
 - `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
-- `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search all assets"):
+- `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
 - `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
@@ -592,7 +592,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingMoney.svelte`: A holding body's managers and money (approved mockup "Body", 3 Dec):
 - `HoldingPay.svelte`: How to pay a holding body (ADR 0139, owner 8 Dec):
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
-- `ManagersTab.svelte`: The Asset management tab of More › Assets:
+- `ManagersTab.svelte`: The Commons management tab of More › Assets:
 - `MineGiving.svelte`: Mine's second column: the holding bodies you buy for and your named donations.
 - `MineTab.svelte`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec):
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
@@ -663,50 +663,40 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProfileView.svelte`: web's profile page: hero with standing chip, and the Message and Vouch actions for others.
 - `TrustSheets.svelte`: web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm.
 
-#### `ui/src/lib/features/projects/`
-
-- `ActivityPhase.svelte`: web's Activity phase (ProductiveLifecyclePhaseFive → ActivitySchedulingPanel):
-- `ClosedSummary.svelte`: A closed project's Take part (Plan, Phase and Feedback Screens, 4):
-- `ContextPanel.svelte`: A project's or event's Details tab (Plan, Phase and Feedback Screens, 1):
-- `CreateEvent.svelte`: web's CreateEventPage: basics → audience → tags (public) or who + control (private) → location → plan (organizer-controlled) → overview. A public eve…
-- `CreateProject.svelte`: web's CreateProjectPage without its Type step (ADR 0059), in the Creating Through Plans mockup's order:
-- `DetailShare.svelte`: web's "Share +" on ProjectOverviewHeader / EventOverviewHeader.
-- `DockMore.svelte`: The joined dock's ⋯ (Detail Pages Cleanup §4):
-- `FeedFilterBar.svelte`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
-- `FeedFilterSheet.svelte`: The feed's filter sheet (Polish Pass §2, Scope Filters §1):
-- `FeedHeader.svelte`: The top of the public feed (ADR 0102): Home, Global and Region as word tabs, and one button opening a sheet with web's other four menus (audience, fi…
-- `GuestShare.svelte`: Share for someone browsing signed out: the device's share sheet, or the link copied.
-- `HomeFeedEmpty.svelte`: What Home, Global and Region say when they have nothing to show (Scope Filters mockups §2), most specific first:
-- `JoinActions.svelte`: The dock before you join (Detail Pages Cleanup §4):
-- `LinksTab.svelte`: web's DetailLinksTab for projects (Polish Pass mockups, 2026-11-16):
-- `ParticipationDock.svelte`: web's Take part dock (ProjectDetailPage's participation DetailActionDock):
-- `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
-- `PastSessions.svelte`: Past sessions under the upcoming ones (Take part option 2, owner 2026-12-02), with a software project's decisions among them.
-- `PhaseChangeSection.svelte`: web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every move (advance or close, and each return) on one sheet with t…
-- `PlanPhase.svelte`: web's ProjectLifecyclePlanPhaseContent: the plans of one plan phase, members' assessment, and the wizard to add one while that phase is current.
-- `PostedWhere.svelte`: A new proposal's "Where is it posted?" (ADR 0126):
-- `PrivateRow.svelte`: A private-community proposal's "Private to …" row (ADR 0126), and, for any space, its creator's app keeping the directory listing in step:
-- `ProfileFeed.svelte`: A person's profile feed (Profiles and Comments mockups §2):
-- `ProjectChat.svelte`: web's ProjectChatTab: the project's "# project-chat", polled while the tab is open.
-- `ProjectDetail.svelte`: web's ProjectDetailPage: Details, Participation, Chat, Links and History tabs. Events are project clones (ADR 0057), so web's EventDetailPage is this…
-- `ProjectDock.svelte`: web's Details dock: signals, Vote on edits and updates, Join, Share, and Update for members. ADR 0099: Support and Oppose are a capsule above the act…
-- `ProjectFeed.svelte`: web's PublicFeed (projects only until threads/events land):
-- `ProjectHistory.svelte`: The History tab of a project or event: its decisions, a software project's votes (ADR 0086) and, as on web, its link create and sever votes (read whe…
-- `ProposeEditSheet.svelte`: Propose edit with the space's cover and picture on top (Owner Notes Mockups §2, ADR 0117):
-- `RegionControls.svelte`: web's PublicFeed Region controls (place search, device location, radius, online list), as the top of the feed's filter sheet (Polish Pass mockups, 20…
-- `SpaceArtHeader.svelte`: A project's, service's or event's cover at the top of its page (ADR 0117), edge to edge like a profile (Details Header Mockups, B).
-- `TabPanel.svelte`: A detail tab's panel that stays mounted while hidden (its state survives switching).
-- `ValuePhase.svelte`: web's ProductiveLifecyclePhaseOne (also CollectiveServicePhaseOne):
-- `WhereShared.svelte`: Propose edit's "Where it's shared" (ADR 0126):
-
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
-- `RequestAssetSheet.svelte`: Request an asset (approved mockup "Request", 3 Dec; ADR 0136):
+- `RequestAssetSheet.svelte`: Borrow from the commons (approved mockup "Request", 3 Dec; ADR 0136):
 - `StartFundSheet.svelte`: Start a fund (approved mockup "Fund", 3 Dec; ADR 0136):
+
+#### `ui/src/lib/features/projects/create/`
+
+- `CreateEvent.svelte`: web's CreateEventPage: basics → audience → tags (public) or who + control (private) → location → plan (organizer-controlled) → overview. A public eve…
+- `CreateProject.svelte`: web's CreateProjectPage without its Type step (ADR 0059), in the Creating Through Plans mockup's order:
+
+#### `ui/src/lib/features/projects/detail/`
+
+- `ContextPanel.svelte`: A project's or event's Details tab (Plan, Phase and Feedback Screens, 1):
+- `DetailShare.svelte`: web's "Share +" on ProjectOverviewHeader / EventOverviewHeader.
+- `DockMore.svelte`: The joined dock's ⋯ (Detail Pages Cleanup §4):
+- `GuestShare.svelte`: Share for someone browsing signed out: the device's share sheet, or the link copied.
+- `JoinActions.svelte`: The dock before you join (Detail Pages Cleanup §4):
+- `LinksTab.svelte`: web's DetailLinksTab for projects (Polish Pass mockups, 2026-11-16):
+- `ParticipationDock.svelte`: web's Take part dock (ProjectDetailPage's participation DetailActionDock):
+- `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
+- `PostedWhere.svelte`: A new proposal's "Where is it posted?" (ADR 0126):
+- `PrivateRow.svelte`: A private-community proposal's "Private to …" row (ADR 0126), and, for any space, its creator's app keeping the directory listing in step:
+- `ProjectChat.svelte`: web's ProjectChatTab: the project's "# project-chat", polled while the tab is open.
+- `ProjectDetail.svelte`: web's ProjectDetailPage: Details, Participation, Chat, Links and History tabs. Events are project clones (ADR 0057), so web's EventDetailPage is this…
+- `ProjectDock.svelte`: web's Details dock: signals, Vote on edits and updates, Join, Share, and Update for members. ADR 0099: Support and Oppose are a capsule above the act…
+- `ProjectHistory.svelte`: The History tab of a project or event: its decisions, a software project's votes (ADR 0086) and, as on web, its link create and sever votes (read whe…
+- `ProposeEditSheet.svelte`: Propose edit with the space's cover and picture on top (Owner Notes Mockups §2, ADR 0117):
+- `SpaceArtHeader.svelte`: A project's, service's or event's cover at the top of its page (ADR 0117), edge to edge like a profile (Details Header Mockups, B).
+- `TabPanel.svelte`: A detail tab's panel that stays mounted while hidden (its state survives switching).
+- `WhereShared.svelte`: Propose edit's "Where it's shared" (ADR 0126):
 
 #### `ui/src/lib/features/projects/discussions/`
 
@@ -718,6 +708,16 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PostCommentView.svelte`: A post's comment opened as its own view (owner's screenshots, 2026-11-24, as on Twitter):
 - `PostHeader.svelte`: web's PostDetailPage header, laid out as the feed's post row opened up (ADR 0100):
 - `ThreadOverview.svelte`: web's ThreadOverviewPanel (ADR 0100). Detail Pages Cleanup §3: the shared header (the thread icon, the channel and "Thread · 12m"), the title, "Asked…
+
+#### `ui/src/lib/features/projects/feed/`
+
+- `FeedFilterBar.svelte`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
+- `FeedFilterSheet.svelte`: The feed's filter sheet (Polish Pass §2, Scope Filters §1):
+- `FeedHeader.svelte`: The top of the public feed (ADR 0102): Home, Global and Region as word tabs, and one button opening a sheet with web's other four menus (audience, fi…
+- `HomeFeedEmpty.svelte`: What Home, Global and Region say when they have nothing to show (Scope Filters mockups §2), most specific first:
+- `ProfileFeed.svelte`: A person's profile feed (Profiles and Comments mockups §2):
+- `ProjectFeed.svelte`: web's PublicFeed (projects only until threads/events land):
+- `RegionControls.svelte`: web's PublicFeed Region controls (place search, device location, radius, online list), as the top of the feed's filter sheet (Polish Pass mockups, 20…
 
 #### `ui/src/lib/features/projects/help/`
 
@@ -731,6 +731,15 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MemberRow.svelte`: One row of the member list (Detail Pages Cleanup §6):
 - `MembersPage.svelte`: The member list as a full page (Detail Pages Cleanup §6, v5):
 - `ProjectMembers.svelte`: The project's member page opened from somewhere other than the project (a project chat in Messages):
+
+#### `ui/src/lib/features/projects/phases/`
+
+- `ActivityPhase.svelte`: web's Activity phase (ProductiveLifecyclePhaseFive → ActivitySchedulingPanel):
+- `ClosedSummary.svelte`: A closed project's Take part (Plan, Phase and Feedback Screens, 4):
+- `PastSessions.svelte`: Past sessions under the upcoming ones (Take part option 2, owner 2026-12-02), with a software project's decisions among them.
+- `PhaseChangeSection.svelte`: web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every move (advance or close, and each return) on one sheet with t…
+- `PlanPhase.svelte`: web's ProjectLifecyclePlanPhaseContent: the plans of one plan phase, members' assessment, and the wizard to add one while that phase is current.
+- `ValuePhase.svelte`: web's ProductiveLifecyclePhaseOne (also CollectiveServicePhaseOne):
 
 #### `ui/src/lib/features/projects/qrcard/`
 

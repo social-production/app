@@ -15,16 +15,16 @@
   import { page } from '$app/state';
   import { tick } from 'svelte';
 
-  import { tellActivity } from './phaseNotice.ts';
+  import { tellActivity } from '../detail/phaseNotice.ts';
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
   import PastSessions from './PastSessions.svelte';
-  import CollectiveRequests from './requests/CollectiveRequests.svelte';
-  import { requestsDock } from './requests/requestsDock.svelte.ts';
-  import CodeAddDock from './software/CodeAddDock.svelte';
-  import SoftwarePanel from './software/SoftwarePanel.svelte';
-  import { openSoftwareLink } from './software/softwareLink.ts';
-  import SoftwareWizard from './software/SoftwareWizard.svelte';
+  import CollectiveRequests from '../requests/CollectiveRequests.svelte';
+  import { requestsDock } from '../requests/requestsDock.svelte.ts';
+  import CodeAddDock from '../software/CodeAddDock.svelte';
+  import SoftwarePanel from '../software/SoftwarePanel.svelte';
+  import { openSoftwareLink } from '../software/softwareLink.ts';
+  import SoftwareWizard from '../software/SoftwareWizard.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
 
   import '#lib/components/styles/activities.css';

@@ -26,7 +26,7 @@ import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
 import { tellDecisions } from './outcomeNotices.ts';
 import { tellMembers } from './phaseNotice.ts';
-import { SoftwareState } from './software/softwareState.svelte.ts';
+import { SoftwareState } from '../software/softwareState.svelte.ts';
 
 /** One project page: the project, its people and proposals, and the viewer's actions on it. */
 export class DetailState {

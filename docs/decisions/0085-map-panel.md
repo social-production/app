@@ -35,7 +35,7 @@ map button as a disabled stub; the shell already carries web's map-overlay CSS.
   distances on cards.
 
 ## 5b (2026-11-08)
-- **Region scope** in the feed's scope menu (`features/projects/regionState.svelte.ts`,
+- **Region scope** in the feed's scope menu (`features/projects/feed/regionState.svelte.ts`,
   `RegionControls.svelte`): web's radius, place search (sets your default place), device
   location and "Include online list"; it starts from your default place once the connection
   settles. Region rows merge with the personal rows as web's combined feed does; project

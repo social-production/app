@@ -38,8 +38,8 @@
   <input
     class="nat-search"
     type="search"
-    aria-label={t('Search assets')}
-    placeholder={t('Search {n} assets', { n: assets.length })}
+    aria-label={t('Search the commons')}
+    placeholder={t('Search {n} items', { n: assets.length })}
     value={filter.query}
     oninput={(e) => set({ query: e.currentTarget.value })}
   />
@@ -60,7 +60,7 @@
   </select>
   {#if managers.length > 1}
     <select
-      aria-label={t('Asset management project')}
+      aria-label={t('Commons management project')}
       value={filter.manager}
       onchange={(e) => set({ manager: e.currentTarget.value })}
     >
@@ -73,7 +73,7 @@
 {#if !assets.length}
   <p class="assets-soft">
     {t(
-      'Nothing held yet. Assets arrive as gifts or through funds, kept by asset management projects.',
+      'Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects.',
     )}
   </p>
 {:else if !found.length}

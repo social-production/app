@@ -8,8 +8,8 @@
   import type { EventInvite } from '#lib/services/eventInvites.ts';
   import { cachedPerson, myAgent } from '#lib/services/people.ts';
 
-  import DetailShare from '../DetailShare.svelte';
-  import type { DetailState } from '../detailState.svelte.ts';
+  import DetailShare from '../detail/DetailShare.svelte';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
   import MemberRow from './MemberRow.svelte';
   import { OrganizerActions } from './organizerActions.svelte.ts';
 
