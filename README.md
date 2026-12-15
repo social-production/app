@@ -14,6 +14,7 @@ network of desktops, Raspberry Pis and phones.
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **The Assets page lists holding bodies faster, Browse a group shows its assets as they load, the device-link scanner is styled when opened directly (PRs #483–#485, 15 Dec 2026, afternoon Melbourne).**
 - **Asset forms record in the right project, asset votes are listed and named, posts wait for their photos (PRs #477–#481, 15 Dec 2026, morning Melbourne).**
 - **Photos load with their posts and hide their details on a tap in full screen (PR #474, 15 Dec 2026, ~1:30 am Melbourne).**
 - **Back to the feed puts the card you opened at the top, and post photos seen before don't reload (PR #465, 10 Dec 2026, Melbourne).**

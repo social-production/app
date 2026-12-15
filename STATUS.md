@@ -8,6 +8,17 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, afternoon Melbourne): Assets speed, Browse a group, scanner styles live (#483–#485)
+- **Merged and live (no reset):** Browse a group in Request an asset shows the group's assets as
+  they load instead of "Nothing here can be requested yet" (#483); the device-link scanner is
+  styled when /link-device is opened directly, with a smaller frame on short phones (#484); a
+  holding body's standing reads its weekly active counts in one batch and its record once, so
+  the Assets page lists holding bodies in ~11 s instead of 16–19 s on a local seed, and the
+  manager's vote list is titled "Requests waiting for a vote" (#485).
+- **Checked:** `assets` and `asset_requests` scenarios; clippy; UI check and lint; a fresh local
+  launch seed reseeded with the demo assets end to end (the seeding helper skipped every other
+  vote; fixed in #485).
+
 ## Update (2026-12-15, morning Melbourne): asset fixes and photo wait live (#477–#481)
 - **Merged and live (no reset):** posts wait for their photos (#477); a deleted browser account's
   sign-in is refused cleanly (#479); asset forms record in the project that manages them and asset
