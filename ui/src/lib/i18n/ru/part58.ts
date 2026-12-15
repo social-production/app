@@ -228,6 +228,7 @@ export const part58: Record<string, string> = {
   'What you need': 'Что нужно',
   'Filter its assets': 'Фильтр активов',
   'Nothing here can be requested yet.': 'Здесь пока нечего запросить.',
+  'Loading its assets…': 'Загружаем его активы…',
   'How many {name}': 'Сколько: {name}',
   'A member': 'Участник',
   photo: 'фото',

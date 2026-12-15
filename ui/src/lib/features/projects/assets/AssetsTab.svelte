@@ -131,11 +131,13 @@
   );
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
-  let fundFor = $state('');
+  let fundFor = $state<{ title: string; keeper?: string }>({ title: '' });
   /** A request that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
-  const requested = (getting: Getting, what: string) =>
+  const requested = (getting: Getting, what: string, keeper: string) =>
     getting === 'Fund'
-      ? ((fundFor = t('Delivery of {what}', { what })), (sheet = 'fund'), reload++)
+      ? ((fundFor = { title: t('Delivery of {what}', { what }), keeper, useUp: true }),
+        (sheet = 'fund'),
+        reload++)
       : done();
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;

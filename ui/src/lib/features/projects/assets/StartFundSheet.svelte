@@ -22,13 +22,22 @@
     spaceTitle: string;
     /** This space is an asset management project. */
     isManager: boolean;
-    /** What to raise money for, when another sheet sent you here (a request's delivery). */
-    prefill?: string;
+    /** What to raise money for and who keeps it, when another sheet sent you here (a
+     * request's delivery goes to the group it borrows from). */
+    prefill?: { title: string; keeper?: string; useUp?: boolean };
     onClose: () => void;
     onDone: () => void;
   }
 
-  let { open, space, spaceTitle, isManager, prefill = '', onClose, onDone }: Props = $props();
+  let {
+    open,
+    space,
+    spaceTitle,
+    isManager,
+    prefill = { title: '' },
+    onClose,
+    onDone,
+  }: Props = $props();
 
   let managers = $state<Manager[] | null>(null);
   let manager = $state<string | null>(null);
@@ -42,7 +51,10 @@
   let error = $state<string>();
 
   $effect(() => {
-    if (open && prefill && !title) title = prefill;
+    if (open && prefill.title && !title) {
+      title = prefill.title;
+      if (prefill.useUp) kind = 'use';
+    }
   });
 
   $effect(() => {
@@ -54,6 +66,11 @@
       },
       (e: unknown) => (error = explain(e)),
     );
+  });
+
+  $effect(() => {
+    const keeper = prefill.keeper;
+    if (open && keeper && managers?.some((x) => x.id === keeper)) manager = keeper;
   });
 
   const chosen = $derived(managers?.find((m) => m.id === manager) ?? null);
