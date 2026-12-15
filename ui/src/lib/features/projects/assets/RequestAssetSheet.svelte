@@ -77,9 +77,10 @@
   });
 
   function choose(a: { id: string; manager: string }): void {
-    wanted = a.id;
-    manager = a.manager;
     mode = 'browse';
+    // Its group may already be open (the only one): tick it now, as nothing reloads.
+    if (manager === a.manager && assets.some((x) => x.id === a.id)) picked = { [a.id]: 1 };
+    else [wanted, manager] = [a.id, a.manager];
   }
 
   $effect(() => {
