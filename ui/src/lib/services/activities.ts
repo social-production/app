@@ -224,17 +224,3 @@ export async function checkIn(
 ): Promise<void> {
   await activities<ActionHash>(project, 'check_in', { activity: stringToHash(activity), done });
 }
-
-/** An accepted timed request becomes a booking (web's `update_service_request_status`). */
-export async function bookRequest(
-  project: ProjectRef,
-  request: { id: string; requester: string; title: string; startsAt: number; endsAt: number },
-): Promise<void> {
-  await activities<ActionHash>(project, 'book_request', {
-    request: stringToHash(request.id),
-    requester: stringToHash(request.requester),
-    title: request.title,
-    starts_at: request.startsAt,
-    ends_at: request.endsAt,
-  });
-}

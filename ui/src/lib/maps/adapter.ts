@@ -14,15 +14,7 @@ export type {
 type Factory = (navigate: (href: string) => void) => MapAdapter;
 
 const browserAdapter: Factory = (navigate) => new MapLibreAdapter(navigate);
-let factory: Factory = browserAdapter;
-
-export function setMapAdapterFactory(next: Factory): void {
-  factory = next;
-}
-
-export function resetMapAdapterFactory(): void {
-  factory = browserAdapter;
-}
+const factory: Factory = browserAdapter;
 
 export function createMapAdapter(navigate: (href: string) => void): MapAdapter {
   return factory(navigate);
