@@ -121,7 +121,13 @@
     <p>{t('Everything the network holds. Nothing here is ever sold.')}</p>
   </header>
 
-  {#if uncovered}
+  {#if bodies && !country}
+    <div class="assets-notice">
+      <b>{t('Add your home area to see whether a holding body covers it.')}</b>
+      {t('Assets and funds are held by a non-profit for the place they’re in.')}
+      <a class="assets-cta" href={resolve('/settings')}>{t('Add your home area')}</a>
+    </div>
+  {:else if uncovered}
     <div class="assets-notice">
       <b
         >{here?.known
