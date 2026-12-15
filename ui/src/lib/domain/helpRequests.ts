@@ -3,6 +3,7 @@
 import { locale, t } from '#lib/i18n/index.ts';
 import { displayZone, fromWall, wall } from './zone.ts';
 import { zoneOf } from './activityTime.ts';
+import type { NextActivity } from './nextSession.ts';
 
 export const HELP_MODE = 'help-request';
 
@@ -24,11 +25,32 @@ export function roleCounts(slots: number): { required: number; maximum: number |
 /** An activity role's slots as web shows them (0 = any number). */
 export const slotsOf = (maximum: number | null): number => maximum ?? 0;
 
-/** web's `signupSummary` on the help-request card. */
-export function signupSummary(signups: number | null, needed: number | null): string {
-  if (signups !== null && needed !== null && needed > 0)
-    return `${signups} signed up · ${needed} needed`;
-  return signups ? `${signups} signed up` : '';
+/**
+ * A help request as a feed card's next-session tile (owner, 15 Dec: "model it off the next
+ * activity"): its time, and "1 of 2 going" for the helpers. Nothing once it has ended (or
+ * started, with no end), so a past request never offers Join.
+ */
+export function helpNext(
+  id: string,
+  title: string,
+  help:
+    | { neededAt: number | null; endsAt: number | null; signupCount: number; slotsNeeded: number }
+    | undefined,
+  nowMs = Date.now(),
+): NextActivity | null {
+  if (!help?.neededAt) return null;
+  const endsAt = help.endsAt ?? help.neededAt;
+  if (endsAt / 1000 <= nowMs) return null;
+  const minimum = Math.max(help.slotsNeeded, 0);
+  return {
+    id,
+    title,
+    startsAt: help.neededAt,
+    endsAt,
+    committed: help.signupCount,
+    minimum,
+    more: 0,
+  };
 }
 
 /** A wall-clock Date (built from a typed value) as a `datetime-local` value. */

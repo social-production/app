@@ -22,11 +22,11 @@
 <div class="as-field">
   <span>{t('What you need')}</span>
   {#if (assets?.length ?? 0) > 6}
-    <input type="search" placeholder={t('Filter its assets')} bind:value={filter} />
+    <input type="search" placeholder={t('Filter its commons')} bind:value={filter} />
   {/if}
 </div>
 {#if assets === null}
-  <p class="as-sheet-note">{t('Loading its assets…')}</p>
+  <p class="as-sheet-note">{t('Loading its commons…')}</p>
 {:else if assets.length === 0}
   <p class="as-sheet-note">{t('Nothing here can be requested yet.')}</p>
 {:else}

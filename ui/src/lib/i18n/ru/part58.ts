@@ -1,16 +1,16 @@
 /** Russian for the asset screens: holding bodies, funds, requests, hand-overs (2026-12-08). */
 export const part58: Record<string, string> = {
   'No holding bodies have applied yet.': 'Пока ни один держатель не подал заявку.',
-  'At least 66% of the network supports it. Funds and assets can be tied to it.':
-    'Его поддерживают не меньше 66% сети. К нему можно привязывать фонды и активы.',
+  'At least 66% of the network supports it. Funds and commons items can be tied to it.':
+    'Его поддерживают не меньше 66% сети. К нему можно привязывать фонды и предметы общего достояния.',
   'A new application. The whole network votes, like a Platform decision.':
     'Новая заявка. Голосует вся сеть, как по решению Платформы.',
   Frozen: 'Заморожен',
-  'Support fell below 66% for too long. Its assets stay listed and must move to another approved body in the same jurisdiction.':
-    'Поддержка слишком долго была ниже 66%. Его активы остаются в списке и должны перейти к другому одобренному держателю в той же юрисдикции.',
-  'Managers · {n} assets': 'Управляющие · активов: {n}',
-  'Asset management project': 'Проект управления активами',
-  Assets: 'Активы',
+  'Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction.':
+    'Поддержка слишком долго была ниже 66%. Его предметы общего достояния остаются в списке и должны перейти к другому одобренному держателю в той же юрисдикции.',
+  'Managers · {n} commons items': 'Управляющие · предметов: {n}',
+  'Commons management project': 'Проект управления общим достоянием',
+  Commons: 'Общее достояние',
   Money: 'Деньги',
   'Every dollar belongs to one fund. No balance is kept.':
     'Каждый доллар принадлежит одному фонду. Общего баланса нет.',
@@ -19,8 +19,8 @@ export const part58: Record<string, string> = {
   'No payment details yet.': 'Платёжных данных пока нет.',
   'Money goes straight to the body’s own account. Its purchasers record each payment.':
     'Деньги идут прямо на счёт держателя. Его закупщики записывают каждый платёж.',
-  'No funds under way. Any project can start one from its Assets tab.':
-    'Сейчас фондов нет. Любой проект может открыть фонд на своей вкладке «Активы».',
+  'No funds under way. Any project can start one from its Commons tab.':
+    'Сейчас фондов нет. Любой проект может открыть фонд на своей вкладке «Общее достояние».',
   'Showing {country}, from where you are.': 'Показана страна {country}, по вашему местоположению.',
   'No guide for your country yet, so this shows the United States.':
     'Для вашей страны руководства пока нет, поэтому показаны США.',
@@ -47,11 +47,11 @@ export const part58: Record<string, string> = {
   Agreement: 'Соглашение',
   'v{n} · applied {date}': 'v{n} · заявка {date}',
   Constitution: 'Устав',
-  'Open the asset management project': 'Открыть проект управления активами',
-  'The network approved this body. Open its project to start recording assets.':
-    'Сеть одобрила этого держателя. Откройте его проект, чтобы начать учёт активов.',
-  'Once the network approves it, a purchaser opens its asset management project.':
-    'Когда сеть его одобрит, закупщик откроет проект управления активами.',
+  'Open the commons management project': 'Открыть проект управления общим достоянием',
+  'The network approved this body. Open its project to start recording the commons.':
+    'Сеть одобрила этого держателя. Откройте его проект, чтобы начать учёт общего достояния.',
+  'Once the network approves it, a purchaser opens its commons management project.':
+    'Когда сеть его одобрит, закупщик откроет проект управления общим достоянием.',
   'Purchasers · {n}': 'Закупщики · {n}',
   'They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others.':
     'Они могут тратить с его банковского счёта. Им сообщают, когда фонд собран, и они покупают вещь. Любой закупщик может добавить других.',
@@ -69,7 +69,7 @@ export const part58: Record<string, string> = {
   'Legal name': 'Юридическое название',
   'Legal form': 'Организационно-правовая форма',
   'Registration number': 'Регистрационный номер',
-  'Where it may hold assets': 'Где может владеть активами',
+  'Where it may hold the commons': 'Где может хранить общее достояние',
   'Country or region codes, comma separated: "AU" for all of Australia, "AU-VIC" for Victoria.':
     'Коды стран или регионов через запятую: «AU» — вся Австралия, «AU-VIC» — Виктория.',
   'Constitution (link)': 'Устав (ссылка)',
@@ -83,15 +83,15 @@ export const part58: Record<string, string> = {
     'Всё, чем владеет сеть. Здесь ничего никогда не продаётся.',
   'No holding body covers {place} yet.': 'Для {place} пока нет держателя.',
   'No holding body covers your area yet.': 'Для вашего района пока нет держателя.',
-  'Assets and funds need a non-profit that holds them for the network, so they can’t be added here until one is approved. You can start one: the guide walks you through it.':
-    'Активам и фондам нужна некоммерческая организация, которая владеет ими для сети, поэтому добавить их можно только после её одобрения. Вы можете создать её: руководство проведёт по шагам.',
-  'Search assets': 'Поиск активов',
-  'Search {n} assets': 'Поиск среди активов: {n}',
+  'The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it.':
+    'Общему достоянию и фондам нужна некоммерческая организация, которая владеет ими для сети, поэтому добавить их можно только после её одобрения. Вы можете создать её: руководство проведёт по шагам.',
+  'Search the commons': 'Поиск в общем достоянии',
+  'Search {n} items': 'Поиск среди предметов: {n}',
   'All types': 'Все типы',
   Status: 'Статус',
   'Any group': 'Любая группа',
-  'Nothing held yet. Assets arrive as gifts or through funds, kept by asset management projects.':
-    'Пока ничего нет. Активы появляются как подарки или через фонды, их хранят проекты управления активами.',
+  'Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects.':
+    'Пока ничего нет. Вещи попадают в общее достояние как подарки или через фонды, их хранят проекты управления общим достоянием.',
   'Nothing matches. Try another word or filter.':
     'Ничего не найдено. Попробуйте другое слово или фильтр.',
   '{from}–{to} of {n}': '{from}–{to} из {n}',
@@ -100,8 +100,8 @@ export const part58: Record<string, string> = {
   'Record a gift': 'Записать подарок',
   'Received something? Add it here with a photo. It counts once members vote it’s here.':
     'Что-то получили? Добавьте с фото. Это засчитается, когда участники подтвердят голосованием.',
-  'This project isn’t linked to an approved holding body, so it can’t take in assets.':
-    'Этот проект не связан с одобренным держателем, поэтому не может принимать активы.',
+  'This project isn’t linked to an approved holding body, so it can’t take in commons items.':
+    'Этот проект не связан с одобренным держателем, поэтому не может принимать предметы общего достояния.',
   'What it is': 'Что это',
   Kind: 'Вид',
   Counted: 'Учёт',
@@ -130,7 +130,7 @@ export const part58: Record<string, string> = {
   'Search the inventory': 'Поиск по описи',
   'Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest.':
     'Пока ничего не записано. Подарок принимает участник, и его подтверждают голосованием; остальное покупают фонды.',
-  'Request an asset': 'Запросить актив',
+  'Borrow from the commons': 'Взять из общего достояния',
   'Start a fund': 'Открыть фонд',
   'Look for what the network already has first. Requests open in Take part.':
     'Сначала поищите то, что уже есть в сети. Запросы открываются в «Участвовать».',
@@ -139,24 +139,24 @@ export const part58: Record<string, string> = {
     'Пока ничего не взято. Прежде чем покупать, поищите то, что уже есть в сети.',
   'Requests · {n}': 'Запросы · {n}',
   'Funds · {n}': 'Фонды · {n}',
-  'No funds under way. Each fund ends with a new asset kept here.':
-    'Фондов сейчас нет. Каждый фонд заканчивается новым активом, который хранится здесь.',
+  'No funds under way. Each fund ends with a new commons item kept here.':
+    'Фондов сейчас нет. Каждый фонд заканчивается новым предметом общего достояния, который хранится здесь.',
   'No funds under way.': 'Фондов сейчас нет.',
   'A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.':
     'Подарок: участник принимает его, добавляет фото, и участники подтверждают голосованием. Текущие расходы (аренда, страховка, ремонт) — это фонды, собранные по смете.',
-  'Holding bodies and the network’s assets': 'Держатели и активы сети',
-  'an asset': 'актив',
-  'Request {n} assets': 'Запросить активы: {n}',
+  'Holding bodies and the network’s commons': 'Держатели и общее достояние сети',
+  'a commons item': 'предмет общего достояния',
+  'Request {n} items': 'Взять предметы: {n}',
   'Request it': 'Запросить',
   'For {title}. Your members and the group that keeps it both vote.':
     'Для «{title}». Голосуют и ваши участники, и группа, которая его хранит.',
   'Still out past its return date': 'Не возвращено после срока',
   '{name}: due back {date} ({days} days late)': '{name}: вернуть {date} (опоздание {days} дн.)',
-  'An asset': 'Актив',
+  'A commons item': 'Предмет общего достояния',
   'You can still ask. The lenders will see this while they vote.':
     'Вы всё равно можете попросить. Те, кто даёт, увидят это при голосовании.',
-  'No asset management project is open yet: an approved holding body opens one.':
-    'Проекта управления активами пока нет: его открывает одобренный держатель.',
+  'No commons management project is open yet: an approved holding body opens one.':
+    'Проекта управления общим достоянием пока нет: его открывает одобренный держатель.',
   'How to find it': 'Как найти',
   'Choose one': 'Выберите',
   'Will they come back?': 'Вернётся ли?',
@@ -166,7 +166,7 @@ export const part58: Record<string, string> = {
     'Мы принимаем условия: пользуемся на свой риск, бережём и сообщаем о любом повреждении.',
   'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.':
     'Кто-то уже попросил это на пересекающиеся даты. Оба запроса идут на голосование; получит тот, кто пройдёт первым.',
-  'the asset management project': 'проект управления активами',
+  'the commons management project': 'проект управления общим достоянием',
   'its holding body': 'его держатель',
   'Nothing like it in the network? Raise the exact price of one item for {title}.':
     'В сети такого нет? Соберите точную цену одной вещи для «{title}».',
@@ -174,7 +174,7 @@ export const part58: Record<string, string> = {
   'Link to the price': 'Ссылка на цену',
   'Price ({currency})': 'Цена ({currency})',
   'After you use it': 'После использования',
-  'Kept by (asset management project)': 'Хранит (проект управления активами)',
+  'Kept by (commons management project)': 'Хранит (проект управления общим достоянием)',
   'Legally held by {body}': 'Юридически принадлежит: {body}',
   Deadline: 'Срок',
   'Why (optional)': 'Зачем (необязательно)',
@@ -186,8 +186,8 @@ export const part58: Record<string, string> = {
   'At {total} it waits for purchase: {holder} buys it and posts the receipt.':
     'При {total} ждёт покупки: {holder} покупает и выкладывает чек.',
   'the price': 'цену',
-  'Members approve the receipt and it joins {keeper}’s assets.':
-    'Участники одобряют чек, и вещь попадает в активы «{keeper}».',
+  'Members approve the receipt and it joins {keeper}’s commons.':
+    'Участники одобряют чек, и вещь попадает в общее достояние «{keeper}».',
   'Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund.':
     'Не успели к сроку — всем возвращают деньги. Цена выросла — участники голосуют за увеличение. Цена упала — участники решают вернуть деньги последним жертвователям или перенести разницу в другой фонд.',
   'Record the payment': 'Записать платёж',
@@ -208,8 +208,8 @@ export const part58: Record<string, string> = {
   Asset: 'Актив',
   Qty: 'Кол.',
   '{n} lent out': 'Выдано: {n}',
-  'Search all assets': 'Искать во всех активах',
-  'Looking through the network’s assets…': 'Ищем среди активов сети…',
+  'Search the whole commons': 'Искать во всём общем достоянии',
+  'Looking through the network’s commons…': 'Ищем среди общего достояния сети…',
   'Nothing on the network matches yet.': 'В сети пока ничего подходящего нет.',
   Item: 'Вещь',
   Stage: 'Этап',
@@ -220,22 +220,22 @@ export const part58: Record<string, string> = {
   'Record a payment or refund': 'Записать платёж или возврат',
   'of {total}': 'из {total}',
   'for a person': 'для человека',
-  '{n} overdue loan(s) elsewhere: a flag, not a block':
+  '{n} overdue item(s) elsewhere: a flag, not a block':
     'Просроченных займов в других местах: {n} — это отметка, не запрет',
   '{n} d': '{n} дн.',
   'Handed over': 'Передано',
   'Managed by': 'Управляет',
   'What you need': 'Что нужно',
-  'Filter its assets': 'Фильтр активов',
+  'Filter its commons': 'Фильтр общего достояния',
   'Nothing here can be requested yet.': 'Здесь пока нечего запросить.',
   'Requests waiting for a vote · {n}': 'Запросы ждут голосования · {n}',
   'No requests are waiting for a vote.': 'Ни один запрос не ждёт голосования.',
   'Add your home area to see whether a holding body covers it.':
     'Укажите свой район, чтобы узнать, есть ли там держатель.',
-  'Assets and funds are held by a non-profit for the place they’re in.':
-    'Активы и фонды хранит некоммерческая организация того места, где они находятся.',
+  'The commons and its funds are held by a non-profit for the place they’re in.':
+    'Общее достояние и фонды хранит некоммерческая организация того места, где они находятся.',
   'Add your home area': 'Указать район',
-  'Loading its assets…': 'Загружаем его активы…',
+  'Loading its commons…': 'Загружаем его общее достояние…',
   'How many {name}': 'Сколько: {name}',
   'A member': 'Участник',
   photo: 'фото',

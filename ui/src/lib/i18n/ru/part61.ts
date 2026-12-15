@@ -6,8 +6,8 @@ export const part61: Record<string, string> = {
     'Ваше имя будет в заявке, и вы отвечаете за вещь, пока её не вернут. Группа, которая её даёт, видит только «Закрытое мероприятие».',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     'Для «{title}». Как организатор вы одобряете заявку здесь; группа, которая хранит вещь, голосует.',
-  'The organizers request assets for this event.':
-    'Активы для этого мероприятия запрашивают организаторы.',
+  'The organizers borrow from the commons for this event.':
+    'Организаторы берут вещи из общего достояния для этого мероприятия.',
   'You helped': 'Вы помогли',
   Past: 'Прошло',
   'Past · {date}': 'Прошло · {date}',

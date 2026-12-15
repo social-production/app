@@ -25,7 +25,7 @@
 
   /**
    * More › Assets (ADR 0136, approved mockups "Main", "MainPhone" and "Bodies", 3 Dec): tabs for
-   * every asset, the asset management projects, the holding bodies and the funds under way, and
+   * every asset, the commons management projects, the holding bodies and the funds under way, and
    * the way to set up a body. Where no approved body covers you yet (Australia at launch), it
    * says so and points to starting one. Mine (8 Dec) is private: it opens there when you have
    * anything on it.
@@ -97,10 +97,10 @@
         ? String(mine.loans.filter((l) => l.status === 'passed' && current(l)).length)
         : '',
     },
-    { id: 'assets', label: t('Assets'), count: String(net?.assets.length ?? '') },
+    { id: 'assets', label: t('Commons'), count: String(net?.assets.length ?? '') },
     {
       id: 'managers',
-      label: t('Asset management'),
+      label: t('Commons management'),
       short: t('Managers'),
       count: String(net?.managers.length ?? ''),
     },
@@ -119,14 +119,14 @@
 
 <section class="assets-page">
   <header class="assets-head">
-    <h1>{t('Assets')}</h1>
+    <h1>{t('Commons')}</h1>
     <p>{t('Everything the network holds. Nothing here is ever sold.')}</p>
   </header>
 
   {#if bodies && !country}
     <div class="assets-notice">
       <b>{t('Add your home area to see whether a holding body covers it.')}</b>
-      {t('Assets and funds are held by a non-profit for the place they’re in.')}
+      {t('The commons and its funds are held by a non-profit for the place they’re in.')}
       <a class="assets-cta" href={resolve('/settings')}>{t('Add your home area')}</a>
     </div>
   {:else if uncovered}
@@ -137,13 +137,13 @@
           : t('No holding body covers your area yet.')}</b
       >
       {t(
-        'Assets and funds need a non-profit that holds them for the network, so they can’t be added here until one is approved. You can start one: the guide walks you through it.',
+        'The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it.',
       )}
       <a class="assets-cta" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
     </div>
   {/if}
 
-  <div class="nat-tabs" role="tablist" aria-label={t('Assets')}>
+  <div class="nat-tabs" role="tablist" aria-label={t('Commons')}>
     {#each tabs as x (x.id)}
       <button
         type="button"

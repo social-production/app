@@ -86,7 +86,7 @@
   open={!!confirming}
   title={t('Make it public?')}
   body={t(
-    "Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and shared assets. Members vote on it like any edit (66%). A public proposal can never become private again.",
+    "Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again.",
   )}
   confirmLabel={t('Propose going public')}
   onSettle={(yes) => {

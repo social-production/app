@@ -163,7 +163,7 @@
           <a
             class:active-link={p.isActive('/assets')}
             class="utility-link"
-            href={resolve('/assets')}>{t('Assets')}</a
+            href={resolve('/assets')}>{t('Commons')}</a
           >
         {/if}
         <a class:active-link={p.isActive('/about')} class="utility-link" href={resolve('/about')}

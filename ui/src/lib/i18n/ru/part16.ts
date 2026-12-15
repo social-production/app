@@ -10,7 +10,7 @@ export const part16: Record<string, Entry> = {
   Active: 'Активно',
   'Add a location': 'Добавить место',
   Approved: 'Одобрено',
-  'Asset management': 'Управление ресурсами',
+  'Commons management': 'Управление общим достоянием',
   Managers: 'Управляющие',
   Holders: 'Держатели',
   'Calendar and direct': 'Календарь и напрямую',
