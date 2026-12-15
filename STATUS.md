@@ -8,6 +8,16 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, evening Melbourne): Assets ~3 s, home-area notice, loading screen, steady feed, type sizes (#487–#489)
+- #487: Assets asks you to add your home area before saying whether a holding body covers it.
+- #488: holding bodies list in ~3 s (one standing read for every marker, one bodies read, manager
+  reads side by side). The network-wide asset lists still take ~11 s (project-side tally).
+- #489: the loading screen is the breathing logo, name and dots only; the home feed shows cards
+  only once its whole load is in, so the top doesn't reshuffle on open; Type size has Small,
+  Medium, Large, Larger and Largest and scales every text size (PostCSS step in `ui/vite.config.ts`).
+- Checked: UI check/lint/sizes/boundaries, 390 px feed at Medium and Largest, live smoke after the
+  seed redeploy (17 cards, 0 errors). All three are also on `claude/launch-dna`.
+
 ## Update (2026-12-15, afternoon Melbourne): Assets speed, Browse a group, scanner styles live (#483–#485)
 - **Merged and live (no reset):** Browse a group in Request an asset shows the group's assets as
   they load instead of "Nothing here can be requested yet" (#483); the device-link scanner is
