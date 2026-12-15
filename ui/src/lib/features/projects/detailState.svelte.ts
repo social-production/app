@@ -139,16 +139,16 @@ export class DetailState {
       [project, proposals, plans, values] = await this.read();
     }
     [project, this.#held] = overHeld(project, this.#held);
-    const members = await Promise.all(project.members.map(getPerson));
     if (this.viewerVotes === null && project.amMember) void this.loadViewer();
+    // The page shows as soon as the project is read; members' names fill in after.
     this.project = project;
-    this.members = members;
     this.proposals = proposals;
     this.plans = plans;
     this.values = values;
     this.error = undefined;
     tellDecisions(this, settled, settled.length > 0);
     if (isSoftwareProject(project.charter)) void this.software.load();
+    const members = (this.members = await Promise.all(project.members.map(getPerson)));
     const keys = [
       project.creator,
       ...proposals.map((p) => p.author),
