@@ -6362,6 +6362,8 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "serde",
+ "serde_bytes",
+ "serde_json",
 ]
 
 [[package]]
@@ -8075,6 +8077,28 @@ dependencies = [
  "libc",
  "mach2 0.4.3",
  "windows-sys 0.52.0",
+]
+
+[[package]]
+name = "relays"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "migrate_origin",
+ "relays_integrity",
+ "serde",
+ "sp_asset",
+ "sp_governance",
+]
+
+[[package]]
+name = "relays_integrity"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "migrate_proof",
+ "serde",
 ]
 
 [[package]]

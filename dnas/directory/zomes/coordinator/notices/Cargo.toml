@@ -1,6 +1,6 @@
 [package]
 name = "notices"
-description = "Notices coordinator zome: tell people about a new card as it happens (ADR 0108)."
+description = "Notices coordinator zome: tell people about a new card as it happens (ADR 0108), and hand it to their push relays (ADR 0150)."
 edition.workspace = true
 license.workspace = true
 version.workspace = true
@@ -11,6 +11,8 @@ crate-type = ["cdylib", "rlib"]
 [dependencies]
 hdk = { workspace = true }
 serde = { workspace = true }
+serde_json = { workspace = true }
+serde_bytes = "0.11"
 
 [lints]
 workspace = true
