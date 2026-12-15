@@ -1,7 +1,7 @@
 <script lang="ts">
   import AccountGate from '#lib/features/account/AccountGate.svelte';
   import ProfileView from '#lib/features/people/ProfileView.svelte';
-  import ProfileFeed from '#lib/features/projects/ProfileFeed.svelte';
+  import ProfileFeed from '#lib/features/projects/feed/ProfileFeed.svelte';
 
   import { page } from '$app/state';
 </script>

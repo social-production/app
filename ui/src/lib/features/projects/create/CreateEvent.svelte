@@ -10,8 +10,8 @@
   import PeoplePicker from '#lib/components/create/PeoplePicker.svelte';
   import PolicyNotice from '#lib/components/create/PolicyNotice.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
-  import ScopeSheetArt from './scopes/ScopeSheetArt.svelte';
-  import ScopeTagsStep from './scopes/ScopeTagsStep.svelte';
+  import ScopeSheetArt from '../scopes/ScopeSheetArt.svelte';
+  import ScopeTagsStep from '../scopes/ScopeTagsStep.svelte';
   import { EventCreateState } from './eventCreateState.svelte.ts';
   import type { EventAudience } from '#lib/domain/projects.ts';
   import { tagCounts } from '#lib/domain/scopes.ts';

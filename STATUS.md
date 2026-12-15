@@ -162,7 +162,7 @@ Live smoke after the seed redeploy: 17 cards, 0 errors. Main is merged into `cla
 - Dock: Take part's icon cells (Phase ▾, +) were `flex: 1 1 0` and collapsed to 23px in the fit-content capsule; now a fixed 64px cell (checked at 390 light/dark). The log-in fix was checked too: after the same requests test the seed logged "skipped a cell that would not take a grant" and both founders logged in.
 
 ## Update (2026-12-09, evening Melbourne): owner's 9 Dec UX list, quick fixes (`claude/ux-list-9dec`, no reset)
-- Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feedKeep.svelte.ts`) so back returns to the same cards and place.
+- Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feed/feedKeep.svelte.ts`) so back returns to the same cards and place.
 - Checked: svelte-check, lint, sizes, boundaries, ux-map; filter sheet, map capsule and sign-up at 390px light/dark against a preview without a seed. Not checked live: the link badge, back-to-feed and the dock on rails (need a seed with data).
 - **Not done:** changing a vote needs an integrity change (votes are final, ADR 0033): it rides on the launch reset. Notification icon: web push already sets it; the desktop app's OS notifications don't, waiting on the owner saying which device. Mockup still to make: service requests + "+" always centred, empty requests, docks without the back button, QR device linking (both flows).
 
@@ -3167,7 +3167,7 @@ When CI is green: merge, smoke live `collective-requests.mjs` and `shell.mjs`, u
   whole request's. The card opens web's generic vote sheet (label Link/Sever, the other
   project's title, both sides' "Title: 50% · 1 yes / 0 no" lines, why). `domain/linkHistory.ts`
   builds them as `Software`-shaped proposals, like the software votes; the new
-  `features/projects/ProjectHistory.svelte` reads them with `LinksState` when the tab opens
+  `features/projects/detail/ProjectHistory.svelte` reads them with `LinksState` when the tab opens
   (the same reads as the Links tab) and casts a link vote on this project's half.
   `LinksState` now names the proposers of active and historical links too.
 - **Checked:** `npm run check -w ui` (0), `npm run lint -w ui`, boundaries, sizes. Against a
@@ -3751,7 +3751,7 @@ Branch `claude/social-production-handoff-dsam61`. **UI only.**
 
 ## Done 2026-11-04: web's "Share +" on project and event pages, and share notifications, PR #94 merged 07:33 UTC (6:33 pm Melbourne), live ~07:45 UTC
 Branch `claude/social-production-handoff-dsam61`. **UI only, no DNA change.**
-- `features/projects/DetailShare.svelte` in `ProjectDock` after the votes, as web's
+- `features/projects/detail/DetailShare.svelte` in `ProjectDock` after the votes, as web's
   `ProjectOverviewHeader`/`EventOverviewHeader` place it: projects show it to anyone signed in
   (web's `viewerCanShare`) and refuse non-members on Send with web-backend's "Only project
   members can perform this action"; public events show it to members; private events to
@@ -3972,7 +3972,7 @@ web-backend's home feed (`services/feeds/builder.py`, `selects.py`): items tagge
 channel or community you joined, plus `private_community` events of communities you're in.
 - **Gateway (no DNA change):** `/index/projects?tag=` takes several tags, comma-separated (any
   of them; `TAGS_MAX` 500); `Index::page` takes `tags: &[&str]` (unit test covers two tags).
-- **UI:** `features/projects/homeFeedState.svelte.ts`: on Home, `myScopes()` → the public
+- **UI:** `features/projects/feed/homeFeedState.svelte.ts`: on Home, `myScopes()` → the public
   scopes' tags go to the index; private communities' events come from `communityEventCards`
   (filtered by the search box, not by the time window) and join the public rows.
 - **Tests:** `tests/e2e/closed-communities.mjs` now ends with two seeing the community event
@@ -4598,7 +4598,7 @@ STATUS Next (M5a leftovers). **No zome change** (gateway + UI), so merging reset
 - **Home scope (ADR 0055):** web's scope menu (Home / Global; Region waits on M6) and audience
   menu (Following only / Following + popular, signed in), with web's `combineFeeds` default
   on. Home = joined channels/communities (none until M5d) merged with the projects of people
-  you follow (`domain/homeFeed.ts` `mergeHomeFeed`, `features/projects/homeFeedState.svelte.ts`).
+  you follow (`domain/homeFeed.ts` `mergeHomeFeed`, `features/projects/feed/homeFeedState.svelte.ts`).
   Personal rows use web's `PersonalActivityCard` + `PersonalFeedIdentity` (new, styles via
   PORTS), and so does the profile feed. Gateway: `/index/projects?creator=` takes a
   comma-separated list (≤500). Scope/audience kept per device (`sp_feed_scope`,
@@ -5104,7 +5104,7 @@ web's Links tab (ADR 0042, `docs/plans/M3-governance.md` "M3e"), ported from web
   `Proposal.membership` is now optional). Each project votes on its half under its own rules;
   the link is active once both pass. Severing works the same way, from either side.
 - `governance` zome: `propose` (link halves), `link_sides`, `list_links(others)`; pairing rules in
-  `sp_governance::links`. UI: `features/projects/LinksTab.svelte`, `components/links/*`,
+  `sp_governance::links`. UI: `features/projects/detail/LinksTab.svelte`, `components/links/*`,
   `services/links.ts`, `styles/links.css` (PORTS).
 - **Integrity change**: merging resets projects again (people stay).
 - Also fixed: two reads of a project not opened before (the Links tab reads a linked project's

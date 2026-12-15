@@ -6,7 +6,7 @@
   import ValueCard from '#lib/components/values/ValueCard.svelte';
   import { sortValuesForRating, type Importance } from '#lib/domain/values.ts';
 
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { DetailState } from '../detail/detailState.svelte.ts';
 
   import '#lib/components/styles/plans.css';
   import '#lib/components/styles/values.css';

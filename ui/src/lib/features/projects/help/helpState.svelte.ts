@@ -5,8 +5,8 @@ import { commitToRole, helpActivity } from '#lib/services/helpRequests.ts';
 import { getPerson } from '#lib/services/people.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
-import { overHeld, withSignal, type HeldSignal } from '../heldSignal.ts';
-import { ModerationLoader } from '../moderationState.svelte.ts';
+import { overHeld, withSignal, type HeldSignal } from '../detail/heldSignal.ts';
+import { ModerationLoader } from '../detail/moderationState.svelte.ts';
 
 /** One help request page (web's HelpRequestPageData): the space, its activity and names. */
 export class HelpState {
