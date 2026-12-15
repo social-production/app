@@ -52,9 +52,9 @@
 <PinOnMapSheet
   {open}
   start={start ?? guess}
-  onUse={(spot) => {
+  onUse={(spot, named) => {
     open = false;
-    onPlace(pinnedPlace(value, spot, t('Pinned spot')));
+    onPlace(pinnedPlace(value, spot, named, t('Pinned spot')));
   }}
   onClose={() => (open = false)}
 />
