@@ -106,7 +106,6 @@
         <div class="fact">
           <dt>{t('Repository')}</dt>
           <dd>
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external link -->
             <a href={external(plan.repository_url)} rel="noreferrer" target="_blank"
               >{plan.repository_url}</a
             >

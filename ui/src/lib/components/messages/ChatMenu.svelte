@@ -65,7 +65,6 @@
 
 {#snippet entry(item: ChatMenuItem)}
   {#if item.href}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- callers resolve it -->
     <a role="menuitem" href={item.href} onclick={onClose}
       >{#if item.icon}<ToolbarIcon name={item.icon} />{/if}{t(item.label)}</a
     >

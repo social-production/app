@@ -13,7 +13,6 @@ export function startPhonePush(): () => void {
   const tick = (): void => {
     void registerPhone().catch(() => false);
     const link = takePhoneLink();
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- links come from our own notices
     if (link?.startsWith('/')) void goto(link);
   };
   tick();

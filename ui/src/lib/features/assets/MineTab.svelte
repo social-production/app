@@ -51,11 +51,9 @@
       {#each list as l (l.request)}
         <tr>
           <td>
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
             <a class="assets-link" href={href(l)}><b>{name(l)}</b></a>
             <small>{forWho(l)} · {dates(l)}</small>
             {#if action}
-              <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
               <a class="mine-act" href={href(l)}>{t('Hand-over')}</a>
             {/if}
           </td>
@@ -95,7 +93,6 @@
     <div class="mine-overdue">
       <b>{t('{n} overdue · {name}', { n: overdue.length, name: name(first) })}</b>
       {t('Your next requests show this as a flag; nothing is blocked.')}
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved above -->
       <a class="mine-act" href={href(first)}>{t('Open its hand-over')}</a>
     </div>
   {/if}

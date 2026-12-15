@@ -16,7 +16,6 @@
   let { open, signInHref, onClose }: Props = $props();
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- the href arrives resolved -->
 <OverlaySheet
   {open}
   title={t('Sign in to create')}

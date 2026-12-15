@@ -47,6 +47,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | How a feed card looks | `ui/src/lib/components/cards/` (`ProjectCard`, `EventCard`, `HelpRequestCard`, `ThreadCard`, `PersonalPostCard`, …) |
 | What the home feed shows | `features/projects/feed/` (`homeFeedState`, `FeedFilterBar`); the index it reads is `services/archive` |
 | A project or event page | `features/projects/detail/ProjectDetail.svelte` and its tabs in the same folder |
+| Where a link into a project lands (`?tab=`, `?comment=`, votes, link requests) | `features/projects/detail/detailLinks.ts` |
 | The bottom dock on a project | `features/projects/detail/ProjectDock.svelte` |
 | Proposal / Plan / Activity phase panels | `features/projects/phases/` |
 | Creating a project or event | `features/projects/create/` |

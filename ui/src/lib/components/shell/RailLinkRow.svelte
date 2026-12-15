@@ -19,14 +19,11 @@
   let { href, icon, label, active = false, imageUrl = null, trailing, onclick }: Props = $props();
 </script>
 
-<!-- eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname) -->
 <a class="rail-link-row" class:active {href} {onclick}>
   <span class="rail-glyph" data-icon={icon}><ScopeGlyph {icon} {imageUrl} /></span>
   <span class="label">{t(label)}</span>
   <span class="trailing">{@render trailing?.()}</span>
 </a>
-
-<!-- eslint-enable svelte/no-navigation-without-resolve -->
 
 <style>
   /* A soft square glyph (Plan, Phase and Feedback Screens, 5): # for a channel, people for

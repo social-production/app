@@ -56,7 +56,6 @@
     if (id === 'why') next.searchParams.delete('section');
     else next.searchParams.set('section', id);
     // A new tab starts at its top (owner, 2026-12-03).
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- this page's own path
     void goto(`${next.pathname}${next.search}`, { replace: true, reset: false }).then(() =>
       window.scrollTo({ top: 0 }),
     );

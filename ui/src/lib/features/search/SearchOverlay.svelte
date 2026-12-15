@@ -99,7 +99,6 @@
   function go(href: string, remember: string): void {
     rememberSearch(remember);
     close();
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the app's own paths
     void goto(href);
   }
 

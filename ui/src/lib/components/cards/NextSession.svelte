@@ -22,7 +22,6 @@
   );
 </script>
 
-<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the card's resolved page -->
 <a class="next-session" href={link}>
   <span class="next-tile" aria-hidden="true"><small>{tile.weekday}</small><b>{tile.day}</b></span>
   <span class="next-copy">

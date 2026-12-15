@@ -19,6 +19,7 @@
 
   import AssetsTab from '../assets/AssetsTab.svelte';
   import ContextPanel from './ContextPanel.svelte';
+  import { detailLink } from './detailLinks.ts';
   import { DetailState } from './detailState.svelte.ts';
   import LinksTab from './LinksTab.svelte';
   import MembersPage from '../members/MembersPage.svelte';
@@ -54,27 +55,12 @@
   $effect(() => {
     void moderation.load();
   });
-  // web's links into a project: `?tab=…`, `?comment=…` (the chat), `?open=vote&voteTarget=…`,
-  // `?activity=…` (the Take part tab, ADR 0056) and `?linkRequest=…` (the Links tab).
-  const params = page.url.searchParams;
-  const voteLink = params.get('open') === 'vote' ? params.get('voteTarget') : null;
-  // web votes on edits and updates in the Details tab's dock, on the rest in Take part's;
-  // a plan's vote opens that plan's sheet.
-  const detailsVote = ['edit', 'update'].includes(params.get('voteKind') ?? '');
-  const planVote = params.get('voteKind') === 'plan' ? voteLink : null;
-  const linkRequest = params.get('linkRequest');
-  let commentLink = $state(params.get('comment'));
-  let tab = $state<DetailTabId>(
-    params.get('comment')
-      ? 'chat'
-      : voteLink && detailsVote
-        ? 'context'
-        : voteLink || params.get('activity')
-          ? 'participation'
-          : linkRequest
-            ? 'links'
-            : tabFromParam(params.get('tab')),
+  // Where a link into this page lands: tab, vote, comment or link request (detailLinks.ts).
+  const { voteLink, detailsVote, planVote, linkRequest, ...landing } = detailLink(
+    page.url.searchParams,
   );
+  let commentLink = $state(landing.comment);
+  let tab = $state<DetailTabId>(landing.tab);
   let sheet = $state<'members' | 'edit' | 'update' | null>(null);
   let compact = $state(false);
   // As on web, the chat mounts (and starts polling) the first time its tab opens.
@@ -128,11 +114,6 @@
     };
   });
 
-  function tabFromParam(value: string | null): DetailTabId {
-    const tabs: DetailTabId[] = ['participation', 'assets', 'chat', 'links', 'history'];
-    return tabs.find((t) => t === value) ?? 'context';
-  }
-
   /** web's clearVoteLink: a vote opened from a link drops the link once its sheet closes. */
   function clearVoteLink(): void {
     dropParams(['open', 'voteKind', 'voteTarget', 'assess']);
@@ -148,7 +129,6 @@
   function dropParams(keys: string[]): void {
     const url = new URL(window.location.href);
     for (const key of keys) url.searchParams.delete(key);
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the current page's own path
     void goto(`${url.pathname}${url.search}${url.hash}`, { replace: true, reset: false });
   }
 

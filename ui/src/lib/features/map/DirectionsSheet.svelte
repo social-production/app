@@ -43,7 +43,6 @@
   <ul class="directions-list">
     {#each apps as app (app.id)}
       <li>
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an outside app -->
         <a href={app.href} target="_blank" rel="noopener noreferrer" onclick={onClose}>
           <span class="directions-mark" style={`--app: ${TONES[app.id]}`} aria-hidden="true">
             {#if app.id === 'phone'}

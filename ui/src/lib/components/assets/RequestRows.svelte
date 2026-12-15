@@ -57,7 +57,6 @@
         </td>
         <td class="num">
           {#if r.status === 'open'}
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the caller resolves it -->
             <a class="assets-link" href={voteHref(r.id)} data-sveltekit-reload>{t('Vote')}</a>
           {:else if r.state && LOAN_STATES[r.state]}
             <span class="as-st {TONE[r.state] ?? ''}"

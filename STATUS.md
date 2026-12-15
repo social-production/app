@@ -39,6 +39,11 @@ and continue from Next."
 - Checked: UI check/lint/sizes/boundaries, clippy on gateway + native, `relays` scenario (2 tests)
   on the relay branch. Not done: phone native receivers (need Firebase/Apple accounts); real
   FCM/APNs delivery.
+## Update (2026-12-16, early Melbourne): #500–#506 live
+- Live after #506: seed up, 2 of 11 hosted apps enabled (the rest asleep), feed 18 cards, 0 errors.
+- #500's workflow deleted the merged branches (19 left, most with open work); it runs on every merge.
+- Push relays (ADR 0150) are built on `claude/launch-dna` (see its STATUS); phone native receivers
+  wait on the owner's Firebase and Apple accounts.
 
 ## Update (2026-12-15, late Melbourne): owner's 15 Dec list, speed, README, clean-up (#493–#498)
 Owner's calls on the walkthrough questions: keep the Assets tab for meetups; no "Join" word on

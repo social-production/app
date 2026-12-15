@@ -149,7 +149,6 @@
       {#if found.kind === 'link'}
         <p class="qr-found-note">{t('This code links outside Social Production.')}</p>
         <p class="qr-found-text">{found.url}</p>
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- external link -->
         <a class="qr-found-open" href={found.url} target="_blank" rel="noopener noreferrer"
           >{t('Open link')}</a
         >

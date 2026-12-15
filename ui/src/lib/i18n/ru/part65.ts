@@ -76,4 +76,18 @@ export const part65: Record<string, string> = {
   'Use UnifiedPush': 'Использовать UnifiedPush',
   'Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service.':
     'Будить этот телефон через ваше приложение UnifiedPush (например, ntfy) вместо сервиса Google.',
+  'Use “{name}” as the place name': 'Использовать «{name}» как название места',
+  '{name} joined the group.': '{name} теперь в группе.',
+  'Could not add them.': 'Не удалось добавить.',
+  'Group photo updated.': 'Фото группы обновлено.',
+  'Could not save it.': 'Не удалось сохранить.',
+  '{name} manages the group too.': '{name} тоже управляет группой.',
+  '{name} no longer manages it.': '{name} больше не управляет группой.',
+  'Could not change that.': 'Не удалось изменить.',
+  'Group name updated.': 'Название группы обновлено.',
+  'Could not rename it.': 'Не удалось переименовать.',
+  'You left the group.': 'Вы вышли из группы.',
+  'Could not leave.': 'Не удалось выйти.',
+  '{name} was removed from the group.': '{name} удалён(а) из группы.',
+  'Could not remove them.': 'Не удалось удалить.',
 };

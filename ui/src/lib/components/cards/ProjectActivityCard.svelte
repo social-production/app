@@ -23,7 +23,6 @@
     {#if item.parentTitle}
       <p class="parent-title">{item.parentTitle}</p>
     {/if}
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- href arrives resolved (ResolvedPathname) -->
     <a class="title" data-sveltekit-preload-data="hover" {href}>{item.title}</a>
     {#if schedule}
       <p class="detail-row time">{schedule}</p>

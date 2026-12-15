@@ -55,7 +55,6 @@
     {:else}
       {#each filtered as tag (tag.tag)}
         {@const icon = tagIcon(tag)}
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- tagHref resolves -->
         <a class="scope-row" href={tagHref(tag)} onclick={onClose}>
           <span class="scope-icon">
             {#if icon}<ScopeGlyph {icon} size="md" imageUrl={pictureOf?.(tag.slug) ?? null} />{/if}

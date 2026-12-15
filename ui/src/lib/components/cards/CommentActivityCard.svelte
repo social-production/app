@@ -47,7 +47,6 @@
 
 <div class="comment-activity-card thread-reply">
   <FeedSurface {href} tone="personal" accent={null}>
-    <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- spaceHref resolves it -->
     <a class="comment-parent" href={space}>
       <span class="comment-parent-col">
         <span class="comment-quote-glyph"
@@ -99,7 +98,6 @@
             />
           </div>
         {:else if chat}
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- built from spaceHref -->
           <a class="comment-open-chat" {href}><ToolbarIcon name="message" />{t('Open in chat')}</a>
         {/if}
       </div>

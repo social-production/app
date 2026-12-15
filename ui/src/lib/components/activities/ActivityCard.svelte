@@ -169,7 +169,6 @@
       </p>
       {#if place}
         {#if !a.online && a.place}
-          <!-- eslint-disable svelte/no-navigation-without-resolve -- an outside map -->
           <a
             class="sheet-place sheet-line map-link"
             href={mapHref}
@@ -178,7 +177,6 @@
             rel="noopener noreferrer"
             onclick={showOnMap}><ToolbarIcon name="map-pin" /><span>{place}</span></a
           >
-          <!-- eslint-enable svelte/no-navigation-without-resolve -->
         {:else}
           <p class="sheet-place sheet-line">
             <ToolbarIcon name={a.online ? 'globe' : 'map-pin'} /><span>{place}</span>
@@ -186,7 +184,6 @@
         {/if}
       {/if}
       {#if a.online && a.meetingUrl}
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- an outside meeting -->
         <a class="meeting-link" href={a.meetingUrl} target="_blank" rel="noopener noreferrer"
           >{t('Join meeting')}</a
         >
@@ -224,7 +221,6 @@
           <ToolbarIcon name="link" />{copied ? t('Link copied') : t('Share activity')}
         </button>
         {#if !a.online && a.place}
-          <!-- eslint-disable svelte/no-navigation-without-resolve -- an outside map -->
           <a
             class="sheet-pill"
             href={mapHref}
@@ -232,7 +228,6 @@
             rel="noopener noreferrer"
             onclick={showOnMap}><ToolbarIcon name="map-pin" />{t('Show on map')}</a
           >
-          <!-- eslint-enable svelte/no-navigation-without-resolve -->
         {/if}
       </div>
     </div>

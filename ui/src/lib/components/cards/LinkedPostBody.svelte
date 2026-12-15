@@ -19,7 +19,6 @@
   >
     {#each segments as segment, i (i)}
       {#if segment.kind === 'link'}
-        <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a link written in the post -->
         <a class="linked-subject" href={segment.href}>{segment.value}</a>
       {:else}{segment.value}{/if}
     {/each}

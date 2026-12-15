@@ -65,12 +65,10 @@
 
   function submit(event: SubmitEvent): void {
     event.preventDefault();
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- built from resolve('/search')
     void goto(searchHref(draft.trim(), type));
   }
 
   function open(href: string): void {
-    // eslint-disable-next-line svelte/no-navigation-without-resolve -- the app's own paths
     void goto(href);
   }
 </script>
@@ -119,7 +117,6 @@
         </p>
         <div class="chip-row">
           {#each suggestedQueries as chip (chip)}
-            <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- built from resolve('/search') -->
             <a class="query-chip" href={searchHref(chip, type)}>{chip}</a>
           {/each}
         </div>
@@ -135,7 +132,6 @@
         />
       {:else if query.trim()}
         {#each results as result (result.id)}
-          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the app's own paths -->
           <a class="result-card" class:person={result.kind === 'profile'} href={result.href}>
             {#if result.kind === 'profile'}<AvatarBadge
                 size="md"

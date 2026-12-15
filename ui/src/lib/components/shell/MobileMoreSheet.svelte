@@ -69,7 +69,6 @@
     ></button>
 
     <div class="more-panel float-panel" role="dialog" aria-modal="true" aria-label={t('More menu')}>
-      <!-- eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname) -->
       {#if viewer}
         <a
           class:active-link={isActive(viewer.href)}
@@ -210,7 +209,6 @@
         <span>{t('About')}</span>
       </a>
       <LanguagePicker />
-      <!-- eslint-enable svelte/no-navigation-without-resolve -->
       <div class="float-panel-sep"></div>
       <div class="more-panel-theme" role="radiogroup" aria-label={t('Theme')}>
         {#each THEMES as [value, label] (value)}

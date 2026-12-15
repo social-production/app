@@ -94,7 +94,6 @@
         <b>{t('We deliver it')}</b>
         <small>{t('Plan a drop-off activity. Whoever takes its role takes it over.')}</small>
       </button>
-      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- built from resolve('/search') -->
       <a class="batch-opt" class:on={to.service} href={findService()}>
         <b>{t('Ask a delivery service')}</b>
         <small>{t('Find a delivery service and request a pick-up from its page.')}</small>
