@@ -60,7 +60,11 @@ sends one small request per notice, and many relays share the load).
   relay (keys in `push-relay.json`), browser registration and the service worker opening sealed
   copies, the Network page's relay list with votes and the desktop's apply and keys panel.
 - Browser accounts with push on now sleep like the rest (ADR 0149).
-- Not built yet: the phone apps' native receivers (Android FCM and UnifiedPush, the iPhone's
-  notification extension, PushKit and CallKit). They need the owner's Firebase and Apple
-  accounts to test; the network side is ready for them.
+- Android receivers built (16 Dec): Google push (FCM) and UnifiedPush services open sealed
+  notices with the device's own key (lazysodium) and show them; calls ring a full-screen call
+  notification for 30 s. The app registers its token with its relay through the web view
+  (`SpPush` bridge), and Settings › Notifications offers "Use UnifiedPush". CI compiles it; it
+  needs the owner's Firebase project (`FCM_*` secrets) to deliver.
+- Not built yet: the iPhone's notification extension, PushKit and CallKit. They need the
+  owner's Apple account; the network side is ready for them.
 

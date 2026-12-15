@@ -8,6 +8,17 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-16, ~3:30 am Melbourne): Android push merged into the launch branch; clean-up live
+- `claude/phone-push` merged into `claude/launch-dna`: Android receives relay pushes (FCM or
+  UnifiedPush), opens sealed notices on the phone and rings calls full screen (ADR 0150). The
+  phones workflow compiled it (Android green); the iPhone job was cancelled waiting for a Mac, not
+  by our code. Real delivery needs the owner's Firebase project (`FCM_*` secrets).
+- `relays`, `notices` and `migrate_carry_archivist` scenarios pass on the launch branch.
+- Live: #508 (group sheet and place picker split, their messages translated) and #509 (project
+  types code split). Smoke: 18 feed cards, no errors.
+- `tests/e2e/readme-shots.mjs` (launch branch) takes the README walkthrough pictures on a local
+  seed; the README rewrite goes to main with them.
+
 ## Update (2026-12-16, early Melbourne): push relays merged into the launch branch
 - `claude/push-relays` (ADR 0150) merged into `claude/launch-dna`, with main (#500–#506) merged
   first. Main's folder restructure moved files: `JoinFirst.svelte` and `takePartAdds.ts` now live
