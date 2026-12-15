@@ -46,6 +46,8 @@ export class ActivitiesState {
   activities = $state<Activity[]>([]);
   names = $state<Record<string, string>>({});
   loaded = $state(false);
+  /** A role a non-member tapped Join on, waiting for "Join the project first?" (2026-12-15). */
+  joinFirst = $state<{ activity: string; role: number } | null>(null);
   error = $state('');
   composing = $state(false);
   /** The Activity phase's tab (ADR 0102): upcoming activities, or past ones. */
