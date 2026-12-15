@@ -254,12 +254,12 @@ await takePart(ann);
 const thursday = new Date();
 thursday.setDate(thursday.getDate() + 1);
 while (thursday.getDay() !== 4) thursday.setDate(thursday.getDate() + 1);
+// The week strip names each day by its date ("2026-12-17, 3 activities").
+const iso = `${thursday.getFullYear()}-${String(thursday.getMonth() + 1).padStart(2, "0")}-${String(thursday.getDate()).padStart(2, "0")}`;
 await ann
-  .getByRole("button", {
-    name: new RegExp(`Thursday.*\\b${thursday.getDate()}\\b`),
-  })
+  .getByRole("button", { name: new RegExp(`^${iso}`) })
   .first()
-  .click();
+  .click({ timeout: 120_000 });
 await ann
   .locator(".activity-card, .agenda-row", { hasText: "Hand-out" })
   .first()
