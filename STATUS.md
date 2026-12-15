@@ -8,6 +8,12 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-16, early Melbourne): #500–#506 live
+- Live after #506: seed up, 2 of 11 hosted apps enabled (the rest asleep), feed 18 cards, 0 errors.
+- #500's workflow deleted the merged branches (19 left, most with open work); it runs on every merge.
+- Push relays (ADR 0150) are built on `claude/launch-dna` (see its STATUS); phone native receivers
+  wait on the owner's Firebase and Apple accounts.
+
 ## Update (2026-12-15, late Melbourne): owner's 15 Dec list, speed, README, clean-up (#493–#498)
 Owner's calls on the walkthrough questions: keep the Assets tab for meetups; no "Join" word on
 the button; tapping Joined asks to leave; everyone sees Join on a role but must be a member to
