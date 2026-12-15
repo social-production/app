@@ -130,10 +130,20 @@ export async function myProjectSeeds(): Promise<string[]> {
   return [...mine.map((s) => spaceSeed(hashToString(s.creator), s.space)), ...clones];
 }
 
-async function listing(id: string): Promise<ListingWire> {
-  const found = await directory<ListingWire | null>('get_listing', stringToHash(id));
-  if (!found) throw new Error("That project isn't listed (yet). Try again in a moment.");
-  return found;
+/** A page opening reads a project through several calls at once, each needing its listing:
+ * share one read for a minute instead of six (speed test, 15 Dec 2026). */
+const listings = new Map<string, { at: number; read: Promise<ListingWire> }>();
+
+function listing(id: string): Promise<ListingWire> {
+  const kept = listings.get(id);
+  if (kept && Date.now() - kept.at < 60_000) return kept.read;
+  const read = directory<ListingWire | null>('get_listing', stringToHash(id)).then((found) => {
+    if (!found) throw new Error("That project isn't listed (yet). Try again in a moment.");
+    return found;
+  });
+  read.catch(() => listings.delete(id));
+  listings.set(id, { at: Date.now(), read });
+  return read;
 }
 
 /** A listed project's title from the directory, without joining its network. */
