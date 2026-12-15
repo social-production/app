@@ -171,3 +171,26 @@ pub fn unregister_device(device: String) -> ExternResult<()> {
         },
     })
 }
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct RegisterAt {
+    pub relay: AgentPubKey,
+    pub registration: Registration,
+}
+
+/// From a person's own app: register this device with one of their relays. The relay hears it
+/// as coming from the person (the call's provenance), so nobody registers for someone else.
+#[hdk_extern]
+pub fn register_with(input: RegisterAt) -> ExternResult<()> {
+    let zome = zome_info()?.name;
+    match call_remote(
+        input.relay,
+        zome,
+        "register_device".into(),
+        None,
+        input.registration,
+    )? {
+        ZomeCallResponse::Ok(_) => Ok(()),
+        other => Err(guest_error(format!("the relay didn't answer: {other:?}"))),
+    }
+}

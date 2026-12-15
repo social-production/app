@@ -27,4 +27,3 @@ fn app_entry(bytes: Vec<u8>) -> Entry {
         bytes,
     ))))
 }
-

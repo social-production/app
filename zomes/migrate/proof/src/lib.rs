@@ -273,7 +273,7 @@ pub const ENTRY_INDEX: u8 = 1;
 
 mod chain;
 mod sound;
-pub use sound::sound;
 pub use chain::{
     action_author, action_origin, action_origin_by, action_time, activity_times, author_of,
 };
+pub use sound::sound;

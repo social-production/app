@@ -204,7 +204,11 @@ async fn a_public_chat_keeps_everyones_messages() {
     let mut net = Net::with_charter(2, 1, "migrate-chat", charter("productive")).await;
     let old_space = net.space.clone().expect("a commons space");
     for (i, body) in [(0, "Before the update"), (1, "Reply before the update")] {
-        let post = PostInput { body: body.into(), reply_to: None, attachments: Vec::new() };
+        let post = PostInput {
+            body: body.into(),
+            reply_to: None,
+            attachments: Vec::new(),
+        };
         let _: ActionHash = net.call(i, "discussion", "post_message", post).await;
         net.settle().await;
     }
@@ -216,22 +220,43 @@ async fn a_public_chat_keeps_everyones_messages() {
         let all = export(&net.conductors, i, old).await;
         let records = waiting[i].take().unwrap_or_else(|| all.records.clone());
         let report = Box::pin(import(&net.conductors, i, to, &all, records, &dnas)).await;
-        let rest = all.records.iter().filter(|r| report.waiting.contains(r.action_address()));
+        let rest = all
+            .records
+            .iter()
+            .filter(|r| report.waiting.contains(r.action_address()));
         waiting[i] = Some(rest.cloned().collect());
         let projects: Vec<SweetCell> = new.iter().map(|c| c.1.clone()).collect();
         await_consistency(&projects).await.expect("consistency");
     }
-    assert!(waiting.iter().flatten().all(Vec::is_empty), "still waiting: {waiting:?}");
+    assert!(
+        waiting.iter().flatten().all(Vec::is_empty),
+        "still waiting: {waiting:?}"
+    );
     let found: Vec<Option<ActionHash>> = net.conductors[0]
         .call(&new[0].1.zome("migrate"), "resolve", vec![old_space])
         .await;
-    let space = found.into_iter().next().flatten().expect("the charter moved");
+    let space = found
+        .into_iter()
+        .next()
+        .flatten()
+        .expect("the charter moved");
     for i in 0..2 {
         let zome = new[i].1.zome("discussion");
-        let call = net.conductors[i].call(&zome, "list_messages", Scoped { space: space.clone(), input: () });
+        let call = net.conductors[i].call(
+            &zome,
+            "list_messages",
+            Scoped {
+                space: space.clone(),
+                input: (),
+            },
+        );
         let seen: Vec<MessageView> = Box::pin(call).await;
         let bodies: Vec<&str> = seen.iter().map(|m| m.body.as_str()).collect();
-        assert_eq!(bodies, ["Before the update", "Reply before the update"], "agent {i}");
+        assert_eq!(
+            bodies,
+            ["Before the update", "Reply before the update"],
+            "agent {i}"
+        );
     }
     common::shut_down(net.conductors).await;
 }
