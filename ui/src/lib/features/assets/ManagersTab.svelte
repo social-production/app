@@ -4,7 +4,7 @@
   import type { ManagerRow } from '#lib/services/networkAssets.ts';
 
   /**
-   * The Asset management tab of More › Assets: each project that keeps assets for the network,
+   * The Commons management tab of More › Assets: each project that keeps assets for the network,
    * the holding body behind it, and how many assets and funds it has. A row opens its Assets tab.
    */
   let { managers }: { managers: ManagerRow[] } = $props();
@@ -16,7 +16,7 @@
       <tr>
         <th>{t('Project')}</th>
         <th class="wide">{t('Legal holder')}</th>
-        <th class="num">{t('Assets')}</th>
+        <th class="num">{t('Commons')}</th>
         <th class="num">{t('Funds')}</th>
       </tr>
     </thead>

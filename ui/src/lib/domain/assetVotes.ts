@@ -7,7 +7,7 @@ import type { SoftwareVote } from './governance.ts';
 export type AssetMotionWire = Record<string, Record<string, unknown> | undefined>;
 
 const LABELS: Record<string, string> = {
-  Request: 'Request an asset',
+  Request: 'Borrow from the commons',
   Fund: 'Approve a fund',
   Resize: 'Enlarge a fund',
   Surplus: 'Use a fund’s surplus',
@@ -50,7 +50,7 @@ export function assetVote(
   const what = named(fields.asset) ?? named(fields.fund);
   const title = t(LABELS[variant] ?? 'Asset decision');
   return {
-    label: t('Assets'),
+    label: t('Commons'),
     title: what ? `${title}: ${what}` : title,
     description: t(OUTCOMES[variant] ?? 'If this passes, the asset records change.'),
     reason: text(fields.note) || text(fields.reason) || text(fields.proof),

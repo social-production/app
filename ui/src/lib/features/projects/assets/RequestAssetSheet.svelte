@@ -21,7 +21,7 @@
   import '#lib/components/styles/ux/assetsheet.css';
 
   /**
-   * Request an asset (approved mockup "Request", 3 Dec; ADR 0136): pick an asset management
+   * Borrow from the commons (approved mockup "Request", 3 Dec; ADR 0136): pick an asset management
    * project, then what you need, whether it comes back and when. Your members vote on your half
    * and the managing project's members on theirs; the first request to pass for those dates wins.
    */
@@ -165,14 +165,14 @@
 {#snippet actions()}
   <div class="sheet-actions">
     <button class="sheet-submit" type="button" disabled={!ready || busy} onclick={submit}
-      >{chosen.length > 1 ? t('Request {n} assets', { n: chosen.length }) : t('Request it')}</button
+      >{chosen.length > 1 ? t('Request {n} items', { n: chosen.length }) : t('Request it')}</button
     >
   </div>
 {/snippet}
 
 <OverlaySheet
   {open}
-  title={t('Request an asset')}
+  title={t('Borrow from the commons')}
   rootClass="assets-sheet"
   footer={managers?.length === 0 ? undefined : actions}
   {onClose}
@@ -202,7 +202,7 @@
         {#each flags as f (f.request)}
           <li>
             {t('{name}: due back {date} ({days} days late)', {
-              name: f.assetName || t('An asset'),
+              name: f.assetName || t('A commons item'),
               date: f.until ? new Date(f.until).toLocaleDateString() : '',
               days: f.daysOverdue,
             })}
@@ -215,7 +215,7 @@
 
   {#if managers && managers.length === 0}
     <p class="as-sheet-note">
-      {t('No asset management project is open yet: an approved holding body opens one.')}
+      {t('No commons management project is open yet: an approved holding body opens one.')}
     </p>
   {:else}
     <div class="as-field">
@@ -223,7 +223,7 @@
         value={mode}
         ariaLabel={t('How to find it')}
         options={[
-          { value: 'search', label: 'Search all assets' },
+          { value: 'search', label: 'Search the whole commons' },
           { value: 'browse', label: 'Browse a group' },
         ]}
         onChange={(v) => (mode = v)}
@@ -233,7 +233,7 @@
       <AssetSearchList rows={everything} onPick={choose} />
     {:else}
       <label class="as-field">
-        <span>{t('Asset management project')}</span>
+        <span>{t('Commons management project')}</span>
         <select bind:value={manager}>
           <option value={null}>{t('Choose one')}</option>
           {#each managers ?? [] as m (m.id)}

@@ -42,12 +42,12 @@
   const out = $derived((assets ?? []).filter((a) => a.lent > 0).length);
 </script>
 
-<h2>{t('Managers · {n} assets', { n: assets?.length ?? 0 })}</h2>
+<h2>{t('Managers · {n} commons items', { n: assets?.length ?? 0 })}</h2>
 <table class="as-table">
   <thead>
     <tr>
-      <th>{t('Asset management project')}</th>
-      <th class="num">{t('Assets')}</th>
+      <th>{t('Commons management project')}</th>
+      <th class="num">{t('Commons')}</th>
       <th class="num">{t('In use')}</th>
     </tr>
   </thead>
@@ -55,7 +55,7 @@
     <tr>
       <td>
         <a class="assets-link" href={resolve('/projects/[id]', { id: body.project })}
-          >{title || t('Asset management')}</a
+          >{title || t('Commons management')}</a
         >
       </td>
       <td class="num">{assets?.length ?? '…'}</td>

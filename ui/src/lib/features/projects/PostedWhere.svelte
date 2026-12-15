@@ -55,7 +55,7 @@
         <strong>{t("Private proposals can't use what the network owns")}</strong>
         <p>
           {t(
-            "Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or collectively owned assets, so no private group controls what everyone owns.",
+            "Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns.",
             { community: community.handle },
           )}
         </p>
