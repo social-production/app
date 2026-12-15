@@ -8,7 +8,7 @@
 
 <table class="as-table">
   <thead>
-    <tr><th>{t('Asset')}</th><th>{t('Status')}</th><th class="num">{t('Qty')}</th></tr>
+    <tr><th>{t('Item')}</th><th>{t('Status')}</th><th class="num">{t('Qty')}</th></tr>
   </thead>
   <tbody>
     {#each assets as a (a.id)}
