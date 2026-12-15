@@ -9,7 +9,9 @@
    */
   import '#lib/components/styles/ux/nextsession.css';
 
-  let { next, href }: { next: NextActivity; href: string } = $props();
+  /** `target` overrides the link (a help request's own page has no activity list). */
+  let { next, href, target }: { next: NextActivity; href: string; target?: string } = $props();
+  const link = $derived(target ?? `${href}?activity=${encodeURIComponent(next.id)}`);
 
   const tile = $derived(nextTile(next));
   const going = $derived(nextGoing(next));
@@ -21,7 +23,7 @@
 </script>
 
 <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the card's resolved page -->
-<a class="next-session" href={`${href}?activity=${encodeURIComponent(next.id)}`}>
+<a class="next-session" href={link}>
   <span class="next-tile" aria-hidden="true"><small>{tile.weekday}</small><b>{tile.day}</b></span>
   <span class="next-copy">
     <b>{next.title}</b>

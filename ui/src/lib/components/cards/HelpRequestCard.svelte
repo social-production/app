@@ -1,12 +1,15 @@
 <script lang="ts">
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import CardReport from '#lib/components/moderation/CardReport.svelte';
-  import { localDateTime, signupSummary } from '#lib/domain/helpRequests.ts';
+  import { helpNext, localDateTime } from '#lib/domain/helpRequests.ts';
   import { modeAccent, type ProjectCard, type Stance } from '#lib/domain/projects.ts';
+
+  import { t } from '#lib/i18n/index.ts';
 
   import { resolve } from '$app/paths';
 
   import CardFacts from './CardFacts.svelte';
+  import NextSession from './NextSession.svelte';
   import FeedActions from './FeedActions.svelte';
   import FeedCardTop from './FeedCardTop.svelte';
   import FeedSurface from './FeedSurface.svelte';
@@ -14,7 +17,7 @@
 
   /**
    * web's public-feed HelpRequestCard (styles/cards.css, `.help-request-card`): when and where,
-   * who signed up, votes and comments (ADR 0067). web's ⋮ report menu comes with moderation.
+   * the helpers as a next-session tile, votes and comments (ADR 0067). web's ⋮ report menu comes with moderation.
    */
   interface Props {
     card: ProjectCard;
@@ -27,9 +30,8 @@
 
   const href = $derived(resolve('/help-requests/[id]', { id: card.id }));
   const when = $derived(localDateTime(card.help?.neededAt ?? null));
-  const signups = $derived(
-    signupSummary(card.help?.signupCount ?? null, card.help?.slotsNeeded ?? null),
-  );
+  // Upcoming: the next-session tile carries the time and helpers; past: just the date.
+  const next = $derived(helpNext(card.id, t('Help needed'), card.help));
 
   import '#lib/components/styles/cards.css';
 </script>
@@ -51,8 +53,8 @@
     >
     <a class="title" href={resolve('/help-requests/[id]', { id: card.id })}>{card.title}</a>
     <p class="body">{card.summary}</p>
-    <CardFacts {when} place={card.locationLabel} target={href} />
-    {#if signups}<p class="signup-summary">{signups}</p>{/if}
+    <CardFacts when={next ? '' : when} place={card.locationLabel} target={href} />
+    {#if next}<NextSession {next} {href} target={href} />{/if}
     <FeedActions
       commentHref={`${href}?tab=chat`}
       commentCount={card.commentCount}
