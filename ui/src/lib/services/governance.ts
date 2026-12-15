@@ -10,6 +10,7 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
+import { inventory, projectFunds } from './assets.ts';
 import { cellFor, type ProjectRef } from './projects.ts';
 import { artIn, artOut } from './scopeImages.ts';
 
@@ -40,10 +41,26 @@ interface ProposalWire {
   can_challenge: boolean;
 }
 
+/** The name of an asset or fund a decision is about, from its hash. */
+type Named = (id: unknown) => string | undefined;
+
+/** Names for the assets and funds this project's asset decisions are about. */
+async function assetNames(project: ProjectRef): Promise<Named> {
+  const [items, funds] = await Promise.all([
+    inventory(project).catch(() => []),
+    projectFunds(project).catch(() => []),
+  ]);
+  const names = new Map<string, string>([
+    ...items.map((a) => [a.id, a.name] as const),
+    ...funds.map((f) => [f.id, f.title] as const),
+  ]);
+  return (id) => (id instanceof Uint8Array ? names.get(hashToString(id)) : undefined);
+}
+
 const governance = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
   callCell<T>(await cellFor(project), 'governance', fn, payload);
 
-function kindOf(kind: KindWire): ProposalKind {
+function kindOf(kind: KindWire, named: Named = () => undefined): ProposalKind {
   if ('Edit' in kind) {
     const { picture, cover, pins, ...rest } = kind.Edit as typeof kind.Edit & {
       pins?: ActionHash[] | null;
@@ -53,7 +70,7 @@ function kindOf(kind: KindWire): ProposalKind {
   }
   if ('RemoveMember' in kind)
     return { RemoveMember: { agent: hashToString(kind.RemoveMember.agent) } };
-  if ('Asset' in kind) return { Software: assetVote(kind.Asset) };
+  if ('Asset' in kind) return { Software: assetVote(kind.Asset, named) };
   if (!('Phase' in kind)) return kind;
   const { to, plan, reason } = kind.Phase;
   return { Phase: { to, plan: plan ? hashToString(plan) : null, reason } };
@@ -70,10 +87,11 @@ export async function listProposals(project: ProjectRef): Promise<Proposal[]> {
     governance<ProposalWire[]>(project, 'asset_decisions').catch(() => []),
   ]);
   const wire = [...general, ...assets].sort((a, b) => b.created_at - a.created_at);
+  const named = assets.length ? await assetNames(project) : undefined;
   return wire.map((p) => ({
     id: hashToString(p.id),
     author: hashToString(p.author),
-    kind: kindOf(p.kind),
+    kind: kindOf(p.kind, named),
     createdAt: p.created_at,
     yes: p.yes,
     no: p.no,

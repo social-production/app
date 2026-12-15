@@ -40,13 +40,18 @@ const OUTCOMES: Record<string, string> = {
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 /** The card for an asset motion; unknown variants still get a readable card. */
-export function assetVote(motion: AssetMotionWire): SoftwareVote {
+export function assetVote(
+  motion: AssetMotionWire,
+  named: (id: unknown) => string | undefined = () => undefined,
+): SoftwareVote {
   const [variant = '', body = {}] = Object.entries(motion)[0] ?? [];
   const fields = body ?? {};
-  // The kind line says it's about assets; the headline says which decision.
+  // The kind line says it's about assets; the headline says which decision, and on what.
+  const what = named(fields.asset) ?? named(fields.fund);
+  const title = t(LABELS[variant] ?? 'Asset decision');
   return {
     label: t('Assets'),
-    title: t(LABELS[variant] ?? 'Asset decision'),
+    title: what ? `${title}: ${what}` : title,
     description: t(OUTCOMES[variant] ?? 'If this passes, the asset records change.'),
     reason: text(fields.note) || text(fields.reason) || text(fields.proof),
   };
