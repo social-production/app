@@ -11,13 +11,11 @@
     type PlaceQuickPick,
     type PlaceValue,
   } from '#lib/domain/places.ts';
+  import { listStyleFor, locateTyped } from './placeTyped.ts';
+  import PinOnMapButton from './PinOnMapButton.svelte';
   import '#lib/components/styles/location.css';
 
-  /**
-   * web's `components/shared/LocationPicker.svelte` (ADR 0080). The search comes in as a prop
-   * (components don't call services); web's `persistOnSelect` has no counterpart, because the
-   * app keeps the place on the record itself instead of a `locations` row.
-   */
+  /** web's LocationPicker (ADR 0080); typed names get a spot, or one placed by hand on a map. */
   interface Props {
     value: PlaceValue;
     onChange: (value: PlaceValue) => void;
@@ -63,7 +61,6 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
   let asked = 0;
 
-  // web syncs the field to the value while the person isn't typing in it.
   $effect.pre(() => {
     const label = value.displayLabel;
     if (!editing) query = label;
@@ -72,13 +69,12 @@
   async function position() {
     if (!portaled || !input || !list) return;
     await tick();
-    const trigger = input.getBoundingClientRect();
-    const menu = list.getBoundingClientRect();
-    const left = Math.max(8, Math.min(trigger.left, window.innerWidth - trigger.width - 8));
-    let top = trigger.top - menu.height - 4;
-    if (top < 8) top = trigger.bottom + 4;
-    top = Math.max(8, Math.min(top, window.innerHeight - menu.height - 8));
-    listStyle = `top: ${top}px; left: ${left}px; width: ${trigger.width}px;`;
+    listStyle = listStyleFor(input.getBoundingClientRect(), list.getBoundingClientRect());
+  }
+
+  async function locate(label: string) {
+    const found = await locateTyped(label, search);
+    if (found && value.displayLabel.trim() === label && value.latitude == null) setValue(found);
   }
 
   function runSearch(next: string) {
@@ -100,7 +96,7 @@
       const found = await search(trimmed, 8);
       if (ticket !== asked) return;
       suggestions = found;
-      listOpen = found.length > 0;
+      listOpen = found.length > 0 && document.activeElement === input;
       if (listOpen) requestAnimationFrame(() => void position());
     } catch (error) {
       if (ticket !== asked) return;
@@ -133,6 +129,7 @@
     if (!trimmed) return;
     closeList();
     setValue({ ...typedPlaceValue(trimmed), precision: value.precision });
+    void locate(trimmed);
   }
 
   function onfocus() {
@@ -145,7 +142,6 @@
 
   function oninput() {
     editing = true;
-    // The last list stays up while you type, so it doesn't blink on every key.
     if (query.trim().length < 2) listOpen = false;
     runSearch(query);
     const trimmed = query.trim();
@@ -155,8 +151,8 @@
   }
 
   function onblur() {
-    if (listOpen || searching) return;
-    editing = false;
+    // Suggestion taps keep focus (mousedown is prevented), so a blur means you left.
+    closeList();
     const trimmed = query.trim();
     if (trimmed === value.displayLabel.trim() && value.latitude != null) return;
     if (preserveCoordsWhileEditing) {
@@ -164,6 +160,7 @@
       return;
     }
     setValue({ ...typedPlaceValue(trimmed), precision: value.precision });
+    if (trimmed) void locate(trimmed);
   }
 
   function onkeydown(event: KeyboardEvent) {
@@ -273,6 +270,9 @@
         {/if}
       {/if}
     </div>
+    {#if !preserveCoordsWhileEditing}
+      <PinOnMapButton {value} {disabled} {search} onPlace={setValue} />
+    {/if}
     {#if quickPicks.length > 0}
       <div
         class="quick-picks"

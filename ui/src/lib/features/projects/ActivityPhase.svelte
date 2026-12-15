@@ -21,6 +21,7 @@
   import StockCard from './distribution/StockCard.svelte';
   import ProducedAddDock from './distribution/ProducedAddDock.svelte';
   import { producedRequest } from './distribution/openProduced.svelte.ts';
+  import JoinFirst from './JoinFirst.svelte';
   import PastSessions from './PastSessions.svelte';
   import { takePartAdds } from './takePartAdds.ts';
   import CollectiveRequests from './requests/CollectiveRequests.svelte';
@@ -142,6 +143,13 @@
     state.highlighted = id;
     document.getElementById(`activity-card-${id}`)?.scrollIntoView({ block: 'center' });
   }
+
+  // A non-member who taps Join on a role is asked to join the project first (JoinFirst).
+  function commit(activity: string, role: number | null): Promise<void> {
+    if (role === null || !me || !project || project.amMember) return state.commit(activity, role);
+    state.joinFirst = { activity, role };
+    return Promise.resolve();
+  }
 </script>
 
 <section id="participation-activities" class="phase-surface activity-ui take-part-views">
@@ -224,7 +232,7 @@
             highlighted={state.highlighted}
             readOnly={!me}
             canSuggest={!!project?.amMember}
-            onCommit={state.commit}
+            onCommit={commit}
             onSuggest={state.suggest}
             onDecline={state.decline}
             searchPeople={state.searchPeople}
@@ -281,3 +289,5 @@
     />
   {/if}
 </section>
+
+<JoinFirst {state} {detail} />
