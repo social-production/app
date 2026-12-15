@@ -54,8 +54,11 @@ export {
   deviceStorage,
   helpNetworkState,
   installUpdate,
+  applyPushRelay,
   networkServers,
+  pushRelayState,
   resetNetworkServer,
+  setPushRelayKeys,
   saveNetworkServer,
   setDeviceStorage,
   setHelpNetwork,
@@ -64,6 +67,7 @@ export {
   type HelpState,
   type NetworkServer,
   type NetworkServers,
+  type PushRelayState,
   type UpdateState,
 } from './servers.ts';
 export { acceptSignals, onSignal, sendSignal } from './signals.ts';
