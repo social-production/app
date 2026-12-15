@@ -63,6 +63,26 @@ pub fn votes_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
     Ok(!crate::bot_review::paused_at(agent, at.as_micros())?)
 }
 
+/// `votes_at` for many (agent, moment) pairs, reading each agent's deactivation and bot review
+/// once: a holding body's marks ask this for every marker (`holding::read`).
+pub fn votes_at_many(queries: &[(AgentPubKey, Timestamp)]) -> ExternResult<Vec<bool>> {
+    let mut known = std::collections::BTreeMap::new();
+    let mut out = Vec::with_capacity(queries.len());
+    for (agent, at) in queries {
+        if !known.contains_key(agent) {
+            let gone = crate::deactivation::since(agent)?;
+            let review = crate::bot_review::state(agent)?;
+            known.insert(agent.clone(), (gone, review));
+        }
+        let (gone, review) = &known[agent];
+        out.push(
+            !gone.is_some_and(|d| d <= *at)
+                && !review.as_ref().is_some_and(|s| s.paused_at(at.as_micros())),
+        );
+    }
+    Ok(out)
+}
+
 /// Since when `agent` has had Full standing (`i64::MIN` for founders). Only marking an account
 /// as a possible bot needs it (ADR 0118): a brand-new account can't start a review.
 pub fn full_since(agent: &AgentPubKey) -> ExternResult<Option<i64>> {
