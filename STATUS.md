@@ -8,6 +8,26 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, morning Melbourne): demo assets load on the launch seed; four asset bugs fixed (`claude/launch-dna`, not merged)
+- `tests/e2e/demo-assets.mjs` now runs clean on a local launch seed (`cloud-seed.sh`, dev network only, ADR 0139):
+  bodies approved/grace, gifts voted in, funds with payments, an event borrowing a ladder. It resumes from
+  `<accounts>.assets.json` step flags, so a rerun skips finished steps.
+- Bugs it found (all UI, also on live; fixed on main in PRs #480 merged and #481):
+  1. Record a gift / Start a fund were always refused: the forms sent the project's directory id, the zome
+     compares the space id (charter hash). Now `project/space` gives the id.
+  2. Asset votes (gifts, funds, requests) were nowhere to vote on: `list_proposals` leaves them out and the UI
+     never read `asset_decisions`. `listProposals` now merges them; they show in the Details vote dock (not on
+     Take part, which has its own toolbar) and the vote names the gift or fund ("Accept a gift: Bow saw").
+  3. Request an asset: picking from search didn't tick the item when its group was already open (one group).
+  4. Payments from private donors were always refused (empty sealed value); now an opaque random token.
+- Launch DNA hashes as packed now (directory moved with the main merge): directory
+  `uhC0kplLAXhmOm9-c9_1hpp6jJ4vBCYBGO-3ZoYW38_IXQy9sWl7l`, project `uhC0kpyqNxbZgu3yGoEa1yIkW-LnLCxxBQ4CS1vZNTQrGjXxMfb3k`,
+  conversation `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- Local preview tip: `vite preview` dies when `ui/build` is rebuilt; serve a copy instead
+  (scratchpad `serve.cjs <dir> 4174`, SPA fallback).
+- Next: the remaining launch features on this seed (blocking, chat invite check, Stripe keys, delivery and
+  insurance), then the full screen pass at 390 light/dark and desktop.
+
 ## Update (2026-12-15, Melbourne): full launch suite green; Platform channel edits merged (`claude/launch-dna`, not merged)
 - Full scenario suite on this branch (one file at a time, scratchpad `runlaunch.sh`, `results-launch.txt`):
   64 of 65 files passed. `scope_pictures` failed once on timing (a passed edit not yet on node 1); the test now
