@@ -7,6 +7,7 @@ use std::time::Duration;
 
 use holochain::prelude::*;
 use holochain::sweettest::{SweetAgents, SweetConductorBatch};
+use lair_keystore_api::prelude::Ed25519PubKey;
 use serde::{Deserialize, Serialize};
 
 mod common;
@@ -55,6 +56,8 @@ struct SendInput {
 struct Sealed {
     device: String,
     #[serde(with = "serde_bytes")]
+    nonce: Vec<u8>,
+    #[serde(with = "serde_bytes")]
     data: Vec<u8>,
 }
 
@@ -100,6 +103,34 @@ async fn next<T: serde::de::DeserializeOwned + std::fmt::Debug>(
             }
         }
     }
+}
+
+/// Open a sealed copy as the device holding `device`'s key would (libsodium's crypto box with
+/// both ed25519 keys converted, as lair does).
+async fn open_sealed(
+    conductors: &SweetConductorBatch,
+    sender: &AgentPubKey,
+    device: &AgentPubKey,
+    sealed: &Sealed,
+) -> serde_json::Value {
+    let ed = |k: &AgentPubKey| {
+        let raw: [u8; 32] = k.get_raw_32().try_into().expect("32 bytes");
+        Ed25519PubKey::from(raw)
+    };
+    let nonce: [u8; 24] = sealed.nonce.clone().try_into().expect("a 24-byte nonce");
+    let plain = conductors[1]
+        .keystore()
+        .lair_client()
+        .crypto_box_xsalsa_open_by_sign_pub_key(
+            ed(sender),
+            ed(device),
+            None,
+            nonce,
+            sealed.data.clone().into(),
+        )
+        .await
+        .expect("the device opens it");
+    serde_json::from_slice(&plain).expect("a JSON notice")
 }
 
 /// A relay node with its grants made, and a receiver for what its host hears.
@@ -166,9 +197,10 @@ async fn a_notice_reaches_the_relays_of_whoever_it_is_for() {
     let mut relay_hears = relay_ready(&conductors, relay).await;
 
     // Ann lists the relay and her phone's notice key.
+    let phone_key = SweetAgents::one(conductors[1].keystore()).await;
     let phone = DeviceKey {
         id: "phone-1".into(),
-        key: SweetAgents::one(conductors[1].keystore()).await,
+        key: phone_key.clone(),
     };
     let route = Route {
         relays: vec![relay.agent_pubkey().clone()],
@@ -217,5 +249,11 @@ async fn a_notice_reaches_the_relays_of_whoever_it_is_for() {
     assert_eq!(drop.items[0].device, "phone-1");
     let text = String::from_utf8_lossy(&drop.items[0].data);
     assert!(!text.contains("Incoming call"), "the relay can't read it");
+
+    // The phone opens it with its own key and the sender's public key.
+    let opened = open_sealed(&conductors, ben.agent_pubkey(), &phone_key, &drop.items[0]).await;
+    assert_eq!(opened["id"], drop.id.as_str());
+    assert_eq!(opened["notice"]["body"], "Incoming call");
+    assert_eq!(opened["notice"]["title"], "Ben");
     common::shut_down(conductors).await;
 }

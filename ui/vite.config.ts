@@ -2,6 +2,8 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
+import { sodiumForWorker } from './sodium-for-worker.js';
+
 /** Static SPA: the same build is served by the seed node, wrapped by Tauri, and packed
  *  into the .webhapp. No server code — all data comes from a Holochain node. */
 /** Type size (Settings › Appearance) scales every written size, not only body text: each
@@ -20,6 +22,7 @@ const scaleText = {
 export default defineConfig({
   css: { postcss: { plugins: [scaleText] } },
   plugins: [
+    sodiumForWorker,
     sveltekit({
       adapter: adapter({ fallback: 'index.html' }),
       compilerOptions: { runes: true },
