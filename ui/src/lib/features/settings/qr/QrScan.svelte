@@ -3,6 +3,7 @@
   import { t } from '#lib/i18n/index.ts';
 
   import Scanned from './Scanned.svelte';
+  import '#lib/components/styles/ux/qrscan.css';
   import { readPhoto, startCamera, type Camera, type CameraProblem } from './scanner.ts';
 
   /**
