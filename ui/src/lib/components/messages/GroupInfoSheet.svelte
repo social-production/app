@@ -1,8 +1,9 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
-  import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import { GROUP_TITLE_MAX, type Contact } from '#lib/domain/messages.ts';
+  import GroupAddPeople from './GroupAddPeople.svelte';
+  import GroupFace from './GroupFace.svelte';
   import GroupMemberRow from './GroupMemberRow.svelte';
   import '#lib/components/styles/ux/groupedit.css';
 
@@ -45,9 +46,6 @@
   );
   const managerCount = $derived(p.members.filter((m) => isManager(m.agent)).length);
   let draft = $state('');
-  let adding = $state(false);
-  let query = $state('');
-  let found = $state<Contact[]>([]);
   let openMenu = $state<string | null>(null);
   let leaving = $state(false);
   let feedback = $state<{ text: string; ok: boolean } | null>(null);
@@ -56,30 +54,12 @@
     if (!p.open) {
       draft = p.title;
       preview = null;
-      adding = false;
       openMenu = null;
       leaving = false;
       feedback = null;
     }
   });
 
-  $effect(() => {
-    const q = query.trim();
-    if (!q) {
-      found = [];
-      return;
-    }
-    let live = true;
-    void p.search(q).then(
-      (list) => live && (found = list),
-      () => live && (found = []),
-    );
-    return () => {
-      live = false;
-    };
-  });
-
-  const addable = $derived(found.filter((c) => !p.members.some((m) => m.agent === c.agent)));
   const renamed = $derived(draft.trim() !== '' && draft.trim() !== p.title);
   const ordered = $derived(
     [...p.members].sort(
@@ -98,12 +78,15 @@
     }
   }
 
-  async function add(contact: Contact): Promise<void> {
-    await run(() => p.onAdd(contact), `${contact.name} joined the group.`, 'Could not add them.');
-    if (feedback?.ok) query = '';
+  async function add(contact: Contact): Promise<boolean> {
+    await run(
+      () => p.onAdd(contact),
+      t('{name} joined the group.', { name: contact.name }),
+      t('Could not add them.'),
+    );
+    return feedback?.ok ?? false;
   }
 
-  let picking = $state<HTMLInputElement | null>(null);
   let preview = $state<string | null>(null);
   const face = $derived(preview ?? p.picture);
   async function choose(file: File | undefined): Promise<void> {
@@ -114,7 +97,7 @@
     const url = URL.createObjectURL(placed);
     preview = url;
     feedback = { text: t('Saving photo…'), ok: true };
-    await run(() => p.onPicture(placed), 'Group photo updated.', 'Could not save it.');
+    await run(() => p.onPicture(placed), t('Group photo updated.'), t('Could not save it.'));
     if (!feedback?.ok) preview = null;
   }
 
@@ -122,8 +105,10 @@
     openMenu = null;
     await run(
       () => p.onManager(member, on),
-      on ? `${member.name} manages the group too.` : `${member.name} no longer manages it.`,
-      'Could not change that.',
+      on
+        ? t('{name} manages the group too.', { name: member.name })
+        : t('{name} no longer manages it.', { name: member.name }),
+      t('Could not change that.'),
     );
   }
 
@@ -132,7 +117,7 @@
   async function save(): Promise<void> {
     if (!renamed) return p.onClose();
     saving = true;
-    await run(() => p.onRename(draft.trim()), 'Group name updated.', 'Could not rename it.');
+    await run(() => p.onRename(draft.trim()), t('Group name updated.'), t('Could not rename it.'));
     saving = false;
     if (feedback?.ok) p.onClose();
   }
@@ -142,7 +127,11 @@
       leaving = true;
       return;
     }
-    await run(() => p.onLeave?.() ?? Promise.resolve(), 'You left the group.', 'Could not leave.');
+    await run(
+      () => p.onLeave?.() ?? Promise.resolve(),
+      t('You left the group.'),
+      t('Could not leave.'),
+    );
     if (feedback?.ok) p.onClose();
   }
 
@@ -178,51 +167,7 @@
     </header>
 
     <div class="group-scroll">
-      <div class="group-face">
-        <span class="group-face-inner">
-          {#if face}<img src={face} alt="" />{:else}<AvatarBadge name={p.title} />{/if}
-          {#if managing}
-            <button
-              class="group-camera"
-              type="button"
-              aria-label={t('Change photo')}
-              onclick={() => picking?.click()}
-            >
-              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"
-                ><path
-                  d="M4 8h3l2-3h6l2 3h3v11H4z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                  stroke-linejoin="round"
-                /><circle
-                  cx="12"
-                  cy="13"
-                  r="3.5"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2.2"
-                /></svg
-              >
-            </button>
-          {/if}
-        </span>
-        {#if managing}
-          <button class="group-change" type="button" onclick={() => picking?.click()}
-            >{t('Change photo')}</button
-          >
-          <input
-            bind:this={picking}
-            hidden
-            type="file"
-            accept="image/*"
-            onchange={(e) => {
-              void choose(e.currentTarget.files?.[0]);
-              e.currentTarget.value = '';
-            }}
-          />
-        {/if}
-      </div>
+      <GroupFace title={p.title} {face} {managing} onChoose={(f) => void choose(f)} />
       {#if managing}
         <label class="group-name-field">
           <span>{t('Group name')}</span>
@@ -232,7 +177,7 @@
         <h2 class="group-title">{p.title}</h2>
         <p class="group-sub">
           {[
-            `${p.members.length} members`,
+            t('{n} members', { n: p.members.length }),
             managerNames ? t('managed by {name}', { name: managerNames }) : '',
           ]
             .filter(Boolean)
@@ -246,23 +191,7 @@
       </div>
       <div class="group-list">
         {#if managing}
-          <button class="group-row group-add" type="button" onclick={() => (adding = !adding)}>
-            <span class="group-plus" aria-hidden="true">+</span><span>{t('Add people')}</span>
-          </button>
-          {#if adding}
-            <div class="group-search">
-              <input bind:value={query} placeholder={t('Type a username')} type="text" />
-              {#each addable as contact (contact.agent)}
-                <div class="group-row">
-                  <AvatarBadge size="sm" name={contact.name} agent={contact.agent} />
-                  <b>{contact.name}</b>
-                  <button class="group-pill-button" type="button" onclick={() => add(contact)}
-                    >{t('Add')}</button
-                  >
-                </div>
-              {/each}
-            </div>
-          {/if}
+          <GroupAddPeople members={p.members} search={p.search} onAdd={add} />
         {/if}
         {#each ordered as member (member.agent)}
           <GroupMemberRow
@@ -279,8 +208,8 @@
               openMenu = null;
               void run(
                 () => p.onRemove(member),
-                `${member.name} was removed from the group.`,
-                'Could not remove them.',
+                t('{name} was removed from the group.', { name: member.name }),
+                t('Could not remove them.'),
               );
             }}
           />
