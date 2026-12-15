@@ -46,6 +46,12 @@ pub fn weekly_active(at: Option<Timestamp>) -> ExternResult<WeeklyActive> {
     active::count_at(at)
 }
 
+/// `weekly_active` at many moments with one read (a holding body's standing replay).
+#[hdk_extern]
+pub fn weekly_active_many(ats: Vec<Timestamp>) -> ExternResult<Vec<u32>> {
+    active::count_many(ats)
+}
+
 /// Which of `agents` were active (not as bots) in the seven days before `at`: a vote's
 /// population is a space's members who were (ADR 0121, web's `weekly_active_project_members`).
 #[hdk_extern]
