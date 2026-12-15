@@ -40,7 +40,7 @@ export const part7: Record<string, Entry> = {
     'Дальше вы получите 24 слова. Это ваш аккаунт — храните их в надёжном месте.',
   No: 'Нет',
   'No activities scheduled yet.': 'Мероприятий пока не запланировано.',
-  'No activity scheduled yet. Click a marked plan day to add the first activity.':
+  'No activity scheduled yet. Tap a marked plan day to add the first activity.':
     'Мероприятий пока нет. Нажмите на отмеченный день плана, чтобы добавить первое.',
   'No activity yet': 'Пока нет активности',
   'No answer': 'Нет ответа',

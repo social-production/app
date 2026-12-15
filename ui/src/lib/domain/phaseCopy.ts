@@ -1,6 +1,6 @@
 import { t } from '#lib/i18n/index.ts';
 import type { PlanKind } from './plans.ts';
-import type { CharterMode } from './projects.ts';
+import type { CharterMode, ProjectSubtype } from './projects.ts';
 
 /**
  * web-backend's `lifecycle_copy.py` phase summaries (web shows the first sentence under the
@@ -21,6 +21,8 @@ const OVERRIDES: Partial<Record<CharterMode, Record<string, string>>> = {
   'collective-service': {
     'phase-2': 'Define how the service will operate day to day.',
     'phase-3': 'Decide who can access the service and under what conditions.',
+    'phase-5':
+      'Run the service: anyone can ask for help in Requests, and members plan each request into a session.',
   },
   'personal-service': {
     'phase-1': 'One person offers this service.',
@@ -40,7 +42,22 @@ const OVERRIDES: Partial<Record<CharterMode, Record<string, string>>> = {
   },
 };
 
-export function phaseSummary(mode: CharterMode | undefined, phaseId: string): string {
+/** Subtypes whose Activity phase works differently from making and sharing things (walkthrough,
+ * 2026-12-15: a meetup or a software project read the distribution wording). */
+const SUBTYPE_ACTIVITY: Partial<Record<ProjectSubtype, string>> = {
+  meetup: 'Meet up: every session is on the calendar, so join one or add the next.',
+  software: 'Build it together: plan work sessions, open pull requests and merge them.',
+  'asset-management': 'Look after the assets: record gifts, run funds and lend things out.',
+};
+
+export function phaseSummary(
+  mode: CharterMode | undefined,
+  phaseId: string,
+  subtype?: string,
+): string {
+  if (phaseId === 'phase-5' && subtype && subtype in SUBTYPE_ACTIVITY) {
+    return SUBTYPE_ACTIVITY[subtype as ProjectSubtype] ?? '';
+  }
   return (mode && OVERRIDES[mode]?.[phaseId]) ?? DEFAULT[phaseId] ?? '';
 }
 

@@ -73,7 +73,9 @@
     </label>
     <!-- One reserved line (as on web), so typing doesn't push the button down. -->
     <div class="handle-line">
-      {#if problem && name.trim().length >= 3}<p class="status-note">{problem}</p>{/if}
+      {#if problem && name.trim().length >= 3}<p class="field-problem" role="alert">
+          {problem}
+        </p>{/if}
     </div>
     <p class="ob-note">
       {t('Next you get 24 words. They are your account; keep them somewhere safe.')}
