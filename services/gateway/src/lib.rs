@@ -36,6 +36,16 @@ pub async fn serve(
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
+    // The seed is the network's first push relay (ADR 0150).
+    let (fcm, apns) = node::relay_keys();
+    let relay =
+        push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?;
+    tracing::info!(platforms = ?relay.platforms(), "push relay");
+    tokio::spawn(node::relay_loop(
+        node.clone(),
+        config.happ_path.clone(),
+        Arc::new(relay),
+    ));
     let state = routes::AppState {
         store,
         pusher,
