@@ -191,7 +191,9 @@
       </div>
       <div class="group-list">
         {#if managing}
-          <GroupAddPeople members={p.members} search={p.search} onAdd={add} />
+          {#key p.open}
+            <GroupAddPeople members={p.members} search={p.search} onAdd={add} />
+          {/key}
         {/if}
         {#each ordered as member (member.agent)}
           <GroupMemberRow
