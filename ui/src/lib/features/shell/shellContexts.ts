@@ -3,10 +3,12 @@ import { provideCommentLike } from '#lib/components/cards/commentLike.ts';
 import { provideQuoteSource } from '#lib/components/cards/quoteSource.ts';
 import { provideRepositorySource } from '#lib/components/cards/repositorySource.ts';
 import { providePlaceOnMap } from '#lib/components/map/placeOnMap.ts';
+import { providePlaceNames } from '#lib/components/location/placeNames.ts';
 import { provideShareLink } from '#lib/components/overlay/shareLink.ts';
 import { postPhotoUrl, postPhotos, voteComment } from '#lib/services/discussions.ts';
 import { quotedSpace, spacePictureHash } from '#lib/services/profileNotes.ts';
 import { repositoryOf } from '#lib/services/software.ts';
+import { reversePlace } from '#lib/services/locations.ts';
 import {
   SCOPE_PICTURES,
   SPACE_PICTURES,
@@ -31,7 +33,10 @@ export function provideShellContexts(): void {
   provideReports();
   providePaused();
   provideAvatars();
-  providePlaceOnMap({ show: (label, select) => openPlaceOnMap(label, null, select ?? null) });
+  providePlaceOnMap({
+    show: (label, select, spot) => openPlaceOnMap(label, spot ?? null, select ?? null),
+  });
+  providePlaceNames({ reverse: reversePlace });
   providePostPhotoSource({ list: postPhotos, url: postPhotoUrl });
   provideQuoteSource({ summary: quotedSpace, picture: spacePictureHash });
   provideCommentLike({ vote: voteComment });

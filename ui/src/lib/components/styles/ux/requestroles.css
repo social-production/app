@@ -1,0 +1,140 @@
+/* A request's "Who do you need?" step (owner, 2026-12-15: "a bit glitchy"). Its own class names,
+   so the activity wizard's and the old create sheet's role rules can't reach it. */
+.req-roles {
+  display: grid;
+  gap: 12px;
+}
+
+.req-role {
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px 12px;
+  border-radius: 18px;
+  background: var(--panel-hover);
+}
+
+/* Borderless fields inside the card: doubled class to beat the sheet's input rules. */
+.req-roles.req-roles .req-role-title,
+.req-roles.req-roles .req-role-details {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-main);
+  font: inherit;
+  text-indent: 0;
+}
+
+.req-roles.req-roles .req-role-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.req-roles.req-roles .req-role-details {
+  font-size: 15px;
+  line-height: 1.4;
+  resize: none;
+}
+
+.req-roles.req-roles .req-role-title::placeholder,
+.req-roles.req-roles .req-role-details::placeholder {
+  color: var(--text-soft);
+  opacity: 1;
+}
+
+.req-role-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--panel-border);
+}
+
+.req-role-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.req-roles.req-roles .req-role-count button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid var(--panel-border);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text-main);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.req-roles.req-roles .req-role-count button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.req-roles.req-roles .req-role-count input {
+  width: 32px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-main);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.req-roles .req-role-count input::-webkit-outer-spin-button,
+.req-roles .req-role-count input::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.req-role-unit {
+  color: var(--text-soft);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.req-roles.req-roles .req-role-remove {
+  min-height: 0;
+  padding: 6px 4px;
+  border: none;
+  background: none;
+  color: var(--danger);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.req-roles.req-roles .req-role-add {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1.5px dashed var(--panel-border);
+  border-radius: 16px;
+  background: transparent;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
