@@ -8,6 +8,18 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-15, morning Melbourne): asset fixes and photo wait live (#477–#481)
+- **Merged and live (no reset):** posts wait for their photos (#477); a deleted browser account's
+  sign-in is refused cleanly (#479); asset forms record in the project that manages them and asset
+  votes show in the vote list (#480); picking an asset from search ticks it, private donors are
+  accepted, and asset votes name the asset ("Accept a gift: Bow saw") (#481). Live smoke after
+  #481: 17 feed cards, no page errors, seed ready.
+- **Launch branch (`claude/launch-dna`, local seed):** the demo assets load end to end; blocking
+  works (block from a profile, listed in Settings › Blocked people, their DM hidden from the
+  inbox until unblocked); the Block sheet got side margins and a red Block button.
+- **Next:** the chat invitation check, Stripe keys, delivery and insurance on the local seed, then
+  the full screen pass.
+
 ## Update (2026-12-15, ~2 am Melbourne): photos, app-store requirements, private-event loans (owner asleep, gave Claude the calls)
 - **Photos (PR #474, merged ~1:30 am, no reset):** the feed holds back each post until its first
   photos have decoded (up to 6 s), so text and photos arrive together and no alt text flashes;
