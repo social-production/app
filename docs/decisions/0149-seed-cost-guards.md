@@ -20,7 +20,7 @@ accounts ("I don't like the idea of a limit").
   their records stay on the network, as with a closed phone app.
 - **Coming back wakes it.** `alive`, a resume or a sign-in enables the app again in a few
   seconds. A zome call that finds the app asleep wakes it and is tried once more.
-- **For now, accounts with push on stay awake** (until `PUSH_SLEEP_AFTER_DAYS`, 30, without an
+- **Until push relays land (ADR 0150), accounts with push on stay awake** (until `PUSH_SLEEP_AFTER_DAYS`, 30, without an
   open page): a notification is a nudge sent straight to the person's node, and a sleeping
   node can't hear it. The fix, a forwarding address so nudges for a sleeping account reach the
   seed's always-on node, needs a network rules change and goes with the launch reset.
