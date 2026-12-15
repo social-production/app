@@ -67,14 +67,6 @@ export function mergeHomeFeed(
   return mixed;
 }
 
-/** Home's line over a card made by someone you follow (Profiles and Comments mockups §1). */
-export function madeContext(name: string, mode: string): string {
-  if (mode === 'thread') return `${name} started this thread`;
-  if (mode === 'help-request') return `${name} asked for help`;
-  if (mode === 'event') return `${name} proposed this event`;
-  return `${name} proposed this`;
-}
-
 /** The line over a followed person's card: what they did, with their picture. */
 export interface FeedContext {
   text: string;

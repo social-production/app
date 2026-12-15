@@ -279,7 +279,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `IconMenuButton.svelte`: web's IconMenuButton: an icon trigger opening a small radio menu. The menu is fixed- positioned under the trigger (flipping above near the bottom edg…
 - `IconPopoverMenu.svelte`: web's IconPopoverMenu: an icon button that opens a small panel beside it.
 - `InfiniteSentinel.svelte`: web's InfiniteFeedSentinel: asks for more when it scrolls within 240px of view.
-- `MembershipSplitButton.svelte`: web's MembershipSplitButton: Join/Joined on the left, the member count (opens the list) on the right.
 - `PersonChip.svelte`: One person in the People list (Screen Review §2, owner 2026-11-18):
 - `PhraseGrid.svelte`: The 24 recovery words in a numbered grid.
 - `PillChoice.svelte`: One choice out of several, as soft pills that wrap whole (Polish Pass mockups, 2026-11-16):
@@ -340,8 +339,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `CardFacts.svelte`: A feed card's when and where (owner, 2026-11-15):
 - `CommentActivityCard.svelte`: A comment in a feed (ADR 0107), as a reply thread (Comment vs Quote Cards, option D; owner, 1 Dec):
 - `CommentPills.svelte`: A comment's actions, the same soft pills as its thread's or post's own row (owner, 2026-11-24):
-- `ContentMetaRow.svelte`: web's ContentMetaRow: author · members · clock (or loudspeaker once updated).
-- `CountPill.svelte`: web's CountPill: an icon and a compact count; `label` ("3 comments") is read aloud.
 - `EventCard.svelte`: web's public-feed EventCard (styles/cards.css, `.event-card`).
 - `FactLine.svelte`: A when or where line under a detail page's title:
 - `FeedActions.svelte`: A feed row's action row: the votes (the slot), comments, members, Share, as the same soft pills the item's own page shows under it (owner, 2026-11-24…
@@ -355,7 +352,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotificationCard.svelte`: web's inbox NotificationCard as drawn (Remaining Screens §2):
 - `PersonalPostCard.svelte`: web's PersonalPostCard (personal feed and profiles, ADR 0070):
 - `PersonalSpaceCard.svelte`: A personal-feed item (Home's people you follow, a profile):
-- `PlaceRow.svelte`: A detail page's place (Plan, Phase and Feedback Screens §1):
 - `PostPhotos.svelte`: A post's photos (ADR 0101): up to ten, the first four in a rounded grid under its text and "+N" on the fourth when there are more (Twitter's layout,…
 - `PrivateMark.svelte`: web's PrivateMark: lock + "Private" for items only invited people or members can see.
 - `ProjectActivityCard.svelte`: web's `ProjectActivityCard`: an upcoming project activity in the Region feed. The wrapper carries the ported styles' root class (web's were scoped to…
@@ -393,7 +389,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PeoplePicker.svelte`: web's CreateEventAudienceSelector for people:
 - `PolicyNotice.svelte`: web's DirectUsePolicyNotice (`context="event"` on the create-event page, `variant= "request"` on the help-request one), as one chip that opens the fu…
 - `RequiredLabel.svelte`: web's RequiredFieldLabel: the label text plus a "*" (read out as "required").
-- `TypeSelector.svelte`: web's CreateTypeSelector (without the detail panel, as the project flow uses it).
 
 #### `ui/src/lib/components/detail/`
 
@@ -508,7 +503,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PhotoViewer.svelte`: web's components/shared/PhotoViewer: a full-screen photo, wheel or pinch to zoom, drag to pan, Escape or × to close. With several photos (a post's, P…
 - `ScopeSheet.svelte`: web's ScopeSheet: every tag of a card (its "+N"), searchable, each opening its page.
 - `ShareActions.svelte`: The share sheet's three ways out (Owner Notes Mockups §6):
-- `ShareOutside.svelte`: web's ShareUserMenu, the "share outside the app" half:
 - `ShareSheet.svelte`: One share sheet everywhere (Owner Notes Mockups §6, approved 2026-11-24):
 - `ShareUserMenu.svelte`: web's ShareUserMenu: a Share button opening the one share sheet (`ShareSheet`, Owner Notes Mockups §6): faces to send to, a search, and Copy link / S…
 - `UpdateSheet.svelte`: web's AddUpdateSheet in the one vote sheet's style (owner, 2026-11-18):
@@ -538,7 +532,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `RailCleared.svelte`: web's Cleared section: dismissed cards, with Restore and Restore all.
 - `RailHistory.svelte`: web's History section: what ended, what you signed up for and the votes you cast.
 - `RailRow.svelte`: One card in Your activity (Rail and Group Chat mockup §1, owner 2026-11-25):
-- `RailSection.svelte`: A collapsible rail section (web's `details.rail-section`), open once its cards arrive.
 - `SurfaceTypeLabel.svelte`: web's SurfaceTypeLabel for a project, an event or a help request.
 
 #### `ui/src/lib/components/requests/`
@@ -561,7 +554,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MobileBottomNav.svelte`: Signed out: Sign up in the middle of the bar, a plain icon cell like the rest (ADR 0126).
 - `MobileMoreSheet.svelte`: The phone "More" tab's menu (ADR 0098): a floating panel above the nav capsule with web's MobileMoreSheet links (profile or sign in, Settings, About)…
 - `RailLinkRow.svelte`: eslint-disable svelte/no-navigation-without-resolve -- hrefs arrive resolved (ResolvedPathname)
-- `RouteStub.svelte`: Placeholder for a route not built yet.
 - `SignInToCreate.svelte`: Signed out, the create + explains instead of jumping to sign-up (owner, 2026-11-23):
 - `SvgGlyph.svelte`: eslint-disable-next-line svelte/no-at-html-tags -- static, trusted markup from panelIcons.ts
 - `Topbar.svelte`: Top bar ported from web/src/lib/app/shell/AppShell.svelte; styles live in shell.css.

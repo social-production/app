@@ -1,4 +1,4 @@
-import { t, t as tr, plural } from '#lib/i18n/index.ts';
+import { t } from '#lib/i18n/index.ts';
 /** Software projects (ADR 0086): what web's software panel shows, in the app's shape. */
 
 export type SoftwareStage =
@@ -156,32 +156,6 @@ function approval(t: SoftwareTally): number {
 /** web's `formatCompactVoteStatus(summary, 66)`. */
 export function compactVoteStatus(t: SoftwareTally): string {
   return `${approval(t)}% yes · ${t.yes + t.no}/${t.population} voted · ${APPROVAL_PERCENT}% needed`;
-}
-
-/** web's `formatProjectVoteSummary`. */
-export function voteSummaryLine(t: SoftwareTally): string {
-  return `${approval(t)}% approval · ${t.yes} yes · ${t.no} no`;
-}
-
-/** web's `formatProjectVoteRequirement` (the fewest more Yes votes that pass it). */
-export function voteRequirementLine(t: SoftwareTally): string {
-  const total = t.yes + t.no;
-  const left = Math.max(t.population - total, 0);
-  let needed = 0;
-  if (t.required > 0) {
-    for (let more = 0; more <= left; more++) {
-      const finalTotal = total + more + Math.max(t.required - total - more, 0);
-      if (finalTotal - total > left) continue;
-      if (finalTotal > 0 && (t.yes + more) * 100 >= APPROVAL_PERCENT * finalTotal) {
-        needed = more;
-        break;
-      }
-    }
-  }
-  const need = needed > 0 ? tr('Needs {n} more yes', { n: needed }) : tr('Enough yes votes so far');
-  const waiting =
-    left > 0 ? ` · ${plural(left, '{n} person has', '{n} people have')} not voted` : '';
-  return `${need} (${APPROVAL_PERCENT}% approval)${waiting}`;
 }
 
 /** The Network software service (ADR 0126; `sp_scope`'s constants). */
