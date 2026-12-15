@@ -270,7 +270,7 @@ await shot(ann, "4-do");
 const row = (page) => page.locator(".stock-row", { hasText: item }).first();
 // WALK_FROM=vote: the batch is already proposed.
 if (from === "vote") {
-  await ann.getByRole("button", { name: /^Produced/ }).click();
+  await ann.getByRole("radio", { name: /^Produced/ }).click();
   await ann.waitForTimeout(8000);
   await ann.screenshot({ path: `${out}/dbg-ann-produced.png` });
 } else {
@@ -289,7 +289,7 @@ for (let i = 0; ; i++) {
   await takePart(bob);
   // The Produced tab appears once the batch has reached this node.
   await bob
-    .getByRole("button", { name: /^Produced/ })
+    .getByRole("radio", { name: /^Produced/ })
     .click({ timeout: 20_000 })
     .catch(() => {});
   if (
@@ -306,7 +306,7 @@ for (let i = 0; ; i++) {
     await ann.reload();
     await takePart(ann);
     await ann
-      .getByRole("button", { name: /^Produced/ })
+      .getByRole("radio", { name: /^Produced/ })
       .click()
       .catch(() => {});
     await ann.screenshot({ path: `${out}/dbg-ann.png` });
@@ -326,7 +326,7 @@ await bob
 await bob.keyboard.press("Escape");
 await ann.reload();
 await takePart(ann);
-await ann.getByRole("button", { name: /^Produced/ }).click();
+await ann.getByRole("radio", { name: /^Produced/ }).click();
 await row(ann).waitFor({ timeout: 120_000 });
 await shot(ann, "5-share");
 log("done");
