@@ -146,7 +146,14 @@ async function pickThursday(page) {
   day.setDate(day.getDate() + 1);
   while (day.getDay() !== 4) day.setDate(day.getDate() + 1);
   if (day.getMonth() !== new Date().getMonth()) await page.getByRole('button', { name: 'Next month' }).click();
-  await page.getByRole('grid').getByRole('button', { name: new RegExp(`Thursday.*\\b${day.getDate()}\\b`) }).click();
+  const cell = page.getByRole('grid').last().getByRole('button', { name: new RegExp(`Thursday.*\\b${day.getDate()}\\b`) });
+  try {
+    await cell.click({ timeout: 60_000 });
+  } catch (error) {
+    await page.screenshot({ path: `${out}/dbg-pick.png` });
+    log(`grid labels: ${await page.getByRole('grid').last().getByRole('button').evaluateAll((b) => b.map((x) => x.getAttribute('aria-label')).join(' | '))}`);
+    throw error;
+  }
 }
 await ann.reload();
 await takePart(ann);
