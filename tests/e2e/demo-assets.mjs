@@ -47,9 +47,12 @@ for (const name of names) {
   });
 }
 const everyone = Object.values(p);
-const url = {};
+// A second run picks up where the first left off: the bodies and the manager already exist.
+const urlFile = `${accountsFile}.assets.json`;
+const url = existsSync(urlFile) ? JSON.parse(readFileSync(urlFile, 'utf8')) : {};
+const fresh = !url.manager;
 
-await part('three holding bodies apply', async () => {
+if (fresh) await part('three holding bodies apply', async () => {
   url.northside = await a.applyBody(p.maya_k, {
     name: 'Northside Commons Inc.',
     form: 'Incorporated association',
@@ -73,7 +76,7 @@ await part('three holding bodies apply', async () => {
   });
 });
 
-await part('the network approves Northside and Brunswick', async () => {
+if (fresh) await part('the network approves Northside and Brunswick', async () => {
   for (const page of everyone) {
     await a.markBody(page, url.northside, 'Support');
     await a.markBody(page, url.brunswick, 'Support');
@@ -82,12 +85,12 @@ await part('the network approves Northside and Brunswick', async () => {
   await a.bodyShows(p.maya_k, url.northside, 'Approved');
 });
 
-await part('Brunswick slips into grace', async () => {
+if (fresh) await part('Brunswick slips into grace', async () => {
   for (const page of [ann, bob, p.sam_w, p.ngaio_t]) await a.markBody(page, url.brunswick, 'Oppose');
   await a.bodyShows(p.tomas_b, url.brunswick, 'Short of support');
 });
 
-await part('Northside opens its asset management project', async () => {
+if (fresh) await part('Northside opens its asset management project', async () => {
   url.manager = await a.openManager(p.maya_k, url.northside);
   for (const [name, page] of [['tomas_b', p.tomas_b], ['sam_w', p.sam_w]]) {
     await joinAndSupport(page, url.manager, 'Northside Commons Inc. assets').catch((e) =>
@@ -104,22 +107,26 @@ const gifts = [
   { name: 'Back room at the hall', kind: 'space', note: 'Tuesdays and Saturdays.' },
 ];
 await part('gifts recorded and voted in', async () => {
-  for (const g of gifts) await a.recordGift(p.maya_k, url.manager, g);
+  if (!url.gifts) for (const g of gifts) await a.recordGift(p.maya_k, url.manager, g);
+  url.gifts = true;
+  writeFileSync(urlFile, JSON.stringify(url, null, 2));
   for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: gifts.length });
 });
 
 await part('funds: one raising, one full', async () => {
-  await a.startFund(p.maya_k, url.manager, {
+  if (!url.funds) await a.startFund(p.maya_k, url.manager, {
     title: 'Box trailer',
     link: 'https://example.com/box-trailer',
     price: 1450,
   });
-  await a.startFund(p.maya_k, url.manager, {
+  if (!url.funds) await a.startFund(p.maya_k, url.manager, {
     title: 'Mulch for the hall garden',
     link: 'https://example.com/mulch',
     price: 120,
     usedUp: true,
   });
+  url.funds = true;
+  writeFileSync(urlFile, JSON.stringify(url, null, 2));
   for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: 2 });
   await a.recordPayment(p.maya_k, url.manager, 'Box trailer', { amount: 400, donor: 'priya_r', reference: 'pi_demo_1' });
   await a.recordPayment(p.maya_k, url.manager, 'Box trailer', { amount: 250, reference: 'pi_demo_2' });
@@ -127,13 +134,13 @@ await part('funds: one raising, one full', async () => {
 });
 
 await part('an event borrows a ladder', async () => {
-  url.event = await createEvent(ann, bob, 'Saturday working bee', null, 'Gutters, weeding and a barbecue.');
+  url.event ??= await createEvent(ann, bob, 'Saturday working bee', null, 'Gutters, weeding and a barbecue.');
   await a.requestAsset(ann, url.event, { asset: 'Ladder', from: 3, days: 2, why: 'Clearing the gutters.' });
   await a.voteAllYes(bob, url.event);
   for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager);
 });
 
-writeFileSync(`${accountsFile}.assets.json`, JSON.stringify(url, null, 2));
+writeFileSync(urlFile, JSON.stringify(url, null, 2));
 log(failed.length ? `done with ${failed.length} failed: ${failed.join(', ')}` : 'done');
 await browser.close();
 process.exit(failed.length ? 1 : 0);
