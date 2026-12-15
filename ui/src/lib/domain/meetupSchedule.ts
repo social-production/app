@@ -53,6 +53,13 @@ export function meetupLine(s: EventSchedule): string {
   return `${day} · ${at.toLocaleTimeString(locale(), inZone({ hour: 'numeric', minute: '2-digit' }))}`;
 }
 
+/** A feed card's "Thursdays · 6:00 PM" from the index's usual time (Holochain micros). */
+export function usualLine(micros: number): string {
+  const at = new Date(micros / 1000);
+  const day = t('{day}s', { day: at.toLocaleDateString(locale(), inZone({ weekday: 'long' })) });
+  return `${day} · ${at.toLocaleTimeString(locale(), inZone({ hour: 'numeric', minute: '2-digit' }))}`;
+}
+
 /** The wizard's review line for a meetup form. */
 export function meetupSummary(f: ScheduleForm): string {
   if (f.scheduleMode !== 'weekly') return t('Whenever members set a session');

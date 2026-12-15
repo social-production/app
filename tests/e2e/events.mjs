@@ -72,7 +72,7 @@ const planned = bob.locator('.calendar-cell.planned-day');
 await planned.first().waitFor({ timeout: 60_000 });
 assert.equal(await planned.count(), 1, 'one plan day');
 assert.equal(await planned.locator('.calendar-day-number').innerText(), String(day.getDate()));
-await bob.getByText('Click a marked plan day to add the first activity.').waitFor();
+await bob.getByText('Tap a marked plan day to add the first activity.').waitFor();
 await bob.getByRole('button', { name: 'Add activity' }).click();
 await bob.getByPlaceholder('Activity title').fill('Weeding');
 // The calendar offers only the plan day, and the wheels open inside its times.

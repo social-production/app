@@ -25,6 +25,7 @@ fn card(title: &str, demand: u32, at: i64) -> ProjectCard {
         comment_count: 0,
         help: None,
         scheduled_at: None,
+        usual_at: None,
         moderation: None,
         place: None,
         activities: Vec::new(),

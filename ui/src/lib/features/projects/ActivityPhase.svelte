@@ -193,11 +193,13 @@
           <SkeletonRows count={2} />
         {:else if state.live.length === 0}
           <div class="empty-card">
-            {schedule?.mode === 'weekly'
-              ? t('No session yet. Tap a marked day to add the next one.')
-              : planDays.length > 0
-                ? t('No activity scheduled yet. Click a marked plan day to add the first activity.')
-                : t('No activities scheduled yet.')}
+            {!canCreate
+              ? t('No activities scheduled yet.')
+              : schedule?.mode === 'weekly'
+                ? t('No session yet. Tap a marked day to add the next one.')
+                : planDays.length > 0
+                  ? t('No activity scheduled yet. Tap a marked plan day to add the first activity.')
+                  : t('No activities scheduled yet.')}
           </div>
         {:else}
           <ActivityAgenda

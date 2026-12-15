@@ -42,6 +42,9 @@ pub struct Schedule {
 pub struct EventFacts {
     /// The plan's start, in Holochain microseconds.
     pub start: Option<i64>,
+    /// A weekly meetup's first usual day and time (ADR 0119), which the card shows as
+    /// "Thursdays · 6:00 PM"; never a single start.
+    pub usual: Option<i64>,
     /// The plan's place, when it names one.
     pub place: Option<String>,
     /// Its coordinates, when the place was picked (ADR 0082).
@@ -54,6 +57,7 @@ impl EventFacts {
     /// web-backend's sync: the plan's start, and its place over the charter's.
     pub fn apply(self, card: &mut super::ProjectCard) {
         card.scheduled_at = self.start;
+        card.usual_at = self.usual;
         if let Some(place) = self.place {
             // A new label without coordinates must not keep the charter's pin (web uses the
             // plan's location row alone).
@@ -73,15 +77,15 @@ pub fn event_facts(board: &PlanBoard) -> EventFacts {
     let Some(plan) = lead.map(|p| &p.plan) else {
         return EventFacts::default();
     };
-    let start = plan.schedule.as_ref().and_then(|s| {
-        if s.mode == "weekly" {
-            return None;
-        }
-        utc_micros(
+    let at = plan.schedule.as_ref().and_then(|s| {
+        let t = utc_micros(
             s.start_date.as_deref()?,
             s.start_time.as_deref().unwrap_or("00:00"),
-        )
+        )?;
+        Some((s.mode == "weekly", t))
     });
+    let start = at.and_then(|(weekly, t)| (!weekly).then_some(t));
+    let usual = at.and_then(|(weekly, t)| weekly.then_some(t));
     let place = plan
         .location
         .as_deref()
@@ -94,6 +98,7 @@ pub fn event_facts(board: &PlanBoard) -> EventFacts {
         .and_then(super::markers::PlaceMirror::physical);
     EventFacts {
         start,
+        usual,
         place,
         coordinates,
         online: plan.place.as_ref().is_some_and(|p| p.online),
@@ -163,5 +168,15 @@ mod tests {
             event_facts(&board(r#"{"plans":[]}"#)),
             EventFacts::default()
         );
+    }
+
+    #[test]
+    fn a_weekly_meetup_has_a_usual_time_not_a_start() {
+        let b = board(
+            r#"{"plans":[{"plan":{"kind":"Event","location":null,"schedule":{"mode":"weekly","start_date":"2026-11-14","start_time":"09:30"}},"approved":true,"leader":"Leading"}]}"#,
+        );
+        let facts = event_facts(&b);
+        assert_eq!(facts.start, None);
+        assert_eq!(facts.usual, Some(1_794_648_600_000_000));
     }
 }

@@ -27,6 +27,7 @@ fn card(id: &str, mode: &str, place: Option<(f64, f64)>) -> ProjectCard {
         comment_count: 0,
         help: None,
         scheduled_at: None,
+        usual_at: None,
         moderation: None,
         place: place.map(|(latitude, longitude)| CardPlace {
             latitude,

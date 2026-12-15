@@ -2,6 +2,7 @@
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import CardReport from '#lib/components/moderation/CardReport.svelte';
   import { localDateTime } from '#lib/domain/helpRequests.ts';
+  import { usualLine } from '#lib/domain/meetupSchedule.ts';
   import { modeAccent, type ProjectCard, type Stance } from '#lib/domain/projects.ts';
 
   import { resolve } from '$app/paths';
@@ -29,7 +30,9 @@
 
   const href = $derived(resolve('/events/[id]', { id: card.id }));
   const closed = $derived(card.phase === 'Closed');
-  const when = $derived(localDateTime(card.scheduledAt ?? null));
+  const when = $derived(
+    card.usualAt ? usualLine(card.usualAt) : localDateTime(card.scheduledAt ?? null),
+  );
 
   import '#lib/components/styles/cards.css';
 </script>
