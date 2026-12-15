@@ -131,6 +131,8 @@ export const gatewayApi = {
   linkCollect: (g: string, poll: string) =>
     post<GatewaySession | { pending: true }>(g, '/account/link/collect', { poll }),
   resume: (g: string, signingKey: number[]) => post<Resumed>(g, '/session/resume', { signingKey }),
+  alive: (g: string, signingKey: number[]) =>
+    post<{ woke: boolean }>(g, '/session/alive', { signingKey }),
   cells: (g: string, body: CellsBody) => post<{ granted: number }>(g, '/session/cells', body),
   pushKey: (g: string) => get<{ publicKey: string }>(g, '/push/key', {}),
   pushSubscribe: (g: string, body: PushBody) => post<{ ok: boolean }>(g, '/push/subscribe', body),
