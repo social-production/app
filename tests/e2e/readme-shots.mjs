@@ -155,7 +155,10 @@ for (const [name, start, end, role] of [
   ['Cook up', '10:00', '14:00', 'Cook'],
   ['Hand-out', '16:00', '18:00', 'Server'],
 ]) {
-  await ann.getByRole('button', { name: 'Add activity' }).click();
+  // "Add activity" alone, or "Add" with a menu once something else can be added too.
+  const single = ann.getByRole('button', { name: 'Add activity' });
+  await single.or(ann.getByRole('button', { name: 'Add', exact: true })).first().click({ timeout: 120_000 });
+  if (!(await single.count())) await ann.getByRole('button', { name: /^Activity/ }).click();
   await pickThursday(ann);
   await createActivity(ann, { title: name, start, end, usual: true, stage: true, role, maximum: 4 });
   await ann.locator('.activity-card, .agenda-row', { hasText: name }).first().waitFor({ timeout: 120_000 });
