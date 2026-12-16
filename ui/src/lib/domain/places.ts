@@ -237,3 +237,10 @@ export function editedPlace(
     precision ?? (was.mode === 'help-request' ? 'approximate' : 'exact'),
   );
 }
+
+/** A distance for a card: one decimal under 10 km ("2.4 km"), whole kilometres beyond
+ * ("16,072 km"), so a far-off place doesn't read as false precision. */
+export function formatKm(km: number): string {
+  if (km < 10) return `${km.toFixed(1)} km`;
+  return `${Math.round(km).toLocaleString()} km`;
+}
