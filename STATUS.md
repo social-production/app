@@ -8,6 +8,15 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-16, afternoon Melbourne): log-in on a fresh network, seed watchdog, km (#516–#518)
+
+- #516 (live): a phrase log-in for an account the network has never seen no longer hangs on "Setting up your node…" on a fresh network with no profiles; the people index answers "unknown" only before its first round.
+- #517 (live): the seed restarts itself (`services/gateway/src/watchdog.rs`) when every project cell has failed to start for 10 minutes and no log-in has worked since. Seen once on the local seed after ~1 h of heavy demo use (project `init()` blocked >30 s, an sqlx acquire 85 s); root cause not found, it began before the first account slept, so seed sleep is not the cause. Watch live logs for "triggered the `init()` callback" on the owner's PC.
+- #518 (live): far-off places on cards read "16,072 km", not "16071.5 km".
+- Screen pass v2 (`tests/e2e/screen-pass.mjs` on launch-dna): all 24 pages at phone light/dark and desk, plus channel, community, profile tabs, project, event, post, thread and request pages; no page errors. Project/event/post/thread/request shots caught skeletons while the local seed was busy; a direct probe loads each in under 0.3 s. Known: dev founders show "Unnamed" (no profile name set), the Commons guide defaults to United States with no home area.
+- Full scenario run on launch-dna restarted at 16 Dec afternoon (8 shards, one after another).
+- The owner's PC steps are in `docs/plans/OWNER_PC.md`.
+
 ## Update (2026-12-16, ~6 am Melbourne): clean-up #512–#513, organisation page
 
 - #512 (`features/projects/detail/detailLinks.ts`) and #513 (lint rule off, 103 comments gone) are live; the feed smoke after the seed redeployed showed 18 cards and 0 errors.
