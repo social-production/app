@@ -9,6 +9,7 @@ mod node;
 mod notices;
 mod routes;
 mod store;
+mod watchdog;
 mod wipe;
 
 use std::future::Future;
@@ -73,6 +74,7 @@ pub async fn serve(
         state.store.clone(),
         state.config.happ_path.clone(),
     ));
+    tokio::spawn(watchdog::watch());
     tokio::spawn(sleep_idle(
         state.node.clone(),
         state.store.clone(),
