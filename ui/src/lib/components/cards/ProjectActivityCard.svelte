@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatKm } from '#lib/domain/places.ts';
   import { shortPlace } from '#lib/domain/shortPlace.ts';
   import type { ResolvedPathname } from '$app/types';
   import FeedSurface from '#lib/components/cards/FeedSurface.svelte';
@@ -30,6 +31,6 @@
     {#if location}
       <p class="detail-row location">{location}</p>
     {/if}
-    <p class="detail-row footer">{item.distanceKm.toFixed(1)} km</p>
+    <p class="detail-row footer">{formatKm(item.distanceKm)}</p>
   </FeedSurface>
 </div>

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { formatKm } from '#lib/domain/places.ts';
   import ChatMarks from '#lib/components/messages/ChatMarks.svelte';
   import { t } from '#lib/i18n/index.ts';
   import { getContext } from 'svelte';
@@ -119,7 +120,7 @@
   {#if createdAt !== null}
     <span class="feed-card-time" title={describeUpdate(createdAt, updatedAt)}
       >{distanceKm !== null && distanceKm !== undefined
-        ? `${distanceKm.toFixed(1)} km · `
+        ? `${formatKm(distanceKm)} · `
         : ''}{relativeCompact(activityInstant(createdAt, updatedAt))}</span
     >
   {/if}

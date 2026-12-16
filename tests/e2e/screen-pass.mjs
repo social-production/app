@@ -62,9 +62,16 @@ async function pass(size, viewport, schemes) {
       log(`MISSED ${size} ${path}: ${String(error).split('\n')[0]}`);
     }
   }
+  // The feed holds later cards until a new post's photos arrive (up to 20 s); wait them out.
   await page.goto(BASE + '/');
+  await page.locator('main a[href^="/threads/"]').first().waitFor({ timeout: 60_000 }).catch(() => {});
   await settle(page);
   const links = await detailLinks(page);
+  for (const extra of ['/profile', '/people', '/assets']) {
+    await page.goto(BASE + extra);
+    await settle(page);
+    for (const [kind, href] of Object.entries(await detailLinks(page))) links[kind] ??= href;
+  }
   log(`${size} details found: ${Object.keys(links).join(', ')}`);
   for (const [kind, href] of Object.entries(links)) {
     try {
