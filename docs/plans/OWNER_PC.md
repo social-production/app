@@ -48,6 +48,9 @@ ADR 0150. Free.
 4. Project settings → Service accounts → Generate new private key. That JSON file **is** a
    sending key: put its whole contents in Railway's `seed-node` variable `RELAY_FCM_ACCOUNT`
    (docs/DEPLOYMENT.md), and keep a copy in your password manager. Don't put it in GitHub.
+5. Project settings → Users and permissions → add a second trusted person as **Owner**, so the
+   group doesn't lose notifications if you lose access. Firebase only carries "something's new"
+   wake-ups; it never sees messages or accounts, and any relay the group approves can send them.
 
 ## 5. On your phones (about 30 minutes, after 3 and 4)
 - **Android:** install the APK from About › Get the app (allow installs from the browser once).
@@ -61,8 +64,12 @@ Tell Claude anything that looks wrong, with a screenshot.
 ## 6. Store accounts (when you can)
 - **Google Play** ($25 USD once): a personal developer account, then a closed test with 12+
   testers for 14 days before it can go public. The store texts and privacy answers are drafted
-  in PR #471 (unpublished until you approve them).
-- **Apple Developer Program** ($99 USD a year): later. The iPhone build is kept ready.
+  in PR #471 (unpublished until you approve them). Add a second trusted person as an admin in
+  the Play Console (Users and permissions), as for Firebase.
+- **Apple Developer Program** ($99 USD a year): later. The iPhone build is kept ready. Consider
+  enrolling as an organisation (needs a registered body) so the account can belong to the group.
+- Keep the Android signing key and the desktop update key in a password manager a second trusted
+  person can also reach.
 
 ## 7. Launch
 When the phone apps are ready, say **"launch"** to a session. It merges `claude/launch-dna`
