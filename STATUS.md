@@ -8,6 +8,35 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, ~2 am Melbourne): full scenario run on the launch branch is green
+
+- Every scenario file on `claude/launch-dna` was run (16 Dec afternoon to 17 Dec ~2 am, one file
+  at a time after the cloud disk filled once and the container restarted once): **60 of 60 pass**.
+  `values` failed once by timing (a member checked before the phase vote's result reached it);
+  fixed by waiting for the new phase (also on main, #521). `scale` is ignored by design.
+- main (#516–#520) merged into the launch branch; STATUS kept both sides.
+- Cloud sessions: a fresh container's clone is shallow, and Nix can't read a shallow worktree
+  ("getting Git object … object not found"): run `git fetch --unshallow origin` first. A full
+  scenario build needs ~16 GB; run files one at a time and delete each test binary after it passes
+  when the disk is small.
+- Next: the owner's PC steps (`docs/plans/OWNER_PC.md`); "launch" when the phone apps are ready.
+
+## Update (2026-12-16, afternoon Melbourne): log-in on a fresh network, seed watchdog, km (#516–#518)
+
+- #516 (live): a phrase log-in for an account the network has never seen no longer hangs on "Setting up your node…" on a fresh network with no profiles; the people index answers "unknown" only before its first round.
+- #517 (live): the seed restarts itself (`services/gateway/src/watchdog.rs`) when every project cell has failed to start for 10 minutes and no log-in has worked since. Seen once on the local seed after ~1 h of heavy demo use (project `init()` blocked >30 s, an sqlx acquire 85 s); root cause not found, it began before the first account slept, so seed sleep is not the cause. Watch live logs for "triggered the `init()` callback" on the owner's PC.
+- #518 (live): far-off places on cards read "16,072 km", not "16071.5 km".
+- Screen pass v2 (`tests/e2e/screen-pass.mjs` on launch-dna): all 24 pages at phone light/dark and desk, plus channel, community, profile tabs, project, event, post, thread and request pages; no page errors. Project/event/post/thread/request shots caught skeletons while the local seed was busy; a direct probe loads each in under 0.3 s. Known: dev founders show "Unnamed" (no profile name set), the Commons guide defaults to United States with no home area.
+- Full scenario run on launch-dna: see the 17 Dec update above (all pass).
+- The owner's PC steps are in `docs/plans/OWNER_PC.md`.
+
+## Update (2026-12-16, ~6 am Melbourne): clean-up #512–#513, organisation page
+
+- #512 (`features/projects/detail/detailLinks.ts`) and #513 (lint rule off, 103 comments gone) are live; the feed smoke after the seed redeployed showed 18 cards and 0 errors.
+- social-production/.github #1 merged: the org profile matches the app README (pictures load from `app/docs/screenshots`, so they stay current).
+- The 32 `svelte-ignore` comments were reviewed: all intentional (seeding state from props), left alone.
+- Next clean-up candidates (not touched by launch-dna): MapPanel, LeftRail, `notifications.ts`, `homeFeedState`.
+
 ## Update (2026-12-16, ~5 am Melbourne): README walkthrough live; activity wizard fix
 - **PR #511 merged:** the README walks through the Footscray community kitchen in five phone pictures (propose, decide, plan, do, share). Pictures from `tests/e2e/readme-shots.mjs` on a fresh local seed of this branch: `UX_TZ=Australia/Melbourne UX_SCALE=2 CHROMIUM_PATH=/opt/pw-browsers/chromium E2E_OUT=<dir> bash scripts/e2e-local.sh tests/e2e/readme-shots.mjs` (`WALK_URL` + `WALK_FROM=vote` resume an existing project). The Activities/Produced switch is `role=radio`, not a button.
 - **PR #510 merged (also here):** after creating an activity the wizard opened the next one on "Check and create" with an empty name; it now resets to step 1 whenever it closes. Live smoke: seed up, 18 cards, 0 errors.
