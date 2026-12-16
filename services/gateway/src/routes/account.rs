@@ -228,6 +228,7 @@ pub(crate) async fn session(
     )
     .await?;
     let opened = Box::pin(state.node.open_session(&app, signing_key.clone())).await?;
+    crate::watchdog::login_ok();
     let mut device_secret = vec![0_u8; 32];
     rand::thread_rng().fill_bytes(&mut device_secret);
     state.store.upsert_person(agent).await?;

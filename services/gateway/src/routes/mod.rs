@@ -186,6 +186,9 @@ impl From<anyhow::Error> for ApiError {
             }
             None => {}
         }
+        if crate::watchdog::is_stuck_init(&e.to_string()) {
+            crate::watchdog::stuck_failure();
+        }
         tracing::warn!(error = %e, "request failed");
         Self(StatusCode::INTERNAL_SERVER_ERROR, e.to_string())
     }
