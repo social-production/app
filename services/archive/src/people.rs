@@ -3,6 +3,7 @@
 //! people too without listing the directory themselves. Ranking follows web-backend's
 //! `search.py`: exact name, then prefix, then anywhere in the name or bio.
 
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
 use holo_hash::AgentPubKeyB64;
@@ -38,9 +39,10 @@ struct Profile {
 }
 
 /// The directory's index: its people, and the nodes heard from lately (the Network page, ADR
-/// 0132), both read from the directory by the same archivist.
+/// 0132), both read from the directory by the same archivist. The flag says a round has
+/// finished, so an empty list means "nobody has a profile yet", not "not read yet".
 #[derive(Clone, Debug, Default)]
-pub struct PeopleIndex(Arc<RwLock<Vec<PersonCard>>>, NetworkIndex);
+pub struct PeopleIndex(Arc<RwLock<Vec<PersonCard>>>, NetworkIndex, Arc<AtomicBool>);
 
 impl PeopleIndex {
     /// The nodes' summary for the Network page.
@@ -55,14 +57,15 @@ impl PeopleIndex {
     }
 
     /// Whether the directory has a profile for `agent`; `None` until the first round has
-    /// filled the index (right after a start), when nobody can tell yet. A log-in uses it to
-    /// tell a phrase with an account here from one without (ADR 0128).
+    /// finished (right after a start), when nobody can tell yet. A log-in uses it to tell a
+    /// phrase with an account here from one without (ADR 0128). On a new network with no
+    /// profiles yet the answer is `false`: a restore would otherwise wait forever for a
+    /// history that doesn't exist.
     pub async fn knows(&self, agent: &str) -> Option<bool> {
-        let people = self.0.read().await;
-        if people.is_empty() {
+        if !self.2.load(Ordering::Acquire) {
             return None;
         }
-        Some(people.iter().any(|p| p.agent == agent))
+        Some(self.0.read().await.iter().any(|p| p.agent == agent))
     }
 
     /// Everyone a bot review paused, for web's "Paused" badge on author lines.
@@ -135,12 +138,15 @@ pub async fn people_round(
     }
     let count = found.len();
     *people.0.write().await = found;
+    people.2.store(true, Ordering::Release);
     Ok(count)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{rank, PersonCard};
+    use std::sync::atomic::Ordering;
+
+    use super::{rank, PeopleIndex, PersonCard};
 
     fn person(name: &str, bio: &str) -> PersonCard {
         PersonCard {
@@ -167,5 +173,15 @@ mod tests {
         assert_eq!(names, ["ann", "annabel", "bob", "joann"]);
         assert!(rank(&people, "  ", 10).is_empty());
         assert_eq!(rank(&people, "ann", 2).len(), 2);
+    }
+
+    #[tokio::test]
+    async fn knows_is_unsure_until_a_round_then_answers_even_when_empty() {
+        let index = PeopleIndex::default();
+        assert_eq!(index.knows("ann").await, None);
+        index.2.store(true, Ordering::Release);
+        assert_eq!(index.knows("ann").await, Some(false));
+        index.0.write().await.push(person("ann", ""));
+        assert_eq!(index.knows("ann").await, Some(true));
     }
 }
