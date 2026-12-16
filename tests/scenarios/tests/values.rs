@@ -26,6 +26,24 @@ struct ImportanceInput {
     importance: u8,
 }
 
+#[derive(Deserialize, Debug)]
+struct PhaseView {
+    phase: String,
+}
+
+/// Waits until agent `i` has seen the project move to `phase`: a vote's result reaches each
+/// member by gossip, so a check made the moment the vote closes can still see the old phase.
+async fn wait_for_phase(net: &Net, i: usize, phase: &str) {
+    for _ in 0..30 {
+        let view: Option<PhaseView> = net.call(i, "project", "get_project", ()).await;
+        if view.is_some_and(|v| v.phase == phase) {
+            return;
+        }
+        tokio::time::sleep(std::time::Duration::from_secs(2)).await;
+    }
+    panic!("agent {i} never saw {phase}");
+}
+
 async fn add(net: &Net, i: usize, label: &str) -> Result<ActionHash, String> {
     net.try_call(i, "governance", "add_value", label.to_string())
         .await
@@ -106,6 +124,7 @@ async fn criteria_on_a_plan(net: &Net, space: &ActionHash) {
     vote_yes(net, 1, &id).await;
     vote_yes(net, 2, &id).await;
     net.settle().await;
+    wait_for_phase(net, 0, "phase-2").await;
     assert!(add(net, 0, "Late").await.is_err(), "Proposal phase only");
     assert!(rate(net, 0, space, 9).await.is_err(), "Proposal phase only");
 

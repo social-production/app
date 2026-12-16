@@ -8,6 +8,15 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, ~2 am Melbourne): launch branch passes every scenario
+
+- All 60 scenario files pass on `claude/launch-dna` (details in that branch's STATUS). `values`
+  failed once by timing; this PR (#521) makes it wait for the new phase, here and on the branch.
+- main (#516–#520) is merged into the launch branch.
+- Cloud sessions: run `git fetch --unshallow origin` before any Nix command in a fresh container
+  (Nix can't read a shallow worktree).
+- Next: the owner's PC steps (`docs/plans/OWNER_PC.md`).
+
 ## Update (2026-12-16, afternoon Melbourne): log-in on a fresh network, seed watchdog, km (#516–#518)
 
 - #516 (live): a phrase log-in for an account the network has never seen no longer hangs on "Setting up your node…" on a fresh network with no profiles; the people index answers "unknown" only before its first round.
