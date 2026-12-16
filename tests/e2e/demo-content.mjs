@@ -122,13 +122,10 @@ await part('a proposal that becomes a service with requests', async () => {
   await s.advancePast(ann, bob, now);
   for (const p of [tomas, leo].filter(Boolean)) await s.joinAndSupport(p, bikes.url, bikes.title);
   if (!grace) return;
-  const ask = grace.getByRole('button', {
-    name: 'Request',
-    exact: true,
-  });
+  // A non-member asks from the dock's New request (the requests tab, 9 Dec redesign).
+  const ask = grace.getByRole('button', { name: 'New request' }).first();
   for (let i = 0; i < 20; i++) {
     await grace.goto(bikes.url);
-    await grace.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     if (
       await ask.waitFor({ timeout: 10_000 }).then(
         () => true,
@@ -142,7 +139,7 @@ await part('a proposal that becomes a service with requests', async () => {
   await composer.getByPlaceholder('Request title').fill('Squeaky brakes on my commuter');
   await composer.locator('textarea').first().fill('The back brake squeals and barely stops me on hills.');
   await composer.getByRole('button', { name: 'Request', exact: true }).click();
-  await grace.getByRole('heading', { name: 'Your requests' }).waitFor({ timeout: 120_000 });
+  await grace.locator('.request-card-shell', { hasText: 'Squeaky brakes' }).waitFor({ timeout: 120_000 });
 });
 
 const picnic = { title: 'Spring harvest picnic' };
