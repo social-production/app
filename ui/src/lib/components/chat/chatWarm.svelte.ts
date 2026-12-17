@@ -26,7 +26,6 @@ const keyOf = (a: ChatAttachment): string => a.chunks[0] ?? '';
 function readyOf(fileUrl: FileUrl): Map<string, string> {
   let ready = views.get(fileUrl);
   if (!ready) {
-     
     ready = new Map();
     views.set(fileUrl, ready);
   }
