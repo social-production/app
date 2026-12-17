@@ -8,6 +8,18 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~1:30 am Melbourne): photo viewer swipes anywhere (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: in the full-screen photo viewer a swipe had to start on the photo, and a drag beside it
+  scrolled the feed behind. The frame has `pointer-events: none`, so the dark area is the scrim
+  button, which had no touch handling. `PhotoViewer` now takes touches on the whole viewer
+  (except the thumbnail strip), cancels `touchmove`, sets `touch-action: none` on it
+  (`ux/photo-strip.css`) and hides the page's overflow while open.
+- **Live:** PR #536 deployed 1:30 am Melbourne. At Pixel 7 size on the owner's profile: a swipe
+  beside the photo went 1/6 → 2/6 (the old build stayed on 1/6); an upward drag beside it moved
+  the feed 0 px (the old build scrolled it 433 px). Tap-to-hide and × still work. The next-arrow
+  button can't be tapped at phone width on the old build or the new one (not looked into).
+
 ## Update (2026-12-18, ~12:10 am Melbourne): reopened chats keep their photos (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: first open of a profile's chat-photo link had no visible highlight; Back and open again showed broken photos.
