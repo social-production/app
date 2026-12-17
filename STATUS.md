@@ -8,6 +8,12 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, ~9 pm Melbourne): Back puts the opened card where it was (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: on Back the card you opened went to the top. The feed now keeps how far down the
+  screen the card was when you tapped it and puts it back there (`leaveFeed`'s `offset`).
+  Checked with a local build on the live network: 471 px before, 471 px after Back.
+
 ## Update (2026-12-17, late night Melbourne): Back keeps your feed place; open and return (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: Back from a card went to the top of the feed. Cause: #522 made threads and requests
