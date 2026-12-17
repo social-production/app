@@ -13,6 +13,7 @@ and continue from Next."
 - Owner: on Back the card you opened went to the top. The feed now keeps how far down the
   screen the card was when you tapped it and puts it back there (`leaveFeed`'s `offset`).
   Checked with a local build on the live network: 471 px before, 471 px after Back.
+- **Live:** PR #528 deployed 9:56 pm Melbourne; on the live site the card came back at 471 px, no errors.
 
 ## Update (2026-12-17, late night Melbourne): Back keeps your feed place; open and return (`claude/dazzling-mayer-gcgr2f`, no reset)
 
