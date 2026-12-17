@@ -127,8 +127,13 @@ export class FeedPlace {
   }
 }
 
-/** The ids of rows that carry photos (posts, threads, requests); others are null. */
+/** What a row's photos are kept under: a post's, thread's or request's id, or `space/message`
+ * for a comment row that has photos (ADR 0151); null for rows without photos. */
 export function photoPost(row: unknown): string | null {
+  const comment = (
+    row as { comment?: { photos?: boolean; message: string; space: { id: string } } }
+  )?.comment;
+  if (comment) return comment.photos ? `${comment.space.id}/${comment.message}` : null;
   const card = (row as { card?: { id: string; mode: string } } | null)?.card ?? row;
   const c = card as { id?: unknown; mode?: unknown } | null;
   return c && typeof c.id === 'string' && typeof c.mode === 'string' && PHOTO_MODES.has(c.mode)
@@ -142,13 +147,22 @@ export function photoGate<T>(all: () => T[]): { readonly rows: T[] } {
   // Photos this page already loaded count as warm, so a feed you come back to shows at once.
   const warmed = new SvelteSet<string>(readyPosts);
   const photos = postPhotoSource();
+  // The first rows show together, all at once (owner, 2026-12-17: a profile showed some cards,
+  // then the rest); rows that come later (scrolling) show in order as their photos arrive.
+  let whole = $state(false);
   const rows = $derived.by(() => {
     const list = all();
     const waiting = list.findIndex((row) => {
       const post = photoPost(row);
       return post !== null && !warmed.has(post);
     });
-    return waiting < 0 ? list : list.slice(0, waiting);
+    if (waiting < 0) return list;
+    return whole ? list.slice(0, waiting) : [];
+  });
+  $effect(() => {
+    // A reload empties the list: its new first rows wait for each other again.
+    if (all().length === 0) whole = false;
+    else if (!whole && rows.length > 0) whole = true;
   });
   $effect(() => {
     const fresh = all()

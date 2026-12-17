@@ -8,6 +8,24 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, ~midnight Melbourne): profiles and chats wait for their images; guests see photos (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: a reloaded profile showed text, then images; a chat opened and then shifted as photos
+  came in; a profile's chat-photo comment opened the chat without reaching or marking it.
+  - `photoGate` now also waits for comment rows' photos (`space/message` keys), and the first
+    rows show together (later, scrolled-in rows still show in order). A failed photo read counts
+    as done, so a card no longer retries behind a placeholder (that was the late second paint).
+  - Chats (`chatWarm.svelte.ts`): before the log first shows, the newest 40 messages' photos and
+    the linked one's are read and decoded (15 s cap); bubbles start with those URLs. A linked
+    message is centred and held while anything above settles (`centerAndHold`), and a link
+    not loaded yet is tried again as messages arrive.
+- Gateway: guests may read `post_media`, `post_version` and `message_photos` (same public chat
+  as `list_messages`); they were refused (403), so signed-out visitors saw no photos or edits.
+- Checked with a local build on the live network at 390 px: the owner's profile painted once
+  with all 11 images loaded; the owner's help-request photo link (live: off screen, 1,759 px
+  down the log) opened in view and outlined, the log shown once at ~1.2 s. Gateway allowlist
+  test, svelte-check, lint, sizes, boundaries, ux-map.
+
 ## Update (2026-12-17, ~11 pm Melbourne): profiles, channels and communities load once and keep your place (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: a profile "loads and then reloads content" (cards, then comments slotting in, then

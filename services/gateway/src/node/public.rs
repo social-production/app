@@ -55,6 +55,11 @@ const PROJECT: &[(&str, &[&str])] = &[
         &[
             "list_messages",
             "get_chunk",
+            // Photos and the newest words of posts, threads and requests, and a comment's
+            // photos (ADR 0101, 0151): read from the same public chat as `list_messages`.
+            "post_media",
+            "post_version",
+            "message_photos",
             "message_votes",
             "moderation",
             "message_moderation",
@@ -155,6 +160,9 @@ mod tests {
     fn only_listed_reads() {
         assert!(allowed(PROJECT, "project", "get_project"));
         assert!(allowed(PROJECT, "discussion", "list_messages"));
+        assert!(allowed(PROJECT, "discussion", "post_media"));
+        assert!(allowed(PROJECT, "discussion", "message_photos"));
+        assert!(!allowed(PROJECT, "discussion", "edit_post"));
         assert!(allowed(PROJECT, "activities", "list_activities"));
         assert!(!allowed(PROJECT, "activities", "take_role"));
         assert!(allowed(DIRECTORY, "identity", "get_profile"));
