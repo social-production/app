@@ -8,6 +8,32 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, afternoon Melbourne): photos on threads, requests and comments; edit and delete (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner-approved mockups: https://claude.ai/artifact/HMF1jfdFemrA8ymrN1UsyH. ADR 0151 (and 0101
+  updated). DNA hashes unchanged (`check-dna-hashes.sh`); coordinator and UI only.
+- Threads and requests take up to 10 photos in their create forms (ADR 0101's `set_post_media`),
+  shown on feed cards and their pages. Request cards put "Help needed" above the place.
+- Post photos on feed cards are bordered and rounded, no longer edge to edge.
+- Comments on threads and posts take up to 4 photos (photo button in the bar, tray above it,
+  2 tiles with "+N"); photo-only comments work. Chat and comment photos show on profile/Home
+  comment rows (notes end with a 📷 mark; `discussion.message_photos`); "Open in chat" is gone.
+- Authors edit and delete their posts, threads (title, words, photos; "Edited") and comments
+  ("· edited"; a deleted comment with replies reads "Comment deleted"). New externs:
+  `edit_post`, `post_version`, `edit_message`, `message_photos`, `identity.delete_listing`.
+  Editing a post or thread also updates its directory listing.
+- Fixes: the "platform" channel no longer shows as a project chat in Messages › Public, and a
+  channel's or community's project page redirects to its own page; folding a thread comment
+  keeps its row in place on phones.
+- Checks run here: `npm run check/lint -w ui`, `check-sizes`, `check-boundaries`, ux-map,
+  clippy (discussion, identity, archive), `build-happ` + `check-dna-hashes`; scenarios `edits`,
+  `deletes` (new), `threads`, `discussion`, `attachments`, `chat_reports`, `help_requests`;
+  browser test `tests/e2e/edits.mjs` (new) on the local seed.
+- Nightly: red two nights on timing flakes (`scope_pictures`, `feedback_comments`'
+  DepMissingFromDht). This branch makes `scope_pictures`' cover check poll like its description
+  check; the description flake (2026-12-16 23:50 UTC) still needs a look if it recurs.
+- Not reproduced: the missing username on a photo+caption message in a service chat (see below).
+
 ## Update (2026-12-17, ~2 am Melbourne): launch branch passes every scenario
 
 - All 60 scenario files pass on `claude/launch-dna` (details in that branch's STATUS). `values`

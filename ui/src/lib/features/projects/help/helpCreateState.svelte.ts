@@ -34,6 +34,8 @@ export class HelpCreateState {
   endsAt = $state('');
   tags = $state<string[]>([]);
   roles = $state<HelpRoleDraft[]>([{ label: '', description: '', slots: 1 }]);
+  /** Photos of what needs doing (ADR 0151). */
+  photos = $state<File[]>([]);
   submitting = $state(false);
   message = $state<string>();
 
@@ -125,6 +127,7 @@ export class HelpCreateState {
         endsAt: inputMicros(this.endsAt),
         tags: this.tags,
         roles: this.namedRoles.map((r) => ({ ...r, label: r.label.trim() })),
+        photos: this.photos,
       });
     } catch (e) {
       this.message = explain(e);

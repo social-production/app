@@ -13,6 +13,8 @@ export interface CommentActivity {
   /** Microseconds, as feed cards. */
   createdAt: number;
   excerpt: string;
+  /** Its message carries photos (ADR 0151): the row reads and shows them. */
+  photos?: boolean;
   /** The message in the space's chat (the row opens it). */
   message: string;
   /** Whom a reply answers, by name. */
@@ -28,6 +30,27 @@ export interface CommentCounts {
   score: number;
   replies: number;
   mine: VoteDirection;
+}
+
+/** A photo-only message's note text (ADR 0151): feed rows show its photos and no words. */
+export const PHOTO_NOTE = '📷';
+/** Ends a note whose message has words and photos, so its row knows to read the photos. */
+const PHOTO_MARK = ` ${PHOTO_NOTE}`;
+
+/** The note text for a message with these words and this many photos. */
+export function noteExcerpt(body: string, photos: number): string {
+  const words = excerptOf(body);
+  if (photos === 0) return words;
+  if (!words) return PHOTO_NOTE;
+  return `${words.slice(0, EXCERPT_MAX - PHOTO_MARK.length)}${PHOTO_MARK}`;
+}
+
+/** A note's words, and whether its message has photos. */
+export function readExcerpt(text: string): { excerpt: string; photos: boolean } {
+  if (text === PHOTO_NOTE) return { excerpt: '', photos: true };
+  if (text.endsWith(PHOTO_MARK))
+    return { excerpt: text.slice(0, -PHOTO_MARK.length), photos: true };
+  return { excerpt: text, photos: false };
 }
 
 /** The opening words a note keeps: one line of whitespace, cut on a word if it is long. */

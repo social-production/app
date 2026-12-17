@@ -82,14 +82,7 @@ pub fn deleted() -> ExternResult<BTreeSet<ActionHash>> {
 pub fn live_links_to(target: &ActionHash) -> ExternResult<Vec<ActionHash>> {
     let scoped: ScopedLinkType = LinkTypes::ChatMessages.try_into()?;
     let creates = query(ChainQueryFilter::new().action_type(ActionType::CreateLink))?;
-    let removed: BTreeSet<ActionHash> =
-        query(ChainQueryFilter::new().action_type(ActionType::DeleteLink))?
-            .iter()
-            .filter_map(|r| match &r.action().data {
-                ActionData::DeleteLink(d) => Some(d.link_add_address.clone()),
-                _ => None,
-            })
-            .collect();
+    let removed = removed_links()?;
     let wanted = AnyLinkableHash::from(target.clone());
     Ok(creates
         .iter()
@@ -106,8 +99,55 @@ pub fn live_links_to(target: &ActionHash) -> ExternResult<Vec<ActionHash>> {
         .collect())
 }
 
-/// The caller's messages in this space listed as a post's photos (`media::TAG`), live or not.
-pub fn media() -> ExternResult<Vec<ActionHash>> {
+/// One of the caller's chat links in this space: the link, its message and its tag.
+pub struct OwnLink {
+    pub link: ActionHash,
+    pub target: ActionHash,
+    pub tag: Vec<u8>,
+}
+
+/// The caller's live chat links in this space whose tag passes `wanted`, oldest first.
+pub fn tagged(wanted: impl Fn(&[u8]) -> bool) -> ExternResult<Vec<OwnLink>> {
+    let scoped: ScopedLinkType = LinkTypes::ChatMessages.try_into()?;
+    let space = AnyLinkableHash::from(anchor()?);
+    let creates = query(ChainQueryFilter::new().action_type(ActionType::CreateLink))?;
+    let removed = removed_links()?;
+    Ok(creates
+        .iter()
+        .filter_map(|r| match &r.action().data {
+            ActionData::CreateLink(c)
+                if c.zome_index == scoped.zome_index
+                    && c.link_type == scoped.zome_type
+                    && c.base_address == space
+                    && wanted(&c.tag.0)
+                    && !removed.contains(r.action_address()) =>
+            {
+                Some(OwnLink {
+                    link: r.action_address().clone(),
+                    target: c.target_address.clone().into_action_hash()?,
+                    tag: c.tag.0.clone(),
+                })
+            }
+            _ => None,
+        })
+        .collect())
+}
+
+fn removed_links() -> ExternResult<BTreeSet<ActionHash>> {
+    Ok(
+        query(ChainQueryFilter::new().action_type(ActionType::DeleteLink))?
+            .iter()
+            .filter_map(|r| match &r.action().data {
+                ActionData::DeleteLink(d) => Some(d.link_add_address.clone()),
+                _ => None,
+            })
+            .collect(),
+    )
+}
+
+/// The caller's messages in this space that are not comments: a space's versions (`media`,
+/// `title`) and comment edits, live or replaced.
+pub fn not_comments() -> ExternResult<BTreeSet<ActionHash>> {
     let scoped: ScopedLinkType = LinkTypes::ChatMessages.try_into()?;
     let space = AnyLinkableHash::from(anchor()?);
     let creates = query(ChainQueryFilter::new().action_type(ActionType::CreateLink))?;
@@ -118,7 +158,7 @@ pub fn media() -> ExternResult<Vec<ActionHash>> {
                 if c.zome_index == scoped.zome_index
                     && c.link_type == scoped.zome_type
                     && c.base_address == space
-                    && c.tag.0 == crate::media::TAG =>
+                    && !c.tag.0.is_empty() =>
             {
                 c.target_address.clone().into_action_hash()
             }

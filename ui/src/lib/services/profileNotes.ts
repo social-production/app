@@ -1,5 +1,5 @@
 import type { CommentActivity } from '#lib/domain/commentNotes.ts';
-import { excerptOf } from '#lib/domain/commentNotes.ts';
+import { noteExcerpt, readExcerpt } from '#lib/domain/commentNotes.ts';
 import type { Avatar } from '#lib/domain/people.ts';
 import type { CharterMode } from '#lib/domain/projects.ts';
 import {
@@ -40,8 +40,10 @@ export async function noteComment(
   message: string,
   body: string,
   replyTo: string | null,
+  photos = 0,
 ): Promise<void> {
-  const excerpt = excerptOf(body);
+  // A photo with no words still shows on feeds (owner, 17 Dec); the note needs some text.
+  const excerpt = noteExcerpt(body, photos);
   if (!excerpt) return;
   // In the chain's write queue (a write racing another one on the same chain can fail).
   await queued(() =>
@@ -108,7 +110,7 @@ export async function commentsOf(agents: string[]): Promise<CommentActivity[]> {
       author,
       authorName: names[author] ?? 'Unnamed',
       createdAt: n.created_at,
-      excerpt: n.note.excerpt,
+      ...readExcerpt(n.note.excerpt),
       message: hashToString(n.note.message),
       replyToName: n.note.reply_to ? (names[hashToString(n.note.reply_to)] ?? 'Unnamed') : null,
       space: {

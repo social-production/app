@@ -7,7 +7,7 @@ use hdk::prelude::*;
 use sp_attachment::preview_text;
 use sp_core::chat::{preview, PAGE_MAX};
 
-use crate::{anchor, media, own, MessageView, ReplyRef};
+use crate::{anchor, edits, media, own, MessageView, ReplyRef};
 
 /// One record: the local copy first (messages never change once written), then the network.
 pub fn record(hash: &ActionHash) -> ExternResult<Option<Record>> {
@@ -52,11 +52,12 @@ pub(crate) fn decode(record: &Record) -> ExternResult<Option<ChatMessage>> {
         .map_err(|e| wasm_error!(e))
 }
 
-/// The newest `PAGE_MAX` messages, oldest first. Deleted ones are gone with their link. A
-/// post's photos (`media`) are not among them.
+/// The newest `PAGE_MAX` messages, oldest first, each with its newest edit (ADR 0151). Deleted
+/// ones are gone with their link. A space's photos and edits (`media`, `title`, `edit…`) are
+/// not among them.
 pub fn list() -> ExternResult<Vec<MessageView>> {
     let deleted = own::deleted()?;
-    let photos = media::own_ids()?;
+    let photos = own::not_comments()?;
     let mut found: BTreeMap<ActionHash, Record> = own::messages()?
         .into_iter()
         .filter(|r| !deleted.contains(r.action_address()) && !photos.contains(r.action_address()))
@@ -68,6 +69,7 @@ pub fn list() -> ExternResult<Vec<MessageView>> {
         GetStrategy::default(),
     )?;
     links.sort_by_key(|l| std::cmp::Reverse(l.timestamp));
+    let (edit_links, links): (Vec<Link>, Vec<Link>) = links.into_iter().partition(edits::is_edit);
     let mut wanted = Vec::new();
     let mut seen = BTreeSet::new();
     for hash in links
@@ -95,7 +97,20 @@ pub fn list() -> ExternResult<Vec<MessageView>> {
     messages.sort_by_key(|(r, _)| r.action().timestamp());
     let excess = messages.len().saturating_sub(PAGE_MAX);
     messages.drain(..excess);
-    with_quotes(messages, &deleted)
+    let authors = messages
+        .iter()
+        .map(|(r, _)| (r.action_address().clone(), r.action().author().clone()))
+        .collect();
+    let edited = edits::newest(&edit_links, &authors)?;
+    let mut views = with_quotes(messages, &deleted)?;
+    for view in &mut views {
+        if let Some((m, at)) = edited.get(&view.id) {
+            view.body.clone_from(&m.body);
+            view.attachments.clone_from(&m.attachments);
+            view.edited_at = Some(*at);
+        }
+    }
+    Ok(views)
 }
 
 fn with_quotes(
@@ -133,6 +148,7 @@ fn with_quotes(
             reply_to: m.reply_to.and_then(|p| quotes.get(&p).cloned()),
             body: m.body,
             attachments: m.attachments,
+            edited_at: None,
         })
         .collect())
 }

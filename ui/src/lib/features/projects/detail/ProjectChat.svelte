@@ -56,7 +56,7 @@
       post: async (body, replyTo, files) => {
         const id = await postMessage(projectId, body, replyTo, files);
         const answered = replyTo ? chat.messages.find((m) => m.id === replyTo)?.author : null;
-        await noteComment(projectId, id, body, answered ?? null);
+        await noteComment(projectId, id, body, answered ?? null, files.length);
         // web's reply card goes to the replied-to author, else the owner; tell them (ADR 0108).
         const link = `${location.pathname}?tab=chat&comment=${encodeURIComponent(id)}`;
         void replyNotice(projectId, answered ?? null, body, link);

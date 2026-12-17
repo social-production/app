@@ -25,30 +25,54 @@
     postHref?: ResolvedPathname | null;
     caption?: string;
     commentCount?: number;
+    /** A comment's photos (ADR 0151), already read with it: `post` is then its space. */
+    attachments?: ChatAttachment[] | null;
+    /** A feed's comment row (ADR 0151): this message's photos, read when it scrolls in. */
+    message?: string | null;
+    /** How many tiles show: a post four, a comment two (owner, 2026-12-16). */
+    max?: number;
   }
 
-  let { post, open = false, postHref = null, caption = '', commentCount = 0 }: Props = $props();
+  let {
+    post,
+    open = false,
+    postHref = null,
+    caption = '',
+    commentCount = 0,
+    attachments = null,
+    message = null,
+    max = 4,
+  }: Props = $props();
 
   const source = postPhotoSource();
   // svelte-ignore state_referenced_locally
-  let photos = $state<ChatAttachment[]>(knownLists.get(post) ?? []);
+  const listKey = message ? `${post}/${message}` : post;
+  // svelte-ignore state_referenced_locally
+  let photos = $state<ChatAttachment[]>(attachments ?? knownLists.get(listKey) ?? []);
+  $effect(() => {
+    if (attachments) photos = attachments;
+  });
   let viewing = $state<{ url: string; name: string; index: number } | null>(null);
   /** Every photo's address once asked for, for the viewer's strip. */
   let thumbs = $state<(string | null)[]>([]);
-  const shown = $derived(photos.slice(0, 4));
+  const shown = $derived(photos.slice(0, max));
   const hidden = $derived(photos.length - shown.length);
 
   function load(node: HTMLElement): { destroy: () => void } {
+    if (attachments) return { destroy: () => undefined };
     const read = (): void => {
-      void source.list(post).then(
+      const read = message
+        ? (source.message?.(post, message) ?? Promise.resolve([]))
+        : source.list(post);
+      void read.then(
         (list) => {
-          knownLists.set(post, list);
+          knownLists.set(listKey, list);
           photos = list;
         },
         () => undefined,
       );
     };
-    if (knownLists.has(post)) {
+    if (knownLists.has(listKey)) {
       read();
       return { destroy: () => undefined };
     }
@@ -112,7 +136,7 @@
 
 <div class="post-photos-anchor" use:load>
   {#if photos.length > 0}
-    <div class="post-photos" class:open data-count={shown.length}>
+    <div class="post-photos" class:open class:compact={max < 4} data-count={shown.length}>
       {#each shown as photo, i (i)}
         {@const url = src(photo)}
         <button type="button" aria-label={`View photo ${i + 1}`} onclick={() => void view(i)}>

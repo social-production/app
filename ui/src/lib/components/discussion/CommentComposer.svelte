@@ -4,6 +4,8 @@
   import MentionMenu from '#lib/components/chat/MentionMenu.svelte';
   import { activeMention, insertMention } from '#lib/components/chat/mentions.ts';
   import type { Mentionable } from '#lib/domain/mentions.ts';
+  import { t } from '#lib/i18n/index.ts';
+  import PhotoIcon from '#lib/components/photos/PhotoIcon.svelte';
 
   /**
    * web's CommentComposer: a growing textarea (Enter sends, Shift+Enter breaks the line) with a
@@ -23,6 +25,9 @@
     mentionSearch?: ((query: string) => Promise<Mentionable[]>) | null | undefined;
     /** Changes when the field should take focus (Reply points the composer at a comment). */
     focus?: number;
+    /** Comment photos (ADR 0151): the button inside the field; `count` picked so far, up to
+     * `max`. With photos picked a comment may have no words. */
+    photos?: { count: number; max: number; onPick: (files: File[]) => void } | null;
   }
 
   let {
@@ -35,12 +40,20 @@
     onSubmit,
     mentionSearch = null,
     focus = 0,
+    photos = null,
   }: Props = $props();
 
   const MAX_HEIGHT = 240;
   let field = $state<HTMLTextAreaElement>();
   let scrollable = $state(false);
-  const canSubmit = $derived(value.trim().length > 0);
+  let picker = $state<HTMLInputElement>();
+  const canSubmit = $derived(value.trim().length > 0 || (photos?.count ?? 0) > 0);
+
+  function picked(): void {
+    const files = [...(picker?.files ?? [])];
+    if (picker) picker.value = '';
+    if (files.length) photos?.onPick(files);
+  }
   let mentionResults = $state<Mentionable[]>([]);
   let mentionStart = -1;
   let mentionCursor = 0;
@@ -93,7 +106,7 @@
       onSignIn(signInMessage);
       return;
     }
-    if (!value.trim()) return;
+    if (!canSubmit) return;
     clearMentions();
     onSubmit();
     await tick();
@@ -128,8 +141,27 @@
   });
 </script>
 
-<div class="composer-field">
+<div class="composer-field" class:with-photos={signedIn && !!photos}>
   <MentionMenu results={mentionResults} onSelect={(name) => void chooseMention(name)} />
+  {#if signedIn && photos}
+    <input
+      bind:this={picker}
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      multiple
+      hidden
+      aria-label={t('Add photos')}
+      onchange={picked}
+    />
+    <button
+      class="composer-photo"
+      type="button"
+      aria-label={t('Add photos')}
+      title={t('Add photos')}
+      disabled={photos.count >= photos.max}
+      onclick={() => picker?.click()}><PhotoIcon /></button
+    >
+  {/if}
   {#if signedIn}
     <textarea
       bind:this={field}

@@ -12,6 +12,7 @@
   import { commentLike } from './commentLike.ts';
   import CommentPills from './CommentPills.svelte';
   import FeedSurface from './FeedSurface.svelte';
+  import PostPhotos from './PostPhotos.svelte';
   import SpaceGlyph from './SpaceGlyph.svelte';
   import { spaceHref } from './spaceHref.ts';
 
@@ -21,7 +22,8 @@
    * A comment in a feed (ADR 0107), as a reply thread (Comment vs Quote Cards, option D; owner,
    * 1 Dec): what it was written on sits above it with its picture, joined to the author's photo
    * by a thread line, so it never looks like a quote post's card. A comment in a project's,
-   * event's or request's chat says Chat there, names whom it replied to, and opens the chat.
+   * event's or request's chat says Chat there, names whom it replied to, and opens the chat
+   * (the row itself; no "Open in chat" line, owner 2026-12-16). Its photos show under it.
    */
   interface Props {
     comment: CommentActivity;
@@ -81,7 +83,10 @@
             <ToolbarIcon name="reply" />{t('Replying to')} <strong>{comment.replyToName}</strong>
           </p>
         {/if}
-        <p class="comment-excerpt">{comment.excerpt}</p>
+        {#if comment.excerpt}<p class="comment-excerpt">{comment.excerpt}</p>{/if}
+        {#if comment.photos}
+          <PostPhotos post={comment.space.id} message={comment.message} max={2} />
+        {/if}
         {#if comment.counts}
           <div class="comment-activity-acts">
             <CommentPills
@@ -97,8 +102,6 @@
               shareTitle={`${comment.authorName}: ${comment.excerpt}`}
             />
           </div>
-        {:else if chat}
-          <a class="comment-open-chat" {href}><ToolbarIcon name="message" />{t('Open in chat')}</a>
         {/if}
       </div>
     </div>

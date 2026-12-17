@@ -23,6 +23,8 @@ interface GlanceWire {
   last_activity_at: number | null;
 }
 
+const NOT_CHATS = new Set<string>([THREAD_MODE, POST_MODE, 'channel', 'community']);
+
 /** web's preview length (linked_chats.py `_comment_preview`). */
 const PREVIEW_MAX = 200;
 
@@ -46,8 +48,10 @@ async function projectChat(seed: string, me: string): Promise<PublicChat | null>
     chatReadAt({ seed }),
   ]);
   if (!project?.charter) return null;
-  // Thread and post comments aren't chats (web's Public tab: projects, events, help requests).
-  if (project.charter.mode === THREAD_MODE || project.charter.mode === POST_MODE) return null;
+  // Thread and post comments aren't chats (web's Public tab: projects, events, help requests),
+  // and following a channel or community is not joining a chat (owner, 17 Dec: #platform
+  // showed as a project chat).
+  if (NOT_CHATS.has(project.charter.mode)) return null;
   if (!project.am_member && !messages.some((m) => m.author === me)) return null;
   const last = messages.at(-1);
   const prefs = prefsOf(me, seed);

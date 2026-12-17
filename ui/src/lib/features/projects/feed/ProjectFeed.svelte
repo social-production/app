@@ -12,7 +12,11 @@
   import ProjectActivityCard from '#lib/components/cards/ProjectActivityCard.svelte';
   import SpaceCard from '#lib/components/cards/SpaceCard.svelte';
   import InfiniteSentinel from '#lib/components/InfiniteSentinel.svelte';
-  import { postPhotoSource, warmPostPhotos } from '#lib/components/cards/postPhotoSource.ts';
+  import {
+    PHOTO_MODES,
+    postPhotoSource,
+    warmPostPhotos,
+  } from '#lib/components/cards/postPhotoSource.ts';
   import { SvelteSet } from 'svelte/reactivity';
   import { regionLink, type RegionActivity } from '#lib/domain/regionFeed.ts';
 
@@ -53,7 +57,7 @@
   const photos = postPhotoSource();
   const warmed = new SvelteSet<string>();
   const postOf = (row: (typeof allRows)[number]): string | null =>
-    'card' in row && row.card.mode === 'post' ? row.card.id : null;
+    'card' in row && PHOTO_MODES.has(row.card.mode) ? row.card.id : null;
   const rows = $derived.by(() => {
     if (!feed.settled) return [];
     const waiting = allRows.findIndex((row) => {

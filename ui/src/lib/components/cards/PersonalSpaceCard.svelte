@@ -5,7 +5,7 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
 
   import PersonalPostCard from './PersonalPostCard.svelte';
-  import { postPhotoSource, readyPosts, warmPostPhotos } from './postPhotoSource.ts';
+  import { PHOTO_MODES, postPhotoSource, readyPosts, warmPostPhotos } from './postPhotoSource.ts';
   import SpaceCard from './SpaceCard.svelte';
 
   /**
@@ -24,7 +24,7 @@
   // A post paints once its photos are here, never its text first (owner, 2026-12-15).
   const source = postPhotoSource();
   // svelte-ignore state_referenced_locally
-  let ready = $state(card.mode !== 'post' || readyPosts.has(card.id));
+  let ready = $state(!PHOTO_MODES.has(card.mode) || readyPosts.has(card.id));
   $effect(() => {
     if (ready) return;
     void warmPostPhotos(source, [card.id]).then(() => (ready = true));
