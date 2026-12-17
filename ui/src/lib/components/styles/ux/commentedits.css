@@ -5,19 +5,23 @@
 .shell .composer-field .composer-photo {
   position: absolute;
   left: 6px;
-  bottom: 3px;
+  bottom: 4px;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   min-height: 0;
   padding: 0;
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: var(--text-soft);
+  color: var(--text-main);
   cursor: pointer;
+}
+
+.shell .composer-field .composer-photo:hover:not(:disabled) {
+  background: var(--panel-hover);
 }
 
 .shell .composer-field .composer-photo:disabled {
@@ -25,13 +29,14 @@
   cursor: default;
 }
 
+/* Big enough to see and hit beside the words (owner, 2026-12-17: "too small"). */
 .shell .composer-field .composer-photo svg {
-  width: 22px;
-  height: 22px;
+  width: 28px;
+  height: 28px;
 }
 
 .shell .composer-field.with-photos .composer-input {
-  padding-left: 42px;
+  padding-left: 52px;
 }
 
 .shell .discussion-shell .composer-picks {
@@ -131,4 +136,36 @@
    anchoring would move the page a second time. */
 .shell .discussion-shell {
   overflow-anchor: none;
+}
+
+/* A folded comment is one thin row: a small photo, the name and time, and how many replies it
+   hides (owner, 2026-12-17: "it should become a thin row"). */
+.shell .comment-card.folded {
+  padding-block: 2px;
+}
+
+.shell .comment-card.folded > .comment-self,
+.shell .comment-card.flat.folded > .comment-self {
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+}
+
+.shell .comment-card.flat.folded > .comment-self {
+  padding: 6px 0;
+}
+
+.shell .comment-card.folded .comment-avatar .avatar-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+
+.shell .comment-card.folded .topline {
+  opacity: 0.75;
+}
+
+.shell .comment-card.folded .collapsed-mark {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
 }

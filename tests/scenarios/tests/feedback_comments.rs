@@ -3,7 +3,7 @@
 //! from another item.
 
 use holochain::prelude::*;
-use holochain::sweettest::{await_consistency, SweetConductorBatch};
+use holochain::sweettest::{await_consistency, SweetCell, SweetConductorBatch};
 use identity_integrity::{Feedback, FeedbackKind};
 use serde::{Deserialize, Serialize};
 
@@ -58,6 +58,7 @@ type Zome = holochain::sweettest::SweetZome;
 /// Bob comments, Ann answers him; a blank comment and a reply across items are refused.
 async fn comment_and_answer(
     conductors: &SweetConductorBatch,
+    cells: &[SweetCell],
     ann: &Zome,
     bob: &Zome,
     bug: &ActionHash,
@@ -74,6 +75,9 @@ async fn comment_and_answer(
         .call_fallible(bob, "add_feedback_comment", comment(bug, "  ", None))
         .await;
     assert!(blank.is_err(), "a comment needs text");
+    // Ann's reply cites Bob's comment, so her node must hold it first (the nightly of
+    // 2026-12-16 replied too soon: DepMissingFromDht).
+    await_consistency(cells).await.expect("consistency");
     let reply: CommentView = conductors[0]
         .call(
             ann,
@@ -125,7 +129,7 @@ async fn comments_replies_and_likes() {
         .call(&ann, "create_feedback", item("Other"))
         .await;
     await_consistency(&cells).await.expect("consistency");
-    let first = comment_and_answer(&conductors, &ann, &bob, &bug.id, &other.id).await;
+    let first = comment_and_answer(&conductors, &cells, &ann, &bob, &bug.id, &other.id).await;
 
     assert_eq!(like(&conductors, &ann, &first.id, true).await, (1, true));
     assert_eq!(

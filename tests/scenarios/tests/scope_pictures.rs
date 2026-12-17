@@ -89,11 +89,21 @@ async fn charter_of(net: &Net, i: usize) -> ScopeCharter {
     view.and_then(|v| v.charter).expect("the charter")
 }
 
-/// Reads the charter until its description is `want`: a passed edit can reach another node a
-/// little after `settle` on a busy machine (the nightly saw it once, and so did a launch run).
-async fn description_soon(net: &Net, i: usize, want: &str) -> String {
+/// Closes `proposal` on agent `i`'s node, as the app does whenever someone opens it: two votes
+/// cast before either reaches the other's node each count one short, so neither writes the
+/// Outcome (the nightly of 2026-12-16 waited two minutes for an edit nobody had closed).
+async fn close(net: &Net, i: usize, proposal: &ActionHash) {
+    let _ = net
+        .try_call::<_, Option<ActionHash>>(i, "governance", "close_proposal", proposal.clone())
+        .await;
+}
+
+/// Reads the charter until its description is `want`, closing the proposal meanwhile: a passed
+/// edit can also reach another node a little after `settle` on a busy machine.
+async fn description_soon(net: &Net, i: usize, proposal: &ActionHash, want: &str) -> String {
     let mut got = String::new();
     for _ in 0..30 {
+        close(net, i, proposal).await;
         got = charter_of(net, i).await.description;
         if got == want {
             break;
@@ -103,11 +113,16 @@ async fn description_soon(net: &Net, i: usize, want: &str) -> String {
     got
 }
 
-/// Reads the charter until its cover is `want` (as `description_soon`; the nightly of
-/// 2026-12-16 read it a moment too early).
-async fn cover_soon(net: &Net, i: usize, want: &EntryHash) -> Option<EntryHash> {
+/// Reads the charter until its cover is `want`, as `description_soon`.
+async fn cover_soon(
+    net: &Net,
+    i: usize,
+    proposal: &ActionHash,
+    want: &EntryHash,
+) -> Option<EntryHash> {
     let mut got = None;
     for _ in 0..30 {
+        close(net, i, proposal).await;
         got = charter_of(net, i).await.cover;
         if got.as_ref() == Some(want) {
             break;
@@ -173,7 +188,10 @@ async fn a_channel_takes_a_picture_and_votes_on_a_new_cover() {
         .await
         .expect("a third member votes");
     net.settle().await;
-    assert_eq!(cover_soon(&net, 0, &cover).await, Some(cover.clone()));
+    assert_eq!(
+        cover_soon(&net, 0, &proposal, &cover).await,
+        Some(cover.clone())
+    );
     let zome = net.cells[2].0.zome("identity");
     let read: Option<ScopeImage> =
         Box::pin(net.conductors[2].call(&zome, "scope_image", cover)).await;
@@ -213,7 +231,7 @@ async fn anyone_votes_on_a_platform_project() {
         .expect("a Full non-member votes");
     net.settle().await;
     assert_eq!(
-        description_soon(&net, 1, "For the whole network.").await,
+        description_soon(&net, 1, &proposal, "For the whole network.").await,
         "For the whole network."
     );
     net.shut_down().await;
