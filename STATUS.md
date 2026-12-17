@@ -18,6 +18,9 @@ and continue from Next."
   start opens the feed; coming back to the open app after a minute reloads the current page in
   place (remount, wake first, keep the scroll; not while a field holds a draft). The Home feed
   retries a failed channel read after waking and otherwise shows the error, never "empty".
+- **Live:** PR #526 merged and deployed at 8:14 pm Melbourne; a guest Back on the live feed returned to the
+  opened card with no page errors. The empty-feed-on-reopen wasn't reproduced locally (a fresh open after
+  sleeping showed cards): ask the owner whether it still happens.
 - Checked on a local seed with `SLEEP_AFTER_MINUTES=1`: Back put the opened card at the top
   (64 px); a faked 70 s absence remounted the feed and kept scrollY; a fresh open after the
   account slept showed 11 cards; `edits.mjs` passes; check, lint, sizes, boundaries.
