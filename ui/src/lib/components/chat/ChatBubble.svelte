@@ -60,7 +60,11 @@
 
   /** Shows the photo once its parts arrive (a copy being sent has them locally). */
   function photoSrc(node: HTMLImageElement, a: ChatAttachment): void {
-    if (node.src) return;
+    // A URL that no longer loads is read again once.
+    node.addEventListener('error', () => void fileUrl?.(a).then((url) => (node.src = url)), {
+      once: true,
+    });
+    if (node.getAttribute('src')) return;
     void fileUrl?.(a).then(
       (url) => (node.src = url),
       () => undefined,
@@ -177,7 +181,7 @@
             <img
               class="message-photo"
               alt={photo.name}
-              src={readyUrl(photo)}
+              src={readyUrl(fileUrl, photo)}
               use:photoSrc={photo}
             />
           </button>

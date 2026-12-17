@@ -15,13 +15,26 @@ const NEWEST = 40;
 /** A photo that never arrives can't hold the chat longer than this. */
 const WAIT_MS = 15_000;
 
-// eslint-disable-next-line svelte/prefer-svelte-reactivity -- a cache, not shown state
-const ready = new Map<string, string>();
+type FileUrl = (a: ChatAttachment) => Promise<string>;
+
+/** Decoded photo URLs per chat view, by its `fileUrl`: a chat frees its URLs when it closes
+ * (`ChatState.dispose`), so a URL kept past that would show a broken photo next time (owner,
+ * 2026-12-17). A new view has a new `fileUrl` and so starts afresh. */
+const views = new WeakMap<FileUrl, Map<string, string>>();
 const keyOf = (a: ChatAttachment): string => a.chunks[0] ?? '';
 
-/** A photo's URL if it is already read and decoded, for its `<img>` to start with. */
-export function readyUrl(a: ChatAttachment): string | undefined {
-  return a.localUrl ?? ready.get(keyOf(a));
+function readyOf(fileUrl: FileUrl): Map<string, string> {
+  let ready = views.get(fileUrl);
+  if (!ready) {
+    ready = new Map();
+    views.set(fileUrl, ready);
+  }
+  return ready;
+}
+
+/** A photo's URL if this chat view already read and decoded it, for its `<img>` to start with. */
+export function readyUrl(fileUrl: FileUrl | undefined, a: ChatAttachment): string | undefined {
+  return a.localUrl ?? (fileUrl ? views.get(fileUrl)?.get(keyOf(a)) : undefined);
 }
 
 function decoded(url: string): Promise<void> {
@@ -31,13 +44,11 @@ function decoded(url: string): Promise<void> {
   return img.decode().catch(() => undefined);
 }
 
-async function warm(
-  fileUrl: (a: ChatAttachment) => Promise<string>,
-  photos: ChatAttachment[],
-): Promise<void> {
+async function warm(fileUrl: FileUrl, photos: ChatAttachment[]): Promise<void> {
+  const ready = readyOf(fileUrl);
   const all = Promise.all(
     photos.map(async (a) => {
-      if (readyUrl(a)) return;
+      if (readyUrl(fileUrl, a)) return;
       const url = await fileUrl(a).catch(() => null);
       if (!url) return;
       await decoded(url);

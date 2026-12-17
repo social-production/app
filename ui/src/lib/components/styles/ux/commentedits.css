@@ -170,13 +170,13 @@
   white-space: nowrap;
 }
 
-/* A linked chat photo gets the same ring as a linked text message (owner, 2026-12-17: it
-   scrolled to the photo but didn't mark it); the photo bubble's own rules drop the shadow. */
+/* A linked chat photo gets a ring like a linked text message (owner, 2026-12-17). It is an
+   outline set a little outside the bubble, so the photo bubbles' own rules (which drop the
+   shadow, yours too) can't remove it and the name above the photo sits inside it. */
 .shell .chat-panel .chat-message.highlighted .message-copy.photo-stack {
   border-radius: 18px;
-  box-shadow:
-    0 0 0 2px var(--brand),
-    0 0 0 6px color-mix(in srgb, var(--brand) 18%, transparent);
+  outline: 2px solid var(--brand);
+  outline-offset: 5px;
   animation: linked-pulse 1.6s ease-out 0.2s;
 }
 
