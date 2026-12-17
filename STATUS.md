@@ -26,6 +26,8 @@ and continue from Next."
 - Checked with a local build on the live network at 390 px: #neighbourhood and a profile paint
   once after the skeleton; Back put the tapped card at the same offset (487 and 751 px); thread
   comment and (faked) chat photo highlights screenshot. check, lint, sizes, boundaries, ux-map.
+- **Live:** PR #530 deployed 10:36 pm Melbourne; Back on the live #neighbourhood, a profile and the
+  home feed returned the tapped card to the same offset; no page errors.
 
 ## Update (2026-12-17, ~9 pm Melbourne): Back puts the opened card where it was (`claude/dazzling-mayer-gcgr2f`, no reset)
 
