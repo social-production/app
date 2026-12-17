@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { t, plural } from '#lib/i18n/index.ts';
   import CommentPills from '#lib/components/cards/CommentPills.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -117,6 +117,7 @@
   class:has-replies={comment.replies.length > 0}
   class:answering={replyTarget === comment.id}
   class:sending={comment.sending}
+  class:folded={collapsed}
   class="comment-card"
 >
   <div
@@ -148,9 +149,11 @@
           : t('Hide this comment and its replies')}
         class="collapse-hit"
         type="button"
-        onclick={() => void foldInPlace(self, () => (collapsed = !collapsed))}
+        onclick={() => void foldInPlace(self, !collapsed, () => (collapsed = !collapsed))}
       >
-        {#if collapsed}<span class="collapsed-mark">+</span>{/if}
+        {#if collapsed}<span class="collapsed-mark"
+            >{replyCount > 0 ? `+ ${plural(replyCount, '{n} reply', '{n} replies')}` : '+'}</span
+          >{/if}
       </button>
     </div>
 

@@ -8,6 +8,22 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, night Melbourne): folded comments, photo button, nightly flakes (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: folding a thread comment still felt jumpy and kept its space. A folded comment is now
+  one thin row (small avatar, name, time, "+ N replies"); the fold eases its height over 240 ms
+  and holds the old height until the animation starts, so near the page's foot the browser's
+  pull-down glides (5 frames) instead of snapping. The old "list keeps its height" hold is gone.
+- The comment photo button is bigger (42 px target, 28 px icon in the text colour).
+- Nightly flakes, read from the logs of 16 Dec (both nights):
+  - `scope_pictures` (cover, then description): not lag alone. Two votes cast before either
+    reaches the other's node each count one short, so nobody writes the Outcome. The app heals
+    it (opening a proposal calls `close_proposal`); the test now does the same while it polls.
+  - `feedback_comments`: Ann replied to Bob's comment before her node held it
+    (DepMissingFromDht); the test now waits for consistency first.
+- `edits` and `deletes` aren't in `check-scenarios.sh`'s minutes table yet (15 min assumed):
+  add their measured times after tonight's nightly.
+
 ## Update (2026-12-17, evening Melbourne): photos on threads, requests and comments; edit and delete (#522, live, no reset)
 
 - Owner-approved mockups: https://claude.ai/artifact/HMF1jfdFemrA8ymrN1UsyH. ADR 0151 (and 0101
