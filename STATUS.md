@@ -8,6 +8,16 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~12:10 am Melbourne): reopened chats keep their photos (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: first open of a profile's chat-photo link had no visible highlight; Back and open again showed broken photos.
+- **Chat reopen and linked-photo outline (PR #534, live 12:11 am Melbourne 18 Dec).** The
+  warm-photo cache was global, but `ChatState.dispose()` revokes its object URLs, so a second
+  open handed bubbles dead blob URLs (broken images). The cache is now per view (keyed by the
+  view's `fileUrl`) and a failing image refetches once. The linked photo ring is an `outline`
+  with offset (own-bubble rules set `box-shadow: none`, which hid the old ring). Live guest
+  check: the help-request photo link opened, Back, Forward: 5/5 images, outlined, in view both times.
+
 ## Update (2026-12-17, ~midnight Melbourne): profiles and chats wait for their images; guests see photos (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: a reloaded profile showed text, then images; a chat opened and then shifted as photos

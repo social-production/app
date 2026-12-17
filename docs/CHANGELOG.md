@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Reopening a chat keeps its photos; linked photos stay outlined (PR #534, 18 Dec 2026, 12:11 am Melbourne, no reset).** Going Back and opening the same chat again no longer shows broken photos, and the outline around a linked photo message (yours included) sits outside it, around the name.
 - **Profiles and chats open with their images in place; guests see photos (PR #532, 17 Dec 2026, 11:13 pm Melbourne UI, seed 11:26 pm, no reset).** A profile shows its cards, comment photos included, in one go; a chat shows once its newest photos are loaded; a linked chat photo is scrolled to and outlined (it used to land off screen). Signed-out visitors now see photos and edits on posts, threads, requests and comments.
 - **Profiles, channels and communities load once and keep your place (PR #530, 17 Dec 2026, 10:36 pm Melbourne, no reset).** Their feeds show in one go (no cards shuffling in after), and Back returns the card you tapped to the same spot, as on the main feed. A linked chat photo is outlined like a linked message.
 - **Back puts the card you opened where it was on screen (PR #528, 17 Dec 2026, 9:56 pm Melbourne, no reset).** It used to go to the top.
