@@ -8,7 +8,7 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## Update (2026-12-17, afternoon Melbourne): photos on threads, requests and comments; edit and delete (`claude/dazzling-mayer-gcgr2f`, no reset)
+## Update (2026-12-17, evening Melbourne): photos on threads, requests and comments; edit and delete (#522, live, no reset)
 
 - Owner-approved mockups: https://claude.ai/artifact/HMF1jfdFemrA8ymrN1UsyH. ADR 0151 (and 0101
   updated). DNA hashes unchanged (`check-dna-hashes.sh`); coordinator and UI only.
@@ -36,6 +36,9 @@ and continue from Next."
 - The owner's "no username on a photo with text in a service chat": not reproduced as a lone
   message (names showed in the Chat tab and Messages › Public); the grouping case above is
   fixed. If it still happens, ask for a screenshot.
+- **Live:** PR #522 merged (~6:05 pm Melbourne); the seed redeployed at ~6:18 pm and a guest
+  smoke at phone width loaded the feed and a thread page with no page errors. Next: watch
+  tonight's nightly (`edits`, `deletes` run there for the first time).
 
 ## Update (2026-12-17, ~2 am Melbourne): launch branch passes every scenario
 
