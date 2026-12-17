@@ -8,6 +8,20 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, late night Melbourne): Back keeps your feed place; open and return (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: Back from a card went to the top of the feed. Cause: #522 made threads and requests
+  wait for their photos like posts, and the wait list started empty on every visit, so the
+  card you opened wasn't there yet when Back scrolled. The feed now counts photos already loaded
+  (`readyPosts`) as warm and retries the return scroll for up to 2 s.
+- Owner: opening the app went to the last page, then the feed showed empty. ADR 0152: a fresh
+  start opens the feed; coming back to the open app after a minute reloads the current page in
+  place (remount, wake first, keep the scroll; not while a field holds a draft). The Home feed
+  retries a failed channel read after waking and otherwise shows the error, never "empty".
+- Checked on a local seed with `SLEEP_AFTER_MINUTES=1`: Back put the opened card at the top
+  (64 px); a faked 70 s absence remounted the feed and kept scrollY; a fresh open after the
+  account slept showed 11 cards; `edits.mjs` passes; check, lint, sizes, boundaries.
+
 ## Update (2026-12-17, night Melbourne): folded comments, photo button, nightly flakes (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: folding a thread comment still felt jumpy and kept its space. A folded comment is now

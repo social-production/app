@@ -15,6 +15,7 @@
   import {
     PHOTO_MODES,
     postPhotoSource,
+    readyPosts,
     warmPostPhotos,
   } from '#lib/components/cards/postPhotoSource.ts';
   import { SvelteSet } from 'svelte/reactivity';
@@ -55,7 +56,9 @@
   // photo a moment later (owner, 2026-12-14). Cards show in order up to the first post still
   // waiting; `warmPostPhotos` gives up only after 20 s, so a lost photo can't hold the feed forever.
   const photos = postPhotoSource();
-  const warmed = new SvelteSet<string>();
+  // Photos this page has already loaded count as warm, so coming back to the feed shows every
+  // card at once and Back can scroll to the one you opened (it used to wait, and land on top).
+  const warmed = new SvelteSet<string>(readyPosts);
   const postOf = (row: (typeof allRows)[number]): string | null =>
     'card' in row && PHOTO_MODES.has(row.card.mode) ? row.card.id : null;
   const rows = $derived.by(() => {
@@ -103,10 +106,20 @@
     opened = rows[at]?.key ?? null;
   }
 
-  /** Back on the feed: the card you opened just under the top bar, else where you were. */
-  function returnTo(back: { y: number; card: string | null }): void {
+  /** Back on the feed: the card you opened just under the top bar, else where you were. Cards
+   * still waiting for their photos are tried again for a moment, until you scroll yourself. */
+  let moved = false;
+  const onMove = (): void => void (moved = true);
+  function returnTo(back: { y: number; card: string | null }, tries = 20): void {
+    if (tries === 20)
+      for (const event of ['wheel', 'touchstart', 'keydown'] as const)
+        addEventListener(event, onMove, { once: true, passive: true });
     const at = back.card ? rows.findIndex((row) => row.key === back.card) : -1;
     const card = at >= 0 ? stack?.children[at] : undefined;
+    const tall = document.documentElement.scrollHeight - innerHeight >= back.y;
+    if (moved) return;
+    if (!card && tries > 0 && (back.card || !tall))
+      return void setTimeout(() => returnTo(back, tries - 1), 100);
     if (!card) return void scrollTo({ top: back.y });
     const y = card.getBoundingClientRect().top + window.scrollY;
     // Scrolling down slides the top bar away; scrolling up brings it back over the card.

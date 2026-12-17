@@ -7,7 +7,7 @@
   import AppShell from '#lib/features/shell/AppShell.svelte';
   import PhotoCropHost from '#lib/features/shell/PhotoCropHost.svelte';
   import ShareHost from '#lib/features/shell/ShareHost.svelte';
-  import { resumePlace } from '#lib/features/shell/resumePlace.ts';
+  import { refreshOnReturn } from '#lib/features/shell/refreshOnReturn.ts';
   import { followViewportTop } from '#lib/features/shell/viewportTop.ts';
   import { warmRoutes } from '#lib/features/shell/warmRoutes.ts';
 
@@ -15,8 +15,9 @@
 
   let { children }: { children: Snippet } = $props();
 
-  // A phone that threw the app away in the background reopens it where you were.
-  $effect(() => resumePlace());
+  // Back in the app after a minute away: the page you're on loads again (`round` remounts it).
+  let round = $state(0);
+  $effect(() => refreshOnReturn(() => round++));
   // iPhone: keeps a chat's top tabs in sight while the keyboard slides the page.
   $effect(() => followViewportTop());
   // A tap on a feed card waits only for data: the common pages' code loads while idle.
@@ -25,7 +26,7 @@
 
 <!-- Pages that need an account wrap themselves in AccountGate; the feed and about are public. -->
 <AppShell>
-  {@render children()}
+  {#key round}{@render children()}{/key}
   {#snippet mapPanel(close: () => void)}<MapHost onClose={close} />{/snippet}
 </AppShell>
 <CallHost />
