@@ -17,6 +17,7 @@
   import { messageDayKey, messageDayLabel, showsAuthor } from './chatFormat.ts';
   import { BubbleMenuState } from './bubbleMenuState.svelte.ts';
   import { centerIn, scrollToEnd, syncPanelHeight } from './chatViewport.ts';
+  import { arrive, warmFirst } from './chatWarm.svelte.ts';
   import '#lib/components/styles/chat.css';
 
   /** web's LiveChatPanel for text chats (ADR 0038, 0049; reports: ADR 0071 part b). */
@@ -80,20 +81,18 @@
 
   // A new message (anyone's) scrolls the log to the bottom, as on web; a poll that brings
   // nothing new leaves the reader where they are. A linked message is shown first instead.
-  const count = $derived(p.lines.length);
-  let shownLink: string | null = null;
-  $effect(() => {
-    void count;
-    const link = p.highlighted;
-    void tick().then(() => {
-      if (!link) return scrollToBottom();
-      if (shownLink === link) return;
-      const target = elements[link];
-      if (!target && count === 0) return;
-      shownLink = link;
-      if (target && log) centerIn(log, target, 'auto');
-      else scrollToBottom();
-    });
+  // The log shows whole once its newest photos are in, then goes to the link or the end.
+  const first = warmFirst(
+    () => p.lines,
+    () => p.fileUrl,
+    () => p.highlighted,
+  );
+  arrive(first, {
+    count: () => p.lines.length,
+    link: () => p.highlighted,
+    log: () => log,
+    element: (id) => elements[id],
+    bottom: scrollToBottom,
   });
 
   $effect(() => {
@@ -206,7 +205,7 @@
   {/if}
 
   <div bind:this={log} class="chat-log">
-    <div class="chat-log-stack">
+    <div class="chat-log-stack" style:visibility={first.warm || !p.lines.length ? null : 'hidden'}>
       {#if p.lines.length === 0}
         <ChatEmpty copy={p.emptyCopy} />
       {:else}
