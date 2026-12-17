@@ -216,7 +216,12 @@ async fn an_author_edits_their_comment() {
         );
     }
 
-    // A photo-only comment is fine; deleting it takes its edits too.
+    deleted_with_its_edits(&net, &id, crop).await;
+    net.shut_down().await;
+}
+
+/// Deleting the edited comment takes its edits too; a photo-only comment is fine.
+async fn deleted_with_its_edits(net: &Net, id: &ActionHash, crop: Attachment) {
     let _: () = net
         .call(1, "discussion", "delete_message", id.clone())
         .await;
@@ -228,5 +233,4 @@ async fn an_author_edits_their_comment() {
         .await;
     let comments: Vec<MessageView> = net.call(1, "discussion", "list_messages", ()).await;
     assert_eq!(comments.iter().map(|c| &c.id).collect::<Vec<_>>(), [&only]);
-    net.shut_down().await;
 }

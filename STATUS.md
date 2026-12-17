@@ -24,7 +24,8 @@ and continue from Next."
   Editing a post or thread also updates its directory listing.
 - Fixes: the "platform" channel no longer shows as a project chat in Messages › Public, and a
   channel's or community's project page redirects to its own page; folding a thread comment
-  keeps its row in place on phones.
+  keeps its row in place on phones; a chat photo always shows its sender's name (a photo sent
+  within 5 minutes of your own text used to hide it, as grouped text does).
 - Checks run here: `npm run check/lint -w ui`, `check-sizes`, `check-boundaries`, ux-map,
   clippy (discussion, identity, archive), `build-happ` + `check-dna-hashes`; scenarios `edits`,
   `deletes` (new), `threads`, `discussion`, `attachments`, `chat_reports`, `help_requests`;
@@ -32,7 +33,9 @@ and continue from Next."
 - Nightly: red two nights on timing flakes (`scope_pictures`, `feedback_comments`'
   DepMissingFromDht). This branch makes `scope_pictures`' cover check poll like its description
   check; the description flake (2026-12-16 23:50 UTC) still needs a look if it recurs.
-- Not reproduced: the missing username on a photo+caption message in a service chat (see below).
+- The owner's "no username on a photo with text in a service chat": not reproduced as a lone
+  message (names showed in the Chat tab and Messages › Public); the grouping case above is
+  fixed. If it still happens, ask for a screenshot.
 
 ## Update (2026-12-17, ~2 am Melbourne): launch branch passes every scenario
 
