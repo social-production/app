@@ -21,6 +21,8 @@ and continue from Next."
     it (opening a proposal calls `close_proposal`); the test now does the same while it polls.
   - `feedback_comments`: Ann replied to Bob's comment before her node held it
     (DepMissingFromDht); the test now waits for consistency first.
+- **Live:** PR #524 merged 7:18 pm Melbourne; the live UI changed at ~7:18 pm and a guest smoke folded a
+  live thread comment (161 → 28 px) with no page errors. Watch tonight's nightly for the two fixed flakes.
 - `edits` and `deletes` aren't in `check-scenarios.sh`'s minutes table yet (15 min assumed):
   add their measured times after tonight's nightly.
 
