@@ -274,13 +274,24 @@
         title={`${person?.profile?.name || 'This person'} shares their activity with followers`}
         text={t('Follow them to see their projects, threads, events and posts here.')}
       />
-    {:else}
-      {@render children?.()}
     {/if}
+    <!-- The feed loads meanwhile but shows once we know it isn't for followers only, so it
+         can't appear and then vanish (owner, 2026-12-17). -->
+    <div class="profile-feed-slot" hidden={hidden || !(follows.view || follows.error)}>
+      {@render children?.()}
+    </div>
   </section>
 </div>
 
 <style>
+  .profile-feed-slot {
+    display: contents;
+  }
+
+  .profile-feed-slot[hidden] {
+    display: none;
+  }
+
   .own-card {
     display: grid;
     gap: 10px;

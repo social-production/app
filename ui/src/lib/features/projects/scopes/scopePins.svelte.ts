@@ -18,6 +18,8 @@ export class ScopePins {
   repository = $state('');
   /** What the last Pin or Unpin did, under the pinned cards. */
   notice = $state('');
+  /** Read once: the feed waits for it, so pinned cards don't push the others down. */
+  loaded = $state(false);
 
   constructor(private readonly s: ScopeState) {}
 
@@ -38,6 +40,7 @@ export class ScopePins {
       const card = found.find((c) => c.id === id) ?? (software?.id === id ? software : null);
       return card ? [card] : [];
     });
+    this.loaded = true;
   }
 
   pinned = (id: string): boolean => this.ids.includes(id);
