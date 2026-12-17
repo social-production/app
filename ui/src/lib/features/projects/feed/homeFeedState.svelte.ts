@@ -14,6 +14,8 @@ import { followCircles, privacyOf } from '#lib/services/follows.ts';
 import { myAgent } from '#lib/services/people.ts';
 import { commentsOf } from '#lib/services/profileNotes.ts';
 import { myScopes } from '#lib/services/scopes.ts';
+import { wakeAccount } from '#lib/services/awake.ts';
+import { explain } from '#lib/services/errors.ts';
 
 import { FeedState } from './feedState.svelte.ts';
 import { RegionFeedState } from './regionState.svelte.ts';
@@ -208,7 +210,8 @@ export class HomeFeedState {
     const global = this.shownScope === 'global';
     if (global) this.public.tag = undefined;
     else this.public.loading = true;
-    const scopes = this.signedIn ? await myScopes().catch(() => []) : [];
+    const scopes = this.signedIn ? await this.joinedScopes() : [];
+    if (scopes === null) return;
     const open = scopes.filter((s) => !s.isPrivate);
     const closed = scopes.filter((s) => s.isPrivate);
     const tag = open.map((s) => scopeTag(s.kind, s.slug)).join(',');
@@ -222,11 +225,30 @@ export class HomeFeedState {
     await Promise.all([open.length > 0 ? this.public.reload() : this.clearPublic(), events]);
   }
 
+  /** Your channels and communities. A failed read used to count as none, and the Home feed
+   * showed empty after reopening the app (owner, 2026-12-17): it is tried again once the
+   * account is awake, and otherwise shows the error and its retry. */
+  private async joinedScopes(): Promise<Awaited<ReturnType<typeof myScopes>> | null> {
+    try {
+      return await myScopes();
+    } catch {
+      await wakeAccount();
+    }
+    try {
+      return await myScopes();
+    } catch (e) {
+      this.public.error = explain(e);
+      this.public.loading = false;
+      return null;
+    }
+  }
+
   /** web-backend's home feed: no memberships, no public rows. */
   private clearPublic(): void {
     this.public.items = [];
     this.public.total = 0;
     this.public.loading = false;
+    this.public.error = undefined;
   }
 
   private async loadCommunityEvents(communities: string[]): Promise<void> {
