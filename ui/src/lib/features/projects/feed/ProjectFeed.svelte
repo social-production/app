@@ -96,21 +96,24 @@
   let first = true;
   let stack: HTMLDivElement | undefined = $state();
   let opened: string | null = null;
-  beforeNavigate(() => leaveFeed(feedKey(), window.scrollY, opened));
+  let openedOffset = 0;
+  beforeNavigate(() => leaveFeed(feedKey(), window.scrollY, opened, openedOffset));
 
-  /** The card you tapped, so coming back puts it at the top (owner, 2026-12-10). */
+  /** The card you tapped and where it was on screen, so coming back puts it in the same spot
+   * (owner, 2026-12-17; it used to go to the top). */
   function noteOpened(event: MouseEvent): void {
     let el = event.target instanceof Element ? event.target : null;
     while (el && el.parentElement !== stack) el = el.parentElement;
     const at = el && stack ? Array.prototype.indexOf.call(stack.children, el) : -1;
     opened = rows[at]?.key ?? null;
+    openedOffset = el ? el.getBoundingClientRect().top : 0;
   }
 
-  /** Back on the feed: the card you opened just under the top bar, else where you were. Cards
+  /** Back on the feed: the card you opened where it was on screen, else where you were. Cards
    * still waiting for their photos are tried again for a moment, until you scroll yourself. */
   let moved = false;
   const onMove = (): void => void (moved = true);
-  function returnTo(back: { y: number; card: string | null }, tries = 20): void {
+  function returnTo(back: { y: number; card: string | null; offset: number }, tries = 20): void {
     if (tries === 20)
       for (const event of ['wheel', 'touchstart', 'keydown'] as const)
         addEventListener(event, onMove, { once: true, passive: true });
@@ -122,12 +125,7 @@
       return void setTimeout(() => returnTo(back, tries - 1), 100);
     if (!card) return void scrollTo({ top: back.y });
     const y = card.getBoundingClientRect().top + window.scrollY;
-    // Scrolling down slides the top bar away; scrolling up brings it back over the card.
-    const bar = parseFloat(
-      getComputedStyle(document.documentElement).getPropertyValue('--topbar-height'),
-    );
-    const top = y - 8 - (y - 8 < window.scrollY ? (Number.isFinite(bar) ? bar : 56) : 0);
-    scrollTo({ top: Math.max(0, top) });
+    scrollTo({ top: Math.max(0, y - back.offset) });
   }
 
   $effect(() => {
