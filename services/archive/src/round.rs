@@ -29,6 +29,39 @@ pub struct Cells {
     pub commons: CellId,
 }
 
+/// A post's or thread's edits (`discussion.post_version`); photos are read by the UI.
+#[derive(serde::Deserialize, Debug)]
+struct Version {
+    title: Option<String>,
+    text: Option<String>,
+}
+
+impl Version {
+    fn apply(self, card: &mut ProjectCard) {
+        if let Some(title) = self.title {
+            card.title = title;
+        }
+        if let Some(text) = self.text {
+            card.summary = sp_core::project::summary_of(&text);
+        }
+    }
+}
+
+/// An edited post or thread shows its author's newest words (ADR 0151).
+async fn version_of(calls: &impl Calls, commons: &CellId, space: &ActionHash) -> Version {
+    let at = Scoped {
+        space: space.clone(),
+        input: (),
+    };
+    calls
+        .call(commons, "discussion", "post_version", at)
+        .await
+        .unwrap_or(Version {
+            title: None,
+            text: None,
+        })
+}
+
 /// One pass into `index`. Returns the spaces indexed.
 pub async fn archive_round(
     calls: &impl Calls,
@@ -123,7 +156,11 @@ async fn read_card(
         .call(commons, "assets", "funds", at(()))
         .await
         .unwrap_or_default();
+    let edits = matches!(view.listing.mode.as_str(), "post" | "thread");
     let mut card = card(view, project);
+    if edits {
+        version_of(calls, commons, &space).await.apply(&mut card);
+    }
     card.fund = fund_of(funds);
     card.moderation = moderation_of(moderation);
     card.help = help.then(|| help_of(&activities));

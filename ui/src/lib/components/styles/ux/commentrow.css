@@ -221,24 +221,6 @@
   height: 13px;
 }
 
-.shell .comment-activity-card .comment-open-chat {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  color: var(--text-soft);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.shell .comment-activity-card .comment-open-chat svg {
-  width: 17px;
-  height: 17px;
-}
-
 /* The glyph square holds the space's own picture when it has one. */
 .shell :is(.comment-activity-card .comment-quote-glyph, .quoted-card .quoted-glyph) img {
   border-radius: inherit;

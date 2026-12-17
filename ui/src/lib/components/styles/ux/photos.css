@@ -238,3 +238,44 @@
   border-radius: 0;
   background: color-mix(in srgb, var(--text, #000) 7%, transparent);
 }
+
+/* The create and edit forms' Photos field (ADR 0151). */
+.create-sheet .photo-field {
+  display: grid;
+}
+
+.create-sheet .photo-field-label {
+  color: var(--text-main);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.create-sheet .photo-field-label em {
+  color: var(--text-soft);
+  font-style: normal;
+  font-weight: 400;
+}
+
+.create-sheet .photo-field-row {
+  display: flex;
+}
+
+/* A comment's photos (ADR 0151): two tiles at most, "+N" on the second, never wider than
+   300px, so a thread stays readable. */
+.shell .post-photos.compact {
+  max-width: 300px;
+  margin-top: 6px;
+  border-radius: 12px;
+}
+
+.shell .post-photos.compact[data-count='1'] img {
+  max-height: 300px;
+}
+
+.shell .post-photos.compact[data-count='2'] {
+  aspect-ratio: 2 / 1;
+}
+
+.shell .post-photos.compact .post-photo-wait {
+  min-height: 120px;
+}

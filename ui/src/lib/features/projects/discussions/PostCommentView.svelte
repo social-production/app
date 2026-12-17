@@ -75,7 +75,10 @@
     {mentions}
     {onSignIn}
     onVote={(c, d) => state.voteComment(c, d)}
-    onComment={(parent, body) => state.comment(parent, body)}
+    onComment={(parent, body, photos) => state.comment(parent, body, photos)}
+    editing={state.editing}
+    onSaveEdit={(body, photos) => state.saveEdit(body, photos)}
+    onCancelEdit={() => (state.editing = null)}
     onModeration={(c, next) => state.setCommentModeration(c, next)}
     {onOpen}
     parent={{ id: opened.id, author: opened.author }}

@@ -3,6 +3,7 @@
 //! message (or deletion) shows at once. The UI polls `list_messages` while the chat is open.
 //! Photos and files and a private read mark came with ADR 0056.
 
+mod edits;
 mod files;
 mod media;
 mod message_reports;
@@ -42,6 +43,9 @@ pub struct MessageView {
     pub created_at: Timestamp,
     pub reply_to: Option<ReplyRef>,
     pub attachments: Vec<Attachment>,
+    /// Its author's newest edit's time (ADR 0151); `None` when never edited.
+    #[serde(default)]
+    pub edited_at: Option<Timestamp>,
 }
 
 /// The quoted original of a reply.
@@ -103,6 +107,7 @@ pub fn delete_message(call: In<ActionHash>) -> ExternResult<()> {
     for link in own::live_links_to(&id)? {
         delete_link(link, GetOptions::default())?;
     }
+    edits::forget(&id)?;
     for chunk in files::chunks_of(&mine, &id)? {
         delete_entry(chunk)?;
     }
@@ -110,18 +115,47 @@ pub fn delete_message(call: In<ActionHash>) -> ExternResult<()> {
     Ok(())
 }
 
-/// Add up to ten photos to your own post, once (ADR 0101); their parts are uploaded first.
+/// Add up to ten photos to your own new post, thread or request, once (ADR 0101); their parts
+/// are uploaded first.
 #[hdk_extern]
 pub fn set_post_media(call: In<Vec<Attachment>>) -> ExternResult<ActionHash> {
     let attachments = enter(call)?;
     media::set(attachments)
 }
 
-/// A post's photos; empty when it has none or they can't be reached yet.
+/// A space's photos; empty when it has none or they can't be reached yet.
 #[hdk_extern]
 pub fn post_media(call: In<()>) -> ExternResult<Vec<Attachment>> {
     enter(call)?;
     media::get()
+}
+
+/// A space's photos and its author's edits of its title and text (ADR 0151).
+#[hdk_extern]
+pub fn post_version(call: In<()>) -> ExternResult<media::Version> {
+    enter(call)?;
+    media::version()
+}
+
+/// Edit your own post or thread: its text, photos and (a thread's) title (ADR 0151).
+#[hdk_extern]
+pub fn edit_post(call: In<media::EditInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    media::edit(input)
+}
+
+/// Edit your own comment or chat message (ADR 0151).
+#[hdk_extern]
+pub fn edit_message(call: In<edits::EditMessageInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    edits::edit(input)
+}
+
+/// One message's photos now, edits applied (a feed's comment row, ADR 0151).
+#[hdk_extern]
+pub fn message_photos(call: In<ActionHash>) -> ExternResult<Vec<Attachment>> {
+    let message = enter(call)?;
+    edits::photos(message)
 }
 
 /// One part of a file you're about to send (at most 1 MB); its hash goes in the message.

@@ -11,6 +11,8 @@ export interface PostPhotoSource {
   list: (post: string) => Promise<ChatAttachment[]>;
   /** One photo as a URL an `<img>` can show. */
   url: (post: string, photo: ChatAttachment) => Promise<string>;
+  /** One comment's or chat message's photos in a space (ADR 0151). */
+  message?: (space: string, message: string) => Promise<ChatAttachment[]>;
 }
 
 const KEY = Symbol('post-photo-source');
@@ -35,6 +37,9 @@ export const knownUrls = new Map<string, string>();
 export const urlKey = (photo: ChatAttachment): string => photo.chunks.join('.');
 /** Posts whose shown photos are read and decoded: their cards paint whole. */
 export const readyPosts = new Set<string>();
+
+/** Spaces that can carry photos (ADR 0101, 0151): their cards wait for them. */
+export const PHOTO_MODES: ReadonlySet<string> = new Set(['post', 'thread', 'help-request']);
 
 /** How many photos a post shows in the feed (the rest open full screen). */
 const SHOWN = 4;

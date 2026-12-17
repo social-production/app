@@ -103,6 +103,20 @@ async fn description_soon(net: &Net, i: usize, want: &str) -> String {
     got
 }
 
+/// Reads the charter until its cover is `want` (as `description_soon`; the nightly of
+/// 2026-12-16 read it a moment too early).
+async fn cover_soon(net: &Net, i: usize, want: &EntryHash) -> Option<EntryHash> {
+    let mut got = None;
+    for _ in 0..30 {
+        got = charter_of(net, i).await.cover;
+        if got.as_ref() == Some(want) {
+            break;
+        }
+        tokio::time::sleep(std::time::Duration::from_secs(4)).await;
+    }
+    got
+}
+
 async fn vote(net: &Net, i: usize, proposal: &ActionHash) -> Result<ActionHash, String> {
     let input = VoteInput {
         proposal: proposal.clone(),
@@ -159,7 +173,7 @@ async fn a_channel_takes_a_picture_and_votes_on_a_new_cover() {
         .await
         .expect("a third member votes");
     net.settle().await;
-    assert_eq!(charter_of(&net, 0).await.cover, Some(cover.clone()));
+    assert_eq!(cover_soon(&net, 0, &cover).await, Some(cover.clone()));
     let zome = net.cells[2].0.zome("identity");
     let read: Option<ScopeImage> =
         Box::pin(net.conductors[2].call(&zome, "scope_image", cover)).await;

@@ -27,6 +27,8 @@
     copyUrl: string;
     /** A feed's Pin or Unpin row (ADR 0129). */
     pin?: { label: string; run: () => void } | null;
+    /** Your own item's Edit and Delete rows (ADR 0151). */
+    owned?: { label: string; danger?: boolean; run: () => void }[];
     /** Your own item: no Report row (owner, 2026-11-16: no dead "You can't report yourself"). */
     blocked: boolean;
     loading: boolean;
@@ -48,6 +50,7 @@
     pending,
     copyUrl,
     pin = null,
+    owned = [],
     blocked,
     loading,
     error = '',
@@ -181,6 +184,31 @@
                 <span>{t('Share')}</span>
               </button>
             {/if}
+          {/if}
+          {#if !report}
+            {#each owned as item (item.label)}
+              <button
+                class="menu-item"
+                class:menu-delete={item.danger}
+                role="menuitem"
+                type="button"
+                onclick={item.run}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24"
+                  ><path
+                    d={item.danger
+                      ? 'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13'
+                      : 'M4 20h4L19 9l-4-4L4 16v4ZM13 7l4 4'}
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+                >
+                <span>{item.label}</span>
+              </button>
+            {/each}
           {/if}
           {#if report}
             <div class="review-field">

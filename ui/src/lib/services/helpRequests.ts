@@ -6,6 +6,7 @@ import type { Place } from '#lib/domain/places.ts';
 import { shareMessage } from '#lib/domain/share.ts';
 
 import { createActivity, listActivities, setCommitment } from './activities.ts';
+import { addSpacePhotos } from './discussions.ts';
 import { sendNewChat } from './messages.ts';
 import { createProject, joinProject } from './projects.ts';
 
@@ -23,6 +24,8 @@ export interface HelpDraft {
   endsAt: number;
   tags: string[];
   roles: HelpRoleDraft[];
+  /** Photos of what needs doing (ADR 0151), written after the request. */
+  photos?: File[];
 }
 
 /**
@@ -57,6 +60,7 @@ export async function createHelpRequest(d: HelpDraft): Promise<string> {
       ...roleCounts(r.slots),
     })),
   };
+  await addSpacePhotos(id, d.photos ?? []).catch(() => undefined);
   for (let attempt = 1; ; attempt++) {
     try {
       await createActivity(id, activity);

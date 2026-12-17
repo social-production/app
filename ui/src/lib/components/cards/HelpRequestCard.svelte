@@ -11,6 +11,7 @@
   import CardFacts from './CardFacts.svelte';
   import NextSession from './NextSession.svelte';
   import FeedActions from './FeedActions.svelte';
+  import PostPhotos from './PostPhotos.svelte';
   import FeedCardTop from './FeedCardTop.svelte';
   import FeedSurface from './FeedSurface.svelte';
   import VoteStrip from './VoteStrip.svelte';
@@ -53,8 +54,14 @@
     >
     <a class="title" href={resolve('/help-requests/[id]', { id: card.id })}>{card.title}</a>
     <p class="body">{card.summary}</p>
-    <CardFacts when={next ? '' : when} place={card.locationLabel} target={href} />
+    {#if card.moderation !== 'hidden'}<PostPhotos
+        post={card.id}
+        postHref={href}
+        caption={card.summary}
+        commentCount={card.commentCount}
+      />{/if}
     {#if next}<NextSession {next} {href} target={href} />{/if}
+    <CardFacts when={next ? '' : when} place={card.locationLabel} target={href} />
     <FeedActions
       commentHref={`${href}?tab=chat`}
       commentCount={card.commentCount}

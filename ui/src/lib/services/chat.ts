@@ -23,6 +23,8 @@ export interface MessageWire {
   } | null;
   kind?: ChatKindOfLine;
   edited?: boolean;
+  /** A project chat message its author edited (ADR 0151). */
+  edited_at?: number | null;
   pinned?: boolean;
   attachments?: AttachmentWire[];
   call?: CallLine | null;
@@ -36,7 +38,7 @@ export interface AttachmentWire {
   chunks: ActionHash[];
 }
 
-function toAttachment(a: AttachmentWire): ChatAttachment {
+export function toAttachment(a: AttachmentWire): ChatAttachment {
   return {
     kind: a.kind,
     name: a.name,
@@ -79,7 +81,7 @@ export function toChatMessage(m: MessageWire): ChatMessage {
       deleted: m.reply_to.deleted,
     },
     kind: m.kind ?? 'text',
-    edited: m.edited ?? false,
+    edited: (m.edited ?? false) || !!m.edited_at,
     pinned: m.pinned ?? false,
     attachments: (m.attachments ?? []).map(toAttachment),
     call: m.call ?? null,

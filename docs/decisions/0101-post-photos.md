@@ -32,11 +32,13 @@ that chat already carries photos as 1 MB chunk entries listed by a `ChatMessage`
 ## Consequences
 - No reset. An older client would show the media message as an empty comment with photos;
   there are no older clients (the UI deploys with the seed).
-- Photos are fixed at creation: there is no editing a post, so none for its photos either.
+- Photos were fixed at creation; since ADR 0151 the author can edit a post or thread,
+  photos included (newest `media` message wins).
 - If writing the photos fails after the post is created, the post stands without them.
 - Anyone can write a `media`-tagged chat message in a post's space. It is ignored unless its
   author is the founder, and it never shows as a comment. Harmless, but it is a way to store
   bytes nobody sees, as an unlisted chat message already is.
 - Each post row in a feed makes one extra read for its photos (most return none). If feeds
   get slow, the index can carry a "has photos" flag (a gateway change, no reset).
-- Threads, projects and events could take photos the same way; not built (not asked for).
+- Threads and help requests take photos the same way since ADR 0151 (unchanged zome rules:
+  `set_post_media` only checks the founder). Projects and events could too; not built.

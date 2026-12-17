@@ -6,6 +6,7 @@
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
   import { isHidden } from '#lib/domain/moderation.ts';
   import { postedAt } from '#lib/domain/time.ts';
+  import { t } from '#lib/i18n/index.ts';
 
   import { resolve } from '$app/paths';
 
@@ -36,21 +37,33 @@
           href={resolve('/profile/[agent]', { agent: project.creator })}
           title={name}>{name}</a
         >
-        <span class="item-when">{postedAt(project.createdAt)}</span>
+        <span class="item-when"
+          >{postedAt(project.createdAt)}{#if state.version?.editedAt}<span class="space-edited"
+              >{` · ${t('Edited')}`}</span
+            >{/if}</span
+        >
       </div>
       <ReportControl
         id={state.id}
         itemLabel="post"
         moderation={state.moderation.value}
         owner={project.creator}
+        owned={[
+          { label: t('Edit post'), run: () => (state.editingSpace = true) },
+          {
+            label: t('Delete post'),
+            danger: true,
+            run: () => (state.deletingSpace = true),
+          },
+        ]}
         copyUrl={`${location.origin}${location.pathname}`}
         onChange={(next) => state.moderation.set(next)}
       />
     </div>
 
     <RestrictionNotice active={isHidden(state.moderation.value)}>
-      <LinkedPostBody body={charter.description} variant="detail" />
-      <PostPhotos post={state.id} open />
+      <LinkedPostBody body={state.version?.text ?? charter.description} variant="detail" />
+      <PostPhotos post={state.id} open attachments={state.version?.photos ?? null} />
     </RestrictionNotice>
 
     <DiscussionActions {state} kind="post" title={`${name}'s post`} head={!above} />

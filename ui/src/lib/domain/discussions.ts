@@ -1,5 +1,5 @@
 import type { Stance } from './projects.ts';
-import type { ChatMessage } from './chat.ts';
+import type { ChatAttachment, ChatMessage } from './chat.ts';
 import type { Moderation } from './moderation.ts';
 
 /** Threads and posts (ADR 0070): commons spaces with these charter modes. */
@@ -30,13 +30,37 @@ export interface DiscussionComment {
   /** Its report, when someone reported it (ADR 0071 part b). */
   moderation?: Moderation;
   replies: DiscussionComment[];
+  /** Its photos (up to `COMMENT_PHOTOS_MAX`, ADR 0151). */
+  attachments?: ChatAttachment[];
+  /** Its author edited it (ADR 0151). */
+  edited?: boolean;
+  /** Its author deleted it; it stays as "Comment deleted" because it has replies. */
+  deleted?: boolean;
   /** Shown at once while it is written (Profiles and Comments mockups §4). */
   sending?: boolean;
 }
 
+/** Photos on one comment (owner, 17 Dec). */
+export const COMMENT_PHOTOS_MAX = 4;
+
+/** The place of a deleted comment that has replies, so they still read in context. */
+function deletedComment(id: string, createdAt: number): DiscussionComment {
+  return {
+    id,
+    author: '',
+    body: '',
+    createdAt,
+    voteCount: 0,
+    activeVote: 0,
+    replies: [],
+    deleted: true,
+  };
+}
+
 /**
  * web-backend's `get_comments` tree: a reply nests under the comment it answers (its
- * `reply_to`); one whose original is gone stays at the top. Replies keep oldest first.
+ * `reply_to`); one whose original was deleted nests under a "Comment deleted" stand-in.
+ * Replies keep oldest first.
  */
 export function commentTree(
   messages: ChatMessage[],
@@ -55,10 +79,19 @@ export function commentTree(
       voteCount: v?.count ?? 0,
       activeVote: v?.mine ?? 0,
       ...(moderation[m.id] ? { moderation: moderation[m.id] } : {}),
+      ...(m.attachments?.length ? { attachments: m.attachments } : {}),
+      ...(m.edited ? { edited: true } : {}),
       replies: [],
     });
   }
   const roots: DiscussionComment[] = [];
+  for (const m of ordered) {
+    if (m.replyTo?.deleted && !byId.has(m.replyTo.id)) {
+      const stand = deletedComment(m.replyTo.id, m.createdAt);
+      byId.set(stand.id, stand);
+      roots.push(stand);
+    }
+  }
   for (const m of ordered) {
     const node = byId.get(m.id);
     const parent = m.replyTo ? byId.get(m.replyTo.id) : undefined;

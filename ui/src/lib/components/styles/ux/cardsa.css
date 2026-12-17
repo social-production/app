@@ -62,19 +62,6 @@
   padding: 14px 16px 4px;
 }
 
-/* Photos reach the card's edges, as on Facebook. */
-.shell .personal-post-card .surface:has(.feed-actions) .post-photos-anchor {
-  margin-inline: -16px;
-}
-
-.shell
-  .personal-post-card
-  .surface:has(.feed-actions)
-  .post-photos-anchor
-  :is(.post-photos, button, img) {
-  border-radius: 0;
-}
-
 /* The name, and the time on the line under it (cards A: "ann_founder" over "5d"); ⋮ to the
    right of both. Comments in the feed read the same way. */
 .shell :is(.personal-post-card, .comment-activity-card) .post-head.post-head {

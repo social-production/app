@@ -8,6 +8,7 @@
   import PlaceFact from '#lib/components/detail/PlaceFact.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import FeedCardTop from '#lib/components/cards/FeedCardTop.svelte';
+  import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import ReportControl from '#lib/components/moderation/ReportControl.svelte';
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
   import { isHidden, removedLabel } from '#lib/domain/moderation.ts';
@@ -135,6 +136,7 @@
                 {#if charter.description.trim()}
                   <FoldedText text={charter.description} className="overview-copy" />
                 {/if}
+                {#if !isHidden(help.moderation.value)}<PostPhotos post={help.id} open />{/if}
               </div>
             </div>
             <HelpRolesDock {help} />

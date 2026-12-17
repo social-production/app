@@ -33,13 +33,33 @@ function charter(mode: string, title: string, body: string, tags: string[]): Cha
   };
 }
 
-/** web's createThread: a title, a body and at least one channel or community tag. */
-export function createThread(title: string, body: string, tags: string[]): Promise<string> {
-  return createProject(charter(THREAD_MODE, title.trim(), body, tags));
+/** `media::PHOTOS_MAX`: photos on one post, thread or request (ADR 0101). */
+export const POST_PHOTOS_MAX = 10;
+
+/**
+ * Write a new space's photos after the space (ADR 0101): posts, threads and requests. If
+ * that fails the space stands without them.
+ */
+export async function addSpacePhotos(id: string, photos: File[]): Promise<void> {
+  if (!photos.length) return;
+  await queued(async () => {
+    const attachments = await uploadProjectFiles(id, photos);
+    await callCell<ActionHash>(await cellFor(id), 'discussion', 'set_post_media', attachments);
+  });
+  photoLists.delete(id);
 }
 
-/** `media::PHOTOS_MAX`: photos on one post (ADR 0101). */
-export const POST_PHOTOS_MAX = 10;
+/** web's createThread: a title, a body, at least one channel or community tag, and photos. */
+export async function createThread(
+  title: string,
+  body: string,
+  tags: string[],
+  photos: File[] = [],
+): Promise<string> {
+  const id = await createProject(charter(THREAD_MODE, title.trim(), body, tags));
+  await addSpacePhotos(id, photos).catch(() => undefined);
+  return id;
+}
 
 /**
  * web's createPost: a public note on your personal feed, with up to ten photos (ADR 0101).
@@ -47,18 +67,18 @@ export const POST_PHOTOS_MAX = 10;
  */
 export async function createPost(body: string, photos: File[] = []): Promise<string> {
   const id = await createProject(charter(POST_MODE, postTitle(body), body, []));
-  if (photos.length) {
-    await queued(async () => {
-      const attachments = await uploadProjectFiles(id, photos);
-      await callCell<ActionHash>(await cellFor(id), 'discussion', 'set_post_media', attachments);
-    });
-  }
+  await addSpacePhotos(id, photos);
   return id;
 }
 
 const photoLists = new Map<string, Promise<ChatAttachment[]>>();
 
-/** A post's photos, read once per post (they never change); an unreachable read is retried. */
+/** Forget a space's photo list after its author edits it. */
+export function forgetPhotos(id: string): void {
+  photoLists.delete(id);
+}
+
+/** A space's photos, read once per session; an unreachable read is retried. */
 export function postPhotos(id: string): Promise<ChatAttachment[]> {
   let list = photoLists.get(id);
   if (!list) {
@@ -69,6 +89,18 @@ export function postPhotos(id: string): Promise<ChatAttachment[]> {
     list.catch(() => photoLists.delete(id));
   }
   return list;
+}
+
+/** One comment's or chat message's photos now (a feed's comment row, ADR 0151). */
+export async function messagePhotos(space: string, message: string): Promise<ChatAttachment[]> {
+  const cell = await cellFor(space);
+  const wire = await callCell<AttachmentWire[]>(
+    cell,
+    'discussion',
+    'message_photos',
+    stringToHash(message),
+  );
+  return wire.map((a) => ({ ...a, chunks: a.chunks.map(hashToString) }));
 }
 
 const photoUrls = new Map<string, Promise<string>>();
@@ -106,9 +138,14 @@ export async function listComments(id: string): Promise<DiscussionComment[]> {
   return commentTree(messages, votes, moderation);
 }
 
-/** web's addComment: a comment, or a reply to one. */
-export function addComment(id: string, body: string, parent: string | null): Promise<string> {
-  return postMessage(id, body.trim(), parent);
+/** web's addComment: a comment, or a reply to one, with up to four photos. */
+export function addComment(
+  id: string,
+  body: string,
+  parent: string | null,
+  photos: File[] = [],
+): Promise<string> {
+  return postMessage(id, body.trim(), parent, photos);
 }
 
 /** web's setVote on a comment: 1 up, -1 down, 0 takes it back. */

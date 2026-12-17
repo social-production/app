@@ -74,6 +74,45 @@ pub fn update(id: ActionHash, input: ListingInput) -> ExternResult<ActionHash> {
     update_entry(id, &EntryTypes::ProjectListing(to_listing(input, standing)))
 }
 
+/// The phase a deleted post's or thread's listing carries (ADR 0151).
+pub const DELETED: &str = "Deleted";
+
+/// Delete your own post or thread (ADR 0151): its listing says so (pages that still hold its
+/// id show it as deleted) and leaves the directory's lists, so feeds, profiles and the index
+/// drop it. Its records stay in its network, as every record does.
+#[hdk_extern]
+pub fn delete_listing(id: ActionHash) -> ExternResult<()> {
+    let Some(record) = latest(id.clone())? else {
+        return Err(guest_error("That isn't listed."));
+    };
+    let me = agent_info()?.agent_initial_pubkey;
+    let Some(original) = get_original(&id)? else {
+        return Err(guest_error("That isn't listed."));
+    };
+    if original.action().author() != &me {
+        return Err(guest_error("Only its author can delete it."));
+    }
+    if let Some(mut listing) = decode::<ProjectListing>(&record)? {
+        if listing.mode != "post" && listing.mode != "thread" {
+            return Err(guest_error("Only posts and threads can be deleted."));
+        }
+        listing.phase = DELETED.into();
+        update_entry(id.clone(), &EntryTypes::ProjectListing(listing))?;
+    }
+    let target = AnyLinkableHash::from(id);
+    let all = links(
+        Path::from(ALL_PROJECTS).path_entry_hash()?,
+        LinkTypes::AllProjects,
+    )?;
+    let mine = links(me.clone(), LinkTypes::AgentToListings)?;
+    for link in all.into_iter().chain(mine) {
+        if link.target == target && link.author == me {
+            delete_link(link.create_link_hash, GetOptions::default())?;
+        }
+    }
+    Ok(())
+}
+
 /// Every listed project, newest first, each at its latest version.
 pub fn list() -> ExternResult<Vec<ListingView>> {
     let mut found = links(

@@ -6,6 +6,7 @@
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import UpdateSheet from '#lib/components/overlay/UpdateSheet.svelte';
   import { removedLabel } from '#lib/domain/moderation.ts';
+  import { slugOf } from '#lib/domain/scopes.ts';
   import { tellRemoved } from './outcomeNotices.ts';
   import { isEvent, isPrivateSeed, type DetailTabId, type Project } from '#lib/domain/projects.ts';
   import { linkVotesWaiting } from '#lib/services/links.ts';
@@ -72,6 +73,20 @@
 
   $effect(() => {
     void detail.open();
+  });
+
+  // A channel or community is a space too, but it has its own page (owner, 17 Dec: the
+  // Platform channel's chat opened it here as a proposal).
+  $effect(() => {
+    const c = detail.project?.charter;
+    if (c?.mode !== 'channel' && c?.mode !== 'community') return;
+    const slug = slugOf(c.title);
+    void goto(
+      c.mode === 'channel'
+        ? resolve('/channels/[slug]', { slug })
+        : resolve('/communities/[slug]', { slug }),
+      { replace: true },
+    );
   });
 
   // Link votes waiting for the viewer show on the Links tab (owner, 2026-12-09).
