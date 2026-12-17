@@ -106,3 +106,10 @@
 .photo-viewer .scrim {
   cursor: default;
 }
+
+/* A swipe anywhere on the viewer is the viewer's (PhotoViewer moves it), never a scroll of the
+   page behind (owner, 2026-12-18). */
+.photo-viewer {
+  touch-action: none;
+  overscroll-behavior: contain;
+}

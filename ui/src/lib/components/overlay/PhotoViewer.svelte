@@ -90,7 +90,12 @@
     if (Math.abs(dx) > Math.abs(only.clientY - swipe.y)) drag = dx;
   }
 
+  /** The thumbnail strip scrolls sideways on its own; a drag there is not a swipe. */
+  const inStrip = (event: Event): boolean =>
+    (event.target as Element | null)?.closest?.('.photo-strip') != null;
+
   function touchStart(event: TouchEvent): void {
+    if (inStrip(event)) return;
     view.touchStart(event);
     const [only] = event.touches;
     swipe =
@@ -146,6 +151,17 @@
     view.image = image ?? null;
   });
 
+  // The page behind stays put while the viewer is open.
+  $effect(() => {
+    if (!url) return;
+    const html = document.documentElement;
+    const before = html.style.overflow;
+    html.style.overflow = 'hidden';
+    return () => {
+      html.style.overflow = before;
+    };
+  });
+
   function close(): void {
     clearTimeout(tapTimer);
     bare = false;
@@ -165,7 +181,14 @@
   // Svelte 5 attaches wheel and touchmove passively; zooming needs preventDefault.
   function gestures(node: HTMLElement): { destroy: () => void } {
     const wheel = (e: WheelEvent): void => view.wheel(e);
-    const move = (e: TouchEvent): void => (view.touchMove(e), follow(e));
+    // A swipe anywhere on the viewer, not just on the photo, steps or closes; and nothing
+    // behind it scrolls (owner, 2026-12-18).
+    const move = (e: TouchEvent): void => {
+      if (inStrip(e)) return;
+      if (e.cancelable) e.preventDefault();
+      view.touchMove(e);
+      follow(e);
+    };
     node.addEventListener('wheel', wheel, { passive: false });
     node.addEventListener('touchmove', move, { passive: false });
     return {
@@ -180,7 +203,16 @@
 <svelte:window onkeydown={keydown} onresize={() => size(image)} />
 
 {#if url}
-  <div class="photo-viewer" class:bare role="presentation" use:portal>
+  <div
+    class="photo-viewer"
+    class:bare
+    role="presentation"
+    use:portal
+    use:gestures
+    ontouchstart={touchStart}
+    ontouchend={touchEnd}
+    ontouchcancel={touchEnd}
+  >
     <button
       class="scrim"
       type="button"
@@ -195,13 +227,10 @@
       class:has-strip={strip}
       role="dialog"
       tabindex="-1"
-      use:gestures
       onpointerdown={(e) => (press(e), view.pointerDown(e))}
       onpointermove={(e) => view.pointerMove(e)}
       onpointerup={() => view.pointerUp()}
       onpointercancel={() => view.pointerUp()}
-      ontouchstart={touchStart}
-      ontouchend={touchEnd}
     >
       {#key url}
         <!-- Tapping the photo hides the controls; the keyboard's way is the scrim button. -->
