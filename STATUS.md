@@ -25,6 +25,8 @@ and continue from Next."
   with all 11 images loaded; the owner's help-request photo link (live: off screen, 1,759 px
   down the log) opened in view and outlined, the log shown once at ~1.2 s. Gateway allowlist
   test, svelte-check, lint, sizes, boundaries, ux-map.
+- **Live:** PR #532: UI 11:13 pm, seed back 11:26 pm Melbourne. A guest on the owner's profile now gets
+  its photos (2 grids, was 0); the only refused guest read left is `get_pairing` (devices, by design).
 
 ## Update (2026-12-17, ~11 pm Melbourne): profiles, channels and communities load once and keep your place (`claude/dazzling-mayer-gcgr2f`, no reset)
 
