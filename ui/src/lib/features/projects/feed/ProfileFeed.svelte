@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { untrack } from 'svelte';
+  import { tick, untrack } from 'svelte';
 
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentActivityCard from '#lib/components/cards/CommentActivityCard.svelte';
@@ -12,7 +12,6 @@
   import InfiniteSentinel from '#lib/components/InfiniteSentinel.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
-  import type { CommentActivity } from '#lib/domain/commentNotes.ts';
   import {
     forAudience,
     profileRows,
@@ -20,15 +19,12 @@
     type ProfileTab,
   } from '#lib/domain/profileFeed.ts';
   import type { FeedSort } from '#lib/domain/projects.ts';
-  import { feedRules, postShown } from '#lib/domain/privacy.ts';
-  import { followView } from '#lib/services/follows.ts';
-  import { cachedPerson } from '#lib/services/people.ts';
-  import { commentsOf } from '#lib/services/profileNotes.ts';
 
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
-  import { FeedState } from './feedState.svelte.ts';
+  import { FeedPlace, keptFeed, photoGate } from './feedPlace.svelte.ts';
+  import { ProfileFeedState } from './profileFeedState.svelte.ts';
 
   /**
    * A person's profile feed (Profiles and Comments mockups §2): Global's tab row (All, Posts,
@@ -42,22 +38,34 @@
   // The page is re-created per person ({#key}), so reading `agent` once is intended.
   // svelte-ignore state_referenced_locally
   const who = agent ?? me;
-  const feed = new FeedState(() => '', who);
+  // svelte-ignore state_referenced_locally
+  const own = agent === undefined; // re-created per person, as `who` above
+  // Coming back to this profile soon after: the same rows at the same place (feedPlace.svelte.ts).
+  const key = `profile|${who}`;
+  const place = new FeedPlace(
+    () => key,
+    (): string[] => shown.map((row) => row.key),
+  );
+  const back = place.take();
+  const kept = keptFeed(key, back !== null, () => new ProfileFeedState(who, me, own));
+  const profile = kept.value;
+  const feed = profile.feed;
   // The filters last across reloads, on this device; a profile starts on Most recent.
   const saved = readFeedFilters('profile', { type: [], sort: 'recent', window: 'all' });
-  feed.window = saved.window;
+  if (!kept.kept) feed.window = saved.window;
   $effect(() => keepFeedFilters('profile', { type: [], sort: feed.sort, window: feed.window }));
-  let comments = $state<CommentActivity[]>([]);
-  let tab = $state<ProfileTab>('all');
+  let tab = $state<ProfileTab>(profile.tab);
   let open = $state(false);
-  let audience = $state<ProfileAudience>('all');
-  let name = $state('');
+  let audience = $state<ProfileAudience>(profile.audience);
+  $effect(() => {
+    profile.tab = tab;
+    profile.audience = audience;
+  });
   const audiences: { value: ProfileAudience; label: string }[] = [
     { value: 'all', label: t('Everything') },
     { value: 'public', label: t('Public only') },
   ];
-  // svelte-ignore state_referenced_locally
-  const own = agent === undefined; // re-created per person, as `who` above
+  const name = $derived(profile.name);
   const sheetTitle = $derived(
     name ? t("Show on {name}'s profile", { name }) : t('Show on this profile'),
   );
@@ -99,34 +107,21 @@
     };
   });
   // ADR 0112: someone who keeps their posts to followers.
-  let postsHidden = $state(false);
-  const cards = $derived(postsHidden ? feed.items.filter((c) => c.mode !== 'post') : feed.items);
-  const rows = $derived(
-    forAudience(profileRows(cards, comments, tab, feed.sort), own ? audience : 'all'),
+  const cards = $derived(
+    profile.postsHidden ? feed.items.filter((c) => c.mode !== 'post') : feed.items,
   );
+  const rows = $derived(
+    forAudience(profileRows(cards, profile.comments, tab, feed.sort), own ? audience : 'all'),
+  );
+  // Rows show once everything is read and their photos are in.
+  const gate: { readonly rows: typeof rows } = photoGate(() => (profile.settled ? rows : []));
+  const shown = $derived(gate.rows);
 
   $effect(() => {
     untrack(() => {
-      feed.sort = saved.sort;
-      void feed.reload();
-      void cachedPerson(who).then(
-        (p) => (name = p.profile?.name ?? ''),
-        () => undefined,
-      );
-      if (!own)
-        void followView(who).then(
-          (view) => {
-            const followers = view.followers.filter((f) => f.status === 'accepted');
-            const insiders = [...followers.map((f) => f.agent), ...(me ? [me] : [])];
-            const hiders = view.privacy.includes('hide-posts') ? [who] : [];
-            postsHidden = !postShown(feedRules([], insiders, hiders), who);
-          },
-          () => undefined,
-        );
-      void commentsOf([who]).then(
-        (found) => (comments = found),
-        () => undefined,
-      );
+      if (kept.kept && back)
+        void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
+      else void profile.load(saved.sort);
     });
   });
 </script>
@@ -158,10 +153,10 @@
   </div>
 </header>
 
-<section class="feed-stack">
+<section class="feed-stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
   {#if feed.error}
     <EmptyState icon="info" title={t("This profile didn't load")} text={feed.error} />
-  {:else if feed.loading && rows.length === 0}
+  {:else if !profile.settled || (feed.loading && rows.length === 0) || (rows.length > 0 && shown.length === 0)}
     <SkeletonRows count={2} />
   {:else if rows.length === 0 && feed.window !== 'all'}
     <EmptyState icon="filter" title={t('Nothing in this time')} text={t('Try a longer time.')}>
@@ -178,7 +173,7 @@
       text={empty.text}
     />
   {:else}
-    {#each rows as row (row.key)}
+    {#each shown as row (row.key)}
       {#if 'comment' in row}
         <CommentActivityCard comment={row.comment} you={row.comment.author === me} />
       {:else}

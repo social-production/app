@@ -32,6 +32,8 @@ export class ScopeState {
   members = $state<Person[]>([]);
   error = $state<string>();
   loaded = $state(false);
+  /** Its feed and decisions are read too: the page shows its cards from here on. */
+  settled = $state(false);
   joining = $state(false);
   /** Its decisions (web's scope settings), once the scope is found. */
   gov = $state<ScopeGovernance>();
@@ -66,20 +68,23 @@ export class ScopeState {
       // Nobody has followed the Platform channel yet: its record is written on first follow.
       if (!this.scope && this.platform) this.scope = platformPlaceholder();
       this.loaded = true;
-      if (!this.scope) return;
+      if (!this.scope) return void (this.settled = true);
       if (this.platform && !this.scope.id) {
         await this.feed.reload();
+        this.settled = true;
         return;
       }
       this.gov = new ScopeGovernance(this.scope.id, () => !!this.project?.amMember);
       // The index can't read a closed community: its feed is the events listed on it.
       await Promise.all([this.load(), this.scope.isPrivate ? null : this.feed.reload()]);
+      this.settled = true;
       await this.gov.load();
     } catch (e) {
       this.error = this.invite
         ? `That invite link or code is invalid, or the community hasn't reached you yet. ${explain(e)}`
         : explain(e);
       this.loaded = true;
+      this.settled = true;
     }
   }
 

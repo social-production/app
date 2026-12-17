@@ -169,3 +169,19 @@
   font-weight: 700;
   white-space: nowrap;
 }
+
+/* A linked chat photo gets the same ring as a linked text message (owner, 2026-12-17: it
+   scrolled to the photo but didn't mark it); the photo bubble's own rules drop the shadow. */
+.shell .chat-panel .chat-message.highlighted .message-copy.photo-stack {
+  border-radius: 18px;
+  box-shadow:
+    0 0 0 2px var(--brand),
+    0 0 0 6px color-mix(in srgb, var(--brand) 18%, transparent);
+  animation: linked-pulse 1.6s ease-out 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell .chat-panel .chat-message.highlighted .message-copy.photo-stack {
+    animation: none;
+  }
+}

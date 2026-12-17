@@ -8,6 +8,25 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-17, ~11 pm Melbourne): profiles, channels and communities load once and keep your place (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: a profile "loads and then reloads content" (cards, then comments slotting in, then
+  posts dropping out; channels' pinned cards pushing the rest down), and Back should return to
+  the same spot as on the main feed. New `feed/feedPlace.svelte.ts` holds what the home feed did
+  and all four feeds now share it: `FeedPlace` (the tapped card's screen offset, put back on
+  Back and held there for 4 s while a header above settles), `keptFeed` (the loaded feed reused
+  on Back within 5 min) and `photoGate` (cards wait for their photos).
+  - Profile: `ProfileFeedState` reads cards, comments, followers-only privacy and the name
+    together; the feed shows once all are in, and only once ProfileView knows it isn't hidden.
+    Tab and audience are kept for Back.
+  - Channel/community: `ScopeState.settled` (feed and project read) and `ScopePins.loaded`; pins
+    now load after the charter is read (they used to race it). Invite links always open afresh.
+- A linked chat photo gets the ring a linked text message gets (the photo bubble's rules
+  dropped its shadow). Thread comments already ring.
+- Checked with a local build on the live network at 390 px: #neighbourhood and a profile paint
+  once after the skeleton; Back put the tapped card at the same offset (487 and 751 px); thread
+  comment and (faked) chat photo highlights screenshot. check, lint, sizes, boundaries, ux-map.
+
 ## Update (2026-12-17, ~9 pm Melbourne): Back puts the opened card where it was (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: on Back the card you opened went to the top. The feed now keeps how far down the
