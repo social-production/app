@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { locale, t } from '#lib/i18n/index.ts';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
@@ -33,6 +33,11 @@
    * Cleared stay below.
    */
   let { onClose }: { onClose: () => void } = $props();
+  const todayLine = new Date().toLocaleDateString(locale(), {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
 
   const visible = $derived(
     activityRail.items.filter((i) => !activityRail.dismissed.includes(i.id)),
@@ -87,7 +92,10 @@
 
 <section class="rail-panel rail-tabs-panel">
   <div class="rail-head">
-    <h2 class="rail-title">{t('My activity')}</h2>
+    <div class="rail-head-copy">
+      <h2 class="rail-title">{t('My activity')}</h2>
+      <p class="rail-date">{todayLine}</p>
+    </div>
     <button
       type="button"
       class="rail-calendar-button"
@@ -96,6 +104,7 @@
         void goto(resolve('/calendar'));
       }}><ToolbarIcon name="calendar" />{t('Calendar')}</button
     >
+    <button type="button" class="rail-close" aria-label={t('Close')} onclick={onClose}>×</button>
   </div>
   <RailWeek {onClose} />
   <div class="rail-tabs" role="tablist" aria-label={t('My activity')}>
@@ -108,12 +117,9 @@
         aria-label={tb.count > 0 ? `${tb.label}, ${tb.count}` : tb.label}
         onclick={() => (tab = tb.id)}
       >
-        <!-- The dock's look (mockup option A, owner 2026-12-03): icon, its count on the corner. -->
-        <span class="rail-tab-icon">
-          <ToolbarIcon name={tb.icon} />
-          {#if tb.count > 0}<span class="rail-tab-count" class:hot={tb.hot}>{tb.count}</span>{/if}
-        </span>
+        <!-- A segmented control, the count beside each label (calendar mockup, owner 2026-12-18). -->
         <span class="rail-tab-label">{tb.label}</span>
+        {#if tb.count > 0}<span class="rail-tab-count" class:hot={tb.hot}>{tb.count}</span>{/if}
       </button>
     {/each}
   </div>
