@@ -76,7 +76,12 @@ fn passed_requests_for_other_spaces_are_automatic_links() {
     let kinds: Vec<(&str, bool)> = links.iter().map(|l| (l.kind, l.active)).collect();
     assert_eq!(
         kinds,
-        [("lent", true), ("lent", false), ("produce", true), ("used", true)]
+        [
+            ("lent", true),
+            ("lent", false),
+            ("produce", true),
+            ("used", true)
+        ]
     );
     assert!(links.iter().all(|l| l.out && l.to_seed.is_some()));
 }

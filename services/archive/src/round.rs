@@ -239,7 +239,13 @@ async fn links_of(
     }
     let bought: Vec<(String, ActionHash, i64)> = funds
         .iter()
-        .map(|f| (f.stage.clone(), f.fund.holder.clone(), f.fund.deadline.as_micros()))
+        .map(|f| {
+            (
+                f.stage.clone(),
+                f.fund.holder.clone(),
+                f.fund.deadline.as_micros(),
+            )
+        })
         .collect();
     out.extend(funded(&bought, managers, me));
     out

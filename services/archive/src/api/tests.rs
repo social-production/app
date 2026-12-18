@@ -91,8 +91,14 @@ mod links {
     #[test]
     fn voted_links_need_both_halves_and_moves_resolve_seeds() {
         let cards = BTreeMap::from([
-            card("a", vec![link("b", "voted", true), link("c", "voted", true)]),
-            card("b", vec![link("a", "voted", true), link("c", "lent", false)]),
+            card(
+                "a",
+                vec![link("b", "voted", true), link("c", "voted", true)],
+            ),
+            card(
+                "b",
+                vec![link("a", "voted", true), link("c", "lent", false)],
+            ),
             card("c", vec![]),
         ]);
         let now = edges(&cards, false);
@@ -101,6 +107,9 @@ mod links {
         assert_eq!(now[0].at, 5);
         let all = edges(&cards, true);
         assert_eq!(all.len(), 2);
-        assert_eq!((all[1].a.as_str(), all[1].b.as_str(), all[1].kind.as_str()), ("b", "c", "lent"));
+        assert_eq!(
+            (all[1].a.as_str(), all[1].b.as_str(), all[1].kind.as_str()),
+            ("b", "c", "lent")
+        );
     }
 }

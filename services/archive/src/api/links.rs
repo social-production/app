@@ -48,9 +48,11 @@ pub struct LinksPage {
 
 /// Where `link` points: its listing id, or the listed space with its seed.
 fn target(link: &CardLink, seeds: &BTreeMap<&str, &str>) -> Option<String> {
-    link.to
-        .clone()
-        .or_else(|| seeds.get(link.to_seed.as_deref()?).map(|id| (*id).to_string()))
+    link.to.clone().or_else(|| {
+        seeds
+            .get(link.to_seed.as_deref()?)
+            .map(|id| (*id).to_string())
+    })
 }
 
 /// The links among `cards`.
