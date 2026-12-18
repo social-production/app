@@ -7,7 +7,7 @@ import { BASE, addPlan, continueSteps, device, log, phraseSignIn, reviewPlan } f
 import { addArt } from './demo/art.mjs';
 
 export const founders = () =>
-  JSON.parse(readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url)));
+  JSON.parse(readFileSync(process.env.SP_FOUNDERS ?? new URL('./fixtures/dev-founders.json', import.meta.url)));
 
 /** Both founders signed in on their own devices (`viewport` for founder one's). */
 export async function signInFounders(viewport) {
