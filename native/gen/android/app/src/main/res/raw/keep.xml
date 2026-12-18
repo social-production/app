@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The notification plugin finds these by name (tauri.conf.json's notification icon, osNotify's
+     largeIcon), so the release build's resource shrinker can't see they're used. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_notify,@drawable/notify_large" />

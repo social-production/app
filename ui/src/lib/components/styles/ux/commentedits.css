@@ -1,0 +1,187 @@
+/* Photos in comments, and editing or deleting your own (ADR 0151). The photo button sits
+   inside the comment field on the left; picked photos wait in a tray above the composer with
+   no bar behind them (owner, 2026-12-16). Every rule starts with `.shell`. */
+
+.shell .composer-field .composer-photo {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.shell .composer-field .composer-photo:hover:not(:disabled) {
+  background: var(--panel-hover);
+}
+
+.shell .composer-field .composer-photo:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Big enough to see and hit beside the words (owner, 2026-12-17: "too small"). */
+.shell .composer-field .composer-photo svg {
+  width: 28px;
+  height: 28px;
+}
+
+.shell .composer-field.with-photos .composer-input {
+  padding-left: 52px;
+}
+
+.shell .discussion-shell .composer-picks {
+  display: flex;
+  flex: 0 0 100%;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 0 8px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.shell .discussion-shell .composer-pick {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--panel-hover);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+
+.shell .discussion-shell .composer-pick img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shell .discussion-shell .composer-pick button {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.shell .discussion-shell .composer-problem {
+  flex: 0 0 100%;
+  margin: 0 0 6px;
+  color: var(--danger, #c0392b);
+  font-size: 13px;
+}
+
+/* On phones the composer floats at the bottom: the tray floats just above it. */
+@media (max-width: 760px) {
+  .shell .discussion-shell .composer-card > .composer-picks {
+    position: absolute;
+    right: 12px;
+    bottom: 100%;
+    left: 12px;
+  }
+}
+
+/* "· edited" after the time, and a deleted comment's stand-in. */
+.shell .comment-card .comment-edited {
+  color: var(--text-soft);
+}
+
+.shell .comment-card .deleted-author {
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+.shell .comment-card .body.comment-deleted {
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* The red Delete row in your own ⋮ menu. */
+.report-menu .menu-item.menu-delete {
+  color: var(--danger, #c0392b);
+}
+
+/* A post's or thread's quiet "Edited" after its time. */
+.shell .space-edited {
+  color: var(--text-soft);
+}
+
+.shell .space-deleted {
+  padding: 24px 4px;
+  color: var(--text-soft);
+  font-style: italic;
+}
+
+/* Folding a comment keeps its row in place itself (foldInPlace.ts); the browser's own scroll
+   anchoring would move the page a second time. */
+.shell .discussion-shell {
+  overflow-anchor: none;
+}
+
+/* A folded comment is one thin row: a small photo, the name and time, and how many replies it
+   hides (owner, 2026-12-17: "it should become a thin row"). */
+.shell .comment-card.folded {
+  padding-block: 2px;
+}
+
+.shell .comment-card.folded > .comment-self,
+.shell .comment-card.flat.folded > .comment-self {
+  grid-template-columns: 22px minmax(0, 1fr);
+  align-items: center;
+}
+
+.shell .comment-card.flat.folded > .comment-self {
+  padding: 6px 0;
+}
+
+.shell .comment-card.folded .comment-avatar .avatar-badge {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+
+.shell .comment-card.folded .topline {
+  opacity: 0.75;
+}
+
+.shell .comment-card.folded .collapsed-mark {
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* A linked chat photo gets a ring like a linked text message (owner, 2026-12-17). It is an
+   outline set a little outside the bubble, so the photo bubbles' own rules (which drop the
+   shadow, yours too) can't remove it and the name above the photo sits inside it. */
+.shell .chat-panel .chat-message.highlighted .message-copy.photo-stack {
+  border-radius: 18px;
+  outline: 2px solid var(--brand);
+  outline-offset: 5px;
+  animation: linked-pulse 1.6s ease-out 0.2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell .chat-panel .chat-message.highlighted .message-copy.photo-stack {
+    animation: none;
+  }
+}

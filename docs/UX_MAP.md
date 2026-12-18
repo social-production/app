@@ -520,6 +520,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlaceStanding.svelte`: A picker row's second line: where they live and their standing (Detail Pages Cleanup §5). `load` reads the person (services' `cachedPerson`).
 - `ProfileHero.svelte`: The header of web's ProfilePage (classes styled by styles/profile.css).
 
+#### `ui/src/lib/components/photos/`
+
+- `PhotoField.svelte`: The create and edit forms' photos (ADR 0101, 0151):
+- `PhotoIcon.svelte`: A photo frame: the Add photos buttons (posts, threads, requests, comments).
+
 #### `ui/src/lib/components/plans/`
 
 - `PlanCard.svelte`: web's CollapsiblePlanCard: a compact card (title, chips, stages, approval) that opens the plan sheet with its details and the Assess panel. Plans can…
@@ -671,6 +676,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile, one row per person.
+- `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133).
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
 - `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.
 - `TrustSheets.svelte`: web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm.
@@ -717,9 +723,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `DiscussionActions.svelte`: A post or thread page's actions (ADR 0100):
 - `DiscussionPage.svelte`: web's ThreadDetailPage and PostDetailPage (ADR 0070):
 - `DiscussionTools.svelte`: The tools of web's thread and post pages:
+- `EditSpace.svelte`: Edit your post or thread (ADR 0151): its words (and a thread's title) and its photos, which you can remove or add to. The page then shows a quiet "Ed…
 - `PostCommentView.svelte`: A post's comment opened as its own view (owner's screenshots, 2026-11-24, as on Twitter):
 - `PostHeader.svelte`: web's PostDetailPage header, laid out as the feed's post row opened up (ADR 0100):
-- `ThreadOverview.svelte`: web's ThreadOverviewPanel (ADR 0100). Detail Pages Cleanup §3: the shared header (the thread icon, the channel and "Thread · 12m"), the title, "Asked…
+- `ThreadOverview.svelte`: web's ThreadOverviewPanel (ADR 0100). Detail Pages Cleanup §3: the shared header (the thread icon, the channel and "Thread · 12m"), the title, "Creat…
 
 #### `ui/src/lib/features/projects/distribution/`
 
@@ -911,6 +918,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `chathead.css`: An open chat's header as Telegram draws it (owner, 2026-11-16, Chats mockups v2):
 - `chatmenus.css`: The chat menu (⋮ on a chat, a row's long press) and a message's menu as one floating card:
 - `choicerows.css`: Choice rows (Edit, Plan and Meetup mockups, owner 2026-11-24):
+- `commentedits.css`: Photos in comments, and editing or deleting your own (ADR 0151).
 - `commentreply.css`: Comments with their author's photo, one composer that a bar points at a comment, the comment being answered outlined, and "Sending…" (Profiles and Co…
 - `commentrow.css`: "Commented" rows and the context line over a followed person's card (Profiles and Comments mockups §1, §3; ADR 0107).
 - `comments.css`: Comments on posts (ADR 0100): flat, Twitter-style rows. An avatar column, the name and time, the comment; replies sit at the same level under their p…

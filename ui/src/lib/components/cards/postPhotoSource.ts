@@ -11,6 +11,8 @@ export interface PostPhotoSource {
   list: (post: string) => Promise<ChatAttachment[]>;
   /** One photo as a URL an `<img>` can show. */
   url: (post: string, photo: ChatAttachment) => Promise<string>;
+  /** One comment's or chat message's photos in a space (ADR 0151). */
+  message?: (space: string, message: string) => Promise<ChatAttachment[]>;
 }
 
 const KEY = Symbol('post-photo-source');
@@ -36,6 +38,9 @@ export const urlKey = (photo: ChatAttachment): string => photo.chunks.join('.');
 /** Posts whose shown photos are read and decoded: their cards paint whole. */
 export const readyPosts = new Set<string>();
 
+/** Spaces that can carry photos (ADR 0101, 0151): their cards wait for them. */
+export const PHOTO_MODES: ReadonlySet<string> = new Set(['post', 'thread', 'help-request']);
+
 /** How many photos a post shows in the feed (the rest open full screen). */
 const SHOWN = 4;
 
@@ -47,9 +52,13 @@ function decoded(url: string): Promise<void> {
   return img.decode().catch(() => undefined);
 }
 
-async function warmOne(source: PostPhotoSource, post: string): Promise<void> {
-  const list = knownLists.get(post) ?? (await source.list(post));
-  knownLists.set(post, list);
+/** `key` is a post's id, or `space/message` for a comment's or chat message's photos. */
+async function warmOne(source: PostPhotoSource, key: string): Promise<void> {
+  const [post = '', message] = key.split('/');
+  const read = (): Promise<ChatAttachment[]> =>
+    message ? (source.message?.(post, message) ?? Promise.resolve([])) : source.list(post);
+  const list = knownLists.get(key) ?? (await read());
+  knownLists.set(key, list);
   await Promise.all(
     list.slice(0, SHOWN).map(async (photo) => {
       const known = knownUrls.get(urlKey(photo));
@@ -58,7 +67,7 @@ async function warmOne(source: PostPhotoSource, post: string): Promise<void> {
       await decoded(url);
     }),
   );
-  readyPosts.add(post);
+  readyPosts.add(key);
 }
 
 /** Fetch these posts' photos before their cards show (owner, 2026-12-14: "load the feed
@@ -70,7 +79,9 @@ export function warmPostPhotos(
   posts: string[],
   waitMs = 20000,
 ): Promise<void> {
-  const all = Promise.all(posts.map((p) => warmOne(source, p).catch(() => undefined)));
+  // A read that fails counts as done: the card shows without its photos rather than asking
+  // again behind a placeholder.
+  const all = Promise.all(posts.map((p) => warmOne(source, p).catch(() => readyPosts.add(p))));
   const late = new Promise<void>((done) => setTimeout(done, waitMs));
   return Promise.race([all.then(() => undefined), late]);
 }

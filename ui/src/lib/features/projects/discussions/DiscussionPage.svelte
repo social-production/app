@@ -5,11 +5,15 @@
   import FeedSurface from '#lib/components/cards/FeedSurface.svelte';
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import DiscussionPanel from '#lib/components/discussion/DiscussionPanel.svelte';
+  import { provideCommentActions } from '#lib/components/discussion/commentActions.ts';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import { commentPath, type DiscussionComment as Comment } from '#lib/domain/discussions.ts';
   import { removedLabel } from '#lib/domain/moderation.ts';
   import { modeAccent } from '#lib/domain/projects.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { myAgent } from '#lib/services/people.ts';
+  import { explain } from '#lib/services/errors.ts';
+  import { deleteSpace } from '#lib/services/spaceEdits.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
@@ -18,6 +22,7 @@
   import { page } from '$app/state';
 
   import { DiscussionState } from './discussionState.svelte.ts';
+  import EditSpace from './EditSpace.svelte';
   import PostCommentView from './PostCommentView.svelte';
   import PostHeader from './PostHeader.svelte';
   import ThreadOverview from './ThreadOverview.svelte';
@@ -41,6 +46,26 @@
 
   $effect(() => {
     void state.open();
+  });
+
+  /** Delete your post or thread (ADR 0151), then go to your profile. */
+  async function settleSpaceDelete(ok: boolean): Promise<void> {
+    state.deletingSpace = false;
+    if (!ok) return;
+    try {
+      await deleteSpace(id);
+      state.deleted = true;
+      const agent = await myAgent();
+      void goto(resolve('/profile/[agent]', { agent }), { replaceState: true });
+    } catch (e) {
+      state.message = explain(e);
+    }
+  }
+
+  // Your own comments' Edit and Delete (ADR 0151).
+  provideCommentActions({
+    edit: (comment) => (state.editing = comment),
+    remove: (comment) => (state.deleting = comment),
   });
 
   // Posts: a comment opens as its own view, `?reply=<id>` (owner, 2026-11-24); Back returns.
@@ -81,6 +106,10 @@
       <p class="tab-loading">{state.error}</p>
     {:else if state.moderation.value.state === 'removed'}
       <p class="tab-loading">{t(removedLabel(state.moderation.value.report?.reason))}</p>
+    {:else if state.deleted}
+      <p class="tab-loading space-deleted">
+        {kind === 'post' ? t('This post was deleted.') : t('This thread was deleted.')}
+      </p>
     {:else if !state.project?.charter}
       <LoadingLine /><SkeletonDetail tabs={false} dock={false} />
     {:else}
@@ -119,7 +148,10 @@
             mentions={signedIn ? mentions : null}
             onSignIn={(message) => requireViewer(message)}
             onVote={(c, d) => state.voteComment(c, d)}
-            onComment={(parent, body) => state.comment(parent, body)}
+            onComment={(parent, body, photos) => state.comment(parent, body, photos)}
+            editing={state.editing}
+            onSaveEdit={(body, photos) => state.saveEdit(body, photos)}
+            onCancelEdit={() => (state.editing = null)}
             onModeration={(c, next) => state.setCommentModeration(c, next)}
             onOpen={kind === 'post' ? openComment : undefined}
             blocked={state.blocked}
@@ -129,3 +161,27 @@
     {/if}
   </section>
 </div>
+
+{#if state.editingSpace}
+  <EditSpace discussion={state} {kind} onClose={() => (state.editingSpace = false)} />
+{/if}
+
+<ConfirmDialog
+  open={state.deletingSpace}
+  title={kind === 'post' ? t('Delete this post?') : t('Delete this thread?')}
+  body={t(
+    "It leaves every feed and your profile, with its photos and comments. This can't be undone.",
+  )}
+  confirmLabel={t('Delete')}
+  danger
+  onSettle={(ok) => void settleSpaceDelete(ok)}
+/>
+
+<ConfirmDialog
+  open={state.deleting !== null}
+  title={t('Delete this comment?')}
+  body={t('It is removed for everyone. Replies to it stay, under "Comment deleted".')}
+  confirmLabel={t('Delete')}
+  danger
+  onSettle={(ok) => void state.settleDelete(ok)}
+/>

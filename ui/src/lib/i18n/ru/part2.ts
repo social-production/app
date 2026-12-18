@@ -4,6 +4,7 @@ import type { Entry } from '../languages.ts';
 export const part2: Record<string, Entry> = {
   'Ask this device once': 'Спрашивать на этом устройстве один раз',
   'Asked by': 'Запросил(а)',
+  'Created by': 'Создал(а)',
   Assess: 'Оценить',
   'Assess and approve this plan': 'Оценить и одобрить этот план',
   Audience: 'Аудитория',

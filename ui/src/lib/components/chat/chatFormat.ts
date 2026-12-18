@@ -58,6 +58,9 @@ export function callLineText(line: ChatLine): string {
 
 /** Name once per run of messages from the same person, like a group chat elsewhere. */
 export function showsAuthor(message: ChatLine, previous: ChatLine | undefined): boolean {
+  // A photo stands apart from the bubble above it, so it always says whose it is (owner,
+  // 2026-12-16: a photo with words under it in a service chat had no name).
+  if (message.attachments.some((a) => a.kind === 'image')) return true;
   if (!previous || previous.author !== message.author || previous.kind !== 'text') return true;
   if (messageDayKey(previous.createdAt) !== messageDayKey(message.createdAt)) return true;
   return message.createdAt - previous.createdAt > 5 * 60_000;

@@ -6,6 +6,7 @@
   import { resolve } from '$app/paths';
 
   import FeedActions from './FeedActions.svelte';
+  import PostPhotos from './PostPhotos.svelte';
   import FeedCardTop from './FeedCardTop.svelte';
   import FeedSurface from './FeedSurface.svelte';
   import VoteStrip from './VoteStrip.svelte';
@@ -45,6 +46,12 @@
     >
     <a class="title" href={resolve('/threads/[id]', { id: card.id })}>{card.title}</a>
     <p class="body">{card.summary}</p>
+    {#if card.moderation !== 'hidden'}<PostPhotos
+        post={card.id}
+        postHref={href}
+        caption={card.summary}
+        commentCount={card.commentCount}
+      />{/if}
     <FeedActions
       commentHref={href}
       commentCount={card.commentCount}

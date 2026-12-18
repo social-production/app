@@ -1,13 +1,25 @@
-import type { CommentSort, DiscussionComment, VoteDirection } from '#lib/domain/discussions.ts';
+import {
+  commentPath,
+  type CommentSort,
+  type DiscussionComment,
+  type VoteDirection,
+} from '#lib/domain/discussions.ts';
 import type { Moderation } from '#lib/domain/moderation.ts';
 import type { Project, Stance } from '#lib/domain/projects.ts';
-import { queued } from '#lib/services/chat.ts';
+import { deleteMessage, queued } from '#lib/services/chat.ts';
 import { blockedSet } from '#lib/services/blocks.ts';
 import { addComment, listComments, voteComment } from '#lib/services/discussions.ts';
 import { explain } from '#lib/services/errors.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
-import { noteComment } from '#lib/services/profileNotes.ts';
+import { noteComment, unnoteComment } from '#lib/services/profileNotes.ts';
+import {
+  editComment,
+  spaceDeleted,
+  spaceVersion,
+  type PhotoEdit,
+  type SpaceVersion,
+} from '#lib/services/spaceEdits.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { overHeld, withSignal, type HeldSignal } from '../detail/heldSignal.ts';
 import { ModerationLoader } from '../detail/moderationState.svelte.ts';
@@ -50,6 +62,17 @@ export class DiscussionState {
   message = $state('');
   /** People you blocked: their comments fold (ADR 0133). */
   blocked = $state.raw<ReadonlySet<string>>(NO_ONE);
+  /** The post's or thread's photos and its author's edits (ADR 0151). */
+  version = $state<SpaceVersion | null>(null);
+  /** Its author deleted it. */
+  deleted = $state(false);
+  /** Your post's or thread's edit sheet is open; its Delete waits for a confirm. */
+  editingSpace = $state(false);
+  deletingSpace = $state(false);
+  /** Your comment the composer is editing. */
+  editing = $state<DiscussionComment | null>(null);
+  /** Your comment waiting for Delete's confirm. */
+  deleting = $state<DiscussionComment | null>(null);
 
   /** web's ⋮ report menu and the removed notice (ADR 0071). */
   readonly moderation: ModerationLoader;
@@ -62,6 +85,8 @@ export class DiscussionState {
   async open(): Promise<void> {
     void this.moderation.load();
     void blockedSet().then((b) => (this.blocked = b));
+    void this.readVersion();
+    void spaceDeleted(this.id).then((gone) => (this.deleted = gone));
     for (let attempt = 1; ; attempt++) {
       try {
         await this.fetch();
@@ -88,6 +113,11 @@ export class DiscussionState {
       ...this.names,
       ...Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? 'Unnamed'])),
     };
+  }
+
+  /** Re-read the edits and photos (after opening, and after the author saves). */
+  async readVersion(): Promise<void> {
+    this.version = await spaceVersion(this.id).catch(() => this.version);
   }
 
   /** web's vote on the thread or post: its Support/Oppose signal. */
@@ -134,14 +164,15 @@ export class DiscussionState {
   }
 
   /** web's addComment: true once written (the composer then clears). */
-  async comment(parent: string | null, body: string): Promise<boolean> {
-    if (!requireViewer('Sign in to comment.') || !body.trim()) return false;
+  async comment(parent: string | null, body: string, photos: File[] = []): Promise<boolean> {
+    if (!requireViewer('Sign in to comment.') || (!body.trim() && !photos.length)) return false;
     this.message = '';
     const shown = this.pending(parent, body);
     try {
-      const id = await addComment(this.id, body, parent);
+      const id = await addComment(this.id, body, parent, photos);
       // ADR 0107: the note lists it on your profile and followers' Home.
-      await noteComment(this.id, id, body, parent ? authorOf(this.comments, parent) : null);
+      const answered = parent ? authorOf(this.comments, parent) : null;
+      await noteComment(this.id, id, body, answered, photos.length);
       await this.fetch();
       return true;
     } catch (e) {
@@ -151,6 +182,43 @@ export class DiscussionState {
       return false;
     }
   }
+
+  /** Save your comment's new words and photos (ADR 0151): true once written. */
+  async saveEdit(body: string, photos: PhotoEdit): Promise<boolean> {
+    const comment = this.editing;
+    if (!comment || (!body.trim() && !photos.keep.length && !photos.add.length)) return false;
+    this.message = '';
+    this.editing = null;
+    try {
+      await editComment(this.id, comment.id, body, photos, answeredBy(this.comments, comment.id));
+      await this.fetch();
+      return true;
+    } catch (e) {
+      this.editing = comment;
+      this.message = explain(e);
+      return false;
+    }
+  }
+
+  /** Delete the comment waiting for its confirm; `ok` false keeps it. */
+  async settleDelete(ok: boolean): Promise<void> {
+    const comment = this.deleting;
+    this.deleting = null;
+    if (!ok || !comment) return;
+    this.message = '';
+    try {
+      await deleteMessage(this.id, comment.id);
+      await unnoteComment(comment.id);
+      await this.fetch();
+    } catch (e) {
+      this.message = explain(e);
+    }
+  }
+}
+
+/** The author of the comment `id` answers, if any. */
+function answeredBy(list: DiscussionComment[], id: string): string | null {
+  return commentPath(list, id)?.at(-2)?.author ?? null;
 }
 
 function dropSending(list: DiscussionComment[]): DiscussionComment[] {

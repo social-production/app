@@ -14,6 +14,7 @@
   import { parseInvite, scopeTag, type ScopeKind } from '#lib/domain/scopes.ts';
 
   import FeedFilterBar from '../feed/FeedFilterBar.svelte';
+  import { FeedPlace, keptFeed, photoGate } from '../feed/feedPlace.svelte.ts';
 
   import { BoardState } from './boardState.svelte.ts';
   import { ScopeArt } from './scopeArt.svelte.ts';
@@ -28,6 +29,7 @@
   import { ScopeState, redeemInvite, sendInvite } from './scopeState.svelte.ts';
   import ScopeVoteSheet from './ScopeVoteSheet.svelte';
 
+  import { tick, untrack } from 'svelte';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
 
@@ -51,8 +53,25 @@
 
   // The route re-creates this page per slug and fragment ({#key}), so reading the props once
   // is intended. A private community's invite link carries its seed in the fragment (ADR 0068).
+  // Coming back to this channel or community soon after: the same cards at the same place
+  // (feedPlace.svelte.ts). An invite link always opens afresh.
   // svelte-ignore state_referenced_locally
-  const s = new ScopeState(kind, slug, parseInvite(hash));
+  const key = `scope|${kind}|${slug}|${hash}`;
+  const place = new FeedPlace(
+    () => key,
+    (): string[] => [
+      ...pin.cards.map((c) => c.id),
+      ...(pin.notice ? ['notice'] : []),
+      ...shown.map((c) => c.id),
+    ],
+  );
+  const back = place.take();
+  // svelte-ignore state_referenced_locally
+  const kept = keptFeed(key, back !== null && !hash, () => {
+    const state = new ScopeState(kind, slug, parseInvite(hash));
+    return { s: state, pin: new ScopePins(state) };
+  });
+  const s = kept.value.s;
   let membersOpen = $state(false);
   let inviteOpen = $state(!!s.invite);
   let settingsOpen = $state(false);
@@ -72,19 +91,26 @@
   // The feed bar's Type (Scope Filters mockups §1), applied to the loaded cards.
   // The filters last across reloads, on this device (one set for every channel and community).
   const saved = readFeedFilters('scope', { type: [], sort: 'trending', window: 'all' });
-  s.feed.sort = saved.sort;
-  s.feed.window = saved.window;
+  if (!kept.kept) {
+    s.feed.sort = saved.sort;
+    s.feed.window = saved.window;
+  }
   let type = $state<FeedTypes>(saved.type);
   $effect(() => keepFeedFilters('scope', { type, sort: s.feed.sort, window: s.feed.window }));
   // Its pinned cards lead the feed (ADR 0129); #platform's start with the Network software.
-  const pin = new ScopePins(s);
+  const pin = kept.value.pin;
+  // After the charter is read: its pins are there (ADR 0129).
   $effect(() => {
-    if (s.loaded && s.scope) void pin.load();
+    if (!kept.kept && s.settled && s.scope) void pin.load();
   });
   provideCardPins({ pinned: pin.pinned, toggle: pin.toggle });
   const items = $derived(
     s.feed.items.filter((card) => keepCard(card, type) && !pin.pinned(card.id)),
   );
+  // The cards show once the feed, its pins and their photos are all in.
+  const ready = $derived(s.settled && (pin.loaded || !s.scope));
+  const gate: { readonly rows: typeof items } = photoGate(() => (ready ? items : []));
+  const shown = $derived(gate.rows);
   const narrowed = $derived(type.length > 0 || s.feed.window !== 'all');
   const title = $derived(s.platform ? 'Platform' : (s.scope?.handle ?? slug));
   const threadHref = $derived(
@@ -97,7 +123,11 @@
   }
 
   $effect(() => {
-    void s.open();
+    untrack(() => {
+      if (kept.kept && back)
+        void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
+      else void s.open();
+    });
   });
 
   $effect(() => {
@@ -156,12 +186,12 @@
 
     {#if !s.scope?.isPrivate}<FeedFilterBar feed={s.feed} name={title} bind:type />{/if}
 
-    <div class="stack">
-      {#each pin.cards as card (card.id)}
+    <div class="stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
+      {#each ready ? pin.cards : [] as card (card.id)}
         <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} {blocked} />
       {/each}
       {#if pin.notice}<p class="scope-pin-notice" role="status">{pin.notice}</p>{/if}
-      {#if s.feed.loading && items.length === 0}
+      {#if !ready || (s.feed.loading && items.length === 0) || (items.length > 0 && shown.length === 0)}
         <SkeletonRows count={3} />
       {:else if items.length === 0 && narrowed}
         <EmptyState
@@ -194,7 +224,7 @@
           <a class="empty-action primary" href={threadHref}>{t('Start a thread')}</a>
         </EmptyState>
       {:else}
-        {#each items as card (card.id)}
+        {#each shown as card (card.id)}
           <SpaceCard {card} onSignal={(next) => s.feed.signal(card, next)} {blocked} />
         {/each}
         <InfiniteSentinel

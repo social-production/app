@@ -5,7 +5,7 @@ import { provideRepositorySource } from '#lib/components/cards/repositorySource.
 import { providePlaceOnMap } from '#lib/components/map/placeOnMap.ts';
 import { providePlaceNames } from '#lib/components/location/placeNames.ts';
 import { provideShareLink } from '#lib/components/overlay/shareLink.ts';
-import { postPhotoUrl, postPhotos, voteComment } from '#lib/services/discussions.ts';
+import { messagePhotos, postPhotoUrl, postPhotos, voteComment } from '#lib/services/discussions.ts';
 import { quotedSpace, spacePictureHash } from '#lib/services/profileNotes.ts';
 import { repositoryOf } from '#lib/services/software.ts';
 import { reversePlace } from '#lib/services/locations.ts';
@@ -37,7 +37,7 @@ export function provideShellContexts(): void {
     show: (label, select, spot) => openPlaceOnMap(label, spot ?? null, select ?? null),
   });
   providePlaceNames({ reverse: reversePlace });
-  providePostPhotoSource({ list: postPhotos, url: postPhotoUrl });
+  providePostPhotoSource({ list: postPhotos, url: postPhotoUrl, message: messagePhotos });
   provideQuoteSource({ summary: quotedSpace, picture: spacePictureHash });
   provideCommentLike({ vote: voteComment });
   provideRepositorySource({ of: repositoryOf });

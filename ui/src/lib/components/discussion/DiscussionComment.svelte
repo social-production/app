@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { t, plural } from '#lib/i18n/index.ts';
   import CommentPills from '#lib/components/cards/CommentPills.svelte';
+  import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import PausedBadge from '#lib/components/people/PausedBadge.svelte';
   import { bodyParts } from '#lib/components/chat/chatFormat.ts';
@@ -11,6 +12,8 @@
 
   import { resolve } from '$app/paths';
 
+  import { commentActions } from './commentActions.ts';
+  import { foldInPlace } from './foldInPlace.ts';
   import type { CommentMentions } from './commentMentions.ts';
   import Self from './DiscussionComment.svelte';
 
@@ -69,6 +72,16 @@
     onOpen(comment.id);
   }
 
+  const actions = commentActions();
+  const owned = $derived(
+    actions
+      ? [
+          { label: t('Edit comment'), run: () => actions.edit(comment) },
+          { label: t('Delete comment'), danger: true, run: () => actions.remove(comment) },
+        ]
+      : [],
+  );
+
   let collapsed = $state(false);
   let revealed = $state(false);
   const moderation = $derived(comment.moderation ?? VISIBLE);
@@ -79,7 +92,7 @@
   );
   let self = $state<HTMLElement>();
   const isHighlighted = $derived(highlighted === comment.id);
-  const name = $derived(names[comment.author] ?? '…');
+  const name = $derived(comment.deleted ? t('Deleted') : (names[comment.author] ?? '…'));
   // The feed rows' action row: replies, votes, share (owner, 2026-11-24).
   const replyCount = $derived(countReplies(comment));
   const sharePath = $derived(`${location.pathname}?comment=${encodeURIComponent(comment.id)}`);
@@ -104,6 +117,7 @@
   class:has-replies={comment.replies.length > 0}
   class:answering={replyTarget === comment.id}
   class:sending={comment.sending}
+  class:folded={collapsed}
   class="comment-card"
 >
   <div
@@ -114,11 +128,19 @@
   >
     <span class="comment-avatar"><AvatarBadge size="sm" {name} agent={comment.author} /></span>
     <div class="topline">
-      <a class="author-link" href={resolve('/profile/[agent]', { agent: comment.author })}>
-        {name}
-      </a>
-      <PausedBadge agent={comment.author} />
-      <span class="comment-time">{relativeCompact(comment.createdAt)}</span>
+      {#if comment.deleted}
+        <span class="author-link deleted-author">{name}</span>
+      {:else}
+        <a class="author-link" href={resolve('/profile/[agent]', { agent: comment.author })}>
+          {name}
+        </a>
+        <PausedBadge agent={comment.author} />
+        <span class="comment-time"
+          >{relativeCompact(comment.createdAt)}{#if comment.edited}<span class="comment-edited"
+              >{` · ${t('edited')}`}</span
+            >{/if}</span
+        >
+      {/if}
       {#if comment.sending}<span class="comment-sending">{t('Sending…')}</span>{/if}
       <button
         aria-expanded={!collapsed}
@@ -127,9 +149,11 @@
           : t('Hide this comment and its replies')}
         class="collapse-hit"
         type="button"
-        onclick={() => (collapsed = !collapsed)}
+        onclick={() => void foldInPlace(self, !collapsed, () => (collapsed = !collapsed))}
       >
-        {#if collapsed}<span class="collapsed-mark">+</span>{/if}
+        {#if collapsed}<span class="collapsed-mark"
+            >{replyCount > 0 ? `+ ${plural(replyCount, '{n} reply', '{n} replies')}` : '+'}</span
+          >{/if}
       </button>
     </div>
 
@@ -152,12 +176,15 @@
       {#if flat && replyingTo}
         <p class="replying-to">{t('Replying to')} <em>{replyingTo}</em></p>
       {/if}
-      {#if removed}
+      {#if comment.deleted}
+        <p class="body comment-deleted">{t('Comment deleted')}</p>
+      {:else if removed}
         <p class="body moderated">{t(removedLabel(moderation.report?.reason))}</p>
       {:else if !canReveal || revealed}
         <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <p
           class="body"
+          hidden={!comment.body.trim() && !!comment.attachments?.length}
           class:opens={!!onOpen}
           role={onOpen ? 'link' : undefined}
           tabindex={onOpen ? 0 : undefined}
@@ -177,9 +204,12 @@
             {:else}<span class="body-text">{part.text}</span>{/if}
           {/each}
         </p>
+        {#if comment.attachments?.length}
+          <PostPhotos post={space} attachments={comment.attachments} max={2} />
+        {/if}
       {/if}
 
-      {#if !comment.sending}
+      {#if !comment.sending && !comment.deleted}
         <CommentPills
           score={comment.voteCount}
           mine={comment.activeVote}
@@ -195,6 +225,7 @@
             itemLabel="comment"
             {moderation}
             owner={comment.author}
+            {owned}
             onChange={(next) => onModeration(comment.id, next)}
           />
         </CommentPills>

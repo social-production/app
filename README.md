@@ -56,8 +56,9 @@ sideways.
   equal shares, open commons or delivery to another project.
 - **Hold things in common.** The Commons: holding bodies keep shared tools, gear and funds and
   lend them out, with borrowing, returns and donations on the record.
-- **Talk.** Project chats, direct and group messages with photos, files and voice calls,
-  comments and threads, notifications and push.
+- **Talk.** Project chats, direct and group messages with photos, files and voice calls;
+  posts, threads, requests and comments with photos, which their authors can edit or delete;
+  notifications and push.
 - **Govern the network.** Channels and communities (public or private), elected moderators,
   bot reviews decided by members, and the network's own software changed by vote.
 - **Find things nearby.** A map of projects, events and requests, in your own time zone.

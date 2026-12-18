@@ -7,6 +7,9 @@
   import { searchFailure, searchPlaces } from '#lib/services/locations.ts';
   import PolicyNotice from '#lib/components/create/PolicyNotice.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
+  import PhotoField from '#lib/components/photos/PhotoField.svelte';
+  import { splitPicks, type PhotoPick } from '#lib/components/photos/photoPicks.ts';
+  import { POST_PHOTOS_MAX } from '#lib/services/discussions.ts';
   import { tagCounts } from '#lib/domain/scopes.ts';
   import { nextDay } from '#lib/domain/time.ts';
   import HelpRolesStep from './HelpRolesStep.svelte';
@@ -23,6 +26,11 @@
    */
   const s = new HelpCreateState();
   const zone = displayZone();
+  let photos = $state<PhotoPick[]>([]);
+  function setPhotos(next: PhotoPick[]): void {
+    photos = next;
+    s.photos = splitPicks(next).add;
+  }
 
   async function publish(): Promise<void> {
     const id = await s.submit();
@@ -84,6 +92,7 @@
           aria-required="true"
           placeholder={t('Describe the one-off help needed.')}></textarea>
       </label>
+      <PhotoField picks={photos} max={POST_PHOTOS_MAX} onChange={setPhotos} />
       <PolicyNotice request />
     </div>
   {:else if s.stepId === 'location'}

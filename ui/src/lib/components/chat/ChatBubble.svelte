@@ -5,6 +5,7 @@
   import { removedLabel } from '#lib/domain/moderation.ts';
 
   import { bodyParts, formatByteSize, formatMessageTime } from './chatFormat.ts';
+  import { readyUrl } from './chatWarm.svelte.ts';
 
   /**
    * One message of web's LiveChatPanel (text, photos and files, reply quote, time, read
@@ -59,6 +60,11 @@
 
   /** Shows the photo once its parts arrive (a copy being sent has them locally). */
   function photoSrc(node: HTMLImageElement, a: ChatAttachment): void {
+    // A URL that no longer loads is read again once.
+    node.addEventListener('error', () => void fileUrl?.(a).then((url) => (node.src = url)), {
+      once: true,
+    });
+    if (node.getAttribute('src')) return;
     void fileUrl?.(a).then(
       (url) => (node.src = url),
       () => undefined,
@@ -172,7 +178,12 @@
             aria-label={`View ${photo.name}`}
             onclick={(event) => void viewPhoto(photo, event)}
           >
-            <img class="message-photo" alt={photo.name} use:photoSrc={photo} />
+            <img
+              class="message-photo"
+              alt={photo.name}
+              src={readyUrl(fileUrl, photo)}
+              use:photoSrc={photo}
+            />
           </button>
         {/each}
         <!-- No caption: the time is a dark pill on the picture (Telegram). -->

@@ -2,7 +2,9 @@
   import { t } from '#lib/i18n/index.ts';
   import CreateSheet from '#lib/components/create/CreateSheet.svelte';
   import RequiredLabel from '#lib/components/create/RequiredLabel.svelte';
-  import { createThread } from '#lib/services/discussions.ts';
+  import PhotoField from '#lib/components/photos/PhotoField.svelte';
+  import { splitPicks, type PhotoPick } from '#lib/components/photos/photoPicks.ts';
+  import { createThread, POST_PHOTOS_MAX } from '#lib/services/discussions.ts';
   import { explain } from '#lib/services/errors.ts';
   import ScopeTagsStep from '../scopes/ScopeTagsStep.svelte';
 
@@ -22,6 +24,7 @@
   // An empty channel's or community's "Start a thread" passes its tag (Scope Filters §2a).
   const preset = page.url.searchParams.get('tag');
   let tags = $state<string[]>(preset ? [preset] : []);
+  let photos = $state<PhotoPick[]>([]);
   let submitting = $state(false);
   let statusMessage = $state('');
 
@@ -40,7 +43,7 @@
     submitting = true;
     statusMessage = '';
     try {
-      const id = await createThread(title, body, tags);
+      const id = await createThread(title, body, tags, splitPicks(photos).add);
       await goto(resolve('/threads/[id]', { id }));
     } catch (e) {
       statusMessage = explain(e);
@@ -74,6 +77,7 @@
         <RequiredLabel>{t('Opening post')}</RequiredLabel>
         <textarea bind:value={body} rows="5" aria-required="true"></textarea>
       </label>
+      <PhotoField picks={photos} max={POST_PHOTOS_MAX} onChange={(next) => (photos = next)} />
     </div>
   {:else}
     <div class="form-stack">

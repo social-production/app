@@ -79,6 +79,14 @@ export function centerIn(log: HTMLElement, target: HTMLElement, behavior: Scroll
   log.scrollTo({ top: Math.max(top, 0), behavior });
 }
 
+/** A linked message centred, and kept there while photos and sizing above it land, until the
+ * reader touches or scrolls the log (owner, 2026-12-17). */
+export function centerAndHold(log: HTMLElement, target: HTMLElement): void {
+  const apply = (): void => centerIn(log, target, 'auto');
+  apply();
+  hold(log, apply, 4000);
+}
+
 /** To the newest message, again after layout settles. */
 export function scrollToEnd(log: HTMLElement | undefined): void {
   if (!log) return;
@@ -94,6 +102,11 @@ export function scrollToEnd(log: HTMLElement | undefined): void {
  * part-way up (owner, 2026-11-23). For a moment the log stays at its end while it grows,
  * unless the reader touches or scrolls it themselves. */
 function stickToEnd(log: HTMLElement, apply: () => void): void {
+  hold(log, apply, 2500);
+}
+
+/** Re-applies `apply` while the log or its contents resize, for `ms` or until the reader acts. */
+function hold(log: HTMLElement, apply: () => void, ms: number): void {
   if (typeof ResizeObserver === 'undefined') return;
   const observer = new ResizeObserver(apply);
   const stop = (): void => {
@@ -105,7 +118,7 @@ function stickToEnd(log: HTMLElement, apply: () => void): void {
   for (const child of Array.from(log.children)) observer.observe(child);
   for (const event of ['wheel', 'touchstart', 'keydown'] as const)
     log.addEventListener(event, stop, { passive: true });
-  setTimeout(stop, 2500);
+  setTimeout(stop, ms);
 }
 
 /** Where web's bubble menu opens: below the pointer, above it near the bottom, inside the

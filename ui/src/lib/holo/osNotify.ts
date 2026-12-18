@@ -22,7 +22,11 @@ export async function osNotificationsAllowed(): Promise<boolean> {
   return answer === 'granted';
 }
 
-/** Show one notification. Best effort: a refusal changes nothing in the app. */
+/** Show one notification. Best effort: a refusal changes nothing in the app. Android shows the
+ * logo on green beside it (`largeIcon`, native/gen/android res/drawable-nodpi) and the white logo
+ * in the status bar (tauri.conf.json's notification icon); desktops use the app's own icon. */
 export async function osNotify(title: string, body: string): Promise<void> {
-  await invoke('plugin:notification|notify', { options: { title, body } });
+  await invoke('plugin:notification|notify', {
+    options: { title, body, largeIcon: 'notify_large' },
+  });
 }

@@ -33,6 +33,8 @@
     copyUrl?: string;
     /** A feed's Pin or Unpin row (ADR 0129). */
     pin?: { label: string; run: () => void } | null;
+    /** Your own item's Edit and Delete rows (ADR 0151), shown only to its author. */
+    owned?: { label: string; danger?: boolean; run: () => void }[];
     /** Told when a report or vote changes the state (a page re-reads or hides the item). */
     onChange?: (next: Moderation) => void;
   }
@@ -46,6 +48,7 @@
     owner = '',
     copyUrl = '',
     pin = null,
+    owned = [],
     onChange,
   }: Props = $props();
 
@@ -153,6 +156,15 @@
         pin.run();
       },
     }}
+    owned={!!owner && owner === actions.me()
+      ? owned.map((item) => ({
+          ...item,
+          run: () => {
+            menuOpen = false;
+            item.run();
+          },
+        }))
+      : []}
     blocked={!!owner && owner === actions.me()}
     onToggle={toggle}
     onClose={() => (menuOpen = false)}

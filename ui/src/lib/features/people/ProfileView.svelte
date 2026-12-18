@@ -20,7 +20,7 @@
   } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
-  import BlockSheet from './BlockSheet.svelte';
+  import ProfileBlockSheet from './ProfileBlockSheet.svelte';
   import { ProfileBlock } from './blockState.svelte.ts';
   import BotReviewCard from './BotReviewCard.svelte';
   import EditProfileSheet from './EditProfileSheet.svelte';
@@ -54,13 +54,11 @@
   );
 
   const follows = $derived(new ProfileFollows(agent, own));
-  // ADR 0112: the person shows their activity to followers only.
-  const hidden = $derived(!!follows.view && profileHidden(follows.view, agent, myAgent || null));
+  const hidden = $derived(!!follows.view && profileHidden(follows.view, agent, myAgent || null)); // ADR 0112
   const editor = $derived(new ProfileEditor(agent, load));
   const trust = $derived(new ProfileTrust(agent, load));
   const block = $derived(new ProfileBlock(agent));
-  // web: accounts found to be bots can't message, vouch or mark.
-  const viewerPaused = $derived(me?.standing.level === 'Paused');
+  const viewerPaused = $derived(me?.standing.level === 'Paused'); // bots can't message or vouch
   const viewerFull = $derived(me?.standing.level === 'Full');
   const sheetPeople = $derived.by(() => {
     const view = follows.view;
@@ -215,16 +213,7 @@
         {/snippet}
       </ProfileHero>
       {#if own}<EditProfileSheet {editor} person={shown} />{/if}
-      {#if !own}
-        <BlockSheet
-          open={block.asking}
-          name={shown.profile?.name || t('them')}
-          busy={block.busy}
-          error={block.error}
-          onBlock={() => void block.toggle()}
-          onClose={() => (block.asking = false)}
-        />
-      {/if}
+      {#if !own}<ProfileBlockSheet {block} name={shown.profile?.name || t('them')} />{/if}
       {#if editor.error && !editor.open}
         <p class="warning-card" role="alert">{editor.error}</p>
       {/if}
@@ -286,13 +275,24 @@
         title={`${person?.profile?.name || 'This person'} shares their activity with followers`}
         text={t('Follow them to see their projects, threads, events and posts here.')}
       />
-    {:else}
-      {@render children?.()}
     {/if}
+    <!-- The feed loads meanwhile but shows once we know it isn't for followers only, so it
+         can't appear and then vanish (owner, 2026-12-17). -->
+    <div class="profile-feed-slot" hidden={hidden || !(follows.view || follows.error)}>
+      {@render children?.()}
+    </div>
   </section>
 </div>
 
 <style>
+  .profile-feed-slot {
+    display: contents;
+  }
+
+  .profile-feed-slot[hidden] {
+    display: none;
+  }
+
   .own-card {
     display: grid;
     gap: 10px;

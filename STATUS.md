@@ -8,6 +8,187 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~7:20 pm Melbourne): swipe for the side rails; usernames on the launch branch
+
+- PR #543 (live 7:20 pm): `features/shell/railSwipe.ts`: on phones a right swipe opens the left
+  rail, a left swipe the right rail, the opposite swipe closes (≥60 px, 1.5× more sideways than
+  vertical, ≤0.7 s). Ignored on inputs, sideways scrollers, the map, `aria-modal` popups, the
+  photo viewer and `[data-own-swipe]`. Live check at Pixel 7 size: all four swipes, no errors.
+  **Testing note:** desktop Chromium treats a touch swipe as Back; launch it with
+  `--overscroll-history-navigation=0` for swipe tests.
+- PR #542 merged into `claude/launch-dna`: usernames can be real names in any alphabet (ADR
+  0153, a reset, so it waits for launch). It also fixed launch-dna's red fast check (rustfmt in
+  `native/src/push_relay*.rs`, a clippy loop in `migrate_listing.rs`). When main is next merged
+  into launch-dna, ADRs 0151–0152 come from main and 0153 is the launch branch's.
+
+## Update (2026-12-18, ~4:25 pm Melbourne): app and notification icons (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: every notification, phone and desktop, should show the logo on green (README).
+- Found: `native/icons/icon.png`/`.ico` and the Android mipmaps were a plain green square;
+  Android notifications had no icon, so tauri-plugin-notification fell back to `ic_dialog_info`.
+  Web push already used `icon-192.v4` + `badge-96.v1`.
+- PR #540: icons regenerated from `ui/static/icon-512.v4.png` (`tauri icon`), adaptive
+  background `#5DD691`; Android status-bar icon `drawable-*/ic_stat_notify` (white, from the
+  badge) tinted via `plugins.notification.iconColor`; large icon `drawable-nodpi/notify_large`
+  passed by `osNotify`. **Lesson:** the release build's `optimization { enable = true }` strips
+  resources only looked up by name; `res/raw/keep.xml` keeps them (checked in the built APK's
+  resource table with androguard: present after, missing before).
+- Builds on the branch (workflow_dispatch): Android, iOS, Windows, macOS passed; Linux built but
+  its live-network smoke timed out (`HeadersTimeoutError`, the known flake; nightly failed the
+  same way on 18 Dec). Not seen on a real device yet: the owner sees it after installing the next
+  nightly APK / desktop.
+
+## Update (2026-12-18, ~1:45 pm Melbourne): threads say "Created by" (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- `ThreadOverview` reads "Created by" (ru «Создал(а)»); requests keep "Asked by". **Live:** PR #538
+  deployed 1:43 pm Melbourne; a live thread page reads "Created by jun_l · Dec 8".
+
+## Update (2026-12-18, ~1:30 am Melbourne): photo viewer swipes anywhere (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: in the full-screen photo viewer a swipe had to start on the photo, and a drag beside it
+  scrolled the feed behind. The frame has `pointer-events: none`, so the dark area is the scrim
+  button, which had no touch handling. `PhotoViewer` now takes touches on the whole viewer
+  (except the thumbnail strip), cancels `touchmove`, sets `touch-action: none` on it
+  (`ux/photo-strip.css`) and hides the page's overflow while open.
+- **Live:** PR #536 deployed 1:30 am Melbourne. At Pixel 7 size on the owner's profile: a swipe
+  beside the photo went 1/6 → 2/6 (the old build stayed on 1/6); an upward drag beside it moved
+  the feed 0 px (the old build scrolled it 433 px). Tap-to-hide and × still work. The next-arrow
+  button can't be tapped at phone width on the old build or the new one (not looked into).
+
+## Update (2026-12-18, ~12:10 am Melbourne): reopened chats keep their photos (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: first open of a profile's chat-photo link had no visible highlight; Back and open again showed broken photos.
+- **Chat reopen and linked-photo outline (PR #534, live 12:11 am Melbourne 18 Dec).** The
+  warm-photo cache was global, but `ChatState.dispose()` revokes its object URLs, so a second
+  open handed bubbles dead blob URLs (broken images). The cache is now per view (keyed by the
+  view's `fileUrl`) and a failing image refetches once. The linked photo ring is an `outline`
+  with offset (own-bubble rules set `box-shadow: none`, which hid the old ring). Live guest
+  check: the help-request photo link opened, Back, Forward: 5/5 images, outlined, in view both times.
+
+## Update (2026-12-17, ~midnight Melbourne): profiles and chats wait for their images; guests see photos (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: a reloaded profile showed text, then images; a chat opened and then shifted as photos
+  came in; a profile's chat-photo comment opened the chat without reaching or marking it.
+  - `photoGate` now also waits for comment rows' photos (`space/message` keys), and the first
+    rows show together (later, scrolled-in rows still show in order). A failed photo read counts
+    as done, so a card no longer retries behind a placeholder (that was the late second paint).
+  - Chats (`chatWarm.svelte.ts`): before the log first shows, the newest 40 messages' photos and
+    the linked one's are read and decoded (15 s cap); bubbles start with those URLs. A linked
+    message is centred and held while anything above settles (`centerAndHold`), and a link
+    not loaded yet is tried again as messages arrive.
+- Gateway: guests may read `post_media`, `post_version` and `message_photos` (same public chat
+  as `list_messages`); they were refused (403), so signed-out visitors saw no photos or edits.
+- Checked with a local build on the live network at 390 px: the owner's profile painted once
+  with all 11 images loaded; the owner's help-request photo link (live: off screen, 1,759 px
+  down the log) opened in view and outlined, the log shown once at ~1.2 s. Gateway allowlist
+  test, svelte-check, lint, sizes, boundaries, ux-map.
+- **Live:** PR #532: UI 11:13 pm, seed back 11:26 pm Melbourne. A guest on the owner's profile now gets
+  its photos (2 grids, was 0); the only refused guest read left is `get_pairing` (devices, by design).
+
+## Update (2026-12-17, ~11 pm Melbourne): profiles, channels and communities load once and keep your place (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: a profile "loads and then reloads content" (cards, then comments slotting in, then
+  posts dropping out; channels' pinned cards pushing the rest down), and Back should return to
+  the same spot as on the main feed. New `feed/feedPlace.svelte.ts` holds what the home feed did
+  and all four feeds now share it: `FeedPlace` (the tapped card's screen offset, put back on
+  Back and held there for 4 s while a header above settles), `keptFeed` (the loaded feed reused
+  on Back within 5 min) and `photoGate` (cards wait for their photos).
+  - Profile: `ProfileFeedState` reads cards, comments, followers-only privacy and the name
+    together; the feed shows once all are in, and only once ProfileView knows it isn't hidden.
+    Tab and audience are kept for Back.
+  - Channel/community: `ScopeState.settled` (feed and project read) and `ScopePins.loaded`; pins
+    now load after the charter is read (they used to race it). Invite links always open afresh.
+- A linked chat photo gets the ring a linked text message gets (the photo bubble's rules
+  dropped its shadow). Thread comments already ring.
+- Checked with a local build on the live network at 390 px: #neighbourhood and a profile paint
+  once after the skeleton; Back put the tapped card at the same offset (487 and 751 px); thread
+  comment and (faked) chat photo highlights screenshot. check, lint, sizes, boundaries, ux-map.
+- **Live:** PR #530 deployed 10:36 pm Melbourne; Back on the live #neighbourhood, a profile and the
+  home feed returned the tapped card to the same offset; no page errors.
+
+## Update (2026-12-17, ~9 pm Melbourne): Back puts the opened card where it was (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: on Back the card you opened went to the top. The feed now keeps how far down the
+  screen the card was when you tapped it and puts it back there (`leaveFeed`'s `offset`).
+  Checked with a local build on the live network: 471 px before, 471 px after Back.
+- **Live:** PR #528 deployed 9:56 pm Melbourne; on the live site the card came back at 471 px, no errors.
+
+## Update (2026-12-17, late night Melbourne): Back keeps your feed place; open and return (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: Back from a card went to the top of the feed. Cause: #522 made threads and requests
+  wait for their photos like posts, and the wait list started empty on every visit, so the
+  card you opened wasn't there yet when Back scrolled. The feed now counts photos already loaded
+  (`readyPosts`) as warm and retries the return scroll for up to 2 s.
+- Owner: opening the app went to the last page, then the feed showed empty. ADR 0152: a fresh
+  start opens the feed; coming back to the open app after a minute reloads the current page in
+  place (remount, wake first, keep the scroll; not while a field holds a draft). The Home feed
+  retries a failed channel read after waking and otherwise shows the error, never "empty".
+- **Live:** PR #526 merged and deployed at 8:14 pm Melbourne; a guest Back on the live feed returned to the
+  opened card with no page errors. The empty-feed-on-reopen wasn't reproduced locally (a fresh open after
+  sleeping showed cards): ask the owner whether it still happens.
+- Checked on a local seed with `SLEEP_AFTER_MINUTES=1`: Back put the opened card at the top
+  (64 px); a faked 70 s absence remounted the feed and kept scrollY; a fresh open after the
+  account slept showed 11 cards; `edits.mjs` passes; check, lint, sizes, boundaries.
+
+## Update (2026-12-17, night Melbourne): folded comments, photo button, nightly flakes (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: folding a thread comment still felt jumpy and kept its space. A folded comment is now
+  one thin row (small avatar, name, time, "+ N replies"); the fold eases its height over 240 ms
+  and holds the old height until the animation starts, so near the page's foot the browser's
+  pull-down glides (5 frames) instead of snapping. The old "list keeps its height" hold is gone.
+- The comment photo button is bigger (42 px target, 28 px icon in the text colour).
+- Nightly flakes, read from the logs of 16 Dec (both nights):
+  - `scope_pictures` (cover, then description): not lag alone. Two votes cast before either
+    reaches the other's node each count one short, so nobody writes the Outcome. The app heals
+    it (opening a proposal calls `close_proposal`); the test now does the same while it polls.
+  - `feedback_comments`: Ann replied to Bob's comment before her node held it
+    (DepMissingFromDht); the test now waits for consistency first.
+- **Live:** PR #524 merged 7:18 pm Melbourne; the live UI changed at ~7:18 pm and a guest smoke folded a
+  live thread comment (161 → 28 px) with no page errors. Watch tonight's nightly for the two fixed flakes.
+- `edits` and `deletes` aren't in `check-scenarios.sh`'s minutes table yet (15 min assumed):
+  add their measured times after tonight's nightly.
+
+## Update (2026-12-17, evening Melbourne): photos on threads, requests and comments; edit and delete (#522, live, no reset)
+
+- Owner-approved mockups: https://claude.ai/artifact/HMF1jfdFemrA8ymrN1UsyH. ADR 0151 (and 0101
+  updated). DNA hashes unchanged (`check-dna-hashes.sh`); coordinator and UI only.
+- Threads and requests take up to 10 photos in their create forms (ADR 0101's `set_post_media`),
+  shown on feed cards and their pages. Request cards put "Help needed" above the place.
+- Post photos on feed cards are bordered and rounded, no longer edge to edge.
+- Comments on threads and posts take up to 4 photos (photo button in the bar, tray above it,
+  2 tiles with "+N"); photo-only comments work. Chat and comment photos show on profile/Home
+  comment rows (notes end with a 📷 mark; `discussion.message_photos`); "Open in chat" is gone.
+- Authors edit and delete their posts, threads (title, words, photos; "Edited") and comments
+  ("· edited"; a deleted comment with replies reads "Comment deleted"). New externs:
+  `edit_post`, `post_version`, `edit_message`, `message_photos`, `identity.delete_listing`.
+  Editing a post or thread also updates its directory listing.
+- Fixes: the "platform" channel no longer shows as a project chat in Messages › Public, and a
+  channel's or community's project page redirects to its own page; folding a thread comment
+  keeps its row in place on phones; a chat photo always shows its sender's name (a photo sent
+  within 5 minutes of your own text used to hide it, as grouped text does).
+- Checks run here: `npm run check/lint -w ui`, `check-sizes`, `check-boundaries`, ux-map,
+  clippy (discussion, identity, archive), `build-happ` + `check-dna-hashes`; scenarios `edits`,
+  `deletes` (new), `threads`, `discussion`, `attachments`, `chat_reports`, `help_requests`;
+  browser test `tests/e2e/edits.mjs` (new) on the local seed.
+- Nightly: red two nights on timing flakes (`scope_pictures`, `feedback_comments`'
+  DepMissingFromDht). This branch makes `scope_pictures`' cover check poll like its description
+  check; the description flake (2026-12-16 23:50 UTC) still needs a look if it recurs.
+- The owner's "no username on a photo with text in a service chat": not reproduced as a lone
+  message (names showed in the Chat tab and Messages › Public); the grouping case above is
+  fixed. If it still happens, ask for a screenshot.
+- **Live:** PR #522 merged (~6:05 pm Melbourne); the seed redeployed at ~6:18 pm and a guest
+  smoke at phone width loaded the feed and a thread page with no page errors. Next: watch
+  tonight's nightly (`edits`, `deletes` run there for the first time).
+
+## Update (2026-12-17, ~2 am Melbourne): launch branch passes every scenario
+
+- All 60 scenario files pass on `claude/launch-dna` (details in that branch's STATUS). `values`
+  failed once by timing; this PR (#521) makes it wait for the new phase, here and on the branch.
+- main (#516–#520) is merged into the launch branch.
+- Cloud sessions: run `git fetch --unshallow origin` before any Nix command in a fresh container
+  (Nix can't read a shallow worktree).
+- Next: the owner's PC steps (`docs/plans/OWNER_PC.md`).
+
 ## Update (2026-12-18, evening Melbourne): usernames can be real names, any alphabet (launch branch, ADR 0153)
 
 - Owner: usernames may have spaces (not at either end) so people can use their real name, and
