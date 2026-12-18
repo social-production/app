@@ -8,6 +8,11 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~1:45 pm Melbourne): threads say "Created by" (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- `ThreadOverview` reads "Created by" (ru «Создал(а)»); requests keep "Asked by". **Live:** PR #538
+  deployed 1:43 pm Melbourne; a live thread page reads "Created by jun_l · Dec 8".
+
 ## Update (2026-12-18, ~1:30 am Melbourne): photo viewer swipes anywhere (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: in the full-screen photo viewer a swipe had to start on the photo, and a drag beside it
