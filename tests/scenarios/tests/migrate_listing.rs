@@ -240,8 +240,8 @@ async fn a_public_chat_keeps_everyones_messages() {
         .next()
         .flatten()
         .expect("the charter moved");
-    for i in 0..2 {
-        let zome = new[i].1.zome("discussion");
+    for (i, (_, cell)) in new.iter().enumerate().take(2) {
+        let zome = cell.zome("discussion");
         let call = net.conductors[i].call(
             &zome,
             "list_messages",
