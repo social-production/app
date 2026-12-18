@@ -4,7 +4,8 @@
 manifest_version: "0"
 name: sp_conversation
 integrity:
-  network_seed: ~
+  # A whole-network reset changes all three DNAs together (the seed's account move expects it).
+  network_seed: launch-2
   # Part of the DNA hash: keeps the three networks distinct while they share zomes.
   properties:
     kind: conversation
