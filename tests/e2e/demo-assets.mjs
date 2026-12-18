@@ -54,7 +54,7 @@ const fresh = !url.manager;
 
 if (fresh) await part('three holding bodies apply', async () => {
   url.northside = await a.applyBody(p.maya_k, {
-    name: 'Northside Commons Inc.',
+    name: 'Demo Northside Commons Inc.',
     form: 'Incorporated association',
     reg: 'A0123456B',
     where: 'AU-VIC',
@@ -62,14 +62,14 @@ if (fresh) await part('three holding bodies apply', async () => {
     bank: 'Northside Commons Inc.\nBSB 063-000\nAccount 1234 5678',
   });
   url.brunswick = await a.applyBody(p.tomas_b, {
-    name: 'Brunswick Tool Library Inc.',
+    name: 'Demo Brunswick Tool Library Inc.',
     form: 'Incorporated association',
     reg: 'A0765432C',
     where: 'AU-VIC',
     bank: 'Brunswick Tool Library Inc.\nBSB 083-000\nAccount 8765 4321',
   });
   url.fitzroy = await a.applyBody(p.priya_r, {
-    name: 'Fitzroy Garden Trust Ltd',
+    name: 'Demo Fitzroy Garden Trust Ltd',
     form: 'Company limited by guarantee',
     reg: 'ACN 600 000 001',
     where: 'AU',
@@ -93,7 +93,7 @@ if (fresh) await part('Brunswick slips into grace', async () => {
 if (fresh) await part('Northside opens its asset management project', async () => {
   url.manager = await a.openManager(p.maya_k, url.northside);
   for (const [name, page] of [['tomas_b', p.tomas_b], ['sam_w', p.sam_w]]) {
-    await joinAndSupport(page, url.manager, 'Northside Commons Inc. assets').catch((e) =>
+    await joinAndSupport(page, url.manager, 'Demo Northside Commons Inc. assets').catch((e) =>
       log(`  ${name} join: ${e.message.split('\n')[0]}`),
     );
   }
@@ -105,6 +105,8 @@ const gifts = [
   { name: 'Wheelbarrow', kind: 'equipment' },
   { name: 'Compost', kind: 'materials', count: 200, unit: 'kg' },
   { name: 'Back room at the hall', kind: 'space', note: 'Tuesdays and Saturdays.' },
+  { name: 'Pumpkins', kind: 'other', count: 40, unit: 'kg', note: 'From the kitchen garden.' },
+  { name: 'Seedlings', kind: 'other', count: 60, note: 'Tomato and basil, from the nursery swap.' },
 ];
 const step = (done) => ((url[done] = true), writeFileSync(urlFile, JSON.stringify(url, null, 2)));
 
@@ -141,6 +143,21 @@ await part('an event borrows a ladder', async () => {
   await a.requestAsset(ann, url.event, { asset: 'Ladder', from: 3, days: 2, why: 'Clearing the gutters.' });
   await a.voteAllYes(bob, url.event);
   for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager);
+});
+
+await part('the working bee uses compost and pumpkins', async () => {
+  await a.requestAsset(ann, url.event, { asset: 'Compost', from: 3, usedUp: true, why: 'Topping up the beds.' });
+  await a.requestAsset(ann, url.event, { asset: 'Pumpkins', from: 3, usedUp: true, why: 'Soup for the barbecue.' });
+  for (const page of [bob, ann]) await a.voteAllYes(page, url.event, { want: 2 }).catch(() => {});
+  for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: 2 });
+});
+
+await part('a planting day borrows the wheelbarrow and takes seedlings', async () => {
+  url.planting ??= await createEvent(ann, bob, 'Hall garden planting day', null, 'Plant the new beds along the fence.');
+  await a.requestAsset(ann, url.planting, { asset: 'Wheelbarrow', from: 9, days: 1, why: 'Moving soil.' });
+  await a.requestAsset(ann, url.planting, { asset: 'Seedlings', from: 9, usedUp: true, why: 'The new beds.' });
+  for (const page of [bob, ann]) await a.voteAllYes(page, url.planting, { want: 2 }).catch(() => {});
+  for (const page of [p.tomas_b, p.sam_w]) await a.voteAllYes(page, url.manager, { want: 2 });
 });
 
 writeFileSync(urlFile, JSON.stringify(url, null, 2));

@@ -57,6 +57,7 @@ fn asset(n: u8, category: &str) -> AssetView {
         id: hash(n),
         asset: AssetFacts {
             category: category.into(),
+            name: String::new(),
         },
     }
 }
@@ -98,4 +99,15 @@ fn a_fund_that_bought_links_to_its_management_project() {
     assert_eq!(links.len(), 1);
     assert_eq!(links[0].to.as_deref(), Some("manager"));
     assert!(funded(&funds, &managers, "manager").is_empty());
+}
+
+#[test]
+fn food_named_gifts_count_as_produce() {
+    let mut pumpkins = asset(1, "other");
+    pumpkins.asset.name = "Pumpkins".into();
+    assert!(super::produce(&format!(
+        "{} {}",
+        pumpkins.asset.category, pumpkins.asset.name
+    )));
+    assert!(!super::produce("tools Ladder"));
 }
