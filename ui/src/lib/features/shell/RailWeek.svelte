@@ -20,14 +20,12 @@
       .sort((a, b) => a.startsAt - b.startsAt)
       .slice(0, 2),
   );
-  const when = (at: number): string => {
-    const d = wall(at);
-    const day =
-      dayOf(at) === today
-        ? t('Today')
-        : d.toLocaleDateString(locale(), { weekday: 'short', timeZone: 'UTC' });
-    return `${day} ${d.toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })}`;
-  };
+  const dayLine = (at: number): string =>
+    dayOf(at) === today
+      ? t('Today')
+      : wall(at).toLocaleDateString(locale(), { weekday: 'short', timeZone: 'UTC' });
+  const timeLine = (at: number): string =>
+    wall(at).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
 
   function open(day: string): void {
     onClose();
@@ -50,12 +48,16 @@
   {#each next as item (item.id)}
     <button
       type="button"
-      class="rail-week-next cal-item-main"
+      class={`rail-week-next cal-${item.kind}`}
       onclick={() => open(dayOf(item.startsAt))}
     >
-      <span class="cal-time"><strong>{when(item.startsAt)}</strong></span>
+      <span class="rail-week-when"
+        ><small>{dayLine(item.startsAt)}</small><strong>{timeLine(item.startsAt)}</strong></span
+      >
       <span class="cal-bar" aria-hidden="true"></span>
-      <span class="cal-copy"><strong>{item.title}</strong><small>{item.kicker}</small></span>
+      <span class="cal-copy"
+        ><strong>{item.title}</strong><small>{item.line || item.kicker}</small></span
+      >
     </button>
   {/each}
 </div>
