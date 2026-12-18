@@ -27,6 +27,7 @@
   import { MapToggle } from './mapToggle.svelte.ts';
   import { createLinks, surfaceLinks } from './createLinks.ts';
   import { navTabs } from './navTabs.ts';
+  import { railSwipe } from './railSwipe.ts';
   import { provideShellContexts } from './shellContexts.ts';
   import RightRailPanel from './RightRailPanel.svelte';
   import ScopeDiscoverSheet from './ScopeDiscoverSheet.svelte';
@@ -140,6 +141,18 @@
     if (compact && rightOpen) leftOpen = false;
     if (rightOpen) refreshActivityRail();
   }
+
+  // Phones: swipe right for the left rail, left for the right rail (railSwipe.ts).
+  $effect(() =>
+    railSwipe(
+      () => ({
+        on: compact && !authSurface && !map.open && !mapPage && !moreOpen && !createOpen,
+        left: leftOpen,
+        right: rightOpen,
+      }),
+      { openLeft: toggleLeft, openRight: toggleRight, close: closeCompact },
+    ),
+  );
 </script>
 
 <div
