@@ -12,7 +12,7 @@ export async function applyBody(page, { name, form, reg, where, stripe, bank }) 
   await field('Legal name').fill(name);
   await field('Legal form').fill(form);
   await field('Registration number').fill(reg);
-  await field('Where it may hold assets').fill(where);
+  await field('Where it may hold').fill(where);
   if (stripe) await field('Stripe payment link').fill(stripe);
   if (bank) await field('Bank details').fill(bank);
   await page.getByRole('checkbox', { name: /^On behalf of this body/ }).check();
@@ -65,7 +65,7 @@ export async function openManager(page, bodyUrl) {
 export async function assetsTab(page, url) {
   await page.goto(url);
   await page.locator('.project-detail h1').waitFor(slow);
-  await page.getByRole('tab', { name: /^Assets/ }).click();
+  await page.getByRole('tab', { name: /^(Assets|Commons)/ }).click();
   await page.locator('.assets-tab h2').first().waitFor(slow);
 }
 
