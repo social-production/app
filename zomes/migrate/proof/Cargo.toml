@@ -1,0 +1,15 @@
+[package]
+name = "migrate_proof"
+description = "ADR 0131: the proof a migrated record carries (the old signed action and entry), and the time a validator should judge a record at."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+hdi = { workspace = true }
+serde = { workspace = true }
+holochain_serialized_bytes = { workspace = true }
+sp_migrate = { workspace = true }
+
+[lints]
+workspace = true

@@ -53,7 +53,11 @@ import { part57 } from './ru/part57.ts';
 import { part58 } from './ru/part58.ts';
 import { part59 } from './ru/part59.ts';
 import { part61 } from './ru/part61.ts';
+import { part60 } from './ru/part60.ts';
+import { part62 } from './ru/part62.ts';
+import { part63 } from './ru/part63.ts';
 import { part64 } from './ru/part64.ts';
+import { part66 } from './ru/part66.ts';
 import { part65 } from './ru/part65.ts';
 import { part35 } from './ru/part35.ts';
 import { part29 } from './ru/part29.ts';
@@ -122,7 +126,11 @@ export const ru: Record<string, Entry> = {
   ...part58,
   ...part59,
   ...part61,
+  ...part60,
+  ...part62,
+  ...part63,
   ...part64,
+  ...part66,
   ...part65,
   ...part43,
   ...part44,

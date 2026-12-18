@@ -191,7 +191,7 @@
           onclick={open}
           onkeydown={(e) => e.key === 'Enter' && open(e)}
         >
-          {#each bodyParts(comment.body) as part, i (i)}
+          {#each bodyParts(comment.body, (n) => !!mentions?.agentOf(n)) as part, i (i)}
             {#if part.mention}
               {@const agent = mentions?.agentOf(part.mention)}
               {#if agent}

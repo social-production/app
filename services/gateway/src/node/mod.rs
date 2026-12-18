@@ -5,8 +5,10 @@ mod archivist;
 mod bundle;
 mod hosting;
 mod leaving;
+mod migrating;
 mod network;
 mod public;
+mod relaying;
 mod release;
 mod restore;
 mod seeds;
@@ -30,6 +32,7 @@ pub use hosting::app_id;
 pub use restore::RestoreHold;
 
 pub use public::{PublicRead, Refused};
+pub use relaying::{relay_keys, relay_loop};
 
 use crate::config::Config;
 

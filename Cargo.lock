@@ -7,6 +7,7 @@ name = "activities"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_activity",
@@ -258,7 +259,9 @@ dependencies = [
  "serde_urlencoded",
  "sp_core",
  "sp_discussion",
+ "sp_event",
  "sp_index",
+ "sp_migrate",
  "sp_place",
  "sp_scope",
  "tokio",
@@ -342,6 +345,7 @@ name = "assets"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_asset",
@@ -2139,6 +2143,7 @@ version = "0.0.1"
 dependencies = [
  "discussion_integrity",
  "hdk",
+ "migrate_origin",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -2153,6 +2158,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -3221,10 +3227,12 @@ name = "governance"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_asset",
  "sp_discussion",
+ "sp_distribution",
  "sp_governance",
  "sp_help",
  "sp_scope",
@@ -3451,6 +3459,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "health_integrity",
+ "migrate_origin",
  "serde",
 ]
 
@@ -3460,6 +3469,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "sp_core",
 ]
@@ -3518,6 +3528,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "holding_integrity",
+ "migrate_origin",
  "serde",
  "sp_asset",
  "sp_governance",
@@ -3529,6 +3540,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "sp_asset",
 ]
@@ -4486,6 +4498,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "identity_integrity",
+ "migrate_origin",
  "serde",
  "sp_active",
  "sp_board",
@@ -4507,6 +4520,7 @@ dependencies = [
  "hdi",
  "holo_hash",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "serde_bytes",
  "sp_active",
@@ -5676,6 +5690,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "messages_integrity",
+ "migrate_origin",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -5693,6 +5708,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -5708,6 +5724,25 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "health_integrity",
+ "migrate_proof",
+ "serde",
+ "sp_migrate",
+]
+
+[[package]]
+name = "migrate_origin"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "migrate_proof",
+]
+
+[[package]]
+name = "migrate_proof"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
  "serde",
  "sp_migrate",
 ]
@@ -6006,6 +6041,7 @@ dependencies = [
  "kitsune2_bootstrap_srv",
  "log",
  "mr_bundle",
+ "push",
  "rand 0.8.8",
  "reqwest 0.12.28",
  "serde",
@@ -6014,6 +6050,7 @@ dependencies = [
  "sha2 0.10.9",
  "sodoken",
  "sp_core",
+ "sqlx",
  "tauri",
  "tauri-build",
  "tauri-plugin-hc",
@@ -6327,6 +6364,8 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "serde",
+ "serde_bytes",
+ "serde_json",
 ]
 
 [[package]]
@@ -7531,6 +7570,7 @@ name = "project"
 version = "0.0.1"
 dependencies = [
  "hdk",
+ "migrate_origin",
  "project_integrity",
  "serde",
  "sp_discussion",
@@ -7547,12 +7587,14 @@ dependencies = [
  "hdi",
  "holo_hash",
  "holochain_serialized_bytes",
+ "migrate_proof",
  "serde",
  "serde_bytes",
  "sp_activity",
  "sp_asset",
  "sp_core",
  "sp_discussion",
+ "sp_distribution",
  "sp_event",
  "sp_governance",
  "sp_help",
@@ -7679,6 +7721,7 @@ dependencies = [
  "reqwest 0.12.28",
  "ring",
  "serde",
+ "serde_bytes",
  "serde_json",
  "sqlx",
  "tokio",
@@ -8040,6 +8083,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "relays"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "migrate_origin",
+ "relays_integrity",
+ "serde",
+ "sp_asset",
+ "sp_governance",
+]
+
+[[package]]
+name = "relays_integrity"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "migrate_proof",
+ "serde",
+]
+
+[[package]]
 name = "reloadable-core"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -8076,6 +8141,7 @@ dependencies = [
  "futures-channel",
  "futures-core",
  "futures-util",
+ "h2",
  "http",
  "http-body",
  "http-body-util",
@@ -8489,8 +8555,10 @@ dependencies = [
  "holochain",
  "identity_integrity",
  "kitsune2_bootstrap_srv",
+ "lair_keystore_api",
  "serde",
  "serde_bytes",
+ "serde_json",
  "sp_governance",
  "tokio",
  "url2",
@@ -9191,10 +9259,15 @@ name = "sp_core"
 version = "0.0.1"
 dependencies = [
  "serde",
+ "unicode-properties",
 ]
 
 [[package]]
 name = "sp_discussion"
+version = "0.0.1"
+
+[[package]]
+name = "sp_distribution"
 version = "0.0.1"
 
 [[package]]
@@ -9266,6 +9339,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "holo_hash",
+ "migrate_origin",
  "project_integrity",
  "serde",
 ]

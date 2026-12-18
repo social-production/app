@@ -4,6 +4,8 @@ members = [
   "crates/*",
   "zomes/*/integrity",
   "zomes/*/coordinator",
+  "zomes/migrate/proof",
+  "zomes/migrate/origin",
   "dnas/*/zomes/integrity/*",
   "dnas/*/zomes/coordinator/*",
   "services/archive",
@@ -30,6 +32,7 @@ hdk = "=0.7.1"
 holochain = { version = "=0.7.1", default-features = false }
 holochain_serialized_bytes = "=0.0.57"
 serde = { version = "1", features = ["derive"] }
+serde_json = "1"
 thiserror = "2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 
@@ -43,6 +46,7 @@ sp_software = { path = "crates/sp_software" }
 sp_place = { path = "crates/sp_place" }
 sp_follow = { path = "crates/sp_follow" }
 sp_event = { path = "crates/sp_event" }
+sp_distribution = { path = "crates/sp_distribution" }
 sp_governance = { path = "crates/sp_governance" }
 sp_help = { path = "crates/sp_help" }
 sp_discussion = { path = "crates/sp_discussion" }
@@ -54,6 +58,8 @@ sp_group = { path = "crates/sp_group" }
 sp_scope = { path = "crates/sp_scope" }
 sp_index = { path = "crates/sp_index" }
 sp_migrate = { path = "crates/sp_migrate" }
+migrate_proof = { path = "zomes/migrate/proof" }
+migrate_origin = { path = "zomes/migrate/origin" }
 sp_asset = { path = "crates/sp_asset" }
 archive = { path = "services/archive" }
 geo = { path = "services/geo" }
@@ -61,6 +67,7 @@ push = { path = "services/push" }
 health_integrity = { path = "zomes/health/integrity" }
 identity_integrity = { path = "dnas/directory/zomes/integrity/identity" }
 holding_integrity = { path = "dnas/directory/zomes/integrity/holding" }
+relays_integrity = { path = "dnas/directory/zomes/integrity/relays" }
 project_integrity = { path = "dnas/project/zomes/integrity/project" }
 space_scope = { path = "dnas/project/zomes/coordinator/space_scope" }
 discussion_integrity = { path = "dnas/project/zomes/integrity/discussion" }

@@ -62,7 +62,7 @@ fn list() -> ExternResult<Vec<InviteView>> {
         let Ok(Some(invite)) = record.entry().to_app_option::<Invite>() else {
             continue;
         };
-        let at = record.action().timestamp();
+        let at = migrate_origin::time(&record);
         if invite
             .grant
             .as_ref()
@@ -74,7 +74,7 @@ fn list() -> ExternResult<Vec<InviteView>> {
         out.retain(|i| i.agent != invite.agent);
         out.push(InviteView {
             agent: invite.agent,
-            by: record.action().author().clone(),
+            by: migrate_origin::author(&record),
             at,
         });
     }

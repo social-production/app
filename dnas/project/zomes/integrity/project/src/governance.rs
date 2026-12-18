@@ -20,10 +20,12 @@ pub fn validate_proposal(
     p: &Proposal,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let origin = crate::create_origin(action, p)?;
+    let at = origin.time;
     if let Err(reason) = check_kind(&p.kind) {
         return invalid(&reason);
     }
-    if let Err(reason) = check_space(p, action.author())? {
+    if let Err(reason) = check_space(p, &origin.author)? {
         return invalid(&reason);
     }
     if let ProposalKind::Phase {
@@ -34,15 +36,15 @@ pub fn validate_proposal(
             return invalid("a phase move cites a plan proposal");
         }
     }
-    if let Err(reason) = check_cited(p, action.timestamp())? {
+    if let Err(reason) = check_cited(p, at)? {
         return invalid(&reason);
     }
-    let at = Some(action.timestamp());
+    let at = Some(at);
     let mirrored = p.kind.mirrored();
     if !mirrored {
         let grant = p.organizer.as_ref();
         if let Some(refused) =
-            crate::organizer::require_in_organized(action.author(), grant, "propose")?
+            crate::organizer::require_in_organized(&origin.author, grant, "propose")?
         {
             return Ok(refused);
         }
@@ -53,7 +55,7 @@ pub fn validate_proposal(
         return invalid("an organizer-controlled event can't return to Proposal");
     }
     match &p.membership {
-        Some(m) if !is_membership(m, action.author(), at, Some(&p.space))? => {
+        Some(m) if !is_membership(m, &origin.author, at, Some(&p.space))? => {
             return invalid("only members can propose");
         }
         None if !mirrored => return invalid("only members can propose"),
@@ -66,7 +68,7 @@ pub fn validate_proposal(
     let mut seen = BTreeSet::new();
     for hash in &p.members {
         let signed = must_get_action(hash.clone())?;
-        let member = signed.action().author().clone();
+        let member = migrate_proof::action_author(signed.action())?;
         if !seen.insert(member.clone()) || !is_membership(hash, &member, at, Some(&p.space))? {
             return invalid(
                 "the member snapshot lists one membership per member, made before the proposal",
@@ -129,6 +131,8 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
         ProposalKind::Plan(plan) => crate::plan::check(plan),
         ProposalKind::Software(request) => crate::software::check(request),
         ProposalKind::Asset(motion) => crate::asset_motion::check(motion),
+        ProposalKind::Batch(batch) => crate::distribution::check_batch_entry(batch),
+        ProposalKind::Arrival(a) => crate::distribution::check_arrival(a),
         ProposalKind::Return { to, reason } => {
             if Phase::parse(to).is_none() {
                 return Err("unknown phase".into());
@@ -148,20 +152,20 @@ fn check_kind(kind: &ProposalKind) -> Result<(), String> {
     }
 }
 
-/// The Platform channel takes one proposal: an edit of its pins and nothing else (ADR 0129).
-fn platform_pins_only(kind: &ProposalKind) -> Result<(), String> {
+/// The Platform channel's edits (ADR 0129, 0148): its pins, description, picture and cover.
+/// Its name and tags stay fixed (tags use the name), and it has no place.
+fn platform_edits_only(kind: &ProposalKind) -> Result<(), String> {
     match kind {
         ProposalKind::Edit {
             title: None,
-            description: None,
             location: None,
             place: None,
-            picture: None,
-            cover: None,
             tags: None,
-            pins: Some(_),
+            ..
         } => Ok(()),
-        _ => Err("the Platform channel takes only pin changes".into()),
+        _ => Err(
+            "the Platform channel takes only edits of its pins, description and pictures".into(),
+        ),
     }
 }
 
@@ -171,8 +175,8 @@ fn check_space(p: &Proposal, author: &AgentPubKey) -> ExternResult<Result<(), St
         return Ok(Err("a proposal decides for a space".into()));
     };
     if sp_scope::is_platform(&charter.mode, &charter.title) {
-        // Its pins are the one thing the network decides there (ADR 0129).
-        return Ok(platform_pins_only(&p.kind));
+        // The network decides its pins, description and pictures (ADR 0129, 0148).
+        return Ok(platform_edits_only(&p.kind));
     }
     if let Err(reason) = check_scope_kind(&charter.mode, &p.kind) {
         return Ok(Err(reason));
@@ -198,14 +202,16 @@ pub fn validate_vote(
     v: &Vote,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let origin = crate::create_origin(action, v)?;
+    let at = origin.time;
     let Some(EntryTypes::Proposal(proposal)) =
         crate::typed_entry(&must_get_valid_record(v.proposal.clone())?)?
     else {
         return invalid("a vote must be on a proposal");
     };
-    let at = Some(action.timestamp());
+    let at = Some(at);
     let member = match &v.membership {
-        Some(m) => is_membership(m, action.author(), at, Some(&proposal.space))?,
+        Some(m) => is_membership(m, &origin.author, at, Some(&proposal.space))?,
         None => false,
     };
     if member || (v.membership.is_none() && crate::space::platform_tagged(&proposal.space)?) {
@@ -214,41 +220,22 @@ pub fn validate_vote(
     invalid("only members can vote")
 }
 
-/// Proposals that pass at once, without votes: an organizer's (ADR 0061), the Network
-/// software's founding plan (ADR 0130), a personal service creator's request settings (ADR 0076).
-fn passes_unvoted(
-    proposal: &Proposal,
-    proposal_record: &Record,
-    action: &TypedAction<CreateData>,
-) -> ExternResult<bool> {
-    let mirrored = proposal.kind.mirrored();
-    if !mirrored && crate::organized()? {
-        return Ok(true);
-    }
-    if crate::space::founding_plan(proposal, proposal_record.action(), action.author())? {
-        return Ok(true);
-    }
-    if !matches!(proposal.kind, ProposalKind::RequestSettings { .. }) {
-        return Ok(false);
-    }
-    let Some((charter, founder)) = crate::charter_at(&proposal.space)? else {
-        return Ok(false);
-    };
-    let by_founder = proposal_record.action().author() == &founder && action.author() == &founder;
-    Ok(crate::space::personal_settings(&charter.mode, &proposal.kind) && by_founder)
-}
-
 /// The claimed result must be what the cited votes (one per voter, neutrals not counted) give
 /// against the proposal's snapshot, enlarged by the members its cited challenges add (ADR 0040).
 pub fn validate_outcome(
     o: &Outcome,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let origin = crate::create_origin(action, o)?;
+    let at = origin.time;
     let proposal_record = must_get_valid_record(o.proposal.clone())?;
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&proposal_record)? else {
         return invalid("an outcome must close a proposal");
     };
-    if o.passed && o.votes.is_empty() && passes_unvoted(&proposal, &proposal_record, action)? {
+    if o.passed
+        && o.votes.is_empty()
+        && crate::space::passes_unvoted(&proposal, &proposal_record, o, action)?
+    {
         return Ok(ValidateCallbackResult::Valid);
     }
     let mut voters = BTreeSet::new();
@@ -258,8 +245,11 @@ pub fn validate_outcome(
         let Some(EntryTypes::Vote(vote)) = crate::typed_entry(&record)? else {
             return invalid("an outcome cites only votes");
         };
-        let late = record.action().timestamp() > action.timestamp();
-        if vote.proposal != o.proposal || late || !voters.insert(record.action().author().clone()) {
+        let late = migrate_proof::record_time(&record)? > at;
+        if vote.proposal != o.proposal
+            || late
+            || !voters.insert(migrate_proof::record_author(&record)?)
+        {
             return invalid("an outcome cites one earlier vote per voter on its proposal");
         }
         match vote.choice {
@@ -268,7 +258,7 @@ pub fn validate_outcome(
             VoteChoice::Neutral => {}
         }
     }
-    let added = match crate::challenge::added(&o.proposal, &o.challenges, action.timestamp())? {
+    let added = match crate::challenge::added(&o.proposal, &o.challenges, at)? {
         Ok(added) => added,
         Err(reason) => return invalid(reason),
     };

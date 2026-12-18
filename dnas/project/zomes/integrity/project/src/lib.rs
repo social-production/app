@@ -14,8 +14,10 @@ mod asset_motion;
 mod availability;
 mod challenge;
 mod charter;
+mod distribution;
 mod fund;
 mod governance;
+mod handed;
 mod handover;
 mod history;
 mod kind_rules;
@@ -38,8 +40,11 @@ use hdi::prelude::*;
 pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
-pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor};
+pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
 pub use availability::{AvailabilityRule, Booking};
+pub use distribution::{
+    batch_at, Arrival, Batch, Destination, Distribution, Source, HAND_OUT_STAGE,
+};
 pub use fund::{Donation, Donor, Fund, Receipt};
 pub use governance::SNAPSHOT_MAX;
 pub use handover::{HandOver, Side as HandOverSide};
@@ -56,7 +61,7 @@ pub use software::{software_repository, SoftwareRequest};
 pub use space::{
     charter_at, creator, creator_in_seed, space_creator, space_in_seed, SPACE_SEED_WORD,
 };
-pub(crate) use util::{invalid, typed_entry};
+pub(crate) use util::{create_origin, invalid, typed_entry};
 pub use value::{Importance, Value};
 
 #[hdk_entry_helper]
@@ -168,6 +173,19 @@ pub enum LinkTypes {
     AssetHistory,
     /// A borrower path (a custodian or a space, ADR 0138) → a manager-side request.
     Loans,
+    /// A batch proposal → an agent on its interest list (ADR 0141).
+    Claims,
+    /// A hand-out activity → someone ticked off as having received some of a batch; tag: amount,
+    /// batch, and the ticker's role link unless they ticked themselves (ADR 0141).
+    HandedOver,
+    /// A hand-out activity → a `HandedOver` tick its receiver or a role holder disputes.
+    Disputed,
+    /// A batch past its use-by date → the member who checked it; tag `[0]` gone off, `[1]` still
+    /// good. The latest check counts.
+    UseBy,
+    /// A hand-out activity → a `HandedOver` tick of a durable batch that came back; tag: the
+    /// role link of whoever took it back at that hand-out (ADR 0144).
+    Returned,
 }
 
 #[hdk_extern]
@@ -181,7 +199,9 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
-            EntryTypes::Charter(c) => charter::validate_create(&c, action.author()),
+            EntryTypes::Charter(c) => {
+                charter::validate_create(&c, &create_origin(&action, &c)?.author)
+            }
             EntryTypes::Proposal(p) => governance::validate_proposal(&p, &action),
             EntryTypes::Vote(v) => governance::validate_vote(&v, &action),
             EntryTypes::Outcome(o) => governance::validate_outcome(&o, &action),
@@ -221,10 +241,12 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type,
             ..
         }) => {
-            if original_action.author() != action.author() {
+            let added = must_get_action(action.link_add_address.clone())?;
+            let removal = migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?;
+            if migrate_proof::action_author(added.action())? != removal.author {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
-                activity::validate_leave(&original_action.base_address, action.timestamp())
+                activity::validate_leave(&original_action.base_address, removal.time)
             } else {
                 Ok(ValidateCallbackResult::Valid)
             }

@@ -6,6 +6,7 @@
   import HelpRequestCard from './HelpRequestCard.svelte';
   import ProjectCard from './ProjectCard.svelte';
   import ThreadCard from './ThreadCard.svelte';
+  import FoldedLine from '../chat/FoldedLine.svelte';
 
   /** web's PublicFeedCard: the card for a space's mode (project, event, help request, thread). */
   interface Props {
@@ -15,17 +16,21 @@
     context?: FeedContext | null;
     /** Pinned at the top of a channel's or community's feed. */
     pinned?: boolean;
+    /** People you blocked: their posts fold away until you choose Show (ADR 0133). */
+    blocked?: ReadonlySet<string> | undefined;
   }
 
-  let { card, onSignal, context = null, pinned = false }: Props = $props();
+  let { card, onSignal, context = null, pinned = false, blocked }: Props = $props();
 </script>
 
-{#if card.mode === 'help-request'}
-  <HelpRequestCard {card} {onSignal} {context} />
-{:else if card.mode === 'thread'}
-  <ThreadCard {card} {onSignal} {context} />
-{:else if card.mode === 'event'}
-  <EventCard {card} {onSignal} {context} />
-{:else}
-  <ProjectCard {card} {onSignal} {context} {pinned} />
-{/if}
+<FoldedLine folded={!!blocked?.has(card.creator)} label="1 post from someone you blocked">
+  {#if card.mode === 'help-request'}
+    <HelpRequestCard {card} {onSignal} {context} />
+  {:else if card.mode === 'thread'}
+    <ThreadCard {card} {onSignal} {context} />
+  {:else if card.mode === 'event'}
+    <EventCard {card} {onSignal} {context} />
+  {:else}
+    <ProjectCard {card} {onSignal} {context} {pinned} />
+  {/if}
+</FoldedLine>

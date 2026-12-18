@@ -10,6 +10,7 @@ import {
   updatePushChoices,
   type Notice,
 } from '#lib/holo/index.ts';
+import { askPhoneNotifications, phonePush, usePhonePush } from '#lib/holo/index.ts';
 
 import { notificationsOff } from './notifications.svelte.ts';
 
@@ -19,12 +20,23 @@ import { notificationsOff } from './notifications.svelte.ts';
  * Home Screen).
  */
 export const push = $state<{
-  where: 'browser' | 'desktop' | 'none';
+  where: 'browser' | 'desktop' | 'phone' | 'none';
+  /** The Android app: a UnifiedPush distributor is installed, and whether it's in use. */
+  unifiedPush: boolean;
+  useUnifiedPush: boolean;
   on: boolean;
   details: boolean;
   busy: boolean;
   problem: string;
-}>({ where: 'none', on: false, details: readDetails(), busy: false, problem: '' });
+}>({
+  where: 'none',
+  on: false,
+  details: readDetails(),
+  busy: false,
+  problem: '',
+  unifiedPush: false,
+  useUnifiedPush: false,
+});
 
 const DETAILS_KEY = 'sp_push_details';
 /** The desktop app's switch: on unless switched off (the OS may still refuse). */
@@ -60,6 +72,16 @@ function choices() {
 
 /** Read this device's state (Settings opens). */
 export async function loadPush(): Promise<void> {
+  const phone = phonePush();
+  if (phone) {
+    Object.assign(push, {
+      where: 'phone',
+      on: phone.allowed,
+      useUnifiedPush: phone.mode === 'unifiedpush',
+      unifiedPush: phone.unifiedPush || phone.mode === 'unifiedpush',
+    });
+    return;
+  }
   push.where = inNativeApp() ? 'desktop' : pushSupported() ? 'browser' : 'none';
   if (push.where === 'desktop') {
     push.on = readDesktop() && (await osNotificationsAllowed().catch(() => false));
@@ -94,6 +116,11 @@ async function busy(work: () => Promise<void>): Promise<void> {
 
 export function setPushOn(on: boolean): Promise<void> {
   return busy(async () => {
+    if (push.where === 'phone') {
+      if (on) askPhoneNotifications();
+      else push.problem = t('Turn notifications off for the app in your phone’s settings.');
+      return;
+    }
     if (push.where === 'desktop') {
       push.on = on && (await osNotificationsAllowed());
       saveDesktop(on);
@@ -127,4 +154,10 @@ export function pushChoicesChanged(): Promise<void> {
   // The desktop app reads the categories as each notice arrives.
   if (!push.on || push.where === 'desktop') return Promise.resolve();
   return busy(() => updatePushChoices(choices()));
+}
+
+/** The Android app: wake through a UnifiedPush distributor instead of Google's push. */
+export function setUnifiedPush(use: boolean): void {
+  usePhonePush(use ? 'unifiedpush' : 'fcm');
+  push.useUnifiedPush = use;
 }

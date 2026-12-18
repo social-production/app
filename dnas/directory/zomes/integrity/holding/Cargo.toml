@@ -10,6 +10,7 @@ crate-type = ["cdylib", "rlib"]
 
 [dependencies]
 hdi = { workspace = true }
+migrate_proof = { workspace = true }
 holochain_serialized_bytes = { workspace = true }
 serde = { workspace = true }
 sp_asset = { workspace = true }

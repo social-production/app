@@ -7,7 +7,11 @@
 //! Only the directory DNA has this zome: everyone shares that one network, so each person needs
 //! a single grant for it. Coordinator only, so no network reset.
 
+mod relay;
+
 use hdk::prelude::*;
+
+pub use relay::{RelayDrop, RelayEnvelope};
 
 /// The grant's tag, so `enable_notices` finds the one it made before.
 const TAG: &str = "notices";
@@ -112,22 +116,44 @@ pub fn send_notice(input: SendInput) -> ExternResult<usize> {
     let count = to.len();
     send_remote_signal(
         Envelope {
-            notice: input.notice,
+            notice: input.notice.clone(),
         },
-        to,
+        to.clone(),
     )?;
+    // Relays wake whoever's app is closed (ADR 0150); a failure there loses only the push.
+    let _ = relay::forward(&me, &to, &input.notice);
     Ok(count)
 }
 
-/// A notice from someone's app: pass it to this person's own app if it is well formed.
+/// What arrives: a notice for this person, or (on a relay's node) a notice to wake someone.
+#[derive(Serialize, Deserialize, Debug)]
+#[serde(untagged)]
+pub enum Incoming {
+    Notice(Envelope),
+    Relay(RelayEnvelope),
+}
+
+/// What a relay's host hears: who sent it (their key opens the sealed copies) and the drop.
+#[derive(Serialize, Deserialize, Debug)]
+pub struct RelaySignal {
+    pub relay_drop: RelayDrop,
+    pub from: AgentPubKey,
+}
+
+/// A notice from someone's app: pass it to this person's own app if it is well formed. On a
+/// relay's node, a drop goes to the relay's host, which pushes it to the devices.
 #[hdk_extern]
-pub fn recv_remote_signal(envelope: Envelope) -> ExternResult<()> {
-    // The call's payload is the sent value itself, so a signal that isn't a notice fails to
-    // decode and never gets here.
-    if problem(&envelope.notice).is_some() {
-        return Ok(());
+pub fn recv_remote_signal(incoming: Incoming) -> ExternResult<()> {
+    // The call's payload is the sent value itself, so a signal that isn't one of these fails
+    // to decode and never gets here.
+    match incoming {
+        Incoming::Notice(envelope) if problem(&envelope.notice).is_none() => emit_signal(&envelope),
+        Incoming::Notice(_) => Ok(()),
+        Incoming::Relay(r) => emit_signal(RelaySignal {
+            relay_drop: r.relay,
+            from: call_info()?.provenance,
+        }),
     }
-    emit_signal(&envelope)
 }
 
 #[cfg(test)]

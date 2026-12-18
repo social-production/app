@@ -314,6 +314,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
 - `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
+- `GettingChoice.svelte`: "Getting it there" on a request (LAUNCH A3):
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `NetworkAssetTable.svelte`: The network's assets as a table (approved mockup "Main"):
@@ -373,6 +374,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051) or a leave ("<name> left the group.").
 - `ChatPanel.svelte`: web's LiveChatPanel for text chats (ADR 0038, 0049; reports:
 - `ChatReportComposer.svelte`: web LiveChatPanel's ReportComposerModal for the message picked in the bubble menu.
+- `FoldedLine.svelte`: Something from a person you blocked, folded away until you choose Show (ADR 0133).
 - `MentionMenu.svelte`: web's MentionMenu: names matching the "@…" being typed, above the composer, nearest first. Names aren't unique here, so a name shown twice carries it…
 
 #### `ui/src/lib/components/create/`
@@ -536,6 +538,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
 - `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
+- `ShareRuleStep.svelte`: A distribution plan's methods (ADR 0141, owner 9 Dec):
 
 #### `ui/src/lib/components/rail/`
 
@@ -598,6 +601,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingBodiesTab.svelte`: The Holding bodies tab of More › Assets (approved mockup "Bodies", 3 Dec):
 - `HoldingBodyPage.svelte`: A holding body's page (approved mockup "Body", 3 Dec; ADR 0136).
 - `HoldingGuidePage.svelte`: Set up a holding body (approved mockup "Guide", 3 Dec):
+- `HoldingInsurance.svelte`: The body's insurance line in its Details (approved mockup "Body"; LAUNCH A4):
+- `HoldingKey.svelte`: A purchaser's read-only Stripe key (ADR 0140 item 3), on the desktop only.
 - `HoldingMoney.svelte`: A holding body's managers and money (approved mockup "Body", 3 Dec):
 - `HoldingPay.svelte`: How to pay a holding body (ADR 0139, owner 8 Dec):
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
@@ -654,6 +659,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HelpNetwork.svelte`: Desktop only (ADR 0094): run a bootstrap server others can reach, and announce it in the directory, so people can still find each other if the built-…
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
 - `NetworkServers.svelte`: Desktop only (ADR 0091): which bootstrap/relay server this node uses, and a field to add one (a community copy, docs/RUN-A-BOOTSTRAP.md). Saving rest…
+- `PushRelayApply.svelte`: Network › Help, desktop only (ADR 0150): offer this always-on computer as a push relay. Applying puts it to the network's vote; once approved, its op…
+- `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
 
 #### `ui/src/lib/features/notifications/`
 
@@ -661,6 +668,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/people/`
 
+- `BlockSheet.svelte`: "Block rex_q?" (ADR 0133, approved mockup):
 - `BotReviewCard.svelte`: web's ProfilePage `.bot-review-card`: an open review with its tally and votes, or a paused account's verdict and re-review (ADR 0074). The tally is t…
 - `EditProfileSheet.svelte`: Edit profile, opened over your profile (Profiles and Comments mockups §2):
 - `FollowButton.svelte`: web's profile "Follow" action: Follow → Requested (pending approval) or Following.
@@ -668,8 +676,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile, one row per person.
+- `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133).
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
-- `ProfileView.svelte`: web's profile page: hero with standing chip, and the Message and Vouch actions for others.
+- `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.
 - `TrustSheets.svelte`: web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm.
 
 #### `ui/src/lib/features/projects/assets/`
@@ -719,6 +728,22 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PostHeader.svelte`: web's PostDetailPage header, laid out as the feed's post row opened up (ADR 0100):
 - `ThreadOverview.svelte`: web's ThreadOverviewPanel (ADR 0100). Detail Pages Cleanup §3: the shared header (the thread icon, the channel and "Thread · 12m"), the title, "Creat…
 
+#### `ui/src/lib/features/projects/distribution/`
+
+- `BatchInfoSheet.svelte`: A batch that isn't on a list (mockup screens 5 and 10):
+- `BatchPic.svelte`: A batch's photo as a small tile; a crate drawn in the brand colour when there's none, or while it loads.
+- `BatchSheet.svelte`: "Produced for distribution" (mockup screens 4 and 9), from the + menu:
+- `BatchTerms.svelte`: What's produced is an asset (ADR 0144, owner 9 Dec):
+- `FollowPick.svelte`: "What was made" in the batch form (owner, 9 Dec):
+- `ItemSheet.svelte`: One batch's sheet, opened from its row under the Activity calendar (ADR 0141, owner 9 Dec):
+- `ProducedAddDock.svelte`: The Take part dock's + on the Produced tab (walkthrough, owner 9 Dec):
+- `ProducedFact.svelte`: The Details tab's produce row (walkthrough, 9 Dec):
+- `ShareQueue.svelte`: A hand-out's queue or draw: who goes first by rotation, who has received one and how much, and disputed ticks. While a hand-out is under way, whoever…
+- `ShareYou.svelte`: Where you stand at the hand-out shown, and "I received one" while it's under way (the receiver ticks themselves; owner, 9 Dec).
+- `StockCard.svelte`: What the project has produced, under the Activity calendar (ADR 0141, owner 9 Dec; mockup screens 2, 8 and 11):
+- `StockRow.svelte`: One batch under the calendar (mockup screen 2):
+- `TakeDialog.svelte`: How much someone took at a hand-out, when it matters (owner, 9 Dec):
+
 #### `ui/src/lib/features/projects/feed/`
 
 - `FeedFilterBar.svelte`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
@@ -744,8 +769,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/phases/`
 
-- `ActivityPhase.svelte`: web's Activity phase (ProductiveLifecyclePhaseFive → ActivitySchedulingPanel):
+- `ActivityPhase.svelte`: web's Activity phase: calendar, composer, agenda, stock and Past activity. An event's marks its plan's days and takes activities only on them, until…
 - `ClosedSummary.svelte`: A closed project's Take part (Plan, Phase and Feedback Screens, 4):
+- `JoinFirst.svelte`: Everyone sees Join on a role; only members take one, so a non-member is asked to join the project first, and one tap does both (owner, 2026-12-15).
 - `PastSessions.svelte`: Past sessions under the upcoming ones (Take part option 2, owner 2026-12-02), with a software project's decisions among them.
 - `PhaseChangeSection.svelte`: web's ProjectPhaseChangeSection: the gate note and the Phase ▾ button, which opens every move (advance or close, and each return) on one sheet with t…
 - `PlanPhase.svelte`: web's ProjectLifecyclePlanPhaseContent: the plans of one plan phase, members' assessment, and the wizard to add one while that phase is current.
@@ -792,6 +818,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AccountSettings.svelte`: Desktop only: no other node lists the account yet (ADR 0092).
 - `AppearanceSettings.svelte`: web's Appearance section: language, type size, theme, accent colour and font, kept on this device, and the Display timezone (ADR 0114 for the languag…
+- `BlockedSettings.svelte`: Settings › Blocked people (ADR 0133, approved mockup):
 - `DeviceSettings.svelte`: Settings > Devices: this device, paired devices, pairing.
 - `FollowSettings.svelte`: web's "Follow requests" and "Privacy" settings.
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
@@ -883,6 +910,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
 - `assettables.css`: More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec).
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
+- `blocking.css`: Blocking (ADR 0133, approved mockup): the Block sheet, folded content and Blocked people.
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
@@ -986,12 +1014,14 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `searchoverlay.css`: The full-screen search (Chats, Search and Reports mockups §3).
 - `settingrows.css`: As drawn: who you are, then one row per setting with its value and a chevron.
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
+- `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
 - `sheetdock.css`: Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should both be on the dock". A sheet's footer is now the detail…
 - `sheetjoin.css`: Sheet docks as joined segments (owner, 2026-11-18:
 - `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
+- `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
 - `timezone.css`: Settings > Display timezone: a filter box and one row per zone with its offset.

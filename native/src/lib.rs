@@ -10,14 +10,19 @@ mod coordinators;
 mod feed;
 mod helping;
 mod keystore;
+mod migrating;
 mod network;
 mod nodes;
 mod pay;
 mod places;
+mod push_relay;
+#[cfg(desktop)]
+mod push_relay_host;
 mod relay;
 mod retire;
 mod servers;
 mod storage;
+mod stripe;
 mod update;
 
 use tauri::{AppHandle, Listener, Manager};
@@ -25,9 +30,16 @@ use tauri_plugin_hc::{
     HolochainExt, HolochainPluginConfig, WindowOptions, EVENT_READY, EVENT_SETUP_FAILED,
 };
 
-const APP_ID: &str = "social-production";
 /// The hApp is compiled in, so the app needs no download (build it first: scripts/build-happ.sh).
 const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
+
+/// Warnings from everything, and this app's own notes.
+fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
+    tauri_plugin_log::Builder::default()
+        .level(log::LevelFilter::Warn)
+        .level_for("native_lib", log::LevelFilter::Info)
+        .build()
+}
 
 /// Start the app.
 ///
@@ -49,8 +61,12 @@ pub fn run() {
             nodes::set_device_storage,
             pay::open_payment,
             places::locations,
+            push_relay::apply_push_relay,
+            push_relay::push_relay_state,
+            push_relay::set_push_relay_keys,
             servers::network_servers,
             servers::reset_network_servers,
+            stripe::stripe_paid,
             update::check_update,
             update::install_update,
         ])
@@ -96,12 +112,7 @@ fn plugins(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     #[cfg(desktop)]
     let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
     builder
-        .plugin(
-            tauri_plugin_log::Builder::default()
-                .level(log::LevelFilter::Warn)
-                .level_for("native_lib", log::LevelFilter::Info)
-                .build(),
-        )
+        .plugin(logging())
         .plugin(tauri_plugin_notification::init())
 }
 

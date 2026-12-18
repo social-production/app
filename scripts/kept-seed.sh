@@ -17,7 +17,7 @@ if extra:
     founders[0]["name"] += " v2"  # a different directory hash, so a new hApp version
 dna = open(f"{root}/dnas/directory/dna.yaml").read().replace("../../target", f"{root}/target")
 block = "".join(f"      - name: {f['name']}\n        agent: {f['agent']}\n" for f in founders)
-dna = re.sub(r"(    founders:\n)(      - name: .*\n        agent: .*\n)+", lambda m: m.group(1) + block, dna)
+dna = re.sub(r"    founders:( \[\])?\n(      - name: .*\n        agent: .*\n)*", lambda m: "    founders:\n" + block, dna)
 open(f"{dev}/directory/dna.yaml", "w").write(dna)
 happ = open(f"{root}/happ/happ.yaml").read()
 happ = happ.replace("../dnas/directory/sp_directory.dna", f"{dev}/directory/sp_directory.dna")

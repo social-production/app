@@ -9,6 +9,7 @@
     bankLines,
     donationCode,
     parsePay,
+    stripeReference,
     withReference,
     type PayKind,
   } from '#lib/domain/payOptions.ts';
@@ -46,7 +47,8 @@
   });
 
   const reference = $derived(fund ? `${fund.title} · ${code}` : '');
-  const href = (k: PayKind) => withReference(options[k] ?? '', code);
+  const href = (k: PayKind) =>
+    withReference(options[k] ?? '', fund ? stripeReference(fund.id, code) : code);
 
   async function open(e: MouseEvent, k: PayKind): Promise<void> {
     if (!onOpen) return void (opened = true);

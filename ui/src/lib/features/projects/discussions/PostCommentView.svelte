@@ -82,5 +82,6 @@
     onModeration={(c, next) => state.setCommentModeration(c, next)}
     {onOpen}
     parent={{ id: opened.id, author: opened.author }}
+    blocked={state.blocked}
   />
 {/if}

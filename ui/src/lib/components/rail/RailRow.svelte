@@ -62,6 +62,13 @@
       <strong>{p.item.title}</strong>
       {#if p.item.body}<span class="card-body-preview">{p.item.body}</span>{/if}
       {#if details}<span class="card-meta">{details}</span>{/if}
+      {#if p.item.pickup}
+        <span class="card-detail rail-pickup"
+          >{t('Pick-up')} · {p.item.pickup.items.join(', ')} · {p.item.pickup.place > 0
+            ? t('You’re #{n} on the list', { n: p.item.pickup.place })
+            : t('Ask for one')}</span
+        >
+      {/if}
       {#if share !== null && p.item.progress}
         <span class="rail-bar" aria-hidden="true"><span style={`width: ${share}%`}></span></span>
         <span class="card-detail rail-vote-count"

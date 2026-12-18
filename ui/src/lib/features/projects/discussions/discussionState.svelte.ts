@@ -7,6 +7,7 @@ import {
 import type { Moderation } from '#lib/domain/moderation.ts';
 import type { Project, Stance } from '#lib/domain/projects.ts';
 import { deleteMessage, queued } from '#lib/services/chat.ts';
+import { blockedSet } from '#lib/services/blocks.ts';
 import { addComment, listComments, voteComment } from '#lib/services/discussions.ts';
 import { explain } from '#lib/services/errors.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
@@ -49,6 +50,8 @@ function authors(list: DiscussionComment[]): string[] {
 }
 
 /** One thread or post page (web's ThreadPageData / PostPageData, ADR 0070). */
+const NO_ONE: ReadonlySet<string> = new Set();
+
 export class DiscussionState {
   project = $state<Project>();
   #held: HeldSignal | null = null;
@@ -57,6 +60,8 @@ export class DiscussionState {
   sortMode = $state<CommentSort>('oldest');
   error = $state<string>();
   message = $state('');
+  /** People you blocked: their comments fold (ADR 0133). */
+  blocked = $state.raw<ReadonlySet<string>>(NO_ONE);
   /** The post's or thread's photos and its author's edits (ADR 0151). */
   version = $state<SpaceVersion | null>(null);
   /** Its author deleted it. */
@@ -79,6 +84,7 @@ export class DiscussionState {
   /** First load: a thread or post just created may take a few seconds to reach this node. */
   async open(): Promise<void> {
     void this.moderation.load();
+    void blockedSet().then((b) => (this.blocked = b));
     void this.readVersion();
     void spaceDeleted(this.id).then((gone) => (this.deleted = gone));
     for (let attempt = 1; ; attempt++) {

@@ -23,6 +23,7 @@
   import PlatformSource from './PlatformSource.svelte';
   import { ScopePins } from './scopePins.svelte.ts';
   import { provideCardPins } from '#lib/components/cards/cardPins.ts';
+  import { blockedSet } from '#lib/services/blocks.ts';
   import ScopeHeader from './ScopeHeader.svelte';
   import ScopeSettingsSheet from './ScopeSettingsSheet.svelte';
   import { ScopeState, redeemInvite, sendInvite } from './scopeState.svelte.ts';
@@ -142,6 +143,9 @@
     const page = resolve('/communities/[slug]', { slug: joined.slug });
     await goto(`${page}#invite=${joined.id}`);
   }
+
+  let blocked = $state<ReadonlySet<string>>(new Set());
+  $effect(() => void blockedSet().then((b) => (blocked = b)));
 </script>
 
 {#snippet invitePanel()}
@@ -184,7 +188,7 @@
 
     <div class="stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
       {#each ready ? pin.cards : [] as card (card.id)}
-        <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} />
+        <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} {blocked} />
       {/each}
       {#if pin.notice}<p class="scope-pin-notice" role="status">{pin.notice}</p>{/if}
       {#if !ready || (s.feed.loading && items.length === 0) || (items.length > 0 && shown.length === 0)}
@@ -221,7 +225,7 @@
         </EmptyState>
       {:else}
         {#each shown as card (card.id)}
-          <SpaceCard {card} onSignal={(next) => s.feed.signal(card, next)} />
+          <SpaceCard {card} onSignal={(next) => s.feed.signal(card, next)} {blocked} />
         {/each}
         <InfiniteSentinel
           disabled={!s.feed.hasMore || s.feed.loading}
@@ -259,6 +263,7 @@
         handle={scope.handle}
         description={s.project?.charter?.description ?? scope.description}
         isMember={!!s.project?.amMember}
+        everyone={s.platform}
         gov={s.gov}
         memberName={s.memberName}
         {art}

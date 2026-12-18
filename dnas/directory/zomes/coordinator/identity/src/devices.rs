@@ -28,7 +28,7 @@ fn confirmed_links(agent: &AgentPubKey) -> ExternResult<Vec<DeviceLink>> {
     for hash in action_targets(links(agent.clone(), LinkTypes::AgentToDeviceLinks)?) {
         let Some(record) = live(hash)? else { continue };
         if let Some(link) = decode::<DeviceLink>(&record)? {
-            halves.push((record.action().author().clone(), link));
+            halves.push((migrate_origin::author(&record), link));
         }
     }
     let mut confirmed: Vec<DeviceLink> = Vec::new();
@@ -87,7 +87,7 @@ pub fn requests() -> ExternResult<Vec<DeviceLink>> {
         let Some(link) = decode::<DeviceLink>(&record)? else {
             continue;
         };
-        if record.action().author() == &me {
+        if migrate_origin::author(&record) == me {
             mine.push(link);
         } else if !theirs.contains(&link) {
             theirs.push(link);

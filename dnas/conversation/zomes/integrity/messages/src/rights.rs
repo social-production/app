@@ -55,8 +55,8 @@ pub fn member(
 /// The author of `message`, when it is a message.
 pub fn message_author(message: &ActionHash) -> ExternResult<Option<AgentPubKey>> {
     let record = must_get_valid_record(message.clone())?;
-    Ok(
-        is_type(record.action(), UnitEntryTypes::Message)?
-            .then(|| record.action().author().clone()),
-    )
+    if !is_type(record.action(), UnitEntryTypes::Message)? {
+        return Ok(None);
+    }
+    Ok(Some(migrate_proof::record_author(&record)?))
 }

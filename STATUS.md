@@ -189,13 +189,44 @@ and continue from Next."
   (Nix can't read a shallow worktree).
 - Next: the owner's PC steps (`docs/plans/OWNER_PC.md`).
 
+## Update (2026-12-18, evening Melbourne): usernames can be real names, any alphabet (launch branch, ADR 0153)
+
+- Owner: usernames may have spaces (not at either end) so people can use their real name, and
+  any alphabet. Chosen: on the launch reset (the directory DNA validates names, so it changes
+  every DNA hash), and ' and . are allowed too ("O'Brien", "J. Smith").
+- `sp_core::handle::check_username` (people; `unicode-properties` general categories) and
+  `ui/src/lib/domain/handle.ts` `usernameProblem` (same rule as a `\p{…}` regex; `cleanUsername`
+  NFC + trim, applied in `saveProfile`). Channels/communities keep `check_handle`.
+- @mentions: `domain/chat.ts` `MENTION` takes up to five words; `mentionName` picks the longest
+  run that's a known person (`bodyParts`/`mentionsOf` take a `known` check from `agentOf`).
+  `activeMention` allows spaces but closes after a trailing space.
+- `happ/dna-hashes.txt` updated (expected: the reset). Checked: `cargo test -p sp_core`, clippy
+  `-D warnings` (sp_core, sp_scope), build-happ, scenario `identity` (4/4, now sets "Bea Smith",
+  "Беа Смит", "Bea O'Brien-Smith" and refuses a double space), svelte-check, lint, sizes,
+  boundaries, and the mention/username logic on sample text in Node (Latin, Cyrillic, Chinese,
+  Arabic, Hindi, Thai, Korean). Not run: the full scenario suite, browser sign-up with a spaced
+  name. **When main is next merged in:** ADRs 0151–0152 are main's; this one is 0153.
+
+## Update (2026-12-17, ~2 am Melbourne): full scenario run on the launch branch is green
+
+- Every scenario file on `claude/launch-dna` was run (16 Dec afternoon to 17 Dec ~2 am, one file
+  at a time after the cloud disk filled once and the container restarted once): **60 of 60 pass**.
+  `values` failed once by timing (a member checked before the phase vote's result reached it);
+  fixed by waiting for the new phase (also on main, #521). `scale` is ignored by design.
+- main (#516–#520) merged into the launch branch; STATUS kept both sides.
+- Cloud sessions: a fresh container's clone is shallow, and Nix can't read a shallow worktree
+  ("getting Git object … object not found"): run `git fetch --unshallow origin` first. A full
+  scenario build needs ~16 GB; run files one at a time and delete each test binary after it passes
+  when the disk is small.
+- Next: the owner's PC steps (`docs/plans/OWNER_PC.md`); "launch" when the phone apps are ready.
+
 ## Update (2026-12-16, afternoon Melbourne): log-in on a fresh network, seed watchdog, km (#516–#518)
 
 - #516 (live): a phrase log-in for an account the network has never seen no longer hangs on "Setting up your node…" on a fresh network with no profiles; the people index answers "unknown" only before its first round.
 - #517 (live): the seed restarts itself (`services/gateway/src/watchdog.rs`) when every project cell has failed to start for 10 minutes and no log-in has worked since. Seen once on the local seed after ~1 h of heavy demo use (project `init()` blocked >30 s, an sqlx acquire 85 s); root cause not found, it began before the first account slept, so seed sleep is not the cause. Watch live logs for "triggered the `init()` callback" on the owner's PC.
 - #518 (live): far-off places on cards read "16,072 km", not "16071.5 km".
 - Screen pass v2 (`tests/e2e/screen-pass.mjs` on launch-dna): all 24 pages at phone light/dark and desk, plus channel, community, profile tabs, project, event, post, thread and request pages; no page errors. Project/event/post/thread/request shots caught skeletons while the local seed was busy; a direct probe loads each in under 0.3 s. Known: dev founders show "Unnamed" (no profile name set), the Commons guide defaults to United States with no home area.
-- Full scenario run on launch-dna restarted at 16 Dec afternoon (8 shards, one after another).
+- Full scenario run on launch-dna: see the 17 Dec update above (all pass).
 - The owner's PC steps are in `docs/plans/OWNER_PC.md`.
 
 ## Update (2026-12-16, ~6 am Melbourne): clean-up #512–#513, organisation page
@@ -205,6 +236,37 @@ and continue from Next."
 - The 32 `svelte-ignore` comments were reviewed: all intentional (seeding state from props), left alone.
 - Next clean-up candidates (not touched by launch-dna): MapPanel, LeftRail, `notifications.ts`, `homeFeedState`.
 
+## Update (2026-12-16, ~5 am Melbourne): README walkthrough live; activity wizard fix
+- **PR #511 merged:** the README walks through the Footscray community kitchen in five phone pictures (propose, decide, plan, do, share). Pictures from `tests/e2e/readme-shots.mjs` on a fresh local seed of this branch: `UX_TZ=Australia/Melbourne UX_SCALE=2 CHROMIUM_PATH=/opt/pw-browsers/chromium E2E_OUT=<dir> bash scripts/e2e-local.sh tests/e2e/readme-shots.mjs` (`WALK_URL` + `WALK_FROM=vote` resume an existing project). The Activities/Produced switch is `role=radio`, not a button.
+- **PR #510 merged (also here):** after creating an activity the wizard opened the next one on "Check and create" with an empty name; it now resets to step 1 whenever it closes. Live smoke: seed up, 18 cards, 0 errors.
+- **Seen locally, not fixed:** after ~40 min of heavy use the local seed's project cells hung with "Another zome function has triggered the `init()` callback… longer than 30 seconds" (disk 89–94% full, sqlx slow acquires). A restart cleared it. Watch for it on the live seed.
+
+## Update (2026-12-16, ~3:30 am Melbourne): Android push merged into the launch branch; clean-up live
+- `claude/phone-push` merged into `claude/launch-dna`: Android receives relay pushes (FCM or
+  UnifiedPush), opens sealed notices on the phone and rings calls full screen (ADR 0150). The
+  phones workflow compiled it (Android green); the iPhone job was cancelled waiting for a Mac, not
+  by our code. Real delivery needs the owner's Firebase project (`FCM_*` secrets).
+- `relays`, `notices` and `migrate_carry_archivist` scenarios pass on the launch branch.
+- Live: #508 (group sheet and place picker split, their messages translated) and #509 (project
+  types code split). Smoke: 18 feed cards, no errors.
+- `tests/e2e/readme-shots.mjs` (launch branch) takes the README walkthrough pictures on a local
+  seed; the README rewrite goes to main with them.
+
+## Update (2026-12-16, early Melbourne): push relays merged into the launch branch
+- `claude/push-relays` (ADR 0150) merged into `claude/launch-dna`, with main (#500–#506) merged
+  first. Main's folder restructure moved files: `JoinFirst.svelte` and `takePartAdds.ts` now live
+  in `features/projects/phases/`, `distribution/` stays under `features/projects/`.
+- Built on the branch: relay zomes, sealed fan-out, `services/push` relay (FCM/APNs/Web Push/
+  UnifiedPush), seed relay (`RELAY_*` env, docs/DEPLOYMENT.md), desktop relay (`push-relay.json`,
+  Network › Help panel), Network page relay list with votes, browser registration + service worker.
+- Browser accounts with push on now sleep like every other idle account (ADR 0149 updated;
+  `PUSH_SLEEP_AFTER_DAYS` removed on this branch).
+- Launch DNA hashes after this merge: directory `uhC0kANzlZDWLxIHTPRzTqNkRh0MOFukkf4EkeRBoWyO2sYPuTg7X`,
+  project `uhC0kpyqNxbZgu3yGoEa1yIkW-LnLCxxBQ4CS1vZNTQrGjXxMfb3k`, conversation
+  `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- Checked: UI check/lint/sizes/boundaries, clippy on gateway + native, `relays` scenario (2 tests)
+  on the relay branch. Not done: phone native receivers (need Firebase/Apple accounts); real
+  FCM/APNs delivery.
 ## Update (2026-12-16, early Melbourne): #500–#506 live
 - Live after #506: seed up, 2 of 11 hosted apps enabled (the rest asleep), feed 18 cards, 0 errors.
 - #500's workflow deleted the merged branches (19 left, most with open work); it runs on every merge.
@@ -262,39 +324,144 @@ Still open from the walkthroughs (need a call, not done):
 - Detail pages take 9–17 s on a cold page load against the local seed (boot + connect included).
 Live smoke after the seed redeploy: 17 cards, 0 errors. Main is merged into `claude/launch-dna`.
 
-## Update (2026-12-15, evening Melbourne): Assets ~3 s, home-area notice, loading screen, steady feed, type sizes (#487–#489)
-- #487: Assets asks you to add your home area before saying whether a holding body covers it.
-- #488: holding bodies list in ~3 s (one standing read for every marker, one bodies read, manager
-  reads side by side). The network-wide asset lists still take ~11 s (project-side tally).
-- #489: the loading screen is the breathing logo, name and dots only; the home feed shows cards
-  only once its whole load is in, so the top doesn't reshuffle on open; Type size has Small,
-  Medium, Large, Larger and Largest and scales every text size (PostCSS step in `ui/vite.config.ts`).
-- Checked: UI check/lint/sizes/boundaries, 390 px feed at Medium and Largest, live smoke after the
-  seed redeploy (17 cards, 0 errors). All three are also on `claude/launch-dna`.
+## Update (2026-12-15, evening Melbourne): owner's fixes, Assets faster on main
+- Merged on main and into this branch: #488 (holding bodies in ~3 s: one standing read for all
+  markers, one bodies read, manager reads side by side), #487 (home-area notice on Assets),
+  #489 (loading screen without "Connecting to the network…", the home feed waits until every
+  part of its load is in so the top doesn't reshuffle, Type size has five choices and scales
+  every font-size/line-height through a PostCSS step in `ui/vite.config.ts`).
+- Checked: UI check, lint, sizes, boundaries; feed at 390 px at Medium and Largest; live smoke
+  after #488's seed redeploy (17 cards, 0 errors).
+- Left: the network-wide asset lists still take ~11 s (the project side's asset decision tally).
 
-## Update (2026-12-15, afternoon Melbourne): Assets speed, Browse a group, scanner styles live (#483–#485)
-- **Merged and live (no reset):** Browse a group in Request an asset shows the group's assets as
-  they load instead of "Nothing here can be requested yet" (#483); the device-link scanner is
-  styled when /link-device is opened directly, with a smaller frame on short phones (#484); a
-  holding body's standing reads its weekly active counts in one batch and its record once, so
-  the Assets page lists holding bodies in ~11 s instead of 16–19 s on a local seed, and the
-  manager's vote list is titled "Requests waiting for a vote" (#485).
-- **Checked:** `assets` and `asset_requests` scenarios; clippy; UI check and lint; a fresh local
-  launch seed reseeded with the demo assets end to end (the seeding helper skipped every other
-  vote; fixed in #485).
+## Update (2026-12-15, ~4 pm Melbourne): Assets page faster, demo assets seed cleanly
+- **Assets page:** listing holding bodies took ~10 s of its 16–19 s on a local seed. Each body's
+  standing replay called identity's `weekly_active` once per mark and week boundary (8 days of
+  Active links plus bot-review and deactivation lookups each time). Now a dry replay collects the
+  moments and identity's new `weekly_active_many` loads the window once; the body record is also
+  read once instead of twice. Measured on a fresh local launch seed: holding bodies listed in
+  ~11 s (from 16–19). Coordinator only, no hash change; PR #485 brings it to main. `assets` and
+  `asset_requests` scenarios pass. Still slow: next suspects are `full_standing_before` per mark
+  and every read being `GetStrategy::Network`.
+- **Demo assets:** the seeding skipped every other vote (a vote already moves the sheet to the
+  next one, and the helper then pressed Next); it also gave up when its votes were already cast.
+  Fixed; a fresh seed now completes (funds, payments, the event borrowing the ladder).
+- **Manager Assets tab:** "Waiting for a vote" only ever listed requests from other projects, so
+  it said "Nothing is waiting" beside a gift and a fund still in their votes; now "Requests
+  waiting for a vote".
+- Fixed a type error on this branch (`fundFor` lacked `useUp`).
 
-## Update (2026-12-15, morning Melbourne): asset fixes and photo wait live (#477–#481)
-- **Merged and live (no reset):** posts wait for their photos (#477); a deleted browser account's
-  sign-in is refused cleanly (#479); asset forms record in the project that manages them and asset
-  votes show in the vote list (#480); picking an asset from search ticks it, private donors are
-  accepted, and asset votes name the asset ("Accept a gift: Bow saw") (#481). Live smoke after
-  #481: 17 feed cards, no page errors, seed ready.
-- **Launch branch (`claude/launch-dna`, local seed):** the demo assets load end to end; blocking
-  works (block from a profile, listed in Settings › Blocked people, their DM hidden from the
-  inbox until unblocked); the Block sheet got side margins and a red Block button.
-- **Next:** the chat invitation check, Stripe keys, delivery and insurance on the local seed, then
-  the full screen pass.
+## Update (2026-12-15, afternoon Melbourne): launch features tried on the local seed, first screen pass
+- **Blocking:** block from a profile's ⋯ menu, listed in Settings › Blocked people, their DM gone
+  from the inbox, back after Unblock. The Block sheet had no side margins and a green button:
+  fixed (`rootClass="block-sheet"`, `sheet-submit danger`).
+- **Chat invitations:** a DM between two demo accounts opened and delivered on this network.
+- **Insurance:** a purchaser adds it on the body's Details; it shows at once.
+- **Delivery:** "Fund it" on a request opens Start a fund with "Delivery of …"; it now also
+  fills in the group that keeps it and marks it used up (it was "Choose one" and "Lend").
+- **Browse a group** in Request an asset said "Nothing here can be requested yet" while the
+  group's requests (slow) loaded; its assets now show as they land, with "Loading its assets…"
+  (also PR #483 for main).
+- **Link a device** opened directly had an unstyled scanner (its CSS was only imported by the
+  Settings QR panel); fixed, and a short box (360×640) gets a smaller frame (also PR #484).
+- **Screen pass (390, light and dark):** home, map, messages, notifications, assets, a holding
+  body, platform, settings, about, network, search, feedback, a project's tabs, link-device; no
+  page errors. Left as is: `/create` has no index page (nothing links to it); the map shows one
+  dot while its list says "Nothing on the map anywhere" (look into); the Support/Oppose row over
+  the dock on a project you haven't signalled is by design (ADR 0125).
+- **Not tried here:** Stripe keys (the Payment key section is desktop-only), founding seats with
+  a truly empty network (needs a fresh seed), desktop width.
 
+## Update (2026-12-15, morning Melbourne): demo assets load on the launch seed; four asset bugs fixed (`claude/launch-dna`, not merged)
+- `tests/e2e/demo-assets.mjs` now runs clean on a local launch seed (`cloud-seed.sh`, dev network only, ADR 0139):
+  bodies approved/grace, gifts voted in, funds with payments, an event borrowing a ladder. It resumes from
+  `<accounts>.assets.json` step flags, so a rerun skips finished steps.
+- Bugs it found (all UI, also on live; fixed on main in PRs #480 merged and #481):
+  1. Record a gift / Start a fund were always refused: the forms sent the project's directory id, the zome
+     compares the space id (charter hash). Now `project/space` gives the id.
+  2. Asset votes (gifts, funds, requests) were nowhere to vote on: `list_proposals` leaves them out and the UI
+     never read `asset_decisions`. `listProposals` now merges them; they show in the Details vote dock (not on
+     Take part, which has its own toolbar) and the vote names the gift or fund ("Accept a gift: Bow saw").
+  3. Request an asset: picking from search didn't tick the item when its group was already open (one group).
+  4. Payments from private donors were always refused (empty sealed value); now an opaque random token.
+- Launch DNA hashes as packed now (directory moved with the main merge): directory
+  `uhC0kplLAXhmOm9-c9_1hpp6jJ4vBCYBGO-3ZoYW38_IXQy9sWl7l`, project `uhC0kpyqNxbZgu3yGoEa1yIkW-LnLCxxBQ4CS1vZNTQrGjXxMfb3k`,
+  conversation `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- Local preview tip: `vite preview` dies when `ui/build` is rebuilt; serve a copy instead
+  (scratchpad `serve.cjs <dir> 4174`, SPA fallback).
+- Next: the remaining launch features on this seed (blocking, chat invite check, Stripe keys, delivery and
+  insurance), then the full screen pass at 390 light/dark and desktop.
+
+## Update (2026-12-15, Melbourne): full launch suite green; Platform channel edits merged (`claude/launch-dna`, not merged)
+- Full scenario suite on this branch (one file at a time, scratchpad `runlaunch.sh`, `results-launch.txt`):
+  64 of 65 files passed. `scope_pictures` failed once on timing (a passed edit not yet on node 1); the test now
+  re-reads for up to 2 minutes (also on main, PR #478) and passed on re-run.
+- Merged `claude/platform-edit` (ADR 0148): the Platform channel's description, picture, cover and pins take a
+  vote of everyone active; its name stays. `pins` and `scope_pictures` pass; `scopes`' old "no proposals"
+  check now checks the name is refused (re-run below).
+- Launch DNA hashes now (only project changed): directory `uhC0keIgwyh7OFybGDLQv8R62T3Uoov9yc8BTK4cqVCl4aBq_mRDa`,
+  project `uhC0kpyqNxbZgu3yGoEa1yIkW-LnLCxxBQ4CS1vZNTQrGjXxMfb3k`,
+  conversation `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- UI check, lint, sizes, boundaries pass on the merged branch.
+- Next on this branch: a local seed to try the launch features, demo assets (local only) and the full screen pass.
+
+## Update (2026-12-14, evening Melbourne): an update works end to end on a local seed (`claude/launch-dna`, not merged)
+- Local seed v1 → v2 (scratchpad `upd-all.sh`: v1, `upd-make.mjs`, v2, `upd-check2.mjs`): Ann starts a public
+  project and writes in its chat, Bob (not a member) replies; after the restart on v2 both accounts finish
+  (moved 26, waiting 0, refused 0), the project opens from the feed at its new address and both messages show
+  with their original times.
+- Fixed on the way: a listing names its space as text in its network seed, so `sp_migrate` now swaps and waits on
+  hashes written as text, and `import_own` asks the app's other roles for hashes it doesn't know
+  (`migrate_listing.rs`, which also has the public-chat case). The seed retries four rounds; its log now names each
+  network's moved/already/waiting/dropped and counts only what still waits after the last round.
+- A "missing reply" was the test closing Bob's browser while the message still said "Sending…"; the script now waits.
+- Passed: migrate_listing (2), migrate_project, migrate, migrate_time, migrate_carry, migrate_carry_chat,
+  migrate_carry_archivist; sp_migrate unit tests; clippy on gateway/migrate/archive/scenarios.
+- Launch DNA hashes now: directory `uhC0keIgwyh7OFybGDLQv8R62T3Uoov9yc8BTK4cqVCl4aBq_mRDa`,
+  project `uhC0k0-rRfJQEV3XCAd0CVUBVKG-GnKCzI7uNDkISRToJA_ejpZmI`,
+  conversation `uhC0kq6NUtmG3sAqKqWUjLn99uzKaEQmhyGYScPb3qvARFvUW7sgg`.
+- Not yet: the full scenario suite on these exact hashes (only the migration files re-ran); a desktop update.
+- Next (no owner input): try the launch features on a local node (blocking, founding seats, chat invite check,
+  Stripe keys, delivery/insurance), then the full screen pass.
+
+## Update (2026-12-11, evening Melbourne): update test found a read bug, fixed
+- A local seed run v1 → v2 (scratchpad `upd-*.sh/mjs`) moved both founders' records, but opening the
+  moved project failed: coordinator reads looked up migration proofs with `must_get_valid_record`,
+  which in a zome call aborts the whole call when the record isn't there yet. Reads now use `get`
+  (`migrate_proof::*_by` + `migrate_origin`); validation still uses `must_get`. ADR 0146 updated.
+- Passed after the fix: migrate, migrate_time, migrate_carry, migrate_carry_chat,
+  migrate_carry_archivist, projects, feedback_comments. Launch DNA hashes below are the new ones.
+- Next: redo the v1 → v2 local-seed update and open the project plus its chat.
+
+## Update (2026-12-11, ~1 pm Melbourne): full scenario run on the launch branch passes (`claude/launch-dna`, not merged)
+- All 62 scenario files pass on the launch code (95 tests), including the new `migrate_carry_chat` (one member carries a
+  whole private chat for a member who never returns). `scope_pictures::a_channel_takes_a_picture_and_votes_on_a_new_cover`
+  failed once (cover `None` after the vote) and passed alone: the same flaky timing it has shown on main.
+- Earlier "hangs" (governance, invites, network_software stopped at a 45-min cap) were Cranelift compiling every zome
+  unoptimised on each conductor start (gdb: all threads in cranelift). PR #473 (merged) builds the WASM compiler with
+  `opt-level = 3` in dev: one 3-agent test went from >20 min to 5 min. Tonight's nightly is the first with it and #470.
+- Launch DNA hashes (`hc dna hash`, packed from this branch's zomes): directory `uhC0kQDT8fK5DimdKUkM1lAGQqAOStFrClZ0s_u6PjUXhDTmFvOFP`,
+  project `uhC0keeXhDOrvLP3467d1lvCUcACm5W3cDokIV-a3phil9N23Ah1-`, conversation `uhC0ky9mqKdTSUeFgnWX3pah6x3tmjqMK4SOQScxg0Kjje1Q7uI7b`.
+- Still to do before launch (no owner input): an end-to-end update on a local seed (old → new network, someone who never
+  returns), an archivist `carry_public` scenario, and trying the launch features on a local node.
+
+## Update (2026-12-10, Melbourne): records carried for people who never return (ADR 0146, `claude/carry-reads`, launch reset, not merged)
+- Owner: "that should be built now". After a rule update, the first node back carries everyone
+  else's records across as signed copies, still theirs; private chats by their members.
+- Merged into `claude/launch-dna` (fast-forward, still unmerged to main until "launch").
+  Pieces: moved records keep their time (ADR 0131); seed and desktop run the move on start;
+  every integrity rule reads the original author; `archive::carry_cell` carries everyone
+  reachable; coordinators show the original author and time (`migrate_origin`).
+- Checked: clippy -D warnings on all integrity zomes, coordinators, archive, gateway, native.
+  Scenarios pass: `migrate_carry` (new: Ann never updates; Bob's node carries her bug and
+  heartbeat; his comment attaches; Ann's later run writes nothing), `migrate`,
+  `migrate_driver`, `migrate_time`, `feedback`, `feedback_comments`, `messages`, `projects`.
+- Launch DNA hashes now: directory uhC0kQDT8fK5DimdKUkM1lAGQqAOStFrClZ0s_u6PjUXhDTmFvOFP,
+  project uhC0keeXhDOrvLP3467d1lvCUcACm5W3cDokIV-a3phil9N23Ah1-,
+  conversation uhC0ky9mqKdTSUeFgnWX3pah6x3tmjqMK4SOQScxg0Kjje1Q7uI7b.
+- Running: the full scenario suite on this branch in 8 batches (detached).
+- Not yet: a scenario carrying a private chat and a cloned project; a real seed/desktop update
+  end to end.
 ## Update (2026-12-15, ~2 am Melbourne): photos, app-store requirements, private-event loans (owner asleep, gave Claude the calls)
 - **Photos (PR #474, merged ~1:30 am, no reset):** the feed holds back each post until its first
   photos have decoded (up to 6 s), so text and photos arrive together and no alt text flashes;
@@ -368,6 +535,38 @@ Live smoke after the seed redeploy: 17 cards, 0 errors. Main is merged into `cla
 - Done: the disabled Next/Log in button is a quiet grey (not a see-through green); feed cards' next session shows its time; past requests say "Past" (or "You helped") instead of a dead Join; the Links tab has a badge for link votes waiting for you, and a vote's other project name opens it; the rail's history says "You signed up" for sessions not over yet; the bottom dock hides while a side rail is open, and slides away on scroll on Settings, Assets, Notifications, People, Invites, Feedback, Search; map filters take several types at once plus "Whose" (Everyone's / My channels and communities / Ones I'm in, kept client-side, `domain/mapFilter.ts`); the phone map capsule lost its list button; the home feed is kept for 5 minutes (`features/projects/feed/feedKeep.svelte.ts`) so back returns to the same cards and place.
 - Checked: svelte-check, lint, sizes, boundaries, ux-map; filter sheet, map capsule and sign-up at 390px light/dark against a preview without a seed. Not checked live: the link badge, back-to-feed and the dock on rails (need a seed with data).
 - **Not done:** changing a vote needs an integrity change (votes are final, ADR 0033): it rides on the launch reset. Notification icon: web push already sets it; the desktop app's OS notifications don't, waiting on the owner saying which device. Mockup still to make: service requests + "+" always centred, empty requests, docks without the back button, QR device linking (both flows).
+
+## Update (2026-12-09, evening Melbourne): distribution walkthrough fixes + produce as assets (`claude/launch-dna`, ADR 0144)
+Owner approved the walkthrough fixes and answered: hand-outs are work sessions; everything produced
+is an asset; consumables pass, durables are lent; the holding body is picked per batch; each batch
+says how much each person gets; anyone can ask without joining; tabs "Activities · Produced".
+- **UI:** Take part splits into Activities · Produced (with counts) when the distribution plan has
+  methods; hand-out rows get a pick-up line ("Pick-up · Veggie boxes · You're #1 on the list")
+  that opens Produced; the Details tab shows "12 Veggie boxes · Ask for one"; batch form has a
+  photo tile with preview, "Each person gets", "It's theirs / Lent, comes back", "Legally held by";
+  rows read "12 boxes · 2 waiting"; crate glyph without a photo; activity wizard explains a
+  distribution-stage session is a hand-out; phase text "Make it together, then share what's made";
+  commons wording differs for food vs lent things; the desk can "Took it back".
+- **Network (reset):** `Batch.each/holder/durable`, `LinkTypes::Returned` (role holder at a
+  hand-out takes a durable back; it goes back in stock, the borrower stays ticked off); draw serves
+  `left / each`; `take_back` extern. `sp_distribution::check_batch` checks each.
+- **Checked:** `cargo test -p sp_distribution`, clippy -D warnings on project_integrity, governance,
+  scenarios; UI check, lint, sizes, ux-map. Scenario `distribution` (with the new "lent and returned" step) **passed** on three nodes. Browser walkthrough re-running on a local seed with the new DNA.
+- **Not done:** right rail "Coming up" doesn't list your list places (needs an agent→claims index;
+  left for later); produce isn't in the Assets tables yet (waits for the first holding body).
+
+## Update (2026-12-09, ~5:30 pm Melbourne): distribution in the browser on a local seed (`claude/launch-dna`)
+- New `tests/e2e/distribution.mjs` (dev founders, local seed): proposal → production plan →
+  distribution plan ticking first come → Activity → "Produced for distribution" from the
+  calendar's Add menu → both confirm by vote → founder two taps "I'd like one" and is on the list.
+  **Passed** in two runs on one project (the first run reached Activity and registered the batch;
+  `DIST_URL=<project url>` resumes there). Screens at 390px, light and dark, look right.
+- Found and fixed: the batch sheet said "Added by ·" with no name for people with no profile
+  name (now "Added by a member"). Learned: whoever registers a batch has voted Yes already, and
+  the deciding vote turns the vote sheet straight into the item's list.
+- The first log-in on a brand-new local seed is slow inside the seed (cells warming up), past
+  the helper's 120 s; `signInFounders` now tries once more. Not seen on live.
+- Not covered yet: a hand-out ticking people off in the browser, and delivery between projects.
 
 ## Update (2026-12-09, ~3:50 pm Melbourne): dev founders log in on a fresh local seed (`claude/dev-founders`)
 - **Fix for the ADR 0128 gap below:** the gateway reads `SP_DEV_ACCOUNTS` (comma-separated hex
@@ -578,6 +777,86 @@ frames under `project/*.dc.html`).
 11. Post Header options (option A): https://claude.ai/artifact/UZFHQJuuozrxSRXd9xZ2qM
 12. Detail Page Mockups: https://claude.ai/artifact/2Svg4vucNtbCK9E7ZyNnop
 13. Nav and Feed Mockups: https://claude.ai/artifact/74TJNbHMNYBmvHWSohaDbd
+## Update (2026-12-09, Melbourne, later): produced batches built (ADR 0142)
+On `claude/launch-dna` (not merged: waits for the owner's "launch"). Replaces the plan-carries-
+the-quantity build from the night before, per the owner's mockup v4
+(https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq).
+- **Built:** plan ticks methods (incl. deliver); `ProposalKind::Batch` (photo, amount, unit,
+  use-by, method, destination); lists/ticks keyed by batch; `UseBy` and `Arrived` links; delivery
+  mirrors in the receiving project; UI: plan step multi-select, + menu "Produced for
+  distribution", StockCard under the calendar (Incoming + Produced, use-by flag), ItemSheet,
+  BatchInfoSheet (vote, how will it get there), BatchSheet (form); Russian part63.
+- **Checked:** sp_distribution tests + clippy; project coordinators clippy; `npm run check`,
+  boundaries, sizes, ux-map; StockCard and the three sheets at 390px light and dark on a
+  throwaway harness page with sample data (removed). Scenario `distribution.rs`: see below.
+- **Not covered:** cross-project delivery has no scenario; not seen on a real node.
+- **Owner's answers (9 Dec), built:** registering a batch picks "More <earlier item>" or
+  "Something new"; whoever is still waiting on the earlier one when it runs out moves onto it
+  (`Batch.follows`, `carry.rs`, scenario step "next batch"); "It arrived" opens a members' vote
+  (`ProposalKind::Arrival`; no scenario, it needs two projects).
+- **Verified 9 Dec (after follows):** scenario `distribution.rs` passed (3 nodes, 28 min,
+  including "next batch"); clippy `-D warnings` on governance, project_integrity and scenarios.
+
+## Update (2026-12-09, Melbourne): distribution rework pending a mockup (`claude/launch-dna`)
+- Owner (9 Dec): the plan can't know quantities. The plan only picks the method; during Activity,
+  people register what was made from the + menu ("Produced for distribution": photo, amount and
+  unit, use-by), members vote to confirm it, confirmed batches add to a shared stock per item, and
+  each hand-out gives out what's in stock at its start. The quantity-in-plan build below is
+  superseded once this is approved.
+- Mockup: https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq. Open questions on it: one list or
+- Delivery (owner, 9 Dec): a batch going to another project gets there either by the project itself (a drop-off activity; its role holder marks it delivered) or by a delivery service requested from the Services page (the service marks it delivered). The receiving project's member confirms arrival. Mockup v3 screens 9-11.
+  one per item, one draw or one per item, use-by handling, who can register a batch.
+
+## Update (2026-12-09, Melbourne): distribution by standing list and hand-outs (`claude/launch-dna`, reset, not merged)
+- Owner (9 Dec): the rule is agreed in the Distribution Plan phase, but things are given out at
+  hand-outs. Production can take many activities, so "Activity started" isn't the moment. Interest is
+  a standing list; each hand-out serves it by the rule; whoever hands out ticks people off, and that
+  takes them off the list; leaving asks first. (A first attempt that opened claims when the project
+  moved into Activity, with days-after-start windows, was replaced the same day.)
+- `sp_distribution::Terms` is rule, item, quantity (each hand-out), rotation (lottery only).
+  `Round { rule, start, quantity, rotation }` is one hand-out: a lottery draws at its start (seed:
+  every entry by then plus the hand-out's hash); equal shares count the list at the start; first
+  come serves the list in join order, walk-ups included.
+- Integrity: `Claims` (plan → self, empty tag, rule keeps a list) any time, removable any time.
+  New `HandedOver` link (hand-out activity → recipient): the activity's `plan_stage` starts
+  `distribution:`, the tag is the author's own `Members` link, made once the activity has started.
+- Coordinator: `distribution.rs` (list, hand-outs, `claim_share` needs an approved plan,
+  `withdraw_share`, new `hand_over` / `undo_hand_over`) and `handout.rs` (the view: the hand-out
+  under way, else next, else last; `waiting`, `on_list`, `received`, `missed`).
+- UI: the plan step asks "How many each hand-out" (no dates). Take part's card: "I'd like one" /
+  "Leave the list" (confirm dialog), the hand-out line, and during a hand-out members get Received /
+  Undo on each row. Russian strings updated. Mockup: https://claude.ai/artifact/8ht42htpMmbFrYmVrKZqA6
+- Checks: `sp_distribution` tests, clippy -D warnings (`project_integrity`, `governance`,
+  `sp_distribution`), UI check/lint/boundaries/sizes, ux-map; the `distribution` scenario: see the
+  run note below. Not yet seen at 390px on a local seed.
+- **Answered (owner, 9 Dec night), built the same night:** only someone who took a role at the
+  hand-out, or the receiver, ticks people off; either side disputes the other's tick; a tick
+  records how much was taken when more is up for grabs; lottery and equal shares serve walk-ups
+  from what's spare; the card moved from the top of the lifecycle shell to under the Activity
+  calendar.
+  - `sp_distribution`: `tick_tag` / `parse_tick` (amount, then the cited `Assignments` link or
+    nothing for a self-tick), `fair_share`, and `Outcome.walk_ups` (later joiners go after the
+    draw or the start's list). 6 unit tests.
+  - Integrity `handed.rs`: `HandedOver` checks the role (`Assignments` on this activity, by the
+    author, before the tick) or self; new `Disputed` link (activity → tick): the receiver of a
+    role holder's tick, or a role holder for a self-tick.
+  - Coordinator: `ticks.rs` (ticks with who disputed them, write/undo/dispute/undo), `give.rs`
+    (`hand_over` takes the plan, checks the hand-out is under way, no re-tick over a dispute, and
+    the amount against `left` for role holders or share + `spare` for self), `handout.rs` view
+    adds `ticks`, `hands_out`, `share`, `left`, `spare`, `walk_ups`. New externs
+    `dispute_hand_over`, `undo_dispute`.
+  - UI: `ShareCard` (under the calendar in `ActivityPhase`), `ShareYou` ("I received one"),
+    `ShareQueue` (Received / Undo / Dispute / Withdraw dispute, "took n", "disputed", "arrived
+    later"), `TakeDialog` ("How much did … take?"). Seen at 390px light and dark on a throwaway
+    harness route with sample data (removed); not on a local seed.
+  - Scenario `distribution`: node 0 takes the hand-out role; an outsider can't tick others;
+    a winner disputes node 0's tick, node 0 can't re-tick, the winner ticks themselves; the other
+    winner self-ticks; whoever missed out finds nothing left (`left == 0`).
+  - **Run (9 Dec night): `distribution` passed** (1 test, 26 min with the 3-minute hand-out wait).
+    The helpers then moved to `tests/common/distribution.rs` (file sizes); fmt and clippy
+    `-D warnings` on the scenarios are clean after the move. Not re-run after the move (no logic
+    changed).
+
 ## Update (2026-12-09, ~12:50 am Melbourne): second-phase plans pass in proposal-born projects (PR #453, merged 12:41 am, no reset)
 - **Bug:** in a space founded as a proposal (every public project since ADR 0059), an approved
   distribution or access plan never counted: `plans::approved` kept only the kinds the founding
@@ -589,6 +868,33 @@ frames under `project/*.dc.html`).
 - **Smoke:** live seed `/readyz` 200 and the UI 200 through the deploy; the guest feed loads.
 - **Gap (local seeds, since ADR 0128), fixed 9 Dec:** the dev founders couldn't log in on a fresh
   seed; the seed now creates their accounts at start (`SP_DEV_ACCOUNTS`).
+- **B6 on a local seed (390px, light and dark):** the wizard's "How is it shared?" step, the
+  review, and Take part's share card (before asking, then "You're number 1") all read well. Doing
+  it found a bug on main too: second-phase plans never passed in proposal-born projects. Fixed
+  in #453 (merged into this branch), after which the whole flow passes.
+- **Desktop Stripe polling (no reset):** Donate's Stripe link now names its fund
+  (`client_reference_id` = `<fund id>_<code>`); opening a project's Assets tab on a purchaser's
+  desktop records the paid Checkout Sessions for its funds once each (`native/src/stripe.rs`,
+  `services/stripeSync.ts`, ADR 0140). Checked: native unit tests (paid sessions with our
+  reference only; restricted keys only), clippy, UI check/lint/boundaries/sizes, the reference
+  round-trip. **Not checked:** a real Stripe account (the owner has none; a body's test-mode key
+  would do it on a desktop build).
+- Still to do before "launch": a Stripe test-mode run on a desktop build, and the owner's PC
+  checks (ADR 0128).
+
+## Update (2026-12-08, evening Melbourne): launch branch B2–B4 and B6 built (`claude/launch-dna`, not merged)
+- **B4 deactivation readers: coordinator-only, no reset after all.** `votes_at` is false from the
+  deactivation; the active count, `active_among` and the board drop the account; project tallies drop a
+  vote or rating cast after it (`Standing::before_leaving`); profiles say "Deactivated". Scenario: `board`
+  (`readers_leave_it_out`). Could ship to main on its own if wanted.
+- **B6 distribution rules (ADR 0141, reset):** `Plan.distribution` checked by the new `sp_distribution`
+  crate; `Claims` links; governance `claim_share` / `withdraw_share` / `distribution`; wizard step
+  "How is it shared?" and the Take part card (`features/projects/distribution`). Scenario
+  `distribution.rs` (lottery, same draw on every node). Not yet seen at 390px on a local seed.
+- Checks run: clippy (whole workspace), `npm run check`/`lint`, boundaries, sizes, `sp_distribution`
+  unit tests. Scenarios: see the latest run note below (board, governance, bot_reviews, distribution).
+- Still on the launch list: B7 (Stripe key sealed to purchasers), A3 "Getting it there", the
+  early-clone DuplicateCellId check on a local seed, then record hashes.
 
 ## Update (2026-12-08, ~6:30 pm Melbourne): private events borrow privately (PR #450, merged 6:25 pm, no reset)
 - A private event's public request says only "A private event" and names it by a SHA-256 of its

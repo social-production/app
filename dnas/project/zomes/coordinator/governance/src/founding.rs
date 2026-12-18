@@ -32,7 +32,8 @@ pub fn is_founding_plan(
     let Some(space) = get(space_scope::current()?, GetOptions::default())? else {
         return Ok(false);
     };
-    let after = at.as_micros() - space.action().timestamp().as_micros();
-    Ok(space.action().author() == author
+    let origin = migrate_origin::origin(&space);
+    let after = at.as_micros() - origin.time.as_micros();
+    Ok(&origin.author == author
         && (0..=sp_scope::NETWORK_SOFTWARE_FOUNDING_MICROS).contains(&after))
 }

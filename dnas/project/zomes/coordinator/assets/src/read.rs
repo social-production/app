@@ -40,7 +40,8 @@ pub fn records<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     base: impl Into<AnyLinkableHash>,
     link_type: LinkTypes,
 ) -> ExternResult<Vec<(ActionHash, AgentPubKey, Timestamp, T)>> {
-    let links = get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::Network)?;
+    let links =
+        migrate_origin::get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::Network)?;
     let mut out = Vec::new();
     for l in links {
         let Some(hash) = l.target.into_action_hash() else {
@@ -50,8 +51,8 @@ pub fn records<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
             continue;
         };
         if let Ok(Some(entry)) = record.entry().to_app_option::<T>() {
-            let a = record.action();
-            out.push((hash, a.author().clone(), a.timestamp(), entry));
+            let origin = migrate_origin::origin(&record);
+            out.push((hash, origin.author, origin.time, entry));
         }
     }
     out.sort_by(|a, b| a.0.cmp(&b.0));

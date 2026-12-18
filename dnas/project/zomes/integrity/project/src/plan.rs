@@ -38,6 +38,9 @@ pub struct Plan {
     /// leads it out of the Plan phase, one of `sp_service::MODES`; none for no requests.
     #[serde(default)]
     pub requests: Option<String>,
+    /// Distribution plans only (LAUNCH §6, ADR 0141): the rule members vote on with the plan.
+    #[serde(default)]
+    pub distribution: Option<crate::distribution::Distribution>,
 }
 
 /// web's `EventPlanScheduleInput`, in UTC wall time (ADR 0057).
@@ -79,6 +82,7 @@ pub struct Rating {
 pub fn check(plan: &Plan) -> Result<(), String> {
     check_event_fields(plan)?;
     check_requests(plan)?;
+    crate::distribution::check(plan)?;
     crate::place::check_optional(plan.place.as_deref(), plan.location.as_deref())?;
     check_plan(&PlanFields {
         title: &plan.title,
@@ -152,6 +156,8 @@ pub fn validate_rating(
     r: &Rating,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let origin = crate::create_origin(action, r)?;
+    let at = origin.time;
     let Some((plan, space)) = plan_with_space(&r.proposal)? else {
         return invalid("a rating must be on a plan");
     };
@@ -161,12 +167,7 @@ pub fn validate_rating(
     if r.rating.is_some_and(|v| !rating_ok(v)) {
         return invalid("a rating is 1 to 5");
     }
-    if !is_membership(
-        &r.membership,
-        action.author(),
-        Some(action.timestamp()),
-        Some(&space),
-    )? {
+    if !is_membership(&r.membership, &origin.author, Some(at), Some(&space))? {
         return invalid("only members can rate plans");
     }
     Ok(ValidateCallbackResult::Valid)

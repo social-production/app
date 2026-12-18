@@ -10,7 +10,10 @@ use std::path::Path;
 
 use anyhow::Context;
 
-const GENERATION: &str = "2026-11-16";
+// The launch reset starts clean (owner: the founders sign up first): the test network's hosted
+// accounts are not carried over. From then on, updates move data instead (ADR 0131), so this
+// stays as it is.
+const GENERATION: &str = "launch";
 
 /// Clear `data_dir` unless it already holds this generation's data.
 pub fn fresh_start_once(data_dir: &Path) -> anyhow::Result<()> {

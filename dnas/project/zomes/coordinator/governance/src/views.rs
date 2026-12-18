@@ -104,8 +104,8 @@ pub struct ProposalView {
     pub can_challenge: bool,
 }
 
-/// Every proposal except plans, links, software requests and asset decisions (they have their
-/// own boards), newest first.
+/// Every proposal except plans, links, software requests, asset decisions and batches (they
+/// have their own boards), newest first.
 pub fn list_proposals() -> ExternResult<Vec<ProposalView>> {
     listed(|k| {
         !matches!(
@@ -114,6 +114,8 @@ pub fn list_proposals() -> ExternResult<Vec<ProposalView>> {
                 | ProposalKind::Link(_)
                 | ProposalKind::Software(_)
                 | ProposalKind::Asset(_)
+                | ProposalKind::Batch(_)
+                | ProposalKind::Arrival(_)
         )
     })
 }
@@ -121,6 +123,11 @@ pub fn list_proposals() -> ExternResult<Vec<ProposalView>> {
 /// Asset decisions only (ADR 0136): the Assets tab and the fund and request sheets read them.
 pub fn asset_decisions() -> ExternResult<Vec<ProposalView>> {
     listed(|k| matches!(k, ProposalKind::Asset(_)))
+}
+
+/// Produced batches and arrival votes (ADR 0141, 0142): the stock card reads them.
+pub fn batch_decisions() -> ExternResult<Vec<ProposalView>> {
+    listed(|k| matches!(k, ProposalKind::Batch(_) | ProposalKind::Arrival(_)))
 }
 
 fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView>> {

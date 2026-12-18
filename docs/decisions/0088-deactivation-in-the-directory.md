@@ -30,8 +30,20 @@ can refuse a sign-in: a person's key works on any node, and the seed node will g
   action after a `CloseChain`, in every validator, at no cost per write (scanning the whole
   chain on every create would grow with the chain). Integrity accepts a `CloseChain` only right
   after the author's own `Deactivated` link, so a chain never closes without the record readers
-  look for. Project and conversation DNAs can't read the directory, so there readers ignore it
-  (above).
+  look for.
+- **Built (2026-12-08): the readers**, all coordinator code, so no reset. Project DNAs do read
+  the directory: each node asks its own directory cell (`full_standing_before`,
+  `active_among`, `weekly_active`), as it already did for paused accounts.
+  - `votes_at` is false from the deactivation on, so a later vote counts for nothing in the
+    directory and in every project recount; the standing view carries `deactivated`, and
+    profiles and people chips say "Deactivated".
+  - Project tallies also drop a vote or rating *cast* after the deactivation, even on a
+    proposal made before it (`Standing::before_leaving`, from `deactivated_since`).
+  - The rolling active count and `active_among` leave the account out from then on, so it
+    leaves quorum populations at once, not a week later.
+  - The moderator board replays a withdrawal at the deactivation, so a deactivated moderator
+    leaves the board.
+  - Conversation DNAs have no votes, so nothing there changes.
 - **Built (2026-11-13): signing in is refused by the closed chain itself.** Every sign-in (a
   browser through a gateway, or the desktop) grants the device a capability, a `CapGrant`
   written to the directory chain; after `CloseChain` that write fails for everyone, so no

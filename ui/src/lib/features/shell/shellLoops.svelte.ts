@@ -19,6 +19,7 @@ import { startBell } from './bellLoop.ts';
 import { settleBootSplash } from './bootSplash.ts';
 import { refuseIfDeactivated, showDeactivatedReason } from './deactivated.ts';
 import { startMyScopes } from './myScopesLoop.ts';
+import { startPhonePush } from './phonePushLoop.ts';
 
 /** Call from a component's script: registers the shell's effects for its lifetime. */
 export function startShellLoops(): void {
@@ -46,6 +47,10 @@ export function startShellLoops(): void {
   // The left rail lists the channels and communities you joined (ADR 0068).
   $effect(() => {
     if (signedIn()) return untrack(() => startMyScopes());
+  });
+  // The Android app's push token reaches the person's relays (ADR 0150).
+  $effect(() => {
+    if (signedIn()) return untrack(() => startPhonePush());
   });
   $effect(() => {
     const current = connection.current;

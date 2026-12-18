@@ -1,3 +1,4 @@
+import type { Pickup } from '#lib/domain/stock.ts';
 import { t } from '#lib/i18n/index.ts';
 import { roleSuggestedNotice, roleTakenNotice } from '#lib/services/pushNotices.ts';
 import { wallMicros } from '#lib/domain/zone.ts';
@@ -46,6 +47,8 @@ export class ActivitiesState {
   activities = $state<Activity[]>([]);
   names = $state<Record<string, string>>({});
   loaded = $state(false);
+  /** Opens the stock card's batch form (ADR 0141), once the distribution plan allows a method. */
+  produced = $state<(() => void) | null>(null);
   /** A role a non-member tapped Join on, waiting for "Join the project first?" (2026-12-15). */
   joinFirst = $state<{ activity: string; role: number } | null>(null);
   error = $state('');
@@ -53,7 +56,11 @@ export class ActivitiesState {
   /** The Activity phase's tab (ADR 0102): upcoming activities, or past ones. */
   showing = $state<'upcoming' | 'past'>('upcoming');
   /** A software project's Take part tab: its activities or its code (mockup B, 2026-12-02). */
-  pane = $state<'activities' | 'code' | 'requests'>('activities');
+  pane = $state<'activities' | 'code' | 'produced' | 'requests'>('activities');
+  /** Batches plus incoming deliveries, for the Produced tab's count. */
+  producedCount = $state(0);
+  /** Hand-out sessions' pick-up lines, keyed by activity id. */
+  pickups = $state<Record<string, Pickup>>({});
   busy = $state(false);
   form = $state<ActivityForm>(newActivityForm());
   selectedDay = $state('');

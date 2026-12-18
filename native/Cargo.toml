@@ -55,6 +55,9 @@ url2 = "0.0.6"
 # "Help the network" (ADR 0094): the same bootstrap server (and iroh relay) Railway runs.
 kitsune2_bootstrap_srv = "=0.5.2"
 tauri-plugin-updater = "2"
+# A push relay, when the group approved this desktop and gave it the keys (ADR 0150).
+push = { workspace = true }
+sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite"] }
 
 [lints]
 workspace = true

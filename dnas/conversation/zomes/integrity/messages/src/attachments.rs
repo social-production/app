@@ -25,7 +25,7 @@ pub fn validate_message_files(
         for chunk in &a.chunks {
             let signed = must_get_action(chunk.clone())?;
             if !is_type(signed.action(), UnitEntryTypes::Chunk)?
-                || signed.action().author() != author
+                || migrate_proof::author_of(chunk)? != *author
             {
                 return invalid("a message's files are parts its author wrote");
             }

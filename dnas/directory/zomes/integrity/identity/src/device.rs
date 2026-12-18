@@ -11,7 +11,8 @@ pub fn validate_create(
     if d.primary == d.device {
         return invalid("a device cannot link to itself");
     }
-    if action.author() != &d.primary && action.author() != &d.device {
+    let author = migrate_proof::entry_origin(action, migrate_proof::Kind::Create, d)?.author;
+    if author != d.primary && author != d.device {
         return invalid("only the two paired agents can write a device link");
     }
     Ok(ValidateCallbackResult::Valid)

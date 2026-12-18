@@ -6,6 +6,7 @@ license.workspace = true
 version.workspace = true
 
 [dependencies]
+migrate_origin = { workspace = true }
 hdk = { workspace = true }
 serde = { workspace = true }
 project_integrity = { workspace = true }

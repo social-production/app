@@ -13,8 +13,8 @@
   /**
    * The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu: Share (the
    * app's one share sheet), the person's standing (it opens the Trust sheet; the page shows no
-   * tag), and on someone else's profile Vouch for them and Mark as bot, with the old buttons'
-   * shield and robot. A row you can't use yet stays, greyed, with the reason under it.
+   * tag), and on someone else's profile Vouch for them, Mark as bot (the old buttons' shield and
+   * robot) and Block (ADR 0133). A row you can't use yet stays, greyed, with the reason under it.
    */
   interface Props {
     person: Person;
@@ -28,13 +28,16 @@
     onStanding: () => void;
     onVouch: () => void;
     onMark: () => void;
+    /** You blocked them (ADR 0133). */
+    blocked: boolean;
+    onBlock: () => void;
   }
 
   let p: Props = $props();
 
   let at = $state<{ x: number; y: number } | null>(null);
   const sheet = shareLink();
-  const name = $derived(p.person.profile?.name || 'them');
+  const name = $derived(p.person.profile?.name || t('them'));
 
   function share(): void {
     const path = resolve('/profile/[agent]', { agent: p.person.agent });
@@ -87,6 +90,13 @@
     const viewer = p.viewer;
     if (!p.own && viewer && viewer.standing.level !== 'Paused')
       list.push(vouchRow(viewer), markRow());
+    if (!p.own && viewer)
+      list.push({
+        label: p.blocked ? t('Unblock {name}', { name }) : t('Block {name}', { name }),
+        icon: 'block',
+        danger: !p.blocked,
+        onSelect: p.onBlock,
+      });
     return list;
   });
 </script>

@@ -3,6 +3,7 @@
 // notifications instead, so none of this runs there.
 import { gatewayApi } from './gateway.ts';
 import { loadSession } from './keys.ts';
+import { joinRelays } from './relays.ts';
 import { homeGateway, inNativeApp } from './nodes.ts';
 
 export interface PushChoices {
@@ -50,6 +51,8 @@ export async function turnPushOn(choices: PushChoices): Promise<boolean> {
     keys: { p256dh: string; auth: string };
   };
   await gatewayApi.pushSubscribe(gateway, { ...device, subscription: json, ...choices });
+  // The relays wake this browser even while its account sleeps on the seed (ADR 0150).
+  await joinRelays('web', JSON.stringify(json)).catch(() => 0);
   return true;
 }
 
@@ -81,7 +84,7 @@ async function signedIn() {
   return { gateway, device };
 }
 
-function fromBase64Url(text: string): Uint8Array<ArrayBuffer> {
+export function fromBase64Url(text: string): Uint8Array<ArrayBuffer> {
   const base64 = text.replace(/-/g, '+').replace(/_/g, '/');
   const raw = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
   return Uint8Array.from(raw, (c) => c.charCodeAt(0));

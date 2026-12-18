@@ -1,4 +1,5 @@
 import type { Avatar, Person, Profile, Standing, StandingLevel } from '#lib/domain/people.ts';
+import { cleanUsername } from '#lib/domain/handle.ts';
 import {
   callZome,
   hashToString,
@@ -15,6 +16,7 @@ interface StandingWire {
   founder: boolean;
   grant: ActionHash | null;
   vouchers: AgentPubKey[];
+  deactivated?: number | null;
 }
 
 export async function myAgent(): Promise<string> {
@@ -78,7 +80,7 @@ export interface ProfileInput {
 }
 
 export async function saveProfile(input: ProfileInput): Promise<void> {
-  await identity<ActionHash>('set_profile', input);
+  await identity<ActionHash>('set_profile', { ...input, name: cleanUsername(input.name) });
   people.clear();
 }
 
@@ -98,7 +100,12 @@ export async function founders(): Promise<{ name: string; agent: string }[]> {
 }
 
 function toStanding(wire: StandingWire): Standing {
-  return { level: wire.level, founder: wire.founder, vouchers: wire.vouchers.map(hashToString) };
+  return {
+    level: wire.level,
+    founder: wire.founder,
+    vouchers: wire.vouchers.map(hashToString),
+    deactivated: wire.deactivated != null,
+  };
 }
 
 export interface DeviceLink {

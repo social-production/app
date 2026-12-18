@@ -38,7 +38,7 @@ where
     T: TryFrom<SerializedBytes, Error = SerializedBytesError>,
 {
     let mut hashes = own_hashes(unit)?;
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(path(anchor)?, link)?,
         GetStrategy::default(),
     )?;
@@ -87,8 +87,8 @@ where
         {
             out.push(Found {
                 hash: record.action_address().clone(),
-                author: record.action().author().clone(),
-                at: record.action().timestamp(),
+                author: migrate_origin::author(&record),
+                at: migrate_origin::time(&record),
                 entry,
             });
         }

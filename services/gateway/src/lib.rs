@@ -37,6 +37,16 @@ pub async fn serve(
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
+    // The seed is the network's first push relay (ADR 0150).
+    let (fcm, apns) = node::relay_keys();
+    let relay =
+        push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?;
+    tracing::info!(platforms = ?relay.platforms(), "push relay");
+    tokio::spawn(node::relay_loop(
+        node.clone(),
+        config.happ_path.clone(),
+        Arc::new(relay),
+    ));
     let state = routes::AppState {
         store,
         pusher,
@@ -69,7 +79,6 @@ pub async fn serve(
         state.node.clone(),
         state.store.clone(),
         state.config.sleep_after_minutes,
-        state.config.push_sleep_after_days,
     ));
     let listener = tokio::net::TcpListener::bind(state.config.bind_addr).await?;
     let bound = listener.local_addr()?;
@@ -81,7 +90,8 @@ pub async fn serve(
     Ok(())
 }
 
-/// After start: compile the zomes, swap in new coordinators, then keep the archivist
+/// After start: compile the zomes, swap in new coordinators, move hosted accounts after an
+/// integrity change, then keep the archivist
 /// joining new projects and refreshing the feed index.
 async fn background(node: node::Node, happ: std::path::PathBuf) {
     let started = std::time::Instant::now();
@@ -95,6 +105,32 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
     match node.update_coordinators().await {
         Ok(cells) => tracing::info!(cells, "coordinators up to date"),
         Err(e) => tracing::warn!(error = %e, "coordinator update failed"),
+    }
+    // After an integrity change: hosted accounts move to the new network (ADR 0131).
+    match Box::pin(node.migrate_hosted(&happ)).await {
+        Ok(m) if m.accounts > 0 => tracing::info!(
+            accounts = m.accounts,
+            finished = m.finished,
+            moved = m.cells.moved,
+            waiting = m.cells.waiting,
+            refused = m.cells.refused,
+            carried = m.carried.moved,
+            "hosted accounts migrated"
+        ),
+        Ok(_) => {}
+        Err(e) => tracing::warn!(error = %e, "migration of hosted accounts failed"),
+    }
+    // And everything public, carried by the archivist for people who never come back (ADR 0146).
+    match Box::pin(node.carry_public(&happ)).await {
+        Ok(c) if c.moved > 0 || c.waiting > 0 || c.already > 0 => tracing::info!(
+            carried = c.moved,
+            already = c.already,
+            waiting = c.waiting,
+            refused = c.refused,
+            "public records carried"
+        ),
+        Ok(_) => {}
+        Err(e) => tracing::warn!(error = %e, "carrying public records failed"),
     }
     let mut last = usize::MAX;
     for round in 0_u64.. {
@@ -149,13 +185,13 @@ async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::
 }
 
 /// Every minute: browser accounts with no open page for a while sleep (ADR 0149).
-async fn sleep_idle(node: node::Node, store: store::Store, minutes: u32, push_days: u32) {
+async fn sleep_idle(node: node::Node, store: store::Store, minutes: u32) {
     if minutes == 0 {
         return;
     }
     loop {
         tokio::time::sleep(std::time::Duration::from_mins(1)).await;
-        match Box::pin(node.sleep_idle(&store, minutes, push_days)).await {
+        match Box::pin(node.sleep_idle(&store, minutes)).await {
             Ok(0) => {}
             Ok(slept) => tracing::info!(slept, minutes, "idle browser accounts put to sleep"),
             Err(e) => tracing::warn!(error = %e, "idle-account sweep failed"),

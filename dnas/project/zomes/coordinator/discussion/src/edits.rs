@@ -123,7 +123,7 @@ pub fn newest(
         let Some(record) = reads::record(&target)? else {
             continue;
         };
-        if Some(record.action().author()) != authors.get(&original) {
+        if Some(&migrate_origin::author(&record)) != authors.get(&original) {
             continue;
         }
         if let Some(message) = reads::decode(&record)? {
@@ -145,8 +145,8 @@ pub fn photos(message: ActionHash) -> ExternResult<Vec<Attachment>> {
     let tag = tag_of(&message);
     let query =
         LinkQuery::try_new(anchor()?, LinkTypes::ChatMessages)?.tag_prefix(LinkTag::new(tag));
-    let links = get_links(query, GetStrategy::default())?;
-    let authors = BTreeMap::from([(message.clone(), record.action().author().clone())]);
+    let links = migrate_origin::get_links(query, GetStrategy::default())?;
+    let authors = BTreeMap::from([(message.clone(), migrate_origin::author(&record))]);
     Ok(newest(&links, &authors)?
         .remove(&message)
         .map_or(original.attachments, |(edit, _)| edit.attachments))

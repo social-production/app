@@ -18,23 +18,23 @@
   import { tellActivity } from '../detail/phaseNotice.ts';
   import { ActivitiesState, stageOptions } from './activitiesState.svelte.ts';
   import type { DetailState } from '../detail/detailState.svelte.ts';
+  import StockCard from '../distribution/StockCard.svelte';
+  import ProducedAddDock from '../distribution/ProducedAddDock.svelte';
+  import { producedRequest } from '../distribution/openProduced.svelte.ts';
+  import JoinFirst from './JoinFirst.svelte';
   import PastSessions from './PastSessions.svelte';
+  import { takePartAdds } from './takePartAdds.ts';
   import CollectiveRequests from '../requests/CollectiveRequests.svelte';
   import { requestsDock } from '../requests/requestsDock.svelte.ts';
   import CodeAddDock from '../software/CodeAddDock.svelte';
   import SoftwarePanel from '../software/SoftwarePanel.svelte';
   import { openSoftwareLink } from '../software/softwareLink.ts';
   import SoftwareWizard from '../software/SoftwareWizard.svelte';
-  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
 
   import '#lib/components/styles/activities.css';
 
-  /**
-   * web's Activity phase (ProductiveLifecyclePhaseFive → ActivitySchedulingPanel): the calendar
-   * with Add activity, the composer, upcoming activities as agenda rows, and Past activity
-   * (check-ins and ratings). An event's (EventActivityPhase) marks its plan's days, takes
-   * activities only on them and only until the plan ends, from organizers when they run it.
-   */
+  /** web's Activity phase: calendar, composer, agenda, stock and Past activity. An event's marks
+   * its plan's days and takes activities only on them, until the plan ends. */
   let { detail, current }: { detail: DetailState; current: boolean } = $props();
 
   const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
@@ -97,15 +97,23 @@
     if (hit) reveal(hit.id);
   }
 
-  // A software project's Take part splits into Activities and Code, a collective service's
-  // into Activities and Requests (approved mockup, 2026-12-09), each with a count.
+  // A software project's Take part splits into Activities and Code, a collective service's into
+  // Activities and Requests (approved mockup, 2026-12-09), and a project whose distribution plan
+  // allows any method gains Produced (walkthrough, owner 9 Dec). Each counts.
   const openPrs = $derived(sw.governance?.pullRequests.filter(inProgress).length ?? 0);
-  const panes = $derived([
-    { value: 'activities' as const, label: t('Activities'), count: state.live.length },
-    software
-      ? { value: 'code' as const, label: t('Code'), count: openPrs }
-      : { value: 'requests' as const, label: t('Requests'), count: requestsDock.count },
-  ]);
+  const produce = $derived(!software && state.produced !== null);
+  const panes = $derived(
+    [
+      { value: 'activities' as const, label: t('Activities'), count: state.live.length },
+      software ? { value: 'code' as const, label: t('Code'), count: openPrs } : null,
+      collectiveService
+        ? { value: 'requests' as const, label: t('Requests'), count: requestsDock.count }
+        : null,
+      produce
+        ? { value: 'produced' as const, label: t('Produced'), count: state.producedCount }
+        : null,
+    ].filter((pane) => pane !== null),
+  );
   // A link to a pull request (or the wizard) opens the Code tab.
   $effect(() => {
     if (sw.activeId) state.pane = 'code';
@@ -117,7 +125,15 @@
   });
 
   /** Switching tabs never re-opens an activity opened before (owner, 2026-12-02). */
-  function pickPane(pane: 'activities' | 'code' | 'requests'): void {
+  // The Details tab's produce row and the pick-up lines open the Produced tab.
+  $effect(() => {
+    if (producedRequest.open && produce) {
+      producedRequest.open = false;
+      pickPane('produced');
+    }
+  });
+
+  function pickPane(pane: 'activities' | 'code' | 'produced' | 'requests'): void {
     state.pane = pane;
     state.highlighted = null;
   }
@@ -128,26 +144,16 @@
     document.getElementById(`activity-card-${id}`)?.scrollIntoView({ block: 'center' });
   }
 
-  // Everyone sees Join on a role; only members take one, so a non-member is asked to join
-  // the project first, and one tap does both (owner, 2026-12-15).
+  // A non-member who taps Join on a role is asked to join the project first (JoinFirst).
   function commit(activity: string, role: number | null): Promise<void> {
-    if (role !== null && me && project && !project.amMember) {
-      state.joinFirst = { activity, role };
-      return Promise.resolve();
-    }
-    return state.commit(activity, role);
-  }
-  async function joinThenTake(yes: boolean): Promise<void> {
-    const wanted = state.joinFirst;
-    state.joinFirst = null;
-    if (!yes || !wanted) return;
-    await detail.toggleJoin();
-    if (detail.project?.amMember) await state.commit(wanted.activity, wanted.role);
+    if (role === null || !me || !project || project.amMember) return state.commit(activity, role);
+    state.joinFirst = { activity, role };
+    return Promise.resolve();
   }
 </script>
 
 <section id="participation-activities" class="phase-surface activity-ui take-part-views">
-  {#if software || collectiveService}
+  {#if software || produce || collectiveService}
     <SegmentedChoice
       value={state.pane}
       ariaLabel={t('Take part')}
@@ -175,6 +181,12 @@
         </p>
       </div>
     {/if}
+  {:else if state.pane === 'produced' && produce}
+    <ProducedAddDock
+      {canCreate}
+      onActivity={() => (pickPane('activities'), state.openComposer(composerDay, planWindow))}
+      produced={project?.amMember ? state.produced : null}
+    />
   {:else if !(collectiveService && state.pane === 'requests')}
     <section class="scheduling-panel">
       <ActivityCalendar
@@ -189,19 +201,11 @@
         onActivity={focus}
         onCreate={() =>
           state.composing ? (state.composing = false) : state.openComposer(composerDay, planWindow)}
-        adds={software && sw.governance?.canPropose
-          ? [
-              {
-                id: 'pull-request',
-                glyph: '⑂',
-                label: t('Pull request'),
-                detail: t('Propose a change to the code for members to vote on.'),
-                onSelect: () => sw.open('create-pr'),
-              },
-            ]
-          : collectiveService
-            ? requestsDock.adds
-            : undefined}
+        adds={takePartAdds(
+          software && sw.governance?.canPropose ? () => sw.open('create-pr') : null,
+          project?.amMember ? state.produced : null,
+          collectiveService ? requestsDock.adds : [],
+        )}
       />
       <section class="card-rail-section live-section">
         {#if state.error && !state.composing}
@@ -232,11 +236,29 @@
             onSuggest={state.suggest}
             onDecline={state.decline}
             searchPeople={state.searchPeople}
+            pickupOf={(a) => state.pickups[a.id] ?? null}
+            onPickup={() => pickPane('produced')}
           />
         {/if}
       </section>
       <PastSessions {state} {detail} {stages} {me} />
     </section>
+  {/if}
+  {#if !software}
+    <!-- Always mounted so the + menu knows whether the plan allows sharing; shown on Produced. -->
+    <div class="produced-pane" hidden={!(produce && state.pane === 'produced')}>
+      <StockCard
+        here={{
+          id: detail.id,
+          seed: project?.networkSeed ?? '',
+          name: project?.charter?.title ?? '',
+        }}
+        register={(open) => (state.produced = open)}
+        onDropOff={() => state.openComposer(composerDay, planWindow)}
+        changes={state.activities.length}
+        onCount={(n, ups) => ((state.producedCount = n), (state.pickups = ups))}
+      />
+    </div>
   {/if}
   {#if collectiveService}
     <CollectiveRequests
@@ -268,10 +290,4 @@
   {/if}
 </section>
 
-<ConfirmDialog
-  open={!!state.joinFirst}
-  title={t('Join {name} first?', { name: project?.charter?.title ?? t('this project') })}
-  body={t('Only members take roles. You can leave any time.')}
-  confirmLabel={t('Join and take the role')}
-  onSettle={(yes) => void joinThenTake(yes)}
-/>
+<JoinFirst {state} {detail} />

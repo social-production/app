@@ -84,6 +84,19 @@ export function donationCode(random: () => number = Math.random): string {
   return Array.from({ length: 6 }, () => letters[Math.floor(random() * letters.length)]).join('');
 }
 
+/** What a Stripe payment carries (ADR 0140): the fund it's for and the donor's code, so a
+ * purchaser's desktop can record it against that fund. Stripe allows letters, digits, `-` and
+ * `_`, which is all a fund id and a code use. */
+export function stripeReference(fund: string, code: string): string {
+  return `${fund}_${code}`;
+}
+
+/** The fund and code in a Stripe payment's reference, or null if it isn't one of ours. */
+export function parseStripeReference(ref: string): { fund: string; code: string } | null {
+  const m = /^([A-Za-z0-9_-]+)_([A-Z2-9]{6})$/.exec(ref);
+  return m?.[1] && m[2] ? { fund: m[1], code: m[2] } : null;
+}
+
 /** A Stripe payment link with the code as its `client_reference_id`; other links unchanged. */
 export function withReference(url: string, code: string): string {
   if (!STRIPE.test(url)) return url;

@@ -214,7 +214,7 @@
     {#if caption}
       <div class="caption-block" class:caption-bubble={photos.length > 0}>
         <p>
-          {#each bodyParts(message.body) as part, i (i)}
+          {#each bodyParts(message.body, (n) => !!mentionAgent?.(n)) as part, i (i)}
             {#if part.mention}
               {@const agent = mentionAgent?.(part.mention)}
               {#if agent}

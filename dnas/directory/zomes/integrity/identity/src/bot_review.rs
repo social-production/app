@@ -20,10 +20,11 @@ pub fn validate_create_link(
 ) -> ExternResult<ValidateCallbackResult> {
     let account = action.base_address.clone().into_agent_pub_key();
     let who = action.target_address.clone().into_agent_pub_key();
-    if who.as_ref() != Some(action.author()) {
+    let author = migrate_proof::link_origin(action)?.author;
+    if who.as_ref() != Some(&author) {
         return invalid("bot marks and review votes are written as yourself");
     }
-    let own = account.as_ref() == Some(action.author());
+    let own = account.as_ref() == Some(&author);
     match link_type {
         LinkTypes::ReReviews if own && action.tag.0.is_empty() => Ok(ValidateCallbackResult::Valid),
         LinkTypes::ReReviews => invalid("only the account itself asks for a re-review"),

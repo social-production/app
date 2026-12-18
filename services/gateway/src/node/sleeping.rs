@@ -3,8 +3,8 @@
 //! not. An open page says so every few minutes (`/session/alive`); an account not heard from for
 //! `SLEEP_AFTER_MINUTES` is disabled. Nothing is deleted and its records stay on the network,
 //! as with a closed phone app. The next sign-in, resume or `alive` enables it again.
-//! Accounts with push on stay awake (the seed hears their notices for them) until
-//! `PUSH_SLEEP_AFTER_DAYS` without an open page.
+//! Accounts with push on sleep too: senders also send each notice to the person's push relays
+//! (ADR 0150), which wake the browser without the account running here.
 
 use holo_hash::AgentPubKeyB64;
 use holochain::conductor::api::AdminRequest;
@@ -15,24 +15,11 @@ use super::Node;
 use crate::store::Store;
 
 impl Node {
-    /// Disable the apps of accounts nobody has had open for `minutes` (or `push_days`, for
-    /// accounts with push on); returns how many went to sleep.
-    pub async fn sleep_idle(
-        &self,
-        store: &Store,
-        minutes: u32,
-        push_days: u32,
-    ) -> anyhow::Result<usize> {
+    /// Disable the apps of accounts nobody has had open for `minutes`; returns how many slept.
+    pub async fn sleep_idle(&self, store: &Store, minutes: u32) -> anyhow::Result<usize> {
         let now = unix_now();
-        let push_cutoff = now - i64::from(push_days) * 24 * 3600;
-        let pushers = store.push_agents().await?;
-        let push_idle: std::collections::HashSet<String> =
-            store.idle_since(push_cutoff).await?.into_iter().collect();
         let mut slept = 0;
         for agent in store.idle_since(now - i64::from(minutes) * 60).await? {
-            if pushers.contains(&agent) && !push_idle.contains(&agent) {
-                continue;
-            }
             let Ok(key) = AgentPubKeyB64::from_b64_str(&agent) else {
                 continue;
             };

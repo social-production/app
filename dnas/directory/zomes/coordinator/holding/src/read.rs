@@ -34,6 +34,8 @@ pub struct BodyView {
     pub project: Option<ActionHash>,
     /// How to pay it, only while it is approved or in grace (ADR 0139).
     pub pay: Option<String>,
+    /// The insurance line now (LAUNCH A4), shown whatever its standing.
+    pub insurance: Option<String>,
 }
 
 /// The purchaser list now and the change it comes from (`None`: the body itself).
@@ -45,12 +47,13 @@ pub struct Tip {
     pub ever: Vec<AgentPubKey>,
     /// The payment details now (ADR 0139).
     pub pay: Option<String>,
+    pub insurance: Option<String>,
 }
 
 pub fn all() -> ExternResult<Vec<BodyView>> {
     let path = Path::from(BODIES_PATH).path_entry_hash()?;
     let mut out = Vec::new();
-    for link in get_links(
+    for link in migrate_origin::get_links(
         LinkQuery::try_new(path, LinkTypes::Bodies)?,
         GetStrategy::Network,
     )? {
@@ -69,8 +72,9 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
     let tip = tip_of(id, body.clone(), founder)?;
     // The record's first details may be stale; the purchaser chain carries the current ones.
     body.pay = None;
+    body.insurance = None;
     let now = sys_time()?.as_micros();
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyMarks)?,
         GetStrategy::Network,
     )?;
@@ -106,6 +110,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         my_mark,
         project,
         pay,
+        insurance: tip.insurance,
     }))
 }
 
@@ -142,8 +147,8 @@ fn body(id: &ActionHash) -> ExternResult<Option<(HoldingBody, AgentPubKey, Times
         .entry()
         .to_app_option()
         .map_err(|e| guest_error(e.to_string()))?;
-    let action = record.action();
-    Ok(body.map(|b| (b, action.author().clone(), action.timestamp())))
+    let origin = migrate_origin::origin(&record);
+    Ok(body.map(|b| (b, origin.author, origin.time)))
 }
 
 /// Every mark on the body by its own marker, while their votes counted (not found to be a
@@ -187,7 +192,7 @@ pub fn purchasers(id: &ActionHash) -> ExternResult<Tip> {
 
 /// The purchaser chain's tip, from a body already read.
 fn tip_of(id: &ActionHash, b: HoldingBody, founder: AgentPubKey) -> ExternResult<Tip> {
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(id.clone(), LinkTypes::BodyPurchasers)?,
         GetStrategy::Network,
     )?;
@@ -200,7 +205,7 @@ fn tip_of(id: &ActionHash, b: HoldingBody, founder: AgentPubKey) -> ExternResult
             continue;
         };
         if let Ok(Some(p)) = record.entry().to_app_option::<Purchasers>() {
-            changes.push((record.action().timestamp(), hash, p));
+            changes.push((migrate_origin::time(&record), hash, p));
         }
     }
     changes.sort_by_key(|(t, _, _)| *t);
@@ -210,6 +215,7 @@ fn tip_of(id: &ActionHash, b: HoldingBody, founder: AgentPubKey) -> ExternResult
         ever: vec![founder.clone()],
         founder,
         pay: b.pay,
+        insurance: b.insurance,
     };
     while let Some((_, hash, p)) = changes.iter().find(|(_, _, p)| p.prev == tip.at) {
         let mut ever = std::mem::take(&mut tip.ever);
@@ -226,6 +232,7 @@ fn tip_of(id: &ActionHash, b: HoldingBody, founder: AgentPubKey) -> ExternResult
             purchasers: p.purchasers.clone(),
             ever,
             pay: p.pay.clone(),
+            insurance: p.insurance.clone(),
         };
     }
     Ok(tip)

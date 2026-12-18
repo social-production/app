@@ -12,6 +12,8 @@
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
   import HoldingMoney from './HoldingMoney.svelte';
+  import HoldingInsurance from './HoldingInsurance.svelte';
+  import HoldingKey from './HoldingKey.svelte';
   import HoldingPay from './HoldingPay.svelte';
   import HoldingPurchasers from './HoldingPurchasers.svelte';
 
@@ -145,10 +147,12 @@
           {/if}
         </dd>
       </div>
+      <HoldingInsurance {body} purchaser={!!purchaser} onChanged={load} />
     </dl>
 
     <HoldingPurchasers {body} {me} {purchases} onChanged={load} />
     <HoldingPay {body} purchaser={!!purchaser} onChanged={load} />
+    {#if purchaser}<HoldingKey {body} />{/if}
 
     <h2>{t('Commons management')}</h2>
     {#if body.project}

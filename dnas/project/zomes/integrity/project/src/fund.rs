@@ -71,7 +71,9 @@ pub fn validate_fund(
     f: &Fund,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let created = action.timestamp().as_micros();
+    let origin = crate::create_origin(action, f)?;
+    let at = origin.time;
+    let created = at.as_micros();
     if let Err(reason) = sp_asset::fund::check(f.total, created, f.deadline.as_micros()) {
         return invalid(&reason);
     }
@@ -87,8 +89,8 @@ pub fn validate_fund(
     if charter_at(&f.space)?.is_none() || charter_at(&f.manager)?.is_none() {
         return invalid("a fund is raised by a space for a manager space");
     }
-    let at = Some(action.timestamp());
-    if !is_membership(&f.membership, action.author(), at, Some(&f.space))? {
+    let at = Some(at);
+    if !is_membership(&f.membership, &origin.author, at, Some(&f.space))? {
         return invalid("only members start a fund");
     }
     Ok(ValidateCallbackResult::Valid)

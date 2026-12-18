@@ -24,6 +24,7 @@
 
   import PlanPlace from './PlanPlace.svelte';
   import PlanStagesEditor from './PlanStagesEditor.svelte';
+  import ShareRuleStep from './ShareRuleStep.svelte';
 
   /**
    * The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's
@@ -136,6 +137,8 @@
         placeholder={t('Who receives what this project makes?')}></textarea>
     </label>
   </div>
+{:else if step.id === 'distribution-rule'}
+  <ShareRuleStep bind:share={form.share} />
 {:else if step.id === 'requests'}
   <ChoiceRows
     value={form.requests}

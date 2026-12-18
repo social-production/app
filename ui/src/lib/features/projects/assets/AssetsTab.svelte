@@ -12,6 +12,7 @@
     type AssetItem,
     type AssetRequestItem,
     type FundItem,
+    type Getting,
   } from '#lib/domain/assets.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
@@ -19,6 +20,7 @@
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getHoldingBody, openPayment } from '#lib/services/holding.ts';
+  import { syncStripe } from '#lib/services/stripeSync.ts';
 
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
@@ -71,7 +73,16 @@
     );
   });
   let reload = $state(0);
-
+  // A purchaser's desktop records the body's paid Stripe donations, once a visit (ADR 0140).
+  let synced = '';
+  $effect(() => {
+    if (!loaded || !buyFor.size || synced === project.id) return;
+    synced = project.id;
+    syncStripe(project.id, funds, buyFor).then(
+      (n) => (n ? reload++ : 0),
+      () => undefined,
+    );
+  });
   const manager = $derived(charter.subtype === 'asset-management');
 
   $effect(() => {
@@ -119,6 +130,14 @@
   );
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
+  let fundFor = $state<{ title: string; keeper?: string; useUp?: boolean }>({ title: '' });
+  /** A request that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
+  const requested = (getting: Getting, what: string, keeper: string) =>
+    getting === 'Fund'
+      ? ((fundFor = { title: t('Delivery of {what}', { what }), keeper, useUp: true }),
+        (sheet = 'fund'),
+        reload++)
+      : done();
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -128,7 +147,6 @@
     <SkeletonRows count={3} />
   {:else}
     {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
-
     {#if manager}
       <h2>{t('Requests waiting for a vote · {n}', { n: waiting.length })}</h2>
       {#if waiting.length}
@@ -136,7 +154,6 @@
       {:else}
         <p class="assets-soft">{t('No requests are waiting for a vote.')}</p>
       {/if}
-
       {#if lent.length}
         <h2>{t('Lent out · {n}', { n: lent.length })}</h2>
         <RequestRows
@@ -251,7 +268,7 @@
     hidden={isPrivateSeed(project.id)}
     spaceTitle={charter.title}
     onClose={close}
-    onDone={done}
+    onDone={requested}
   />
 {:else}
   <RecordGiftSheet open={sheet === 'gift'} space={project.id} onClose={close} onDone={done} />
@@ -261,6 +278,7 @@
   space={project.id}
   spaceTitle={charter.title}
   isManager={manager}
+  prefill={fundFor}
   onClose={close}
   onDone={done}
 />

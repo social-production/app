@@ -114,8 +114,28 @@ pub async fn open(
             if restore && !moved && state.node.people.knows(&agent).await == Some(false) {
                 return Err(ApiError(StatusCode::NOT_FOUND, NO_ACCOUNT.into()));
             }
-            Box::pin(session(&state, &headers, &agent, &req.signing_key, restore)).await
+            let signup = req.mode == OpenMode::Signup;
+            let opened =
+                Box::pin(session(&state, &headers, &agent, &req.signing_key, restore)).await?;
+            if signup {
+                founding_seat(&state, &agent).await;
+            }
+            Ok(opened)
         }
+    }
+}
+
+/// The first accounts signed up here become founders, while seats are left (ADR 0135). On
+/// networks without seats the directory just says no; a failure here never fails the sign-up.
+async fn founding_seat(state: &AppState, agent: &str) {
+    let Ok(key) = AgentPubKeyB64::from_b64_str(agent) else {
+        return;
+    };
+    let happ = &state.config.happ_path;
+    match Box::pin(state.node.give_founding_seat(happ, key.into())).await {
+        Ok(true) => tracing::info!("gave a founding seat to a new account"),
+        Ok(false) => {}
+        Err(e) => tracing::warn!("founding seat not given: {e:#}"),
     }
 }
 

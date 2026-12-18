@@ -115,7 +115,7 @@ pub fn clone_space() -> ExternResult<Option<ActionHash>> {
     if let Some(first) = own.first() {
         return Ok(Some(first.action_address().clone()));
     }
-    let mut found = get_links(
+    let mut found = migrate_origin::get_links(
         LinkQuery::try_new(
             Path::from(CHARTER).path_entry_hash()?,
             LinkTypes::ProjectCharter,
@@ -168,7 +168,7 @@ fn record_active() {
 pub fn active_in(hour: i64) -> ExternResult<Vec<ActionHash>> {
     let bucket = Path::from(format!("recent.{hour}")).path_entry_hash()?;
     let mut out: Vec<ActionHash> = Vec::new();
-    for link in get_links(
+    for link in migrate_origin::get_links(
         LinkQuery::try_new(bucket, LinkTypes::Recent)?,
         GetStrategy::default(),
     )? {

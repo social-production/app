@@ -1,5 +1,6 @@
 import { t } from '#lib/i18n/index.ts';
 import {
+  inActivityPhase,
   railItems,
   type RailItem,
   type RailLink,
@@ -12,6 +13,7 @@ import type { VoteChoice } from '#lib/domain/governance.ts';
 import type { SideStatus } from '#lib/domain/links.ts';
 import type { CharterMode, ProjectCard } from '#lib/domain/projects.ts';
 import { scopeTag } from '#lib/domain/scopes.ts';
+import { pickups, type Pickup } from '#lib/domain/stock.ts';
 import { isSoftwareProject } from '#lib/domain/software.ts';
 import {
   callCell,
@@ -30,6 +32,7 @@ import { namesOf, myAgent } from './people.ts';
 import { feed, listingTitle, myProjectSeeds } from './projects.ts';
 import { myScopes } from './scopes.ts';
 import { myServiceRequests } from './serviceRequests.ts';
+import { listStock } from './stock.ts';
 import { loadSoftware } from './software.ts';
 
 /** The part of `get_project` the rail reads. */
@@ -102,9 +105,13 @@ export async function myActivityRail(): Promise<{ items: RailItem[]; history: Ra
   // Each card shows its space's picture and kind (a meetup, not an event; owner, 2026-11-25).
   const art = new Map(projects.map((p) => [p.seed, { subtype: p.subtype, picture: p.picture }]));
   const withArt = (i: RailItem): RailItem => ({ ...i, ...art.get(i.seed) });
+  const ups = await railPickups(projects, me);
   return {
     items: [
-      ...railItems(projects, now),
+      ...railItems(projects, now).map((i) => {
+        const up = ups[i.activityId ?? ''];
+        return up ? { ...i, pickup: up } : i;
+      }),
       ...helpRailItems(projects, openHelp, me, now),
       ...requests,
     ].map(withArt),
@@ -112,6 +119,13 @@ export async function myActivityRail(): Promise<{ items: RailItem[]; history: Ra
       .sort((a, b) => b.createdAt - a.createdAt)
       .map(withArt),
   };
+}
+
+/** Hand-out sessions' pick-up lines (what's handed out, your place) in Activity-phase projects. */
+async function railPickups(projects: RailProject[], me: string): Promise<Record<string, Pickup>> {
+  const busy = projects.filter((p) => inActivityPhase(p) && p.activities.length > 0);
+  const stocks = await Promise.all(busy.map((p) => listStock({ seed: p.seed }).catch(() => [])));
+  return Object.assign({}, ...stocks.map((items) => pickups(items, me)));
 }
 
 /**

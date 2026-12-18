@@ -63,6 +63,14 @@ async fn one_round(
     let (calls, cells) = Box::pin(crate::archivist::open(&runtime)).await?;
     if !SERVING.swap(true, Ordering::Relaxed) {
         crate::relay::serve(calls.clone(), cells.directory.clone(), indexes);
+        #[cfg(desktop)]
+        if let Ok(dir) = handle.path().app_data_dir() {
+            crate::push_relay::serve(
+                calls.clone(),
+                cells.directory.clone(),
+                dir.join("holochain"),
+            );
+        }
     }
     let count = Box::pin(archive::archive_round(
         &calls,

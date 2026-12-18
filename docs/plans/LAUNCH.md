@@ -14,11 +14,16 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 2. Donating inside the app (ADR 0140, proposed). The donor pays the body's own Stripe link in an
    in-app window, and a purchaser's desktop confirms it with a read-only key. No reset.
    Payment options per body (Stripe, PayPal, another page, bank details; the donor sees
-   whichever the body set up): done (#447). Still to build: the in-app window and auto-confirm.
+   whichever the body set up): done (#447). In-app window: done (#449). Auto-confirm: built on
+   `claude/launch-dna` (sealed key B7, desktop polling); not yet tried with a real Stripe account.
 3. Getting it there: collect, delivery, or fund the delivery, on a request (board "Request").
-   **Reset.**
+   **Reset.** Built on `claude/launch-dna`: `AssetRequest.getting` (`Collect`, `Delivery`,
+   `Fund`), the sheet's three-way choice, the rows' label, and "Fund it" going straight on to
+   Start a fund for the delivery.
 4. A body's page: how many purchases each purchaser made: done (`claude/assets-polish`).
-   Its insurance line needs a new body field: **Reset** (B7).
+   Its insurance line needs a new body field: **Reset**. Built on `claude/launch-dna`:
+   `insurance` on the body and each purchaser change (carried like `pay`),
+   `set_holding_insurance`, and the Details row with a purchaser's Change.
 5. Asset names for borrowers on a project's Assets tab: done (`claude/assets-polish`).
 6. Private events borrowing assets: done (#450, 8 Dec).
 7. Russian for the rest of the asset screens: done (`claude/assets-polish`).
@@ -27,15 +32,23 @@ The whole list, in build order. **Reset** = needs an integrity change, so it shi
 **B. The launch reset (`claude/launch-dna`, merge only when the owner says "launch")**
 1. Founding seats: the first two accounts become founders, and no founders are written into the
    code. Built; hashes recorded.
-2. Blocking a person: the private `Block` entry (ADR 0133). **Reset.**
-3. Chats check the invitation when someone joins (D5 gap 1). **Reset.**
-4. Deactivation's reader rules (D2). **Reset.**
+2. Blocking a person: the private `Block` entry (ADR 0133). **Reset.** Built on `claude/launch-dna`
+   (entry, `block`/`unblock`/`my_blocks`, folding in chats, comments and feeds, Settings list).
+3. Chats check the invitation when someone joins (D5 gap 1). **Reset.** Built on `claude/launch-dna`:
+   a signed `Admission` is the chat's membrane proof (SEEDLESS D5).
+4. Deactivation's reader rules (D2). Built on `claude/launch-dna`, and **no reset after all**: the
+   readers are coordinator code (directory standing, the active count, the board, project tallies).
 5. The test `wipe` markers go. Done on the branch.
 6. Distribution rules in the Distribution plan: first come, lottery, equal shares, open commons,
-   rotation (§6; mockup approved). **Reset** if the rule is integrity data.
-7. Anything else that needs a reset: A3, a holding body's insurance line (A4), and any asset
-   fields found missing while building A.
-8. After it: the owner and their wife sign up first. Then reseed the dev network only, never live
+   rotation (§6; mockup approved). **Reset.** Built on `claude/launch-dna` (ADR 0141): the rule
+   in the plan, `Claims` links, the shared draw, the wizard step and the Take part card.
+7. The body's Stripe read-only key, sealed to each purchaser and held by every full node
+   (ADR 0140 item 3), so payment confirmation doesn't depend on the seed. **Reset.** Built on
+   `claude/launch-dna`: `BodyKeys` links, set/open/reshare, the body page's Payment key section
+   (desktop only). The desktop's Stripe polling comes after, with no reset.
+8. Anything else that needs a reset: A3 and A4 are built; add any asset fields found missing
+   while building A.
+9. After it: the owner and their wife sign up first. Then reseed the dev network only, never live
    (no demo data on the real network).
 
 **C. Before inviting the group (§7)**
@@ -116,7 +129,7 @@ Every change below needs a reset anyway, so they ship together, once:
 - The test founders (whose phrases are public in the repo) go; the first two accounts become
   founders instead.
 - Chats check the invitation when someone joins (D5 gap 1).
-- Deactivation's reader rules (D2).
+- ~~Deactivation's reader rules (D2)~~: coordinator-only in the end, built on the branch.
 - Blocking's private `Block` entry (ADR 0133), if the owner approves it.
 - The `wipe` marker in the three dna.yaml files goes.
 - Distribution rules (section 6), if their records are integrity data.
@@ -168,6 +181,19 @@ Owner's rules (2 Dec):
 - **Mockup approved (owner, 2 Dec):** https://claude.ai/artifact/BrhGTeMNNDexmZVQLzaHLB. The rule is
   part of the Distribution plan members vote on; the lottery's draw is seeded from the hash of all
   entries, so every member's app gets the same winners; rotation puts last time's misses first.
+- **Hand-outs (owner, 9 Dec):** the rule is agreed in the Distribution Plan phase; people join
+  a standing interest list whenever they like; each hand-out (an activity on a stage of the
+  distribution plan) serves the list by the rule. Whoever took a role at the hand-out, or the
+  receiver, ticks people off (with how much they took), which takes them off the list; the other
+  side can dispute a tick. A lottery and equal shares take walk-ups for whatever is spare. It
+  sits under the Activity calendar. Leaving the list asks first (ADR 0141).
+- **Produced batches (owner, 9 Dec; ADR 0142):** the plan only ticks the methods a project may
+  use (the five above plus deliver to other projects). During Activity any member registers what
+  was made from the + menu (photo, amount and unit, optional use-by, one of the plan's methods);
+  members confirm it by vote. Each batch is its own dated item with its own list and draw. Past
+  use-by is flagged until a member checks it. A delivery names the receiving project and goes by
+  a drop-off activity or a delivery service; it stays "On the way" in both projects until members
+  there vote it arrived. Registering more of something already in stock moves the people still waiting onto the new batch. Mockup: https://claude.ai/artifact/PiqPLUvdbgAaMU2iz7i2Jq.
 
 **What can be distributed today (owner, 2 Dec).** Asset holding and tracking don't exist yet: a
 project can't hold money or means of production, so there is no way to fund inputs. Until that

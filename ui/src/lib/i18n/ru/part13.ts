@@ -111,5 +111,6 @@ export const part13: Record<string, Entry> = {
   'Use-value and exchange-value': 'Потребительная и меновая стоимость',
   'Used for the Region feed and the map.': 'Используется для ленты «Регион» и карты.',
   Username: 'Имя пользователя',
-  'Username cannot contain spaces': 'Имя пользователя не может содержать пробелы',
+  "Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - _ ' . between words. Start and end with a letter or number.":
+    "От 2 до 32 символов: буквы любого алфавита, цифры, одиночные пробелы и - _ ' . между словами. В начале и в конце — буква или цифра.",
 };

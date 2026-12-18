@@ -14,21 +14,18 @@ pub fn validate(
     c: &Challenge,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let origin = crate::create_origin(action, c)?;
+    let at = origin.time;
     let record = must_get_valid_record(c.proposal.clone())?;
     let Some(EntryTypes::Proposal(proposal)) = crate::typed_entry(&record)? else {
         return invalid("a challenge must be on a proposal");
     };
-    let proposed_at = record.action().timestamp();
-    if action.timestamp() < proposed_at {
+    let proposed_at = migrate_proof::record_time(&record)?;
+    if at < proposed_at {
         return invalid("a challenge comes after its proposal");
     }
     let space = Some(&proposal.space);
-    if !is_membership(
-        &c.membership,
-        action.author(),
-        Some(action.timestamp()),
-        space,
-    )? {
+    if !is_membership(&c.membership, &origin.author, Some(at), space)? {
         return invalid("only members can challenge a count");
     }
     if c.omitted.is_empty() || c.omitted.len() > SNAPSHOT_MAX {
@@ -37,7 +34,7 @@ pub fn validate(
     let counted = authors(&proposal.members)?;
     let mut named = BTreeSet::new();
     for hash in &c.omitted {
-        let member = must_get_action(hash.clone())?.action().author().clone();
+        let member = migrate_proof::action_author(must_get_action(hash.clone())?.action())?;
         let fresh = !counted.contains(&member) && named.insert(member.clone());
         if !fresh || !is_membership(hash, &member, Some(proposed_at), space)? {
             return invalid(
@@ -51,7 +48,7 @@ pub fn validate(
 fn authors(hashes: &[ActionHash]) -> ExternResult<BTreeSet<AgentPubKey>> {
     hashes
         .iter()
-        .map(|h| Ok(must_get_action(h.clone())?.action().author().clone()))
+        .map(|h| migrate_proof::action_author(must_get_action(h.clone())?.action()))
         .collect()
 }
 
@@ -69,14 +66,16 @@ pub fn added(
         let Some(EntryTypes::Challenge(c)) = crate::typed_entry(&record)? else {
             return Ok(Err("an outcome cites only challenges as challenges"));
         };
-        let late = record.action().timestamp() > outcome_at;
+        let late = migrate_proof::record_time(&record)? > outcome_at;
         if &c.proposal != proposal || late || !seen.insert(hash.clone()) {
             return Ok(Err(
                 "an outcome cites each earlier challenge on its proposal once",
             ));
         }
         for omitted in &c.omitted {
-            members.insert(must_get_action(omitted.clone())?.action().author().clone());
+            members.insert(migrate_proof::action_author(
+                must_get_action(omitted.clone())?.action(),
+            )?);
         }
     }
     Ok(Ok(members.len()))

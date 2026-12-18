@@ -73,14 +73,14 @@ pub fn get(id: ActionHash) -> ExternResult<Option<FeedbackView>> {
     let votes = newest_votes(&id)?;
     let count =
         |dir| u32::try_from(votes.values().filter(|(d, _)| *d == dir).count()).unwrap_or(u32::MAX);
-    let created_at = record.action().timestamp();
+    let created_at = migrate_origin::time(&record);
     let comments = crate::feedback_comments::count(id.clone())?;
     Ok(Some(FeedbackView {
         id,
         kind: item.kind,
         title: item.title,
         description: item.description,
-        author: record.action().author().clone(),
+        author: migrate_origin::author(&record),
         created_at,
         upvotes: count(VoteDirection::Up),
         downvotes: count(VoteDirection::Down),
@@ -147,7 +147,7 @@ fn own_vote_links(id: &ActionHash) -> ExternResult<Vec<(ActionHash, LinkTag, Tim
                     Some((
                         r.action_address().clone(),
                         c.tag.clone(),
-                        r.action().timestamp(),
+                        migrate_origin::time(r),
                     ))
                 }
                 _ => None,

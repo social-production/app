@@ -8,6 +8,7 @@ export {
   type AccountStep,
 } from './account.ts';
 export {
+  admitWith,
   clonedSeeds,
   commonsCell,
   conversationCell,
@@ -48,13 +49,17 @@ export {
 } from './linking.ts';
 export { inNativeApp } from './nodes.ts';
 export { openPaymentWindow } from './payWindow.ts';
+export { stripePaid, type StripePaid } from './stripe.ts';
 export {
   checkUpdate,
   deviceStorage,
   helpNetworkState,
   installUpdate,
+  applyPushRelay,
   networkServers,
+  pushRelayState,
   resetNetworkServer,
+  setPushRelayKeys,
   saveNetworkServer,
   setDeviceStorage,
   setHelpNetwork,
@@ -63,11 +68,20 @@ export {
   type HelpState,
   type NetworkServer,
   type NetworkServers,
+  type PushRelayState,
   type UpdateState,
 } from './servers.ts';
 export { acceptSignals, onSignal, sendSignal } from './signals.ts';
 export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';
 export { osNotificationsAllowed, osNotify } from './osNotify.ts';
+export {
+  askPhoneNotifications,
+  phonePush,
+  registerPhone,
+  takePhoneLink,
+  usePhonePush,
+  type PhonePush,
+} from './phonePush.ts';
 export {
   pushIsOn,
   pushSupported,

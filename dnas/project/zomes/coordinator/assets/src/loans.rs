@@ -59,7 +59,7 @@ fn read(
     base: impl Into<AnyLinkableHash>,
     names: impl Fn(&AgentPubKey, &AssetRequest) -> bool,
 ) -> ExternResult<Vec<LoanView>> {
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(base, LinkTypes::Loans)?,
         GetStrategy::Network,
     )?;
@@ -74,7 +74,7 @@ fn read(
         let Some(record) = get(hash.clone(), GetOptions::network())? else {
             continue;
         };
-        let author = record.action().author().clone();
+        let author = migrate_origin::author(&record);
         let Ok(Some(p)) = record.entry().to_app_option::<Proposal>() else {
             continue;
         };

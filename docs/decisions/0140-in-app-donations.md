@@ -43,8 +43,34 @@ What "inside the app" can mean without a network account:
    - the code and the named or private choice are written to the donor's own chain, so the
      purchaser can match them. Private stays sealed for the body as today.
 3. **Confirmation stays with the body (ADR 0139):**
-   - Each purchaser can paste a **read-only restricted key** from the body's Stripe account into
-     their own desktop app. It is kept only on that device, never on a chain or the seed.
+   - A purchaser pastes a **read-only restricted key** from the body's Stripe account into their
+     desktop app once. It never sits on the seed in readable form, and the network has no copy
+     anyone else can read.
+   - **Shared, sealed, seedless (owner, 8 Dec):** the app seals the key separately to each of the
+     body's current purchasers (the same sealed box as chat invitations) and writes the sealed
+     copies to the network. Every full node, desktop or seed, can store and serve them; only a
+     purchaser's own device can open one. So any purchaser's desktop can confirm payments, the key
+     survives any one device or the seed going away, and a new purchaser gets it when any existing
+     one next opens the app. It's a new private-to-purchasers record, so it ships with the launch
+     reset.
+   - **Built (8 Dec, `claude/launch-dna`):** a `BodyKeys` link in the directory's holding zome,
+     from the body or a purchaser change to a purchaser on that list, written by a purchaser on
+     it; the tag is `(set_at, sealed key)`. `set_payment_key` seals to every current purchaser,
+     `open_payment_key` opens the caller's newest copy, `reshare_payment_key` seals the caller's
+     newest copy to purchasers who lack it (the body page calls it quietly on a desktop). The
+     key is never shown back; browsers don't get the section.
+   - **Polling built (9 Dec, `claude/launch-dna`, no reset):** the Donate link's
+     `client_reference_id` is `<fund id>_<code>` (Stripe allows letters, digits, `-`, `_`), so a
+     payment names its fund. When a purchaser opens a project's Assets tab in the desktop app,
+     `services/stripeSync.ts` opens their copy of the key, asks `native/src/stripe.rs`
+     (`stripe_paid`: `GET /v1/checkout/sessions`, `status=complete`, the last 120 days, up to
+     1,000) for paid sessions, keeps those naming one of the tab's funds in its currency, and
+     records each one not yet recorded with `record_payment` (reference: the session id; donor:
+     private, since the body's Stripe account keeps who paid). The key needs one permission,
+     Checkout Sessions: Read. Not tried against a real Stripe account yet.
+   - A purchaser who stops buying keeps the copy they already opened, so the body should roll the
+     key in Stripe then (a read-only key can't move money); the app reseals the new key to the
+     remaining purchasers.
    - Their app then lists the link's paid sessions and records each one with `record_payment`,
      with Stripe's id as the reference. The existing rule of one record per reference stops
      doubles.

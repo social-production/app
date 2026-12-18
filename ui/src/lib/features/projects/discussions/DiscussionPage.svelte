@@ -154,6 +154,7 @@
             onCancelEdit={() => (state.editing = null)}
             onModeration={(c, next) => state.setCommentModeration(c, next)}
             onOpen={kind === 'post' ? openComment : undefined}
+            blocked={state.blocked}
           />
         {/if}
       </FeedSurface>

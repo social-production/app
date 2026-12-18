@@ -42,7 +42,7 @@ pub fn validate_rule(
     if let Err(reason) = check_rule(r.weekday, r.start, r.end, &r.zone, &r.note) {
         return invalid(&reason);
     }
-    if !creator_of_personal(&r.space, action.author())? {
+    if !creator_of_personal(&r.space, &crate::create_origin(action, r)?.author)? {
         return invalid("Only the service creator can edit availability");
     }
     Ok(ValidateCallbackResult::Valid)
@@ -56,7 +56,8 @@ pub fn validate_link(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     let record = must_get_valid_record(target)?;
     match typed_entry(&record)? {
         Some(EntryTypes::AvailabilityRule(r))
-            if record.action().author() == action.author()
+            if migrate_proof::record_author(&record)?
+                == migrate_proof::link_origin(action)?.author
                 && action.base_address == AnyLinkableHash::from(r.space.clone()) =>
         {
             Ok(ValidateCallbackResult::Valid)

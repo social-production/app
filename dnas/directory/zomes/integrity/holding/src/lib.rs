@@ -5,6 +5,7 @@
 //! people who can spend from its bank account, are a chain of snapshots (`purchasers.rs`).
 //! Records are never updated or deleted.
 
+mod keys;
 mod purchasers;
 
 use hdi::prelude::*;
@@ -26,6 +27,15 @@ pub fn pay_ok(pay: Option<&str>) -> bool {
     pay.is_none_or(|p| !p.trim().is_empty() && p.chars().count() <= CONSTITUTION_MAX)
 }
 
+/// Longest insurance line ("Public liability and tools, paid by fund #12, renews Mar").
+pub const INSURANCE_MAX: usize = 200;
+
+/// The insurance line (LAUNCH A4): none, or one short line.
+#[must_use]
+pub fn insurance_ok(insurance: Option<&str>) -> bool {
+    insurance.is_none_or(|i| !i.trim().is_empty() && i.chars().count() <= INSURANCE_MAX)
+}
+
 /// A body's application. Its author is its founder and first purchaser.
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
@@ -44,6 +54,9 @@ pub struct HoldingBody {
     /// it on, and a `Pay` change replaces it.
     #[serde(default)]
     pub pay: Option<String>,
+    /// What it is insured for and how it's paid (LAUNCH A4); carried and replaced like `pay`.
+    #[serde(default)]
+    pub insurance: Option<String>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -67,6 +80,9 @@ pub enum LinkTypes {
     /// A body → its asset management project's directory listing, by a purchaser once the
     /// body is approved. Readers take the earliest by someone who was a purchaser.
     BodyProject,
+    /// A body or its purchaser change → a purchaser; tag: the body's read-only payment key
+    /// sealed to them (ADR 0140 item 3).
+    BodyKeys,
 }
 
 #[hdk_extern]
@@ -80,7 +96,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
             EntryTypes::HoldingBody(b) => validate_body(&b),
-            EntryTypes::Purchasers(p) => purchasers::validate(&p, action.author()),
+            EntryTypes::Purchasers(p) => {
+                let origin = migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &p)?;
+                purchasers::validate(&p, &origin.author)
+            }
         },
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. }) => {
@@ -120,6 +139,9 @@ fn validate_body(b: &HoldingBody) -> ExternResult<ValidateCallbackResult> {
     if !pay_ok(b.pay.as_deref()) {
         return invalid("payment details are at most 500 characters");
     }
+    if !insurance_ok(b.insurance.as_deref()) {
+        return invalid("the insurance line is at most 200 characters");
+    }
     valid()
 }
 
@@ -127,7 +149,8 @@ fn validate_link(
     link_type: LinkTypes,
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let author = action.author();
+    // A carried link is judged as its original author's (ADR 0146).
+    let author = &migrate_proof::link_origin(action)?.author;
     let tag = action.tag.0.as_slice();
     match link_type {
         LinkTypes::Bodies => {
@@ -147,7 +170,7 @@ fn validate_link(
             let record = must_get_valid_record(hash)?;
             match purchasers::typed(&record)? {
                 Some(EntryTypes::Purchasers(p))
-                    if record.action().author() == author
+                    if migrate_proof::record_author(&record)? == *author
                         && AnyLinkableHash::from(p.body.clone()) == action.base_address =>
                 {
                     valid()
@@ -167,6 +190,7 @@ fn validate_link(
             }
             valid()
         }
+        LinkTypes::BodyKeys => keys::validate(action),
         LinkTypes::BodyProject => {
             if !tag.is_empty() || action.target_address.clone().into_action_hash().is_none() {
                 return invalid("a body's project link points at a listing, with no tag");
@@ -186,7 +210,7 @@ pub fn body_at(hash: &AnyLinkableHash) -> ExternResult<Option<(HoldingBody, Agen
     };
     let record = must_get_valid_record(hash)?;
     Ok(match purchasers::typed(&record)? {
-        Some(EntryTypes::HoldingBody(b)) => Some((b, record.action().author().clone())),
+        Some(EntryTypes::HoldingBody(b)) => Some((b, migrate_proof::record_author(&record)?)),
         _ => None,
     })
 }

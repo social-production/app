@@ -51,8 +51,8 @@ fn found_of<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
         .map_err(|e| wasm_error!(e))?;
     Ok(entry.map(|entry| Found {
         hash,
-        author: record.action().author().clone(),
-        at: record.action().timestamp(),
+        author: migrate_origin::author(&record),
+        at: migrate_origin::time(&record),
         entry,
     }))
 }
@@ -63,7 +63,8 @@ pub fn linked<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     link_type: LinkTypes,
     entry_type: UnitEntryTypes,
 ) -> ExternResult<Vec<Found<T>>> {
-    let links = get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::default())?;
+    let links =
+        migrate_origin::get_links(LinkQuery::try_new(base, link_type)?, GetStrategy::default())?;
     let mut hashes: Vec<ActionHash> = links
         .into_iter()
         .filter_map(|l| l.target.into_action_hash())
@@ -96,7 +97,7 @@ pub struct Take {
 
 pub fn takes(activity: &ActionHash) -> ExternResult<Vec<Take>> {
     let query = LinkQuery::try_new(activity.clone(), LinkTypes::Assignments)?;
-    let links = get_links(query, GetStrategy::default())?;
+    let links = migrate_origin::get_links(query, GetStrategy::default())?;
     Ok(links
         .into_iter()
         .filter_map(|l| {

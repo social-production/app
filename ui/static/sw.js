@@ -1,30 +1,80 @@
-// The service worker for Web Push (ADR 0108). The gateway encrypts each push to this browser;
-// the browser decrypts it and hands this worker the notice: { kind, category, title, body, link }.
+// The service worker for Web Push (ADR 0108). A push is either a notice the seed sent for an
+// account it hosts ({ kind, category, title, body, link }), or a relay's wake-up (ADR 0150):
+// { relay: { from, id, call, nonce, data } }, where `data` is the notice sealed to this
+// browser's own notice key. The worker opens it with that key (kept in IndexedDB by the app)
+// and the sender's public key, so neither the relay nor the push service can read it.
 // It only shows notifications and opens their links: no caching, no fetch handling.
+/* global importScripts */
+try {
+  importScripts('/sodium/libsodium.js', '/sodium/libsodium-wrappers.js');
+} catch {
+  // Without libsodium a relay's push still says something is new.
+}
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
-  const notice = readNotice(event.data);
-  const title = notice.title || 'Something new on Social Production';
-  event.waitUntil(
-    self.registration.showNotification(title, {
-      body: notice.body || '',
-      icon: '/icon-192.v4.png',
-      badge: '/badge-96.v1.png',
-      // One notification per link: a newer push about the same thing replaces the older one.
-      tag: notice.link || notice.kind || 'sp',
-      data: { link: notice.link || '/notifications' },
-    }),
-  );
+  event.waitUntil(readPush(event.data).then(show));
 });
 
-function readNotice(data) {
+async function readPush(data) {
+  let payload;
   try {
-    return data ? data.json() : {};
+    payload = data ? data.json() : {};
   } catch {
     return {};
   }
+  if (!payload.relay) return payload;
+  return (await openRelayed(payload.relay).catch(() => null)) ?? {};
+}
+
+/** The same notice can come twice (from the seed and from a relay, or from two relays): one
+ *  notification per link and title, so the second replaces the first. */
+function show(notice) {
+  const title = notice.title || 'Something new on Social Production';
+  return self.registration.showNotification(title, {
+    body: notice.body || '',
+    icon: '/icon-192.v4.png',
+    badge: '/badge-96.v1.png',
+    tag: `${notice.link || notice.kind || 'sp'}|${notice.title || ''}`,
+    data: { link: notice.link || '/notifications' },
+  });
+}
+
+async function openRelayed(relay) {
+  const sodium = self.sodium;
+  if (!sodium) return null;
+  await sodium.ready;
+  const key = await deviceKey();
+  if (!key) return null;
+  const from = fromBase64Url(relay.from).slice(3, 35);
+  const plain = sodium.crypto_box_open_easy(
+    fromBase64Url(relay.data),
+    fromBase64Url(relay.nonce),
+    sodium.crypto_sign_ed25519_pk_to_curve25519(from),
+    sodium.crypto_sign_ed25519_sk_to_curve25519(key.secret),
+  );
+  return JSON.parse(new TextDecoder().decode(plain)).notice;
+}
+
+function deviceKey() {
+  return new Promise((resolve) => {
+    const open = indexedDB.open('sp-relay', 1);
+    open.onupgradeneeded = () => open.result.createObjectStore('device');
+    open.onerror = () => resolve(null);
+    open.onsuccess = () => {
+      const get = open.result.transaction('device').objectStore('device').get('me');
+      get.onsuccess = () => resolve(get.result ?? null);
+      get.onerror = () => resolve(null);
+    };
+  });
+}
+
+function fromBase64Url(text) {
+  const base64 = text.replace(/-/g, '+').replace(/_/g, '/');
+  const raw = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
 }
 
 self.addEventListener('notificationclick', (event) => {

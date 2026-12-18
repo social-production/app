@@ -24,8 +24,7 @@ pub fn validate_report(r: &Report, author: &AgentPubKey) -> ExternResult<Validat
     if let Err(reason) = check_report(&r.reason, &r.description) {
         return invalid(&reason);
     }
-    let target = must_get_action(r.target.clone())?;
-    if target.action().author() == author {
+    if migrate_proof::author_of(&r.target)? == *author {
         return invalid("you can't report yourself");
     }
     Ok(ValidateCallbackResult::Valid)
@@ -38,7 +37,7 @@ pub fn validate_listing(
     let Some((record, report)) = report_at(&action.target_address)? else {
         return invalid("a report link points at a report");
     };
-    if record.action().author() != action.author() {
+    if migrate_proof::record_author(&record)? != migrate_proof::link_origin(action)?.author {
         return invalid("people list only their own reports");
     }
     if AnyLinkableHash::from(report.target) != action.base_address {
@@ -49,7 +48,8 @@ pub fn validate_listing(
 
 /// People vote yes or no as themselves, never on a report about their own item.
 pub fn validate_vote(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
-    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(action.author()) {
+    let author = migrate_proof::link_origin(action)?.author;
+    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(&author) {
         return invalid("people vote as themselves");
     }
     if !is_vote_tag(&action.tag.0) {
@@ -58,7 +58,7 @@ pub fn validate_vote(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     let Some((_, report)) = report_at(&action.base_address)? else {
         return invalid("a report vote is on a report");
     };
-    if must_get_action(report.target)?.action().author() == action.author() {
+    if migrate_proof::author_of(&report.target)? == author {
         return invalid("you can't vote on a report about your own post");
     }
     Ok(ValidateCallbackResult::Valid)

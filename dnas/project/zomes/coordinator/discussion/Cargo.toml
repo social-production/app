@@ -9,6 +9,7 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+migrate_origin = { workspace = true }
 sp_discussion = { workspace = true }
 sp_moderation = { workspace = true }
 hdk = { workspace = true }

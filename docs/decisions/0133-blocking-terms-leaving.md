@@ -16,7 +16,8 @@ of these has to promise only what the network can keep.
 **Blocking is personal and private.**
 - A private `Block { agent }` entry (and its undo) on your own directory chain, so it syncs to
   your devices and nobody else can see it. A new entry type, so it ships with the launch reset;
-  until then the list can't be stored properly, so blocking waits for it.
+  until then the list can't be stored properly, so blocking waits for it. **Built on
+  `claude/launch-dna` (2026-12-08); ships with the launch reset.**
 - Your app folds away the blocked person's posts, comments and chat messages ("1 comment from
   someone you blocked · Show"), hides your direct chat with them, and turns away their chat
   invitations and follow requests (the inbox simply doesn't show them). No notifications from

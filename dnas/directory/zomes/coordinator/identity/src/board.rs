@@ -6,7 +6,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use hdk::prelude::*;
 use identity_integrity::{
-    founder_agents, LinkTypes, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW,
+    LinkTypes, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW,
 };
 use sp_board::{replay, Act, Kind, Standing, State};
 use sp_governance::quorum::required_votes;
@@ -106,7 +106,7 @@ pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>
     }
     // A network's founders are its first moderators (ADR 0126): seated before any other act,
     // so votes and withdrawals after it still count.
-    let founders = founder_agents()?;
+    let founders = crate::seats::all_founders()?;
     for founder in founders.iter().filter(|f| !accounts.contains(*f)) {
         let votes = counted(links(founder.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
         acts.entry(founder.clone()).or_default().extend(votes);
@@ -125,6 +125,18 @@ pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>
             at: start,
             kind: Kind::Founding,
         });
+    }
+    // A deactivated account leaves the board when it deactivates (ADR 0088).
+    for (who, list) in &mut acts {
+        if let Some(d) = crate::deactivation::since(who)?.map(|d| d.as_micros()) {
+            if d <= at {
+                list.push(Act {
+                    who: who.clone(),
+                    at: d,
+                    kind: Kind::Volunteer(false),
+                });
+            }
+        }
     }
     // The quorum at any moment: `required_votes` of the rolling count then (ADR 0121).
     let first = acts.values().flatten().map(|a| a.at).min().unwrap_or(at);

@@ -3,6 +3,8 @@
 //! people they invited write there. The uncloned base cell is everyone's inbox: an `Inbox` link
 //! on a person's key carries an invitation (the chat's seed), encrypted to them.
 
+mod admission;
+pub use admission::{admitted, Admission};
 mod group;
 pub use group::{Manager, Picture, PICTURE_MAX};
 mod attachments;
@@ -239,8 +241,8 @@ pub fn network() -> ExternResult<Network> {
 }
 
 #[hdk_extern]
-pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
-    Ok(ValidateCallbackResult::Valid)
+pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
+    admission::self_check(&data)
 }
 
 #[hdk_extern]
@@ -248,7 +250,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => {
-            chat::validate_entry(&app_entry, action.author())
+            // A carried copy is judged as its original author's (ADR 0146).
+            let origin =
+                migrate_proof::app_origin(&action, migrate_proof::Kind::Create, &app_entry)?;
+            chat::validate_entry(&app_entry, &origin.author)
         }
         FlatOp::CreateRecord(OpRecord::CreatePrivateEntry { app_entry_type, .. }) => {
             chat::validate_private_of(app_entry_type)
@@ -259,7 +264,8 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::CreateRecord(OpRecord::DeleteEntry { action })
         | FlatOp::Delete(OpDelete { action }) => {
             let original = must_get_action(action.deletes_address.clone())?;
-            let own = original.action().author() == action.author();
+            let own = migrate_proof::author_of(&action.deletes_address)?
+                == migrate_proof::removal_origin(&action, migrate_proof::Kind::Delete)?.author;
             let message = chat::is_type(original.action(), UnitEntryTypes::Message)?;
             if own && (message || chat::is_type(original.action(), UnitEntryTypes::Chunk)?) {
                 Ok(ValidateCallbackResult::Valid)
@@ -271,17 +277,20 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::CreateRecord(OpRecord::CreateLink { link_type, action }) => {
             chat::validate_link(link_type, &action)
         }
-        FlatOp::Link(OpLink::DeleteLink {
-            original_action,
-            action,
-            ..
-        }) => {
-            if original_action.author() == action.author() {
+        FlatOp::Link(OpLink::DeleteLink { action, .. }) => {
+            let added = must_get_action(action.link_add_address.clone())?;
+            if migrate_proof::action_author(added.action())?
+                == migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?.author
+            {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only the link's author can remove it")
             }
         }
+        FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
+            membrane_proof,
+            action,
+        }) => admission::validate_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }

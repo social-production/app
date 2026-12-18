@@ -38,7 +38,7 @@ pub struct EditInput {
 
 /// The space's founder: the author of its charter.
 fn founder(space: &ActionHash) -> ExternResult<Option<AgentPubKey>> {
-    Ok(reads::record(space)?.map(|r| r.action().author().clone()))
+    Ok(reads::record(space)?.map(|r| migrate_origin::author(&r)))
 }
 
 fn check_founder(space: &ActionHash) -> ExternResult<()> {
@@ -132,7 +132,7 @@ fn newest(
             .map(|l| l.target)
             .collect()
     } else {
-        let mut links = get_links(
+        let mut links = migrate_origin::get_links(
             LinkQuery::try_new(space.clone(), LinkTypes::ChatMessages)?,
             GetStrategy::default(),
         )?;
@@ -147,7 +147,7 @@ fn newest(
         let Some(record) = reads::record(&id)? else {
             continue;
         };
-        if record.action().author() != founder {
+        if migrate_origin::author(&record) != *founder {
             continue;
         }
         if let Some(message) = reads::decode(&record)? {

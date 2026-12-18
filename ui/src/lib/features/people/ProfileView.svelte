@@ -20,6 +20,8 @@
   } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
+  import ProfileBlockSheet from './ProfileBlockSheet.svelte';
+  import { ProfileBlock } from './blockState.svelte.ts';
   import BotReviewCard from './BotReviewCard.svelte';
   import EditProfileSheet from './EditProfileSheet.svelte';
   import FollowButton from './FollowButton.svelte';
@@ -33,13 +35,11 @@
 
   import '#lib/components/styles/profile.css';
 
-  /** web's profile page: hero with standing chip, and the Message and Vouch actions for others. */
-  /** `children`: what the route shows under the header (the person's feed). */
+  /** web's profile page (hero, Message, Vouch); `children` is the person's feed under it. */
   let { agent, children }: { agent: string; children?: Snippet | undefined } = $props();
 
   let person = $state<Person>();
-  /** Standing until its reads come back; the hero doesn't show it (it lives in Trust). */
-  const PENDING: Standing = { level: 'Full', founder: false, vouchers: [] };
+  const PENDING: Standing = { level: 'Full', founder: false, vouchers: [], deactivated: false };
   let me = $state<Person>();
   let devices = $state(1);
   let busy = $state(false);
@@ -54,12 +54,11 @@
   );
 
   const follows = $derived(new ProfileFollows(agent, own));
-  // ADR 0112: the person shows their activity to followers only.
-  const hidden = $derived(!!follows.view && profileHidden(follows.view, agent, myAgent || null));
+  const hidden = $derived(!!follows.view && profileHidden(follows.view, agent, myAgent || null)); // ADR 0112
   const editor = $derived(new ProfileEditor(agent, load));
   const trust = $derived(new ProfileTrust(agent, load));
-  // web: accounts found to be bots can't message, vouch or mark.
-  const viewerPaused = $derived(me?.standing.level === 'Paused');
+  const block = $derived(new ProfileBlock(agent));
+  const viewerPaused = $derived(me?.standing.level === 'Paused'); // bots can't message or vouch
   const viewerFull = $derived(me?.standing.level === 'Full');
   const sheetPeople = $derived.by(() => {
     const view = follows.view;
@@ -69,8 +68,7 @@
   });
 
   async function load(): Promise<void> {
-    // The name and picture first: standing reads links over the network, which can take a
-    // minute on a slow network, and the page shouldn't wait on it (desktop smoke, 2026-12-10).
+    // Name and picture first: standing reads can take a minute on a slow network (2026-12-10).
     void getProfileOnly(agent)
       .then((profile) => {
         if (!person && profile) person = { agent, profile, standing: PENDING };
@@ -175,7 +173,7 @@
           {#if !own && me}
             <div class="action-row">
               <FollowButton
-                name={shown.profile?.name ?? 'them'}
+                name={shown.profile?.name ?? t('them')}
                 status={follows.view?.myStatus ?? null}
                 busy={follows.busy || !follows.view}
                 onToggle={() => void follows.toggle()}
@@ -209,10 +207,13 @@
             }}
             onVouch={() => run(() => vouchFor(agent))}
             onMark={() => me && trust.toggleMark(me.agent)}
+            blocked={block.blocked}
+            onBlock={() => block.choose()}
           />
         {/snippet}
       </ProfileHero>
       {#if own}<EditProfileSheet {editor} person={shown} />{/if}
+      {#if !own}<ProfileBlockSheet {block} name={shown.profile?.name || t('them')} />{/if}
       {#if editor.error && !editor.open}
         <p class="warning-card" role="alert">{editor.error}</p>
       {/if}

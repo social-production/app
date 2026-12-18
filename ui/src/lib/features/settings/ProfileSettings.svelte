@@ -9,7 +9,7 @@
   import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
   import type { PlaceValue } from '#lib/domain/places.ts';
   import { devicePlace, placeSearch } from '#lib/services/locations.ts';
-  import { HANDLE_MAX, handleProblem } from '#lib/domain/handle.ts';
+  import { USERNAME_MAX, usernameProblem } from '#lib/domain/handle.ts';
   import { BIO_MAX, HOME_AREA_MAX, type Avatar } from '#lib/domain/people.ts';
   import { toAvatar } from '#lib/components/people/avatar.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -21,7 +21,7 @@
   let { me }: { me: string } = $props();
 
   let name = $state('');
-  const problem = $derived(handleProblem(name));
+  const problem = $derived(usernameProblem(name));
   let bio = $state('');
   let homeArea = $state('');
   let avatar = $state<Avatar | null>(null);
@@ -176,7 +176,7 @@
     {#if editing === 'name'}
       <input
         bind:value={name}
-        maxlength={HANDLE_MAX}
+        maxlength={USERNAME_MAX}
         aria-label={t('Username')}
         placeholder={t('Username')}
         autocomplete="name"

@@ -42,7 +42,7 @@ pub(crate) fn link(h: &HandOver, hash: &ActionHash) -> ExternResult<()> {
 
 /// The hand-overs signed for `request`: against it, or against a half that mirrors it.
 pub(crate) fn steps(request: &ActionHash) -> ExternResult<Vec<(StepView, HandOver)>> {
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(request.clone(), LinkTypes::AssetHistory)?,
         GetStrategy::Network,
     )?;
@@ -63,13 +63,13 @@ pub(crate) fn steps(request: &ActionHash) -> ExternResult<Vec<(StepView, HandOve
         if &h.request != request && source_of(&h.request)?.as_ref() != Some(request) {
             continue;
         }
-        let action = record.action();
+        let origin = migrate_origin::origin(&record);
         out.push((
             StepView {
                 id: hash,
                 side: h.side,
-                signer: action.author().clone(),
-                at: action.timestamp(),
+                signer: origin.author,
+                at: origin.time,
                 note: h.note.clone(),
                 photos: h.photos.clone(),
             },

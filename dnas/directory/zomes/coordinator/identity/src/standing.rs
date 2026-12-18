@@ -3,6 +3,8 @@ use identity_integrity::{
     founder_agents, EntryTypes, Evidence, LinkTypes, StandingGrant, StandingProof, UnitEntryTypes,
     Vouch,
 };
+
+use crate::seats::{all_founders, own_seat};
 use sp_governance::standing::{
     check_steady_activity, check_vouch_cap, StandingLevel, VOUCHES_FOR_FULL,
 };
@@ -14,8 +16,11 @@ use crate::records::{action_targets, decode, links, live, own_latest};
 pub struct StandingView {
     /// Full (vouched, or a founder) or New is a label only; Paused means found to be a bot.
     pub level: StandingLevel,
-    /// Whether this agent's votes count now: everyone's do unless paused (ADR 0118).
+    /// Whether this agent's votes count now: everyone's do unless paused (ADR 0118) or
+    /// deactivated (ADR 0088).
     pub votes: bool,
+    /// When the account was deactivated, if it was (ADR 0088).
+    pub deactivated: Option<Timestamp>,
     pub founder: bool,
     pub grant: Option<ActionHash>,
     /// Distinct agents with a live vouch for this agent.
@@ -36,9 +41,11 @@ pub fn view(agent: &AgentPubKey, founders: &[AgentPubKey]) -> ExternResult<Stand
         .into_iter()
         .map(|(_, voucher)| voucher)
         .collect();
+    let deactivated = crate::deactivation::since(agent)?;
     Ok(StandingView {
         level,
-        votes: level != StandingLevel::Paused,
+        votes: level != StandingLevel::Paused && deactivated.is_none(),
+        deactivated,
         founder,
         grant,
         vouchers,
@@ -48,8 +55,11 @@ pub fn view(agent: &AgentPubKey, founders: &[AgentPubKey]) -> ExternResult<Stand
 /// Whether `agent`'s votes count at `at` (ADR 0118): everyone's do, from their first day,
 /// unless a bot review had found the account to be a bot then (ADR 0074). Full and New are
 /// only labels now (vouches), with no weight. Projects use this to filter voters when applying
-/// outcomes (ADR 0033).
+/// outcomes (ADR 0033). An account deactivated by `at` has no vote (ADR 0088).
 pub fn votes_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
+    if crate::deactivation::since(agent)?.is_some_and(|d| d <= at) {
+        return Ok(false);
+    }
     Ok(!crate::bot_review::paused_at(agent, at.as_micros())?)
 }
 
@@ -76,13 +86,13 @@ pub fn votes_at_many(queries: &[(AgentPubKey, Timestamp)]) -> ExternResult<Vec<b
 /// Since when `agent` has had Full standing (`i64::MIN` for founders). Only marking an account
 /// as a possible bot needs it (ADR 0118): a brand-new account can't start a review.
 pub fn full_since(agent: &AgentPubKey) -> ExternResult<Option<i64>> {
-    if founder_agents()?.contains(agent) {
+    if all_founders()?.contains(agent) {
         return Ok(Some(i64::MIN));
     }
     let Some(grant) = grant_of(agent)? else {
         return Ok(None);
     };
-    Ok(get(grant, GetOptions::default())?.map(|r| r.action().timestamp().as_micros()))
+    Ok(get(grant, GetOptions::default())?.map(|r| migrate_origin::time(&r).as_micros()))
 }
 
 /// Delete the caller's vouches for `vouchee` (a bot mark replaces a vouch, as on web).
@@ -167,6 +177,9 @@ pub(crate) fn own_proof() -> ExternResult<Option<StandingProof>> {
     if founder_agents()?.contains(&me) {
         return Ok(Some(StandingProof::Founder));
     }
+    if let Some(seat) = own_seat()? {
+        return Ok(Some(StandingProof::Seat(seat)));
+    }
     Ok(grant_of(&me)?.map(StandingProof::Grant))
 }
 
@@ -198,7 +211,7 @@ fn vouches_for(agent: &AgentPubKey) -> ExternResult<Vec<(ActionHash, AgentPubKey
         let Some(v) = decode::<Vouch>(&record)? else {
             continue;
         };
-        let voucher = record.action().author().clone();
+        let voucher = migrate_origin::author(&record);
         if &v.vouchee == agent && !out.iter().any(|(_, a)| a == &voucher) {
             out.push((hash, voucher));
         }
@@ -228,13 +241,13 @@ pub(crate) fn own_entry_times(unit: UnitEntryTypes) -> ExternResult<Vec<i64>> {
         .action_type(ActionType::Create);
     Ok(query(filter)?
         .iter()
-        .map(|r| r.action().timestamp().as_micros())
+        .map(|r| migrate_origin::time(r).as_micros())
         .collect())
 }
 
 fn own_action_times() -> ExternResult<Vec<i64>> {
     Ok(query(ChainQueryFilter::new())?
         .iter()
-        .map(|r| r.action().timestamp().as_micros())
+        .map(|r| migrate_origin::time(r).as_micros())
         .collect())
 }

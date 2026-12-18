@@ -24,19 +24,35 @@ pub struct Decision {
     pub closed_by: AgentPubKey,
 }
 
-/// Whose votes count (not bots, ADR 0118), from the directory cell, asked once per (agent, proposal time).
+/// Whose votes count (not bots, ADR 0118; not deactivated, ADR 0088), from the directory cell,
+/// asked once per (agent, proposal time), and each agent's deactivation once.
 #[derive(Default)]
-pub struct Standing(BTreeMap<(AgentPubKey, Timestamp), bool>);
+pub struct Standing {
+    full: BTreeMap<(AgentPubKey, Timestamp), bool>,
+    gone: BTreeMap<AgentPubKey, Option<Timestamp>>,
+}
 
 impl Standing {
     pub fn full(&mut self, agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
         let key = (agent.clone(), at);
-        if let Some(full) = self.0.get(&key) {
+        if let Some(full) = self.full.get(&key) {
             return Ok(*full);
         }
         let full = calls::full_before(agent, at)?;
-        self.0.insert(key, full);
+        self.full.insert(key, full);
         Ok(full)
+    }
+
+    /// Whether something `agent` wrote at `at` counts: not after it deactivated (ADR 0088).
+    pub fn before_leaving(&mut self, agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
+        let since = if let Some(since) = self.gone.get(agent) {
+            *since
+        } else {
+            let since = calls::deactivated_since(agent)?;
+            self.gone.insert(agent.clone(), since);
+            since
+        };
+        Ok(since.is_none_or(|d| at < d))
     }
 }
 
@@ -52,7 +68,9 @@ pub fn eligible_votes(
         .into_iter()
         .filter(|v| v.at <= until)
     {
-        if standing.full(&vote.author, proposal.at)? {
+        if standing.full(&vote.author, proposal.at)?
+            && standing.before_leaving(&vote.author, vote.at)?
+        {
             eligible.push(vote);
         }
     }

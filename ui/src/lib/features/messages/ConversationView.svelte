@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { blockedSet } from '#lib/services/blocks.ts';
   import { t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
 
@@ -67,6 +68,9 @@
     onInfo,
     onOpenChat,
   }: Props = $props();
+
+  let blocked = $state<ReadonlySet<string>>(new Set());
+  $effect(() => void blockedSet().then((b) => (blocked = b)));
 
   // The page keys this view by chat, so the first chat and names are the ones to keep.
   // svelte-ignore state_referenced_locally
@@ -192,6 +196,7 @@
 />
 
 <ChatPanel
+  {blocked}
   {lines}
   {title}
   placeholder={t('Write a message...')}

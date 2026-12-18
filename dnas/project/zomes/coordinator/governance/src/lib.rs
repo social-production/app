@@ -6,10 +6,14 @@
 mod apply;
 mod asset_write;
 mod calls;
+mod carry;
 mod challenge_write;
 mod count;
 mod decide;
+mod distribution;
 mod founding;
+mod give;
+mod handout;
 mod link_view;
 mod link_write;
 mod moves;
@@ -21,6 +25,8 @@ mod reads;
 mod roll;
 mod software;
 mod software_view;
+mod stock;
+mod ticks;
 mod values;
 mod views;
 mod voters;
@@ -30,6 +36,7 @@ use hdk::prelude::*;
 use project_integrity::{Applied, ProposalKind, VoteChoice};
 use space_scope::{enter, touch, In};
 
+pub use distribution::DistributionView;
 pub use link_view::{HalfView, LinkSides, LinkView, LinksView, RequestView};
 pub use plan_lead::LeadChange;
 pub use plan_view::{CriterionKind, CriterionView, LeaderStatus, PlanBoard, PlanView};
@@ -169,4 +176,102 @@ pub fn plan_lead_changes(call: In<()>) -> ExternResult<Vec<LeadChange>> {
 pub fn software(call: In<()>) -> ExternResult<SoftwareView> {
     enter(call)?;
     software_view::view()
+}
+
+/// Join a batch's interest list (ADR 0141).
+#[hdk_extern]
+pub fn claim_share(call: In<ActionHash>) -> ExternResult<ActionHash> {
+    let batch = enter(call)?;
+    distribution::claim(batch)
+}
+
+/// Leave a batch's interest list.
+#[hdk_extern]
+pub fn withdraw_share(call: In<ActionHash>) -> ExternResult<()> {
+    let batch = enter(call)?;
+    distribution::withdraw(batch)
+}
+
+/// A batch in stock: its method, its list and the hand-out that serves it now.
+#[hdk_extern]
+pub fn distribution(call: In<ActionHash>) -> ExternResult<Option<DistributionView>> {
+    let batch = enter(call)?;
+    distribution::view(batch)
+}
+
+/// Every produced batch with its vote (ADR 0141): the stock card.
+#[hdk_extern]
+pub fn batch_decisions(call: In<()>) -> ExternResult<Vec<views::ProposalView>> {
+    enter(call)?;
+    views::batch_decisions()
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct UseByInput {
+    pub batch: ActionHash,
+    pub gone_off: bool,
+}
+
+/// A member checks a batch past its use-by date: gone off, or still good.
+#[hdk_extern]
+pub fn check_use_by(call: In<UseByInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    stock::check_use_by(input.batch, input.gone_off)
+}
+
+/// The latest use-by check of a batch: (gone off, who, when).
+#[hdk_extern]
+pub fn use_by_check(call: In<ActionHash>) -> ExternResult<Option<(bool, AgentPubKey, Timestamp)>> {
+    let batch = enter(call)?;
+    stock::use_by_check(&batch)
+}
+
+/// When members voted a delivery's mirror in: (method, who proposed it, when).
+#[hdk_extern]
+pub fn arrival(call: In<ActionHash>) -> ExternResult<Option<(String, AgentPubKey, Timestamp)>> {
+    let batch = enter(call)?;
+    Ok(stock::arrival(&batch)?.map(|(r, who, at)| (r.id().to_string(), who, at)))
+}
+
+/// When the delivery of the sending project's batch `source` arrived here, if it did.
+#[hdk_extern]
+pub fn arrived_from(call: In<ActionHash>) -> ExternResult<Option<Timestamp>> {
+    let source = enter(call)?;
+    stock::arrived_from(&source)
+}
+
+/// Tick someone off at a hand-out: they received one, or how much, and leave the list (ADR
+/// 0141). The receiver ticks themselves, or someone who took a role at the hand-out.
+#[hdk_extern]
+pub fn hand_over(call: In<give::GiveInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    give::give(input)
+}
+
+/// Undo your own tick at a hand-out.
+#[hdk_extern]
+pub fn undo_hand_over(call: In<ticks::TickInput>) -> ExternResult<()> {
+    let input = enter(call)?;
+    ticks::undo(&input)
+}
+
+/// Dispute a tick: "that didn't happen".
+#[hdk_extern]
+pub fn dispute_hand_over(call: In<ticks::DisputeInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    ticks::dispute(input)
+}
+
+/// Withdraw your own dispute.
+#[hdk_extern]
+pub fn undo_dispute(call: In<ticks::DisputeInput>) -> ExternResult<()> {
+    let input = enter(call)?;
+    ticks::undo_dispute(input)
+}
+
+/// A durable thing came back at a hand-out (ADR 0144).
+#[hdk_extern]
+pub fn take_back(call: In<ticks::ReturnInput>) -> ExternResult<ActionHash> {
+    let input = enter(call)?;
+    ticks::take_back(input)
 }

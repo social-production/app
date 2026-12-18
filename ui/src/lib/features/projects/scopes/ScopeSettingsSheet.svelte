@@ -32,6 +32,8 @@
     memberName: (agent: string) => string;
     /** Its picture and cover, and the new ones staged here (ADR 0109). */
     art: ScopeArt;
+    /** The Platform channel: anyone active may vote on its edits (ADR 0095, 0148). */
+    everyone?: boolean;
     /** A private community's governance (ADR 0068 part d). */
     isPrivate?: boolean;
     organized?: boolean;
@@ -52,6 +54,7 @@
     gov,
     memberName,
     art,
+    everyone = false,
     isPrivate = false,
     organized = false,
     amOrganizer = false,
@@ -87,7 +90,9 @@
       ? 'Organizers decide: saved at once'
       : organized
         ? t('Organizers decide: read only for you')
-        : t('Members vote: {percent}% yes', { percent: APPROVAL_PERCENT }),
+        : everyone
+          ? t('Everyone active votes: {percent}% yes', { percent: APPROVAL_PERCENT })
+          : t('Members vote: {percent}% yes', { percent: APPROVAL_PERCENT }),
   );
 
   async function save(): Promise<void> {
@@ -151,12 +156,12 @@
               {memberName}
               {art}
               busy={gov.busy}
-              onVote={isMember && item.myVote === null
+              onVote={(isMember || everyone) && item.myVote === null
                 ? (choice) => void gov.vote(item.id, choice)
                 : undefined}
             />
           {/each}
-          {#if !isMember}<p class="vote-note">
+          {#if !isMember && !everyone}<p class="vote-note">
               {t('Members vote on these. Join to take part.')}
             </p>{/if}
         {/if}
@@ -191,6 +196,10 @@
             {t("You're an organizer, so changes apply straight away.")}
           {:else if organized}
             Organizers ({organizerNames.join(', ')}) look after these settings.
+          {:else if everyone}
+            {t(
+              'The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change.',
+            )}
           {:else}
             Collaborative: changes go to a member vote ({APPROVAL_PERCENT}% yes, with quorum based
             on members).

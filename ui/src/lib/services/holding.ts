@@ -6,6 +6,7 @@ import {
 } from '#lib/domain/holding.ts';
 import {
   callZome,
+  inNativeApp,
   hashToString,
   stringToHash,
   type ActionHash,
@@ -30,6 +31,7 @@ interface BodyWire {
   };
   applied_at: number;
   pay: string | null;
+  insurance?: string | null;
   founder: AgentPubKey;
   purchasers: AgentPubKey[];
   standing: Standing;
@@ -61,6 +63,7 @@ function fromWire(w: BodyWire): HoldingBody {
     myMark: w.my_mark === null ? null : w.my_mark === 'Support' ? 'support' : 'oppose',
     project: w.project ? hashToString(w.project) : null,
     pay: w.pay,
+    insurance: w.insurance ?? null,
   };
 }
 
@@ -115,6 +118,14 @@ export async function setHoldingPay(id: string, pay: string): Promise<void> {
   });
 }
 
+/** A purchaser replaces the body's insurance line (LAUNCH A4); empty clears it. */
+export async function setHoldingInsurance(id: string, insurance: string): Promise<void> {
+  await holding<ActionHash>('set_holding_insurance', {
+    body: stringToHash(id),
+    insurance: insurance.trim() || null,
+  });
+}
+
 /** A purchaser opens the approved body's asset management project; returns its listing id. */
 export async function openHoldingProject(body: HoldingBody): Promise<string> {
   const listing = await createProject({
@@ -133,6 +144,29 @@ export async function openHoldingProject(body: HoldingBody): Promise<string> {
     listing: stringToHash(listing),
   });
   return listing;
+}
+
+/** Whether this device can hold a body's payment key: only the desktop app (ADR 0140). */
+export const paymentKeyHere = (): boolean => inNativeApp();
+
+/** Seal the body's read-only Stripe key to every purchaser; returns how many copies. */
+export async function setPaymentKey(id: string, key: string): Promise<number> {
+  return holding<number>('set_payment_key', { body: stringToHash(id), key: key.trim() });
+}
+
+/** Your copy of the body's read-only key, for the desktop's Stripe check only; never shown. */
+export async function openPaymentKey(id: string): Promise<string | null> {
+  return holding<string | null>('open_payment_key', stringToHash(id));
+}
+
+/** Whether a copy of the key is sealed to you (the key itself stays in the zome). */
+export async function havePaymentKey(id: string): Promise<boolean> {
+  return (await holding<string | null>('open_payment_key', stringToHash(id))) !== null;
+}
+
+/** Seal your copy to purchasers who joined since; quiet, on opening the body's page. */
+export async function resharePaymentKey(id: string): Promise<number> {
+  return holding<number>('reshare_payment_key', stringToHash(id));
 }
 
 /** Open a holding body's payment page in the app window, or a pop-up (ADR 0140). */

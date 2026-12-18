@@ -136,3 +136,24 @@ export function checkUpdate(): Promise<UpdateState | null> {
 export async function installUpdate(): Promise<void> {
   await invoke<null>('install_update');
 }
+
+/** This desktop as a push relay (ADR 0150): whether it holds the relay keys. */
+export interface PushRelayState {
+  keys: boolean;
+  possible: boolean;
+}
+
+/** Null outside the desktop app. */
+export function pushRelayState(): Promise<PushRelayState | null> {
+  return invoke<PushRelayState>('push_relay_state').catch(() => null);
+}
+
+/** Put this desktop to the network's vote as a push relay. */
+export function applyPushRelay(name: string, area: string): Promise<void> {
+  return invoke<null>('apply_push_relay', { name, area }).then(() => undefined);
+}
+
+/** Save the keys the operator was given (`{ fcm, apns }`); used from the next start. */
+export function setPushRelayKeys(keys: unknown): Promise<void> {
+  return invoke<null>('set_push_relay_keys', { keys }).then(() => undefined);
+}

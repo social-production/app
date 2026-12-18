@@ -26,7 +26,12 @@ export interface HoldingBody {
   project: string | null;
   /** How to pay it (a link or bank details), only while approved or in grace (ADR 0139). */
   pay: string | null;
+  /** What it is insured for and how that's paid (LAUNCH A4), one line. */
+  insurance: string | null;
 }
+
+/** Longest insurance line (`holding_integrity::INSURANCE_MAX`). */
+export const INSURANCE_MAX = 200;
 
 export interface HoldingApplication {
   legalName: string;

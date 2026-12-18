@@ -64,7 +64,7 @@ pub fn list() -> ExternResult<Vec<MessageView>> {
         .map(|r| (r.action_address().clone(), r))
         .collect();
 
-    let mut links = get_links(
+    let mut links = migrate_origin::get_links(
         LinkQuery::try_new(anchor()?, LinkTypes::ChatMessages)?,
         GetStrategy::default(),
     )?;
@@ -94,12 +94,12 @@ pub fn list() -> ExternResult<Vec<MessageView>> {
             messages.push((r, m));
         }
     }
-    messages.sort_by_key(|(r, _)| r.action().timestamp());
+    messages.sort_by_key(|(r, _)| migrate_origin::time(r));
     let excess = messages.len().saturating_sub(PAGE_MAX);
     messages.drain(..excess);
     let authors = messages
         .iter()
-        .map(|(r, _)| (r.action_address().clone(), r.action().author().clone()))
+        .map(|(r, _)| (r.action_address().clone(), migrate_origin::author(r)))
         .collect();
     let edited = edits::newest(&edit_links, &authors)?;
     let mut views = with_quotes(messages, &deleted)?;
@@ -123,7 +123,7 @@ fn with_quotes(
             let id = r.action_address().clone();
             let quote = ReplyRef {
                 id: id.clone(),
-                author: Some(r.action().author().clone()),
+                author: Some(migrate_origin::author(r)),
                 preview: preview_of(m),
                 deleted: false,
             };
@@ -143,8 +143,8 @@ fn with_quotes(
         .into_iter()
         .map(|(r, m)| MessageView {
             id: r.action_address().clone(),
-            author: r.action().author().clone(),
-            created_at: r.action().timestamp(),
+            author: migrate_origin::author(&r),
+            created_at: migrate_origin::time(&r),
             reply_to: m.reply_to.and_then(|p| quotes.get(&p).cloned()),
             body: m.body,
             attachments: m.attachments,
@@ -164,7 +164,7 @@ fn quote_of(parent: &ActionHash, deleted: &BTreeSet<ActionHash>) -> ExternResult
     let Some(Details::Record(details)) = get_details(parent.clone(), GetOptions::default())? else {
         return Ok(quote);
     };
-    quote.author = Some(details.record.action().author().clone());
+    quote.author = Some(migrate_origin::author(&details.record));
     quote.deleted |= !details.deletes.is_empty();
     if !quote.deleted {
         if let Some(m) = decode(&details.record)? {

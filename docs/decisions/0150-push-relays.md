@@ -52,3 +52,19 @@ sends one small request per notice, and many relays share the load).
   exist.
 - Audio relays (TURN) for calls behind strict networks are the real bandwidth cost; they follow
   the same approved-relay idea later.
+
+## Progress (16 Dec 2026, launch branch)
+- Built and tested: the `relays` zomes in the directory DNA (apply, vote, routes, register),
+  the sender's sealed fan-out in `notices`, the shared relay in `services/push` (FCM, APNs with
+  VoIP for calls, Web Push and UnifiedPush), the seed's relay, an approved always-on desktop's
+  relay (keys in `push-relay.json`), browser registration and the service worker opening sealed
+  copies, the Network page's relay list with votes and the desktop's apply and keys panel.
+- Browser accounts with push on now sleep like the rest (ADR 0149).
+- Android receivers built (16 Dec): Google push (FCM) and UnifiedPush services open sealed
+  notices with the device's own key (lazysodium) and show them; calls ring a full-screen call
+  notification for 30 s. The app registers its token with its relay through the web view
+  (`SpPush` bridge), and Settings › Notifications offers "Use UnifiedPush". CI compiles it; it
+  needs the owner's Firebase project (`FCM_*` secrets) to deliver.
+- Not built yet: the iPhone's notification extension, PushKit and CallKit. They need the
+  owner's Apple account; the network side is ready for them.
+

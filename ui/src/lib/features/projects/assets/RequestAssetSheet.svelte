@@ -2,9 +2,10 @@
   import { t } from '#lib/i18n/index.ts';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import AssetPicker from '#lib/components/assets/AssetPicker.svelte';
+  import GettingChoice from '#lib/components/assets/GettingChoice.svelte';
   import AssetSearchList from '#lib/components/assets/AssetSearchList.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import type { AssetItem, AssetRequestItem } from '#lib/domain/assets.ts';
+  import type { AssetItem, AssetRequestItem, Getting } from '#lib/domain/assets.ts';
   import { clashes, dayOf, dayStart, fromDay } from '#lib/domain/assetRequestForm.ts';
   import type { LoanItem } from '#lib/domain/loans.ts';
   import {
@@ -36,7 +37,8 @@
     /** A private event: the lenders see only "A private event" and the custodian's name. */
     hidden?: boolean;
     onClose: () => void;
-    onDone: () => void;
+    /** How it gets there, and what was asked for (a funded delivery goes on to Start a fund). */
+    onDone: (getting: Getting, what: string, keeper: string) => void;
   }
 
   let {
@@ -59,6 +61,7 @@
   let from = $state(dayStart(1));
   let until = $state(dayStart(8));
   let note = $state('');
+  let getting = $state<Getting>('Collect');
   let waiver = $state(false);
   let busy = $state(false);
   let error = $state<string>();
@@ -151,9 +154,11 @@
           from: span.from,
           until: span.until,
           note,
+          getting,
         });
       }
-      onDone();
+      const first = assets?.find((a) => a.id === chosen[0]?.[0]);
+      onDone(getting, first?.name ?? t('an asset'), manager);
     } catch (e) {
       error = explain(e);
     } finally {
@@ -263,17 +268,14 @@
       <label class="as-field"><span>{t('From')}</span><input type="date" bind:value={from} /></label
       >
       {#if kind === 'lend'}
-        <label class="as-field"
-          ><span>{t('Return by')}</span><input
-            type="date"
-            bind:value={until}
-            min={from}
-            disabled={!!eventEnd}
-          /></label
-        >
+        <label class="as-field">
+          <span>{t('Return by')}</span>
+          <input type="date" bind:value={until} min={from} disabled={!!eventEnd} />
+        </label>
         {#if eventEnd}<p class="as-sheet-note">{t('Due back when the event ends.')}</p>{/if}
       {/if}
     </div>
+    <GettingChoice value={getting} onChange={(v) => (getting = v)} />
     <label class="as-field">
       <span>{t('What it’s for (optional)')}</span>
       <input bind:value={note} maxlength="280" />

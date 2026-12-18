@@ -13,10 +13,21 @@ export const founders = () =>
 export async function signInFounders(viewport) {
   const [one, two] = founders();
   const ann = await device(viewport ? { viewport } : {});
-  await phraseSignIn(ann, one.phrase.split(' '));
+  await retrySignIn(ann, one.phrase.split(' '));
   const bob = await device();
-  await phraseSignIn(bob, two.phrase.split(' '));
+  await retrySignIn(bob, two.phrase.split(' '));
   return { ann, bob };
+}
+
+/** The first log-in on a fresh local seed can outlast the wait while its cells warm up; the
+ * next one is quick, so try once more. */
+async function retrySignIn(page, words) {
+  try {
+    await phraseSignIn(page, words);
+  } catch {
+    log('first log-in timed out on a cold seed; trying again');
+    await phraseSignIn(page, words);
+  }
 }
 
 /** Founder one proposes what becomes a public event once an event plan leads it out of its

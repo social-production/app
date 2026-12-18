@@ -91,13 +91,22 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
-            EntryTypes::ChatMessage(m) => validate_message(&m, action.author()),
+            // A carried copy is judged as its original author's (ADR 0146).
+            EntryTypes::ChatMessage(m) => {
+                let author =
+                    migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &m)?.author;
+                validate_message(&m, &author)
+            }
             EntryTypes::Chunk(c) => match check_chunk(c.bytes.len()) {
                 Ok(()) => Ok(ValidateCallbackResult::Valid),
                 Err(reason) => invalid(&reason),
             },
             EntryTypes::ReadMark(_) => Ok(ValidateCallbackResult::Valid),
-            EntryTypes::Report(r) => report::validate_report(&r, action.author()),
+            EntryTypes::Report(r) => {
+                let author =
+                    migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?.author;
+                report::validate_report(&r, &author)
+            }
         },
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. })
@@ -107,7 +116,9 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             let original = must_get_action(action.deletes_address.clone())?;
             if is_type(original.action(), UnitEntryTypes::Report)? {
                 invalid("reports are never taken back")
-            } else if original.action().author() == action.author() {
+            } else if migrate_proof::author_of(&action.deletes_address)?
+                == migrate_proof::removal_origin(&action, migrate_proof::Kind::Delete)?.author
+            {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only a message's author can delete it")
@@ -125,7 +136,12 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         }) => {
             if matches!(link_type, LinkTypes::Reports | LinkTypes::ReportVotes) {
                 invalid("reports and their votes are never taken back")
-            } else if original_action.author() == action.author() {
+            } else if migrate_proof::action_author(
+                must_get_action(action.link_add_address.clone())?.action(),
+            )? == migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?
+                .author
+            {
+                let _ = original_action;
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only the link's author can remove it")
@@ -152,7 +168,7 @@ fn validate_message(m: &ChatMessage, author: &AgentPubKey) -> ExternResult<Valid
         for chunk in &a.chunks {
             let signed = must_get_action(chunk.clone())?;
             if !is_type(signed.action(), UnitEntryTypes::Chunk)?
-                || signed.action().author() != author
+                || migrate_proof::author_of(chunk)? != *author
             {
                 return invalid("a message's files are parts its author wrote");
             }
@@ -181,7 +197,8 @@ fn validate_create_link(
 
 /// People vote as themselves, up or down, on a chat message (ADR 0070).
 fn validate_vote(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
-    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(action.author()) {
+    let author = migrate_proof::link_origin(action)?.author;
+    if action.target_address.clone().into_agent_pub_key().as_ref() != Some(&author) {
         return invalid("people vote as themselves");
     }
     if !sp_discussion::is_vote_tag(&action.tag.0) {
@@ -204,7 +221,9 @@ fn validate_link(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateC
         return invalid("a chat link points at a message");
     };
     let record = must_get_valid_record(target)?;
-    if !is_message(record.action())? || record.action().author() != action.author() {
+    if !is_message(record.action())?
+        || migrate_proof::record_author(&record)? != migrate_proof::link_origin(action)?.author
+    {
         return invalid("people list only their own messages in the chat");
     }
     let message = record

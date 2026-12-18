@@ -9,6 +9,7 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+migrate_proof = { workspace = true }
 hdi = { workspace = true }
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
 holochain_serialized_bytes = { workspace = true }
@@ -18,6 +19,7 @@ sp_activity = { workspace = true }
 sp_asset = { workspace = true }
 sp_core = { workspace = true }
 sp_event = { workspace = true }
+sp_distribution = { workspace = true }
 sp_help = { workspace = true }
 sp_discussion = { workspace = true }
 sp_scope = { workspace = true }

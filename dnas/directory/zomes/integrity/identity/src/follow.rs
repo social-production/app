@@ -9,7 +9,7 @@ pub fn validate_create_link(
     link_type: LinkTypes,
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    let author = action.author();
+    let author = &migrate_proof::link_origin(action)?.author;
     let base = action.base_address.clone().into_agent_pub_key();
     let target = action.target_address.clone().into_agent_pub_key();
     let (Some(base), Some(target)) = (base, target) else {

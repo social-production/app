@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { blockedSet } from '#lib/services/blocks.ts';
   import { t, plural } from '#lib/i18n/index.ts';
   import { getContext, untrack, type Snippet } from 'svelte';
   import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
@@ -40,6 +41,9 @@
   }
 
   let { chat, onBack, onRead, onPrefs, membersPage }: Props = $props();
+
+  let blocked = $state<ReadonlySet<string>>(new Set());
+  $effect(() => void blockedSet().then((b) => (blocked = b)));
 
   // The page keys this view by chat, so the first id is the one to keep.
   // svelte-ignore state_referenced_locally
@@ -196,6 +200,7 @@
 </header>
 
 <ChatPanel
+  {blocked}
   lines={talk.lines}
   title={chat.title}
   placeholder={gathering ? t('Message members...') : t('Message the project...')}

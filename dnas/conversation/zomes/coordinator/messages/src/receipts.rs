@@ -30,7 +30,7 @@ pub fn peer_read_at() -> ExternResult<Option<Timestamp>> {
     if chat.kind != ChatKind::Direct {
         return Ok(None);
     }
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(path(MESSAGES)?, LinkTypes::Seens)?,
         GetStrategy::default(),
     )?;

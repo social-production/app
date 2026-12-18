@@ -34,6 +34,8 @@ pub fn validate(
     h: &HandOver,
     action: &TypedAction<CreateData>,
 ) -> ExternResult<ValidateCallbackResult> {
+    let origin = crate::create_origin(action, h)?;
+    let at = origin.time;
     if h.note.chars().count() > SHORT_TEXT_MAX * 10 || h.photos.len() > PHOTOS_MAX {
         return invalid("a hand-over has a short note and a few photos");
     }
@@ -44,16 +46,18 @@ pub fn validate(
     let ProposalKind::Asset(AssetMotion::Request(request)) = &p.kind else {
         return invalid("a hand-over carries out a request");
     };
-    let author = action.author();
+    let author = &origin.author;
     let Some(membership) = &h.membership else {
-        return if request.for_user && h.side != Side::Returned && record.action().author() == author
+        return if request.for_user
+            && h.side != Side::Returned
+            && &migrate_proof::record_author(&record)? == author
         {
             Ok(ValidateCallbackResult::Valid)
         } else {
             invalid("only a person borrowing for themselves signs without a membership")
         };
     };
-    if !is_membership(membership, author, Some(action.timestamp()), None)? {
+    if !is_membership(membership, author, Some(at), None)? {
         return invalid("the signer's own membership");
     }
     let space = membership_space(membership)?;

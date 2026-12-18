@@ -38,6 +38,15 @@ pub struct BodyView {
     pub oppose: u32,
     pub project: Option<ActionHash>,
     pub pay: Option<String>,
+    #[serde(default)]
+    pub insurance: Option<String>,
+}
+
+/// Mirrors the holding zome's `InsuranceInput` (LAUNCH A4).
+#[derive(Serialize, Debug)]
+pub struct InsuranceInput {
+    pub body: ActionHash,
+    pub insurance: Option<String>,
 }
 
 /// Mirrors the holding zome's `PayInput` (ADR 0139).

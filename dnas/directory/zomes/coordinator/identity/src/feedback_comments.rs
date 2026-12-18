@@ -90,10 +90,10 @@ fn view(id: ActionHash) -> ExternResult<Option<FeedbackCommentView>> {
     }
     Ok(Some(FeedbackCommentView {
         id,
-        author: record.action().author().clone(),
+        author: migrate_origin::author(&record),
         body: comment.body,
         reply_to: comment.reply_to,
-        created_at: record.action().timestamp(),
+        created_at: migrate_origin::time(&record),
         likes: u32::try_from(likers.len()).unwrap_or(u32::MAX),
         liked: mine,
     }))

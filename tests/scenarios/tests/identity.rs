@@ -128,12 +128,13 @@ async fn vouch_cap_profiles_and_device_pairing() {
         .await;
     assert!(r.is_err(), "blank names are rejected");
     let r: Result<ActionHash, _> = conductors[1]
-        .call_fallible(&bea, "set_profile", profile("Bea Smith"))
+        .call_fallible(&bea, "set_profile", profile("Bea  Smith"))
         .await;
-    assert!(r.is_err(), "usernames have no spaces (web's handle rules)");
-    let _: ActionHash = conductors[1]
-        .call(&bea, "set_profile", profile("Bea"))
-        .await;
+    assert!(r.is_err(), "one space between words (ADR 0153)");
+    // Real names, in any alphabet (ADR 0153).
+    for name in ["Bea Smith", "Беа Смит", "Bea O'Brien-Smith"] {
+        let _: ActionHash = conductors[1].call(&bea, "set_profile", profile(name)).await;
+    }
     let _: ActionHash = conductors[1]
         .call(&bea, "set_profile", profile("bea_smith"))
         .await;

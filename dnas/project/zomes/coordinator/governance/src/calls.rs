@@ -86,7 +86,7 @@ pub fn base_charter() -> ExternResult<Option<Charter>> {
 /// Who founded the space this call is for (its charter's author).
 pub fn base_creator() -> ExternResult<Option<AgentPubKey>> {
     let space = space_scope::current()?;
-    Ok(get(space, GetOptions::default())?.map(|r| r.action().author().clone()))
+    Ok(get(space, GetOptions::default())?.map(|r| migrate_origin::author(&r)))
 }
 
 #[derive(Deserialize, Debug)]
@@ -120,6 +120,18 @@ pub fn full_before(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
         query,
     )?;
     decode(response, "identity/full_standing_before")
+}
+
+/// When `agent` deactivated its account, if it did, from the caller's directory cell (ADR 0088).
+pub fn deactivated_since(agent: &AgentPubKey) -> ExternResult<Option<Timestamp>> {
+    let response = call(
+        CallTargetCell::OtherRole("directory".into()),
+        ZomeName::from("identity"),
+        "deactivated_since".into(),
+        None,
+        agent.clone(),
+    )?;
+    decode(response, "identity/deactivated_since")
 }
 
 /// Whether `agent` was a platform moderator at `at`, from the caller's directory cell

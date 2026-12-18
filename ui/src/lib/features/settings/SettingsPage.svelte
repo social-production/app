@@ -6,6 +6,7 @@
   import AccountSettings from './AccountSettings.svelte';
   import AppearanceSettings from './AppearanceSettings.svelte';
   import DeviceSettings from './DeviceSettings.svelte';
+  import BlockedSettings from './BlockedSettings.svelte';
   import FollowSettings from './FollowSettings.svelte';
   import NotificationSettings from './NotificationSettings.svelte';
   import ProfileSettings from './ProfileSettings.svelte';
@@ -33,6 +34,7 @@
         <a class="nav-item" href="#settings-follow-requests">{t('Follow requests')}</a>
       {/if}
       <a class="nav-item" href="#settings-privacy">{t('Privacy')}</a>
+      <a class="nav-item" href="#settings-blocked">{t('Blocked people')}</a>
       <a class="nav-item" href="#settings-account">{t('Account')}</a>
     </nav>
 
@@ -49,6 +51,7 @@
         <NotificationSettings />
         <DeviceSettings {me} />
         <FollowSettings {me} onRequests={(n) => (requestCount = n)} />
+        <BlockedSettings />
         <AccountSettings {me} />
       {/if}
     </section>

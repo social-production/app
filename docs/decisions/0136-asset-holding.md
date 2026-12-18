@@ -50,7 +50,10 @@ land stays the network's).
 
 **Hand-overs.** Any member on each side signs "sent" / "received" (with a photo), and then a
 quorum vote on each side confirms it happened. Moving between places is either a fund or a
-request to a delivery service. Return after use goes back to the managing project. When a
+request to a delivery service. Return after use goes back to the managing project. (Built
+2026-12-08 on the launch branch: a request records `getting`, `Collect`, `Delivery` or `Fund`;
+"Fund it" opens Start a fund for the delivery, and a delivery is a service request once it
+passes.) When a
 project ends, its borrowed assets return there.
 
 **Damage and loss.** Recorded, and voted on by both sides; nothing else happens to the project
