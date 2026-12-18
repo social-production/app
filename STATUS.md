@@ -8,6 +8,26 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~9:10 pm Melbourne): the launch network is live for testing (PR #545, reset)
+
+- Owner (18 Dec): merge the launch branch so they can test before inviting the group. main
+  (#521–#544) was merged into `claude/launch-dna`, then that into main as #545. Seed on the new
+  directory DNA at 9:09 pm (`/readyz` `cells.dnas.directory` = `happ/dna-hashes.txt`); live
+  site signed out: empty feed, no page errors. **No account was made from here: the first two
+  sign-ups through the seed get the founding seats; the owner and their wife go first.**
+- Merge notes: the discussion zome's photo/edit reads use `migrate_origin` authors and links
+  (`media.rs`, `edits.rs`, `reads.rs`); `{blocked}` kept on scope feeds; ProfileView's Block sheet
+  is `ProfileBlockSheet.svelte`. DNA hashes equal the launch branch's.
+- Checked before merging: svelte-check, lint, sizes, boundaries, UX map, build-happ, scenarios
+  `edits` 3/3, `deletes`, `scope_pictures` 2/2, `feedback_comments`, `identity` 4/4, `migrate`;
+  fast CI green. Tonight's nightly runs the full suite on main.
+- `claude/launch-dna` is now merged; new reset work branches from main. A later integrity change
+  is a reset of the owner's test data (or a migration, ADR 0131) until the group is invited.
+- **Next, approved mockups** (https://claude.ai/artifact/4NyR8NQdkQoCuANWyxfyjN): the calendar
+  (right rail "My activity", week strip + day list, month grid; owner: the month grid must also
+  change month **and year**) and the links map (owner: with Links on, the map shows every link
+  without tapping a pin; voted solid, automatic dashed with arrows; tap a pin to grow its web).
+
 ## Update (2026-12-18, ~7:20 pm Melbourne): swipe for the side rails; usernames on the launch branch
 
 - PR #543 (live 7:20 pm): `features/shell/railSwipe.ts`: on phones a right swipe opens the left
