@@ -17,7 +17,7 @@
 
   /**
    * web's ThreadOverviewPanel (ADR 0100). Detail Pages Cleanup §3: the shared header (the
-   * thread icon, the channel and "Thread · 12m"), the title, "Asked by" with the date, the
+   * thread icon, the channel and "Thread · 12m"), the title, "Created by" with the date, the
    * body, then the votes, comment count and Share in one row above the comments.
    */
   let { state }: { state: DiscussionState } = $props();
@@ -60,7 +60,7 @@
       <p class="detail-by thread-by">
         <AvatarBadge size="sm" {name} agent={project.creator} />
         <span>
-          {t('Asked by')}
+          {t('Created by')}
           <a href={resolve('/profile/[agent]', { agent: project.creator })}>{name}</a>
           <PausedBadge agent={project.creator} />
           · {started}{#if state.version?.editedAt}<span class="space-edited"
