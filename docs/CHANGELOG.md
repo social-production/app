@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **Swipe to open the side rails on phones (PR #543, 18 Dec 2026, 7:20 pm Melbourne, no reset).** Swipe right for channels and communities, left for activity; the opposite swipe closes them. Swipes on photos, the map, text fields and sideways-scrolling strips are left alone.
 - **App and notification icons are the logo on green (PR #540, 18 Dec 2026, 4:25 pm Melbourne, no reset).** The desktop and Android app icons were a plain green square, and Android notifications showed a generic "i"; both now use the README logo, as the website and browser notifications already did. Arrives with the next nightly desktop and Android builds.
 - **Threads say "Created by" (PR #538, 18 Dec 2026, 1:43 pm Melbourne, no reset).** A thread's author line read "Asked by", but threads aren't always questions; requests keep "Asked by".
 - **Full-screen photos swipe from anywhere (PR #536, 18 Dec 2026, 1:30 am Melbourne, no reset).** A swipe beside the photo, not only on it, steps to the next one (or closes, downward), and dragging there no longer scrolls the feed behind.

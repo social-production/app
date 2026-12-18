@@ -8,6 +8,19 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~7:20 pm Melbourne): swipe for the side rails; usernames on the launch branch
+
+- PR #543 (live 7:20 pm): `features/shell/railSwipe.ts`: on phones a right swipe opens the left
+  rail, a left swipe the right rail, the opposite swipe closes (≥60 px, 1.5× more sideways than
+  vertical, ≤0.7 s). Ignored on inputs, sideways scrollers, the map, `aria-modal` popups, the
+  photo viewer and `[data-own-swipe]`. Live check at Pixel 7 size: all four swipes, no errors.
+  **Testing note:** desktop Chromium treats a touch swipe as Back; launch it with
+  `--overscroll-history-navigation=0` for swipe tests.
+- PR #542 merged into `claude/launch-dna`: usernames can be real names in any alphabet (ADR
+  0153, a reset, so it waits for launch). It also fixed launch-dna's red fast check (rustfmt in
+  `native/src/push_relay*.rs`, a clippy loop in `migrate_listing.rs`). When main is next merged
+  into launch-dna, ADRs 0151–0152 come from main and 0153 is the launch branch's.
+
 ## Update (2026-12-18, ~4:25 pm Melbourne): app and notification icons (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - Owner: every notification, phone and desktop, should show the logo on green (README).
