@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import PhraseGrid from '#lib/components/PhraseGrid.svelte';
-  import { HANDLE_MAX, handleProblem } from '#lib/domain/handle.ts';
+  import { USERNAME_MAX, usernameProblem } from '#lib/domain/handle.ts';
   import {
     confirmationPositions,
     createAccount,
@@ -20,7 +20,7 @@
   let step = $state<'name' | 'phrase' | 'confirm' | 'agree' | 'working'>('name');
   let agreed = $state(false);
   let name = $state('');
-  const problem = $derived(handleProblem(name));
+  const problem = $derived(usernameProblem(name));
   let answers = $state(['', '', '']);
   let progress = $state<AccountStep>('checking');
   let error = $state<string>();
@@ -66,7 +66,7 @@
       <span class="field-label">{t('Username')}</span>
       <input
         bind:value={name}
-        maxlength={HANDLE_MAX}
+        maxlength={USERNAME_MAX}
         autocomplete="username"
         autocapitalize="none"
       />

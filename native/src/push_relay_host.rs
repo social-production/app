@@ -63,7 +63,9 @@ async fn forward(
         .subscribe_to_app_signals(calls.app_id.clone())
         .await?;
     let _: bool = calls.call(&directory, "relays", "enable_relay", ()).await?;
-    let _: bool = calls.call(&directory, "notices", "enable_notices", ()).await?;
+    let _: bool = calls
+        .call(&directory, "notices", "enable_notices", ())
+        .await?;
     loop {
         match signals.recv().await {
             Ok(Signal::App { signal, .. }) => {
@@ -83,4 +85,3 @@ async fn forward(
         }
     }
 }
-

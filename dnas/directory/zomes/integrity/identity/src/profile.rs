@@ -1,5 +1,5 @@
 use hdi::prelude::*;
-use sp_core::handle::check_handle;
+use sp_core::handle::check_username;
 use sp_core::limits::{
     optional_text_ok, AVATAR_MAX_BYTES, AVATAR_MIME_TYPES, BIO_MAX, HOME_AREA_MAX,
 };
@@ -7,8 +7,8 @@ use sp_core::limits::{
 use crate::{invalid, Profile};
 
 pub fn validate_fields(p: &Profile) -> ExternResult<ValidateCallbackResult> {
-    // The profile name is the username (web's handle rules, no spaces).
-    if let Err(reason) = check_handle(&p.name) {
+    // The profile name is the username: a real name in any alphabet is fine (ADR 0153).
+    if let Err(reason) = check_username(&p.name) {
         return invalid(&reason);
     }
     if !optional_text_ok(&p.bio, BIO_MAX) {

@@ -16,12 +16,20 @@ pub(crate) fn keys_path(data_dir: &Path) -> PathBuf {
 }
 
 fn data_dir(app: &AppHandle) -> Result<PathBuf, String> {
-    Ok(app.path().app_data_dir().map_err(|e| e.to_string())?.join("holochain"))
+    Ok(app
+        .path()
+        .app_data_dir()
+        .map_err(|e| e.to_string())?
+        .join("holochain"))
 }
 
 /// Start relaying if this desktop holds keys.
 #[cfg(desktop)]
-pub fn serve(calls: crate::archivist::OnDevice, directory: holochain::prelude::CellId, dir: PathBuf) {
+pub fn serve(
+    calls: crate::archivist::OnDevice,
+    directory: holochain::prelude::CellId,
+    dir: PathBuf,
+) {
     crate::push_relay_host::serve(calls, directory, dir);
 }
 
@@ -66,7 +74,9 @@ pub async fn apply_push_relay(app: AppHandle, name: String, area: String) -> Res
         let runtime = app.holochain()?.try_runtime()?;
         let (calls, cells) = Box::pin(crate::archivist::open(&runtime)).await?;
         let relay = PushRelay { name, area };
-        let _: ActionHash = calls.call(&cells.directory, "relays", "apply_relay", relay).await?;
+        let _: ActionHash = calls
+            .call(&cells.directory, "relays", "apply_relay", relay)
+            .await?;
         anyhow::Ok(())
     };
     Box::pin(run).await.map_err(|e| format!("{e:#}"))

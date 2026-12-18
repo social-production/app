@@ -59,9 +59,9 @@ export class MentionSource {
 
   /** The people a message mentions, as its links would name them (for their notices). */
   async mentioned(body: string): Promise<string[]> {
-    const names = mentionsOf(body);
-    if (!names.length) return [];
+    if (!mentionsOf(body).length) return [];
     await this.ensure();
+    const names = mentionsOf(body, (name) => this.agentOf(name) !== null);
     return names.map(this.agentOf).filter((a): a is string => a !== null);
   }
 

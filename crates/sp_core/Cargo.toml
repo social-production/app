@@ -7,6 +7,8 @@ version.workspace = true
 
 [dependencies]
 serde = { workspace = true }
+# Usernames in any alphabet (ADR 0153): letters, marks and numbers by Unicode category.
+unicode-properties = { version = "=0.1.4", default-features = false, features = ["general-category"] }
 
 [lints]
 workspace = true

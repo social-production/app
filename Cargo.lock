@@ -9259,6 +9259,7 @@ name = "sp_core"
 version = "0.0.1"
 dependencies = [
  "serde",
+ "unicode-properties",
 ]
 
 [[package]]
