@@ -111,29 +111,45 @@ pub struct AssetView {
 #[derive(Deserialize, Debug)]
 pub struct AssetFacts {
     pub category: String,
+    #[serde(default)]
+    pub name: String,
 }
 
-/// Food and produce given away is "produce delivered"; any other use-up is "given or used up".
+/// Food and produce given away is "produce delivered" (by its kind or its name: the gift form
+/// has no food kind); any other use-up is "given or used up".
 fn produce(category: &str) -> bool {
     let c = category.to_lowercase();
-    ["food", "produce", "vegetables", "fruit", "seeds", "meals"]
-        .iter()
-        .any(|w| c.contains(w))
+    [
+        "food",
+        "produce",
+        "vegetable",
+        "fruit",
+        "seed",
+        "meal",
+        "pumpkin",
+        "apple",
+        "veg",
+        "bread",
+        "egg",
+        "honey",
+    ]
+    .iter()
+    .any(|w| c.contains(w))
 }
 
 /// The movements this space passed as a manager for other spaces.
 #[must_use]
 pub fn moved(requests: &[RequestView], assets: &[AssetView]) -> Vec<CardLink> {
-    let category: BTreeMap<&ActionHash, &str> = assets
+    let category: BTreeMap<&ActionHash, String> = assets
         .iter()
-        .map(|a| (&a.id, a.asset.category.as_str()))
+        .map(|a| (&a.id, format!("{} {}", a.asset.category, a.asset.name)))
         .collect();
     requests
         .iter()
         .filter(|r| r.status == "passed" && r.request.source.is_some())
         .filter_map(|r| {
             let seed = r.request.for_space.as_ref()?.seed.clone();
-            let cat = category.get(&r.request.asset).copied().unwrap_or("");
+            let cat = category.get(&r.request.asset).map_or("", String::as_str);
             let (kind, active) = if r.request.use_up {
                 (if produce(cat) { "produce" } else { "used" }, true)
             } else {
