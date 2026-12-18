@@ -8,6 +8,23 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, ~4:25 pm Melbourne): app and notification icons (`claude/dazzling-mayer-gcgr2f`, no reset)
+
+- Owner: every notification, phone and desktop, should show the logo on green (README).
+- Found: `native/icons/icon.png`/`.ico` and the Android mipmaps were a plain green square;
+  Android notifications had no icon, so tauri-plugin-notification fell back to `ic_dialog_info`.
+  Web push already used `icon-192.v4` + `badge-96.v1`.
+- PR #540: icons regenerated from `ui/static/icon-512.v4.png` (`tauri icon`), adaptive
+  background `#5DD691`; Android status-bar icon `drawable-*/ic_stat_notify` (white, from the
+  badge) tinted via `plugins.notification.iconColor`; large icon `drawable-nodpi/notify_large`
+  passed by `osNotify`. **Lesson:** the release build's `optimization { enable = true }` strips
+  resources only looked up by name; `res/raw/keep.xml` keeps them (checked in the built APK's
+  resource table with androguard: present after, missing before).
+- Builds on the branch (workflow_dispatch): Android, iOS, Windows, macOS passed; Linux built but
+  its live-network smoke timed out (`HeadersTimeoutError`, the known flake; nightly failed the
+  same way on 18 Dec). Not seen on a real device yet: the owner sees it after installing the next
+  nightly APK / desktop.
+
 ## Update (2026-12-18, ~1:45 pm Melbourne): threads say "Created by" (`claude/dazzling-mayer-gcgr2f`, no reset)
 
 - `ThreadOverview` reads "Created by" (ru «Создал(а)»); requests keep "Asked by". **Live:** PR #538
