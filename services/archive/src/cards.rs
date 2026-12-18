@@ -224,5 +224,6 @@ pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
         picture,
         cover,
         fund: None,
+        links: Vec::new(),
     }
 }

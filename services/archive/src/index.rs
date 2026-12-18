@@ -69,6 +69,9 @@ pub struct ProjectCard {
     /// The fund under way with the soonest deadline (ADR 0136); absent when none is.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub fund: Option<super::funds::FundCard>,
+    /// Its links to other spaces (ADR 0154), for `/index/links`; not sent with cards.
+    #[serde(skip)]
+    pub links: Vec<super::links::CardLink>,
 }
 
 /// The moderation state of an item a report took down.
@@ -247,4 +250,4 @@ fn stats_of(card: &ProjectCard) -> ItemStats {
 
 #[cfg(test)]
 #[path = "index_tests.rs"]
-mod tests;
+pub(crate) mod tests;

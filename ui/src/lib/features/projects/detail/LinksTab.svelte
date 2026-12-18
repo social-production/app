@@ -6,9 +6,10 @@
   import LinksSection from '#lib/components/links/LinksSection.svelte';
   import LinksPast from '#lib/components/links/LinksPast.svelte';
 
-  import type { DetailState } from './detailState.svelte.ts';
+  import type { Project } from '#lib/domain/projects.ts';
   import QrCardSheet from '../qrcard/QrCardSheet.svelte';
   import { LinksState } from './linksState.svelte.ts';
+  import LinksOnMap from './LinksOnMap.svelte';
 
   import '#lib/components/styles/links.css';
   import '#lib/components/styles/ux/qrcard.css';
@@ -19,7 +20,8 @@
    * cards, and past links and votes folded away.
    */
   interface Props {
-    detail: DetailState;
+    /** The space's page state: a project's or event's `DetailState`, a request's `HelpState`. */
+    detail: { project?: Project | undefined };
     /** web's `?linkRequest=…`: the request (or sever vote) to open. */
     highlight?: string | null;
   }
@@ -82,6 +84,7 @@
       >
     </button>
   {/if}
+  {#if detail.project}<LinksOnMap project={detail.project} />{/if}
   {#if links.error}<p class="tab-loading" role="alert">{links.error}</p>{/if}
 
   {#if !frame}

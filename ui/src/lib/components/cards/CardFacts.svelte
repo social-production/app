@@ -10,10 +10,13 @@
    */
   let {
     when = '',
+    whenHref = '',
     place = '',
     target,
   }: {
     when?: string;
+    /** Opens My calendar on that day with this outlined (ADR 0155). */
+    whenHref?: string;
     place?: string | null;
     /** The card's own page: the map opens with its pin selected. */
     target?: string;
@@ -35,7 +38,15 @@
 
 {#if when || where}
   <div class="card-facts">
-    {#if when}
+    {#if when && whenHref}
+      <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a built /calendar address -->
+      <a class="card-when date-to-calendar" href={whenHref} title="Show in my calendar">
+        <svg aria-hidden="true" viewBox="0 0 24 24"
+          ><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 9h16M8 3v4M16 3v4" /></svg
+        >
+        {when}
+      </a>
+    {:else if when}
       <p class="card-when">
         <svg aria-hidden="true" viewBox="0 0 24 24"
           ><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 9h16M8 3v4M16 3v4" /></svg

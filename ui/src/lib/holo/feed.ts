@@ -63,7 +63,7 @@ export function locationLookup<T>(
 
 /** web's `/feeds/map-markers` and `/feeds/region` (ADR 0082–0084). */
 export function placeIndex<T>(
-  route: 'map-markers' | 'region',
+  route: 'map-markers' | 'region' | 'links',
   query: Record<string, string>,
 ): Promise<T> {
   return fromIndex(route, query, (g) => gatewayApi.places<T>(g, route, query));

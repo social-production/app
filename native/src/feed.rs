@@ -114,7 +114,7 @@ async fn one_round(
 }
 
 /// `route` is the gateway's `/index/<route>` (`projects`, `people`, `scopes`, `paused`,
-/// `map-markers`, `region`); `query` holds its parameters. A device that runs no index asks
+/// `map-markers`, `region`, `links`); `query` holds its parameters. A device that runs no index asks
 /// desktops that do (`ask.rs`, ADR 0124). Refuses with 503 while there is no answer here yet,
 /// so the UI asks a gateway instead.
 #[tauri::command]

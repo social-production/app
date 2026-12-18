@@ -1,0 +1,213 @@
+/* The map's links overlay and its filters (ADR 0154; mockup approved 18 Dec 2026). */
+.links-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.links-group {
+  border: 1px solid var(--line, #e2e7e3);
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.links-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+}
+.links-row > span {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.links-row small {
+  color: var(--muted, #56645c);
+  font-size: 12px;
+}
+.links-row-head > span {
+  font-weight: 700;
+}
+.links-row:not(.links-row-head) {
+  padding-left: 38px;
+}
+.links-row input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--brand, #5dd691);
+}
+.links-swatch,
+.links-legend i {
+  display: inline-block;
+  width: 26px;
+  height: 0;
+  border-top: 3px solid var(--brand-ink, #1f9a57);
+}
+.links-swatch.dashed,
+.links-legend i.dashed {
+  border-top-style: dashed;
+}
+.links-legend i.far {
+  border-top-width: 2px;
+  border-top-color: #8f9a94;
+}
+.links-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  color: var(--muted, #56645c);
+}
+.links-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.links-legend-floating {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 3;
+  padding: 6px 10px;
+  border-radius: 12px;
+  background: var(--surface, #fff);
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.18);
+}
+.links-tray {
+  position: absolute;
+  left: 8px;
+  top: 64px;
+  z-index: 3;
+  width: 52px;
+  padding: 8px 0;
+  border-radius: 26px;
+  border: 1px solid var(--line, #e2e7e3);
+  background: color-mix(in srgb, var(--surface, #fff) 92%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.links-tray-label {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--muted, #56645c);
+}
+.links-tray-chip {
+  width: 34px;
+  height: 34px;
+  border-radius: 17px;
+  background: var(--surface, #fff);
+  border: 2px solid #8f9a94;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--muted, #56645c);
+}
+.links-tray-chip.focus {
+  border: 3px solid #16a34a;
+  color: var(--brand-ink, #1f9a57);
+}
+.links-focus {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 84px;
+  z-index: 4;
+  padding: 14px;
+  border-radius: 20px;
+  background: var(--surface, #fff);
+  box-shadow: 0 -2px 14px rgb(0 0 0 / 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.links-focus p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted, #56645c);
+}
+.links-focus-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+}
+.links-focus-head strong {
+  flex: 1;
+}
+.links-focus-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--line, #e2e7e3);
+  background: transparent;
+  color: inherit;
+  font-size: 18px;
+}
+.links-whole {
+  height: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--line, #e2e7e3);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+}
+.map-links-button.on {
+  background: var(--brand, #5dd691);
+  color: var(--on-brand, #0b2416);
+}
+.links-map-button {
+  width: 100%;
+  height: 46px;
+  margin: 4px 0 12px;
+  border: 0;
+  border-radius: 23px;
+  background: var(--brand, #5dd691);
+  color: var(--on-brand, #0b2416);
+  font: inherit;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.links-moved {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+.links-moved h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted, #56645c);
+}
+.links-moved-row {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--line, #e2e7e3);
+  border-radius: 16px;
+  background: var(--surface, #fff);
+  color: inherit;
+  text-decoration: none;
+}
+.links-moved-row small {
+  color: var(--muted, #56645c);
+}
+.links-moved-row.ended {
+  opacity: 0.6;
+}

@@ -167,7 +167,7 @@ export const TEST_CHANNEL = 'testing';
 let testChannel;
 export function ensureTestChannel() {
   testChannel ??= (async () => {
-    const [one] = JSON.parse(readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url)));
+    const [one] = JSON.parse(readFileSync(process.env.SP_FOUNDERS ?? new URL('./fixtures/dev-founders.json', import.meta.url)));
     const page = await device();
     await phraseSignIn(page, one.phrase.split(' '));
     await page.goto(`${BASE}/create/channel`);

@@ -3,7 +3,7 @@
 use super::*;
 use sp_index::{Sort, Window};
 
-fn card(title: &str, demand: u32, at: i64) -> ProjectCard {
+pub(crate) fn card(title: &str, demand: u32, at: i64) -> ProjectCard {
     ProjectCard {
         id: title.into(),
         network_seed: String::new(),
@@ -34,6 +34,7 @@ fn card(title: &str, demand: u32, at: i64) -> ProjectCard {
         picture: None,
         cover: None,
         fund: None,
+        links: Vec::new(),
     }
 }
 

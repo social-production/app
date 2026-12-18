@@ -10,7 +10,7 @@ import { createEvent, signInFounders } from './event-flow.mjs';
 import { joinAndSupport } from './demo/steps.mjs';
 import * as a from './demo/assets.mjs';
 
-if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) {
+if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE) && process.env.SP_DEMO_LIVE !== '1') {
   console.error(`demo-assets runs on the local dev network only (ADR 0139), not ${BASE}`);
   process.exit(2);
 }

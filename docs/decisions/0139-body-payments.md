@@ -27,6 +27,10 @@ test against.
 - **Until a real body exists** the asset screens stay empty on the live network. Demo assets
   (plan phase 5) are loaded on the local dev network only, never on live, so nothing on live
   pretends to be a real legal body.
+- **Amended 18 Dec 2026 (owner):** until the real launch's fresh start, the live test network may
+  carry the demo asset set (fake bodies named "Demo …", assets, funds, loans), so the owner can
+  try the calendar and links map there. `demo-assets.mjs` runs against a non-local URL only with
+  `SP_DEMO_LIVE=1`. The launch reset clears it.
 
 ## Consequences
 - The body's record gains a `pay` field (a link or bank details), given when it applies. Bodies

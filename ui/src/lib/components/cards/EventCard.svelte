@@ -3,6 +3,7 @@
   import CardReport from '#lib/components/moderation/CardReport.svelte';
   import { localDateTime } from '#lib/domain/helpRequests.ts';
   import { usualLine } from '#lib/domain/meetupSchedule.ts';
+  import { cardCalendarHref } from '#lib/domain/myCalendar.ts';
   import { modeAccent, type ProjectCard, type Stance } from '#lib/domain/projects.ts';
 
   import { resolve } from '$app/paths';
@@ -61,7 +62,12 @@
     {/if}
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
     {#if card.fund}<FundLine fund={card.fund} {href} />{/if}
-    <CardFacts {when} place={card.locationLabel} target={href} />
+    <CardFacts
+      {when}
+      whenHref={card.usualAt ? '' : cardCalendarHref(card, card.scheduledAt, href, 'Event')}
+      place={card.locationLabel}
+      target={href}
+    />
     <FeedActions
       commentHref={`${href}?tab=chat`}
       commentCount={card.commentCount}

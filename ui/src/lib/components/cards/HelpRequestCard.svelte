@@ -2,6 +2,7 @@
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import CardReport from '#lib/components/moderation/CardReport.svelte';
   import { helpNext, localDateTime } from '#lib/domain/helpRequests.ts';
+  import { cardCalendarHref } from '#lib/domain/myCalendar.ts';
   import { modeAccent, type ProjectCard, type Stance } from '#lib/domain/projects.ts';
 
   import { t } from '#lib/i18n/index.ts';
@@ -61,7 +62,12 @@
         commentCount={card.commentCount}
       />{/if}
     {#if next}<NextSession {next} {href} target={href} />{/if}
-    <CardFacts when={next ? '' : when} place={card.locationLabel} target={href} />
+    <CardFacts
+      when={next ? '' : when}
+      whenHref={cardCalendarHref(card, card.help?.neededAt, href, 'Request')}
+      place={card.locationLabel}
+      target={href}
+    />
     <FeedActions
       commentHref={`${href}?tab=chat`}
       commentCount={card.commentCount}

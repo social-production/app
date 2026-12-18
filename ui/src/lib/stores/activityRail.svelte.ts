@@ -4,16 +4,19 @@
  * `items` and `history` while someone is signed in.
  */
 import type { RailItem } from '#lib/domain/activityRail.ts';
+import type { CalItem } from '#lib/domain/myCalendar.ts';
 
 export const activityRail = $state<{
   items: RailItem[];
   history: RailItem[];
+  /** Your calendar (ADR 0155): sessions in your spaces and your loans. */
+  calendar: CalItem[];
   loaded: boolean;
   viewer: string | null;
   /** Ids as lists, so a change is a new value the shell's badge sees. */
   dismissed: string[];
   seen: string[];
-}>({ items: [], history: [], loaded: false, viewer: null, dismissed: [], seen: [] });
+}>({ items: [], history: [], calendar: [], loaded: false, viewer: null, dismissed: [], seen: [] });
 
 const dismissedKey = (viewer: string | null): string =>
   viewer ? `dismissed-rail-ids-${viewer}` : 'dismissed-rail-ids';
@@ -45,9 +48,10 @@ export function useRailViewer(viewer: string | null): void {
 }
 
 /** New cards from the shell; cleared ids of cards that are gone are forgotten (web's prune). */
-export function setRail(items: RailItem[], history: RailItem[]): void {
+export function setRail(items: RailItem[], history: RailItem[], calendar: CalItem[] = []): void {
   activityRail.items = items;
   activityRail.history = history;
+  activityRail.calendar = calendar;
   activityRail.loaded = true;
   const kept = activityRail.dismissed.filter((id) => items.some((i) => i.id === id));
   if (kept.length !== activityRail.dismissed.length) setDismissed(kept);
@@ -56,6 +60,7 @@ export function setRail(items: RailItem[], history: RailItem[]): void {
 export function clearRail(): void {
   activityRail.items = [];
   activityRail.history = [];
+  activityRail.calendar = [];
   activityRail.loaded = false;
 }
 

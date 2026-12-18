@@ -2,11 +2,13 @@
  * radius circle, centre pin and viewport events; pins live in `Pins`, the start in `load.ts`. */
 import { Marker, type GeoJSONSource, type Map as MapLibreMap } from 'maplibre-gl';
 import { circlePolygon, radiusBounds, viewportRadiusKm } from './geo.ts';
+import { setLinkLines } from './linkLayers.ts';
 import { loadMap } from './load.ts';
 import { Pins } from './pins.ts';
 import { FloatingTooltip } from './tooltip.ts';
 import type {
   MapAdapter,
+  MapLinkLine,
   MapMarker,
   MapViewport,
   MapViewportChange,
@@ -31,6 +33,7 @@ export class MapLibreAdapter implements MapAdapter {
 
   private onSelect: ((markerId: string | null) => void) | null = null;
   private onSpot: ((markerIds: string[]) => void) | null = null;
+  private moveHandler: (() => void) | null = null;
 
   constructor(navigate: (href: string) => void) {
     this.pins = new Pins(() => this.map, {
@@ -57,6 +60,21 @@ export class MapLibreAdapter implements MapAdapter {
 
   setPictures(pictures: PinPictures): void {
     this.pins.setPictures(pictures);
+  }
+
+  setLinks(lines: MapLinkLine[]): void {
+    this.whenStyleReady(() => this.map && setLinkLines(this.map, lines));
+  }
+
+  unproject(x: number, y: number): [number, number] | null {
+    const at = this.map?.unproject([x, y]);
+    return at ? [at.lng, at.lat] : null;
+  }
+
+  onMove(handler: (() => void) | null): void {
+    if (this.moveHandler) this.map?.off('move', this.moveHandler);
+    this.moveHandler = handler;
+    if (handler) this.map?.on('move', handler);
   }
 
   async mount(container: HTMLElement, viewport: MapViewport): Promise<void> {

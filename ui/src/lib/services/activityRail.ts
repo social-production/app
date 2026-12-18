@@ -9,6 +9,7 @@ import {
 import { railHistory } from '#lib/domain/activityRailHistory.ts';
 import { helpRailHistory, helpRailItems } from '#lib/domain/helpRail.ts';
 import { requestRailItems } from '#lib/domain/requestRail.ts';
+import { loanItems, sessionItems, type CalItem } from '#lib/domain/myCalendar.ts';
 import type { VoteChoice } from '#lib/domain/governance.ts';
 import type { SideStatus } from '#lib/domain/links.ts';
 import type { CharterMode, ProjectCard } from '#lib/domain/projects.ts';
@@ -25,6 +26,7 @@ import {
 } from '#lib/holo/index.ts';
 
 import { listActivities } from './activities.ts';
+import { myLoans } from './loans.ts';
 import { listProposals } from './governance.ts';
 import { getModeration } from './moderation.ts';
 import { listPlans } from './plans.ts';
@@ -93,12 +95,18 @@ async function railLinks(cell: CellId): Promise<RailLink[]> {
  * web's bootstrap `activityRail` and `activityRailHistory`, built from the projects this
  * person is in, as notifications are (ADR 0046, 0065).
  */
-export async function myActivityRail(): Promise<{ items: RailItem[]; history: RailItem[] }> {
+export async function myActivityRail(): Promise<{
+  items: RailItem[];
+  history: RailItem[];
+  /** Your calendar's sessions and loans (ADR 0155), from the same reads. */
+  calendar: CalItem[];
+}> {
   const [me, seeds] = await Promise.all([myAgent(), myProjectSeeds()]);
-  const [settled, requests, openHelp] = await Promise.all([
+  const [settled, requests, openHelp, loans] = await Promise.all([
     Promise.allSettled(seeds.map(railProject)),
     railRequests().catch(() => []),
     scopeHelpRequests().catch(() => []),
+    myLoans().catch(() => []),
   ]);
   const projects = settled.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
   const now = Date.now() * 1000;
@@ -118,6 +126,7 @@ export async function myActivityRail(): Promise<{ items: RailItem[]; history: Ra
     history: [...railHistory(projects, now), ...helpRailHistory(projects, me, now)]
       .sort((a, b) => b.createdAt - a.createdAt)
       .map(withArt),
+    calendar: [...sessionItems(projects), ...loanItems(loans)],
   };
 }
 

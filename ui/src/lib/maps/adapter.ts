@@ -5,6 +5,7 @@ import type { MapAdapter } from './types.ts';
 
 export type {
   MapAdapter,
+  MapLinkLine,
   MapMarker,
   MapViewport,
   MapViewportChange,
