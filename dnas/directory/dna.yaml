@@ -10,7 +10,7 @@ integrity:
     # The launch network's founders are its first two accounts (ADR 0135, owner 2026-12-02):
     # the seed (this key, its archivist, from /founding-key) seats the first two browser
     # sign-ups, and the rules count seats on its own chain. No founder keys are listed.
-    founding_key: uhCAk3CjDL9gmDfyBCZRKbQ6VwdqcmFDcmjbVaEBsPjB_D0-fo32-
+    founding_key: uhCAkuusps1g9APdamBSE4YUxIAnuGu-ucyOUUKQPN15pZokBRNOe
     founding_seats: 2
     founders: []
   zomes:
