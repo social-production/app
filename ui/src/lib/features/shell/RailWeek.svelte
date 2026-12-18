@@ -1,0 +1,61 @@
+<script lang="ts">
+  import { locale, t } from '#lib/i18n/index.ts';
+  import { goto } from '$app/navigation';
+  import { resolve } from '$app/paths';
+  import WeekStrip from '#lib/components/calendar/WeekStrip.svelte';
+  import { byDay, dayOf, weekOf } from '#lib/domain/myCalendar.ts';
+  import { wall } from '#lib/domain/zone.ts';
+  import { activityRail } from '#lib/stores/activityRail.svelte.ts';
+  import '#lib/components/styles/ux/calendar.css';
+
+  /** The rail's "This week" card (ADR 0155): the week's days with dots, and your next two
+   * things; a day or "Open calendar" opens My calendar there. */
+  let { onClose }: { onClose: () => void } = $props();
+
+  const today = $derived(dayOf(Date.now()));
+  const days = $derived(byDay(activityRail.calendar));
+  const next = $derived(
+    activityRail.calendar
+      .filter((i) => i.kind !== 'project' && (i.endsAt ?? i.startsAt) > Date.now())
+      .sort((a, b) => a.startsAt - b.startsAt)
+      .slice(0, 2),
+  );
+  const when = (at: number): string => {
+    const d = wall(at);
+    const day =
+      dayOf(at) === today
+        ? t('Today')
+        : d.toLocaleDateString(locale(), { weekday: 'short', timeZone: 'UTC' });
+    return `${day} ${d.toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })}`;
+  };
+
+  function open(day: string): void {
+    onClose();
+    void goto(`${resolve('/calendar')}?day=${day}`);
+  }
+</script>
+
+<div class="rail-week-card">
+  <div class="rail-week-head">
+    <span>{t('This week')}</span>
+    <a
+      href={resolve('/calendar')}
+      onclick={(e) => {
+        e.preventDefault();
+        open(today);
+      }}>{t('Open calendar')} ›</a
+    >
+  </div>
+  <WeekStrip week={weekOf(today)} day={today} {today} {days} onPick={open} />
+  {#each next as item (item.id)}
+    <button
+      type="button"
+      class="rail-week-next cal-item-main"
+      onclick={() => open(dayOf(item.startsAt))}
+    >
+      <span class="cal-time"><strong>{when(item.startsAt)}</strong></span>
+      <span class="cal-bar" aria-hidden="true"></span>
+      <span class="cal-copy"><strong>{item.title}</strong><small>{item.kicker}</small></span>
+    </button>
+  {/each}
+</div>

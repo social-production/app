@@ -2,6 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
+  import { resolve } from '$app/paths';
 
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
@@ -20,6 +21,7 @@
     restoreRailItem,
   } from '#lib/stores/activityRail.svelte.ts';
 
+  import RailWeek from './RailWeek.svelte';
   import '#lib/components/styles/rail.css';
   import { spaceHref } from '#lib/components/cards/spaceHref.ts';
 
@@ -84,8 +86,19 @@
 </script>
 
 <section class="rail-panel rail-tabs-panel">
-  <h2 class="rail-title">{t('Your activity')}</h2>
-  <div class="rail-tabs" role="tablist" aria-label={t('Your activity')}>
+  <div class="rail-head">
+    <h2 class="rail-title">{t('My activity')}</h2>
+    <button
+      type="button"
+      class="rail-calendar-button"
+      onclick={() => {
+        onClose();
+        void goto(resolve('/calendar'));
+      }}><ToolbarIcon name="calendar" />{t('Calendar')}</button
+    >
+  </div>
+  <RailWeek {onClose} />
+  <div class="rail-tabs" role="tablist" aria-label={t('My activity')}>
     {#each tabs as tb (tb.id)}
       <button
         type="button"

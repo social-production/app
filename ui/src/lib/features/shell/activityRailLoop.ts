@@ -13,7 +13,7 @@ export function startActivityRail(agent: string): () => void {
   const refresh = async (): Promise<void> => {
     try {
       const rail = await myActivityRail();
-      setRail(rail.items, rail.history);
+      setRail(rail.items, rail.history, rail.calendar);
     } catch {
       // The next round tries again.
     }

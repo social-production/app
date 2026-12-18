@@ -20,6 +20,7 @@
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
 
   import { resolve } from '$app/paths';
+  import { calendarHref } from '#lib/domain/myCalendar.ts';
   import { page } from '$app/state';
 
   import HelpRolesDock from './HelpRolesDock.svelte';
@@ -43,6 +44,18 @@
   let compact = $state(false);
   let chatOpened = $state(false);
   const chatFull = $derived(tab === 'chat' && compact);
+  const dateHref = $derived(
+    help.activity && help.project?.charter
+      ? calendarHref({
+          id: help.id,
+          title: help.project.charter.title,
+          at: help.activity.startsAt / 1000,
+          href: page.url.pathname,
+          kicker: 'Request',
+          where: help.project.charter.location_label,
+        })
+      : '',
+  );
   const author = $derived(help.names[help.project?.creator ?? ''] ?? '…');
   const started = $derived(
     help.project
@@ -129,7 +142,12 @@
                 {#if help.activity || charter.location_label.trim()}
                   <DetailFacts>
                     {#if help.activity}
-                      <FactRow icon="when" title={localDateTime(help.activity.startsAt)} />
+                      <FactRow
+                        icon="when"
+                        title={localDateTime(help.activity.startsAt)}
+                        sub={t('Show in my calendar')}
+                        href={dateHref}
+                      />
                     {/if}
                     <PlaceFact place={charter.location_label} />
                   </DetailFacts>

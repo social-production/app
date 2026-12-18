@@ -64,7 +64,7 @@ export interface LinkLine {
 export interface WebFocus {
   id: string;
   /** Pins tapped since: their links show too. */
-  grown: ReadonlySet<string>;
+  grown: readonly string[];
   whole: boolean;
 }
 
@@ -93,7 +93,7 @@ export function linkLines(page: LinksPage, prefs: LinkPrefs, focus: WebFocus | n
   const direct = new Set([focus.id]);
   return edges.flatMap((edge): LinkLine[] => {
     if (touches(edge, direct)) return [{ edge, tone: 'direct' }];
-    if (touches(edge, focus.grown) || (web && touches(edge, web))) return [{ edge, tone: 'far' }];
+    if (touches(edge, new Set(focus.grown)) || (web && touches(edge, web))) return [{ edge, tone: 'far' }];
     return [];
   });
 }
@@ -106,7 +106,7 @@ export function trayNodes(page: LinksPage, lines: LinkLine[]): LinkNode[] {
 
 /** A space's direct links, for its card on the map ("5 direct links"). */
 export function directCount(page: LinksPage, prefs: LinkPrefs, id: string): number {
-  return linkLines(page, prefs, { id, grown: new Set(), whole: false }).filter(
+  return linkLines(page, prefs, { id, grown: [], whole: false }).filter(
     (l) => l.tone === 'direct',
   ).length;
 }

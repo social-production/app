@@ -11,7 +11,8 @@
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
   import { isHidden, type Moderation } from '#lib/domain/moderation.ts';
   import { zoneOf } from '#lib/domain/activityTime.ts';
-  import { scheduleLine } from '#lib/domain/eventSchedule.ts';
+  import { scheduleBounds, scheduleLine } from '#lib/domain/eventSchedule.ts';
+  import { calendarHref } from '#lib/domain/myCalendar.ts';
   import type { PlanBoard } from '#lib/domain/plans.ts';
   import { namesLine } from '#lib/domain/people.ts';
   import type { Charter, Project } from '#lib/domain/projects.ts';
@@ -69,6 +70,19 @@
   const leading = $derived(
     plans?.plans.find((p) => p.plan.kind === 'Event' && p.leader === 'Leading' && p.approved)?.plan,
   );
+  const dateHref = $derived.by(() => {
+    const b = leading?.schedule ? scheduleBounds(leading.schedule) : null;
+    if (!b) return '';
+    const here = typeof location === 'undefined' ? '' : location.pathname;
+    return calendarHref({
+      id: charter.title,
+      title: charter.title,
+      at: b.start,
+      end: b.end,
+      href: here,
+      kicker: event ? 'Event' : 'Project',
+    });
+  });
   const timeLabel = $derived(leading?.schedule ? scheduleLine(leading.schedule, zoneOf) : '');
   const place = $derived((leading?.location || charter.location_label).trim());
   /** The charter's own spot, when the place shown is the charter's: the map opens there. */
@@ -113,7 +127,14 @@
         href={resolve('/projects/[id]', { id: project.lineage.continues })}
       />
     {/if}
-    {#if timeLabel}<FactRow icon="when" title={timeLabel} />{/if}
+    {#if timeLabel}
+      <FactRow
+        icon="when"
+        title={timeLabel}
+        sub={dateHref ? t('Show in my calendar') : ''}
+        {...dateHref ? { href: dateHref } : {}}
+      />
+    {/if}
     <PlaceFact {place} {spot} />
     {#if count > 0}
       <FactRow

@@ -23,7 +23,7 @@ const REFRESH_MS = 60_000;
 
 export class LinksState {
   page = $state<LinksPage | null>(null);
-  grown = $state<ReadonlySet<string>>(new Set());
+  grown = $state<readonly string[]>([]);
   whole = $state(false);
   error = $state('');
   /** The tray's chips by space id, for placing their lines. */
@@ -83,13 +83,13 @@ export class LinksState {
     if (!markerId || !mapLinks.focus || !this.page) return;
     const item = this.s.allItems.find((i) => i.id === markerId);
     const id = pinSpace(item?.href) ?? markerId;
-    if (id === mapLinks.focus || this.grown.has(id)) return;
-    if (this.page.nodes.some((n) => n.id === id)) this.grown = new Set([...this.grown, id]);
+    if (id === mapLinks.focus || this.grown.includes(id)) return;
+    if (this.page.nodes.some((n) => n.id === id)) this.grown = [...this.grown, id];
   }
 
   close(): void {
     clearLinkFocus();
-    this.grown = new Set();
+    this.grown = [];
     this.whole = false;
   }
 

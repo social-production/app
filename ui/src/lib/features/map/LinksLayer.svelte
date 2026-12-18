@@ -39,7 +39,7 @@
   $effect(() => links.tapped(s.selectedId));
   $effect(() => {
     void mapLinks.token;
-    links.grown = new Set();
+    links.grown = [];
     links.whole = false;
   });
 </script>

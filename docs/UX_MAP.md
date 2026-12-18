@@ -236,6 +236,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
 | `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage` |
 | `/assets/guide` | `ui/src/routes/assets/guide/+page.svelte` | `account/AccountGate`, `assets/HoldingGuidePage` |
+| `/calendar` | `ui/src/routes/calendar/+page.svelte` | `account/AccountGate`, `calendar/CalendarPage` |
 | `/channels/[slug]` | `ui/src/routes/channels/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/communities/[slug]` | `ui/src/routes/communities/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/create/channel` | `ui/src/routes/create/channel/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
@@ -329,6 +330,12 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `BoardRow.svelte`: One person on the Moderators sheet (mockup approved 2026-11-19):
 - `NetworkVoteSheet.svelte`: What a network vote is (Platform and Moderators mockups §1, §4; ADR 0095):
 - `PlatformBoardPanel.svelte`: The Moderators sheet (Platform and Moderators mockups §2, ADR 0095):
+
+#### `ui/src/lib/components/calendar/`
+
+- `CalendarItem.svelte`: One thing on a calendar day: its time, what and where; the tapped one outlined with its actions (open its page, add it to the phone's calendar).
+- `MonthGrid.svelte`: The whole month, any month of any year: arrows, or pick the month and the year.
+- `WeekStrip.svelte`: Seven days with dots under the busy ones; swipe or the arrows move a week.
 
 #### `ui/src/lib/components/calls/`
 
@@ -612,6 +619,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 
+#### `ui/src/lib/features/calendar/`
+
+- `CalendarPage.svelte`: My calendar (ADR 0155): a week strip and the days' plans, or the month; opened from the right rail, or from a card's or page's date with that thing o…
+
 #### `ui/src/lib/features/calls/`
 
 - `CallHost.svelte`: web/src/lib/calls/CallHost.svelte: the full-screen call (ring, ringback, timer) and its "Tap to return" pill. Mounted once by the root layout; takes…
@@ -629,6 +640,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/map/`
 
 - `DirectionsSheet.svelte`: Directions: pick a map app (owner, 2026-11-18). One row per app, the phone's own first, and Copy address; each opens the app on its own and the sheet…
+- `LinksFilters.svelte`: The map filters' Links section (ADR 0154):
+- `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out) when a Links tab asked f…
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
 - `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).
@@ -702,6 +715,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `DockMore.svelte`: The joined dock's ⋯ (Detail Pages Cleanup §4):
 - `GuestShare.svelte`: Share for someone browsing signed out: the device's share sheet, or the link copied.
 - `JoinActions.svelte`: The dock before you join (Detail Pages Cleanup §4):
+- `LinksOnMap.svelte`: The Links tab's map half (ADR 0154): "Show links on the map" opens the map on this space's web, and the automatic links (what moved between it and ot…
 - `LinksTab.svelte`: web's DetailLinksTab for projects (Polish Pass mockups, 2026-11-16):
 - `ParticipationDock.svelte`: web's Take part dock (ProjectDetailPage's participation DetailActionDock):
 - `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
@@ -849,6 +863,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
 - `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
+- `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or "Open calendar" opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):
 - `ShareHost.svelte`: The share sheet cards and comments open (Owner Notes Mockups §6).
@@ -912,6 +927,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
 - `blocking.css`: Blocking (ADR 0133, approved mockup): the Block sheet, folded content and Blocked people.
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
+- `calendar.css`: My calendar and the right rail's week (ADR 0155; mockups approved 18 Dec 2026).
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
@@ -968,6 +984,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):
 - `mapfilters.css`: The map's filters on phones and in fullscreen (ADR 0103; Polish Pass, 2026-11-16):
 - `mapfull.css`: Fullscreen is the whole screen (owner, 2026-11-17):
+- `maplinks.css`: The map's links overlay and its filters (ADR 0154; mockup approved 18 Dec 2026).
 - `mappeek.css`: A tapped pin's sessions and approximate requests (Map cards mockup v2, owner 2026-11-25).
 - `mappins.css`: Map Redesign (owner, 2026-11-17): round pins by kind with the feed's symbols, counts for pins too close to tell apart, and a tapped pin's card. Pins…
 - `mapspot.css`: A tapped stack's list (Map pin counts option B, owner 2026-12-02):
