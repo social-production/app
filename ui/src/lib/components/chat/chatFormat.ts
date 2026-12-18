@@ -1,5 +1,5 @@
 import { locale, t } from '#lib/i18n/index.ts';
-import { MENTION, type ChatLine } from '#lib/domain/chat.ts';
+import { MENTION, mentionName, type ChatLine } from '#lib/domain/chat.ts';
 
 /** Display helpers ported from web's LiveChatPanel and utils/linkifyMessageBody. */
 
@@ -89,21 +89,21 @@ const RAW_PATH =
  * web linkifies bare URLs, internal paths and mentions with `{@html}`; here the body is split
  * into text, link and mention parts, so nothing a person writes is ever parsed as HTML.
  */
-export function bodyParts(body: string): BodyPart[] {
+export function bodyParts(body: string, known?: (name: string) => boolean): BodyPart[] {
   const parts: BodyPart[] = [];
   let last = 0;
   for (const match of body.matchAll(LABELLED)) {
     const [whole, label = '', path = ''] = match;
-    if (match.index > last) parts.push(...linkParts(body.slice(last, match.index)));
+    if (match.index > last) parts.push(...linkParts(body.slice(last, match.index), known));
     parts.push({ text: label, href: path, internal: true });
     last = match.index + whole.length;
   }
-  if (last < body.length) parts.push(...linkParts(body.slice(last)));
+  if (last < body.length) parts.push(...linkParts(body.slice(last), known));
   return parts;
 }
 
 /** web's linkBareUrls, then mentions between the links. */
-function linkParts(text: string): BodyPart[] {
+function linkParts(text: string, known?: (name: string) => boolean): BodyPart[] {
   const parts: BodyPart[] = [];
   let last = 0;
   for (const match of text.matchAll(LINK)) {
@@ -111,13 +111,13 @@ function linkParts(text: string): BodyPart[] {
     const trailing = TRAILING.exec(raw)?.[0] ?? '';
     const core = raw.slice(0, raw.length - trailing.length);
     if (!core) continue;
-    if (match.index > last) parts.push(...mentionParts(text.slice(last, match.index)));
+    if (match.index > last) parts.push(...mentionParts(text.slice(last, match.index), known));
     const internal = core.startsWith('/');
     const href = !internal && core.toLowerCase().startsWith('www.') ? `https://${core}` : core;
     parts.push({ text: core, href, internal });
     last = match.index + core.length;
   }
-  if (last < text.length) parts.push(...mentionParts(text.slice(last)));
+  if (last < text.length) parts.push(...mentionParts(text.slice(last), known));
   return parts;
 }
 
@@ -133,15 +133,18 @@ export function withoutRawPaths(text: string): string {
     .trim();
 }
 /** web's linkMentions, outside links only. */
-function mentionParts(text: string): BodyPart[] {
+/** "@Ann Tester" as one mention when someone is called that (`known`), else "@Ann" and text. */
+function mentionParts(text: string, known?: (name: string) => boolean): BodyPart[] {
   const parts: BodyPart[] = [];
   let last = 0;
   for (const match of text.matchAll(MENTION)) {
-    const [whole, prefix = '', name = ''] = match;
+    const [, prefix = '', words = ''] = match;
+    const name = mentionName(words, known);
+    if (!name) continue;
     const at = match.index + prefix.length;
     if (at > last) parts.push({ text: text.slice(last, at) });
     parts.push({ text: `@${name}`, mention: name });
-    last = match.index + whole.length;
+    last = at + 1 + name.length;
   }
   if (last < text.length) parts.push({ text: text.slice(last) });
   return parts;

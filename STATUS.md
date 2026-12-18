@@ -8,6 +8,24 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-18, evening Melbourne): usernames can be real names, any alphabet (launch branch, ADR 0153)
+
+- Owner: usernames may have spaces (not at either end) so people can use their real name, and
+  any alphabet. Chosen: on the launch reset (the directory DNA validates names, so it changes
+  every DNA hash), and ' and . are allowed too ("O'Brien", "J. Smith").
+- `sp_core::handle::check_username` (people; `unicode-properties` general categories) and
+  `ui/src/lib/domain/handle.ts` `usernameProblem` (same rule as a `\p{…}` regex; `cleanUsername`
+  NFC + trim, applied in `saveProfile`). Channels/communities keep `check_handle`.
+- @mentions: `domain/chat.ts` `MENTION` takes up to five words; `mentionName` picks the longest
+  run that's a known person (`bodyParts`/`mentionsOf` take a `known` check from `agentOf`).
+  `activeMention` allows spaces but closes after a trailing space.
+- `happ/dna-hashes.txt` updated (expected: the reset). Checked: `cargo test -p sp_core`, clippy
+  `-D warnings` (sp_core, sp_scope), build-happ, scenario `identity` (4/4, now sets "Bea Smith",
+  "Беа Смит", "Bea O'Brien-Smith" and refuses a double space), svelte-check, lint, sizes,
+  boundaries, and the mention/username logic on sample text in Node (Latin, Cyrillic, Chinese,
+  Arabic, Hindi, Thai, Korean). Not run: the full scenario suite, browser sign-up with a spaced
+  name. **When main is next merged in:** ADRs 0151–0152 are main's; this one is 0153.
+
 ## Update (2026-12-17, ~2 am Melbourne): full scenario run on the launch branch is green
 
 - Every scenario file on `claude/launch-dna` was run (16 Dec afternoon to 17 Dec ~2 am, one file

@@ -1,4 +1,5 @@
 import type { Avatar, Person, Profile, Standing, StandingLevel } from '#lib/domain/people.ts';
+import { cleanUsername } from '#lib/domain/handle.ts';
 import {
   callZome,
   hashToString,
@@ -79,7 +80,7 @@ export interface ProfileInput {
 }
 
 export async function saveProfile(input: ProfileInput): Promise<void> {
-  await identity<ActionHash>('set_profile', input);
+  await identity<ActionHash>('set_profile', { ...input, name: cleanUsername(input.name) });
   people.clear();
 }
 

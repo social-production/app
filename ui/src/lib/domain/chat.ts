@@ -75,10 +75,31 @@ export interface ChatLine {
   moderation?: Moderation;
 }
 
-/** web's mention pattern (utils/linkifyMessageBody.ts, web-backend governance.py). */
-export const MENTION = /(^|[^\w])@([A-Za-z0-9_-]{1,32})/g;
+const NAME_RUN = "[\\p{L}\\p{M}\\p{N}_'’.-]+";
+/** "@" and up to five words after it (ADR 0153: names may have spaces, in any alphabet). Which
+ * of those words are the name depends on who exists: see [`mentionName`]. */
+export const MENTION = new RegExp(
+  `(^|[^\\p{L}\\p{M}\\p{N}_])@(${NAME_RUN}(?: ${NAME_RUN}){0,4})`,
+  'gu',
+);
+
+/** Who "@Ann Tester said" names: the longest run of words `known` accepts ("Ann Tester" if
+ * there is one, else "Ann"); without `known`, or when nobody matches, the first word. A name never ends in - _ ' . so
+ * "@Ann." means Ann. */
+export function mentionName(words: string, known?: (name: string) => boolean): string | null {
+  const parts = words.split(' ');
+  for (let n = known ? parts.length : 1; n >= 1; n--) {
+    const name = parts
+      .slice(0, n)
+      .join(' ')
+      .replace(/[-_'’.]+$/u, '');
+    if (name && (!known || known(name))) return name;
+  }
+  return known ? mentionName(words) : null;
+}
 
 /** The usernames a message mentions, lowercased (web-backend `_mentioned_user_ids`). */
-export function mentionsOf(body: string): string[] {
-  return [...new Set([...body.matchAll(MENTION)].map((m) => (m[2] ?? '').toLowerCase()))];
+export function mentionsOf(body: string, known?: (name: string) => boolean): string[] {
+  const names = [...body.matchAll(MENTION)].map((m) => mentionName(m[2] ?? '', known));
+  return [...new Set(names.filter((n): n is string => !!n).map((n) => n.toLowerCase()))];
 }

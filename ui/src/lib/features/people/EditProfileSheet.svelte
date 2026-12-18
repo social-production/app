@@ -2,7 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
-  import { HANDLE_MAX, handleProblem } from '#lib/domain/handle.ts';
+  import { USERNAME_MAX, usernameProblem } from '#lib/domain/handle.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
   import { BIO_MAX, HOME_AREA_MAX, type Person } from '#lib/domain/people.ts';
@@ -44,7 +44,7 @@
   }
   let coverInput = $state<HTMLInputElement>();
   let photoInput = $state<HTMLInputElement>();
-  const problem = $derived(handleProblem(name));
+  const problem = $derived(usernameProblem(name));
 
   $effect(() => {
     if (!editor.open) return;
@@ -132,7 +132,7 @@
     />
     <label class="edit-field">
       <span>{t('Name')}</span>
-      <input bind:value={name} maxlength={HANDLE_MAX} autocomplete="name" />
+      <input bind:value={name} maxlength={USERNAME_MAX} autocomplete="name" />
     </label>
     {#if problem}<p class="edit-hint">{problem}</p>{/if}
     <label class="edit-field">
