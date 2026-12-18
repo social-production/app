@@ -43,6 +43,16 @@ export interface MapMarker {
   meetup?: boolean;
 }
 
+/** One link on the links overlay (ADR 0154): `from` → `to` as [longitude, latitude]. */
+export interface MapLinkLine {
+  from: [number, number];
+  to: [number, number];
+  /** `voted` draws solid; the automatic kinds dashed with arrows towards `to`. */
+  kind: string;
+  tone: 'direct' | 'far' | 'all';
+  active: boolean;
+}
+
 /** Each marker's picture (its space's, or its parent's for a session), by marker id. */
 export type PinPictures = Record<string, string>;
 
@@ -73,6 +83,12 @@ export interface MapAdapter {
   ): void;
   /** Pins show their space's picture where it has one. */
   setPictures?(pictures: PinPictures): void;
+  /** The links overlay's lines (ADR 0154); empty clears it. */
+  setLinks?(lines: MapLinkLine[]): void;
+  /** The map position under a point of its container, as [longitude, latitude]. */
+  unproject?(x: number, y: number): [number, number] | null;
+  /** Called on every camera move (the links tray redraws its lines). */
+  onMove?(handler: (() => void) | null): void;
   /** Recompute map dimensions after the container becomes visible or resizes. */
   resize?(): void;
   /** Optional hook for tile/style load failures. */

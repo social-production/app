@@ -16,6 +16,7 @@
   import { localDateTime } from '#lib/domain/helpRequests.ts';
   import type { DetailTabId } from '#lib/domain/projects.ts';
   import ProjectChat from '../detail/ProjectChat.svelte';
+  import LinksTab from '../detail/LinksTab.svelte';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
 
   import { resolve } from '$app/paths';
@@ -91,7 +92,7 @@
       <section class="hero-card" class:chat-tab-active={chatFull}>
         <DetailTopTabs
           active={tab}
-          available={['context', 'chat']}
+          available={['context', 'chat', 'links']}
           ariaLabel={t('Request detail tabs')}
           onSelect={(t) => (tab = t)}
         />
@@ -141,6 +142,8 @@
             </div>
             <HelpRolesDock {help} />
           </div>
+        {:else if tab === 'links'}
+          <div class="context-tab"><LinksTab detail={help} /></div>
         {/if}
         {#if chatOpened}
           <div class="request-chat" hidden={tab !== 'chat'} inert={tab !== 'chat'}>

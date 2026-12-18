@@ -21,6 +21,8 @@ pub struct FundView {
 #[derive(Debug, Deserialize)]
 pub struct FundRecord {
     pub title: String,
+    /// The holding body that buys with it (ADR 0136).
+    pub holder: ActionHash,
     pub currency: String,
     pub deadline: Timestamp,
 }
@@ -48,21 +50,21 @@ pub struct FundCard {
 const LIVE: [&str; 4] = ["proposed", "raising", "buying", "check_receipt"];
 
 /// The fund the card shows, if any is under way.
-pub fn fund_of(funds: Vec<FundView>) -> Option<FundCard> {
+pub fn fund_of(funds: &[FundView]) -> Option<FundCard> {
     let f = funds
-        .into_iter()
+        .iter()
         .filter(|f| LIVE.contains(&f.stage.as_str()))
         .min_by_key(|f| f.fund.deadline)?;
     Some(FundCard {
-        id: holo_hash::ActionHashB64::from(f.id).to_string(),
-        title: f.fund.title,
+        id: holo_hash::ActionHashB64::from(f.id.clone()).to_string(),
+        title: f.fund.title.clone(),
         raised: f.raised,
         total: f.total,
-        currency: f.fund.currency,
+        currency: f.fund.currency.clone(),
         donors: f.donors,
         deadline: f.fund.deadline.as_micros(),
-        stage: f.stage,
-        band: f.band,
+        stage: f.stage.clone(),
+        band: f.band.clone(),
     })
 }
 
@@ -75,6 +77,7 @@ mod tests {
             id: ActionHash::from_raw_36(vec![n; 36]),
             fund: FundRecord {
                 title: format!("Item {n}"),
+                holder: ActionHash::from_raw_36(vec![9; 36]),
                 currency: "AUD".into(),
                 deadline: Timestamp::from_micros(deadline),
             },
@@ -88,7 +91,7 @@ mod tests {
 
     #[test]
     fn the_soonest_live_fund_is_shown() {
-        let card = fund_of(vec![
+        let card = fund_of(&[
             view(1, "raising", 300),
             view(2, "done", 100),
             view(3, "buying", 200),
@@ -105,7 +108,7 @@ mod tests {
             view(2, "refunded", 2),
             view(3, "rejected", 3),
         ];
-        assert_eq!(fund_of(done), None);
-        assert_eq!(fund_of(Vec::new()), None);
+        assert_eq!(fund_of(&done), None);
+        assert_eq!(fund_of(&[]), None);
     }
 }

@@ -239,8 +239,17 @@ export async function linkVotesWaiting(projectId: string): Promise<number> {
   ).length;
 }
 
-/** web's link composer search: projects by name, not this one. */
+/** What a link can join (ADR 0154): projects, services, events and requests. */
+const LINKABLE = new Set([
+  'productive',
+  'collective-service',
+  'personal-service',
+  'event',
+  'help-request',
+]);
+
+/** web's link composer search: projects, events and requests by name, not this one. */
 export async function searchProjects(q: string, exclude: string): Promise<ProjectCard[]> {
   const { items } = await feed({ sort: 'recent', window: 'all', q, offset: 0 });
-  return items.filter((p) => p.id !== exclude).slice(0, 8);
+  return items.filter((p) => p.id !== exclude && LINKABLE.has(p.mode)).slice(0, 8);
 }

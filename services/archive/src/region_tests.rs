@@ -55,6 +55,7 @@ fn card(id: &str, mode: &str, place: Option<CardPlace>) -> ProjectCard {
         picture: None,
         cover: None,
         fund: None,
+        links: Vec::new(),
     }
 }
 

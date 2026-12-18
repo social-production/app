@@ -3,7 +3,7 @@
 //! index or was written to lately (its `recent.<hour>` bucket); every `FULL_EVERY` rounds all
 //! are. Any node holding the commons can run it (the seed node now, desktops next).
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use holo_hash::ActionHashB64;
 use holochain_types::prelude::*;
@@ -14,6 +14,7 @@ use crate::cards::{
 };
 use crate::event_time::{event_facts, EventFacts, PlanBoard};
 use crate::funds::{fund_of, FundView};
+use crate::links::{funded, moved, voted, AssetView, RequestView, Sides};
 use crate::spaces::{space_of_seed, Scoped};
 use crate::{Calls, ProjectCard, ProjectIndex};
 
@@ -89,6 +90,7 @@ pub async fn archive_round(
             .await?;
         found.into_iter().collect()
     };
+    let managers = managers(calls, &cells.directory).await;
     let before = index.by_id().await;
     let mut cards = Vec::with_capacity(listings.len());
     for view in listings {
@@ -103,7 +105,7 @@ pub async fn archive_round(
             cards.push(card.clone());
             continue;
         }
-        cards.push(Box::pin(read_card(calls, cells, view, space)).await);
+        cards.push(Box::pin(read_card(calls, cells, view, space, &managers)).await);
     }
     let count = cards.len();
     index.replace(cards).await;
@@ -116,6 +118,7 @@ async fn read_card(
     cells: &Cells,
     view: ListingView,
     space: ActionHash,
+    managers: &BTreeMap<ActionHash, String>,
 ) -> ProjectCard {
     let commons = &cells.commons;
     let at = |input| Scoped {
@@ -161,7 +164,8 @@ async fn read_card(
     if edits {
         version_of(calls, commons, &space).await.apply(&mut card);
     }
-    card.fund = fund_of(funds);
+    card.fund = fund_of(&funds);
+    card.links = Box::pin(links_of(calls, commons, &space, &card.id, &funds, managers)).await;
     card.moderation = moderation_of(moderation);
     card.help = help.then(|| help_of(&activities));
     card.activities = activities.iter().map(card_activity).collect();
@@ -184,4 +188,59 @@ async fn event_of(calls: &impl Calls, commons: &CellId, space: &ActionHash) -> E
         .await
         .ok();
     board.as_ref().map(event_facts).unwrap_or_default()
+}
+
+/// Holding bodies by id, each with its management project's listing id (ADR 0136).
+async fn managers(calls: &impl Calls, directory: &CellId) -> BTreeMap<ActionHash, String> {
+    #[derive(serde::Deserialize, Debug)]
+    struct Body {
+        id: ActionHash,
+        project: Option<ActionHash>,
+    }
+    let bodies: Vec<Body> = calls
+        .call(directory, "holding", "list_holding", ())
+        .await
+        .unwrap_or_default();
+    bodies
+        .into_iter()
+        .filter_map(|b| Some((b.id, ActionHashB64::from(b.project?).to_string())))
+        .collect()
+}
+
+/// A space's links (ADR 0154): its voted links, what it lent or gave other spaces, and what
+/// its funds bought for a management project.
+async fn links_of(
+    calls: &impl Calls,
+    commons: &CellId,
+    space: &ActionHash,
+    me: &str,
+    funds: &[FundView],
+    managers: &BTreeMap<ActionHash, String>,
+) -> Vec<crate::links::CardLink> {
+    let at = |input| Scoped {
+        space: space.clone(),
+        input,
+    };
+    let sides: Option<Sides> = calls
+        .call(commons, "governance", "link_sides", at(()))
+        .await
+        .ok();
+    let requests: Vec<RequestView> = calls
+        .call(commons, "assets", "requests", at(()))
+        .await
+        .unwrap_or_default();
+    let mut out = sides.as_ref().map(voted).unwrap_or_default();
+    if requests.iter().any(|r| r.request.source.is_some()) {
+        let assets: Vec<AssetView> = calls
+            .call(commons, "assets", "inventory", at(()))
+            .await
+            .unwrap_or_default();
+        out.extend(moved(&requests, &assets));
+    }
+    let bought: Vec<(String, ActionHash, i64)> = funds
+        .iter()
+        .map(|f| (f.stage.clone(), f.fund.holder.clone(), f.fund.deadline.as_micros()))
+        .collect();
+    out.extend(funded(&bought, managers, me));
+    out
 }

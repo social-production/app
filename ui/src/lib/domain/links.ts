@@ -73,7 +73,7 @@ export interface LinksFrame {
   canPropose: boolean;
 }
 
-export const LINKS_INTRO = 'Use links to connect this project with related projects and events.';
+export const LINKS_INTRO = 'Use links to connect this with related projects, events and requests.';
 
 function percent(half: Pick<LinkHalf, 'yes' | 'no'>): number {
   const total = half.yes + half.no;

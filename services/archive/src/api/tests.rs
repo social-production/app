@@ -61,3 +61,46 @@ async fn refuses_with_the_gateways_codes() {
     assert_eq!(status, 400);
     assert!(error.starts_with("invalid_query"), "{error}");
 }
+
+mod links {
+    use std::collections::BTreeMap;
+
+    use crate::api::edges;
+    use crate::links::CardLink;
+    use crate::ProjectCard;
+
+    fn card(id: &str, links: Vec<CardLink>) -> (String, ProjectCard) {
+        let mut c = crate::index::tests::card(id, 0, 0);
+        c.id = id.to_string();
+        c.network_seed = format!("seed-{id}");
+        c.links = links;
+        (id.to_string(), c)
+    }
+
+    fn link(to: &str, kind: &'static str, active: bool) -> CardLink {
+        CardLink {
+            to: (kind != "lent").then(|| to.to_string()),
+            to_seed: (kind == "lent").then(|| format!("seed-{to}")),
+            kind,
+            out: kind != "voted",
+            active,
+            at: 5_000,
+        }
+    }
+
+    #[test]
+    fn voted_links_need_both_halves_and_moves_resolve_seeds() {
+        let cards = BTreeMap::from([
+            card("a", vec![link("b", "voted", true), link("c", "voted", true)]),
+            card("b", vec![link("a", "voted", true), link("c", "lent", false)]),
+            card("c", vec![]),
+        ]);
+        let now = edges(&cards, false);
+        assert_eq!(now.len(), 1, "a–c has one half; b→c ended");
+        assert_eq!((now[0].a.as_str(), now[0].b.as_str()), ("a", "b"));
+        assert_eq!(now[0].at, 5);
+        let all = edges(&cards, true);
+        assert_eq!(all.len(), 2);
+        assert_eq!((all[1].a.as_str(), all[1].b.as_str(), all[1].kind.as_str()), ("b", "c", "lent"));
+    }
+}

@@ -11,6 +11,7 @@
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { clearMapFocusRequest, mapFocus } from '#lib/stores/mapFocus.svelte.ts';
   import { readMapPreferences } from '#lib/stores/mapPreferences.svelte.ts';
+  import LinksLayer from './LinksLayer.svelte';
   import MapFilters from './MapFilters.svelte';
   import MapLoading from './MapLoading.svelte';
   import MapResults from './MapResults.svelte';
@@ -225,6 +226,7 @@
           {@render filters(true)}
         {/if}
         <MapTapped {s} {view} {onClose} />
+        <LinksLayer {s} {view} container={mapContainer} />
       </div>
       {#if !s.mapFullscreen && !s.isCompactMap}
         {@render filters(false)}

@@ -145,8 +145,11 @@ export const gatewayApi = {
   /** The Network page's numbers (ADR 0132). */
   network: <T>(g: string) => get<T>(g, '/index/network', {}),
   /** web's map markers and Region feed over the index (ADR 0082–0084). */
-  places: <T>(g: string, route: 'map-markers' | 'region', query: Record<string, string>) =>
-    get<T>(g, `/index/${route}`, query),
+  places: <T>(
+    g: string,
+    route: 'map-markers' | 'region' | 'links',
+    query: Record<string, string>,
+  ) => get<T>(g, `/index/${route}`, query),
   /** Place search, reverse lookup and the IP hint (ADR 0079). */
   locations: <T>(
     g: string,

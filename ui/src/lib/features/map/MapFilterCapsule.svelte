@@ -8,6 +8,7 @@
   import { mapTypes, toggleMapType, type MapWhose } from '#lib/domain/mapFilter.ts';
 
   import { filterOptions, windowOptions, type MapPanelState } from './panelState.svelte.ts';
+  import LinksFilters from './LinksFilters.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
 
   /**
@@ -188,6 +189,7 @@
         }}
       />
     </section>
+    <LinksFilters />
   </div>
   {#snippet footer()}
     <div class="sheet-actions">

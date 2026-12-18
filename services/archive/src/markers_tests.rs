@@ -40,6 +40,7 @@ fn card(id: &str, mode: &str, place: Option<(f64, f64)>) -> ProjectCard {
         picture: None,
         cover: None,
         fund: None,
+        links: Vec::new(),
     }
 }
 

@@ -7,6 +7,9 @@
   import { radiusPresetOptions } from '#lib/domain/mapRadius.ts';
   import type { PlaceValue } from '#lib/domain/places.ts';
   import { placeSearch } from '#lib/services/locations.ts';
+  import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import { mapLinks } from '#lib/stores/mapLinks.svelte.ts';
+  import LinksFilters from './LinksFilters.svelte';
   import MapFilterCapsule from './MapFilterCapsule.svelte';
   import { filterOptions, windowOptions, type MapPanelState } from './panelState.svelte.ts';
 
@@ -39,6 +42,7 @@
   }: Props = $props();
 
   let dateButton = $state<HTMLButtonElement>();
+  let linksOpen = $state(false);
 </script>
 
 {#snippet picker()}
@@ -141,5 +145,25 @@
     >
       <ToolbarIcon name="list" />
     </button>
+    <button
+      aria-label={t('Links')}
+      title={t('Links')}
+      aria-pressed={mapLinks.prefs.on}
+      class="icon-button filter-icon-button map-links-button"
+      class:on={mapLinks.prefs.on}
+      type="button"
+      onclick={() => (linksOpen = true)}
+    >
+      <ToolbarIcon name="link" />
+    </button>
   </div>
+  <OverlaySheet
+    open={linksOpen}
+    title={t('Links on the map')}
+    labelledById="map-links-title"
+    rootClass="shell feed-filter-sheet map-filter-sheet"
+    onClose={() => (linksOpen = false)}
+  >
+    <LinksFilters />
+  </OverlaySheet>
 {/if}

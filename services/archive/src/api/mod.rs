@@ -3,12 +3,14 @@
 //! the same routes with them (ADR 0123), so both give the same answers and error codes.
 
 mod feed;
+mod links;
 mod place;
 
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 
 pub use feed::{paused, people, projects, scopes, FeedPage, FeedParams, SearchParams};
+pub use links::{edges, links, LinkEdge, LinkNode, LinksPage, LinksParams};
 pub use place::{map_markers, region, Center, MarkerPage, MarkerParams, RegionPage, RegionParams};
 
 use crate::{PeopleIndex, ProjectIndex};
@@ -46,7 +48,7 @@ fn now_micros() -> i64 {
 }
 
 /// The answer to `/index/<route>?<query>` (`query` URL-encoded, as a browser sends it), as
-/// JSON. Routes: `projects`, `people`, `scopes`, `paused`, `map-markers`, `region`, `network`.
+/// JSON. Routes: `projects`, `people`, `scopes`, `paused`, `map-markers`, `region`, `links`, `network`.
 ///
 /// # Errors
 /// A [`Refusal`] with the gateway's status and code: 400 for parameters that don't parse,
@@ -64,6 +66,7 @@ pub async fn answer(
         "paused" => json(paused(people_index).await),
         "map-markers" => json(map_markers(index, &parse(query)?).await?),
         "region" => json(region(index, &parse(query)?).await?),
+        "links" => json(links(index, &parse(query)?).await),
         "network" => match people_index.network().summary().await {
             Some(summary) => json(summary),
             None => Err(Refusal::new(Refusal::UNAVAILABLE, "network_not_ready")),
