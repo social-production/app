@@ -68,7 +68,7 @@ if (fresh) await part('three holding bodies apply', async () => {
     where: 'AU-VIC',
     bank: 'Brunswick Tool Library Inc.\nBSB 083-000\nAccount 8765 4321',
   });
-  url.fitzroy = await a.applyBody(p.priya_r, {
+  url.fitzroy = await a.applyBody(p.priya_r ?? p.ngaio_t, {
     name: 'Demo Fitzroy Garden Trust Ltd',
     form: 'Company limited by guarantee',
     reg: 'ACN 600 000 001',
