@@ -28,6 +28,11 @@ async function part(name, run) {
   } catch (err) {
     failed.push(name);
     log(`✗ ${name}: ${String(err?.message ?? err).split('\n')[0]}`);
+    if (process.env.DEMO_SHOTS) {
+      log(String(err?.stack ?? '').split('\n').filter((l) => l.includes('/e2e/')).slice(0, 4).join(' < '));
+      for (const [who, pg] of Object.entries({ ann, bob }))
+        await pg.screenshot({ path: `${process.env.DEMO_SHOTS}/${name.replace(/\W+/g, '-')}-${who}.png` }).catch(() => {});
+    }
   }
 }
 
