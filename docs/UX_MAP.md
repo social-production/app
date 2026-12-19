@@ -314,6 +314,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
 - `DonateExtras.svelte`: The Donate sheet's two choices (approved mockup "Donate"):
+- `DonatePay.svelte`: The Donate sheet's second step (ADR 0158):
 - `DonateSheet.svelte`: Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec):
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
 - `GettingChoice.svelte`: "Getting it there" on a request (LAUNCH A3):

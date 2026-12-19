@@ -6,8 +6,6 @@
   import { barParts, donateChoices, typedCents } from '#lib/domain/donate.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
   import {
-    PAY_LABELS,
-    bankLines,
     donationCode,
     parsePay,
     stripeReference,
@@ -16,6 +14,7 @@
   } from '#lib/domain/payOptions.ts';
 
   import DonateExtras from './DonateExtras.svelte';
+  import DonatePay from './DonatePay.svelte';
 
   import '#lib/components/styles/ux/assetsheet.css';
   import '#lib/components/styles/ux/payoptions.css';
@@ -25,7 +24,7 @@
    * Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec): the fund and its bar with
    * your gift shown on it, amounts, your name or "a private donor", sharing it as a post, where
    * the money goes, and Donate. The network holds no money: Donate opens the holding body's own
-   * payment page (or shows its bank details) with a code purchasers match to the payment.
+   * payment page, or a next step with its payment pages, bank details and the reference.
    */
   interface Props {
     fund: FundItem | null;
@@ -52,12 +51,12 @@
   let named = $state(true);
   let share = $state(false);
   let post = $state('');
-  let copied = $state(false);
+  let step = $state<'give' | 'pay'>('give');
   let shareError = $state('');
 
   $effect(() => {
     const f = fund;
-    [opened, copied, other, shareError, code] = [false, false, '', '', donationCode()];
+    [opened, other, shareError, code, step] = [false, '', '', donationCode(), 'give'];
     const choices = f ? donateChoices(f) : [];
     picked = choices[Math.min(1, choices.length - 1)] ?? 0;
     post = f ? t('Chip in for {title}!', { title: f.title }) : '';
@@ -90,22 +89,35 @@
       : '',
   );
 
-  async function donate(e: MouseEvent, k: PayKind): Promise<void> {
-    if (share && onShare && fund && !opened) {
+  const bodyName = $derived(body?.legalName ?? t('the holding body'));
+  const hint = $derived(
+    links[0] === 'stripe'
+      ? t('Card, Apple Pay or Google Pay on the next step')
+      : t('How to pay on the next step'),
+  );
+  /** Only one payment page and no bank details: Donate opens it straight away. */
+  const direct = $derived(links.length === 1 && !options.bank ? links[0] : undefined);
+
+  function shareOnce(): void {
+    if (share && onShare && fund && !opened && step === 'give') {
       onShare(post.trim(), fund).catch(() => (shareError = t('Couldn’t share it as a post.')));
     }
+  }
+
+  function next(e: MouseEvent): void {
+    if (direct) return void donate(e, direct);
+    shareOnce();
+    step = 'pay';
+  }
+
+  async function donate(e: MouseEvent, k: PayKind): Promise<void> {
+    shareOnce();
+    step = 'pay';
     if (!onOpen) return void (opened = true);
     e.preventDefault();
     const url = href(k);
     if (await onOpen(url, t('Donate'))) opened = true;
     else window.open(url, '_blank', 'noopener');
-  }
-
-  async function copy(): Promise<void> {
-    copied = await navigator.clipboard.writeText(reference).then(
-      () => true,
-      () => false,
-    );
   }
 </script>
 
@@ -117,7 +129,19 @@
 >
   {#snippet kicker()}<p class="donate-kicker">{kickerLine}</p>{/snippet}
   {#snippet subtitle()}<p class="donate-line">{line}</p>{/snippet}
-  {#if fund}
+  {#if fund && step === 'pay'}
+    <DonatePay
+      {options}
+      {links}
+      {href}
+      {amount}
+      body={bodyName}
+      {reference}
+      {code}
+      {opened}
+      onPay={(e, k) => void donate(e, k)}
+    />
+  {:else if fund}
     <div class="donate-bar" aria-hidden="true">
       <i class={`fund-${fund.band}`} style={`width:${bar.now}%`}></i>
       <i class="donate-yours" style={`left:${bar.now}%;width:${bar.yours}%`}></i>
@@ -166,75 +190,29 @@
       <b>{t('Where your money goes')}</b>
       <span>
         {t(
-          'Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.',
-          {
-            body: body?.legalName ?? t('the holding body'),
-            date: shortDate(fund.deadline),
-            title: fund.title,
-          },
+          links[0] === 'stripe'
+            ? 'Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.'
+            : 'Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.',
+          { body: bodyName, date: shortDate(fund.deadline), title: fund.title },
         )}
       </span>
     </div>
 
-    {#if links[0]}
-      <p class="donate-next">
-        {t('You’ll enter {amount} on {body}’s payment page next.', {
-          amount,
-          body: body?.legalName ?? t('the holding body'),
-        })}
-      </p>
-    {/if}
-    {#if body === undefined}
-      <p class="as-sheet-small">{t('Loading…')}</p>
-    {:else if !links.length && !options.bank}
-      <p class="as-sheet-note">
-        {t('{body} hasn’t added payment details yet. Ask its purchasers how to pay.', {
-          body: body?.legalName ?? t('The holding body'),
-        })}
-      </p>
-    {:else}
-      {#if links.length > 1}
-        <p class="donate-label">{t('Other ways to pay')}</p>
-        <div class="donate-others">
-          {#each links.slice(1) as k (k)}
-            <a
-              href={href(k)}
-              rel="noopener noreferrer"
-              target="_blank"
-              onclick={(e) => void donate(e, k)}>{t(PAY_LABELS[k])}</a
-            >
-          {/each}
-        </div>
-      {/if}
-      {#if options.bank}
-        <p class="donate-label">{t('Bank transfer')}</p>
-        <p class="hb-pay">{bankLines(options.bank)}</p>
-      {/if}
-      <button class="donate-ref" type="button" onclick={copy}
-        >{t('Reference')}: {reference} · {copied ? t('Copied') : t('Copy')}</button
-      >
-    {/if}
-    {#if opened}
-      <p class="as-sheet-note" role="status">
-        {t(
-          'Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves.',
-          { code },
-        )}
-      </p>
-    {/if}
-    {#if shareError}<p class="as-sheet-error" role="alert">{shareError}</p>{/if}
+    {#if body === undefined}<p class="as-sheet-small">{t('Loading…')}</p>{/if}
+    <p class="donate-hint">{hint}</p>
   {/if}
   {#if error}<p class="as-sheet-error" role="alert">{error}</p>{/if}
+  {#if shareError}<p class="as-sheet-error" role="alert">{shareError}</p>{/if}
   {#snippet footer()}
-    {#if fund && links[0]}
-      {@const first = links[0]}
+    {#if fund && step === 'pay'}
       <div class="sheet-actions">
-        <a
-          class="sheet-submit"
-          href={href(first)}
-          rel="noopener noreferrer"
-          target="_blank"
-          onclick={(e) => void donate(e, first)}>{t('Donate {amount}', { amount })}</a
+        <button class="sheet-back" type="button" onclick={() => (step = 'give')}>{t('Back')}</button
+        >
+      </div>
+    {:else if fund}
+      <div class="sheet-actions">
+        <button class="sheet-submit" type="button" disabled={!gift || !body} onclick={next}
+          >{t('Donate {amount}', { amount })}</button
         >
       </div>
     {/if}

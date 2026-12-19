@@ -8,9 +8,12 @@ Status: accepted (owner, 19 Dec 2026: "doesn't match the mockup donate sheet")
   name, what it is, who keeps it and when it ends; the bar with your gift shown on it ("yours
   would make it …", "… to go"); amounts (three round ones under what's left, and what's left)
   and Other amount; Show my username; Share it as a post; Where your money goes; Donate {amount}.
-- The network still holds no money (ADR 0139): Donate opens the holding body's first payment page
-  (Stripe, PayPal or its own page), the others are listed under it, then its bank details and
-  the reference to copy. The amount is entered on the body's page; the sheet says so.
+- The network still holds no money (ADR 0139). Two steps (owner, 19 Dec: "the bank details and
+  stuff should be on next"): the first screen is only the mockup, with a line saying what comes
+  next ("Card, Apple Pay or Google Pay on the next step" when Stripe is first). Donate then shows
+  "Pay {amount} to {body}": the body's payment pages (the first as the main button), its bank
+  details and the reference to copy, with Back. A body with one payment page and no bank details
+  skips that step: Donate opens the page straight away.
 - Show my username (on by default, signed in): the Stripe reference becomes
   `<fund>_<code>_<your key>` (`domain/payOptions.ts`), and a purchaser's Stripe sync records the
   payment under your username. For other ways to pay the reference reads

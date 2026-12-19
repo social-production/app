@@ -8,6 +8,14 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-19, ~1:30 pm Melbourne): map lines, commons speed, Donate sheet (PR #555, no reset)
+
+- **Map lines:** `LinksState.seen` drops pins in `adapter.clustered()` (from `Pins.inClusters`) and off-screen ones; placeless spaces have no lines; the Online tray and `trayNodes` are gone. LinksLayer recounts 400 ms after a move, when clusters re-form.
+- **Speed (ADR 0157):** measured on the live seed: `assets.funds` 6 s, `inventory` 3 s, `requests` 25 s, `holding.list_holding` 2 s. `services/gateway/src/node/read_cache.rs` caches guest reads of `assets`/`holding` (fresh 20 s, stale-while-refresh up to 6 h, 2,000 entries). UI: `services/assets.ts` `read(project, fn, 'auto'|'own')` tries `publicRead` (holo `guestRead`) for public seeds first; `getHoldingBody` and `listHoldingBodiesFast` too; the bodies tab keeps your own `list_holding` (marks). The Commons tab (`assetsLoad.ts`) shows the cache, then your own cell.
+- **Donate (ADR 0158):** `components/assets/DonateSheet.svelte` + `DonateExtras.svelte`, `domain/donate.ts` (amounts, bar), `services/donate.ts` (`donorMe`, `shareDonation`), `features/projects/assets/FundDonate.svelte` (also opened from the Details fund row). Stripe reference `<fund>_<code>[_<agent>]`; `stripeSync` records a named donor by profile name.
+- **Not done:** a shared donation post shows as text with a link, not the fund card with its bar from the mockup; the first commons read after a seed restart is still slow.
+- **Checked:** svelte-check, lint, boundaries, sizes, UX map, gateway clippy + `cargo test -p gateway node::`; Donate sheet screenshots at 390px light/dark against the live seed.
+
 ## Update (2026-12-19, ~12:30 pm Melbourne): owner feedback on links, dates, funds, rail, commons (PR #553, no reset)
 
 - **Map links:** the filters' Links section is chips (`LinksFilters.svelte`). With every link shown, `LinksState.shown` keeps a line only when both pins are among the map's items inside `adapter.bounds()`; each camera move bumps `camera` and redraws. A web asked for from a Links tab is not filtered. Placeless spaces count as seen (tray).
