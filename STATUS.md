@@ -8,6 +8,12 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-19, ~3:20 pm Melbourne): calendar to the mockups, Donate bottom sheet, links web fit (PR #558, no reset)
+- Owner (phone screenshots): the calendar opened in week view, its near switch was "ugly" (SettingSwitch's styles only apply under `.settings-scope`, so it showed bare "Off"), the month had huge year/month selects, dots came and went; Donate was full screen; the map showed the pin card over the links card and didn't fit the web.
+- Calendar: `CalendarPage` + `components/calendar/{MonthGrid,MonthPicker,DayCard,NearToggle,NearSettingsSheet}.svelte`, `domain/nearSettings.ts` (saved as `sp.calendar.near.v2`), `services/calendar.ts` `fromMyScopes()` (dated cards tagged with your public channels/communities). The rail's plans take ~1 min to load on the live seed after sign-in; the calendar says "Loading your plans…" until then.
+- Map: `maps/ready.ts` (`onStyleReady` no longer waits for a `load` that already fired; `fitPoints` finishes even when the camera doesn't move), `MapView.showPoints()` fits a web and loads its area's pins (radius in whole km: the index answers 400 to fractions), `s.settled` tells the links layer when the map has finished placing itself. `archive::api::links` gives a placeless space its first session's place.
+- **Gap:** commons management projects have no place (holding bodies have no address and "Open the commons management project" asks for none), so automatic links from a commons can't be drawn. Asked the owner whether opening one should ask where things are kept; the demo commons would then be re-created with a place.
+
 ## Update (2026-12-19, ~2:15 pm Melbourne): Donate in two steps (PR #556, no reset)
 - Owner: "The bank details and stuff should be on next, copy from design mock up". The first screen is now only the mockup; `components/assets/DonatePay.svelte` is the second step (payment pages, bank, reference, Back). ADR 0158 amended.
 - The hint line sits above the dock, not under it: a `<p>` directly in the footer turns off the joined × + actions capsule (`sheetjoin.css` `:not(:has(> p))`).
