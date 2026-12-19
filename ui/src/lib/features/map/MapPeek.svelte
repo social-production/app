@@ -29,9 +29,11 @@
     onClose: () => void;
     /** Opening the page leaves the map (its overlay closes). */
     onOpen: () => void;
+    /** Shows this space's links on the map, when it has any. */
+    onLinks?: (() => void) | undefined;
   }
 
-  let { item, card = null, sessions, href, hrefOf, onClose, onOpen }: Props = $props();
+  let { item, card = null, sessions, href, hrefOf, onClose, onOpen, onLinks }: Props = $props();
 
   // A meetup's session is a meetup's, not an event's (owner, 2026-11-25).
   const kind = $derived(card?.subtype === 'meetup' ? 'meetup' : kindOfMarker(item));
@@ -150,6 +152,9 @@
       <button class="map-peek-secondary" type="button" onclick={() => (directionsOpen = true)}
         >{t('Directions')}</button
       >
+    {/if}
+    {#if onLinks}
+      <button class="map-peek-secondary" type="button" onclick={onLinks}>{t('Links')}</button>
     {/if}
     <a class="map-peek-primary" href={openHref} onclick={onOpen}>{t('Open')}</a>
   </div>

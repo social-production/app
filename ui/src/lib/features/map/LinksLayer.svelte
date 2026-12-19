@@ -18,13 +18,31 @@
   const links = untrack(() => new LinksState(s, view));
 
   $effect(() => {
-    if (!mapLinks.prefs.on) return;
     void mapLinks.prefs.past;
     return links.start();
   });
 
+  // Opening a web, or growing it, fits the map to every place in it (owner, 19 Dec: "it
+  // should open at a view that makes them all visible").
+  // Arriving from a Links tab, the map first goes to the space's place: fit once that's done
+  // (`settled`).
+  let fitted = '';
+  $effect(() => {
+    const key = `${mapLinks.focus}|${links.grown.join(',')}|${links.whole}|${!!links.page}|${s.settled}`;
+    if (!mapLinks.focus || !links.page || !view.adapter || key === fitted) return;
+    fitted = key;
+    view.showPoints(
+      untrack(() => links.points()),
+      () => links.draw(),
+    );
+  });
+
+  // Draw again whenever the map settles or is made anew (full screen), not only when the
+  // lines change: a fresh map has no lines on it.
   $effect(() => {
     void links.shown;
+    void s.settled;
+    void view.adapter;
     void tick().then(() => links.draw());
   });
 

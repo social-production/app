@@ -137,6 +137,7 @@
     clearMapFocusRequest();
     if (pending?.full && !s.mapFullscreen) void toggleFullscreen(false);
     await loader.boot(pending, missing);
+    s.settled++;
     if (!s.hasCenter) s.loading = false;
     s.updateStageHeight();
     await tick();
@@ -189,7 +190,7 @@
     untrack(() => {
       clearMapFocusRequest();
       if (request.full && !s.mapFullscreen) void toggleFullscreen(false);
-      void loader.focus(request, missing);
+      void loader.focus(request, missing).then(() => s.settled++);
     });
   });
 </script>

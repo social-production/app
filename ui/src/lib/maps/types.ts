@@ -67,6 +67,8 @@ export interface MapAdapter {
     radiusKm: number,
     onComplete?: () => void,
   ): void;
+  /** Fit the camera to `[lng, lat]` points (a links web). */
+  fitPoints?(points: [number, number][], done?: () => void): void;
   getViewportRadiusKm?(): number | null;
   setRadiusCircle?(center: { latitude: number; longitude: number }, radiusKm: number): void;
   clearRadiusCircle?(): void;

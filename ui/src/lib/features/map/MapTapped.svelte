@@ -3,6 +3,8 @@
   import type { MapMarkerItem } from '#lib/domain/mapMarkers.ts';
   import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
   import type { PinPictures } from '#lib/maps/adapter.ts';
+  import { pinSpace } from '#lib/domain/linkWeb.ts';
+  import { mapLinks, showLinksOf } from '#lib/stores/mapLinks.svelte.ts';
   import MapPeek from './MapPeek.svelte';
   import MapSpot from './MapSpot.svelte';
   import { cardOf } from './mapCards.ts';
@@ -23,6 +25,14 @@
     return hash ? (pictures?.(hash) ?? null) : null;
   };
   const tapped = $derived(tappedCard(s.allItems, s.selectedId));
+  /** The tapped space, when it has links: its card offers "Links". */
+  const linkedSpace = $derived.by(() => {
+    const head = tapped?.head;
+    if (!head) return null;
+    // Its page, its own id, or (a session) its project's.
+    const ids = [pinSpace(head.href), head.id, head.parentId];
+    return ids.find((id): id is string => !!id && mapLinks.linked.includes(id)) ?? null;
+  });
   const spot = $derived(
     (s.spotIds ?? [])
       .map((id) => s.allItems.find((i) => i.id === id))
@@ -44,7 +54,9 @@
   });
 </script>
 
-{#if tapped}
+{#if mapLinks.focus}
+  <!-- A web is shown: its own card is the one at the bottom. -->
+{:else if tapped}
   <MapPeek
     item={tapped.head}
     card={cardOf(s.cards, tapped.head)}
@@ -53,6 +65,7 @@
     hrefOf={markerHref}
     onClose={() => view.select(null)}
     onOpen={() => (view.select(null), onClose())}
+    onLinks={linkedSpace ? () => showLinksOf(linkedSpace) : undefined}
   />
 {:else if spot.length > 1}
   <MapSpot

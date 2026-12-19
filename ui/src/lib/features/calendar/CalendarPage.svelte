@@ -3,7 +3,6 @@
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
   import { untrack } from 'svelte';
-  import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
   import { spaceHref } from '#lib/components/cards/spaceHref.ts';
   import { icsOf, type CalItem } from '#lib/domain/myCalendar.ts';
   import type { CharterMode } from '#lib/domain/projects.ts';
@@ -14,14 +13,21 @@
   import CalendarItem from '#lib/components/calendar/CalendarItem.svelte';
   import { CalendarState } from './calendarState.svelte.ts';
   import { tappedFrom } from './tapped.ts';
+  import DayCard from '#lib/components/calendar/DayCard.svelte';
   import MonthGrid from '#lib/components/calendar/MonthGrid.svelte';
+  import MonthPicker from '#lib/components/calendar/MonthPicker.svelte';
+  import NearSettingsSheet from '#lib/components/calendar/NearSettingsSheet.svelte';
+  import NearToggle from '#lib/components/calendar/NearToggle.svelte';
   import WeekStrip from '#lib/components/calendar/WeekStrip.svelte';
-  import '#lib/components/styles/ux/settingrows.css';
+  import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
   import '#lib/components/styles/ux/calendar.css';
 
-  /** My calendar (ADR 0155): a week strip and the days' plans, or the month; opened from the
-   * right rail, or from a card's or page's date with that thing outlined. */
+  /** My calendar (ADR 0155, approved mockups "Calendar" and "Month"): the month first, with the
+   * chosen day's plans under it, or a week strip and the next days; a card's or page's date
+   * opens its week with that thing outlined. */
   let me = $state<string | null>(null);
+  let picking = $state(false);
+  let tuning = $state(false);
   const params = page.url.searchParams;
   const cal = new CalendarState(() => me, {
     day: params.get('day'),
@@ -45,6 +51,17 @@
       month: 'long',
       timeZone: 'UTC',
     });
+  const titleOf = (iso: string): string =>
+    new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(), {
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+  const monthIso = $derived(`${cal.month[0]}-${String(cal.month[1]).padStart(2, '0')}-15`);
+  const area = $derived(readDefaultLocation(me)?.place?.displayLabel || null);
+  const dayHeading = $derived(
+    cal.day === cal.today ? `${heading(cal.day)} · ${t('today')}` : heading(cal.day),
+  );
   const monthTitle = $derived(
     new Date(`${cal.day}T12:00:00Z`).toLocaleDateString(locale(), {
       month: 'long',
@@ -83,10 +100,28 @@
     <button type="button" class="cal-back" aria-label={t('Back')} onclick={() => history.back()}
       >‹</button
     >
-    <h1>{t('My calendar')}</h1>
+    {#if cal.view === 'month'}
+      <button type="button" class="cal-title" onclick={() => (picking = true)}>
+        <h1>{titleOf(monthIso)}</h1>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"
+          ><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" /></svg
+        >
+      </button>
+      <span class="cal-month-arrows">
+        <button type="button" aria-label={t('Previous month')} onclick={() => cal.moveMonth(-1)}
+          >‹</button
+        >
+        <button type="button" aria-label={t('Next month')} onclick={() => cal.moveMonth(1)}
+          >›</button
+        >
+      </span>
+    {:else}
+      <h1>{t('My calendar')}</h1>
+    {/if}
     <button
       type="button"
       class="cal-view"
+      class:soft={cal.view === 'month'}
       onclick={() => (cal.view = cal.view === 'week' ? 'month' : 'week')}
       >{cal.view === 'week' ? t('Month') : t('Week')}</button
     >
@@ -95,6 +130,11 @@
   {#if cal.view === 'week'}
     <div class="cal-subhead">
       <strong>{monthTitle}</strong>
+      <NearToggle
+        on={cal.near}
+        onToggle={() => void cal.setNear({ on: !cal.near })}
+        onSettings={() => (tuning = true)}
+      />
     </div>
     <WeekStrip
       week={cal.week}
@@ -112,35 +152,58 @@
       days={cal.days}
       onPick={(d) => cal.pick(d)}
       onMove={(n) => cal.moveMonth(n)}
-      onSet={(y, m) => cal.setMonth(y, m)}
     />
   {/if}
 
-  <SettingSwitch
-    label={t('Show what’s on near me')}
-    checked={cal.near}
-    onToggle={() => void cal.setNear(!cal.near)}
-  />
   <div class="cal-legend" aria-hidden="true">
-    <span><i class="cal-dot cal-going"></i>{t('I’m going')}</span>
-    <span><i class="cal-dot cal-project"></i>{t('My projects')}</span>
-    <span><i class="cal-dot cal-commons"></i>{t('Requests & commons')}</span>
-    {#if cal.near}<span><i class="cal-dot cal-near"></i>{t('Near me')}</span>{/if}
+    <span><i class="cal-key cal-going"></i>{t('I’m going')}</span>
+    <span><i class="cal-key cal-project"></i>{t('My projects')}</span>
+    <span><i class="cal-key cal-commons"></i>{t('Requests & commons')}</span>
+    {#if cal.near}<span><i class="cal-key cal-near"></i>{t('Near me')}</span>{/if}
   </div>
 
-  {#each cal.agenda as group (group.day)}
-    <h2 class="cal-day">{heading(group.day)}</h2>
-    {#each group.items as item (item.id)}
-      <CalendarItem
-        {item}
-        tapped={cal.tapped?.id === item.id}
-        onOpen={(i) => void open(i)}
-        onPhone={(i) => void phone(i)}
-      />
-    {:else}
-      <p class="cal-empty">
-        {activityRail.loaded ? t('Nothing on this day.') : t('Loading your plans…')}
-      </p>
+  {#if cal.view === 'month'}
+    <NearToggle
+      on={cal.near}
+      onToggle={() => void cal.setNear({ on: !cal.near })}
+      onSettings={() => (tuning = true)}
+    />
+    <DayCard
+      heading={dayHeading}
+      items={cal.days.get(cal.day) ?? []}
+      loading={!activityRail.loaded}
+      onOpen={(i) => void open(i)}
+    />
+  {:else}
+    {#each cal.agenda as group (group.day)}
+      <h2 class="cal-day">{heading(group.day)}</h2>
+      {#each group.items as item (item.id)}
+        <CalendarItem
+          {item}
+          tapped={cal.tapped?.id === item.id}
+          onOpen={(i) => void open(i)}
+          onPhone={(i) => void phone(i)}
+        />
+      {:else}
+        <p class="cal-empty">
+          {activityRail.loaded ? t('Nothing on this day.') : t('Loading your plans…')}
+        </p>
+      {/each}
     {/each}
-  {/each}
+  {/if}
 </section>
+
+<MonthPicker
+  open={picking}
+  month={cal.month}
+  today={cal.today}
+  onSet={(y, m) => cal.setMonth(y, m)}
+  onClose={() => (picking = false)}
+/>
+<NearSettingsSheet
+  open={tuning}
+  settings={cal.settings}
+  {area}
+  onChange={(c) => void cal.setNear(c)}
+  onClose={() => (tuning = false)}
+/>

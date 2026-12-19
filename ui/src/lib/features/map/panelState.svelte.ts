@@ -34,6 +34,9 @@ export class MapPanelState {
   me: string | null = null;
   place = $state<PlaceValue>(emptyPlaceValue());
   radiusKm = $state('25');
+  /** Bumped when the map has finished placing itself (start, or a page's place): the links
+   * layer fits its web after that. */
+  settled = $state(0);
   upcomingOnly = $state(true);
   windowFilter = $state('all');
   entityFilter = $state('all');

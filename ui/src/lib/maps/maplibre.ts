@@ -2,6 +2,8 @@
  * radius circle, centre pin and viewport events; pins live in `Pins`, the start in `load.ts`. */
 import { Marker, type GeoJSONSource, type Map as MapLibreMap } from 'maplibre-gl';
 import { circlePolygon, radiusBounds, viewportRadiusKm } from './geo.ts';
+import { fitPoints, onStyleReady } from './ready.ts';
+import { addRadiusLayers } from './radiusLayers.ts';
 import { setLinkLines } from './linkLayers.ts';
 import { loadMap } from './load.ts';
 import { Pins } from './pins.ts';
@@ -108,30 +110,13 @@ export class MapLibreAdapter implements MapAdapter {
   }
 
   private ensureRadiusLayers(): void {
-    const map = this.map;
-    if (!map || this.radiusReady) return;
-    if (!map.getSource(RADIUS_SOURCE_ID)) {
-      map.addSource(RADIUS_SOURCE_ID, { type: 'geojson', data: EMPTY });
-      map.addLayer({
-        id: 'sp-radius-fill',
-        type: 'fill',
-        source: RADIUS_SOURCE_ID,
-        paint: { 'fill-color': '#2563eb', 'fill-opacity': 0.08 },
-      });
-      map.addLayer({
-        id: 'sp-radius-line',
-        type: 'line',
-        source: RADIUS_SOURCE_ID,
-        paint: { 'line-color': '#2563eb', 'line-opacity': 0.35, 'line-width': 2 },
-      });
-    }
+    if (!this.map || this.radiusReady) return;
+    addRadiusLayers(this.map, RADIUS_SOURCE_ID);
     this.radiusReady = true;
   }
 
   private whenStyleReady(task: () => void): void {
-    if (!this.map) return;
-    if (this.map.isStyleLoaded()) task();
-    else this.map.once('load', task);
+    if (this.map) onStyleReady(this.map, task);
   }
 
   /** Camera moves the map makes itself don't count as the person's (web's suppression). */
@@ -213,6 +198,12 @@ export class MapLibreAdapter implements MapAdapter {
       duration: 350,
     });
     map.once('moveend', () => this.quietly(300, onComplete));
+  }
+
+  /** Show every point (a links web), leaving room for the card at the bottom. */
+  fitPoints(points: [number, number][], done?: () => void): void {
+    if (!this.map || points.length === 0) return done?.();
+    fitPoints(this.map, points, done);
   }
 
   getViewportRadiusKm(): number | null {

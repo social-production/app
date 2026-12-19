@@ -19,6 +19,7 @@ import type { MapPanelState } from './panelState.svelte.ts';
 import type { MapView } from './mapView.ts';
 
 const REFRESH_MS = 60_000;
+const uniq = (ids: string[]): string[] => ids.filter((x, i) => ids.indexOf(x) === i);
 
 export class LinksState {
   page = $state<LinksPage | null>(null);
@@ -63,13 +64,17 @@ export class LinksState {
     return this.page && id ? directCount(this.page, mapLinks.prefs, id) : 0;
   }
 
-  /** Load now and every minute while on; returns the stop. */
+  /** Load now and every minute while the map is open (a pin's card asks whether its space
+   * has links even with the lines off); returns the stop. */
   start(): () => void {
     let stopped = false;
     const load = async (): Promise<void> => {
       try {
         const page = await listMapLinks(mapLinks.prefs.past);
-        if (!stopped) [this.page, this.error] = [page, ''];
+        if (stopped) return;
+        [this.page, this.error] = [page, ''];
+        const live = page.edges.filter((e) => mapLinks.prefs.past || e.active);
+        mapLinks.linked = uniq(live.flatMap((e) => [e.a, e.b]));
       } catch (e) {
         if (!stopped) this.error = e instanceof Error ? e.message : String(e);
       }
@@ -95,6 +100,19 @@ export class LinksState {
     clearLinkFocus();
     this.grown = [];
     this.whole = false;
+    this.view.select(null);
+    this.view.endWeb();
+  }
+
+  /** Every place in the web shown now, so the camera can fit them all. */
+  points(): [number, number][] {
+    const id = mapLinks.focus;
+    if (!id) return [];
+    const ids = [id, ...this.lines.flatMap(({ edge }) => [edge.a, edge.b])];
+    return uniq(ids).flatMap((x) => {
+      const at = this.where(x);
+      return at ? [at] : [];
+    });
   }
 
   /** Where a space is drawn: its place, or nowhere. */

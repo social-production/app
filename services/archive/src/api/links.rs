@@ -121,13 +121,28 @@ pub async fn links(index: &ProjectIndex, p: &LinksParams) -> LinksPage {
     let nodes = ends
         .into_iter()
         .filter_map(|id| cards.get(id))
-        .map(|c| LinkNode {
-            id: c.id.clone(),
-            title: c.title.clone(),
-            mode: c.mode.clone(),
-            latitude: c.place.as_ref().map(|p| p.latitude),
-            longitude: c.place.as_ref().map(|p| p.longitude),
+        .map(|c| {
+            let at = place_of(c);
+            LinkNode {
+                id: c.id.clone(),
+                title: c.title.clone(),
+                mode: c.mode.clone(),
+                latitude: at.map(|p| p.latitude),
+                longitude: at.map(|p| p.longitude),
+            }
         })
         .collect();
     LinksPage { nodes, edges }
+}
+
+/// Where a space's lines end: its own place, else its first session that has one (an event
+/// still being planned has no place yet, but its sessions may; owner, 19 Dec: links to it
+/// should show).
+fn place_of(c: &ProjectCard) -> Option<&crate::markers::CardPlace> {
+    c.place.as_ref().or_else(|| {
+        c.activities.iter().find_map(|a| match &a.place {
+            crate::markers::ActivityPlace::Own(p) => Some(p),
+            _ => None,
+        })
+    })
 }
