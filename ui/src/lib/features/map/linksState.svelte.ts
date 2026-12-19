@@ -1,13 +1,12 @@
 /**
  * The map's links overlay (ADR 0154): loads `/index/links` while links are on, works out the
- * lines (`domain/linkWeb.ts`) and hands them to the map. Lines to a space with no place run
- * to its chip in the "Online" tray, so they are re-placed whenever the camera moves.
+ * lines (`domain/linkWeb.ts`) and hands them to the map. A space with no place has no line on
+ * the map (its links are on its Links tab, owner 19 Dec).
  */
 import {
   directCount,
   linkLines,
   pinSpace,
-  trayNodes,
   type LinkLine,
   type LinkNode,
   type LinksPage,
@@ -28,8 +27,6 @@ export class LinksState {
   /** Bumped on every camera move: which pins are on screen changes the lines shown. */
   camera = $state(0);
   error = $state('');
-  /** The tray's chips by space id, for placing their lines. */
-  chips: Record<string, HTMLElement | undefined> = {};
 
   constructor(
     private readonly s: MapPanelState,
@@ -59,10 +56,6 @@ export class LinksState {
     return this.lines.filter(
       ({ edge }) => this.visible(edge.a, seen) && this.visible(edge.b, seen),
     );
-  }
-
-  get tray(): LinkNode[] {
-    return this.page ? trayNodes(this.page, this.shown) : [];
   }
 
   get direct(): number {
@@ -104,28 +97,26 @@ export class LinksState {
     this.whole = false;
   }
 
-  /** Where a space is drawn: its place, or its tray chip under the camera now. */
-  private where(id: string, box: DOMRect | undefined): [number, number] | null {
+  /** Where a space is drawn: its place, or nowhere. */
+  private where(id: string): [number, number] | null {
     const node = this.page?.nodes.find((n) => n.id === id);
-    if (!node) return null;
-    if (node.latitude != null && node.longitude != null) return [node.longitude, node.latitude];
-    const chip = this.chips[id]?.getBoundingClientRect();
-    if (!chip || !box) return null;
-    const x = chip.left + chip.width / 2 - box.left;
-    const y = chip.top + chip.height / 2 - box.top;
-    return this.view.adapter?.unproject?.(x, y) ?? null;
+    return node?.latitude != null && node.longitude != null
+      ? [node.longitude, node.latitude]
+      : null;
   }
 
   /**
-   * The spaces whose pins are on the map and on screen now. With every link shown (no web
-   * asked for), a line is drawn only when both its pins can be seen (owner, 19 Dec); a space
-   * with no place counts as seen, in the tray. `null`: no filter (a web was asked for).
+   * The spaces whose own pins are on screen now: not off the edge, not inside a cluster's
+   * count. With every link shown (no web asked for), a line is drawn only when both its pins
+   * can be seen (owner, 19 Dec). `null`: no filter (a web was asked for).
    */
   private seen(): Record<string, true> | null {
     if (mapLinks.focus) return null;
     const b = this.view.adapter?.bounds?.();
+    const hidden = this.view.adapter?.clustered?.() ?? [];
     const out: Record<string, true> = {};
     for (const i of this.s.allItems) {
+      if (hidden.includes(i.id)) continue;
       const inside =
         !b ||
         (i.longitude >= b[0] && i.latitude >= b[1] && i.longitude <= b[2] && i.latitude <= b[3]);
@@ -135,18 +126,15 @@ export class LinksState {
   }
 
   private visible(id: string, seen: Record<string, true> | null): boolean {
-    if (!seen || seen[id]) return true;
-    const node = this.page?.nodes.find((n) => n.id === id);
-    return !!node && (node.latitude == null || node.longitude == null);
+    return this.where(id) !== null && (!seen || !!seen[id]);
   }
 
   /** Send the lines to the map. */
-  draw(container: HTMLElement | undefined): void {
-    const box = container?.getBoundingClientRect();
+  draw(): void {
     const out: MapLinkLine[] = [];
     for (const { edge, tone } of this.shown) {
-      const from = this.where(edge.a, box);
-      const to = this.where(edge.b, box);
+      const from = this.where(edge.a);
+      const to = this.where(edge.b);
       if (from && to) out.push({ from, to, kind: edge.kind, tone, active: edge.active });
     }
     this.view.adapter?.setLinks?.(out);

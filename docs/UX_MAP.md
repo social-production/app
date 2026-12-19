@@ -313,7 +313,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
 - `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
-- `DonateSheet.svelte`: Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own payment page or bank details, with the fund's name as the re…
+- `DonateExtras.svelte`: The Donate sheet's two choices (approved mockup "Donate"):
+- `DonateSheet.svelte`: Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec):
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
 - `GettingChoice.svelte`: "Getting it there" on a request (LAUNCH A3):
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
@@ -697,6 +698,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
+- `FundDonate.svelte`: The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post.
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
@@ -960,6 +962,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `dockbar.css`: ADR 0125 (owner's mockup "Project 3", 2026-11-30):
 - `dockjoin.css`: The dock's buttons as joined segments (owner, 2026-11-18, mockup approved:
 - `dockmore.css`: The joined dock's ⋯ menu (Detail Pages Cleanup §4), in the chat menus' card style.
+- `donate.css`: The Donate sheet (approved mockup "Donate", 3 Dec 2026).
 - `editsheet.css`: Propose edit in the create flow's look (Edit, Plan and Meetup mockups §A, owner 2026-11-24):
 - `empty.css`: Empty feeds and lists, and the end of a feed (Scope Filters mockups §2):
 - `feed.css`: Feed rows (ADR 0097): overrides of the ported cards.css, never edits to it. Twitter's phone rows: no type stripe, larger type, a spread row of bare i…

@@ -226,7 +226,7 @@
           {@render filters(true)}
         {/if}
         <MapTapped {s} {view} {onClose} />
-        <LinksLayer {s} {view} container={mapContainer} />
+        <LinksLayer {s} {view} />
       </div>
       {#if !s.mapFullscreen && !s.isCompactMap}
         {@render filters(false)}

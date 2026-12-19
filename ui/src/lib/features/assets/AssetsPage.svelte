@@ -7,7 +7,11 @@
   import { byStanding, coveredIn, type HoldingBody } from '#lib/domain/holding.ts';
   import { countryCode, guideFor } from '#lib/domain/holdingGuides.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { listHoldingBodies, markHoldingBody } from '#lib/services/holding.ts';
+  import {
+    listHoldingBodies,
+    listHoldingBodiesFast,
+    markHoldingBody,
+  } from '#lib/services/holding.ts';
   import { networkAssets, type NetworkAssets } from '#lib/services/networkAssets.ts';
   import { mine as readMine, type Mine } from '#lib/services/myAssets.ts';
   import { myAgent } from '#lib/services/people.ts';
@@ -54,9 +58,11 @@
 
   $effect(() => {
     // One read of the holding bodies feeds both the list and the network's assets.
-    const read = listHoldingBodies();
+    // The bodies tab needs your own marks; the commons only needs who manages what, which the
+    // seed's short cache answers at once (ADR 0157).
+    const read = guest ? listHoldingBodiesFast() : listHoldingBodies();
     void load(read);
-    networkAssets(read)
+    networkAssets(listHoldingBodiesFast())
       .catch(() => ({ assets: [], funds: [], managers: [] }))
       .then((n) => {
         net = n;

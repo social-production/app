@@ -168,7 +168,7 @@
         onOpen={() => ((producedRequest.open = true), onPhase?.())}
       />
     {/if}
-    <DetailFund project={project.id} />
+    <DetailFund project={project.id} title={charter.title} />
   </DetailFacts>
 {/snippet}
 

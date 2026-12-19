@@ -72,6 +72,8 @@ export class Pins {
   private byId = new Map<string, MapMarker>();
   private childToParent = new Map<string, string>();
   private pictures: PinPictures = {};
+  /** Things drawn inside a cluster's count, not as pins of their own (the links overlay skips them). */
+  private inClusters: string[] = [];
   stackLabel: (count: number) => string = (count) => `${count} things here`;
 
   constructor(
@@ -101,6 +103,7 @@ export class Pins {
     const selected = this.selectedPin();
     const clusters = clusterOf(map, stacked.markers, selected);
     this.lastKey = signature(clusters);
+    this.inClusters = [];
     for (const item of stacked.markers) {
       this.byId.set(item.id, item);
       for (const child of item.children ?? []) this.byId.set(child.id, item);
@@ -138,6 +141,7 @@ export class Pins {
   }
 
   private placeCluster(map: MapLibreMap, members: MapMarker[]): void {
+    for (const m of members) this.inClusters.push(m.id, ...(m.children ?? []).map((c) => c.id));
     const lng = members.reduce((sum, m) => sum + m.longitude, 0) / members.length;
     const lat = members.reduce((sum, m) => sum + m.latitude, 0) / members.length;
     const element = buildClusterElement(members.length, () => {
@@ -153,6 +157,11 @@ export class Pins {
     });
     const marker = new Marker({ element, anchor: 'center' }).setLngLat([lng, lat]).addTo(map);
     this.placed.push(marker);
+  }
+
+  /** The things hidden inside a cluster's count right now. */
+  clustered(): readonly string[] {
+    return this.inClusters;
   }
 
   /** New pictures arrived: draw them. */

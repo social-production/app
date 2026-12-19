@@ -10,11 +10,10 @@
 
   /**
    * The links overlay on the map (ADR 0154): every link while Links is on; a space's web
-   * (bright direct links, grey further out) when a Links tab asked for it; spaces with no
-   * place in the "Online" tray, their lines running to its chips.
+   * (bright direct links, grey further out) when a Links tab asked for it. Spaces with no
+   * place have no lines here; their Links tab lists them (owner, 19 Dec).
    */
-  let { s, view, container }: { s: MapPanelState; view: MapView; container?: HTMLElement } =
-    $props();
+  let { s, view }: { s: MapPanelState; view: MapView } = $props();
 
   const links = untrack(() => new LinksState(s, view));
 
@@ -26,15 +25,24 @@
 
   $effect(() => {
     void links.shown;
-    void tick().then(() => links.draw(container));
+    void tick().then(() => links.draw());
   });
 
   $effect(() => {
     const adapter = view.adapter;
     if (!adapter || !links.on) return;
     // Lines show only while both pins are on screen, so every move recounts them.
-    adapter.onMove?.(() => links.camera++);
-    return () => adapter.onMove?.(null);
+    // Clusters re-form just after a zoom, so count again once the map settles.
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    adapter.onMove?.(() => {
+      links.camera++;
+      clearTimeout(settle);
+      settle = setTimeout(() => links.camera++, 400);
+    });
+    return () => {
+      clearTimeout(settle);
+      adapter.onMove?.(null);
+    };
   });
 
   $effect(() => links.tapped(s.selectedId));
@@ -44,20 +52,6 @@
     links.whole = false;
   });
 </script>
-
-{#if links.on && links.tray.length > 0}
-  <div class="links-tray" aria-label={t('Online, no place')}>
-    <span class="links-tray-label">{t('Online')}</span>
-    {#each links.tray as node (node.id)}
-      <span
-        bind:this={links.chips[node.id]}
-        class="links-tray-chip"
-        class:focus={node.id === mapLinks.focus}
-        title={node.title}>{node.title.slice(0, 2).toUpperCase()}</span
-      >
-    {/each}
-  </div>
-{/if}
 
 {#if links.on && links.focus}
   <div

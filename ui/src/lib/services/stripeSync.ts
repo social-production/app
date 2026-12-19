@@ -10,6 +10,7 @@ import { parseStripeReference } from '#lib/domain/payOptions.ts';
 
 import { recordPayment } from './assetWrites.ts';
 import { openPaymentKey } from './holding.ts';
+import { getProfileOnly } from './people.ts';
 import { cellFor } from './projects.ts';
 
 /**
@@ -55,11 +56,14 @@ async function syncBody(space: string, body: string, funds: FundItem[]): Promise
   for (const [fund, s] of found) {
     if (!known.has(fund.id)) known.set(fund.id, await recorded(space, fund.id));
     if (known.get(fund.id)?.has(s.id)) continue;
+    // A donor who chose to show their username is recorded by it (ADR 0158).
+    const named = parseStripeReference(s.reference)?.donor;
+    const donor = named ? ((await getProfileOnly(named).catch(() => null))?.name ?? '') : '';
     await recordPayment({
       space,
       fund: fund.id,
       amount: s.amount,
-      donor: '',
+      donor,
       reference: s.id,
       refundOf: null,
     });

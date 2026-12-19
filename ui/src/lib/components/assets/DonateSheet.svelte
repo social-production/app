@@ -3,6 +3,7 @@
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { money, type FundItem } from '#lib/domain/assets.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
+  import { barParts, donateChoices, typedCents } from '#lib/domain/donate.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
   import {
     PAY_LABELS,
@@ -14,43 +15,85 @@
     type PayKind,
   } from '#lib/domain/payOptions.ts';
 
-  import '#lib/components/styles/ux/assetsheet.css';
+  import DonateExtras from './DonateExtras.svelte';
 
+  import '#lib/components/styles/ux/assetsheet.css';
   import '#lib/components/styles/ux/payoptions.css';
+  import '#lib/components/styles/ux/donate.css';
 
   /**
-   * Donate to a fund (ADR 0139): the network holds no money. It shows the holding body's own
-   * payment page or bank details, with the fund's name as the reference; a purchaser records
-   * the payment once the body's account shows it.
+   * Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec): the fund and its bar with
+   * your gift shown on it, amounts, your name or "a private donor", sharing it as a post, where
+   * the money goes, and Donate. The network holds no money: Donate opens the holding body's own
+   * payment page (or shows its bank details) with a code purchasers match to the payment.
    */
   interface Props {
     fund: FundItem | null;
     /** The fund's holding body: `undefined` while loading, `null` if it can't be read. */
     body: HoldingBody | null | undefined;
+    /** The space raising it, for the line above the title. */
+    space?: string;
+    /** You, when signed in: "Show my username" puts you on the payment (ADR 0158). */
+    me?: { agent: string; name: string } | null;
     error?: string | undefined;
     /** Opens a payment page in the app window (or a pop-up); false lets the link open it. */
     onOpen?: (url: string, title: string) => Promise<boolean>;
+    /** Shares the gift as a post. */
+    onShare?: (text: string, fund: FundItem) => Promise<void>;
     onClose: () => void;
   }
 
-  let { fund, body, error, onOpen, onClose }: Props = $props();
+  let { fund, body, space = '', me = null, error, onOpen, onShare, onClose }: Props = $props();
 
-  let copied = $state(false);
   let code = $state('');
   let opened = $state(false);
+  let picked = $state(0);
+  let other = $state('');
+  let named = $state(true);
+  let share = $state(false);
+  let post = $state('');
+  let copied = $state(false);
+  let shareError = $state('');
 
   $effect(() => {
-    void fund;
-    copied = false;
-    opened = false;
-    code = donationCode();
+    const f = fund;
+    [opened, copied, other, shareError, code] = [false, false, '', '', donationCode()];
+    const choices = f ? donateChoices(f) : [];
+    picked = choices[Math.min(1, choices.length - 1)] ?? 0;
+    post = f ? t('Chip in for {title}!', { title: f.title }) : '';
   });
 
-  const reference = $derived(fund ? `${fund.title} · ${code}` : '');
+  const choices = $derived(fund ? donateChoices(fund) : []);
+  const gift = $derived(typedCents(other) || picked);
+  const bar = $derived(fund ? barParts(fund, gift) : { now: 0, yours: 0 });
+  const left = $derived(fund ? Math.max(0, fund.total - fund.raised) : 0);
+  const live = $derived(body?.standing === 'approved' || body?.standing === 'grace');
+  const options = $derived(live ? parsePay(body?.pay) : {});
+  const links = $derived((['stripe', 'paypal', 'link'] as PayKind[]).filter((k) => options[k]));
+  const donor = $derived(named && me ? me.agent : null);
+  const reference = $derived(
+    fund ? `${fund.title} · ${code}${donor && me ? ` · @${me.name}` : ''}` : '',
+  );
   const href = (k: PayKind) =>
-    withReference(options[k] ?? '', fund ? stripeReference(fund.id, code) : code);
+    withReference(options[k] ?? '', fund ? stripeReference(fund.id, code, donor) : code);
+  const amount = $derived(fund ? money(gift, fund.currency) : '');
+  const kickerLine = $derived(space ? t('Fund · {space}', { space }) : t('Fund'));
+  const line = $derived(
+    fund
+      ? [
+          fund.useUp ? t('Used up') : t('Lent and brought back'),
+          body ? t('kept by {body}', { body: body.legalName }) : '',
+          t('ends {date}', { date: shortDate(fund.deadline) }),
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : '',
+  );
 
-  async function open(e: MouseEvent, k: PayKind): Promise<void> {
+  async function donate(e: MouseEvent, k: PayKind): Promise<void> {
+    if (share && onShare && fund && !opened) {
+      onShare(post.trim(), fund).catch(() => (shareError = t('Couldn’t share it as a post.')));
+    }
     if (!onOpen) return void (opened = true);
     e.preventDefault();
     const url = href(k);
@@ -58,61 +101,118 @@
     else window.open(url, '_blank', 'noopener');
   }
 
-  const live = $derived(body?.standing === 'approved' || body?.standing === 'grace');
-  const options = $derived(live ? parsePay(body?.pay) : {});
-  const links = $derived((['stripe', 'paypal', 'link'] as PayKind[]).filter((k) => options[k]));
-  const pay = $derived(links.length > 0 || !!options.bank);
-
-  async function copy(text: string): Promise<void> {
-    try {
-      await navigator.clipboard.writeText(text);
-      copied = true;
-    } catch {
-      copied = false;
-    }
+  async function copy(): Promise<void> {
+    copied = await navigator.clipboard.writeText(reference).then(
+      () => true,
+      () => false,
+    );
   }
 </script>
 
-<OverlaySheet open={!!fund} title={t('Donate')} rootClass="assets-sheet" {onClose}>
+<OverlaySheet
+  open={!!fund}
+  title={fund?.title ?? t('Donate')}
+  rootClass="assets-sheet donate-sheet"
+  {onClose}
+>
+  {#snippet kicker()}<p class="donate-kicker">{kickerLine}</p>{/snippet}
+  {#snippet subtitle()}<p class="donate-line">{line}</p>{/snippet}
   {#if fund}
-    <p class="as-sheet-lead">
-      {t('{title}: {left} still to raise by {date}.', {
-        title: fund.title,
-        left: money(Math.max(0, fund.total - fund.raised), fund.currency),
-        date: shortDate(fund.deadline),
-      })}
+    <div class="donate-bar" aria-hidden="true">
+      <i class={`fund-${fund.band}`} style={`width:${bar.now}%`}></i>
+      <i class="donate-yours" style={`left:${bar.now}%;width:${bar.yours}%`}></i>
+    </div>
+    <p class="donate-sum">
+      <span
+        ><b>{money(fund.raised, fund.currency)}</b>
+        {t('of {total}', { total: money(fund.total, fund.currency) })}
+        {#if gift}<span class="donate-soft"
+            >· {t('yours would make it {n}', { n: money(fund.raised + gift, fund.currency) })}</span
+          >{/if}</span
+      >
+      <span class="donate-soft">{t('{n} to go', { n: money(left, fund.currency) })}</span>
     </p>
-    {#if body === undefined}
-      <p class="as-sheet-small">{t('Loading…')}</p>
-    {:else if pay}
-      <p class="as-field-line">{t('Pay {body} directly:', { body: body?.legalName ?? '' })}</p>
-      {#each links as k, i (k)}
-        <a
-          class="as-pay-link {i === 0 ? 'sheet-submit' : 'sheet-cancel'}"
-          href={href(k)}
-          rel="noopener noreferrer"
-          target="_blank"
-          onclick={(e) => void open(e, k)}>{t(PAY_LABELS[k])}</a
+
+    <span class="donate-label">{t('Amount')}</span>
+    <div class="donate-amounts" role="group" aria-label={t('Amount')}>
+      {#each choices as c (c)}
+        <button
+          type="button"
+          class:on={!other && picked === c}
+          aria-pressed={!other && picked === c}
+          onclick={() => ([picked, other] = [c, ''])}>{money(c, fund.currency)}</button
         >
       {/each}
-      {#if options.bank}
-        <p class="as-field-line">{t('Or by bank transfer:')}</p>
-        <p class="hb-pay">{bankLines(options.bank)}</p>
-      {/if}
-    {:else}
+    </div>
+    <label class="donate-label" for="donate-other">{t('Other amount')}</label>
+    <input
+      id="donate-other"
+      class="donate-input"
+      inputmode="decimal"
+      placeholder={money(0, fund.currency).replace(/[\d.,\s]/g, '') || fund.currency}
+      bind:value={other}
+    />
+
+    <DonateExtras
+      bind:named
+      bind:share
+      bind:post
+      canName={!!me}
+      canShare={!!onShare}
+      body={body?.legalName ?? t('The holding body')}
+    />
+
+    <div class="donate-where">
+      <b>{t('Where your money goes')}</b>
+      <span>
+        {t(
+          'Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.',
+          {
+            body: body?.legalName ?? t('the holding body'),
+            date: shortDate(fund.deadline),
+            title: fund.title,
+          },
+        )}
+      </span>
+    </div>
+
+    {#if links[0]}
+      <p class="donate-next">
+        {t('You’ll enter {amount} on {body}’s payment page next.', {
+          amount,
+          body: body?.legalName ?? t('the holding body'),
+        })}
+      </p>
+    {/if}
+    {#if body === undefined}
+      <p class="as-sheet-small">{t('Loading…')}</p>
+    {:else if !links.length && !options.bank}
       <p class="as-sheet-note">
         {t('{body} hasn’t added payment details yet. Ask its purchasers how to pay.', {
           body: body?.legalName ?? t('The holding body'),
         })}
       </p>
-    {/if}
-    {#if pay}
-      <div class="as-field">
-        <span>{t('Reference')}</span>
-        <button class="as-row-action" type="button" onclick={() => copy(reference)}
-          >{reference} · {copied ? t('Copied') : t('Copy')}</button
-        >
-      </div>
+    {:else}
+      {#if links.length > 1}
+        <p class="donate-label">{t('Other ways to pay')}</p>
+        <div class="donate-others">
+          {#each links.slice(1) as k (k)}
+            <a
+              href={href(k)}
+              rel="noopener noreferrer"
+              target="_blank"
+              onclick={(e) => void donate(e, k)}>{t(PAY_LABELS[k])}</a
+            >
+          {/each}
+        </div>
+      {/if}
+      {#if options.bank}
+        <p class="donate-label">{t('Bank transfer')}</p>
+        <p class="hb-pay">{bankLines(options.bank)}</p>
+      {/if}
+      <button class="donate-ref" type="button" onclick={copy}
+        >{t('Reference')}: {reference} · {copied ? t('Copied') : t('Copy')}</button
+      >
     {/if}
     {#if opened}
       <p class="as-sheet-note" role="status">
@@ -122,11 +222,21 @@
         )}
       </p>
     {/if}
-    <ol class="as-flow">
-      <li>{t('Money goes straight to the holding body’s own account, never to the network.')}</li>
-      <li>{t('Its purchasers record your payment. Then the bar moves.')}</li>
-      <li>{t('If the fund misses its deadline, everyone is refunded.')}</li>
-    </ol>
+    {#if shareError}<p class="as-sheet-error" role="alert">{shareError}</p>{/if}
   {/if}
   {#if error}<p class="as-sheet-error" role="alert">{error}</p>{/if}
+  {#snippet footer()}
+    {#if fund && links[0]}
+      {@const first = links[0]}
+      <div class="sheet-actions">
+        <a
+          class="sheet-submit"
+          href={href(first)}
+          rel="noopener noreferrer"
+          target="_blank"
+          onclick={(e) => void donate(e, first)}>{t('Donate {amount}', { amount })}</a
+        >
+      </div>
+    {/if}
+  {/snippet}
 </OverlaySheet>

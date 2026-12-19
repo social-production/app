@@ -71,6 +71,10 @@ export class MapLibreAdapter implements MapAdapter {
     return at ? [at.lng, at.lat] : null;
   }
 
+  clustered(): readonly string[] {
+    return this.pins.clustered();
+  }
+
   bounds(): [number, number, number, number] | null {
     const b = this.map?.getBounds();
     return b ? [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] : null;
