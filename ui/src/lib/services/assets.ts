@@ -1,11 +1,38 @@
 import type { AssetItem, AssetRequestItem, FundItem, Getting } from '#lib/domain/assets.ts';
-import { callCell, hashToString, type ActionHash, type AgentPubKey } from '#lib/holo/index.ts';
+import {
+  callCell,
+  hashToString,
+  publicRead,
+  type ActionHash,
+  type AgentPubKey,
+} from '#lib/holo/index.ts';
 
-import { cellFor, type ProjectRef } from './projects.ts';
+import { cellFor, publicSeedOf, type ProjectRef } from './projects.ts';
+
+/**
+ * Where a read comes from: `public` is the seed's short cache of public spaces (ADR 0157),
+ * answered at once for everyone; `own` is this person's own cell, up to the minute but slow;
+ * `auto` tries the cache and falls back to the cell.
+ */
+export type AssetsVia = 'auto' | 'own';
 
 /** A project's assets, funds and requests (ADR 0136), from its `assets` zome. */
-const assets = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
+const own = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
   callCell<T>(await cellFor(project), 'assets', fn, payload);
+
+async function read<T>(project: ProjectRef, fn: string, via: AssetsVia): Promise<T> {
+  if (via === 'auto') {
+    const seed = await publicSeedOf(project).catch(() => null);
+    if (seed) {
+      try {
+        return await publicRead<T>(seed, 'assets', fn, null);
+      } catch {
+        // Not on the seed yet, or refused: read it ourselves.
+      }
+    }
+  }
+  return own<T>(project, fn);
+}
 
 interface AssetWire {
   id: ActionHash;
@@ -80,8 +107,11 @@ interface RequestWire {
 
 const ms = (micros: number) => Math.floor(micros / 1000);
 
-export async function inventory(project: ProjectRef): Promise<AssetItem[]> {
-  const wire = await assets<AssetWire[]>(project, 'inventory', null);
+export async function inventory(
+  project: ProjectRef,
+  via: AssetsVia = 'auto',
+): Promise<AssetItem[]> {
+  const wire = await read<AssetWire[]>(project, 'inventory', via);
   return wire.map((w) => ({
     id: hashToString(w.id),
     name: w.asset.name,
@@ -98,8 +128,11 @@ export async function inventory(project: ProjectRef): Promise<AssetItem[]> {
   }));
 }
 
-export async function projectFunds(project: ProjectRef): Promise<FundItem[]> {
-  const wire = await assets<FundWire[]>(project, 'funds', null);
+export async function projectFunds(
+  project: ProjectRef,
+  via: AssetsVia = 'auto',
+): Promise<FundItem[]> {
+  const wire = await read<FundWire[]>(project, 'funds', via);
   return wire.map((w) => ({
     id: hashToString(w.id),
     title: w.fund.title,
@@ -118,8 +151,11 @@ export async function projectFunds(project: ProjectRef): Promise<FundItem[]> {
   }));
 }
 
-export async function assetRequests(project: ProjectRef): Promise<AssetRequestItem[]> {
-  const wire = await assets<RequestWire[]>(project, 'requests', null);
+export async function assetRequests(
+  project: ProjectRef,
+  via: AssetsVia = 'auto',
+): Promise<AssetRequestItem[]> {
+  const wire = await read<RequestWire[]>(project, 'requests', via);
   return wire.map((w) => ({
     id: hashToString(w.id),
     asset: hashToString(w.request.asset),

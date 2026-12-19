@@ -7,6 +7,7 @@ import {
 import {
   callZome,
   inNativeApp,
+  publicRead,
   hashToString,
   stringToHash,
   type ActionHash,
@@ -71,9 +72,23 @@ export async function listHoldingBodies(): Promise<HoldingBody[]> {
   return (await holding<BodyWire[]>('list_holding', null)).map(fromWire);
 }
 
+/** One body, from the seed's short cache when it answers (ADR 0157), else your own cell. */
 export async function getHoldingBody(id: string): Promise<HoldingBody | null> {
-  const w = await holding<BodyWire | null>('get_holding', stringToHash(id));
+  const w = await publicRead<BodyWire | null>(
+    undefined,
+    'holding',
+    'get_holding',
+    stringToHash(id),
+  ).catch(() => holding<BodyWire | null>('get_holding', stringToHash(id)));
   return w ? fromWire(w) : null;
+}
+
+/** Every body from the seed's short cache (ADR 0157), without your own marks; else your cell. */
+export async function listHoldingBodiesFast(): Promise<HoldingBody[]> {
+  const w = await publicRead<BodyWire[]>(undefined, 'holding', 'list_holding', null).catch(() =>
+    holding<BodyWire[]>('list_holding', null),
+  );
+  return w.map(fromWire);
 }
 
 /** Apply: the caller signs the holding agreement and becomes founder and first purchaser. */

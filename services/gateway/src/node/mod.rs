@@ -8,6 +8,7 @@ mod leaving;
 mod migrating;
 mod network;
 mod public;
+mod read_cache;
 mod relaying;
 mod release;
 mod restore;
@@ -50,6 +51,8 @@ pub struct Node {
     pub people: PeopleIndex,
     /// The conductor's data folder, measured for the Network page (ADR 0132).
     data_root: std::path::PathBuf,
+    /// Guest reads of the commons, kept briefly (ADR 0157).
+    read_cache: read_cache::ReadCache,
 }
 
 impl std::fmt::Debug for Node {
@@ -91,6 +94,7 @@ impl Node {
             index: ProjectIndex::default(),
             people: PeopleIndex::default(),
             data_root: data_root.clone(),
+            read_cache: read_cache::ReadCache::default(),
         };
         node.ensure_app_interface(config.app_ws_port).await?;
         let removed = Box::pin(node.remove_stale_apps()).await?;

@@ -146,6 +146,17 @@ function listing(id: string): Promise<ListingWire> {
   return read;
 }
 
+/** A listed project's network seed (`null` for a private space, which is never public). */
+export async function publicSeedOf(project: ProjectRef): Promise<string | null> {
+  const seed =
+    typeof project === 'string'
+      ? isPrivateSeed(project)
+        ? project
+        : (await listing(project)).listing.network_seed
+      : project.seed;
+  return isPrivateSeed(seed) ? null : seed;
+}
+
 /** A listed project's title from the directory, without joining its network. */
 export async function listingTitle(id: string): Promise<string | null> {
   const found = await directory<ListingWire | null>('get_listing', stringToHash(id));

@@ -1,0 +1,200 @@
+/* The Donate sheet (approved mockup "Donate", 3 Dec 2026). */
+.overlay-root.donate-sheet .donate-kicker {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.overlay-root.donate-sheet .donate-line {
+  margin: 2px 0 0;
+  color: var(--text-soft);
+  font-size: 13.5px;
+}
+.overlay-root.donate-sheet .donate-bar {
+  position: relative;
+  height: 8px;
+  margin: 4px 0 6px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-soft) 20%, transparent);
+}
+.overlay-root.donate-sheet .donate-bar i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+}
+.overlay-root.donate-sheet .donate-bar .fund-low {
+  background: #e8846a;
+}
+.overlay-root.donate-sheet .donate-bar .fund-mid {
+  background: var(--warning);
+}
+.overlay-root.donate-sheet .donate-bar .fund-high {
+  background: #9cc95e;
+}
+.overlay-root.donate-sheet .donate-bar .fund-full {
+  background: var(--brand);
+}
+.overlay-root.donate-sheet .donate-bar .donate-yours {
+  background: var(--brand);
+  opacity: 0.55;
+}
+.overlay-root.donate-sheet .donate-sum {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13.5px;
+}
+.overlay-root.donate-sheet .donate-soft {
+  color: var(--text-soft);
+}
+.overlay-root.donate-sheet .donate-label {
+  display: block;
+  margin: 10px 0 6px;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.overlay-root.donate-sheet .donate-amounts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.overlay-root.donate-sheet .donate-amounts button {
+  height: 44px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.overlay-root.donate-sheet .donate-amounts button.on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+.overlay-root.donate-sheet .donate-input,
+.overlay-root.donate-sheet .donate-post {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--page-bg);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+}
+.overlay-root.donate-sheet .donate-input {
+  height: 44px;
+  padding: 0 12px;
+}
+.overlay-root.donate-sheet .donate-post {
+  margin: 0 0 8px;
+  padding: 10px 12px;
+  resize: vertical;
+}
+.overlay-root.donate-sheet .donate-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--panel-border);
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.overlay-root.donate-sheet .donate-opt:first-of-type {
+  margin-top: 12px;
+}
+.overlay-root.donate-sheet .donate-opt span {
+  flex: 1;
+}
+.overlay-root.donate-sheet .donate-opt small {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+.overlay-root.donate-sheet .donate-switch {
+  flex: none;
+  appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 2px 0 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text-soft) 35%, transparent);
+  cursor: pointer;
+}
+.overlay-root.donate-sheet .donate-switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--panel);
+  transition: left 0.15s;
+}
+.overlay-root.donate-sheet .donate-switch:checked {
+  background: var(--brand);
+}
+.overlay-root.donate-sheet .donate-switch:checked::after {
+  left: 21px;
+}
+.overlay-root.donate-sheet .donate-where {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0 12px;
+  padding: 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--text-soft) 6%, var(--panel));
+  font-size: 13px;
+  line-height: 1.5;
+}
+.overlay-root.donate-sheet .donate-where span,
+.overlay-root.donate-sheet .donate-next {
+  color: var(--text-soft);
+}
+.overlay-root.donate-sheet .donate-next {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  text-align: center;
+}
+.overlay-root.donate-sheet .donate-others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.overlay-root.donate-sheet .donate-others a,
+.overlay-root.donate-sheet .donate-ref {
+  padding: 8px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 13.5px;
+  text-decoration: none;
+}
+.overlay-root.donate-sheet .donate-ref {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  text-align: left;
+  color: var(--text-soft);
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay-root.donate-sheet .donate-switch::after {
+    transition: none;
+  }
+}
+.overlay-root.donate-sheet .sheet-actions a.sheet-submit {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}

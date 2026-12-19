@@ -85,16 +85,19 @@ export function donationCode(random: () => number = Math.random): string {
 }
 
 /** What a Stripe payment carries (ADR 0140): the fund it's for and the donor's code, so a
- * purchaser's desktop can record it against that fund. Stripe allows letters, digits, `-` and
- * `_`, which is all a fund id and a code use. */
-export function stripeReference(fund: string, code: string): string {
-  return `${fund}_${code}`;
+ * purchaser's desktop can record it against that fund, and the donor's key when they chose to
+ * show their username (ADR 0158). Stripe allows letters, digits, `-` and `_`, which is all a
+ * fund id, a code and a key use. */
+export function stripeReference(fund: string, code: string, donor?: string | null): string {
+  return donor ? `${fund}_${code}_${donor}` : `${fund}_${code}`;
 }
 
-/** The fund and code in a Stripe payment's reference, or null if it isn't one of ours. */
-export function parseStripeReference(ref: string): { fund: string; code: string } | null {
-  const m = /^([A-Za-z0-9_-]+)_([A-Z2-9]{6})$/.exec(ref);
-  return m?.[1] && m[2] ? { fund: m[1], code: m[2] } : null;
+/** The fund, code and named donor in a Stripe payment's reference, or null if it isn't ours. */
+export function parseStripeReference(
+  ref: string,
+): { fund: string; code: string; donor: string | null } | null {
+  const m = /^([A-Za-z0-9_-]+?)_([A-Z2-9]{6})(?:_(uhCAk[A-Za-z0-9_-]{48}))?$/.exec(ref);
+  return m?.[1] && m[2] ? { fund: m[1], code: m[2], donor: m[3] ?? null } : null;
 }
 
 /** A Stripe payment link with the code as its `client_reference_id`; other links unchanged. */

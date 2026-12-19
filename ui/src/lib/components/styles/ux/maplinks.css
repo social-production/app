@@ -55,44 +55,6 @@
   background: var(--panel, #fff);
   box-shadow: 0 1px 6px rgb(0 0 0 / 0.18);
 }
-.links-tray {
-  position: absolute;
-  left: 8px;
-  top: 64px;
-  z-index: 3;
-  width: 52px;
-  padding: 8px 0;
-  border-radius: 26px;
-  border: 1px solid var(--panel-border, #e2e7e3);
-  background: color-mix(in srgb, var(--panel, #fff) 92%, transparent);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-.links-tray-label {
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--text-soft, #56645c);
-}
-.links-tray-chip {
-  width: 34px;
-  height: 34px;
-  border-radius: 17px;
-  background: var(--panel, #fff);
-  border: 2px solid #8f9a94;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 11px;
-  font-weight: 800;
-  color: var(--text-soft, #56645c);
-}
-.links-tray-chip.focus {
-  border: 3px solid #16a34a;
-  color: var(--brand-strong, #1f9a57);
-}
 .links-focus {
   position: absolute;
   left: 12px;

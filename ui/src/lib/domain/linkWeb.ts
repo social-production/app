@@ -99,12 +99,6 @@ export function linkLines(page: LinksPage, prefs: LinkPrefs, focus: WebFocus | n
   });
 }
 
-/** The ends of `lines` with no place: the map's "Online" tray. */
-export function trayNodes(page: LinksPage, lines: LinkLine[]): LinkNode[] {
-  const ends = new Set(lines.flatMap((l) => [l.edge.a, l.edge.b]));
-  return page.nodes.filter((n) => ends.has(n.id) && (n.latitude == null || n.longitude == null));
-}
-
 /** A space's direct links, for its card on the map ("5 direct links"). */
 export function directCount(page: LinksPage, prefs: LinkPrefs, id: string): number {
   return linkLines(page, prefs, { id, grown: [], whole: false }).filter((l) => l.tone === 'direct')

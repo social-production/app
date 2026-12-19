@@ -6,6 +6,7 @@ use anyhow::anyhow;
 use serde::Deserialize;
 
 use super::archivist::provisioned;
+use super::read_cache::{cacheable, Hit};
 use super::Node;
 use archive::{space_of_seed, Scoped};
 
@@ -101,7 +102,43 @@ pub enum Refused {
 
 impl Node {
     /// Answer a guest's read as the archivist; the result is msgpack, like a zome call's.
+    /// The commons' reads come from a short cache (ADR 0157).
     pub async fn public_read(&self, read: PublicRead) -> anyhow::Result<Result<Vec<u8>, Refused>> {
+        if !cacheable(&read.zome) {
+            return Box::pin(self.read_now(&read)).await;
+        }
+        let key = format!(
+            "{}|{}|{}|{}",
+            read.seed.as_deref().unwrap_or(""),
+            read.zome,
+            read.func,
+            hex(&read.payload)
+        );
+        match self.read_cache.get(&key) {
+            Hit::Fresh(bytes) => Ok(Ok(bytes)),
+            Hit::Stale { bytes, refresh } => {
+                if refresh {
+                    let node = self.clone();
+                    tokio::spawn(async move {
+                        match Box::pin(node.read_now(&read)).await {
+                            Ok(Ok(fresh)) => node.read_cache.put(key, fresh),
+                            _ => node.read_cache.release(&key),
+                        }
+                    });
+                }
+                Ok(Ok(bytes))
+            }
+            Hit::Miss => {
+                let out = Box::pin(self.read_now(&read)).await?;
+                if let Ok(bytes) = &out {
+                    self.read_cache.put(key, bytes.clone());
+                }
+                Ok(out)
+            }
+        }
+    }
+
+    async fn read_now(&self, read: &PublicRead) -> anyhow::Result<Result<Vec<u8>, Refused>> {
         let table = if read.seed.is_some() {
             PROJECT
         } else {
@@ -154,6 +191,15 @@ impl Node {
         rmpv::encode::write_value(&mut bytes, &out).map_err(|e| anyhow!("result: {e}"))?;
         Ok(Ok(bytes))
     }
+}
+
+/// A payload as hex, for the cache key.
+fn hex(bytes: &[u8]) -> String {
+    use std::fmt::Write;
+    bytes.iter().fold(String::new(), |mut out, b| {
+        let _ = write!(out, "{b:02x}");
+        out
+    })
 }
 
 fn allowed(table: &[(&str, &[&str])], zome: &str, func: &str) -> bool {

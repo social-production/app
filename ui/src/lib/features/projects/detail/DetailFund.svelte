@@ -4,18 +4,19 @@
   import { LIVE_STAGES, money, type FundItem } from '#lib/domain/assets.ts';
   import { projectFunds } from '#lib/services/assets.ts';
 
-  import { page } from '$app/state';
+  import FundDonate from '../assets/FundDonate.svelte';
 
   import '#lib/components/styles/ux/fundline.css';
 
   /**
    * A project's or event's fund on its Details tab (owner, 19 Dec): a fact row like the date's,
    * for the fund under way that ends first, with the feed card's bar under it. It opens the
-   * Assets tab on the fund's Donate sheet.
+   * Donate sheet here.
    */
-  let { project }: { project: string } = $props();
+  let { project, title }: { project: string; title: string } = $props();
 
   let fund = $state<FundItem | null>(null);
+  let donating = $state<FundItem | null>(null);
 
   $effect(() => {
     const id = project;
@@ -48,12 +49,7 @@
 </script>
 
 {#if fund}
-  <FactRow
-    icon="fund"
-    title={fund.title}
-    {sub}
-    href={`${page.url.pathname}?tab=assets&donate=${encodeURIComponent(fund.id)}`}
-  >
+  <FactRow icon="fund" title={fund.title} {sub} onclick={() => (donating = fund)}>
     {#snippet below()}
       <span class="fact-fund-rail" aria-hidden="true"
         ><i class={`fund-${funded ? 'full' : fund?.band}`} style={`width:${funded ? 100 : pct}%`}
@@ -62,3 +58,4 @@
     {/snippet}
   </FactRow>
 {/if}
+<FundDonate fund={donating} space={project} {title} onClose={() => (donating = null)} />

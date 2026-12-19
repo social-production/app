@@ -3,7 +3,6 @@
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
   import AssetRows from '#lib/components/assets/AssetRows.svelte';
-  import DonateSheet from '#lib/components/assets/DonateSheet.svelte';
   import FundRows from '#lib/components/assets/FundRows.svelte';
   import RequestRows from '#lib/components/assets/RequestRows.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
@@ -14,19 +13,19 @@
     type FundItem,
     type Getting,
   } from '#lib/domain/assets.ts';
-  import type { HoldingBody } from '#lib/domain/holding.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
-  import { assetRequests, inventory, projectFunds } from '#lib/services/assets.ts';
+  import { connection } from '#lib/stores/connection.svelte.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { getHoldingBody, openPayment } from '#lib/services/holding.ts';
   import { syncStripe } from '#lib/services/stripeSync.ts';
 
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RecordPaymentSheet from './RecordPaymentSheet.svelte';
   import RequestAssetSheet from './RequestAssetSheet.svelte';
+  import FundDonate from './FundDonate.svelte';
   import StartFundSheet from './StartFundSheet.svelte';
+  import { loadAssets } from './assetsLoad.ts';
 
   import '#lib/components/styles/ux/assets.css';
 
@@ -52,17 +51,6 @@
   let paying = $state<FundItem | null>(null);
   let donating = $state<FundItem | null>(null);
   let askedDonate = false;
-  let payee = $state<HoldingBody | null | undefined>(undefined);
-
-  $effect(() => {
-    const holder = donating?.holder;
-    payee = undefined;
-    if (holder)
-      getHoldingBody(holder).then(
-        (b) => (payee = b),
-        () => (payee = null),
-      );
-  });
   let loan = $state<AssetRequestItem | null>(null);
   let buyFor = $state(new Set<string>());
 
@@ -87,26 +75,20 @@
 
   $effect(() => {
     const id = project.id;
-    void reload;
-    Promise.all([
-      manager ? inventory(id) : Promise.resolve([]),
-      projectFunds(id),
-      assetRequests(id),
-    ]).then(
+    const round = reload;
+    const signedIn = connection.current.status === 'connected';
+    loadAssets(
+      id,
+      { manager, first: round === 0, signedIn },
       ([a, f, r]) => {
-        assets = a;
-        funds = f;
-        requests = r;
-        loaded = true;
+        if (id !== project.id || round !== reload) return;
+        [assets, funds, requests, loaded, error] = [a, f, r, true, undefined];
         // A feed card's Donate opens here on that fund (`?donate=<fund>`).
         const want = page.url.searchParams.get('donate');
         if (want && !askedDonate) donating = f.find((x) => x.id === want) ?? null;
         askedDonate = true;
       },
-      (e: unknown) => {
-        error = explain(e);
-        loaded = true;
-      },
+      (e) => ([error, loaded] = [explain(e), true]),
     );
   });
 
@@ -288,7 +270,12 @@
   onClose={() => (paying = null)}
   onDone={done}
 />
-<DonateSheet fund={donating} body={payee} onOpen={openPayment} onClose={() => (donating = null)} />
+<FundDonate
+  fund={donating}
+  space={project.id}
+  title={charter.title}
+  onClose={() => (donating = null)}
+/>
 <HandOverSheet
   request={loan}
   name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('a commons item'))) : ''}

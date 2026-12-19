@@ -30,6 +30,7 @@ export {
   callCell,
   callZome,
   connect,
+  isGuest,
   onConnectionChange,
   signOut,
   type ConnectionState,
@@ -48,6 +49,7 @@ export {
   type LinkWait,
 } from './linking.ts';
 export { inNativeApp } from './nodes.ts';
+export { guestRead as publicRead } from './guest.ts';
 export { openPaymentWindow } from './payWindow.ts';
 export { stripePaid, type StripePaid } from './stripe.ts';
 export {
