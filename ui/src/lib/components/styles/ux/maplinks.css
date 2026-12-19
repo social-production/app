@@ -4,40 +4,19 @@
   flex-direction: column;
   gap: 10px;
 }
-.links-group {
-  border: 1px solid var(--panel-border, #e2e7e3);
-  border-radius: 16px;
-  padding: 10px 14px;
-  display: flex;
-  flex-direction: column;
+.links-filters .links-hint {
+  margin: 0;
+  color: var(--text-soft, #56645c);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.links-filters .pill-choice button {
+  display: inline-flex;
+  align-items: center;
   gap: 8px;
 }
-.links-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-size: 14px;
-}
-.links-row > span {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.links-row small {
-  color: var(--text-soft, #56645c);
-  font-size: 12px;
-}
-.links-row-head > span {
-  font-weight: 700;
-}
-.links-row:not(.links-row-head) {
-  padding-left: 38px;
-}
-.links-row input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--brand, #5dd691);
+.links-filters .links-swatch {
+  width: 18px;
 }
 .links-swatch,
 .links-legend i {

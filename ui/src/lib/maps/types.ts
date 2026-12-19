@@ -87,6 +87,8 @@ export interface MapAdapter {
   setLinks?(lines: MapLinkLine[]): void;
   /** The map position under a point of its container, as [longitude, latitude]. */
   unproject?(x: number, y: number): [number, number] | null;
+  /** The visible area as [west, south, east, north]. */
+  bounds?(): [number, number, number, number] | null;
   /** Called on every camera move (the links tray redraws its lines). */
   onMove?(handler: (() => void) | null): void;
   /** Recompute map dimensions after the container becomes visible or resizes. */

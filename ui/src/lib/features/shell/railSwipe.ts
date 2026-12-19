@@ -10,6 +10,8 @@ export interface RailSwipeState {
   on: boolean;
   left: boolean;
   right: boolean;
+  /** Whether there is a right rail to open (signed out, there isn't). */
+  rightRail?: boolean;
 }
 
 export interface RailSwipeActions {
@@ -45,11 +47,12 @@ export function ownedElsewhere(target: EventTarget | null): boolean {
 /** What a finished swipe of `dx` should do, given which rail is open. */
 export function swipeAction(
   dx: number,
-  state: Pick<RailSwipeState, 'left' | 'right'>,
+  state: Pick<RailSwipeState, 'left' | 'right' | 'rightRail'>,
 ): keyof RailSwipeActions | null {
   if (state.left) return dx < 0 ? 'close' : null;
   if (state.right) return dx > 0 ? 'close' : null;
-  return dx > 0 ? 'openLeft' : 'openRight';
+  if (dx > 0) return 'openLeft';
+  return state.rightRail === false ? null : 'openRight';
 }
 
 /** Listens on the window; returns the clean-up. */

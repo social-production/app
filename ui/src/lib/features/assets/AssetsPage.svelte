@@ -11,7 +11,9 @@
   import { networkAssets, type NetworkAssets } from '#lib/services/networkAssets.ts';
   import { mine as readMine, type Mine } from '#lib/services/myAssets.ts';
   import { myAgent } from '#lib/services/people.ts';
+  import { connection } from '#lib/stores/connection.svelte.ts';
   import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
+  import { goto } from '$app/navigation';
 
   import HoldingBodiesTab from './HoldingBodiesTab.svelte';
   import ManagersTab from './ManagersTab.svelte';
@@ -38,6 +40,8 @@
   let net = $state<NetworkAssets | null>(null);
   let tab = $state<Tab | null>(null);
   let mine = $state<Mine | null>(null);
+  // Signed out, the page is the public commons (ADR 0156): no Mine tab, no home-area notice.
+  const guest = $derived(connection.current.status === 'signed-out');
 
   async function load(read = listHoldingBodies()): Promise<void> {
     try {
@@ -56,19 +60,21 @@
       .catch(() => ({ assets: [], funds: [], managers: [] }))
       .then((n) => {
         net = n;
-        return readMine(n.funds);
+        return guest ? { loans: [], buying: [], donations: [] } : readMine(n.funds);
       })
       .then(
         (m) => (mine = m),
         () => (mine = { loans: [], buying: [], donations: [] }),
       );
-    myAgent().then(
-      (me) => (country = countryCode(readDefaultLocation(me)?.place.country)),
-      () => undefined,
-    );
+    if (!guest)
+      myAgent().then(
+        (me) => (country = countryCode(readDefaultLocation(me)?.place.country)),
+        () => undefined,
+      );
   });
 
   async function mark(body: HoldingBody, m: 'support' | 'oppose' | 'neutral'): Promise<void> {
+    if (guest) return void goto(`${resolve('/onboarding')}?next=${encodeURIComponent('/assets')}`);
     busy = body.id;
     try {
       await markHoldingBody(body.id, m);
@@ -85,11 +91,11 @@
     mine ? mine.loans.length + mine.buying.length + mine.donations.length : 0,
   );
   const shownTab = $derived<Tab>(
-    tab ?? (mineCount ? 'mine' : net && !net.managers.length ? 'bodies' : 'assets'),
+    tab ?? (mineCount && !guest ? 'mine' : net && !net.managers.length ? 'bodies' : 'assets'),
   );
   const openFunds = $derived(net?.funds.filter((f) => LIVE_STAGES.includes(f.stage)) ?? []);
   // `short` is the phone label, so all four tabs fit at 390px.
-  const tabs = $derived<{ id: Tab; label: string; short?: string; count: string }[]>([
+  const allTabs = $derived<{ id: Tab; label: string; short?: string; count: string }[]>([
     {
       id: 'mine',
       label: t('Mine'),
@@ -113,6 +119,7 @@
     { id: 'funds', label: t('Funds'), count: String(net ? openFunds.length : '') },
   ]);
 
+  const tabs = $derived(guest ? allTabs.filter((x) => x.id !== 'mine') : allTabs);
   const here = $derived(country ? guideFor(country) : null);
   const uncovered = $derived(!!bodies && (!country || !coveredIn(bodies, country)));
 </script>
@@ -123,7 +130,9 @@
     <p>{t('Everything the network holds. Nothing here is ever sold.')}</p>
   </header>
 
-  {#if bodies && !country}
+  {#if guest}
+    <!-- Signed out: nothing personal to say. -->
+  {:else if bodies && !country}
     <div class="assets-notice">
       <b>{t('Add your home area to see whether a holding body covers it.')}</b>
       {t('The commons and its funds are held by a non-profit for the place they’re in.')}

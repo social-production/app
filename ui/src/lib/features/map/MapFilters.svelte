@@ -164,6 +164,6 @@
     rootClass="shell feed-filter-sheet map-filter-sheet"
     onClose={() => (linksOpen = false)}
   >
-    <LinksFilters />
+    <div class="feed-filter-groups"><LinksFilters /></div>
   </OverlaySheet>
 {/if}

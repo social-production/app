@@ -23,7 +23,7 @@ bright, the links of the pins tapped since in grey, and the whole web on request
   removed spaces are left out.
 - **The map overlay:** a Links switch in the map filters, with Voted, the four automatic kinds and
   "Show past links". Voted lines are solid; automatic ones dashed, with an arrow in the direction
-  things moved. With Links on, every link shows without tapping a pin (owner, 18 Dec). Places
+  things moved. With Links on, every link shows without tapping a pin (owner, 18 Dec), but only while both its pins are on screen (owner, 19 Dec); the filters' Links section is chips like the other sections (Hidden/Shown, the five kinds, Current only/Include past). Places
   without a spot sit in an "Online" tray at the map's edge. Tapping a pin, or "Show links on the
   map" on a Links tab, focuses that space's web.
 - **Linkable by vote:** projects, events, and help and service requests, all through the existing
