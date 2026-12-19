@@ -711,7 +711,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/detail/`
 
 - `ContextPanel.svelte`: A project's or event's Details tab (Plan, Phase and Feedback Screens, 1):
-- `DetailFund.svelte`: The fund bar on a project's or event's Details tab (owner, 19 Dec):
+- `DetailFund.svelte`: A project's or event's fund on its Details tab (owner, 19 Dec):
 - `DetailShare.svelte`: web's "Share +" on ProjectOverviewHeader / EventOverviewHeader.
 - `DockMore.svelte`: The joined dock's ⋯ (Detail Pages Cleanup §4):
 - `GuestShare.svelte`: Share for someone browsing signed out: the device's share sheet, or the link copied.
