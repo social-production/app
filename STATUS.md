@@ -8,6 +8,16 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-19, ~12:30 pm Melbourne): owner feedback on links, dates, funds, rail, commons (PR #553, no reset)
+
+- **Map links:** the filters' Links section is chips (`LinksFilters.svelte`). With every link shown, `LinksState.shown` keeps a line only when both pins are among the map's items inside `adapter.bounds()`; each camera move bumps `camera` and redraws. A web asked for from a Links tab is not filtered. Placeless spaces count as seen (tray).
+- **Card dates:** `a.card-when` is plain text (`feedrow.css`).
+- **Fund on Details:** `DetailFund.svelte` is a `FactRow` (new `fund` icon, new `below` snippet) with the card's bar, inside `DetailFacts`; it opens `?tab=assets&donate=<fund>`.
+- **Right rail:** not for guests (AppShell: not rendered, no swipe via `railSwipe` `rightRail`, no auto-open); phones get the normal rail width; the × is gone; Calendar is icon-only under 1080px.
+- **Public commons (ADR 0156):** `/assets`, `/assets/bodies/[id]`, `/assets/guide` use `AccountGate guests`; guests get no Mine tab or home-area notice. Gateway guest reads add `holding.list_holding/get_holding` and `assets.inventory/funds/fund_payments/requests`.
+- **Checked:** svelte-check, lint, boundaries, sizes, UX map, `cargo test -p gateway public`; screenshots at 390px against the live seed (filters, Melbourne links, card dates light/dark, fund row, rail light/dark). Live after the seed redeploy (12:44 pm Melbourne): signed out, the commons lists 7 items, Funds shows both demo funds with Donate, the project fund row shows, and there is no right rail.
+- **Lesson:** the container's disk filled (target/debug 54 GB); delete `target/debug/incremental` and build with `CARGO_PROFILE_DEV_DEBUG=0`.
+
 ## Update (2026-12-19, ~1 am Melbourne): links map, My calendar, founding seats fixed, demo data on live
 - **Live:** #547 links map (ADR 0154: the archivist derives voted, lent, used, produce and funded links; `/index/links`; map filter overlay; events and requests linkable) and My calendar (ADR 0155: `/calendar`, rail "My activity" + This week, card and page dates link to it). #549: produce links also match food by the asset's name. #551: the rail matches the mockup (owner: "I dont think the right rail fix matches the mockup"): date line, 40px Calendar pill, × close and full screen on phones, segmented tabs with counts; calendar and links CSS used undefined colour names (`--surface`, `--line`, `--muted`, `--brand-ink`) so the week card stayed white in dark mode; now the theme's.
 - **Founding seats were broken on the launch network:** `dna.yaml` named `uhCAk3Cj…`, but the seed's `/founding-key` is `uhCAkuus…`, so no sign-up could get a seat (the owner couldn't have become a founder). #548 wrote the real key. **Lesson: check `curl …/founding-key` against `dnas/directory/dna.yaml` before the real launch.**
