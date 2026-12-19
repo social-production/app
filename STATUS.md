@@ -8,6 +8,12 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-19, ~2:15 pm Melbourne): Donate in two steps (PR #556, no reset)
+- Owner: "The bank details and stuff should be on next, copy from design mock up". The first screen is now only the mockup; `components/assets/DonatePay.svelte` is the second step (payment pages, bank, reference, Back). ADR 0158 amended.
+- The hint line sits above the dock, not under it: a `<p>` directly in the footer turns off the joined × + actions capsule (`sheetjoin.css` `:not(:has(> p))`).
+- Checked live: Donate's first step has no bank details, the second has them, no page errors. The seed cache (#555) works: commons page ~3 s, fund row 4–5 s, as a guest.
+- Not checked: the signed-in switches (unchanged code), a real Stripe payment.
+
 ## Update (2026-12-19, ~1:30 pm Melbourne): map lines, commons speed, Donate sheet (PR #555, no reset)
 
 - **Map lines:** `LinksState.seen` drops pins in `adapter.clustered()` (from `Pins.inClusters`) and off-screen ones; placeless spaces have no lines; the Online tray and `trayNodes` are gone. LinksLayer recounts 400 ms after a move, when clusters re-form.
