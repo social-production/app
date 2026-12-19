@@ -15,7 +15,7 @@ and continue from Next."
 - **Fund on Details:** `DetailFund.svelte` is a `FactRow` (new `fund` icon, new `below` snippet) with the card's bar, inside `DetailFacts`; it opens `?tab=assets&donate=<fund>`.
 - **Right rail:** not for guests (AppShell: not rendered, no swipe via `railSwipe` `rightRail`, no auto-open); phones get the normal rail width; the × is gone; Calendar is icon-only under 1080px.
 - **Public commons (ADR 0156):** `/assets`, `/assets/bodies/[id]`, `/assets/guide` use `AccountGate guests`; guests get no Mine tab or home-area notice. Gateway guest reads add `holding.list_holding/get_holding` and `assets.inventory/funds/fund_payments/requests`.
-- **Checked:** svelte-check, lint, boundaries, sizes, UX map, `cargo test -p gateway public`; screenshots at 390px against the live seed (filters, Melbourne links, card dates light/dark, fund row, rail light/dark). Guest commons checked live after the seed redeploy (see below).
+- **Checked:** svelte-check, lint, boundaries, sizes, UX map, `cargo test -p gateway public`; screenshots at 390px against the live seed (filters, Melbourne links, card dates light/dark, fund row, rail light/dark). Live after the seed redeploy (12:44 pm Melbourne): signed out, the commons lists 7 items, Funds shows both demo funds with Donate, the project fund row shows, and there is no right rail.
 - **Lesson:** the container's disk filled (target/debug 54 GB); delete `target/debug/incremental` and build with `CARGO_PROFILE_DEV_DEBUG=0`.
 
 ## Update (2026-12-19, ~1 am Melbourne): links map, My calendar, founding seats fixed, demo data on live
