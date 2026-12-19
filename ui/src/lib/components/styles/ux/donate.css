@@ -198,3 +198,38 @@
   place-items: center;
   text-decoration: none;
 }
+
+/* Two steps (owner, 19 Dec: "bank details and stuff should be on next"): the first screen is
+   the approved mockup; the payment pages, bank details and reference come after Donate. */
+.overlay-root.donate-sheet .donate-hint {
+  margin: 16px 0 0;
+  color: var(--text-soft);
+  font-size: 12px;
+  text-align: center;
+}
+.overlay-root.donate-sheet .donate-pay-head {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.overlay-root.donate-sheet .donate-others a.first {
+  flex: 1 1 100%;
+  padding: 12px;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--page-bg);
+  font-weight: 600;
+  text-align: center;
+}
+.overlay-root.donate-sheet .donate-pay-note {
+  margin: 6px 0 0;
+  font-size: 12.5px;
+}
+.overlay-root.donate-sheet .sheet-actions > .sheet-back {
+  padding: 0 26px;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-weight: 600;
+}
