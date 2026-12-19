@@ -21,10 +21,17 @@ function read(): LinkPrefs {
   }
 }
 
-export const mapLinks = $state<{ prefs: LinkPrefs; focus: string | null; token: number }>({
+export const mapLinks = $state<{
+  prefs: LinkPrefs;
+  focus: string | null;
+  token: number;
+  /** Spaces with at least one link, so a pin's card can offer "Links". */
+  linked: string[];
+}>({
   prefs: read(),
   focus: null,
   token: 0,
+  linked: [],
 });
 
 function save(): void {

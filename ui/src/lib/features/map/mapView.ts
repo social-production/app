@@ -17,6 +17,7 @@ import {
   type MapViewportChange,
   type PinPictures,
 } from '#lib/maps/adapter.ts';
+import { pointsArea } from '#lib/maps/geo.ts';
 import { CARTO_FAILURE } from '#lib/maps/load.ts';
 import {
   DEFAULT_CAMERA_CENTER,
@@ -37,6 +38,8 @@ function explain(raw: string): string {
 
 export class MapView {
   adapter: MapAdapter | null = null;
+  /** The area of the links web shown, if any: the search circle covers it. */
+  private webArea: { lat: number; lon: number; km: number } | null = null;
   mounted = false;
   active = true;
   syncingFromRadius = false;
@@ -111,8 +114,8 @@ export class MapView {
   }
 
   syncRadiusOverlay(at?: { lat: number; lon: number }): void {
-    const lat = at?.lat ?? this.s.centerLat;
-    const lon = at?.lon ?? this.s.centerLon;
+    const lat = at?.lat ?? this.webArea?.lat ?? this.s.centerLat;
+    const lon = at?.lon ?? this.webArea?.lon ?? this.s.centerLon;
     if (!this.adapter || lat == null || lon == null) {
       this.adapter?.setCenterMarker?.(null);
       this.adapter?.clearRadiusCircle?.();
@@ -158,6 +161,31 @@ export class MapView {
       if (global) done();
       else adapter.fitToRadius?.(center, km, done);
     });
+  }
+
+  /** Show every place in a links web: the camera fits them, and that area's pins load (so a
+   * line's far end has its pin), without changing the chosen radius. */
+  showPoints(points: [number, number][], after?: () => void): void {
+    const adapter = this.adapter;
+    if (!adapter?.fitPoints || points.length < 2) return;
+    const area = pointsArea(points);
+    this.webArea = area;
+    this.syncingFromRadius = true;
+    adapter.fitPoints(points, () => {
+      this.currentRadiusKm = area.km;
+      this.syncRadiusOverlay({ lat: area.lat, lon: area.lon });
+      this.onViewportLoad({ lat: area.lat, lon: area.lon, radiusKm: area.km });
+      this.after('radius', RADIUS_SYNC_BUFFER_MS, () => (this.syncingFromRadius = false));
+      after?.();
+    });
+  }
+
+  /** A links web closed: the search circle goes back to the chosen place and radius. */
+  endWeb(): void {
+    if (!this.webArea) return;
+    this.webArea = null;
+    this.currentRadiusKm = effectiveRadiusKm(this.s.radiusKm);
+    this.syncRadiusOverlay();
   }
 
   syncRadiusToCenter(): Promise<void> {

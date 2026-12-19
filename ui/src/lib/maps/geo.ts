@@ -67,3 +67,19 @@ export function viewportRadiusKm(
   const west = haversineKm(latitude, longitude, latitude, southWest.longitude);
   return Math.max(1, Math.round(Math.max(north, east, south, west)));
 }
+
+/** The box around `[lng, lat]` points: `[west, south, east, north]`. */
+export function pointsBounds(points: [number, number][]): [number, number, number, number] {
+  const lngs = points.map((p) => p[0]);
+  const lats = points.map((p) => p[1]);
+  return [Math.min(...lngs), Math.min(...lats), Math.max(...lngs), Math.max(...lats)];
+}
+
+/** The centre of `[lng, lat]` points' box, and the km from it to the box's corner. */
+export function pointsArea(points: [number, number][]): { lat: number; lon: number; km: number } {
+  const [w, sth, e, n] = pointsBounds(points);
+  const lat = (sth + n) / 2;
+  const lon = (w + e) / 2;
+  // A margin, so pins right at the box's corners still load; whole km (the index wants them).
+  return { lat, lon, km: Math.max(1, Math.ceil(haversineKm(lat, lon, n, e) * 1.2 + 0.5)) };
+}

@@ -23,8 +23,12 @@ bright, the links of the pins tapped since in grey, and the whole web on request
   removed spaces are left out.
 - **The map overlay:** a Links switch in the map filters, with Voted, the four automatic kinds and
   "Show past links". Voted lines are solid; automatic ones dashed, with an arrow in the direction
-  things moved. With Links on, every link shows without tapping a pin (owner, 18 Dec), but only while both its pins are on screen (owner, 19 Dec); the filters' Links section is chips like the other sections (Hidden/Shown, the five kinds, Current only/Include past). Lines skip pins hidden inside a cluster's count, and places without a spot have no lines on the map (their Links tab lists them; the Online tray was dropped, owner 19 Dec). Tapping a pin, or "Show links on the
-  map" on a Links tab, focuses that space's web.
+  things moved. With Links on, every link shows without tapping a pin (owner, 18 Dec), but only while both its pins are on screen (owner, 19 Dec); the filters' Links section is chips like the other sections (Hidden/Shown, the five kinds, Current only/Include past). Lines skip pins hidden inside a cluster's count, and places without a spot have no lines on the map (their Links tab lists them; the Online tray was dropped, owner 19 Dec). A pin's card offers **Links** (beside
+  Directions and Open) when its space has any; that, or "Show links on the map" on a Links tab,
+  focuses that space's web. While a web is shown its card replaces the pin's card (one card at a
+  time), and the map fits every place in the web, loading that area's pins; tapping a linked pin
+  grows the web and fits again (owner, 19 Dec). A space with no place of its own takes its first
+  session's place for its lines.
 - **Linkable by vote:** projects, events, and help and service requests, all through the existing
   link request (listing and network seed). Requests gain a Links tab.
 

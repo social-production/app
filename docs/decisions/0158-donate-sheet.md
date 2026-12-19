@@ -13,7 +13,8 @@ Status: accepted (owner, 19 Dec 2026: "doesn't match the mockup donate sheet")
   next ("Card, Apple Pay or Google Pay on the next step" when Stripe is first). Donate then shows
   "Pay {amount} to {body}": the body's payment pages (the first as the main button), its bank
   details and the reference to copy, with Back. A body with one payment page and no bank details
-  skips that step: Donate opens the page straight away.
+  skips that step: Donate opens the page straight away. On a phone it is a bottom sheet the
+  height of what it holds, as drawn, not a full-screen page (owner, 19 Dec).
 - Show my username (on by default, signed in): the Stripe reference becomes
   `<fund>_<code>_<your key>` (`domain/payOptions.ts`), and a purchaser's Stripe sync records the
   payment under your username. For other ways to pay the reference reads

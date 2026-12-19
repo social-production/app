@@ -336,7 +336,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/calendar/`
 
 - `CalendarItem.svelte`: One thing on a calendar day: its time, what and where; the tapped one outlined with its actions (open its page, add it to the phone's calendar).
-- `MonthGrid.svelte`: The whole month, any month of any year: arrows, or pick the month and the year.
+- `DayCard.svelte`: Under the month (approved mockup): the chosen day's things as short rows, each with its kind's colour; a row opens its page.
+- `MonthGrid.svelte`: The whole month (approved mockup "Month", 18 Dec):
+- `MonthPicker.svelte`: Any month of any year: the year with arrows, then its twelve months.
+- `NearSettingsSheet.svelte`: What "near me" adds to your calendar (ADR 0155):
+- `NearToggle.svelte`: "Show what's on near me" as the mockup draws it:
 - `WeekStrip.svelte`: Seven days with dots under the busy ones; swipe or the arrows move a week.
 
 #### `ui/src/lib/components/calls/`
@@ -623,7 +627,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/calendar/`
 
-- `CalendarPage.svelte`: My calendar (ADR 0155): a week strip and the days' plans, or the month; opened from the right rail, or from a card's or page's date with that thing o…
+- `CalendarPage.svelte`: My calendar (ADR 0155, approved mockups "Calendar" and "Month"):
 
 #### `ui/src/lib/features/calls/`
 
@@ -931,7 +935,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `backbuttons.css`: Owner's fix 3f (2026-11-17): Settings › Appearance › "Show back buttons" off (this device) hides every round back button; the system back gesture doe…
 - `blocking.css`: Blocking (ADR 0133, approved mockup): the Block sheet, folded content and Blocked people.
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
-- `calendar.css`: My calendar and the right rail's week (ADR 0155; mockups approved 18 Dec 2026).
+- `calendar.css`: My calendar and the right rail's week (ADR 0155; mockups "Calendar" and "Month" approved 18 Dec 2026, rebuilt to them 19 Dec:
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
