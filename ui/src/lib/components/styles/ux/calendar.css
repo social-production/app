@@ -254,30 +254,28 @@
 .rail-head .rail-title {
   margin: 0;
 }
-/* On phones My activity fills the screen and closes with × (calendar mockup, owner 2026-12-18). */
-.rail-close {
-  display: none;
-  width: 40px;
-  height: 40px;
-  flex: none;
-  border: 1px solid var(--panel-border);
-  border-radius: 20px;
-  background: var(--panel);
-  color: var(--text-soft);
-  font: inherit;
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-}
+/* On phones the rail is as wide as the left one (owner, 19 Dec): the title stays on one line and
+   the Calendar button shows its icon only (the week card's "Open calendar" says the rest). */
 @media (max-width: 1080px) {
-  .rail-close {
-    display: block;
+  .rail-head .rail-title {
+    font-size: 22px;
+    white-space: nowrap;
   }
-}
-@media (max-width: 560px) {
-  .shell .right-rail {
-    width: 100%;
-    border-left: none;
+  .rail-calendar-button .rail-calendar-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .rail-calendar-button {
+    width: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .rail-calendar-button svg {
+    width: 20px;
+    height: 20px;
   }
 }
 .rail-date {

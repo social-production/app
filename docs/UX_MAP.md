@@ -640,7 +640,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/map/`
 
 - `DirectionsSheet.svelte`: Directions: pick a map app (owner, 2026-11-18). One row per app, the phone's own first, and Copy address; each opens the app on its own and the sheet…
-- `LinksFilters.svelte`: The map filters' Links section (ADR 0154):
+- `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
 - `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out) when a Links tab asked f…
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
 - `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
@@ -711,6 +711,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/detail/`
 
 - `ContextPanel.svelte`: A project's or event's Details tab (Plan, Phase and Feedback Screens, 1):
+- `DetailFund.svelte`: A project's or event's fund on its Details tab (owner, 19 Dec):
 - `DetailShare.svelte`: web's "Share +" on ProjectOverviewHeader / EventOverviewHeader.
 - `DockMore.svelte`: The joined dock's ⋯ (Detail Pages Cleanup §4):
 - `GuestShare.svelte`: Share for someone browsing signed out: the device's share sheet, or the link copied.

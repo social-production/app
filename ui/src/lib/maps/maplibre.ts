@@ -71,6 +71,11 @@ export class MapLibreAdapter implements MapAdapter {
     return at ? [at.lng, at.lat] : null;
   }
 
+  bounds(): [number, number, number, number] | null {
+    const b = this.map?.getBounds();
+    return b ? [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] : null;
+  }
+
   onMove(handler: (() => void) | null): void {
     if (this.moveHandler) this.map?.off('move', this.moveHandler);
     this.moveHandler = handler;

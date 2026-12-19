@@ -102,9 +102,10 @@
       onclick={() => {
         onClose();
         void goto(resolve('/calendar'));
-      }}><ToolbarIcon name="calendar" />{t('Calendar')}</button
+      }}
+      ><ToolbarIcon name="calendar" /><span class="rail-calendar-label">{t('Calendar')}</span
+      ></button
     >
-    <button type="button" class="rail-close" aria-label={t('Close')} onclick={onClose}>×</button>
   </div>
   <RailWeek {onClose} />
   <div class="rail-tabs" role="tablist" aria-label={t('My activity')}>

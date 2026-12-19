@@ -3,6 +3,6 @@
   import AssetsPage from '#lib/features/assets/AssetsPage.svelte';
 </script>
 
-<AccountGate>
+<AccountGate guests>
   <AssetsPage />
 </AccountGate>

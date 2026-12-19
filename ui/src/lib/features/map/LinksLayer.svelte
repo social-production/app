@@ -25,14 +25,15 @@
   });
 
   $effect(() => {
-    void links.lines;
+    void links.shown;
     void tick().then(() => links.draw(container));
   });
 
   $effect(() => {
     const adapter = view.adapter;
     if (!adapter || !links.on) return;
-    adapter.onMove?.(() => links.tray.length > 0 && links.draw(container));
+    // Lines show only while both pins are on screen, so every move recounts them.
+    adapter.onMove?.(() => links.camera++);
     return () => adapter.onMove?.(null);
   });
 

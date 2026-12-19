@@ -24,6 +24,7 @@
 
   import { ScopeArt } from '../scopes/scopeArt.svelte.ts';
   import SpaceArtHeader from './SpaceArtHeader.svelte';
+  import DetailFund from './DetailFund.svelte';
   import PrivateRow from './PrivateRow.svelte';
   import ProducedFact from '../distribution/ProducedFact.svelte';
   import { producedRequest } from '../distribution/openProduced.svelte.ts';
@@ -167,6 +168,7 @@
         onOpen={() => ((producedRequest.open = true), onPhase?.())}
       />
     {/if}
+    <DetailFund project={project.id} />
   </DetailFacts>
 {/snippet}
 

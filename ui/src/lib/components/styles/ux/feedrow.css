@@ -304,3 +304,19 @@
   width: 16px;
   height: 16px;
 }
+
+/* A card's date opens the calendar but reads as plain text, like the place row (owner,
+   19 Dec: no outline). */
+.shell .card-facts a.card-when {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-weight: inherit;
+  font-size: 13.5px;
+  color: var(--text-main);
+  text-decoration: none;
+}
+.shell .card-facts a.card-when:hover {
+  text-decoration: underline;
+}

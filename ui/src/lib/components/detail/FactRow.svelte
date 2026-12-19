@@ -18,15 +18,28 @@
     label?: string;
     onclick?: (e: MouseEvent) => void;
     aside?: Snippet;
+    /** Under the text (a fund's bar). */
+    below?: Snippet;
   }
 
-  let { icon, title, sub = '', href, external = false, label, onclick, aside }: Props = $props();
+  let {
+    icon,
+    title,
+    sub = '',
+    href,
+    external = false,
+    label,
+    onclick,
+    aside,
+    below,
+  }: Props = $props();
 </script>
 
 {#snippet body()}
   <span class="fact-icon"><FactIcon name={icon} /></span>
   <span class="fact-text"
-    ><strong>{title}</strong>{#if sub}<small>{sub}</small>{/if}</span
+    ><strong>{title}</strong>{#if sub}<small>{sub}</small
+      >{/if}{#if below}{@render below()}{/if}</span
   >
   {#if aside}<span class="fact-aside">{@render aside()}</span>{/if}
   {#if href || onclick}

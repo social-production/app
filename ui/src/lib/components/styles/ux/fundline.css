@@ -77,3 +77,29 @@
 .shell .fund-line .fund-full {
   background: var(--brand);
 }
+
+/* A fund's row on a Details tab (owner, 19 Dec): a fact row with the card's bar under it. */
+.shell .fact-fund-rail {
+  display: block;
+  overflow: hidden;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--text-soft) 18%, transparent);
+}
+.shell .fact-fund-rail i {
+  display: block;
+  height: 100%;
+}
+.shell .fact-fund-rail .fund-low {
+  background: #e8846a;
+}
+.shell .fact-fund-rail .fund-mid {
+  background: var(--warning);
+}
+.shell .fact-fund-rail .fund-high {
+  background: #9cc95e;
+}
+.shell .fact-fund-rail .fund-full {
+  background: var(--brand);
+}

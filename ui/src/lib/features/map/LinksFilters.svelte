@@ -1,60 +1,62 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
-  import { LINK_KIND_LABELS, type LinkKind } from '#lib/domain/linkWeb.ts';
+  import PillChoice from '#lib/components/PillChoice.svelte';
+  import { type LinkKind } from '#lib/domain/linkWeb.ts';
   import { mapLinks, setLinkKind, setLinksOn, setPastLinks } from '#lib/stores/mapLinks.svelte.ts';
-  import '#lib/components/styles/ux/settingrows.css';
   import '#lib/components/styles/ux/maplinks.css';
 
-  /** The map filters' Links section (ADR 0154): the switch, which kinds, and past links. */
-  const moved: LinkKind[] = ['lent', 'used', 'produce', 'fund'];
+  /**
+   * The map filters' Links section (ADR 0154), styled like the sections above it (owner,
+   * 19 Dec): Hidden or Shown; then which kinds, each chip with its line's look; then past links.
+   */
+  const kinds: { kind: LinkKind; label: string; dashed: boolean }[] = [
+    { kind: 'voted', label: 'Voted', dashed: false },
+    { kind: 'lent', label: 'Lent', dashed: true },
+    { kind: 'used', label: 'Used up', dashed: true },
+    { kind: 'produce', label: 'Produce', dashed: true },
+    { kind: 'fund', label: 'Bought by a fund', dashed: true },
+  ];
   const prefs = $derived(mapLinks.prefs);
 </script>
 
 <section class="links-filters">
-  <SettingSwitch
-    label={t('Links')}
-    note={t('Draw lines between linked things')}
-    checked={prefs.on}
-    onToggle={() => setLinksOn(!prefs.on)}
+  <h3>{t('Links')}</h3>
+  <PillChoice
+    value={prefs.on ? 'on' : 'off'}
+    ariaLabel={t('Links on the map')}
+    options={[
+      { value: 'off', label: t('Hidden') },
+      { value: 'on', label: t('Shown') },
+    ]}
+    onChange={(v) => setLinksOn(v === 'on')}
   />
   {#if prefs.on}
-    <div class="links-group">
-      <label class="links-row links-row-head">
-        <i class="links-swatch solid" aria-hidden="true"></i>
-        <span>{t('Voted links')}<small>{t('Members voted to link them')}</small></span>
-        <input
-          type="checkbox"
-          checked={prefs.kinds.voted}
-          onchange={(e) => setLinkKind('voted', e.currentTarget.checked)}
-        />
-      </label>
-    </div>
-    <div class="links-group">
-      <p class="links-row links-row-head">
-        <i class="links-swatch dashed" aria-hidden="true"></i>
-        <span
-          >{t('Automatic links')}<small
-            >{t('Made when things move, with an arrow showing which way')}</small
-          ></span
+    <p class="links-hint">
+      {t(
+        'A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow.',
+      )}
+    </p>
+    <div class="pill-choice" role="group" aria-label={t('Which links')}>
+      {#each kinds as k (k.kind)}
+        <button
+          type="button"
+          aria-pressed={prefs.kinds[k.kind]}
+          class:on={prefs.kinds[k.kind]}
+          onclick={() => setLinkKind(k.kind, !prefs.kinds[k.kind])}
+          ><i class="links-swatch" class:dashed={k.dashed} aria-hidden="true"></i>{t(
+            k.label,
+          )}</button
         >
-      </p>
-      {#each moved as kind (kind)}
-        <label class="links-row">
-          <span>{t(LINK_KIND_LABELS[kind])}</span>
-          <input
-            type="checkbox"
-            checked={prefs.kinds[kind]}
-            onchange={(e) => setLinkKind(kind, e.currentTarget.checked)}
-          />
-        </label>
       {/each}
     </div>
-    <SettingSwitch
-      label={t('Show past links')}
-      note={t('Severed links and returned loans, faded')}
-      checked={prefs.past}
-      onToggle={() => setPastLinks(!prefs.past)}
+    <PillChoice
+      value={prefs.past ? 'past' : 'current'}
+      ariaLabel={t('Past links')}
+      options={[
+        { value: 'current', label: t('Current only') },
+        { value: 'past', label: t('Include past') },
+      ]}
+      onChange={(v) => setPastLinks(v === 'past')}
     />
   {/if}
 </section>

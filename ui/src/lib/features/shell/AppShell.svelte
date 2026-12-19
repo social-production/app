@@ -96,7 +96,7 @@
   $effect(() => {
     if (railPreferenceApplied || compact || !activityRail.loaded) return;
     railPreferenceApplied = true;
-    if (railCount > 0 && !authSurface && !page.url.pathname.startsWith('/messages')) {
+    if (railCount > 0 && !authSurface && !guest && !page.url.pathname.startsWith('/messages')) {
       untrack(() => (rightOpen = true));
     }
   });
@@ -136,7 +136,7 @@
   }
 
   function toggleRight(): void {
-    rightOpen = !rightOpen;
+    rightOpen = guest ? false : !rightOpen;
     railPreferenceApplied = true;
     if (compact && rightOpen) leftOpen = false;
     if (rightOpen) refreshActivityRail();
@@ -149,6 +149,8 @@
         on: compact && !authSurface && !map.open && !mapPage && !moreOpen && !createOpen,
         left: leftOpen,
         right: rightOpen,
+        // The activity rail is for signed-in people (Topbar hides its button too).
+        rightRail: !guest,
       }),
       { openLeft: toggleLeft, openRight: toggleRight, close: closeCompact },
     ),
@@ -229,8 +231,8 @@
       {/if}
     </main>
 
-    <aside class="rail right-rail" data-open={rightOpen && !authSurface}>
-      {#if rightOpen && !authSurface}
+    <aside class="rail right-rail" data-open={rightOpen && !authSurface && !guest}>
+      {#if rightOpen && !authSurface && !guest}
         <RightRailPanel onClose={closeCompact} />
       {/if}
     </aside>

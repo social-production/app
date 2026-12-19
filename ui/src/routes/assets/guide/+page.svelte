@@ -3,6 +3,6 @@
   import HoldingGuidePage from '#lib/features/assets/HoldingGuidePage.svelte';
 </script>
 
-<AccountGate>
+<AccountGate guests>
   <HoldingGuidePage />
 </AccountGate>

@@ -12,28 +12,32 @@ use archive::{space_of_seed, Scoped};
 /// Read-only calls a guest may make, by zome. Every one is public to any member of the
 /// network anyway: listings, profiles, standing, follows and feedback in the directory; a project's page,
 /// proposals, plans, values, links and chat in its own network.
-const DIRECTORY: &[(&str, &[&str])] = &[(
-    "identity",
-    &[
-        "get_profile",
-        "get_standing",
-        "get_bot_review",
-        "get_listing",
-        "find_listing",
-        "follow_view",
-        "privacy_of",
-        "list_feedback",
-        "get_feedback",
-        // A channel's or community's picture and cover (ADR 0109).
-        "scope_image",
-        // A profile's cover and comments (ADR 0107): comments in unlisted (private) spaces
-        // are dropped by the reader, which needs `get_listing` for each one.
-        "get_cover",
-        "comments_of",
-        // The Platform's moderator board and its weekly active count (ADR 0095).
-        "get_board",
-    ],
-)];
+const DIRECTORY: &[(&str, &[&str])] = &[
+    (
+        "identity",
+        &[
+            "get_profile",
+            "get_standing",
+            "get_bot_review",
+            "get_listing",
+            "find_listing",
+            "follow_view",
+            "privacy_of",
+            "list_feedback",
+            "get_feedback",
+            // A channel's or community's picture and cover (ADR 0109).
+            "scope_image",
+            // A profile's cover and comments (ADR 0107): comments in unlisted (private) spaces
+            // are dropped by the reader, which needs `get_listing` for each one.
+            "get_cover",
+            "comments_of",
+            // The Platform's moderator board and its weekly active count (ADR 0095).
+            "get_board",
+        ],
+    ),
+    // The commons page (ADR 0136, 0156): holding bodies are public records.
+    ("holding", &["list_holding", "get_holding"]),
+];
 const PROJECT: &[(&str, &[&str])] = &[
     ("project", &["get_project"]),
     (
@@ -50,6 +54,12 @@ const PROJECT: &[(&str, &[&str])] = &[
         ],
     ),
     ("activities", &["list_activities"]),
+    // An asset management project's inventory, funds and requests, and a fund's payments:
+    // public by design (ADR 0136), read by the commons page and the Assets tab (ADR 0156).
+    (
+        "assets",
+        &["inventory", "funds", "fund_payments", "requests"],
+    ),
     (
         "discussion",
         &[
@@ -174,5 +184,10 @@ mod tests {
         assert!(!allowed(PROJECT, "identity", "get_profile"));
         assert!(!allowed(DIRECTORY, "identity", "get_devices"));
         assert!(!allowed(DIRECTORY, "messages", "list_messages"));
+        assert!(allowed(DIRECTORY, "holding", "list_holding"));
+        assert!(!allowed(DIRECTORY, "holding", "open_payment_key"));
+        assert!(allowed(PROJECT, "assets", "funds"));
+        assert!(!allowed(PROJECT, "assets", "my_loans"));
+        assert!(!allowed(PROJECT, "assets", "record_payment"));
     }
 }
