@@ -12,6 +12,8 @@ import {
 import { noteCall } from './active.ts';
 import { keepAwake } from './awake.ts';
 import { withHeadRetry } from './headRetry.ts';
+import { forgetSharedReads, sharedRead } from './sharedReads.ts';
+import { traced } from './trace.ts';
 import { deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
@@ -199,6 +201,7 @@ export function isGuest(): boolean {
 }
 
 function signedOut(): undefined {
+  forgetSharedReads();
   emit({ status: 'signed-out' });
   return undefined;
 }
@@ -214,8 +217,10 @@ export async function callZome<T>(
   if (!ws && isGuest() && role === 'directory') return guestRead<T>(undefined, zome, fn, payload);
   if (!ws) throw new Error('Not signed in.');
   try {
-    const out = await withHeadRetry(() =>
-      ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
+    const out = await traced(fn, () =>
+      withHeadRetry(() =>
+        ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
+      ),
     );
     noteCall(fn, recordActive);
     return out;
@@ -256,8 +261,13 @@ export async function callCell<T>(
   const { ws } = await connection();
   const space = spaceOf(cellId);
   const input = space && !UNSCOPED.has(fn) ? { space, input: payload ?? null } : payload;
-  const out = await withHeadRetry(() =>
-    ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input }),
+  const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
+  const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
+    traced(fn, () =>
+      withHeadRetry(() =>
+        ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input }),
+      ),
+    ),
   );
   noteCall(fn, recordActive);
   return out;

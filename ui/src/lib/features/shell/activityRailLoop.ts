@@ -6,7 +6,9 @@ let refreshNow: (() => Promise<void>) | null = null;
 
 /**
  * Keep the right rail's cards fresh while `agent` is signed in (web reloads its bootstrap
- * rail on focus and after changes). A failed round keeps the old cards.
+ * rail on focus and after changes): every 3 minutes, and at once when the rail opens. Each
+ * round reads every project you're in, so it isn't run more often. A failed round keeps the
+ * old cards.
  */
 export function startActivityRail(agent: string): () => void {
   useRailViewer(agent);
@@ -20,7 +22,7 @@ export function startActivityRail(agent: string): () => void {
   };
   refreshNow = refresh;
   void refresh();
-  const stop = startVisibilityPoll(refresh, { activeMs: 60_000 });
+  const stop = startVisibilityPoll(refresh, { activeMs: 180_000 });
   return () => {
     stop();
     refreshNow = null;

@@ -964,6 +964,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `detailchat.css`: Owner's fix 3a (2026-11-17): the Chat tab of projects, events and requests looks like Messenger. The page's tabs name the chat, so there's no "# proj…
 - `detailfacts.css`: Detail Pages Cleanup §3–4: a detail page's facts as one grouped card of rows.
 - `details.css`: A project's or event's Details tab (Plan, Phase and Feedback Screens, 1).
+- `detailtabs.css`: The action dock, with the open Support / Oppose row above it, floats over a project's page.
 - `directions.css`: The Directions sheet (owner, 2026-11-18):
 - `discover.css`: Discover (Plan, Phase and Feedback Screens, 6), portaled outside the shell:
 - `dock.css`: The detail dock (ADR 0099): a round back button and one capsule of actions in the nav capsule's style, with the Support / Oppose capsule above. It ta…

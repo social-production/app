@@ -194,7 +194,11 @@
   {#snippet footer()}
     <div class="sheet-actions">
       <button class="sheet-submit" type="button" onclick={() => (sheetOpen = false)}
-        >{shown === 1 ? t('Show 1 place') : t('Show {n} places', { n: shown })}</button
+        >{shown === 0
+          ? t('Nothing here yet: move the map')
+          : shown === 1
+            ? t('Show 1 place')
+            : t('Show {n} places', { n: shown })}</button
       >
     </div>
   {/snippet}

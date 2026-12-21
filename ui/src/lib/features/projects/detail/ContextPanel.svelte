@@ -174,9 +174,9 @@
 
 <div class="project-overview">
   <div class="context-panel">
-    <div class="space-head" class:has-cover={!!charter.cover}>
+    <div class="space-head" class:has-cover={!!charter.cover && !art.coverGone}>
       <SpaceArtHeader
-        cover={charter.cover}
+        cover={art.coverGone ? null : charter.cover}
         url={art.coverUrl}
         onOpen={() => openShot(art.coverUrl)}
       />

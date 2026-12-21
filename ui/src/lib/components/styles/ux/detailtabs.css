@@ -1,0 +1,7 @@
+/* The action dock, with the open Support / Oppose row above it, floats over a project's page.
+   Every tab ends with room for it, so its last rows can be scrolled clear (owner, 2026-12-21:
+   "Add space for it"). Details and Take part already have this in detail.css; Chat fills the
+   screen and keeps its own. */
+.project-detail .tab-panel:not(.chat-tab):not(.context-tab):not(.participation-tab) {
+  padding-bottom: calc(var(--detail-action-dock-height, 0px) + 12px);
+}

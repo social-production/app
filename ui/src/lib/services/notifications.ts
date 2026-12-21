@@ -35,6 +35,7 @@ import { myAgent, namesOf, viewer } from './people.ts';
 import { myServiceRequests } from './serviceRequests.ts';
 import { listingIdOf, myProjectSeeds } from './projects.ts';
 import { loadSoftware } from './software.ts';
+import { limiter } from '#lib/domain/fewAtATime.ts';
 
 /** The part of `get_project` notifications read. */
 interface GlanceWire {
@@ -62,9 +63,11 @@ export async function myNotifications(
     myProjectSeeds(),
     myChats(),
   ]);
+  // A few spaces at a time, so the bell doesn't crowd out the page you're on.
+  const gate = limiter(4);
   const spaces = [
-    ...seeds.map((seed) => fromProject(seed, me, name, { planLeads, prs })),
-    ...chats.map((c) => fromChat(c.seed, c.at, me, name)),
+    ...seeds.map((seed) => gate(() => fromProject(seed, me, name, { planLeads, prs }))),
+    ...chats.map((c) => gate(() => fromChat(c.seed, c.at, me, name))),
   ];
   const settled = await Promise.allSettled([
     ...spaces.map((s) => s.then((found) => found.items)),
