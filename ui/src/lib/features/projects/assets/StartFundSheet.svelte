@@ -164,7 +164,7 @@
     </div>
     {#if !isManager}
       <label class="as-field">
-        <span>{t('Kept by (commons management project)')}</span>
+        <span>{t('Managed by')}</span>
         <select bind:value={manager}>
           <option value={null}>{t('Choose one')}</option>
           {#each managers ?? [] as m (m.id)}

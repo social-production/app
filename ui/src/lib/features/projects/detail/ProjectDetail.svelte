@@ -34,6 +34,7 @@
   import TabPanel from './TabPanel.svelte';
 
   import '#lib/components/styles/detail.css';
+  import '#lib/components/styles/ux/detailtabs.css';
 
   /**
    * web's ProjectDetailPage: Details, Participation, Chat, Links and History tabs. Events

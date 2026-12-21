@@ -7,7 +7,7 @@ import * as bell from '#lib/stores/notifications.svelte.ts';
 import { showOnDesktop } from '#lib/stores/push.svelte.ts';
 
 /**
- * The bell's and the send icon's counts stay fresh while someone is signed in (every 30 s
+ * The bell's and the send icon's counts stay fresh while someone is signed in (every minute
  * while visible). The Messages page keeps the send icon's count itself, as on web.
  */
 export function startBell(onMessages: () => boolean): () => void {
@@ -21,7 +21,7 @@ export function startBell(onMessages: () => boolean): () => void {
     if (unread.status === 'fulfilled' && unread.value !== null) messageBadge.unread = unread.value;
   };
   void refresh();
-  const stop = startVisibilityPoll(refresh, { activeMs: 30_000 });
+  const stop = startVisibilityPoll(refresh, { activeMs: 60_000 });
   // Other people's apps may now tell this one about new cards (ADR 0108); one arriving
   // refreshes the bell at once instead of at the next round, and the desktop app shows it.
   void enableNotices().catch(() => undefined);

@@ -8,6 +8,8 @@ import { putScopeImage, scopeImageUrl } from '#lib/services/scopeImages.ts';
 export class ScopeArt {
   pictureUrl = $state<string | null>(null);
   coverUrl = $state<string | null>(null);
+  /** The charter names a cover the network couldn't serve: hide its block, not show grey. */
+  coverGone = $state(false);
   /** Staged in Settings: the stored image's hash and a preview. */
   newPicture = $state<{ hash: string; url: string } | null>(null);
   newCover = $state<{ hash: string; url: string } | null>(null);
@@ -16,11 +18,12 @@ export class ScopeArt {
   /** Show the charter's current picture and cover. */
   async show(picture: string | null | undefined, cover: string | null | undefined): Promise<void> {
     const [p, c] = await Promise.all([
-      picture ? scopeImageUrl(picture) : null,
-      cover ? scopeImageUrl(cover) : null,
+      picture ? scopeImageUrl(picture).catch(() => null) : null,
+      cover ? scopeImageUrl(cover).catch(() => null) : null,
     ]);
     this.pictureUrl = p;
     this.coverUrl = c;
+    this.coverGone = !!cover && !c;
   }
 
   /** Resize and store a new picture (square) or cover (3:1), staged until saved. */

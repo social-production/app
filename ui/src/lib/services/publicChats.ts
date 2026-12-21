@@ -8,6 +8,7 @@ import { callCell, hashToString, projectCell, type AgentPubKey } from '#lib/holo
 import { chatReadAt, listMessages, markChatRead } from './chat.ts';
 import { getPerson, myAgent } from './people.ts';
 import { myProjectSeeds } from './projects.ts';
+import { fewAtATime } from '#lib/domain/fewAtATime.ts';
 
 /** The part of `get_project` the list shows. */
 interface GlanceWire {
@@ -36,7 +37,7 @@ export async function myProjectChats(): Promise<PublicChat[]> {
   const seeds = await myProjectSeeds();
   if (seeds.length === 0) return [];
   const me = await myAgent();
-  const settled = await Promise.allSettled(seeds.map((seed) => projectChat(seed, me)));
+  const settled = await fewAtATime(seeds, 4, (seed) => projectChat(seed, me));
   return settled.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
 }
 

@@ -106,8 +106,12 @@
   background: var(--brand, #5dd691);
   color: var(--on-brand, #0b2416);
 }
-.links-map-row {
-  margin-top: 10px;
+.shell .links-tab > .qr-card-row {
+  margin: 0;
+}
+/* The two rows sit as a pair, 10px apart, not the tab's 18px section gap (owner, 21 Dec). */
+.shell .links-tab > .qr-card-row + .links-map-row {
+  margin-top: -8px;
 }
 .links-quick-note {
   margin: 0;
