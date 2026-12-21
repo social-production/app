@@ -8,6 +8,17 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (2026-12-21, ~4 am Melbourne): the lag (PR #564, no reset)
+The owner asked to find and fix the lag. I timed every call with `localStorage['sp-trace']='1'` (holo/trace.ts). For a founder in 34 projects, the bell, unread chats and the rail each re-read every project, which came to 1,620 calls in 3 minutes, all queued on the seed (median 12.8 s). Fixed UI-side (ADR 0159):
+- Shared reads in `callCell` (holo/sharedReads.ts; 10 s for project reads, writes forget them).
+- 4 projects at a time in each loop (domain/fewAtATime.ts).
+- Bell every 60 s, rail every 180 s.
+
+Live after the merge: median 1.1 s, a project page in 14 s (it was 48 s).
+- **Next for the lag:** a 1 s median for a read on the seed's own conductor is still slow. Read the seed logs (owner's PC). Consider one batched glance call per person (a coordinator fn returning many projects' summaries in one call), which would need a project-DNA coordinator change, not integrity.
+- **Also in #564:** every project tab ends with room for the floating Support/Oppose row, "Managed by", "Nothing here yet: move the map", a hidden cover block when the cover can't load, and a 10 px gap on the Links tab.
+- **Not checked:** dark mode, desktop width, real phones.
+
 ## Update (2026-12-21, ~3:15 am Melbourne): UX audit and clean-up (PR #562, no reset)
 Audited calendar, links map, commons and donate on live at 390 px (guest and Ann). Fixes in #562 (see CHANGELOG). The full report, with what's still open, is `docs/plans/UX_AUDIT_2026-12.md`. Open items: demo personas have no profiles ("Unnamed"), slow hosted reads for people in many projects (needs seed logs), the Support/Oppose row covers the last list rows (owner to choose), "Kept by" jargon in Start a fund, "Show 0 places" on map filters, the empty cover block. Checked: svelte-check, lint, sizes, boundaries, UX map, CI; live smoke of the Links tab and the holding body page. Not re-checked: dark mode and desktop width after #562, real phones.
 

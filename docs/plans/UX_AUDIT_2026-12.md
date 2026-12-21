@@ -30,7 +30,10 @@ This audit covers the features built 18–21 Dec. I checked every screen on the 
 
 **Russian** translations for all the new wording.
 
-## Still open (not fixed tonight)
+## Follow-up (PR #564, 3:46 am)
+The owner chose: item 1 is left to the launch reset; item 2 fixed (see ADR 0159: median call 12.8 s → 1.1 s, project page 48 s → 14 s on live); item 3 by adding room under every tab; item 4 "Managed by"; items 5 and 6 as suggested ("Nothing here yet: move the map"; no block for a cover that can't load).
+
+## Still open (at the time of the audit)
 
 1. **Demo people show as "Unnamed".** Maya, Tomás, Sam and the other demo personas have no profile on the network (search finds only Ann and Bob). The demo script made their accounts but their profiles never published. This is data, not code, and the launch reset clears it. If you want the demo to look right before then, a session can re-run the profile step.
 2. **Slow hosted reads in general.** A signed-in person in many projects waits: the commons page takes about 27 s, the Links tab's open votes about 100 s, and the rail about 60 s the first time. The cache and index fixes hide most of this, but the cause is the gateway answering each project one at a time through a hosted account. That needs the seed-node logs (Railway) to diagnose. It's in the desktop prompt.
