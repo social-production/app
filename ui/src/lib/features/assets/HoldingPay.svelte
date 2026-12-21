@@ -29,6 +29,15 @@
 
   let { body, purchaser, onChanged }: Props = $props();
 
+  /** A pay link shows as its site's name, not a long raw address. */
+  function hostOf(url: string | undefined): string {
+    try {
+      return new URL(url ?? '').host.replace(/^www\./, '');
+    } catch {
+      return url ?? '';
+    }
+  }
+
   let editing = $state(false);
   let draft = $state<PayOptions>({});
   let busy = $state(false);
@@ -71,7 +80,7 @@
           <b class="hb-pay">{bankLines(options[k])}</b>
         {:else}
           <a class="assets-link" href={options[k]} rel="noopener noreferrer" target="_blank"
-            >{options[k]}</a
+            >{hostOf(options[k])} ↗</a
           >
         {/if}
       </li>

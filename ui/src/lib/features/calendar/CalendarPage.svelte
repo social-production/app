@@ -109,7 +109,16 @@
 <section class="calendar-page">
   <header class="page-header cal-header">
     <button type="button" class="cal-back" aria-label={t('Back')} onclick={() => history.back()}
-      >‹</button
+      ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+        ><path
+          d="M19 12H5m6-6-6 6 6 6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        /></svg
+      ></button
     >
     {#if cal.view === 'month'}
       <button type="button" class="cal-title" onclick={() => (picking = true)}>
@@ -197,7 +206,9 @@
         />
       {:else}
         <p class="cal-empty">
-          {activityRail.loaded ? t('Nothing on this day.') : t('Loading your plans…')}
+          {activityRail.loaded
+            ? t('Nothing on this day.')
+            : t('Loading your plans… The first time can take a minute.')}
         </p>
       {/each}
     {/each}

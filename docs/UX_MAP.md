@@ -321,6 +321,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `NetworkAssetTable.svelte`: The network's assets as a table (approved mockup "Main"):
+- `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
 - `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.

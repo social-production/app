@@ -104,7 +104,11 @@
                 q: body.quorum,
               })}</span
         >
-        <span class="assets-soft">{t('needs 66% and {q} votes', { q: body.quorum ?? '—' })}</span>
+        <span class="assets-soft"
+          >{body.quorum === null
+            ? t('needs 66%')
+            : t('needs 66% and {q} votes', { q: body.quorum })}</span
+        >
       </div>
       <span class="hb-meter wide" aria-hidden="true"><i style={`width:${share}%`}></i></span>
       {#if body.standing === 'grace' && body.graceEnds}

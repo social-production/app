@@ -541,9 +541,15 @@
 }
 
 .shell .as-actions {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
   margin-top: 8px;
+}
+
+.shell .as-actions .assets-cta {
+  justify-self: stretch;
+  white-space: nowrap;
 }
 
 /* How to pay a holding body (ADR 0139). */

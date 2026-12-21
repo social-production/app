@@ -179,7 +179,7 @@
       {:else if project.amMember}
         <div class="as-actions">
           <button class="assets-cta" type="button" onclick={() => (sheet = 'request')}
-            >{t('Borrow from the commons')}</button
+            >{t('Borrow')}</button
           >
           <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
             >{t('Start a fund')}</button
@@ -199,7 +199,7 @@
         />
       {:else}
         <p class="assets-soft">
-          {t('Nothing borrowed yet. Look for what the network already has before buying.')}
+          {t('Nothing borrowed yet.')}
         </p>
       {/if}
       {#if waiting.length}
@@ -240,9 +240,7 @@
       </div>
     {/if}
     <p class="assets-soft small">
-      <a class="assets-link" href={resolve('/assets')}
-        >{t('Holding bodies and the network’s commons')}</a
-      >
+      <a class="assets-link" href={resolve('/assets')}>{t('See everything the network holds')} ›</a>
     </p>
   {/if}
 </section>

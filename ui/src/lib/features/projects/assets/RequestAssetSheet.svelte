@@ -17,6 +17,7 @@
   import { lastSessionEnd } from '#lib/services/activities.ts';
   import { assetRequests, inventory } from '#lib/services/assets.ts';
   import { explain } from '#lib/services/errors.ts';
+  import OverdueWarning from '#lib/components/assets/OverdueWarning.svelte';
   import { networkAssets, type NetworkAsset } from '#lib/services/networkAssets.ts';
 
   import '#lib/components/styles/ux/assetsheet.css';
@@ -136,6 +137,16 @@
   const ready = $derived(
     !!manager && chosen.length > 0 && waiver && (kind === 'use' || (span.until ?? 0) > span.from),
   );
+  /** Why Request is greyed out, in a line above it. */
+  const missing = $derived(
+    !manager || chosen.length === 0
+      ? t('Pick what you need first.')
+      : kind === 'lend' && (span.until ?? 0) <= span.from
+        ? t('The return date must come after the start.')
+        : !waiver
+          ? t('Tick the borrowing waiver to send it.')
+          : '',
+  );
 
   async function submit(): Promise<void> {
     if (!ready || !manager || busy) return;
@@ -200,23 +211,7 @@
     </p>
   {/if}
 
-  {#if flags.length}
-    <div class="as-sheet-warn" role="status">
-      <b>{t('Still out past its return date')}</b>
-      <ul>
-        {#each flags as f (f.request)}
-          <li>
-            {t('{name}: due back {date} ({days} days late)', {
-              name: f.assetName || t('A commons item'),
-              date: f.until ? new Date(f.until).toLocaleDateString() : '',
-              days: f.daysOverdue,
-            })}
-          </li>
-        {/each}
-      </ul>
-      <span>{t('You can still ask. The lenders will see this while they vote.')}</span>
-    </div>
-  {/if}
+  <OverdueWarning {flags} />
 
   {#if managers && managers.length === 0}
     <p class="as-sheet-note">
@@ -228,7 +223,7 @@
         value={mode}
         ariaLabel={t('How to find it')}
         options={[
-          { value: 'search', label: 'Search the whole commons' },
+          { value: 'search', label: 'Search all' },
           { value: 'browse', label: 'Browse a group' },
         ]}
         onChange={(v) => (mode = v)}
@@ -288,6 +283,7 @@
         )}</span
       >
     </label>
+    {#if missing}<p class="as-sheet-small as-missing">{missing}</p>{/if}
     {#if competing > 0}
       <p class="as-sheet-note">
         {t(

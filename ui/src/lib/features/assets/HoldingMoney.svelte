@@ -8,7 +8,7 @@
   import type { AssetItem, FundItem } from '#lib/domain/assets.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
   import { inventory, projectFunds } from '#lib/services/assets.ts';
-  import { getProject } from '#lib/services/projects.ts';
+  import { listingTitle } from '#lib/services/projects.ts';
 
   /**
    * A holding body's managers and money (approved mockup "Body", 3 Dec): its asset management
@@ -38,8 +38,8 @@
 
   $effect(() => {
     const id = body.project;
-    getProject(id).then(
-      (p) => (title = p.charter?.title ?? ''),
+    listingTitle(id).then(
+      (found) => (title = found ?? ''),
       () => undefined,
     );
     Promise.all([inventory(id), projectFunds(id)]).then(
@@ -51,12 +51,11 @@
   const out = $derived((assets ?? []).filter((a) => a.lent > 0).length);
 </script>
 
-<h2>{t('Managers · {n} commons items', { n: assets?.length ?? 0 })}</h2>
 <table class="as-table">
   <thead>
     <tr>
       <th>{t('Commons management project')}</th>
-      <th class="num">{t('Commons')}</th>
+      <th class="num">{t('Items')}</th>
       <th class="num">{t('In use')}</th>
     </tr>
   </thead>
@@ -64,7 +63,7 @@
     <tr>
       <td>
         <a class="assets-link" href={resolve('/projects/[id]', { id: body.project })}
-          >{title || t('Commons management')}</a
+          >{title || t('Open the project')}</a
         >
       </td>
       <td class="num">{assets?.length ?? '…'}</td>

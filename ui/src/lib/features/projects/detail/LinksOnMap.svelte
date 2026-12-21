@@ -14,7 +14,9 @@
    * space's web, and the automatic links (what moved between it and other spaces) list here,
    * under the voted ones.
    */
-  let { project }: { project: Project } = $props();
+  /** `quick`: the tab's full list (with its votes) is still loading, so the voted links show
+   * here from the index meanwhile (owner's review, 21 Dec: it took up to two minutes). */
+  let { project, quick = false }: { project: Project; quick?: boolean } = $props();
 
   let page = $state<LinksPage | null>(null);
 
@@ -29,6 +31,11 @@
   const moved = $derived(
     (page?.edges ?? []).filter(
       (e) => e.kind !== 'voted' && (e.a === project.id || e.b === project.id),
+    ),
+  );
+  const voted = $derived(
+    (page?.edges ?? []).filter(
+      (e) => e.kind === 'voted' && e.active && (e.a === project.id || e.b === project.id),
     ),
   );
   const title = (id: string): string => page?.nodes.find((n) => n.id === id)?.title ?? '';
@@ -52,9 +59,32 @@
   }
 </script>
 
-<button class="links-map-button" type="button" onclick={show}>
-  <ToolbarIcon name="link" />{t('Show links on the map')}
+<button class="qr-card-row links-map-row" type="button" onclick={show}>
+  <span class="qr-card-icon" aria-hidden="true"><ToolbarIcon name="link" /></span>
+  <span class="qr-card-copy">
+    <strong>{t('Show links on the map')}</strong>
+    <small>{t('Its web: voted links and what moved')}</small>
+  </span>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+    ><path d="m9 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg
+  >
 </button>
+
+{#if quick && voted.length > 0}
+  <section class="links-moved" aria-labelledby="links-quick-title">
+    <h3 id="links-quick-title">
+      <i class="links-swatch" aria-hidden="true"></i>{t('Linked')}
+    </h3>
+    {#each voted as e (`${e.a}-${e.b}`)}
+      {@const other = e.a === project.id ? e.b : e.a}
+      <a class="links-moved-row" href={resolve('/projects/[id]', { id: other })}>
+        <strong>{title(other)}</strong>
+        <small>{t('Voted link')}</small>
+      </a>
+    {/each}
+    <p class="links-quick-note">{t('Loading open votes…')}</p>
+  </section>
+{/if}
 
 {#if moved.length > 0}
   <section class="links-moved" aria-labelledby="links-moved-title">
