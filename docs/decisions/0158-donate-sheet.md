@@ -23,3 +23,13 @@ Status: accepted (owner, 19 Dec 2026: "doesn't match the mockup donate sheet")
 - On a project's Details tab the fund row opens the sheet in place.
 
 No integrity change.
+
+## Amended 21 Dec (owner)
+
+- The bar shows what's raised in the fund's colour and your gift after it in blue, with a key, so
+  a gift to an empty fund no longer looks like progress.
+- A gift can't be more than is left to raise: a larger typed amount is capped, and the sheet says so.
+- The line under the amounts names only the ways this body takes payment ("Pay by card or bank
+  transfer on the next step"), never ones it doesn't.
+- A feed card's Donate opens the sheet over the feed (`sp:donate`, heard by the root layout's
+  DonateHost), not the project page.

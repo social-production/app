@@ -25,3 +25,12 @@ and from a date inside a page, with a modernised "My activity" rail. Mockups app
 - **Tapping a date** on an event or request card, or in a page's facts, opens the calendar on that
   day with that thing outlined (it travels in the address, so it shows even if it isn't yours),
   with "Add to phone calendar", a one-off `.ics` download. Nothing is published or synced.
+
+## Amended 21 Dec (owner)
+
+- A swipe moves the month or week only when it is clearly sideways (twice as far across as down)
+  and quick, so scrolling the page no longer jumps to another month and day. The chosen day stays
+  in the address.
+- Times sit in a fixed column that never wraps. Things that are over are faded with "Finished";
+  things under way say "In progress".
+- The rail's calendar button is a round icon in the "This week" card, in place of "Open calendar".

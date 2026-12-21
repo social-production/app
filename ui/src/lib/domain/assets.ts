@@ -101,6 +101,24 @@ export function assetState(a: AssetItem): { label: string; tone: 'here' | 'use' 
   return { label: 'Here', tone: 'here' };
 }
 
+/** An inventory row's columns: how many in all, in storage, and out in use. A booked space
+ * has no count: free or booked. A problem (broken, written off, not yet here) is a tag. */
+export function assetColumns(a: AssetItem): {
+  qty: string;
+  stored: string;
+  inUse: string;
+  tag: { label: string; tone: string } | null;
+} {
+  const s = assetState(a);
+  const tag = s.tone === 'bad' || s.tone === 'off' ? s : null;
+  if (a.counting === 'booked')
+    return { qty: '—', stored: a.lent ? '—' : 'Free', inUse: a.lent ? 'Booked' : '—', tag };
+  const unit = a.unit ? ` ${a.unit}` : '';
+  const out = Math.min(a.lent, a.count);
+  const here = a.status === 'awaiting' || a.status === 'written_off' ? 0 : a.count - out;
+  return { qty: `${a.count}${unit}`, stored: `${here}${unit}`, inUse: `${out}${unit}`, tag };
+}
+
 /** "34 of 60", "3", "—" for a booked space. */
 export function assetQuantity(a: AssetItem): string {
   if (a.counting === 'booked') return '—';

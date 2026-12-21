@@ -2,10 +2,8 @@
   import { locale, t } from '#lib/i18n/index.ts';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { resolve } from '$app/paths';
 
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
-  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import RailCleared from '#lib/components/rail/RailCleared.svelte';
   import RailHistory from '#lib/components/rail/RailHistory.svelte';
   import RailRow from '#lib/components/rail/RailRow.svelte';
@@ -96,16 +94,6 @@
       <h2 class="rail-title">{t('My activity')}</h2>
       <p class="rail-date">{todayLine}</p>
     </div>
-    <button
-      type="button"
-      class="rail-calendar-button"
-      onclick={() => {
-        onClose();
-        void goto(resolve('/calendar'));
-      }}
-      ><ToolbarIcon name="calendar" /><span class="rail-calendar-label">{t('Calendar')}</span
-      ></button
-    >
   </div>
   <RailWeek {onClose} />
   <div class="rail-tabs" role="tablist" aria-label={t('My activity')}>

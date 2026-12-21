@@ -36,8 +36,46 @@
   background: var(--brand);
 }
 .overlay-root.donate-sheet .donate-bar .donate-yours {
+  border-left: 2px solid var(--panel);
+  background: #2f74d0;
+}
+:root[data-theme='dark'] .overlay-root.donate-sheet .donate-yours {
+  background: #7fb0f2;
+}
+.overlay-root.donate-sheet .donate-key {
+  display: flex;
+  gap: 14px;
+  margin: 0 0 4px;
+  color: var(--text-soft);
+  font-size: 12px;
+}
+.overlay-root.donate-sheet .donate-key span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.overlay-root.donate-sheet .donate-key i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 0;
+}
+.overlay-root.donate-sheet .donate-key .fund-low {
+  background: #e8846a;
+}
+.overlay-root.donate-sheet .donate-key .fund-mid {
+  background: var(--warning);
+}
+.overlay-root.donate-sheet .donate-key .fund-high {
+  background: #9cc95e;
+}
+.overlay-root.donate-sheet .donate-key .fund-full {
   background: var(--brand);
-  opacity: 0.55;
+}
+.overlay-root.donate-sheet .donate-cap {
+  margin: 6px 0 0;
+  color: var(--warning);
+  font-size: 12.5px;
 }
 .overlay-root.donate-sheet .donate-sum {
   display: flex;

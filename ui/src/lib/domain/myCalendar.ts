@@ -226,3 +226,14 @@ export function cardCalendarHref(
     ...(card.locationLabel ? { where: card.locationLabel } : {}),
   });
 }
+
+/** Whether a thing is over or under way at `now` (a thing with no end is over an hour after it
+ * starts; an all-day thing at the end of its day). Null while it's still to come. */
+export function timing(
+  item: Pick<CalItem, 'startsAt' | 'endsAt' | 'allDay'>,
+  now: number,
+): 'finished' | 'live' | null {
+  if (now < item.startsAt) return null;
+  const end = item.endsAt ?? item.startsAt + (item.allDay ? 24 : 1) * 3_600_000;
+  return now >= end ? 'finished' : 'live';
+}

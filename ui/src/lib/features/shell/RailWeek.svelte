@@ -2,6 +2,7 @@
   import { locale, t } from '#lib/i18n/index.ts';
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
+  import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import WeekStrip from '#lib/components/calendar/WeekStrip.svelte';
   import { byDay, dayOf, weekOf } from '#lib/domain/myCalendar.ts';
   import { wall } from '#lib/domain/zone.ts';
@@ -9,7 +10,7 @@
   import '#lib/components/styles/ux/calendar.css';
 
   /** The rail's "This week" card (ADR 0155): the week's days with dots, and your next two
-   * things; a day or "Open calendar" opens My calendar there. */
+   * things; a day or the calendar button opens My calendar there. */
   let { onClose }: { onClose: () => void } = $props();
 
   const today = $derived(dayOf(Date.now()));
@@ -37,11 +38,14 @@
   <div class="rail-week-head">
     <span>{t('This week')}</span>
     <a
+      class="rail-calendar-button"
       href={resolve('/calendar')}
+      aria-label={t('Open calendar')}
+      title={t('Open calendar')}
       onclick={(e) => {
         e.preventDefault();
         open(today);
-      }}>{t('Open calendar')} ›</a
+      }}><ToolbarIcon name="calendar" /></a
     >
   </div>
   <WeekStrip week={weekOf(today)} day={today} {today} {days} onPick={open} />

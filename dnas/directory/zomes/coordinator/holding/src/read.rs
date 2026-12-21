@@ -29,6 +29,9 @@ pub struct BodyView {
     pub grace_ends: Option<Timestamp>,
     pub support: u32,
     pub oppose: u32,
+    /// The marks it needs now (the quorum of this week's active people), so a reader sees
+    /// "3 of 5 votes" beside the support share.
+    pub quorum: u32,
     pub my_mark: Option<Mark>,
     /// The directory listing of its asset management project, once a purchaser opens it.
     pub project: Option<ActionHash>,
@@ -80,6 +83,10 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
     )?;
     let marks = counted(&links)?;
     let (standing, tally) = standing_of(&marks, applied_at.as_micros(), now)?;
+    let quorum = weekly_active_many(&[now])?
+        .first()
+        .copied()
+        .map_or(0, required_votes);
     let me = agent_info()?.agent_initial_pubkey;
     let (label, grace_ends) = match standing {
         Standing::Pending => ("pending", None),
@@ -107,6 +114,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         grace_ends,
         support: tally.support,
         oppose: tally.oppose,
+        quorum,
         my_mark,
         project,
         pay,

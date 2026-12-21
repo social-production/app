@@ -436,9 +436,12 @@
   text-align: left;
 }
 .cal-dayrow > b {
-  width: 62px;
+  width: 68px;
   flex: none;
   font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  white-space: nowrap;
 }
 .cal-dayrow > .cal-bar {
   align-self: stretch;
@@ -498,8 +501,10 @@
   text-align: left;
 }
 .cal-time {
-  width: 56px;
+  width: 68px;
   flex: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
   display: flex;
   flex-direction: column;
   font-size: 14px;
@@ -635,6 +640,7 @@
 }
 .rail-week-head {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   font-size: 12px;
   font-weight: 700;
@@ -642,11 +648,16 @@
   letter-spacing: 0.04em;
   color: var(--text-soft, #56645c);
 }
-.rail-week-head a {
-  color: var(--brand-strong, #17703f);
-  text-transform: none;
-  letter-spacing: 0;
+.rail-week-head .rail-calendar-button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
   text-decoration: none;
+}
+.rail-week-head .rail-calendar-button svg {
+  width: 19px;
+  height: 19px;
 }
 .rail-week-next {
   display: flex;
@@ -701,4 +712,25 @@
   font-weight: 700;
   font-size: 13px;
   text-decoration: none;
+}
+
+/* A thing that's over is faded with a grey "Finished" tag; one under way gets "In progress". */
+.cal-done {
+  opacity: 0.62;
+}
+.cal-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text-soft) 16%, transparent);
+  color: var(--text-soft);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+.cal-tag-live {
+  background: color-mix(in srgb, var(--brand) 16%, transparent);
+  color: var(--brand-strong, var(--brand));
 }

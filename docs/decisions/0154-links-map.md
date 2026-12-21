@@ -35,3 +35,7 @@ bright, the links of the pins tapped since in grey, and the whole web on request
 ## Consequences
 - The links are as fresh as the archivist's round (minutes), like the rest of the index.
 - No DNA change and no reset: the derivation is off-network code.
+
+## Amended 21 Dec (owner)
+
+- The floating key sits right of the map's attribution button, not over it.

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { swipeStart, swipeStep, type SwipeStart } from '#lib/domain/swipe.ts';
   import { locale, t } from '#lib/i18n/index.ts';
   import { dotsOf, type CalItem } from '#lib/domain/myCalendar.ts';
 
@@ -19,7 +20,7 @@
       weekday: 'short',
       timeZone: 'UTC',
     });
-  let startX = 0;
+  let start: SwipeStart | null = null;
 </script>
 
 <div
@@ -27,10 +28,11 @@
   role="group"
   aria-label={t('Week')}
   data-own-swipe
-  ontouchstart={(e) => (startX = e.touches[0]?.clientX ?? 0)}
+  ontouchstart={(e) => (start = swipeStart(e))}
   ontouchend={(e) => {
-    const dx = (e.changedTouches[0]?.clientX ?? 0) - startX;
-    if (onMove && Math.abs(dx) > 60) onMove(dx < 0 ? 1 : -1);
+    const step = swipeStep(start, e);
+    start = null;
+    if (onMove && step) onMove(step);
   }}
 >
   {#if onMove}

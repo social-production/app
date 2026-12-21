@@ -55,7 +55,7 @@
     {/if}
     <!-- The next session as a date tile, then the place and code as plain lines (option C + B). -->
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
-    {#if card.fund}<FundLine fund={card.fund} {href} />{/if}
+    {#if card.fund}<FundLine fund={card.fund} {href} space={card.id} title={card.title} />{/if}
     <CardFacts place={card.locationLabel} target={href} />
     {#if card.subtype === 'software'}<RepositoryRow id={card.id} />{/if}
     <FeedActions

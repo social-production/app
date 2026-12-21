@@ -61,7 +61,7 @@
       <p class="latest-summary">Latest: {card.latestUpdate}</p>
     {/if}
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
-    {#if card.fund}<FundLine fund={card.fund} {href} />{/if}
+    {#if card.fund}<FundLine fund={card.fund} {href} space={card.id} title={card.title} />{/if}
     <CardFacts
       {when}
       whenHref={card.usualAt ? '' : cardCalendarHref(card, card.scheduledAt, href, 'Event')}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { locale, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { money, type FundItem } from '#lib/domain/assets.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
@@ -63,9 +63,12 @@
   });
 
   const choices = $derived(fund ? donateChoices(fund) : []);
-  const gift = $derived(typedCents(other) || picked);
-  const bar = $derived(fund ? barParts(fund, gift) : { now: 0, yours: 0 });
   const left = $derived(fund ? Math.max(0, fund.total - fund.raised) : 0);
+  const typed = $derived(typedCents(other));
+  /** No more than is left to raise: a typed amount above it is capped there. */
+  const over = $derived(typed > 0 && left > 0 && typed > left);
+  const gift = $derived(Math.min(typed || picked, left || typed || picked));
+  const bar = $derived(fund ? barParts(fund, gift) : { now: 0, yours: 0 });
   const live = $derived(body?.standing === 'approved' || body?.standing === 'grace');
   const options = $derived(live ? parsePay(body?.pay) : {});
   const links = $derived((['stripe', 'paypal', 'link'] as PayKind[]).filter((k) => options[k]));
@@ -90,9 +93,23 @@
   );
 
   const bodyName = $derived(body?.legalName ?? t('the holding body'));
+  const WAY: Record<PayKind, string> = {
+    stripe: t('card'),
+    paypal: 'PayPal',
+    link: t('its payment page'),
+    bank: t('bank transfer'),
+  };
+  /** Only the ways this body takes payment, named: "Card or bank transfer on the next step". */
+  const ways = $derived(
+    [...links.map((k) => WAY[k]), ...(options.bank ? [t('bank transfer')] : [])].filter(
+      (w, i, all) => all.indexOf(w) === i,
+    ),
+  );
   const hint = $derived(
-    links[0] === 'stripe'
-      ? t('Card, Apple Pay or Google Pay on the next step')
+    ways.length
+      ? t('Pay by {ways} on the next step', {
+          ways: new Intl.ListFormat(locale(), { type: 'disjunction' }).format(ways),
+        })
       : t('How to pay on the next step'),
   );
   /** Only one payment page and no bank details: Donate opens it straight away. */
@@ -146,6 +163,10 @@
       <i class={`fund-${fund.band}`} style={`width:${bar.now}%`}></i>
       <i class="donate-yours" style={`left:${bar.now}%;width:${bar.yours}%`}></i>
     </div>
+    <p class="donate-key" aria-hidden="true">
+      <span><i class={`fund-${fund.band}`}></i>{t('Raised')}</span>
+      {#if gift}<span><i class="donate-yours"></i>{t('Your gift')}</span>{/if}
+    </p>
     <p class="donate-sum">
       <span
         ><b>{money(fund.raised, fund.currency)}</b>
@@ -176,6 +197,13 @@
       placeholder={money(0, fund.currency).replace(/[\d.,\s]/g, '') || fund.currency}
       bind:value={other}
     />
+    {#if over}
+      <p class="donate-cap" role="status">
+        {t('Only {left} is left to raise, so your gift is {left}.', {
+          left: money(left, fund.currency),
+        })}
+      </p>
+    {/if}
 
     <DonateExtras
       bind:named

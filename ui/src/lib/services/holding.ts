@@ -14,6 +14,7 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
+import type { Place } from '#lib/domain/places.ts';
 import { createProject } from './projects.ts';
 
 /** Holding bodies (ADR 0136), in the directory cell's `holding` zome. */
@@ -39,6 +40,7 @@ interface BodyWire {
   grace_ends: number | null;
   support: number;
   oppose: number;
+  quorum?: number;
   my_mark: 'Support' | 'Oppose' | null;
   project: ActionHash | null;
 }
@@ -61,6 +63,7 @@ function fromWire(w: BodyWire): HoldingBody {
     graceEnds: w.grace_ends === null ? null : ms(w.grace_ends),
     support: w.support,
     oppose: w.oppose,
+    quorum: w.quorum ?? null,
     myMark: w.my_mark === null ? null : w.my_mark === 'Support' ? 'support' : 'oppose',
     project: w.project ? hashToString(w.project) : null,
     pay: w.pay,
@@ -142,13 +145,14 @@ export async function setHoldingInsurance(id: string, insurance: string): Promis
 }
 
 /** A purchaser opens the approved body's asset management project; returns its listing id. */
-export async function openHoldingProject(body: HoldingBody): Promise<string> {
+export async function openHoldingProject(body: HoldingBody, place: Place): Promise<string> {
   const listing = await createProject({
     title: `${body.legalName} assets`,
     description: `Looking after the tools, spaces and materials ${body.legalName} holds for the network.`,
     mode: 'collective-service',
     subtype: 'asset-management',
-    location_label: '',
+    location_label: place.label,
+    place,
     phase: 'Proposal',
     tags: [],
     picture: null,
