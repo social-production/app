@@ -28,7 +28,7 @@
         </td>
         <td class="num">{c.qty}</td>
         <td class="num">{t(c.stored)}</td>
-        <td class={['num', c.inUse !== '0' && c.inUse !== '—' && 'as-out']}>{t(c.inUse)}</td>
+        <td class={['num', c.out && 'as-out']}>{t(c.inUse)}</td>
       </tr>
     {/each}
   </tbody>

@@ -49,7 +49,7 @@
         <td class="wide soft">{t(a.category)}</td>
         <td class="num">{c.qty}</td>
         <td class="num">{t(c.stored)}</td>
-        <td class={['num', c.inUse !== '0' && c.inUse !== '—' && 'as-out']}>{t(c.inUse)}</td>
+        <td class={['num', c.out && 'as-out']}>{t(c.inUse)}</td>
         <td class="wide">{a.managerTitle}</td>
         <td class="wide soft">{a.holder}</td>
       </tr>
