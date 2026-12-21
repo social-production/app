@@ -1,0 +1,26 @@
+export const part67: Record<string, string> = {
+  Quantity: 'Количество',
+  Storage: 'На складе',
+  Free: 'Свободно',
+  Booked: 'Занято',
+  Raised: 'Собрано',
+  'Your gift': 'Ваш взнос',
+  card: 'картой',
+  'bank transfer': 'банковским переводом',
+  'its payment page': 'на странице оплаты',
+  'Pay by {ways} on the next step': 'Оплата {ways} на следующем шаге',
+  'Only {left} is left to raise, so your gift is {left}.':
+    'Осталось собрать только {left}, поэтому ваш взнос — {left}.',
+  'This is taking too long to load.': 'Загрузка занимает слишком много времени.',
+  'In progress': 'Идёт',
+  Finished: 'Закончилось',
+  'Open calendar': 'Открыть календарь',
+  'Where are its things kept?': 'Где хранятся вещи?',
+  'Search the storage place': 'Найдите место хранения',
+  'It puts the project on the map, with lines to what it lends and gives.':
+    'Проект появится на карте вместе с линиями к тому, что он одалживает и отдаёт.',
+  '{n} votes': '{n} голосов',
+  '{n} of {q} votes · needs 66%': '{n} из {q} голосов · нужно 66%',
+  '{n}% support · {votes} of {q} votes': '{n}% поддержки · {votes} из {q} голосов',
+  'needs 66% and {q} votes': 'нужно 66% и {q} голосов',
+};

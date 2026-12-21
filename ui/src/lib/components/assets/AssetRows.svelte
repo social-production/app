@@ -1,26 +1,34 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { assetQuantity, assetState, type AssetItem } from '#lib/domain/assets.ts';
+  import { assetColumns, type AssetItem } from '#lib/domain/assets.ts';
 
-  /** An inventory as rows: name and where it is, status, quantity (mockup "Group"). */
+  /** An inventory as columns: the item and where it's kept, then quantity, in storage, in use. */
   let { assets }: { assets: AssetItem[] } = $props();
 </script>
 
 <table class="as-table">
   <thead>
-    <tr><th>{t('Item')}</th><th>{t('Status')}</th><th class="num">{t('Qty')}</th></tr>
+    <tr>
+      <th>{t('Item')}</th>
+      <th class="num">{t('Quantity')}</th>
+      <th class="num">{t('Storage')}</th>
+      <th class="num">{t('In use')}</th>
+    </tr>
   </thead>
   <tbody>
     {#each assets as a (a.id)}
-      {@const s = assetState(a)}
+      {@const c = assetColumns(a)}
       <tr>
         <td>
           <b>{a.name}</b>
-          {#if a.lent > 0}<small>{t('{n} lent out', { n: a.lent })}</small>{/if}
+          {#if c.tag}<span class={`as-st as-${c.tag.tone}`}
+              ><i aria-hidden="true"></i>{t(c.tag.label)}</span
+            >{/if}
           {#if a.placeLabel}<small>{a.placeLabel}</small>{/if}
         </td>
-        <td><span class={`as-st as-${s.tone}`}><i aria-hidden="true"></i>{t(s.label)}</span></td>
-        <td class="num">{assetQuantity(a)}</td>
+        <td class="num">{c.qty}</td>
+        <td class="num">{t(c.stored)}</td>
+        <td class={['num', c.inUse !== '0' && c.inUse !== '—' && 'as-out']}>{t(c.inUse)}</td>
       </tr>
     {/each}
   </tbody>

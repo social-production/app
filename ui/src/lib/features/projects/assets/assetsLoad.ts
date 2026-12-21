@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { AssetItem, AssetRequestItem, FundItem } from '#lib/domain/assets.ts';
 import { assetRequests, inventory, projectFunds, type AssetsVia } from '#lib/services/assets.ts';
 
@@ -22,8 +23,23 @@ export function loadAssets(
   take: (got: AssetsLoaded) => void,
   fail: (e: unknown) => void,
 ): void {
-  fetchAssets(id, opts.manager, opts.first ? 'auto' : 'own').then((got) => {
-    take(got);
-    if (opts.signedIn && opts.first) fetchAssets(id, opts.manager, 'own').then(take, () => {});
-  }, fail);
+  // A read that never answers (an account still waking) would leave the tab loading forever:
+  // after 15 s say so, with Try again, and still show the answer if it comes later.
+  let answered = false;
+  const slow = setTimeout(() => {
+    if (!answered) fail(new Error(t('This is taking too long to load.')));
+  }, 15_000);
+  fetchAssets(id, opts.manager, opts.first ? 'auto' : 'own').then(
+    (got) => {
+      answered = true;
+      clearTimeout(slow);
+      take(got);
+      if (opts.signedIn && opts.first) fetchAssets(id, opts.manager, 'own').then(take, () => {});
+    },
+    (e: unknown) => {
+      answered = true;
+      clearTimeout(slow);
+      fail(e);
+    },
+  );
 }

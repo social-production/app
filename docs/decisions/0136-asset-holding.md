@@ -136,3 +136,18 @@ funds; borrowers accept a waiver in the app when a lend is approved.
 Distribution of anything bought with pooled resources becomes possible. A large feature:
 mockups first (Assets tab, holding body page, project Assets tab, request, fund, hand-over), then
 its own plan file and launch-order slot.
+
+## Amended 21 Dec (owner)
+
+- **A commons management project has a place.** Opening it asks where its things are kept, and
+  it can't be opened without one. The place puts it on the map, with the dashed lines to what it
+  lends and gives (ADR 0154). One opened before this gets a place by a proposed edit.
+- **Inventory columns:** item (where it's kept underneath), then Quantity, Storage (here now)
+  and In use (lent out), on a project's Commons tab and in the network's commons table. A
+  problem (broken, written off, not yet here, frozen holder) is a tag under the name.
+- **A body's votes needed show beside its support:** "3 of 5 votes · needs 66%". The directory's
+  `holding` read now returns `quorum`, the votes it needs this week (coordinator only, no new
+  network).
+- **A body for a region covers its country** for "Does a holding body cover me?": a home area
+  often names only the country, so a Victorian body counts for Australia.
+- A Commons tab that hasn't loaded after 15 s says so, with Try again.

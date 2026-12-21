@@ -1,6 +1,6 @@
 <script lang="ts">
   import { locale, t } from '#lib/i18n/index.ts';
-  import { goto } from '$app/navigation';
+  import { goto, replaceState } from '$app/navigation';
   import { page } from '$app/state';
   import { untrack } from 'svelte';
   import { spaceHref } from '#lib/components/cards/spaceHref.ts';
@@ -41,6 +41,17 @@
         () => null,
       );
       if (cal.near) void cal.loadNear();
+    });
+  });
+
+  // The chosen day stays in the address, so a reload or a re-created page keeps it.
+  $effect(() => {
+    const day = cal.day;
+    untrack(() => {
+      const url = new URL(page.url.href);
+      if (url.searchParams.get('day') === day) return;
+      url.searchParams.set('day', day);
+      replaceState(url, page.state);
     });
   });
 

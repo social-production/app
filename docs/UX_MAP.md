@@ -311,7 +311,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/assets/`
 
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
-- `AssetRows.svelte`: An inventory as rows: name and where it is, status, quantity (mockup "Group").
+- `AssetRows.svelte`: An inventory as columns: the item and where it's kept, then quantity, in storage, in use.
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
 - `DonateExtras.svelte`: The Donate sheet's two choices (approved mockup "Donate"):
 - `DonatePay.svelte`: The Donate sheet's second step (ADR 0158):
@@ -624,6 +624,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MineTab.svelte`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec):
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
+- `OpenManager.svelte`: Opening a body's commons management project asks where its things are kept (owner, 2026-12-19):
 
 #### `ui/src/lib/features/calendar/`
 
@@ -703,6 +704,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
+- `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
 - `FundDonate.svelte`: The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post.
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
@@ -871,7 +873,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
 - `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
-- `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or "Open calendar" opens My calendar there.
+- `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):
 - `ShareHost.svelte`: The share sheet cards and comments open (Owner Notes Mockups §6).

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { locale, t } from '#lib/i18n/index.ts';
-  import type { CalItem } from '#lib/domain/myCalendar.ts';
+  import { timing, type CalItem } from '#lib/domain/myCalendar.ts';
   import { wall } from '#lib/domain/zone.ts';
 
   /** One thing on a calendar day: its time, what and where; the tapped one outlined with its
@@ -14,6 +14,7 @@
 
   let { item, tapped, onOpen, onPhone }: Props = $props();
 
+  const now = Date.now();
   const clock = (at: number): string =>
     wall(at).toLocaleTimeString(locale(), {
       hour: 'numeric',
@@ -22,7 +23,11 @@
     });
 </script>
 
-<article class="cal-item cal-{item.kind}" class:tapped>
+<article
+  class="cal-item cal-{item.kind}"
+  class:tapped
+  class:cal-done={timing(item, now) === 'finished'}
+>
   <button type="button" class="cal-item-main" onclick={() => onOpen(item)}>
     <span class="cal-time">
       {#if item.allDay}{t('All day')}{:else}<strong>{clock(item.startsAt)}</strong
@@ -31,7 +36,11 @@
     <span class="cal-bar" aria-hidden="true"></span>
     <span class="cal-copy">
       <small class="cal-kicker">{tapped ? `${t('Tapped')} · ${item.kicker}` : item.kicker}</small>
-      <strong>{item.title}</strong>
+      <strong
+        >{item.title}{#if timing(item, now)}<em class="cal-tag cal-tag-{timing(item, now)}"
+            >{timing(item, now) === 'live' ? t('In progress') : t('Finished')}</em
+          >{/if}</strong
+      >
       {#if item.line}<small>{item.line}</small>{/if}
     </span>
   </button>

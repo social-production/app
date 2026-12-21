@@ -26,7 +26,16 @@
   <div class="hb-facts">
     <StandingDot standing={body.standing} />
     <span class="hb-meter" aria-hidden="true"><i style={`width:${share}%`}></i></span>
-    <span class="hb-share">{t('{n}% support', { n: share })}</span>
+    <span class="hb-share"
+      >{t('{n}% support', { n: share })}<small
+        >{body.quorum === null
+          ? t('{n} votes', { n: body.support + body.oppose })
+          : t('{n} of {q} votes · needs 66%', {
+              n: body.support + body.oppose,
+              q: body.quorum,
+            })}</small
+      ></span
+    >
   </div>
   <div class="hb-vote" role="group" aria-label={t('Your vote on {name}', { name: body.legalName })}>
     <button

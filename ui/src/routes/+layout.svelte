@@ -3,6 +3,7 @@
 
   import CallHost from '#lib/features/calls/CallHost.svelte';
   import MapHost from '#lib/features/map/MapHost.svelte';
+  import DonateHost from '#lib/features/projects/assets/DonateHost.svelte';
   import SearchOverlay from '#lib/features/search/SearchOverlay.svelte';
   import AppShell from '#lib/features/shell/AppShell.svelte';
   import PhotoCropHost from '#lib/features/shell/PhotoCropHost.svelte';
@@ -32,4 +33,5 @@
 <CallHost />
 <PhotoCropHost />
 <ShareHost />
+<DonateHost />
 <SearchOverlay />

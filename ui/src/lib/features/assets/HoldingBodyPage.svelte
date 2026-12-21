@@ -6,6 +6,7 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { purchasesBy } from '#lib/domain/assets.ts';
   import { supportShare, type HoldingBody } from '#lib/domain/holding.ts';
+  import type { Place } from '#lib/domain/places.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getHoldingBody, markHoldingBody, openHoldingProject } from '#lib/services/holding.ts';
   import { myAgent } from '#lib/services/people.ts';
@@ -16,6 +17,7 @@
   import HoldingKey from './HoldingKey.svelte';
   import HoldingPay from './HoldingPay.svelte';
   import HoldingPurchasers from './HoldingPurchasers.svelte';
+  import OpenManager from './OpenManager.svelte';
 
   import '#lib/components/styles/ux/assets.css';
 
@@ -64,9 +66,9 @@
   const mark = (m: 'support' | 'oppose') =>
     run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
 
-  async function openProject(b: HoldingBody): Promise<void> {
+  async function openProject(b: HoldingBody, place: Place): Promise<void> {
     await run(async () => {
-      const listing = await openHoldingProject(b);
+      const listing = await openHoldingProject(b, place);
       location.assign(resolve('/projects/[id]', { id: listing }));
     });
   }
@@ -91,12 +93,18 @@
     <div class="hb-support">
       <div class="hb-support-line">
         <span
-          >{t('{n}% support · {votes} votes', {
-            n: share,
-            votes: body.support + body.oppose,
-          })}</span
+          >{body.quorum === null
+            ? t('{n}% support · {votes} votes', {
+                n: share,
+                votes: body.support + body.oppose,
+              })
+            : t('{n}% support · {votes} of {q} votes', {
+                n: share,
+                votes: body.support + body.oppose,
+                q: body.quorum,
+              })}</span
         >
-        <span class="assets-soft">{t('frozen below 66%')}</span>
+        <span class="assets-soft">{t('needs 66% and {q} votes', { q: body.quorum ?? '—' })}</span>
       </div>
       <span class="hb-meter wide" aria-hidden="true"><i style={`width:${share}%`}></i></span>
       {#if body.standing === 'grace' && body.graceEnds}
@@ -167,13 +175,7 @@
       <p class="assets-soft">
         {t('The network approved this body. Open its project to start recording the commons.')}
       </p>
-      <button
-        class="assets-cta"
-        type="button"
-        disabled={busy}
-        onclick={() => body && void openProject(body)}
-        >{t('Open the commons management project')}</button
-      >
+      <OpenManager {busy} onOpen={(place) => body && void openProject(body, place)} />
     {:else}
       <p class="assets-soft">
         {t('Once the network approves it, a purchaser opens its commons management project.')}

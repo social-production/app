@@ -21,6 +21,8 @@ export interface HoldingBody {
   graceEnds: number | null;
   support: number;
   oppose: number;
+  /** The votes it needs now (null from an older node that doesn't say). */
+  quorum: number | null;
   myMark: 'support' | 'oppose' | null;
   /** Directory listing of its asset management project, once opened. */
   project: string | null;
@@ -59,11 +61,13 @@ export function covers(jurisdictions: string[], place: string): boolean {
   );
 }
 
-/** Whether any approved (or still in grace) body covers the country code. */
+/** Whether any approved (or still in grace) body covers the country code, or a region of it
+ * ("AU-VIC" counts for "AU": a home area often names only the country). */
 export function coveredIn(bodies: HoldingBody[], country: string): boolean {
   return bodies.some(
     (b) =>
-      (b.standing === 'approved' || b.standing === 'grace') && covers(b.jurisdictions, country),
+      (b.standing === 'approved' || b.standing === 'grace') &&
+      (covers(b.jurisdictions, country) || b.jurisdictions.some((j) => covers([country], j))),
   );
 }
 

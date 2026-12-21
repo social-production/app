@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { swipeStart, swipeStep, type SwipeStart } from '#lib/domain/swipe.ts';
   import { locale, t } from '#lib/i18n/index.ts';
   import { dotsOf, monthGrid, type CalItem } from '#lib/domain/myCalendar.ts';
 
@@ -22,7 +23,7 @@
       timeZone: 'UTC',
     }),
   );
-  let startX = 0;
+  let start: SwipeStart | null = null;
 </script>
 
 <div
@@ -30,10 +31,11 @@
   role="group"
   aria-label={t('Month')}
   data-own-swipe
-  ontouchstart={(e) => (startX = e.touches[0]?.clientX ?? 0)}
+  ontouchstart={(e) => (start = swipeStart(e))}
   ontouchend={(e) => {
-    const dx = (e.changedTouches[0]?.clientX ?? 0) - startX;
-    if (Math.abs(dx) > 60) onMove(dx < 0 ? 1 : -1);
+    const step = swipeStep(start, e);
+    start = null;
+    if (step) onMove(step);
   }}
 >
   <div class="cal-grid" role="grid">

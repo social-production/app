@@ -6,11 +6,20 @@
   /**
    * A card's fund under way (approved mockup "Feed", 3 Dec, "Bar under the line"): the item and
    * how much is raised, Donate, and a thin bar coloured by how full it is. Once funded it says
-   * it's being bought. Donate opens the space's Assets tab on the fund's Donate sheet.
+   * it's being bought. Tapping it opens the fund's Donate sheet right where you are (the root
+   * layout's DonateHost hears `sp:donate`); opened in a new tab, the link goes to the space's
+   * Commons tab with the sheet open.
    */
   import '#lib/components/styles/ux/fundline.css';
 
-  let { fund, href }: { fund: FundLine; href: string } = $props();
+  let { fund, href, space, title }: { fund: FundLine; href: string; space: string; title: string } =
+    $props();
+
+  function donate(e: MouseEvent): void {
+    if (fund.stage !== 'raising' || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('sp:donate', { detail: { space, fund: fund.id, title } }));
+  }
 
   const funded = $derived(fund.stage === 'buying' || fund.stage === 'check_receipt');
   const pct = $derived(
@@ -18,7 +27,11 @@
   );
 </script>
 
-<a class="fund-line" href={`${href}?tab=assets&donate=${encodeURIComponent(fund.id)}`}>
+<a
+  class="fund-line"
+  href={`${href}?tab=assets&donate=${encodeURIComponent(fund.id)}`}
+  onclick={donate}
+>
   <span class="fund-copy">
     {#if funded}
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>

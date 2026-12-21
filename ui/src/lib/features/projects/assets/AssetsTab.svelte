@@ -127,8 +127,14 @@
 <section class="assets-tab">
   {#if !loaded}
     <SkeletonRows count={3} />
+  {:else if error}
+    <p class="assets-error" role="alert">
+      {error}
+      <button class="assets-retry" type="button" onclick={() => ((loaded = false), reload++)}
+        >{t('Try again')}</button
+      >
+    </p>
   {:else}
-    {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
     {#if manager}
       <h2>{t('Requests waiting for a vote · {n}', { n: waiting.length })}</h2>
       {#if waiting.length}
