@@ -40,11 +40,38 @@ function saveIds(key: string, ids: string[]): void {
   }
 }
 
-/** Load the marks of whoever is signed in now. */
+/**
+ * The last rail this device read, per person: a member of many projects waits a minute or more
+ * for a fresh one, so the rail and calendar show the last answer at once and the fresh one
+ * replaces it (owner's review, 21 Dec). Gone on sign-out; a week old is too old to show.
+ */
+const cacheKey = (viewer: string): string => `rail-cache-${viewer}`;
+const CACHE_MAX_MS = 7 * 24 * 3_600_000;
+
+function readCache(viewer: string): void {
+  try {
+    const raw = JSON.parse(localStorage.getItem(cacheKey(viewer)) ?? 'null') as {
+      at: number;
+      items: RailItem[];
+      history: RailItem[];
+      calendar: CalItem[];
+    } | null;
+    if (!raw || Date.now() - raw.at > CACHE_MAX_MS) return;
+    activityRail.items = raw.items;
+    activityRail.history = raw.history;
+    activityRail.calendar = raw.calendar;
+    activityRail.loaded = true;
+  } catch {
+    // An unreadable copy is ignored: the fresh read fills the rail.
+  }
+}
+
+/** Load the marks (and the last rail) of whoever is signed in now. */
 export function useRailViewer(viewer: string | null): void {
   activityRail.viewer = viewer;
   activityRail.dismissed = readIds(dismissedKey(viewer));
   activityRail.seen = readIds(seenKey(viewer));
+  if (viewer && !activityRail.loaded) readCache(viewer);
 }
 
 /** New cards from the shell; cleared ids of cards that are gone are forgotten (web's prune). */
@@ -53,8 +80,27 @@ export function setRail(items: RailItem[], history: RailItem[], calendar: CalIte
   activityRail.history = history;
   activityRail.calendar = calendar;
   activityRail.loaded = true;
+  if (activityRail.viewer) {
+    try {
+      const copy = { at: Date.now(), items, history, calendar };
+      localStorage.setItem(cacheKey(activityRail.viewer), JSON.stringify(copy));
+    } catch {
+      // Full or refused storage: the rail still works, it just isn't remembered.
+    }
+  }
   const kept = activityRail.dismissed.filter((id) => items.some((i) => i.id === id));
   if (kept.length !== activityRail.dismissed.length) setDismissed(kept);
+}
+
+/** Signing out forgets every remembered rail on this device. */
+export function forgetRailCopies(): void {
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('rail-cache-')) localStorage.removeItem(key);
+    }
+  } catch {
+    // Nothing to forget.
+  }
 }
 
 export function clearRail(): void {

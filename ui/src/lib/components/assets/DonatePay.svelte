@@ -56,9 +56,12 @@
       <p class="hb-pay">{bankLines(options.bank)}</p>
     {/if}
     <p class="donate-label">{t('Reference')}</p>
-    <button class="donate-ref" type="button" onclick={copy}
-      >{reference} · {copied ? t('Copied') : t('Copy')}</button
-    >
+    <div class="donate-ref-row">
+      <span class="donate-ref">{reference}</span>
+      <button class="donate-copy" type="button" onclick={copy}
+        >{copied ? t('Copied') : t('Copy')}</button
+      >
+    </div>
     <p class="donate-soft donate-pay-note">
       {t('Put it on your payment so {body}’s purchasers can match it and the bar moves.', {
         body,

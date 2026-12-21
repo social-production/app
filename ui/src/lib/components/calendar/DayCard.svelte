@@ -40,6 +40,10 @@
       </span>
     </button>
   {:else}
-    <p class="cal-empty">{loading ? t('Loading your plans…') : t('Nothing on this day.')}</p>
+    <p class="cal-empty">
+      {loading
+        ? t('Loading your plans… The first time can take a minute.')
+        : t('Nothing on this day.')}
+    </p>
   {/each}
 </section>

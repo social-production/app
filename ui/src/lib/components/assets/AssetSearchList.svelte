@@ -26,8 +26,8 @@
 </script>
 
 <label class="as-field">
-  <span>{t('Search the whole commons')}</span>
-  <input type="search" placeholder={t('What do you need?')} bind:value={query} />
+  <span>{t('What do you need?')}</span>
+  <input type="search" placeholder={t('A ladder, a trailer, a hall…')} bind:value={query} />
 </label>
 {#if rows === null}
   <p class="as-sheet-small">{t('Looking through the network’s commons…')}</p>

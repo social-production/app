@@ -164,7 +164,7 @@
       <i class="donate-yours" style={`left:${bar.now}%;width:${bar.yours}%`}></i>
     </div>
     <p class="donate-key" aria-hidden="true">
-      <span><i class={`fund-${fund.band}`}></i>{t('Raised')}</span>
+      {#if fund.raised > 0}<span><i class={`fund-${fund.band}`}></i>{t('Raised')}</span>{/if}
       {#if gift}<span><i class="donate-yours"></i>{t('Your gift')}</span>{/if}
     </p>
     <p class="donate-sum">
@@ -218,9 +218,11 @@
       <b>{t('Where your money goes')}</b>
       <span>
         {t(
-          links[0] === 'stripe'
-            ? 'Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.'
-            : 'Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.',
+          links[0] === 'stripe' && options.bank
+            ? 'Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}.'
+            : links[0] === 'stripe'
+              ? 'Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.'
+              : 'Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.',
           { body: bodyName, date: shortDate(fund.deadline), title: fund.title },
         )}
       </span>

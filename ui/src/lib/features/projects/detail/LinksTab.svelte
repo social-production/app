@@ -84,7 +84,7 @@
       >
     </button>
   {/if}
-  {#if detail.project}<LinksOnMap project={detail.project} />{/if}
+  {#if detail.project}<LinksOnMap project={detail.project} quick={!frame} />{/if}
   {#if links.error}<p class="tab-loading" role="alert">{links.error}</p>{/if}
 
   {#if !frame}
