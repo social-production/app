@@ -39,6 +39,9 @@
   border-left: 2px solid var(--panel);
   background: #2f74d0;
 }
+.overlay-root.donate-sheet .donate-key .donate-yours {
+  background: #2f74d0;
+}
 :root[data-theme='dark'] .overlay-root.donate-sheet .donate-yours {
   background: #7fb0f2;
 }

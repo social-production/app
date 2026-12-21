@@ -107,16 +107,30 @@ export function assetColumns(a: AssetItem): {
   qty: string;
   stored: string;
   inUse: string;
+  /** Whether any of it is out now (the In use figure reads blue). */
+  out: boolean;
   tag: { label: string; tone: string } | null;
 } {
   const s = assetState(a);
   const tag = s.tone === 'bad' || s.tone === 'off' ? s : null;
   if (a.counting === 'booked')
-    return { qty: '—', stored: a.lent ? '—' : 'Free', inUse: a.lent ? 'Booked' : '—', tag };
+    return {
+      qty: '—',
+      stored: a.lent ? '—' : 'Free',
+      inUse: a.lent ? 'Booked' : '—',
+      out: a.lent > 0,
+      tag,
+    };
   const unit = a.unit ? ` ${a.unit}` : '';
   const out = Math.min(a.lent, a.count);
   const here = a.status === 'awaiting' || a.status === 'written_off' ? 0 : a.count - out;
-  return { qty: `${a.count}${unit}`, stored: `${here}${unit}`, inUse: `${out}${unit}`, tag };
+  return {
+    qty: `${a.count}${unit}`,
+    stored: `${here}${unit}`,
+    inUse: `${out}${unit}`,
+    out: out > 0,
+    tag,
+  };
 }
 
 /** "34 of 60", "3", "—" for a booked space. */
