@@ -25,7 +25,9 @@ export const LANGUAGES: LanguageInfo[] = [
   { value: 'es', label: 'Español', locale: 'es' },
   { value: 'zh', label: '中文', locale: 'zh-CN' },
   { value: 'fr', label: 'Français', locale: 'fr-FR' },
+  { value: 'hi', label: 'हिन्दी', locale: 'hi-IN' },
   { value: 'pt', label: 'Português', locale: 'pt-BR' },
   { value: 'id', label: 'Bahasa Indonesia', locale: 'id-ID' },
+  { value: 'bn', label: 'বাংলা', locale: 'bn' },
   { value: 'ar', label: 'العربية', locale: 'ar', rtl: true },
 ];

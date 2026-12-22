@@ -66,7 +66,9 @@ sideways.
   QR code or three words.
 
 It works in any browser and installs on phones, with a desktop app for Windows, macOS and Linux
-and Android and iPhone apps on the way. English and Russian.
+and Android and iPhone apps on the way. In ten languages: English, Russian,
+Spanish, Mandarin, French, Hindi, Portuguese, Indonesian, Bengali and Arabic (all but English and
+Russian translated by machine).
 
 <p align="center">
   <img src="docs/screenshots/desktop.png" width="820" alt="The desktop layout: channels on the left, the feed in the middle">
