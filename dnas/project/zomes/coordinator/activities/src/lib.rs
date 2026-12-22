@@ -18,9 +18,9 @@ use space_scope::{enter, touch, In};
 pub use booking::{BookInput, RuleInput, RuleView};
 pub use history::{CheckInInput, CompletionView};
 pub use rate::RateInput;
-pub use suggestions::SuggestionView;
+pub use suggestions::{SuggestInput, SuggestionView};
 pub use view::{ActivityView, BookingView, RatingView, RoleView};
-pub use write::{NewActivity, NewRole, RoleInput, SuggestInput};
+pub use write::{NewActivity, NewRole, RoleInput};
 
 /// web's "Create activity" (Activity phase; members only).
 #[hdk_extern]
@@ -58,7 +58,7 @@ pub fn leave_role(call: In<ActionHash>) -> ExternResult<()> {
 #[hdk_extern]
 pub fn suggest_role(call: In<SuggestInput>) -> ExternResult<ActionHash> {
     let input = enter(call)?;
-    let out = write::suggest(input)?;
+    let out = suggestions::suggest(input)?;
     touch()?;
     Ok(out)
 }
@@ -67,7 +67,7 @@ pub fn suggest_role(call: In<SuggestInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn decline_suggestion(call: In<ActionHash>) -> ExternResult<ActionHash> {
     let suggestion = enter(call)?;
-    let out = write::decline(suggestion)?;
+    let out = suggestions::decline(suggestion)?;
     touch()?;
     Ok(out)
 }
