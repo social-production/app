@@ -8,6 +8,30 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (22 Dec 2026, ~8 pm Melbourne, owner's PC session): desktop crash, seed logs, nonce queue (PRs #567, #569, no reset)
+- **PC synced:** app/ was 729 commits behind (now main). web/ and web-backend/ were current, with no local changes anywhere. `npm ci` + `check-fast.sh` passed on main (335 Rust tests). Stale worktrees `app-ux` and `wt-screens` were removed.
+- **Nightly:** last night's scenarios shard 7 failed because GitHub's runner died ("lost communication"), and 20 Dec shard 1 was the known `migrate_listing` consistency flake. **The desktop nightly was a real fault:** since #540, `tauri.conf.json`'s `plugins.notification` stopped the desktop and (almost certainly) Android apps at startup. Fixed in #567 (live 7:06 pm). The Linux smoke now gets past startup, but **the 24-word log-in restore times out after 180 s** (it last passed 18 Dec, before the crash hid it). Recheck it on tonight's nightly; it may be the seed slowness.
+- **Seed logs, 19–22 Dec (Railway):**
+  - CPU averaged 0.57 of 8 vCPU (peak 5.0) and memory peaked at 3.17 of 8 GB, so the box isn't the limit. There were no OOMs or crash restarts.
+  - The `/data` volume takes 6–10 ms per fsync (0.4 ms on the container disk).
+  - 382 of 482 slow statements were the per-call nonce writes on the one conductor DB, and 9 "database is locked" errors hit admin calls.
+  - No `DB_MAX_READERS` or `SLEEP_AFTER_MINUTES` overrides. `RELAY_FCM_ACCOUNT` is not set yet.
+  - The fix is #569 / ADR 0162: nonce writes queue on a mutex in `vendor/holochain`, and `gateway.sqlite` uses WAL (merged 7:54 pm, deploying when this was written).
+- **Traces as Ann at 390 px** (3 min on Home, then open Coburg Lake skatepark; script outside the repo):
+
+  | Seed | Calls | Median | p90 | Title shown |
+  |---|---|---|---|---|
+  | Before #568 | 1,587 | 601 ms | 1.6 s | 5.9 s |
+  | After #568 | 1,621 | 574 ms | 1.3 s | 4.9 s |
+
+  The floor is ~290 ms per call, which is the Melbourne↔`sfo` round trip. **Owner: no region move, because this is a global platform** (ADR 0162).
+- **Next:**
+  1. A third trace after #569 deploys.
+  2. The cloud session's batched per-person "glance" read, the main lever: one person makes ~1,600 calls in 3.7 min.
+  3. Part 4 of the owner's list (`docs/plans/OWNER_PC.md` §2 onwards: desktop update key, Android key, Firebase, Play), walked through one section at a time.
+  4. Part 5: a real-phone checklist for the owner.
+- **Owner's PC:** `.claude/settings.local.json` allows `gh pr merge` in the workspace, so a PC session can merge green PRs.
+
 ## Update (22 Dec 2026, evening, cloud session): project page lag
 
 - **Merged:**
