@@ -11,7 +11,9 @@
     body?: string;
     confirmLabel?: string;
     danger?: boolean;
-    /** Focus Keep, not the confirm button, when a stray Enter could cost something. */
+    keepLabel?: string;
+    /** Focus the keep button, and colour it unless `danger` colours the other, when a stray
+     * Enter could cost something. */
     keepFirst?: boolean;
     onSettle: (confirmed: boolean) => void;
   }
@@ -22,6 +24,7 @@
     body = '',
     confirmLabel = t('Confirm'),
     danger = false,
+    keepLabel = t('Keep'),
     keepFirst = false,
     onSettle,
   }: Props = $props();
@@ -59,12 +62,15 @@
         <p>{body}</p>
       {/if}
       <div class="confirm-actions">
-        <button bind:this={keepButton} class="keep" type="button" onclick={() => onSettle(false)}
-          >{t('Keep')}</button
+        <button
+          bind:this={keepButton}
+          class={keepFirst && !danger ? 'go' : 'keep'}
+          type="button"
+          onclick={() => onSettle(false)}>{t(keepLabel)}</button
         >
         <button
           bind:this={confirmButton}
-          class="go"
+          class={keepFirst && !danger ? 'keep' : 'go'}
           class:danger
           type="button"
           onclick={() => onSettle(true)}>{t(confirmLabel)}</button

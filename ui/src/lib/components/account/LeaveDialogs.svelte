@@ -73,6 +73,7 @@
   title={waiting.title}
   body={waiting.body}
   confirmLabel={t('Sign out anyway')}
+  keepLabel={t('Stay signed in')}
   keepFirst
   onSettle={(ok) => (ok ? leaving.warn() : leaving.stay())}
 />
@@ -81,6 +82,7 @@
   title={warning.title}
   body={warning.body}
   confirmLabel={t('Sign out anyway')}
+  keepLabel={t('Stay signed in')}
   danger
   keepFirst
   onSettle={(ok) => (ok ? void leaving.leaveUnsaved() : leaving.stay())}

@@ -2221,6 +2221,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Starts |  | ru | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
 | State why this phase change should happen now. |  | ru | components/governance/PhaseMoveSheet.svelte |
 | Status |  | ru | features/assets/NetworkAssetsTab.svelte |
+| Stay signed in |  | ru | components/account/LeaveDialogs.svelte |
 | Stays |  | ru | components/account/LeaveSummary.svelte |
 | Step down |  | ru | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
 | Step down as moderator? |  | ru | components/board/BoardConfirmSheet.svelte |

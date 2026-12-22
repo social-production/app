@@ -32,6 +32,7 @@ export const part69: Record<string, Entry> = {
   'Saving your account to the network…': 'Сохраняем ваш аккаунт в сети…',
   'Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open.':
     'При выходе аккаунт удаляется с этого устройства, поэтому сначала полная копия должна появиться на других компьютерах. Это может занять несколько минут. Не закрывайте приложение.',
+  'Stay signed in': 'Остаться в аккаунте',
   'Saving your private chats…': 'Сохраняем ваши личные чаты…',
   'Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first.':
     {
