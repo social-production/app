@@ -34,3 +34,11 @@ Repeat visits show the saved copy (ADR 0160). The live figure is in STATUS.md af
 
 ## Still open
 `list_plans` is the slowest read left, at about 2.5 s on an idle local seed. Each plan's view takes about 0.5 s, and counting this week's voters takes about 1.3 s. That count only feeds the "a vote opened now would count N members" figure. It could come from a lighter call, or be cached per project per hour on the seed.
+
+## Update, 23 Dec 2026: reads already started
+Holding back only the next project left the ones under way running. Three background slots of three projects each, about six reads a project, had about 45 reads on the server when a page opened, all ahead of its own. A read that has been sent can't be taken back, so fewer are sent at a time:
+- **Background reads take turns** (`inTurn` in `holo/priority.ts`): 8 at once between the bell, unread chats and the rail, and none starts while a page loads.
+- **A read belongs to the background by its space.** Browsers have no way to know which task a call came from, so a background task names the space it is reading (`readingBehind`) and `callCell` matches each read's cell to it.
+- **The open page's space never waits**, even for a read the bell asked for first.
+- **More pages go first:** threads, posts, help requests, channels, communities and a chat you open, not only projects. The home feed doesn't hold the others back, because it reads spaces the bell may be on and would wait for itself.
+- **Writes never wait.**

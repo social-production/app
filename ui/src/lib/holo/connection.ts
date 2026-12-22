@@ -12,7 +12,8 @@ import {
 import { noteCall } from './active.ts';
 import { keepAwake } from './awake.ts';
 import { withHeadRetry } from './headRetry.ts';
-import { forgetSharedReads, sharedRead } from './sharedReads.ts';
+import { inTurn } from './priority.ts';
+import { forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
 import { deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
@@ -21,7 +22,7 @@ import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
 import { turnPushOff } from './push.ts';
 import { shareServers } from './servers.ts';
-import { spaceOf } from './spaces.ts';
+import { seedOf, spaceOf } from './spaces.ts';
 
 export type Role = 'directory' | 'project' | 'conversation';
 
@@ -273,12 +274,15 @@ export async function callCell<T>(
   const space = spaceOf(cellId);
   const input = space && !UNSCOPED.has(fn) ? { space, input: payload ?? null } : payload;
   const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
-  const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
+  const call = () =>
     traced(fn, () =>
       withHeadRetry(() =>
         ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input }),
       ),
-    ),
+    );
+  // Reads for the bell, chats and rail take turns behind the open page; a write never waits.
+  const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
+    isRead(fn) ? inTurn(seedOf(cellId), call) : call(),
   );
   noteCall(fn, recordActive);
   return out;

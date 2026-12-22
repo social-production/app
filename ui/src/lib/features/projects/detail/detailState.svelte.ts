@@ -23,7 +23,7 @@ import { getPerson, myAgent } from '#lib/services/people.ts';
 import { listPlans, ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
 import { getProject, joinProject, setSignal } from '#lib/services/projects.ts';
 import { addValue, listValues, rateValue } from '#lib/services/values.ts';
-import { inForeground } from '#lib/services/priority.ts';
+import { pageFirst } from '#lib/services/priority.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
@@ -125,7 +125,7 @@ export class DetailState {
   }
 
   private async fetch(): Promise<void> {
-    let [project, proposals, plans, values] = await inForeground(() => this.read());
+    let [project, proposals, plans, values] = await pageFirst(this.id, () => this.read());
     // A vote that decided a proposal may have been cast before the voter saw every other vote;
     // whoever loads the page next writes the Outcome (ADR 0033).
     const settled = project.amMember
