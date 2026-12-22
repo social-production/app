@@ -70,7 +70,7 @@
   <div class="vote-body">
     {#if gov.message}<p class="meta">{gov.message}</p>{/if}
     {#if current}
-      <p class="vote-count">{index + 1} of {votable.length || 1}</p>
+      <p class="vote-count">{t('{n} of {total}', { n: index + 1, total: votable.length || 1 })}</p>
       <ScopeDecisionCard
         item={current}
         {memberName}

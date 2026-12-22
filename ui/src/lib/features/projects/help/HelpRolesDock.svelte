@@ -76,7 +76,7 @@
           ? t('Past · {date}', {
               date: new Date((help.activity?.endsAt ?? 0) / 1000).toLocaleDateString(),
             })
-          : `${filled} of ${roles.length} filled`}</span
+          : t('{n} of {total} filled', { n: filled, total: roles.length })}</span
       >
     </div>
     <div class="role-stack">
@@ -84,11 +84,12 @@
         {@const mine = help.activity.myRole === role.index}
         <article class="role-bar">
           <div class="role-copy">
-            <strong>{t(role.label)}</strong>
+            <strong>{role.label}</strong>
             {#if role.description}<p>{role.description}</p>{/if}
             <span>
-              {slotsOf(role.maximum) > 0 ? `${slotsOf(role.maximum)} needed · ` : ''}{role.people
-                .length
+              {slotsOf(role.maximum) > 0
+                ? `${t('{n} needed', { n: slotsOf(role.maximum) })} · `
+                : ''}{role.people.length
                 ? role.people.map((a) => help.names[a] ?? '…').join(', ')
                 : t('nobody yet')}
             </span>

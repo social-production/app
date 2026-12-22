@@ -22,7 +22,7 @@
 
   let { member: m, person, quorum, you, onVote }: Props = $props();
 
-  const name = $derived(person ? displayName(person) : 'Unnamed');
+  const name = $derived(person ? displayName(person) : t('Unnamed'));
   const chip = $derived(boardChip(m));
   const bar = $derived(boardBar(m, quorum));
   const vote = (value: 1 | -1) => onVote(m, m.myVote === value ? 0 : value);

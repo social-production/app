@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { msg } from '#lib/i18n/index.ts';
   import ReportComposer from '#lib/components/moderation/ReportComposer.svelte';
   import type { ChatLine } from '#lib/domain/chat.ts';
   import type { ReportReason } from '#lib/domain/moderation.ts';
@@ -45,7 +46,7 @@
 
 <ReportComposer
   open={target !== null}
-  itemLabel="comment"
+  itemLabel={msg('comment')}
   {pending}
   {error}
   {sent}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import type { PlaceMode } from '#lib/domain/places.ts';
 
   /** The Physical · Online · TBD chips above a place search (LocationPicker). */
@@ -12,7 +12,11 @@
 
   let { modes, current, disabled = false, onSelect }: Props = $props();
 
-  const LABELS: Record<PlaceMode, string> = { physical: 'Physical', online: 'Online', tbd: 'TBD' };
+  const LABELS: Record<PlaceMode, string> = {
+    physical: t('Physical'),
+    online: msg('Online'),
+    tbd: 'TBD',
+  };
 </script>
 
 <div class="mode-row" role="group" aria-label={t('Location type')}>

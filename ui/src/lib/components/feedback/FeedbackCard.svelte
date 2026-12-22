@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import { approvalPercent, type FeedbackItem, type FeedbackVote } from '#lib/domain/feedback.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
@@ -32,7 +32,7 @@
 </script>
 
 <div
-  aria-label={`Open ${item.kind}: ${item.title}`}
+  aria-label={t('Open {kind}: {title}', { kind: t(item.kind), title: item.title })}
   class="feedback-card"
   onclick={click}
   onkeydown={keydown}

@@ -10,16 +10,16 @@
   /** web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm. */
   let { trust, person }: { trust: ProfileTrust; person: Person } = $props();
 
-  const name = $derived(person.profile?.name ?? 'them');
+  const name = $derived(person.profile?.name ?? t('them'));
 </script>
 
 <PeopleSheet
-  description={`${standingLabel(person)}. ${standingHint(person)} Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone.`}
+  description={`${standingLabel(person)}. ${standingHint(person)} ${t('Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone.')}`}
   open={trust.open}
   sectionLayout="tabs"
   sections={[
-    { title: 'Vouchers', emptyCopy: 'No vouches yet.', people: trust.vouchers },
-    { title: 'Bot marks', emptyCopy: 'No bot marks yet.', people: trust.markers },
+    { title: t('Vouchers'), emptyCopy: t('No vouches yet.'), people: trust.vouchers },
+    { title: t('Bot marks'), emptyCopy: t('No bot marks yet.'), people: trust.markers },
   ]}
   title={t('Trust')}
   onClose={() => (trust.open = false)}

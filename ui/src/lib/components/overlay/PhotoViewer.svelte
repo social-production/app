@@ -35,7 +35,7 @@
 
   let {
     url,
-    alt = 'Photo',
+    alt = t('Photo'),
     onClose,
     index = 0,
     count = 1,

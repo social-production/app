@@ -83,7 +83,7 @@
       </button>
       <div class="new-message-title">
         <h1>{group ? t('New group') : t('New message')}</h1>
-        {#if group}<p>{chosen.length} selected</p>{/if}
+        {#if group}<p>{t('{n} selected', { n: chosen.length })}</p>{/if}
       </div>
     </header>
 
@@ -93,7 +93,7 @@
           <button
             class="person-chip"
             type="button"
-            aria-label={`Remove ${member.name}`}
+            aria-label={t('Remove {name}', { name: member.name })}
             onclick={() => tap(member)}
           >
             <AvatarBadge size="sm" name={member.name} />

@@ -153,7 +153,7 @@
               }}
             >
               <strong>{followers}</strong>
-              {followers === 1 ? 'follower' : 'followers'}
+              {followers === 1 ? t('follower') : t('followers')}
             </button>
             <button
               class:active={follows.list === 'following'}
@@ -180,7 +180,7 @@
               />
               {#if !viewerPaused}
                 <MessageButton
-                  person={{ agent: shown.agent, name: shown.profile?.name ?? 'Unnamed' }}
+                  person={{ agent: shown.agent, name: shown.profile?.name ?? t('Unnamed') }}
                 />
               {/if}
             </div>
@@ -251,18 +251,16 @@
 
       {#if own && canClaim}
         <section class="empty-card own-card">
-          {#if canClaim}
-            <div class="button-row">
-              <button
-                class="button-primary"
-                type="button"
-                disabled={busy}
-                onclick={() => run(claimFullStanding)}
-              >
-                {t('Become a full member')}
-              </button>
-            </div>
-          {/if}
+          <div class="button-row">
+            <button
+              class="button-primary"
+              type="button"
+              disabled={busy}
+              onclick={() => run(claimFullStanding)}
+            >
+              {t('Become a full member')}
+            </button>
+          </div>
         </section>
       {/if}
     {:else if !error}
@@ -272,7 +270,9 @@
     {#if hidden}
       <EmptyState
         icon="shield"
-        title={`${person?.profile?.name || 'This person'} shares their activity with followers`}
+        title={t('{name} shares their activity with followers', {
+          name: person?.profile?.name || t('This person'),
+        })}
         text={t('Follow them to see their projects, threads, events and posts here.')}
       />
     {/if}

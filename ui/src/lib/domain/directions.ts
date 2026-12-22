@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /** Directions to a place in the map apps people use (owner, 2026-11-18: "Google Maps, Apple
  * Maps or whatever the user has on the phone"). Pure: the sheet picks which to offer. */
 export interface DirectionsApp {
@@ -41,7 +43,7 @@ export function directionsApps(to: DirectionsTarget, platform: Platform): Direct
   };
   const phone: DirectionsApp = {
     id: 'phone',
-    name: 'Your map app',
+    name: t('Your map app'),
     href: `geo:${at}?q=${at}(${encodeURIComponent(to.label)})`,
   };
   const osm: DirectionsApp = {

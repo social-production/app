@@ -2,6 +2,7 @@
  * a pin's width merge into a round count that zooms in when tapped; the selected pin stays
  * out of any count. Things at one spot (zooming can't part them) stack their heads behind one
  * pin, and a tap lists them (owner, 2026-12-02: option B). Pins show their space's picture. */
+import { plural } from '#lib/i18n/index.ts';
 import { Marker, type Map as MapLibreMap } from 'maplibre-gl';
 import { kindOfMarker } from '#lib/domain/kindGlyphs.ts';
 import { buildClusterElement, buildMarkerElement, type PinContext } from './markerElement.ts';
@@ -74,7 +75,8 @@ export class Pins {
   private pictures: PinPictures = {};
   /** Things drawn inside a cluster's count, not as pins of their own (the links overlay skips them). */
   private inClusters: string[] = [];
-  stackLabel: (count: number) => string = (count) => `${count} things here`;
+  stackLabel: (count: number) => string = (count) =>
+    plural(count, '{n} thing here', '{n} things here');
 
   constructor(
     private readonly map: () => MapLibreMap | null,

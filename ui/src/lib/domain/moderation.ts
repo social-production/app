@@ -1,4 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 /**
  * Reports (web's ⋮ Report, ADR 0071): the discussion zome's `ModerationView`, and web's
  * `utils/moderation.ts` labels and threshold lines.
@@ -48,9 +48,9 @@ export function moderationStatusLabel(
   state: ModerationState,
   report: ContentReport | null,
 ): 'Under review' | 'Hidden' | null {
-  if (state === 'hidden' || report?.resolution === 'hidden') return 'Hidden';
+  if (state === 'hidden' || report?.resolution === 'hidden') return msg('Hidden');
   if (state === 'under_review' || (report && report.resolution !== 'dismissed')) {
-    return 'Under review';
+    return msg('Under review');
   }
   return null;
 }
@@ -59,32 +59,36 @@ export function moderationStatusLabel(
 export function resolutionLabel(resolution: ReportResolution): string {
   switch (resolution) {
     case 'hidden':
-      return 'Hidden';
+      return t('Hidden');
     case 'removed':
-      return 'Removed';
+      return t('Removed');
     case 'dismissed':
-      return 'Dismissed';
+      return t('Dismissed');
     default:
       return t('Under review');
   }
 }
 
 export function reasonLabel(reason: ReportReason): string {
-  return reason === 'serious-harm' ? t('Serious harm') : 'Spam';
+  return reason === 'serious-harm' ? t('Serious harm') : t('Spam');
 }
 
 /** web's `formatReportThresholdLines`. */
 export function thresholdLines(report: ContentReport): string[] {
   const audience = report.audienceSize;
   const note = (quorum: number) =>
-    audience > quorum ? ` · sized from audience of ~${audience}` : '';
+    audience > quorum ? ` · ${t('sized from audience of ~{n}', { n: audience })}` : '';
   const lines = [
     `${t('Delete at {n} votes cast', { n: report.deleteQuorum })} · ${t('{percent}% yes', { percent: Math.round(report.deleteYesShare * 100) })}${note(report.deleteQuorum)}`,
   ];
   if (report.reason === 'serious-harm' && report.resolution !== 'removed') {
-    const prefix = report.resolution === 'hidden' ? t('Hidden at') : t('Hide at');
+    const n = report.hideQuorum;
+    const at =
+      report.resolution === 'hidden'
+        ? t('Hidden at {n} votes cast', { n })
+        : t('Hide at {n} votes cast', { n });
     lines.unshift(
-      `${prefix} ${report.hideQuorum} votes cast · ${Math.round(report.hideYesShare * 100)}% yes${note(report.hideQuorum)}`,
+      `${at} · ${t('{percent}% yes', { percent: Math.round(report.hideYesShare * 100) })}${note(n)}`,
     );
   }
   return lines;
@@ -93,7 +97,11 @@ export function thresholdLines(report: ContentReport): string[] {
 /** web's vote count line under the thresholds. */
 export function voteCountLine(report: ContentReport): string {
   const total = report.yesCount + report.noCount;
-  return `Current: ${report.yesCount} yes · ${report.noCount} no · ${total} total`;
+  return t('Current: {yes} yes · {no} no · {total} total', {
+    yes: report.yesCount,
+    no: report.noCount,
+    total,
+  });
 }
 
 /** web's `removed_placeholder`: what stands in for an item a report took down. */

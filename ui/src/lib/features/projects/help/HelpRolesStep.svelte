@@ -22,7 +22,7 @@
 
 <div class="req-roles">
   {#each roles as role, index (index)}
-    <section class="req-role" aria-label={role.label || `Role ${index + 1}`}>
+    <section class="req-role" aria-label={role.label || t('Role {n}', { n: index + 1 })}>
       <input
         class="req-role-title"
         value={role.label}

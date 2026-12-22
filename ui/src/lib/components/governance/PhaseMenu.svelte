@@ -10,7 +10,7 @@
 </script>
 
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
 
@@ -35,8 +35,8 @@
     items,
     currentPhaseLabel = '',
     labelledById = 'phase-menu-title',
-    label = 'Phase',
-    sheetTitle = 'Change phase',
+    label = msg('Phase'),
+    sheetTitle = t('Change phase'),
     onOpen,
     standout = false,
     icon,

@@ -1,4 +1,5 @@
 /** How web's map pins look (`maps/maplibre.ts`): colours by kind and mode, the tooltip. */
+import { t } from '#lib/i18n/index.ts';
 import { formatMarkerScheduleRange } from '#lib/domain/markerTime.ts';
 import type { MapMarker } from './types.ts';
 
@@ -20,10 +21,13 @@ export function truncate(value: string, maxLength: number) {
 
 function signupLine(item: MapMarker) {
   if (item.entityType === 'help_request' && item.slotsNeeded != null) {
-    return `${item.signupCount ?? 0}/${item.slotsNeeded} signed up`;
+    return t('{n}/{total} signed up', { n: item.signupCount ?? 0, total: item.slotsNeeded });
   }
   if (item.entityType === 'activity' && item.minimumParticipants != null) {
-    return `${item.committedCount ?? 0}/${item.minimumParticipants} committed`;
+    return t('{n}/{total} committed', {
+      n: item.committedCount ?? 0,
+      total: item.minimumParticipants,
+    });
   }
   return '';
 }

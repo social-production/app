@@ -54,14 +54,14 @@
     try {
       const name = (await getPerson(me)).profile?.name ?? '';
       if (confirmName.trim() !== name.trim()) {
-        deactivateError = 'Type your name exactly as it shows on your profile.';
+        deactivateError = t('Type your name exactly as it shows on your profile.');
         deactivating = false;
         return;
       }
       await deactivateAccount();
       await signOut();
     } catch (e) {
-      deactivateError = explain(e) || 'Could not deactivate this account.';
+      deactivateError = explain(e) || t('Could not deactivate this account.');
       deactivating = false;
     }
   }

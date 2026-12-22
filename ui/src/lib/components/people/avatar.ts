@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { AVATAR_MAX_BYTES, COVER_MAX_BYTES, type Avatar } from '#lib/domain/people.ts';
 
 /** Centre-crop a picked image to `width`×`height` and shrink it to a WebP/JPEG under `max`. */
@@ -9,7 +10,7 @@ async function shrink(file: File, width: number, height: number, max: number): P
   canvas.width = width;
   canvas.height = height;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('This browser cannot resize images.');
+  if (!ctx) throw new Error(t('This browser cannot resize images.'));
   ctx.drawImage(
     bitmap,
     (bitmap.width - sw) / 2,
@@ -32,7 +33,7 @@ async function shrink(file: File, width: number, height: number, max: number): P
       return { mime, bytes: new Uint8Array(await blob.arrayBuffer()) };
     }
   }
-  throw new Error('That image is too large even after shrinking. Try another one.');
+  throw new Error(t('That image is too large even after shrinking. Try another one.'));
 }
 
 /** A square profile photo, 256px. */

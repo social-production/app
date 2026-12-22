@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { DARK, WHITE, type CardData } from './cardParts.ts';
 import { squareCard, storyCard } from './cardsPost.ts';
 import { flyerCard, flyerSheet, labelQr, plainQr } from './cardsPrint.ts';
@@ -25,15 +26,21 @@ export interface CardStyle {
 }
 
 export const FORMATS: FormatInfo[] = [
-  { id: 'square', label: 'Square post', detail: 'PNG · 1080 × 1080', file: 'PNG', papers: true },
-  { id: 'story', label: 'Story', detail: 'PNG · 1080 × 1920', file: 'PNG', papers: true },
-  { id: 'sticker', label: 'Sticker', detail: 'PDF · round or square', file: 'PDF' },
-  { id: 'flyer', label: 'A6 flyer', detail: 'PDF · four on A4', file: 'PDF', papers: true },
-  { id: 'qr', label: 'QR code only', detail: 'PNG · or SVG', file: 'PNG' },
+  {
+    id: 'square',
+    label: t('Square post'),
+    detail: t('PNG · 1080 × 1080'),
+    file: 'PNG',
+    papers: true,
+  },
+  { id: 'story', label: t('Story'), detail: t('PNG · 1080 × 1920'), file: 'PNG', papers: true },
+  { id: 'sticker', label: t('Sticker'), detail: t('PDF · round or square'), file: 'PDF' },
+  { id: 'flyer', label: t('A6 flyer'), detail: t('PDF · four on A4'), file: 'PDF', papers: true },
+  { id: 'qr', label: t('QR code only'), detail: t('PNG · or SVG'), file: 'PNG' },
   {
     id: 'qr-title',
-    label: 'QR with title',
-    detail: 'PNG · for slides, menus',
+    label: t('QR with title'),
+    detail: t('PNG · for slides, menus'),
     file: 'PNG',
     papers: true,
   },
@@ -67,7 +74,7 @@ export function drawFormat(
 const blobOf = (canvas: HTMLCanvasElement, type: string, quality?: number): Promise<Blob> =>
   new Promise((resolve, reject) =>
     canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Could not make the image.'))),
+      (b) => (b ? resolve(b) : reject(new Error(t('Could not make the image.')))),
       type,
       quality,
     ),

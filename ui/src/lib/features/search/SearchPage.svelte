@@ -117,7 +117,7 @@
         </p>
         <div class="chip-row">
           {#each suggestedQueries as chip (chip)}
-            <a class="query-chip" href={searchHref(chip, type)}>{chip}</a>
+            <a class="query-chip" href={searchHref(t(chip), type)}>{t(chip)}</a>
           {/each}
         </div>
       {/if}

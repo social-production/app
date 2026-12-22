@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { APPROVAL_PERCENT, type VoteChoice } from '#lib/domain/governance.ts';
   import { resultNote, type LinkHalf, type LinkRequest, type LinkSide } from '#lib/domain/links.ts';
@@ -28,8 +28,8 @@
     request,
     proposer,
     pending = false,
-    yesLabel = 'Approve',
-    noLabel = 'Oppose',
+    yesLabel = t('Approve'),
+    noLabel = msg('Oppose'),
     danger = false,
     cardClass = '',
     domId,
@@ -45,7 +45,9 @@
     h && h.yes + h.no > 0 ? Math.round((h.yes / (h.yes + h.no)) * 100) : 0;
   // The mockup's "1 of 1 · 100%": who has voted of the members, and the share saying yes.
   const tally = (h: LinkHalf | null): string =>
-    h ? `${h.yes + h.no} of ${h.population} · ${percent(h)}%` : t('Not received yet');
+    h
+      ? `${t('{n} of {total}', { n: h.yes + h.no, total: h.population })} · ${percent(h)}%`
+      : t('Not received yet');
   // One Approve / Oppose pair for the side the viewer belongs to (Polish Pass mockups §6).
   const mine = $derived(
     [request.thisSide, request.otherSide].find((s) => s.canVote || s.half?.myVote),
@@ -77,7 +79,8 @@
       {/if}
     </div>
   {/each}
-  {#if open}<span class="link-vote-note">Each side needs {APPROVAL_PERCENT}% of its members.</span
+  {#if open}<span class="link-vote-note"
+      >{t('Each side needs {percent}% of its members.', { percent: APPROVAL_PERCENT })}</span
     >{/if}
   {#if onVote && mine}
     {@const side = mine}

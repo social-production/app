@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { msg, plural, t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
 
   import GroupsIcon from '#lib/components/icons/GroupsIcon.svelte';
@@ -59,10 +59,10 @@
         return;
       }
       await navigator.clipboard.writeText(url);
-      shared = 'Link copied';
+      shared = msg('Link copied');
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') return;
-      shared = 'Copy failed';
+      shared = msg('Copy failed');
     }
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => (shared = ''), 1600);
@@ -84,7 +84,7 @@
     <span aria-hidden="true">{formatCompactCount(commentCount)}</span>
   </a>
   {#if memberCount !== null}
-    <span class="item-pill static" title={`${memberCount} members`}>
+    <span class="item-pill static" title={plural(memberCount, '{n} member', '{n} members')}>
       <GroupsIcon className="feed-action-icon" />
       <span>{formatCompactCount(memberCount)}</span>
     </span>

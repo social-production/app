@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
 
   import IconPopoverMenu from '#lib/components/IconPopoverMenu.svelte';
@@ -67,7 +67,7 @@
   const sub = $derived.by(() => {
     if (!s.platform) {
       const members = `${plural(count, '{n} member', '{n} members')}`;
-      return organized ? `${members} · organizers decide` : members;
+      return organized ? `${members} · ${t('organizers decide')}` : members;
     }
     const n = board?.weeklyActive;
     if (n === undefined) return t('The whole network');
@@ -114,7 +114,7 @@
             open={inviteOpen}
             active={inviteOpen}
             chip
-            ariaLabel={`Join ${scope.handle} with invite, ${count} members`}
+            ariaLabel={`${t('Join {name} with invite', { name: scope.handle })}, ${plural(count, '{n} member', '{n} members')}`}
             menuLabel={t('Join with invite')}
             minWidth={300}
             onOpenChange={(o) => (inviteOpen = o)}
@@ -128,7 +128,9 @@
         {:else}
           <button
             id="participation-join"
-            aria-label={joined ? `Leave ${scope.handle}` : `Join ${scope.handle}`}
+            aria-label={joined
+              ? t('Leave {name}', { name: scope.handle })
+              : t('Join {name}', { name: scope.handle })}
             aria-pressed={joined}
             class="scope-pill membership-join"
             class:joined
@@ -140,7 +142,7 @@
         {/if}
         {#if !s.platform}<button
             aria-expanded={membersOpen}
-            aria-label={`${count} members`}
+            aria-label={plural(count, '{n} member', '{n} members')}
             class="scope-pill membership-count"
             type="button"
             onclick={() => (membersOpen = true)}>{t('Members')}</button
@@ -149,7 +151,7 @@
           <IconPopoverMenu
             open={inviteOpen}
             active={inviteOpen}
-            ariaLabel={`Invite people to ${scope.handle}`}
+            ariaLabel={t('Invite people to {name}', { name: scope.handle })}
             menuLabel={t('Invite people')}
             minWidth={300}
             onOpenChange={(o) => (inviteOpen = o)}
@@ -210,7 +212,7 @@
       <button
         class="vote-fab"
         type="button"
-        aria-label={`Vote: ${waiting} waiting for your vote`}
+        aria-label={t('Vote: {n} waiting for your vote', { n: waiting })}
         onclick={onVotes}
       >
         <svg class="vote-fab-arrow" aria-hidden="true" viewBox="0 0 24 24"

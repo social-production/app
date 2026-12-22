@@ -139,11 +139,11 @@ export function projectNotifications(p: ProjectActivity, me: string, myName: str
 /** Chat replies and @mentions (governance.py `_notify_comment_recipients`). */
 /** The owner's reply lead names what they started (a thread isn't a "project"). */
 const OWN_LEAD: Partial<Record<CharterMode, string>> = {
-  thread: 'Replied to your thread',
-  post: 'Replied to your post',
-  event: 'Replied to your event',
-  'help-request': 'Replied to your request',
-  proposal: 'Replied to your proposal',
+  thread: t('Replied to your thread'),
+  post: t('Replied to your post'),
+  event: t('Replied to your event'),
+  'help-request': t('Replied to your request'),
+  proposal: t('Replied to your proposal'),
 };
 
 function chatNotifications(p: ProjectActivity, me: string, myName: string): Unread[] {
@@ -169,9 +169,9 @@ function chatNotifications(p: ProjectActivity, me: string, myName: string): Unre
     // governance.py `_notify_comment_recipients`: the replied-to author, else the owner.
     const lead =
       m.replyTo?.author === me
-        ? 'Replied to your comment'
+        ? t('Replied to your comment')
         : p.creator === me
-          ? (OWN_LEAD[p.mode] ?? 'Replied to your project')
+          ? (OWN_LEAD[p.mode] ?? t('Replied to your project'))
           : null;
     if (!lead) continue;
     out.push({
@@ -202,7 +202,7 @@ export interface ChatActivity {
 /** messaging.py `_notify_chat_mentions`: "@name" in a chat you're in pings you. */
 export function chatMentionNotifications(c: ChatActivity, me: string, myName: string): Unread[] {
   const name = myName.toLowerCase();
-  const where = c.title ? `in ${c.title}` : 'in a chat';
+
   return c.messages
     .filter(
       (m) =>
@@ -218,8 +218,13 @@ export function chatMentionNotifications(c: ChatActivity, me: string, myName: st
       seed: c.seed,
       projectMode: null,
       actor: m.author,
-      title: c.title ?? 'Chat',
-      body: `${c.names[m.author] ?? 'Someone'} mentioned you ${where}.`,
+      title: c.title ?? t('Chat'),
+      body: c.title
+        ? t('{name} mentioned you in {title}.', {
+            name: c.names[m.author] ?? t('Someone'),
+            title: c.title,
+          })
+        : t('{name} mentioned you in a chat.', { name: c.names[m.author] ?? t('Someone') }),
       lead: null,
       target: { conversation: c.seed },
       createdAt: m.createdAt,
@@ -236,7 +241,7 @@ export function followNotifications(mine: FollowView): Unread[] {
     kind: r.status === 'pending' ? ('follow-request' as const) : ('new-follower' as const),
     actor: r.agent,
     title: r.status === 'pending' ? t('Follow request') : t('New follower'),
-    body: r.status === 'pending' ? 'requested to follow you.' : 'started following you.',
+    body: r.status === 'pending' ? t('requested to follow you.') : t('started following you.'),
     target: null,
     // A request someone accepted later stays where it arrived.
     createdAt: r.since,
@@ -251,7 +256,7 @@ export function followNotifications(mine: FollowView): Unread[] {
             kind: 'follow-accepted' as const,
             actor: r.agent,
             title: t('Follow request accepted'),
-            body: 'accepted your follow request.',
+            body: t('accepted your follow request.'),
             target: null,
             createdAt: r.acceptedAt,
           },

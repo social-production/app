@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { BotReview } from '#lib/domain/botReview.ts';
 import type { Person } from '#lib/domain/people.ts';
 import {
@@ -65,7 +66,7 @@ export class ProfileTrust {
       await this.onChange();
       void tellReview(this.agent, before).catch(() => {});
     } catch (e) {
-      this.stanceMessage = explain(e) || 'Could not update that stance.';
+      this.stanceMessage = explain(e) || t('Could not update that stance.');
     } finally {
       this.stancePending = false;
     }
@@ -81,7 +82,7 @@ export class ProfileTrust {
       await this.onChange();
       void tellReview(this.agent, before).catch(() => {});
     } catch (e) {
-      this.reviewMessage = explain(e) || 'Could not record that vote.';
+      this.reviewMessage = explain(e) || t('Could not record that vote.');
     } finally {
       this.reviewPending = false;
     }
@@ -94,7 +95,7 @@ export class ProfileTrust {
       await requestBotReReview();
       await this.onChange();
     } catch (e) {
-      this.reviewMessage = explain(e) || 'Could not ask for a re-review.';
+      this.reviewMessage = explain(e) || t('Could not ask for a re-review.');
     } finally {
       this.reviewPending = false;
     }

@@ -44,8 +44,8 @@
   );
   const who = $derived(
     confirming && pr.merge
-      ? t('Recorded by {name}', { name: names[pr.merge.by] || 'unknown' })
-      : `${names[pr.author] || 'unknown'} · ${relativeTime(pr.createdAt)}`,
+      ? t('Recorded by {name}', { name: names[pr.merge.by] || t('unknown') })
+      : `${names[pr.author] || t('unknown')} · ${relativeTime(pr.createdAt)}`,
   );
   const mine = $derived(pr.tally.myVote === 'Neutral' ? null : pr.tally.myVote);
   const host = (url: string): string => {

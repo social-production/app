@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import { standingLabel } from '#lib/components/people/standing.ts';
@@ -20,9 +21,9 @@
       person.profile?.home_area ?? '',
       standingLabel(person),
       person.standing.level === 'New' && person.standing.vouchers.length > 0
-        ? `${person.standing.vouchers.length} of 2 vouches`
+        ? t('{n} of {total} vouches', { n: person.standing.vouchers.length, total: 2 })
         : '',
-      devices > 1 ? `${devices} devices` : '',
+      devices > 1 ? plural(devices, '{n} device', '{n} devices') : '',
     ].filter(Boolean),
   );
 </script>
@@ -39,7 +40,7 @@
     avatar={person.profile?.avatar ?? null}
   />
   <span class="people-copy">
-    <strong>{person.profile?.name ?? 'Unnamed'}</strong>
+    <strong>{person.profile?.name ?? t('Unnamed')}</strong>
     <small>{facts.join(' · ')}</small>
   </span>
   <svg class="people-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5" /></svg

@@ -25,7 +25,7 @@
   let results = $state<{ agent: string; name: string }[]>([]);
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  const nameOf = (agent: string): string => p.names[agent] ?? 'Unnamed';
+  const nameOf = (agent: string): string => p.names[agent] ?? t('Unnamed');
 
   function search(value: string): void {
     query = value;
@@ -58,10 +58,10 @@
         !p.past && !role.suggestion && p.canSuggest && p.activity.rolesOpen && !mine}
       <div class="role-bar">
         <div class="role-copy">
-          <strong>{t(role.label)}</strong>
+          <strong>{role.label}</strong>
           <span>{roleLine(role, nameOf)}</span>
           {#if !p.past && role.suggestion}
-            <span class="suggested-chip">Suggested · {nameOf(role.suggestion.person)}</span>
+            <span class="suggested-chip">{t('Suggested')} · {nameOf(role.suggestion.person)}</span>
             {#if role.suggestion.person === p.me}
               {@const id = role.suggestion.id}
               <button class="text-button" type="button" onclick={() => p.onDecline(id)}>

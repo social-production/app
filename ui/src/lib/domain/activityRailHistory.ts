@@ -2,7 +2,7 @@
  * The right rail's History (web-backend's `bootstrap/activity_rail_history.py`): activities
  * that ended, roles you hold now, and the votes you cast, newest first.
  */
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import {
   activityQuery,
   inActivityPhase,
@@ -80,7 +80,11 @@ function currentSignups(projects: RailProject[], now: number): RailItem[] {
     }));
 }
 
-const VOTE_LABELS: Record<VoteChoice, string> = { Yes: 'Yes', No: 'No', Neutral: 'Neutral' };
+const VOTE_LABELS: Record<VoteChoice, string> = {
+  Yes: msg('Yes'),
+  No: msg('No'),
+  Neutral: msg('Neutral'),
+};
 
 function outcomeOf(status: ProposalStatus, leading = false): 'passed' | 'failed' | 'open' {
   if (leading || status === 'Passed') return 'passed';
@@ -224,7 +228,7 @@ export function historyMatches(item: RailItem, filter: HistoryFilter): boolean {
 /** web's `historyOutcome`. */
 export function historyOutcome(item: RailItem): string {
   if (item.kind === 'vote') {
-    if (item.outcome === 'passed') return 'Passed';
+    if (item.outcome === 'passed') return t('Passed');
     if (item.outcome === 'failed') return t('Did not pass');
     return t('Still open');
   }

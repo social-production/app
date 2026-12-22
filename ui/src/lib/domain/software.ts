@@ -148,18 +148,25 @@ export function externalUrl(value: string | null | undefined): string {
 
 const APPROVAL_PERCENT = 66;
 
-function approval(t: SoftwareTally): number {
-  const voted = t.yes + t.no;
-  return voted > 0 ? Math.round((t.yes / voted) * 100) : 0;
+function approval(v: SoftwareTally): number {
+  const voted = v.yes + v.no;
+  return voted > 0 ? Math.round((v.yes / voted) * 100) : 0;
 }
 
 /** web's `formatCompactVoteStatus(summary, 66)`. */
-export function compactVoteStatus(t: SoftwareTally): string {
-  return `${approval(t)}% yes · ${t.yes + t.no}/${t.population} voted · ${APPROVAL_PERCENT}% needed`;
+export function compactVoteStatus(v: SoftwareTally): string {
+  return t('{percent}% yes · {n}/{total} voted · {needed}% needed', {
+    percent: approval(v),
+    n: v.yes + v.no,
+    total: v.population,
+    needed: APPROVAL_PERCENT,
+  });
 }
 
 /** The Network software service (ADR 0126; `sp_scope`'s constants). */
+// i18n-sent: written into the space itself.
 export const NETWORK_SOFTWARE_TITLE = 'Network software';
+// i18n-sent
 export const NETWORK_SOFTWARE_DESCRIPTION =
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.";
 

@@ -72,10 +72,10 @@ export function formatElapsed(ms: number): string {
 
 /** web's CallHost `statusLine`: the line under the other person's name. */
 export function callStatusLine(view: CallView, elapsed: string): string {
-  if (view.connecting) return 'Connecting…';
+  if (view.connecting) return t('Connecting…');
   switch (view.phase) {
     case 'calling':
-      return 'Ringing…';
+      return t('Ringing…');
     case 'ringing':
       return t('Incoming voice call');
     case 'active':
@@ -90,6 +90,6 @@ export function callStatusLine(view: CallView, elapsed: string): string {
       if (view.notice) return view.notice;
       return view.lastDurationMs
         ? `${t('Call ended')} · ${formatElapsed(view.lastDurationMs)}`
-        : 'Call ended';
+        : t('Call ended');
   }
 }

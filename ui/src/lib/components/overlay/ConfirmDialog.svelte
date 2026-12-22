@@ -18,7 +18,7 @@
     open,
     title,
     body = '',
-    confirmLabel = 'Confirm',
+    confirmLabel = t('Confirm'),
     danger = false,
     onSettle,
   }: Props = $props();

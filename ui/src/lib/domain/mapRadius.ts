@@ -1,17 +1,19 @@
+import { t } from '#lib/i18n/index.ts';
+
 /** web's map radius (`location/radius.ts`): presets, "Global", and when a zoom adopts a new one. */
 
 export const GLOBAL_RADIUS_VALUE = 'global';
 export const GLOBAL_RADIUS_KM = 20_000;
 
 export const radiusPresetOptions = [
-  { value: '10', label: '10 km' },
-  { value: '25', label: '25 km' },
-  { value: '50', label: '50 km' },
-  { value: '100', label: '100 km' },
-  { value: '250', label: '250 km' },
-  { value: '500', label: '500 km' },
-  { value: '1000', label: '1000 km' },
-  { value: GLOBAL_RADIUS_VALUE, label: 'Global' },
+  { value: '10', label: t('10 km') },
+  { value: '25', label: t('25 km') },
+  { value: '50', label: t('50 km') },
+  { value: '100', label: t('100 km') },
+  { value: '250', label: t('250 km') },
+  { value: '500', label: t('500 km') },
+  { value: '1000', label: t('1000 km') },
+  { value: GLOBAL_RADIUS_VALUE, label: t('Global') },
 ];
 
 export function effectiveRadiusKm(value: string, fallback = 25): number {

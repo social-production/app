@@ -24,8 +24,10 @@
   class:opposed={mine === 'Oppose'}
   aria-expanded={open}
   aria-label={mine
-    ? `You ${mine === 'Oppose' ? 'oppose' : 'support'} this, ${percent} support. Change`
-    : `${percent} support. Support or oppose`}
+    ? mine === 'Oppose'
+      ? t('You oppose this, {percent} support. Change', { percent })
+      : t('You support this, {percent} support. Change', { percent })
+    : t('{percent} support. Support or oppose', { percent })}
   title={t('Change your stance')}
   onclick={onToggle}
 >

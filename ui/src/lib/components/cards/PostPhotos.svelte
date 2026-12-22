@@ -139,7 +139,11 @@
     <div class="post-photos" class:open class:compact={max < 4} data-count={shown.length}>
       {#each shown as photo, i (i)}
         {@const url = src(photo)}
-        <button type="button" aria-label={`View photo ${i + 1}`} onclick={() => void view(i)}>
+        <button
+          type="button"
+          aria-label={t('View photo {n}', { n: i + 1 })}
+          onclick={() => void view(i)}
+        >
           {#if url}
             <img alt={t('Photo {n} of {total}', { n: i + 1, total: photos.length })} src={url} />
           {:else}

@@ -34,7 +34,7 @@
   async function copy(value: string, done: string): Promise<void> {
     if (!value) return;
     if (!navigator.clipboard) {
-      s.inviteFeedback = 'Copy the value manually from the field below.';
+      s.inviteFeedback = t('Copy the value manually from the field below.');
       s.inviteWarning = false;
       return;
     }
@@ -70,7 +70,7 @@
         <div class="invite-actions">
           <input
             id={`invite-link-${scope.slug}`}
-            aria-label={`${scope.handle} invite link`}
+            aria-label={t('Invite link: {name}', { name: scope.handle })}
             readonly
             type="text"
             value={link}
@@ -79,7 +79,7 @@
             class="action-chip"
             disabled={!link}
             type="button"
-            onclick={() => void copy(link, 'Invite link copied.')}>{t('Copy')}</button
+            onclick={() => void copy(link, t('Invite link copied.'))}>{t('Copy')}</button
           >
         </div>
       </div>
@@ -89,7 +89,7 @@
         <div class="invite-actions">
           <input
             id={`invite-code-${scope.slug}`}
-            aria-label={`${scope.handle} invite code`}
+            aria-label={t('Invite code: {name}', { name: scope.handle })}
             readonly
             type="text"
             value={scope.id}
@@ -97,7 +97,7 @@
           <button
             class="action-chip"
             type="button"
-            onclick={() => void copy(scope.id, 'Invite code copied.')}>{t('Copy')}</button
+            onclick={() => void copy(scope.id, t('Invite code copied.'))}>{t('Copy')}</button
           >
         </div>
       </div>
@@ -119,7 +119,7 @@
 
       <div class="invite-actions">
         <input
-          aria-label={`${scope.handle} invite input`}
+          aria-label={t('Invite code or link for {name}', { name: scope.handle })}
           bind:value={s.inviteDraft}
           placeholder={t('Paste invite link or invite code')}
           type="text"

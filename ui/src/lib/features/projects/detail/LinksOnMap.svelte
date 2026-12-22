@@ -55,7 +55,7 @@
       c?.place?.latitude != null && c.place.longitude != null
         ? { latitude: c.place.latitude, longitude: c.place.longitude }
         : null;
-    openPlaceOnMap(c?.location_label || c?.title || 'Map', spot, `/projects/${project.id}`);
+    openPlaceOnMap(c?.location_label || c?.title || t('Map'), spot, `/projects/${project.id}`);
   }
 </script>
 

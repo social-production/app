@@ -16,7 +16,7 @@ How the code is layered (`docs/CODE_RULES.md`, CI-enforced):
   and get data and callbacks as props.
 - **`lib/services`, then `lib/holo`**: data. Only `lib/holo` talks to Holochain.
 
-Strings go through `t()` (`lib/i18n/index.ts`). Russian lives in `lib/i18n/ru/partNN.ts`
+Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md](STRINGS.md). Russian lives in `lib/i18n/ru/partNN.ts`
 (the newest part takes new strings). Times follow the display zone
 (`stores/displayZone.svelte.ts`).
 

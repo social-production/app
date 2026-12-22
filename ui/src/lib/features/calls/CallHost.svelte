@@ -90,7 +90,7 @@
     <button class="call-pill" type="button" onclick={() => (minimized = false)}>
       <span class="pill-dot" aria-hidden="true"></span>
       <span class="pill-text">
-        <strong>{view.peerName || 'Call'}</strong>
+        <strong>{view.peerName || t('Call')}</strong>
         <span>{view.phase === 'active' ? elapsed : status}</span>
       </span>
       <span class="pill-return">{t('Tap to return')}</span>
@@ -132,7 +132,7 @@
         >
           {initials}
         </div>
-        <h2 id="call-title">{view.peerName || 'Someone'}</h2>
+        <h2 id="call-title">{view.peerName || t('Someone')}</h2>
         <p class="call-status" aria-live="polite">{t(status)}</p>
       </div>
 

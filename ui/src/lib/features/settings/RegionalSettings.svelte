@@ -34,7 +34,7 @@
   let radius = $state(readRegionRadius());
   let draftRadius = $state(DEFAULT_REGION_RADIUS);
   const radiusLabel = (v: string): string =>
-    radiusPresetOptions.find((o) => o.value === v)?.label ?? `${v} km`;
+    radiusPresetOptions.find((o) => o.value === v)?.label ?? t('{n} km', { n: v });
   $effect(() => {
     if (placeOpen) picked = null;
   });
@@ -93,7 +93,7 @@
   <div class="card stack flush">
     <SettingPanel
       label={t('Default location')}
-      value={place.displayLabel.trim() || 'Add'}
+      value={place.displayLabel.trim() || t('Add')}
       hint={t('Used for the Region feed and the map.')}
       bind:open={placeOpen}
     >
@@ -170,7 +170,7 @@
           </button>
         </div>
       {/snippet}
-      <p class="setting-hint">{place.displayLabel.trim() || 'No default location yet.'}</p>
+      <p class="setting-hint">{place.displayLabel.trim() || t('No default location yet.')}</p>
     </SettingPanel>
   </div>
   {#if message}<p class="status error" role="alert">{message}</p>{/if}

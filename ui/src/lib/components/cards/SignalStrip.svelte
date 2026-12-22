@@ -35,8 +35,15 @@
   const percent = $derived(total > 0 ? `${Math.round((shown.support / total) * 100)}%` : '—');
   const tooltip = $derived(
     total > 0
-      ? `${shown.support} support · ${shown.oppose} oppose · ${percent} support`
-      : `${shown.support} support · ${shown.oppose} oppose · no signals yet`,
+      ? t('{support} support · {oppose} oppose · {percent} support', {
+          support: shown.support,
+          oppose: shown.oppose,
+          percent,
+        })
+      : t('{support} support · {oppose} oppose · no signals yet', {
+          support: shown.support,
+          oppose: shown.oppose,
+        }),
   );
 
   async function click(stance: Stance, event: MouseEvent): Promise<void> {
@@ -68,7 +75,7 @@
   title={tooltip}
 >
   <button
-    aria-label={`Support · ${shown.support}`}
+    aria-label={`${t('Support')} · ${shown.support}`}
     aria-pressed={shown.mine === 'Demand'}
     class:active-support={shown.mine === 'Demand'}
     class="signal-button vote-button"
@@ -96,7 +103,7 @@
     aria-label={tooltip}>{percent}</span
   >
   <button
-    aria-label={`Oppose · ${shown.oppose}`}
+    aria-label={`${t('Oppose')} · ${shown.oppose}`}
     aria-pressed={shown.mine === 'Oppose'}
     class:active-oppose={shown.mine === 'Oppose'}
     class="signal-button vote-button"

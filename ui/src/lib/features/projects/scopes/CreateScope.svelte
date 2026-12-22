@@ -20,7 +20,8 @@
   let { kind }: { kind: ScopeKind } = $props();
 
   const channel = $derived(kind === 'channel');
-  const noun = $derived(channel ? t('Channel') : t('Community'));
+  const nameLabel = $derived(channel ? t('Channel name') : t('Community name'));
+  const handleLabel = $derived(channel ? t('Channel handle') : t('Community handle'));
   let name = $state('');
   let description = $state('');
   let openness = $state<'open' | 'invite_only'>('open');
@@ -29,11 +30,11 @@
   let submitting = $state(false);
   // The creator may add a picture and cover now, with no vote (ADR 0109), or leave the default.
   const art = new ScopeArt();
-  const check = $derived(checkHandle(name, `${noun} name`, kind));
+  const check = $derived(checkHandle(name, nameLabel, kind));
   const path = (slug: string) =>
     channel ? resolve('/channels/[slug]', { slug }) : resolve('/communities/[slug]', { slug });
   const missing = $derived(
-    [!check.ok && `${noun} handle`, !description.trim() && 'Description'].filter(
+    [!check.ok && handleLabel, !description.trim() && t('Description')].filter(
       (m): m is string => !!m,
     ),
   );
@@ -69,7 +70,7 @@
     : t(
         'A community is a social space that connects people to projects and discussion, without forcing every topic into one channel.',
       )}
-  steps={[{ id: 'basics', title: 'Basics' }]}
+  steps={[{ id: 'basics', title: t('Basics') }]}
   stepIndex={0}
   {missing}
   submitLabel={channel ? t('Create channel') : t('Create community')}
@@ -81,7 +82,7 @@
   <div class="form-stack">
     <ScopeSheetArt {kind} {art} canEdit />
     <label>
-      <RequiredLabel>{noun} handle</RequiredLabel>
+      <RequiredLabel>{handleLabel}</RequiredLabel>
       <span class="prefixed">
         {#if channel}<span class="prefix" aria-hidden="true">#</span>{/if}
         <input

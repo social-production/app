@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { fitText } from '#lib/components/actions/fitText.ts';
   import type { PhaseStep } from '#lib/domain/projects.ts';
 
@@ -15,6 +15,8 @@
 
   let { steps, current, selected, onSelect }: Props = $props();
 
+  // What a screen reader and the tooltip add to a phase's name.
+  const STATES = { complete: msg('complete'), current: msg('current'), future: msg('future') };
   const currentIndex = $derived(steps.findIndex((s) => s.id === current));
 </script>
 
@@ -30,11 +32,11 @@
       type="button"
       aria-current={state === 'current' ? 'step' : undefined}
       aria-pressed={selected === step.id}
-      aria-label={`${step.label} · ${state}`}
-      title={`${step.label} · ${state}`}
+      aria-label={`${t(step.label)} · ${t(STATES[state])}`}
+      title={`${t(step.label)} · ${t(STATES[state])}`}
       onclick={() => onSelect(step.id)}
     >
-      <span class="label" use:fitText={{ min: 9, text: step.label }}>{t(step.label)}</span>
+      <span class="label" use:fitText={{ min: 9, text: t(step.label) }}>{t(step.label)}</span>
     </button>
   {/each}
 </nav>

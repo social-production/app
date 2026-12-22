@@ -37,7 +37,7 @@ export function planLeadNotifications(
       title: t('Plan became leading'),
       body: event
         ? t('A vote passed and your event plan is now leading.')
-        : 'A vote passed and your plan is now leading.',
+        : t('A vote passed and your plan is now leading.'),
       lead: null,
       target: null,
       createdAt: c.at,

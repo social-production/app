@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import { placeOnMap } from '#lib/components/map/placeOnMap.ts';
   import type { Snippet } from 'svelte';
 
@@ -67,11 +68,11 @@
       <button
         class="cover-open"
         type="button"
-        aria-label={`View ${person.profile?.name || displayName(person)} cover photo`}
+        aria-label={t('View cover photo: {name}', { name: displayName(person) })}
         onclick={() => (shown = 'cover')}
       ></button>
     {/if}
-    {#if onCoverFile}{@render camera('Change cover photo', onCoverFile, 'cover-cam')}{/if}
+    {#if onCoverFile}{@render camera(t('Change cover photo'), onCoverFile, 'cover-cam')}{/if}
   </div>
   <div class="hero-topline">
     <div class="hero-main">
@@ -80,7 +81,7 @@
           <button
             class="avatar-open"
             type="button"
-            aria-label={`View ${person.profile?.name || displayName(person)} profile photo`}
+            aria-label={t('View profile photo: {name}', { name: displayName(person) })}
             onclick={() => (shown = 'photo')}
           >
             <AvatarBadge size="md" name={person.profile?.name ?? ''} {avatar} />
@@ -88,7 +89,7 @@
         {:else}
           <AvatarBadge size="md" name={person.profile?.name ?? ''} avatar={null} />
         {/if}
-        {#if onPhotoFile}{@render camera('Change profile photo', onPhotoFile, 'photo-cam')}{/if}
+        {#if onPhotoFile}{@render camera(t('Change profile photo'), onPhotoFile, 'photo-cam')}{/if}
         {#if aside}<div class="hero-aside">{@render aside()}</div>{/if}
         <div class="hero-copy">
           <div class="name-row">
@@ -132,7 +133,9 @@
 
 <PhotoViewer
   url={shown === 'cover' ? cover : photoUrl}
-  alt={`${person.profile?.name || displayName(person)} ${shown === 'cover' ? 'cover' : 'profile'} photo`}
+  alt={shown === 'cover'
+    ? t('Cover photo: {name}', { name: displayName(person) })
+    : t('Profile photo: {name}', { name: displayName(person) })}
   round={shown === 'photo'}
   onClose={() => (shown = null)}
 />

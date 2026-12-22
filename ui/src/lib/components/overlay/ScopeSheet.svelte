@@ -35,7 +35,7 @@
   const pictureOf = getContext<ScopePictureOf | undefined>(SCOPE_PICTURES);
 </script>
 
-<OverlaySheet {open} title="Channels & communities" rootClass="scope-sheet" {onClose}>
+<OverlaySheet {open} title={t('Channels & communities')} rootClass="scope-sheet" {onClose}>
   {#snippet toolbar()}
     <div class="sheet-search">
       <label class="sr-only" for="scope-sheet-search">{t('Search channels and communities')}</label>
@@ -60,7 +60,7 @@
             {#if icon}<ScopeGlyph {icon} size="md" imageUrl={pictureOf?.(tag.slug) ?? null} />{/if}
           </span>
           <span class="scope-copy">
-            <strong>{t(tag.label)}</strong>
+            <strong>{tag.label}</strong>
             <span>{t(tagKindLabel(tag))}</span>
           </span>
         </a>

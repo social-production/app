@@ -11,9 +11,10 @@ import type { SoftwareStage, SoftwareTally } from './software.ts';
 /** web-backend's per-kind limit. */
 const VOTE_LIMIT = 3;
 
-const tally = (t: { yes: number; no: number }): string => `${t.yes} yes / ${t.no} no`;
-const toCast = (t: SoftwareTally): boolean => t.status === 'Open' && !t.settled && !t.myVote;
-const grantLabel = (grant: boolean): string => (grant ? 'Grant' : 'Revoke');
+const tally = (v: { yes: number; no: number }): string =>
+  t('{yes} yes / {no} no', { yes: v.yes, no: v.no });
+const toCast = (v: SoftwareTally): boolean => v.status === 'Open' && !v.settled && !v.myVote;
+const grantLabel = (grant: boolean): string => (grant ? t('Grant') : t('Revoke'));
 
 function newest<T extends { createdAt: number }>(rows: T[]): T[] {
   return rows
@@ -85,7 +86,7 @@ function mergesNeeded(projects: RailProject[]): RailItem[] {
       voteQuery('pull_request_merge', r.id),
       `${t('Merge needed')} · ${r.title}`,
       r.createdAt,
-      'Record merge',
+      t('Record merge'),
     ),
   );
 }
@@ -102,7 +103,7 @@ function capabilityVotes(projects: RailProject[]): RailItem[] {
       c.id,
       'merge_capability',
       voteQuery('merge_capability', c.id),
-      `Merge capability · ${grantLabel(c.grant)} ${name ?? 'member'}`,
+      `${t('Merge capability')} · ${grantLabel(c.grant)} ${name ?? t('member')}`,
       c.createdAt,
       tally(c.tally),
     ),
@@ -216,7 +217,7 @@ export function softwareCasts(projects: RailProject[]): SoftwareCast[] {
         tally: c.tally,
         createdAt: c.createdAt,
         title: `${t('Merge capability')} · ${p.title}`,
-        meta: 'Merge capability',
+        meta: t('Merge capability'),
         outcome: tallyOutcome(c.tally),
       })),
       ...g.repositoryRequests.map((r) => ({
@@ -226,7 +227,7 @@ export function softwareCasts(projects: RailProject[]): SoftwareCast[] {
         tally: r.tally,
         createdAt: r.createdAt,
         title: `${t('Repository replacement')} · ${p.title}`,
-        meta: 'Repository replacement',
+        meta: t('Repository replacement'),
         outcome: tallyOutcome(r.tally),
       })),
     ];

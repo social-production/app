@@ -48,7 +48,7 @@
     try {
       await signInWithPasskey(() => {});
     } catch (e) {
-      error = `${explain(e)} You can always sign in with your recovery phrase.`;
+      error = `${explain(e)} ${t('You can always sign in with your recovery phrase.')}`;
     } finally {
       busy = false;
     }

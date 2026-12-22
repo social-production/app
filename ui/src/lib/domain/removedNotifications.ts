@@ -20,7 +20,7 @@ export function removedNotifications(
   if (moderation.state !== 'removed' || !report || !p.involved || !isProjectMode(p.mode)) {
     return [];
   }
-  const reason = report.reason === 'spam' ? 'spam' : 'serious harm';
+  const reason = report.reason === 'spam' ? t('spam') : t('serious harm');
   return [
     {
       id: `prj-removed:${report.id}`,
@@ -30,7 +30,7 @@ export function removedNotifications(
       projectMode: p.mode,
       actor: '',
       title: p.title,
-      body: t('This project was removed after a {reason} report.', { reason: t(reason) }),
+      body: t('This project was removed after a {reason} report.', { reason }),
       lead: null,
       target: { home: true },
       createdAt: report.createdAt,

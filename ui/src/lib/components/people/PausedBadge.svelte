@@ -6,7 +6,9 @@
   let { agent }: { agent: string | null | undefined } = $props();
 
   const paused = pausedAgents();
-  const explanation = "Paused: a community bot review found this account is a bot. It's read-only.";
+  const explanation = t(
+    "Paused: a community bot review found this account is a bot. It's read-only.",
+  );
 
   import '#lib/components/styles/paused.css';
 </script>

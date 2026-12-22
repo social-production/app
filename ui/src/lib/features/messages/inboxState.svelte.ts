@@ -108,7 +108,7 @@ export class InboxState {
   /** The list's preview line; a leave reads "<name> left the group." */
   preview(chat: ChatSummary): string {
     if (chat.last?.kind === 'system')
-      return `${this.names[chat.last.author] ?? '…'} left the group.`;
+      return t('{name} left the group.', { name: this.names[chat.last.author] ?? '…' });
     return chat.last?.preview ?? '';
   }
 

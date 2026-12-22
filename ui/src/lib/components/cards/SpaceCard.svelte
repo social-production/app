@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import type { ProjectCard as Card, Stance } from '#lib/domain/projects.ts';
 
@@ -23,7 +24,7 @@
   let { card, onSignal, context = null, pinned = false, blocked }: Props = $props();
 </script>
 
-<FoldedLine folded={!!blocked?.has(card.creator)} label="1 post from someone you blocked">
+<FoldedLine folded={!!blocked?.has(card.creator)} label={t('1 post from someone you blocked')}>
   {#if card.mode === 'help-request'}
     <HelpRequestCard {card} {onSignal} {context} />
   {:else if card.mode === 'thread'}

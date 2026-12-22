@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { scheduleSummary } from '#lib/domain/eventSchedule.ts';
   import { SOFTWARE_LICENSE_LABEL } from '#lib/domain/policy.ts';
   import type { PlanForm, PlanStep, PlanStepType } from '#lib/domain/planForm.ts';
@@ -25,7 +25,7 @@
     has('distribution-location') ? 'distribution-location' : 'location',
   );
   const requests = $derived(
-    REQUEST_MODES.find((m) => m.value === form.requests)?.label ?? 'No requests for now',
+    REQUEST_MODES.find((m) => m.value === form.requests)?.label ?? t('No requests for now'),
   );
 </script>
 
@@ -38,23 +38,27 @@
 {/snippet}
 
 <div class="plan-rev">
-  {@render row('Title', form.title, 'plan-overview')}
-  {#if has('schedule-mode')}{@render row('When', scheduleSummary(form), 'schedule-mode')}{/if}
+  {@render row(t('Title'), form.title, 'plan-overview')}
+  {#if has('schedule-mode')}{@render row(t('When'), scheduleSummary(form), 'schedule-mode')}{/if}
   {#if (has('location') || has('distribution-location')) && form.location}
-    {@render row('Where', form.location, placeStep)}
+    {@render row(t('Where'), form.location, placeStep)}
   {/if}
   {#if has('distribution-location') && form.recipients.trim()}
-    {@render row('Recipients', form.recipients, 'distribution-location')}
+    {@render row(t('Recipients'), form.recipients, 'distribution-location')}
   {/if}
   {#if has('repository') && form.repositoryUrl}
-    {@render row('Repository', `${form.repositoryUrl} · ${SOFTWARE_LICENSE_LABEL}`, 'repository')}
+    {@render row(
+      msg('Repository'),
+      `${form.repositoryUrl} · ${SOFTWARE_LICENSE_LABEL}`,
+      'repository',
+    )}
   {/if}
   {#if has('distribution-rule')}
-    {@render row('How it’s shared', shareSummary(form.share), 'distribution-rule')}
+    {@render row(t('How it’s shared'), shareSummary(form.share), 'distribution-rule')}
   {/if}
-  {#if has('requests')}{@render row('Requests', t(requests), 'requests')}{/if}
-  {@render row('Support it answers', form.demandNote, 'demand-note')}
-  {@render row('Stages', stagesSummary(form.stages), 'stages')}
+  {#if has('requests')}{@render row(t('Requests'), t(requests), 'requests')}{/if}
+  {@render row(t('Support it answers'), form.demandNote, 'demand-note')}
+  {@render row(t('Stages'), stagesSummary(form.stages), 'stages')}
 </div>
 <p class="plan-rev-note">
   {t(

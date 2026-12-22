@@ -133,8 +133,8 @@
     <span class="agenda-main">
       <strong>{a.title}</strong>
       <span
-        >{#if until}Until {until} ·{/if}
-        {place || 'Place to be confirmed'}{#if p.history}
+        >{#if until}{t('Until {date}', { date: until })} ·{/if}
+        {place || t('Place to be confirmed')}{#if p.history}
           · {p.history.rating}{/if}</span
       >
     </span>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import ShareUserMenu from '#lib/components/overlay/ShareUserMenu.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
   import { isEvent } from '#lib/domain/projects.ts';
@@ -19,7 +19,7 @@
    * Share is always on the dock; anyone signed in may send it (owner, 2026-11-24). Private
    * events: organizers only, as "Invite to event" (an invite to accept, no Create post).
    */
-  let { detail, label = 'Share' }: { detail: DetailState; label?: string } = $props();
+  let { detail, label = t('Share') }: { detail: DetailState; label?: string } = $props();
 
   const project = $derived(detail.project);
   const event = $derived(isEvent(project?.charter?.mode));
@@ -57,7 +57,7 @@
     buttonLabel={label}
     copyLinkUrl={url}
     shareTitle={title}
-    kindLabel={event ? 'Event' : 'Project'}
+    kindLabel={event ? msg('Event') : t('Project')}
     searchContacts={search}
     submitShare={send}
     createPost={isPrivate ? null : createPost}

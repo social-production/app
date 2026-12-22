@@ -19,12 +19,12 @@
   const when = $derived(plan.schedule ? scheduleLine(plan.schedule, zoneOf) : '');
   const facts = $derived(
     [
-      plan.subtype ? ['Type', SUBTYPE_LABELS[plan.subtype]] : null,
-      plan.subtype === 'software' ? ['Licence', SOFTWARE_LICENSE_LABEL] : null,
+      plan.subtype ? [t('Type'), SUBTYPE_LABELS[plan.subtype]] : null,
+      plan.subtype === 'software' ? [t('Licence'), SOFTWARE_LICENSE_LABEL] : null,
       plan.requests
-        ? ['Takes requests', REQUEST_MODES.find((m) => m.value === plan.requests)?.label ?? '']
+        ? [t('Takes requests'), REQUEST_MODES.find((m) => m.value === plan.requests)?.label ?? '']
         : null,
-      plan.recipients ? ['Recipients', plan.recipients] : null,
+      plan.recipients ? [t('Recipients'), plan.recipients] : null,
     ].filter((f): f is [string, string] => f !== null),
   );
 

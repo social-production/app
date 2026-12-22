@@ -25,7 +25,9 @@
 
   // No votes yet reads as a dash, not 0%.
   const percent = $derived(upvotes + downvotes > 0 ? `${Math.round(approval)}%` : '—');
-  const tooltip = $derived(`${upvotes} support · ${downvotes} oppose · ${percent}`);
+  const tooltip = $derived(
+    `${t('{support} support · {oppose} oppose', { support: upvotes, oppose: downvotes })} · ${percent}`,
+  );
 
   function vote(value: 'up' | 'down', event: MouseEvent): void {
     event.stopPropagation();
@@ -36,7 +38,7 @@
 <span class="feedback-strip">
   <span class="vote-strip signal-strip" class:disabled class:docked title={tooltip}>
     <button
-      aria-label={`Support · ${upvotes}`}
+      aria-label={`${t('Support')} · ${upvotes}`}
       aria-pressed={mine === 'up'}
       class="signal-button vote-button"
       class:active-support={mine === 'up'}
@@ -52,7 +54,7 @@
     </button>
     <span class="signal-percent" aria-label={tooltip}>{percent}</span>
     <button
-      aria-label={`Oppose · ${downvotes}`}
+      aria-label={`${t('Oppose')} · ${downvotes}`}
       aria-pressed={mine === 'down'}
       class="signal-button vote-button"
       class:active-oppose={mine === 'down'}

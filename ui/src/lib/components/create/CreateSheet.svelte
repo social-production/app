@@ -122,7 +122,7 @@
   {/snippet}
   {#snippet subtitle()}
     {#if stepped}<p class="sheet-description step-count">
-        Step {p.stepIndex + 1} of {p.steps.length}
+        {t('Step {n} of {total}', { n: p.stepIndex + 1, total: p.steps.length })}
       </p>{/if}
   {/snippet}
   {#snippet toolbar()}

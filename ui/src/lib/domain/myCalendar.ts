@@ -4,6 +4,7 @@
  * asked, public things near you. Days are wall-clock days in the Display timezone (`zone.ts`).
  * Times here are milliseconds.
  */
+import { t } from '#lib/i18n/index.ts';
 import type { Activity } from './activities.ts';
 import type { LoanItem } from './loans.ts';
 import { wall } from './zone.ts';
@@ -53,8 +54,8 @@ export function sessionItems(spaces: CalSpace[]): CalItem[] {
           id: a.id,
           kind: help ? 'request' : going ? 'going' : 'project',
           title: a.title,
-          kicker: going ? s.title : `${s.title} · not signed up`,
-          line: a.place.trim() || (a.online ? 'Online' : ''),
+          kicker: going ? s.title : `${s.title} · ${t('not signed up')}`,
+          line: a.place.trim() || (a.online ? t('Online') : ''),
           startsAt: ms(a.startsAt),
           endsAt: ms(a.endsAt),
           allDay: false,
@@ -71,12 +72,14 @@ export function loanItems(loans: LoanItem[]): CalItem[] {
   return loans
     .filter((l) => l.status === 'passed' && l.state !== 'returned' && l.state !== 'written_off')
     .flatMap((l) => {
-      const where = l.forSpace ? `for ${l.forSpace}` : 'for you';
+      const where = l.forSpace ? t('for {name}', { name: t(l.forSpace) }) : t('for you');
       const pick: CalItem = {
         id: `${l.request}:from`,
         kind: 'commons',
-        title: l.useUp ? `Collect ${l.assetName}` : `Pick up ${l.assetName}`,
-        kicker: 'Commons · pick up',
+        title: l.useUp
+          ? t('Collect {name}', { name: l.assetName })
+          : t('Pick up {name}', { name: l.assetName }),
+        kicker: t('Commons · pick up'),
         line: where,
         startsAt: ms(l.from),
         endsAt: null,
@@ -89,8 +92,8 @@ export function loanItems(loans: LoanItem[]): CalItem[] {
         {
           ...pick,
           id: `${l.request}:until`,
-          title: `Return ${l.assetName}`,
-          kicker: l.state === 'overdue' ? 'Commons · overdue' : 'Commons · return by',
+          title: t('Return {name}', { name: l.assetName }),
+          kicker: l.state === 'overdue' ? t('Commons · overdue') : t('Commons · return by'),
           startsAt: ms(l.until),
         },
       ];

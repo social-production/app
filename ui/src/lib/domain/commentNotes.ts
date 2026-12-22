@@ -1,3 +1,4 @@
+import { msg, t } from '#lib/i18n/index.ts';
 import type { VoteDirection } from './discussions.ts';
 import type { CharterMode } from './projects.ts';
 
@@ -68,13 +69,13 @@ export const inChat = (mode: CharterMode): boolean => mode !== 'thread' && mode 
 /** The type word on the quoted card. */
 export function spaceKind(mode: CharterMode): string {
   const words: Partial<Record<CharterMode, string>> = {
-    thread: 'Thread',
-    post: 'Post',
-    event: 'Event',
-    'help-request': 'Request',
-    proposal: 'Proposal',
-    channel: 'Channel',
-    community: 'Community',
+    thread: msg('Thread'),
+    post: msg('Post'),
+    event: msg('Event'),
+    'help-request': msg('Request'),
+    proposal: msg('Proposal'),
+    channel: t('Channel'),
+    community: t('Community'),
   };
-  return words[mode] ?? 'Project';
+  return words[mode] ?? t('Project');
 }

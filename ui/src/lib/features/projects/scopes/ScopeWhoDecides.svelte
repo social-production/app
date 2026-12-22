@@ -47,7 +47,7 @@
 
   async function addOrganizer(): Promise<void> {
     if (!organizerTarget) return;
-    if (await gov.addOrganizer(organizerTarget.agent)) onChanged('Organizer added');
+    if (await gov.addOrganizer(organizerTarget.agent)) onChanged(t('Organizer added'));
     organizerDraft = '';
   }
 
@@ -64,7 +64,7 @@
   <h3>{t('Who decides')}</h3>
   <p>
     {organized
-      ? `Organizers: ${organizerNames.join(', ') || 'none'}`
+      ? t('Organizers: {names}', { names: organizerNames.join(', ') || t('none') })
       : t('Collaborative: all members vote on changes.')}
   </p>
 

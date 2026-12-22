@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { ChatMessage } from './chat.ts';
 
 /** web's utils/share.ts and web-backend's content/shares.py, without the browser parts. */
@@ -15,7 +16,7 @@ export function shareTargets(input: ShareInput): { id: string; label: string; hr
   return [
     { id: 'whatsapp', label: 'WhatsApp', href: `https://wa.me/?text=${both}` },
     { id: 'telegram', label: 'Telegram', href: `https://t.me/share/url?url=${url}&text=${text}` },
-    { id: 'email', label: 'Email', href: `mailto:?subject=${text}&body=${both}` },
+    { id: 'email', label: t('Email'), href: `mailto:?subject=${text}&body=${both}` },
     { id: 'x', label: 'X', href: `https://x.com/intent/post?url=${url}&text=${text}` },
     {
       id: 'facebook',
@@ -29,6 +30,7 @@ export function shareTargets(input: ShareInput): { id: string; label: string; hr
 export function shareMessage(kindLabel: string, title: string, href: string): string {
   // Requests were "help requests" (owner, 2026-11-25); the kind's key keeps the old name.
   const shown = kindLabel === 'help request' ? 'request' : kindLabel;
+  // i18n-sent: `sharedSpace` below reads it back, whatever language either person uses.
   return `Shared a ${shown}: ${title}\nOpen ${shown}: ${href}`;
 }
 
@@ -61,11 +63,19 @@ export function sharedSpace(
     : null;
 }
 
+const SHARED_WITH_YOU: Record<SharedLabel, string> = {
+  project: t('A project was shared with you.'),
+  event: t('An event was shared with you.'),
+  'help request': t('A request was shared with you.'),
+  thread: t('A thread was shared with you.'),
+  post: t('A post was shared with you.'),
+};
+
 /** shares.py's notification bodies: projects and events name themselves. */
 function shareBody(label: SharedLabel, title: string): string {
   return label === 'project' || label === 'event'
-    ? `${title} was shared with you.`
-    : `A ${label === 'help request' ? 'request' : label} was shared with you.`;
+    ? t('{title} was shared with you.', { title })
+    : SHARED_WITH_YOU[label];
 }
 
 /**

@@ -25,7 +25,10 @@
 
 <div class="scale dots-scale">
   <div
-    aria-label={`${leftLabel} to ${rightLabel}. Tap a number from 1 to 10.`}
+    aria-label={t('{from} to {to}. Tap a number from 1 to 10.', {
+      from: t(leftLabel),
+      to: t(rightLabel),
+    })}
     class="dots"
     role="group"
   >

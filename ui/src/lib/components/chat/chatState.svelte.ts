@@ -83,7 +83,7 @@ export class ChatState {
       replyToId: quote?.id ?? null,
       replyAuthor: quote ? this.nameOf(quote.author) : null,
       // web keeps a deleted original's place as "Deleted message".
-      replyPreview: quote ? (quote.deleted ? 'Deleted message' : quote.preview) : null,
+      replyPreview: quote ? (quote.deleted ? t('Deleted message') : quote.preview) : null,
       kind: m.kind ?? 'text',
       edited: m.edited ?? false,
       pinned: m.pinned ?? false,
@@ -124,7 +124,7 @@ export class ChatState {
     const known = this.files.get(key);
     if (known) return known;
     const loading = (async () => {
-      if (!this.source.file) throw new Error('No files here');
+      if (!this.source.file) throw new Error(t('No files here'));
       return URL.createObjectURL(await this.source.file(a));
     })();
     this.files.set(key, loading);
@@ -210,7 +210,7 @@ export class ChatState {
     try {
       await this.source.edit?.(id, body);
     } catch (e) {
-      this.error = this.source.explain(e) || 'Could not edit message';
+      this.error = this.source.explain(e) || t('Could not edit message');
       throw e;
     }
     await this.refresh();
@@ -222,7 +222,7 @@ export class ChatState {
     try {
       await this.source.pin?.(id, !pinned);
     } catch (e) {
-      this.error = this.source.explain(e) || 'Could not update the pin';
+      this.error = this.source.explain(e) || t('Could not update the pin');
     }
     await this.refresh();
   }

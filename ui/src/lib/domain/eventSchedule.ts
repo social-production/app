@@ -189,7 +189,7 @@ export function scheduleSummary(f: ScheduleForm): string {
   if (f.scheduleMode === 'any-day' || f.scheduleMode === 'weekly') return meetupSummary(f);
   const days =
     f.scheduleMode === 'range'
-      ? `${f.rangeStartDate || '—'} to ${f.rangeEndDate || '—'}`
+      ? t('{from} to {to}', { from: f.rangeStartDate || '—', to: f.rangeEndDate || '—' })
       : f.scheduledDate || '—';
   return `${days} · ${f.startTime || '—'} – ${f.finishTime || '—'}`;
 }

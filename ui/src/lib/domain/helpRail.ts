@@ -28,7 +28,9 @@ const preview = (text: string): string => {
 
 /** web's `_help_request_role_summaries` label: places are the roles' limits ("any" adds none). */
 export function helpCountLabel(signed: number, needed: number): string {
-  return needed > 0 ? `${signed} signed up · ${needed} needed` : `${signed} signed up`;
+  return needed > 0
+    ? t('{n} signed up · {needed} needed', { n: signed, needed })
+    : t('{n} signed up', { n: signed });
 }
 
 const neededOf = (a: Activity): number => a.roles.reduce((n, r) => n + (r.maximum ?? 0), 0);

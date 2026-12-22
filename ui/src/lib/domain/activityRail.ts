@@ -121,7 +121,9 @@ export const linkKind = (l: RailLink): RailVoteKind => (l.sever ? 'link_sever' :
 export function signupLabel(a: Activity): string {
   const signed = committedOf(a);
   const needed = Math.max(0, minimumOf(a) - signed);
-  return needed > 0 ? `${signed} signed up · ${needed} needed` : `${signed} signed up`;
+  return needed > 0
+    ? t('{n} signed up · {needed} needed', { n: signed, needed })
+    : t('{n} signed up', { n: signed });
 }
 
 /** The rail's open cards: upcoming activities, then votes you haven't cast. */
@@ -142,7 +144,7 @@ function upcomingActivities(projects: RailProject[], now: number): RailItem[] {
       kind: 'project' as const,
       title: a.title,
       query: activityQuery(a.id),
-      meta: a.place.trim() || (a.online ? 'Online' : ''),
+      meta: a.place.trim() || (a.online ? t('Online') : ''),
       createdAt: a.startsAt,
       countLabel: signupLabel(a),
       spaceTitle: p.title,
@@ -151,7 +153,8 @@ function upcomingActivities(projects: RailProject[], now: number): RailItem[] {
     }));
 }
 
-const tally = (t: { yes: number; no: number }): string => `${t.yes} yes / ${t.no} no`;
+const tally = (v: { yes: number; no: number }): string =>
+  t('{yes} yes / {no} no', { yes: v.yes, no: v.no });
 
 const progressOf = (v: { yes: number; no: number; neutral: number; required: number }) => ({
   votes: v.yes + v.no + v.neutral,
@@ -182,10 +185,10 @@ function votesToCast(projects: RailProject[]): RailItem[] {
     ),
   ).map(({ p, x }) => planItem(p, x));
   const updates = pick(projects.flatMap((p) => open(p, 'Update'))).map(({ p, v }) =>
-    proposalItem(p, v, 'update', p.title, 'Update request'),
+    proposalItem(p, v, 'update', p.title, t('Update request')),
   );
   const edits = pick(projects.flatMap((p) => open(p, 'Edit'))).map(({ p, v }) =>
-    proposalItem(p, v, 'edit', p.title, 'Edit request'),
+    proposalItem(p, v, 'edit', p.title, t('Edit request')),
   );
   const all = [
     ...phases,

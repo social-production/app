@@ -49,7 +49,7 @@
   const distance = $derived(
     item.distanceKm < 1
       ? `${Math.round(item.distanceKm * 1000)} m`
-      : `${item.distanceKm.toFixed(1)} km`,
+      : t('{n} km', { n: item.distanceKm.toFixed(1) }),
   );
   const line = $derived(
     [t(KIND_LABELS[kind]), channel, approximate ? t('about here') : distance]

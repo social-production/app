@@ -76,7 +76,9 @@
   {#if expanded}
     <div id={detailsId} class="card-body">
       {@render children()}
-      <a class="open-button" href={resolve('/projects/[id]', { id: projectId })}>Open {title}</a>
+      <a class="open-button" href={resolve('/projects/[id]', { id: projectId })}
+        >{t('Open {title}', { title })}</a
+      >
     </div>
   {/if}
 </article>

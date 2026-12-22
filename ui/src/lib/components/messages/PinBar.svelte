@@ -36,11 +36,13 @@
       }}
     >
       <strong>{t('Pinned message')}{pins.length > 1 ? ` #${pins.length - index}` : ''}</strong>
-      <span>{current.preview || 'Photo or file'}</span>
+      <span>{current.preview || t('Photo or file')}</span>
     </button>
     {#if canUnpin}
       <button
-        aria-label={`Unpin ${current.preview || 'message'}`}
+        aria-label={current.preview
+          ? t('Unpin {title}', { title: current.preview })
+          : t('Unpin message')}
         title={t('Unpin')}
         class="pin-remove"
         type="button"

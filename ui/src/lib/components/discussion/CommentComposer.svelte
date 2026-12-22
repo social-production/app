@@ -32,9 +32,9 @@
 
   let {
     value = $bindable(''),
-    placeholder = 'Add a comment',
-    submitLabel = 'Post comment',
-    signInMessage = 'Sign in to comment.',
+    placeholder = t('Add a comment'),
+    submitLabel = t('Post comment'),
+    signInMessage = t('Sign in to comment.'),
     signedIn,
     onSignIn,
     onSubmit,

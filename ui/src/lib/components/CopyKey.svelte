@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  let { value, label = 'Copy my key' }: { value: string; label?: string } = $props();
+  let { value, label = t('Copy my key') }: { value: string; label?: string } = $props();
 
   let copied = $state(false);
 

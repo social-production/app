@@ -50,7 +50,7 @@
   {@render row(t('Name'), form.title || '—', 'when')}
   {@render row(t('When'), when, 'when')}
   {@render row(t('Where'), placeSummary(form) || '—', 'where')}
-  {#if stageLabel}{@render row(t('Part of'), t(stageLabel), 'where')}{/if}
+  {#if stageLabel}{@render row(t('Part of'), stageLabel, 'where')}{/if}
   {@render row(t('Who'), who, 'who')}
 </div>
 <label class="activity-field">

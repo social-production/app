@@ -73,7 +73,7 @@ export async function profileCode(
   if (src) URL.revokeObjectURL(src);
   const [canvas, ctx] = canvasOf(W, H);
   fillRound(ctx, [0, 0, W, H], 64, '#ffffff');
-  drawFace(ctx, picture, name || 'Unnamed');
+  drawFace(ctx, picture, name || t('Unnamed'));
   drawQrPanel(ctx, qrMatrix(url), [120, 270, 660], logo, 0, 0);
   ctx.fillStyle = SOFT_INK;
   ctx.font = font(700, 34);

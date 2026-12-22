@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, plural, t } from '#lib/i18n/index.ts';
+  import { locale, msg, plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { bodyParts, formatByteSize } from '#lib/components/chat/chatFormat.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -54,7 +54,9 @@
   });
 
   const tabs = $derived(
-    group ? ['Members', 'Media', 'Files', 'Links'] : ['Media', 'Files', 'Links', 'Groups'],
+    group
+      ? [msg('Members'), msg('Media'), msg('Files'), msg('Links')]
+      : [msg('Media'), msg('Files'), msg('Links'), t('Groups')],
   );
   let picked = $state<string | null>(null);
   const tab = $derived(picked ?? tabs[0]);
@@ -109,7 +111,7 @@
   >
 {/snippet}
 
-<section class="chat-about" aria-label={`About ${p.title}`}>
+<section class="chat-about" aria-label={t('About {title}', { title: p.title })}>
   <div class="about-top">
     <button class="about-round" type="button" aria-label={t('Back to the chat')} onclick={p.onBack}>
       <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"
@@ -148,7 +150,11 @@
             p.space.subtype === 'meetup' ? KIND_LABELS.meetup : spaceKind(p.space.mode),
           )} ·
           {plural(p.chat.members.length, '{n} member', '{n} members')}
-        {:else if group}{p.chat.members.length} members{#if p.chat.manager === p.me}
+        {:else if group}{plural(
+            p.chat.members.length,
+            '{n} member',
+            '{n} members',
+          )}{#if p.chat.manager === p.me}
             {t('· you manage it')}{/if}
         {:else if person}{t(standingLabel(person))}{#if person.profile?.home_area}
             · {person.profile.home_area}{/if}{/if}
@@ -159,14 +165,14 @@
             <a class="about-tile" href={p.space.href}><ToolbarIcon name="doc" />{t('Page')}</a>
           {/if}
         {:else if group}
-          {@render tile('pencil', p.chat.manager === p.me ? 'Edit' : 'Info', p.onEditGroup)}
+          {@render tile('pencil', p.chat.manager === p.me ? msg('Edit') : t('Info'), p.onEditGroup)}
         {:else}
-          {@render tile('phone', 'Call', p.onCall)}
+          {@render tile('phone', t('Call'), p.onCall)}
         {/if}
-        {@render tile(p.chat.muted ? 'bell' : 'mute', p.chat.muted ? 'Unmute' : 'Mute', () =>
+        {@render tile(p.chat.muted ? 'bell' : 'mute', p.chat.muted ? t('Unmute') : t('Mute'), () =>
           p.onPrefs({ muted: !p.chat.muted }),
         )}
-        {@render tile('pin', p.chat.pinned ? 'Unpin' : 'Pin', () =>
+        {@render tile('pin', p.chat.pinned ? t('Unpin') : t('Pin'), () =>
           p.onPrefs({ pinned: !p.chat.pinned }),
         )}
         {#if partner}
@@ -214,7 +220,7 @@
         {#each photos as { line, a }, i (i)}
           <button
             type="button"
-            aria-label={`Show ${a.name} in the chat`}
+            aria-label={t('Show {name} in the chat', { name: a.name })}
             onclick={() => p.onJump(line.id)}
           >
             <img alt={a.name} use:photoSrc={a} />
@@ -254,7 +260,9 @@
       {#each p.groups as g (g.id)}
         <button class="about-row" type="button" onclick={() => p.onOpenChat(g.id)}>
           <AvatarBadge size="md" name={g.title} />
-          <span class="about-row-copy"><b>{g.title}</b><span>{g.count} members</span></span>
+          <span class="about-row-copy"
+            ><b>{g.title}</b><span>{plural(g.count, '{n} member', '{n} members')}</span></span
+          >
         </button>
       {/each}
     {/if}

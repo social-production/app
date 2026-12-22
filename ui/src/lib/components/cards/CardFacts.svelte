@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import { placeOnMap } from '#lib/components/map/placeOnMap.ts';
   import { implementedLabel } from '#lib/domain/eventSchedule.ts';
   import { shortPlace } from '#lib/domain/shortPlace.ts';
@@ -40,7 +41,7 @@
   <div class="card-facts">
     {#if when && whenHref}
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- a built /calendar address -->
-      <a class="card-when date-to-calendar" href={whenHref} title="Show in my calendar">
+      <a class="card-when date-to-calendar" href={whenHref} title={t('Show in my calendar')}>
         <svg aria-hidden="true" viewBox="0 0 24 24"
           ><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 9h16M8 3v4M16 3v4" /></svg
         >
@@ -59,7 +60,7 @@
         class="card-place"
         href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(where)}`}
         rel="noopener noreferrer"
-        title={`${where} · Show on the map`}
+        title={`${where} · ${t('Show on the map')}`}
         onclick={show}
       >
         <svg aria-hidden="true" viewBox="0 0 24 24"

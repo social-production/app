@@ -51,15 +51,16 @@
   });
 
   const modes: { value: Mode; label: string }[] = [
-    { value: 'light', label: 'Light' },
-    { value: 'slice', label: 'A slice' },
-    { value: 'everything', label: 'Everything' },
+    { value: 'light', label: t('Light') },
+    { value: 'slice', label: t('A slice') },
+    { value: 'everything', label: t('Everything') },
   ];
   const about: Record<Mode, string> = {
-    light: 'Light: only your own data. This desktop asks other nodes for the rest.',
-    slice: 'A slice: your own data and a share of every public space, sized automatically.',
-    everything:
+    light: t('Light: only your own data. This desktop asks other nodes for the rest.'),
+    slice: t('A slice: your own data and a share of every public space, sized automatically.'),
+    everything: t(
       'Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop.',
+    ),
   };
   const limitBytes = $derived(limit * 1024 ** 3);
   const used = $derived(device ? Math.min(100, (device.heldBytes / limitBytes) * 100) : 0);
@@ -93,7 +94,10 @@
     </div>
     <div class="net-meter" aria-hidden="true"><i style={`width: ${used}%`}></i></div>
     <p>
-      {t('{used} of {limit} limit', { used: bytesLabel(device.heldBytes), limit: `${limit} GB` })}
+      {t('{used} of {limit} limit', {
+        used: bytesLabel(device.heldBytes),
+        limit: t('{n} GB', { n: limit }),
+      })}
     </p>
 
     <h3>{t('How much this desktop holds')}</h3>
@@ -110,7 +114,7 @@
     <p>{t(about[mode])}</p>
 
     <label class="net-limit">
-      <span>{t('Use at most')} <b>{limit} GB</b></span>
+      <span>{t('Use at most')} <b>{t('{n} GB', { n: limit })}</b></span>
       <input type="range" min="1" max="200" step="1" bind:value={limit} disabled={device.fixed} />
     </label>
     <p>{t('Your own data and spaces you joined are always kept, whatever the limit.')}</p>

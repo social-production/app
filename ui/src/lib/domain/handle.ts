@@ -11,8 +11,9 @@ export const USERNAME_MAX = 32;
 /** Letters, marks and numbers in any script, words joined by one space or one of - _ ' ’ .
  * (a mark may be followed by a space: "J. Smith"); a letter or number first, no mark last. */
 const PATTERN = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:(?:[-_'’.] ?| )[\p{L}\p{M}\p{N}]+)*$/u;
-const RULE =
-  "Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - _ ' . between words. Start and end with a letter or number.";
+const RULE = t(
+  "Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - _ ' . between words. Start and end with a letter or number.",
+);
 
 /** How a name is stored: one form for accented letters (so "é" typed two ways is one name),
  * without the spaces around it. */

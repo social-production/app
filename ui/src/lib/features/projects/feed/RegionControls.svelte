@@ -85,7 +85,7 @@
           <button
             type="button"
             onmousedown={(e) => e.preventDefault()}
-            onclick={() => void region.select(place)}>{t(place.displayLabel)}</button
+            onclick={() => void region.select(place)}>{place.displayLabel}</button
           >
         </li>
       {/each}
@@ -112,8 +112,8 @@
     value={region.order}
     ariaLabel={t('Order')}
     options={[
-      { value: 'nearest', label: 'Nearest' },
-      { value: 'soonest', label: 'Soonest' },
+      { value: 'nearest', label: t('Nearest') },
+      { value: 'soonest', label: t('Soonest') },
     ]}
     onChange={(v) => {
       region.order = v;

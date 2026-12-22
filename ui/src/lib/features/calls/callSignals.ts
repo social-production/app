@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { CallEnvelope } from '#lib/domain/calls.ts';
 
 import { isLive, type CallSession } from './callSession.svelte.ts';
@@ -47,7 +48,7 @@ function invited(session: CallSession, envelope: CallEnvelope): void {
     'ringing',
     envelope.callId,
     envelope.conversationId,
-    envelope.fromUsername || 'Someone',
+    envelope.fromUsername || t('Someone'),
   );
   session.send('ringing');
 }

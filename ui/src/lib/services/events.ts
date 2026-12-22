@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { inviteNotice } from './pushNotices.ts';
 import type { EventSchedule } from '#lib/domain/eventSchedule.ts';
 import type { Plan } from '#lib/domain/plans.ts';
@@ -36,6 +37,7 @@ export interface EventDraft {
   plan: Plan | null;
 }
 
+// i18n-sent: goes to the people invited.
 const READY = 'The organizers are ready.';
 
 /** Tell `to` about a private event through their inbox (ADR 0061, as chats do, ADR 0043),
@@ -60,7 +62,7 @@ export async function createEvent(d: EventDraft): Promise<string> {
   const cell = await projectCell(seed, d.charter.title);
   const community = d.audience === 'private_community' ? d.community : null;
   if (d.audience === 'private_community' && !community) {
-    throw new Error('Choose one private community.');
+    throw new Error(t('Choose one private community.'));
   }
   const tags = community ? [scopeTag('community', community.slug)] : d.charter.tags;
   await callCell<ActionHash>(cell, 'project', 'create_charter', charterOut({ ...d.charter, tags }));

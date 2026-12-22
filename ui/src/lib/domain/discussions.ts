@@ -1,3 +1,4 @@
+import { msg } from '#lib/i18n/index.ts';
 import type { Stance } from './projects.ts';
 import type { ChatAttachment, ChatMessage } from './chat.ts';
 import type { Moderation } from './moderation.ts';
@@ -119,7 +120,7 @@ export function countComments(list: DiscussionComment[]): number {
 /** A post's charter title (posts show none): its first line, cut to 80 characters. */
 export function postTitle(body: string): string {
   const line = body.trim().split('\n')[0]?.trim() ?? '';
-  return [...line].slice(0, 80).join('') || 'Post';
+  return [...line].slice(0, 80).join('') || msg('Post');
 }
 
 /** A comment's vote as the feed rows' VoteStrip shows it (owner, 2026-11-24). */

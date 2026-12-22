@@ -156,8 +156,8 @@
         value={kind}
         ariaLabel={t('After you use it')}
         options={[
-          { value: 'lend', label: 'Lend · it returns' },
-          { value: 'use', label: 'Used up' },
+          { value: 'lend', label: t('Lend · it returns') },
+          { value: 'use', label: t('Used up') },
         ]}
         onChange={(v) => (kind = v)}
       />

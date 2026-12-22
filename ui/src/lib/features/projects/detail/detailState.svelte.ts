@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import {
   isPhaseChange,
   type Proposal,
@@ -6,6 +7,7 @@ import {
 } from '#lib/domain/governance.ts';
 import type { Person } from '#lib/domain/people.ts';
 import type { Plan, PlanBoard, PlanRating } from '#lib/domain/plans.ts';
+import { stageName } from '#lib/domain/phaseCopy.ts';
 import { charterEdit, type CharterDraft, type Project, type Stance } from '#lib/domain/projects.ts';
 import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
@@ -90,7 +92,7 @@ export class DetailState {
     return this.proposals.filter((p) => p.canChallenge);
   }
 
-  phaseLabel = (id: string): string => this.project?.phases.find((p) => p.id === id)?.label ?? id;
+  phaseLabel = (id: string): string => t(stageName(this.project, id));
 
   /** First load (a new project may take seconds to arrive); a page seen before shows at once. */
   async open(): Promise<void> {
@@ -169,10 +171,10 @@ export class DetailState {
 
   private async loadNames(agents: string[], known: Person[]): Promise<void> {
     const names: Record<string, string> = { ...this.names };
-    for (const p of known) names[p.agent] = p.profile?.name ?? 'Unnamed';
+    for (const p of known) names[p.agent] = p.profile?.name ?? t('Unnamed');
     const missing = agents.filter((a, i) => agents.indexOf(a) === i && !(a in names));
     for (const p of await Promise.all(missing.map(getPerson)))
-      names[p.agent] = p.profile?.name ?? 'Unnamed';
+      names[p.agent] = p.profile?.name ?? t('Unnamed');
     this.names = names;
   }
 
@@ -191,9 +193,8 @@ export class DetailState {
 
   /** Guests see web's sign-in notice; the strip rolls back. */
   async signal(next: Stance | null): Promise<void> {
-    if (!requireViewer('Sign in to support this project.')) {
-      throw new Error('Sign in to support this project.');
-    }
+    const ask = t('Sign in to support this project.');
+    if (!requireViewer(ask)) throw new Error(ask);
     await setSignal(this.id, next);
     if (this.project) [this.project, this.#held] = withSignal(this.project, next);
   }
@@ -211,7 +212,7 @@ export class DetailState {
     const edit = charterEdit(draft, c);
     const same = !edit.title && !edit.description && !edit.location && !edit.picture && !edit.tags;
     if (same && !edit.cover) {
-      this.sheetMessage = 'Nothing has changed.';
+      this.sheetMessage = t('Nothing has changed.');
       return Promise.resolve(false);
     }
     return this.file({ Edit: edit });

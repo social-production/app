@@ -1,3 +1,4 @@
+import { msg, t } from '#lib/i18n/index.ts';
 import type { DevicePositionError } from '#lib/domain/defaultLocation.ts';
 import {
   emptyPlaceValue,
@@ -42,8 +43,8 @@ export async function ipPlaceHint(): Promise<PlaceValue[]> {
 /** web's picker message: a rate limit reads differently from an outage. */
 export function searchFailure(error: unknown): string {
   return error instanceof GatewayError && error.status === 429
-    ? 'Too many searches. Wait a moment and try again.'
-    : 'Could not search places right now.';
+    ? t('Too many searches. Wait a moment and try again.')
+    : t('Could not search places right now.');
 }
 
 /** What the picker needs (`PlaceSearch`). */
@@ -68,7 +69,7 @@ export async function devicePlace(): Promise<
     ok: true,
     place: {
       ...emptyPlaceValue(),
-      displayLabel: first?.displayLabel ?? 'Current location',
+      displayLabel: first?.displayLabel ?? msg('Current location'),
       latitude,
       longitude,
       region: first?.region ?? null,
@@ -81,8 +82,10 @@ export async function devicePlace(): Promise<
 /** web's `useIpLocation` messages. */
 export function ipHintFailure(error: unknown): string {
   if (error instanceof GatewayError && error.status === 429)
-    return 'Too many IP location requests. Wait a moment and try again.';
+    return t('Too many IP location requests. Wait a moment and try again.');
   if (error instanceof GatewayError && error.message.includes('ip_location_unavailable'))
-    return 'IP location is unavailable on localhost. Use search or device location, or try again from a network address.';
-  return 'IP location is unavailable right now.';
+    return t(
+      'IP location is unavailable on localhost. Use search or device location, or try again from a network address.',
+    );
+  return t('IP location is unavailable right now.');
 }

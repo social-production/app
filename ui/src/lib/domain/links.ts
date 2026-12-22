@@ -73,7 +73,9 @@ export interface LinksFrame {
   canPropose: boolean;
 }
 
-export const LINKS_INTRO = 'Use links to connect this with related projects, events and requests.';
+export const LINKS_INTRO = t(
+  'Use links to connect this with related projects, events and requests.',
+);
 
 function percent(half: Pick<LinkHalf, 'yes' | 'no'>): number {
   const total = half.yes + half.no;
@@ -86,12 +88,14 @@ export function resultNote(half: LinkHalf | null): string {
   if (half.status === 'Approved') return t('Approved on this side.');
   return half.status === 'Open'
     ? t('Waiting for more approvals.')
-    : 'This side can no longer approve the request.';
+    : t('This side can no longer approve the request.');
 }
 
 /** web's `side_vote_label`. */
 function sideVoteLabel(half: LinkHalf | null): string {
-  return half ? `${percent(half)}% · ${half.yes} yes / ${half.no} no` : '0% · 0 yes / 0 no';
+  return half
+    ? `${percent(half)}% · ${t('{yes} yes / {no} no', { yes: half.yes, no: half.no })}`
+    : `0% · ${t('{yes} yes / {no} no', { yes: 0, no: 0 })}`;
 }
 
 /** web's `sideVoteLines`: proposing project first. */
@@ -102,7 +106,7 @@ export function sideVoteLines(r: LinkRequest): string[] {
 
 /** web's status labels ("Open", "Approved", "Rejected"; "Sever open" while a sever runs). */
 export function statusLabel(r: LinkRequest): string {
-  return r.sever && r.status === 'Open' ? 'Sever open' : r.status;
+  return r.sever && r.status === 'Open' ? t('Sever open') : r.status;
 }
 
 /** Every request in a frame once: pending, past, and each link's create and sever votes. */

@@ -87,7 +87,7 @@
   let how = $state(false);
   const rule = $derived(
     direct
-      ? 'Organizers decide: saved at once'
+      ? t('Organizers decide: saved at once')
       : organized
         ? t('Organizers decide: read only for you')
         : everyone
@@ -195,14 +195,18 @@
           {#if direct}
             {t("You're an organizer, so changes apply straight away.")}
           {:else if organized}
-            Organizers ({organizerNames.join(', ')}) look after these settings.
+            {t('Organizers ({names}) look after these settings.', {
+              names: organizerNames.join(', '),
+            })}
           {:else if everyone}
             {t(
               'The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change.',
             )}
           {:else}
-            Collaborative: changes go to a member vote ({APPROVAL_PERCENT}% yes, with quorum based
-            on members).
+            {t(
+              'Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members).',
+              { percent: APPROVAL_PERCENT },
+            )}
           {/if}
         </p>
       {/if}

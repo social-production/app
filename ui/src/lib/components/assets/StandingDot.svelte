@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import type { Standing } from '#lib/domain/holding.ts';
 
   /** A holding body's standing as a coloured dot and a word. */
@@ -12,10 +12,10 @@
   let { standing, long = false }: Props = $props();
 
   const LABELS: Record<Standing, string> = {
-    approved: 'Approved',
-    grace: 'Short of support',
-    pending: 'Network vote',
-    frozen: 'Frozen',
+    approved: msg('Approved'),
+    grace: t('Short of support'),
+    pending: t('Network vote'),
+    frozen: t('Frozen'),
   };
 </script>
 

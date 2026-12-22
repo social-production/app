@@ -1,4 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import {
   eventSteps,
   ORGANIZER_DEMAND_NOTE,
@@ -61,7 +61,7 @@ export class EventCreateState extends CreateState {
   private planWithPlace(): PlanForm {
     const location =
       this.intent === 'online'
-        ? 'Online'
+        ? msg('Online')
         : this.intent === 'physical'
           ? this.place.trim()
           : t('TBD');
@@ -104,7 +104,7 @@ export class EventCreateState extends CreateState {
       return this.seenCommunities
         .filter((c) => c.slug.includes(needle) || c.handle.toLowerCase().includes(needle))
         .slice(0, 6)
-        .map((c) => ({ agent: c.id, name: `${c.handle} (Private)` }));
+        .map((c) => ({ agent: c.id, name: t('{name} (Private)', { name: c.handle }) }));
     } catch {
       this.communities = undefined;
       return [];

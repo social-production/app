@@ -40,7 +40,7 @@
 
 {#if saved}
   <div class="rating-saved rating-flat">
-    <div class="saved-stars" aria-label={`Your rating: ${saved.stars} out of 5 stars`}>
+    <div class="saved-stars" aria-label={t('Your rating: {n} out of 5 stars', { n: saved.stars })}>
       {#each [1, 2, 3, 4, 5] as star (star)}
         <span class:selected={star <= saved.stars} class="saved-star">{star}★</span>
       {/each}

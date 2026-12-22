@@ -41,7 +41,7 @@ export function wizardTitle(mode: SoftwareMode | null, pr: SoftwarePullRequest |
     case 'vote-pr':
       return pr?.stage === 'confirmation'
         ? t('Merge confirmation needed')
-        : 'Pull request vote needed';
+        : t('Pull request vote needed');
     case 'record-merge':
       return t('Merge needed');
     case 'merge-capability':

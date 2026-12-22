@@ -1,7 +1,7 @@
 <script lang="ts">
   import { formatKm } from '#lib/domain/places.ts';
   import ChatMarks from '#lib/components/messages/ChatMarks.svelte';
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, plural, t } from '#lib/i18n/index.ts';
   import { getContext } from 'svelte';
 
   import {
@@ -65,7 +65,7 @@
     children?: Snippet;
   } = $props();
   // Requests were "help requests" (owner, 2026-11-25); older listings still say so.
-  const shownStage = $derived(stage === 'Help request' ? 'Request' : stage);
+  const shownStage = $derived(stage === 'Help request' ? msg('Request') : stage);
   const spacePicture = getContext<SpacePictureOf | undefined>(SPACE_PICTURES);
   const pictureUrl = $derived(picture ? (spacePicture?.(picture) ?? null) : null);
 
@@ -98,7 +98,7 @@
         >{#if icon}<ScopeGlyph
             {icon}
             imageUrl={lead ? null : (pictureOf?.(tag.slug) ?? null)}
-          />{/if}<span>{t(tag.label)}</span></a
+          />{/if}<span>{tag.label}</span></a
       >
     {/each}
     {#if hidden > 0}
@@ -108,7 +108,7 @@
         class="tag-overflow-btn"
         aria-haspopup="dialog"
         aria-expanded={sheetOpen}
-        aria-label={`Show ${hidden} more tags`}
+        aria-label={plural(hidden, 'Show {n} more tag', 'Show {n} more tags')}
         onclick={openOverflow}>+{hidden}</button
       >
     {/if}
