@@ -46,7 +46,7 @@
     <h1>{t('Set up a holding body')}</h1>
     <p>
       {t(
-        'A non-profit that legally holds things for the network. It never sells them, and members decide how they’re used.',
+        'A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.',
       )}
     </p>
   </header>
