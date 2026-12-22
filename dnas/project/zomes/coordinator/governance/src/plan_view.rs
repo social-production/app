@@ -102,10 +102,10 @@ pub fn board() -> ExternResult<PlanBoard> {
     let open_kinds = PlanKind::open_kinds(state.mode(), state.phase());
     // A plan vote opened now would count the members active in the last seven days (ADR 0121).
     let members = crate::voters::snapshot(
-        &crate::roll::Roll::load()?,
+        &roll,
         crate::calls::my_membership()?.as_ref(),
         sys_time()?,
-        &mut crate::decide::Standing::default(),
+        &mut standing,
         true,
     )?;
     let members = u32::try_from(members.len()).unwrap_or(u32::MAX);
@@ -182,7 +182,7 @@ fn view_of(
         author: p.author.clone(),
         created_at: p.at,
         plan: plan.clone(),
-        tally: tally_view(p, me, roll)?,
+        tally: tally_view(p, me, roll, standing)?,
         approved: state.approved.iter().any(|a| a.hash == p.hash),
         leader,
         criteria,
