@@ -35,15 +35,17 @@
   <span class="fund-copy">
     {#if funded}
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" /></svg>
-      <span><b>{fund.title}</b> · {t('funded, being bought')}</span>
+      <span class="fund-name"><b>{fund.title}</b></span>
+      <span class="fund-sum">· {t('funded, being bought')}</span>
     {:else}
       <svg aria-hidden="true" viewBox="0 0 24 24"
         ><path d="M7 7h10l2 3v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9z" /><path d="M9 4h6v3H9z" /><path
           d="M12 11v6M9.5 13.5h5"
         /></svg
       >
-      <span
-        ><b>{fund.title}</b> · {t('{raised} of {total}', {
+      <span class="fund-name"><b>{fund.title}</b></span>
+      <span class="fund-sum"
+        >· {t('{raised} of {total}', {
           raised: money(fund.raised, fund.currency),
           total: money(fund.total, fund.currency),
         })}</span
