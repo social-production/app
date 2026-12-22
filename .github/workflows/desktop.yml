@@ -107,11 +107,15 @@ jobs:
       - name: Number this build (self-updating builds only)
         if: env.UPDATES == 'true'
         shell: bash
+        env:
+          PUBKEY: ${{ vars.SP_UPDATER_PUBKEY }}
         run: |
           # The updater installs a higher version only: every main build gets the next one.
+          # The bundler also checks its signatures against the config's public key, and refuses
+          # to sign with an empty one (the first signed build, 22 Dec 2026).
           version="0.1.${{ github.run_number }}"
           sed -i.bak "s/^version = \"0.0.1\"/version = \"$version\"/" Cargo.toml
-          node -e "const f='native/tauri.conf.json',c=require('./'+f);c.version='$version';require('fs').writeFileSync(f,JSON.stringify(c,null,2)+'\n')"
+          node -e "const f='native/tauri.conf.json',c=require('./'+f);c.version='$version';c.plugins.updater.pubkey=process.env.PUBKEY.trim();require('fs').writeFileSync(f,JSON.stringify(c,null,2)+'\n')"
           echo "SP_UPDATER_PUBKEY=${{ vars.SP_UPDATER_PUBKEY }}" >> "$GITHUB_ENV"
           echo "built as $version"
       - name: Build the app
