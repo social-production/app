@@ -1,3 +1,9 @@
 3620|canal
 3621|canaux
 3622|communautés
+3623|Vert
+3624|Bleu
+3625|Violet
+3626|Orange
+3627|Rose
+3628|Turquoise

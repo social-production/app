@@ -1,3 +1,9 @@
 3620|canal
 3621|canais
 3622|comunidades
+3623|Verde
+3624|Azul
+3625|Roxo
+3626|Laranja
+3627|Rosa
+3628|Turquesa

@@ -1,3 +1,9 @@
 3620|channel
 3621|channels
 3622|communities
+3623|Green
+3624|Blue
+3625|Purple
+3626|Orange
+3627|Pink
+3628|Teal

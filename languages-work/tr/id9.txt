@@ -1,3 +1,9 @@
 3620|kanal
 3621|kanal
 3622|komunitas
+3623|Hijau
+3624|Biru
+3625|Ungu
+3626|Oranye
+3627|Merah muda
+3628|Toska
