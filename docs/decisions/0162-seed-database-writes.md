@@ -17,7 +17,7 @@ A benchmark of the nonce pattern on SQLite (WAL, synchronous NORMAL, busy timeou
 - **Not done:**
   - Raising `DB_MAX_READERS`: it would add writers to the same lock.
   - A bigger Railway plan: CPU and memory are mostly idle.
-  - Moving the seed nearer Melbourne: about 0.3 s per round trip to `sfo`, but moving the volume is risky; revisit at launch.
+  - Moving the seed nearer Melbourne (about 0.29 s per round trip to `sfo`): the owner decided against it, because this is a global platform, not an Australian one.
 
 ## Still open
 - Fewer calls is the main lever, because every call is a write. The batched per-person "glance" read (cloud session, after ADR 0161) cuts them most.
