@@ -16,7 +16,8 @@ import { inNativeApp, saveToDownloads } from '#lib/holo/index.ts';
 
 import { attachmentBlob } from './attachments.ts';
 import { blockedSince } from './blocks.ts';
-import { chatSummary, listChatMessages, myChats } from './messages.ts';
+import { chatSummary, myChats } from './messages.ts';
+import { allBefore, olderChatMessages } from './olderMessages.ts';
 import { myAgent, namesOf } from './people.ts';
 
 /**
@@ -24,9 +25,6 @@ import { myAgent, namesOf } from './people.ts';
  * without the app. Private chats live only with the people in them, so this is the one way to
  * keep one when the last device goes.
  */
-
-/** sp_core::chat::PAGE_MAX: the most messages a chat hands over. */
-const NEWEST = 200;
 
 /** A chat read and ready to save. */
 interface Read {
@@ -43,8 +41,8 @@ export interface Ready {
   photos: number;
   files: number;
   bytes: number;
-  /** Chats longer than a chat hands over: only their newest messages are here. */
-  cut: string[];
+  /** Messages nobody online has right now, so aren't here. */
+  missing: number;
   /** How many chats didn't answer, so aren't here. */
   unread: number;
 }
@@ -89,10 +87,14 @@ export async function readForCopy(only?: ChatSummary): Promise<Ready> {
       .sort((a, b) => (b.last?.createdAt ?? b.invitedAt) - (a.last?.createdAt ?? a.invitedAt));
   }
   const read: { chat: ChatSummary; messages: ChatMessage[] }[] = [];
+  let missing = 0;
   // One at a time: a hosted account's calls all queue on the same server.
   for (const chat of found) {
     try {
-      read.push({ chat, messages: await listChatMessages(chat.id) });
+      // The whole chat, back to its first message (ADR 0171).
+      const all = await allBefore((at, limit) => olderChatMessages(chat.id, at, limit), null);
+      read.push({ chat, messages: all.messages });
+      missing += all.missing;
     } catch (e) {
       if (only) throw e;
       unread += 1;
@@ -109,7 +111,7 @@ export async function readForCopy(only?: ChatSummary): Promise<Ready> {
     photos: all.filter((a) => a.kind === 'image').length,
     files: all.filter((a) => a.kind !== 'image').length,
     bytes: all.reduce((sum, a) => sum + a.size, 0),
-    cut: chats.filter((c) => c.messages.length >= NEWEST).map((c) => c.title),
+    missing,
     unread,
   };
 }

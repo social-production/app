@@ -8,6 +8,7 @@ import {
 } from '#lib/holo/index.ts';
 
 import { toModeration, type ModerationWire } from './moderation.ts';
+import { inGroups } from './olderMessages.ts';
 
 /**
  * Reports on direct and group chat messages (ADR 0075, web's `message` target): the
@@ -23,11 +24,13 @@ export async function chatModeration(
   messages: string[],
 ): Promise<Record<string, Moderation>> {
   if (messages.length === 0) return {};
-  const wire = await chat<{ id: ActionHash; moderation: ModerationWire }[]>(
-    seed,
-    'message_moderation',
-    messages.map(stringToHash),
-  );
+  const read = (group: string[]) =>
+    chat<{ id: ActionHash; moderation: ModerationWire }[]>(
+      seed,
+      'message_moderation',
+      group.map(stringToHash),
+    );
+  const wire = (await Promise.all(inGroups(messages).map(read))).flat();
   return Object.fromEntries(wire.map((m) => [hashToString(m.id), toModeration(m.moderation)]));
 }
 

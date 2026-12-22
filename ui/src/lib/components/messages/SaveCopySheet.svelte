@@ -4,7 +4,8 @@
     photos: number;
     files: number;
     bytes: number;
-    cut: string[];
+    /** Messages nobody online has right now. */
+    missing: number;
     unread: number;
   }
   interface Copy {
@@ -153,9 +154,13 @@
     {#if ready && ready.chats.length === 0}
       <p class="copy-note">{t('You have no private chats to save.')}</p>
     {/if}
-    {#if ready?.cut.length}
+    {#if ready?.missing}
       <p class="copy-note">
-        {t('Only the newest 200 messages go in for now: {chats}', { chats: ready.cut.join(', ') })}
+        {plural(
+          ready.missing,
+          '{n} message isn’t in it, because nobody who has it is online. Try again later.',
+          '{n} messages aren’t in it, because nobody who has them is online. Try again later.',
+        )}
       </p>
     {/if}
     {#if ready?.unread}

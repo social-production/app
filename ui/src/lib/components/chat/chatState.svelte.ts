@@ -1,11 +1,21 @@
 import { t } from '#lib/i18n/index.ts';
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
-import type { ChatAttachment, ChatLine, ChatMessage } from '#lib/domain/chat.ts';
+import type {
+  ChatAttachment,
+  ChatLine,
+  ChatMessage,
+  ChatPlace,
+  OlderMessages,
+} from '#lib/domain/chat.ts';
+
+import { ChatHistory } from './chatHistory.svelte.ts';
 
 /** Where a chat's messages come from: a project chat, or a direct or group chat. Features
  * pass services in, since components don't call them. */
 export interface ChatSource {
   list: () => Promise<ChatMessage[]>;
+  /** What came before `before` (ADR 0171); unset where a chat has no history to read. */
+  older?: (before: ChatPlace) => Promise<OlderMessages>;
   /** `files` stays empty where the chat has no attachments (`file` unset). */
   post: (body: string, replyTo: string | null, files: File[]) => Promise<unknown>;
   /** Direct and group chats (ADR 0049): an attachment's bytes. */
@@ -34,7 +44,7 @@ interface Pending {
 
 /**
  * One chat's state (web's ProjectChatTab and MessagesPage threads): the newest page from the
- * zome, copies of messages being sent, and polling while it is open (ADR 0038: 5 s open,
+ * zome, whatever you scrolled back to, copies of messages being sent, and polling while it is open (ADR 0038: 5 s open,
  * 45 s otherwise).
  */
 export class ChatState {
@@ -46,6 +56,8 @@ export class ChatState {
   /** Until the first load, an empty chat means "still loading", not "no messages". */
   loaded = $state(false);
   error = $state('');
+  /** Reading further back, as you scroll up (ADR 0171). */
+  readonly history = new ChatHistory(this);
   private stop: (() => void) | undefined;
   /** Object URLs of attachments read so far, by their first part (they never change). Not
    * state: bubbles await the URL rather than re-render on it. */
@@ -55,7 +67,7 @@ export class ChatState {
   private ready: Promise<void> = Promise.resolve();
 
   constructor(
-    private readonly source: ChatSource,
+    readonly source: ChatSource,
     known: Record<string, string>,
   ) {
     this.names = { ...known };
@@ -165,7 +177,7 @@ export class ChatState {
   async refresh(): Promise<void> {
     try {
       const newest = this.messages.at(-1)?.id;
-      this.messages = await this.source.list();
+      this.messages = this.history.with(await this.source.list());
       this.loaded = true;
       if (this.messages.at(-1)?.id !== newest) this.source.seen?.();
       await this.loadNames();
@@ -174,7 +186,7 @@ export class ChatState {
     }
   }
 
-  private async loadNames(): Promise<void> {
+  async loadNames(): Promise<void> {
     const agents = this.messages.flatMap((m) => [m.author, m.replyTo?.author ?? null]);
     const missing = agents.filter(
       (a, i): a is string => !!a && agents.indexOf(a) === i && !(a in this.names),
@@ -213,6 +225,7 @@ export class ChatState {
       this.error = this.source.explain(e) || t('Could not edit message');
       throw e;
     }
+    this.history.patch(id, { body: body.trim(), edited: true });
     await this.refresh();
   }
 
@@ -221,6 +234,7 @@ export class ChatState {
     this.error = '';
     try {
       await this.source.pin?.(id, !pinned);
+      this.history.patch(id, { pinned: !pinned });
     } catch (e) {
       this.error = this.source.explain(e) || t('Could not update the pin');
     }
@@ -231,6 +245,7 @@ export class ChatState {
     this.error = '';
     try {
       await this.source.remove(id);
+      this.messages = this.messages.filter((m) => m.id !== id);
     } catch {
       this.error = t('Could not delete that message');
     }

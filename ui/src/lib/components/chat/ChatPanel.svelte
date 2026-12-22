@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import PhotoViewer from '#lib/components/overlay/PhotoViewer.svelte';
   import type { ChatAttachment, ChatLine } from '#lib/domain/chat.ts';
@@ -11,13 +11,17 @@
   import ChatComposer from './ChatComposer.svelte';
   import ChatEmpty from './ChatEmpty.svelte';
   import ChatNote from './ChatNote.svelte';
+  import ChatTop from './ChatTop.svelte';
+  import type { ChatHistory } from './chatHistory.svelte.ts';
+  import { Jumps } from './chatJumps.svelte.ts';
+  import { reach, scrollBack } from './chatScrollBack.ts';
   import FoldedLine from './FoldedLine.svelte';
   import ChatReportComposer from './ChatReportComposer.svelte';
   import type { ChatReports } from './chatReports.ts';
   import { ReportingState } from './reportingState.svelte.ts';
   import { copyText, messageDayKey, messageDayLabel, showsAuthor } from './chatFormat.ts';
   import { BubbleMenuState } from './bubbleMenuState.svelte.ts';
-  import { centerIn, scrollToEnd, syncPanelHeight } from './chatViewport.ts';
+  import { scrollToEnd, syncPanelHeight } from './chatViewport.ts';
   import { arrive, warmFirst } from './chatWarm.svelte.ts';
   import '#lib/components/styles/chat.css';
 
@@ -39,6 +43,8 @@
     onSend: (body: string, replyToId: string | null, files: File[]) => Promise<void>;
     /** Set where web's `allowAttachments` is: an attachment's bytes as a URL. */
     fileUrl?: ((attachment: ChatAttachment) => Promise<string>) | undefined;
+    /** Reading back to the first message as you scroll up (ADR 0171). */
+    history?: ChatHistory;
     onDelete: (id: string) => Promise<void>;
     /** web's conversationActions: edit your own messages (direct and group chats). */
     onEdit?: (id: string, body: string) => Promise<void>;
@@ -71,8 +77,6 @@
   let confirming = $state<ChatLine | null>(null);
   const reporting = new ReportingState(() => p.reports, menu.close);
   let copyError = $state('');
-  let flashed = $state<string | null>(null);
-  let flashTimer: ReturnType<typeof setTimeout> | undefined;
   let photo = $state<{ url: string; name: string; from: HTMLElement | null } | null>(null);
   const elements: Record<string, HTMLElement | undefined> = {}; // bubbles by id, for jumps
 
@@ -84,17 +88,16 @@
 
   // A new message (anyone's) scrolls the log to the bottom, as on web; a poll that brings
   // nothing new leaves the reader where they are. A linked message is shown first instead.
-  // The log shows whole once its newest photos are in, then goes to the link or the end.
   const first = warmFirst(
     () => p.lines,
     () => p.fileUrl,
     () => p.highlighted,
   );
   arrive(first, {
-    count: () => p.lines.length,
+    newest: () => p.lines.at(-1)?.id,
     link: () => p.highlighted,
     log: () => log,
-    element: (id) => elements[id],
+    reach: (id) => reach(id, (x) => elements[x], p.history),
     bottom: scrollToBottom,
   });
 
@@ -116,18 +119,14 @@
     return { destroy: () => (elements[id] = undefined) };
   }
 
-  /** Tapping a reply quote jumps to the original and flashes it. */
-  function jump(id: string | null): void {
-    const target = id ? elements[id] : undefined;
-    if (!id || !target || !log) return;
-    centerIn(log, target, 'smooth');
-    flashed = id;
-    clearTimeout(flashTimer);
-    flashTimer = setTimeout(() => (flashed = null), 1800);
-  }
-
+  const jumps = new Jumps(
+    () => log,
+    (id) => elements[id],
+    () => p.history,
+  );
   $effect(() => {
-    if (p.focus) jump(p.focus.id);
+    const id = p.focus?.id;
+    if (id) untrack(() => void jumps.to(id));
   });
 
   function reply(message: ChatLine): void {
@@ -203,11 +202,12 @@
     </div>
   {/if}
 
-  <div bind:this={log} class="chat-log">
+  <div bind:this={log} class="chat-log" use:scrollBack={() => p.history}>
     <div class="chat-log-stack" style:visibility={first.warm || !p.lines.length ? null : 'hidden'}>
       {#if p.lines.length === 0}
         <ChatEmpty copy={p.emptyCopy} />
       {:else}
+        {#if p.history}<ChatTop history={p.history} />{/if}
         {#each p.lines as message, i (message.id)}
           {@const previous = i > 0 ? p.lines[i - 1] : undefined}
           {#if !previous || messageDayKey(previous.createdAt) !== messageDayKey(message.createdAt)}
@@ -222,13 +222,13 @@
               <ChatBubble
                 {message}
                 showAuthor={!p.hideAuthors && showsAuthor(message, previous)}
-                flashed={flashed === message.id}
+                flashed={jumps.flashed === message.id}
                 highlighted={p.highlighted === message.id}
                 mentionAgent={p.mentionAgent}
                 canReply={!p.paused && !message.pending}
                 onOpenMenu={menu.show}
                 onReply={reply}
-                onJump={jump}
+                onJump={(id) => void jumps.to(id)}
                 {register}
                 fileUrl={p.fileUrl}
                 onViewPhoto={(url, name, event) =>

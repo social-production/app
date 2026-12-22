@@ -390,6 +390,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051) or a leave ("<name> left the group.").
 - `ChatPanel.svelte`: web's LiveChatPanel for text chats (ADR 0038, 0049; reports:
 - `ChatReportComposer.svelte`: web LiveChatPanel's ReportComposerModal for the message picked in the bubble menu.
+- `ChatTop.svelte`: The top of a long chat (ADR 0171): older messages on their way, a way to ask again if they didn't come, and the start once it is reached.
 - `FoldedLine.svelte`: Something from a person you blocked, folded away until you choose Show (ADR 0133).
 - `MentionMenu.svelte`: web's MentionMenu: names matching the "@…" being typed, above the composer, nearest first. Names aren't unique here, so a name shown twice carries it…
 
@@ -503,7 +504,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `GroupInfoSheet.svelte`: A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25):
 - `GroupMemberRow.svelte`: One member on a group's page: face, name, Manager pill, and for a manager a ⋮ with a floating menu (Make manager or Stop managing, View profile, Remo…
 - `PinBar.svelte`: web's Telegram-style pin bar: shows the newest pin; each tap jumps to it and moves on to the next older one. People who may pin can unpin from here.
-- `SaveCopySheet.svelte`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026; ADR 0169):
+- `SaveCopySheet.svelte`: Messages nobody online has right now.
 - `SuggestionList.svelte`: web's SuggestionList with avatars: people matching what was typed.
 
 #### `ui/src/lib/components/moderation/`
@@ -951,6 +952,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
 - `chathead.css`: An open chat's header as Telegram draws it (owner, 2026-11-16, Chats mockups v2):
 - `chatmenus.css`: The chat menu (⋮ on a chat, a row's long press) and a message's menu as one floating card:
+- `chattop.css`: The top of a long chat: older messages on their way, or its start (ADR 0171).
 - `choicerows.css`: Choice rows (Edit, Plan and Meetup mockups, owner 2026-11-24):
 - `commentedits.css`: Photos in comments, and editing or deleting your own (ADR 0151).
 - `commentreply.css`: Comments with their author's photo, one composer that a bar points at a comment, the comment being answered outlined, and "Sending…" (Profiles and Co…

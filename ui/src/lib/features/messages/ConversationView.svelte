@@ -33,6 +33,7 @@
     postChatMessage,
   } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
+  import { olderChatMessages } from '#lib/services/olderMessages.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
   import { chatFirst } from '#lib/services/priority.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
@@ -80,6 +81,7 @@
   const thread = new ChatState(
     {
       list: chatFirst(seed, () => listChatMessages(seed)),
+      older: (before) => olderChatMessages(seed, before),
       post: async (body, replyTo, files) => {
         const id = await inTurn(() => postChatMessage(seed, body, replyTo, files));
         const link = `${location.pathname}?conversation=${encodeURIComponent(seed)}`;
@@ -114,6 +116,12 @@
     void reports.refresh(ids);
     const timer = setInterval(() => void reports.refresh(ids, true), 30_000);
     return () => clearInterval(timer);
+  });
+
+  // The chat's page lists every photo, file and link, so it reads back to the start.
+  $effect(() => {
+    if (about && thread.history.more && !thread.history.loading && !thread.history.error)
+      untrack(() => void thread.history.load());
   });
 
   const title = $derived(inbox.title(chat));
@@ -212,6 +220,7 @@
   {focus}
   onSend={(body, replyTo, files) => thread.send(body, replyTo, files)}
   fileUrl={thread.fileUrl}
+  history={thread.history}
   onDelete={(id) => thread.remove(id)}
   onEdit={(id, body) => thread.edit(id, body)}
   onTogglePin={chat.canPin ? (id, pinned) => thread.pin(id, pinned) : null}
