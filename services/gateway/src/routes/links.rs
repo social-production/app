@@ -5,11 +5,12 @@ use archive::api::{self, LinksPage, LinksParams};
 use axum::extract::{Query, State};
 use axum::Json;
 
+use super::index::read_index;
 use super::{ApiResult, AppState};
 
 pub async fn links(
     State(state): State<AppState>,
     Query(p): Query<LinksParams>,
 ) -> ApiResult<LinksPage> {
-    Ok(Json(api::links(&state.node.index, &p).await))
+    Ok(Json(api::links(read_index(&state)?, &p).await))
 }

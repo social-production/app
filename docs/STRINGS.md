@@ -69,7 +69,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A member of the group that keeps it signs, with a photo |  | ru | domain/handOver.ts |
 | A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange. |  |  | features/about/aboutContent.ts |
 | A new application. The whole network votes, like a Platform decision. |  | ru | features/assets/HoldingBodiesTab.svelte |
-| A non-profit that legally holds things for the network. It never sells them, and members decide how they’re used. |  | ru | features/assets/HoldingGuidePage.svelte |
+| A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  |  | features/assets/HoldingGuidePage.svelte |
 | A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible. |  | ru | domain/holdingGuides.ts |
 | A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional. |  | ru | domain/holdingGuides.ts |
 | A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button. |  | ru | features/settings/RegionalSettings.svelte |
@@ -1418,7 +1418,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | None |  | ru | features/network/NetworkServers.svelte, features/settings/DeviceSettings.svelte |
 | None recorded |  | ru | features/assets/HoldingInsurance.svelte |
 | None yet |  |  | features/projects/help/CreateHelpRequest.svelte |
-| None yet. An approved holding body opens one from its page, and its members look after what it holds. |  | ru | features/assets/ManagersTab.svelte |
+| None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things. |  |  | features/assets/ManagersTab.svelte |
 | Nonprofit corporation, 501(c)(3) |  | ru | domain/holdingGuides.ts |
 | Northside Commons |  |  | domain/holdingGuides.ts |
 | Northside Commons CIO |  |  | domain/holdingGuides.ts |
@@ -2227,6 +2227,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Stigmergy |  | ru | features/about/aboutContent.ts |
 | Still connecting. This can take a minute on a slow network. |  | ru | components/loading/OpeningScreen.svelte, features/shell/bootSplash.ts |
 | Still good |  | ru | features/projects/distribution/StockCard.svelte |
+| Still loading |  |  | components/loading/StartingNote.svelte |
 | Still open |  | ru | domain/activityRailHistory.ts |
 | Still out past its return date |  | ru | components/assets/OverdueWarning.svelte |
 | Stop managing |  | ru | components/messages/GroupMemberRow.svelte |
@@ -2331,6 +2332,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The moderators couldn’t load. |  | ru | components/board/PlatformBoardPanel.svelte |
 | The network |  | ru | features/about/aboutContent.ts |
 | The network approved this body. Open its project to start recording the commons. |  | ru | features/assets/HoldingBodyPage.svelte |
+| The network is still loading. Try again in a few minutes. |  |  | holo/feed.ts |
 | The network’s numbers aren’t available right now. |  | ru | features/network/NetworkPage.svelte |
 | The organizers borrow from the commons for this event. |  | ru | features/projects/assets/AssetsTab.svelte |
 | The other project's side of this link hasn't arrived yet. |  |  | services/links.ts |
@@ -2349,6 +2351,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good. | `{n}` | ru | components/account/LeaveSummary.svelte |
 | The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it. |  | ru | components/network/NetworkOverview.svelte |
 | The server answered {status}. | `{status}` | ru | holo/gateway.ts, holo/guest.ts |
+| The server has just restarted. This can take about five minutes. |  |  | components/loading/StartingNote.svelte |
 | The site is updating. Please try again in a minute. |  |  | holo/gateway.ts |
 | The spot under the pin |  | ru | components/location/PinOnMapSheet.svelte |
 | The three words on the other device |  | ru | features/settings/link/LinkApprove.svelte |

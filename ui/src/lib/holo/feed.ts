@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 import { deviceIndex, deviceLocations } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { homeGateway, inNativeApp } from './nodes.ts';
@@ -24,9 +26,51 @@ function fromIndex<T>(
   });
 }
 
+const RETRY_MS = 5_000;
+const GIVE_UP_MS = 10 * 60_000;
+const hears = new Set<(waiting: boolean) => void>();
+let waiting = 0;
+
+/** Hear when reads start and stop waiting for a node that has just started. */
+export function onIndexWait(hear: (waiting: boolean) => void): void {
+  hears.add(hear);
+}
+
+function wait(by: 1 | -1): void {
+  waiting += by;
+  for (const hear of hears) hear(waiting > 0);
+}
+
+/** A node that has just started reads every listed space before it can answer (minutes on the
+ * live seed) and says `index_not_ready` until then. Asking again keeps the screen loading
+ * instead of showing an empty network. */
+async function onceRead<T>(ask: () => Promise<T>): Promise<T> {
+  const notReady = (e: unknown): boolean =>
+    e instanceof GatewayError && e.status === 503 && e.message === 'index_not_ready';
+  try {
+    return await ask();
+  } catch (e) {
+    if (!notReady(e)) throw e;
+  }
+  wait(1);
+  try {
+    for (const until = Date.now() + GIVE_UP_MS; Date.now() < until;) {
+      await new Promise((done) => setTimeout(done, RETRY_MS));
+      try {
+        return await ask();
+      } catch (e) {
+        if (!notReady(e)) throw e;
+      }
+    }
+    throw new Error(t('The network is still loading. Try again in a few minutes.'));
+  } finally {
+    wait(-1);
+  }
+}
+
 /** The public project feed (GET /index/projects). */
 export function projectFeed<T>(query: Record<string, string>): Promise<T> {
-  return fromIndex('projects', query, (g) => gatewayApi.projects<T>(g, query));
+  return onceRead(() => fromIndex('projects', query, (g) => gatewayApi.projects<T>(g, query)));
 }
 
 /** People whose name or bio matches (GET /index/people). */
@@ -36,7 +80,7 @@ export function peopleIndex<T>(query: Record<string, string>): Promise<T> {
 
 /** Channels and communities, first handle first (GET /index/scopes, ADR 0068). */
 export function scopeIndex<T>(query: Record<string, string>): Promise<T> {
-  return fromIndex('scopes', query, (g) => gatewayApi.scopes<T>(g, query));
+  return onceRead(() => fromIndex('scopes', query, (g) => gatewayApi.scopes<T>(g, query)));
 }
 
 /** Agents a bot review paused (GET /index/paused, ADR 0074). */
@@ -66,5 +110,5 @@ export function placeIndex<T>(
   route: 'map-markers' | 'region' | 'links',
   query: Record<string, string>,
 ): Promise<T> {
-  return fromIndex(route, query, (g) => gatewayApi.places<T>(g, route, query));
+  return onceRead(() => fromIndex(route, query, (g) => gatewayApi.places<T>(g, route, query)));
 }

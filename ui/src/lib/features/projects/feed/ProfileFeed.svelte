@@ -1,7 +1,9 @@
 <script lang="ts">
+  import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
   import { tick, untrack } from 'svelte';
 
+  import StartingNote from '#lib/components/loading/StartingNote.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentActivityCard from '#lib/components/cards/CommentActivityCard.svelte';
   import PersonalSpaceCard from '#lib/components/cards/PersonalSpaceCard.svelte';
@@ -159,7 +161,7 @@
   {#if feed.error}
     <EmptyState icon="info" title={t("This profile didn't load")} text={feed.error} />
   {:else if !profile.settled || (feed.loading && rows.length === 0) || (rows.length > 0 && shown.length === 0)}
-    <SkeletonRows count={2} />
+    <StartingNote on={indexWait.on} /><SkeletonRows count={2} />
   {:else if rows.length === 0 && feed.window !== 'all'}
     <EmptyState icon="filter" title={t('Nothing in this time')} text={t('Try a longer time.')}>
       <button

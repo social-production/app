@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { indexWait } from '#lib/stores/indexWait.svelte.ts';
   import { tick, untrack } from 'svelte';
 
   import { page } from '$app/state';
   import { resolve } from '$app/paths';
   import type { ResolvedPathname } from '$app/types';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
+  import StartingNote from '#lib/components/loading/StartingNote.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import CommentActivityCard from '#lib/components/cards/CommentActivityCard.svelte';
   import PersonalSpaceCard from '#lib/components/cards/PersonalSpaceCard.svelte';
@@ -113,7 +115,7 @@
 
   <div class="stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
     {#if (!feed.settled || feed.loading || allRows.length > 0) && rows.length === 0 && !feed.error}
-      <LoadingLine /><SkeletonRows count={4} />
+      <LoadingLine /><StartingNote on={indexWait.on} /><SkeletonRows count={4} />
     {:else if feed.error || allRows.length === 0 || (feed.shownScope === 'region' && !feed.region.hasCenter)}
       <HomeFeedEmpty
         error={feed.error}
