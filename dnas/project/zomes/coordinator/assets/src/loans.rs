@@ -64,6 +64,8 @@ fn read(
         GetStrategy::Network,
     )?;
     let mut out = Vec::new();
+    // One replay per managing project, not one per loan (my_loans took 30 s on live).
+    let mut replays = std::collections::BTreeMap::<ActionHash, Vec<Decision>>::new();
     for l in links {
         let Some(hash) = l.target.into_action_hash() else {
             continue;
@@ -84,8 +86,11 @@ fn read(
         if !names(&author, &r) {
             continue;
         }
-        let here = decisions::of(&p.space)?;
-        out.push(view(hash, p.space, author, r, &here)?);
+        if !replays.contains_key(&p.space) {
+            replays.insert(p.space.clone(), decisions::of(&p.space)?);
+        }
+        let here = &replays[&p.space];
+        out.push(view(hash, p.space, author, r, here)?);
     }
     out.sort_by_key(|v| std::cmp::Reverse(v.from));
     Ok(out)
