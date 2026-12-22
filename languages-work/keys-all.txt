@@ -1,0 +1,4028 @@
+@BackButton
+0|Back
+@CopyKey
+1|Copy my key
+2|Copied!
+@DetailTopTabs
+3|Details
+4|Participation
+5|Take part
+6|Commons
+7|Chat
+8|Links
+9|History
+10|{n} waiting for your vote
+@PersonChip
+11|{n} of {total} vouches
+12#{n} devices
+13|Unnamed
+@RoundPlusButton
+14|Add item
+@StanceChip
+15|You oppose this, {percent} support. Change
+16|You support this, {percent} support. Change
+17|{percent} support. Support or oppose
+18|Change your stance
+@account/LeaveSummary
+19|Your account is closed for good: nobody, you included, can sign in or post as you again.
+20|Your name shows as “deactivated” and you leave every space and chat.
+21|This device forgets your keys and your private chats.
+22|The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good.
+23|Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.
+24|Messages you sent stay with the people you sent them to.
+25|Gone
+26|Stays
+27|Just taking a break? Sign out instead; your 24 words bring everything back.
+@activities/ActivityAgenda
+28|Pick-up
+29|You’re #{n} on the list
+30|Ask for one
+@activities/ActivityCalendar
+31|Mon
+32|Tue
+33|Wed
+34|Thu
+35|Fri
+36|Sat
+37|Sun
+38|Previous week
+39|Previous month
+40|Times are shown in your Display timezone
+41|Show one week
+42|Show the whole month
+43|Next week
+44|Next month
+45#{n} activities
+46|Activity
+47|A session, shift or task people can sign up for.
+48|Add activity
+@activities/ActivityCard
+49|Until {date}
+50|Place to be confirmed
+51|Join
+52|Show on map
+53|Join meeting
+54|Copy a link to this activity
+55|Link copied
+56|Share activity
+@activities/ActivityHistory
+57|No ratings yet
+58|Completed
+59|Uncompleted
+60|Requester: {name}
+61|Ended {when}
+62|Your follow-up
+63|Requester
+64|Participants
+65|Community
+66|Requester:
+67|Participants:
+68#{n} ratings
+69|Hide comments
+70|Show comments ({n})
+71|Participant
+@activities/ActivityReview
+72|Edit
+73|Name
+74|When
+75|Where
+76|Part of
+77|Who
+78|Note for people coming (optional)
+79|What should happen in this activity?
+@activities/ActivityRoles
+80|Roles
+81|Suggested
+82|Decline
+83|Search username
+84|Locked
+85|Full
+86|Suggest
+@activities/ActivityWhenStep
+87|Activity title
+88|Starts
+89|Ends
+@activities/ActivityWhereStep
+90|The usual place
+91|Somewhere else
+92|In person
+93|Search a place
+94|Online
+95|Add a meeting link
+96|Meeting link
+97|Plan stage
+@activities/ActivityWizard
+98|New session
+99|New activity
+100|Creating…
+101|Create session
+102|Create activity
+103|Next
+104|Keep it within the plan's times that day.
+105|A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then.
+106|Leave it as Players for a session anyone can join.
+@activities/HistoryRating
+107|Your rating: {n} out of 5 stars
+108|Removing…
+109|Remove rating
+110|Ratings are separate from completion check-in.
+111|Rate this activity from 1 to 5 stars
+112|Optional comment
+113|Saving…
+114|Save rating
+@activities/RolesEditor
+115|Role
+116|For example: Intake desk
+117|Remove
+118|Needed
+119|Fewer needed
+120|More needed
+121|Up to
+122|Lower the most
+123|Any
+124|Raise the most
+125|Asked
+126|Clear
+127|Ask someone (optional)
+128|Add a role
+@assets/AssetPicker
+129|What you need
+130|Filter its commons
+131|Loading its commons…
+132|Nothing here can be requested yet.
+133|How many {name}
+@assets/AssetRows
+134|Item
+135|Quantity
+136|Storage
+137|In use
+@assets/AssetSearchList
+138|What do you need?
+139|A ladder, a trailer, a hall…
+140|Looking through the network’s commons…
+141|Nothing on the network matches yet.
+@assets/DonateExtras
+142|Show my username
+143|Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds.
+144|Share it as a post
+145|Your followers see the fund, so they can give too.
+146|Your post
+@assets/DonatePay
+147|Pay {amount} to {body}
+148|{body} hasn’t added payment details yet. Ask its purchasers how to pay.
+149|Bank transfer
+150|Reference
+151|Copied
+152|Copy
+153|Put it on your payment so {body}’s purchasers can match it and the bar moves.
+154|Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves.
+@assets/DonateSheet
+155|Chip in for {title}!
+156|Fund · {space}
+157|Fund
+158|Used up
+159|Lent and brought back
+160|kept by {body}
+161|ends {date}
+162|the holding body
+163|card
+164|its payment page
+165|bank transfer
+166|Pay by {ways} on the next step
+167|How to pay on the next step
+168|Couldn’t share it as a post.
+169|Donate
+170|Raised
+171|Your gift
+172|of {total}
+173|yours would make it {n}
+174|{n} to go
+175|Amount
+176|Other amount
+177|Only {left} is left to raise, so your gift is {left}.
+178|The holding body
+179|Where your money goes
+180|Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+181|Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+182|Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+183|Loading…
+184|Donate {amount}
+@assets/FundRows
+185|Stage
+186|Lend
+187|Record a payment or refund
+188|Record a payment
+@assets/GettingChoice
+189|Getting it there
+190|Once it passes, ask a delivery service from its Services page.
+191|Next you start a fund for the delivery, so people can chip in.
+@assets/HandOverTimeline
+192|A member
+193|photo
+194|Hand-over photo
+@assets/HoldingBodyRow
+195|{n}% support
+196|{n} votes
+197|{n} of {q} votes · needs 66%
+198|Your vote on {name}
+199|Support
+200|Oppose
+@assets/NetworkAssetTable
+201|Type
+202|Managed by
+203|Legal holder
+204|Frozen holder
+@assets/OverdueWarning
+205|Still out past its return date
+206|{name}: due back {date} ({days} days late)
+207|A commons item
+208|You can still ask. The lenders will see this while they vote.
+@assets/PayOptionsFields
+209|How people pay it
+210|Add any you have. Donate shows each one, and money goes straight to your own account.
+211|Stripe payment link
+212|In Stripe: Payment Links › New › “Let customers choose what to pay”.
+213|PayPal link
+214|Another payment page
+215|Bank details
+216|Account name, BSB and account number (or IBAN)
+@assets/RequestRows
+217|used up
+218|lend
+219|for a person
+220|{n} overdue item(s) elsewhere: a flag, not a block
+221|Hand-over
+222|Vote
+223|{n} d
+224|Handed over
+225|Agreed
+@assets/StandingDot
+226|Approved
+227|Short of support
+228|Network vote
+229|Frozen
+230|Approved holding body
+@board/BoardConfirmSheet
+231|Withdraw your candidacy?
+232|You'll leave the candidates list. You can volunteer again later.
+233|Withdraw
+234|Step down as moderator?
+235|You'll leave the board straight away. To come back, volunteer again.
+236|Step down
+237|Nobody has been active in the last 7 days, so you'll be seated straight away. Once people are active, your seat needs their votes. Moderators merge approved changes on platform software projects.
+238#You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.
+239|Volunteer as moderator?
+240|You can step down any time.
+241|Volunteer
+242|Working…
+@board/BoardHowSheet
+243|Anyone can put themselves forward.
+244|Members vote
+245|Every Full member can vote yes or no on each person, and change it any time.
+246|A seat
+247|Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away.
+248|A week's grace
+249|If votes fall short but stay mostly yes, a seat lasts a week before it is lost.
+250|What moderators do
+251|Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.
+252|How moderators work
+@board/BoardRow
+253|You
+254|Founder
+255|{yes} yes · {no} no
+256|Yes to {name} · {n}
+257|No to {name} · {n}
+@board/NetworkVoteSheet
+258|the people active in the last 7 days
+259#the {n} people active in the last 7 days
+260|Voting on #platform
+261|A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote.
+262|The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does.
+@board/PlatformBoardPanel
+263|Moderators look after reports across the whole network.
+264|{n} seated
+265#{n} candidates
+266|open seats are filled straight away while nobody votes
+267|a seat needs {n} votes and 66% yes
+268|Volunteer and you’re seated straight away.
+269|Anyone can volunteer. The first ones are seated straight away.
+270|Volunteer, and a seat needs votes from {n} people and 66% yes.
+271|Anyone can volunteer. A seat needs votes from {n} people and 66% yes.
+272|Your vote didn't go through. Try again.
+273|You withdrew. You can volunteer again any time.
+274|You stepped down.
+275|You're seated.
+276|You're a candidate. Members can vote on you now.
+277|That didn't go through. Try again.
+278|Moderators
+279|Platform
+280|Whole network
+281|How it works
+282|No moderators yet
+283|Seated
+284|Candidates
+285|Seats are checked every week. Once people vote, a seat needs their votes and 66% yes.
+286|The moderators couldn’t load.
+287|Try again
+288|Anyone can volunteer.
+289|Volunteer as moderator
+@calendar/CalendarItem
+290|All day
+291|to {time}
+292|Tapped
+293|In progress
+294|Finished
+295|Open
+296|Add to phone calendar
+@calendar/DayCard
+297|Loading your plans… The first time can take a minute.
+298|Nothing on this day.
+@calendar/MonthGrid
+299|Month
+@calendar/MonthPicker
+300|Go to a month
+301|Previous year
+302|Next year
+303|This month
+@calendar/NearSettingsSheet
+304|Events and meetups
+305|Project sessions
+306|Help requests
+307|My channels and communities
+308|What’s on near me
+309|Show it in my calendar
+310|How far
+311|From {area}, your home area.
+312|From the map’s centre. Set a home area in Settings.
+313|{n} km
+314|Show
+315|Their dated posts, wherever they are
+@calendar/NearToggle
+316|Near me settings
+@calendar/WeekStrip
+317|Week
+@calls/CallControls
+318|Accept
+319|Unmute
+320|Mute
+321|Speaker off
+322|Speaker on
+323|Speaker
+324|End call
+325|End
+326|Close
+@cards/CardFacts
+327|Show in my calendar
+328|Show on the map
+@cards/CommentActivityCard
+329|Replying to
+@cards/CommentPills
+330#{n} replies
+331|Reply
+332|Share
+@cards/EventCard
+333|Latest: {update}
+@cards/FeedActions
+334#{n} comments
+335|Copy failed
+336#{n} members
+@cards/FeedCardTop
+337|Request
+338#Show {n} more tags
+339|View picture
+@cards/FeedSurface
+340|Open item
+341|Serious harm report — content blurred until you choose to reveal it.
+342|Hide again
+343|Reveal
+@cards/FoldedText
+344|Show less
+345|Show more
+@cards/FundLine
+346|funded, being bought
+347|{raised} of {total}
+@cards/HelpRequestCard
+348|Help needed
+@cards/NotificationCard
+349|Account
+350|Thread
+351|Post
+352|Event
+353|Project
+354|Accept follower
+355|Mark read
+@cards/PostPhotos
+356|View photo {n}
+357|Photo {n} of {total}
+358#{n} more photos
+359|Photo
+360|Open post
+@cards/PrivateMark
+361|Private: only invited people and members see this
+362|Private
+@cards/RepositoryRow
+363|Source code
+@cards/SignalStrip
+364|{support} support · {oppose} oppose · {percent} support
+365|{support} support · {oppose} oppose · no signals yet
+@cards/SpaceCard
+366|1 post from someone you blocked
+@cards/VoteStrip
+367|Vote up
+368|Vote down
+@cards/tagLinks
+369|Tag
+370|Channel
+@chat/AttachButtons
+371|Add a photo
+372|Add a file
+@chat/BubbleMenu
+373|Unpin
+374|Pin
+375|View profile
+376|Vote to remove
+377|Vote to keep
+378|Delete
+379|Report
+@chat/ChatBubble
+380|Sending…
+381|Read
+382|Delivered
+383|edited
+384|Show the original message
+385|Message
+386|Hidden for serious harm report — reveal to read
+387|View {name}
+@chat/ChatComposer
+388|Edit message
+389|Cancel edit
+390|Reply to {name}
+391|Cancel reply
+392|Remove attachment
+393|This account is read-only: a community review found it's a bot.
+394|Sign in
+395|Save
+@chat/ChatNote
+396|{name} left the group.
+@chat/ChatPanel
+397|Delete this message?
+398|It is removed for everyone.
+@chat/ChatReportComposer
+399|comment
+@chat/FoldedLine
+400|Message from someone you blocked
+@chat/attachmentLimits
+401|Videos are not supported yet.
+402|Use a JPEG, PNG, or WebP photo.
+403|Photos must be 10MB or smaller.
+404|Files must be 10MB or smaller.
+405|Could not process image.
+406|That photo is still over 1MB after resizing.
+407|Could not load image.
+408|Could not read image file.
+@chat/chatFormat
+409|Today
+410|Yesterday
+411|Voice call
+412|Call declined
+413|Missed call
+414|No answer
+415|{n} KB
+416|{n} MB
+417|Could not copy that message
+@chat/chatState
+418|Deleted message
+419|No files here
+420|Could not edit message
+421|Could not update the pin
+422|Could not delete that message
+@chat/composerFiles
+423|You can attach up to {n} files
+@create/CreatePreview
+424|This is how it will look in the feed.
+425|now
+426|Untitled
+@create/CreateSheet
+427|Posting...
+428|Step {n} of {total}
+429|To continue, add: {what}.
+430|Creating...
+431|Continue
+432|Discard this draft?
+433|What you've written here will be lost.
+434|Keep editing
+435|Discard
+@create/EventAudiencePanel
+436|Audience
+437|Who can discover and access this event.
+438|Private community
+439|Only members of one private community can find it on feeds and the map.
+440|Invite only
+441|Only invited people and organizers can find it, including on the map.
+442|Control
+443|Public events stay collaborative.
+444|Current mode:
+445|Collaborative
+446|. Members shape the plan through signals, values, and votes.
+447|How this private event is run.
+448|Private community:
+449|Invite-only ({n} invited).
+450|Private audience selected.
+451|Same flow as public events: signals → values → plans → activity, just inside this private audience. Members can propose, vote, and sign up for roles.
+452|Organizer-controlled
+453|Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles.
+454|Current selection:
+@create/EventPlanStep
+455|Organizer-controlled private events skip signals, values, and proposal votes. Set the plan now so the event can start in Activity. Members can still join and sign up for roles once activities exist.
+456|Plan title
+457|Plan description
+458|When is it?
+459|Schedule
+460|Single date
+461|One day, with a start and finish time.
+462|Date range
+463|Several days in a row, like a festival.
+464|Date
+465|Start date
+466|End date
+467|Start time
+468|Finish time
+469|Times are in {zone}.
+470|Stages
+@create/InviteList
+471|Add people
+472|Invite people
+473|No matching people.
+474|Invited
+475|Organiser
+476|Remove {name}
+477|Organisers can invite people and plan activities with you.
+@create/LocationIntent
+478|People nearby find it on the map.
+479|It will not show on the map.
+480|Not yet
+481|Add a place later. Until then it is not on the map.
+482|Location intent
+483|On the map, at a place you pick.
+@create/MeetupSchedule
+484|How do you meet?
+485|On a regular day
+486|Shown as a hint; members still add each session
+487|Whenever members set one
+488|No usual time; sessions go on the calendar
+489|Day
+490|From
+491|Until
+@create/PeoplePicker
+492|Selected audience
+@create/PolicyNotice
+493|Direct-use policy
+494|Direct use only: nothing here is sold
+495|Direct use only
+@create/RequiredLabel
+496|(required)
+@detail/FactRow
+497|noopener noreferrer
+@discussion/CommentComposer
+498|Add a comment
+499|Post comment
+500|Sign in to comment.
+501|Add photos
+@discussion/DiscussionComment
+502|Edit comment
+503|Delete comment
+504|Deleted
+505|Show this comment and its replies
+506|Hide this comment and its replies
+507|Comment deleted
+@discussion/DiscussionPanel
+508|Sign in to reply.
+509|Photo {n}
+510|Remove photo {n}
+511|Editing your comment
+512|Edit your comment
+513|Post reply
+514|1 comment from someone you blocked
+@empty/FeedEnd
+515|You're all caught up
+@feedback/FeedbackCard
+516|Open {kind}: {title}
+517|Bug
+518|Suggestion
+@feedback/FeedbackComposeSheet
+519|Add feedback
+520|Feedback type
+521|Title
+522|Summarize the bug or suggestion
+523|Description
+524|Describe what happened, what you expected, or how the platform could improve.
+525|Cancel
+526|Submitting…
+527|Submit feedback
+@feedback/FeedbackVoteStrip
+528|{support} support · {oppose} oppose
+@governance/AddMenu
+529|Add
+@governance/DecisionHistoryCard
+530|{yes} yes, {no} no
+531|Passed
+532|Failed
+533|Review this plan
+534|Didn't pass
+@governance/HistoryTab
+535|Nothing to vote on right now.
+536|Decided
+537|Loading history…
+538|No decisions yet.
+@governance/PhaseMenu
+539|Phase
+540|Change phase
+541|Now in
+@governance/PhaseMoveSheet
+542|Add a reason before starting the vote.
+543|Where should this go next?
+544|Phase moves
+545|Reason, shown to members with the vote
+546|State why this phase change should happen now.
+547|Working...
+548|Start the vote
+@governance/PhaseStepper
+549|complete
+550|current
+551|future
+552|Phases
+@governance/VoteChoiceBar
+553|You voted Yes
+554|You voted No
+555|No
+556|Yes
+@governance/VoteDecisionBody
+557|A community review found this account is a bot, so it can’t vote.
+558|Anyone can vote on #platform projects
+559|Location
+560|Where it's shared
+561|Why
+562#Reopened: a challenge added {n} members the first count left out.
+563#{n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab.
+@governance/VoteTally
+564|Votes
+565|{n} of {total} voted
+566|needs {percent}%
+@language/LanguagePicker
+567|Language
+568|The app’s own words. What people write stays as they wrote it.
+@links/LinkCard
+569|Open {title}
+@links/LinkComposer
+570|Could not search right now.
+571|Link a project
+572|Which project or event?
+573|Search by name
+574|Search projects and events
+575|Searching…
+576|No matching projects or events.
+577|Results
+578|Type at least two letters of its name.
+579|Why should they be linked?
+580|Linking with
+581|Why are these linked?
+582|Shared work, follow-on maintenance, related event, etc.
+583|Members of both vote on it.
+584|Propose link
+@links/LinkRequestsSection
+585|Votes open
+586|No votes open.
+@links/LinkVoteCard
+587|Approve
+588|End the link with {title}
+589|Link with {title}
+590|{n} of {total}
+591|Not received yet
+592|Proposed by {name}
+593|This project
+594|Each side needs {percent}% of its members.
+@links/LinksPast
+595|Past links
+@links/LinksSection
+596|Linked
+597|Not linked to anything yet.
+598|linked {date}
+599|A vote to end this link is open
+600|Remove link
+601|Keep link
+602|End this link
+@loading/ConnectionError
+603|Can't connect right now
+604|Check your internet connection. We'll keep trying in the background.
+605|Sign in again
+@loading/LoadingLine
+606|Loading
+@loading/OpeningScreen
+607|Social Production
+608|Still connecting. This can take a minute on a slow network.
+@location/LocationPicker
+609|To be decided
+610|Place
+611|Use “{name}” as the place name
+612|Location will be decided later.
+@location/PinOnMapButton
+613|Move the pin on the map
+614|Place it on the map
+615|Pinned spot
+@location/PinOnMapSheet
+616|Move the map until the pin sits on the spot.
+617|My location
+618|Couldn't find your location. Check location access, or move the map yourself.
+619|Finding this spot…
+620|The spot under the pin
+621|Use this spot
+@location/PlaceModeRow
+622|Physical
+623|Location type
+@location/PlaceQuickPicks
+624|Suggested locations
+@map/RadiusChips
+625|Distance
+626|Other distance
+627|Other distance in km
+628|km
+@map/RadiusCombobox
+629|Search radius
+630|Global
+631|Done
+@messages/ChatMarks
+632|Pinned
+633|Muted
+@messages/GroupAddPeople
+634|Type a username
+@messages/GroupFace
+635|Change photo
+@messages/GroupInfoSheet
+636|and
+637|{name} joined the group.
+638|Could not add them.
+639|Saving photo…
+640|Group photo updated.
+641|Could not save it.
+642|{name} manages the group too.
+643|{name} no longer manages it.
+644|Could not change that.
+645|Group name updated.
+646|Could not rename it.
+647|You left the group.
+648|Could not leave.
+649|Edit group
+650|Group info
+651|Group name
+652|managed by {name}
+653|Members
+654|managers
+655|{name} was removed from the group.
+656|Could not remove them.
+657|Tap again to leave
+658|Leave group
+@messages/GroupMemberRow
+659| (you)
+660|Manager
+661|More for {name}
+662|Stop managing
+663|Make manager
+664|Remove from group
+@messages/PinBar
+665|Pinned messages
+666|Pinned message
+667|Photo or file
+668|Unpin {title}
+669|Unpin message
+@moderation/ReportComposer
+670|Spam
+671|Adverts, scams, the same thing posted again and again, or an account run by a bot.
+672|Serious harm
+673|Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger.
+674|Report sent
+675|Report {item}
+676|Thanks, it's under review
+677|Members now review it. If they agree, it's hidden for everyone and the author is told why. Until then it carries an "Under review" label.
+678|Reason
+679|Why are you reporting it?
+680|What's wrong?
+681|Say what you saw...
+682|Send report
+@moderation/ReportControl
+683|Sign in to report this {item}.
+@moderation/ReportMenu
+684|Copy link
+685|View the report: {item}
+686|Options
+687|Could not copy the link
+688|No additional message was provided.
+@network/NetworkOverview
+689|No always-on computer heard this week
+690|Safe while the seed is on
+691|Kept up by {n} always-on computers
+692|Network data
+693|1 always-on computer keeps everything
+694|{n} always-on computers keep everything
+695|Always-on computers, different people
+696|the seed counts as one
+697|Bootstrap and relay servers
+698|help new devices find each other
+699|Browser accounts on the seed
+700|they move once they get the app
+701|seeds always on
+702|desktops always on, keeping everything
+703|desktops on now and then
+704|browser accounts kept by the seed
+705|More always-on computers
+706|“Always on” means it answered nearly every hour of the last 7 days. With {goal}, run by different people, the data stays up even when some go off.
+707|{n} of {need}
+708|always-on computers
+709|Later · no rush
+710|Running without the seed
+711|The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it.
+712|Copies
+713|Each computer that keeps everything now holds a slice, sized so every piece of data has 20+ copies. Private spaces and chats stay only on their members’ devices.
+714|For now every computer that keeps everything holds a whole copy. Once there are about {n}, each holds a slice instead. Private spaces and chats stay only on their members’ devices.
+715|Servers people can reach
+716|a desktop
+717|Only the built-in servers so far. A desktop can run one from the Help tab.
+@overlay/ConfirmDialog
+718|Confirm
+719|Keep
+@overlay/EditSheet
+720|Propose Edit
+721|Changed
+722|It applies as soon as you save.
+723|Members vote on it, and your proposal counts as your Yes. While few members are active, your Yes alone can be enough, and then it applies straight away.
+@overlay/ImageCropper
+724|Adjust image
+725|Adjust cover
+726|Adjust picture
+727|Drag to move · pinch to zoom
+728|Zoom
+729|Choose another
+@overlay/PeopleSheet
+730|No people yet.
+731|Search people
+732|No matches.
+@overlay/PhotoViewer
+733|Show photo details
+734|Hide photo details
+735|Close photo
+736|Previous photo
+737|Next photo
+@overlay/ScopeSheet
+738|Channels & communities
+739|Search channels and communities
+740|No tagged channels or communities.
+@overlay/ShareActions
+741|Share via…
+742|Quote in a post
+@overlay/ShareSheet
+743|Send
+744|They get it as a message and a notification.
+745|Send to
+746|People
+747|No one matches “{query}”.
+748|{label} to {n}
+@overlay/UpdateSheet
+749|What's new?
+750|Update
+751|Twelve bikes fixed on Saturday…
+752|Members vote before it appears.
+753|Send to vote
+@overlay/cropMath
+754|This browser cannot crop images.
+755|Could not crop the image.
+@people/PausedBadge
+756|Paused: a community bot review found this account is a bot. It's read-only.
+757|Paused
+@people/ProfileHero
+758|View cover photo: {name}
+759|Change cover photo
+760|View profile photo: {name}
+761|Change profile photo
+762|Cover photo: {name}
+763|Profile photo: {name}
+@people/avatar
+764|This browser cannot resize images.
+765|That image is too large even after shrinking. Try another one.
+@people/standing
+766|Deactivated
+767|Full member
+768|New member
+769|This account was deactivated. Its earlier posts and votes stay.
+770|Can vouch for people and mark bots.
+771|Paused after a bot review.
+772|{n} of 2 vouches; then they can vouch and mark bots.
+@photos/PhotoField
+773|Photos
+774|(optional, up to {n})
+@photos/photoPicks
+775|Add up to {n} photos.
+@plans/PlanCard
+776|Assess
+777|Avg {n}
+@plans/PlanDetails
+778|Licence
+779|Takes requests
+780|Recipients
+781|How it answers support
+782|Repository
+@plans/PlanPlace
+783|Same as the production plan
+784|Not on the map.
+@plans/PlanQuestion
+785|Plan
+786|Your answer
+787|Others' answers show once you've answered.
+788|Members {avg} · {n} answered
+@plans/PlanReview
+789|No requests for now
+790|How it’s shared
+791|Requests
+792|Support it answers
+793|Members rate it on the plan criteria and the project's values. Your proposal counts as your Yes.
+@plans/PlanReviewSummary
+794|Answer
+795|Tap an answer to change it.
+796|Does this plan meet the need? Your vote is final.
+@plans/PlanSheet
+797|Your review
+798|Question {n} of {total}
+799|Review and vote
+800|1 quick question
+801|{n} quick questions
+@plans/PlanStagesEditor
+802|New stage
+803|Tap to add what happens
+804|Drag to reorder
+805|Harvest Friday
+806|What happens
+807|What happens in this stage?
+808|Move up
+809|Move down
+810|Add stage
+@plans/PlanWizard
+811|meetup plan
+812|the required fields
+813|Propose plan
+814|Plan could not be submitted
+@plans/PlanWizardStep
+815|Made, grown or done in person.
+816|Code in a public repository, under AGPL v3.
+817|Saturday veg share
+818|Who it reaches, how often, and how it happens.
+819|Plan type
+820|Repository URL
+821|Who receives what this project makes?
+822|Members can turn them on later.
+823|Current support signals
+824|support
+825|against
+826|share
+827|Covers the 3 who asked, weekly.
+828|Approval needs {n} of {members} to vote, and at least 66% Yes.
+@plans/ShareRuleStep
+829|Distribution methods
+830|Rotation breaks ties
+831|Whoever missed out at the last hand-out is drawn first.
+832|Tick none if it’s simply published, or said in the description. Still to talk about: by need, and standing orders. Nothing is priced or weighted by hours worked.
+@rail/RailCleared
+833|Cleared
+834|Restore all
+835|Restore
+@rail/RailHistory
+836|History filter
+837|All
+838|Activities
+839|Help
+840|No history items match this filter.
+@rail/RailRow
+841|{n} of {m} votes
+@rail/SurfaceTypeLabel
+842|Meetup
+843|Proposal
+844|Service
+845|Personal Service
+@requests/ServiceRequestCard
+846|Not met
+847|Accepted
+848|Declined
+849|Cancelled
+850|Pending
+851|Planned for {when}
+852|Planned
+853|No time requested
+854|Requested by {name}
+855|Reason: {reason}
+@settings/DistanceChoice
+856|Show what's within
+857|Or type a distance
+858|Distance in km
+@settings/PlaceSearchField
+859|No places match yet.
+860|Use my location
+861|Ask this device once
+@settings/SettingSwitch
+862|On
+863|Off
+@shell/CreateFab
+864|Sign in to create
+865|Close create menu
+866|Create
+867|Content
+868|Surfaces
+@shell/LeftRail
+869|Find channels and communities
+870|Channels
+871|Join channels to see them here.
+872|Communities
+873|Invites
+874|Join communities to see them here.
+875|Discover
+876|Feedback
+@shell/MobileBottomNav
+877|Primary mobile
+878|Sign up
+879|More
+@shell/MobileMoreSheet
+880|System
+881|Light
+882|Dark
+883|Close menu
+884|More menu
+885|Settings
+886|Sign in / Sign up
+887|Network
+888|About
+889|Theme
+@shell/SignInToCreate
+890|Projects, events, posts and requests come from members. Making an account takes a minute and needs no email.
+891|Sign up or log in
+@shell/Topbar
+892|Social Production home
+893|Open networks
+894|Networks
+895|Open map
+896|Map
+897|Open activity
+898|Search
+899|Primary
+900|Home
+901|Notifications
+902|Messages
+903|Utilities
+@values/AddValueSheet
+904|Add value
+905|What should this achieve?
+906|Add a value, for example: should make use of unused space
+907|How much does it matter to you?
+908|Unnecessary
+909|Required
+@values/DiscreteScale
+910|{from} to {to}. Tap a number from 1 to 10.
+@values/ValueCard
+911|You: {n}
+912|Rate this
+913|About {title}
+914|Community average: {average}/10
+915|No community rating yet
+916|Everyone
+917|Added by
+@lib/domain/activities
+918|Leave
+919|Ended
+920|{n} more needed
+921#{n} spots left
+922|{n} going
+@lib/domain/activityCalendar
+923|{from} to {to}
+@lib/domain/activityForm
+924|Players
+925|What's on, and when?
+926|Where?
+927|Who's needed?
+928|Check and create
+929|Event location
+930|Plan location
+931|Project location
+932|Production plan
+933|Distribution plan
+934|Choose valid start and finish times.
+935|Finish must be after the start time.
+936|Start time must be in the future.
+@lib/domain/activityHistory
+937|No eligible people are assigned on this side yet.
+938|{n}/{total} completed
+939|{n} uncompleted
+940|{n} pending
+941|Marked uncompleted — no participants signed up
+942|Completion pending
+943|Not enough people
+944|Nobody signed up
+945|Didn't happen
+946|Mixed completion
+947|Self-planned activity
+948|This activity was scheduled directly on the project calendar.
+949|Committed activity
+950|Enough participants were assigned before this activity ended.
+951|Planned activity
+952|This request-linked activity ended before minimum staffing was met.
+953|{n}m ago
+954|{n}h ago
+955|{n}d ago
+@lib/domain/activityNotifications
+956|{title} was added.
+957|Suggested for {role}
+958|You've been suggested for {role} on {title}.
+959|{role} suggestion declined
+960|The person you suggested declined this role.
+961|{name} took the "{role}" role in {title}.
+962|Someone
+@lib/domain/activityRail
+963|{n} signed up
+964|{n} signed up · {needed} needed
+965|{yes} yes / {no} no
+966|Advance to {phase}?
+967|Update request
+968|Edit request
+969|Link vote
+970|Sever link
+971|Assess and approve this plan
+972|Approve “{title}”?
+@lib/domain/activityRailHistory
+973|You signed up
+974|Neutral
+975|Advance to {phase}
+976|You voted {choice}
+977|Did not pass
+978|Still open
+979|You participated
+980|You did not participate
+@lib/domain/activityTime
+981|Tomorrow
+@lib/domain/agreement
+982|One real person, one account
+983|Accounts that act like bots get marked by members and lose their vote until a review.
+984|Treat people decently
+985|No threats and no harassment. Anyone can report a post, and the members vote on whether it stays.
+986|Public is public, and it lasts
+987|Posts, votes and spaces are copied across many people’s devices and can’t be fully deleted. Private chats stay with their members.
+988|Your recovery phrase is your account
+989|Nobody can reset it for you, not even the people who run the seed. Keep it somewhere safe.
+990|You can leave
+991|Deactivate any time; your name stops showing and nobody can act as you.
+@lib/domain/assetTable
+992|Any status
+993|Free now
+994|Broken?
+995|Not available
+@lib/domain/assetVotes
+996|Borrow from the commons
+997|Approve a fund
+998|Enlarge a fund
+999|Use a fund’s surplus
+1000|Confirm a purchase
+1001|Confirm a hand-over
+1002|Accept a gift
+1003|Record damage
+1004|Write off an asset
+1005|Write off an overdue loan
+1006|Pass on its management
+1007|Move it to another holding body
+1008|If this passes, and the other group agrees, the asset is set aside for you.
+1009|If this passes, the fund opens for donations.
+1010|If this passes, the fund’s target rises.
+1011|If this passes, the rest of the fund moves on.
+1012|If this passes, the asset enters the records.
+1013|If this passes, the hand-over is recorded.
+1014|If this passes, the gift enters the records.
+1015|If this passes, the damage is recorded. Nobody is penalised.
+1016|If this passes, the asset leaves the records.
+1017|If this passes, the loan is written off and its overdue flag clears. Nobody is penalised.
+1018|If this passes, another group manages it.
+1019|If this passes, another holding body holds it.
+1020|Asset decision
+1021|If this passes, the asset records change.
+@lib/domain/assets
+1022|We collect
+1023|Delivery
+1024|Fund it
+1025|Written off
+1026|Not yet here
+1027|{n} here
+1028|Here
+1029|Free
+1030|Booked
+1031|Voting
+1032|Raising
+1033|Buying
+1034|Check receipt
+1035|Refunded
+1036|Not agreed
+@lib/domain/board
+1037|Grace
+1038#{n} days
+1039|Has the votes
+1040|No votes yet
+1041|Seated straight away
+1042|Seated at the next count
+1043|{yes} of {n} yes
+1044#needs {n} more votes
+@lib/domain/botReviewNotifications
+1045|Members asked for a bot review of your account
+1046|People are voting on whether this account belongs to a real person. You can keep posting while the review is open.
+1047|A review found this account is a bot
+1048|The account is now read-only. You can ask for one re-review from {from}.
+1049|The bot review cleared your account
+1050|Members agreed this account belongs to a real person.
+1051|Is {name} a real person?
+1052|{name} is in a bot review, and you share a space with them. If you know them, vote Real person or Bot on their profile.
+1053|A bot review of {name} is open
+1054|Three full members marked {name}, so anyone can now vote Real person or Bot on their profile for up to 7 days.
+1055|The review found {name} is a bot
+1056|{name} is now read-only, and their votes no longer count.
+1057|The review cleared {name}
+1058|Members agreed {name} is a real person. Bot marks on them were cleared.
+@lib/domain/calls
+1059|Connecting…
+1060|Ringing…
+1061|Incoming voice call
+1062|Not available right now
+1063|On another call
+1064|Call ended
+@lib/domain/decided
+1065|This update was posted.
+1066|This member was removed.
+1067|The request settings changed.
+1068|This change was applied.
+1069|This moved from {from} to {to}.
+1070|This moved back from {from} to {to}.
+1071|This closed and its work continued as a new proposal.
+1072|The proposed changes were made.
+1073|This stayed in {from}; the move to {to} didn't pass.
+1074|This stayed in {from}; going back didn't pass.
+1075|This didn't pass, so nothing changed.
+1076|Nothing changed: only votes from Full members count, and there weren't enough of them.
+@lib/domain/defaultLocation
+1077|Current location
+1078|Your browser is blocking location for this site. Allow it in the browser's site settings, or search for a place.
+1079|Finding your location took too long. Try again, or search for a place.
+1080|This browser can't share your location. Search for a place instead.
+1081|Location is turned off on this device. Turn it on in settings, or search for a place.
+1082|We couldn't find your location. Search for a place instead.
+@lib/domain/directions
+1083|Your map app
+@lib/domain/distribution
+1084|First come, first served
+1085|Each hand-out serves an item’s list in the order people joined it.
+1086|Lottery
+1087|When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over.
+1088|Equal shares
+1089|Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over.
+1090|Open commons
+1091|No list: take what you need, on trust. A pantry, a library, a seed bank.
+1092|Deliver to other projects
+1093|Each batch names a project it goes to, such as a warehouse, which shares it by its own methods.
+1094|How can it be shared?
+1095|Tick all that apply. No amounts here: during Activity, whoever makes something adds it from the + menu, picks one of these, and members confirm it.
+1096|No methods
+1097|about {n}
+@lib/domain/eventCreate
+1098|Basics
+1099|What is happening?
+1100|Who is it for?
+1101|Tags
+1102|Where should people find it?
+1103|Where does it happen?
+1104|Overview
+1105|Check and publish
+1106|Who can find it?
+1107|Who is invited?
+1108|Who runs it?
+1109|When is it, and what happens?
+1110|Add a plan title.
+1111|Add a plan description.
+1112|Add a location for the event plan.
+1113|Choose the event date.
+1114|Choose both the start date and end date.
+1115|Choose a start time.
+1116|Choose a finish time.
+1117|Event plans cannot start in the past.
+1118|Finish must be after the event start.
+1119|Finish every stage you start.
+1120|Add at least one stage with both a title and details.
+@lib/domain/eventSchedule
+1121|Choose a date.
+1122|Choose a start and end date.
+1123|Choose a start and finish time.
+1124|The finish must be after the start.
+@lib/domain/feedTypes
+1125|Projects
+1126|Events
+1127|Meetups
+1128|Threads
+1129|Posts
+1130|Trending
+1131|Most recent
+1132|All time
+@lib/domain/feedback
+1133|Spotted a bug or have an idea? Add it here for everyone to vote on.
+1134|No bugs reported yet
+1135|No suggestions yet
+1136|No feedback yet
+@lib/domain/governance
+1137|If this passes, this update is posted.
+1138|If this passes, this member is removed.
+1139|If this passes, the request settings change.
+1140|If this passes, this change is applied.
+1141|If this passes, this moves from {from} to {to}.
+1142|If this passes, this closes and its work continues as a new proposal.
+1143|If this passes, the pinned items change.
+1144|title
+1145|description
+1146|location
+1147|details
+1148|If this passes, the {list} changes. Everything else stays as it is.
+1149|If this passes, the {list} change. Everything else stays as it is.
+@lib/domain/handOver
+1150|Request approved by both
+1151|Both sides vote on the request
+1152|Sent
+1153|A member of the group that keeps it signs, with a photo
+1154|Received
+1155|A member of the borrowing side signs, with a photo
+1156|Back with its group
+1157|Only the group that keeps it signs a return
+@lib/domain/handle
+1158|Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - _ ' . between words. Start and end with a letter or number.
+1159|Username is required
+1160|Username must be {min}–{max} characters
+@lib/domain/helpRail
+1161|Your request
+@lib/domain/helpRequests
+1162|Time TBD
+@lib/domain/history
+1163|Update decision
+1164|Edit decision
+1165|Return to {phase}
+1166|Convert to a new proposal
+1167|Close project
+1168|{percent}% approval needed
+1169|Enough yes votes so far
+1170|Needs {n} more yes
+1171#{n} people have not voted
+1172|{percent}% approval
+1173|Active
+1174|Rejected
+@lib/domain/holdingGuides
+1175|Apply here
+1176|The whole network votes. Once approved, its asset management project opens in Activity.
+1177|Open a bank account
+1178|In its name. Link a payment provider so the app confirms each donation.
+1179|United States
+1180|Northside Commons, Inc.
+1181|Nonprofit corporation, 501(c)(3)
+1182|EIN 12-3456789
+1183|Pick a legal form
+1184|A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible.
+1185|Put the agreement in its articles
+1186|Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word.
+1187|Register it
+1188|File articles with your Secretary of State, then get an EIN from the IRS.
+1189|In its name, using the EIN. Link a payment provider so the app confirms each donation.
+1190|United Kingdom
+1191|Northside Commons CIO
+1192|Charitable incorporated organisation
+1193|Charity no. 1201234
+1194|A charitable incorporated organisation (CIO), or a community interest company (CIC) limited by guarantee, which comes with a statutory asset lock.
+1195|Put the agreement in its constitution
+1196|Add the clauses to the CIO constitution or the CIC articles alongside the asset lock.
+1197|A CIO with the Charity Commission; a CIC with Companies House and the CIC Regulator.
+1198|Canada
+1199|Northside Commons
+1200|Not-for-profit corporation (CNCA)
+1201|Corp. no. 1234567-8
+1202|A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional.
+1203|Put the agreement in its by-laws
+1204|Include the clauses in the articles and by-laws, especially distribution of property on dissolution.
+1205|With Corporations Canada or your provincial registry.
+1206|Australia
+1207|Northside Commons Inc.
+1208|Incorporated association
+1209|An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional.
+1210|Put the agreement in its rules
+1211|Add the clauses to its rules or constitution, including where assets go on winding up.
+1212|With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN.
+1213|Germany
+1214|Gemeingut Werkzeug e.V.
+1215|Eingetragener Verein (e.V.)
+1216|VR 12345
+1217|A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit).
+1218|Put the agreement in its Satzung
+1219|Add the clauses to the statutes, including the Vermögensbindung on dissolution.
+1220|At the Vereinsregister of your local Amtsgericht, through a notary.
+1221|Assets are held for the network and never sold, rented out or used as security.
+1222|Their use, lending, moves and write-offs are decided by the network’s votes in the app.
+1223|Fund money is spent only on its item, or returned to donors.
+1224|If support is withdrawn, all assets pass to another approved body in the same jurisdiction.
+1225|Any member of the network may enforce these rules.
+@lib/domain/inviteNotifications
+1226|You were invited to an event: {title}. Accept or decline it in Invites.
+1227|You were invited to join {title}. Accept or decline it in Invites.
+@lib/domain/linkCode
+1228|A browser
+1229|{browser} on {system}
+@lib/domain/linkHistory
+1230|Link
+1231|Sever
+@lib/domain/linkWeb
+1232|Voted links
+1233|Commons lent
+1234|Commons given or used up
+1235|Produce delivered
+1236|Bought by a fund
+@lib/domain/links
+1237|Use links to connect this with related projects, events and requests.
+1238|Waiting for this project to receive the request.
+1239|Approved on this side.
+1240|This side can no longer approve the request.
+1241|Waiting for more approvals.
+1242|Sever open
+@lib/domain/linksPast
+1243|not decided
+1244|{name} said no
+1245|this project said no
+1246|Link ended
+1247|both sides voted
+1248|Vote to end the link
+1249|Not linked
+1250|Kept
+@lib/domain/loans
+1251|Out
+1252|Overdue
+1253|Returned
+@lib/domain/mapMarkers
+1254|{n} going · needs {more} more
+1255|{n}/{total} signed up
+@lib/domain/mapRadius
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+@lib/domain/meetupSchedule
+1263|{day}s
+1264|Whenever members set a session
+@lib/domain/moderation
+1265|Hidden
+1266|Under review
+1267|Removed
+1268|Dismissed
+1269|sized from audience of ~{n}
+1270|Delete at {n} votes cast
+1271|{percent}% yes
+1272|Hide at {n} votes cast
+1273|Hidden at {n} votes cast
+1274|Current: {yes} yes · {no} no · {total} total
+1275|Removed for spam
+1276|Removed for serious harm
+@lib/domain/myCalendar
+1277|not signed up
+1278|for you
+1279|for {name}
+1280|Pick up {name}
+1281|Collect {name}
+1282|Commons · pick up
+1283|Return {name}
+1284|Commons · return by
+1285|Commons · overdue
+@lib/domain/network
+1286|{n} GB
+@lib/domain/nextSession
+1287|{n} of {of} going
+1288#+{n} more
+1289|Now
+@lib/domain/notifications
+1290|Vote on advancing to {phase}.
+1291|Project phase change executed
+1292|The project phase changed to {phase}.
+1293|Replied to your thread
+1294|Replied to your post
+1295|Replied to your event
+1296|Replied to your request
+1297|Replied to your proposal
+1298|You were mentioned.
+1299|Replied to your project
+1300|Replied to your comment
+1301|{name} mentioned you in a chat.
+1302|{name} mentioned you in {title}.
+1303|New follower
+1304|Follow request
+1305|started following you.
+1306|requested to follow you.
+1307|Follow request accepted
+1308|accepted your follow request.
+@lib/domain/payOptions
+1309|A Stripe link starts with https://buy.stripe.com/
+1310|A PayPal link starts with https://paypal.me/ or https://www.paypal.com/
+1311|A payment page link starts with https://
+1312|All payment details together fit in 500 characters.
+1313|Pay by card (Stripe)
+1314|Pay with PayPal
+1315|Pay on its payment page
+@lib/domain/people
+1316|{a} and {b}
+1317|{names} and {more} more
+@lib/domain/phaseCopy
+1318|Define what this project should achieve and how strongly members care about each value.
+1319|Turn agreed values into a concrete production or operations plan.
+1320|Decide how outputs reach the people who need them.
+1321|Prepare inventory, materials, and acquisition steps before execution.
+1322|Make it together, then share what’s made: plan sessions, register what was produced, and hand it out.
+1323|Confirm execution is complete and ready for final closure.
+1324|The project has finished its lifecycle and is archived for reference.
+1325|Define how the service will operate day to day.
+1326|Decide who can access the service and under what conditions.
+1327|Run the service: anyone can ask for help in Requests, and members plan each request into a session.
+1328|One person offers this service.
+1329|This personal service is closed and no longer takes requests.
+1330|Gather interest and name the values this should serve.
+1331|The leading plan decides what this becomes: a project, a service or an event.
+1332|Gather interest and define the values this event should optimize for.
+1333|Propose schedules, locations, and staged plans for the event.
+1334|Run scheduled event activities and fill roles.
+1335|The event has ended; outcomes and history remain visible.
+1336|Meet up: every session is on the calendar, so join one or add the next.
+1337|Build it together: plan work sessions, open pull requests and merge them.
+1338|Look after the assets: record gifts, run funds and lend things out.
+1339|Current phase
+1340|Upcoming
+1341|Complete
+1342|Planning cannot advance until a plan clears quorum and approval.
+1343|distribution or access plan
+1344|production or operations plan
+1345|This project needs an approved {kind} before it can advance.
+1346|A {kind} is waiting on quorum before this project can advance.
+@lib/domain/planForm
+1347|Check it, then send it to a vote
+1348|What support does it answer?
+1349|Say how this plan meets the support people have shown, and what gap remains.
+1350|What are the stages?
+1351|Each stage gets a title and what happens in it. Hold ⠿ to reorder.
+1352|Which date should the event use?
+1353|What date range should the event cover?
+1354|What are the start and finish times?
+1355|Marked plan days become the days where activity can be scheduled from the calendar.
+1356|What is this plan called, and what does it do?
+1357|A clear title, and what will happen.
+1358|One day, or several days in a row.
+1359|Where will this event happen?
+1360|What is this meetup called, and what happens?
+1361|A clear title, and what people do when they meet.
+1362|Members add each session as an activity, and people sign up to the ones they come to.
+1363|Where do you meet?
+1364|What is this plan called, and what does it deliver?
+1365|A clear title, and how people will get what is made.
+1366|A clear title, and what will be made and how.
+1367|Where will distribution or access happen?
+1368|This can be the same address as the production plan location.
+1369|What type of production plan is this?
+1370|Where will production or operations happen?
+1371|Choose the primary project or production site.
+1372|What is the official repository URL?
+1373|Link a public repository under AGPL v3. Assessors need a place they can verify, and the license keeps the software in the commons.
+1374|Will this service take requests?
+1375|People outside the service can ask it for something. Members can change this later by a vote.
+@lib/domain/planLeadNotifications
+1376|Plan became leading
+1377|A vote passed and your plan is now leading.
+1378|A vote passed and your event plan is now leading.
+@lib/domain/planStages
+1379|From {day}
+1380|Until {day}
+1381#{n} stages
+@lib/domain/plans
+1382|production plan
+1383|distribution plan
+1384|operations plan
+1385|access plan
+1386|event plan
+1387|Standard
+1388|Software
+1389|Commons management
+1390|project
+1391|service
+1392|Standard {noun}
+1393|Software {noun}
+1394|Build or produce something new. Makes this a project.
+1395|a project
+1396|Operations plan
+1397|Run or maintain something in use. Makes this a service.
+1398|a service
+1399|Event plan
+1400|Happens on a set date or dates. Makes this a public event.
+1401|a public event
+1402|Meetup plan
+1403|Meets regularly or whenever; members add sessions. Makes this a meetup.
+1404|a meetup
+1405|makes this {kind}
+1406|Not really
+1407|Unsure
+1408|Mostly
+1409|Yes, fully
+1410|Clarity
+1411|Clear what and why?
+1412|Achievable
+1413|Realistically achievable?
+1414|Timing
+1415|Timing realistic?
+1416|Place appropriate and accessible?
+1417|Approach
+1418|Production approach appropriate?
+1419|Repository clear enough?
+1420|Access
+1421|Access and requests appropriate?
+1422|Shared value
+1423|How well does it satisfy "{value}"?
+1424|Not rated
+1425|Leading
+1426|Tied
+1427|{percent}% approved · {yes} yes · {no} no
+@lib/domain/policy
+1428|Activity here is for direct mutual use only. Do not charge fees, sell outputs, gate participation with money, or use this to earn income.
+1429|Projects and services on Social Production are for direct community use. Nothing produced or offered may be sold, and pooled costs cover materials only — not profit.
+1430|Events must stay free to join. Do not plan ticket sales, paid entry, or paid facilitation through this platform.
+1431|Help and service activity here is voluntary mutual aid. No payment is expected, accepted, or offered for the work.
+1432|Plans must describe work for direct use only. Do not plan to sell outputs, charge for access, or run paid facilitation.
+1433|AGPL v3 by default — keep the commons open
+1434|Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code.
+1435|Derivative work stays open source instead of becoming proprietary.
+1436|Network/service use still requires publishing modifications (closes the GPL service loophole).
+1437|The output stays in the commons for direct use — not private commercial enclosure.
+@lib/domain/privacy
+1438|Hide profile activity from non-followers
+1439|Only followers see your projects, threads, events and posts on your profile.
+1440|Hide personal posts from non-followers
+1441|People who don’t follow you don’t see your posts.
+1442|Hide my public activity from others’ personal feeds
+1443|Your projects, threads and events stay out of your followers’ Home feeds.
+@lib/domain/projectTypes
+1444|Build or produce something new — e.g. construction, materials, tools, or software from scratch.
+1445|Maintain, update, or operate something already in use — e.g. keep software running, dinner service, shared care.
+1446|Personal service
+1447|One person offering time or skill through calendar slots and/or written requests.
+1448|Calendar booking
+1449|Show availability on the calendar and let people request a slot.
+1450|Direct requests
+1451|Let people send written requests without calendar booking.
+1452|Calendar + direct
+1453|Keep slot booking and allow standalone written requests.
+@lib/domain/railKicker
+1454|Action · merge needed
+1455|Vote · pull request
+1456|Vote · merge capability
+1457|Vote · repository
+1458|phase change
+1459|plan
+1460|update
+1461|edit
+1462|link
+1463|ending a link
+1464|pull request
+1465|pull request merge
+1466|merge capability
+1467|repository replacement
+1468|Service request
+1469|Meetup activity
+1470|Event activity
+1471|Project activity
+@lib/domain/removedNotifications
+1472|serious harm
+1473|spam
+1474|This project was removed after a {reason} report.
+@lib/domain/requestNotifications
+1475|Request {status}
+1476|Request not met
+@lib/domain/requestRail
+1477|Unknown requester
+@lib/domain/scopes
+1478|{label} is required
+1479|{label} cannot contain spaces
+1480|{label} must be 3–32 characters
+1481|Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators.
+1482|That channel name is reserved
+1483#{n} channels
+1484#{n} communities
+1485|The channel for the whole network. Follow it to see platform-wide projects, events, and governance.
+@lib/domain/search
+1486|Profile
+1487|platform
+1488|community
+1489|event
+@lib/domain/serviceRequests
+1490|Not taking requests.
+1491|Calendar requests require a start and finish time
+1492|This service only accepts direct unscheduled requests
+1493|That time is outside the listed availability slots. Off-schedule requests are turned off.
+1494|Disabled
+1495|Calendar and direct
+1496|Direct only
+1497|Calendar only
+1498|Slot-bound only
+1499|Off-schedule allowed
+@lib/domain/share
+1500|Email
+1501|A project was shared with you.
+1502|An event was shared with you.
+1503|A request was shared with you.
+1504|A thread was shared with you.
+1505|A post was shared with you.
+1506|{title} was shared with you.
+@lib/domain/shortPlace
+1507|A private event
+@lib/domain/software
+1508|Stage 2 of 3: merge needed
+1509|Stage 3 of 3: merge confirmation needed
+1510|Stage 1 of 3: pull request vote needed
+1511|Awaiting a merge-capable member to record the merge ID and merge link.
+1512|Awaiting confirmation that the recorded merge matches this pull request.
+1513|Awaiting approval before anyone can record a merge.
+1514|{percent}% yes · {n}/{total} voted · {needed}% needed
+@lib/domain/softwareNotifications
+1515|Pull request approved
+1516|Voting passed and your pull request is approved for merge.
+@lib/domain/softwareRail
+1517|Revoke
+1518|Grant
+1519|Pull request vote
+1520|Merge confirmation
+1521|Merge needed
+1522|Record merge
+1523|Merge capability
+1524|member
+1525|Repository replacement
+@lib/domain/softwareVotes
+1526|Revoke merge capability
+1527|Grant merge capability
+1528|Stop {name} merging?
+1529|Let {name} merge?
+1530|Pull request
+1531|Pull request approval
+1532|unknown
+1533|Merge capability change
+@lib/domain/stock
+1534|from {name}
+1535|to {name}
+1536|{n} waiting
+@lib/domain/time
+1537|{n}m
+1538|{n}h
+1539|{n}d
+1540|created {when}
+1541|updated {when}
+@lib/domain/values
+1542|Importance {n} of 10
+@lib/domain/voteSheet
+1543|Member
+1544|Convert
+1545|Phase change
+1546|New details
+1547|New title
+1548|New description
+1549|New location
+1550|New update
+1551|Remove member
+1552|Request settings
+1553|Move to {phase}
+@about/AboutPage
+1554|About Social Production
+1555|Organising useful work together, for use rather than sale.
+1556|{title} in short
+1557|Further reading
+1558|Get involved!
+@about/GetTheApp
+1559|Get the app
+1560|You're using the installed app.
+1561|This device
+1562|Download
+1563|Desktop apps are unsigned previews, so your computer may warn before opening them.
+@about/aboutContent
+1564|How
+1565|Decisions
+1566|The network
+1567|Almost everything people need reaches them as a commodity: something made to be sold. Social Production is a tool for making things the other way, because they are useful, and for organising that on purpose and at scale.
+1568|Use-value, exchange-value and value
+1569|Use-value is what a thing is good for. Exchange-value is what it sells for. We make things for their use.
+1570|Everything people make has a use-value: what it is good for. Bread feeds, a bike carries, a clinic heals. Made as a commodity, it also has an exchange-value: what it trades for on a market.
+1571|Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling.
+1572|Production for profit
+1573|Today things get made when they sell at a profit, not because people need them.
+1574|Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise.
+1575|So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it.
+1576|A different mode of production
+1577|People propose what’s needed, decide together, share the work and share what’s made. Nothing is bought or sold.
+1578|A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange.
+1579|Mutual aid, volunteering and open-source software exist in its gaps, mostly unpaid and squeezed into spare time. They show that other relations are possible; they are not yet how things are made.
+1580|Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform.
+1581|Commons-based peer production
+1582|How Wikipedia and Linux get made: everyone picks their part and the result belongs to all. We bring it to physical work.
+1583|Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices.
+1584|That has worked best for information, which costs almost nothing to copy. Social Production carries the pattern into the physical world of workshops, food, repairs, care, events and services, adding what those need: plans, roles, schedules and places, and signals people leave for each other in place of prices (stigmergy, under How it works).
+1585|Benkler’s account of production by many contributors, outside firms and markets.
+1586|Stigmergy
+1587|Coordination through traces left in a shared environment, from termites to wikis.
+1588|Use-value and exchange-value
+1589|The distinction this project starts from.
+1590|Mode of production
+1591|How a society organises production, ownership, and the relations through which people make and share things.
+1592|Value-form theory
+1593|Why value under capitalism is a social form expressed in exchange, not a natural property of useful things.
+1594|Communization
+1595|Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners.
+1596|Signals instead of prices
+1597|You show what’s wanted by marking Demand, joining or asking for help. Others see the marks and choose what to work on.
+1598|A market coordinates through prices: a high price tells producers that something is wanted and that they can profit by making it. It is a powerful signal, but it only counts wants backed by money, and it tells you nothing about need.
+1599|Social Production coordinates through stigmergy, the way ants and termites build without a plan or a boss: each one leaves a trace in the shared environment, and the traces guide what others do next. Here the traces are open and readable by everyone. You can mark a proposed project with Demand or Oppose, join it, take a role in an activity, or ask for help. Each mark changes what others see: projects with strong demand rise in the feed, a role with open places shows on the calendar and in the right rail, a request stays visible until its places are filled or its time has passed.
+1600|Nobody allocates the work. People see what is wanted, where help is short and what is already under way, and choose for themselves.
+1601|From idea to activity
+1602|A proposal becomes a plan, then dated activities with roles. Members vote at each step, then people sign up and do it.
+1603|Every project starts as a proposal. While it collects signals, members add and rate the values it should keep to. Once at least 66% of the signals are Demand, members can vote to move on to planning: a production plan and a distribution plan for a project, an operations plan and an access plan for a service. Members can write competing plans, assess them against the agreed values and vote; the plan that leads is the one carried out.
+1604|In the Activity phase the plan becomes dated activities with roles. People sign up for roles, the activity goes ahead once its roles are filled, and afterwards the people who took part check in and rate how it went.
+1605|Alongside projects there are events, requests (for one-off help with a time and roles), services that people can request, and channels and communities for discussion.
+1606|There are no owners and no administrators. Every change to a project, its phase, plans, updates, links and settings, is decided by its members, and the rules are enforced by every participant’s own copy of the software rather than by a server.
+1607|A decision needs 66% yes, from enough members to be a fair sample of the group.
+1608|A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.
+1609|Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.
+1610|Standing
+1611|Everyone votes from day one. Accounts that act like bots can be reviewed and paused.
+1612|Every account can join projects, talk, help and vote straight away. Full member is a label for accounts that two full members vouched for (or that stayed active for 30 days); the only extra it brings is marking accounts as bots. A full member can mark an account they believe is a bot; three marks open a public review, and if 66% of the voters agree, the account is paused and its votes stop counting.
+1613|Moderation
+1614|Anyone can report a post. Members vote on whether it stays.
+1615|Anyone can report a post, project, comment or message. Everyone can vote on the report, with a quorum sized from the people involved (its members, commenters and those who signalled on it) and a yes share of at least 66%, higher for older or popular items. Serious harm can be hidden quickly while the vote runs, behind a warning you can choose to look past.
+1616|Peer to peer
+1617|No central server. Your 24 words are your account, and the data lives on members’ devices.
+1618|Social Production runs on Holochain. There is no central database: each person has their own signed record of what they did, and shared data is held by the participants themselves. Your account is a key that only your recovery phrase can restore, and the same phrase works in any copy of the app.
+1619|The desktop app is a full node: it holds a copy of the network and keeps it available for others. A small seed node helps new people find the network and lets browsers take part; the aim is a network that keeps running if that node is ever switched off.
+1620|Costs
+1621|Supporters pay for the seed for now. Nothing here is for sale.
+1622|For now the seed node is paid for by people who believe in the project, with no return expected except the network itself. As more people run the desktop app, the network carries itself and that cost falls away. There is nothing to buy and nothing for sale.
+1623|Join in
+1624|An early test network, so expect resets. Start something and tell us what breaks.
+1625|This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks.
+1626|GitHub
+1627|Discord
+1628|Reddit
+@about/getTheApp
+1629|Windows
+1630|Windows 10 or later.
+1631|Mac
+1632|Apple silicon (M1 or later).
+1633|Linux
+1634|Needs WebKitGTK 4.1.
+1635|Android
+1636|In Chrome, open the ⋮ menu and tap Install app.
+1637|iPhone and iPad
+1638|In Safari, tap Share, then Add to Home Screen.
+@account/DeleteAccountPage
+1639|Open Social Production and sign in.
+1640|Go to Settings › Account.
+1641|Under Delete account, read what goes and what stays, type your name and tap Delete account.
+1642|Delete your account
+1643|You can delete your account yourself, in the app or the website, at any time. Nobody has to approve it.
+1644|Open Settings
+1645|The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once.
+1646|Lost your 24 words and can’t sign in? Without them nobody can act for your account, the people who run the network included. Your posts stay as they are, and your account counts as inactive after 7 days.
+@account/NotifyOffer
+1647|Get told when someone replies
+1648|Replies, votes you are asked for, roles and calls. Choose which ones in Settings.
+1649|Turn on notifications
+@account/PasskeyOffer
+1650|Next time, just use your fingerprint or face
+1651|Save a passkey on this device and you won't need your 24 words to sign in. Your words still work.
+1652|Save passkey
+@account/PhraseSignIn
+1653|{word} isn't in the word list — check its spelling.
+1654#{n} more words needed.
+1655|That's {n} words; a phrase has 24.
+1656|All words are real, but they are not a valid phrase — check their order.
+1657|Looks right.
+1658|No account with this recovery phrase on this network. Check the words, or create a new account.
+1659|Recovery phrase
+1660|{n}/24 words
+1661|Community agreement
+1662|This device hasn’t accepted the community agreement yet. Everyone here agrees to it.
+1663|I agree to the community agreement
+1664|Log in
+1665|Use it here instead
+1666|This device stays signed in until you sign out. An account from another site or app comes along — same identity.
+1667|Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network.
+@account/ProgressSteps
+1668|Proving you are not a bot (a few seconds)…
+1669|Confirm with your passkey when your device asks…
+1670|Setting up your node…
+1671|Looking for your account…
+1672|Bringing your history from the network. This can take a few minutes…
+@account/SignupFlow
+1673|Username
+1674|Next you get 24 words. They are your account; keep them somewhere safe.
+1675|Your recovery phrase
+1676|These 24 words
+1677|are
+1678|your account. Write them down and keep them safe: anyone with them can act as you, and without them a lost device means a lost account.
+1679|Copied all 24 words
+1680|Copy all 24 words
+1681|I've written them down
+1682|Check your phrase
+1683|Word #{n}
+1684|Show the words again
+1685|Before you join
+1686|Social Production is run by the people in it. These are the few things everyone agrees to.
+1687|Create account
+@account/Welcome
+1688|New here? You get 24 words that are your account.
+1689|Type your 24 words, or use a passkey saved on this device.
+1690|You can always sign in with your recovery phrase.
+1691|Join Social Production
+1692|Organise useful work with the people around you.
+1693|Account mode
+1694|Waiting for your passkey…
+1695|Log in with a passkey
+1696|Link with a signed-in device
+1697|Just looking?
+1698|Keep browsing without an account
+@assets/AssetsPage
+1699|Mine
+1700|Managers
+1701|Holding bodies
+1702|Holders
+1703|Funds
+1704|Everything the network holds. Nothing here is ever sold.
+1705|Add your home area to see whether a holding body covers it.
+1706|The commons and its funds are held by a non-profit for the place they’re in.
+1707|Add your home area
+1708|No holding body covers {place} yet.
+1709|No holding body covers your area yet.
+1710|The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it.
+1711|Set up a holding body
+@assets/HoldingApplyForm
+1712|Legal name
+1713|Legal form
+1714|Registration number
+1715|Where it may hold the commons
+1716|Country or region codes, comma separated: "AU" for all of Australia, "AU-VIC" for Victoria.
+1717|Constitution (link)
+1718|All optional. Shown once the network approves the body. You and any purchaser can change them later on its page.
+1719|You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying.
+1720|On behalf of this body, I sign holding agreement v1 and confirm its clauses are in our constitution.
+1721|Send for a network vote
+@assets/HoldingBodiesTab
+1722|No holding bodies have applied yet.
+1723|At least 66% of the network supports it. Funds and commons items can be tied to it.
+1724|A new application. The whole network votes, like a Platform decision.
+1725|Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction.
+@assets/HoldingBodyPage
+1726|This holding body isn’t listed (yet).
+1727|{n}% support · {votes} votes
+1728|{n}% support · {votes} of {q} votes
+1729|needs 66%
+1730|needs 66% and {q} votes
+1731|Short of support: frozen on {date} unless it gets back to 66%.
+1732|Your vote
+1733|Registration
+1734|May hold in
+1735|Agreement
+1736|v{n} · applied {date}
+1737|Constitution
+1738|Open the commons management project
+1739|The network approved this body. Open its project to start recording the commons.
+1740|Once the network approves it, a purchaser opens its commons management project.
+@assets/HoldingGuidePage
+1741|Showing {country}, from where you are.
+1742|No guide for your country yet, so this shows the United States.
+1743|A non-profit that legally holds things for the network. It never sells them, and members decide how they’re used.
+1744|Country
+1745|Steps in {country}
+1746|General guidance, not legal advice. Have a lawyer check your constitution.
+1747|The holding agreement, v1
+1748|Apply
+@assets/HoldingInsurance
+1749|Insurance
+1750|e.g. Public liability and tools, paid by a fund, renews March
+1751|None recorded
+1752|Change
+@assets/HoldingKey
+1753|Sealed to {n} purchasers.
+1754|Payment key
+1755|A read-only key is sealed to you, so this app can confirm Stripe payments.
+1756|Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds.
+1757|Restricted key
+1758|rk_live_…
+1759|Replace the key
+1760|Seal the key
+@assets/HoldingMoney
+1761|Commons management project
+1762|Items
+1763|Open the project
+1764|Money
+1765|Every dollar belongs to one fund. No balance is kept.
+1766|No funds yet.
+@assets/HoldingPay
+1767|How to pay
+1768|No payment details yet.
+1769|Donors see these once the network approves this body.
+1770|Money goes straight to the body’s own account. Its purchasers record each payment.
+1771|Change payment options
+1772|Add payment options
+@assets/HoldingPurchasers
+1773|Purchasers · {n}
+1774|They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others.
+1775|founder
+1776|{n} purchases
+1777|Make founder
+1778|Add a purchaser
+1779|+ Add a purchaser
+1780|Remove {name} as a purchaser?
+1781|Make {name} the founder?
+1782|They can no longer spend from the body’s account. The change shows in its history.
+1783|Only the founder removes purchasers. You stay a purchaser.
+@assets/ManagersTab
+1784|None yet. An approved holding body opens one from its page, and its members look after what it holds.
+@assets/MineGiving
+1785|You buy for · {n}
+1786|{n} funds are full and waiting for you
+1787|Nothing to buy right now
+1788|Payment options
+1789|{n} to buy
+1790|Your donations · {n}
+1791|{group} · you gave {amount} on {date}
+1792|{amount} back
+1793|Only donations you made with your name show here. A private donation’s donor is sealed so only the holding body can read it, for refunds.
+@assets/MineTab
+1794|for {space}
+1795|for me
+1796|{n} days late
+1797|Waiting for a vote
+1798|Only you see this tab. Groups see what they borrowed only on their own Commons tab.
+1799|Nothing borrowed, bought or given yet. Borrow from the network before buying.
+1800|{n} overdue · {name}
+1801|Your next requests show this as a flag; nothing is blocked.
+1802|Open its hand-over
+1803|With me · {n}
+1804|Hide past
+1805|Show past ({n})
+1806|Nothing borrowed right now.
+1807|Waiting for a vote · {n}
+@assets/NetworkAssetsTab
+1808|Search the commons
+1809|Search {n} items
+1810|All types
+1811|Status
+1812|Any group
+1813|Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects.
+1814|Nothing matches. Try another word or filter.
+1815|{from}–{to} of {n}
+1816|Previous
+@assets/NetworkFundsTab
+1817|No funds under way. Any project can start one from its Commons tab.
+@assets/OpenManager
+1818|Where are its things kept?
+1819|Search the storage place
+1820|It puts the project on the map, with lines to what it lends and gives.
+1821|Where is it shared?
+@calendar/CalendarPage
+1822|today
+1823|My calendar
+1824|I’m going
+1825|My projects
+1826|Requests & commons
+1827|Near me
+@calls/CallHost
+1828|Call
+1829|Tap to return
+1830|Back to the app
+@calls/MicPrimer
+1831|Your microphone is blocked
+1832|Allow your microphone for calls
+1833|Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.
+1834|Your phone will ask next. Calls go straight between you and the other person.
+1835|OK
+1836|Allow microphone
+@calls/callSession
+1837|No audio: your networks can't reach each other
+1838|Microphone unavailable. Allow microphone access to call.
+1839|Microphone unavailable
+@feedback/FeedbackItemPage
+1840|by
+1841|Replying to {name}
+1842|Unlike
+1843|Like
+1844|No comments yet.
+@feedback/FeedbackPage
+1845|Bugs
+1846|Suggestions
+1847|Filter feedback
+1848|Sort feedback
+1849|The code is on
+@feedback/feedbackItemState
+1850|This feedback was not found.
+1851|Could not load this feedback.
+1852|Could not post the comment.
+@feedback/feedbackState
+1853|Could not load feedback right now.
+1854|Could not submit feedback.
+@invites/InvitesPage
+1855|{n} waiting for your answer
+1856|No invites waiting
+1857|When someone invites you to a private community or event, it shows up here.
+1858|Private event
+@map/DirectionsSheet
+1859|Directions
+1860|Copy address
+@map/LinksFilters
+1861|Voted
+1862|Lent
+1863|Produce
+1864|Links on the map
+1865|Shown
+1866|A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow.
+1867|Which links
+1868|Current only
+1869|Include past
+@map/LinksLayer
+1870|Links of {title}
+1871|1 direct link
+1872|{n} direct links
+1873|tap a linked pin to see its links
+1874|Voted link
+1875|Moved: commons, produce →
+1876|Their links
+1877|Only direct links
+1878|Show the whole web
+1879|Moved →
+1880|Links could not load
+@map/MapFilterCapsule
+1881|Pick a place
+1882|Any time
+1883|Pick dates
+1884|Everything
+1885|Everyone’s
+1886|Ones I’m in
+1887|Map filters
+1888|Search place
+1889|Filters
+1890|Map events
+1891|Map time window
+1892|Custom date range
+1893|To
+1894|Map entity filter
+1895|Whose
+1896|Nothing here yet: move the map
+1897|Show 1 place
+1898|Show {n} places
+@map/MapFilters
+1899|Snap map to radius
+1900|Upcoming only
+1901|Open as list
+@map/MapHost
+1902|The map could not be loaded. Reload the page to try again.
+@map/MapLoading
+1903|1 place
+1904#{n} places
+@map/MapPanel
+1905|Could not find {place} on the map
+1906|Exit fullscreen map
+1907|Fullscreen map
+@map/MapPeek
+1908|about here
+1909|{n} of {min}
+@map/MapResults
+1910|this week
+1911|this month
+1912|in those dates
+1913|anywhere
+1914|within {n} km
+1915|a wider distance
+1916|a longer time
+1917|or
+1918|Nothing on the map {where} {when}.
+1919|Nothing on the map {where}.
+1920|Try {things}.
+1921|Sign in to support this project.
+1922|Map results list
+1923|The map couldn't load
+1924|Choose a place
+1925|Search a place or use your location to see what's near it.
+1926|Nothing here yet
+1927|{n} near here
+1928|List
+@map/MapSpot
+1929#{n} things here
+1930|{n} things at {place}
+1931|Pick one to see it
+@map/PlaceSheet
+1932|Place and distance
+@map/markerLoader
+1933|Could not load map markers
+1934|Worldwide
+@map/panelState
+1935|This week
+1936|Custom range
+@messages/ChatAboutPage
+1937|Media
+1938|Files
+1939|Groups
+1940|Back to the chat
+1941|· you manage it
+1942|Page
+1943|Info
+1944|Bio
+1945|Shared in this chat
+1946|No photos in this chat yet.
+1947|Show {name} in the chat
+1948|No files in this chat yet.
+1949|No links in this chat yet.
+1950|No groups with {name} yet.
+@messages/ChatHeader
+1951|Back to chats
+1952|Call {name}
+1953|Chat menu
+@messages/ChatMenus
+1954|Could not update the chat
+1955|Chat info
+1956|Delete chat
+1957|Could not leave the group.
+1958|Leave this group?
+1959|You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back.
+1960|You'll stop getting its messages. Someone in the group can add you back.
+@messages/ConversationView
+1961|Write a message...
+1962|No messages yet.
+@messages/DraftChatView
+1963|The message could not be sent.
+1964|No messages here yet.
+1965|Not sent yet.
+@messages/MessagesPage
+1966|Direct messages, group chats, and the same project or event chat rooms you already use elsewhere.
+1967|Messages tabs
+1968|Personal
+1969|Public
+1970|Your chats didn't load
+1971|No messages yet
+1972|Start a chat with someone you work with.
+1973|New message
+1974|{n} unread
+@messages/NewGroupName
+1975|Give the group a name.
+1976|The group could not be created.
+1977|New group
+1978|Creating the group…
+1979|Create group
+@messages/NewMessagePage
+1980|{n} selected
+1981|Selected people
+1982|Who would you like to add?
+1983|People could not be loaded.
+1984|Nobody else is here yet.
+@messages/PublicChatList
+1985|No public chats yet
+1986|Join a project, event or request and its chat shows here, next to everyone taking part.
+@messages/PublicChatView
+1987|Event chat ·
+1988|Meetup chat ·
+1989|Request chat ·
+1990|Proposal chat ·
+1991|This project is still loading. Try again in a moment.
+1992|Project chat ·
+1993|Message members...
+1994|Message the project...
+1995|No event chat yet.
+1996|No project chat yet.
+@messages/inboxState
+1997|Direct message
+1998|Group chat
+@network/DeviceStorageCard
+1999|A slice
+2000|Light: only your own data. This desktop asks other nodes for the rest.
+2001|A slice: your own data and a share of every public space, sized automatically.
+2002|Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop.
+2003|This desktop
+2004|Version {v}
+2005|up to date
+2006|Updating…
+2007|Update to {v} and restart
+2008|{used} of {limit} limit
+2009|How much this desktop holds
+2010|Set when the app was started; it can’t be changed here.
+2011|Use at most
+2012|Your own data and spaces you joined are always kept, whatever the limit.
+2013|This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit.
+2014|While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them.
+2015|Restarting…
+2016|Save and restart
+@network/HelpNetwork
+2017|Help the network
+2018|Not running
+2019|Run a bootstrap server on this computer, so new people can find the network even if the built-in servers stop. Others must be able to reach it: forward the port on your router (or use a server with its own address), and keep the app open.
+2020|Running and announced at {url}
+2021|Port on this computer
+2022|Address other people use
+2023|Address other people use, e.g. http://203.0.113.5:8787
+@network/NetworkPage
+2024|How the network is doing, and what this device holds.
+2025|Your account lives on a seed node.
+2026|Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network.
+2027|The network’s numbers aren’t available right now.
+@network/NetworkServers
+2028|This app finds other people through a bootstrap server. It tries yours first, then the built-in list, and uses the first that answers.
+2029|Your server
+2030|None
+2031|A community copy of the bootstrap server. Saving restarts the app.
+2032|Server address
+2033|Use the built-in list
+@network/PushRelayApply
+2034|Applied. The network is voting on this computer.
+2035|The keys aren’t valid JSON.
+2036|Saved. This computer relays from its next start.
+2037|Push relay
+2038|Has keys
+2039|Wake people’s phones when their app is closed. Apply first; if the network approves this computer, you’ll be given the relay keys to paste here. Keep it on and online.
+2040|Relay name
+2041|Where it runs
+2042|Where it runs, e.g. Melbourne
+2043|Relay keys
+2044|Relay keys (after approval)
+2045|Save keys
+@network/PushRelays
+2046|Push relays
+2047|Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.
+2048|No relays yet.
+2049|{area} · the first relay
+@notifications/NotificationsPage
+2050|Project activity and event invites from your network.
+2051|Mark all read
+2052|No notifications yet
+2053|Votes, replies, roles and invites from your projects show up here.
+@people/BlockSheet
+2054|Block
+2055|Block {name}?
+2056|They won’t be told. You can unblock them any time in Settings.
+2057|You stop seeing their posts, comments and messages. Spaces they’re in still show; their part is folded away.
+2058|They can’t message you or add you to a chat. Your app turns their invitations away.
+2059|No notifications from anything they do.
+2060|Votes don’t change: theirs still count, and so do yours.
+2061|On an open network anyone can read what’s public, so they can still see your public posts and spaces. Blocking keeps them out of your feed and your messages.
+2062|Harassing people or posting spam? Mark them or report what they post as well.
+@people/BotReviewCard
+2063|Re-review open
+2064|Bot review open
+2065|People are voting on whether this account belongs to a real person. You can keep using the site meanwhile.
+2066|People are voting on whether this account belongs to a real person.
+2067|{bot} bot · {real} real
+2068|{n} of {total} votes
+2069|needs {percent}% bot
+2070|Closes {date}
+2071|Real person
+2072|Bot
+2073|Tap the other to change your vote.
+2074|Found to be a bot
+2075|A community review decided this account is a bot, so it is read-only.
+2076|Ask for a re-review
+2077|You can ask for one re-review from {date}.
+@people/EditProfileSheet
+2078|Edit profile
+2079|Change cover
+2080|Add a cover
+2081|Cover photo
+2082|Profile photo
+2083|About you
+2084|Area
+2085|e.g. Fitzroy, Melbourne
+@people/FollowButton
+2086|Updating follow
+2087|Unfollow {name}
+2088|Cancel follow request to {name}
+2089|Follow {name}
+2090|Requested
+2091|Following
+2092|Follow
+@people/FollowRequests
+2093|Follow requests
+2094|Approve followers who need your permission before they can see personal content.
+@people/MessageButton
+2095|Message {name}
+@people/PeoplePage
+2096|Open someone's profile to vouch for them.
+2097|Nobody called “{query}”.
+2098|Nobody has set up a profile yet.
+@people/ProfileMenu
+2099|them
+2100|Already a full member.
+2101|A community review found this account is a bot.
+2102|Only full members can vouch.
+2103|You vouched for {name}
+2104|Vouch for {name}
+2105|Opens once two full members vouch for you.
+2106|Clear bot mark
+2107|Mark {name} as a bot
+2108|Share profile
+2109|Unblock {name}
+2110|Block {name}
+@people/ProfileView
+2111|follower
+2112|followers
+2113|following
+2114|Followers
+2115|No followers yet.
+2116|Not following anyone yet.
+2117|Become a full member
+2118|{name} shares their activity with followers
+2119|This person
+2120|Follow them to see their projects, threads, events and posts here.
+@people/TrustSheets
+2121|Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone.
+2122|Vouchers
+2123|No vouches yet.
+2124|Bot marks
+2125|No bot marks yet.
+2126|Trust
+2127|Mark {name} as a possible bot?
+2128|One mark only flags the account. When three full members mark it, a public review opens and anyone can vote on whether it is a bot. You can clear your mark any time.
+2129|Mark as bot
+@people/followState
+2130|Could not update follow request. Reload and try again.
+2131|Could not update follow status. Reload and try again.
+@people/trustState
+2132|Could not update that stance.
+2133|Could not record that vote.
+2134|Could not ask for a re-review.
+@projects/assets/AssetsTab
+2135|Delivery of {what}
+2136|Requests waiting for a vote · {n}
+2137|No requests are waiting for a vote.
+2138|Lent out · {n}
+2139|Inventory · {n}
+2140|Search the inventory
+2141|Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest.
+2142|The organizers borrow from the commons for this event.
+2143|Borrow
+2144|Start a fund
+2145|Look for what the network already has first. Requests open in Take part.
+2146|With us · {n}
+2147|Nothing borrowed yet.
+2148|Requests · {n}
+2149|Funds · {n}
+2150|No funds under way. Each fund ends with a new commons item kept here.
+2151|No funds under way.
+2152|A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.
+2153|Record a gift
+2154|See everything the network holds
+2155|a commons item
+@projects/assets/HandOverSheet
+2156|Sign: sent
+2157|Sign: received
+2158|Sign: it’s back
+2159|Write it off
+2160|Hand-over: {name}
+2161|For {space}
+2162|For a person
+2163|back by {date}
+2164|Sign that you received it
+2165|Sign that it went out
+2166|Sign that it’s back
+2167|Note, or why it’s written off
+2168|Note: condition, who took it (optional)
+2169|It arrived, in the condition shown when it was sent.
+2170|It’s {n} days late. Members can vote it written off: the flag clears and nobody is penalised.
+2171|Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone.
+@projects/assets/RecordGiftSheet
+2172|Send for votes
+2173|Received something? Add it here with a photo. It counts once members vote it’s here.
+2174|This project isn’t linked to an approved holding body, so it can’t take in commons items.
+2175|What it is
+2176|Kind
+2177|Counted
+2178|One by one
+2179|By quantity
+2180|How many
+2181|Unit
+2182|kg, litres, punnets
+2183|Who gave it, and its condition (optional)
+@projects/assets/RecordPaymentSheet
+2184|Record the payment
+2185|Record the refund
+2186|{title}: {raised} of {total}. Record each payment once your account shows it.
+2187|What happened
+2188|A payment came in
+2189|We paid a refund
+2190|Amount ({currency})
+2191|Donor’s username (empty for a private donor)
+2192|Refund owed
+2193|Choose one
+2194|Reference in your account
+2195|The reference stops a payment being counted twice. A private donor’s name stays in your own account, not on the network.
+@projects/assets/RequestAssetSheet
+2196|Pick what you need first.
+2197|The return date must come after the start.
+2198|Tick the borrowing waiver to send it.
+2199|an asset
+2200|Request {n} items
+2201|Request it
+2202|For {title}. As an organizer you approve it here; the group that keeps it votes.
+2203|For {title}. Your members and the group that keeps it both vote.
+2204|You’ll be the custodian.
+2205|Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.
+2206|No commons management project is open yet: an approved holding body opens one.
+2207|How to find it
+2208|Search all
+2209|Browse a group
+2210|Will they come back?
+2211|Lend · they return
+2212|Return by
+2213|Due back when the event ends.
+2214|What it’s for (optional)
+2215|We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.
+2216|Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.
+@projects/assets/StartFundSheet
+2217|the commons management project
+2218|its holding body
+2219|Nothing like it in the network? Raise the exact price of one item for {title}.
+2220|What to buy
+2221|Link to the price
+2222|Price ({currency})
+2223|After you use it
+2224|Lend · it returns
+2225|Legally held by {body}
+2226|Deadline
+2227|Why (optional)
+2228|Members vote on the fund and its deadline.
+2229|Your members and {keeper}’s members vote on the fund and its deadline.
+2230|People donate straight into {holder}’s account. The bar only counts confirmed money.
+2231|At {total} it waits for purchase: {holder} buys it and posts the receipt.
+2232|the price
+2233|Members approve the receipt and it joins {keeper}’s commons.
+2234|Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund.
+@projects/assets/assetsLoad
+2235|This is taking too long to load.
+@projects/create/CreateEvent
+2236|You keep full organizer authority. Chosen organizers can invite people, create activities, and manage event decisions; other invitees can only attend and sign up.
+2237|You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite.
+2238|Plan details
+2239|A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one.
+2240|Publish event
+2241|Event title
+2242|Public events need at least one channel or community tag.
+2243|Type to choose one private community
+2244|Pick exactly one private community. Its members can discover this event.
+2245|{name} (Private)
+2246|Choose one private community.
+2247|Organizers (optional)
+2248|People with organizer authority
+2249|No community
+2250#{n} organizers
+2251#{n} invites
+2252|Untitled plan
+2253|Dates
+2254|Set when members approve the event's plan
+@projects/create/CreateProject
+2255|New proposal
+2256|A proposal is shared work people can find, join and shape. Its plan decides what it becomes.
+2257|Publish proposal
+2258|Shared seed library
+2259|What do you propose? Description
+2260|The idea, and why it is worth doing.
+2261|No type yet
+2262|It becomes a project, a service or an event when its members approve a plan.
+2263|New members can start 10 a week ({n} left). Full members have no limit.
+@projects/create/createState
+2264|What do you propose?
+2265|Decide later
+@projects/create/eventCreateState
+2266|TBD
+2267|Channel or community tag
+@projects/detail/ContextPanel
+2268#{n} plans
+2269|A converted project
+2270|Continues the work of
+2271|{phase} phase
+2272|Created with the network
+2273|Organised by
+2274|Started by
+2275|Latest update
+2276|Cover
+2277|Picture
+@projects/detail/DetailFund
+2278|Funded, being bought
+@projects/detail/DetailShare
+2279|Invite to event
+2280|Share event
+2281|Share project
+2282|Invite
+2283|It's a private event, so they get an invite to accept under Invites.
+@projects/detail/DockMore
+2284|More actions
+2285|Post an update
+2286|Service settings
+2287|Leave {noun}
+@projects/detail/JoinActions
+2288|Sign up to join
+2289|Join {noun}
+@projects/detail/LinksOnMap
+2290|{what} → {to}
+2291|{what} from {from}
+2292|Show links on the map
+2293|Its web: voted links and what moved
+2294|Loading open votes…
+2295|Automatic
+2296|ended
+@projects/detail/LinksTab
+2297|Propose a link
+2298|Download QR card
+2299|For posts, stories, stickers and flyers
+@projects/detail/ParticipationPanel
+2300|Phase {n} of {total}
+@projects/detail/PostedWhere
+2301|Where is it posted?
+2302|Anyone can find it, join and vote
+2303|About private proposals
+2304|Private proposals can't use what the network owns
+2305|Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns.
+2306|To use them later, make it public from Edit. A public proposal can't become private again.
+@projects/detail/PrivateRow
+2307|Private to {community}
+2308|Can't use the network's public means of production. Make it public from ⋯ › Propose edit.
+@projects/detail/ProjectChat
+2309|# project-chat
+@projects/detail/ProjectDetail
+2310|Event chat
+2311|Edit event
+2312|Event detail tabs
+2313|Project detail tabs
+2314|Leave {title}?
+2315|It's private, so you'll need a new invite to come back.
+2316|You can join again any time.
+@projects/detail/ProjectDock
+2317|Joined · leave?
+@projects/detail/ProposeEditSheet
+2318|Make it public?
+2319|Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again.
+2320|Propose going public
+@projects/detail/SpaceArtHeader
+2321|View cover
+@projects/detail/WhereShared
+2322|Adding a public channel or community makes it public when the vote passes. It can then use the network's public means of production. Public proposals can't go back to private.
+2323|Only public channels and communities: a public space stays public.
+@projects/detail/detailState
+2324|Nothing has changed.
+@projects/detail/linksState
+2325|A link vote with that project is already open.
+2326|An active link already exists between these records.
+@projects/detail/outcomeNotices
+2327|A project
+@projects/discussions/CreatePost
+2328|The post could not be created.
+2329|New post
+2330|A post is a short public note on your personal feed.
+2331|Publish post
+2332|What's on your mind?
+2333|Photos for this post
+2334|Public · your feed
+@projects/discussions/CreateThread
+2335|Start a conversation
+2336|Thread title
+2337|Opening post
+2338|Primary tag
+2339|Create thread
+2340|A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives.
+2341|Publish thread
+2342|Add one primary channel or community tag.
+@projects/discussions/DiscussionActions
+2343|Comments
+@projects/discussions/DiscussionPage
+2344|This post was deleted.
+2345|This thread was deleted.
+2346|Delete this post?
+2347|Delete this thread?
+2348|It leaves every feed and your profile, with its photos and comments. This can't be undone.
+2349|Delete this comment?
+2350|It is removed for everyone. Replies to it stay, under "Comment deleted".
+@projects/discussions/DiscussionTools
+2351|Oldest first
+2352|Newest first
+2353|Top voted
+2354|Share thread
+2355|Share post
+2356|Sort comments
+@projects/discussions/EditSpace
+2357|Text
+2358|Edit post
+2359|Edit thread
+2360|Change the words, remove photos or add more. It will show as edited.
+2361|Save changes
+@projects/discussions/PostCommentView
+2362|This comment is gone.
+2363|Replies
+@projects/discussions/PostHeader
+2364|Edited
+2365|post
+2366|Delete post
+2367|{name}'s post
+@projects/discussions/ThreadOverview
+2368|thread
+2369|Delete thread
+2370|Created by
+@projects/distribution/BatchInfoSheet
+2371|Confirm: {what}
+2372|Did it arrive? {what}
+2373|Added by {name}
+2374|a member
+2375|use by {when}
+2376|Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}.
+2377|Members confirm it was made. Then it’s in stock as its own item, with its own list.
+2378|How will it get there?
+2379|We deliver it
+2380|Plan a drop-off activity. Whoever takes its role takes it over.
+2381|Ask a delivery service
+2382|Find a delivery service and request a pick-up from its page.
+2383|Until {name} says it arrived, it stays here as “On the way”, in both projects. Nothing expires: members of either project can chase it up in chat.
+2384|{name} confirmed it arrived.
+2385|A member marked it gone off after its use-by date.
+2386|Members didn’t confirm it.
+@projects/distribution/BatchSheet
+2387|Propose
+2388|Produced for distribution
+2389|Show what was made. Optional.
+2390|What
+2391|Veggie boxes
+2392|boxes, kg, jars
+2393|Use by (optional)
+2394|Pick one
+2395|Goes to
+2396|Search projects, such as a warehouse
+2397|Delivery service
+2398|Members vote on it, project and delivery included. Then plan the drop-off, or ask a delivery service.
+2399|Members vote to confirm it. Once confirmed it’s in stock as its own item, dated today, with its own list.
+@projects/distribution/BatchTerms
+2400|Each person borrows
+2401|Each person gets
+2402|1 up to the whole amount.
+2403|When someone gets one
+2404|It’s theirs
+2405|Lent, comes back
+2406|For tools, bikes and other lasting things: the hand-out desk takes them back.
+2407|For food and other things that get used up.
+2408|Legally held by
+2409|No holding body yet
+@projects/distribution/FollowPick
+2410|What was made
+2411|More {item}
+2412|{n} on the list
+2413|Something new
+2414|It starts its own list.
+2415|The {n} people still waiting for {item} move onto this one’s list once it runs out, keeping their place.
+2416|Anyone still waiting for {item} when it runs out moves onto this one’s list.
+@projects/distribution/ItemSheet
+2417|You were ticked off as having received one. If you didn’t, this keeps you on the list.
+2418|{name} ticked themselves off. If they didn’t take one, this keeps them on the list.
+2419|{n} each
+2420|Take what you need, on trust
+2421|Hand-out under way: {title}
+2422|Next hand-out: {title}, {when}
+2423|Last hand-out: {title}, {when}
+2424|No hand-out planned yet. Plan one on a stage of the distribution plan.
+2425|No list and no draw. Borrow, bring it back when you’re done, and say if something breaks.
+2426|No list and no draw. Take what you need and leave the rest for others.
+2427|on the list
+2428|left
+2429|each
+2430|You took a role at this hand-out: tick people off as they receive one.
+2431|Leave this list
+2432|I’d like one
+2433|You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners.
+2434|You stay on the list until you receive one at a hand-out.
+2435|How much did you take?
+2436|How much did {name} take?
+2437|Leave the list?
+2438|You’ll lose your place. You can join again later, at the back of the list.
+2439|Leave the list
+2440|Say it didn’t happen?
+2441|Dispute
+@projects/distribution/ProducedAddDock
+2442|Add what was made
+@projects/distribution/ProducedFact
+2443|You’re on the list
+2444|Take what you need
+2445#{n} more items
+@projects/distribution/ShareQueue
+2446|disputed
+2447|brought it back
+2448|borrowing {n}
+2449|took {n}
+2450|received
+2451|missed out last time · first
+2452|arrived later · if any left
+2453|waiting
+2454|gets {n}
+2455|gets one
+2456|Took it back
+2457|Undo
+2458|Withdraw dispute
+2459|and {n} more
+@projects/distribution/ShareYou
+2460|You took {n}. Join the list again for the next hand-out.
+2461|You received one. Join the list again for the next.
+2462|That tick is disputed, so you stay on the list.
+2463|The draw is when the hand-out starts. Everyone on the list by then is in it.
+2464|There’s one for you at this hand-out.
+2465|You joined after the start: you get some if any is left.
+2466|You joined after the start: {n} up for grabs.
+2467|You joined after the start. Nothing spare yet.
+2468|Not this time. You stay on the list for the next hand-out.
+2469|You’re number {n} on the list.
+2470|I received one
+@projects/distribution/StockCard
+2471|Incoming
+2472|{n} on the way
+2473|How it’s shared here
+2474|It arrived
+2475|This project’s distribution plan needs a method other than delivery to take it in.
+2476|Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked.
+2477|Produced
+2478|Next hand-out {when}
+2479|Next hand-out not planned
+2480|Nothing produced yet. Add what was made from the + menu; members confirm it.
+2481|{item} is past its use-by date.
+2482|Is it still good? A member checks it.
+2483|Still good
+2484|Mark as gone off
+2485|Each batch is its own item. Tap one to see its list.
+@projects/distribution/StockRow
+2486|⚑ Past use-by
+2487|On the way
+2488|Gone off
+2489|All given out
+2490|On the list
+@projects/distribution/TakeDialog
+2491|Up to {n} left for them.
+@projects/feed/FeedFilterBar
+2492|Feed filters
+2493|Show in {place}
+@projects/feed/FeedFilterSheet
+2494|Filter public feed
+2495|Order
+2496|Sort public feed by
+2497|Public feed time window
+2498|Show results
+@projects/feed/FeedHeader
+2499|Region
+2500|Following only
+2501|Following + popular
+2502|Choose public feed scope
+2503|Near
+2504|Choose a place to see what is near it
+2505|Choose personal audience
+@projects/feed/HomeFeedEmpty
+2506|The feed didn't load
+2507|Choose a place or use your location to see what's near.
+2508|Nothing matches these filters
+2509|Try a longer time or another type.
+2510|Clear filters
+2511|No results for “{query}”
+2512|Check the spelling or try fewer words.
+2513|Your Home is quiet
+2514|Join channels or follow people to fill it.
+2515|Find channels
+2516|Nothing near here yet
+2517|Try a wider distance, or start something nearby.
+2518|Change distance
+2519|Start a project, event or thread and it shows up here.
+2520|Start a thread
+@projects/feed/ProfileFeed
+2521|Public only
+2522|Show on {name}'s profile
+2523|Show on this profile
+2524|Newest
+2525|Top
+2526|Oldest
+2527|When {name} comments, it shows here.
+2528|When {name} posts or starts something, it shows here.
+2529|When they comment, it shows here.
+2530|When they post or start something, it shows here.
+2531|posts or projects
+2532|posts
+2533|comments
+2534|projects
+2535|No {noun} yet
+2536|What you share shows up here.
+2537|Profile filters
+2538|This profile didn't load
+2539|Nothing in this time
+2540|Try a longer time.
+2541|Show all time
+2542|Sort
+2543|Sort profile feed
+2544|Profile time window
+2545|Who can see
+@projects/feed/RegionControls
+2546|Searching
+2547|Clear place
+2548|Region radius
+2549|Nearest
+2550|Soonest
+2551|Include online events
+@projects/help/CreateHelpRequest
+2552|New request
+2553|A request asks people to take a role for a specific need, with a time and a place.
+2554|Publish request
+2555|e.g. Need a lift to the station
+2556|Describe the one-off help needed.
+2557|Where people should come, or that it happens online.
+2558|End time
+2559|{zone} time. Everyone sees it in their own.
+2560|None yet
+@projects/help/HelpRequestDetail
+2561|Request detail tabs
+2562|request
+2563|Asked by
+2564|Request chat
+@projects/help/HelpRolesDock
+2565|You helped
+2566|Past
+2567|Past · {date}
+2568|{n} of {total} filled
+2569|{n} needed
+2570|nobody yet
+2571|Share request
+@projects/help/HelpRolesStep
+2572|Role {n}
+2573|Role title
+2574|Role, e.g. Driver
+2575|Role details
+2576|What this person does
+2577|How many people
+2578|One fewer
+2579|People needed
+2580|One more
+2581|+ Add a role
+@projects/help/helpCreateState
+2582|What do you need help with?
+2583|Where is it?
+2584|When do you need help?
+2585|Scope
+2586|Who do you need?
+2587|Choose physical or online
+2588|Add a location
+2589|Request title is required.
+2590|Description is required.
+2591|Choose a physical or online location before publishing.
+2592|Location is required.
+2593|When you need help is required.
+2594|An end time is required.
+2595|End time must be after the start time.
+2596|Choose at least one channel or community tag.
+2597|Add at least one role (for example, Driver).
+@projects/members/MembersPage
+2598|invited by you, {when}
+2599|invited by {name}, {when}
+2600|Make organiser
+2601|Members or invited
+2602|Waiting to join
+2603|Nobody is waiting: everyone invited has joined.
+2604|Organisers
+2605|Nobody else has joined yet.
+@projects/phases/ActivityPhase
+2606|Code
+2607|Software governance
+2608|Pull request tools appear here once a leading software plan is approved for this project.
+2609|No activities scheduled yet.
+2610|No session yet. Tap a marked day to add the next one.
+2611|No activity scheduled yet. Tap a marked plan day to add the first activity.
+@projects/phases/ClosedSummary
+2612|Closed
+2613|This event has finished
+2614|This project has finished
+2615|passed {yes} to {no}
+2616|people took part
+2617|decisions
+2618|updates
+2619|Where the work continues
+2620|Its new proposal
+2621|Converted
+2622|Start the new proposal
+2623|Past activity
+2624|Its activities and roles
+2625#{n} votes in History
+@projects/phases/JoinFirst
+2626|Join {name} first?
+2627|this project
+2628|Only members take roles. You can leave any time.
+2629|Join and take the role
+@projects/phases/PastSessions
+2630|Past sessions
+@projects/phases/PhaseChangeSection
+2631|Organizers decide; members are notified.
+2632|Members vote. Proposing counts as your Yes.
+2633|A phase vote is already open. Vote on it in Pending votes first.
+2634|Unlocks after this project gets a Support signal.
+2635|Close event
+2636|Ends the event and keeps its record.
+2637|Ends the work here. Members vote on it.
+2638|Members vote to move on. Proposing counts as your Yes.
+2639|Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it.
+2640|Go back and rework the plan.
+2641|Members vote to go back and rework the plans.
+2642|Replace repository
+2643|Members vote to move the project to a different repository.
+2644|Grant or revoke merge capability
+2645|Members vote on who can merge approved pull requests.
+2646|Advance unlocks after this project gets a Support signal.
+@projects/phases/PlanPhase
+2647|Add a plan
+2648|What kind of thing should this become?
+2649|Plan kind
+2650|No plans yet
+2651|Add a plan when you are ready to propose how this should work.
+2652|Add plan
+@projects/phases/ValuePhase
+2653|No values yet
+2654|Add the first value this phase should be judged against.
+2655|Add value proposal
+@projects/phases/activitiesState
+2656|Service lead
+2657|Production
+2658|Operations
+2659|Distribution
+@projects/phases/takePartAdds
+2660|Something that was made, ready to share. Members confirm it.
+2661|Propose a change to the code for members to vote on.
+@projects/qrcard/QrCardSheet
+2662|The card could not be drawn.
+2663|The card could not be saved. Try again.
+2664|Download a QR card
+2665|{format} for {title}
+2666|Drawing the card…
+2667|Format
+2668|Shape
+2669|Round
+2670|Square
+2671|Background
+2672|White
+2673|Download as SVG instead
+2674|Download {file}
+@projects/qrcard/cardParts
+2675|Scan to see it and join
+@projects/qrcard/cardsPrint
+2676|Support it, ask questions and help plan it. Free, and run by its members.
+@projects/qrcard/cardsSticker
+2677|Scan to join
+@projects/qrcard/formats
+2678|Square post
+2679|PNG · 1080 × 1080
+2680|Story
+2681|PNG · 1080 × 1920
+2682|Sticker
+2683|PDF · round or square
+2684|A6 flyer
+2685|PDF · four on A4
+2686|QR code only
+2687|PNG · or SVG
+2688|QR with title
+2689|PNG · for slides, menus
+2690|Could not make the image.
+@projects/requests/CollectiveRequests
+2691|Turn requests on or off, and change how people ask for this service.
+2692|Ask the members for something; whoever plans it starts a chat with you.
+@projects/requests/RequestComposer
+2693|Request service
+2694|Every member of the service sees your request; whoever plans it starts a chat with you.
+2695|Start from the selected available time and add the details.
+2696|Describe what you need so they can review the request and reply.
+2697|Request title
+2698|+ Add a preferred time (optional)
+2699|What do you need help with? (required)
+2700|What do you need, and what should they expect? (required)
+@projects/requests/RequestList
+2701|Not taking requests right now
+2702|Members can turn requests on in Request settings.
+2703|No requests yet
+2704|You haven’t asked yet
+2705|When someone asks this service for help, it shows here.
+2706|Plan request
+2707|Cancel request
+2708|Open conversation
+@projects/requests/RequestSettingsSheet
+2709|Each vote runs on its own and applies automatically once it reaches 66% approval and the required vote count.
+2710|These settings apply immediately because the project creator is the only person running this service.
+2711|Enable requests
+2712|Request mode
+2713|Scheduled slots only
+2714|Message requests only
+2715|Scheduled slots and message requests
+2716|Allow message requests when no slot is listed
+2717|Allow off-schedule requests
+2718|Scheduled slots start from listed times. Message requests let people write in without choosing a listed slot.
+2719|Off-schedule requests can ask for a time that is not already listed.
+2720|Choose a different request setup before adding a reason or starting a vote.
+2721|Explain why the request flow should change right now.
+2722|Choose a different request setup to unlock the reason field.
+2723|Start vote
+2724|Save settings
+@projects/requests/serviceRequestsState
+2725|Add a title and details before sending the request.
+2726|Add both a start and a finish time, or neither.
+@projects/scopes/CommunityInvitePanel
+2727|Copy the value manually from the field below.
+2728|Invite link
+2729|Invite link: {name}
+2730|Invite link copied.
+2731|Invite code
+2732|Invite code: {name}
+2733|Invite code copied.
+2734|Invite by username
+2735|Search by username and send a direct invite.
+2736|Join with invite
+2737|Paste an invite link or invite code from a community member.
+2738|Invite code or link for {name}
+2739|Paste invite link or invite code
+@projects/scopes/CreateScope
+2740|Channel name
+2741|Community name
+2742|Channel handle
+2743|Community handle
+2744|Create channel
+2745|Create community
+2746|A channel is a topic surface. It gathers related threads and project activity without defining who belongs together.
+2747|A community is a social space that connects people to projects and discussion, without forcing every topic into one channel.
+2748|Lowercase, with dashes. This is its address.
+2749|Its address:
+2750|Openness
+2751|Who decides
+2752|Collaborative: all members vote on changes
+2753|Organizer controlled: you and organizers you choose
+2754|Organizers edit settings and remove members directly. This stays as it is.
+2755|Members vote on the description, picture and cover, and on removing members. This stays as it is.
+@projects/scopes/ScopeDecisionCard
+2756|Proposed
+2757|{yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name}
+@projects/scopes/ScopeHeader
+2758|organizers decide
+2759|The whole network
+2760|Nobody active in the last 7 days
+2761|{n} active in the last 7 days
+2762|Join {name} with invite
+2763|Leave {name}
+2764|Join {name}
+2765|Joined
+2766|Invite people to {name}
+2767|Vote: {n} waiting for your vote
+@projects/scopes/ScopePage
+2768|No {noun} has the handle “{handle}” yet.
+2769|Nothing for the whole network yet
+2770|Projects and events tagged #platform show here.
+2771|Start a platform project
+2772|Nothing in {title} yet
+2773|Posts, events and projects tagged with this {noun} show up here.
+2774|No members yet.
+@projects/scopes/ScopeSettingsSheet
+2775|Organizers decide: saved at once
+2776|Organizers decide: read only for you
+2777|Everyone active votes: {percent}% yes
+2778|Members vote: {percent}% yes
+2779|Saved
+2780|Vote started
+2781|Settings sections
+2782|Members vote on these. Join to take part.
+2783|Tags use this name, so it stays as it is.
+2784|You're an organizer, so changes apply straight away.
+2785|Organizers ({names}) look after these settings.
+2786|The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change.
+2787|Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members).
+2788|Propose change
+@projects/scopes/ScopeSheetArt
+2789|New
+2790|Adjust
+2791|Change picture
+2792|Cover image
+2793|Picture image
+@projects/scopes/ScopeTagsStep
+2794|Pick at least one channel. The first channel is its main one.
+2795|Pick at least one. The first is where it mainly lives.
+2796|Pick at least one. Requests are tagged like threads; the first is the main one.
+2797|Pick the channels people follow, and any communities.
+2798|Chosen
+2799|main
+2800|Channels and communities
+2801|Nothing called “{query}” yet.
+@projects/scopes/ScopeVoteSheet
+2802|Vote recorded
+2803|Vote recorded. That decision is now settled.
+2804|You voted {choice}.
+2805|No open votes
+2806|New proposals for this space show up here.
+@projects/scopes/ScopeWhoDecides
+2807|Organizer added
+2808|Member removed
+2809|Organizers: {names}
+2810|none
+2811|Collaborative: all members vote on changes.
+2812|Username to make organizer
+2813|No matching members.
+2814|Username to remove
+2815|Remove {name}?
+2816|this member
+2817|They stop being a member straight away, but anyone who still has the invite link can join again.
+@projects/scopes/scopeGovernance
+2818|New cover
+2819|New picture
+2820|New settings
+2821|New picture and cover
+@projects/scopes/scopePins
+2822|Join to pin items here.
+2823|Pin vote started.
+@projects/scopes/scopeState
+2824|That invite link or code is invalid, or the community hasn't reached you yet.
+2825|Sign in to join {handle}.
+2826|That invite link or code is invalid or expired.
+2827|{name} is already in this community.
+2828|Invite sent to {name}. They join once they accept.
+2829|That user could not be invited. Check the username and try again.
+@projects/software/PullRequestSheet
+2830|Record the merge
+2831|Was {title} merged?
+2832|Recorded by {name}
+2833|Merge
+2834|step {n} of 3
+2835|Commit {id}
+2836|Check the commit, then confirm.
+2837|Send to confirm
+@projects/software/SoftwarePanel
+2838|Approval
+2839|Confirmation
+2840|Confirm merge
+2841|Mergers
+2842|Platform moderators
+2843|No one yet
+2844|Pull requests
+2845|{n} open
+2846|by {name}
+2847|No pull requests open
+2848|Propose a change to the code; members vote on it before a merger merges it.
+2849|Propose a change
+2850|Repository replacement history
+2851|Replaced
+2852|after {name}
+@projects/software/SoftwareWizard
+2853|Merge ID
+2854|Merge commit or release ID
+2855|Merge link
+2856|Merge commit or release URL
+2857|What should we call this pull request?
+2858|Use a short title that matches the change people will vote on.
+2859|Pull request title
+2860|Where is the pull request?
+2861|Link the external PR so voters can inspect the change.
+2862|PR number or ID
+2863|Pull request URL
+2864|What does this change?
+2865|Summarise the effect in plain language for non-specialist voters.
+2866|What does this pull request change?
+2867|Ready to submit?
+2868|Which member?
+2869|Select project member
+2870|Grant or revoke merge capability?
+2871|Submit this change for a vote
+2872|Selected member
+2873|Did a blocked pull request prompt this?
+2874|No, just move the repository
+2875|What is the replacement repository URL?
+2876|Replacement repository URL
+2877|Why does the repository need replacing?
+2878|Explain why the official repository must change
+2879|Submit repository replacement for a vote
+2880|Blocked PR: {id}
+@projects/software/softwareWizard
+2881|Submit pull request
+2882|Pull request vote needed
+2883|Merge confirmation needed
+2884|Submit for approval
+2885|Submit merge details
+2886|Submit vote request
+2887|Submit replacement vote
+2888|Finish
+2889|Add a title to continue.
+2890|Add both the PR ID and the pull request URL to continue.
+2891|Add a short summary to continue.
+2892|Enter both the merge ID and the merge link to continue.
+2893|Choose a project member to continue.
+2894|Add the replacement repository URL to continue.
+2895|Explain why the repository must change.
+@search/SearchOverlay
+2896|Posts and projects
+2897|Person
+2898|Search Social Production
+2899|Recent
+2900|Clear all
+2901|Channels to explore
+2902|Search for
+2903|No quick matches. Press Search to look everywhere.
+@search/SearchPage
+2904|Channels, communities, projects, usernames...
+2905|Filter search
+2906|Search channels, communities, projects, events, and profiles.
+2907|Try a channel name, community name, project title or username.
+@settings/AccountSettings
+2908|Passkey saved on this device.
+2909|Type your name exactly as it shows on your profile.
+2910|Could not deactivate this account.
+2911|Your key
+2912|Others paste it to vouch for you or pair a device.
+2913|Passkey
+2914|Sign in on this device with fingerprint, face or screen lock. Your 24 words always work too.
+2915|Waiting…
+2916|Save a passkey
+2917|Sign out
+2918|Sign out on this device. Sign back in with your 24 words.
+2919|Delete account
+2920|Closes your account for good. Here is exactly what goes and what stays.
+2921|Type your name to confirm
+2922|Deleting…
+2923|Your account may not have reached the network yet
+2924|No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway.
+2925|Sign out anyway
+@settings/AppearanceSettings
+2926|Roboto
+2927|Readable
+2928|Small
+2929|Medium
+2930|Large
+2931|Larger
+2932|Largest
+2933|Appearance
+2934|System follows your device's light or dark setting.
+2935|Type size
+2936|Changes the size of all text in the app, feed cards included.
+2937|Accent
+2938|Buttons, links and highlights. Each one stays readable in light and dark.
+2939|Font
+2940|Readable is Atkinson Hyperlegible, designed for low vision.
+2941|Show back buttons
+2942|On this device. Turn off if your phone has its own back gesture.
+@settings/BlockedSettings
+2943|Blocked people
+2944|They can’t message you, and you don’t see what they post. They aren’t told.
+2945|Blocked {date}
+2946|Unblock
+2947|You haven’t blocked anyone.
+2948|Unblocking shows their content again from then on. Invitations turned away while they were blocked don’t come back.
+@settings/DeviceSettings
+2949|Devices
+2950|Each app install has its own key. Pair it with your main account so people see one person.
+2951|Link a device
+2952|Scan its code or type its three words.
+2953|Show my code
+2954|Pair this device from another one.
+2955|Paired devices
+2956|No other devices paired yet.
+2957|Pairing request
+2958|From {name}
+2959|Device paired.
+2960|This device’s key
+2961|Paste it on your main account, or paste the main account’s key under “Pair with my main account”.
+2962|Copy this device's key
+2963|Pair with my main account
+2964|Paste the key from “Copy my key” on your main account.
+2965|Main account key
+2966|uhCAk…
+2967|Request sent. Confirm it on your main account.
+2968|Send pairing request
+@settings/FollowSettings
+2969|Privacy
+2970|Your profile and follows are public to everyone on the network. Approval decides whose follow counts; the hide switches decide what the app shows to whom. Everyone on the network can still reach it; the app just doesn't show it.
+2971|Require approval to follow you
+2972|New followers must be approved before they see follower-only content.
+@settings/NotificationSettings
+2973|Follows
+2974|Follow requests, new followers, and accepted requests.
+2975|Replies and mentions on your posts and activity.
+2976|Shares and invites
+2977|Shared projects or events, and invites to join.
+2978|Role sign-ups and suggested roles on your work.
+2979|Votes needed
+2980|Phase votes and approvals that need your input.
+2981|Phase finished
+2982|When a project or event phase is completed.
+2983|When a plan becomes the leading option. Off by default.
+2984|Choose which activity shows up in your notifications.
+@settings/ProfileSettings
+2985|Picture resized to 256×256 ({kb} KB).
+2986|Saved.
+2987|Remove photo
+2988|Home area
+2989|My QR code
+2990|Scan a QR code
+2991|Save profile
+@settings/PushSettings
+2992|Get the categories above on this device, even when the app is closed.
+2993|Get the categories above on this phone, even when the app is closed.
+2994|Your computer shows the categories above while the app runs in the background.
+2995|This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.
+2996|On this device
+2997|Push notifications
+2998|Show what it’s about
+2999|Off: a notification only says something is new, so your lock screen stays private.
+3000|Use UnifiedPush
+3001|Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service.
+@settings/RegionalSettings
+3002|IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP.
+3003|Regional
+3004|Default location
+3005|Used for the Region feed and the map.
+3006|Use {place}
+3007|How far the Region feed looks from your place.
+3008|Device location (GPS)
+3009|For the map’s “Use my location” button. Never used in the background.
+3010|Network location
+3011|A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button.
+3012|Set from network
+3013|No default location yet.
+@settings/SettingsPage
+3014|Your profile, appearance, notifications, devices, privacy and sign-in.
+@settings/TimezoneSetting
+3015|Display timezone
+3016|Activity, event and request times show in it, and you type them in it.
+3017|Filter timezones
+3018|Timezones
+3019|This device's
+3020|No timezone matches “{query}”.
+@settings/link/LinkApprove
+3021|Scan
+3022|Enter a code
+3023|My code
+3024|Point at the code on the other device
+3025|It shows on its log-in screen under Link with a signed-in device.
+3026|The three words on the other device
+3027|fern otter lamp
+@settings/link/LinkCodeCard
+3028|QR code for linking a device
+3029|Expires in {time} · works once
+@settings/link/LinkConfirm
+3030|{device} is signed in.
+3031|Request sent. Confirm it on that device, under Settings › Devices.
+3032|Try another code
+3033|Checking the code…
+3034|Sign in on {device}?
+3035|It will use your account. Only confirm a device you are holding or can see.
+3036|That is this device’s own code.
+3037|Pair {name} with your account?
+3038|that device
+3039|People will see both devices as you once it is confirmed there.
+3040|The desktop app can’t sign a browser in. On that device, log in with your 24 words.
+3041|Link it
+3042|Pair
+@settings/link/LinkDevicePage
+3043|This code is for a device that is already signed in. Open it there, or sign in here with a code of your own:
+@settings/link/LinkWaiting
+3044|On your phone or computer that is signed in, open Settings › Devices.
+3045|Tap Link a device, then scan this code or type the three words.
+3046|Confirm there, and this device signs in.
+3047|Waiting for your other device…
+3048|That code expired.
+3049|Show a new code
+3050|Getting a code…
+@settings/link/MyLinkCode
+3051|On your main device, open Settings › Devices › Link a device and scan this, or type the words. Then confirm the request here.
+@settings/qr/MyCode
+3052|Your code could not be drawn.
+3053|The image could not be saved. Try again.
+3054|Link copied.
+3055|QR code for {name}'s profile
+3056|Drawing your code…
+3057|Anyone with a phone camera can scan it. Without the app, it opens your profile on the website.
+3058|Save image
+@settings/qr/QrPanel
+3059|QR code
+@settings/qr/QrScan
+3060|Camera access was refused. Allow it in your browser's settings, or read a code from a photo.
+3061|No camera here. Read a code from a photo instead.
+3062|The camera didn't start. Try again, or read a code from a photo.
+3063|No QR code was found in that photo.
+3064|Torch
+3065|Point at a Social Production code
+3066|A profile, project, event or channel opens when it's read.
+3067|From photo
+3068|Scanned
+3069|This code links outside Social Production.
+3070|Open link
+3071|Scan another
+@settings/qr/Scanned
+3072|This profile could not be found.
+3073|{n} followers
+3074|{n} following
+3075|That's you
+3076|Open profile
+@settings/qr/profileCode
+3077|Scan to open my profile
+@shell/AppShell
+3078|min(80%, 1200px)
+3079|Close side panels
+@shell/AuthActionNotice
+3080|Dismiss
+@shell/RailWeek
+3081|Open calendar
+@shell/RightRailPanel
+3082|Coming up
+3083|My activity
+3084|Dismiss activity card
+3085|No activity yet
+3086|Activities and events you join show up here.
+3087|Waiting for your vote
+3088|Dismiss vote card
+3089|No votes waiting
+3090|Decisions that need your vote show up here. Once you vote, they move to History.
+3091|Dismiss request card
+3092|No requests to answer
+3093|Requests in your projects and channels show up here.
+@shell/ScopeDiscoverSheet
+3094|Could not load channels and communities.
+3095|channels or communities
+3096|Search {things}
+3097|Filter channels and communities
+3098|No {things} yet.
+3099|Most members
+3100|· Private
+3101|Joined {name}
+3102|Joining…
+3103|Start "{name}" yourself
+3104|Create a channel or a community
+@shell/ShareHost
+3105|Comment
+3106|Sign in to send it to people here.
+@shell/createLinks
+3107|Share to your personal feed
+3108|Start a discussion thread
+3109|Ask for help with roles and schedule
+3110|Propose a project, a service or a public event
+3111|Invite people to a gathering
+3112|Coordination space around shared activity
+3113|Topic-based discovery surface
+@lib/holo/account
+3114|No account with this recovery phrase on this network. Check the words.
+3115|Please sign in again first.
+3116|No node configured (VITE_SP_GATEWAYS).
+@lib/holo/cells
+3117|This account has no project cell.
+3118|This chat needs an invitation. Ask someone in it to invite you.
+@lib/holo/connection
+3119|this device
+3120|Not signed in.
+@lib/holo/device
+3121|Not running in the app.
+3122|The app did not open the account.
+@lib/holo/gateway
+3123|The server answered {status}.
+3124|The site is updating. Please try again in a minute.
+@lib/holo/keys
+3125|IndexedDB unavailable
+3126|IndexedDB request failed
+@lib/holo/passkeys
+3127|No passkey was created.
+3128|No passkey was chosen.
+@lib/holo/phrase
+3129|That recovery phrase is not valid.
+3130|Word {n} “{word}”
+@lib/holo/servers
+3131|The address must start with https://
+@lib/holo/signals
+3132|No inbox cell.
+@lib/maps/load
+3133|Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine.
+3134|Show who made this map
+3135|Map marker
+3136|Drag to turn the map, tap to face north
+3137|Zoom in
+3138|Zoom out
+3139|Map tiles could not be loaded.
+@lib/maps/markerLook
+3140|{n}/{total} committed
+@lib/services/assetWrites
+3141|Join this project first.
+3142|No one is called {name}.
+@lib/services/attachments
+3143|This file is still on its way. Try again in a moment.
+@lib/services/calendar
+3144|Near you
+3145|In your channels
+3146|In {name}
+@lib/services/errors
+3147|The passkey step was cancelled or timed out.
+3148|Not allowed
+3149|This account was deactivated, so it can no longer sign in.
+@lib/services/links
+3150|Another project
+3151|The other project's side of this link hasn't arrived yet.
+@lib/services/locations
+3152|Could not search places right now.
+3153|Too many searches. Wait a moment and try again.
+3154|Too many IP location requests. Wait a moment and try again.
+3155|IP location is unavailable on localhost. Use search or device location, or try again from a network address.
+3156|IP location is unavailable right now.
+@lib/services/projects
+3157|New members can start 10 projects per 7 days; full members have no limit.
+3158|That project isn't listed (yet). Try again in a moment.
+3159|That project has no charter yet.
+@lib/services/scopes
+3160|That handle is already used by a channel or community
+@lib/services/stock
+3161|Say how much, and how it’s shared.
+@lib/stores/push
+3162|Something new is waiting for you.
+3163|Turn notifications off for the app in your phone’s settings.
+3164|Notifications are off for the app in your system settings.
+3165|Notifications are blocked for this site in your browser settings.
+@routes/+error
+3166|This page isn't available
+3167|This page could not open
+3168|It may be private, or it may have been removed.
+3169|Check your connection, then reload the page.
+3170|Go home
+@~crates/sp_attachment/src/lib.rs
+3171|Files must be 10MB or smaller
+3172|Photos must be 1MB or smaller
+3173|The file is empty
+3174|Use a JPEG, PNG, or WebP photo
+3175|Videos are not supported yet
+3176|You can attach up to {ATTACHMENTS_MAX} files
+@~crates/sp_call/src/lib.rs
+3177|A call lasts at most a day
+3178|A call needs a short id
+3179|Only a completed call has a length
+3180|Unknown call outcome
+@~crates/sp_core/src/handle.rs
+3181|Username can't start or end with a space
+3182|Username cannot contain spaces
+3183|Username must be {HANDLE_MIN}–{HANDLE_MAX} characters
+3184|Username must be {USERNAME_MIN}–{USERNAME_MAX} characters
+@~crates/sp_governance/src/links.rs
+3185|Propose severing this link.
+@~crates/sp_governance/src/phases.rs
+3186|Access Plan
+3187|Distribution Plan
+@~crates/sp_governance/src/rubric.rs
+3188|Does the plan clearly explain what will happen and why?
+3189|Does this plan seem realistically achievable?
+3190|Is the access and request approach appropriate?
+3191|Is the location appropriate and accessible?
+3192|Is the proposed production approach appropriate?
+3193|Is the repository/setup clear enough?
+3194|Is the timing and schedule realistic?
+@~crates/sp_governance/src/values.rs
+3195|How well does this plan satisfy "{label}"?
+@~crates/sp_scope/src/lib.rs
+3196|Maintain and upgrade the network's software: review pull requests, merge them and publish updates.
+3197|Network software
+@~crates/sp_service/src/lib.rs
+3198|A reason is at most {REASON_MAX} characters
+3199|A request names its service
+3200|A request needs a title of at most {TITLE_MAX} characters
+3201|A request needs details of at most {BODY_MAX} characters
+3202|Only a decline has a reason
+3203|Reason: {}
+3204|Request "{}" · {}
+3205|The finish time must be after the start time
+3206|Unknown request status
+3207|View request: {href}
+3208|When: {start} – {end}
+@~crates/sp_service/src/settings.rs
+3209|A reason is required for governed request settings changes
+3210|Only service projects support service requests
+3211|Unknown request mode
+@~crates/sp_software/src/lib.rs
+3212|A merge ID
+3213|A merge link
+3214|A pull request's ID
+3215|A pull request's link
+3216|A pull request's summary
+3217|A pull request's title
+3218|The replacement repository
+3219|Vote needed
+@~dnas/conversation/zomes/coordinator/messages/src/calls.rs
+3220|Calls are only in direct chats.
+@~dnas/conversation/zomes/coordinator/messages/src/files.rs
+3221|That is not part of a file.
+@~dnas/conversation/zomes/coordinator/messages/src/group.rs
+3222|A chat has at most {MEMBERS_MAX} people.
+3223|A direct chat is between two people.
+3224|A group needs at least one manager.
+3225|Creator cannot remove self
+3226|Only group chats can be left. Delete a direct chat instead.
+3227|Only people in the group can manage it.
+3228|Only the person who started this chat can invite people.
+3229|That photo is too large. Try a smaller one.
+@~dnas/conversation/zomes/coordinator/messages/src/inbox.rs
+3230|Invitations go through the inbox cell.
+3231|That chat's name is too long to send.
+3232|That isn't a chat or a private event.
+@~dnas/conversation/zomes/coordinator/messages/src/lib.rs
+3233|Message body is required
+3234|The message you are replying to isn't here yet. Try again in a moment.
+3235|You can only delete your own message.
+3236|You can only edit your own message.
+@~dnas/conversation/zomes/coordinator/messages/src/people.rs
+3237|Conversation is not a group
+3238|Only a manager of this group can do that.
+3239|Only the group creator can pin messages
+3240|This is the inbox, not a chat.
+3241|You're not in this chat anymore.
+3242|Your invitation to this chat hasn't arrived yet. Try again in a moment.
+3243|Your manager role hasn't arrived yet. Try again in a moment.
+@~dnas/conversation/zomes/coordinator/messages/src/pins.rs
+3244|You can pin at most {PINS_MAX} messages
+@~dnas/conversation/zomes/coordinator/messages/src/reports.rs
+3245|Not eligible to vote on this report
+3246|This is already being reviewed. Vote on that report instead.
+3247|This message isn't here yet. Try again in a moment.
+3248|This report is already resolved.
+3249|This report isn't here yet. Try again in a moment.
+3250|Too many messages at once.
+3251|You can't report yourself
+@~dnas/conversation/zomes/coordinator/messages/src/service.rs
+3252|Only a pending request can be cancelled
+3253|Only request reviewers can update service requests
+3254|Only the requester can cancel this request
+3255|Service request not found
+3256|This request has already been settled.
+@~dnas/conversation/zomes/integrity/messages/src/service.rs
+3257|A timed request has a start and a finish
+@~dnas/directory/zomes/coordinator/holding/src/keys.rs
+3258|Only the body's purchasers hold its payment key.
+3259|Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.
+@~dnas/directory/zomes/coordinator/holding/src/project.rs
+3260|Only the body's purchasers open its project.
+3261|That holding body isn't listed (yet).
+3262|The body's project opens once the network approves it.
+3263|This body's project is already open.
+@~dnas/directory/zomes/coordinator/identity/src/board.rs
+3264|Board candidate/member not found
+3265|Volunteering as a moderator
+3266|Voting on moderators
+3267|You can't vote on yourself.
+@~dnas/directory/zomes/coordinator/identity/src/bot_review.rs
+3268|A community review found this account is a bot, so it is read-only.
+3269|A re-review opens 30 days after the review
+3270|A review cleared this account, so you can't mark it again for 30 days.
+3271|A review is already open
+3272|Marking as a bot opens once a full member vouches for you.
+3273|No open review
+3274|The one re-review has been used
+3275|This account isn't paused
+3276|You can't mark yourself.
+3277|You can't vote on your own review
+@~dnas/directory/zomes/coordinator/identity/src/devices.rs
+3278|You can only pair your own device.
+@~dnas/directory/zomes/coordinator/identity/src/follows.rs
+3279|You cannot follow yourself
+@~dnas/directory/zomes/coordinator/identity/src/listings.rs
+3280|Only its author can delete it.
+3281|Only posts and threads can be deleted.
+3282|That isn't listed.
+3283|That project isn't listed.
+@~dnas/directory/zomes/coordinator/identity/src/privacy.rs
+3284|There is no privacy switch called {}.
+@~dnas/directory/zomes/coordinator/identity/src/seats.rs
+3285|Founding seat
+@~dnas/directory/zomes/coordinator/identity/src/standing.rs
+3286|Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.
+3287|Someone you vouched for was found to be a bot, so you can't vouch for 30 days.
+3288|You already have full standing.
+3289|You can't vouch for yourself.
+@~dnas/directory/zomes/coordinator/index_relay/src/lib.rs
+3290|The answer is too long.
+3291|The query is too long.
+3292|Unknown index route.
+@~dnas/directory/zomes/coordinator/notices/src/lib.rs
+3293|A notice needs a short kind and category.
+3294|A notice needs a title, and its text must be short.
+3295|A notice's link must be a path in the app.
+@~dnas/project/zomes/coordinator/activities/src/booking.rs
+3296|Availability rule not found
+3297|Booked through a service request.
+3298|Join the project to take part in activities.
+3299|Only collective services plan requests into activities.
+3300|Only personal-service projects support availability rules
+3301|Only the service creator can edit availability
+3302|Someone else plans your request.
+@~dnas/project/zomes/coordinator/activities/src/calls.rs
+3303|This project isn't set up.
+@~dnas/project/zomes/coordinator/activities/src/history.rs
+3304|Activity has not ended yet
+3305|Only assigned participants can set participant completion
+3306|This activity hasn't reached your node yet.
+@~dnas/project/zomes/coordinator/activities/src/rate.rs
+3307|Only participants or the requester can rate activities
+@~dnas/project/zomes/coordinator/activities/src/write.rs
+3308|Activities can only be created during the activity phase
+3309|An activity has to start in the future.
+3310|No such role.
+3311|Only project members can suggest a role
+3312|Only the creator or chosen organizers can create activities for this event
+3313|Only the person asking adds a help request's activity.
+3314|Only the person offering this service adds its activities.
+3315|Only the suggested user can decline
+3316|Role is already full
+3317|Role not found
+3318|Roles are locked once an activity has ended.
+3319|Suggest someone else for this role
+3320|This suggestion hasn't reached your node yet.
+3321|Threads and posts don't have activities.
+3322|You already have a role in this activity.
+@~dnas/project/zomes/coordinator/assets/src/bodies.rs
+3323|That asset isn't recorded.
+3324|That holding body isn't approved, so it can't hold new assets or funds.
+@~dnas/project/zomes/coordinator/assets/src/lib.rs
+3325|Record assets in the project that manages them.
+3326|Start a fund from the project raising it.
+3327|That payment is already recorded.
+@~dnas/project/zomes/coordinator/discussion/src/edits.rs
+3328|That message was deleted.
+@~dnas/project/zomes/coordinator/discussion/src/lib.rs
+3329|Too many comments at once.
+@~dnas/project/zomes/coordinator/discussion/src/media.rs
+3330|A title is 1–200 characters.
+3331|Add up to {PHOTOS_MAX} photos.
+3332|Only its author can change this.
+3333|This already has its photos.
+@~dnas/project/zomes/coordinator/discussion/src/reports.rs
+3334|Only full members vote on reports.
+@~dnas/project/zomes/coordinator/discussion/src/scope.rs
+3335|No space chosen for this call.
+@~dnas/project/zomes/coordinator/discussion/src/votes.rs
+3336|This comment isn't here yet. Try again in a moment.
+@~dnas/project/zomes/coordinator/governance/src/asset_write.rs
+3337|Join the project to propose changes.
+@~dnas/project/zomes/coordinator/governance/src/challenge_write.rs
+3338|Every member from when this was proposed is already counted.
+3339|Join the project to challenge a decision.
+3340|The time to challenge this decision has passed.
+3341|This proposal hasn't reached your node yet.
+@~dnas/project/zomes/coordinator/governance/src/distribution.rs
+3342|Its list opens once members confirm it.
+3343|This one has no list: take what you need.
+3344|You're already on the list.
+@~dnas/project/zomes/coordinator/governance/src/give.rs
+3345|Nothing's left at this hand-out.
+3346|Only {l} left for them.
+3347|People are ticked off while the hand-out is under way.
+3348|They said they didn't get one. Talk it through; they can tick themselves.
+3349|They're already ticked off at this hand-out.
+3350|They're not on the list.
+3351|This isn't in stock.
+@~dnas/project/zomes/coordinator/governance/src/link_write.rs
+3352|Cannot link a record to itself.
+3353|Keep the link label to 120 characters.
+3354|Link not found.
+3355|Only project members can perform this action.
+3356|Only the creator or co-organizers can link this event.
+3357|Say why these should be linked.
+@~dnas/project/zomes/coordinator/governance/src/moves.rs
+3358|A project can only move to its next phase.
+3359|A project can only return to an earlier planning phase.
+3360|A project converts after its Proposal phase and before it closes.
+3361|A vote is already open — approve or reject it first.
+3362|Add a reason before submitting this conversion.
+3363|Add a reason before submitting this return request.
+3364|An approved plan is required before advancing this project phase.
+3365|It has already moved: it is in {} now.
+3366|Organizer-controlled events can't return to Proposal.
+3367|Planning opens once support is above 66% of all signals.
+@~dnas/project/zomes/coordinator/governance/src/plan_write.rs
+3368|A rating is between 1 and 5.
+3369|Join the project to rate its plans.
+3370|Only plans are rated.
+3371|Plans can only be submitted during the matching lifecycle phase.
+3372|This plan hasn't reached your node yet.
+3373|This project mode does not take this kind of plan.
+3374|Unknown plan criterion.
+@~dnas/project/zomes/coordinator/governance/src/software.rs
+3375|On #platform projects platform moderators merge; there is no capability to grant
+3376|Only members with merge capability can record merges
+3377|Only platform moderators record merges on #platform projects
+3378|Only project members can perform this action
+3379|Pull request must be approved before merge recording
+3380|Related pull request not found
+3381|Software governance requires a software project
+@~dnas/project/zomes/coordinator/governance/src/stock.rs
+3382|It can only follow a batch of this project.
+3383|Members are already voting on this arrival.
+3384|Members check what's in stock.
+3385|Only a delivery to this project arrives.
+3386|Pick one of the ways the distribution plan allows.
+3387|Pick one of the ways this project's plan allows.
+@~dnas/project/zomes/coordinator/governance/src/ticks.rs
+3388|Only the receiver disputes someone else's tick.
+3389|Only whoever took a role at this hand-out disputes it.
+3390|Only whoever took a role at this hand-out takes things back.
+3391|Only whoever took a role at this hand-out ticks people off.
+3392|That tick is gone.
+3393|Undo your own tick instead.
+@~dnas/project/zomes/coordinator/governance/src/values.rs
+3394|A value is at most {LABEL_MAX} characters.
+3395|Importance is between 1 and 10.
+3396|Join the project to add values.
+3397|Join the project to rate its values.
+3398|Organizer-controlled events don't use proposal values.
+3399|That value is already listed.
+3400|This value hasn't reached your node yet.
+3401|Values can only be added during the proposal phase.
+3402|Values can only be voted on during the proposal phase.
+3403|Write the value first.
+@~dnas/project/zomes/coordinator/governance/src/write.rs
+3404|A community review found this account is a bot, so it can't vote or propose.
+3405|A proposal takes this once its plan has made it a project or a service.
+3406|Add a reason before submitting this phase change.
+3407|Help requests don't take proposals.
+3408|Join the project to vote.
+3409|Only the creator or co-organizers can manage this organizer-controlled event.
+3410|Only the service creator can update personal service request settings
+3411|Personal services don't take proposals.
+3412|This project has no charter yet.
+3413|This vote has closed.
+3414|Threads and posts don't take proposals.
+3415|You've already voted on this.
+@~dnas/project/zomes/coordinator/project/src/glance.rs
+3416|At most {MAX_SPACES} spaces at a time.
+@~dnas/project/zomes/coordinator/project/src/invites.rs
+3417|Only organizers can invite people to a private event.
+@~dnas/project/zomes/coordinator/project/src/lib.rs
+3418|Organizer-controlled events don't use proposal signals.
+@~dnas/project/zomes/coordinator/project/src/organizers.rs
+3419|Cannot revoke the event creator's organizer authority.
+3420|Only organizers can {what} organizers.
+3421|Only private events have co-organizers.
+3422|The creator is already an organizer.
+@~dnas/project/zomes/coordinator/space_scope/src/lib.rs
+3423|That isn't a project.
+3424|Which project? This space has no charter yet.
+@~native/src/account.rs
+3425|A recovery phrase is 32 bytes.
+3426|Log-in cancelled.
+3427|The app is waiting for membrane proofs.
+3428|This device already has an account. Sign out first.
+@~native/src/helping.rs
+3429|Choose the port you forwarded (1-65535).
+3430|Only the desktop app can help the network this way.
+3431|The address must look like http://203.0.113.5:8787 or https://boot.example.org
+3432|Use the address other people reach, not this computer's own.
+@~native/src/stripe.rs
+3433|Stripe can't be reached: {e}
+3434|Stripe refused the key ({}). It needs read access to Checkout Sessions.
+@~native/src/update.rs
+3435|This build doesn't update itself.
+3436|Update the app from your phone's app store.
+@~services/archive/src/markers.rs
+3437|Accepting requests
+3438|Open spots
+@~services/gateway/src/node/relaying.rs
+3439|Social Production seed
+@~services/gateway/src/routes/account.rs
+3440|A recovery seed is exactly 32 bytes.
+3441|No account with this phrase on this site. Check the words, or use Restore.
+3442|No account with this recovery phrase on this network.
+3443|Sign-in failed: {e}
+3444|The sign-up check expired. Please try again.
+3445|This passkey isn't registered here. Sign in with your recovery phrase.
+3446|This recovery phrase already has an account. Sign in instead.
+3447|Too many sign-in attempts from this network today.
+3448|Too many sign-ups from this network today.
+@~services/gateway/src/routes/awake.rs
+3449|Please sign in again.
+@~services/gateway/src/routes/link.rs
+3450|Not an agent key.
+3451|That code has expired or was already used. Ask for a new one.
+3452|Too many tries from this network today.
+@~services/gateway/src/routes/mod.rs
+3453|This account can't be restored: the network holds proof that it was used on two devices at once.
+3454|Your account's history is still on its way from the network. Try again in a minute.
+@~services/gateway/src/routes/passkey.rs
+3455|Passkey not accepted: {e}
+@~services/gateway/src/routes/public.rs
+3456|Sign in to continue.
+3457|This project isn't on this node yet.
+3458|Too many reads from this address today. Sign in to keep going.
+@~services/gateway/src/routes/retire.rs
+3459|The signature doesn't match this account.
+3460|This account moved to the desktop app. {how}
+3461|This computer's clock is too far off. Check the date and time.
+3462|Too many requests from this network today.
+3463|Use it there, or choose “Use it here instead” if you no longer use it on that computer.
+3464|Use it there, or log in with your recovery phrase to use it here instead.
+@~services/push/src/lib.rs
+3465|Something new on Social Production
+@hints for words with two meanings
+3466|Read [action]
+3467|Open [state]
+3468|Open [access]
+3469|Light [storage]
+3470|Post [action]

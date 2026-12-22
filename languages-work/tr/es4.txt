@@ -1,0 +1,800 @@
+2371|Confirmar: {what}
+2372|¿Ha llegado? {what}
+2373|Añadido por {name}
+2374|un miembro
+2375|usar antes del {when}
+2376|Los miembros confirman que llegó de {name}. Entonces queda en existencias aquí y se comparte así: {method}.
+2377|Los miembros confirman que se hizo. Entonces queda en existencias como artículo propio, con su lista.
+2378|¿Cómo llegará hasta allí?
+2379|Lo llevamos nosotros
+2380|Planifica una actividad de entrega. Quien tome su rol lo lleva.
+2381|Pedir un servicio de reparto
+2382|Busca un servicio de reparto y pide una recogida desde su página.
+2383|Hasta que {name} diga que llegó, sigue aquí como «En camino», en ambos proyectos. Nada caduca: los miembros de cualquiera de los dos pueden preguntar por el chat.
+2384|{name} confirmó que llegó.
+2385|Un miembro lo marcó como pasado después de su fecha límite de uso.
+2386|Los miembros no lo confirmaron.
+2387|Proponer
+2388|Producido para repartir
+2389|Muestra lo que se hizo. Opcional.
+2390|Qué
+2391|Cajas de verduras
+2392|cajas, kg, tarros
+2393|Usar antes de (opcional)
+2394|Elige una
+2395|Va a
+2396|Busca proyectos, por ejemplo un almacén
+2397|Servicio de reparto
+2398|Los miembros lo votan, incluidos el proyecto y el envío. Después planifica la entrega o pide un servicio de reparto.
+2399|Los miembros votan para confirmarlo. Una vez confirmado queda en existencias como artículo propio, con fecha de hoy y su propia lista.
+2400|Cada persona toma prestado
+2401|Cada persona recibe
+2402|Desde 1 hasta la cantidad total.
+2403|Cuando alguien recibe uno
+2404|Es suyo
+2405|Prestado, vuelve
+2406|Para herramientas, bicis y otras cosas duraderas: la mesa de reparto las recoge a la vuelta.
+2407|Para comida y otras cosas que se consumen.
+2408|Titular legal
+2409|Todavía sin entidad titular
+2410|Qué se hizo
+2411|Más {item}
+2412|{n} en la lista
+2413|Algo nuevo
+2414|Empieza su propia lista.
+2415|Las {n} personas que aún esperan {item} pasan a esta lista cuando se acabe, y conservan su puesto.
+2416|Quien aún espere {item} cuando se acabe pasa a esta lista.
+2417|Te marcaron como que recibiste uno. Si no es así, con esto sigues en la lista.
+2418|{name} se marcó por su cuenta. Si no se llevó uno, con esto sigue en la lista.
+2419|{n} por persona
+2420|Coge lo que necesites, con confianza
+2421|Reparto en marcha: {title}
+2422|Próximo reparto: {title}, {when}
+2423|Último reparto: {title}, {when}
+2424|Todavía no hay ningún reparto previsto. Planifica uno en una etapa del plan de distribución.
+2425|Sin lista ni sorteo. Llévatelo, devuélvelo cuando termines y avisa si algo se rompe.
+2426|Sin lista ni sorteo. Coge lo que necesites y deja el resto para los demás.
+2427|en la lista
+2428|quedan
+2429|por persona
+2430|Tienes un rol en este reparto: marca a la gente a medida que reciba lo suyo.
+2431|Salir de esta lista
+2432|Quiero uno
+2433|Sigues en la lista hasta que recibas uno. El sorteo parte de todas las inscripciones, así que la app de cualquier miembro lo calcula igual y nadie puede elegir a quién le toca.
+2434|Sigues en la lista hasta que recibas uno en un reparto.
+2435|¿Cuánto te llevaste?
+2436|¿Cuánto se llevó {name}?
+2437|¿Salir de la lista?
+2438|Perderás tu puesto. Puedes volver a apuntarte después, al final de la lista.
+2439|Salir de la lista
+2440|¿Decir que no ocurrió?
+2441|Impugnar
+2442|Añadir lo que se hizo
+2443|Estás en la lista
+2444|Coge lo que necesites
+2445#{n} artículo más||{n} artículos más
+2446|impugnado
+2447|lo devolvió
+2448|toma prestados {n}
+2449|se llevó {n}
+2450|recibido
+2451|se quedó sin la última vez · va primero
+2452|llegó después · si sobra
+2453|en espera
+2454|recibe {n}
+2455|recibe uno
+2456|Lo ha devuelto
+2457|Deshacer
+2458|Retirar impugnación
+2459|y {n} más
+2460|Te llevaste {n}. Apúntate otra vez para el próximo reparto.
+2461|Recibiste uno. Apúntate otra vez para el próximo.
+2462|Esa marca está impugnada, así que sigues en la lista.
+2463|El sorteo es cuando empieza el reparto. Entran quienes estén en la lista en ese momento.
+2464|Hay uno para ti en este reparto.
+2465|Te apuntaste después del inicio: recibes algo si sobra.
+2466|Te apuntaste después del inicio: quedan {n} disponibles.
+2467|Te apuntaste después del inicio. De momento no sobra nada.
+2468|Esta vez no. Sigues en la lista para el próximo reparto.
+2469|Eres el número {n} de la lista.
+2470|He recibido uno
+2471|Por llegar
+2472|{n} en camino
+2473|Cómo se comparte aquí
+2474|Ha llegado
+2475|El plan de distribución de este proyecto necesita una forma que no sea la entrega para recibirlo.
+2476|Las entregas siguen aquí hasta que los miembros voten que llegaron, para que ambos proyectos vean qué falta. Luego pasan a las existencias de este proyecto y se comparten como elegiste.
+2477|Producido
+2478|Próximo reparto: {when}
+2479|Próximo reparto sin planificar
+2480|Todavía no se ha producido nada. Añade lo que se hizo desde el menú +; los miembros lo confirman.
+2481|{item} ha pasado su fecha límite de uso.
+2482|¿Sigue bien? Lo comprueba un miembro.
+2483|Sigue bien
+2484|Marcar como pasado
+2485|Cada lote es un artículo propio. Toca uno para ver su lista.
+2486|⚑ Fecha de uso pasada
+2487|En camino
+2488|Pasado
+2489|Todo repartido
+2490|En la lista
+2491|Quedan hasta {n} para esta persona.
+2492|Filtros del inicio
+2493|Mostrar en {place}
+2494|Filtrar el inicio público
+2495|Orden
+2496|Ordenar el inicio público por
+2497|Periodo del inicio público
+2498|Ver resultados
+2499|Región
+2500|Solo a quien sigo
+2501|A quien sigo + popular
+2502|Elegir el alcance del inicio público
+2503|Cerca de
+2504|Elige un lugar para ver qué hay cerca
+2505|Elegir qué ves en tu inicio
+2506|No se cargó el inicio
+2507|Elige un lugar o usa tu ubicación para ver qué hay cerca.
+2508|Nada coincide con estos filtros
+2509|Prueba un periodo más largo u otro tipo.
+2510|Quitar filtros
+2511|Sin resultados para «{query}»
+2512|Revisa la ortografía o prueba con menos palabras.
+2513|Tu inicio está tranquilo
+2514|Únete a canales o sigue a personas para llenarlo.
+2515|Buscar canales
+2516|Aún no hay nada cerca
+2517|Prueba con más distancia o empieza algo por aquí.
+2518|Cambiar distancia
+2519|Empieza un proyecto, un evento o un hilo y aparecerá aquí.
+2520|Empezar un hilo
+2521|Solo público
+2522|Mostrar en el perfil de {name}
+2523|Mostrar en este perfil
+2524|Recientes
+2525|Destacados
+2526|Antiguos
+2527|Cuando {name} comente algo, aparecerá aquí.
+2528|Cuando {name} publique o empiece algo, aparecerá aquí.
+2529|Cuando comente algo, aparecerá aquí.
+2530|Cuando publique o empiece algo, aparecerá aquí.
+2531|publicaciones ni proyectos
+2532|publicaciones
+2533|comentarios
+2534|proyectos
+2535|Todavía no hay {noun}
+2536|Lo que compartas aparecerá aquí.
+2537|Filtros del perfil
+2538|No se cargó este perfil
+2539|Nada en este periodo
+2540|Prueba un periodo más largo.
+2541|Ver todo
+2542|Ordenar
+2543|Ordenar el perfil
+2544|Periodo del perfil
+2545|Quién puede verlo
+2546|Buscando
+2547|Quitar lugar
+2548|Radio de la región
+2549|Más cercanos
+2550|Más próximos
+2551|Incluir eventos en línea
+2552|Nueva solicitud
+2553|Una solicitud pide a la gente que tome un rol para una necesidad concreta, con hora y lugar.
+2554|Publicar solicitud
+2555|p. ej. Necesito que me lleven a la estación
+2556|Describe la ayuda puntual que hace falta.
+2557|A dónde hay que ir, o que es en línea.
+2558|Hora de fin
+2559|Hora de {zone}. Cada persona la ve en la suya.
+2560|Todavía ninguno
+2561|Pestañas de la solicitud
+2562|solicitud
+2563|Lo pide
+2564|Chat de la solicitud
+2565|Has ayudado
+2566|Pasado
+2567|Pasado · {date}
+2568|{n} de {total} cubiertos
+2569|faltan {n}
+2570|nadie todavía
+2571|Compartir solicitud
+2572|Rol {n}
+2573|Nombre del rol
+2574|Rol, p. ej. conductor
+2575|Detalles del rol
+2576|Qué hace esta persona
+2577|Cuántas personas
+2578|Una menos
+2579|Personas necesarias
+2580|Una más
+2581|+ Añadir un rol
+2582|¿Con qué necesitas ayuda?
+2583|¿Dónde es?
+2584|¿Cuándo necesitas ayuda?
+2585|Alcance
+2586|¿A quién necesitas?
+2587|Elige físico o en línea
+2588|Añade un lugar
+2589|La solicitud necesita un título.
+2590|Hace falta una descripción.
+2591|Elige un lugar físico o en línea antes de publicar.
+2592|Hace falta un lugar.
+2593|Falta indicar cuándo necesitas ayuda.
+2594|Hace falta una hora de fin.
+2595|La hora de fin debe ser posterior a la de inicio.
+2596|Elige al menos una etiqueta de canal o comunidad.
+2597|Añade al menos un rol (por ejemplo, conductor).
+2598|con invitación tuya, {when}
+2599|con invitación de {name}, {when}
+2600|Hacer organizador
+2601|Miembros o personas invitadas
+2602|Pendientes de unirse
+2603|No falta nadie: se han unido todas las personas invitadas.
+2604|Organizadores
+2605|Todavía no se ha unido nadie más.
+2606|Código
+2607|Decisiones sobre el software
+2608|Las herramientas de pull requests aparecen aquí cuando este proyecto tiene aprobado un plan de software.
+2609|Todavía no hay actividades programadas.
+2610|Todavía no hay sesiones. Toca un día marcado para añadir la siguiente.
+2611|Todavía no hay actividades programadas. Toca un día marcado del plan para añadir la primera.
+2612|Cerrado
+2613|Este evento ha terminado
+2614|Este proyecto ha terminado
+2615|aprobado por {yes} a {no}
+2616|personas participaron
+2617|decisiones
+2618|novedades
+2619|Dónde continúa el trabajo
+2620|Su nueva propuesta
+2621|Convertido
+2622|Empezar la nueva propuesta
+2623|Actividad anterior
+2624|Sus actividades y roles
+2625#{n} votación en el historial||{n} votaciones en el historial
+2626|¿Unirte primero a {name}?
+2627|este proyecto
+2628|Solo los miembros toman roles. Puedes salir cuando quieras.
+2629|Unirme y tomar el rol
+2630|Sesiones anteriores
+2631|Deciden quienes organizan; se avisa a los miembros.
+2632|Votan los miembros. Proponer cuenta como tu sí.
+2633|Ya hay abierta una votación de fase. Vota primero en Votaciones pendientes.
+2634|Se desbloquea cuando este proyecto reciba una señal de apoyo.
+2635|Cerrar evento
+2636|Termina el evento y conserva su registro.
+2637|El trabajo termina aquí. Lo votan los miembros.
+2638|Los miembros votan si se avanza. Proponer cuenta como tu sí.
+2639|Cierra esto y continúa su trabajo como una propuesta nueva con el mismo título, lugar y etiquetas. Lo votan los miembros.
+2640|Volver atrás y rehacer el plan.
+2641|Los miembros votan si se vuelve atrás y se rehacen los planes.
+2642|Sustituir el repositorio
+2643|Los miembros votan si el proyecto pasa a otro repositorio.
+2644|Conceder o retirar permiso para fusionar
+2645|Los miembros votan quién puede fusionar pull requests aprobadas.
+2646|Se podrá avanzar cuando este proyecto reciba una señal de apoyo.
+2647|Añadir un plan
+2648|¿En qué debería convertirse esto?
+2649|Clase de plan
+2650|Todavía no hay planes
+2651|Añade un plan cuando quieras proponer cómo debería funcionar esto.
+2652|Añadir plan
+2653|Todavía no hay valores
+2654|Añade el primer valor con el que debería juzgarse esta fase.
+2655|Proponer un valor
+2656|Responsable del servicio
+2657|Producción
+2658|Funcionamiento
+2659|Distribución
+2660|Algo que se ha hecho y está listo para compartir. Los miembros lo confirman.
+2661|Propón un cambio en el código para que lo voten los miembros.
+2662|No se pudo dibujar la tarjeta.
+2663|No se pudo guardar la tarjeta. Inténtalo de nuevo.
+2664|Descargar una tarjeta QR
+2665|{format} para {title}
+2666|Dibujando la tarjeta…
+2667|Formato
+2668|Forma
+2669|Redonda
+2670|Cuadrada
+2671|Fondo
+2672|Blanco
+2673|Descargar en SVG
+2674|Descargar {file}
+2675|Escanea para verlo y unirte
+2676|Apóyalo, haz preguntas y ayuda a planificarlo. Es gratis y lo llevan sus miembros.
+2677|Escanea para unirte
+2678|Publicación cuadrada
+2679|PNG · 1080 × 1080
+2680|Historia
+2681|PNG · 1080 × 1920
+2682|Pegatina
+2683|PDF · redonda o cuadrada
+2684|Folleto A6
+2685|PDF · cuatro en un A4
+2686|Solo el código QR
+2687|PNG · o SVG
+2688|QR con título
+2689|PNG · para diapositivas y menús
+2690|No se pudo crear la imagen.
+2691|Activa o desactiva las solicitudes y cambia cómo se pide este servicio.
+2692|Pide algo a los miembros; quien lo planifique abre un chat contigo.
+2693|Pedir servicio
+2694|Todos los miembros del servicio ven tu solicitud; quien la planifique abre un chat contigo.
+2695|Parte de la hora disponible que elegiste y añade los detalles.
+2696|Describe lo que necesitas para que puedan revisar la solicitud y responder.
+2697|Título de la solicitud
+2698|+ Añadir una hora preferida (opcional)
+2699|¿Con qué necesitas ayuda? (obligatorio)
+2700|¿Qué necesitas y qué deberían saber? (obligatorio)
+2701|Ahora mismo no acepta solicitudes
+2702|Los miembros pueden activarlas en Ajustes de solicitudes.
+2703|Todavía no hay solicitudes
+2704|Todavía no has pedido nada
+2705|Cuando alguien pida ayuda a este servicio, aparecerá aquí.
+2706|Planificar solicitud
+2707|Cancelar solicitud
+2708|Abrir conversación
+2709|Cada votación va por separado y se aplica automáticamente al llegar al 66% de aprobación y al número de votos necesario.
+2710|Estos ajustes se aplican de inmediato porque quien creó el proyecto es la única persona que lleva este servicio.
+2711|Aceptar solicitudes
+2712|Modo de solicitud
+2713|Solo huecos programados
+2714|Solo solicitudes por mensaje
+2715|Huecos programados y solicitudes por mensaje
+2716|Permitir solicitudes por mensaje cuando no hay huecos
+2717|Permitir solicitudes fuera de horario
+2718|Los huecos programados parten de horas publicadas. Las solicitudes por mensaje permiten escribir sin elegir un hueco.
+2719|Las solicitudes fuera de horario pueden pedir una hora que no esté publicada.
+2720|Elige otra configuración antes de añadir un motivo o abrir una votación.
+2721|Explica por qué debería cambiar ahora la forma de pedir.
+2722|Elige otra configuración para poder escribir el motivo.
+2723|Abrir votación
+2724|Guardar ajustes
+2725|Añade un título y los detalles antes de enviar la solicitud.
+2726|Añade hora de inicio y de fin, o ninguna.
+2727|Copia el valor a mano desde el campo de abajo.
+2728|Enlace de invitación
+2729|Enlace de invitación: {name}
+2730|Enlace de invitación copiado.
+2731|Código de invitación
+2732|Código de invitación: {name}
+2733|Código de invitación copiado.
+2734|Invitar por nombre de usuario
+2735|Busca un nombre de usuario y envía una invitación directa.
+2736|Unirse con invitación
+2737|Pega un enlace o código de invitación de un miembro de la comunidad.
+2738|Código o enlace de invitación para {name}
+2739|Pega el enlace o código de invitación
+2740|Nombre del canal
+2741|Nombre de la comunidad
+2742|Dirección del canal
+2743|Dirección de la comunidad
+2744|Crear canal
+2745|Crear comunidad
+2746|Un canal es un espacio sobre un tema. Reúne hilos y proyectos relacionados sin definir quién forma parte del grupo.
+2747|Una comunidad es un espacio social que conecta a las personas con proyectos y conversaciones, sin meter todos los temas en un solo canal.
+2748|En minúsculas y con guiones. Es su dirección.
+2749|Su dirección:
+2750|Acceso
+2751|Quién decide
+2752|Colaborativo: todos los miembros votan los cambios
+2753|Controlado: tú y quienes elijas para organizar
+2754|Quienes organizan editan los ajustes y expulsan a miembros directamente. Esto no se puede cambiar.
+2755|Los miembros votan la descripción, la imagen, la portada y las expulsiones. Esto no se puede cambiar.
+2756|Propuesto
+2757|{yes} sí · {no} no · se necesitan {needed} votos, {percent}% de síes · de {name}
+2758|deciden quienes organizan
+2759|Toda la red
+2760|Nadie activo en los últimos 7 días
+2761|{n} con actividad en los últimos 7 días
+2762|Unirse a {name} con invitación
+2763|Salir de {name}
+2764|Unirse a {name}
+2765|Dentro
+2766|Invitar a gente a {name}
+2767|Votar: {n} a la espera de tu voto
+2768|Todavía no existe la dirección «{handle}» ({noun}).
+2769|Todavía no hay nada para toda la red
+2770|Aquí aparecen los proyectos y eventos con la etiqueta #platform.
+2771|Empezar un proyecto de plataforma
+2772|Todavía no hay nada en {title}
+2773|Aquí aparecen las publicaciones, eventos y proyectos con esta etiqueta ({noun}).
+2774|Todavía no hay miembros.
+2775|Deciden quienes organizan: se guarda al momento
+2776|Deciden quienes organizan: solo puedes leer
+2777|Votan todas las personas activas: {percent}% de síes
+2778|Votan los miembros: {percent}% de síes
+2779|Guardado
+2780|Votación abierta
+2781|Secciones de ajustes
+2782|Los miembros votan esto. Únete para participar.
+2783|Las etiquetas usan este nombre, así que no cambia.
+2784|Tú organizas, así que los cambios se aplican al momento.
+2785|Quienes organizan ({names}) se ocupan de estos ajustes.
+2786|Decide toda la red: puede votar cualquiera que haya estado activo en los últimos 7 días. Sigue el canal para proponer un cambio.
+2787|Colaborativo: los cambios van a votación de los miembros ({percent}% de síes, con quórum según los miembros).
+2788|Proponer cambio
+2789|Nueva
+2790|Ajustar
+2791|Cambiar imagen
+2792|Imagen de portada
+2793|Imagen
+2794|Elige al menos un canal. El primero es el principal.
+2795|Elige al menos uno. El primero es su lugar principal.
+2796|Elige al menos uno. Las solicitudes se etiquetan como los hilos; el primero es el principal.
+2797|Elige los canales que sigue la gente y las comunidades que quieras.
+2798|Elegidos
+2799|principal
+2800|Canales y comunidades
+2801|Todavía no hay nada llamado «{query}».
+2802|Voto registrado
+2803|Voto registrado. Esa decisión ya está tomada.
+2804|Votaste {choice}.
+2805|No hay votaciones abiertas
+2806|Las nuevas propuestas para este espacio aparecen aquí.
+2807|Organizador añadido
+2808|Miembro expulsado
+2809|Organizadores: {names}
+2810|ninguno
+2811|Colaborativo: todos los miembros votan los cambios.
+2812|Nombre de usuario que pasará a organizar
+2813|Ningún miembro coincide.
+2814|Nombre de usuario que quieres quitar
+2815|¿Quitar a {name}?
+2816|este miembro
+2817|Deja de ser miembro al momento, pero quien conserve el enlace de invitación puede volver a unirse.
+2818|Nueva portada
+2819|Nueva imagen
+2820|Nuevos ajustes
+2821|Nueva imagen y portada
+2822|Únete para fijar cosas aquí.
+2823|Se abrió la votación para fijarlo.
+2824|Ese enlace o código no es válido, o la comunidad aún no te ha llegado.
+2825|Inicia sesión para unirte a {handle}.
+2826|Ese enlace o código no es válido o ha caducado.
+2827|{name} ya está en esta comunidad.
+2828|Invitación enviada a {name}. Se unirá cuando la acepte.
+2829|No se pudo invitar a esa persona. Revisa el nombre de usuario e inténtalo de nuevo.
+2830|Registrar la fusión
+2831|¿Se fusionó {title}?
+2832|Registrada por {name}
+2833|Fusionar
+2834|paso {n} de 3
+2835|Commit {id}
+2836|Revisa el commit y confirma.
+2837|Enviar para confirmar
+2838|Aprobación
+2839|Confirmación
+2840|Confirmar fusión
+2841|Quienes fusionan
+2842|Moderadores de la plataforma
+2843|Nadie todavía
+2844|Pull requests
+2845|{n} abiertas
+2846|de {name}
+2847|No hay pull requests abiertas
+2848|Propón un cambio en el código; los miembros lo votan antes de que alguien lo fusione.
+2849|Proponer un cambio
+2850|Historial de sustituciones del repositorio
+2851|Sustituido
+2852|después de {name}
+2853|ID de la fusión
+2854|ID del commit o de la versión
+2855|Enlace de la fusión
+2856|URL del commit o de la versión
+2857|¿Cómo llamamos a esta pull request?
+2858|Usa un título corto que refleje el cambio que se va a votar.
+2859|Título de la pull request
+2860|¿Dónde está la pull request?
+2861|Enlaza la PR externa para que quienes votan puedan ver el cambio.
+2862|Número o ID de la PR
+2863|URL de la pull request
+2864|¿Qué hace este cambio?
+2865|Resume el efecto con palabras sencillas para quienes votan sin ser especialistas.
+2866|¿Qué cambia esta pull request?
+2867|¿Todo listo para enviar?
+2868|¿Qué miembro?
+2869|Elegir miembro del proyecto
+2870|¿Conceder o retirar el permiso para fusionar?
+2871|Enviar este cambio a votación
+2872|Miembro elegido
+2873|¿Viene de una pull request bloqueada?
+2874|No, solo mover el repositorio
+2875|¿Cuál es la URL del nuevo repositorio?
+2876|URL del nuevo repositorio
+2877|¿Por qué hay que sustituir el repositorio?
+2878|Explica por qué debe cambiar el repositorio oficial
+2879|Enviar la sustitución a votación
+2880|PR bloqueada: {id}
+2881|Enviar pull request
+2882|Falta votar la pull request
+2883|Falta confirmar la fusión
+2884|Enviar para aprobación
+2885|Enviar datos de la fusión
+2886|Enviar a votación
+2887|Enviar la sustitución a votación
+2888|Terminar
+2889|Añade un título para continuar.
+2890|Añade el ID y la URL de la pull request para continuar.
+2891|Añade un breve resumen para continuar.
+2892|Escribe el ID y el enlace de la fusión para continuar.
+2893|Elige un miembro del proyecto para continuar.
+2894|Añade la URL del nuevo repositorio para continuar.
+2895|Explica por qué debe cambiar el repositorio.
+2896|Publicaciones y proyectos
+2897|Persona
+2898|Buscar en Social Production
+2899|Recientes
+2900|Borrar todo
+2901|Canales para explorar
+2902|Buscar
+2903|Sin resultados rápidos. Pulsa Buscar para mirar en todas partes.
+2904|Canales, comunidades, proyectos, usuarios…
+2905|Filtrar búsqueda
+2906|Busca canales, comunidades, proyectos, eventos y perfiles.
+2907|Prueba con el nombre de un canal, una comunidad, un proyecto o un usuario.
+2908|Llave de acceso guardada en este dispositivo.
+2909|Escribe tu nombre exactamente como aparece en tu perfil.
+2910|No se pudo desactivar esta cuenta.
+2911|Tu clave
+2912|Otras personas la pegan para avalarte o vincular un dispositivo.
+2913|Llave de acceso
+2914|Entra en este dispositivo con la huella, la cara o el bloqueo de pantalla. Tus 24 palabras también sirven siempre.
+2915|Esperando…
+2916|Guardar una llave de acceso
+2917|Cerrar sesión
+2918|Cierra la sesión en este dispositivo. Vuelve a entrar con tus 24 palabras.
+2919|Eliminar cuenta
+2920|Cierra tu cuenta para siempre. Aquí ves exactamente qué se va y qué se queda.
+2921|Escribe tu nombre para confirmar
+2922|Eliminando…
+2923|Puede que tu cuenta aún no haya llegado a la red
+2924|Ningún otro nodo la tiene todavía, y este ordenador podría tener la única copia. Si cierras sesión ahora, podrías perder tu perfil y tu historial: tus palabras recuperarían una cuenta vacía. Espera unos minutos e inténtalo de nuevo, o cierra sesión de todos modos.
+2925|Cerrar sesión de todos modos
+2926|Roboto
+2927|Legible
+2928|Pequeño
+2929|Mediano
+2930|Grande
+2931|Más grande
+2932|El más grande
+2933|Apariencia
+2934|Sistema sigue el modo claro u oscuro de tu dispositivo.
+2935|Tamaño del texto
+2936|Cambia el tamaño de todo el texto de la app, también en las tarjetas del inicio.
+2937|Color
+2938|Botones, enlaces y resaltados. Todos se leen bien en claro y en oscuro.
+2939|Letra
+2940|Legible es Atkinson Hyperlegible, diseñada para baja visión.
+2941|Mostrar botones de volver
+2942|En este dispositivo. Desactívalo si tu teléfono tiene su propio gesto para volver.
+2943|Personas bloqueadas
+2944|No pueden escribirte y no ves lo que publican. No se les avisa.
+2945|Bloqueo: {date}
+2946|Desbloquear
+2947|No has bloqueado a nadie.
+2948|Al desbloquear vuelves a ver su contenido a partir de ese momento. Las invitaciones rechazadas durante el bloqueo no vuelven.
+2949|Dispositivos
+2950|Cada instalación de la app tiene su propia clave. Vincúlala con tu cuenta principal para que la gente vea a una sola persona.
+2951|Vincular un dispositivo
+2952|Escanea su código o escribe sus tres palabras.
+2953|Mostrar mi código
+2954|Vincula este dispositivo desde otro.
+2955|Dispositivos vinculados
+2956|Todavía no hay otros dispositivos vinculados.
+2957|Solicitud de vinculación
+2958|De {name}
+2959|Dispositivo vinculado.
+2960|Clave de este dispositivo
+2961|Pégala en tu cuenta principal, o pega la clave de la cuenta principal en «Vincular con mi cuenta principal».
+2962|Copiar la clave de este dispositivo
+2963|Vincular con mi cuenta principal
+2964|Pega la clave de «Copiar mi clave» de tu cuenta principal.
+2965|Clave de la cuenta principal
+2966|uhCAk…
+2967|Solicitud enviada. Confírmala en tu cuenta principal.
+2968|Enviar solicitud de vinculación
+2969|Privacidad
+2970|Tu perfil y a quién sigues son públicos para toda la red. La aprobación decide qué seguidores cuentan; los interruptores de ocultar deciden qué enseña la app y a quién. Cualquiera en la red puede llegar a ello igualmente; la app solo deja de mostrarlo.
+2971|Exigir tu aprobación para seguirte
+2972|Hay que aprobar a los nuevos seguidores antes de que vean contenido solo para seguidores.
+2973|Seguimientos
+2974|Solicitudes de seguimiento, nuevos seguidores y solicitudes aceptadas.
+2975|Respuestas y menciones en tus publicaciones y tu actividad.
+2976|Compartidos e invitaciones
+2977|Proyectos o eventos que te comparten e invitaciones para unirte.
+2978|Gente que se apunta a roles y roles propuestos en tu trabajo.
+2979|Votaciones pendientes
+2980|Votaciones de fase y aprobaciones que necesitan tu opinión.
+2981|Fase terminada
+2982|Cuando se completa una fase de un proyecto o evento.
+2983|Cuando un plan pasa a ir en cabeza. Desactivado por defecto.
+2984|Elige qué actividad aparece en tus notificaciones.
+2985|Imagen reducida a 256×256 ({kb} KB).
+2986|Guardado.
+2987|Quitar foto
+2988|Tu zona
+2989|Mi código QR
+2990|Escanear un código QR
+2991|Guardar perfil
+2992|Recibe las categorías de arriba en este dispositivo, incluso con la app cerrada.
+2993|Recibe las categorías de arriba en este teléfono, incluso con la app cerrada.
+2994|Tu ordenador muestra las categorías de arriba mientras la app funciona en segundo plano.
+2995|Este navegador no puede recibir notificaciones. En un iPhone o iPad, añade Social Production a tu pantalla de inicio y ábrela desde ahí.
+2996|En este dispositivo
+2997|Notificaciones push
+2998|Mostrar de qué se trata
+2999|Desactivado: la notificación solo dice que hay algo nuevo, así tu pantalla de bloqueo no revela nada.
+3000|Usar UnifiedPush
+3001|Despierta este teléfono con tu app UnifiedPush (ntfy, por ejemplo) en vez del servicio de Google.
+3002|La ubicación por IP no está disponible. En localhost usa la búsqueda o la ubicación del dispositivo; en un sitio publicado se usa tu IP pública.
+3003|Región
+3004|Ubicación predeterminada
+3005|Se usa en el inicio de Región y en el mapa.
+3006|Usar {place}
+3007|Hasta qué distancia de tu lugar mira el inicio de Región.
+3008|Ubicación del dispositivo (GPS)
+3009|Para el botón «Usar mi ubicación» del mapa. Nunca se usa en segundo plano.
+3010|Ubicación por red
+3011|Fija una sola vez tu lugar predeterminado a partir de tu IP pública, por si no hay GPS o no quieres usarlo. Es menos precisa que el GPS y solo funciona cuando pulsas el botón.
+3012|Fijar por red
+3013|Todavía no hay ubicación predeterminada.
+3014|Tu perfil, apariencia, notificaciones, dispositivos, privacidad e inicio de sesión.
+3015|Zona horaria
+3016|Las horas de actividades, eventos y solicitudes se muestran y se escriben en ella.
+3017|Filtrar zonas horarias
+3018|Zonas horarias
+3019|La de este dispositivo
+3020|Ninguna zona horaria coincide con «{query}».
+3021|Escanear
+3022|Escribir un código
+3023|Mi código
+3024|Apunta al código del otro dispositivo
+3025|Aparece en su pantalla de inicio de sesión, en «Vincular con un dispositivo que ya tiene sesión».
+3026|Las tres palabras del otro dispositivo
+3027|fern otter lamp
+3028|Código QR para vincular un dispositivo
+3029|Caduca en {time} · sirve una vez
+3030|{device} ya tiene la sesión iniciada.
+3031|Solicitud enviada. Confírmala en ese dispositivo, en Ajustes › Dispositivos.
+3032|Probar otro código
+3033|Comprobando el código…
+3034|¿Iniciar sesión en {device}?
+3035|Usará tu cuenta. Confirma solo un dispositivo que tengas en la mano o a la vista.
+3036|Ese es el código de este mismo dispositivo.
+3037|¿Vincular {name} con tu cuenta?
+3038|ese dispositivo
+3039|La gente verá ambos dispositivos como una sola persona cuando se confirme allí.
+3040|La app de escritorio no puede iniciar sesión en un navegador. En ese dispositivo, entra con tus 24 palabras.
+3041|Vincular
+3042|Vincular
+3043|Este código es para un dispositivo que ya tiene sesión. Ábrelo allí, o entra aquí con un código propio:
+3044|En tu teléfono u ordenador con sesión iniciada, abre Ajustes › Dispositivos.
+3045|Toca Vincular un dispositivo y escanea este código o escribe las tres palabras.
+3046|Confirma allí y este dispositivo inicia sesión.
+3047|Esperando a tu otro dispositivo…
+3048|Ese código ha caducado.
+3049|Mostrar un código nuevo
+3050|Obteniendo un código…
+3051|En tu dispositivo principal, abre Ajustes › Dispositivos › Vincular un dispositivo y escanea esto o escribe las palabras. Después confirma aquí la solicitud.
+3052|No se pudo dibujar tu código.
+3053|No se pudo guardar la imagen. Inténtalo de nuevo.
+3054|Enlace copiado.
+3055|Código QR del perfil de {name}
+3056|Dibujando tu código…
+3057|Cualquiera con la cámara del teléfono puede escanearlo. Sin la app, abre tu perfil en la web.
+3058|Guardar imagen
+3059|Código QR
+3060|Se denegó el acceso a la cámara. Permítelo en los ajustes del navegador o lee un código desde una foto.
+3061|Aquí no hay cámara. Lee un código desde una foto.
+3062|La cámara no arrancó. Inténtalo de nuevo o lee un código desde una foto.
+3063|No se encontró ningún código QR en esa foto.
+3064|Linterna
+3065|Apunta a un código de Social Production
+3066|Al leerlo se abre un perfil, proyecto, evento o canal.
+3067|Desde una foto
+3068|Escaneado
+3069|Este código lleva fuera de Social Production.
+3070|Abrir enlace
+3071|Escanear otro
+3072|No se encontró este perfil.
+3073|{n} seguidores
+3074|{n} siguiendo
+3075|Eres tú
+3076|Abrir perfil
+3077|Escanea para abrir mi perfil
+3078|min(80%, 1200px)
+3079|Cerrar paneles laterales
+3080|Descartar
+3081|Abrir calendario
+3082|Próximamente
+3083|Mi actividad
+3084|Descartar tarjeta de actividad
+3085|Todavía no hay actividad
+3086|Aquí aparecen las actividades y eventos a los que te unes.
+3087|A la espera de tu voto
+3088|Descartar tarjeta de votación
+3089|No hay votaciones pendientes
+3090|Aquí aparecen las decisiones que necesitan tu voto. Cuando votas, pasan al Historial.
+3091|Descartar tarjeta de solicitud
+3092|No hay solicitudes que responder
+3093|Aquí aparecen las solicitudes de tus proyectos y canales.
+3094|No se pudieron cargar los canales y comunidades.
+3095|canales o comunidades
+3096|Buscar {things}
+3097|Filtrar canales y comunidades
+3098|Todavía no hay {things}.
+3099|Más miembros
+3100|· Privada
+3101|Ya estás en {name}
+3102|Uniéndote…
+3103|Crea «{name}» tú
+3104|Crear un canal o una comunidad
+3105|Comentario
+3106|Inicia sesión para enviarlo a personas de aquí.
+3107|Comparte en tu perfil
+3108|Empieza una conversación
+3109|Pide ayuda con roles y horario
+3110|Propón un proyecto, un servicio o un evento público
+3111|Invita a gente a reunirse
+3112|Espacio para coordinar lo que se hace en común
+3113|Espacio para descubrir cosas por tema
+3114|No hay ninguna cuenta con esta frase de recuperación en esta red. Revisa las palabras.
+3115|Vuelve a iniciar sesión primero.
+3116|No hay ningún nodo configurado (VITE_SP_GATEWAYS).
+3117|Esta cuenta no tiene celda de proyecto.
+3118|Este chat necesita una invitación. Pídesela a alguien que esté dentro.
+3119|este dispositivo
+3120|No has iniciado sesión.
+3121|No se está ejecutando en la app.
+3122|La app no abrió la cuenta.
+3123|El servidor respondió {status}.
+3124|El sitio se está actualizando. Inténtalo de nuevo en un minuto.
+3125|IndexedDB no disponible
+3126|Falló la solicitud a IndexedDB
+3127|No se creó ninguna llave de acceso.
+3128|No se eligió ninguna llave de acceso.
+3129|Esa frase de recuperación no es válida.
+3130|Palabra {n} «{word}»
+3131|La dirección debe empezar por https://
+3132|No hay celda de bandeja de entrada.
+3133|No se pudieron cargar los mapas desde internet (Carto basemaps). Las cuentas y el inicio pueden seguir funcionando: revisa DNS, cortafuegos, VPN o bloqueadores si el resto de la app va bien.
+3134|Ver quién hizo este mapa
+3135|Marca del mapa
+3136|Arrastra para girar el mapa, toca para mirar al norte
+3137|Acercar
+3138|Alejar
+3139|No se pudieron cargar los mapas.
+3140|{n}/{total} confirmados
+3141|Únete primero a este proyecto.
+3142|No hay nadie que se llame {name}.
+3143|Este archivo aún está en camino. Inténtalo de nuevo en un momento.
+3144|Cerca de ti
+3145|En tus canales
+3146|En {name}
+3147|El paso de la llave de acceso se canceló o tardó demasiado.
+3148|No permitido
+3149|Esta cuenta se desactivó, así que ya no puede iniciar sesión.
+3150|Otro proyecto
+3151|Aún no ha llegado la parte de este enlace del otro proyecto.
+3152|No se pueden buscar lugares ahora mismo.
+3153|Demasiadas búsquedas. Espera un momento e inténtalo de nuevo.
+3154|Demasiadas solicitudes de ubicación por IP. Espera un momento e inténtalo de nuevo.
+3155|La ubicación por IP no está disponible en localhost. Usa la búsqueda o la ubicación del dispositivo, o prueba desde una dirección de red.
+3156|La ubicación por IP no está disponible ahora mismo.
+3157|Los miembros nuevos pueden empezar 10 proyectos cada 7 días; los miembros plenos no tienen límite.
+3158|Ese proyecto no está en la lista (todavía). Inténtalo de nuevo en un momento.
+3159|Ese proyecto aún no tiene acta de creación.
+3160|Esa dirección ya la usa un canal o una comunidad
+3161|Di cuánto hay y cómo se comparte.
+3162|Hay algo nuevo esperándote.
+3163|Desactiva las notificaciones de la app en los ajustes de tu teléfono.
+3164|Las notificaciones de la app están desactivadas en los ajustes del sistema.
+3165|Las notificaciones de este sitio están bloqueadas en los ajustes del navegador.
+3166|Esta página no está disponible
+3167|No se pudo abrir esta página
+3168|Puede que sea privada o que se haya retirado.
+3169|Comprueba tu conexión y recarga la página.
+3170|Ir al inicio

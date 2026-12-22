@@ -1,0 +1,274 @@
+3171|Los archivos deben pesar 10 MB o menos
+3172|Las fotos deben pesar 1 MB o menos
+3173|El archivo está vacío
+3174|Usa una foto JPEG, PNG o WebP
+3175|Todavía no se admiten vídeos
+3177|Una llamada dura como máximo un día
+3178|Una llamada necesita un ID corto
+3179|Solo una llamada terminada tiene duración
+3180|Resultado de llamada desconocido
+3181|El nombre de usuario no puede empezar ni terminar con un espacio
+3182|El nombre de usuario no puede llevar espacios
+3185|Propón romper este enlace.
+3186|Plan de acceso
+3187|Plan de distribución
+3188|¿El plan explica con claridad qué va a pasar y por qué?
+3189|¿Este plan parece realmente viable?
+3190|¿El acceso y la forma de pedir son adecuados?
+3191|¿El lugar es adecuado y accesible?
+3192|¿La forma de producir propuesta es adecuada?
+3193|¿El repositorio y su configuración están claros?
+3194|¿Los plazos y el horario son realistas?
+3196|Mantener y mejorar el software de la red: revisar pull requests, fusionarlas y publicar actualizaciones.
+3197|Software de la red
+3199|Una solicitud indica su servicio
+3202|Solo un rechazo lleva motivo
+3205|La hora de fin debe ser posterior a la de inicio
+3206|Estado de solicitud desconocido
+3209|Hace falta un motivo para cambiar los ajustes de solicitudes que se votan
+3210|Solo los proyectos de servicio admiten solicitudes
+3211|Modo de solicitud desconocido
+3212|Un ID de fusión
+3213|Un enlace de fusión
+3214|El ID de una pull request
+3215|El enlace de una pull request
+3216|El resumen de una pull request
+3217|El título de una pull request
+3218|El nuevo repositorio
+3219|Falta votar
+3220|Las llamadas solo están en los chats directos.
+3221|Eso no es parte de un archivo.
+3223|Un chat directo es entre dos personas.
+3224|Un grupo necesita al menos un gestor.
+3225|Quien creó el grupo no puede quitarse
+3226|Solo se puede salir de los chats de grupo. Elimina el chat directo.
+3227|Solo pueden gestionarlo personas del grupo.
+3228|Solo quien empezó este chat puede invitar a gente.
+3229|Esa foto es demasiado grande. Prueba con una más pequeña.
+3230|Las invitaciones van por la bandeja de entrada.
+3231|El nombre de ese chat es demasiado largo para enviarlo.
+3232|Eso no es un chat ni un evento privado.
+3233|El mensaje no puede estar vacío
+3234|El mensaje al que respondes aún no ha llegado. Inténtalo de nuevo en un momento.
+3235|Solo puedes eliminar tus propios mensajes.
+3236|Solo puedes editar tus propios mensajes.
+3237|Esta conversación no es un grupo
+3238|Eso solo puede hacerlo un gestor de este grupo.
+3239|Solo quien creó el grupo puede fijar mensajes
+3240|Esto es la bandeja de entrada, no un chat.
+3241|Ya no estás en este chat.
+3242|Tu invitación a este chat aún no ha llegado. Inténtalo de nuevo en un momento.
+3243|Tu rol de gestor aún no ha llegado. Inténtalo de nuevo en un momento.
+3245|No puedes votar esta denuncia
+3246|Esto ya se está revisando. Vota en esa denuncia.
+3247|Este mensaje aún no ha llegado. Inténtalo de nuevo en un momento.
+3248|Esta denuncia ya está resuelta.
+3249|Esta denuncia aún no ha llegado. Inténtalo de nuevo en un momento.
+3250|Demasiados mensajes a la vez.
+3251|No puedes denunciarte a ti
+3252|Solo se puede cancelar una solicitud pendiente
+3253|Solo quienes revisan solicitudes pueden actualizarlas
+3254|Solo quien la hizo puede cancelar esta solicitud
+3255|No se encontró la solicitud
+3256|Esta solicitud ya está resuelta.
+3257|Una solicitud con hora tiene inicio y fin
+3258|Solo los responsables de compras de la entidad tienen su clave de pagos.
+3259|Pega una clave restringida de Stripe: empieza por rk_live_ o rk_test_.
+3260|Solo los responsables de compras de la entidad abren su proyecto.
+3261|Esa entidad titular no está en la lista (todavía).
+3262|El proyecto de la entidad se abre cuando la red la aprueba.
+3263|El proyecto de esta entidad ya está abierto.
+3264|No se encontró esa candidatura o ese miembro
+3265|Ofrecerse para moderar
+3266|Votar sobre la moderación
+3267|No puedes votar sobre ti.
+3268|Una revisión de la comunidad concluyó que esta cuenta es un bot, así que es de solo lectura.
+3269|Se puede pedir una nueva revisión 30 días después de la anterior
+3270|Una revisión despejó las dudas sobre esta cuenta, así que no puedes volver a marcarla durante 30 días.
+3271|Ya hay una revisión abierta
+3272|Podrás marcar bots cuando un miembro pleno te avale.
+3273|No hay ninguna revisión abierta
+3274|Ya se usó la única nueva revisión posible
+3275|Esta cuenta no está en pausa
+3276|No puedes marcarte a ti.
+3277|No puedes votar en tu propia revisión
+3278|Solo puedes vincular tu propio dispositivo.
+3279|No puedes seguirte a ti
+3280|Solo puede eliminarlo quien lo creó.
+3281|Solo se pueden eliminar publicaciones e hilos.
+3282|Eso no está en la lista.
+3283|Ese proyecto no está en la lista.
+3285|Puesto fundador
+3287|Se concluyó que alguien a quien avalaste es un bot, así que no puedes avalar durante 30 días.
+3288|Ya eres miembro pleno.
+3289|No puedes avalarte a ti.
+3290|La respuesta es demasiado larga.
+3291|La búsqueda es demasiado larga.
+3292|Ruta de índice desconocida.
+3293|Un aviso necesita un tipo y una categoría cortos.
+3294|Un aviso necesita un título, y su texto debe ser corto.
+3295|El enlace de un aviso debe ser una ruta de la app.
+3296|No se encontró esa disponibilidad
+3297|Reservado mediante una solicitud de servicio.
+3298|Únete al proyecto para participar en sus actividades.
+3299|Solo los servicios colectivos convierten solicitudes en actividades.
+3300|Solo los servicios personales tienen horarios de disponibilidad
+3301|Solo quien creó el servicio puede editar la disponibilidad
+3302|Tu solicitud la planifica otra persona.
+3303|Este proyecto no está configurado.
+3304|La actividad aún no ha terminado
+3305|Solo los participantes asignados pueden confirmar su asistencia
+3306|Esta actividad aún no ha llegado a tu nodo.
+3307|Solo pueden valorar las actividades los participantes o quien la solicitó
+3308|Las actividades solo se pueden crear en la fase de actividad
+3309|Una actividad tiene que empezar en el futuro.
+3310|Ese rol no existe.
+3311|Solo los miembros del proyecto pueden proponer a alguien para un rol
+3312|Solo quien lo creó o quienes organizan pueden crear actividades en este evento
+3313|Solo quien pide ayuda añade la actividad de su petición.
+3314|Solo quien ofrece este servicio añade sus actividades.
+3315|Solo puede rechazarla la persona propuesta
+3316|El rol ya está completo
+3317|No se encontró el rol
+3318|Los roles se bloquean cuando termina una actividad.
+3319|Propón a otra persona para este rol
+3320|Esta propuesta aún no ha llegado a tu nodo.
+3321|Los hilos y las publicaciones no tienen actividades.
+3322|Ya tienes un rol en esta actividad.
+3323|Ese bien no está registrado.
+3324|Esa entidad titular no está aprobada, así que no puede tener nuevos bienes ni fondos.
+3325|Registra los bienes en el proyecto que los gestiona.
+3326|Abre el fondo desde el proyecto que lo reúne.
+3327|Ese pago ya está registrado.
+3328|Ese mensaje se eliminó.
+3329|Demasiados comentarios a la vez.
+3330|Un título tiene de 1 a 200 caracteres.
+3332|Solo puede cambiarlo quien lo creó.
+3333|Esto ya tiene sus fotos.
+3334|Solo los miembros plenos votan las denuncias.
+3335|No se eligió ningún espacio para esta llamada.
+3336|Este comentario aún no ha llegado. Inténtalo de nuevo en un momento.
+3337|Únete al proyecto para proponer cambios.
+3338|Ya cuentan todos los miembros que había cuando se propuso.
+3339|Únete al proyecto para impugnar una decisión.
+3340|Ya pasó el plazo para impugnar esta decisión.
+3341|Esta propuesta aún no ha llegado a tu nodo.
+3342|Su lista se abre cuando los miembros lo confirman.
+3343|Este no tiene lista: coge lo que necesites.
+3344|Ya estás en la lista.
+3345|No queda nada en este reparto.
+3347|Se marca a la gente mientras el reparto está en marcha.
+3348|Esta persona dijo que no recibió uno. Háblenlo; puede marcarse por su cuenta.
+3349|Ya tiene su marca en este reparto.
+3350|No está en la lista.
+3351|Esto no está en existencias.
+3352|No se puede enlazar algo consigo mismo.
+3353|La etiqueta del enlace no puede pasar de 120 caracteres.
+3354|No se encontró el enlace.
+3355|Solo los miembros del proyecto pueden hacer esto.
+3356|Solo quien lo creó o quienes coorganizan pueden enlazar este evento.
+3357|Di por qué deberían enlazarse.
+3358|Un proyecto solo puede pasar a su fase siguiente.
+3359|Un proyecto solo puede volver a una fase de planificación anterior.
+3360|Un proyecto se convierte después de su fase de Propuesta y antes de cerrarse.
+3361|Ya hay una votación abierta: apruébala o recházala primero.
+3362|Añade un motivo antes de enviar esta conversión.
+3363|Añade un motivo antes de enviar esta vuelta atrás.
+3364|Hace falta un plan aprobado antes de avanzar de fase.
+3366|Los eventos controlados por la organización no pueden volver a Propuesta.
+3367|La planificación se abre cuando el apoyo supera el 66% de todas las señales.
+3368|Una valoración va de 1 a 5.
+3369|Únete al proyecto para valorar sus planes.
+3370|Solo se valoran los planes.
+3371|Los planes solo se pueden enviar durante su fase.
+3372|Este plan aún no ha llegado a tu nodo.
+3373|Este tipo de proyecto no admite esta clase de plan.
+3374|Criterio de plan desconocido.
+3375|En los proyectos de #platform fusionan los moderadores de la plataforma; no hay permiso que conceder
+3376|Solo los miembros con permiso para fusionar pueden registrar fusiones
+3377|Solo los moderadores de la plataforma registran fusiones en los proyectos de #platform
+3378|Solo los miembros del proyecto pueden hacer esto
+3379|La pull request debe aprobarse antes de registrar la fusión
+3380|No se encontró la pull request relacionada
+3381|Las decisiones sobre software necesitan un proyecto de software
+3382|Solo puede seguir a un lote de este proyecto.
+3383|Los miembros ya están votando esta llegada.
+3384|Los miembros comprueban lo que hay en existencias.
+3385|Solo llega una entrega a este proyecto.
+3386|Elige una de las formas que permite el plan de distribución.
+3387|Elige una de las formas que permite el plan de este proyecto.
+3388|Solo quien recibe puede impugnar la marca de otra persona.
+3389|Solo puede impugnarlo quien tomó un rol en este reparto.
+3390|Solo recoge cosas de vuelta quien tomó un rol en este reparto.
+3391|Solo marca a la gente quien tomó un rol en este reparto.
+3392|Esa marca ya no está.
+3393|Deshaz tu propia marca.
+3395|La importancia va de 1 a 10.
+3396|Únete al proyecto para añadir valores.
+3397|Únete al proyecto para valorar sus valores.
+3398|Los eventos controlados por la organización no usan valores de propuesta.
+3399|Ese valor ya está en la lista.
+3400|Este valor aún no ha llegado a tu nodo.
+3401|Los valores solo se pueden añadir durante la fase de propuesta.
+3402|Los valores solo se pueden votar durante la fase de propuesta.
+3403|Escribe primero el valor.
+3404|Una revisión de la comunidad concluyó que esta cuenta es un bot, así que no puede votar ni proponer.
+3405|Una propuesta lo admite cuando su plan la ha convertido en un proyecto o un servicio.
+3406|Añade un motivo antes de enviar este cambio de fase.
+3407|Las peticiones de ayuda no admiten propuestas.
+3408|Únete al proyecto para votar.
+3409|Solo quien lo creó o quienes coorganizan pueden gestionar este evento controlado por la organización.
+3410|Solo quien creó el servicio puede cambiar los ajustes de solicitudes de un servicio personal
+3411|Los servicios personales no admiten propuestas.
+3412|Este proyecto aún no tiene acta de creación.
+3413|Esta votación ha terminado.
+3414|Los hilos y las publicaciones no admiten propuestas.
+3415|Ya has votado esto.
+3417|Solo quienes organizan pueden invitar a gente a un evento privado.
+3418|Los eventos controlados por la organización no usan señales de propuesta.
+3419|No se puede retirar la autoridad de quien creó el evento.
+3421|Solo los eventos privados tienen coorganizadores.
+3422|Quien lo creó ya organiza.
+3423|Eso no es un proyecto.
+3424|¿Qué proyecto? Este espacio aún no tiene acta de creación.
+3425|Una frase de recuperación tiene 32 bytes.
+3426|Inicio de sesión cancelado.
+3427|La app está esperando pruebas de acceso.
+3428|Este dispositivo ya tiene una cuenta. Cierra sesión primero.
+3429|Elige el puerto que has redirigido (1-65535).
+3430|Solo la app de escritorio puede ayudar así a la red.
+3431|La dirección debe parecerse a http://203.0.113.5:8787 o https://boot.example.org
+3432|Usa la dirección a la que llegan los demás, no la propia de este ordenador.
+3435|Esta versión no se actualiza sola.
+3436|Actualiza la app desde la tienda de tu teléfono.
+3437|Acepta solicitudes
+3438|Plazas libres
+3439|Semilla de Social Production
+3440|Una semilla de recuperación tiene exactamente 32 bytes.
+3441|No hay ninguna cuenta con esta frase en este sitio. Revisa las palabras o usa Restaurar.
+3442|No hay ninguna cuenta con esta frase de recuperación en esta red.
+3444|La comprobación de registro caducó. Inténtalo de nuevo.
+3445|Esta llave de acceso no está registrada aquí. Entra con tu frase de recuperación.
+3446|Esta frase de recuperación ya tiene una cuenta. Inicia sesión.
+3447|Demasiados intentos de inicio de sesión desde esta red hoy.
+3451|Ese código ha caducado o ya se usó. Pide uno nuevo.
+3452|Demasiados intentos desde esta red hoy.
+3453|Esta cuenta no se puede restaurar: la red tiene pruebas de que se usó en dos dispositivos a la vez.
+3454|El historial de tu cuenta aún está llegando desde la red. Inténtalo de nuevo en un minuto.
+3456|Inicia sesión para continuar.
+3457|Este proyecto aún no está en este nodo.
+3458|Demasiadas lecturas desde esta dirección hoy. Inicia sesión para seguir.
+3459|La firma no corresponde a esta cuenta.
+3461|El reloj de este ordenador está muy desajustado. Revisa la fecha y la hora.
+3462|Demasiadas solicitudes desde esta red hoy.
+3463|Úsala allí, o elige «Usarla aquí» si ya no la usas en ese ordenador.
+3464|Úsala allí, o entra con tu frase de recuperación para usarla aquí.
+3465|Hay algo nuevo en Social Production
+3448|Demasiados registros desde esta red hoy.
+3449|Vuelve a iniciar sesión.
+3450|No es una clave de agente.
+3466|Leer
+3467|Abiertas
+3468|Abierto
+3469|Ligero
+3470|Publicar

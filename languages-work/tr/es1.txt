@@ -1,0 +1,890 @@
+0|Atrás
+1|Copiar mi clave
+2|¡Copiado!
+3|Detalles
+4|Participación
+5|Participar
+6|Bienes comunes
+7|Chat
+8|Enlaces
+9|Historial
+10|{n} a la espera de tu voto
+11|{n} de {total} avales
+12#{n} dispositivo||{n} dispositivos
+13|Sin nombre
+14|Añadir
+15|Estás en contra; {percent} de apoyo. Cambiar
+16|Estás a favor; {percent} de apoyo. Cambiar
+17|{percent} de apoyo. Ponte a favor o en contra
+18|Cambia tu postura
+19|Tu cuenta se cierra para siempre: nadie, ni siquiera tú, podrá volver a entrar ni publicar en tu nombre.
+20|Tu nombre aparece como «desactivado» y sales de todos los espacios y chats.
+21|Este dispositivo olvida tus claves y tus chats privados.
+22|El nodo semilla conserva {n} días las claves y los chats privados que guarda por ti, y después los borra para siempre.
+23|Las publicaciones, comentarios y votos públicos y los espacios que creaste, con tu nombre anterior. Otras personas tienen copias en sus dispositivos, y los espacios dependen de los votos.
+24|Los mensajes que enviaste se quedan con quienes los recibieron.
+25|Se va
+26|Se queda
+27|¿Solo quieres un descanso? Cierra sesión; con tus 24 palabras lo recuperas todo.
+28|Recogida
+29|Eres el n.º {n} de la lista
+30|Pedir uno
+31|Lun
+32|Mar
+33|Mié
+34|Jue
+35|Vie
+36|Sáb
+37|Dom
+38|Semana anterior
+39|Mes anterior
+40|Las horas se muestran en tu zona horaria
+41|Mostrar una semana
+42|Mostrar todo el mes
+43|Semana siguiente
+44|Mes siguiente
+45#{n} actividad||{n} actividades
+46|Actividad
+47|Una sesión, un turno o una tarea a la que la gente se puede apuntar.
+48|Añadir actividad
+49|Hasta el {date}
+50|Lugar por confirmar
+51|Unirme
+52|Ver en el mapa
+53|Entrar en la reunión
+54|Copiar un enlace a esta actividad
+55|Enlace copiado
+56|Compartir actividad
+57|Aún no hay valoraciones
+58|Completada
+59|Sin completar
+60|Solicitante: {name}
+61|Terminó {when}
+62|Tu seguimiento
+63|Solicitante
+64|Participantes
+65|Comunidad
+66|Solicitante:
+67|Participantes:
+68#{n} valoración||{n} valoraciones
+69|Ocultar comentarios
+70|Ver comentarios ({n})
+71|Participante
+72|Editar
+73|Nombre
+74|Cuándo
+75|Dónde
+76|Parte de
+77|Quién
+78|Nota para quienes vengan (opcional)
+79|¿Qué debería pasar en esta actividad?
+80|Roles
+81|Propuesto
+82|Rechazar
+83|Buscar nombre de usuario
+84|Bloqueado
+85|Completo
+86|Proponer
+87|Título de la actividad
+88|Empieza
+89|Termina
+90|El lugar de siempre
+91|En otro lugar
+92|En persona
+93|Buscar un lugar
+94|En línea
+95|Añadir un enlace a la reunión
+96|Enlace a la reunión
+97|Etapa del plan
+98|Nueva sesión
+99|Nueva actividad
+100|Creando…
+101|Crear sesión
+102|Crear actividad
+103|Siguiente
+104|Mantente dentro del horario del plan para ese día.
+105|Una sesión en una etapa de distribución es un reparto: sus roles lo atienden y quienes están en las listas recogen lo que haya entonces.
+106|Déjalo en Jugadores si la sesión es abierta a cualquiera.
+107|Tu valoración: {n} de 5 estrellas
+108|Quitando…
+109|Quitar valoración
+110|Las valoraciones van aparte de la confirmación de asistencia.
+111|Valora esta actividad de 1 a 5 estrellas
+112|Comentario opcional
+113|Guardando…
+114|Guardar valoración
+115|Rol
+116|Por ejemplo: mesa de recepción
+117|Quitar
+118|Necesarios
+119|Menos personas
+120|Más personas
+121|Hasta
+122|Bajar el máximo
+123|Cualquiera
+124|Subir el máximo
+125|Invitado
+126|Vaciar
+127|Pedírselo a alguien (opcional)
+128|Añadir un rol
+129|Lo que necesitas
+130|Filtrar sus bienes comunes
+131|Cargando sus bienes comunes…
+132|Aquí todavía no hay nada que se pueda pedir.
+133|Cuántos: {name}
+134|Artículo
+135|Cantidad
+136|Almacén
+137|En uso
+138|¿Qué necesitas?
+139|Una escalera, un remolque, una sala…
+140|Buscando en los bienes comunes de la red…
+141|Todavía no hay nada así en la red.
+142|Mostrar mi nombre de usuario
+143|Desactivado: apareces como «donante privado». Solo {body} puede ver que eres tú, por si hay que devolverte el dinero.
+144|Compartirlo como publicación
+145|Tus seguidores verán el fondo y también podrán aportar.
+146|Tu publicación
+147|Pagar {amount} a {body}
+148|{body} aún no ha añadido datos de pago. Pregunta a sus responsables de compras cómo pagar.
+149|Transferencia bancaria
+150|Referencia
+151|Copiado
+152|Copiar
+153|Ponla en tu pago para que los responsables de compras de {body} lo identifiquen y la barra avance.
+154|¿Ya has pagado? Tu código es {code}. Los responsables de compras lo asocian a tu pago, lo registran y la barra avanza.
+155|¡Aporta para {title}!
+156|Fondo · {space}
+157|Fondo
+158|Se consume
+159|Se presta y se devuelve
+160|a cargo de {body}
+161|termina el {date}
+162|la entidad titular
+163|tarjeta
+164|su página de pago
+165|transferencia bancaria
+166|En el paso siguiente pagas con {ways}
+167|En el paso siguiente verás cómo pagar
+168|No se pudo compartir como publicación.
+169|Donar
+170|Recaudado
+171|Tu donación
+172|de {total}
+173|con la tuya serían {n}
+174|faltan {n}
+175|Importe
+176|Otro importe
+177|Solo faltan {left}, así que tu donación es de {left}.
+178|La entidad titular
+179|A dónde va tu dinero
+180|Directamente a la cuenta bancaria de {body} (con tarjeta por Stripe o por transferencia), nunca a la red. Cuenta en la barra cuando se confirma. Si el fondo no llega antes del {date}, lo recuperas todo. Solo se puede gastar en {title}.
+181|Directamente a la cuenta bancaria de {body} por Stripe, nunca a la red. Cuenta en la barra cuando Stripe lo confirma. Si el fondo no llega antes del {date}, lo recuperas todo. Solo se puede gastar en {title}.
+182|Directamente a la cuenta de {body}, nunca a la red. Cuenta en la barra cuando sus responsables de compras lo registran. Si el fondo no llega antes del {date}, lo recuperas todo. Solo se puede gastar en {title}.
+183|Cargando…
+184|Donar {amount}
+185|Etapa
+186|Prestar
+187|Registrar un pago o una devolución
+188|Registrar un pago
+189|Cómo llega hasta allí
+190|Cuando se apruebe, pide un servicio de reparto desde su página de Servicios.
+191|A continuación abres un fondo para el transporte, para que la gente pueda aportar.
+192|Un miembro
+193|foto
+194|Foto de la entrega
+195|{n}% de apoyo
+196|{n} votos
+197|{n} de {q} votos · necesita el 66%
+198|Tu voto sobre {name}
+199|A favor
+200|En contra
+201|Tipo
+202|Gestionado por
+203|Titular legal
+204|Titular bloqueado
+205|Sigue fuera pasada su fecha de devolución
+206|{name}: debía volver el {date} ({days} días de retraso)
+207|Un bien común
+208|Puedes pedirlo igualmente. Quienes prestan verán esto al votar.
+209|Cómo paga la gente
+210|Añade las que tengas. En Donar aparece cada una, y el dinero va directamente a tu cuenta.
+211|Enlace de pago de Stripe
+212|En Stripe: Payment Links › New › «Let customers choose what to pay».
+213|Enlace de PayPal
+214|Otra página de pago
+215|Datos bancarios
+216|Titular, BSB y número de cuenta (o IBAN)
+217|se consume
+218|préstamo
+219|para una persona
+220|{n} artículo(s) con retraso en otro sitio: es un aviso, no un bloqueo
+221|Entrega
+222|Votar
+223|{n} d
+224|Entregado
+225|Acordado
+226|Aprobada
+227|Apoyo insuficiente
+228|Votación de la red
+229|Bloqueada
+230|Entidad titular aprobada
+231|¿Retirar tu candidatura?
+232|Saldrás de la lista de candidaturas. Puedes volver a ofrecerte más adelante.
+233|Retirar
+234|¿Dejar la moderación?
+235|Saldrás del equipo de inmediato. Para volver, ofrécete de nuevo.
+236|Dejarla
+237|Nadie ha estado activo en los últimos 7 días, así que entras de inmediato. Cuando haya gente activa, tu puesto necesitará sus votos. La moderación fusiona los cambios aprobados en los proyectos de software de la plataforma.
+238#Aparecerás en la lista de candidaturas. Cuando haya votado {n} persona y al menos el 66% diga que sí, tendrás tu puesto y podrás fusionar los cambios aprobados en los proyectos de software de la plataforma.||Aparecerás en la lista de candidaturas. Cuando hayan votado {n} personas y al menos el 66% diga que sí, tendrás tu puesto y podrás fusionar los cambios aprobados en los proyectos de software de la plataforma.
+239|¿Ofrecerte para moderar?
+240|Puedes dejarlo cuando quieras.
+241|Ofrecerme
+242|Un momento…
+243|Cualquiera puede presentarse.
+244|Votan los miembros
+245|Cada miembro pleno puede votar sí o no sobre cada persona, y cambiarlo cuando quiera.
+246|Un puesto
+247|Hacen falta votos suficientes (según cuánta gente ha estado activa en los últimos 7 días) y al menos un 66% de síes. Si nadie ha estado activo en los últimos 7 días, quien se ofrece entra de inmediato.
+248|Una semana de margen
+249|Si faltan votos pero la mayoría sigue siendo sí, el puesto dura una semana antes de perderse.
+250|Qué hace la moderación
+251|Fusionar los cambios que los miembros aprobaron en los proyectos de software de la plataforma. Nada más: no decide por su cuenta ni puede bloquear nada.
+252|Cómo funciona la moderación
+253|Tú
+254|Fundador
+255|{yes} sí · {no} no
+256|Sí a {name} · {n}
+257|No a {name} · {n}
+258|las personas activas en los últimos 7 días
+259#la persona activa en los últimos 7 días||las {n} personas activas en los últimos 7 días
+260|Votar en #platform
+261|Un proyecto con la etiqueta #platform cambia toda la red, así que cualquiera puede votar sus planes, cambios de fase, ediciones y novedades, no solo sus miembros. Nadie está obligado a votar.
+262|Los votos que necesita una decisión se calculan a partir de {sized}, y se aprueba con un 66% de síes, como en todas las votaciones de aquí.
+263|La moderación se ocupa de las denuncias de toda la red.
+264|{n} en el puesto
+265#{n} candidatura||{n} candidaturas
+266|los puestos libres se cubren de inmediato mientras nadie vote
+267|un puesto necesita {n} votos y un 66% de síes
+268|Ofrécete y entras de inmediato.
+269|Cualquiera puede ofrecerse. Los primeros entran de inmediato.
+270|Ofrécete: un puesto necesita los votos de {n} personas y un 66% de síes.
+271|Cualquiera puede ofrecerse. Un puesto necesita los votos de {n} personas y un 66% de síes.
+272|Tu voto no se envió. Inténtalo de nuevo.
+273|Te has retirado. Puedes volver a ofrecerte cuando quieras.
+274|Has dejado la moderación.
+275|Ya tienes tu puesto.
+276|Tu candidatura está abierta. Los miembros ya pueden votarla.
+277|No ha funcionado. Inténtalo de nuevo.
+278|Moderación
+279|Plataforma
+280|Toda la red
+281|Cómo funciona
+282|Todavía no hay moderadores
+283|En el puesto
+284|Candidaturas
+285|Los puestos se revisan cada semana. En cuanto la gente vota, un puesto necesita sus votos y un 66% de síes.
+286|No se pudo cargar la moderación.
+287|Reintentar
+288|Cualquiera puede ofrecerse.
+289|Ofrecerme para moderar
+290|Todo el día
+291|hasta las {time}
+292|Tocado
+293|En curso
+294|Terminado
+295|Abrir
+296|Añadir al calendario del teléfono
+297|Cargando tus planes… La primera vez puede tardar un minuto.
+298|Nada este día.
+299|Mes
+300|Ir a un mes
+301|Año anterior
+302|Año siguiente
+303|Este mes
+304|Eventos y encuentros
+305|Sesiones de proyectos
+306|Peticiones de ayuda
+307|Mis canales y comunidades
+308|Qué hay cerca de mí
+309|Mostrarlo en mi calendario
+310|Hasta qué distancia
+311|Desde {area}, tu zona.
+312|Desde el centro del mapa. Pon tu zona en Ajustes.
+313|{n} km
+314|Mostrar
+315|Sus publicaciones con fecha, estén donde estén
+316|Ajustes de «Cerca de mí»
+317|Semana
+318|Aceptar
+319|Activar micrófono
+320|Silenciar
+321|Quitar altavoz
+322|Poner altavoz
+323|Altavoz
+324|Terminar llamada
+325|Colgar
+326|Cerrar
+327|Ver en mi calendario
+328|Ver en el mapa
+329|En respuesta a
+330#{n} respuesta||{n} respuestas
+331|Responder
+332|Compartir
+333|Lo último: {update}
+334#{n} comentario||{n} comentarios
+335|No se pudo copiar
+336#{n} miembro||{n} miembros
+337|Solicitud
+338#Mostrar {n} etiqueta más||Mostrar {n} etiquetas más
+339|Ver imagen
+340|Abrir
+341|Denuncia por daño grave: contenido difuminado hasta que decidas verlo.
+342|Volver a ocultar
+343|Mostrar
+344|Ver menos
+345|Ver más
+346|financiado, en compra
+347|{raised} de {total}
+348|Se necesita ayuda
+349|Cuenta
+350|Hilo
+351|Publicación
+352|Evento
+353|Proyecto
+354|Aceptar seguidor
+355|Marcar como leído
+356|Ver foto {n}
+357|Foto {n} de {total}
+358#{n} foto más||{n} fotos más
+359|Foto
+360|Abrir publicación
+361|Privado: solo lo ven las personas invitadas y los miembros
+362|Privado
+363|Código fuente
+364|{support} a favor · {oppose} en contra · {percent} de apoyo
+365|{support} a favor · {oppose} en contra · sin señales aún
+366|1 publicación de alguien a quien bloqueaste
+367|Votar a favor
+368|Votar en contra
+369|Etiqueta
+370|Canal
+371|Añadir una foto
+372|Añadir un archivo
+373|Desfijar
+374|Fijar
+375|Ver perfil
+376|Votar por retirarlo
+377|Votar por conservarlo
+378|Eliminar
+379|Denunciar
+380|Enviando…
+381|Leído
+382|Entregado
+383|editado
+384|Ver el mensaje original
+385|Mensaje
+386|Oculto por denuncia de daño grave: muéstralo para leerlo
+387|Ver a {name}
+388|Editar mensaje
+389|Cancelar edición
+390|Responder a {name}
+391|Cancelar respuesta
+392|Quitar adjunto
+393|Esta cuenta es de solo lectura: una revisión de la comunidad concluyó que es un bot.
+394|Iniciar sesión
+395|Guardar
+396|{name} salió del grupo.
+397|¿Eliminar este mensaje?
+398|Se elimina para todos.
+399|comentario
+400|Mensaje de alguien a quien bloqueaste
+401|Todavía no se admiten vídeos.
+402|Usa una foto JPEG, PNG o WebP.
+403|Las fotos deben pesar 10 MB o menos.
+404|Los archivos deben pesar 10 MB o menos.
+405|No se pudo procesar la imagen.
+406|Esa foto sigue pesando más de 1 MB después de reducirla.
+407|No se pudo cargar la imagen.
+408|No se pudo leer el archivo de imagen.
+409|Hoy
+410|Ayer
+411|Llamada de voz
+412|Llamada rechazada
+413|Llamada perdida
+414|Sin respuesta
+415|{n} KB
+416|{n} MB
+417|No se pudo copiar ese mensaje
+418|Mensaje eliminado
+419|Aquí no hay archivos
+420|No se pudo editar el mensaje
+421|No se pudo cambiar el mensaje fijado
+422|No se pudo eliminar ese mensaje
+423|Puedes adjuntar hasta {n} archivos
+424|Así se verá en el inicio.
+425|ahora
+426|Sin título
+427|Publicando…
+428|Paso {n} de {total}
+429|Para continuar, añade: {what}.
+430|Creando…
+431|Continuar
+432|¿Descartar este borrador?
+433|Se perderá lo que has escrito aquí.
+434|Seguir editando
+435|Descartar
+436|Público
+437|Quién puede encontrar este evento y acceder a él.
+438|Comunidad privada
+439|Solo los miembros de una comunidad privada pueden encontrarlo en el inicio y en el mapa.
+440|Solo por invitación
+441|Solo pueden encontrarlo las personas invitadas y quienes organizan, también en el mapa.
+442|Control
+443|Los eventos públicos siempre son colaborativos.
+444|Modo actual:
+445|Colaborativo
+446|. Los miembros dan forma al plan con señales, valores y votos.
+447|Cómo se organiza este evento privado.
+448|Comunidad privada:
+449|Solo por invitación ({n} con invitación).
+450|Público privado seleccionado.
+451|Igual que en los eventos públicos: señales → valores → planes → actividad, pero solo dentro de este público privado. Los miembros pueden proponer, votar y apuntarse a roles.
+452|Controlado por la organización
+453|Sin señales, valores ni votos de propuesta. Define el plan desde el principio y empieza en Actividad. Quien lo crea y quienes coorganizan gestionan los cambios; los miembros pueden unirse y apuntarse a roles.
+454|Selección actual:
+455|Los eventos privados controlados por la organización se saltan las señales, los valores y los votos de propuesta. Define el plan ahora para que el evento empiece en Actividad. Los miembros podrán unirse y apuntarse a roles cuando haya actividades.
+456|Título del plan
+457|Descripción del plan
+458|¿Cuándo es?
+459|Horario
+460|Un solo día
+461|Un día, con hora de inicio y de fin.
+462|Varios días
+463|Varios días seguidos, como un festival.
+464|Fecha
+465|Fecha de inicio
+466|Fecha de fin
+467|Hora de inicio
+468|Hora de fin
+469|Las horas están en {zone}.
+470|Etapas
+471|Añadir personas
+472|Invitar personas
+473|No se encontró a nadie.
+474|Con invitación
+475|Organiza
+476|Quitar a {name}
+477|Quienes organizan pueden invitar a gente y planear actividades contigo.
+478|La gente de la zona lo encuentra en el mapa.
+479|No aparecerá en el mapa.
+480|Todavía no
+481|Añade un lugar más tarde. Hasta entonces no está en el mapa.
+482|Tipo de lugar
+483|En el mapa, en el lugar que elijas.
+484|¿Cómo se reúnen?
+485|Un día fijo
+486|Se muestra como orientación; los miembros añaden cada sesión
+487|Cuando los miembros lo decidan
+488|Sin hora habitual; las sesiones van al calendario
+489|Día
+490|Desde
+491|Hasta
+492|Público seleccionado
+493|Norma de uso directo
+494|Solo uso directo: aquí no se vende nada
+495|Solo uso directo
+496|(obligatorio)
+497|noopener noreferrer
+498|Añade un comentario
+499|Publicar comentario
+500|Inicia sesión para comentar.
+501|Añadir fotos
+502|Editar comentario
+503|Eliminar comentario
+504|Eliminado
+505|Mostrar este comentario y sus respuestas
+506|Ocultar este comentario y sus respuestas
+507|Comentario eliminado
+508|Inicia sesión para responder.
+509|Foto {n}
+510|Quitar foto {n}
+511|Editando tu comentario
+512|Edita tu comentario
+513|Publicar respuesta
+514|1 comentario de alguien a quien bloqueaste
+515|Estás al día
+516|Abrir {kind}: {title}
+517|Error
+518|Sugerencia
+519|Enviar opinión
+520|Tipo de opinión
+521|Título
+522|Resume el error o la sugerencia
+523|Descripción
+524|Cuenta qué pasó, qué esperabas o cómo podría mejorar la plataforma.
+525|Cancelar
+526|Enviando…
+527|Enviar opinión
+528|{support} a favor · {oppose} en contra
+529|Añadir
+530|{yes} sí, {no} no
+531|Aprobada
+532|Rechazada
+533|Revisar este plan
+534|No se aprobó
+535|Ahora mismo no hay nada que votar.
+536|Decidido
+537|Cargando historial…
+538|Todavía no hay decisiones.
+539|Fase
+540|Cambiar de fase
+541|Ahora en
+542|Añade un motivo antes de abrir la votación.
+543|¿A dónde debería ir ahora?
+544|Cambios de fase
+545|Motivo, que los miembros ven junto a la votación
+546|Explica por qué debería cambiar de fase ahora.
+547|Un momento…
+548|Abrir la votación
+549|completada
+550|actual
+551|futura
+552|Fases
+553|Votaste sí
+554|Votaste no
+555|No
+556|Sí
+557|Una revisión de la comunidad concluyó que esta cuenta es un bot, así que no puede votar.
+558|Cualquiera puede votar en los proyectos de #platform
+559|Ubicación
+560|Dónde se comparte
+561|Por qué
+562#Reabierta: una impugnación añadió {n} miembro que el primer recuento dejó fuera.||Reabierta: una impugnación añadió {n} miembros que el primer recuento dejó fuera.
+563#{n} miembro que se unió antes de esta propuesta no está en el recuento. Impugna el recuento en la pestaña Participación.||{n} miembros que se unieron antes de esta propuesta no están en el recuento. Impugna el recuento en la pestaña Participación.
+564|Votos
+565|Han votado {n} de {total}
+566|necesita el {percent}%
+567|Idioma
+568|Los textos de la propia app. Lo que escribe la gente se queda como lo escribió.
+569|Abrir {title}
+570|No se pudo buscar en este momento.
+571|Enlazar un proyecto
+572|¿Qué proyecto o evento?
+573|Buscar por nombre
+574|Buscar proyectos y eventos
+575|Buscando…
+576|No hay proyectos ni eventos que coincidan.
+577|Resultados
+578|Escribe al menos dos letras de su nombre.
+579|¿Por qué deberían enlazarse?
+580|Enlazar con
+581|¿Por qué se enlazan?
+582|Trabajo compartido, mantenimiento posterior, evento relacionado, etc.
+583|Votan los miembros de ambos.
+584|Proponer enlace
+585|Votaciones abiertas
+586|No hay votaciones abiertas.
+587|Aprobar
+588|Terminar el enlace con {title}
+589|Enlace con {title}
+590|{n} de {total}
+591|Aún no recibido
+592|Propuesto por {name}
+593|Este proyecto
+594|Cada parte necesita el {percent}% de sus miembros.
+595|Enlaces anteriores
+596|Enlazados
+597|Todavía no está enlazado con nada.
+598|enlazado el {date}
+599|Hay una votación abierta para terminar este enlace
+600|Quitar enlace
+601|Conservar enlace
+602|Terminar este enlace
+603|No se puede conectar ahora mismo
+604|Comprueba tu conexión a internet. Seguiremos intentándolo.
+605|Iniciar sesión de nuevo
+606|Cargando
+607|Social Production
+608|Seguimos conectando. Con una red lenta puede tardar un minuto.
+609|Por decidir
+610|Lugar
+611|Usar «{name}» como nombre del lugar
+612|El lugar se decidirá más adelante.
+613|Mover la marca en el mapa
+614|Ponerlo en el mapa
+615|Punto marcado
+616|Mueve el mapa hasta que la marca quede sobre el punto.
+617|Mi ubicación
+618|No encontramos tu ubicación. Revisa el permiso de ubicación o mueve el mapa a mano.
+619|Buscando este punto…
+620|El punto bajo la marca
+621|Usar este punto
+622|Físico
+623|Tipo de ubicación
+624|Lugares sugeridos
+625|Distancia
+626|Otra distancia
+627|Otra distancia en km
+628|km
+629|Radio de búsqueda
+630|Todo el mundo
+631|Listo
+632|Fijado
+633|Silenciado
+634|Escribe un nombre de usuario
+635|Cambiar foto
+636|y
+637|{name} se unió al grupo.
+638|No se pudo añadir a esa persona.
+639|Guardando foto…
+640|Foto del grupo actualizada.
+641|No se pudo guardar.
+642|{name} también gestiona el grupo.
+643|{name} ya no lo gestiona.
+644|No se pudo cambiar.
+645|Nombre del grupo actualizado.
+646|No se pudo cambiar el nombre.
+647|Has salido del grupo.
+648|No se pudo salir.
+649|Editar grupo
+650|Información del grupo
+651|Nombre del grupo
+652|gestionado por {name}
+653|Miembros
+654|gestores
+655|{name} ya no está en el grupo.
+656|No se pudo quitar a esa persona.
+657|Toca otra vez para salir
+658|Salir del grupo
+659| (tú)
+660|Gestor
+661|Más opciones para {name}
+662|Quitar como gestor
+663|Hacer gestor
+664|Quitar del grupo
+665|Mensajes fijados
+666|Mensaje fijado
+667|Foto o archivo
+668|Desfijar {title}
+669|Desfijar mensaje
+670|Spam
+671|Anuncios, estafas, lo mismo publicado una y otra vez, o una cuenta manejada por un bot.
+672|Daño grave
+673|Amenazas, acoso, odio, difundir datos privados de alguien o cualquier cosa que ponga a una persona en peligro.
+674|Denuncia enviada
+675|Denunciar {item}
+676|Gracias, está en revisión
+677|Ahora lo revisan los miembros. Si están de acuerdo, se oculta para todos y se explica el motivo a quien lo escribió. Hasta entonces lleva la etiqueta «En revisión».
+678|Motivo
+679|¿Por qué lo denuncias?
+680|¿Qué ocurre?
+681|Cuenta lo que viste…
+682|Enviar denuncia
+683|Inicia sesión para denunciar este {item}.
+684|Copiar enlace
+685|Ver la denuncia: {item}
+686|Opciones
+687|No se pudo copiar el enlace
+688|No se añadió ningún mensaje.
+689|Esta semana no se ha detectado ningún ordenador siempre encendido
+690|A salvo mientras la semilla esté encendida
+691|La mantienen {n} ordenadores siempre encendidos
+692|Datos de la red
+693|1 ordenador siempre encendido lo guarda todo
+694|{n} ordenadores siempre encendidos lo guardan todo
+695|Ordenadores siempre encendidos, de personas distintas
+696|la semilla cuenta como uno
+697|Servidores de arranque y de enlace
+698|ayudan a los dispositivos nuevos a encontrarse
+699|Cuentas de navegador en la semilla
+700|se trasladan al instalar la app
+701|semillas siempre encendidas
+702|ordenadores siempre encendidos que lo guardan todo
+703|ordenadores que se encienden a ratos
+704|cuentas de navegador guardadas por la semilla
+705|Más ordenadores siempre encendidos
+706|«Siempre encendido» significa que respondió casi todas las horas de los últimos 7 días. Con {goal}, de personas distintas, los datos siguen disponibles aunque algunos se apaguen.
+707|{n} de {need}
+708|ordenadores siempre encendidos
+709|Más adelante · sin prisa
+710|Funcionar sin la semilla
+711|La semilla seguirá encendida mucho tiempo. La app ya puede funcionar sin ella; aquí se ve cuánto falta para que la red no la necesite.
+712|Copias
+713|Cada ordenador que lo guardaba todo guarda ahora una parte, calculada para que cada dato tenga más de 20 copias. Los espacios y chats privados solo están en los dispositivos de sus miembros.
+714|Por ahora, cada ordenador que lo guarda todo tiene una copia completa. Cuando haya unos {n}, cada uno guardará una parte. Los espacios y chats privados solo están en los dispositivos de sus miembros.
+715|Servidores accesibles
+716|un ordenador
+717|De momento solo los servidores incluidos. Un ordenador puede ofrecer uno desde la pestaña Ayudar.
+718|Confirmar
+719|Conservar
+720|Proponer edición
+721|Cambios
+722|Se aplica en cuanto guardas.
+723|Lo votan los miembros y tu propuesta cuenta como tu sí. Si hay pocos miembros activos, tu sí puede bastar, y entonces se aplica de inmediato.
+724|Ajustar imagen
+725|Ajustar portada
+726|Ajustar foto
+727|Arrastra para mover · pellizca para ampliar
+728|Zoom
+729|Elegir otra
+730|Todavía no hay nadie.
+731|Buscar personas
+732|Sin resultados.
+733|Mostrar detalles de la foto
+734|Ocultar detalles de la foto
+735|Cerrar foto
+736|Foto anterior
+737|Foto siguiente
+738|Canales y comunidades
+739|Buscar canales y comunidades
+740|No hay canales ni comunidades etiquetados.
+741|Compartir por…
+742|Citar en una publicación
+743|Enviar
+744|Lo recibirán como mensaje y notificación.
+745|Enviar a
+746|Personas
+747|Nadie coincide con «{query}».
+748|{label} a {n}
+749|¿Qué hay de nuevo?
+750|Novedad
+751|El sábado arreglamos doce bicis…
+752|Los miembros votan antes de que aparezca.
+753|Enviar a votación
+754|Este navegador no puede recortar imágenes.
+755|No se pudo recortar la imagen.
+756|En pausa: una revisión de la comunidad concluyó que esta cuenta es un bot. Es de solo lectura.
+757|En pausa
+758|Ver foto de portada: {name}
+759|Cambiar foto de portada
+760|Ver foto de perfil: {name}
+761|Cambiar foto de perfil
+762|Foto de portada: {name}
+763|Foto de perfil: {name}
+764|Este navegador no puede cambiar el tamaño de las imágenes.
+765|Esa imagen es demasiado grande incluso reducida. Prueba con otra.
+766|Desactivada
+767|Miembro pleno
+768|Miembro nuevo
+769|Esta cuenta se desactivó. Sus publicaciones y votos anteriores se conservan.
+770|Puede avalar a personas y marcar bots.
+771|En pausa tras una revisión de bots.
+772|{n} de 2 avales; después podrá avalar y marcar bots.
+773|Fotos
+774|(opcional, hasta {n})
+775|Añade hasta {n} fotos.
+776|Evaluar
+777|Media {n}
+778|Licencia
+779|Acepta solicitudes
+780|Destinatarios
+781|Cómo responde al apoyo
+782|Repositorio
+783|El mismo que el del plan de producción
+784|No está en el mapa.
+785|Plan
+786|Tu respuesta
+787|Verás las respuestas de los demás cuando hayas respondido.
+788|Miembros {avg} · {n} respuestas
+789|Sin solicitudes por ahora
+790|Cómo se comparte
+791|Solicitudes
+792|A qué apoyo responde
+793|Los miembros lo valoran según los criterios del plan y los valores del proyecto. Tu propuesta cuenta como tu sí.
+794|Respuesta
+795|Toca una respuesta para cambiarla.
+796|¿Este plan cubre la necesidad? Tu voto es definitivo.
+797|Tu evaluación
+798|Pregunta {n} de {total}
+799|Evaluar y votar
+800|1 pregunta rápida
+801|{n} preguntas rápidas
+802|Nueva etapa
+803|Toca para añadir qué pasa
+804|Arrastra para reordenar
+805|Cosecha el viernes
+806|Qué pasa
+807|¿Qué pasa en esta etapa?
+808|Subir
+809|Bajar
+810|Añadir etapa
+811|plan de encuentros
+812|los campos obligatorios
+813|Proponer plan
+814|No se pudo enviar el plan
+815|Se fabrica, se cultiva o se hace en persona.
+816|Código en un repositorio público, con licencia AGPL v3.
+817|Reparto de verduras del sábado
+818|A quién llega, cada cuánto y cómo se hace.
+819|Tipo de plan
+820|URL del repositorio
+821|¿Quién recibe lo que produce este proyecto?
+822|Los miembros pueden activarlas más adelante.
+823|Señales de apoyo actuales
+824|a favor
+825|en contra
+826|proporción
+827|Cubre a las 3 personas que lo pidieron, cada semana.
+828|Para aprobarlo deben votar {n} de {members}, con al menos un 66% de síes.
+829|Formas de distribución
+830|La rotación decide los empates
+831|Quien se quedó sin nada en el último reparto sale primero en el sorteo.
+832|No marques ninguna si solo se publica o ya lo dice la descripción. Aún por debatir: según necesidad y pedidos fijos. Nada tiene precio ni se mide por horas trabajadas.
+833|Despejado
+834|Restaurar todo
+835|Restaurar
+836|Filtro del historial
+837|Todo
+838|Actividades
+839|Ayuda
+840|No hay nada en el historial con este filtro.
+841|{n} de {m} votos
+842|Encuentro
+843|Propuesta
+844|Servicio
+845|Servicio personal
+846|No atendida
+847|Aceptada
+848|Rechazada
+849|Cancelada
+850|Pendiente
+851|Planificada para el {when}
+852|Planificada
+853|Sin hora solicitada
+854|Solicitado por {name}
+855|Motivo: {reason}
+856|Mostrar lo que está a menos de
+857|O escribe una distancia
+858|Distancia en km
+859|Todavía no hay lugares que coincidan.
+860|Usar mi ubicación
+861|Se pregunta a este dispositivo una sola vez
+862|Activado
+863|Desactivado
+864|Inicia sesión para crear
+865|Cerrar el menú de crear
+866|Crear
+867|Contenido
+868|Espacios
+869|Encontrar canales y comunidades
+870|Canales
+871|Únete a canales para verlos aquí.
+872|Comunidades
+873|Invitaciones
+874|Únete a comunidades para verlas aquí.
+875|Descubrir
+876|Opiniones
+877|Principal en móvil
+878|Registrarse
+879|Más
+880|Sistema
+881|Claro
+882|Oscuro
+883|Cerrar menú
+884|Menú Más
+885|Ajustes
+886|Iniciar sesión o registrarse
+887|Red
+888|Acerca de
+889|Tema

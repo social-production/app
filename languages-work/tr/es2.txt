@@ -1,0 +1,809 @@
+890|Los proyectos, eventos, publicaciones y solicitudes los crean los miembros. Hacerse una cuenta lleva un minuto y no pide correo.
+891|Registrarse o iniciar sesión
+892|Inicio de Social Production
+893|Abrir redes
+894|Redes
+895|Abrir mapa
+896|Mapa
+897|Abrir actividad
+898|Buscar
+899|Principal
+900|Inicio
+901|Notificaciones
+902|Mensajes
+903|Utilidades
+904|Añadir valor
+905|¿Qué debería lograr esto?
+906|Añade un valor, por ejemplo: debería aprovechar espacios sin uso
+907|¿Cuánto te importa?
+908|Innecesario
+909|Imprescindible
+910|De {from} a {to}. Toca un número del 1 al 10.
+911|Tú: {n}
+912|Valorar
+913|Sobre {title}
+914|Media de la comunidad: {average}/10
+915|La comunidad aún no lo ha valorado
+916|Todos
+917|Añadido por
+918|Salir
+919|Terminada
+920|Faltan {n}
+921#Queda {n} plaza||Quedan {n} plazas
+922|Van {n}
+923|{from} a {to}
+924|Jugadores
+925|¿Qué se hace y cuándo?
+926|¿Dónde?
+927|¿Quién hace falta?
+928|Revisar y crear
+929|Lugar del evento
+930|Lugar del plan
+931|Lugar del proyecto
+932|Plan de producción
+933|Plan de distribución
+934|Elige horas de inicio y fin válidas.
+935|El fin debe ser posterior al inicio.
+936|El inicio debe ser en el futuro.
+937|Todavía no hay personas asignadas de este lado.
+938|{n}/{total} completaron
+939|{n} sin completar
+940|{n} pendientes
+941|Marcada como sin completar: nadie se apuntó
+942|Falta confirmar si se completó
+943|Faltó gente
+944|Nadie se apuntó
+945|No se hizo
+946|Se completó en parte
+947|Actividad planificada por su cuenta
+948|Esta actividad se programó directamente en el calendario del proyecto.
+949|Actividad confirmada
+950|Hubo suficientes participantes antes de que terminara esta actividad.
+951|Actividad planificada
+952|Esta actividad, ligada a una solicitud, terminó sin reunir el mínimo de personas.
+953|hace {n} min
+954|hace {n} h
+955|hace {n} d
+956|Se añadió {title}.
+957|Te proponen para {role}
+958|Te han propuesto para {role} en {title}.
+959|Propuesta para {role} rechazada
+960|La persona que propusiste rechazó este rol.
+961|{name} tomó el rol «{role}» en {title}.
+962|Alguien
+963|{n} apuntados
+964|{n} apuntados · se necesitan {needed}
+965|{yes} sí / {no} no
+966|¿Avanzar a {phase}?
+967|Votación de novedad
+968|Votación de edición
+969|Votación de enlace
+970|Romper enlace
+971|Evaluar y aprobar este plan
+972|¿Aprobar «{title}»?
+973|Te apuntaste
+974|Neutral
+975|Avanzar a {phase}
+976|Votaste {choice}
+977|No se aprobó
+978|Sigue abierta
+979|Participaste
+980|No participaste
+981|Mañana
+982|Una persona real, una cuenta
+983|Los miembros marcan las cuentas que actúan como bots, y estas pierden el voto hasta que se revisan.
+984|Trata a la gente con respeto
+985|Nada de amenazas ni acoso. Cualquiera puede denunciar una publicación, y los miembros votan si se queda.
+986|Lo público es público, y perdura
+987|Las publicaciones, los votos y los espacios se copian en los dispositivos de muchas personas y no se pueden borrar del todo. Los chats privados se quedan con sus miembros.
+988|Tu frase de recuperación es tu cuenta
+989|Nadie puede restablecerla por ti, ni siquiera quienes mantienen el nodo semilla. Guárdala en un lugar seguro.
+990|Puedes irte
+991|Desactívala cuando quieras; tu nombre deja de mostrarse y nadie puede actuar en tu nombre.
+992|Cualquier estado
+993|Libre ahora
+994|¿Averiado?
+995|No disponible
+996|Pedir prestado de los bienes comunes
+997|Aprobar un fondo
+998|Ampliar un fondo
+999|Usar el excedente de un fondo
+1000|Confirmar una compra
+1001|Confirmar una entrega
+1002|Aceptar una donación
+1003|Registrar daños
+1004|Dar de baja un bien
+1005|Dar por perdido un préstamo atrasado
+1006|Traspasar su gestión
+1007|Pasarlo a otra entidad titular
+1008|Si se aprueba, y el otro grupo está de acuerdo, el bien queda reservado para ti.
+1009|Si se aprueba, el fondo se abre a donaciones.
+1010|Si se aprueba, sube el objetivo del fondo.
+1011|Si se aprueba, el resto del fondo pasa a otro destino.
+1012|Si se aprueba, el bien entra en los registros.
+1013|Si se aprueba, se registra la entrega.
+1014|Si se aprueba, la donación entra en los registros.
+1015|Si se aprueba, se registran los daños. No se sanciona a nadie.
+1016|Si se aprueba, el bien sale de los registros.
+1017|Si se aprueba, el préstamo se da por perdido y se quita su aviso de retraso. No se sanciona a nadie.
+1018|Si se aprueba, lo gestiona otro grupo.
+1019|Si se aprueba, pasa a otra entidad titular.
+1020|Decisión sobre un bien
+1021|Si se aprueba, cambian los registros de bienes.
+1022|Lo recogemos
+1023|Envío
+1024|Financiarlo
+1025|Dado de baja
+1026|Aún no ha llegado
+1027|{n} aquí
+1028|Aquí
+1029|Libre
+1030|Reservado
+1031|En votación
+1032|Recaudando
+1033|Comprando
+1034|Revisar recibo
+1035|Reembolsado
+1036|No acordado
+1037|Margen
+1038#{n} día||{n} días
+1039|Tiene los votos
+1040|Aún sin votos
+1041|Entra de inmediato
+1042|Entra en el próximo recuento
+1043|{yes} de {n} sí
+1044#falta {n} voto más||faltan {n} votos más
+1045|Los miembros pidieron revisar si tu cuenta es un bot
+1046|La gente está votando si esta cuenta es de una persona real. Puedes seguir publicando mientras la revisión esté abierta.
+1047|Una revisión concluyó que esta cuenta es un bot
+1048|La cuenta es ahora de solo lectura. Puedes pedir una nueva revisión a partir del {from}.
+1049|La revisión de bots despejó las dudas sobre tu cuenta
+1050|Los miembros coincidieron en que esta cuenta es de una persona real.
+1051|¿{name} es una persona real?
+1052|Se está revisando si {name} es un bot, y tienen un espacio en común. Si conoces a esta persona, vota «Persona real» o «Bot» en su perfil.
+1053|Hay una revisión de bots abierta sobre {name}
+1054|Tres miembros plenos marcaron a {name}, así que cualquiera puede votar «Persona real» o «Bot» en su perfil durante un máximo de 7 días.
+1055|La revisión concluyó que {name} es un bot
+1056|{name} es ahora de solo lectura y sus votos ya no cuentan.
+1057|La revisión despejó las dudas sobre {name}
+1058|Los miembros coincidieron en que {name} es una persona real. Se quitaron sus marcas de bot.
+1059|Conectando…
+1060|Llamando…
+1061|Llamada de voz entrante
+1062|No disponible ahora
+1063|En otra llamada
+1064|Llamada terminada
+1065|Esta novedad se publicó.
+1066|Se expulsó a este miembro.
+1067|Cambiaron los ajustes de solicitudes.
+1068|Este cambio se aplicó.
+1069|Pasó de {from} a {to}.
+1070|Volvió de {from} a {to}.
+1071|Se cerró y su trabajo continuó como una propuesta nueva.
+1072|Se hicieron los cambios propuestos.
+1073|Se quedó en {from}; el paso a {to} no se aprobó.
+1074|Se quedó en {from}; no se aprobó volver atrás.
+1075|No se aprobó, así que no cambió nada.
+1076|No cambió nada: solo cuentan los votos de miembros plenos y no hubo suficientes.
+1077|Ubicación actual
+1078|Tu navegador bloquea la ubicación en este sitio. Permítela en los ajustes del sitio o busca un lugar.
+1079|Se tardó demasiado en encontrar tu ubicación. Inténtalo de nuevo o busca un lugar.
+1080|Este navegador no puede compartir tu ubicación. Busca un lugar.
+1081|La ubicación está desactivada en este dispositivo. Actívala en los ajustes o busca un lugar.
+1082|No encontramos tu ubicación. Busca un lugar.
+1083|Tu app de mapas
+1084|Por orden de llegada
+1085|Cada reparto atiende la lista de un artículo en el orden en que la gente se apuntó.
+1086|Sorteo
+1087|Cuando empieza un reparto, un sorteo que cualquiera puede comprobar decide quién recibe lo que hay. Quien llega después recibe lo que sobre.
+1088|Partes iguales
+1089|Lo reparten entre quienes estén en la lista del artículo cuando empieza el reparto. Quien llega después recibe lo que sobre.
+1090|Libre acceso
+1091|Sin lista: coge lo que necesites, con confianza. Una despensa, una biblioteca, un banco de semillas.
+1092|Entregar a otros proyectos
+1093|Cada lote indica a qué proyecto va, por ejemplo un almacén, que lo comparte a su manera.
+1094|¿Cómo se puede compartir?
+1095|Marca todas las que valgan. Aquí no van cantidades: durante la Actividad, quien produce algo lo añade desde el menú +, elige una de estas formas y los miembros lo confirman.
+1096|Ninguna forma
+1097|unos {n}
+1098|Lo básico
+1099|¿Qué va a pasar?
+1100|¿Para quién es?
+1101|Etiquetas
+1102|¿Dónde debería encontrarlo la gente?
+1103|¿Dónde es?
+1104|Resumen
+1105|Revisar y publicar
+1106|¿Quién puede encontrarlo?
+1107|¿A quién invitas?
+1108|¿Quién lo organiza?
+1109|¿Cuándo es y qué pasa?
+1110|Añade un título al plan.
+1111|Añade una descripción al plan.
+1112|Añade un lugar al plan del evento.
+1113|Elige la fecha del evento.
+1114|Elige la fecha de inicio y la de fin.
+1115|Elige una hora de inicio.
+1116|Elige una hora de fin.
+1117|Los planes de eventos no pueden empezar en el pasado.
+1118|El fin debe ser posterior al inicio del evento.
+1119|Termina todas las etapas que empieces.
+1120|Añade al menos una etapa con título y detalles.
+1121|Elige una fecha.
+1122|Elige una fecha de inicio y otra de fin.
+1123|Elige una hora de inicio y otra de fin.
+1124|El fin debe ser posterior al inicio.
+1125|Proyectos
+1126|Eventos
+1127|Encuentros
+1128|Hilos
+1129|Publicaciones
+1130|Tendencias
+1131|Más recientes
+1132|Siempre
+1133|¿Has visto un error o tienes una idea? Añádela aquí para que todos la voten.
+1134|Aún no hay errores
+1135|Aún no hay sugerencias
+1136|Aún no hay opiniones
+1137|Si se aprueba, se publica esta novedad.
+1138|Si se aprueba, se expulsa a este miembro.
+1139|Si se aprueba, cambian los ajustes de solicitudes.
+1140|Si se aprueba, se aplica este cambio.
+1141|Si se aprueba, pasa de {from} a {to}.
+1142|Si se aprueba, esto se cierra y su trabajo continúa como una propuesta nueva.
+1143|Si se aprueba, cambia lo que está fijado.
+1144|título
+1145|descripción
+1146|lugar
+1147|detalles
+1148|Si se aprueba, cambia: {list}. Todo lo demás queda como está.
+1149|Si se aprueba, cambian: {list}. Todo lo demás queda como está.
+1150|Solicitud aprobada por ambos
+1151|Ambas partes votan la solicitud
+1152|Enviado
+1153|Firma, con una foto, un miembro del grupo que lo guarda
+1154|Recibido
+1155|Firma, con una foto, un miembro de quienes lo piden
+1156|De vuelta con su grupo
+1157|Solo el grupo que lo guarda firma una devolución
+1158|Usa de 2 a 32 caracteres: letras de cualquier alfabeto, números, espacios sueltos y - _ ' . entre palabras. Empieza y termina con una letra o un número.
+1159|El nombre de usuario es obligatorio
+1160|El nombre de usuario debe tener entre {min} y {max} caracteres
+1161|Tu solicitud
+1162|Hora por decidir
+1163|Decisión sobre novedad
+1164|Decisión sobre edición
+1165|Volver a {phase}
+1166|Convertir en una propuesta nueva
+1167|Cerrar proyecto
+1168|Se necesita un {percent}% de aprobación
+1169|Suficientes síes hasta ahora
+1170|Faltan {n} síes
+1171#{n} persona no ha votado||{n} personas no han votado
+1172|{percent}% de aprobación
+1173|Activo
+1174|Rechazado
+1175|Solicitarlo aquí
+1176|Vota toda la red. Una vez aprobada, su proyecto de gestión de bienes se abre en Actividad.
+1177|Abrir una cuenta bancaria
+1178|A su nombre. Vincula un proveedor de pagos para que la app confirme cada donación.
+1179|Estados Unidos
+1180|Northside Commons, Inc.
+1181|Corporación sin ánimo de lucro, 501(c)(3)
+1182|EIN 12-3456789
+1183|Elegir una forma jurídica
+1184|Una corporación sin ánimo de lucro (nonprofit corporation) en tu estado. Solicita al IRS la condición 501(c)(3) (formulario 1023-EZ si es pequeña) para que las donaciones desgraven.
+1185|Incluir el acuerdo en su acta constitutiva
+1186|Tu acta constitutiva (articles of incorporation) necesita de todos modos una cláusula de disolución: usa el acuerdo de titularidad, palabra por palabra.
+1187|Registrarla
+1188|Presenta el acta ante el Secretary of State de tu estado y luego pide un EIN al IRS.
+1189|A su nombre, con el EIN. Vincula un proveedor de pagos para que la app confirme cada donación.
+1190|Reino Unido
+1191|Northside Commons CIO
+1192|Organización benéfica con personalidad jurídica (CIO)
+1193|Charity no. 1201234
+1194|Una charitable incorporated organisation (CIO), o una community interest company (CIC) limitada por garantía, que incluye por ley un bloqueo de activos.
+1195|Incluir el acuerdo en sus estatutos
+1196|Añade las cláusulas a los estatutos de la CIO o de la CIC, junto al bloqueo de activos.
+1197|Una CIO, ante la Charity Commission; una CIC, ante Companies House y el CIC Regulator.
+1198|Canadá
+1199|Northside Commons
+1200|Corporación sin ánimo de lucro (CNCA)
+1201|Corp. no. 1234567-8
+1202|Una corporación sin ánimo de lucro, federal según la CNCA o en tu provincia. Registrarse como organización benéfica ante la CRA es opcional.
+1203|Incluir el acuerdo en su reglamento
+1204|Incluye las cláusulas en el acta y el reglamento, sobre todo el destino de los bienes al disolverse.
+1205|Ante Corporations Canada o el registro de tu provincia.
+1206|Australia
+1207|Northside Commons Inc.
+1208|Asociación registrada (incorporated association)
+1209|Una incorporated association en tu estado, o una company limited by guarantee para toda Australia. Registrarse como organización benéfica en la ACNC es opcional.
+1210|Incluir el acuerdo en sus normas
+1211|Añade las cláusulas a sus normas o estatutos, incluido a dónde van los bienes al liquidarse.
+1212|Ante el regulador de tu estado (p. ej. Consumer Affairs Victoria) o ante ASIC; después pide un ABN.
+1213|Alemania
+1214|Gemeingut Werkzeug e.V.
+1215|Eingetragener Verein (e.V.)
+1216|VR 12345
+1217|Una asociación registrada (e.V.), fundada por al menos 7 miembros. Pide al Finanzamt el reconocimiento como entidad de interés general (Gemeinnützigkeit).
+1218|Incluir el acuerdo en su Satzung
+1219|Añade las cláusulas a los estatutos, incluida la Vermögensbindung en caso de disolución.
+1220|En el Vereinsregister de tu Amtsgericht, a través de un notario.
+1221|Los bienes se conservan para la red y nunca se venden, se alquilan ni se usan como garantía.
+1222|Su uso, préstamo, traslado y baja se deciden con las votaciones de la red en la app.
+1223|El dinero de un fondo se gasta solo en su artículo o se devuelve a los donantes.
+1224|Si se retira el apoyo, todos los bienes pasan a otra entidad aprobada de la misma jurisdicción.
+1225|Cualquier miembro de la red puede exigir que se cumplan estas normas.
+1226|Te invitaron a un evento: {title}. Acepta o rechaza en Invitaciones.
+1227|Te invitaron a unirte a {title}. Acepta o rechaza en Invitaciones.
+1228|Un navegador
+1229|{browser} en {system}
+1230|Enlazar
+1231|Romper
+1232|Enlaces votados
+1233|Bienes prestados
+1234|Bienes entregados o consumidos
+1235|Producción entregada
+1236|Comprado con un fondo
+1237|Usa los enlaces para conectar esto con proyectos, eventos y solicitudes relacionados.
+1238|Esperando a que este proyecto reciba la solicitud.
+1239|Aprobado por esta parte.
+1240|Esta parte ya no puede aprobar la solicitud.
+1241|Esperando más aprobaciones.
+1242|Ruptura abierta
+1243|sin decidir
+1244|{name} dijo que no
+1245|este proyecto dijo que no
+1246|Enlace terminado
+1247|votaron ambas partes
+1248|Votación para terminar el enlace
+1249|No enlazado
+1250|Conservado
+1251|Prestado
+1252|Con retraso
+1253|Devuelto
+1254|Van {n} · faltan {more}
+1255|{n}/{total} apuntados
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+1263|Cada {day}
+1264|Cuando los miembros fijen una sesión
+1265|Oculto
+1266|En revisión
+1267|Retirado
+1268|Desestimada
+1269|calculado para un público de ~{n}
+1270|Se elimina con {n} votos emitidos
+1271|{percent}% de síes
+1272|Se oculta con {n} votos emitidos
+1273|Se ocultó con {n} votos emitidos
+1274|Ahora: {yes} sí · {no} no · {total} en total
+1275|Retirado por spam
+1276|Retirado por daño grave
+1277|no te has apuntado
+1278|para ti
+1279|para {name}
+1280|Recoger {name}
+1281|Recoger {name}
+1282|Bienes comunes · recogida
+1283|Devolver {name}
+1284|Bienes comunes · devolver antes de
+1285|Bienes comunes · con retraso
+1286|{n} GB
+1287|Van {n} de {of}
+1288#+{n} más||+{n} más
+1289|Ahora
+1290|Vota si pasa a {phase}.
+1291|Cambio de fase del proyecto
+1292|El proyecto pasó a la fase {phase}.
+1293|Respondió a tu hilo
+1294|Respondió a tu publicación
+1295|Respondió a tu evento
+1296|Respondió a tu solicitud
+1297|Respondió a tu propuesta
+1298|Te mencionaron.
+1299|Respondió a tu proyecto
+1300|Respondió a tu comentario
+1301|{name} te mencionó en un chat.
+1302|{name} te mencionó en {title}.
+1303|Nuevo seguidor
+1304|Solicitud de seguimiento
+1305|empezó a seguirte.
+1306|quiere seguirte.
+1307|Solicitud de seguimiento aceptada
+1308|aceptó tu solicitud de seguimiento.
+1309|Un enlace de Stripe empieza por https://buy.stripe.com/
+1310|Un enlace de PayPal empieza por https://paypal.me/ o https://www.paypal.com/
+1311|Un enlace a una página de pago empieza por https://
+1312|Todos los datos de pago juntos deben caber en 500 caracteres.
+1313|Pagar con tarjeta (Stripe)
+1314|Pagar con PayPal
+1315|Pagar en su página de pago
+1316|{a} y {b}
+1317|{names} y {more} más
+1318|Definir qué debería lograr este proyecto y cuánto importa cada valor a los miembros.
+1319|Convertir los valores acordados en un plan concreto de producción o de funcionamiento.
+1320|Decidir cómo llega lo producido a quienes lo necesitan.
+1321|Preparar existencias, materiales y compras antes de empezar.
+1322|Hacerlo en común y compartir el resultado: planificar sesiones, registrar lo producido y repartirlo.
+1323|Confirmar que el trabajo está terminado y listo para el cierre final.
+1324|El proyecto ha terminado su recorrido y queda archivado para consulta.
+1325|Definir cómo funcionará el servicio en el día a día.
+1326|Decidir quién puede usar el servicio y en qué condiciones.
+1327|Prestar el servicio: cualquiera puede pedir ayuda en Solicitudes, y los miembros convierten cada solicitud en una sesión.
+1328|Una sola persona ofrece este servicio.
+1329|Este servicio personal está cerrado y ya no acepta solicitudes.
+1330|Reunir interés y nombrar los valores a los que debería servir.
+1331|El plan más votado decide en qué se convierte: un proyecto, un servicio o un evento.
+1332|Reunir interés y definir los valores que debería cuidar este evento.
+1333|Proponer horarios, lugares y planes por etapas para el evento.
+1334|Llevar a cabo las actividades programadas y cubrir los roles.
+1335|El evento ha terminado; sus resultados y su historial siguen visibles.
+1336|Reunirse: todas las sesiones están en el calendario, así que únete a una o añade la siguiente.
+1337|Construirlo en común: planificar sesiones de trabajo, abrir pull requests y fusionarlas.
+1338|Cuidar de los bienes: registrar donaciones, llevar fondos y prestar cosas.
+1339|Fase actual
+1340|Próximamente
+1341|Completada
+1342|La planificación no puede avanzar hasta que un plan alcance el quórum y se apruebe.
+1343|plan de distribución o de acceso
+1344|plan de producción o de funcionamiento
+1345|Este proyecto necesita aprobar un {kind} para poder avanzar.
+1346|Un {kind} espera el quórum para que este proyecto pueda avanzar.
+1347|Revísalo y envíalo a votación
+1348|¿A qué apoyo responde?
+1349|Di cómo responde este plan al apoyo que ha mostrado la gente y qué queda por cubrir.
+1350|¿Cuáles son las etapas?
+1351|Cada etapa tiene un título y lo que pasa en ella. Mantén pulsado ⠿ para reordenar.
+1352|¿Qué fecha debería tener el evento?
+1353|¿Qué días debería abarcar el evento?
+1354|¿A qué hora empieza y termina?
+1355|En los días marcados en el plan se podrán programar actividades desde el calendario.
+1356|¿Cómo se llama este plan y qué hace?
+1357|Un título claro y lo que va a pasar.
+1358|Un día o varios seguidos.
+1359|¿Dónde será este evento?
+1360|¿Cómo se llama este encuentro y qué se hace?
+1361|Un título claro y lo que se hace en cada reunión.
+1362|Los miembros añaden cada sesión como actividad, y la gente se apunta a las que va a ir.
+1363|¿Dónde se reúnen?
+1364|¿Cómo se llama este plan y qué entrega?
+1365|Un título claro y cómo recibirá la gente lo que se produce.
+1366|Un título claro, qué se va a hacer y cómo.
+1367|¿Dónde será la distribución o el acceso?
+1368|Puede ser la misma dirección que la del plan de producción.
+1369|¿Qué tipo de plan de producción es?
+1370|¿Dónde será la producción o el funcionamiento?
+1371|Elige el lugar principal del proyecto o de la producción.
+1372|¿Cuál es la URL del repositorio oficial?
+1373|Enlaza un repositorio público con licencia AGPL v3. Quienes evalúan necesitan un sitio que puedan comprobar, y la licencia mantiene el software en común.
+1374|¿Aceptará solicitudes este servicio?
+1375|Gente de fuera del servicio puede pedirle algo. Los miembros pueden cambiarlo más adelante con una votación.
+1376|El plan va en cabeza
+1377|Se aprobó una votación y tu plan va ahora en cabeza.
+1378|Se aprobó una votación y tu plan de evento va ahora en cabeza.
+1379|Desde el {day}
+1380|Hasta el {day}
+1381#{n} etapa||{n} etapas
+1382|plan de producción
+1383|plan de distribución
+1384|plan de funcionamiento
+1385|plan de acceso
+1386|plan de evento
+1387|Estándar
+1388|Software
+1389|Gestión de bienes comunes
+1390|proyecto
+1391|servicio
+1392|{noun} estándar
+1393|{noun} de software
+1394|Construir o producir algo nuevo. Lo convierte en un proyecto.
+1395|un proyecto
+1396|Plan de funcionamiento
+1397|Hacer funcionar o mantener algo en uso. Lo convierte en un servicio.
+1398|un servicio
+1399|Plan de evento
+1400|Ocurre en una o varias fechas fijas. Lo convierte en un evento público.
+1401|un evento público
+1402|Plan de encuentros
+1403|Se reúne con regularidad o cuando sea; los miembros añaden sesiones. Lo convierte en un encuentro.
+1404|un encuentro
+1405|lo convierte en {kind}
+1406|No mucho
+1407|No lo sé
+1408|Casi del todo
+1409|Sí, del todo
+1410|Claridad
+1411|¿Está claro qué y por qué?
+1412|Viable
+1413|¿Es realmente viable?
+1414|Plazos
+1415|¿Los plazos son realistas?
+1416|¿El lugar es adecuado y accesible?
+1417|Método
+1418|¿La forma de producir es adecuada?
+1419|¿El repositorio está claro?
+1420|Acceso
+1421|¿El acceso y las solicitudes son adecuados?
+1422|Valor compartido
+1423|¿Cumple bien «{value}»?
+1424|Sin valorar
+1425|En cabeza
+1426|Empatado
+1427|{percent}% aprobado · {yes} sí · {no} no
+1428|Lo que se hace aquí es solo para uso directo y mutuo. No cobres cuotas, no vendas lo producido, no condiciones la participación al dinero ni uses esto para obtener ingresos.
+1429|Los proyectos y servicios de Social Production son para uso directo de la comunidad. Nada de lo que se produce u ofrece se puede vender, y los gastos compartidos cubren solo materiales, no beneficios.
+1430|Los eventos deben ser siempre gratuitos. No planifiques venta de entradas, acceso de pago ni dinamización pagada a través de esta plataforma.
+1431|La ayuda y los servicios de aquí son apoyo mutuo voluntario. No se espera, acepta ni ofrece pago por el trabajo.
+1432|Los planes deben describir trabajo para uso directo. No planifiques vender lo producido, cobrar por el acceso ni ofrecer dinamización pagada.
+1433|AGPL v3 por defecto: mantén abiertos los bienes comunes
+1434|Los planes de software en Social Production usan la licencia GNU Affero General Public License v3. Mantiene abierto el código, exige devolver las mejoras cuando el software se ofrece como servicio e impide que alguien se apropie de código hecho en común.
+1435|El trabajo derivado sigue siendo de código abierto y no pasa a ser propietario.
+1436|Ofrecerlo por red o como servicio también obliga a publicar los cambios (cierra el vacío de la GPL sobre servicios).
+1437|El resultado se queda en los bienes comunes para uso directo, sin cierre comercial privado.
+1438|Ocultar la actividad de mi perfil a quienes no me siguen
+1439|Solo tus seguidores ven tus proyectos, hilos, eventos y publicaciones en tu perfil.
+1440|Ocultar mis publicaciones personales a quienes no me siguen
+1441|Quienes no te siguen no ven tus publicaciones.
+1442|Ocultar mi actividad pública en el inicio de otras personas
+1443|Tus proyectos, hilos y eventos no aparecen en el Inicio de tus seguidores.
+1444|Construir o producir algo nuevo: por ejemplo, obras, materiales, herramientas o software desde cero.
+1445|Mantener, actualizar o hacer funcionar algo que ya se usa: por ejemplo, software, un comedor o cuidados compartidos.
+1446|Servicio personal
+1447|Una persona ofrece su tiempo o sus habilidades con huecos en el calendario o solicitudes por escrito.
+1448|Reserva en el calendario
+1449|Muestra tu disponibilidad en el calendario y deja que la gente pida un hueco.
+1450|Solicitudes directas
+1451|La gente envía solicitudes por escrito, sin reservar en el calendario.
+1452|Calendario y directas
+1453|Mantiene la reserva de huecos y permite también solicitudes por escrito.
+1454|Acción · falta fusionar
+1455|Votación · pull request
+1456|Votación · permiso para fusionar
+1457|Votación · repositorio
+1458|cambio de fase
+1459|plan
+1460|novedad
+1461|edición
+1462|enlace
+1463|terminar un enlace
+1464|pull request
+1465|fusión de pull request
+1466|permiso para fusionar
+1467|sustitución del repositorio
+1468|Solicitud de servicio
+1469|Actividad de encuentro
+1470|Actividad de evento
+1471|Actividad de proyecto
+1472|daño grave
+1473|spam
+1474|Este proyecto se retiró tras una denuncia por {reason}.
+1475|Solicitud: {status}
+1476|Solicitud no atendida
+1477|Solicitante desconocido
+1478|Falta: {label}
+1479|{label}: no puede llevar espacios
+1480|{label}: entre 3 y 32 caracteres
+1481|Usa de 3 a 32 caracteres: letras, números, guiones o guiones bajos. Sin espacios ni separadores al principio, al final o repetidos.
+1482|Ese nombre de canal está reservado
+1483#{n} canal||{n} canales
+1484#{n} comunidad||{n} comunidades
+1485|El canal de toda la red. Síguelo para ver proyectos, eventos y decisiones de toda la plataforma.
+1486|Perfil
+1487|plataforma
+1488|comunidad
+1489|evento
+1490|No acepta solicitudes.
+1491|Las solicitudes de calendario necesitan hora de inicio y de fin
+1492|Este servicio solo acepta solicitudes directas sin hora
+1493|Esa hora está fuera de los huecos disponibles. No se aceptan solicitudes fuera de horario.
+1494|Desactivado
+1495|Calendario y directas
+1496|Solo directas
+1497|Solo calendario
+1498|Solo en los huecos
+1499|Se admite fuera de horario
+1500|Correo
+1501|Compartieron un proyecto contigo.
+1502|Compartieron un evento contigo.
+1503|Compartieron una solicitud contigo.
+1504|Compartieron un hilo contigo.
+1505|Compartieron una publicación contigo.
+1506|Compartieron {title} contigo.
+1507|Un evento privado
+1508|Paso 2 de 3: falta fusionar
+1509|Paso 3 de 3: falta confirmar la fusión
+1510|Paso 1 de 3: falta votar la pull request
+1511|A la espera de que un miembro con permiso para fusionar registre el ID y el enlace de la fusión.
+1512|A la espera de confirmar que la fusión registrada corresponde a esta pull request.
+1513|A la espera de aprobación antes de que nadie pueda registrar una fusión.
+1514|{percent}% de síes · votaron {n}/{total} · se necesita el {needed}%
+1515|Pull request aprobada
+1516|La votación se aprobó y tu pull request ya se puede fusionar.
+1517|Retirar
+1518|Conceder
+1519|Votación de pull request
+1520|Confirmación de fusión
+1521|Falta fusionar
+1522|Registrar fusión
+1523|Permiso para fusionar
+1524|miembro
+1525|Sustitución del repositorio
+1526|Retirar permiso para fusionar
+1527|Conceder permiso para fusionar
+1528|¿Que {name} deje de poder fusionar?
+1529|¿Permitir que {name} fusione?
+1530|Pull request
+1531|Aprobación de pull request
+1532|desconocido
+1533|Cambio de permiso para fusionar
+1534|de {name}
+1535|para {name}
+1536|{n} en espera
+1537|{n} min
+1538|{n} h
+1539|{n} d
+1540|creado {when}
+1541|actualizado {when}
+1542|Importancia {n} de 10
+1543|Miembro
+1544|Convertir
+1545|Cambio de fase
+1546|Nuevos detalles
+1547|Nuevo título
+1548|Nueva descripción
+1549|Nuevo lugar
+1550|Novedad
+1551|Expulsar a un miembro
+1552|Ajustes de solicitudes
+1553|Pasar a {phase}
+1554|Acerca de Social Production
+1555|Organizar en común el trabajo útil, para usarlo y no para venderlo.
+1556|{title}, en breve
+1557|Para leer más
+1558|¡Participa!
+1559|Consigue la app
+1560|Estás usando la app instalada.
+1561|Este dispositivo
+1562|Descargar
+1563|Las apps de escritorio son versiones previas sin firmar, así que tu ordenador puede avisarte antes de abrirlas.
+1564|Cómo
+1565|Decisiones
+1566|La red
+1567|Casi todo lo que la gente necesita le llega como mercancía: algo hecho para venderse. Social Production es una herramienta para hacer las cosas de otra manera, porque son útiles, y para organizarlo a propósito y a gran escala.
+1568|Valor de uso, valor de cambio y valor
+1569|El valor de uso es para qué sirve una cosa. El valor de cambio es por cuánto se vende. Aquí hacemos las cosas para usarlas.
+1570|Todo lo que la gente hace tiene un valor de uso: para qué sirve. El pan alimenta, la bici lleva, la clínica cura. Hecho como mercancía, tiene además un valor de cambio: por cuánto se intercambia en el mercado.
+1571|Detrás del valor de cambio, Marx encontró el valor: la parte del tiempo de trabajo de la sociedad que representa una mercancía cuando se encuentra con otras en el intercambio. El valor no está en el pan. Es una relación social entre productores a quienes solo une comprar y vender.
+1572|Producir por beneficio
+1573|Hoy las cosas se hacen cuando venderlas da beneficio, no porque la gente las necesite.
+1574|El capital es valor puesto en movimiento para producir más valor. Los dueños de los medios de producción compran fuerza de trabajo a cambio de un salario y venden lo que produce por más de lo que pagaron; la diferencia es la plusvalía, y obtenerla es el sentido de todo.
+1575|Así, la producción sigue lo que da beneficio, no lo que hace falta. Algo útil que no da beneficio a nadie no se hace, algo dañino que se vende sí, y el trabajo se organiza para el dueño y no para quienes lo hacen o lo usan.
+1576|Otro modo de producción
+1577|La gente propone lo que hace falta, decide en común, comparte el trabajo y comparte lo que se hace. No se compra ni se vende nada.
+1578|Un modo de producción es la forma en que una sociedad organiza su trabajo: quién tiene los medios de producción, quién decide y cómo se reparte el resultado. El nuestro se apoya en la propiedad privada, el trabajo asalariado y el intercambio en el mercado.
+1579|El apoyo mutuo, el voluntariado y el software libre viven en sus huecos, casi siempre sin paga y en el tiempo que sobra. Muestran que otras relaciones son posibles; todavía no son la forma en que se hacen las cosas.
+1580|Social Production construye esas relaciones directamente, en vez de gestionar el mercado con más justicia o entregarlo a nuevos dueños, una idea que la teoría de la comunización pone en palabras: la gente propone lo que hace falta, decide abiertamente, comparte el trabajo y comparte el resultado. Nada de lo que se hace aquí se compra ni se vende. No hay precios, salarios, anuncios ni venta de datos, y nadie es dueño de la plataforma.
+1581|Producción entre iguales basada en bienes comunes
+1582|Así se hacen Wikipedia y Linux: cada cual elige su parte y el resultado es de todos. Nosotros lo llevamos al trabajo físico.
+1583|Yochai Benkler dio nombre a la forma en que se hacen Wikipedia, Linux y OpenStreetMap: producción entre iguales basada en bienes comunes. Contribuye mucha gente y cada cual elige en qué trabajar; el resultado es de todos; y la coordinación sale del propio trabajo compartido, no de jefes ni de precios.
+1584|Donde mejor ha funcionado es con la información, que apenas cuesta copiar. Social Production lleva ese modelo al mundo físico de los talleres, la comida, las reparaciones, los cuidados, los eventos y los servicios, y añade lo que necesitan: planes, roles, horarios y lugares, y señales que las personas se dejan unas a otras en lugar de precios (la estigmergia, en Cómo funciona).
+1585|Cómo explica Benkler la producción entre muchas personas, fuera de las empresas y los mercados.
+1586|Estigmergia
+1587|Coordinarse mediante huellas dejadas en un entorno compartido, de las termitas a las wikis.
+1588|Valor de uso y valor de cambio
+1589|La distinción de la que parte este proyecto.
+1590|Modo de producción
+1591|Cómo organiza una sociedad la producción, la propiedad y las relaciones con las que la gente hace y comparte las cosas.
+1592|Teoría de la forma valor
+1593|Por qué el valor, en el capitalismo, es una forma social que se expresa en el intercambio y no una propiedad natural de las cosas útiles.
+1594|Comunización
+1595|Corrientes que insisten en abolir el intercambio y crear directamente relaciones nuevas, en vez de gestionar las antiguas con otros dueños.
+1596|Señales en lugar de precios
+1597|Muestras lo que hace falta marcando Demanda, uniéndote o pidiendo ayuda. Los demás ven esas señales y eligen en qué trabajar.
+1598|El mercado se coordina con precios: un precio alto dice a los productores que algo se busca y que pueden ganar dinero haciéndolo. Es una señal potente, pero solo cuenta los deseos respaldados por dinero, y no dice nada de la necesidad.
+1599|Social Production se coordina por estigmergia, igual que las hormigas y las termitas construyen sin plan ni jefe: cada una deja una huella en el entorno compartido, y las huellas guían lo que hacen las demás. Aquí las huellas son abiertas y todos pueden leerlas. Puedes marcar un proyecto propuesto con Demanda o En contra, unirte, tomar un rol en una actividad o pedir ayuda. Cada marca cambia lo que ven los demás: los proyectos con mucha demanda suben en el inicio, un rol con plazas libres aparece en el calendario y en el panel derecho, y una solicitud sigue visible hasta que se cubren sus plazas o pasa su hora.
+1600|Nadie reparte el trabajo. La gente ve qué se quiere, dónde falta ayuda y qué está ya en marcha, y elige por sí misma.
+1601|De la idea a la actividad
+1602|Una propuesta se convierte en un plan y luego en actividades con fecha y roles. Los miembros votan en cada paso; después la gente se apunta y lo hace.
+1603|Todo proyecto empieza como propuesta. Mientras reúne señales, los miembros añaden y valoran los valores que debería respetar. Cuando al menos el 66% de las señales son Demanda, los miembros pueden votar pasar a la planificación: un plan de producción y otro de distribución para un proyecto, un plan de funcionamiento y otro de acceso para un servicio. Los miembros pueden escribir planes alternativos, evaluarlos según los valores acordados y votar; el que va en cabeza es el que se lleva a cabo.
+1604|En la fase de Actividad, el plan se convierte en actividades con fecha y roles. La gente se apunta a los roles, la actividad sale adelante cuando están cubiertos y, al terminar, quienes participaron confirman su asistencia y valoran cómo fue.
+1605|Además de proyectos hay eventos, solicitudes (de ayuda puntual, con hora y roles), servicios que la gente puede pedir, y canales y comunidades para conversar.
+1606|No hay dueños ni administradores. Cada cambio en un proyecto, en su fase, planes, novedades, enlaces y ajustes, lo deciden sus miembros, y las reglas las hace cumplir la copia del software de cada participante, no un servidor.
+1607|Una decisión necesita un 66% de síes, de miembros suficientes para ser una muestra justa del grupo.
+1608|Una decisión se aprueba con al menos un 66% de síes entre los votos emitidos, cuando han votado miembros suficientes. Cuántos son suficientes crece con el grupo, pero mucho más despacio que su tamaño: es la muestra que necesitaría una encuesta para dar una respuesta fiable (la fórmula de Cochran, con un margen de error que se estrecha a medida que crece el grupo), y nunca más de tres cuartas partes de los miembros. Los grupos pequeños necesitan a la mayoría de sus miembros; los grandes, a una parte representativa.
+1609|Los votos son definitivos. Un voto cuenta salvo que la cuenta ya se hubiera declarado bot cuando se hizo la propuesta, y cualquiera puede impugnar un recuento que dejó fuera a miembros con derecho a voto.
+1610|Reputación
+1611|Todos votan desde el primer día. Las cuentas que actúan como bots se pueden revisar y poner en pausa.
+1612|Cualquier cuenta puede unirse a proyectos, conversar, ayudar y votar desde el principio. Miembro pleno es una etiqueta para cuentas avaladas por dos miembros plenos (o activas durante 30 días); lo único que añade es poder marcar cuentas como bots. Un miembro pleno puede marcar una cuenta que cree que es un bot; tres marcas abren una revisión pública y, si el 66% de quienes votan está de acuerdo, la cuenta queda en pausa y sus votos dejan de contar.
+1613|Moderación
+1614|Cualquiera puede denunciar una publicación. Los miembros votan si se queda.
+1615|Cualquiera puede denunciar una publicación, un proyecto, un comentario o un mensaje. Todos pueden votar la denuncia, con un quórum según las personas implicadas (sus miembros, quienes comentaron y quienes dejaron señales) y al menos un 66% de síes, más alto para contenido antiguo o popular. El daño grave se puede ocultar enseguida mientras dura la votación, tras un aviso que puedes decidir saltarte.
+1616|Entre iguales
+1617|Sin servidor central. Tus 24 palabras son tu cuenta, y los datos viven en los dispositivos de los miembros.
+1618|Social Production funciona con Holochain. No hay base de datos central: cada persona tiene su propio registro firmado de lo que ha hecho, y los datos compartidos los guardan los propios participantes. Tu cuenta es una clave que solo tu frase de recuperación puede restaurar, y la misma frase sirve en cualquier copia de la app.
+1619|La app de escritorio es un nodo completo: guarda una copia de la red y la mantiene disponible para los demás. Un pequeño nodo semilla ayuda a la gente nueva a encontrar la red y permite participar desde el navegador; el objetivo es una red que siga funcionando si ese nodo se apaga algún día.
+1620|Costes
+1621|Por ahora, la semilla la pagan quienes apoyan el proyecto. Aquí no se vende nada.
+1622|Por ahora, el nodo semilla lo pagan personas que creen en el proyecto, sin esperar a cambio nada más que la propia red. Cuanta más gente use la app de escritorio, más se sostiene la red sola y ese coste desaparece. No hay nada que comprar ni nada en venta.
+1623|Únete
+1624|Es una red de pruebas temprana, así que habrá reinicios. Empieza algo y cuéntanos qué falla.
+1625|Es una red de pruebas temprana: habrá asperezas y algún reinicio mientras crece. Úsala, empieza algo útil y cuéntanos qué falla.
+1626|GitHub
+1627|Discord
+1628|Reddit
+1629|Windows
+1630|Windows 10 o posterior.
+1631|Mac
+1632|Apple silicon (M1 o posterior).
+1633|Linux
+1634|Necesita WebKitGTK 4.1.
+1635|Android
+1636|En Chrome, abre el menú ⋮ y toca Instalar aplicación.
+1637|iPhone y iPad
+1638|En Safari, toca Compartir y luego Añadir a pantalla de inicio.
+1639|Abre Social Production e inicia sesión.
+1640|Ve a Ajustes › Cuenta.
+1641|En Eliminar cuenta, lee qué se va y qué se queda, escribe tu nombre y toca Eliminar cuenta.
+1642|Eliminar tu cuenta
+1643|Puedes eliminar tu cuenta cuando quieras, en la app o en la web. Nadie tiene que aprobarlo.
+1644|Abrir Ajustes
+1645|Los 30 días se aplican a las cuentas creadas en un navegador, cuyas claves guarda un nodo semilla. Una cuenta creada en la app del teléfono o del ordenador guarda sus claves solo en tus dispositivos, así que al eliminarla ahí desaparecen al momento.
+1646|¿Has perdido tus 24 palabras y no puedes entrar? Sin ellas nadie puede actuar por tu cuenta, tampoco quienes mantienen la red. Tus publicaciones se quedan como están y tu cuenta pasa a contar como inactiva a los 7 días.
+1647|Entérate cuando alguien responda
+1648|Respuestas, votaciones en las que te piden opinión, roles y llamadas. Elige cuáles en Ajustes.
+1649|Activar notificaciones
+1650|La próxima vez, usa solo tu huella o tu cara
+1651|Guarda una llave de acceso en este dispositivo y no necesitarás tus 24 palabras para entrar. Tus palabras siguen sirviendo.
+1652|Guardar llave de acceso
+1653|{word} no está en la lista de palabras: revisa cómo está escrita.
+1654#Falta {n} palabra más.||Faltan {n} palabras más.
+1655|Son {n} palabras; una frase tiene 24.
+1656|Todas las palabras existen, pero no forman una frase válida: revisa el orden.
+1657|Parece correcta.
+1658|No hay ninguna cuenta con esta frase de recuperación en esta red. Revisa las palabras o crea una cuenta nueva.
+1659|Frase de recuperación
+1660|{n}/24 palabras
+1661|Acuerdo de la comunidad
+1662|Este dispositivo aún no ha aceptado el acuerdo de la comunidad. Aquí todos lo aceptan.
+1663|Acepto el acuerdo de la comunidad
+1664|Entrar
+1665|Usarla aquí
+1666|Este dispositivo mantiene la sesión hasta que la cierres. Si vienes de otro sitio o app, tu cuenta viene contigo: es la misma identidad.
+1667|Tu cuenta vive ahora en este ordenador. Si la usabas en una web, esa web deja de alojarla en cuanto tu historial llegue aquí (puedes volver a llevarla allí con tus palabras). Entrar puede tardar unos minutos mientras llega tu historial desde la red.
+1668|Comprobando que no eres un bot (unos segundos)…
+1669|Confirma con tu llave de acceso cuando te lo pida tu dispositivo…
+1670|Preparando tu nodo…
+1671|Buscando tu cuenta…
+1672|Trayendo tu historial desde la red. Puede tardar unos minutos…
+1673|Nombre de usuario
+1674|A continuación recibes 24 palabras. Son tu cuenta; guárdalas en un lugar seguro.
+1675|Tu frase de recuperación
+1676|Estas 24 palabras
+1677|son
+1678|tu cuenta. Escríbelas y guárdalas bien: quien las tenga puede actuar en tu nombre y, sin ellas, perder el dispositivo es perder la cuenta.
+1679|24 palabras copiadas
+1680|Copiar las 24 palabras
+1681|Ya las he escrito
+1682|Comprueba tu frase
+1683|Palabra n.º {n}
+1684|Ver las palabras otra vez
+1685|Antes de unirte
+1686|Social Production la llevan las personas que participan. Estas son las pocas cosas que todos aceptan.
+1687|Crear cuenta
+1688|¿Es tu primera vez? Recibes 24 palabras que son tu cuenta.
+1689|Escribe tus 24 palabras o usa una llave de acceso guardada en este dispositivo.
+1690|Siempre puedes entrar con tu frase de recuperación.
+1691|Únete a Social Production
+1692|Organiza trabajo útil con la gente de tu entorno.
+1693|Modo de cuenta
+1694|Esperando tu llave de acceso…
+1695|Entrar con una llave de acceso
+1696|Vincular con un dispositivo que ya tiene sesión
+1697|¿Solo estás mirando?
+1698|Seguir explorando sin cuenta
