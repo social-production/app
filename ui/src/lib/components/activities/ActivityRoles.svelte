@@ -132,9 +132,5 @@
 </section>
 
 {#if asking !== null && p.activity.safety}
-  <SafetyJoinSheet
-    safety={p.activity.safety}
-    onJoin={ticked}
-    onClose={() => (asking = null)}
-  />
+  <SafetyJoinSheet safety={p.activity.safety} onJoin={ticked} onClose={() => (asking = null)} />
 {/if}
