@@ -615,6 +615,12 @@ pub struct Ribosome {
     ///
     /// Derived from the `dna_def`..
     zome_dependencies: Arc<HashMap<ZomeName, Vec<ZomeIndex>>>,
+
+    /// Social Production patch (ADR 0167): each zome's `ZomeInfo` once worked out, shared by
+    /// this ribosome's clones. It depends only on `dna_def`, so `update_dna_def` starts it
+    /// afresh. Upstream built wasm instances to run `entry_defs` on every `zome_info`, which
+    /// the HDK calls for every link or entry type it converts.
+    zome_infos: Arc<parking_lot::Mutex<HashMap<ZomeName, ZomeInfo>>>,
 }
 
 impl Ribosome {
@@ -628,6 +634,7 @@ impl Ribosome {
             inner: inner.clone(),
             zome_types: Default::default(),
             zome_dependencies: Default::default(),
+            zome_infos: Default::default(),
         };
 
         // Collect the number of entry and link types for each integrity zome.
@@ -800,6 +807,8 @@ impl Ribosome {
     ) -> RibosomeResult<()> {
         self.dna_def = mutate(self.dna_def.clone())?;
         self.zome_dependencies = Arc::new(Self::zome_dependencies_of(&self.dna_def)?);
+        // A new map, not a cleared one: calls still running on the old DNA share the old map.
+        self.zome_infos = Default::default();
         self.inner.replace_cached_dna_def(self.dna_def.clone())?;
         Ok(())
     }
@@ -839,7 +848,19 @@ impl Ribosome {
             .map(|(name, def)| IntegrityZome::new(name, def))
     }
 
-    async fn zome_info(&self, zome: Zome) -> RibosomeResult<ZomeInfo> {
+    /// Social Production patch (ADR 0167): worked out once per zome and DNA definition.
+    /// Public so a test can check it across a coordinator update.
+    pub async fn zome_info(&self, zome: Zome) -> RibosomeResult<ZomeInfo> {
+        if let Some(known) = self.zome_infos.lock().get(zome.zome_name()) {
+            return Ok(known.clone());
+        }
+        let name = zome.zome_name().clone();
+        let info = self.read_zome_info(zome).await?;
+        self.zome_infos.lock().insert(name, info.clone());
+        Ok(info)
+    }
+
+    async fn read_zome_info(&self, zome: Zome) -> RibosomeResult<ZomeInfo> {
         // Get the dependencies for this zome.
         let zome_dependencies = self
             .zome_dependencies

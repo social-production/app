@@ -43,15 +43,13 @@ pub struct Found<T> {
     pub entry: T,
 }
 
-pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
+fn read<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hash: ActionHash,
+    record: &Record,
 ) -> ExternResult<Option<Found<T>>> {
-    let Some(record) = get(hash.clone(), GetOptions::default())? else {
-        return Ok(None);
-    };
-    let author = migrate_origin::author(&record);
-    let at = migrate_origin::time(&record);
-    Ok(decode::<T>(&record)?.map(|entry| Found {
+    let author = migrate_origin::author(record);
+    let at = migrate_origin::time(record);
+    Ok(decode::<T>(record)?.map(|entry| Found {
         hash,
         author,
         at,
@@ -59,15 +57,33 @@ pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     }))
 }
 
+pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
+    hash: ActionHash,
+) -> ExternResult<Option<Found<T>>> {
+    match get(hash.clone(), GetOptions::default())? {
+        Some(record) => read(hash, &record),
+        None => Ok(None),
+    }
+}
+
+/// [`found`] for many records in one host read, leaving out those not found.
+fn all_found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
+    hashes: Vec<ActionHash>,
+) -> ExternResult<Vec<Found<T>>> {
+    let records = migrate_origin::records(hashes.clone())?;
+    hashes
+        .into_iter()
+        .zip(records)
+        .filter_map(|(hash, record)| read(hash, &record?).transpose())
+        .collect()
+}
+
 /// Every proposal, oldest first.
 pub fn proposals() -> ExternResult<Vec<Found<Proposal>>> {
     let mut hashes = targets(space_scope::base()?, LinkTypes::Proposals)?;
     hashes.sort();
     hashes.dedup_by(|a, b| a.1 == b.1);
-    hashes
-        .into_iter()
-        .filter_map(|(_, h)| found::<Proposal>(h).transpose())
-        .collect()
+    all_found(hashes.into_iter().map(|(_, h)| h).collect())
 }
 
 pub fn proposal(hash: &ActionHash) -> ExternResult<Option<Found<Proposal>>> {
@@ -77,10 +93,8 @@ pub fn proposal(hash: &ActionHash) -> ExternResult<Option<Found<Proposal>>> {
 /// Each voter's first vote on `proposal` (votes are final; a second one never counts).
 pub fn votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
     let mut first: BTreeMap<AgentPubKey, Found<Vote>> = BTreeMap::new();
-    for (_, hash) in targets(proposal.clone(), LinkTypes::ProposalToVotes)? {
-        let Some(vote) = found::<Vote>(hash)? else {
-            continue;
-        };
+    let hashes = targets(proposal.clone(), LinkTypes::ProposalToVotes)?;
+    for vote in all_found::<Vote>(hashes.into_iter().map(|(_, h)| h).collect())? {
         if vote.entry.proposal != *proposal {
             continue;
         }
@@ -95,14 +109,9 @@ pub fn votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
 /// Every outcome written for `proposal`, earliest first. Which one decides it depends on its
 /// challenges (`count`, ADR 0040).
 pub fn outcomes(proposal: &ActionHash) -> ExternResult<Vec<Found<Outcome>>> {
-    let mut out = Vec::new();
-    for (_, hash) in targets(proposal.clone(), LinkTypes::ProposalToOutcomes)? {
-        if let Some(o) = found::<Outcome>(hash)? {
-            if o.entry.proposal == *proposal {
-                out.push(o);
-            }
-        }
-    }
+    let hashes = targets(proposal.clone(), LinkTypes::ProposalToOutcomes)?;
+    let mut out = all_found::<Outcome>(hashes.into_iter().map(|(_, h)| h).collect())?;
+    out.retain(|o| o.entry.proposal == *proposal);
     out.sort_by(|a, b| (a.at, &a.hash).cmp(&(b.at, &b.hash)));
     out.dedup_by(|a, b| a.hash == b.hash);
     Ok(out)
@@ -152,8 +161,5 @@ pub fn linked<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hashes.extend(mine.iter().map(|r| r.action_address().clone()));
     hashes.sort();
     hashes.dedup();
-    hashes
-        .into_iter()
-        .filter_map(|h| found::<T>(h).transpose())
-        .collect()
+    all_found(hashes)
 }
