@@ -1,0 +1,136 @@
+<title>Copies, Safety and First Pages</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: three groups of phone frames that wrap, each with a one-line reason; questions last. */
+:root{--bg:#f3f6f4;--fg:#18201b;--soft:#59655e;--line:#d5ddd8;--card:#fff;--accent:#2f8a57;--accent-ink:#1f6b42;--ui:Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--ui);padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:32px 24px;margin-top:24px;align-items:start}
+figure{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+figcaption{width:100%;max-width:330px;font-size:14px;color:var(--soft)}
+figcaption b{display:block;color:var(--fg);font-size:15px}
+/* The app's own colours, fixed per frame */
+.ph{--page:#fff;--panel:#fff;--hover:#f4f4f5;--bd:#e4e4e7;--tx:#18181b;--sf:#63636b;--br:#2f8a57;--on:#fff;--bs:#1f6b42;--bg2:#e8f5ee;--warn:#8a5200;--warnbg:#fdf3dc;--dg:#c0392b;--scrim:rgba(24,24,27,.42);
+ position:relative;width:100%;max-width:330px;height:790px;background:var(--page);color:var(--tx);border:1px solid var(--bd);border-radius:34px;overflow:hidden;font:15px/1.4 var(--ui);box-shadow:0 12px 32px rgba(10,30,20,.10);display:flex;flex-direction:column}
+.ph.dk{--page:#181a1b;--panel:#1e1f22;--hover:#2d3035;--bd:#33363c;--tx:#f3f4f6;--sf:#bbc0c9;--br:#5dd691;--on:#102017;--bs:#8fd4a9;--bg2:#21372b;--warn:#f0b44c;--warnbg:#3a2f18;--dg:#ff9a8d;--scrim:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 16px 10px;font-weight:700}
+.bar .r{margin-left:auto}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;flex:none}
+.body{padding:8px 16px 96px;display:grid;gap:12px;align-content:start;flex:1;min-height:0}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--hover)}
+.msg.me{justify-self:end;background:var(--bg2)}
+.msg small{color:var(--sf);font-size:12px;margin-left:6px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheet h3{margin:0;font-size:19px;font-weight:800;line-height:1.25;text-wrap:balance}
+.sheet p{margin:0;color:var(--sf)}
+.menu{position:absolute;right:14px;top:66px;width:226px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu div{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:13px}
+.menu .on{background:var(--bg2);color:var(--bs);font-weight:700}
+.menu .dg{color:var(--dg)}
+.row{display:flex;gap:12px;align-items:center;min-height:48px}
+.row>div{min-width:0;flex:1}
+.row small,.fact small{display:block;color:var(--sf);font-size:13px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.on{background:var(--br)}.sw.on::after{left:21px}
+.in{border:1px solid var(--bd);border-radius:13px;min-height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fld{display:grid;gap:6px}.fld b{font-size:14px}.fld b span{font-weight:400;color:var(--sf)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:10px 13px;font-size:14px}
+.ok{display:flex;gap:10px;align-items:center;color:var(--bs);font-weight:500}
+.btn{min-height:48px;border-radius:99px;display:grid;place-items:center;font-weight:700;background:var(--br);color:var(--on);padding:0 18px;text-align:center}
+.btn.q{background:var(--hover);color:var(--tx)}
+.btn.off{background:var(--hover);color:var(--sf)}
+.cap{display:flex;border-radius:99px;border:1px solid var(--bd);overflow:hidden;background:var(--panel)}
+.cap .x{width:52px;display:grid;place-items:center;border-right:1px solid var(--bd)}
+.cap .btn{flex:1;border-radius:0}
+.dock{position:absolute;left:16px;right:16px;bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--bg2);border-color:var(--br);color:var(--bs);font-weight:700}
+.chip svg{width:16px;height:16px;stroke-width:2.6}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--sf);display:grid;place-items:center;flex:none}
+.box.on{background:var(--br);border-color:var(--br);color:var(--on)}
+.box svg{width:15px;height:15px;stroke-width:3}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:11px;align-items:flex-start}.list svg{color:var(--bs);margin-top:1px;flex:none}
+.fact{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px;color:var(--bs)}
+.big{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--bd);font-weight:500;color:var(--sf);font-size:14px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:9px 0}.tabs .on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--br)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:46px 26px}
+.tile{width:56px;height:56px;border-radius:18px;background:var(--bg2);color:var(--bs);display:grid;place-items:center;margin-bottom:4px}
+.tile svg{width:27px;height:27px}
+.empty b{font-size:18px;text-wrap:balance}.empty p{margin:0;color:var(--sf);max-width:32ch;text-wrap:pretty}
+.empty .btn{margin-top:8px}
+.link{color:var(--bs);font-weight:700;min-height:44px;display:grid;place-items:center}
+.file{font-family:Georgia,"Times New Roman",serif}.file .big{font-size:21px}
+.file .m{border-top:1px solid var(--bd);padding-top:10px}.file .m small{font:12px var(--ui);color:var(--sf);display:block}
+.pic{height:104px;border-radius:10px;background:linear-gradient(160deg,#8fb8a2,#3d6d86 60%,#294b57)}
+.ask{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.ask li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:72ch}
+.ask b{display:block;font-size:17px}.ask span{color:var(--soft)}.ask em{font-style:normal;color:var(--accent-ink);font-weight:700}
+</style>
+<svg hidden width="0" height="0" style="position:absolute"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol><symbol id="mute" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></symbol><symbol id="tool" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 1 5-1l-2.500 2.500 2 2L21.500 7.500a4 4 0 0 1-5.500 5L8 20.500 4 16.500 12 9a4 4 0 0 1 2.500-2.500z"/></symbol>
+<symbol id="hands" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11zM9 21v-6h6v6"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+</defs></svg>
+<div class="page">
+<header><h1>Keep a copy, stay safe, start easily</h1><p class="lead">Three sets of new screens, approved 23 December 2026. Not built yet. People and projects are made up. The last screen in each set shows dark mode.</p></header>
+
+<section><h2>Save a copy</h2><p class="lead">Private chats live only on the phones and computers of the people in them. This gives anyone a file of their own to keep, even if the app is long gone.</p>
+<div class="frames">
+<figure><div class="ph"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span><span class="av">R</span>Ray Dawson<span class="ic r"><svg><use href="#more"/></svg></span></div><div class="body"><div class="msg">You bringing the big rod Saturday?<small>7:02</small></div><div class="msg me">Course. And the thermos.<small>7:05</small></div><div class="msg">Good man. Pier at 5, before the wind.<small>7:06</small></div><div class="msg me">See you there mate<small>7:06</small></div></div>
+<div class="menu"><div><svg><use href="#mute"/></svg>Mute</div><div class="on"><svg><use href="#save"/></svg>Save a copy</div><div class="dg"><svg><use href="#bin"/></svg>Delete chat</div></div></div><figcaption><b>In any chat</b>One new line in the menu you already have. Settings gets the same button for everything at once.</figcaption></figure>
+
+<figure><div class="ph"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span><span class="av">R</span>Ray Dawson</div><div class="scrim"></div><div class="sheet"><h3>Save a copy of this chat</h3><p>A file you can open and read on any phone or computer, without this app.</p>
+<div class="row"><div>Photos and files<small>214 photos, about 96 MB</small></div><span class="sw on"></span></div><div class="row"><div>Add a password<small>Only people who know it can open the copy</small></div><span class="sw on"></span></div>
+<div class="in"><span>••••••••••</span><svg><use href="#eye"/></svg></div><div class="note">If you forget this password, nobody can open the copy, including us.</div>
+<div class="cap"><span class="x"><svg><use href="#x"/></svg></span><span class="btn">Save copy</span></div></div></div><figcaption><b>Choose what goes in</b>The password is off until you turn it on. The warning only shows when it is on.</figcaption></figure>
+
+<figure><div class="ph"><div class="body file" style="padding-top:28px"><div class="big">Your chat with Ray Dawson</div><div style="font:14px var(--ui);color:var(--sf)">14 March 2027 to 2 June 2031. Saved by Tom Beckett on 9 June 2031.</div><div class="m"><small>Ray, Friday 7:06 pm</small>Good man. Pier at 5, before the wind.</div><div class="m"><small>You, Friday 7:06 pm</small>See you there mate</div><div class="m"><small>Ray, Saturday 6:41 am</small><div class="pic" role="img" aria-label="Photo of the sea at dawn"></div>Told you.</div></div></div><figcaption><b>The file itself</b>It opens like a web page, in any browser, with no internet needed. Plain and printable.</figcaption></figure>
+
+<figure><div class="ph dk"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span>Settings</div><div class="scrim"></div><div class="sheet"><h3>Before you sign out</h3><div class="ok"><svg><use href="#tick"/></svg>Your account is safe on the network</div>
+<div class="note"><b>3 private chats are only on this phone.</b> Your 24 words won’t bring them back.</div><p>Ray Dawson, Mum, Saturday Fishing</p>
+<span class="btn">Save a copy first</span><span class="btn q">Sign out without a copy</span><span class="link">Stay signed in</span></div></div><figcaption><b>When you sign out</b>The app first makes sure your account is held elsewhere, then offers the copy. If nothing would be lost, the yellow part doesn’t show.</figcaption></figure>
+</div></section>
+
+<section><h2>Safety for activities</h2><p class="lead">One optional switch for the person organising. A basketball game never sees it. A building site does.</p>
+<div class="frames">
+<figure><div class="ph"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span>New activity</div><div class="body"><div class="big">Who do you need?</div><div class="fact"><div style="flex:1"><b>Players</b><small>10 places</small></div></div><div class="link" style="justify-content:start">+ Add another role</div><div class="fact"><svg><use href="#shield"/></svg><div style="flex:1"><b>This needs safety steps</b><small>Gear, training or a licence people must have</small></div><span class="sw"></span></div></div><div class="dock btn">Next</div></div><figcaption><b>Off by default</b>It sits on the step where you choose who you need, so there is no extra step.</figcaption></figure>
+
+<figure><div class="ph"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span>New activity</div><div class="body"><div class="fact"><svg><use href="#shield"/></svg><div style="flex:1"><b>This needs safety steps</b><small>People tick these before they join</small></div><span class="sw on"></span></div><b>What must people have?</b><div class="chips"><span class="chip on"><svg><use href="#tick"/></svg>Safety boots</span><span class="chip">Gloves</span><span class="chip on"><svg><use href="#tick"/></svg>Hard hat</span><span class="chip">Eye protection</span><span class="chip on"><svg><use href="#tick"/></svg>Licence or ticket</span><span class="chip">Training first</span><span class="chip">Adults only</span></div><div class="fld"><b>Which licence or ticket?</b><div class="in">White card</div></div><div class="fld"><b>Anything else? <span>(optional)</span></b><div class="in"></div></div><p style="margin:0;color:var(--sf);font-size:14px">You are responsible for following the safety laws where you are.</p></div><div class="dock btn">Next</div></div><figcaption><b>Turned on</b>Tap what applies, or write your own. The last line reminds organisers that local law still counts.</figcaption></figure>
+
+<figure><div class="ph"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span></div><div class="body"><div class="big">Put up the shed frame</div><div class="fact"><svg><use href="#clock"/></svg><div>Saturday, 8:00 am to 2:00 pm</div></div><div class="fact"><svg><use href="#pin"/></svg><div>Fraser St community garden</div></div><div class="fact"><svg><use href="#shield"/></svg><div><b>Safety steps</b><small>Safety boots, hard hat, white card</small></div></div></div><div class="dock btn">Join</div></div><figcaption><b>On the activity</b>Anyone can see what is needed before they decide.</figcaption></figure>
+
+<figure><div class="ph dk"><div class="bar"><span class="ic"><svg><use href="#back"/></svg></span></div><div class="body"><div class="big">Put up the shed frame</div></div><div class="scrim"></div><div class="sheet"><h3>Before you join, you’ll need</h3><ul class="list"><li><svg><use href="#tick"/></svg>Safety boots</li><li><svg><use href="#tick"/></svg>A hard hat</li><li><svg><use href="#tick"/></svg>A white card. Bring it with you.</li></ul><div class="row"><span class="box on"><svg><use href="#tick"/></svg></span><div>I have these, and I’ll follow the organiser’s safety instructions.</div></div><div class="cap"><span class="x"><svg><use href="#x"/></svg></span><span class="btn">Join</span></div><p style="font-size:14px">Missing something? Ask in the chat before you come.</p></div></div><figcaption><b>When someone joins</b>One short popup, one tick. Join stays grey until it’s ticked. The app can’t check that a licence is real, so the organiser still should.</figcaption></figure>
+</div></section>
+
+<section><h2>First pages in the commons</h2><p class="lead">On day one these pages have nothing in them. Each one says what it’s for and gives you one clear thing to do.</p>
+<div class="frames">
+<figure><div class="ph"><div class="bar big" style="padding-bottom:4px">Commons</div><div class="tabs"><span class="on">Commons</span><span>Managers</span><span>Holders</span><span>Funds</span></div><div class="empty"><span class="tile"><svg><use href="#tool"/></svg></span><b>Nothing is shared here yet</b><p>This is where tools, vehicles, buildings and land that belong to everyone will show up, ready to borrow or use.</p><span class="btn">How sharing starts</span></div></div><figcaption><b>Shared things</b>Today it shows an empty search box and filters. Those appear once there is something to search.</figcaption></figure>
+<figure><div class="ph"><div class="bar big" style="padding-bottom:4px">Commons</div><div class="tabs"><span>Commons</span><span>Managers</span><span class="on">Holders</span><span>Funds</span></div><div class="empty"><span class="tile"><svg><use href="#hands"/></svg></span><b>Be the first to look after things for everyone</b><p>A holding body is a non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.</p><span class="btn">Set up a holding body</span></div></div><figcaption><b>Holding bodies</b>Today it says “No holding bodies have applied yet.” Now anyone can see how to start one, and that the holding body itself isn’t in charge.</figcaption></figure>
+<figure><div class="ph dk"><div class="bar big" style="padding-bottom:4px">Commons</div><div class="tabs"><span>Commons</span><span>Managers</span><span>Holders</span><span class="on">Funds</span></div><div class="empty"><span class="tile"><svg><use href="#heart"/></svg></span><b>No one is raising money yet</b><p>A project can raise money for something everyone will share, like a trailer or a workshop. An approved holding body keeps it safe.</p><span class="btn">How funds work</span></div></div><figcaption><b>Funds</b>The same pattern, in dark mode.</figcaption></figure>
+</div></section>
+
+<section><h2>What was decided</h2><ul class="ask">
+<li><b>The screens</b><span>Approved, with the two wording fixes now drawn above.</span></li>
+<li><b>Photos</b><span>They go in the copy unless you turn them off.</span></li>
+<li><b>The safety tick</b><span>You have to tick it to join. This was the suggestion on the page, and can still change.</span></li>
+</ul></section>
+</div>

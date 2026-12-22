@@ -1,0 +1,113 @@
+<title>Helping the Network</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: three groups of phone frames that wrap, each with a one-line reason; questions last. */
+:root{--bg:#f3f6f4;--fg:#18201b;--soft:#59655e;--line:#d5ddd8;--card:#fff;--accent:#2f8a57;--accent-ink:#1f6b42;--ui:Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--ui);padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:32px 24px;margin-top:24px;align-items:start}
+figure{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+figcaption{width:100%;max-width:330px;font-size:14px;color:var(--soft)}
+figcaption b{display:block;color:var(--fg);font-size:15px}
+/* The app's own colours, fixed per frame */
+.ph{--page:#fff;--panel:#fff;--hover:#f4f4f5;--bd:#e4e4e7;--tx:#18181b;--sf:#63636b;--br:#2f8a57;--on:#fff;--bs:#1f6b42;--bg2:#e8f5ee;--warn:#8a5200;--warnbg:#fdf3dc;--dg:#c0392b;--scrim:rgba(24,24,27,.42);
+ position:relative;width:100%;max-width:330px;height:790px;background:var(--page);color:var(--tx);border:1px solid var(--bd);border-radius:34px;overflow:hidden;font:15px/1.4 var(--ui);box-shadow:0 12px 32px rgba(10,30,20,.10);display:flex;flex-direction:column}
+.ph.dk{--page:#181a1b;--panel:#1e1f22;--hover:#2d3035;--bd:#33363c;--tx:#f3f4f6;--sf:#bbc0c9;--br:#5dd691;--on:#102017;--bs:#8fd4a9;--bg2:#21372b;--warn:#f0b44c;--warnbg:#3a2f18;--dg:#ff9a8d;--scrim:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 16px 10px;font-weight:700}
+.bar .r{margin-left:auto}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;flex:none}
+.body{padding:8px 16px 96px;display:grid;gap:12px;align-content:start;flex:1;min-height:0}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--hover)}
+.msg.me{justify-self:end;background:var(--bg2)}
+.msg small{color:var(--sf);font-size:12px;margin-left:6px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheet h3{margin:0;font-size:19px;font-weight:800;line-height:1.25;text-wrap:balance}
+.sheet p{margin:0;color:var(--sf)}
+.menu{position:absolute;right:14px;top:66px;width:226px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu div{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:13px}
+.menu .on{background:var(--bg2);color:var(--bs);font-weight:700}
+.menu .dg{color:var(--dg)}
+.row{display:flex;gap:12px;align-items:center;min-height:48px}
+.row>div{min-width:0;flex:1}
+.row small,.fact small{display:block;color:var(--sf);font-size:13px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.on{background:var(--br)}.sw.on::after{left:21px}
+.in{border:1px solid var(--bd);border-radius:13px;min-height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fld{display:grid;gap:6px}.fld b{font-size:14px}.fld b span{font-weight:400;color:var(--sf)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:10px 13px;font-size:14px}
+.ok{display:flex;gap:10px;align-items:center;color:var(--bs);font-weight:500}
+.btn{min-height:48px;border-radius:99px;display:grid;place-items:center;font-weight:700;background:var(--br);color:var(--on);padding:0 18px;text-align:center}
+.btn.q{background:var(--hover);color:var(--tx)}
+.btn.off{background:var(--hover);color:var(--sf)}
+.cap{display:flex;border-radius:99px;border:1px solid var(--bd);overflow:hidden;background:var(--panel)}
+.cap .x{width:52px;display:grid;place-items:center;border-right:1px solid var(--bd)}
+.cap .btn{flex:1;border-radius:0}
+.dock{position:absolute;left:16px;right:16px;bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--bg2);border-color:var(--br);color:var(--bs);font-weight:700}
+.chip svg{width:16px;height:16px;stroke-width:2.6}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--sf);display:grid;place-items:center;flex:none}
+.box.on{background:var(--br);border-color:var(--br);color:var(--on)}
+.box svg{width:15px;height:15px;stroke-width:3}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:11px;align-items:flex-start}.list svg{color:var(--bs);margin-top:1px;flex:none}
+.fact{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px;color:var(--bs)}
+.big{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--bd);font-weight:500;color:var(--sf);font-size:14px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:9px 0}.tabs .on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--br)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:46px 26px}
+.tile{width:56px;height:56px;border-radius:18px;background:var(--bg2);color:var(--bs);display:grid;place-items:center;margin-bottom:4px}
+.tile svg{width:27px;height:27px}
+.empty b{font-size:18px;text-wrap:balance}.empty p{margin:0;color:var(--sf);max-width:32ch;text-wrap:pretty}
+.empty .btn{margin-top:8px}
+.link{color:var(--bs);font-weight:700;min-height:44px;display:grid;place-items:center}
+.file{font-family:Georgia,"Times New Roman",serif}.file .big{font-size:21px}
+.file .m{border-top:1px solid var(--bd);padding-top:10px}.file .m small{font:12px var(--ui);color:var(--sf);display:block}
+.pic{height:104px;border-radius:10px;background:linear-gradient(160deg,#8fb8a2,#3d6d86 60%,#294b57)}
+.ask{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.ask li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:72ch}
+.ask b{display:block;font-size:17px}.ask span{color:var(--soft)}.ask em{font-style:normal;color:var(--accent-ink);font-weight:700}
+
+.frames.two{grid-template-columns:repeat(auto-fill,minmax(min(440px,100%),1fr))}
+.win{border-radius:18px;max-width:520px;height:auto;min-height:0;display:block;padding:22px 22px 26px}
+.two figcaption{max-width:520px}
+.win h3{margin:0;font-size:22px;font-weight:800;letter-spacing:-.01em}.win p{margin:0}
+.st{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.seg{display:flex;background:var(--hover);border-radius:99px;padding:4px}.seg span{flex:1;text-align:center;padding:9px 4px;border-radius:99px;font-weight:600;font-size:14px;color:var(--sf)}.seg .on{background:var(--page);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.cardx{border:1px solid var(--bd);border-radius:18px;padding:16px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.hd{display:flex;gap:13px;align-items:flex-start}.hd .tile{width:44px;height:44px;border-radius:14px;margin:0;flex:none}.hd .tile svg{width:22px;height:22px}.hd>div{flex:1;min-width:0}.hd b{font-size:16px;display:block}.hd p{color:var(--sf);font-size:14px;margin-top:2px}
+.pill{font-size:13px;font-weight:700;border-radius:99px;padding:4px 11px;background:var(--hover);color:var(--sf);white-space:nowrap;flex:none}.pill.on{background:var(--bg2);color:var(--bs)}
+.q{justify-self:start}.btn.s{min-height:42px;justify-self:start}
+.pop{position:relative;border:1px solid var(--bd);border-radius:22px;padding:22px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr);box-shadow:0 14px 36px rgba(0,0,0,.14);background:var(--panel)}
+.win.bk{background:var(--hover)}.pop h3{font-size:20px}.pop>p{color:var(--sf)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:12px}.steps li{display:flex;gap:12px}.steps i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--bg2);color:var(--bs);font-weight:700;font-size:14px;display:grid;place-items:center;flex:none}
+.fld small{color:var(--sf);font-size:13px}.bad{background:var(--warnbg);color:var(--warn)}
+.fold{display:flex;justify-content:space-between;align-items:center;font-weight:600;min-height:44px;color:var(--sf);border-top:1px solid var(--bd);padding-top:8px}
+</style>
+<svg hidden width="0" height="0" style="position:absolute"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M12 5v.01M12 12v.01M12 19v.01"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol><symbol id="mute" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+<symbol id="bin" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></symbol><symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12z"/><path d="M12 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></symbol><symbol id="tool" viewBox="0 0 24 24"><path d="M14.500 6.500a4 4 0 0 1 5-1l-2.500 2.500 2 2L21.500 7.500a4 4 0 0 1-5.500 5L8 20.500 4 16.500 12 9a4 4 0 0 1 2.500-2.500z"/></symbol>
+<symbol id="hands" viewBox="0 0 24 24"><path d="M3 21V10l9-6 9 6v11zM9 21v-6h6v6"/></symbol><symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.500 4.500 0 0 1 8-2.500A4.500 4.500 0 0 1 20 9c0 6-8 11-8 11z"/></symbol>
+<symbol id="pc" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM9 20h6M12 16v4"/></symbol><symbol id="meet" viewBox="0 0 24 24"><path d="M12 3v18M12 5h7l2 2.500-2 2.500h-7M12 12H6l-2 2.500L6 17h6"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol><symbol id="db" viewBox="0 0 24 24"><path d="M4 6c0-4 16-4 16 0v12c0 4-16 4-16 0zM4 6c0 4 16 4 16 0M4 12c0 4 16 4 16 0"/></symbol><symbol id="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol></defs></svg><div class="page"><header><h1>Helping the network, in plain words</h1><p class="lead">A new Help tab and popups for the desktop app, and the switch for starting with your computer. Not built yet. The last one in each set is in dark mode.</p></header>
+<section><h2>The two tabs</h2><div class="frames two"><figure><div class="ph win "><div class="st"><h3>Network</h3><div class="seg"><span>Network</span><span class="">This device</span><span class="on">Help</span></div><p style="color:var(--sf)">There’s no company behind this network. It runs on people’s computers. Here’s how yours can help, easiest first.</p><div class="cardx"><div class="hd"><span class="tile"><svg><use href="#pc"/></svg></span><div><b>Leave this app open</b><p>While it’s open, this computer keeps a copy of the public data and shares it with others.</p></div><span class="pill on">On now</span></div></div><div class="cardx"><div class="hd"><span class="tile"><svg><use href="#db"/></svg></span><div><b>Keep more</b><p>Choose how much space to give. You’re using 24 MB.</p></div><span class="pill on">A slice</span></div><span class="btn q s">Choose how much</span></div><div class="cardx"><div class="hd"><span class="tile"><svg><use href="#meet"/></svg></span><div><b>Be a meeting point</b><p>New people’s apps need a place to ask “who’s here?”. Yours can be one of those places. Takes some setting up.</p></div><span class="pill">Off</span></div><span class="btn q s">Set it up</span></div><div class="cardx"><div class="hd"><span class="tile"><svg><use href="#bell"/></svg></span><div><b>Wake people’s phones</b><p>Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.</p></div><span class="pill">Off</span></div><span class="btn q s">Offer this computer</span></div><div class="fold">Advanced<svg><use href="#go"/></svg></div></div></div><figcaption><b>Help</b>Four ways to help, easiest first, each saying what it does and whether it’s on. Today it’s a plain list with words like “bootstrap server”.</figcaption></figure><figure><div class="ph win dk"><div class="st"><h3>Network</h3><div class="seg"><span>Network</span><span class="on">This device</span><span class="">Help</span></div><div class="cardx"><div class="row"><div><b>Start when I turn on this computer</b><small>Opens quietly in the background, so you keep helping without thinking about it</small></div><span class="sw"></span></div></div>
+<div class="cardx"><b>Version 0.1.396</b><p style="color:var(--sf)">You have the newest version.</p></div>
+<div class="cardx"><b>How much this computer keeps</b><div class="seg"><span>Light</span><span class="on">A slice</span><span>Everything</span></div><p style="color:var(--sf)">Your own things, plus a share of what’s public. Private chats stay with the people in them.</p></div></div></div><figcaption><b>This device</b>Starting with the computer is off until someone turns it on.</figcaption></figure></div></section>
+<section><h2>The popups</h2><div class="frames two"><figure><div class="ph win bk"><div class="st"><div class="pop"><h3>Be a meeting point</h3><p>When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.</p><b>You’ll need</b><ul class="steps"><li><i>1</i><span>A computer that stays on and online</span></li><li><i>2</i><span>To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.</span></li></ul><div class="note">People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.</div><div class="cap"><span class="x"><svg><use href="#x"/></svg></span><span class="btn">Continue</span></div></div></div></div><figcaption><b>Meeting point, first step</b>Says what you’re agreeing to before asking for anything, including the privacy cost.</figcaption></figure><figure><div class="ph win bk"><div class="st"><div class="pop"><h3>Where people can reach you</h3><div class="fld"><b>Your internet address</b><div class="in">203.0.113.5</div><small>Your router’s page shows this, often as “WAN” or “public IP”.</small></div><div class="fld"><b>Port number</b><div class="in">8787</div><small>Use the same number on your router. Most people can leave this.</small></div><div class="note bad"><b>Others can’t reach this computer yet.</b> Check that port 8787 on your router points to this computer, then try again.</div><div class="cap"><span class="x"><svg><use href="#x"/></svg></span><span class="btn">Test again</span></div></div></div></div><figcaption><b>Meeting point, second step</b>Every box has its question above it. The app tests the connection and says what’s wrong before it turns on.</figcaption></figure><figure><div class="ph win bk"><div class="st"><div class="pop"><h3>Offer this computer</h3><p>Members vote on who can wake people’s phones, because it needs a computer that stays on.</p><div class="fld"><b>What should we call it?</b><div class="in">Johan’s computer</div></div><div class="fld"><b>Where is it?</b><div class="in">Melbourne</div></div><p style="font-size:14px">If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.</p><div class="cap"><span class="x"><svg><use href="#x"/></svg></span><span class="btn">Ask members</span></div></div></div></div><figcaption><b>Waking phones</b>The box for pasting keys only appears after members say yes.</figcaption></figure><figure><div class="ph win dk"><div class="st"><h3>Advanced</h3><div class="cardx"><div class="row"><div><b>Meeting point in use</b><small>bootstrap-production-f978.up.railway.app</small></div><span class="pill on">Working</span></div></div><div class="cardx"><div class="fld"><b>Use a different meeting point first</b><div class="in"></div><small>Starts with https://. Leave it empty to use the built-in list.</small></div><span class="btn off s">Save and restart</span></div></div></div><figcaption><b>Advanced</b>For people who run their own servers. Folded away for everyone else.</figcaption></figure></div></section>
+<section><h2>What I need from you</h2><ul class="ask"><li><b>Do these look right?</b><span>Say “all good”, or tell me what to change.</span></li><li><b>Is “meeting point” a good name?</b><span><em>I like it</em> because it says what it does. The technical name is “bootstrap server”.</span></li><li><b>When it starts with the computer, should it stay hidden or open its window?</b><span><em>I’d say hidden</em>, with a small icon near the clock to open or stop it.</span></li></ul></section></div>
