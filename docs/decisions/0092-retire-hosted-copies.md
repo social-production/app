@@ -61,4 +61,4 @@ Being listed in a gateway's people index shows only that one gateway read the pr
 
 Limits: "saved" is true when it is asked. If the only node that answered later loses its data, the account goes with it. A person who is warranted (two devices used at once) is never "saved", because a restore would refuse them.
 
-Tested: `tests/scenarios/tests/sign_out.rs` (nobody else there, an older head, a private entry, and a restore that ends at the last action). The desktop smoke signs out through the same wait.
+Tested: `tests/scenarios/tests/sign_out.rs` (nobody else there, an older head, a private entry, and a restore that ends at the last action). The desktop smoke signs out through the same wait; run on 23 Dec with the real app (debug build, Linux) against a local seed, it waited 64 s, signed out, and the words brought the profile back.
