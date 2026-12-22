@@ -5,11 +5,12 @@ use archive::api::{self, MarkerPage, MarkerParams};
 use axum::extract::{Query, State};
 use axum::Json;
 
+use super::index::read_index;
 use super::{ApiResult, AppState};
 
 pub async fn map_markers(
     State(state): State<AppState>,
     Query(p): Query<MarkerParams>,
 ) -> ApiResult<MarkerPage> {
-    Ok(Json(api::map_markers(&state.node.index, &p).await?))
+    Ok(Json(api::map_markers(read_index(&state)?, &p).await?))
 }

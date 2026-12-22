@@ -23,6 +23,7 @@ export {
   networkIndex,
   peopleIndex,
   placeIndex,
+  onIndexWait,
   projectFeed,
   scopeIndex,
 } from './feed.ts';

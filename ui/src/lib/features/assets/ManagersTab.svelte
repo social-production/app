@@ -39,7 +39,7 @@
 {:else}
   <p class="assets-soft">
     {t(
-      'None yet. An approved holding body opens one from its page, and its members look after what it holds.',
+      'None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things.',
     )}
   </p>
 {/if}
