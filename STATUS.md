@@ -8,11 +8,11 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and LANGPR, no reset)
+## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
 - **Live since #580** (merged 9:07 am): only the chosen language's words are downloaded, and the layout can read right to left (ADR 0166).
 - **Eight new languages:** Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic. All are machine translations. The owner decided on 23 Dec that they go live without a native speaker's check; the 30 strings that matter most are in `docs/TRANSLATION_REVIEW.md`.
 - **Also translated ahead of time:** the new texts of the open PRs #586 and #587.
-- **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project. CHECKED_MORE
+- **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project.
 - **`activities.mjs` settled: it was not #580.** The cause is on main and live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 is waiting for the owner.
 - **To add or change words:** `docs/HANDOFF_LANGUAGES.md`. The translation sources and tools are on branch `claude/languages-tools` (`languages-work/`).
 - **Left:**
