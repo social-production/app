@@ -36,7 +36,7 @@ import { myServiceRequests } from './serviceRequests.ts';
 import { listingIdOf, myProjectSeeds } from './projects.ts';
 import { loadSoftware } from './software.ts';
 import { glanceEach, type GlanceRead } from '#lib/holo/glance.ts';
-import { inBackground } from '#lib/holo/priority.ts';
+import { inBackground, readingBehind } from '#lib/holo/priority.ts';
 
 /** What the bell reads of each project, fetched together first (ADR 0163). */
 const BELL_READS: GlanceRead[] = [
@@ -82,7 +82,9 @@ export async function myNotifications(
   const projects = glanceEach(seeds, reads, gate, (seed) =>
     fromProject(seed, me, name, { planLeads, prs }),
   );
-  const direct = Promise.allSettled(chats.map((c) => gate(() => fromChat(c.seed, c.at, me, name))));
+  const direct = Promise.allSettled(
+    chats.map((c) => gate(() => readingBehind(c.seed, () => fromChat(c.seed, c.at, me, name)))),
+  );
   const spaces = Promise.all([projects, direct]).then((all) =>
     all.flat().flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
   );

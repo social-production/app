@@ -43,6 +43,10 @@ const HARMLESS = new Set([
   'glance',
 ]);
 
+/** Whether `fn` only reads: what a background task may be made to wait for. */
+export const isRead = (fn: string): boolean =>
+  fn in KEEP_MS || HARMLESS.has(fn) || fn === 'summary';
+
 interface Kept {
   at: number;
   answer: Promise<unknown>;

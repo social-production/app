@@ -18,6 +18,7 @@ mod sleeping;
 
 use std::collections::BTreeMap;
 use std::path::Path;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 
 use anyhow::{anyhow, Context};
@@ -47,6 +48,9 @@ pub struct Node {
     coordinators: Arc<BTreeMap<String, CoordinatorBundle>>,
     /// Feed index over every listed public space (refreshed in the background).
     pub index: ProjectIndex,
+    /// Set by the first full round: until then the index is empty because it hasn't been read,
+    /// not because the network has nothing in it.
+    index_read: Arc<AtomicBool>,
     /// Names and bios of everyone in the directory, for search (refreshed every minute).
     pub people: PeopleIndex,
     /// The conductor's data folder, measured for the Network page (ADR 0132).
@@ -92,6 +96,7 @@ impl Node {
             happ_version: info.version,
             coordinators: Arc::new(info.coordinators),
             index: ProjectIndex::default(),
+            index_read: Arc::default(),
             people: PeopleIndex::default(),
             data_root: data_root.clone(),
             read_cache: read_cache::ReadCache::default(),
@@ -120,6 +125,11 @@ impl Node {
             AdminResponse::Error(e) => Err(anyhow!("admin call: {e:?}")),
             ok => Ok(ok),
         }
+    }
+
+    /// Whether the feed index has been read since this process started.
+    pub fn index_ready(&self) -> bool {
+        self.index_read.load(Ordering::Relaxed)
     }
 
     /// The conductor answers admin calls.

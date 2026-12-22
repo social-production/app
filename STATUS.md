@@ -19,6 +19,39 @@ and continue from Next."
 - **Languages in progress:** `claude/spanish` (complete, screens checked) and `claude/mandarin` (translated, screens not checked).
 - **Next:** Spanish, Mandarin, French, Hindi, Portuguese, Indonesian, Bengali, Arabic, one PR each, gathered on one branch so main (and the seed) restarts as few times as possible.
 
+## Update (23 Dec 2026, ~5 am Melbourne, cloud session): the lag fix is live (PRs #582, #584, #585, no reset)
+
+- **#582 is live** (merged 4:21 am, seed up 4:36 am). Signed out, phone width, one request at a time, spread over 1.5 hours before and 17 minutes after:
+
+  | Live | Before: median (range) | After: median (range) |
+  |---|---|---|
+  | Project page, title shown (15 and 18 opens) | 6.1 s (5.4–7.0) | 2.8 s (2.3–3.9) |
+  | `list_plans` (28 and 24 calls) | 1.6 s (0.9–4.8) | 0.5 s (0.2–1.8) |
+  | `get_project` | 0.9 s (0.5–2.6) | 0.3 s (0.2–0.9) |
+  | `list_proposals` | 0.6 s (0.3–1.6) | 0.2 s (0.2–0.6) |
+
+- **#584, the open page first** (inside #585): the bell, chats and rail send 8 reads at a time and stop while a page loads. Local figures in ADR 0161. **Not measured signed in on live:** this session had no account there. The next one with Ann's words should repeat the 12 page opens and 3 bells.
+- **#585, sign-out:** the desktop deletes its copy only once other computers would give all of it back, and says so meanwhile (ADR 0092, update). Tested with the real app on Linux against a local seed. The offer to save a copy of private chats goes in `stores/leaving.svelte.ts`.
+- **Scenarios run here:** governance, plans, restore, links, all `migrate*`, `zome_info`, and the new `sign_out`. **Left to the nightly:** challenges, projects, software, distribution, identity, health, proposals and the rest.
+- **Found, not fixed:**
+  - **Sign-up can fail when the server is busy:** installing the account hit "database is locked" twice in local browser tests and the gateway gave up at once. It should try again, as the UI does for new chats (`retryWhenBusy`).
+  - **The desktop smoke on main failed once** (#581): a new account hadn't reached the live seed within 5 minutes of its restart, and gossip rounds timed out. It passed on #583 and #582 (3.9 minutes on #582). The smoke now waits up to 10 minutes, for the whole account.
+  - **The desktop and phones runs show red because GitHub had no Mac machines** ("not acquired by Runner"), so there is no new macOS or iPhone build from tonight. Windows and Linux built.
+  - **Stale browser tests** (they fail the same way on the old UI, or wait for wording the app no longer uses): `help-requests.mjs` ("0 signed up · 1 needed" on the card), `threads.mjs` (`a.linked-subject`), `notifications.mjs` ("Replied to your project" is now "proposal").
+  - **A person used on two devices at once can never sign out without the warning,** because the network refuses to restore them.
+- **Cloud sessions:** Nix fails in a second git worktree of a shallow clone ("getting Git object"); run it from the main clone and `cd` inside.
+- **Next:** the signed-in timings above, the sign-up retry, then the remaining 23 reads behind a signed-out project page.
+
+## Update (23 Dec 2026, early morning, cloud session): the lag traced to our own reads (PR #582, no reset)
+
+- **Main cause found:** Holochain built wasm instances to answer `zome_info`, about 13 ms each on a debug build, and the HDK asks for it on every link and entry type conversion. The answer is now kept per loaded DNA, and links, votes and standing are read in batches. Figures and method: ADR 0167.
+- **Live before this** (Ann, phone width, medians of 12 page opens and 3 bells): #575 title 8.6 s, bell 29.0 s; #577 7.3 s, 21.0 s; #579 7.1 s, 22.5 s. #577 changed no speed, so differences of that size are noise and **#579 had no measurable effect on page times**. Repeat after this deploys.
+- **The host is busy (PC session):** load 100–114 on 48 shared vCPUs; under a burst the seed's threads waited for a turn more than twice as long as they ran. Compare builds on a local seed; live timings swing.
+- **#569 rollback test (#578) postponed:** the owner approved it, but the noise above is larger than what it would show. Reconsider if nonce writes still take over a second.
+- **Desktop sign-out could lose an account:** fixed in #585, see above.
+- **Still waiting for the owner:** checking nonces in memory instead of on disk (a security check).
+- **Scenarios:** `zome_info`, `migrate*`, `plans`, `governance`, `restore` and `links` were run on the final server code before the merge; results are in PR #582. The rest is left to the nightly.
+
 ## Update (22 Dec 2026, night, cloud session): one list of every text, towards ten languages (PR #576, no reset)
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.

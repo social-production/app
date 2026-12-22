@@ -12,6 +12,7 @@ import { blockedSet } from '#lib/services/blocks.ts';
 import { addComment, listComments, voteComment } from '#lib/services/discussions.ts';
 import { explain } from '#lib/services/errors.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
+import { pageFirst } from '#lib/services/priority.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { noteComment, unnoteComment } from '#lib/services/profileNotes.ts';
 import {
@@ -103,7 +104,9 @@ export class DiscussionState {
   }
 
   async fetch(): Promise<void> {
-    const [project, comments] = await Promise.all([getProject(this.id), listComments(this.id)]);
+    const [project, comments] = await pageFirst(this.id, () =>
+      Promise.all([getProject(this.id), listComments(this.id)]),
+    );
     [this.project, this.#held] = overHeld(project, this.#held);
     this.comments = comments;
     this.error = undefined;
