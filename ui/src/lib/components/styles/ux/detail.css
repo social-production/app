@@ -40,7 +40,8 @@
     background: transparent;
     box-shadow: none;
     color: var(--text-soft);
-    font-size: clamp(12px, 3.9cqi, 15px);
+    /* A letter is about half its size wide; the rest is the gaps and the buttons' own edges. */
+    font-size: clamp(11px, min(3.9cqi, (100cqi - 58px) / (var(--tab-letters, 40) * 0.5)), 15px);
     font-weight: 600;
   }
 

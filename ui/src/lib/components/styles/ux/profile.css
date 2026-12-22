@@ -1,5 +1,8 @@
 /* Profile (owner approved 2026-11-13): a larger photo over a soft band, the name with its
    standing chip, and action buttons with words. Overrides of the ported profile.css. */
+.shell .profile-page .page {
+  grid-template-columns: minmax(0, 1fr);
+}
 .shell .profile-page .hero-section {
   position: relative;
   padding: 72px var(--page-gutter) 12px;
