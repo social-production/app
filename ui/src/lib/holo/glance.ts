@@ -9,6 +9,7 @@ import { decode } from '@msgpack/msgpack';
 
 import { callCell } from './connection.ts';
 import { commonsCell, projectCell } from './cells.ts';
+import { readingBehind } from './priority.ts';
 import { primer, stillKept } from './sharedReads.ts';
 import { spaceOf } from './spaces.ts';
 import type { ActionHash, CellId } from './index.ts';
@@ -53,7 +54,7 @@ export async function glanceEach<R>(
     batches.map((batch) =>
       gate(async () => {
         await glance(batch, reads).catch(() => undefined);
-        return Promise.allSettled(batch.map(task));
+        return Promise.allSettled(batch.map((seed) => readingBehind(seed, () => task(seed))));
       }),
     ),
   );

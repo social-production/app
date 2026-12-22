@@ -1,15 +1,26 @@
 /**
- * The page you opened goes first: background refreshes (the bell, unread chats, the right
- * rail) run at most 3 projects at a time between them, and start none while a page is
- * loading, so its reads don't queue behind theirs on the server (owner, 2026-12-22: "14
- * seconds is way too long"; ADR 0161). A page holds them back for 15 s at most.
+ * The page you opened goes first (owner, 2026-12-22: "14 seconds is way too long"; ADR 0161).
+ * Background refreshes (the bell, unread chats, the right rail) run a few projects at a
+ * time between them, and start none while a page is loading.
+ *
+ * Holding back only the next project isn't enough: three projects under way had dozens of reads
+ * on the server when a page opened, all ahead of its own. So each background read also waits
+ * its turn, a few at once, and none starts while a page loads. A page holds them back for 15 s
+ * at most. A read about the space on the open page never waits, whoever asked for it first.
  */
 const BACKGROUND_LIMIT = 3;
+const READ_LIMIT = 8;
 const HOLD_MAX_MS = 15_000;
 
 let holding = 0;
 let running = 0;
+let reads = 0;
 let waiting: (() => void)[] = [];
+
+/** The space on the open page, by network seed. */
+let openSeed: string | undefined;
+/** Spaces a background task is reading, and how many tasks. */
+const background = new Map<string, number>();
 
 function wake(): void {
   const all = waiting;
@@ -17,11 +28,11 @@ function wake(): void {
   for (const go of all) go();
 }
 
+const nextChange = (): Promise<void> => new Promise<void>((go) => waiting.push(go));
+
 /** Run a background task when the page isn't loading and a slot is free. */
 export async function inBackground<R>(task: () => Promise<R>): Promise<R> {
-  while (holding > 0 || running >= BACKGROUND_LIMIT) {
-    await new Promise<void>((go) => waiting.push(go));
-  }
+  while (holding > 0 || running >= BACKGROUND_LIMIT) await nextChange();
   running++;
   try {
     return await task();
@@ -31,8 +42,40 @@ export async function inBackground<R>(task: () => Promise<R>): Promise<R> {
   }
 }
 
-/** Load a page: background tasks wait until it's read (or 15 s have passed). */
-export async function inForeground<R>(task: () => Promise<R>): Promise<R> {
+/** Run the part of a background task that reads the space or chat `seed` names: its reads take
+ * turns (`inTurn`) unless that space is on the open page. */
+export async function readingBehind<R>(seed: string, task: () => Promise<R>): Promise<R> {
+  background.set(seed, (background.get(seed) ?? 0) + 1);
+  try {
+    return await task();
+  } finally {
+    const left = (background.get(seed) ?? 1) - 1;
+    if (left > 0) background.set(seed, left);
+    else background.delete(seed);
+    wake();
+  }
+}
+
+/** Send a read about `seed`: at once, unless only a background task is reading that space. */
+export async function inTurn<R>(seed: string | undefined, read: () => Promise<R>): Promise<R> {
+  const behind = (): boolean => !!seed && seed !== openSeed && background.has(seed);
+  while (behind() && (holding > 0 || reads >= READ_LIMIT)) await nextChange();
+  if (!behind()) return read();
+  reads++;
+  try {
+    return await read();
+  } finally {
+    reads--;
+    wake();
+  }
+}
+
+/**
+ * Load a page: background work waits until it's read (or 15 s have passed). `seed` names the
+ * space on it. Until the next page says otherwise its reads never wait. Only the page's own
+ * space belongs in `task`: a read of another one the bell is on would wait for the hold to end.
+ */
+export async function inForeground<R>(task: () => Promise<R>, seed?: Promise<string>): Promise<R> {
   holding++;
   let held = true;
   const release = (): void => {
@@ -42,6 +85,13 @@ export async function inForeground<R>(task: () => Promise<R>): Promise<R> {
     wake();
   };
   const timer = setTimeout(release, HOLD_MAX_MS);
+  seed?.then(
+    (found) => {
+      openSeed = found;
+      wake();
+    },
+    () => undefined, // The task reports what went wrong.
+  );
   try {
     return await task();
   } finally {

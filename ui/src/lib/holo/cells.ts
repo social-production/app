@@ -9,7 +9,7 @@ import {
 import { callZome, connect, connection, isGuest } from './connection.ts';
 import { gatewayApi } from './gateway.ts';
 import { guestCell } from './guest.ts';
-import { spaceInSeed, tagSpace } from './spaces.ts';
+import { spaceInSeed, tagSeed, tagSpace } from './spaces.ts';
 
 /** Cell ids resolved (or being resolved) this page view, by network seed. Two reads of a
  * project not opened before arrive together (the Links tab reads its page and its links);
@@ -54,6 +54,7 @@ function spaceCell(networkSeed: string, space: ActionHash): Promise<CellId> {
   const resolving = commonsCell().then((base) => {
     const cell: CellId = [base[0], base[1]];
     tagSpace(cell, space);
+    tagSeed(cell, networkSeed);
     return cell;
   });
   known.set(networkSeed, resolving);
@@ -140,6 +141,7 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
     }
   }
   if (session) setSigningCredentials(cellId, session);
+  tagSeed(cellId, networkSeed);
   return cellId;
 }
 
