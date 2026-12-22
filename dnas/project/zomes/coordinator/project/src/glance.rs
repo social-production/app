@@ -1,8 +1,7 @@
 //! Many spaces' reads in one call (ADR 0163). The bell, unread chats and the right rail read
 //! every project a person is in, about eight reads each: one signed-in person made ~1,600
-//! calls in under four minutes (traced 2026-12-22), and every call costs a round trip and a
-//! write on the conductor's database. This runs those reads inside the cell instead and
-//! returns each answer's bytes as the read itself would.
+//! calls in under four minutes (traced 2026-12-22), each a round trip to the server. This runs
+//! those reads inside the cell instead and returns each answer's bytes as the read itself would.
 
 use hdk::prelude::*;
 use space_scope::In;
@@ -49,36 +48,56 @@ pub fn glance(input: GlanceInput) -> ExternResult<Vec<Glanced>> {
             "At most {MAX_SPACES} spaces at a time."
         ))));
     }
+    for (zome, func) in &input.reads {
+        if !READS.iter().any(|(z, f)| z == zome && f == func) {
+            return Err(wasm_error!(WasmErrorInner::Guest(format!(
+                "{zome}.{func} isn't a read a glance runs."
+            ))));
+        }
+    }
     let mut out = Vec::new();
     for space in &input.spaces {
-        for (zome, func) in &input.reads {
-            if !READS.iter().any(|(z, f)| z == zome && f == func) {
-                return Err(wasm_error!(WasmErrorInner::Guest(format!(
-                    "{zome}.{func} isn't a read a glance runs."
-                ))));
-            }
-            let response = call(
-                CallTargetCell::Local,
+        out.extend(read_space(space, &input.reads)?);
+    }
+    Ok(out)
+}
+
+/// One space's reads, side by side: the host runs a list of calls together, where one `call`
+/// after another made a glance of three busy projects take up to 30 s on live (2026-12-22).
+fn read_space(space: &ActionHash, reads: &[(String, String)]) -> ExternResult<Vec<Glanced>> {
+    let scoped = ExternIO::encode(In {
+        space: Some(space.clone()),
+        input: (),
+    })
+    .map_err(|e| wasm_error!(e))?;
+    let calls = reads
+        .iter()
+        .map(|(zome, func)| {
+            Call::new(
+                CallTarget::ConductorCell(CallTargetCell::Local),
                 ZomeName::from(zome.as_str()),
                 func.as_str().into(),
                 None,
-                In {
-                    space: Some(space.clone()),
-                    input: (),
-                },
-            )?;
-            let (ok, error) = match response {
+                scoped.clone(),
+            )
+        })
+        .collect();
+    let answers = HDK.with(|h| h.borrow().call(calls))?;
+    Ok(reads
+        .iter()
+        .zip(answers)
+        .map(|((zome, func), answer)| {
+            let (ok, error) = match answer {
                 ZomeCallResponse::Ok(io) => (Some(io), None),
                 other => (None, Some(format!("{other:?}"))),
             };
-            out.push(Glanced {
+            Glanced {
                 space: space.clone(),
                 zome: zome.clone(),
                 func: func.clone(),
                 ok,
                 error,
-            });
-        }
-    }
-    Ok(out)
+            }
+        })
+        .collect())
 }

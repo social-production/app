@@ -8,7 +8,7 @@ Date: 2026-12-22. Status: accepted. Coordinator, gateway and UI only: no integri
 - **A deploy bug, found on the way.** `update_coordinators` gave each account's cells the new coordinators one by one. An account asleep at the time (ADR 0149) has no running cells, so its update failed with `CellMissing`. The `?` then stopped the update for every account after it. Waking an account didn't refresh its coordinators either. So after a deploy, many accounts could keep running the old coordinator code.
 
 ## Decision
-- **`project.glance({ spaces, reads })`** in the commons cell runs up to 8 spaces' reads in turn. It calls the cell's own zomes, each scoped to the space, and returns each answer's encoded bytes.
+- **`project.glance({ spaces, reads })`** in the commons cell runs up to 8 spaces' reads: the spaces in turn, each space's reads together. It calls the cell's own zomes, each scoped to the space, and returns each answer's encoded bytes.
   - Only the listed reads may run: `get_project`, `moderation`, `list_messages`, `read_at`, `list_activities`, `list_proposals`, `asset_decisions`, `list_plans`, `link_sides`, `plan_lead_changes` and `software`. So a glance can never write.
 - **The UI glances first (`holo/glance.ts`).** The bell, unread chats and rail call `glanceEach`: 3 projects per call, then those projects' own reads, through the background gate (ADR 0161).
   - Each answer is primed into the shared-read cache (`primer`, kept 10 s; a live read like `list_messages` is used only once). The services' own reads then find it without a call. If you write something while a glance is out, its answers are dropped, so your own change still shows at once.
@@ -22,5 +22,6 @@ Local seed with demo data, Dev Founder One, 3 minutes on Home: 252 calls before,
 
 ## Consequences
 - A person in N projects makes about N/3 glance calls per refresh instead of about 6N reads.
-- Each glance runs its reads one after another inside the conductor. This saves round trips and nonce writes, not zome work, so a refresh ends a little later.
+- A glance saves round trips and socket traffic, not server work. Each read inside it still runs its zome code and still writes its nonce (`verify_nonce` runs for inner calls too), so ADR 0162's queue matters as much as before.
+- Within a glance, one space's reads run side by side (the host's `call` takes a list) and the spaces run in turn. The first version (PR #573) ran every read in turn: on live one glance took 30 s, and pages opened meanwhile slowed to 5–10 s.
 - Waking an account now also sends its cells the coordinator bundle, as signing in already did (`ensure_hosted`).
