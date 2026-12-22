@@ -21,7 +21,7 @@ and continue from Next."
   - **Server messages with a value inside** ("You can pin at most 3 messages") are found by their pattern in `ui/src/lib/services/serverTexts.ts`. `strings.mjs --check` fails when a new one isn't listed there.
   - **A browser's own "Load failed"** is now said in the reader's language.
   - **Pushes that can't be opened** and Android's notification channels use the phone's language.
-- **Checked:** a voice call in all ten languages, each side in a different one; the real Linux desktop app (#589's build) signed up on a throwaway local network, in nine languages; Arabic project pages at 1280 px. PHONESTATE
+- **Checked:** a voice call in all ten languages, each side in a different one; the real Linux desktop app (#589's build) signed up on a throwaway local network, in nine languages; Arabic project pages at 1280 px. The Android app was built from the branch before the merge (GitHub run 51200511085), not tried on a phone.
 - **Still English, on purpose or for later:**
   - What a server writes into a chat for another person ("Request … · Pending", "When:", "Reason:", "View request:"), and notices sent to other people: the sender's side writes them, in English.
   - The iPhone app's permission questions (`native/Info.ios.plist`); there is no iPhone release yet.
