@@ -16,7 +16,7 @@ and continue from Next."
 - **#569 rollback test (#578) postponed:** the owner approved it, but the noise above is larger than what it would show. Reconsider if nonce writes still take over a second.
 - **Desktop sign-out can lose an account (read in the code, not reproduced):** `leave()` in `AccountSettings.svelte` only checks that the profile is listed, and `sign_out` in `native/src/account.rs` checks nothing. Signing out before the network holds the whole chain could lose it. Don't sign out of a desktop account that matters. Fix next: wait until peers hold the chain up to its head in every cell, and say so.
 - **Still waiting for the owner:** checking nonces in memory instead of on disk (a security check).
-- **Scenarios here:** `zome_info` passes. The migrate, plans, governance, challenges, restore, links, projects, software, distribution, bot_reviews, identity, health and proposals files were still running when this was written; see PR #582. The full suite is nightly.
+- **Scenarios:** `zome_info`, `migrate*`, `plans`, `governance`, `restore` and `links` were run on the final server code before the merge; results are in PR #582. The rest is left to the nightly.
 - **Next:** measure live, then stop background reads from competing with an open page (about 45 are in flight when one opens), then the sign-out fix.
 
 ## Update (22 Dec 2026, night, cloud session): one list of every text, towards ten languages (PR #576, no reset)
