@@ -3514,7 +3514,7 @@ Not listed, because nothing here can translate them:
 | Only private events have co-organizers. |  |  | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
 | Only project members can perform this action |  |  | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
 | Only project members can perform this action. |  |  | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Only project members can suggest a role |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only project members can suggest a role |  |  | zome | dnas/project/zomes/coordinator/activities/src/suggestions.rs |
 | Only request reviewers can update service requests |  |  | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
 | Only service projects support service requests |  |  | zome | crates/sp_service/src/settings.rs |
 | Only the body's purchasers hold its payment key. |  |  | zome | dnas/directory/zomes/coordinator/holding/src/keys.rs |
@@ -3533,7 +3533,7 @@ Not listed, because nothing here can translate them:
 | Only the requester can cancel this request |  |  | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
 | Only the service creator can edit availability |  |  | zome | dnas/project/zomes/coordinator/activities/src/booking.rs, dnas/project/zomes/integrity/project/src/availability.rs |
 | Only the service creator can update personal service request settings |  |  | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Only the suggested user can decline |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only the suggested user can decline |  |  | zome | dnas/project/zomes/coordinator/activities/src/suggestions.rs |
 | Only whoever took a role at this hand-out disputes it. |  |  | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
 | Only whoever took a role at this hand-out takes things back. |  |  | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
 | Only whoever took a role at this hand-out ticks people off. |  |  | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
@@ -3563,7 +3563,7 @@ Not listed, because nothing here can translate them:
 | Related pull request not found |  |  | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
 | Request "{}" · {} |  |  | zome | crates/sp_service/src/lib.rs |
 | Role is already full |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Role not found |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Role not found |  |  | zome | dnas/project/zomes/coordinator/activities/src/suggestions.rs, dnas/project/zomes/coordinator/activities/src/write.rs |
 | Roles are locked once an activity has ended. |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
 | Say why these should be linked. |  |  | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
 | Service request not found |  |  | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
@@ -3579,7 +3579,7 @@ Not listed, because nothing here can translate them:
 | Start a fund from the project raising it. |  |  | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
 | Stripe can't be reached: {e} | `{e}` |  | native app | native/src/stripe.rs |
 | Stripe refused the key ({}). It needs read access to Checkout Sessions. |  |  | native app | native/src/stripe.rs |
-| Suggest someone else for this role |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Suggest someone else for this role |  |  | zome | dnas/project/zomes/coordinator/activities/src/suggestions.rs |
 | That asset isn't recorded. |  |  | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
 | That channel name is reserved |  | ru | zome | crates/sp_scope/src/lib.rs |
 | That chat's name is too long to send. |  |  | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
@@ -3642,7 +3642,7 @@ Not listed, because nothing here can translate them:
 | This report isn't here yet. Try again in a moment. |  |  | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
 | This request has already been settled. |  |  | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
 | This service only accepts direct unscheduled requests |  | ru | zome | crates/sp_service/src/settings.rs |
-| This suggestion hasn't reached your node yet. |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| This suggestion hasn't reached your node yet. |  |  | zome | dnas/project/zomes/coordinator/activities/src/suggestions.rs |
 | This value hasn't reached your node yet. |  |  | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
 | This vote has closed. |  | ru | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
 | Threads and posts don't have activities. |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |

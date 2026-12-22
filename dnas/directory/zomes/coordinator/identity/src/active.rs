@@ -8,8 +8,7 @@ use hdk::prelude::*;
 use identity_integrity::{active_path, LinkTypes};
 use sp_active::{active_at, day_of, window_days, RECORD_GAP_US};
 
-use crate::records::links;
-use crate::{bot_review, deactivation};
+use crate::standing;
 
 #[derive(Serialize, Deserialize, Debug, PartialEq, Eq)]
 pub struct WeeklyActive {
@@ -68,8 +67,11 @@ impl Window {
         only: Option<&BTreeSet<AgentPubKey>>,
     ) -> ExternResult<Self> {
         let mut found = Vec::new();
-        for day in *window_days(from).start()..=day_of(to) {
-            for l in links(active_path(day).path_entry_hash()?, LinkTypes::Active)? {
+        let days = (*window_days(from).start()..=day_of(to))
+            .map(|day| LinkQuery::try_new(active_path(day).path_entry_hash()?, LinkTypes::Active))
+            .collect::<ExternResult<Vec<_>>>()?;
+        for links in migrate_origin::get_links_many(days, GetStrategy::default())? {
+            for l in links {
                 if let Some(who) = l.target.into_agent_pub_key() {
                     if who == l.author && only.is_none_or(|o| o.contains(&who)) {
                         found.push((who, l.timestamp.as_micros()));
@@ -79,13 +81,14 @@ impl Window {
         }
         let mut reviews = BTreeMap::new();
         let mut gone = BTreeMap::new();
-        for (who, _) in &found {
-            if !reviews.contains_key(who) {
-                reviews.insert(who.clone(), bot_review::state(who)?);
-                if let Some(d) = deactivation::since(who)? {
-                    gone.insert(who.clone(), d.as_micros());
-                }
+        let authors: BTreeSet<AgentPubKey> = found.iter().map(|(who, _)| who.clone()).collect();
+        let authors: Vec<AgentPubKey> = authors.into_iter().collect();
+        let reads = standing::read_many(&authors)?;
+        for (who, (since, review)) in authors.into_iter().zip(reads) {
+            if let Some(d) = since {
+                gone.insert(who.clone(), d.as_micros());
             }
+            reviews.insert(who, review);
         }
         Ok(Self {
             links: found,

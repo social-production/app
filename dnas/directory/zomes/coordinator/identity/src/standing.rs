@@ -66,14 +66,13 @@ pub fn votes_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
 /// `votes_at` for many (agent, moment) pairs, reading each agent's deactivation and bot review
 /// once: a holding body's marks ask this for every marker (`holding::read`).
 pub fn votes_at_many(queries: &[(AgentPubKey, Timestamp)]) -> ExternResult<Vec<bool>> {
-    let mut known = std::collections::BTreeMap::new();
+    let agents: std::collections::BTreeSet<AgentPubKey> =
+        queries.iter().map(|(a, _)| a.clone()).collect();
+    let agents: Vec<AgentPubKey> = agents.into_iter().collect();
+    let reads = read_many(&agents)?;
+    let known: std::collections::BTreeMap<_, _> = agents.into_iter().zip(reads).collect();
     let mut out = Vec::with_capacity(queries.len());
     for (agent, at) in queries {
-        if !known.contains_key(agent) {
-            let gone = crate::deactivation::since(agent)?;
-            let review = crate::bot_review::state(agent)?;
-            known.insert(agent.clone(), (gone, review));
-        }
         let (gone, review) = &known[agent];
         out.push(
             !gone.is_some_and(|d| d <= *at)
@@ -83,19 +82,48 @@ pub fn votes_at_many(queries: &[(AgentPubKey, Timestamp)]) -> ExternResult<Vec<b
     Ok(out)
 }
 
-/// What `votes_at` reads about each agent: its deactivation and its bot-review pauses.
-pub fn histories(agents: &[AgentPubKey]) -> ExternResult<Vec<crate::StandingHistory>> {
+/// An agent's deactivation and bot review.
+pub type Reads = (Option<Timestamp>, Option<sp_bot_review::State<AgentPubKey>>);
+
+/// Each agent's deactivation and bot review. Nearly everyone has neither, and one host read
+/// for all of them shows that; only the others are read one by one (ADR 0167).
+pub fn read_many(agents: &[AgentPubKey]) -> ExternResult<Vec<Reads>> {
+    let me = agent_info()?.agent_initial_pubkey;
+    let mut queries = Vec::with_capacity(agents.len() * 2);
+    for agent in agents {
+        queries.push(LinkQuery::try_new(agent.clone(), LinkTypes::Deactivated)?);
+        queries.push(LinkQuery::try_new(agent.clone(), LinkTypes::BotMarks)?);
+    }
+    let links = migrate_origin::get_links_many(queries, GetStrategy::default())?;
     agents
         .iter()
-        .map(|agent| {
-            Ok(crate::StandingHistory {
-                gone: crate::deactivation::since(agent)?,
-                paused: crate::bot_review::state(agent)?
-                    .map(|s| s.paused)
-                    .unwrap_or_default(),
-            })
+        .zip(links.chunks(2))
+        .map(|(agent, found)| {
+            // The caller's own deactivation is on its chain before the network has it.
+            let gone = if found[0].is_empty() && *agent != me {
+                None
+            } else {
+                crate::deactivation::since(agent)?
+            };
+            let review = if found[1].is_empty() {
+                None
+            } else {
+                crate::bot_review::state(agent)?
+            };
+            Ok((gone, review))
         })
         .collect()
+}
+
+/// What `votes_at` reads about each agent: its deactivation and its bot-review pauses.
+pub fn histories(agents: &[AgentPubKey]) -> ExternResult<Vec<crate::StandingHistory>> {
+    Ok(read_many(agents)?
+        .into_iter()
+        .map(|(gone, review)| crate::StandingHistory {
+            gone,
+            paused: review.map(|s| s.paused).unwrap_or_default(),
+        })
+        .collect())
 }
 
 /// Since when `agent` has had Full standing (`i64::MIN` for founders). Only marking an account
