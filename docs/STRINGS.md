@@ -1121,7 +1121,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Loading |  | ar bn es fr hi id pt ru zh | components/loading/LoadingLine.svelte |
 | Loading history… |  | ar bn es fr hi id pt zh | components/governance/HistoryTab.svelte |
 | Loading its commons… |  | ar bn es fr hi id pt ru zh | components/assets/AssetPicker.svelte |
-| Loading older messages… |  |  | components/chat/ChatTop.svelte |
+| Loading older messages… |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | Loading open votes… |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksOnMap.svelte |
 | Loading your plans… The first time can take a minute. |  | ar bn es fr hi id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
 | Loading… |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
@@ -1524,8 +1524,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Off: a notification only says something is new, so your lock screen stays private. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds. | `{body}` | ar bn es fr hi id pt zh | components/assets/DonateExtras.svelte |
 | Offer this computer |  | ar bn es fr hi id pt zh | features/network/HelpTab.svelte, features/network/WakePhonesSheet.svelte |
-| Older messages |  |  | components/chat/ChatTop.svelte |
-| Older messages didn't load. |  |  | components/chat/ChatTop.svelte |
+| Older messages |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
+| Older messages didn't load. |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | Oldest |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Oldest first |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
 | On |  | ar bn es fr hi id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpTab.svelte |
@@ -2496,7 +2496,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks. |  | ar bn es fr hi id pt zh | features/about/aboutContent.ts |
 | This is how it will look in the feed. |  | ar bn es fr hi id pt ru zh | components/create/CreatePreview.svelte |
 | This is taking too long to load. |  | ar bn es fr hi id pt ru zh | features/projects/assets/assetsLoad.ts |
-| This is the start of the chat. |  |  | components/chat/ChatTop.svelte |
+| This is the start of the chat. |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | This is where tools, vehicles, buildings and land that belong to everyone will show up, ready to borrow or use. |  | ar bn es fr hi id pt zh | features/assets/NetworkAssetsTab.svelte |
 | This member was removed. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
 | This month |  | ar bn es fr hi id pt ru zh | components/calendar/MonthPicker.svelte, features/map/panelState.svelte.ts |
@@ -3214,7 +3214,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} km | `{n}` | ar bn es fr hi id pt zh | components/calendar/NearSettingsSheet.svelte, components/map/RadiusCombobox.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
 | {n} member / {n} members | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
 | {n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab. | `{n}` | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte |
-| {n} message isn’t in it, because nobody who has it is online. Try again later. / {n} messages aren’t in it, because nobody who has them is online. Try again later. | `{n}` |  | components/messages/SaveCopySheet.svelte |
+| {n} message isn’t in it, because nobody who has it is online. Try again later. / {n} messages aren’t in it, because nobody who has them is online. Try again later. | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} more item / {n} more items | `{n}` | ar bn es fr hi id pt zh | features/projects/distribution/ProducedFact.svelte |
 | {n} more needed | `{n}` | ar bn es fr hi id pt zh | domain/activities.ts |
 | {n} more photo / {n} more photos | `{n}` | ar bn es fr hi id pt ru zh | components/cards/PostPhotos.svelte |
@@ -3232,7 +3232,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} of {total} voted | `{n}` `{total}` | ar bn es fr hi id pt ru zh | components/governance/VoteTally.svelte |
 | {n} of {total} votes | `{n}` `{total}` | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | {n} of {total} vouches | `{n}` `{total}` | ar bn es fr hi id pt zh | components/PersonChip.svelte |
-| {n} older message is on a device that is offline now. / {n} older messages are on devices that are offline now. | `{n}` |  | components/chat/ChatTop.svelte |
+| {n} older message is on a device that is offline now. / {n} older messages are on devices that are offline now. | `{n}` | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | {n} on the list | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/FollowPick.svelte |
 | {n} on the way | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
 | {n} open | `{n}` | ar bn es fr hi id pt ru zh | features/projects/software/SoftwarePanel.svelte |
