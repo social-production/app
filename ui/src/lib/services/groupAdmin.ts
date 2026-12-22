@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { callCell, conversationCell, stringToHash } from '#lib/holo/index.ts';
 
 /** A group's managers and photo (ADR 0122): any manager makes another member a manager or
@@ -25,7 +26,7 @@ async function shrink(photo: Blob): Promise<Uint8Array> {
     const blob = await encode(quality);
     if (blob && blob.size <= 96 * 1024) return new Uint8Array(await blob.arrayBuffer());
   }
-  throw new Error('That photo is too large. Try a smaller one.');
+  throw new Error(t('That photo is too large. Try a smaller one.'));
 }
 
 type Draw = (ctx: CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D) => void;

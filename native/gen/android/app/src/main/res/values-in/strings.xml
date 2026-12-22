@@ -1,0 +1,6 @@
+<resources>
+    <string name="push_call">"Panggilan masuk"</string>
+    <string name="push_new">"Ada yang baru"</string>
+    <string name="channel_notices">"Notifikasi"</string>
+    <string name="channel_calls">"Panggilan"</string>
+</resources>

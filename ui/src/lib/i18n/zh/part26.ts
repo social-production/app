@@ -1,6 +1,15 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'A timed request has a start and a finish': '有时间的请求需要开始和结束时间',
+  "Only the body's purchasers hold its payment key.": '只有该机构的采购员持有它的支付密钥。',
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    '请粘贴 Stripe 的受限密钥：以 rk_live_ 或 rk_test_ 开头。',
+  "Only the body's purchasers open its project.": '只有该机构的采购员才能开启它的项目。',
+  "That holding body isn't listed (yet).": '那个持有机构（还）没有列出。',
+  "The body's project opens once the network approves it.": '网络批准后，该机构的项目才会开启。',
+  "This body's project is already open.": '该机构的项目已经开启。',
+  'Board candidate/member not found': '找不到管理员或候选人',
   'Volunteering as a moderator': '自荐担任管理员',
   'Voting on moderators': '对管理员投票',
   "You can't vote on yourself.": '你不能给自己投票。',
@@ -23,7 +32,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': '只有帖子和讨论帖可以删除。',
   "That isn't listed.": '那个没有列出。',
   "That project isn't listed.": '那个项目没有列出。',
+  'There is no privacy switch called {}.': '没有名为 {} 的隐私开关。',
   'Founding seat': '创始席位',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    '还不行：{e}。你也可以请 {VOUCHES_FOR_FULL} 位正式成员为你担保。',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     '你担保过的人被认定为机器人，所以 30 天内你不能担保。',
   'You already have full standing.': '你已经是正式成员。',
@@ -73,6 +85,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': '那条消息已被删除。',
   'Too many comments at once.': '一次发送的评论太多。',
   'A title is 1–200 characters.': '标题需为 1–200 个字符。',
+  'Add up to {PHOTOS_MAX} photos.': '最多添加 {PHOTOS_MAX} 张照片。',
   'Only its author can change this.': '只有作者才能更改。',
   'This already has its photos.': '这里已经有照片了。',
   'Only full members vote on reports.': '只有正式成员可以对举报投票。',
@@ -87,6 +100,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': '这个没有名单：需要多少拿多少。',
   "You're already on the list.": '你已经在名单上了。',
   "Nothing's left at this hand-out.": '这次分发已经没有剩余了。',
+  'Only {l} left for them.': '只剩 {l} 可以给对方。',
   'People are ticked off while the hand-out is under way.': '只有在分发进行时才能勾选领取的人。',
   "They said they didn't get one. Talk it through; they can tick themselves.":
     '对方说没有领到。请和对方沟通；对方可以自己勾选。',
@@ -109,6 +123,7 @@ export const part26: Record<string, Entry> = {
   'Add a reason before submitting this return request.': '提交退回请求前请填写理由。',
   'An approved plan is required before advancing this project phase.':
     '需要有已批准的计划，项目才能进入下一阶段。',
+  'It has already moved: it is in {} now.': '它已经进入下一步：现在处于{}。',
   "Organizer-controlled events can't return to Proposal.": '由组织者管理的活动不能退回“提案”阶段。',
   'Planning opens once support is above 66% of all signals.':
     '当支持超过所有信号的 66% 时，规划才会开启。',
@@ -133,20 +148,4 @@ export const part26: Record<string, Entry> = {
   "Members check what's in stock.": '由成员检查存货。',
   'Only a delivery to this project arrives.': '只有送往本项目的货物才会到达。',
   'Pick one of the ways the distribution plan allows.': '请从分配计划允许的方式中选择一种。',
-  "Pick one of the ways this project's plan allows.": '请从这个项目的计划允许的方式中选择一种。',
-  "Only the receiver disputes someone else's tick.": '只有领取者本人可以对别人的勾选提出异议。',
-  'Only whoever took a role at this hand-out disputes it.':
-    '只有在这次分发中担任角色的人可以提出异议。',
-  'Only whoever took a role at this hand-out takes things back.':
-    '只有在这次分发中担任角色的人可以收回东西。',
-  'Only whoever took a role at this hand-out ticks people off.':
-    '只有在这次分发中担任角色的人可以勾选领取者。',
-  'That tick is gone.': '那次勾选已经不存在了。',
-  'Undo your own tick instead.': '请改为撤销你自己的勾选。',
-  'Importance is between 1 and 10.': '重要程度在 1 到 10 之间。',
-  'Join the project to add values.': '加入项目后才能添加价值。',
-  'Join the project to rate its values.': '加入项目后才能评价它的价值。',
-  "Organizer-controlled events don't use proposal values.": '由组织者管理的活动不使用提案价值。',
-  'That value is already listed.': '这项价值已经列出了。',
-  "This value hasn't reached your node yet.": '这项价值还没有到达你的节点。',
 };

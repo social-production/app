@@ -29,10 +29,27 @@ async function readPush(data) {
   return (await openRelayed(payload.relay).catch(() => null)) ?? {};
 }
 
+/** A push that can't be opened says this, in the device's language (ADR 0166): a service worker
+ *  can't read the language chosen in Settings. */
+const SOMETHING_NEW = {
+  ru: 'Есть новое в Social Production',
+  es: 'Hay algo nuevo en Social Production',
+  zh: 'Social Production 有新内容',
+  fr: 'Du nouveau sur Social Production',
+  hi: 'Social Production पर कुछ नया है',
+  pt: 'Há algo novo no Social Production',
+  id: 'Ada yang baru di Social Production',
+  bn: 'Social Production-এ নতুন কিছু আছে',
+  ar: 'هناك جديد على Social Production',
+};
+const somethingNew = () =>
+  SOMETHING_NEW[(self.navigator.language ?? '').toLowerCase().split('-')[0]] ??
+  'Something new on Social Production';
+
 /** The same notice can come twice (from the seed and from a relay, or from two relays): one
  *  notification per link and title, so the second replaces the first. */
 function show(notice) {
-  const title = notice.title || 'Something new on Social Production';
+  const title = notice.title || somethingNew();
   return self.registration.showNotification(title, {
     body: notice.body || '',
     icon: '/icon-192.v4.png',

@@ -7,6 +7,7 @@ import type {
   ListPrefs,
   NewChat,
 } from '#lib/domain/messages.ts';
+import { t } from '#lib/i18n/index.ts';
 import {
   admitWith,
   callCell,
@@ -247,7 +248,7 @@ export async function logChatCall(
 export async function contacts(): Promise<Contact[]> {
   const agents = await listPeople();
   const names = await namesOf(agents);
-  return agents.map((agent) => ({ agent, name: names[agent] ?? 'Unnamed' }));
+  return agents.map((agent) => ({ agent, name: names[agent] ?? t('Unnamed') }));
 }
 
 /**

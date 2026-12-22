@@ -70,6 +70,8 @@ export const part25: Record<string, Entry> = {
   'The file is empty': 'File ini kosong',
   'Use a JPEG, PNG, or WebP photo': 'Pakai foto JPEG, PNG, atau WebP',
   'Videos are not supported yet': 'Video belum didukung',
+  'You can attach up to {ATTACHMENTS_MAX} files':
+    'Kamu bisa melampirkan hingga {ATTACHMENTS_MAX} file',
   'A call lasts at most a day': 'Panggilan berlangsung paling lama sehari',
   'A call needs a short id': 'Panggilan butuh ID pendek',
   'Only a completed call has a length': 'Hanya panggilan yang selesai yang punya durasi',
@@ -77,6 +79,10 @@ export const part25: Record<string, Entry> = {
   "Username can't start or end with a space":
     'Nama pengguna tidak boleh diawali atau diakhiri spasi',
   'Username cannot contain spaces': 'Nama pengguna tidak boleh mengandung spasi',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    'Nama pengguna harus {HANDLE_MIN}–{HANDLE_MAX} karakter',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    'Nama pengguna harus {USERNAME_MIN}–{USERNAME_MAX} karakter',
   'Propose severing this link.': 'Usulkan memutuskan tautan ini.',
   'Access Plan': 'Rencana Akses',
   'Distribution Plan': 'Rencana Distribusi',
@@ -93,7 +99,12 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     'Merawat dan memperbarui perangkat lunak jaringan: meninjau pull request, menggabungkannya, dan menerbitkan pembaruan.',
   'Network software': 'Perangkat lunak jaringan',
+  'A reason is at most {REASON_MAX} characters': 'Alasan maksimal {REASON_MAX} karakter',
   'A request names its service': 'Permintaan menyebutkan layanannya',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    'Permintaan perlu judul maksimal {TITLE_MAX} karakter',
+  'A request needs details of at most {BODY_MAX} characters':
+    'Permintaan perlu rincian maksimal {BODY_MAX} karakter',
   'Only a decline has a reason': 'Hanya penolakan yang punya alasan',
   'The finish time must be after the start time': 'Waktu selesai harus setelah waktu mulai',
   'Unknown request status': 'Status permintaan tidak dikenal',
@@ -112,6 +123,7 @@ export const part25: Record<string, Entry> = {
   'Vote needed': 'Suara dibutuhkan',
   'Calls are only in direct chats.': 'Panggilan hanya ada di obrolan langsung.',
   'That is not part of a file.': 'Itu bukan bagian dari sebuah file.',
+  'A chat has at most {MEMBERS_MAX} people.': 'Satu obrolan maksimal {MEMBERS_MAX} orang.',
   'A direct chat is between two people.': 'Obrolan langsung hanya antara dua orang.',
   'A group needs at least one manager.': 'Grup butuh minimal satu pengelola.',
   'Creator cannot remove self': 'Pembuat tidak bisa mengeluarkan dirinya sendiri',
@@ -138,6 +150,7 @@ export const part25: Record<string, Entry> = {
     'Undanganmu ke obrolan ini belum sampai. Coba lagi sebentar lagi.',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     'Peran pengelolamu belum sampai. Coba lagi sebentar lagi.',
+  'You can pin at most {PINS_MAX} messages': 'Kamu bisa menyematkan maksimal {PINS_MAX} pesan',
   'Not eligible to vote on this report': 'Tidak berhak memberi suara untuk laporan ini',
   'This is already being reviewed. Vote on that report instead.':
     'Ini sudah sedang ditinjau. Beri suara di laporan itu saja.',
@@ -159,15 +172,4 @@ export const part25: Record<string, Entry> = {
   'A timed request has a start and a finish': 'Permintaan berwaktu punya waktu mulai dan selesai',
   "Only the body's purchasers hold its payment key.":
     'Hanya petugas pembelian lembaga ini yang memegang kunci pembayarannya.',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'Tempelkan kunci terbatas dari Stripe: diawali dengan rk_live_ atau rk_test_.',
-  "Only the body's purchasers open its project.":
-    'Hanya petugas pembelian lembaga ini yang membuka proyeknya.',
-  "That holding body isn't listed (yet).": 'Lembaga pemegang itu (belum) terdaftar.',
-  "The body's project opens once the network approves it.":
-    'Proyek lembaga ini terbuka setelah jaringan menyetujuinya.',
-  "This body's project is already open.": 'Proyek lembaga ini sudah dibuka.',
-  'Board candidate/member not found': 'Kandidat/anggota dewan tidak ditemukan',
-  'Volunteering as a moderator': 'Mencalonkan diri sebagai moderator',
-  'Voting on moderators': 'Memberi suara untuk moderator',
 };
