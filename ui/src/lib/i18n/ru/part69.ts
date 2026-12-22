@@ -58,4 +58,11 @@ export const part69: Record<string, Entry> = {
   'Others may still see your account': 'Другие могут по-прежнему видеть ваш аккаунт',
   'The network may not know yet that your account is closed. If you sign out now, it may never find out.':
     'Сеть, возможно, ещё не знает, что ваш аккаунт закрыт. Если выйти сейчас, она может так и не узнать об этом.',
+  // Accent colours (Settings › Appearance).
+  Green: 'Зелёный',
+  Blue: 'Синий',
+  Purple: 'Фиолетовый',
+  Orange: 'Оранжевый',
+  Pink: 'Розовый',
+  Teal: 'Бирюзовый',
 };

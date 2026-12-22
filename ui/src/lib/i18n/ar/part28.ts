@@ -138,4 +138,10 @@ export const part28: Record<string, Entry> = {
   channel: 'قناة',
   channels: 'قنوات',
   communities: 'مجتمعات',
+  Green: 'أخضر',
+  Blue: 'أزرق',
+  Purple: 'بنفسجي',
+  Orange: 'برتقالي',
+  Pink: 'وردي',
+  Teal: 'فيروزي',
 };

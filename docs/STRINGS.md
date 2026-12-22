@@ -296,6 +296,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Blocked PR: {id} | `{id}` | ar bn es fr hi id pt zh | features/projects/software/SoftwareWizard.svelte |
 | Blocked people |  | ar bn es fr hi id pt ru zh | features/settings/BlockedSettings.svelte, features/settings/SettingsPage.svelte |
 | Blocked {date} | `{date}` | ar bn es fr hi id pt ru zh | features/settings/BlockedSettings.svelte |
+| Blue |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Booked |  | ar bn es fr hi id pt ru zh | domain/assets.ts, domain/loans.ts |
 | Bootstrap and relay servers |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | Borrow |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
@@ -836,6 +837,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Grant merge capability |  | ar bn es fr hi id pt ru zh | domain/softwareVotes.ts, features/projects/software/SoftwareWizard.svelte |
 | Grant or revoke merge capability |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Grant or revoke merge capability? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Green |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Group chat |  | ar bn es fr hi id pt ru zh | features/messages/inboxState.svelte.ts |
 | Group info |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | Group name |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/NewGroupName.svelte |
@@ -1560,6 +1562,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Optional comment |  | ar bn es fr hi id pt ru zh | components/activities/HistoryRating.svelte |
 | Options |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte |
 | Or type a distance |  | ar bn es fr hi id pt ru zh | components/settings/DistanceChoice.svelte |
+| Orange |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Order |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/RegionControls.svelte |
 | Organise useful work with the people around you. |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
 | Organised by |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
@@ -1684,6 +1687,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Picture resized to 256×256 ({kb} KB). | `{kb}` | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte |
 | Pin |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
 | Pin vote started. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopePins.svelte.ts |
+| Pink |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Pinned |  | ar bn es fr hi id pt ru zh | components/messages/ChatMarks.svelte |
 | Pinned message |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Pinned messages |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
@@ -1811,6 +1815,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Pull request vote needed |  | ar bn es fr hi id pt ru zh | features/projects/software/softwareWizard.ts |
 | Pull requests |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwarePanel.svelte |
 | Purchasers · {n} | `{n}` | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Purple |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Push notifications |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Push relay |  | ar bn es fr hi id pt ru zh | features/network/PushRelayApply.svelte |
 | Push relays |  | ar bn es fr hi id pt ru zh | features/network/PushRelays.svelte |
@@ -2288,6 +2293,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Tap to add what happens |  | ar bn es fr hi id pt ru zh | components/plans/PlanStagesEditor.svelte |
 | Tap to return |  | ar bn es fr hi id pt ru zh | features/calls/CallHost.svelte |
 | Tapped |  | ar bn es fr hi id pt zh | components/calendar/CalendarItem.svelte |
+| Teal |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Telling the network your account is closed… |  | ar bn es fr hi id pt ru zh | components/account/LeaveDialogs.svelte |
 | Text |  | ar bn es fr hi id pt zh | features/projects/discussions/EditSpace.svelte |
 | Thanks, it's under review |  | ar bn es fr hi id pt zh | components/moderation/ReportComposer.svelte |

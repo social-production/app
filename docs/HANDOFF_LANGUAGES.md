@@ -7,7 +7,7 @@ The app has ten languages. English is the source and Russian was translated with
 ## Left to do
 1. Texts added since: `node scripts/strings.mjs --missing <code>`. Russian lacks about 700.
 2. Server errors with values inside (26 texts) can't be translated yet: the app looks words up by the finished sentence.
-3. Never looked at: Arabic on a wide screen, calls, and the desktop and phone apps in the new languages.
+3. Never looked at: project pages in Arabic on a wide screen, calls, and the desktop and phone apps in the new languages.
 
 ## Tools
 Branch `claude/languages-tools` holds `languages-work/`: the translation sources (`tr/`), the English (`src/`, `keys-all.json`) and the scripts. It is not for merging. Get a copy outside the repo:

@@ -116,4 +116,10 @@ export const part28: Record<string, Entry> = {
   channel: 'चैनल',
   channels: 'चैनल',
   communities: 'समुदाय',
+  Green: 'हरा',
+  Blue: 'नीला',
+  Purple: 'बैंगनी',
+  Orange: 'नारंगी',
+  Pink: 'गुलाबी',
+  Teal: 'फ़िरोज़ी',
 };

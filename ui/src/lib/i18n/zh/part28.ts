@@ -111,4 +111,10 @@ export const part28: Record<string, Entry> = {
   channel: '频道',
   channels: '频道',
   communities: '社区',
+  Green: '绿色',
+  Blue: '蓝色',
+  Purple: '紫色',
+  Orange: '橙色',
+  Pink: '粉色',
+  Teal: '青色',
 };
