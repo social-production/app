@@ -5,6 +5,7 @@
  * Times here are milliseconds.
  */
 import { t } from '#lib/i18n/index.ts';
+import { placeWords } from './shortPlace.ts';
 import type { Activity } from './activities.ts';
 import type { LoanItem } from './loans.ts';
 import { wall } from './zone.ts';
@@ -55,7 +56,7 @@ export function sessionItems(spaces: CalSpace[]): CalItem[] {
           kind: help ? 'request' : going ? 'going' : 'project',
           title: a.title,
           kicker: going ? s.title : `${s.title} · ${t('not signed up')}`,
-          line: a.place.trim() || (a.online ? t('Online') : ''),
+          line: placeWords(a.place.trim()) || (a.online ? t('Online') : ''),
           startsAt: ms(a.startsAt),
           endsAt: ms(a.endsAt),
           allDay: false,

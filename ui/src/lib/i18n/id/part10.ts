@@ -1,0 +1,161 @@
+import type { Entry } from '../languages.ts';
+
+export const part10: Record<string, Entry> = {
+  '{n} people have not voted': { other: '{n} orang belum memberi suara' },
+  '{percent}% approval': 'persetujuan {percent}%',
+  Active: 'Aktif',
+  Rejected: 'Ditolak',
+  'Apply here': 'Ajukan di sini',
+  'The whole network votes. Once approved, its asset management project opens in Activity.':
+    'Seluruh jaringan memberi suara. Setelah disetujui, proyek pengelolaan asetnya dibuka di tahap Kegiatan.',
+  'Open a bank account': 'Buka rekening bank',
+  'In its name. Link a payment provider so the app confirms each donation.':
+    'Atas namanya. Hubungkan penyedia pembayaran supaya aplikasi mengonfirmasi setiap donasi.',
+  'United States': 'Amerika Serikat',
+  'Northside Commons, Inc.': 'Northside Commons, Inc.',
+  'Nonprofit corporation, 501(c)(3)': 'Korporasi nirlaba, 501(c)(3)',
+  'EIN 12-3456789': 'EIN 12-3456789',
+  'Pick a legal form': 'Pilih bentuk hukum',
+  'A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible.':
+    'Korporasi nirlaba di negara bagianmu. Ajukan status 501(c)(3) ke IRS (Formulir 1023-EZ kalau kecil) supaya donasi bisa mengurangi pajak.',
+  'Put the agreement in its articles': 'Masukkan perjanjian ke akta pendiriannya',
+  'Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word.':
+    'Akta pendirianmu memang butuh klausul pembubaran: jadikan perjanjian pemegangan sebagai klausul itu, kata demi kata.',
+  'Register it': 'Daftarkan',
+  'File articles with your Secretary of State, then get an EIN from the IRS.':
+    'Serahkan akta pendirian ke Secretary of State di negara bagianmu, lalu dapatkan EIN dari IRS.',
+  'In its name, using the EIN. Link a payment provider so the app confirms each donation.':
+    'Atas namanya, dengan EIN. Hubungkan penyedia pembayaran supaya aplikasi mengonfirmasi setiap donasi.',
+  'United Kingdom': 'Britania Raya',
+  'Northside Commons CIO': 'Northside Commons CIO',
+  'Charitable incorporated organisation': 'Organisasi amal berbadan hukum (CIO)',
+  'Charity no. 1201234': 'No. badan amal 1201234',
+  'A charitable incorporated organisation (CIO), or a community interest company (CIC) limited by guarantee, which comes with a statutory asset lock.':
+    'Organisasi amal berbadan hukum (CIO), atau perusahaan kepentingan komunitas (CIC) dengan tanggung jawab terbatas pada jaminan, yang sudah punya penguncian aset menurut undang-undang.',
+  'Put the agreement in its constitution': 'Masukkan perjanjian ke anggaran dasarnya',
+  'Add the clauses to the CIO constitution or the CIC articles alongside the asset lock.':
+    'Tambahkan klausul-klausulnya ke anggaran dasar CIO atau akta CIC, di samping penguncian aset.',
+  'A CIO with the Charity Commission; a CIC with Companies House and the CIC Regulator.':
+    'CIO ke Charity Commission; CIC ke Companies House dan CIC Regulator.',
+  Canada: 'Kanada',
+  'Northside Commons': 'Northside Commons',
+  'Not-for-profit corporation (CNCA)': 'Korporasi nirlaba (CNCA)',
+  'Corp. no. 1234567-8': 'No. korporasi 1234567-8',
+  'A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional.':
+    'Korporasi nirlaba, di tingkat federal menurut CNCA atau di provinsimu. Pendaftaran sebagai badan amal di CRA bersifat opsional.',
+  'Put the agreement in its by-laws': 'Masukkan perjanjian ke anggaran rumah tangganya',
+  'Include the clauses in the articles and by-laws, especially distribution of property on dissolution.':
+    'Sertakan klausul-klausulnya di akta pendirian dan anggaran rumah tangga, terutama soal pembagian harta saat pembubaran.',
+  'With Corporations Canada or your provincial registry.':
+    'Ke Corporations Canada atau kantor pendaftaran provinsimu.',
+  Australia: 'Australia',
+  'Northside Commons Inc.': 'Northside Commons Inc.',
+  'Incorporated association': 'Perkumpulan berbadan hukum',
+  'An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional.':
+    'Perkumpulan berbadan hukum di negara bagianmu, atau perusahaan dengan tanggung jawab terbatas pada jaminan untuk seluruh Australia. Pendaftaran badan amal di ACNC bersifat opsional.',
+  'Put the agreement in its rules': 'Masukkan perjanjian ke aturannya',
+  'Add the clauses to its rules or constitution, including where assets go on winding up.':
+    'Tambahkan klausul-klausulnya ke aturan atau anggaran dasarnya, termasuk ke mana aset pergi saat dibubarkan.',
+  'With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN.':
+    'Ke regulator negara bagianmu (misalnya Consumer Affairs Victoria) atau ke ASIC, lalu dapatkan ABN.',
+  Germany: 'Jerman',
+  'Gemeingut Werkzeug e.V.': 'Gemeingut Werkzeug e.V.',
+  'Eingetragener Verein (e.V.)': 'Eingetragener Verein (e.V.)',
+  'VR 12345': 'VR 12345',
+  'A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit).':
+    'Perkumpulan terdaftar (e.V.), didirikan oleh minimal 7 anggota. Minta status nirlaba (Gemeinnützigkeit) ke Finanzamt.',
+  'Put the agreement in its Satzung': 'Masukkan perjanjian ke Satzung-nya',
+  'Add the clauses to the statutes, including the Vermögensbindung on dissolution.':
+    'Tambahkan klausul-klausulnya ke anggaran dasar, termasuk Vermögensbindung saat pembubaran.',
+  'At the Vereinsregister of your local Amtsgericht, through a notary.':
+    'Di Vereinsregister pada Amtsgericht setempat, lewat notaris.',
+  'Assets are held for the network and never sold, rented out or used as security.':
+    'Aset dipegang untuk jaringan dan tidak pernah dijual, disewakan, atau dijadikan agunan.',
+  'Their use, lending, moves and write-offs are decided by the network’s votes in the app.':
+    'Penggunaan, peminjaman, pemindahan, dan penghapusannya dari catatan diputuskan lewat suara jaringan di aplikasi.',
+  'Fund money is spent only on its item, or returned to donors.':
+    'Uang dana hanya dipakai untuk barangnya, atau dikembalikan ke donatur.',
+  'If support is withdrawn, all assets pass to another approved body in the same jurisdiction.':
+    'Kalau dukungan ditarik, semua aset beralih ke lembaga lain yang disetujui di wilayah hukum yang sama.',
+  'Any member of the network may enforce these rules.':
+    'Setiap anggota jaringan boleh menegakkan aturan ini.',
+  'You were invited to an event: {title}. Accept or decline it in Invites.':
+    'Kamu diundang ke acara: {title}. Terima atau tolak di Undangan.',
+  'You were invited to join {title}. Accept or decline it in Invites.':
+    'Kamu diundang bergabung ke {title}. Terima atau tolak di Undangan.',
+  'A browser': 'Sebuah browser',
+  '{browser} on {system}': '{browser} di {system}',
+  Link: 'Tautkan',
+  Sever: 'Putuskan',
+  'Voted links': 'Tautan hasil suara',
+  'Commons lent': 'Milik bersama yang dipinjamkan',
+  'Commons given or used up': 'Milik bersama yang diberikan atau habis dipakai',
+  'Produce delivered': 'Hasil yang diantar',
+  'Bought by a fund': 'Dibeli dengan dana',
+  'Use links to connect this with related projects, events and requests.':
+    'Pakai tautan untuk menghubungkan ini dengan proyek, acara, dan permintaan terkait.',
+  'Waiting for this project to receive the request.': 'Menunggu proyek ini menerima permintaannya.',
+  'Approved on this side.': 'Disetujui di pihak ini.',
+  'This side can no longer approve the request.':
+    'Pihak ini tidak bisa lagi menyetujui permintaan itu.',
+  'Waiting for more approvals.': 'Menunggu persetujuan lainnya.',
+  'Sever open': 'Usulan putus terbuka',
+  'not decided': 'belum diputuskan',
+  '{name} said no': '{name} memilih tidak',
+  'this project said no': 'proyek ini memilih tidak',
+  'Link ended': 'Tautan diakhiri',
+  'both sides voted': 'kedua pihak memberi suara',
+  'Vote to end the link': 'Beri suara untuk mengakhiri tautan',
+  'Not linked': 'Tidak ditautkan',
+  Kept: 'Tetap ada',
+  Out: 'Dipinjam',
+  Overdue: 'Terlambat',
+  Returned: 'Dikembalikan',
+  '{n} going · needs {more} more': '{n} akan datang · butuh {more} lagi',
+  '{n}/{total} signed up': '{n}/{total} mendaftar',
+  '10 km': '10 km',
+  '25 km': '25 km',
+  '50 km': '50 km',
+  '100 km': '100 km',
+  '250 km': '250 km',
+  '500 km': '500 km',
+  '1000 km': '1000 km',
+  '{day}s': 'Setiap {day}',
+  'Whenever members set a session': 'Kapan pun anggota menentukan sesi',
+  Hidden: 'Disembunyikan',
+  'Under review': 'Sedang ditinjau',
+  Removed: 'Dihapus',
+  Dismissed: 'Laporan ditolak',
+  'sized from audience of ~{n}': 'dihitung dari audiens sekitar {n}',
+  'Delete at {n} votes cast': 'Dihapus pada {n} suara masuk',
+  '{percent}% yes': '{percent}% ya',
+  'Hide at {n} votes cast': 'Disembunyikan pada {n} suara masuk',
+  'Hidden at {n} votes cast': 'Disembunyikan setelah {n} suara masuk',
+  'Current: {yes} yes · {no} no · {total} total': 'Saat ini: {yes} ya · {no} tidak · total {total}',
+  'Removed for spam': 'Dihapus karena spam',
+  'Removed for serious harm': 'Dihapus karena bahaya serius',
+  'not signed up': 'belum mendaftar',
+  'for you': 'untukmu',
+  'for {name}': 'untuk {name}',
+  'Pick up {name}': 'Ambil {name}',
+  'Collect {name}': 'Jemput {name}',
+  'Commons · pick up': 'Milik bersama · ambil',
+  'Return {name}': 'Kembalikan {name}',
+  'Commons · return by': 'Milik bersama · batas kembali',
+  'Commons · overdue': 'Milik bersama · terlambat',
+  '{n} GB': '{n} GB',
+  '{n} of {of} going': '{n} dari {of} akan datang',
+  '+{n} more': { other: '+{n} lagi' },
+  Now: 'Sekarang',
+  'Vote on advancing to {phase}.': 'Beri suara untuk maju ke {phase}.',
+  'Project phase change executed': 'Perubahan tahap proyek dijalankan',
+  'The project phase changed to {phase}.': 'Tahap proyek berubah menjadi {phase}.',
+  'Replied to your thread': 'Membalas utasmu',
+  'Replied to your post': 'Membalas postinganmu',
+  'Replied to your event': 'Membalas acaramu',
+  'Replied to your request': 'Membalas permintaanmu',
+  'Replied to your proposal': 'Membalas usulanmu',
+  'You were mentioned.': 'Kamu disebut.',
+  'Replied to your project': 'Membalas proyekmu',
+  'Replied to your comment': 'Membalas komentarmu',
+};

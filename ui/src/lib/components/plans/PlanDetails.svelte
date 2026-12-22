@@ -68,7 +68,9 @@
     >
       <FactLine icon="where"><strong>{place}<small>{t('Show on the map')}</small></strong></FactLine
       >
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
+        ><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg
+      >
     </a>
   {:else if place}
     <FactLine icon="where">{place}</FactLine>

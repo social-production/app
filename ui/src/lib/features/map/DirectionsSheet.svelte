@@ -56,7 +56,7 @@
             {:else}{app.name[0]}{/if}
           </span>
           <span class="directions-name">{app.name}</span>
-          <svg class="directions-go" aria-hidden="true" viewBox="0 0 24 24"
+          <svg class="directions-go flip" aria-hidden="true" viewBox="0 0 24 24"
             ><path d="M9 6l6 6-6 6" /></svg
           >
         </a>

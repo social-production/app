@@ -1,3 +1,4 @@
+import { rightToLeft } from '#lib/i18n/index.ts';
 /**
  * Phones: a swipe to the right opens the left rail (channels and communities), a swipe to the
  * left opens the right rail (activity), and the opposite swipe closes an open one (owner,
@@ -70,7 +71,9 @@ export function railSwipe(state: () => RailSwipeState, actions: RailSwipeActions
     const from = start;
     start = null;
     if (!from || !end || event.timeStamp - from.at > QUICK_MS || !state().on) return;
-    const [dx, dy] = [end.clientX - from.x, end.clientY - from.y];
+    // In Arabic the rails swap sides, so the swipes do too.
+    const dx = (end.clientX - from.x) * (rightToLeft ? -1 : 1);
+    const dy = end.clientY - from.y;
     if (Math.abs(dx) < DISTANCE || Math.abs(dx) < SLANT * Math.abs(dy)) return;
     const action = swipeAction(dx, state());
     if (action) actions[action]();

@@ -307,6 +307,52 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Languages (ADR 0166). Right to left: right-to-left.js turns left and right into start and end
+   at build time; `--flip` turns sideways moves round, `.flip` an arrow drawn along the line. */
+html[dir='rtl'] {
+  --flip: -1;
+}
+
+html[dir='rtl'] .flip,
+html[dir='rtl'] .fact-chevron {
+  scale: -1 1;
+}
+
+/* Joined scripts: spaced letters break the joins, and marks above and below the line need room. */
+html:is(:lang(ar), :lang(hi), :lang(bn)) * {
+  letter-spacing: 0 !important;
+}
+
+/* A long word or line in one card must not widen the whole feed (seen in Arabic). */
+.shell .stack > * {
+  min-width: 0;
+}
+
+/* What people wrote reads in its own direction, so its full stop stays at its end, but still
+   lines up on the right with everything else. */
+html[dir='rtl']
+  :is(
+    .title,
+    .summary,
+    .body,
+    .description,
+    .detail-description,
+    .plan-body,
+    .plan-lede,
+    .body-text,
+    .overview-copy,
+    .overview-copy *,
+    .plan-stage-list > span
+  ) {
+  unicode-bidi: plaintext;
+  /* physical */
+  text-align: right;
+}
+
+html[dir='rtl'] :is(textarea, input):not(:placeholder-shown) {
+  unicode-bidi: plaintext;
+}
+
 .shell-compact {
   /* Fallback only — AppShell overrides this to 0 while the nav is collapsed or the keyboard is open. */
   --shell-bottom-nav-offset: var(--shell-bottom-nav-height);

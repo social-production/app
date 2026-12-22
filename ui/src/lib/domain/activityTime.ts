@@ -25,7 +25,7 @@ export function clockTime(micros: number): string {
 export function multiDayEnd(start: number, end: number): string {
   if (dayKey(start) === dayKey(end)) return '';
   return at(end)
-    .toLocaleDateString('en-GB', inZone({ weekday: 'short', day: 'numeric' }))
+    .toLocaleDateString(locale(), inZone({ weekday: 'short', day: 'numeric' }))
     .replace(',', '');
 }
 
@@ -49,7 +49,7 @@ export function dateLine(start: number, end: number): string {
 export function dayHeading(micros: number, now = Date.now()): string {
   const date = at(micros);
   const base = date.toLocaleDateString(
-    undefined,
+    locale(),
     inZone({ weekday: 'short', day: 'numeric', month: 'short' }),
   );
   const day = dayKey(micros);

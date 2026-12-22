@@ -131,7 +131,8 @@
   right: 10px;
 }
 
-.shell .map-panel .map-stage:has(.map-filter-top) .maplibregl-ctrl-top-right {
+html:not([dir='rtl']) .shell .map-panel .map-stage:has(.map-filter-top) .maplibregl-ctrl-top-right,
+html[dir='rtl'] .shell .map-panel .map-stage:has(.map-filter-top) .maplibregl-ctrl-top-left {
   top: 106px;
 }
 
@@ -139,7 +140,8 @@
   top: 124px;
 }
 
-.shell .map-panel .map-stage:has(.map-search-bar) .maplibregl-ctrl-top-right {
+html:not([dir='rtl']) .shell .map-panel .map-stage:has(.map-search-bar) .maplibregl-ctrl-top-right,
+html[dir='rtl'] .shell .map-panel .map-stage:has(.map-search-bar) .maplibregl-ctrl-top-left {
   top: 162px;
 }
 

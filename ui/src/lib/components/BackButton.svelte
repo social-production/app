@@ -12,7 +12,7 @@
 </script>
 
 <button class="dock-back" type="button" aria-label={t('Back')} title={t('Back')} onclick={back}>
-  <svg aria-hidden="true" viewBox="0 0 24 24"
+  <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
     ><path
       d="M14.5 5.5 8 12l6.5 6.5"
       fill="none"

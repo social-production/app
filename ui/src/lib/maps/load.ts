@@ -1,6 +1,6 @@
 /** web's map start (`maps/maplibre.ts` `mount`): Carto's Positron style, falling back to
  * MapLibre's demo style when Carto can't be reached within 4.5 s or fails to load. */
-import { t } from '#lib/i18n/index.ts';
+import { rightToLeft, t } from '#lib/i18n/index.ts';
 import {
   AttributionControl,
   Map as MapLibreMap,
@@ -48,9 +48,13 @@ export function loadMap(
     attributionControl: false,
     locale: controlWords(),
   });
-  map.addControl(new NavigationControl({ visualizePitch: false }), 'top-right');
+  // The map's own buttons swap sides in Arabic, as the app's buttons over it do.
+  const [zoomSide, creditSide] = rightToLeft
+    ? (['top-left', 'top-right'] as const)
+    : (['top-right', 'top-left'] as const);
+  map.addControl(new NavigationControl({ visualizePitch: false }), zoomSide);
   // The credit has to stay (OpenStreetMap, CARTO): a small ⓘ, closed until it is tapped.
-  map.addControl(new AttributionControl({ compact: true }), 'top-left');
+  map.addControl(new AttributionControl({ compact: true }), creditSide);
   map.once('load', () =>
     container.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show'),
   );

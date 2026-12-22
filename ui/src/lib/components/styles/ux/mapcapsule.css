@@ -69,7 +69,10 @@
 }
 
 @media (max-width: 720px) {
-  .shell .map-panel .maplibregl-ctrl-top-right .maplibregl-ctrl-group {
+  .shell
+    .map-panel
+    :is(.maplibregl-ctrl-top-right, .maplibregl-ctrl-top-left)
+    .maplibregl-ctrl-group {
     display: none;
   }
 }

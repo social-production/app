@@ -1,6 +1,6 @@
 <script lang="ts">
   import { indexWait } from '#lib/stores/indexWait.svelte.ts';
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import StartingNote from '#lib/components/loading/StartingNote.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
@@ -89,7 +89,7 @@
     void art.show(s.project?.charter?.picture, s.project?.charter?.cover);
   });
   const waiting = $derived(s.gov?.votable.length ?? 0);
-  const noun = $derived(kind === 'channel' ? 'channel' : 'community');
+  const noun = $derived(kind === 'channel' ? msg('channel') : msg('community'));
   // The feed bar's Type (Scope Filters mockups §1), applied to the loaded cards.
   // The filters last across reloads, on this device (one set for every channel and community).
   const saved = readFeedFilters('scope', { type: [], sort: 'trending', window: 'all' });

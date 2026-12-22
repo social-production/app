@@ -115,7 +115,8 @@
   </label>
   <details class="plan-license">
     <summary
-      ><b>{SOFTWARE_LICENSE_LABEL}</b><span>{SOFTWARE_LICENSE_TITLE}</span><u>{t('Read')}</u
+      ><b>{SOFTWARE_LICENSE_LABEL}</b><span>{SOFTWARE_LICENSE_TITLE}</span><u
+        >{t('Read [action]')}</u
       ></summary
     >
     <p>{SOFTWARE_LICENSE_BODY}</p>
