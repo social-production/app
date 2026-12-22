@@ -70,7 +70,7 @@
             <b>{item.entityType === 'activity' ? (item.parentTitle ?? item.title) : item.title}</b>
             <small>{line(item)}</small>
           </span>
-          <svg class="map-spot-go" viewBox="0 0 24 24" aria-hidden="true"
+          <svg class="map-spot-go flip" viewBox="0 0 24 24" aria-hidden="true"
             ><path d="m9 6 6 6-6 6" /></svg
           >
         </button>

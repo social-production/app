@@ -1,3 +1,10 @@
+import { msg, t } from '#lib/i18n/index.ts';
+
+/** What the app itself saves as a place: said in the reader's language. */
+const OWN: string[] = [msg('Online'), msg('To be decided'), msg('A private event')];
+
+export const placeWords = (label: string): string => (OWN.includes(label) ? t(label) : label);
+
 /**
  * A card's short place (owner, 2026-11-17: "full addresses in cards can be a bit
  * overwhelming"): the geocoder's "Preston Market, 30, Cramer Street, Preston, Melbourne, City
@@ -15,7 +22,7 @@ export function shortPlace(label: string | null | undefined): string {
     .split(',')
     .map((p) => p.trim())
     .filter(Boolean);
-  if (raw.length <= 2) return raw.join(', ');
+  if (raw.length <= 2) return placeWords(raw.join(', '));
   const head = raw[0] ?? '';
   const next = raw[1] ?? '';
   // "14, Elm Street, …" reads as "14 Elm Street".

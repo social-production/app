@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { rightToLeft, t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
   import { cubicOut } from 'svelte/easing';
   import { fly } from 'svelte/transition';
@@ -111,7 +111,7 @@
     const [dx, dy] = [end.clientX - swipe.x, end.clientY - swipe.y];
     swipe = null;
     drag = 0;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 !== rightToLeft ? 1 : -1);
     else if (dy > 90) close();
   }
 
@@ -174,8 +174,8 @@
       event.preventDefault();
       close();
     }
-    if (url && event.key === 'ArrowRight') step(1);
-    if (url && event.key === 'ArrowLeft') step(-1);
+    if (url && event.key === 'ArrowRight') step(rightToLeft ? -1 : 1);
+    if (url && event.key === 'ArrowLeft') step(rightToLeft ? 1 : -1);
   }
 
   // Svelte 5 attaches wheel and touchmove passively; zooming needs preventDefault.

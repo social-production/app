@@ -1,5 +1,6 @@
 <script lang="ts">
   import { spaceKind } from '#lib/domain/commentNotes.ts';
+  import { t } from '#lib/i18n/index.ts';
   import { tagRef } from '#lib/domain/scopes.ts';
 
   import { quoteSource, type QuotedSpace } from './quoteSource.ts';
@@ -32,7 +33,7 @@
       ><SpaceGlyph mode={space?.mode ?? 'productive'} seed={space?.seed} /></span
     >
     <span class="quoted-copy">
-      <small>{scope ? `${scope} · ` : ''}{spaceKind(space?.mode ?? 'productive')}</small>
+      <small>{scope ? `${scope} · ` : ''}{t(spaceKind(space?.mode ?? 'productive'))}</small>
       <strong>{space?.title ?? '…'}</strong>
     </span>
   </a>

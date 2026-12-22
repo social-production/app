@@ -76,7 +76,7 @@
         >
       </a>
     {:else if where}
-      <p class="card-when">{where}</p>
+      <p class="card-when">{short}</p>
     {/if}
   </div>
 {/if}

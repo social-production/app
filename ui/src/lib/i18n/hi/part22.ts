@@ -1,0 +1,161 @@
+import type { Entry } from '../languages.ts';
+
+export const part22: Record<string, Entry> = {
+  'Invite code copied.': 'आमंत्रण कोड कॉपी हुआ।',
+  'Invite by username': 'यूज़रनेम से आमंत्रित करें',
+  'Search by username and send a direct invite.': 'यूज़रनेम से खोजें और सीधे आमंत्रण भेजें।',
+  'Join with invite': 'आमंत्रण से जुड़ें',
+  'Paste an invite link or invite code from a community member.':
+    'समुदाय के किसी सदस्य से मिला आमंत्रण लिंक या कोड पेस्ट करें।',
+  'Invite code or link for {name}': '{name} का आमंत्रण कोड या लिंक',
+  'Paste invite link or invite code': 'आमंत्रण लिंक या कोड पेस्ट करें',
+  'Channel name': 'चैनल का नाम',
+  'Community name': 'समुदाय का नाम',
+  'Channel handle': 'चैनल का हैंडल',
+  'Community handle': 'समुदाय का हैंडल',
+  'Create channel': 'चैनल बनाएँ',
+  'Create community': 'समुदाय बनाएँ',
+  'A channel is a topic surface. It gathers related threads and project activity without defining who belongs together.':
+    'चैनल किसी एक विषय की जगह है। यह उससे जुड़ी चर्चाओं और प्रोजेक्ट की गतिविधि को साथ लाता है, यह तय किए बिना कि कौन किस समूह का है।',
+  'A community is a social space that connects people to projects and discussion, without forcing every topic into one channel.':
+    'समुदाय मिलने-जुलने की जगह है, जो लोगों को प्रोजेक्ट और चर्चाओं से जोड़ता है, हर विषय को एक ही चैनल में डाले बिना।',
+  'Lowercase, with dashes. This is its address.':
+    'अंग्रेज़ी के छोटे अक्षर, डैश के साथ। यही इसका पता है।',
+  'Its address:': 'इसका पता:',
+  Openness: 'कौन आ सकता है',
+  'Who decides': 'फ़ैसला कौन करता है',
+  'Collaborative: all members vote on changes': 'मिलकर: बदलावों पर सभी सदस्य वोट देते हैं',
+  'Organizer controlled: you and organizers you choose': 'आयोजक चलाते हैं: आप और आपके चुने आयोजक',
+  'Organizers edit settings and remove members directly. This stays as it is.':
+    'सेटिंग आयोजक सीधे बदलते हैं और सदस्यों को हटाते हैं। यह बाद में नहीं बदलता।',
+  'Members vote on the description, picture and cover, and on removing members. This stays as it is.':
+    'विवरण, तस्वीर और कवर पर, और सदस्यों को हटाने पर, सदस्य वोट देते हैं। यह बाद में नहीं बदलता।',
+  Proposed: 'प्रस्तावित',
+  '{yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name}':
+    '{yes} हाँ · {no} ना · {needed} वोट चाहिए, {percent}% हाँ · प्रस्ताव: {name}',
+  'organizers decide': 'फ़ैसला आयोजक करते हैं',
+  'The whole network': 'पूरा नेटवर्क',
+  'Nobody active in the last 7 days': 'पिछले 7 दिनों में कोई सक्रिय नहीं',
+  '{n} active in the last 7 days': 'पिछले 7 दिनों में {n} सक्रिय',
+  'Join {name} with invite': 'आमंत्रण से {name} में जुड़ें',
+  'Leave {name}': '{name} को छोड़ें',
+  'Join {name}': '{name} से जुड़ें',
+  Joined: 'जुड़े हैं',
+  'Invite people to {name}': '{name} में लोगों को आमंत्रित करें',
+  'Vote: {n} waiting for your vote': 'वोट: {n} को आपके वोट का इंतज़ार है',
+  'No {noun} has the handle “{handle}” yet.': '“{handle}” हैंडल वाला कोई {noun} अभी नहीं है।',
+  'Nothing for the whole network yet': 'पूरे नेटवर्क के लिए अभी कुछ नहीं',
+  'Projects and events tagged #platform show here.':
+    '#platform टैग वाले प्रोजेक्ट और कार्यक्रम यहाँ दिखते हैं।',
+  'Start a platform project': 'प्लेटफ़ॉर्म प्रोजेक्ट शुरू करें',
+  'Nothing in {title} yet': '{title} में अभी कुछ नहीं',
+  'Posts, events and projects tagged with this {noun} show up here.':
+    'इस {noun} के टैग वाली पोस्ट, कार्यक्रम और प्रोजेक्ट यहाँ दिखते हैं।',
+  'No members yet.': 'अभी कोई सदस्य नहीं।',
+  'Organizers decide: saved at once': 'फ़ैसला आयोजक करते हैं: तुरंत सेव होता है',
+  'Organizers decide: read only for you': 'फ़ैसला आयोजक करते हैं: आप सिर्फ़ देख सकते हैं',
+  'Everyone active votes: {percent}% yes': 'सभी सक्रिय लोग वोट देते हैं: {percent}% हाँ',
+  'Members vote: {percent}% yes': 'सदस्य वोट देते हैं: {percent}% हाँ',
+  Saved: 'सेव हो गया',
+  'Vote started': 'वोटिंग शुरू हुई',
+  'Settings sections': 'सेटिंग के भाग',
+  'Members vote on these. Join to take part.':
+    'इन पर सदस्य वोट देते हैं। हिस्सा लेने के लिए जुड़ें।',
+  'Tags use this name, so it stays as it is.':
+    'टैग इसी नाम का इस्तेमाल करते हैं, इसलिए यह नहीं बदलता।',
+  "You're an organizer, so changes apply straight away.":
+    'आप आयोजक हैं, इसलिए बदलाव तुरंत लागू होते हैं।',
+  'Organizers ({names}) look after these settings.':
+    'इन सेटिंग की देखभाल आयोजक ({names}) करते हैं।',
+  'The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change.':
+    'फ़ैसला पूरा नेटवर्क करता है: पिछले 7 दिनों में सक्रिय कोई भी व्यक्ति वोट दे सकता है। बदलाव का प्रस्ताव देने के लिए चैनल को फ़ॉलो करें।',
+  'Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members).':
+    'मिलकर: बदलावों पर सदस्य वोट देते हैं ({percent}% हाँ, कोरम सदस्यों के हिसाब से)।',
+  'Propose change': 'बदलाव का प्रस्ताव दें',
+  New: 'नया',
+  Adjust: 'एडजस्ट करें',
+  'Change picture': 'तस्वीर बदलें',
+  'Cover image': 'कवर की तस्वीर',
+  'Picture image': 'मुख्य तस्वीर',
+  'Pick at least one channel. The first channel is its main one.':
+    'कम से कम एक चैनल चुनें। पहला चैनल इसका मुख्य चैनल होगा।',
+  'Pick at least one. The first is where it mainly lives.':
+    'कम से कम एक चुनें। पहला इसकी मुख्य जगह होगा।',
+  'Pick at least one. Requests are tagged like threads; the first is the main one.':
+    'कम से कम एक चुनें। अनुरोधों पर चर्चाओं की तरह टैग लगते हैं; पहला मुख्य होता है।',
+  'Pick the channels people follow, and any communities.':
+    'वे चैनल चुनें जिन्हें लोग फ़ॉलो करते हैं, और चाहें तो समुदाय भी।',
+  Chosen: 'चुने गए',
+  main: 'मुख्य',
+  'Channels and communities': 'चैनल और समुदाय',
+  'Nothing called “{query}” yet.': '“{query}” नाम का अभी कुछ नहीं है।',
+  'Vote recorded': 'वोट दर्ज हुआ',
+  'Vote recorded. That decision is now settled.': 'वोट दर्ज हुआ। वह फ़ैसला अब हो चुका है।',
+  'You voted {choice}.': 'आपने {choice} वोट दिया।',
+  'No open votes': 'कोई वोट नहीं चल रहा',
+  'New proposals for this space show up here.': 'इस स्पेस के नए प्रस्ताव यहाँ दिखते हैं।',
+  'Organizer added': 'आयोजक जोड़ा गया',
+  'Member removed': 'सदस्य हटाया गया',
+  'Organizers: {names}': 'आयोजक: {names}',
+  none: 'कोई नहीं',
+  'Collaborative: all members vote on changes.': 'मिलकर: बदलावों पर सभी सदस्य वोट देते हैं।',
+  'Username to make organizer': 'जिन्हें आयोजक बनाना है, उनका यूज़रनेम',
+  'No matching members.': 'मेल खाता कोई सदस्य नहीं मिला।',
+  'Username to remove': 'जिन्हें हटाना है, उनका यूज़रनेम',
+  'Remove {name}?': '{name} को हटाएँ?',
+  'this member': 'इस सदस्य',
+  'They stop being a member straight away, but anyone who still has the invite link can join again.':
+    'उनकी सदस्यता तुरंत खत्म हो जाती है, पर जिसके पास अब भी आमंत्रण लिंक है, वह फिर से जुड़ सकता है।',
+  'New cover': 'नया कवर',
+  'New picture': 'नई तस्वीर',
+  'New settings': 'नई सेटिंग',
+  'New picture and cover': 'नई तस्वीर और कवर',
+  'Join to pin items here.': 'यहाँ चीज़ें पिन करने के लिए जुड़ें।',
+  'Pin vote started.': 'पिन पर वोटिंग शुरू हुई।',
+  "That invite link or code is invalid, or the community hasn't reached you yet.":
+    'वह आमंत्रण लिंक या कोड सही नहीं है, या समुदाय अभी आप तक नहीं पहुँचा है।',
+  'Sign in to join {handle}.': '{handle} से जुड़ने के लिए साइन इन करें।',
+  'That invite link or code is invalid or expired.':
+    'वह आमंत्रण लिंक या कोड सही नहीं है या उसका समय खत्म हो चुका है।',
+  '{name} is already in this community.': '{name} पहले से इस समुदाय में हैं।',
+  'Invite sent to {name}. They join once they accept.':
+    '{name} को आमंत्रण भेजा गया। उनके स्वीकार करने पर वे जुड़ जाएँगे।',
+  'That user could not be invited. Check the username and try again.':
+    'उन्हें आमंत्रित नहीं किया जा सका। यूज़रनेम जाँचें और फिर कोशिश करें।',
+  'Record the merge': 'मर्ज दर्ज करें',
+  'Was {title} merged?': 'क्या {title} मर्ज हो गई?',
+  'Recorded by {name}': 'इन्होंने दर्ज किया: {name}',
+  Merge: 'मर्ज',
+  'step {n} of 3': 'कदम {n}, कुल 3',
+  'Commit {id}': 'कमिट {id}',
+  'Check the commit, then confirm.': 'कमिट जाँचें, फिर पुष्टि करें।',
+  'Send to confirm': 'पुष्टि के लिए भेजें',
+  Approval: 'मंज़ूरी',
+  Confirmation: 'पुष्टि',
+  'Confirm merge': 'मर्ज की पुष्टि करें',
+  Mergers: 'मर्ज करने वाले',
+  'Platform moderators': 'प्लेटफ़ॉर्म मॉडरेटर',
+  'No one yet': 'अभी कोई नहीं',
+  'Pull requests': 'पुल रिक्वेस्ट',
+  '{n} open': '{n} खुली',
+  'by {name}': '{name} की ओर से',
+  'No pull requests open': 'कोई पुल रिक्वेस्ट खुली नहीं है',
+  'Propose a change to the code; members vote on it before a merger merges it.':
+    'कोड में बदलाव का प्रस्ताव दें; मर्ज का अधिकार रखने वाले के मर्ज करने से पहले सदस्य उस पर वोट देते हैं।',
+  'Propose a change': 'बदलाव का प्रस्ताव दें',
+  'Repository replacement history': 'रिपॉज़िटरी बदलने का इतिहास',
+  Replaced: 'बदली गई',
+  'after {name}': '{name} के बाद',
+  'Merge ID': 'मर्ज ID',
+  'Merge commit or release ID': 'मर्ज कमिट या रिलीज़ ID',
+  'Merge link': 'मर्ज लिंक',
+  'Merge commit or release URL': 'मर्ज कमिट या रिलीज़ URL',
+  'What should we call this pull request?': 'इस पुल रिक्वेस्ट का नाम क्या हो?',
+  'Use a short title that matches the change people will vote on.':
+    'ऐसा छोटा शीर्षक दें जो उस बदलाव से मेल खाए जिस पर लोग वोट देंगे।',
+  'Pull request title': 'पुल रिक्वेस्ट का शीर्षक',
+  'Where is the pull request?': 'पुल रिक्वेस्ट कहाँ है?',
+  'Link the external PR so voters can inspect the change.':
+    'बाहरी PR का लिंक दें, ताकि वोट देने वाले बदलाव को जाँच सकें।',
+  'PR number or ID': 'PR नंबर या ID',
+};

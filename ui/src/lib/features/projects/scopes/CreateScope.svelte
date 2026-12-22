@@ -105,7 +105,7 @@
       <label>
         <span class="field-label">{t('Openness')}</span>
         <select bind:value={openness}>
-          <option value="open">{t('Open')}</option>
+          <option value="open">{t('Open [access]')}</option>
           <option value="invite_only">{t('Private')}</option>
         </select>
       </label>

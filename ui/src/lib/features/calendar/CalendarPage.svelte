@@ -62,12 +62,17 @@
       month: 'long',
       timeZone: 'UTC',
     });
-  const titleOf = (iso: string): string =>
+  const monthName = (iso: string, month: 'long' | 'short'): string =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(), {
-      month: 'long',
+      month,
       year: 'numeric',
       timeZone: 'UTC',
     });
+  /** "December 2026"; the short name where the full one is too long for a phone's row. */
+  const titleOf = (iso: string): string => {
+    const full = monthName(iso, 'long');
+    return full.length > 14 ? monthName(iso, 'short') : full;
+  };
   const monthIso = $derived(`${cal.month[0]}-${String(cal.month[1]).padStart(2, '0')}-15`);
   const area = $derived(readDefaultLocation(me)?.place?.displayLabel || null);
   const dayHeading = $derived(
@@ -109,7 +114,7 @@
 <section class="calendar-page">
   <header class="page-header cal-header">
     <button type="button" class="cal-back" aria-label={t('Back')} onclick={() => history.back()}
-      ><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
+      ><svg class="flip" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"
         ><path
           d="M19 12H5m6-6-6 6 6 6"
           fill="none"

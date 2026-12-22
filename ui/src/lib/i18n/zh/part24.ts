@@ -1,0 +1,161 @@
+import type { Entry } from '../languages.ts';
+
+export const part24: Record<string, Entry> = {
+  'Save profile': '保存个人资料',
+  'Get the categories above on this device, even when the app is closed.':
+    '即使应用已关闭，也能在这台设备上收到以上类别的通知。',
+  'Get the categories above on this phone, even when the app is closed.':
+    '即使应用已关闭，也能在这部手机上收到以上类别的通知。',
+  'Your computer shows the categories above while the app runs in the background.':
+    '应用在后台运行时，你的电脑会显示以上类别的通知。',
+  'This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.':
+    '这个浏览器无法接收通知。在 iPhone 或 iPad 上，请把 Social Production 添加到主屏幕，再从那里打开。',
+  'On this device': '在这台设备上',
+  'Push notifications': '推送通知',
+  'Show what it’s about': '显示通知内容',
+  'Off: a notification only says something is new, so your lock screen stays private.':
+    '关闭后：通知只说有新内容，锁屏上不会泄露隐私。',
+  'Use UnifiedPush': '使用 UnifiedPush',
+  'Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service.':
+    '通过你的 UnifiedPush 应用（例如 ntfy）而不是 Google 的服务来唤醒这部手机。',
+  'IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP.':
+    '无法通过 IP 定位。在 localhost 上请使用搜索或设备定位；在正式网站上会使用你的公网 IP。',
+  Regional: '地区',
+  'Default location': '默认地点',
+  'Used for the Region feed and the map.': '用于“地区”动态和地图。',
+  'Use {place}': '使用{place}',
+  'How far the Region feed looks from your place.': '“地区”动态从你的地点向外查看多远。',
+  'Device location (GPS)': '设备定位（GPS）',
+  'For the map’s “Use my location” button. Never used in the background.':
+    '用于地图的“使用我的位置”按钮。绝不在后台使用。',
+  'Network location': '网络定位',
+  'A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button.':
+    '根据你的公网 IP 一次性设定默认地点，适合没有 GPS 或不想使用 GPS 的情况。它不如 GPS 精确，并且只在你按下按钮时运行。',
+  'Set from network': '通过网络设定',
+  'No default location yet.': '还没有默认地点。',
+  'Your profile, appearance, notifications, devices, privacy and sign-in.':
+    '你的个人资料、外观、通知、设备、隐私和登录。',
+  'Display timezone': '显示时区',
+  'Activity, event and request times show in it, and you type them in it.':
+    '活动安排、活动和请求的时间都按它显示，你输入时间时也按它计算。',
+  'Filter timezones': '筛选时区',
+  Timezones: '时区',
+  "This device's": '这台设备的时区',
+  'No timezone matches “{query}”.': '没有与“{query}”相符的时区。',
+  Scan: '扫描',
+  'Enter a code': '输入代码',
+  'My code': '我的二维码',
+  'Point at the code on the other device': '对准另一台设备上的二维码',
+  'It shows on its log-in screen under Link with a signed-in device.':
+    '它显示在那台设备的登录界面，“与已登录的设备关联”下。',
+  'The three words on the other device': '另一台设备上的三个单词',
+  'fern otter lamp': 'fern otter lamp',
+  'QR code for linking a device': '用于关联设备的二维码',
+  'Expires in {time} · works once': '{time} 后过期 · 只能使用一次',
+  '{device} is signed in.': '{device} 已登录。',
+  'Request sent. Confirm it on that device, under Settings › Devices.':
+    '请求已发送。请在那台设备的“设置 › 设备”中确认。',
+  'Try another code': '换一个代码',
+  'Checking the code…': '正在核对代码…',
+  'Sign in on {device}?': '在 {device} 上登录？',
+  'It will use your account. Only confirm a device you are holding or can see.':
+    '它会使用你的账户。只确认你拿在手里或看得见的设备。',
+  'That is this device’s own code.': '这是这台设备自己的代码。',
+  'Pair {name} with your account?': '把 {name} 与你的账户配对？',
+  'that device': '那台设备',
+  'People will see both devices as you once it is confirmed there.':
+    '在那边确认后，大家会把两台设备都看作是你。',
+  'The desktop app can’t sign a browser in. On that device, log in with your 24 words.':
+    '桌面应用无法让浏览器登录。请在那台设备上用你的 24 个单词登录。',
+  'Link it': '关联',
+  Pair: '配对',
+  'This code is for a device that is already signed in. Open it there, or sign in here with a code of your own:':
+    '这个代码是给已登录的设备用的。请在那里打开，或用自己的代码在这里登录：',
+  'On your phone or computer that is signed in, open Settings › Devices.':
+    '在你已登录的手机或电脑上，打开“设置 › 设备”。',
+  'Tap Link a device, then scan this code or type the three words.':
+    '点按“关联设备”，然后扫描这个二维码或输入三个单词。',
+  'Confirm there, and this device signs in.': '在那里确认后，这台设备就会登录。',
+  'Waiting for your other device…': '正在等待你的另一台设备…',
+  'That code expired.': '这个代码已过期。',
+  'Show a new code': '显示新代码',
+  'Getting a code…': '正在获取代码…',
+  'On your main device, open Settings › Devices › Link a device and scan this, or type the words. Then confirm the request here.':
+    '在你的主设备上打开“设置 › 设备 › 关联设备”，扫描这个二维码或输入单词。然后在这里确认请求。',
+  'Your code could not be drawn.': '无法绘制你的二维码。',
+  'The image could not be saved. Try again.': '无法保存图片。请重试。',
+  'Link copied.': '链接已复制。',
+  "QR code for {name}'s profile": '{name} 个人资料的二维码',
+  'Drawing your code…': '正在绘制你的二维码…',
+  'Anyone with a phone camera can scan it. Without the app, it opens your profile on the website.':
+    '任何人都可以用手机相机扫描。没有应用时，会在网站上打开你的个人资料。',
+  'Save image': '保存图片',
+  'QR code': '二维码',
+  "Camera access was refused. Allow it in your browser's settings, or read a code from a photo.":
+    '相机权限被拒绝。请在浏览器设置中允许，或从照片中读取二维码。',
+  'No camera here. Read a code from a photo instead.': '这里没有相机。请从照片中读取二维码。',
+  "The camera didn't start. Try again, or read a code from a photo.":
+    '相机没有启动。请重试，或从照片中读取二维码。',
+  'No QR code was found in that photo.': '那张照片中没有找到二维码。',
+  Torch: '手电筒',
+  'Point at a Social Production code': '对准 Social Production 二维码',
+  "A profile, project, event or channel opens when it's read.":
+    '读取后会打开相应的个人资料、项目、活动或频道。',
+  'From photo': '从照片读取',
+  Scanned: '已扫描',
+  'This code links outside Social Production.': '这个二维码指向 Social Production 以外的地方。',
+  'Open link': '打开链接',
+  'Scan another': '再扫一个',
+  'This profile could not be found.': '找不到这份个人资料。',
+  '{n} followers': '{n} 位关注者',
+  '{n} following': '关注了 {n} 人',
+  "That's you": '这就是你',
+  'Open profile': '打开个人资料',
+  'Scan to open my profile': '扫码打开我的个人资料',
+  'Close side panels': '关闭侧边栏',
+  Dismiss: '忽略',
+  'Open calendar': '打开日历',
+  'Coming up': '即将开始',
+  'My activity': '我的动态',
+  'Dismiss activity card': '关闭这张动态卡片',
+  'No activity yet': '还没有动态',
+  'Activities and events you join show up here.': '你加入的活动会显示在这里。',
+  'Waiting for your vote': '等你投票',
+  'Dismiss vote card': '关闭这张投票卡片',
+  'No votes waiting': '没有等待你的投票',
+  'Decisions that need your vote show up here. Once you vote, they move to History.':
+    '需要你投票的决定会显示在这里。投票后会移到“历史”。',
+  'Dismiss request card': '关闭这张请求卡片',
+  'No requests to answer': '没有待答复的请求',
+  'Requests in your projects and channels show up here.': '你的项目和频道中的请求会显示在这里。',
+  'Could not load channels and communities.': '无法加载频道和社区。',
+  'channels or communities': '频道或社区',
+  'Search {things}': '搜索{things}',
+  'Filter channels and communities': '筛选频道和社区',
+  'No {things} yet.': '还没有{things}。',
+  'Most members': '成员最多',
+  '· Private': '· 私密',
+  'Joined {name}': '已加入 {name}',
+  'Joining…': '正在加入…',
+  'Start "{name}" yourself': '自己创建“{name}”',
+  'Create a channel or a community': '创建频道或社区',
+  Comment: '评论',
+  'Sign in to send it to people here.': '登录后即可发送给这里的人。',
+  'Share to your personal feed': '分享到你的个人动态',
+  'Start a discussion thread': '发起一个讨论帖',
+  'Ask for help with roles and schedule': '请人帮忙，写明角色和时间',
+  'Propose a project, a service or a public event': '提议项目、服务或公开活动',
+  'Invite people to a gathering': '邀请大家聚一聚',
+  'Coordination space around shared activity': '围绕共同活动的协作空间',
+  'Topic-based discovery surface': '按话题发现内容的地方',
+  'No account with this recovery phrase on this network. Check the words.':
+    '这个网络上没有使用此恢复短语的账户。请检查单词。',
+  'Please sign in again first.': '请先重新登录。',
+  'No node configured (VITE_SP_GATEWAYS).': '没有配置节点（VITE_SP_GATEWAYS）。',
+  'This account has no project cell.': '这个账户没有项目单元。',
+  'This chat needs an invitation. Ask someone in it to invite you.':
+    '这个聊天需要邀请。请让里面的人邀请你。',
+  'this device': '这台设备',
+  'Not signed in.': '未登录。',
+  'Not running in the app.': '没有在应用中运行。',
+};

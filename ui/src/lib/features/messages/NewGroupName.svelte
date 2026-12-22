@@ -48,7 +48,7 @@
       disabled={creating}
       onclick={onBack}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
     </button>
     <div class="new-message-title">
       <h1>{t('New group')}</h1>

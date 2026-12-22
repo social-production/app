@@ -4,6 +4,7 @@
  * as notifications are (ADR 0046). Times are Holochain microseconds.
  */
 import { t } from '#lib/i18n/index.ts';
+import { placeWords } from './shortPlace.ts';
 import { committedOf, minimumOf, type Activity } from './activities.ts';
 import type { Proposal, VoteChoice } from './governance.ts';
 import type { SideStatus } from './links.ts';
@@ -144,7 +145,7 @@ function upcomingActivities(projects: RailProject[], now: number): RailItem[] {
       kind: 'project' as const,
       title: a.title,
       query: activityQuery(a.id),
-      meta: a.place.trim() || (a.online ? t('Online') : ''),
+      meta: placeWords(a.place.trim()) || (a.online ? t('Online') : ''),
       createdAt: a.startsAt,
       countLabel: signupLabel(a),
       spaceTitle: p.title,

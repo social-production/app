@@ -1,0 +1,163 @@
+import type { Entry } from '../languages.ts';
+
+export const part10: Record<string, Entry> = {
+  '{n} people have not voted': {
+    one: '{n} व्यक्ति ने वोट नहीं दिया',
+    other: '{n} लोगों ने वोट नहीं दिया',
+  },
+  '{percent}% approval': '{percent}% मंज़ूरी',
+  Active: 'सक्रिय',
+  Rejected: 'नामंज़ूर',
+  'Apply here': 'यहाँ आवेदन करें',
+  'The whole network votes. Once approved, its asset management project opens in Activity.':
+    'पूरा नेटवर्क वोट देता है। मंज़ूरी मिलने पर इसका संपत्ति प्रबंधन प्रोजेक्ट गतिविधि चरण में खुलता है।',
+  'Open a bank account': 'बैंक खाता खोलें',
+  'In its name. Link a payment provider so the app confirms each donation.':
+    'संस्था के नाम पर। कोई भुगतान सेवा जोड़ें, ताकि ऐप हर दान की पुष्टि कर सके।',
+  'United States': 'अमेरिका',
+  'Northside Commons, Inc.': 'Northside Commons, Inc.',
+  'Nonprofit corporation, 501(c)(3)': 'गैर-लाभकारी निगम, 501(c)(3)',
+  'EIN 12-3456789': 'EIN 12-3456789',
+  'Pick a legal form': 'कानूनी रूप चुनें',
+  'A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible.':
+    'आपके राज्य में एक गैर-लाभकारी निगम (nonprofit corporation)। IRS से 501(c)(3) दर्जे के लिए आवेदन करें (छोटी संस्था हो तो Form 1023-EZ), ताकि दान पर कर में छूट मिले।',
+  'Put the agreement in its articles': 'समझौते को इसके स्थापना दस्तावेज़ में डालें',
+  'Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word.':
+    'आपके articles of incorporation में संस्था भंग होने की धारा वैसे भी ज़रूरी है: उसमें धारक समझौता शब्दशः डालें।',
+  'Register it': 'इसे पंजीकृत करें',
+  'File articles with your Secretary of State, then get an EIN from the IRS.':
+    'अपने Secretary of State के पास articles जमा करें, फिर IRS से EIN लें।',
+  'In its name, using the EIN. Link a payment provider so the app confirms each donation.':
+    'संस्था के नाम पर, EIN के साथ। कोई भुगतान सेवा जोड़ें, ताकि ऐप हर दान की पुष्टि कर सके।',
+  'United Kingdom': 'यूनाइटेड किंगडम',
+  'Northside Commons CIO': 'Northside Commons CIO',
+  'Charitable incorporated organisation': 'परोपकारी निगमित संगठन (CIO)',
+  'Charity no. 1201234': 'चैरिटी नं. 1201234',
+  'A charitable incorporated organisation (CIO), or a community interest company (CIC) limited by guarantee, which comes with a statutory asset lock.':
+    'एक charitable incorporated organisation (CIO), या गारंटी से सीमित community interest company (CIC), जिसके साथ कानूनी संपत्ति-सुरक्षा (asset lock) आती है।',
+  'Put the agreement in its constitution': 'समझौते को इसके संविधान में डालें',
+  'Add the clauses to the CIO constitution or the CIC articles alongside the asset lock.':
+    'asset lock के साथ-साथ ये धाराएँ CIO के संविधान या CIC के articles में जोड़ें।',
+  'A CIO with the Charity Commission; a CIC with Companies House and the CIC Regulator.':
+    'CIO का Charity Commission में; CIC का Companies House और CIC Regulator में।',
+  Canada: 'कनाडा',
+  'Northside Commons': 'Northside Commons',
+  'Not-for-profit corporation (CNCA)': 'गैर-लाभकारी निगम (CNCA)',
+  'Corp. no. 1234567-8': 'निगम नं. 1234567-8',
+  'A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional.':
+    'एक गैर-लाभकारी निगम (not-for-profit corporation), संघीय स्तर पर CNCA के तहत या आपके प्रांत में। CRA में चैरिटी पंजीकरण वैकल्पिक है।',
+  'Put the agreement in its by-laws': 'समझौते को इसके उपनियमों में डालें',
+  'Include the clauses in the articles and by-laws, especially distribution of property on dissolution.':
+    'ये धाराएँ articles और by-laws में शामिल करें, खासकर संस्था भंग होने पर संपत्ति के बँटवारे वाली।',
+  'With Corporations Canada or your provincial registry.':
+    'Corporations Canada या अपने प्रांत की रजिस्ट्री में।',
+  Australia: 'ऑस्ट्रेलिया',
+  'Northside Commons Inc.': 'Northside Commons Inc.',
+  'Incorporated association': 'निगमित संघ',
+  'An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional.':
+    'आपके राज्य में एक निगमित संघ (incorporated association), या पूरे ऑस्ट्रेलिया के लिए गारंटी से सीमित कंपनी (company limited by guarantee)। ACNC में चैरिटी पंजीकरण वैकल्पिक है।',
+  'Put the agreement in its rules': 'समझौते को इसके नियमों में डालें',
+  'Add the clauses to its rules or constitution, including where assets go on winding up.':
+    'ये धाराएँ इसके नियमों या संविधान में जोड़ें, यह भी कि संस्था बंद होने पर संपत्ति कहाँ जाएगी।',
+  'With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN.':
+    'अपने राज्य के नियामक (जैसे Consumer Affairs Victoria) या ASIC में, फिर ABN लें।',
+  Germany: 'जर्मनी',
+  'Gemeingut Werkzeug e.V.': 'Gemeingut Werkzeug e.V.',
+  'Eingetragener Verein (e.V.)': 'Eingetragener Verein (e.V.)',
+  'VR 12345': 'VR 12345',
+  'A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit).':
+    'एक पंजीकृत संघ (e.V.), जिसे कम से कम 7 सदस्य शुरू करें। Finanzamt से गैर-लाभकारी दर्जा (Gemeinnützigkeit) माँगें।',
+  'Put the agreement in its Satzung': 'समझौते को इसके Satzung में डालें',
+  'Add the clauses to the statutes, including the Vermögensbindung on dissolution.':
+    'ये धाराएँ संविधान (Satzung) में जोड़ें, संस्था भंग होने पर Vermögensbindung की धारा सहित।',
+  'At the Vereinsregister of your local Amtsgericht, through a notary.':
+    'अपने स्थानीय Amtsgericht के Vereinsregister में, नोटरी के ज़रिए।',
+  'Assets are held for the network and never sold, rented out or used as security.':
+    'संपत्ति नेटवर्क के लिए रखी जाती है; उसे कभी बेचा, किराए पर दिया या गिरवी नहीं रखा जाता।',
+  'Their use, lending, moves and write-offs are decided by the network’s votes in the app.':
+    'उसका इस्तेमाल, उधार, जगह बदलना और रिकॉर्ड से हटाना ऐप में नेटवर्क के वोटों से तय होता है।',
+  'Fund money is spent only on its item, or returned to donors.':
+    'कोष का पैसा सिर्फ़ उसी चीज़ पर खर्च होता है, या दाताओं को लौटा दिया जाता है।',
+  'If support is withdrawn, all assets pass to another approved body in the same jurisdiction.':
+    'अगर समर्थन वापस ले लिया जाए, तो सारी संपत्ति उसी अधिकार क्षेत्र की किसी दूसरी मंज़ूर संस्था के पास चली जाती है।',
+  'Any member of the network may enforce these rules.':
+    'नेटवर्क का कोई भी सदस्य इन नियमों को लागू करवा सकता है।',
+  'You were invited to an event: {title}. Accept or decline it in Invites.':
+    'आपको एक कार्यक्रम में आमंत्रित किया गया है: {title}। “आमंत्रण” में इसे स्वीकार या अस्वीकार करें।',
+  'You were invited to join {title}. Accept or decline it in Invites.':
+    'आपको {title} से जुड़ने के लिए आमंत्रित किया गया है। “आमंत्रण” में इसे स्वीकार या अस्वीकार करें।',
+  'A browser': 'ब्राउज़र',
+  '{browser} on {system}': '{browser} ({system})',
+  Link: 'लिंक करें',
+  Sever: 'लिंक हटाएँ',
+  'Voted links': 'वोट से बने लिंक',
+  'Commons lent': 'उधार दी गई साझा चीज़ें',
+  'Commons given or used up': 'दी गई या खप चुकी साझा चीज़ें',
+  'Produce delivered': 'पहुँचाए गए उत्पाद',
+  'Bought by a fund': 'कोष से खरीदी गई',
+  'Use links to connect this with related projects, events and requests.':
+    'लिंक से इसे संबंधित प्रोजेक्ट, कार्यक्रम और अनुरोधों से जोड़ें।',
+  'Waiting for this project to receive the request.': 'इस प्रोजेक्ट को अनुरोध मिलने का इंतज़ार है।',
+  'Approved on this side.': 'इस तरफ़ से मंज़ूर।',
+  'This side can no longer approve the request.': 'यह पक्ष अब इस अनुरोध को मंज़ूरी नहीं दे सकता।',
+  'Waiting for more approvals.': 'और मंज़ूरियों का इंतज़ार है।',
+  'Sever open': 'हटाने पर वोटिंग',
+  'not decided': 'फ़ैसला नहीं हुआ',
+  '{name} said no': '{name} ने ना कहा',
+  'this project said no': 'इस प्रोजेक्ट ने ना कहा',
+  'Link ended': 'लिंक खत्म हुआ',
+  'both sides voted': 'दोनों पक्षों ने वोट दिया',
+  'Vote to end the link': 'लिंक खत्म करने पर वोट',
+  'Not linked': 'लिंक नहीं हुआ',
+  Kept: 'रखा गया',
+  Out: 'बाहर है',
+  Overdue: 'लौटाने में देर',
+  Returned: 'लौटाई गई',
+  '{n} going · needs {more} more': '{n} आ रहे हैं · {more} और चाहिए',
+  '{n}/{total} signed up': '{total} में से {n} ने नाम लिखाया',
+  '10 km': '10 किमी',
+  '25 km': '25 किमी',
+  '50 km': '50 किमी',
+  '100 km': '100 किमी',
+  '250 km': '250 किमी',
+  '500 km': '500 किमी',
+  '1000 km': '1000 किमी',
+  '{day}s': 'हर {day}',
+  'Whenever members set a session': 'जब भी सदस्य सत्र तय करें',
+  Hidden: 'छिपाया गया',
+  'Under review': 'जाँच जारी',
+  Removed: 'हटाया गया',
+  Dismissed: 'खारिज',
+  'sized from audience of ~{n}': '~{n} लोगों की ऑडियंस के हिसाब से',
+  'Delete at {n} votes cast': '{n} वोट पड़ने पर डिलीट होगा',
+  '{percent}% yes': '{percent}% हाँ',
+  'Hide at {n} votes cast': '{n} वोट पड़ने पर छिपेगा',
+  'Hidden at {n} votes cast': '{n} वोट पड़ने पर छिपाया गया',
+  'Current: {yes} yes · {no} no · {total} total': 'अभी: {yes} हाँ · {no} ना · कुल {total}',
+  'Removed for spam': 'स्पैम के कारण हटाया गया',
+  'Removed for serious harm': 'गंभीर नुकसान के कारण हटाया गया',
+  'not signed up': 'नाम नहीं लिखाया',
+  'for you': 'आपके लिए',
+  'for {name}': '{name} के लिए',
+  'Pick up {name}': 'पिक-अप: {name}',
+  'Collect {name}': 'लेने जाएँ: {name}',
+  'Commons · pick up': 'साझा संपत्ति · पिक-अप',
+  'Return {name}': 'लौटाएँ: {name}',
+  'Commons · return by': 'साझा संपत्ति · लौटाने की तारीख',
+  'Commons · overdue': 'साझा संपत्ति · लौटाने में देर',
+  '{n} GB': '{n} GB',
+  '{n} of {of} going': '{of} में से {n} आ रहे हैं',
+  '+{n} more': { one: '+{n} और', other: '+{n} और' },
+  Now: 'अभी',
+  'Vote on advancing to {phase}.': '{phase} चरण में आगे बढ़ने पर वोट दें।',
+  'Project phase change executed': 'प्रोजेक्ट का चरण बदल गया',
+  'The project phase changed to {phase}.': 'प्रोजेक्ट अब {phase} चरण में है।',
+  'Replied to your thread': 'आपकी चर्चा पर जवाब आया',
+  'Replied to your post': 'आपकी पोस्ट पर जवाब आया',
+  'Replied to your event': 'आपके कार्यक्रम पर जवाब आया',
+  'Replied to your request': 'आपके अनुरोध पर जवाब आया',
+  'Replied to your proposal': 'आपके प्रस्ताव पर जवाब आया',
+  'You were mentioned.': 'आपका ज़िक्र किया गया।',
+  'Replied to your project': 'आपके प्रोजेक्ट पर जवाब आया',
+  'Replied to your comment': 'आपके कमेंट पर जवाब आया',
+};

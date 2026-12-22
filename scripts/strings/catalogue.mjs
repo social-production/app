@@ -78,3 +78,28 @@ export function hasText({ code, entries }, { text, plural }) {
 /** Forms only fractions or huge round numbers use: `plural()` falls back to `other` or `many`. */
 const missingIsFine = (code, form) =>
   (code === 'ru' && form === 'other') || (['es', 'fr', 'pt'].includes(code) && form === 'many');
+
+/** app.html picks the language before the app starts, so it must know the same ones (ADR 0166). */
+export function languageProblems(root) {
+  const ui = path.join(root, 'ui', 'src');
+  const page = fs.readFileSync(path.join(ui, 'app.html'), 'utf8');
+  const list = fs.readFileSync(path.join(ui, 'lib', 'i18n', 'languages.ts'), 'utf8');
+  const listed = (name) =>
+    [...(page.match(new RegExp(`var ${name} = \\{([^}]*)\\}`))?.[1] ?? '').matchAll(/(\w+):/g)]
+      .map((m) => m[1])
+      .sort()
+      .join(' ');
+  const lines = [...list.matchAll(/\{ value: '(\w+)'.*\}/g)].filter((m) => m[1] !== 'en');
+  const codes = (rows) =>
+    rows
+      .map((m) => m[1])
+      .sort()
+      .join(' ');
+  const out = [];
+  if (listed('words') !== codes(lines))
+    out.push('ui/src/app.html: `words` must list the languages in i18n/languages.ts');
+  const rtl = codes(lines.filter((m) => m[0].includes('rtl: true')));
+  if (rtl.split(' ').some((c) => c && !listed('rightToLeft').split(' ').includes(c)))
+    out.push('ui/src/app.html: `rightToLeft` lacks a right-to-left language');
+  return out;
+}
