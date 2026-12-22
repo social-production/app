@@ -11,6 +11,7 @@ and continue from Next."
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
 - **Live since #580** (merged 9:07 am): only the chosen language's words are downloaded, and the layout can read right to left (ADR 0166).
 - **Eight new languages:** Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic. All are machine translations. The owner decided on 23 Dec that they go live without a native speaker's check; the 30 strings that matter most are in `docs/TRANSLATION_REVIEW.md`.
+- **Live check** (#589 merged 9:51 am, seed back about 10:07 am): signed out at phone width in all ten languages, on home, About, the map and the commons. Each loads its own words, nothing is wider than the screen, no page errors.
 - **Also translated ahead of time:** the new texts of the open PRs #586 and #587.
 - **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project; Arabic also at 1280 px (home, calendar, messages, settings). `chat.mjs` and `projects.mjs` pass on a fresh seed.
 - **`activities.mjs` settled: it was not #580.** The cause is on main and live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 is waiting for the owner.
