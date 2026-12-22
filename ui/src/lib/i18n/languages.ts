@@ -23,4 +23,5 @@ export const LANGUAGES: LanguageInfo[] = [
   { value: 'en', label: 'English', locale: 'en-AU' },
   { value: 'ru', label: 'Русский', locale: 'ru-RU' },
   { value: 'es', label: 'Español', locale: 'es' },
+  { value: 'zh', label: '中文', locale: 'zh-CN' },
 ];
