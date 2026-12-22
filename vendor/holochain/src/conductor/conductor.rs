@@ -1805,6 +1805,7 @@ mod restore_impls {
             let head = self
                 .get_or_create_space(cell_id.dna_hash())?
                 .dht_store
+                .as_read()
                 .chain_head_for_author(cell_id.agent_pubkey())
                 .await
                 .map_err(ConductorError::other)?;

@@ -90,7 +90,7 @@ async fn a_device_lets_go_only_of_a_chain_others_hold_to_its_head() {
     );
 
     // Back up, it catches up to the head, private entry included.
-    seed.startup(false).await;
+    seed.startup().await;
     assert!(saved(&desktop, alice.cell_id()).await, "never caught up");
     let last = head(&desktop, alice.cell_id()).await;
 
