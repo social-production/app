@@ -611,16 +611,32 @@ pub struct Ribosome {
     /// Derived from the `dna_def`.
     zome_types: Arc<GlobalZomeTypes>,
 
-    /// Dependencies for every zome
+    /// Dependencies for every zome, and what each zome is told about itself.
     ///
     /// Derived from the `dna_def`..
-    zome_dependencies: Arc<HashMap<ZomeName, Vec<ZomeIndex>>>,
+    zome_facts: Arc<ZomeFacts>,
+}
 
-    /// Social Production patch (ADR 0167): each zome's `ZomeInfo` once worked out, shared by
-    /// this ribosome's clones. It depends only on `dna_def`, so `update_dna_def` starts it
-    /// afresh. Upstream built wasm instances to run `entry_defs` on every `zome_info`, which
-    /// the HDK calls for every link or entry type it converts.
-    zome_infos: Arc<parking_lot::Mutex<HashMap<ZomeName, ZomeInfo>>>,
+/// Social Production patch (ADR 0167): what follows from a `dna_def` about its zomes, shared by
+/// a ribosome's clones. One `Arc` for both, so a `Ribosome` is no bigger than upstream's.
+#[derive(Debug, Default)]
+struct ZomeFacts {
+    /// Dependencies for every zome.
+    dependencies: HashMap<ZomeName, Vec<ZomeIndex>>,
+
+    /// Each zome's `ZomeInfo` once worked out. Upstream built wasm instances to run
+    /// `entry_defs` on every `zome_info`, which the HDK calls for every link or entry type it
+    /// converts.
+    infos: parking_lot::Mutex<HashMap<ZomeName, ZomeInfo>>,
+}
+
+impl ZomeFacts {
+    fn new(dependencies: HashMap<ZomeName, Vec<ZomeIndex>>) -> Arc<Self> {
+        Arc::new(Self {
+            dependencies,
+            infos: Default::default(),
+        })
+    }
 }
 
 impl Ribosome {
@@ -633,8 +649,7 @@ impl Ribosome {
             dna_def: dna_def.clone(),
             inner: inner.clone(),
             zome_types: Default::default(),
-            zome_dependencies: Default::default(),
-            zome_infos: Default::default(),
+            zome_facts: Default::default(),
         };
 
         // Collect the number of entry and link types for each integrity zome.
@@ -688,7 +703,7 @@ impl Ribosome {
         let zome_dependencies = Self::zome_dependencies_of(&dna_def)?;
 
         instance.zome_types = Arc::new(zome_types);
-        instance.zome_dependencies = Arc::new(zome_dependencies);
+        instance.zome_facts = ZomeFacts::new(zome_dependencies);
 
         Ok(instance)
     }
@@ -806,9 +821,9 @@ impl Ribosome {
         mutate: impl FnOnce(DnaDefHashed) -> ZomeResult<DnaDefHashed>,
     ) -> RibosomeResult<()> {
         self.dna_def = mutate(self.dna_def.clone())?;
-        self.zome_dependencies = Arc::new(Self::zome_dependencies_of(&self.dna_def)?);
-        // A new map, not a cleared one: calls still running on the old DNA share the old map.
-        self.zome_infos = Default::default();
+        // A new map of infos, not a cleared one: calls still running on the old DNA share the
+        // old map.
+        self.zome_facts = ZomeFacts::new(Self::zome_dependencies_of(&self.dna_def)?);
         self.inner.replace_cached_dna_def(self.dna_def.clone())?;
         Ok(())
     }
@@ -851,19 +866,20 @@ impl Ribosome {
     /// Social Production patch (ADR 0167): worked out once per zome and DNA definition.
     /// Public so a test can check it across a coordinator update.
     pub async fn zome_info(&self, zome: Zome) -> RibosomeResult<ZomeInfo> {
-        if let Some(known) = self.zome_infos.lock().get(zome.zome_name()) {
+        if let Some(known) = self.zome_facts.infos.lock().get(zome.zome_name()) {
             return Ok(known.clone());
         }
         let name = zome.zome_name().clone();
         let info = self.read_zome_info(zome).await?;
-        self.zome_infos.lock().insert(name, info.clone());
+        self.zome_facts.infos.lock().insert(name, info.clone());
         Ok(info)
     }
 
     async fn read_zome_info(&self, zome: Zome) -> RibosomeResult<ZomeInfo> {
         // Get the dependencies for this zome.
         let zome_dependencies = self
-            .zome_dependencies
+            .zome_facts
+            .dependencies
             .get(zome.zome_name())
             .ok_or_else(|| ZomeTypesError::MissingDependenciesForZome(zome.zome_name().clone()))?;
 
