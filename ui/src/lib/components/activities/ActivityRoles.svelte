@@ -37,6 +37,12 @@
     else p.onCommit(role);
   }
 
+  function ticked(): void {
+    const role = asking;
+    asking = null;
+    if (role !== null) p.onCommit(role, true);
+  }
+
   function search(value: string): void {
     query = value;
     clearTimeout(timer);
@@ -126,13 +132,9 @@
 </section>
 
 {#if asking !== null && p.activity.safety}
-  {@const role = asking}
   <SafetyJoinSheet
     safety={p.activity.safety}
-    onJoin={() => {
-      asking = null;
-      p.onCommit(role, true);
-    }}
+    onJoin={ticked}
     onClose={() => (asking = null)}
   />
 {/if}
