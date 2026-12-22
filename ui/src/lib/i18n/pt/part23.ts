@@ -48,8 +48,7 @@ export const part23: Record<string, Entry> = {
   'Search for': 'Buscar por',
   'No quick matches. Press Search to look everywhere.':
     'Nenhum resultado rápido. Toque em Buscar para procurar em tudo.',
-  'Channels, communities, projects, usernames...':
-    'Canais, comunidades, projetos, nomes de usuário...',
+  'Channels, communities, projects, usernames...': 'Canais, comunidades, projetos, gente...',
   'Filter search': 'Filtrar busca',
   'Search channels, communities, projects, events, and profiles.':
     'Busque canais, comunidades, projetos, eventos e perfis.',

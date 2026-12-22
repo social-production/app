@@ -214,18 +214,21 @@
     {#if caption}
       <div class="caption-block" class:caption-bubble={photos.length > 0}>
         <p>
-          {#each bodyParts(message.body, (n) => !!mentionAgent?.(n)) as part, i (i)}
-            {#if part.mention}
-              {@const agent = mentionAgent?.(part.mention)}
-              {#if agent}
-                <a class="mention" href={resolve('/profile/[agent]', { agent })}>{part.text}</a>
-              {:else}<span class="mention">{part.text}</span>{/if}
-            {:else if part.internal}
-              <a href={part.href}>{part.text}</a>
-            {:else if part.href}
-              <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
-            {:else}{part.text}{/if}
-          {/each}
+          <!-- Its own direction: in Arabic an English message still ends with its full stop. -->
+          <span dir="auto">
+            {#each bodyParts(message.body, (n) => !!mentionAgent?.(n)) as part, i (i)}
+              {#if part.mention}
+                {@const agent = mentionAgent?.(part.mention)}
+                {#if agent}
+                  <a class="mention" href={resolve('/profile/[agent]', { agent })}>{part.text}</a>
+                {:else}<span class="mention">{part.text}</span>{/if}
+              {:else if part.internal}
+                <a href={part.href}>{part.text}</a>
+              {:else if part.href}
+                <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a>
+              {:else}{part.text}{/if}
+            {/each}
+          </span>
           <span class="message-footer">{@render stamp()}</span>
         </p>
       </div>

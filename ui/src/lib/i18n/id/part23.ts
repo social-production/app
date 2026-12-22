@@ -48,7 +48,7 @@ export const part23: Record<string, Entry> = {
   'Search for': 'Cari',
   'No quick matches. Press Search to look everywhere.':
     'Tidak ada hasil cepat. Tekan Cari untuk mencari di mana saja.',
-  'Channels, communities, projects, usernames...': 'Kanal, komunitas, proyek, nama pengguna...',
+  'Channels, communities, projects, usernames...': 'Kanal, komunitas, proyek, orang...',
   'Filter search': 'Filter pencarian',
   'Search channels, communities, projects, events, and profiles.':
     'Cari kanal, komunitas, proyek, acara, dan profil.',

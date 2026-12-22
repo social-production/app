@@ -101,7 +101,7 @@ export const part2: Record<string, Entry> = {
   'PayPal link': 'PayPal 链接',
   'Another payment page': '其他付款页面',
   'Bank details': '银行信息',
-  'Account name, BSB and account number (or IBAN)': '户名、BSB 和账号（或 IBAN）',
+  'Account name, BSB and account number (or IBAN)': '户名、BSB 和账户（或 IBAN）',
   'used up': '消耗品',
   lend: '借用',
   'for a person': '给个人',

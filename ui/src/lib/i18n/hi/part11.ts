@@ -20,7 +20,7 @@ export const part11: Record<string, Entry> = {
   'Pay with PayPal': 'PayPal से भुगतान करें',
   'Pay on its payment page': 'इसके भुगतान पेज पर भुगतान करें',
   '{a} and {b}': '{a} और {b}',
-  '{names} and {more} more': '{names} और {more} और',
+  '{names} and {more} more': '{names} और {more} अन्य',
   'Define what this project should achieve and how strongly members care about each value.':
     'तय करें कि इस प्रोजेक्ट से क्या हासिल होना चाहिए और सदस्यों के लिए हर मूल्य कितना मायने रखता है।',
   'Turn agreed values into a concrete production or operations plan.':

@@ -82,24 +82,24 @@ export const part27: Record<string, Entry> = {
   'Open [access]': '开放',
   'Light [storage]': '轻量',
   'Post [action]': '发布',
-  'Telling the network your account is closed…': '正在告知网络你的账号已注销…',
+  'Telling the network your account is closed…': '正在告知网络你的账户已注销…',
   'This can take a few minutes. Keep the app open.': '这可能需要几分钟。请保持应用打开。',
   'Saving your private chats…': '正在保存你的私密聊天…',
   'Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first.':
     {
       other:
-        '你的账号已保存。还有 {n} 个私密聊天或活动没有完整传到其中的其他人那里。他们可能需要先打开应用。',
+        '你的账户已保存。还有 {n} 个私密聊天或活动没有完整传到其中的其他人那里。他们可能需要先打开应用。',
     },
-  'Saving your account to the network…': '正在把你的账号保存到网络…',
+  'Saving your account to the network…': '正在把你的账户保存到网络…',
   'Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open.':
-    '退出登录会把你的账号从这台设备上移除，所以要先让其他电脑拥有完整副本。这可能需要几分钟。请保持应用打开。',
-  'Others may still see your account': '其他人可能仍会看到你的账号',
+    '退出登录会把你的账户从这台设备上移除，所以要先让其他电脑拥有完整副本。这可能需要几分钟。请保持应用打开。',
+  'Others may still see your account': '其他人可能仍会看到你的账户',
   'The network may not know yet that your account is closed. If you sign out now, it may never find out.':
-    '网络可能还不知道你的账号已注销。如果现在退出登录，它可能永远不会知道。',
+    '网络可能还不知道你的账户已注销。如果现在退出登录，它可能永远不会知道。',
   'You could lose private chats for good': '你可能会永久失去私密聊天',
   'Your account is saved, but this device may hold the only copy of some private chats or events. If you sign out now, what you wrote there may be lost for good.':
-    '你的账号已保存，但某些私密聊天或活动的唯一副本可能就在这台设备上。如果现在退出登录，你在其中写的内容可能会永久丢失。',
-  'You could lose your account for good': '你可能会永久失去账号',
+    '你的账户已保存，但某些私密聊天或活动的唯一副本可能就在这台设备上。如果现在退出登录，你在其中写的内容可能会永久丢失。',
+  'You could lose your account for good': '你可能会永久失去账户',
   'This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back.':
     '唯一的完整副本可能就在这台设备上。如果现在退出登录，你的个人资料、历史记录和聊天可能会永久丢失。你的 24 个单词也无法找回它们。',
   'Stay signed in': '保持登录',
