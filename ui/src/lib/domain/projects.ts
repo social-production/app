@@ -1,4 +1,5 @@
 /** Mirrors the project DNA's zome and the gateway's project index. */
+import { t } from '#lib/i18n/index.ts';
 import type { FundLine } from './funds.ts';
 import type { ProjectUpdate } from './governance.ts';
 import type { NextActivity } from './nextSession.ts';
@@ -152,9 +153,9 @@ export const TAGS_MAX = 10;
 export const TAG_MAX = 40;
 
 export const MODE_LABELS: Record<ProjectMode, string> = {
-  productive: 'Project',
-  'collective-service': 'Service',
-  'personal-service': 'Personal service',
+  productive: t('Project'),
+  'collective-service': t('Service'),
+  'personal-service': t('Personal service'),
 };
 
 /** The listing summary: the description's first paragraph, trimmed to fit. */

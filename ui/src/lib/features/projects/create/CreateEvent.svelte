@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import CreatePreview from '#lib/components/create/CreatePreview.svelte';
   import CreateSheet from '#lib/components/create/CreateSheet.svelte';
   import EventAudiencePanel from '#lib/components/create/EventAudiencePanel.svelte';
@@ -26,9 +26,9 @@
    */
   const s = new EventCreateState();
   const AUDIENCE_LABELS: Record<EventAudience, string> = {
-    public: 'Public',
-    private_community: 'Private community',
-    invite_only: 'Invite only',
+    public: t('Public'),
+    private_community: t('Private community'),
+    invite_only: t('Invite only'),
   };
 
   const organizerHelp = $derived(
@@ -36,7 +36,9 @@
       ? t(
           'You keep full organizer authority. Chosen organizers can invite people, create activities, and manage event decisions; other invitees can only attend and sign up.',
         )
-      : 'You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite.',
+      : t(
+          'You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite.',
+        ),
   );
   const missing = $derived(
     s.canContinue ? s.missing : [...s.missing, blocker(s.stepId, s.audience)],
@@ -104,7 +106,7 @@
         placeholder={t('Type to choose one private community')}
         helperText={t('Pick exactly one private community. Its members can discover this event.')}
         selected={s.community
-          ? [{ agent: s.community.id, name: `${s.community.handle} (Private)` }]
+          ? [{ agent: s.community.id, name: t('{name} (Private)', { name: s.community.handle }) }]
           : []}
         search={(q) => s.searchCommunities(q)}
         onAdd={(c) => s.chooseCommunity(c.agent)}
@@ -165,10 +167,10 @@
         <span>
           {#if s.audience === 'private_community'}
             {s.community?.handle ?? t('No community')}{#if s.organizers.length}
-              · {s.organizers.length} organizers{/if}
+              · {plural(s.organizers.length, '{n} organizer', '{n} organizers')}{/if}
           {:else if s.isPrivate}
-            {s.invitees.length} invites{#if s.organizers.length}
-              · {s.organizers.length} organizers{/if}
+            {plural(s.invitees.length, '{n} invite', '{n} invites')}{#if s.organizers.length}
+              · {plural(s.organizers.length, '{n} organizer', '{n} organizers')}{/if}
           {:else}
             {tagCounts(s.tags)}
           {/if}
@@ -191,7 +193,7 @@
         <button class="overview-row" type="button" onclick={() => (s.step = s.stepOf('plan'))}>
           <strong>{t('Plan')}</strong>
           <span
-            >{s.plan.title.trim() || 'Untitled plan'} · {plural(
+            >{s.plan.title.trim() || t('Untitled plan')} · {plural(
               s.plan.stages.length,
               '{n} stage',
               '{n} stages',

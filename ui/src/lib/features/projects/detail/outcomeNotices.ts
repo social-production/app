@@ -1,4 +1,5 @@
 import { t } from '#lib/i18n/index.ts';
+import { stageName } from '#lib/domain/phaseCopy.ts';
 import type { Person } from '#lib/domain/people.ts';
 import type { Proposal } from '#lib/domain/governance.ts';
 import type { Moderation } from '#lib/domain/moderation.ts';
@@ -32,7 +33,7 @@ function once(key: string): boolean {
 
 /** Phase moves and returns among `decided` (ids this device just closed or tipped). */
 export function tellPhases(
-  d: { id: string; members: Person[]; proposals: Proposal[]; phaseLabel: (id: string) => string },
+  d: { id: string; members: Person[]; proposals: Proposal[]; project?: Project | undefined },
   decided: string[],
 ): void {
   for (const p of d.proposals) {
@@ -42,7 +43,7 @@ export function tellPhases(
     void phaseDoneNotice(
       d.members.map((m) => m.agent),
       d.id,
-      d.phaseLabel(to),
+      stageName(d.project, to),
     );
   }
 }

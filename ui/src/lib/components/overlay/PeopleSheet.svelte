@@ -51,7 +51,7 @@
     open,
     title,
     description,
-    emptyCopy = 'No people yet.',
+    emptyCopy = t('No people yet.'),
     people = [],
     sections = null,
     sectionLayout = 'stack',

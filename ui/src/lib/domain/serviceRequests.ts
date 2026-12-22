@@ -31,10 +31,10 @@ export interface ServiceRequest {
 
 /** web's `SERVICE_REQUEST_STATUS_LABELS`. */
 export const STATUS_LABELS: Record<RequestStatus, string> = {
-  open: 'Pending',
-  accepted: 'Accepted',
-  declined: 'Declined',
-  cancelled: 'Cancelled',
+  open: t('Pending'),
+  accepted: t('Accepted'),
+  declined: t('Declined'),
+  cancelled: t('Cancelled'),
 };
 
 export const isPending = (status: RequestStatus): boolean => status === 'open';
@@ -92,12 +92,12 @@ export function settingsSummary(s: {
   mode: string;
   offSchedule: boolean;
 }): string {
-  if (!s.enabled) return 'Disabled';
+  if (!s.enabled) return t('Disabled');
   const mode =
     s.mode === 'calendar'
-      ? 'Calendar only'
+      ? t('Calendar only')
       : s.mode === 'direct'
         ? t('Direct only')
-        : 'Calendar and direct';
+        : t('Calendar and direct');
   return `${mode} · ${s.offSchedule ? t('Off-schedule allowed') : t('Slot-bound only')}`;
 }

@@ -40,8 +40,8 @@
     contacts = [],
     searchContacts,
     submitShare,
-    submitLabel = 'Send',
-    recipientHint = 'They get it as a message and a notification.',
+    submitLabel = t('Send'),
+    recipientHint = t('They get it as a message and a notification.'),
     onQuote = null,
     onClose,
   }: Props = $props();

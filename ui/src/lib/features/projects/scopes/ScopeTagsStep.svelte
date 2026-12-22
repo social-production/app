@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import {
     PLATFORM_SLUG,
     platformPlaceholder,
@@ -37,10 +37,10 @@
   const hasMain = $derived(variant !== 'event');
 
   const HINTS: Record<Variant, string> = {
-    project: 'Pick at least one channel. The first channel is its main one.',
-    thread: 'Pick at least one. The first is where it mainly lives.',
+    project: t('Pick at least one channel. The first channel is its main one.'),
+    thread: t('Pick at least one. The first is where it mainly lives.'),
     help: t('Pick at least one. Requests are tagged like threads; the first is the main one.'),
-    event: 'Pick the channels people follow, and any communities.',
+    event: t('Pick the channels people follow, and any communities.'),
   };
 
   $effect(() => {
@@ -100,8 +100,10 @@
         <li class="tag-chip">
           <span>{kindOf(tag) === 'community' ? '' : '#'}{nameOf(tag)}</span>
           {#if hasMain && i === 0}<small>{t('main')}</small>{/if}
-          <button type="button" aria-label={`Remove ${nameOf(tag)}`} onclick={() => remove(tag)}
-            >×</button
+          <button
+            type="button"
+            aria-label={t('Remove {name}', { name: nameOf(tag) })}
+            onclick={() => remove(tag)}>×</button
           >
         </li>
       {/each}

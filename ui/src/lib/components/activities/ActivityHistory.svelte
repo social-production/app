@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import type { Activity } from '#lib/domain/activities.ts';
   import {
     aggregate,
@@ -37,7 +37,7 @@
   let openComments = $state<Record<string, boolean>>({});
 
   const badgeTone = { complete: 'open', mixed: 'need', uncompleted: 'locked' } as const;
-  const nameOf = (agent: string): string => p.names[agent] ?? 'Unnamed';
+  const nameOf = (agent: string): string => p.names[agent] ?? t('Unnamed');
   const none = async (): Promise<{ agent: string; name: string }[]> => [];
 
   function summary(a: Activity): string {
@@ -111,10 +111,10 @@
               </p>
               <p class="history-context-meta">
                 {#if a.booking}
-                  <span>Requester: {nameOf(a.booking.requester)}</span>
+                  <span>{t('Requester: {name}', { name: nameOf(a.booking.requester) })}</span>
                   <span class="meta-separator">·</span>
                 {/if}
-                <span>Ended {endedAgo(a.endsAt)}</span>
+                <span>{t('Ended {when}', { when: endedAgo(a.endsAt) })}</span>
               </p>
             </div>
             <div class="history-expanded-actions">
@@ -125,14 +125,14 @@
                     <div class="completion-follow-up">
                       {#if requester}
                         {@render side(
-                          'Requester',
+                          t('Requester'),
                           a.completion.requesterCanSet,
                           a.completion.requester,
                           a.id,
                         )}
                       {/if}
                       {@render side(
-                        'Participants',
+                        t('Participants'),
                         a.completion.canSet && !staffingFailed(a),
                         a.completion.mine,
                         a.id,
@@ -158,7 +158,7 @@
                 </div>
                 {#if a.ratings.length > 0}
                   <p class="community-rating-summary">
-                    {ratingAverage(a)}★ · {a.ratings.length} ratings
+                    {ratingAverage(a)}★ · {plural(a.ratings.length, '{n} rating', '{n} ratings')}
                   </p>
                   <button
                     class="comments-toggle"

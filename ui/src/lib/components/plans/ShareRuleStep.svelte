@@ -37,7 +37,7 @@
 {#if share.methods.includes('lottery')}
   <div class="share-fields">
     <SettingSwitch
-      label="Rotation breaks ties"
+      label={t('Rotation breaks ties')}
       note={t('Whoever missed out at the last hand-out is drawn first.')}
       checked={share.rotation}
       onToggle={() => (share.rotation = !share.rotation)}

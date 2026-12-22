@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { untrack } from 'svelte';
 
@@ -72,7 +72,7 @@
       const found = await withPictures(await listScopes(needle, 200));
       if (current === requestId) scopes = found;
     } catch {
-      if (current === requestId) loadError = 'Could not load channels and communities.';
+      if (current === requestId) loadError = t('Could not load channels and communities.');
     } finally {
       if (current === requestId) loading = false;
     }
@@ -95,7 +95,7 @@
       ? 'channels'
       : activeFilter === 'community'
         ? 'communities'
-        : 'channels or communities',
+        : t('channels or communities'),
   );
 
   const memberLabel = (count: number): string => `${plural(count, '{n} member', '{n} members')}`;
@@ -131,7 +131,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"
           ><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5" /></svg
         >
-        <span class="sr-only">Search {emptyNoun}</span>
+        <span class="sr-only">{t('Search {things}', { things: emptyNoun })}</span>
         <input
           id="scope-discover-search"
           bind:value={query}
@@ -159,7 +159,9 @@
     {:else if loadError}
       <p class="empty-row">{loadError}</p>
     {:else if filtered.length === 0}
-      <p class="empty-row">{query.trim() ? t('No matches.') : `No ${emptyNoun} yet.`}</p>
+      <p class="empty-row">
+        {query.trim() ? t('No matches.') : t('No {things} yet.', { things: emptyNoun })}
+      </p>
     {:else}
       {#if !needle}<p class="discover-label">{t('Most members')}</p>{/if}
       {#each filtered as scope (scope.id)}
@@ -191,7 +193,9 @@
             class:joined={isJoined}
             type="button"
             disabled={isJoined || joining === scope.id}
-            aria-label={isJoined ? `Joined ${scope.handle}` : `Join ${scope.handle}`}
+            aria-label={isJoined
+              ? t('Joined {name}', { name: scope.handle })
+              : t('Join {name}', { name: scope.handle })}
             onclick={() => void join(scope)}
             >{isJoined ? t('Joined') : joining === scope.id ? t('Joining…') : t('Join')}</button
           >
@@ -202,7 +206,7 @@
       <a class="discover-start" href={resolve('/create/channel')} onclick={choose}>
         <span class="scope-icon">+</span>
         <span class="scope-copy">
-          <strong>Start "{query.trim()}" yourself</strong>
+          <strong>{t('Start "{name}" yourself', { name: query.trim() })}</strong>
           <span class="scope-meta">{t('Create a channel or a community')}</span>
         </span>
       </a>

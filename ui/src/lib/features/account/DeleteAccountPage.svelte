@@ -9,9 +9,11 @@
   /** The public "how to delete your account" page both app stores ask for (ADR 0147). It works
    * signed out, since Google Play links to it from the store listing. */
   const steps = [
-    'Open Social Production and sign in.',
-    'Go to Settings › Account.',
-    'Under Delete account, read what goes and what stays, type your name and tap Delete account.',
+    t('Open Social Production and sign in.'),
+    t('Go to Settings › Account.'),
+    t(
+      'Under Delete account, read what goes and what stays, type your name and tap Delete account.',
+    ),
   ];
 </script>
 

@@ -12,14 +12,14 @@ export interface ProjectTypeOption {
 export const PROJECT_TYPES: ProjectTypeOption[] = [
   {
     value: 'productive',
-    label: 'Project',
+    label: t('Project'),
     summary: t(
       'Build or produce something new — e.g. construction, materials, tools, or software from scratch.',
     ),
   },
   {
     value: 'collective-service',
-    label: 'Service',
+    label: t('Service'),
     summary: t(
       'Maintain, update, or operate something already in use — e.g. keep software running, dinner service, shared care.',
     ),

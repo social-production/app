@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import { resultSentence } from '#lib/domain/decided.ts';
   import type { Proposal } from '#lib/domain/governance.ts';
   import { isNetworkVote } from '#lib/domain/board.ts';
@@ -26,7 +26,7 @@
   let { proposal, charter, stage, phaseLabel, newVoter = false }: Props = $props();
 
   const kind = $derived(proposal.kind);
-  const move = $derived(phaseMove(kind, stage, phaseLabel));
+  const move = $derived(phaseMove(kind, t(stage), phaseLabel));
   const why = $derived(
     'Return' in kind
       ? kind.Return.reason
@@ -44,7 +44,7 @@
 
 <div class="vote-sheet">
   {#if proposal.status !== 'Open'}
-    <p class="outcome">{resultSentence(proposal, stage, phaseLabel)}</p>
+    <p class="outcome">{resultSentence(proposal, t(stage), phaseLabel)}</p>
   {/if}
   {#if newVoter && proposal.status === 'Open'}
     <p class="network-vote-line">
@@ -116,16 +116,20 @@
     <!-- App-only (ADR 0040): challenged counts and members still left out. -->
     {#if proposal.added > 0}
       <p class="vote-tally-note">
-        Reopened: a challenge added {plural(proposal.added, '{n} member', '{n} members')} the first count
-        left out.
+        {plural(
+          proposal.added,
+          'Reopened: a challenge added {n} member the first count left out.',
+          'Reopened: a challenge added {n} members the first count left out.',
+        )}
       </p>
     {/if}
     {#if proposal.canChallenge}
       <p class="vote-tally-note">
-        {proposal.missing}
-        {proposal.missing === 1 ? t('member who joined') : t('members who joined')} before this was proposed
-        {proposal.missing === 1 ? "isn't" : "aren't"} counted. Challenge the count in the Participation
-        tab.
+        {plural(
+          proposal.missing,
+          "{n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab.",
+          "{n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab.",
+        )}
       </p>
     {/if}
   </VoteTally>

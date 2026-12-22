@@ -31,7 +31,7 @@ export class FeedbackItemState {
       await this.learnNames();
       this.error = item ? '' : t('This feedback was not found.');
     } catch (e) {
-      this.error = explain(e) || 'Could not load this feedback.';
+      this.error = explain(e) || t('Could not load this feedback.');
     } finally {
       this.loaded = true;
     }
@@ -58,7 +58,7 @@ export class FeedbackItemState {
       await this.learnNames();
       return true;
     } catch (e) {
-      this.error = explain(e) || 'Could not post the comment.';
+      this.error = explain(e) || t('Could not post the comment.');
       return false;
     } finally {
       this.busy = false;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import type { NotificationItem } from '#lib/domain/notifications.ts';
@@ -29,16 +29,16 @@
   const social = $derived(item.subject === 'profile');
   const subject = $derived(
     item.subject === 'account'
-      ? 'Account'
+      ? msg('Account')
       : item.subject === 'thread' || item.projectMode === 'thread'
-        ? 'Thread'
+        ? msg('Thread')
         : item.projectMode === 'post'
-          ? 'Post'
+          ? msg('Post')
           : item.projectMode === 'event'
-            ? 'Event'
+            ? msg('Event')
             : item.projectMode === 'help-request'
-              ? 'Request'
-              : 'Project',
+              ? msg('Request')
+              : t('Project'),
   );
   /** The map pins' and feed cards' symbol and colour for what the notice is about. */
   const kind = $derived<Kind>(

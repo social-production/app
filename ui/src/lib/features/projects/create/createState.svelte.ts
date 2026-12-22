@@ -1,4 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import {
   type Charter,
   type LocationChoice,
@@ -62,19 +62,20 @@ export class CreateState {
   readonly stepId = $derived(this.steps[this.step]?.id ?? 'basics');
   readonly locationLabel = $derived(
     this.intent === 'online'
-      ? 'Online'
+      ? msg('Online')
       : this.intent === 'physical'
-        ? this.place.trim() || 'Physical'
-        : 'Decide later',
+        ? this.place.trim() || msg('Physical')
+        : msg('Decide later'),
   );
   readonly missing = $derived.by(() => {
     if (this.stepId === 'basics') {
-      return [!this.title.trim() && 'Title', !this.description.trim() && 'Description'].filter(
-        (m): m is string => !!m,
-      );
+      return [
+        !this.title.trim() && t('Title'),
+        !this.description.trim() && t('Description'),
+      ].filter((m): m is string => !!m);
     }
     if (this.stepId === 'location' && this.intent === 'physical' && !this.place.trim())
-      return ['Location'];
+      return [t('Location')];
     if (this.stepId === 'scope' && this.scopeNeeded()) return [this.scopeNeeded()];
     return [];
   });

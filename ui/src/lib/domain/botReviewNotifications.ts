@@ -25,7 +25,7 @@ export function botReviewNotifications(
 ): Unread[] {
   return notices.map((n) => {
     const own = n.account === me;
-    const name = names[n.account] ?? 'Unnamed';
+    const name = names[n.account] ?? t('Unnamed');
     const [title, body] = own ? ownCopy(n) : theirCopy(n, name);
     return {
       id: `bot-review:${n.account}:${n.kind}:${n.at}`,
@@ -56,13 +56,13 @@ export function ownCopy(n: BotNotice): [string, string] {
   if (n.kind === 'upheld') {
     const from = shortDate(Math.floor((n.reReviewFrom ?? n.at) / 1000));
     return [
-      'A review found this account is a bot',
+      t('A review found this account is a bot'),
       t('The account is now read-only. You can ask for one re-review from {from}.', { from }),
     ];
   }
   return [
-    'The bot review cleared your account',
-    'Members agreed this account belongs to a real person.',
+    t('The bot review cleared your account'),
+    t('Members agreed this account belongs to a real person.'),
   ];
 }
 

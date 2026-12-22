@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { FeedSort, FeedWindow, ProjectCard, Stance } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { feed, setSignal, type FeedQuery } from '#lib/services/projects.ts';
@@ -67,7 +68,7 @@ export class FeedState {
   /** Guests see web's sign-in notice (requireViewer); the strip rolls back. */
   async signal(card: ProjectCard, next: Stance | null): Promise<void> {
     if (!requireViewer('Sign in to support this project.')) {
-      throw new Error('Sign in to support this project.');
+      throw new Error(t('Sign in to support this project.'));
     }
     await setSignal(card.id, next);
   }

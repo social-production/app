@@ -156,7 +156,7 @@ export class CallSession {
       await this.ensureMedia();
     } catch {
       // Nothing rang, so this isn't a missed call; leave no call line in the chat.
-      this.reset('ended', 'Microphone unavailable. Allow microphone access to call.', false);
+      this.reset('ended', t('Microphone unavailable. Allow microphone access to call.'), false);
       return;
     }
     if (attempt !== this.attempt) return;
@@ -179,7 +179,7 @@ export class CallSession {
     };
     this.timers.push(
       setTimeout(giveUp('unavailable', null), RING_ACK_MS),
-      setTimeout(giveUp('ended', 'No answer'), NO_ANSWER_MS),
+      setTimeout(giveUp('ended', t('No answer')), NO_ANSWER_MS),
     );
   }
 
@@ -189,7 +189,7 @@ export class CallSession {
       await this.ensureMedia();
     } catch {
       this.send('reject');
-      this.reset('ended', 'Microphone unavailable');
+      this.reset('ended', t('Microphone unavailable'));
       return;
     }
     this.patch({ connecting: true });

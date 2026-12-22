@@ -4,7 +4,7 @@
  * governance zome's proposals and plans, as web-backend's `_build_project_history` builds it
  * from its request tables.
  */
-import { t, plural } from '#lib/i18n/index.ts';
+import { plural, t } from '#lib/i18n/index.ts';
 import { APPROVAL_PERCENT, type Proposal, type VoteChoice } from './governance.ts';
 import type { PlanKind, PlanView } from './plans.ts';
 
@@ -113,19 +113,19 @@ export function yesStillNeeded(e: HistoryEntry, percent = APPROVAL_PERCENT): num
 
 /** web's DecisionHistoryCard `requirementLabel`. */
 export function requirementLabel(e: HistoryEntry): string {
-  if (e.status !== 'open') return `${APPROVAL_PERCENT}% approval needed`;
+  if (e.status !== 'open') return t('{percent}% approval needed', { percent: APPROVAL_PERCENT });
   const needed = yesStillNeeded(e) ?? 0;
   const left = Math.max(e.population - e.yes - e.no, 0);
   const need = needed > 0 ? t('Needs {n} more yes', { n: needed }) : t('Enough yes votes so far');
   const waiting =
-    left > 0 ? ` · ${plural(left, '{n} person has', '{n} people have')} not voted` : '';
-  return `${need} (${APPROVAL_PERCENT}% approval)${waiting}`;
+    left > 0 ? ` · ${plural(left, '{n} person has not voted', '{n} people have not voted')}` : '';
+  return `${need} (${t('{percent}% approval', { percent: APPROVAL_PERCENT })})${waiting}`;
 }
 
 /** web's DecisionHistoryCard `statusLabel`. */
 export function statusLabel(status: HistoryStatus): string {
-  if (status === 'approved') return 'Approved';
-  return status === 'rejected' ? 'Rejected' : 'Active';
+  if (status === 'approved') return t('Approved');
+  return status === 'rejected' ? t('Rejected') : t('Active');
 }
 
 /** When a decided proposal took effect (its close), else when it was made. */

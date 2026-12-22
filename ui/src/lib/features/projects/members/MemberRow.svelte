@@ -43,7 +43,7 @@
       <button
         type="button"
         class="member-dots"
-        aria-label={`More for ${name}`}
+        aria-label={t('More for {name}', { name })}
         aria-haspopup="menu"
         aria-expanded={open}
         disabled={busy}

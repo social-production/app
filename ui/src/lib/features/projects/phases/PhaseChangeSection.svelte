@@ -39,7 +39,7 @@
   const how = $derived(
     project?.governance === 'organizer_controlled'
       ? t('Organizers decide; members are notified.')
-      : 'Members vote. Proposing counts as your Yes.',
+      : t('Members vote. Proposing counts as your Yes.'),
   );
 
   // web's embedInToolbar: the menu goes into the phase toolbar's end slot, or straight into the
@@ -96,11 +96,11 @@
           locked ||
           (closing
             ? event
-              ? `Ends the event and keeps its record. ${how}`
-              : 'Ends the work here. Members vote on it.'
+              ? `${t('Ends the event and keeps its record.')} ${how}`
+              : t('Ends the work here. Members vote on it.')
             : event
               ? how
-              : 'Members vote to move on. Proposing counts as your Yes.'),
+              : t('Members vote to move on. Proposing counts as your Yes.')),
         disabled: !allowed,
         danger: closing,
       });
@@ -111,7 +111,9 @@
         label: t('Convert to a new proposal'),
         detail: phaseVoteOpen
           ? lockReason()
-          : 'Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it.',
+          : t(
+              'Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it.',
+            ),
         disabled: phaseVoteOpen || detail.saving,
         danger: true,
         convert: true,
@@ -123,8 +125,8 @@
         detail: phaseVoteOpen
           ? lockReason()
           : event
-            ? `Go back and rework the plan. ${how}`
-            : 'Members vote to go back and rework the plans.',
+            ? `${t('Go back and rework the plan.')} ${how}`
+            : t('Members vote to go back and rework the plans.'),
         disabled: phaseVoteOpen || detail.saving,
         to: phase.id,
       });

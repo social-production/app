@@ -23,8 +23,10 @@ const day = (micros: number) => shortDate(micros / 1000);
 
 function saidNo(r: LinkRequest): string {
   const no = [r.thisSide, r.otherSide].find((s: LinkSide) => s.half?.status === 'Rejected');
-  if (!no) return 'not decided';
-  return `${no === r.thisSide ? 'this project' : no.projectTitle} said no`;
+  if (!no) return t('not decided');
+  return no === r.thisSide
+    ? t('this project said no')
+    : t('{name} said no', { name: no.projectTitle });
 }
 
 export function pastRows(links: ProjectLink[], votes: LinkRequest[]): PastRow[] {
@@ -37,7 +39,7 @@ export function pastRows(links: ProjectLink[], votes: LinkRequest[]): PastRow[] 
       title: link.create.target.title,
       targetId: link.create.target.id,
       meta: sever ? `${t('Link ended')} · ${day(at)} · ${t('both sides voted')}` : t('Link ended'),
-      tag: 'Ended',
+      tag: t('Ended'),
       link,
       request: null,
       at,
@@ -51,7 +53,7 @@ export function pastRows(links: ProjectLink[], votes: LinkRequest[]): PastRow[] 
       title: v.target.title,
       targetId: v.target.id,
       meta: `${v.sever ? t('Vote to end the link') : t('Link vote')} · ${day(v.createdAt)} · ${saidNo(v)}`,
-      tag: v.sever ? 'Kept' : t('Not linked'),
+      tag: v.sever ? t('Kept') : t('Not linked'),
       link: null,
       request: v,
       at: v.createdAt,

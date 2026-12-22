@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import type { VoteChoice } from '#lib/domain/governance.ts';
   import {
     allCriteriaRated,
@@ -61,7 +62,7 @@
   const tied = $derived(plan.leader === 'Tied');
   const voteOpen = $derived(plan.tally.status === 'Open' && !plan.tally.myVote);
   const actionChip = $derived(
-    !canVote ? null : !allCriteriaRated(plan.criteria) ? 'Assess' : voteOpen ? 'Vote' : null,
+    !canVote ? null : !allCriteriaRated(plan.criteria) ? t('Assess') : voteOpen ? t('Vote') : null,
   );
   const votes = $derived(plan.tally.yes + plan.tally.no);
   const approval = $derived(votes === 0 ? 0 : Math.round((plan.tally.yes / votes) * 100));
@@ -101,7 +102,9 @@
     <span class="plan-meter" aria-hidden="true"><i style:width={`${approval}%`}></i></span>
     <span class="plan-footer-meta">
       <span>
-        {approvalLine(plan.tally)}{plan.average !== null ? ` · Avg ${plan.average.toFixed(1)}` : ''}
+        {approvalLine(plan.tally)}{plan.average !== null
+          ? ` · ${t('Avg {n}', { n: plan.average.toFixed(1) })}`
+          : ''}
       </span>
       <span>{authorName} · {relativeCompact(plan.createdAt)}</span>
     </span>

@@ -34,9 +34,9 @@
   });
 
   const tabs: { value: Tab; label: string }[] = [
-    { value: 'network', label: 'Network' },
-    { value: 'device', label: 'This device' },
-    { value: 'help', label: 'Help' },
+    { value: 'network', label: t('Network') },
+    { value: 'device', label: t('This device') },
+    { value: 'help', label: t('Help') },
   ];
 </script>
 

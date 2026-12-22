@@ -1,6 +1,7 @@
 import { t } from '#lib/i18n/index.ts';
 import type { ProposalKind } from '#lib/domain/governance.ts';
 import type { Person } from '#lib/domain/people.ts';
+import { stageName } from '#lib/domain/phaseCopy.ts';
 import type { Project } from '#lib/domain/projects.ts';
 import { activityAddedNotice, phaseVoteNotice } from '#lib/services/pushNotices.ts';
 
@@ -10,14 +11,13 @@ export function tellMembers(
     id: string;
     project?: Project | undefined;
     members: Person[];
-    phaseLabel: (id: string) => string;
   },
   kind: ProposalKind,
 ): void {
   if (!('Phase' in kind) || !d.project) return;
   const title = d.project.charter?.title ?? t('A project');
   const to = d.members.map((m) => m.agent);
-  void phaseVoteNotice(to, d.id, title, d.phaseLabel(kind.Phase.to));
+  void phaseVoteNotice(to, d.id, title, stageName(d.project, kind.Phase.to));
 }
 
 /** A new activity tells the other members (ADR 0108). Best effort. */

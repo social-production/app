@@ -47,7 +47,7 @@
   );
   const loading = $derived(plans === undefined);
   // web's wording differs between projects and events only in that word.
-  const noun = $derived(charter.mode === 'event' ? 'event' : 'project');
+
   const active = $derived(entries.filter((e) => e.status === 'open'));
   const resolved = $derived(entries.filter((e) => e.status !== 'open'));
 
@@ -88,7 +88,7 @@
     </h2>
     {#if resolved.length === 0}
       <p class="links-quiet">
-        {#if loading}Loading {noun} history…{:else}No {noun} decisions yet.{/if}
+        {#if loading}{t('Loading history…')}{:else}{t('No decisions yet.')}{/if}
       </p>
     {:else}
       <div class="history-list decided">

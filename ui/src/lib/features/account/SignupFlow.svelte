@@ -110,7 +110,7 @@
     <p class="field-label">{t('Check your phrase')}</p>
     {#each positions as position, i (position)}
       <label>
-        <span class="field-label">Word #{position + 1}</span>
+        <span class="field-label">{t('Word #{n}', { n: position + 1 })}</span>
         <input
           bind:value={answers[i]}
           autocapitalize="none"

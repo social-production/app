@@ -171,7 +171,7 @@
         />
       </svg>
       <div class="composer-context-text"><strong>{t('Edit message')}</strong></div>
-      {@render cancel('Cancel edit', () => {
+      {@render cancel(t('Cancel edit'), () => {
         draft = '';
         p.onCancelEdit?.();
       })}
@@ -191,7 +191,7 @@
         <strong>{t('Reply to {name}', { name: p.replyTarget.authorName })}</strong>
         <p>{p.replyTarget.body}</p>
       </div>
-      {@render cancel('Cancel reply', p.onCancelReply)}
+      {@render cancel(t('Cancel reply'), p.onCancelReply)}
     </div>
   {/if}
   {#if p.attachments && files.items.length > 0}

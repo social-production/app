@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import type { ChatLine } from '#lib/domain/chat.ts';
 
   import { callLineText, formatMessageTime } from './chatFormat.ts';
@@ -20,7 +21,7 @@
   </div>
 {:else}
   <div id={`comment-${message.id}`} class="call-line system-line">
-    <span>{message.authorName} left the group.</span>
+    <span>{t('{name} left the group.', { name: message.authorName })}</span>
     <span class="message-time">{formatMessageTime(message.createdAt)}</span>
   </div>
 {/if}

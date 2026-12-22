@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import {
     ACCOUNT_MOVED,
     cancelLogIn,
@@ -33,10 +33,10 @@
   const valid = $derived(phraseIsValid(words));
   const hint = $derived.by(() => {
     const unknown = firstInvalidWord(words);
-    if (unknown) return `${unknown} isn't in the word list — check its spelling.`;
+    if (unknown) return t("{word} isn't in the word list — check its spelling.", { word: unknown });
     if (words.length < 24)
-      return `${24 - words.length} more word${words.length === 23 ? '' : 's'} needed.`;
-    if (words.length > 24) return `That's ${words.length} words; a phrase has 24.`;
+      return plural(24 - words.length, '{n} more word needed.', '{n} more words needed.');
+    if (words.length > 24) return t("That's {n} words; a phrase has 24.", { n: words.length });
     if (!valid)
       return t('All words are real, but they are not a valid phrase — check their order.');
     return t('Looks right.');
@@ -78,7 +78,7 @@
       <span class="field-label">{t('Recovery phrase')}</span>
       <textarea bind:value={text} rows="5" autocapitalize="none" spellcheck="false"></textarea>
     </label>
-    <p class="helper-text">{words.length}/24 words · {hint}</p>
+    <p class="helper-text">{t('{n}/24 words', { n: words.length })} · {hint}</p>
     {#if needsAgreement}
       <div class="stack" data-step="agree">
         <p class="field-label">{t('Community agreement')}</p>

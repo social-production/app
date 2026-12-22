@@ -90,8 +90,8 @@
           value={kind}
           ariaLabel={t('What happened')}
           options={[
-            { value: 'pay', label: 'A payment came in' },
-            { value: 'refund', label: 'We paid a refund' },
+            { value: 'pay', label: t('A payment came in') },
+            { value: 'refund', label: t('We paid a refund') },
           ]}
           onChange={(v) => (kind = v)}
         />

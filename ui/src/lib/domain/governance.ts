@@ -1,6 +1,6 @@
 /** Mirrors the project DNA's governance zome (Proposal → Vote → Outcome, ADR 0033). */
 
-import { t } from '#lib/i18n/index.ts';
+import { locale, t } from '#lib/i18n/index.ts';
 import type { Place } from './places.ts';
 
 export type VoteChoice = 'Yes' | 'No' | 'Neutral';
@@ -117,20 +117,27 @@ export function outcomeSentence(
   if ('RemoveMember' in kind) return t('If this passes, this member is removed.');
   if ('RequestSettings' in kind) return t('If this passes, the request settings change.');
   if ('Software' in kind) return t('If this passes, this change is applied.');
-  if ('Phase' in kind) return `If this passes, this moves from ${from} to ${to(kind.Phase.to)}.`;
-  if ('Return' in kind) return `If this passes, this moves from ${from} to ${to(kind.Return.to)}.`;
+  if ('Phase' in kind)
+    return t('If this passes, this moves from {from} to {to}.', {
+      from: t(from),
+      to: t(to(kind.Phase.to)),
+    });
+  if ('Return' in kind)
+    return t('If this passes, this moves from {from} to {to}.', {
+      from: t(from),
+      to: t(to(kind.Return.to)),
+    });
   if ('Convert' in kind)
     return t('If this passes, this closes and its work continues as a new proposal.');
   if (pinsOnly(kind)) return t('If this passes, the pinned items change.');
   const e = kind.Edit;
   const names = [
-    e.title !== null && 'title',
-    e.description !== null && 'description',
-    e.location !== null && 'location',
+    e.title !== null && t('title'),
+    e.description !== null && t('description'),
+    e.location !== null && t('location'),
   ].filter((n): n is string => !!n);
-  const list =
-    names.length > 1
-      ? `${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}`
-      : (names[0] ?? 'details');
-  return `If this passes, the ${list} ${names.length > 1 ? 'change' : 'changes'}. Everything else stays as it is.`;
+  const list = new Intl.ListFormat(locale()).format(names) || t('details');
+  return names.length > 1
+    ? t('If this passes, the {list} change. Everything else stays as it is.', { list })
+    : t('If this passes, the {list} changes. Everything else stays as it is.', { list });
 }

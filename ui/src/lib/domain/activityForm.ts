@@ -121,18 +121,18 @@ export function activityQuickPicks(
     plan && quickPick({ id, sourceLabel, label: plan.location ?? '', place: plan.place ?? null });
   if (mode === 'event') {
     return dedupeQuickPicks([
-      quickPick({ id: 'event-initial', sourceLabel: 'Event location', ...own }),
-      pick('event-plan', 'Plan location', leading(['Event'])),
+      quickPick({ id: 'event-initial', sourceLabel: t('Event location'), ...own }),
+      pick('event-plan', t('Plan location'), leading(['Event'])),
     ]);
   }
   return dedupeQuickPicks([
-    quickPick({ id: 'project-initial', sourceLabel: 'Project location', ...own }),
+    quickPick({ id: 'project-initial', sourceLabel: t('Project location'), ...own }),
     pick(
       'production-plan',
       mode === 'productive' ? t('Production plan') : t('Plan location'),
       leading(['Production', 'Organisation', 'Access']),
     ),
-    pick('distribution-plan', 'Distribution plan', leading(['Distribution'])),
+    pick('distribution-plan', t('Distribution plan'), leading(['Distribution'])),
   ]);
 }
 

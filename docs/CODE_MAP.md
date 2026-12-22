@@ -43,7 +43,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 
 | …this | Go to |
 |---|---|
-| A word or sentence on screen | Search for the English text in `ui/src`; it's inside `t('…')`. Add the Russian in `ui/src/lib/i18n/ru/` (newest part file). |
+| A word or sentence on screen | Find it in `docs/STRINGS.md`, which names the file. Change it inside `t('…')`, `plural()` or `msg()`, add the Russian in `ui/src/lib/i18n/ru/` (newest part file), then run `node scripts/strings.mjs` (CI checks the list; ADR 0164). |
 | How a feed card looks | `ui/src/lib/components/cards/` (`ProjectCard`, `EventCard`, `HelpRequestCard`, `ThreadCard`, `PersonalPostCard`, …) |
 | What the home feed shows | `features/projects/feed/` (`homeFeedState`, `FeedFilterBar`); the index it reads is `services/archive` |
 | A project or event page | `features/projects/detail/ProjectDetail.svelte` and its tabs in the same folder |

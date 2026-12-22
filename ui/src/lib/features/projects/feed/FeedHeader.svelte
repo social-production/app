@@ -42,7 +42,7 @@
   ];
   const radiusLabel = $derived(
     radiusPresetOptions.find((o) => o.value === feed.region.radius)?.label ??
-      `${feed.region.radius} km`,
+      t('{n} km', { n: feed.region.radius }),
   );
   const scopeLabel = $derived(
     scopes.find((s) => s.value === feed.shownScope)?.label ?? t('Global'),

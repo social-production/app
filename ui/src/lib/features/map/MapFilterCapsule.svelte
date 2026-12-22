@@ -36,12 +36,14 @@
   );
   const distance = $derived(
     s.radiusKm === 'global'
-      ? 'Global'
+      ? t('Global')
       : Number.isFinite(Number(s.radiusKm))
-        ? `${Math.round(Number(s.radiusKm))} km`
+        ? t('{n} km', { n: Math.round(Number(s.radiusKm)) })
         : s.radiusKm,
   );
-  const where = $derived(shortPlace(s.place.displayLabel.trim()).split(',')[0] || 'Pick a place');
+  const where = $derived(
+    shortPlace(s.place.displayLabel.trim()).split(',')[0] || t('Pick a place'),
+  );
   const events = [
     { value: 'upcoming', label: t('Upcoming') },
     { value: 'past', label: t('Include past') },
@@ -84,7 +86,7 @@
     <button
       aria-haspopup="dialog"
       aria-expanded={placeOpen}
-      aria-label={`Search place. ${where}, ${distance}`}
+      aria-label={`${t('Search place')}. ${where}, ${distance}`}
       class="capsule-place"
       type="button"
       onclick={() => (placeOpen = true)}

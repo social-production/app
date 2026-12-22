@@ -141,7 +141,7 @@
           onJump(message.replyToId);
         }}
       >
-        <strong>{message.replyAuthor || 'Message'}</strong>
+        <strong>{message.replyAuthor || t('Message')}</strong>
         <span>{message.replyPreview || ''}</span>
       </button>
     {/if}
@@ -175,7 +175,7 @@
           <button
             class="photo-button"
             type="button"
-            aria-label={`View ${photo.name}`}
+            aria-label={t('View {name}', { name: photo.name })}
             onclick={(event) => void viewPhoto(photo, event)}
           >
             <img

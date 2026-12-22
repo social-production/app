@@ -9,7 +9,7 @@
     ariaLabel?: string;
   }
 
-  let { value, onChange, options, ariaLabel = 'Distance' }: Props = $props();
+  let { value, onChange, options, ariaLabel = t('Distance') }: Props = $props();
 
   const custom = $derived(!options.some((o) => o.value === value));
   let draft = $state('');

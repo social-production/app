@@ -94,7 +94,7 @@
   let replying = $state<{ id: string; author: string } | null>(null);
   // Names may arrive after Reply is pressed.
   const answering = $derived(replying ?? parent);
-  const replyName = $derived(answering ? (names[answering.author] ?? 'Unnamed') : '');
+  const replyName = $derived(answering ? (names[answering.author] ?? t('Unnamed')) : '');
   let focus = $state(0);
   let picks = $state<PhotoPick[]>([]);
   let problem = $state('');
@@ -146,7 +146,7 @@
   }
 
   function startReply(id: string, author: string): void {
-    if (!signedIn) return onSignIn('Sign in to reply.');
+    if (!signedIn) return onSignIn(t('Sign in to reply.'));
     if (editing) onCancelEdit?.();
     replying = { id, author };
     focus++;
@@ -238,7 +238,7 @@
     {#each sorted as comment (comment.id)}
       <FoldedLine
         folded={!!blocked?.has(comment.author)}
-        label="1 comment from someone you blocked"
+        label={t('1 comment from someone you blocked')}
       >
         <DiscussionComment
           {comment}

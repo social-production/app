@@ -71,7 +71,7 @@
       bind:value={draft}
       autocomplete="off"
       aria-label={t('Restricted key')}
-      placeholder="rk_live_…"
+      placeholder={t('rk_live_…')}
       spellcheck="false"
       type="password"
     />

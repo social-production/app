@@ -1,4 +1,4 @@
-import { locale } from '#lib/i18n/index.ts';
+import { locale, t } from '#lib/i18n/index.ts';
 import { signupTone, type Activity } from './activities.ts';
 import { localNow } from './activityForm.ts';
 import { wall } from './zone.ts';
@@ -54,7 +54,14 @@ function bars(iso: string, activities: Activity[], now: number, toneOf?: ToneOf)
       const end = Math.max((to.getTime() - dayStart.getTime()) / 60_000, start + 30);
       const ended = !a.rolesOpen || a.endsAt / 1000 <= now;
       const tone: DayBar['tone'] = ended ? 'muted' : (toneOf?.(a) ?? TONE[signupTone(a)]);
-      return { a, start, end, tone, label: `${time(from)} to ${time(to)}`, col: 0 };
+      return {
+        a,
+        start,
+        end,
+        tone,
+        label: t('{from} to {to}', { from: time(from), to: time(to) }),
+        col: 0,
+      };
     })
     .sort((x, y) => x.start - y.start);
   const colEnds: number[] = [];

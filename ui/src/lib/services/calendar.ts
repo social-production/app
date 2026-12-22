@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { CalItem } from '#lib/domain/myCalendar.ts';
 import { nearKindOk, type NearSettings } from '#lib/domain/nearSettings.ts';
 import { scopeTag } from '#lib/domain/scopes.ts';
@@ -31,7 +32,7 @@ export async function nearMe(
         id: `near:${m.id}`,
         kind: 'near',
         title: m.title,
-        kicker: `Near you · ${km} km`,
+        kicker: `${t('Near you')} · ${t('{n} km', { n: km })}`,
         line: m.parentTitle ?? m.displayLabel,
         startsAt: Date.parse(m.scheduledAt),
         endsAt: m.endsAt ? Date.parse(m.endsAt) : null,
@@ -72,7 +73,7 @@ export async function fromMyScopes(): Promise<CalItem[]> {
   const { items } = await feed({ sort: 'recent', window: 'all', q: '', offset: 0, tag, limit: 80 });
   return items.flatMap((card) => {
     const name = card.tags.map((x) => tags.get(x)).find(Boolean);
-    const item = cardItem(card, name ? `In ${name}` : 'In your channels');
+    const item = cardItem(card, name ? t('In {name}', { name }) : t('In your channels'));
     return item ? [item] : [];
   });
 }

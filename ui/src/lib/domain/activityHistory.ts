@@ -30,8 +30,11 @@ export function requesterSide(a: Activity): Side | null {
 function sideText(c: Side): string {
   if (c.eligible === 0) return t('No eligible people are assigned on this side yet.');
   const pending = Math.max(0, c.eligible - c.completed - c.uncompleted);
-  const parts = [`${c.completed}/${c.eligible} completed`, `${c.uncompleted} uncompleted`];
-  if (pending > 0) parts.push(`${pending} pending`);
+  const parts = [
+    t('{n}/{total} completed', { n: c.completed, total: c.eligible }),
+    t('{n} uncompleted', { n: c.uncompleted }),
+  ];
+  if (pending > 0) parts.push(t('{n} pending', { n: pending }));
   return parts.join(' · ');
 }
 
@@ -123,10 +126,10 @@ export const needsFollowUp = (a: Activity): boolean => owesCheckIn(a) || a.canRa
 /** web's `formatRelativeTime`: "5m ago", "3h ago", "2d ago", then the date. */
 export function endedAgo(micros: number, now = Date.now()): string {
   const minutes = Math.round((now - micros / 1000) / 60_000);
-  if (minutes < 60) return `${Math.max(minutes, 1)}m ago`;
+  if (minutes < 60) return t('{n}m ago', { n: Math.max(minutes, 1) });
   const hours = Math.round(minutes / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return t('{n}h ago', { n: hours });
   const days = Math.round(hours / 24);
-  if (days < 7) return `${days}d ago`;
+  if (days < 7) return t('{n}d ago', { n: days });
   return new Date(micros / 1000).toLocaleDateString(locale(), inZone({}));
 }

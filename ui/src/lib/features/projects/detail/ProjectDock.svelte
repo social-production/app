@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { canVoteOn } from '#lib/domain/board.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
@@ -125,7 +125,7 @@
     {/if}
     {#if project.amMember}<DetailShare {detail} />{/if}
     <DockMore
-      noun={isEvent(charter.mode) ? 'event' : 'project'}
+      noun={isEvent(charter.mode) ? msg('event') : msg('project')}
       member={project.amMember}
       canEdit={project.amMember && detail.canPropose}
       {onEdit}

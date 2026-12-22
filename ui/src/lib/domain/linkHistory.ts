@@ -1,4 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 /**
  * Link create and sever votes in the History tab (web-backend's
  * `build_link_decision_history_entries`). Each becomes a generic-shaped proposal, as software
@@ -24,7 +24,7 @@ function proposalOf(r: LinkRequest): Proposal | null {
     // web's `historyEntryToVoteItem` for `payload.type === 'link'`.
     kind: {
       Software: {
-        label: r.sever ? 'Sever' : 'Link',
+        label: r.sever ? t('Sever') : msg('Link'),
         title: r.target.title,
         description: `${sideLine(r.thisSide)} · ${sideLine(r.otherSide)}`,
         reason: r.summary,

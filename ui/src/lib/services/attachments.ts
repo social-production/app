@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { ChatAttachment } from '#lib/domain/chat.ts';
 import { callCell, conversationCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
@@ -57,7 +58,7 @@ async function blob(parts: Parts, a: ChatAttachment): Promise<Blob> {
   const read: Uint8Array[] = [];
   for (const id of a.chunks) {
     const part = await parts.get(stringToHash(id));
-    if (!part) throw new Error('This file is still on its way. Try again in a moment.');
+    if (!part) throw new Error(t('This file is still on its way. Try again in a moment.'));
     read.push(part);
   }
   return new Blob(read as BlobPart[], { type: a.mime });

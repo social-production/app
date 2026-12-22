@@ -140,7 +140,7 @@
           />
         </label>
       </div>
-      <p class="zone-note">{zone} time. Everyone sees it in their own.</p>
+      <p class="zone-note">{t('{zone} time. Everyone sees it in their own.', { zone })}</p>
     </div>
   {:else if s.stepId === 'scope'}
     <div class="form-stack">
@@ -174,7 +174,9 @@
       </button>
       <button class="overview-row" type="button" onclick={() => (s.step = 4)}>
         <strong>{t('Roles')}</strong>
-        <span>{s.namedRoles.map((r) => r.label).join(', ') || 'None yet'}</span><em>{t('Edit')}</em>
+        <span>{s.namedRoles.map((r) => r.label).join(', ') || t('None yet')}</span><em
+          >{t('Edit')}</em
+        >
       </button>
       {#if s.allProblems.length > 0}
         <ul class="status-message-list">

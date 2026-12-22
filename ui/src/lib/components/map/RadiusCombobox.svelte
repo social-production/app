@@ -22,7 +22,7 @@
   let {
     value,
     onChange,
-    ariaLabel = 'Search radius',
+    ariaLabel = t('Search radius'),
     options = [],
     compact = false,
   }: Props = $props();
@@ -32,7 +32,7 @@
   const display = $derived.by(() => {
     if (value === 'global') return t('Global');
     const parsed = Number(value);
-    return Number.isFinite(parsed) ? `${Math.round(parsed)} km` : value;
+    return Number.isFinite(parsed) ? t('{n} km', { n: Math.round(parsed) }) : value;
   });
 </script>
 

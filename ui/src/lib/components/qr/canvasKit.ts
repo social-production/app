@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /** Small canvas helpers for the QR share cards (Owner Notes, 2026-11-24): images drawn like
  * CSS `object-fit: cover`, rounded boxes and text wrapped to a width. */
 
@@ -118,7 +120,7 @@ export function canvasOf(w: number, h: number): [HTMLCanvasElement, CanvasRender
   canvas.width = w;
   canvas.height = h;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('This browser cannot draw images.');
+  if (!ctx) throw new Error(t('This browser cannot draw images.'));
   ctx.textBaseline = 'alphabetic';
   return [canvas, ctx];
 }

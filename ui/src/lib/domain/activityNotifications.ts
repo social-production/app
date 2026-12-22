@@ -29,7 +29,7 @@ export function activityNotifications(
         kind: 'prj-activity',
         actor: a.author,
         title: p.title,
-        body: `${a.title} was added.`,
+        body: t('{title} was added.', { title: a.title }),
         target,
         createdAt: a.createdAt,
       });
@@ -71,7 +71,7 @@ function roleNotifications(
       id: `declined:${d.id}`,
       kind: 'prj-role-suggest',
       actor: d.person,
-      title: `${role.label} suggestion declined`,
+      title: t('{role} suggestion declined', { role: role.label }),
       body: t('The person you suggested declined this role.'),
       target,
       createdAt: d.at,
@@ -86,7 +86,11 @@ function roleNotifications(
       kind: 'prj-role-taken',
       actor: agent,
       title: a.title,
-      body: `${names[agent] ?? 'Someone'} took the "${role.label}" role in ${a.title}.`,
+      body: t('{name} took the "{role}" role in {title}.', {
+        name: names[agent] ?? t('Someone'),
+        role: role.label,
+        title: a.title,
+      }),
       target,
       createdAt: role.takenAt[i] ?? a.createdAt,
     });

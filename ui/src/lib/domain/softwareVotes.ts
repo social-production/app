@@ -4,7 +4,7 @@
  * (web-backend's `build_software_history_entries`). Each becomes a `Software` proposal, so the
  * existing vote sheet and History cards show it and cast its vote.
  */
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import type { Proposal, SoftwareVote } from './governance.ts';
 import type { HistoryEntry, HistoryStatus } from './history.ts';
 import {
@@ -59,8 +59,8 @@ export function softwareDockVotes(g: SoftwareGovernance | null, names: Names): P
       proposalOf(c.id, c.author, c.createdAt, c.tally, {
         label: t('Merge capability'),
         title: c.grant
-          ? t('Let {name} merge?', { name: names[c.agent] ?? 'member' })
-          : t('Stop {name} merging?', { name: names[c.agent] ?? 'member' }),
+          ? t('Let {name} merge?', { name: names[c.agent] ?? t('member') })
+          : t('Stop {name} merging?', { name: names[c.agent] ?? t('member') }),
         description: '',
         reason: '',
       }),
@@ -69,7 +69,7 @@ export function softwareDockVotes(g: SoftwareGovernance | null, names: Names): P
     .filter((r) => open(r.tally))
     .map((r) =>
       proposalOf(r.id, r.author, r.createdAt, r.tally, {
-        label: 'Repository',
+        label: msg('Repository'),
         title: r.repositoryUrl,
         description: '',
         reason: r.reason,
@@ -128,20 +128,20 @@ export function softwareHistory(g: SoftwareGovernance | null, names: Names): His
   const capability = g.capabilityRequests.map((c) => {
     const p = proposalOf(c.id, c.author, c.createdAt, c.tally, {
       label: t('Merge capability'),
-      title: names[c.agent] ?? 'unknown',
+      title: names[c.agent] ?? t('unknown'),
       description: '',
       reason: actionLabel(c.grant),
     });
-    return entry(p, 'Merge capability change', statusOf(c.tally));
+    return entry(p, t('Merge capability change'), statusOf(c.tally));
   });
   const repository = g.repositoryRequests.map((r) => {
     const p = proposalOf(r.id, r.author, r.createdAt, r.tally, {
-      label: 'Repository',
+      label: msg('Repository'),
       title: r.repositoryUrl,
       description: r.previousRepositoryUrl,
       reason: r.reason,
     });
-    return entry(p, 'Repository replacement', statusOf(r.tally));
+    return entry(p, t('Repository replacement'), statusOf(r.tally));
   });
   return [...g.pullRequests.map(prEntry), ...capability, ...repository];
 }

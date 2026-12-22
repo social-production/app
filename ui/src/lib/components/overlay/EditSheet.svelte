@@ -41,8 +41,8 @@
 
   let {
     open,
-    sheetTitle = 'Propose Edit',
-    submitLabel = 'Propose Edit',
+    sheetTitle = t('Propose Edit'),
+    submitLabel = t('Propose Edit'),
     appliesDirectly = false,
     charter,
     pending,
@@ -60,7 +60,7 @@
   const before = $derived(charterDraft(charter));
   const intent = $derived<LocationChoice>(location.mode === 'online' ? 'online' : 'physical');
   const missing = $derived(
-    [!title.trim() && 'Title', !description.trim() && 'Description'].filter(
+    [!title.trim() && t('Title'), !description.trim() && t('Description')].filter(
       (m): m is string => !!m,
     ),
   );

@@ -81,29 +81,31 @@
     { value: 'top', label: t('Top') },
     { value: 'oldest', label: t('Oldest') },
   ];
+  const nobodyYet = (who: string, comments: boolean): string =>
+    comments
+      ? t('When {name} comments, it shows here.', { name: who })
+      : t('When {name} posts or starts something, it shows here.', { name: who });
+  const unnamedYet = (comments: boolean): string =>
+    comments
+      ? t('When they comment, it shows here.')
+      : t('When they post or start something, it shows here.');
   // Each tab's empty line (Scope Filters mockups §2), naming the person.
   const empty = $derived.by(() => {
-    const who = own ? 'you' : name || 'they';
+    const comments = tab === 'comments';
     const kinds = {
-      all: 'posts or projects',
-      posts: 'posts',
-      comments: 'comments',
-      projects: 'projects',
+      all: t('posts or projects'),
+      posts: t('posts'),
+      comments: t('comments'),
+      projects: t('projects'),
     };
     const noun = kinds[tab];
     return {
       title: t('No {noun} yet', { noun: t(noun) }),
       text: own
-        ? `What you share shows up here.`
-        : `When ${who} ${
-            who === 'they'
-              ? tab === 'comments'
-                ? 'comment'
-                : 'post or start something'
-              : tab === 'comments'
-                ? 'comments'
-                : 'posts or starts something'
-          }, it shows here.`,
+        ? t('What you share shows up here.')
+        : name
+          ? nobodyYet(name, comments)
+          : unnamedYet(comments),
     };
   });
   // ADR 0112: someone who keeps their posts to followers.

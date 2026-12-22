@@ -79,11 +79,12 @@
   }
 
   const PROBLEMS: Record<CameraProblem | 'unread', string> = {
-    refused:
+    refused: t(
       "Camera access was refused. Allow it in your browser's settings, or read a code from a photo.",
-    missing: 'No camera here. Read a code from a photo instead.',
-    failed: "The camera didn't start. Try again, or read a code from a photo.",
-    unread: 'No QR code was found in that photo.',
+    ),
+    missing: t('No camera here. Read a code from a photo instead.'),
+    failed: t("The camera didn't start. Try again, or read a code from a photo."),
+    unread: t('No QR code was found in that photo.'),
   };
 </script>
 

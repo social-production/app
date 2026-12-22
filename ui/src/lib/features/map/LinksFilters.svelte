@@ -10,11 +10,11 @@
    * 19 Dec): Hidden or Shown; then which kinds, each chip with its line's look; then past links.
    */
   const kinds: { kind: LinkKind; label: string; dashed: boolean }[] = [
-    { kind: 'voted', label: 'Voted', dashed: false },
-    { kind: 'lent', label: 'Lent', dashed: true },
-    { kind: 'used', label: 'Used up', dashed: true },
-    { kind: 'produce', label: 'Produce', dashed: true },
-    { kind: 'fund', label: 'Bought by a fund', dashed: true },
+    { kind: 'voted', label: t('Voted'), dashed: false },
+    { kind: 'lent', label: t('Lent'), dashed: true },
+    { kind: 'used', label: t('Used up'), dashed: true },
+    { kind: 'produce', label: t('Produce'), dashed: true },
+    { kind: 'fund', label: t('Bought by a fund'), dashed: true },
   ];
   const prefs = $derived(mapLinks.prefs);
 </script>

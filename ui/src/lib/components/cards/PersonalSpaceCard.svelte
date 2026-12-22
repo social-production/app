@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import type { ProjectCard, Stance } from '#lib/domain/projects.ts';
 
@@ -35,7 +36,7 @@
 {#if !ready}
   <SkeletonRows count={1} />
 {:else if card.mode === 'post'}
-  <PersonalPostCard {card} authorName={card.creatorName || 'Unnamed'} {onSignal} />
+  <PersonalPostCard {card} authorName={card.creatorName || t('Unnamed')} {onSignal} />
 {:else}
   <SpaceCard {card} {onSignal} {context} {blocked} />
 {/if}

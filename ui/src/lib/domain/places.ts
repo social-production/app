@@ -1,3 +1,5 @@
+import { locale, msg, t } from '#lib/i18n/index.ts';
+
 /**
  * Places (M6, ADR 0078/0080): web's `LocationPickerValue` (`types/locationPicker.ts`), the
  * gateway's search results (web's `Location`, ADR 0079) and the zome's `Place` record.
@@ -72,7 +74,7 @@ export function emptyPlaceValue(mode: PlaceMode = 'physical'): PlaceValue {
   };
 }
 
-export function onlinePlaceValue(label = 'Online'): PlaceValue {
+export function onlinePlaceValue(label: string = msg('Online')): PlaceValue {
   return { ...emptyPlaceValue('online'), displayLabel: label };
 }
 
@@ -241,6 +243,6 @@ export function editedPlace(
 /** A distance for a card: one decimal under 10 km ("2.4 km"), whole kilometres beyond
  * ("16,072 km"), so a far-off place doesn't read as false precision. */
 export function formatKm(km: number): string {
-  if (km < 10) return `${km.toFixed(1)} km`;
-  return `${Math.round(km).toLocaleString()} km`;
+  if (km < 10) return t('{n} km', { n: km.toFixed(1) });
+  return t('{n} km', { n: Math.round(km).toLocaleString(locale()) });
 }

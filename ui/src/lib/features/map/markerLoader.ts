@@ -249,7 +249,7 @@ export class MarkerLoader {
         return this.persistCenter(true);
       }
     }
-    s.place = { ...emptyPlaceValue(), displayLabel: 'Worldwide', ...DEFAULT_CAMERA_CENTER };
+    s.place = { ...emptyPlaceValue(), displayLabel: t('Worldwide'), ...DEFAULT_CAMERA_CENTER };
     s.radiusKm = GLOBAL_RADIUS_VALUE;
   }
 

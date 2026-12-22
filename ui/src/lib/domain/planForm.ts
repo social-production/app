@@ -3,7 +3,7 @@
  * for project plans and event plans (ADR 0057).
  */
 
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import {
   emptyScheduleForm,
   scheduleFromForm,
@@ -280,7 +280,7 @@ export function planFromForm(kind: PlanKind, f: PlanForm): Plan {
 /** web's handleLocationChange (`resolvedPickerLabel`: an online place is "Online"). */
 export function withPlanPlace(f: PlanForm, value: PlaceValue): PlanForm {
   const online = value.mode === 'online' || value.isOnline;
-  const label = online ? value.displayLabel.trim() || 'Online' : value.displayLabel;
+  const label = online ? value.displayLabel.trim() || msg('Online') : value.displayLabel;
   return { ...f, location: label, place: value };
 }
 

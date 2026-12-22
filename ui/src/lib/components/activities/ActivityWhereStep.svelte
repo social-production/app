@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import ChoiceRows from '#lib/components/create/ChoiceRows.svelte';
   import LocationPicker from '#lib/components/location/LocationPicker.svelte';
   import { withLocation, type ActivityForm } from '#lib/domain/activityForm.ts';
@@ -56,7 +56,7 @@
     chosen = next;
     if (next === 'usual' && usual) onChange(withLocation(form, usual.value));
     else if (next === 'online')
-      onChange(withLocation(form, { ...emptyPlaceValue('online'), displayLabel: 'Online' }));
+      onChange(withLocation(form, { ...emptyPlaceValue('online'), displayLabel: msg('Online') }));
     else onChange(withLocation(form, emptyPlaceValue()));
   }
 </script>
@@ -98,7 +98,7 @@
           role="radio"
           aria-checked={form.planStage === stage.id}
           class:sel={form.planStage === stage.id}
-          onclick={() => onChange({ ...form, planStage: stage.id })}>{t(stage.label)}</button
+          onclick={() => onChange({ ...form, planStage: stage.id })}>{stage.label}</button
         >
       {/each}
     </div>

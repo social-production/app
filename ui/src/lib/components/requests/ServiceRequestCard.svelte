@@ -30,16 +30,16 @@
   const over = $derived(!!request.endsAt && request.endsAt / 1000 < Date.now());
   const label = $derived(
     notMet(request)
-      ? 'Not met'
+      ? t('Not met')
       : request.status === 'accepted'
         ? over
           ? t('Done')
-          : 'Accepted'
+          : t('Accepted')
         : request.status === 'declined'
-          ? 'Declined'
+          ? t('Declined')
           : request.status === 'cancelled'
             ? t('Cancelled')
-            : 'Pending',
+            : t('Pending'),
   );
   const tone = $derived(
     request.status === 'accepted'
@@ -86,7 +86,7 @@
       <p>{request.body}</p>
       <!-- web's "It's over. Mark it done and rate it…" hint comes with bookings (ADR 0076 b). -->
       {#if request.status === 'declined' && request.declineReason}
-        <p class="decline-reason">Reason: {request.declineReason}</p>
+        <p class="decline-reason">{t('Reason: {reason}', { reason: request.declineReason })}</p>
       {/if}
       {@render children?.()}
     </div>

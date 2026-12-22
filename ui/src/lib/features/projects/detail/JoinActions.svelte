@@ -34,7 +34,7 @@
   <button
     id="participation-join"
     type="button"
-    aria-label={`Join ${noun}`}
+    aria-label={t('Join {noun}', { noun: t(noun) })}
     title={t('Join')}
     class="dock-labelled primary"
     disabled={detail.joining}

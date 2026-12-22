@@ -2,7 +2,7 @@
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import QuotedCard from '#lib/components/cards/QuotedCard.svelte';
   import { quoteOf } from '#lib/domain/quote.ts';
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import CreateSheet from '#lib/components/create/CreateSheet.svelte';
   import PhotoField from '#lib/components/photos/PhotoField.svelte';
   import { splitPicks, type PhotoPick } from '#lib/components/photos/photoPicks.ts';
@@ -36,7 +36,7 @@
       const id = await createPost(text, splitPicks(photos).add);
       await goto(resolve('/posts/[id]', { id }));
     } catch (e) {
-      statusMessage = explain(e) || 'The post could not be created.';
+      statusMessage = explain(e) || t('The post could not be created.');
     } finally {
       submitting = false;
     }
@@ -46,7 +46,7 @@
 <CreateSheet
   title={t('New post')}
   description={t('A post is a short public note on your personal feed.')}
-  steps={[{ id: 'post', title: 'Post' }]}
+  steps={[{ id: 'post', title: msg('Post') }]}
   stepIndex={0}
   missing={[]}
   canSubmit={text.trim().length > 0}

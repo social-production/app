@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { msg, plural, t } from '#lib/i18n/index.ts';
   import { untrack } from 'svelte';
 
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -68,15 +68,15 @@
     profile: 'user',
   };
   const LABELS: Record<SearchResultKind, string> = {
-    channel: 'Channel',
-    community: 'Community',
-    project: 'Project',
-    thread: 'Thread',
-    event: 'Event',
-    meetup: 'Meetup',
-    'help-request': 'Request',
-    post: 'Post',
-    profile: 'Person',
+    channel: t('Channel'),
+    community: t('Community'),
+    project: t('Project'),
+    thread: msg('Thread'),
+    event: msg('Event'),
+    meetup: msg('Meetup'),
+    'help-request': msg('Request'),
+    post: msg('Post'),
+    profile: t('Person'),
   };
 
   function schedule(): void {
@@ -170,7 +170,7 @@
                 <button
                   class="so-x"
                   type="button"
-                  aria-label={`Remove ${r}`}
+                  aria-label={t('Remove {name}', { name: r })}
                   onclick={() => (recent = forgetSearch(r))}><ToolbarIcon name="x" /></button
                 >
               </div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, t } from '#lib/i18n/index.ts';
+  import { locale, msg, t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import FeedCardTop from '#lib/components/cards/FeedCardTop.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
@@ -40,7 +40,7 @@
     <FeedCardTop tags={charter.tags} stage="" mode="thread" createdAt={project.createdAt}>
       <ReportControl
         id={state.id}
-        itemLabel="thread"
+        itemLabel={msg('thread')}
         moderation={state.moderation.value}
         owner={project.creator}
         owned={[

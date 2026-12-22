@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import BackButton from '#lib/components/BackButton.svelte';
@@ -89,7 +89,10 @@
           mine={item.myVote}
           onVote={(vote) => void fb.vote(vote)}
         />
-        <span class="feedback-pill" aria-label={`${item.comments} comments`}>
+        <span
+          class="feedback-pill"
+          aria-label={plural(item.comments, '{n} comment', '{n} comments')}
+        >
           <ToolbarIcon name="message" />{item.comments}
         </span>
         <button

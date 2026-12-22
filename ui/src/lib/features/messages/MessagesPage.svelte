@@ -186,8 +186,8 @@
       {:else}
         <div class="surface-tabs" role="tablist" aria-label={t('Messages tabs')}>
           <div class="surface-tab-list">
-            {@render tabButton('personal', 'Personal', inbox.unreadTotal)}
-            {@render tabButton('public', 'Public', publicChats.unreadTotal)}
+            {@render tabButton('personal', t('Personal'), inbox.unreadTotal)}
+            {@render tabButton('public', t('Public'), publicChats.unreadTotal)}
           </div>
         </div>
 
@@ -275,7 +275,7 @@
     role="tab"
     type="button"
     aria-selected={tab === id}
-    aria-label={unread > 0 ? `${label}, ${unread} unread` : label}
+    aria-label={unread > 0 ? `${label}, ${t('{n} unread', { n: unread })}` : label}
     onclick={() => (tab = id)}
   >
     <span class="surface-tab-label">{t(label)}</span>

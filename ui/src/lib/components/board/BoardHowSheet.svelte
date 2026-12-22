@@ -9,22 +9,26 @@
   let { open, onClose }: { open: boolean; onClose: () => void } = $props();
 
   const steps = [
-    ['Volunteer', 'Anyone can put themselves forward.'],
+    [t('Volunteer'), t('Anyone can put themselves forward.')],
     [
-      'Members vote',
-      'Every Full member can vote yes or no on each person, and change it any time.',
+      t('Members vote'),
+      t('Every Full member can vote yes or no on each person, and change it any time.'),
     ],
     [
-      'A seat',
-      'Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away.',
+      t('A seat'),
+      t(
+        'Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away.',
+      ),
     ],
     [
-      "A week's grace",
-      'If votes fall short but stay mostly yes, a seat lasts a week before it is lost.',
+      t("A week's grace"),
+      t('If votes fall short but stay mostly yes, a seat lasts a week before it is lost.'),
     ],
     [
-      'What moderators do',
-      "Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.",
+      t('What moderators do'),
+      t(
+        "Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.",
+      ),
     ],
   ];
 </script>

@@ -1,3 +1,5 @@
+import { msg, t } from '#lib/i18n/index.ts';
+
 /**
  * One symbol and one colour per kind of thing, shared by the map's pins and the feed cards'
  * icons (Map Redesign mockup, owner, 2026-11-17: "make feed card icons match the map, with
@@ -66,14 +68,14 @@ export function kindOfMarker(item: {
 }
 
 export const KIND_LABELS: Record<Kind, string> = {
-  project: 'Project',
-  service: 'Service',
-  event: 'Event',
-  meetup: 'Meetup',
-  request: 'Request',
-  proposal: 'Proposal',
-  thread: 'Thread',
-  post: 'Post',
+  project: t('Project'),
+  service: t('Service'),
+  event: msg('Event'),
+  meetup: msg('Meetup'),
+  request: msg('Request'),
+  proposal: msg('Proposal'),
+  thread: msg('Thread'),
+  post: msg('Post'),
 };
 
 export const kindColor = (kind: Kind): string => `var(--kind-${kind})`;

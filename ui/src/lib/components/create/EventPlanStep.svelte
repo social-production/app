@@ -87,7 +87,9 @@
         </label>
       </div>
       <p class="helper-text">
-        Times are in {zoneOf(new Date()) ? `${zoneOf(new Date())} (${zone})` : zone}.
+        {t('Times are in {zone}.', {
+          zone: zoneOf(new Date()) ? `${zoneOf(new Date())} (${zone})` : zone,
+        })}
       </p>
     {/snippet}
   </ChoiceRows>

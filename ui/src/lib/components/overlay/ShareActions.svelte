@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
 
   /**
    * The share sheet's three ways out (Owner Notes Mockups §6): Copy link, Share via… (the
@@ -20,9 +20,9 @@
   async function copy(): Promise<void> {
     try {
       await navigator.clipboard.writeText(url);
-      copied = 'Copied';
+      copied = msg('Copied');
     } catch {
-      copied = 'Copy failed';
+      copied = msg('Copy failed');
     }
     if (timer) clearTimeout(timer);
     timer = setTimeout(() => (copied = ''), 1600);

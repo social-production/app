@@ -66,7 +66,7 @@
         {@const target = item.create.target}
         <LinkCard
           title={target.title}
-          metaLine={`${target.mode === 'event' ? t('Event') : t('Project')} · linked ${shortDate(item.create.createdAt / 1000)}`}
+          metaLine={`${target.mode === 'event' ? t('Event') : t('Project')} · ${t('linked {date}', { date: shortDate(item.create.createdAt / 1000) })}`}
           icon={target.mode === 'event' ? 'event' : 'cube'}
           voteLine={item.sever ? t('A vote to end this link is open') : null}
           projectId={target.id}

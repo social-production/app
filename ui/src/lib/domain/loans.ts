@@ -1,3 +1,5 @@
+import { msg, t } from '#lib/i18n/index.ts';
+
 /** Loans (ADR 0138): what someone or a space borrowed, and where each stands. */
 
 export interface LoanItem {
@@ -24,11 +26,11 @@ export interface LoanItem {
 export const WRITE_OFF_AFTER_DAYS = 30;
 
 export const LOAN_STATES: Record<string, string> = {
-  booked: 'Booked',
-  out: 'Out',
-  overdue: 'Overdue',
-  returned: 'Returned',
-  written_off: 'Written off',
+  booked: t('Booked'),
+  out: t('Out'),
+  overdue: t('Overdue'),
+  returned: msg('Returned'),
+  written_off: t('Written off'),
 };
 
 /** Loans still with someone: booked, out or overdue. */

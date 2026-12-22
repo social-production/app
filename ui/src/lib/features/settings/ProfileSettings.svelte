@@ -78,7 +78,7 @@
       });
       status = note;
       await save();
-      if (!error) status = `${note} Saved.`;
+      if (!error) status = `${note} ${t('Saved.')}`;
     } catch (e) {
       error = explain(e);
     }
@@ -129,7 +129,7 @@
       </div>
       <input bind:this={photoInput} accept="image/*" class="sr-only" type="file" onchange={pick} />
       <div class="profile-head-copy">
-        <strong>{name || 'Unnamed'}</strong>
+        <strong>{name || t('Unnamed')}</strong>
         <span>
           {#if homeArea}{homeArea} ·{/if}
           <button class="text-link" type="button" onclick={() => photoInput?.click()}
@@ -143,7 +143,7 @@
       <SettingRow label={t('Username')} value={name} onOpen={() => (editing = 'name')} />
       <SettingRow
         label={t('Home area')}
-        value={homeArea || 'Add'}
+        value={homeArea || t('Add')}
         onOpen={() => (editing = 'area')}
       />
       <SettingRow

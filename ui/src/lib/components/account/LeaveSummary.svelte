@@ -22,8 +22,10 @@
       : []),
   ]);
   const stays = [
-    'Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.',
-    'Messages you sent stay with the people you sent them to.',
+    t(
+      'Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.',
+    ),
+    t('Messages you sent stay with the people you sent them to.'),
   ];
 </script>
 

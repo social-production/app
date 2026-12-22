@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /**
  * The map's links overlay (ADR 0154): which links to draw and how, from `/index/links`.
  * Voted links are solid; automatic ones (something moved) dashed with an arrow. With no
@@ -11,11 +13,11 @@ export type LinkKind = 'voted' | 'lent' | 'used' | 'produce' | 'fund';
 export const LINK_KINDS: LinkKind[] = ['voted', 'lent', 'used', 'produce', 'fund'];
 
 export const LINK_KIND_LABELS: Record<LinkKind, string> = {
-  voted: 'Voted links',
-  lent: 'Commons lent',
-  used: 'Commons given or used up',
-  produce: 'Produce delivered',
-  fund: 'Bought by a fund',
+  voted: t('Voted links'),
+  lent: t('Commons lent'),
+  used: t('Commons given or used up'),
+  produce: t('Produce delivered'),
+  fund: t('Bought by a fund'),
 };
 
 export interface LinkNode {

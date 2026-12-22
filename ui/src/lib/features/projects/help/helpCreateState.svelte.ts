@@ -1,4 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import {
   endsAfter,
   hoursAfter,
@@ -55,33 +55,33 @@ export class HelpCreateState {
   readonly namedRoles = $derived(this.roles.filter((r) => r.label.trim()));
   readonly locationLabel = $derived(
     this.intent === 'online'
-      ? 'Online'
+      ? msg('Online')
       : this.intent === 'physical'
-        ? this.place.trim() || 'Add a location'
-        : 'Choose physical or online',
+        ? this.place.trim() || msg('Add a location')
+        : msg('Choose physical or online'),
   );
   readonly schedule = $derived(scheduleLabel(this.neededAt, this.endsAt));
 
   /** web's buildValidationMessages, per step (web needs a channel tag; the app has none yet). */
   readonly problems = $derived.by(() => ({
     basics: [
-      !this.title.trim() && 'Request title is required.',
-      !this.body.trim() && 'Description is required.',
+      !this.title.trim() && t('Request title is required.'),
+      !this.body.trim() && t('Description is required.'),
     ],
     location: [
-      this.intent === 'later' && 'Choose a physical or online location before publishing.',
-      this.intent === 'physical' && !this.place.trim() && 'Location is required.',
+      this.intent === 'later' && t('Choose a physical or online location before publishing.'),
+      this.intent === 'physical' && !this.place.trim() && t('Location is required.'),
     ],
     timing: [
-      !this.neededAt && 'When you need help is required.',
-      !this.endsAt && 'An end time is required.',
+      !this.neededAt && t('When you need help is required.'),
+      !this.endsAt && t('An end time is required.'),
       this.neededAt &&
         this.endsAt &&
         !endsAfter(this.neededAt, this.endsAt) &&
-        'End time must be after the start time.',
+        t('End time must be after the start time.'),
     ],
-    scope: [this.tags.length === 0 && 'Choose at least one channel or community tag.'],
-    roles: [this.namedRoles.length === 0 && 'Add at least one role (for example, Driver).'],
+    scope: [this.tags.length === 0 && t('Choose at least one channel or community tag.')],
+    roles: [this.namedRoles.length === 0 && t('Add at least one role (for example, Driver).')],
   }));
   readonly missing = $derived(
     ((this.problems as Record<string, (string | false | '')[]>)[this.stepId] ?? []).filter(
@@ -116,7 +116,7 @@ export class HelpCreateState {
     this.submitting = true;
     this.message = undefined;
     try {
-      const location = this.intent === 'online' ? 'Online' : this.place.trim();
+      const location = this.intent === 'online' ? msg('Online') : this.place.trim();
       return await createHelpRequest({
         title: this.title.trim(),
         body: this.body.trim(),

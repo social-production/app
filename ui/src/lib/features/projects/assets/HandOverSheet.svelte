@@ -57,9 +57,9 @@
   );
   const ready = $derived(next !== 'Received' || agreed);
   const LABEL: Record<HandOverSide, string> = {
-    Sent: 'Sign: sent',
-    Received: 'Sign: received',
-    Returned: 'Sign: it’s back',
+    Sent: t('Sign: sent'),
+    Received: t('Sign: received'),
+    Returned: t('Sign: it’s back'),
   };
 
   async function act(what: HandOverSide | 'write-off'): Promise<void> {

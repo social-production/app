@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import CardReport from '#lib/components/moderation/CardReport.svelte';
   import { modeAccent, takesSignals, type ProjectCard, type Stance } from '#lib/domain/projects.ts';
@@ -51,7 +52,7 @@
     <a class="title" href={resolve('/projects/[id]', { id: card.id })}>{card.title}</a>
     <p class="summary">{card.summary}</p>
     {#if card.latestUpdate}
-      <p class="latest-summary">Latest: {card.latestUpdate}</p>
+      <p class="latest-summary">{t('Latest: {update}', { update: card.latestUpdate })}</p>
     {/if}
     <!-- The next session as a date tile, then the place and code as plain lines (option C + B). -->
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}

@@ -45,7 +45,7 @@
   const organizers = $derived(isPrivate ? actions.organizers() : []);
   const needle = $derived(query.trim().toLowerCase());
   const nameOf = (agent: string): string =>
-    people[agent]?.profile?.name || detail.names[agent] || 'Unnamed';
+    people[agent]?.profile?.name || detail.names[agent] || t('Unnamed');
   const matches = (agent: string): boolean =>
     !needle || nameOf(agent).toLowerCase().includes(needle);
   // Your row first, then by name.
@@ -79,7 +79,10 @@
   function invitedLine(i: EventInvite): string {
     const place = people[i.agent]?.profile?.home_area.trim();
     const when = new Date(i.at).toLocaleDateString(locale(), { day: 'numeric', month: 'short' });
-    const by = `invited by ${i.by === me ? 'you' : nameOf(i.by)}, ${when}`;
+    const by =
+      i.by === me
+        ? t('invited by you, {when}', { when })
+        : t('invited by {name}, {when}', { name: nameOf(i.by), when });
     return place ? `${place} · ${by}` : by;
   }
 
@@ -121,13 +124,13 @@
         type="button"
         role="tab"
         aria-selected={side === 'members'}
-        onclick={() => (side = 'members')}>Members · {detail.members.length}</button
+        onclick={() => (side = 'members')}>{t('Members')} · {detail.members.length}</button
       >
       <button
         type="button"
         role="tab"
         aria-selected={side === 'invited'}
-        onclick={() => (side = 'invited')}>Invited · {waiting.length}</button
+        onclick={() => (side = 'invited')}>{t('Invited')} · {waiting.length}</button
       >
     </div>
   {/if}
@@ -154,9 +157,11 @@
       {/each}
     {:else}
       {#if isPrivate}
-        <h2>Organisers · {organizers.length}</h2>
+        <h2>{t('Organisers')} · {organizers.length}</h2>
         {#each lead as agent (agent)}{@render row(agent, true)}{/each}
-        <h2>Members · {detail.members.filter((m) => !organizers.includes(m.agent)).length}</h2>
+        <h2>
+          {t('Members')} · {detail.members.filter((m) => !organizers.includes(m.agent)).length}
+        </h2>
       {/if}
       {#each rest as agent (agent)}{@render row(agent, false)}{/each}
       {#if rest.length === 0}

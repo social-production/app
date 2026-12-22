@@ -26,28 +26,34 @@ export interface ShareForm {
 export const SHARE_RULES: { value: ShareRule; label: string; hint: string }[] = [
   {
     value: 'first_come',
-    label: 'First come, first served',
-    hint: 'Each hand-out serves an item’s list in the order people joined it.',
+    label: t('First come, first served'),
+    hint: t('Each hand-out serves an item’s list in the order people joined it.'),
   },
   {
     value: 'lottery',
-    label: 'Lottery',
-    hint: 'When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over.',
+    label: t('Lottery'),
+    hint: t(
+      'When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over.',
+    ),
   },
   {
     value: 'equal_shares',
-    label: 'Equal shares',
-    hint: 'Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over.',
+    label: t('Equal shares'),
+    hint: t(
+      'Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over.',
+    ),
   },
   {
     value: 'commons',
-    label: 'Open commons',
-    hint: 'No list: take what you need, on trust. A pantry, a library, a seed bank.',
+    label: t('Open commons'),
+    hint: t('No list: take what you need, on trust. A pantry, a library, a seed bank.'),
   },
   {
     value: 'deliver',
-    label: 'Deliver to other projects',
-    hint: 'Each batch names a project it goes to, such as a warehouse, which shares it by its own methods.',
+    label: t('Deliver to other projects'),
+    hint: t(
+      'Each batch names a project it goes to, such as a warehouse, which shares it by its own methods.',
+    ),
   },
 ];
 

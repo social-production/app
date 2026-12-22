@@ -1,3 +1,4 @@
+import { msg } from '#lib/i18n/index.ts';
 import type { LoanItem } from '#lib/domain/loans.ts';
 import { isPrivateSeed } from '#lib/domain/projects.ts';
 import {
@@ -54,7 +55,7 @@ const assets = async <T>(project: ProjectRef, fn: string, payload: unknown): Pro
   callCell<T>(await cellFor(project), 'assets', fn, payload);
 
 /** All a public request shows of a private event (owner, 8 Dec): never its name. */
-export const PRIVATE_EVENT = 'A private event';
+export const PRIVATE_EVENT = msg('A private event');
 
 /**
  * How a loan names the space it's for. A private event goes by a hash of its seed, never the

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import KindGlyph from '#lib/components/icons/KindGlyph.svelte';
   import { kindColor, kindOfSpace } from '#lib/domain/kindGlyphs.ts';
   import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
@@ -15,20 +15,20 @@
 
   // A meetup is an event with no single date (ADR 0119).
   const kind = $derived(kindOfSpace(projectMode, meetup ? 'meetup' : null));
-  const label = $derived(meetup && projectMode === 'event' ? 'Meetup' : null);
+  const label = $derived(meetup && projectMode === 'event' ? msg('Meetup') : null);
 
   // web's projectSubjectLabel, and `surfaceTypeLabel('event')`.
   const LABELS: Record<CharterMode, string> = {
-    proposal: 'Proposal',
-    productive: 'Project',
-    'collective-service': 'Service',
-    'personal-service': 'Personal Service',
-    event: 'Event',
-    'help-request': 'Request',
-    thread: 'Thread',
-    post: 'Post',
-    channel: 'Channel',
-    community: 'Community',
+    proposal: msg('Proposal'),
+    productive: t('Project'),
+    'collective-service': t('Service'),
+    'personal-service': t('Personal Service'),
+    event: msg('Event'),
+    'help-request': msg('Request'),
+    thread: msg('Thread'),
+    post: msg('Post'),
+    channel: t('Channel'),
+    community: t('Community'),
   };
   const typeIcon: SurfaceIconId = $derived(
     projectMode === 'event' ||

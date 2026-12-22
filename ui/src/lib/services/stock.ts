@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { Distribution, ShareRule } from '#lib/domain/distribution.ts';
 import type { VoteChoice } from '#lib/domain/governance.ts';
 import {
@@ -198,7 +199,7 @@ export interface Here {
  * to, whose members vote that it arrived. `photo` is a `putScopeImage` hash. */
 export async function proposeBatch(here: Here, f: BatchForm, photo: string | null): Promise<void> {
   const amount = amountOf(f.amount);
-  if (amount === null || f.method === '') throw new Error('Say how much, and how it’s shared.');
+  if (amount === null || f.method === '') throw new Error(t('Say how much, and how it’s shared.'));
   const to = f.method === 'deliver' && f.to ? await cellOf(f.to.id) : null;
   const wire = (method: string, from: BatchWire['from']): BatchWire => ({
     item: f.item.trim(),

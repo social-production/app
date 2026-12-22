@@ -76,6 +76,6 @@
   paused={false}
   {error}
   onSend={send}
-  fileUrl={() => Promise.reject(new Error('Not sent yet.'))}
+  fileUrl={() => Promise.reject(new Error(t('Not sent yet.')))}
   onDelete={() => Promise.resolve()}
 />

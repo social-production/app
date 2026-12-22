@@ -1,6 +1,7 @@
 /** web's `MapMarkerItem` (`services/adapters/types.ts` `getMapMarkers`), from the gateway's
  * `/index/map-markers` (ADR 0082, 0083): snake case and microseconds in, web's camel case and
  * ISO times out, so the ported panel reads them as web's does. */
+import { t } from '#lib/i18n/index.ts';
 import { haversineKm } from '#lib/maps/geo.ts';
 import type { MapMarker } from '#lib/maps/types.ts';
 
@@ -107,13 +108,16 @@ export function markerMode(
 export function markerFooter(item: MapMarkerItem): string {
   let signups = '';
   if (item.entityType === 'help_request' && item.slotsNeeded != null) {
-    signups = `${item.signupCount ?? 0}/${item.slotsNeeded} signed up`;
+    signups = t('{n}/{total} signed up', { n: item.signupCount ?? 0, total: item.slotsNeeded });
   } else if (item.entityType === 'activity' && item.minimumParticipants != null) {
     const going = item.committedCount ?? 0;
     const min = item.minimumParticipants;
-    signups = going < min ? `${going} going · needs ${min - going} more` : `${going} going`;
+    signups =
+      going < min
+        ? t('{n} going · needs {more} more', { n: going, more: min - going })
+        : t('{n} going', { n: going });
   }
-  return [`${item.distanceKm.toFixed(1)} km`, signups].filter(Boolean).join(' · ');
+  return [t('{n} km', { n: item.distanceKm.toFixed(1) }), signups].filter(Boolean).join(' · ');
 }
 
 /** web's status line: a project pin's subtitle ("Proposal", "Open spots"). */

@@ -16,12 +16,14 @@
 
   const pushNote = $derived(
     push.where === 'browser'
-      ? 'Get the categories above on this device, even when the app is closed.'
+      ? t('Get the categories above on this device, even when the app is closed.')
       : push.where === 'phone'
         ? t('Get the categories above on this phone, even when the app is closed.')
         : push.where === 'desktop'
           ? t('Your computer shows the categories above while the app runs in the background.')
-          : 'This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.',
+          : t(
+              'This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.',
+            ),
   );
 </script>
 
