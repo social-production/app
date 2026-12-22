@@ -4,11 +4,7 @@
   import CopyKey from '#lib/components/CopyKey.svelte';
   import SaveCopySheet from '#lib/components/messages/SaveCopySheet.svelte';
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
-<<<<<<< HEAD
   import SettingRow from '#lib/components/settings/SettingRow.svelte';
-  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
-=======
->>>>>>> claude/helping-the-network
   import {
     addPasskey,
     deactivateAccount,
@@ -151,7 +147,6 @@
     </SettingPanel>
   </div>
 </section>
-<<<<<<< HEAD
 
 {#if copying}
   <SaveCopySheet
@@ -163,16 +158,3 @@
     onClose={() => (copying = false)}
   />
 {/if}
-
-<ConfirmDialog
-  open={unheld}
-  title={t('Your account may not have reached the network yet')}
-  body={t(
-    'No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway.',
-  )}
-  confirmLabel={t('Sign out anyway')}
-  danger
-  onSettle={(ok) => (ok ? void signOut() : (unheld = false))}
-/>
-=======
->>>>>>> claude/helping-the-network
