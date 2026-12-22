@@ -11,8 +11,11 @@ mod common;
 use common::load_dna;
 
 async fn told(ribosome: &Ribosome, name: &ZomeName) -> ZomeInfo {
-    let zome = ribosome.dna_def().get_zome(name).unwrap();
-    let info = ribosome.zome_info(zome).await.unwrap();
+    let zome = ribosome
+        .dna_def()
+        .get_zome(name)
+        .expect("a zome of this DNA");
+    let info = ribosome.zome_info(zome).await.expect("zome info");
     assert_eq!(&info.name, name);
     info
 }
@@ -31,8 +34,11 @@ async fn swap(
     conductor
         .update_coordinators(cell.cell_id().clone(), zomes, code)
         .await
-        .unwrap();
-    conductor.raw_handle().get_ribosome(cell.cell_id()).unwrap()
+        .expect("swap the coordinators");
+    conductor
+        .raw_handle()
+        .get_ribosome(cell.cell_id())
+        .expect("the running DNA")
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -42,12 +48,15 @@ async fn a_coordinator_update_changes_what_zomes_are_told() {
     let app = conductor
         .setup_app("sp", std::slice::from_ref(&dna))
         .await
-        .unwrap();
+        .expect("the app");
     let cell = app.into_cells().remove(0);
-    let old = conductor.raw_handle().get_ribosome(cell.cell_id()).unwrap();
+    let old = conductor
+        .raw_handle()
+        .get_ribosome(cell.cell_id())
+        .expect("the running DNA");
     let all = dna.dna_def().coordinator_zomes.clone();
     let integrity = dna.dna_def().integrity_zomes.len();
-    let place = |i: usize| ZomeIndex(u8::try_from(integrity + i).unwrap());
+    let place = |i: usize| ZomeIndex(u8::try_from(integrity + i).expect("few zomes"));
 
     // Each zome is told about itself, and the same when it asks again.
     for (i, (name, _)) in all.iter().enumerate() {
@@ -65,7 +74,7 @@ async fn a_coordinator_update_changes_what_zomes_are_told() {
     let code = all
         .iter()
         .find(|(n, _)| n == &governance)
-        .unwrap()
+        .expect("the governance zome")
         .1
         .clone();
     let new = swap(
