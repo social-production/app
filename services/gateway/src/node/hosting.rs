@@ -59,14 +59,13 @@ impl Node {
     ) -> anyhow::Result<Session> {
         let mut secret_bytes = [0_u8; CAP_SECRET_BYTES];
         rand::thread_rng().fill_bytes(&mut secret_bytes);
-        let cells = self
-            .grant(
-                &cell_ids(app),
-                &signing_key,
-                secret_bytes.into(),
-                &provisioned_ids(app),
-            )
-            .await?;
+        let cells = Box::pin(self.grant(
+            &cell_ids(app),
+            &signing_key,
+            secret_bytes.into(),
+            &provisioned_ids(app),
+        ))
+        .await?;
         let token = self.app_token(&app.installed_app_id).await?;
         Ok(Session {
             token,
@@ -88,7 +87,7 @@ impl Node {
             .into_iter()
             .filter(|c| dna_hashes.contains(c.dna_hash()))
             .collect();
-        let cells = self.grant(&cells, signing_key, cap_secret, &[]).await?;
+        let cells = Box::pin(self.grant(&cells, signing_key, cap_secret, &[])).await?;
         // New clones (projects, chats) start from the stored coordinator too (ADR 0063).
         Box::pin(self.refresh_coordinators(app, Some(dna_hashes))).await?;
         Ok(cells.len())

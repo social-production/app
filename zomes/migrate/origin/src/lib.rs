@@ -11,7 +11,7 @@
 //! whole call (the guest can't catch it), so one neighbour not yet moved would break a page.
 
 //!
-//! Lookups go to the host in batches and each proof is looked for once (ADR 0166): a page of
+//! Lookups go to the host in batches and each proof is looked for once (ADR 0167): a page of
 //! linked records used to cost up to four host reads per record, one after another. A zome call
 //! has its own WASM instance, so what is remembered here lasts for that call only, and whether
 //! an action is a proof never changes.
