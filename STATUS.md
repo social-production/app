@@ -8,6 +8,12 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (23 Dec 2026, cloud session): the app made ready for ten languages (branch `claude/languages-ready`, no reset)
+- **Only the chosen language is downloaded.** A script in `app.html` picks it and loads `/_app/immutable/words/<code>.js` before the app starts, so nothing flashes in English (ADR 0166). Russian left the app bundle: 263 kB less for everyone else.
+- **Right to left:** the build turns left and right into start and end (`ui/right-to-left.js`); arrows carry the `flip` class; `/* physical */` in a stylesheet opts out. No right-to-left language is listed yet, so nothing changes on screen today.
+- **To add a language:** a catalogue in `ui/src/lib/i18n/<code>.ts`, a line in `languages.ts`, its code in `app.html`; `strings.mjs --check` fails if they differ.
+- **Next:** Spanish, Mandarin, French, Hindi, Portuguese, Indonesian, Bengali, Arabic, one PR each, gathered on one branch so main (and the seed) restarts as few times as possible.
+
 ## Update (22 Dec 2026, night, cloud session): one list of every text, towards ten languages (PR #576, no reset)
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.
