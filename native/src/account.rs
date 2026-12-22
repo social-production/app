@@ -53,7 +53,7 @@ pub fn account_retirement(seed: Vec<u8>) -> Result<Retirement, String> {
 
 /// Create (`restore: false`) or log in to (`restore: true`) the account whose 32-byte seed
 /// is `seed`, then bind `window` to it. A log-in waits as long as the history takes to
-/// arrive and never starts a second chain in its place (ADR 0128): `sign_out` cancels it.
+/// arrive and never starts a second chain in its place (ADR 0128): `leaving::sign_out` cancels it.
 #[tauri::command]
 pub async fn open_account(
     app: AppHandle,
@@ -100,24 +100,6 @@ impl Drop for Opening {
     }
 }
 
-/// Remove the account from this device (its chain stays on the network; the words bring it
-/// back). The window goes back to sign-up / log-in.
-#[tauri::command]
-pub async fn sign_out(app: AppHandle, window: WebviewWindow) -> Result<(), String> {
-    let plugin = app.holochain().map_err(text)?;
-    let runtime = plugin.try_runtime().map_err(text)?;
-    Box::pin(plugin.rebind_window(window.label(), None))
-        .await
-        .map_err(text)?;
-    if let Some(app) = find(&runtime).await? {
-        runtime
-            .uninstall_app(app.installed_app_id)
-            .await
-            .map_err(text)?;
-    }
-    Ok(())
-}
-
 /// Import the seed into the keystore, or reuse it: lair never deletes an entry, so logging in
 /// again after signing out finds the key already there (a UNIQUE constraint on its key).
 async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String> {
@@ -144,7 +126,7 @@ fn agent_of(seed: &[u8; 32]) -> Result<AgentPubKey, String> {
 
 /// The person's app for this version; on the first start after an update that changed the
 /// network, the account is carried over from the previous version (ADR 0131).
-async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
+pub async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
     let id = app_id().await.map_err(text)?;
     let apps = runtime.list_apps().await.map_err(text)?;
     if let Some(app) = apps.iter().find(|app| app.installed_app_id == id) {
@@ -171,7 +153,7 @@ async fn install(runtime: &Runtime, agent: &AgentPubKey, restore: bool) -> Resul
 
 /// Bring the app to Enabled. A restore runs in the background until the chain arrives, for
 /// as long as that takes: starting a fresh chain instead would fork the account (ADR 0128).
-/// `sign_out` uninstalls the app, which ends the wait.
+/// `leaving::sign_out` uninstalls the app, which ends the wait.
 async fn settle(runtime: &Runtime) -> Result<(), String> {
     loop {
         let app = find(runtime)
@@ -210,7 +192,7 @@ async fn refresh(runtime: &Runtime, info: &AppInfo) {
 
 /// Always rebind, even when the window is already bound: after a reload the page's injected
 /// app id is empty again, and only the rebind event sets it.
-async fn bind(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
+pub async fn bind(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
     let plugin = app.holochain().map_err(text)?;
     let id = app_id().await.map_err(text)?;
     Box::pin(plugin.rebind_window(window.label(), Some(id)))
@@ -219,6 +201,6 @@ async fn bind(app: &AppHandle, window: &WebviewWindow) -> Result<(), String> {
 }
 
 #[allow(clippy::needless_pass_by_value)] // used as `map_err(text)`
-fn text(error: impl std::fmt::Display) -> String {
+pub fn text(error: impl std::fmt::Display) -> String {
     error.to_string()
 }

@@ -1,0 +1,58 @@
+import { accountUnsaved, inNativeApp, signOut, type Unsaved } from '#lib/holo/index.ts';
+
+/** Between two looks at whether other computers hold the account. */
+const LOOK_AGAIN_MS = 3_000;
+
+/** Nothing is known to be saved until the device says so. */
+const NOT_KNOWN: Unsaved = { account: 1, private: 0 };
+
+/**
+ * Leaving this device (ADR 0092). In the app, signing out deletes the device's copy of the
+ * account, so it first waits until other computers hold all of it; the person can stay, or leave
+ * without waiting after a plain warning. A browser's copy lives on its server: it just leaves.
+ *
+ * AccountGate shows the dialogs. The steps run in order in `leave`. An offer to save a copy of private chats (approved
+ * 2026-12-23, not built) belongs between `saving` and the sign-out: chats can't come back from
+ * the 24 words even when the account can.
+ */
+class Leaving {
+  step = $state<'here' | 'saving' | 'warning'>('here');
+  unsaved = $state<Unsaved>(NOT_KNOWN);
+  /** The account was just closed for good: only that news has to get out, not private chats. */
+  closing = $state(false);
+  #round = 0;
+
+  async leave(closing = false): Promise<void> {
+    if (!inNativeApp()) return void (await signOut());
+    const round = ++this.#round;
+    this.closing = closing;
+    this.unsaved = NOT_KNOWN;
+    this.step = 'saving';
+    while (round === this.#round) {
+      const unsaved = await accountUnsaved().catch(() => NOT_KNOWN);
+      if (round !== this.#round) return;
+      this.unsaved = unsaved;
+      const saved = unsaved.account === 0 && (closing || unsaved.private === 0);
+      // The app looks once more itself, and stays if something was written meanwhile.
+      if (saved && (await signOut(closing).catch(() => false))) return;
+      await new Promise((resolve) => setTimeout(resolve, LOOK_AGAIN_MS));
+    }
+  }
+
+  /** "Sign out anyway": say what that can cost first. The wait goes on behind the warning. */
+  warn(): void {
+    this.step = 'warning';
+  }
+
+  stay(): void {
+    this.#round++;
+    this.step = 'here';
+  }
+
+  async leaveUnsaved(): Promise<void> {
+    this.#round++;
+    await signOut(true);
+  }
+}
+
+export const leaving = new Leaving();

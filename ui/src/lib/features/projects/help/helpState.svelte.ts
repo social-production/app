@@ -4,6 +4,7 @@ import type { Project, Stance } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { commitToRole, helpActivity } from '#lib/services/helpRequests.ts';
 import { getPerson } from '#lib/services/people.ts';
+import { pageFirst } from '#lib/services/priority.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { overHeld, withSignal, type HeldSignal } from '../detail/heldSignal.ts';
@@ -45,7 +46,9 @@ export class HelpState {
   }
 
   private async fetch(): Promise<void> {
-    const [project, activity] = await Promise.all([getProject(this.id), helpActivity(this.id)]);
+    const [project, activity] = await pageFirst(this.id, () =>
+      Promise.all([getProject(this.id), helpActivity(this.id)]),
+    );
     [this.project, this.#held] = overHeld(project, this.#held);
     this.activity = activity;
     this.error = undefined;

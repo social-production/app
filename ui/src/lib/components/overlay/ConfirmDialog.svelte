@@ -11,6 +11,10 @@
     body?: string;
     confirmLabel?: string;
     danger?: boolean;
+    keepLabel?: string;
+    /** Focus the keep button, and colour it unless `danger` colours the other, when a stray
+     * Enter could cost something. */
+    keepFirst?: boolean;
     onSettle: (confirmed: boolean) => void;
   }
 
@@ -20,13 +24,16 @@
     body = '',
     confirmLabel = t('Confirm'),
     danger = false,
+    keepLabel = t('Keep'),
+    keepFirst = false,
     onSettle,
   }: Props = $props();
 
   let confirmButton = $state<HTMLButtonElement>();
+  let keepButton = $state<HTMLButtonElement>();
 
   $effect(() => {
-    if (open) confirmButton?.focus();
+    if (open) (keepFirst ? keepButton : confirmButton)?.focus();
   });
 </script>
 
@@ -55,10 +62,15 @@
         <p>{body}</p>
       {/if}
       <div class="confirm-actions">
-        <button class="keep" type="button" onclick={() => onSettle(false)}>{t('Keep')}</button>
+        <button
+          bind:this={keepButton}
+          class={keepFirst && !danger ? 'go' : 'keep'}
+          type="button"
+          onclick={() => onSettle(false)}>{t(keepLabel)}</button
+        >
         <button
           bind:this={confirmButton}
-          class="go"
+          class={keepFirst && !danger ? 'keep' : 'go'}
           class:danger
           type="button"
           onclick={() => onSettle(true)}>{t(confirmLabel)}</button

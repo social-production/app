@@ -1368,7 +1368,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No one yet |  | ru | features/projects/software/SoftwarePanel.svelte |
 | No open votes |  | ru | features/projects/scopes/ScopeVoteSheet.svelte |
 | No other devices paired yet. |  | ru | features/settings/DeviceSettings.svelte |
-| No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway. |  | ru | features/settings/AccountSettings.svelte |
 | No passkey was chosen. |  |  | holo/passkeys.ts |
 | No passkey was created. |  |  | holo/passkeys.ts |
 | No payment details yet. |  | ru | features/assets/HoldingPay.svelte |
@@ -1579,6 +1578,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Other amount |  |  | components/assets/DonateSheet.svelte |
 | Other distance |  | ru | components/map/RadiusChips.svelte |
 | Other distance in km |  | ru | components/map/RadiusChips.svelte |
+| Others may still see your account |  | ru | components/account/LeaveDialogs.svelte |
 | Others paste it to vouch for you or pair a device. |  | ru | features/settings/AccountSettings.svelte |
 | Others' answers show once you've answered. |  | ru | components/plans/PlanQuestion.svelte |
 | Out |  | ru | domain/loans.ts |
@@ -1990,6 +1990,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Saved. |  | ru | features/settings/ProfileSettings.svelte |
 | Saved. This computer relays from its next start. |  | ru | features/network/PushRelayApply.svelte |
 | Saving photo… |  | ru | components/messages/GroupInfoSheet.svelte |
+| Saving your account to the network… |  | ru | components/account/LeaveDialogs.svelte |
+| Saving your private chats… |  | ru | components/account/LeaveDialogs.svelte |
 | Saving… |  | ru | components/activities/HistoryRating.svelte, features/people/EditProfileSheet.svelte, features/projects/discussions/EditSpace.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/MyCode.svelte |
 | Say how much, and how it’s shared. |  |  | services/stock.ts |
 | Say how this plan meets the support people have shown, and what gap remains. |  | ru | domain/planForm.ts |
@@ -2143,7 +2145,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Sign in to send it to people here. |  | ru | features/shell/ShareHost.svelte |
 | Sign in to support this project. |  |  | features/map/MapResults.svelte, features/projects/detail/detailState.svelte.ts, features/projects/feed/feedState.svelte.ts |
 | Sign out |  | ru | features/settings/AccountSettings.svelte |
-| Sign out anyway |  | ru | features/settings/AccountSettings.svelte |
+| Sign out anyway |  | ru | components/account/LeaveDialogs.svelte |
 | Sign out on this device. Sign back in with your 24 words. |  | ru | features/settings/AccountSettings.svelte |
 | Sign that it went out |  |  | features/projects/assets/HandOverSheet.svelte |
 | Sign that it’s back |  |  | features/projects/assets/HandOverSheet.svelte |
@@ -2155,6 +2157,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Sign: received |  |  | features/projects/assets/HandOverSheet.svelte |
 | Sign: sent |  |  | features/projects/assets/HandOverSheet.svelte |
 | Signals instead of prices |  | ru | features/about/aboutContent.ts |
+| Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open. |  | ru | components/account/LeaveDialogs.svelte |
 | Single date |  | ru | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
 | Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles. |  | ru | components/create/EventAudiencePanel.svelte |
 | Slot-bound only |  | ru | domain/serviceRequests.ts |
@@ -2218,6 +2221,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Starts |  | ru | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
 | State why this phase change should happen now. |  | ru | components/governance/PhaseMoveSheet.svelte |
 | Status |  | ru | features/assets/NetworkAssetsTab.svelte |
+| Stay signed in |  | ru | components/account/LeaveDialogs.svelte |
 | Stays |  | ru | components/account/LeaveSummary.svelte |
 | Step down |  | ru | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
 | Step down as moderator? |  | ru | components/board/BoardConfirmSheet.svelte |
@@ -2279,6 +2283,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Tap to add what happens |  | ru | components/plans/PlanStagesEditor.svelte |
 | Tap to return |  | ru | features/calls/CallHost.svelte |
 | Tapped |  |  | components/calendar/CalendarItem.svelte |
+| Telling the network your account is closed… |  | ru | components/account/LeaveDialogs.svelte |
 | Text |  |  | features/projects/discussions/EditSpace.svelte |
 | Thanks, it's under review |  |  | components/moderation/ReportComposer.svelte |
 | That channel name is reserved |  | ru | domain/scopes.ts |
@@ -2333,6 +2338,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The network |  | ru | features/about/aboutContent.ts |
 | The network approved this body. Open its project to start recording the commons. |  | ru | features/assets/HoldingBodyPage.svelte |
 | The network is still loading. Try again in a few minutes. |  |  | holo/feed.ts |
+| The network may not know yet that your account is closed. If you sign out now, it may never find out. |  | ru | components/account/LeaveDialogs.svelte |
 | The network’s numbers aren’t available right now. |  | ru | features/network/NetworkPage.svelte |
 | The organizers borrow from the commons for this event. |  | ru | features/projects/assets/AssetsTab.svelte |
 | The other project's side of this link hasn't arrived yet. |  |  | services/links.ts |
@@ -2387,6 +2393,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This browser cannot resize images. |  |  | components/people/avatar.ts |
 | This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there. |  |  | features/settings/PushSettings.svelte |
 | This can be the same address as the production plan location. |  | ru | domain/planForm.ts |
+| This can take a few minutes. Keep the app open. |  | ru | components/account/LeaveDialogs.svelte |
 | This change was applied. |  | ru | domain/decided.ts |
 | This chat needs an invitation. Ask someone in it to invite you. |  | ru | holo/cells.ts |
 | This closed and its work continued as a new proposal. |  | ru | domain/decided.ts |
@@ -2398,6 +2405,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This device |  | ru | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte, features/settings/TimezoneSetting.svelte |
 | This device forgets your keys and your private chats. |  | ru | components/account/LeaveSummary.svelte |
 | This device hasn’t accepted the community agreement yet. Everyone here agrees to it. |  | ru | features/account/PhraseSignIn.svelte |
+| This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back. |  | ru | components/account/LeaveDialogs.svelte |
 | This device stays signed in until you sign out. An account from another site or app comes along — same identity. |  | ru | features/account/PhraseSignIn.svelte |
 | This device's |  |  | features/settings/TimezoneSetting.svelte |
 | This device’s key |  | ru | features/settings/DeviceSettings.svelte |
@@ -2765,6 +2773,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You can leave |  | ru | domain/agreement.ts |
 | You can step down any time. |  |  | components/board/BoardConfirmSheet.svelte |
 | You can still ask. The lenders will see this while they vote. |  | ru | components/assets/OverdueWarning.svelte |
+| You could lose private chats for good |  | ru | components/account/LeaveDialogs.svelte |
+| You could lose your account for good |  | ru | components/account/LeaveDialogs.svelte |
 | You did not participate |  | ru | domain/activityRailHistory.ts |
 | You haven’t asked yet |  | ru | features/projects/requests/RequestList.svelte |
 | You haven’t blocked anyone. |  | ru | features/settings/BlockedSettings.svelte |
@@ -2811,8 +2821,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You: {n} | `{n}` |  | components/values/ValueCard.svelte |
 | Your Home is quiet |  | ru | features/projects/feed/HomeFeedEmpty.svelte |
 | Your account is closed for good: nobody, you included, can sign in or post as you again. |  | ru | components/account/LeaveSummary.svelte |
+| Your account is saved, but this device may hold the only copy of some private chats or events. If you sign out now, what you wrote there may be lost for good. |  | ru | components/account/LeaveDialogs.svelte |
+| Your account is saved. {n} private chat or event hasn’t fully reached the other people in it yet. They may need to open the app first. / Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first. | `{n}` | ru | components/account/LeaveDialogs.svelte |
 | Your account lives on a seed node. |  | ru | features/network/NetworkPage.svelte |
-| Your account may not have reached the network yet |  | ru | features/settings/AccountSettings.svelte |
 | Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network. |  |  | features/account/PhraseSignIn.svelte |
 | Your answer |  | ru | components/plans/PlanQuestion.svelte |
 | Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word. |  | ru | domain/holdingGuides.ts |
