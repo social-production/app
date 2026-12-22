@@ -17,23 +17,34 @@
 }
 
 .shell .help-head {
-  display: flex;
-  align-items: flex-start;
-  gap: 13px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 13px;
+  row-gap: 3px;
 }
 
-.shell .help-copy {
-  flex: 1;
-  min-width: 0;
+.shell .help-head h2 {
+  padding-top: 3px;
 }
 
-.shell .help-copy p {
-  margin-top: 2px;
+/* The sentence runs under the pill too, so a long state doesn't squeeze it. */
+.shell .help-head p {
+  grid-column: 2 / -1;
+}
+
+/* Without an icon (Advanced) the words start at the card's edge. */
+.shell .help-head.plain {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.shell .help-head.plain p {
+  grid-column: 1 / -1;
 }
 
 .shell .help-tile {
   display: grid;
-  flex: none;
+  grid-row: 1 / span 2;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -48,8 +59,6 @@
 }
 
 .shell .help-pill {
-  flex: none;
-  max-width: 45%;
   padding: 4px 11px;
   border-radius: 999px;
   background: var(--panel-hover);
@@ -135,7 +144,8 @@
 }
 
 /* The popups are portaled outside the shell. */
-.overlay-root.help-sheet .overlay-body {
+.overlay-root.overlay-root.help-sheet .overlay-body {
+  padding: 6px 18px 12px;
   display: grid;
   align-content: start;
   gap: 14px;

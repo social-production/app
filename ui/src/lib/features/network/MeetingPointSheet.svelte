@@ -153,11 +153,8 @@
         >
       {:else if ready}
         {#if found === 'no_tester'}
-          <button
-            class="sheet-secondary"
-            type="button"
-            disabled={!!busy}
-            onclick={() => void test()}>{busy === 'test' ? t('Testing…') : t('Test again')}</button
+          <button class="sheet-cancel" type="button" disabled={!!busy} onclick={() => void test()}
+            >{busy === 'test' ? t('Testing…') : t('Test again')}</button
           >
         {/if}
         <button class="sheet-submit" type="button" disabled={!!busy} onclick={() => void save(true)}

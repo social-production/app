@@ -44,14 +44,12 @@
   <details class="help-fold" id="network-servers">
     <summary>{t('Advanced')}<ToolbarIcon name="chevron" /></summary>
     <div class="net-card">
-      <div class="help-head">
-        <div class="help-copy">
-          <h2>{t('Meeting point in use')}</h2>
-          <p class="net-address">{hostOf(servers.current.bootstrap)}</p>
-        </div>
+      <div class="help-head plain">
+        <h2>{t('Meeting point in use')}</h2>
         <span class="help-pill" class:on={servers.answered}
           >{servers.answered ? t('Working') : t('Not answering')}</span
         >
+        <p class="net-address">{hostOf(servers.current.bootstrap)}</p>
       </div>
     </div>
     {#if servers.fixed}

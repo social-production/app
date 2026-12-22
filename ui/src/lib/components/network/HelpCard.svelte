@@ -19,11 +19,9 @@
 <article class="net-card help-card">
   <div class="help-head">
     <span class="help-tile" aria-hidden="true"><ToolbarIcon name={icon} /></span>
-    <div class="help-copy">
-      <h2>{title}</h2>
-      <p>{text}</p>
-    </div>
+    <h2>{title}</h2>
     <span class="help-pill" class:on>{state}</span>
+    <p>{text}</p>
   </div>
   {@render children?.()}
 </article>
