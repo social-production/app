@@ -14,3195 +14,3198 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 
 | Text | Slots | Languages | Used in |
 | --- | --- | --- | --- |
-| ␣(you) |  | es id pt ru zh | components/messages/GroupMemberRow.svelte |
-| # project-chat |  | es id pt ru zh | features/projects/detail/ProjectChat.svelte |
-| (optional, up to {n}) | `{n}` | es id pt zh | components/photos/PhotoField.svelte |
-| (required) |  | es id pt ru zh | components/create/RequiredLabel.svelte |
-| + Add a preferred time (optional) |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| + Add a purchaser |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| + Add a role |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| +{n} more / +{n} more | `{n}` | es id pt zh | domain/nextSession.ts, features/map/MapPeek.svelte |
-| . Members shape the plan through signals, values, and votes. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| 1 always-on computer keeps everything |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| 1 comment from someone you blocked |  | es id pt ru zh | components/discussion/DiscussionPanel.svelte |
-| 1 direct link |  | es id pt zh | features/map/LinksLayer.svelte |
-| 1 place |  | es id pt ru zh | features/map/MapLoading.svelte |
-| 1 post from someone you blocked |  | es id pt ru zh | components/cards/SpaceCard.svelte |
-| 1 quick question |  | es id pt ru zh | components/plans/PlanSheet.svelte |
-| 1 up to the whole amount. |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| 10 km |  | es id pt zh | domain/mapRadius.ts |
-| 100 km |  | es id pt zh | domain/mapRadius.ts |
-| 1000 km |  | es id pt zh | domain/mapRadius.ts |
-| 25 km |  | es id pt zh | domain/mapRadius.ts |
-| 250 km |  | es id pt zh | domain/mapRadius.ts |
-| 50 km |  | es id pt zh | domain/mapRadius.ts |
-| 500 km |  | es id pt zh | domain/mapRadius.ts |
-| A CIO with the Charity Commission; a CIC with Companies House and the CIC Regulator. |  | es id pt ru zh | domain/holdingGuides.ts |
-| A PayPal link starts with https://paypal.me/ or https://www.paypal.com/ |  | es id pt ru zh | domain/payOptions.ts |
-| A Stripe link starts with https://buy.stripe.com/ |  | es id pt ru zh | domain/payOptions.ts |
-| A bot review of {name} is open | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| A browser |  | es id pt zh | domain/linkCode.ts |
-| A channel is a topic surface. It gathers related threads and project activity without defining who belongs together. |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| A charitable incorporated organisation (CIO), or a community interest company (CIC) limited by guarantee, which comes with a statutory asset lock. |  | es id pt ru zh | domain/holdingGuides.ts |
-| A clear title, and how people will get what is made. |  | es id pt ru zh | domain/planForm.ts |
-| A clear title, and what people do when they meet. |  | es id pt ru zh | domain/planForm.ts |
-| A clear title, and what will be made and how. |  | es id pt ru zh | domain/planForm.ts |
-| A clear title, and what will happen. |  | es id pt ru zh | domain/planForm.ts |
-| A commons item |  | es id pt ru zh | components/assets/OverdueWarning.svelte, components/assets/RequestRows.svelte |
-| A community copy of the bootstrap server. Saving restarts the app. |  | es id pt ru zh | features/network/NetworkServers.svelte |
-| A community is a social space that connects people to projects and discussion, without forcing every topic into one channel. |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| A community review decided this account is a bot, so it is read-only. |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| A community review found this account is a bot, so it can’t vote. |  | es id pt ru zh | components/governance/VoteDecisionBody.svelte |
-| A community review found this account is a bot. |  | es id pt ru zh | features/people/ProfileMenu.svelte |
-| A converted project |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| A decision needs 66% yes, from enough members to be a fair sample of the group. |  | es id pt ru zh | features/about/aboutContent.ts |
-| A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share. |  | es id pt zh | features/about/aboutContent.ts |
-| A different mode of production |  | es id pt ru zh | features/about/aboutContent.ts |
-| A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| A ladder, a trailer, a hall… |  | es id pt ru zh | components/assets/AssetSearchList.svelte |
-| A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow. |  | es id pt zh | features/map/LinksFilters.svelte |
-| A link vote with that project is already open. |  | es id pt zh | features/projects/detail/linksState.svelte.ts |
-| A market coordinates through prices: a high price tells producers that something is wanted and that they can profit by making it. It is a powerful signal, but it only counts wants backed by money, and it tells you nothing about need. |  | es id pt zh | features/about/aboutContent.ts |
-| A member |  | es id pt ru zh | components/assets/HandOverTimeline.svelte |
-| A member marked it gone off after its use-by date. |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| A member of the borrowing side signs, with a photo |  | es id pt ru zh | domain/handOver.ts |
-| A member of the group that keeps it signs, with a photo |  | es id pt ru zh | domain/handOver.ts |
-| A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange. |  | es id pt zh | features/about/aboutContent.ts |
-| A new application. The whole network votes, like a Platform decision. |  | es id pt ru zh | features/assets/HoldingBodiesTab.svelte |
-| A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  | es id pt zh | features/assets/HoldingGuidePage.svelte |
-| A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible. |  | es id pt ru zh | domain/holdingGuides.ts |
-| A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional. |  | es id pt ru zh | domain/holdingGuides.ts |
-| A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button. |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| A payment came in |  | es id pt zh | features/projects/assets/RecordPaymentSheet.svelte |
-| A payment page link starts with https:// |  | es id pt ru zh | domain/payOptions.ts |
-| A phase vote is already open. Vote on it in Pending votes first. |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| A post is a short public note on your personal feed. |  | es id pt ru zh | features/projects/discussions/CreatePost.svelte |
-| A post was shared with you. |  | es id pt zh | domain/share.ts |
-| A private event |  | es id pt ru zh | domain/shortPlace.ts, services/loans.ts |
-| A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one. |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| A profile, project, event or channel opens when it's read. |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| A project |  | es id pt ru zh | features/projects/detail/outcomeNotices.ts, features/projects/detail/phaseNotice.ts |
-| A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote. |  | es id pt zh | components/board/NetworkVoteSheet.svelte |
-| A project was shared with you. |  | es id pt zh | domain/share.ts |
-| A proposal becomes a plan, then dated activities with roles. Members vote at each step, then people sign up and do it. |  | es id pt ru zh | features/about/aboutContent.ts |
-| A proposal is shared work people can find, join and shape. Its plan decides what it becomes. |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| A read-only key is sealed to you, so this app can confirm Stripe payments. |  | es id pt ru zh | features/assets/HoldingKey.svelte |
-| A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit). |  | es id pt ru zh | domain/holdingGuides.ts |
-| A request asks people to take a role for a specific need, with a time and a place. |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| A request was shared with you. |  | es id pt zh | domain/share.ts |
-| A review found this account is a bot |  | es id pt ru zh | domain/botReviewNotifications.ts |
-| A seat |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then. |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| A session, shift or task people can sign up for. |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, features/projects/distribution/ProducedAddDock.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/software/CodeAddDock.svelte |
-| A slice |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| A slice: your own data and a share of every public space, sized automatically. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives. |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte |
-| A thread was shared with you. |  | es id pt zh | domain/share.ts |
-| A vote passed and your event plan is now leading. |  | es id pt ru zh | domain/planLeadNotifications.ts |
-| A vote passed and your plan is now leading. |  | es id pt zh | domain/planLeadNotifications.ts |
-| A vote to end this link is open |  | es id pt ru zh | components/links/LinksSection.svelte |
-| A week's grace |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| A {kind} is waiting on quorum before this project can advance. | `{kind}` | es id pt zh | domain/phaseCopy.ts |
-| A6 flyer |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| AGPL v3 by default — keep the commons open |  | es id pt zh | domain/policy.ts |
-| About |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/AboutPage.svelte |
-| About Social Production |  | es id pt ru zh | features/about/AboutPage.svelte |
-| About private proposals |  | es id pt zh | features/projects/detail/PostedWhere.svelte |
-| About you |  | es id pt ru zh | features/people/EditProfileSheet.svelte, features/settings/ProfileSettings.svelte |
-| About {title} | `{title}` | es id pt zh | components/values/ValueCard.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/PublicChatView.svelte |
-| Accent |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Accept |  | es id pt ru zh | components/calls/CallControls.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
-| Accept a gift |  | es id pt zh | domain/assetVotes.ts |
-| Accept follower |  | es id pt ru zh | components/cards/NotificationCard.svelte |
-| Accepted |  | es id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
-| Access |  | es id pt ru zh | domain/plans.ts, features/projects/phases/activitiesState.svelte.ts |
-| Access and requests appropriate? |  | es id pt ru zh | domain/plans.ts |
-| Account |  | es id pt ru zh | components/cards/NotificationCard.svelte, features/settings/AccountSettings.svelte, features/settings/SettingsPage.svelte |
-| Account mode |  | es id pt ru zh | features/account/Welcome.svelte |
-| Account name, BSB and account number (or IBAN) |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| Accounts that act like bots get marked by members and lose their vote until a review. |  | es id pt ru zh | domain/agreement.ts |
-| Achievable |  | es id pt ru zh | domain/plans.ts |
-| Action · merge needed |  | es id pt zh | domain/railKicker.ts |
-| Active |  | es id pt ru zh | domain/history.ts |
-| Activities |  | es id pt ru zh | components/rail/RailHistory.svelte, features/projects/phases/ActivityPhase.svelte |
-| Activities and events you join show up here. |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Activity |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, components/shell/Topbar.svelte, features/projects/distribution/ProducedAddDock.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/software/CodeAddDock.svelte |
-| Activity here is for direct mutual use only. Do not charge fees, sell outputs, gate participation with money, or use this to earn income. |  | es id pt zh | domain/policy.ts |
-| Activity title |  | es id pt ru zh | components/activities/ActivityWhenStep.svelte |
-| Activity, event and request times show in it, and you type them in it. |  | es id pt ru zh | features/settings/TimezoneSetting.svelte |
-| Add |  | es id pt ru zh | components/governance/AddMenu.svelte, components/messages/GroupAddPeople.svelte, features/assets/HoldingInsurance.svelte, features/projects/assets/AssetsTab.svelte, features/projects/scopes/ScopeWhoDecides.svelte, features/settings/ProfileSettings.svelte, features/settings/RegionalSettings.svelte |
-| Add a comment |  | es id pt ru zh | components/discussion/CommentComposer.svelte, components/discussion/DiscussionPanel.svelte, features/feedback/FeedbackItemPage.svelte |
-| Add a cover |  | es id pt ru zh | features/people/EditProfileSheet.svelte |
-| Add a file |  | es id pt ru zh | components/chat/AttachButtons.svelte |
-| Add a location |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Add a location for the event plan. |  | es id pt zh | domain/eventCreate.ts |
-| Add a meeting link |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte |
-| Add a photo |  | es id pt ru zh | components/chat/AttachButtons.svelte, features/projects/distribution/BatchSheet.svelte |
-| Add a place later. Until then it is not on the map. |  | es id pt ru zh | components/create/LocationIntent.svelte |
-| Add a plan |  | es id pt ru zh | features/projects/phases/PlanPhase.svelte |
-| Add a plan description. |  | es id pt zh | domain/eventCreate.ts |
-| Add a plan title. |  | es id pt zh | domain/eventCreate.ts |
-| Add a plan when you are ready to propose how this should work. |  | es id pt ru zh | features/projects/phases/PlanPhase.svelte |
-| Add a purchaser |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| Add a reason before starting the vote. |  | es id pt zh | components/governance/PhaseMoveSheet.svelte |
-| Add a role |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Add a short summary to continue. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Add a title and details before sending the request. |  | es id pt ru zh | features/projects/requests/serviceRequestsState.svelte.ts |
-| Add a title to continue. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Add a value, for example: should make use of unused space |  | es id pt ru zh | components/values/AddValueSheet.svelte |
-| Add activity |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, features/projects/software/CodeAddDock.svelte |
-| Add any you have. Donate shows each one, and money goes straight to your own account. |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| Add at least one role (for example, Driver). |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| Add at least one stage with both a title and details. |  | es id pt zh | domain/eventCreate.ts |
-| Add both a start and a finish time, or neither. |  | es id pt ru zh | features/projects/requests/serviceRequestsState.svelte.ts |
-| Add both the PR ID and the pull request URL to continue. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Add feedback |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackPage.svelte |
-| Add item |  | es id pt zh | components/RoundPlusButton.svelte |
-| Add one primary channel or community tag. |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte |
-| Add payment options |  | es id pt ru zh | features/assets/HoldingPay.svelte |
-| Add people |  | es id pt ru zh | components/create/InviteList.svelte, components/messages/GroupAddPeople.svelte |
-| Add photos |  | es id pt ru zh | components/discussion/CommentComposer.svelte, components/photos/PhotoField.svelte |
-| Add plan |  | es id pt ru zh | features/projects/phases/PlanPhase.svelte |
-| Add stage |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| Add the clauses to its rules or constitution, including where assets go on winding up. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Add the clauses to the CIO constitution or the CIC articles alongside the asset lock. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Add the clauses to the statutes, including the Vermögensbindung on dissolution. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Add the first value this phase should be judged against. |  | es id pt ru zh | features/projects/phases/ValuePhase.svelte |
-| Add the replacement repository URL to continue. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Add to phone calendar |  | es id pt zh | components/calendar/CalendarItem.svelte |
-| Add up to {n} photos. | `{n}` | es id pt zh | components/photos/photoPicks.ts |
-| Add value |  | es id pt ru zh | components/values/AddValueSheet.svelte, features/projects/phases/ValuePhase.svelte |
-| Add value proposal |  | es id pt ru zh | features/projects/phases/ValuePhase.svelte |
-| Add what was made |  | es id pt zh | features/projects/distribution/ProducedAddDock.svelte |
-| Add your home area |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Add your home area to see whether a holding body covers it. |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Added by |  | es id pt ru zh | components/values/ValueCard.svelte |
-| Added by {name} | `{name}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Adding a public channel or community makes it public when the vote passes. It can then use the network's public means of production. Public proposals can't go back to private. |  | es id pt zh | features/projects/detail/WhereShared.svelte |
-| Address other people use |  | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Address other people use, e.g. http://203.0.113.5:8787 |  | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Adjust |  | es id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
-| Adjust cover |  | es id pt ru zh | components/overlay/ImageCropper.svelte |
-| Adjust image |  | es id pt ru zh | components/overlay/ImageCropper.svelte |
-| Adjust picture |  | es id pt ru zh | components/overlay/ImageCropper.svelte, features/projects/scopes/ScopeSheetArt.svelte |
-| Advance to {phase} | `{phase}` | es id pt ru zh | domain/activityRailHistory.ts, domain/history.ts, features/projects/phases/PhaseChangeSection.svelte |
-| Advance to {phase}? | `{phase}` | es id pt ru zh | domain/activityRail.ts |
-| Advance unlocks after this project gets a Support signal. |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Adverts, scams, the same thing posted again and again, or an account run by a bot. |  | es id pt zh | components/moderation/ReportComposer.svelte |
-| After you use it |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Agreed |  | es id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte |
-| Agreement |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| All |  | es id pt ru zh | components/rail/RailHistory.svelte, domain/feedTypes.ts, features/feedback/FeedbackPage.svelte, features/map/panelState.svelte.ts, features/projects/feed/ProfileFeed.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| All day |  | es id pt zh | components/calendar/CalendarItem.svelte, components/calendar/DayCard.svelte |
-| All given out |  | es id pt ru zh | features/projects/distribution/StockRow.svelte |
-| All optional. Shown once the network approves the body. You and any purchaser can change them later on its page. |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| All payment details together fit in 500 characters. |  | es id pt ru zh | domain/payOptions.ts |
-| All time |  | es id pt ru zh | domain/feedTypes.ts, features/map/panelState.svelte.ts |
-| All types |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| All words are real, but they are not a valid phrase — check their order. |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| Allow message requests when no slot is listed |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Allow microphone |  | es id pt ru zh | features/calls/MicPrimer.svelte |
-| Allow off-schedule requests |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again. |  | es id pt ru zh | features/calls/MicPrimer.svelte |
-| Allow your microphone for calls |  | es id pt ru zh | features/calls/MicPrimer.svelte |
-| Almost everything people need reaches them as a commodity: something made to be sold. Social Production is a tool for making things the other way, because they are useful, and for organising that on purpose and at scale. |  | es id pt zh | features/about/aboutContent.ts |
-| Alongside projects there are events, requests (for one-off help with a time and roles), services that people can request, and channels and communities for discussion. |  | es id pt zh | features/about/aboutContent.ts |
-| Already a full member. |  | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust. |  | es id pt ru zh | features/network/PushRelays.svelte |
-| Always-on computers, different people |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Amount |  | es id pt ru zh | components/assets/DonateSheet.svelte, features/projects/distribution/BatchSheet.svelte |
-| Amount ({currency}) | `{currency}` | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| An active link already exists between these records. |  | es id pt ru zh | features/projects/detail/linksState.svelte.ts |
-| An early test network, so expect resets. Start something and tell us what breaks. |  | es id pt ru zh | features/about/aboutContent.ts |
-| An end time is required. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| An event was shared with you. |  | es id pt zh | domain/share.ts |
-| An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Android |  | es id pt zh | features/about/getTheApp.ts |
-| Another payment page |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| Another project |  | es id pt zh | services/links.ts |
-| Answer |  | es id pt ru zh | components/plans/PlanReviewSummary.svelte |
-| Any |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Any group |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| Any member of the network may enforce these rules. |  | es id pt zh | domain/holdingGuides.ts |
-| Any status |  | es id pt zh | domain/assetTable.ts |
-| Any time |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Anyone can find it, join and vote |  | es id pt zh | features/projects/detail/PostedWhere.svelte |
-| Anyone can put themselves forward. |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| Anyone can report a post, project, comment or message. Everyone can vote on the report, with a quorum sized from the people involved (its members, commenters and those who signalled on it) and a yes share of at least 66%, higher for older or popular items. Serious harm can be hidden quickly while the vote runs, behind a warning you can choose to look past. |  | es id pt zh | features/about/aboutContent.ts |
-| Anyone can report a post. Members vote on whether it stays. |  | es id pt ru zh | features/about/aboutContent.ts |
-| Anyone can volunteer. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Anyone can volunteer. A seat needs votes from {n} people and 66% yes. | `{n}` | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Anyone can volunteer. The first ones are seated straight away. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Anyone can vote on #platform projects |  | es id pt ru zh | components/governance/VoteDecisionBody.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Anyone still waiting for {item} when it runs out moves onto this one’s list. | `{item}` | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again. |  | es id pt zh | features/projects/detail/ProposeEditSheet.svelte |
-| Anyone with a phone camera can scan it. Without the app, it opens your profile on the website. |  | es id pt ru zh | features/settings/qr/MyCode.svelte |
-| Appearance |  | es id pt ru zh | features/settings/AppearanceSettings.svelte, features/settings/SettingsPage.svelte |
-| Apple silicon (M1 or later). |  | es id pt ru zh | features/about/getTheApp.ts |
-| Applied. The network is voting on this computer. |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Apply |  | es id pt ru zh | features/assets/HoldingGuidePage.svelte, features/network/PushRelayApply.svelte |
-| Apply here |  | es id pt ru zh | domain/holdingGuides.ts |
-| Approach |  | es id pt ru zh | domain/plans.ts |
-| Approval |  | es id pt zh | features/projects/software/SoftwarePanel.svelte |
-| Approval needs {n} of {members} to vote, and at least 66% Yes. | `{members}` `{n}` | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Approve |  | es id pt zh | components/links/LinkVoteCard.svelte |
-| Approve a fund |  | es id pt zh | domain/assetVotes.ts |
-| Approve followers who need your permission before they can see personal content. |  | es id pt ru zh | features/people/FollowRequests.svelte |
-| Approve “{title}”? | `{title}` | es id pt ru zh | domain/activityRail.ts |
-| Approved |  | es id pt ru zh | components/assets/StandingDot.svelte, domain/history.ts, domain/plans.ts, features/assets/HoldingBodiesTab.svelte |
-| Approved holding body |  | es id pt ru zh | components/assets/StandingDot.svelte |
-| Approved on this side. |  | es id pt ru zh | domain/links.ts |
-| Area |  | es id pt ru zh | features/people/EditProfileSheet.svelte |
-| Ask a delivery service |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Ask for a re-review |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Ask for help with roles and schedule |  | es id pt ru zh | features/shell/createLinks.ts |
-| Ask for one |  | es id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte, features/projects/distribution/ProducedFact.svelte |
-| Ask someone (optional) |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Ask the members for something; whoever plans it starts a chat with you. |  | es id pt ru zh | features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |
-| Ask this device once |  | es id pt ru zh | components/settings/PlaceSearchField.svelte |
-| Asked |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Asked by |  | es id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
-| Assess |  | es id pt ru zh | components/plans/PlanCard.svelte, features/shell/RightRailPanel.svelte |
-| Assess and approve this plan |  | es id pt ru zh | domain/activityRail.ts |
-| Asset decision |  | es id pt zh | domain/assetVotes.ts |
-| Assets are held for the network and never sold, rented out or used as security. |  | es id pt zh | domain/holdingGuides.ts |
-| At least 66% of the network supports it. Funds and commons items can be tied to it. |  | es id pt ru zh | features/assets/HoldingBodiesTab.svelte |
-| At the Vereinsregister of your local Amtsgericht, through a notary. |  | es id pt ru zh | domain/holdingGuides.ts |
-| At {total} it waits for purchase: {holder} buys it and posts the receipt. | `{holder}` `{total}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Audience |  | es id pt ru zh | components/create/EventAudiencePanel.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
-| Australia |  | es id pt ru zh | domain/holdingGuides.ts |
-| Automatic |  | es id pt zh | features/projects/detail/LinksOnMap.svelte |
-| Avg {n} | `{n}` | es id pt zh | components/plans/PlanCard.svelte |
-| Awaiting a merge-capable member to record the merge ID and merge link. |  | es id pt ru zh | domain/software.ts |
-| Awaiting approval before anyone can record a merge. |  | es id pt ru zh | domain/software.ts |
-| Awaiting confirmation that the recorded merge matches this pull request. |  | es id pt ru zh | domain/software.ts |
-| Back |  | es id pt ru zh | components/BackButton.svelte, components/assets/DonateSheet.svelte, components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/plans/PlanSheet.svelte, components/plans/PlanWizardShell.svelte, features/calendar/CalendarPage.svelte, features/messages/NewGroupName.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte |
-| Back to chats |  | es id pt ru zh | features/messages/ChatHeader.svelte, features/messages/DraftChatView.svelte, features/messages/PublicChatView.svelte |
-| Back to the app |  | es id pt ru zh | features/calls/CallHost.svelte |
-| Back to the chat |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| Back with its group |  | es id pt ru zh | domain/handOver.ts |
-| Background |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Bank details |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| Bank transfer |  | es id pt ru zh | components/assets/DonatePay.svelte, domain/payOptions.ts |
-| Basics |  | es id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts, features/projects/scopes/CreateScope.svelte |
-| Become a full member |  | es id pt ru zh | features/people/ProfileView.svelte |
-| Before you join |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling. |  | es id pt zh | features/about/aboutContent.ts |
-| Benkler’s account of production by many contributors, outside firms and markets. |  | es id pt zh | features/about/aboutContent.ts |
-| Bio |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| Block |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| Block {name} | `{name}` | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Block {name}? | `{name}` | es id pt ru zh | features/people/BlockSheet.svelte |
-| Blocked PR: {id} | `{id}` | es id pt zh | features/projects/software/SoftwareWizard.svelte |
-| Blocked people |  | es id pt ru zh | features/settings/BlockedSettings.svelte, features/settings/SettingsPage.svelte |
-| Blocked {date} | `{date}` | es id pt ru zh | features/settings/BlockedSettings.svelte |
-| Booked |  | es id pt ru zh | domain/assets.ts, domain/loans.ts |
-| Bootstrap and relay servers |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Borrow |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Borrow from the commons |  | es id pt ru zh | domain/assetVotes.ts, features/projects/assets/RequestAssetSheet.svelte |
-| Bot |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Bot marks |  | es id pt zh | features/people/TrustSheets.svelte |
-| Bot review open |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Both sides vote on the request |  | es id pt ru zh | domain/handOver.ts |
-| Bought by a fund |  | es id pt zh | domain/linkWeb.ts, features/map/LinksFilters.svelte |
-| Bringing your history from the network. This can take a few minutes… |  | es id pt zh | features/account/ProgressSteps.svelte |
-| Broken? |  | es id pt zh | domain/assetTable.ts, domain/assets.ts |
-| Browse a group |  | es id pt zh | features/projects/assets/RequestAssetSheet.svelte |
-| Browser accounts on the seed |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Bug |  | es id pt ru zh | components/feedback/FeedbackCard.svelte, components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackItemPage.svelte |
-| Bugs |  | es id pt ru zh | features/feedback/FeedbackPage.svelte |
-| Build it together: plan work sessions, open pull requests and merge them. |  | es id pt ru zh | domain/phaseCopy.ts |
-| Build or produce something new — e.g. construction, materials, tools, or software from scratch. |  | es id pt ru zh | domain/projectTypes.ts |
-| Build or produce something new. Makes this a project. |  | es id pt ru zh | domain/plans.ts |
-| Buttons, links and highlights. Each one stays readable in light and dark. |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Buying |  | es id pt ru zh | domain/assets.ts |
-| By quantity |  | es id pt zh | features/projects/assets/RecordGiftSheet.svelte |
-| Calendar + direct |  | es id pt ru zh | domain/projectTypes.ts |
-| Calendar and direct |  | es id pt ru zh | domain/serviceRequests.ts |
-| Calendar booking |  | es id pt ru zh | domain/projectTypes.ts |
-| Calendar only |  | es id pt ru zh | domain/serviceRequests.ts |
-| Calendar requests require a start and finish time |  | es id pt ru zh | domain/serviceRequests.ts |
-| Call |  | es id pt zh | features/calls/CallHost.svelte, features/messages/ChatAboutPage.svelte |
-| Call declined |  | es id pt ru zh | components/chat/chatFormat.ts, domain/calls.ts |
-| Call ended |  | es id pt ru zh | domain/calls.ts |
-| Call {name} | `{name}` | es id pt ru zh | features/messages/ChatHeader.svelte |
-| Camera access was refused. Allow it in your browser's settings, or read a code from a photo. |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| Can vouch for people and mark bots. |  | es id pt ru zh | components/people/standing.ts |
-| Can't connect right now |  | es id pt ru zh | components/loading/ConnectionError.svelte |
-| Can't use the network's public means of production. Make it public from ⋯ › Propose edit. |  | es id pt zh | features/projects/detail/PrivateRow.svelte |
-| Canada |  | es id pt ru zh | domain/holdingGuides.ts |
-| Cancel |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/messages/GroupInfoSheet.svelte, components/overlay/ConfirmDialog.svelte, components/overlay/ImageCropper.svelte, components/values/AddValueSheet.svelte, features/account/ProgressSteps.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/feedback/FeedbackItemPage.svelte, features/people/BlockSheet.svelte, features/projects/distribution/TakeDialog.svelte, features/projects/requests/RequestComposer.svelte, features/projects/requests/RequestSettingsSheet.svelte, features/search/SearchOverlay.svelte, features/settings/link/LinkConfirm.svelte |
-| Cancel edit |  | es id pt zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte |
-| Cancel follow request to {name} | `{name}` | es id pt ru zh | features/people/FollowButton.svelte |
-| Cancel reply |  | es id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte |
-| Cancel request |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| Cancelled |  | es id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
-| Candidates |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise. |  | es id pt zh | features/about/aboutContent.ts |
-| Change |  | es id pt ru zh | features/assets/HoldingInsurance.svelte, features/projects/distribution/BatchSheet.svelte |
-| Change cover |  | es id pt ru zh | features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSheetArt.svelte |
-| Change cover photo |  | es id pt zh | components/people/ProfileHero.svelte |
-| Change distance |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Change payment options |  | es id pt ru zh | features/assets/HoldingPay.svelte |
-| Change phase |  | es id pt zh | components/governance/PhaseMenu.svelte |
-| Change photo |  | es id pt ru zh | components/messages/GroupFace.svelte, features/projects/distribution/BatchSheet.svelte, features/settings/ProfileSettings.svelte |
-| Change picture |  | es id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
-| Change profile photo |  | es id pt ru zh | components/people/ProfileHero.svelte, features/people/EditProfileSheet.svelte, features/settings/ProfileSettings.svelte |
-| Change the words, remove photos or add more. It will show as edited. |  | es id pt zh | features/projects/discussions/EditSpace.svelte |
-| Change your stance |  | es id pt ru zh | components/StanceChip.svelte |
-| Changed |  | es id pt ru zh | components/overlay/EditSheet.svelte |
-| Changes the size of all text in the app, feed cards included. |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Channel |  | es id pt ru zh | components/cards/tagLinks.ts, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/search.ts, features/projects/create/createState.svelte.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte, features/shell/createLinks.ts |
-| Channel handle |  | es id pt zh | features/projects/scopes/CreateScope.svelte |
-| Channel name |  | es id pt zh | features/projects/scopes/CreateScope.svelte |
-| Channel or community tag |  | es id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
-| Channels |  | es id pt ru zh | components/shell/LeftRail.svelte, features/projects/create/CreateProject.svelte, features/projects/help/CreateHelpRequest.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Channels & communities |  | es id pt zh | components/overlay/ScopeSheet.svelte |
-| Channels and communities |  | es id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
-| Channels to explore |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| Channels, communities, projects, usernames... |  | es id pt ru zh | features/search/SearchPage.svelte |
-| Charitable incorporated organisation |  | es id pt ru zh | domain/holdingGuides.ts |
-| Charity no. 1201234 |  | es id pt zh | domain/holdingGuides.ts |
-| Chat |  | es id pt ru zh | components/DetailTopTabs.svelte, components/cards/CommentActivityCard.svelte, domain/notifications.ts |
-| Chat info |  | es id pt ru zh | features/messages/ChatMenus.svelte |
-| Chat menu |  | es id pt ru zh | features/messages/ChatHeader.svelte |
-| Check and create |  | es id pt ru zh | domain/activityForm.ts |
-| Check and publish |  | es id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
-| Check it, then send it to a vote |  | es id pt ru zh | domain/planForm.ts |
-| Check receipt |  | es id pt ru zh | domain/assets.ts |
-| Check the commit, then confirm. |  | es id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| Check the spelling or try fewer words. |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Check your connection, then reload the page. |  | es id pt ru zh | routes/+error.svelte |
-| Check your internet connection. We'll keep trying in the background. |  | es id pt ru zh | components/loading/ConnectionError.svelte |
-| Check your phrase |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Checking the code… |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Chip in for {title}! | `{title}` | es id pt zh | components/assets/DonateSheet.svelte |
-| Choose a date. |  | es id pt ru zh | domain/eventSchedule.ts |
-| Choose a different request setup before adding a reason or starting a vote. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Choose a different request setup to unlock the reason field. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Choose a finish time. |  | es id pt zh | domain/eventCreate.ts |
-| Choose a physical or online location before publishing. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| Choose a place |  | es id pt ru zh | features/map/MapResults.svelte, features/projects/feed/HomeFeedEmpty.svelte |
-| Choose a place or use your location to see what's near. |  | es id pt zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Choose a place to see what is near it |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Choose a project member to continue. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Choose a start and end date. |  | es id pt ru zh | domain/eventSchedule.ts |
-| Choose a start and finish time. |  | es id pt ru zh | domain/eventSchedule.ts |
-| Choose a start time. |  | es id pt zh | domain/eventCreate.ts |
-| Choose another |  | es id pt ru zh | components/overlay/ImageCropper.svelte |
-| Choose at least one channel or community tag. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| Choose both the start date and end date. |  | es id pt zh | domain/eventCreate.ts |
-| Choose one |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
-| Choose one private community. |  | es id pt ru zh | features/projects/create/CreateEvent.svelte, services/events.ts |
-| Choose personal audience |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Choose physical or online |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Choose public feed scope |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Choose the event date. |  | es id pt zh | domain/eventCreate.ts |
-| Choose the primary project or production site. |  | es id pt ru zh | domain/planForm.ts |
-| Choose valid start and finish times. |  | es id pt ru zh | domain/activityForm.ts |
-| Choose which activity shows up in your notifications. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Chosen |  | es id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
-| Clarity |  | es id pt ru zh | domain/plans.ts |
-| Clear |  | es id pt ru zh | components/activities/RolesEditor.svelte, features/search/SearchOverlay.svelte |
-| Clear all |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| Clear bot mark |  | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Clear filters |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
-| Clear place |  | es id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Clear what and why? |  | es id pt ru zh | domain/plans.ts |
-| Cleared |  | es id pt ru zh | components/rail/RailCleared.svelte |
-| Close |  | es id pt ru zh | components/calls/CallControls.svelte, components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/messages/GroupInfoSheet.svelte, components/moderation/ReportMenu.svelte, components/overlay/OverlaySheet.svelte, components/plans/PlanWizardShell.svelte, components/shell/CreateFab.svelte, features/map/LinksLayer.svelte, features/map/MapPeek.svelte, features/map/MapSpot.svelte, features/settings/qr/QrPanel.svelte |
-| Close create menu |  | es id pt ru zh | components/shell/CreateFab.svelte |
-| Close event |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Close menu |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/members/MemberRow.svelte |
-| Close photo |  | es id pt ru zh | components/overlay/PhotoViewer.svelte |
-| Close project |  | es id pt ru zh | domain/history.ts, features/projects/phases/PhaseChangeSection.svelte |
-| Close side panels |  | es id pt ru zh | features/shell/AppShell.svelte |
-| Closed |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Closes your account for good. Here is exactly what goes and what stays. |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Closes {date} | `{date}` | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Code |  | es id pt ru zh | features/projects/phases/ActivityPhase.svelte |
-| Code in a public repository, under AGPL v3. |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Collaborative |  | es id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
-| Collaborative: all members vote on changes |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Collaborative: all members vote on changes. |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members). | `{percent}` | es id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Collect {name} | `{name}` | es id pt zh | domain/myCalendar.ts |
-| Coming up |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Comment |  | es id pt ru zh | features/shell/ShareHost.svelte |
-| Comment deleted |  | es id pt zh | components/discussion/DiscussionComment.svelte |
-| Comments |  | es id pt ru zh | features/projects/discussions/DiscussionActions.svelte, features/projects/feed/ProfileFeed.svelte, features/settings/NotificationSettings.svelte |
-| Commit {id} | `{id}` | es id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| Committed activity |  | es id pt ru zh | domain/activityHistory.ts |
-| Commons |  | es id pt ru zh | components/DetailTopTabs.svelte, components/shell/LeftRail.svelte, components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, domain/assetVotes.ts, features/assets/AssetsPage.svelte, features/assets/ManagersTab.svelte |
-| Commons given or used up |  | es id pt zh | domain/linkWeb.ts |
-| Commons lent |  | es id pt zh | domain/linkWeb.ts |
-| Commons management |  | es id pt ru zh | domain/plans.ts, features/assets/AssetsPage.svelte, features/assets/HoldingBodyPage.svelte |
-| Commons management project |  | es id pt ru zh | features/assets/HoldingMoney.svelte, features/assets/NetworkAssetsTab.svelte, features/projects/assets/RequestAssetSheet.svelte |
-| Commons · overdue |  | es id pt zh | domain/myCalendar.ts |
-| Commons · pick up |  | es id pt zh | domain/myCalendar.ts |
-| Commons · return by |  | es id pt zh | domain/myCalendar.ts |
-| Commons-based peer production |  | es id pt ru zh | features/about/aboutContent.ts |
-| Communities |  | es id pt ru zh | components/shell/LeftRail.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Community |  | es id pt ru zh | components/activities/ActivityHistory.svelte, components/cards/tagLinks.ts, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/search.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte, features/shell/createLinks.ts |
-| Community agreement |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| Community average: {average}/10 | `{average}` | es id pt zh | components/values/ValueCard.svelte |
-| Community handle |  | es id pt zh | features/projects/scopes/CreateScope.svelte |
-| Community name |  | es id pt zh | features/projects/scopes/CreateScope.svelte |
-| Communization |  | es id pt ru zh | features/about/aboutContent.ts |
-| Complete |  | es id pt ru zh | domain/phaseCopy.ts |
-| Completed |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Completion pending |  | es id pt ru zh | domain/activityHistory.ts |
-| Confirm |  | es id pt ru zh | components/overlay/ConfirmDialog.svelte, features/settings/DeviceSettings.svelte |
-| Confirm a hand-over |  | es id pt zh | domain/assetVotes.ts |
-| Confirm a purchase |  | es id pt zh | domain/assetVotes.ts |
-| Confirm execution is complete and ready for final closure. |  | es id pt zh | domain/phaseCopy.ts |
-| Confirm merge |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Confirm there, and this device signs in. |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| Confirm with your passkey when your device asks… |  | es id pt zh | features/account/ProgressSteps.svelte |
-| Confirm: {what} | `{what}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Confirmation |  | es id pt zh | features/projects/software/SoftwarePanel.svelte |
-| Connecting… |  | es id pt ru zh | domain/calls.ts, features/settings/link/LinkDevicePage.svelte |
-| Constitution |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| Constitution (link) |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Content |  | es id pt ru zh | components/shell/CreateFab.svelte |
-| Continue |  | es id pt ru zh | components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, features/projects/phases/PlanPhase.svelte, features/settings/link/LinkApprove.svelte |
-| Continues the work of |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Control |  | es id pt ru zh | components/create/EventAudiencePanel.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
-| Convert |  | es id pt ru zh | domain/voteSheet.ts |
-| Convert to a new proposal |  | es id pt ru zh | domain/history.ts, domain/voteSheet.ts, features/projects/phases/PhaseChangeSection.svelte |
-| Converted |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Coordination space around shared activity |  | es id pt ru zh | features/shell/createLinks.ts |
-| Coordination through traces left in a shared environment, from termites to wikis. |  | es id pt zh | features/about/aboutContent.ts |
-| Copied |  | es id pt ru zh | components/assets/DonatePay.svelte, components/overlay/ShareActions.svelte, features/feedback/FeedbackItemPage.svelte, features/map/DirectionsSheet.svelte |
-| Copied all 24 words |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Copied! |  | es id pt ru zh | components/CopyKey.svelte |
-| Copies |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Copy |  | es id pt ru zh | components/assets/DonatePay.svelte, components/chat/BubbleMenu.svelte, features/projects/scopes/CommunityInvitePanel.svelte |
-| Copy a link to this activity |  | es id pt ru zh | components/activities/ActivityCard.svelte |
-| Copy address |  | es id pt ru zh | features/map/DirectionsSheet.svelte |
-| Copy all 24 words |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Copy failed |  | es id pt ru zh | components/cards/FeedActions.svelte, components/overlay/ShareActions.svelte |
-| Copy link |  | es id pt ru zh | components/moderation/ReportMenu.svelte, components/overlay/ShareActions.svelte, features/projects/detail/DockMore.svelte |
-| Copy my key |  | es id pt zh | components/CopyKey.svelte |
-| Copy the value manually from the field below. |  | es id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Copy this device's key |  | es id pt zh | features/settings/DeviceSettings.svelte |
-| Corp. no. 1234567-8 |  | es id pt zh | domain/holdingGuides.ts |
-| Costs |  | es id pt ru zh | features/about/aboutContent.ts |
-| Could not add them. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Could not ask for a re-review. |  | es id pt zh | features/people/trustState.svelte.ts |
-| Could not change that. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Could not copy that message |  | es id pt zh | components/chat/chatFormat.ts |
-| Could not copy the link |  | es id pt ru zh | components/moderation/ReportMenu.svelte |
-| Could not crop the image. |  | es id pt zh | components/overlay/cropMath.ts |
-| Could not deactivate this account. |  | es id pt zh | features/settings/AccountSettings.svelte |
-| Could not delete that message |  | es id pt ru zh | components/chat/chatState.svelte.ts |
-| Could not edit message |  | es id pt ru zh | components/chat/chatState.svelte.ts |
-| Could not find {place} on the map | `{place}` | es id pt ru zh | features/map/MapPanel.svelte |
-| Could not leave the group. |  | es id pt ru zh | features/messages/ChatMenus.svelte |
-| Could not leave. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Could not load channels and communities. |  | es id pt zh | features/shell/ScopeDiscoverSheet.svelte |
-| Could not load feedback right now. |  | es id pt ru zh | features/feedback/feedbackState.svelte.ts |
-| Could not load image. |  | es id pt zh | components/chat/attachmentLimits.ts |
-| Could not load map markers |  | es id pt ru zh | features/map/markerLoader.ts |
-| Could not load this feedback. |  | es id pt zh | features/feedback/feedbackItemState.svelte.ts |
-| Could not make the image. |  | es id pt zh | features/projects/qrcard/formats.ts |
-| Could not post the comment. |  | es id pt zh | features/feedback/feedbackItemState.svelte.ts |
-| Could not process image. |  | es id pt ru zh | components/chat/attachmentLimits.ts, components/chat/composerFiles.svelte.ts, components/photos/photoPicks.ts |
-| Could not read image file. |  | es id pt zh | components/chat/attachmentLimits.ts |
-| Could not record that vote. |  | es id pt zh | features/people/trustState.svelte.ts |
-| Could not remove them. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Could not rename it. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Could not save it. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Could not search places right now. |  | es id pt zh | services/locations.ts |
-| Could not search right now. |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Could not submit feedback. |  | es id pt zh | features/feedback/feedbackState.svelte.ts |
-| Could not update follow request. Reload and try again. |  | es id pt ru zh | features/people/followState.svelte.ts |
-| Could not update follow status. Reload and try again. |  | es id pt ru zh | features/people/followState.svelte.ts |
-| Could not update that stance. |  | es id pt zh | features/people/trustState.svelte.ts |
-| Could not update the chat |  | es id pt ru zh | features/messages/ChatMenus.svelte |
-| Could not update the pin |  | es id pt ru zh | components/chat/chatState.svelte.ts |
-| Couldn't find your location. Check location access, or move the map yourself. |  | es id pt ru zh | components/location/PinOnMapSheet.svelte |
-| Couldn’t share it as a post. |  | es id pt zh | components/assets/DonateSheet.svelte |
-| Counted |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| Country |  | es id pt ru zh | features/assets/HoldingGuidePage.svelte |
-| Country or region codes, comma separated: "AU" for all of Australia, "AU-VIC" for Victoria. |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Cover |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Cover image |  | es id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
-| Cover photo |  | es id pt ru zh | features/people/EditProfileSheet.svelte |
-| Cover photo: {name} | `{name}` | es id pt zh | components/people/ProfileHero.svelte |
-| Covers the 3 who asked, weekly. |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Create |  | es id pt ru zh | components/shell/CreateFab.svelte, components/shell/MobileBottomNav.svelte |
-| Create a channel or a community |  | es id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
-| Create account |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Create activity |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| Create channel |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Create community |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Create group |  | es id pt ru zh | features/messages/NewGroupName.svelte |
-| Create session |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| Create thread |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte |
-| Created by |  | es id pt ru zh | features/projects/discussions/ThreadOverview.svelte |
-| Created with the network |  | es id pt zh | features/projects/detail/ContextPanel.svelte |
-| Creating the group… |  | es id pt ru zh | features/messages/NewGroupName.svelte |
-| Creating... |  | es id pt ru zh | components/create/CreateSheet.svelte |
-| Creating… |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| Current location |  | es id pt ru zh | domain/defaultLocation.ts, services/locations.ts |
-| Current mode: |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Current only |  | es id pt zh | features/map/LinksFilters.svelte |
-| Current phase |  | es id pt ru zh | domain/phaseCopy.ts |
-| Current selection: |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Current support signals |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Current: {yes} yes · {no} no · {total} total | `{no}` `{total}` `{yes}` | es id pt zh | domain/moderation.ts |
-| Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners. |  | es id pt zh | features/about/aboutContent.ts |
-| Custom date range |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/MapPanel.svelte |
-| Custom range |  | es id pt ru zh | features/map/panelState.svelte.ts |
-| Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone. |  | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Dark |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/AppearanceSettings.svelte |
-| Date |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/help/CreateHelpRequest.svelte |
-| Date range |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| Dates |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Day |  | es id pt zh | components/create/MeetupSchedule.svelte |
-| Deactivate any time; your name stops showing and nobody can act as you. |  | es id pt ru zh | domain/agreement.ts |
-| Deactivated |  | es id pt ru zh | components/people/standing.ts |
-| Deadline |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Decide how outputs reach the people who need them. |  | es id pt zh | domain/phaseCopy.ts |
-| Decide later |  | es id pt ru zh | features/projects/create/createState.svelte.ts |
-| Decide who can access the service and under what conditions. |  | es id pt zh | domain/phaseCopy.ts |
-| Decided |  | es id pt ru zh | components/governance/HistoryTab.svelte |
-| Decisions |  | es id pt ru zh | features/about/aboutContent.ts, features/projects/phases/ClosedSummary.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| Decisions that need your vote show up here. Once you vote, they move to History. |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Decline |  | es id pt ru zh | components/activities/ActivityRoles.svelte, components/calls/CallControls.svelte, components/cards/NotificationCard.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
-| Declined |  | es id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
-| Default location |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| Define how the service will operate day to day. |  | es id pt zh | domain/phaseCopy.ts |
-| Define what this project should achieve and how strongly members care about each value. |  | es id pt zh | domain/phaseCopy.ts |
-| Delete |  | es id pt ru zh | components/chat/BubbleMenu.svelte, components/chat/ChatPanel.svelte, features/messages/ChatMenus.svelte, features/projects/discussions/DiscussionPage.svelte |
-| Delete account |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Delete at {n} votes cast | `{n}` | es id pt ru zh | domain/moderation.ts |
-| Delete chat |  | es id pt ru zh | features/messages/ChatMenus.svelte |
-| Delete comment |  | es id pt zh | components/discussion/DiscussionComment.svelte |
-| Delete post |  | es id pt zh | features/projects/discussions/PostHeader.svelte |
-| Delete this comment? |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| Delete this message? |  | es id pt ru zh | components/chat/ChatPanel.svelte |
-| Delete this post? |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| Delete this thread? |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| Delete thread |  | es id pt zh | features/projects/discussions/ThreadOverview.svelte |
-| Delete your account |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| Deleted |  | es id pt zh | components/discussion/DiscussionComment.svelte |
-| Deleted message |  | es id pt ru zh | components/chat/chatState.svelte.ts |
-| Deleting… |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Deliver to other projects |  | es id pt ru zh | domain/distribution.ts |
-| Delivered |  | es id pt ru zh | components/chat/ChatBubble.svelte, features/projects/distribution/StockRow.svelte |
-| Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked. |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Delivery |  | es id pt ru zh | domain/assets.ts |
-| Delivery of {what} | `{what}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Delivery service |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Derivative work stays open source instead of becoming proprietary. |  | es id pt zh | domain/policy.ts |
-| Describe the one-off help needed. |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| Describe what happened, what you expected, or how the platform could improve. |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
-| Describe what you need so they can review the request and reply. |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| Description |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/moderation/ReportMenu.svelte, components/overlay/EditSheet.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateEvent.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| Description is required. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| Desktop apps are unsigned previews, so your computer may warn before opening them. |  | es id pt ru zh | features/about/GetTheApp.svelte |
-| Details |  | es id pt ru zh | components/DetailTopTabs.svelte, components/loading/ConnectionError.svelte, features/assets/HoldingBodyPage.svelte |
-| Device location (GPS) |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| Device paired. |  | es id pt zh | features/settings/DeviceSettings.svelte |
-| Devices |  | es id pt ru zh | features/settings/DeviceSettings.svelte, features/settings/SettingsPage.svelte |
-| Did a blocked pull request prompt this? |  | es id pt zh | features/projects/software/SoftwareWizard.svelte |
-| Did it arrive? {what} | `{what}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Did not pass |  | es id pt ru zh | domain/activityRailHistory.ts |
-| Didn't happen |  | es id pt ru zh | domain/activityHistory.ts |
-| Didn't pass |  | es id pt zh | components/governance/DecisionHistoryCard.svelte |
-| Direct message |  | es id pt ru zh | features/messages/inboxState.svelte.ts |
-| Direct messages, group chats, and the same project or event chat rooms you already use elsewhere. |  | es id pt ru zh | features/messages/MessagesPage.svelte |
-| Direct only |  | es id pt ru zh | domain/serviceRequests.ts |
-| Direct requests |  | es id pt ru zh | domain/projectTypes.ts |
-| Direct use only |  | es id pt ru zh | components/create/PolicyNotice.svelte |
-| Direct use only: nothing here is sold |  | es id pt ru zh | components/create/PolicyNotice.svelte |
-| Direct-use policy |  | es id pt ru zh | components/create/PolicyNotice.svelte |
-| Directions |  | es id pt ru zh | features/map/DirectionsSheet.svelte, features/map/MapPeek.svelte |
-| Disabled |  | es id pt ru zh | domain/serviceRequests.ts |
-| Discard |  | es id pt ru zh | components/create/CreateSheet.svelte |
-| Discard this draft? |  | es id pt ru zh | components/create/CreateSheet.svelte |
-| Discord |  | es id pt zh | features/about/aboutContent.ts |
-| Discover |  | es id pt ru zh | components/shell/LeftRail.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Dismiss |  | es id pt ru zh | features/shell/AuthActionNotice.svelte |
-| Dismiss activity card |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Dismiss request card |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Dismiss vote card |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Dismissed |  | es id pt ru zh | domain/moderation.ts |
-| Display timezone |  | es id pt ru zh | features/settings/TimezoneSetting.svelte |
-| Dispute |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte |
-| Distance |  | es id pt ru zh | components/map/RadiusChips.svelte, components/map/RadiusCombobox.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte, features/settings/RegionalSettings.svelte |
-| Distance in km |  | es id pt ru zh | components/settings/DistanceChoice.svelte |
-| Distribution |  | es id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
-| Distribution methods |  | es id pt ru zh | components/plans/ShareRuleStep.svelte |
-| Distribution plan |  | es id pt ru zh | domain/activityForm.ts, domain/history.ts |
-| Does this plan meet the need? Your vote is final. |  | es id pt ru zh | components/plans/PlanReviewSummary.svelte |
-| Donate |  | es id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundLine.svelte, features/projects/detail/DetailFund.svelte |
-| Donate {amount} | `{amount}` | es id pt zh | components/assets/DonateSheet.svelte |
-| Done |  | es id pt ru zh | components/map/RadiusCombobox.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
-| Donors see these once the network approves this body. |  | es id pt ru zh | features/assets/HoldingPay.svelte |
-| Donor’s username (empty for a private donor) |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| Download |  | es id pt ru zh | features/about/GetTheApp.svelte |
-| Download QR card |  | es id pt ru zh | features/projects/detail/LinksTab.svelte |
-| Download a QR card |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Download as SVG instead |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Download {file} | `{file}` | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Drag to move · pinch to zoom |  | es id pt ru zh | components/overlay/ImageCropper.svelte |
-| Drag to reorder |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| Drag to turn the map, tap to face north |  | es id pt ru zh | maps/load.ts |
-| Drawing the card… |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Drawing your code… |  | es id pt ru zh | features/settings/qr/MyCode.svelte |
-| Due back when the event ends. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| EIN 12-3456789 |  | es id pt zh | domain/holdingGuides.ts |
-| Each app install has its own key. Pair it with your main account so people see one person. |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Each batch is its own item. Tap one to see its list. |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Each batch names a project it goes to, such as a warehouse, which shares it by its own methods. |  | es id pt ru zh | domain/distribution.ts |
-| Each computer that keeps everything now holds a slice, sized so every piece of data has 20+ copies. Private spaces and chats stay only on their members’ devices. |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Each hand-out serves an item’s list in the order people joined it. |  | es id pt ru zh | domain/distribution.ts |
-| Each person borrows |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| Each person gets |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| Each side needs {percent}% of its members. | `{percent}` | es id pt zh | components/links/LinkVoteCard.svelte |
-| Each stage gets a title and what happens in it. Hold ⠿ to reorder. |  | es id pt ru zh | domain/planForm.ts |
-| Each vote runs on its own and applies automatically once it reaches 66% approval and the required vote count. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Edit |  | es id pt ru zh | components/activities/ActivityReview.svelte, components/chat/BubbleMenu.svelte, components/plans/PlanReview.svelte, domain/voteSheet.ts, features/messages/ChatAboutPage.svelte, features/projects/create/CreateProject.svelte, features/projects/detail/DockMore.svelte, features/projects/discussions/EditSpace.svelte, features/projects/help/CreateHelpRequest.svelte |
-| Edit comment |  | es id pt zh | components/discussion/DiscussionComment.svelte |
-| Edit decision |  | es id pt ru zh | domain/history.ts |
-| Edit event |  | es id pt ru zh | features/projects/detail/ProjectDetail.svelte |
-| Edit group |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Edit message |  | es id pt ru zh | components/chat/ChatComposer.svelte |
-| Edit post |  | es id pt zh | features/projects/discussions/EditSpace.svelte, features/projects/discussions/PostHeader.svelte |
-| Edit profile |  | es id pt ru zh | features/people/EditProfileSheet.svelte, features/people/ProfileView.svelte |
-| Edit request |  | es id pt ru zh | domain/activityRail.ts |
-| Edit thread |  | es id pt zh | features/projects/discussions/EditSpace.svelte, features/projects/discussions/ThreadOverview.svelte |
-| Edit your comment |  | es id pt zh | components/discussion/DiscussionPanel.svelte |
-| Edited |  | es id pt zh | features/projects/discussions/PostHeader.svelte, features/projects/discussions/ThreadOverview.svelte |
-| Editing your comment |  | es id pt zh | components/discussion/DiscussionPanel.svelte |
-| Eingetragener Verein (e.V.) |  | es id pt ru zh | domain/holdingGuides.ts |
-| Email |  | es id pt ru zh | domain/share.ts |
-| Enable requests |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| End |  | es id pt ru zh | components/calls/CallControls.svelte |
-| End call |  | es id pt ru zh | components/calls/CallControls.svelte |
-| End date |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| End the link with {title} | `{title}` | es id pt ru zh | components/links/LinkVoteCard.svelte, domain/linkHistory.ts |
-| End this link |  | es id pt ru zh | components/links/LinksSection.svelte |
-| End time |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| End time must be after the start time. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| Ended |  | es id pt ru zh | domain/activities.ts, domain/linksPast.ts |
-| Ended {when} | `{when}` | es id pt zh | components/activities/ActivityHistory.svelte |
-| Ends |  | es id pt ru zh | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
-| Ends the event and keeps its record. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Ends the work here. Members vote on it. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Enlarge a fund |  | es id pt zh | domain/assetVotes.ts |
-| Enough participants were assigned before this activity ended. |  | es id pt ru zh | domain/activityHistory.ts |
-| Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away. |  | es id pt ru zh | components/board/BoardHowSheet.svelte |
-| Enough yes votes so far |  | es id pt ru zh | domain/history.ts |
-| Enter a code |  | es id pt ru zh | features/settings/link/LinkApprove.svelte |
-| Enter both the merge ID and the merge link to continue. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Equal shares |  | es id pt ru zh | domain/distribution.ts |
-| Event |  | es id pt ru zh | components/cards/NotificationCard.svelte, components/links/LinksSection.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/DetailShare.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte |
-| Event activity |  | es id pt ru zh | domain/railKicker.ts |
-| Event chat |  | es id pt ru zh | features/projects/detail/ProjectDetail.svelte |
-| Event chat · |  | es id pt ru zh | features/messages/PublicChatView.svelte |
-| Event detail tabs |  | es id pt ru zh | features/projects/detail/ProjectDetail.svelte |
-| Event location |  | es id pt ru zh | domain/activityForm.ts |
-| Event plan |  | es id pt ru zh | domain/plans.ts |
-| Event plans cannot start in the past. |  | es id pt zh | domain/eventCreate.ts |
-| Event title |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Events |  | es id pt ru zh | domain/feedTypes.ts, features/map/MapFilterCapsule.svelte, features/map/panelState.svelte.ts, features/search/SearchPage.svelte |
-| Events and meetups |  | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| Events must stay free to join. Do not plan ticket sales, paid entry, or paid facilitation through this platform. |  | es id pt zh | domain/policy.ts |
-| Every Full member can vote yes or no on each person, and change it any time. |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| Every account can join projects, talk, help and vote straight away. Full member is a label for accounts that two full members vouched for (or that stayed active for 30 days); the only extra it brings is marking accounts as bots. A full member can mark an account they believe is a bot; three marks open a public review, and if 66% of the voters agree, the account is paused and its votes stop counting. |  | es id pt zh | features/about/aboutContent.ts |
-| Every dollar belongs to one fund. No balance is kept. |  | es id pt ru zh | features/assets/HoldingMoney.svelte |
-| Every member of the service sees your request; whoever plans it starts a chat with you. |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| Every project starts as a proposal. While it collects signals, members add and rate the values it should keep to. Once at least 66% of the signals are Demand, members can vote to move on to planning: a production plan and a distribution plan for a project, an operations plan and an access plan for a service. Members can write competing plans, assess them against the agreed values and vote; the plan that leads is the one carried out. |  | es id pt zh | features/about/aboutContent.ts |
-| Everyone |  | es id pt ru zh | components/values/ValueCard.svelte |
-| Everyone active votes: {percent}% yes | `{percent}` | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over. |  | es id pt ru zh | domain/distribution.ts |
-| Everyone votes from day one. Accounts that act like bots can be reviewed and paused. |  | es id pt ru zh | features/about/aboutContent.ts |
-| Everyone’s |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Everything |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/network/DeviceStorageCard.svelte, features/projects/feed/ProfileFeed.svelte |
-| Everything people make has a use-value: what it is good for. Bread feeds, a bike carries, a clinic heals. Made as a commodity, it also has an exchange-value: what it trades for on a market. |  | es id pt zh | features/about/aboutContent.ts |
-| Everything the network holds. Nothing here is ever sold. |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Exit fullscreen map |  | es id pt ru zh | features/map/MapPanel.svelte |
-| Expires in {time} · works once | `{time}` | es id pt ru zh | features/settings/link/LinkCodeCard.svelte |
-| Explain why the official repository must change |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Explain why the repository must change. |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Explain why the request flow should change right now. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Failed |  | es id pt ru zh | components/governance/DecisionHistoryCard.svelte |
-| Feed filters |  | es id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
-| Feedback |  | es id pt ru zh | components/shell/LeftRail.svelte, features/feedback/FeedbackPage.svelte |
-| Feedback type |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
-| Fewer needed |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| File articles with your Secretary of State, then get an EIN from the IRS. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Files |  | es id pt zh | features/messages/ChatAboutPage.svelte |
-| Files must be 10MB or smaller. |  | es id pt ru zh | components/chat/attachmentLimits.ts |
-| Filter channels and communities |  | es id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
-| Filter feedback |  | es id pt ru zh | features/feedback/FeedbackPage.svelte |
-| Filter its commons |  | es id pt ru zh | components/assets/AssetPicker.svelte |
-| Filter public feed |  | es id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
-| Filter search |  | es id pt ru zh | features/search/SearchPage.svelte |
-| Filter timezones |  | es id pt ru zh | features/settings/TimezoneSetting.svelte |
-| Filters |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Find a delivery service and request a pick-up from its page. |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Find channels |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Find channels and communities |  | es id pt ru zh | components/shell/LeftRail.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Finding this spot… |  | es id pt ru zh | components/location/PinOnMapSheet.svelte |
-| Finding your location took too long. Try again, or search for a place. |  | es id pt ru zh | domain/defaultLocation.ts |
-| Finish |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Finish every stage you start. |  | es id pt zh | domain/eventCreate.ts |
-| Finish must be after the event start. |  | es id pt zh | domain/eventCreate.ts |
-| Finish must be after the start time. |  | es id pt ru zh | domain/activityForm.ts |
-| Finish time |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/requests/RequestComposer.svelte |
-| Finished |  | es id pt ru zh | components/calendar/CalendarItem.svelte, components/calendar/DayCard.svelte |
-| First come, first served |  | es id pt ru zh | domain/distribution.ts |
-| Follow |  | es id pt ru zh | features/people/FollowButton.svelte, features/settings/qr/Scanned.svelte |
-| Follow request |  | es id pt ru zh | domain/notifications.ts |
-| Follow request accepted |  | es id pt ru zh | domain/notifications.ts |
-| Follow requests |  | es id pt ru zh | features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte, features/settings/SettingsPage.svelte |
-| Follow requests, new followers, and accepted requests. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Follow them to see their projects, threads, events and posts here. |  | es id pt ru zh | features/people/ProfileView.svelte |
-| Follow {name} | `{name}` | es id pt ru zh | features/people/FollowButton.svelte |
-| Followers |  | es id pt ru zh | features/people/ProfileView.svelte |
-| Following |  | es id pt ru zh | features/people/FollowButton.svelte, features/people/ProfileView.svelte, features/settings/qr/Scanned.svelte |
-| Following + popular |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Following only |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Follows |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Font |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| For a person |  | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| For example: Intake desk |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| For food and other things that get used up. |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| For now every computer that keeps everything holds a whole copy. Once there are about {n}, each holds a slice instead. Private spaces and chats stay only on their members’ devices. | `{n}` | es id pt ru zh | components/network/NetworkOverview.svelte |
-| For now the seed node is paid for by people who believe in the project, with no return expected except the network itself. As more people run the desktop app, the network carries itself and that cost falls away. There is nothing to buy and nothing for sale. |  | es id pt zh | features/about/aboutContent.ts |
-| For posts, stories, stickers and flyers |  | es id pt ru zh | features/projects/detail/LinksTab.svelte |
-| For the map’s “Use my location” button. Never used in the background. |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| For tools, bikes and other lasting things: the hand-out desk takes them back. |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| For {space} | `{space}` | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| For {title}. As an organizer you approve it here; the group that keeps it votes. | `{title}` | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| For {title}. Your members and the group that keeps it both vote. | `{title}` | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Format |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Found to be a bot |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Founder |  | es id pt ru zh | components/board/BoardRow.svelte, components/people/standing.ts |
-| Free |  | es id pt ru zh | domain/assets.ts |
-| Free now |  | es id pt zh | domain/assetTable.ts |
-| Fri |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| From |  | es id pt ru zh | components/create/MeetupSchedule.svelte, features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
-| From idea to activity |  | es id pt ru zh | features/about/aboutContent.ts |
-| From photo |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| From the map’s centre. Set a home area in Settings. |  | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| From {area}, your home area. | `{area}` | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| From {day} | `{day}` | es id pt ru zh | domain/planStages.ts |
-| From {name} | `{name}` | es id pt zh | features/settings/DeviceSettings.svelte |
-| Frozen |  | es id pt ru zh | components/assets/StandingDot.svelte, features/assets/HoldingBodiesTab.svelte |
-| Frozen holder |  | es id pt zh | components/assets/NetworkAssetTable.svelte |
-| Full |  | es id pt ru zh | components/activities/ActivityRoles.svelte, domain/activities.ts, features/projects/help/HelpRolesDock.svelte |
-| Full member |  | es id pt ru zh | components/people/standing.ts, domain/personLine.ts |
-| Fullscreen map |  | es id pt ru zh | features/map/MapPanel.svelte |
-| Fund |  | es id pt zh | components/assets/DonateSheet.svelte |
-| Fund it |  | es id pt ru zh | domain/assets.ts |
-| Fund money is spent only on its item, or returned to donors. |  | es id pt zh | domain/holdingGuides.ts |
-| Fund · {space} | `{space}` | es id pt zh | components/assets/DonateSheet.svelte |
-| Funded, being bought |  | es id pt zh | features/projects/detail/DetailFund.svelte |
-| Funds |  | es id pt ru zh | features/assets/AssetsPage.svelte, features/assets/ManagersTab.svelte |
-| Funds · {n} | `{n}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Further reading |  | es id pt ru zh | features/about/AboutPage.svelte |
-| Gather interest and define the values this event should optimize for. |  | es id pt zh | domain/phaseCopy.ts |
-| Gather interest and name the values this should serve. |  | es id pt zh | domain/phaseCopy.ts |
-| Gemeingut Werkzeug e.V. |  | es id pt zh | domain/holdingGuides.ts |
-| General guidance, not legal advice. Have a lawyer check your constitution. |  | es id pt ru zh | features/assets/HoldingGuidePage.svelte |
-| Germany |  | es id pt ru zh | domain/holdingGuides.ts |
-| Get involved! |  | es id pt ru zh | features/about/AboutPage.svelte |
-| Get the app |  | es id pt ru zh | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte |
-| Get the categories above on this device, even when the app is closed. |  | es id pt zh | features/settings/PushSettings.svelte |
-| Get the categories above on this phone, even when the app is closed. |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Get told when someone replies |  | es id pt ru zh | features/account/NotifyOffer.svelte |
-| Getting a code… |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte, features/settings/link/MyLinkCode.svelte |
-| Getting it there |  | es id pt ru zh | components/assets/GettingChoice.svelte, features/projects/distribution/BatchSheet.svelte |
-| GitHub |  | es id pt zh | features/about/aboutContent.ts, features/feedback/FeedbackPage.svelte |
-| Give the group a name. |  | es id pt ru zh | features/messages/NewGroupName.svelte |
-| Global |  | es id pt ru zh | components/map/RadiusCombobox.svelte, domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
-| Go back and rework the plan. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Go home |  | es id pt ru zh | routes/+error.svelte |
-| Go to Settings › Account. |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| Go to a month |  | es id pt zh | components/calendar/MonthPicker.svelte |
-| Goes to |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Gone |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Gone off |  | es id pt ru zh | features/projects/distribution/StockRow.svelte |
-| Grace |  | es id pt ru zh | domain/board.ts |
-| Grant |  | es id pt ru zh | domain/softwareRail.ts |
-| Grant merge capability |  | es id pt ru zh | domain/softwareVotes.ts, features/projects/software/SoftwareWizard.svelte |
-| Grant or revoke merge capability |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Grant or revoke merge capability? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Group chat |  | es id pt ru zh | features/messages/inboxState.svelte.ts |
-| Group info |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Group name |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/NewGroupName.svelte |
-| Group name updated. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Group photo updated. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Groups |  | es id pt zh | features/messages/ChatAboutPage.svelte |
-| Hand-out under way: {title} | `{title}` | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Hand-over |  | es id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte |
-| Hand-over photo |  | es id pt ru zh | components/assets/HandOverTimeline.svelte |
-| Hand-over: {name} | `{name}` | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Handed over |  | es id pt ru zh | components/assets/RequestRows.svelte |
-| Happens on a set date or dates. Makes this a public event. |  | es id pt ru zh | domain/plans.ts |
-| Harassing people or posting spam? Mark them or report what they post as well. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| Harvest Friday |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| Has keys |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Has the votes |  | es id pt ru zh | domain/board.ts |
-| Help |  | es id pt ru zh | components/rail/RailHistory.svelte, features/network/NetworkPage.svelte |
-| Help and service activity here is voluntary mutual aid. No payment is expected, accepted, or offered for the work. |  | es id pt zh | domain/policy.ts |
-| Help needed |  | es id pt ru zh | components/cards/HelpRequestCard.svelte |
-| Help requests |  | es id pt ru zh | components/calendar/NearSettingsSheet.svelte |
-| Help the network |  | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Here |  | es id pt zh | domain/assets.ts |
-| Hidden |  | es id pt ru zh | domain/moderation.ts, features/map/LinksFilters.svelte |
-| Hidden at {n} votes cast | `{n}` | es id pt ru zh | domain/moderation.ts |
-| Hidden for serious harm report — reveal to read |  | es id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte |
-| Hide again |  | es id pt ru zh | components/cards/FeedSurface.svelte, components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte, components/moderation/RestrictionNotice.svelte |
-| Hide at {n} votes cast | `{n}` | es id pt ru zh | domain/moderation.ts |
-| Hide comments |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Hide my public activity from others’ personal feeds |  | es id pt ru zh | domain/privacy.ts |
-| Hide past |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Hide personal posts from non-followers |  | es id pt ru zh | domain/privacy.ts |
-| Hide photo details |  | es id pt ru zh | components/overlay/PhotoViewer.svelte |
-| Hide profile activity from non-followers |  | es id pt ru zh | domain/privacy.ts |
-| Hide this comment and its replies |  | es id pt ru zh | components/discussion/DiscussionComment.svelte |
-| History |  | es id pt ru zh | components/DetailTopTabs.svelte, components/rail/RailHistory.svelte |
-| History filter |  | es id pt ru zh | components/rail/RailHistory.svelte |
-| Holders |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Holding bodies |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Home |  | es id pt ru zh | components/shell/Topbar.svelte, features/projects/feed/FeedHeader.svelte, features/shell/navTabs.ts |
-| Home area |  | es id pt ru zh | features/settings/ProfileSettings.svelte |
-| How |  | es id pt ru zh | features/about/aboutContent.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| How Wikipedia and Linux get made: everyone picks their part and the result belongs to all. We bring it to physical work. |  | es id pt ru zh | features/about/aboutContent.ts |
-| How a society organises production, ownership, and the relations through which people make and share things. |  | es id pt zh | features/about/aboutContent.ts |
-| How can it be shared? |  | es id pt ru zh | domain/distribution.ts |
-| How do you meet? |  | es id pt ru zh | components/create/MeetupSchedule.svelte, domain/planForm.ts |
-| How far |  | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| How far the Region feed looks from your place. |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| How it answers support |  | es id pt ru zh | components/plans/PlanDetails.svelte |
-| How it works |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte, features/about/aboutContent.ts |
-| How it’s shared |  | es id pt ru zh | components/plans/PlanReview.svelte, features/projects/distribution/BatchSheet.svelte, features/projects/distribution/ItemSheet.svelte |
-| How it’s shared here |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| How many |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| How many people |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| How many {name} | `{name}` | es id pt ru zh | components/assets/AssetPicker.svelte |
-| How moderators work |  | es id pt ru zh | components/board/BoardHowSheet.svelte |
-| How much did you take? |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| How much did {name} take? | `{name}` | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| How much does it matter to you? |  | es id pt ru zh | components/values/AddValueSheet.svelte |
-| How much this desktop holds |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| How people pay it |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| How the network is doing, and what this device holds. |  | es id pt ru zh | features/network/NetworkPage.svelte |
-| How this private event is run. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| How to find it |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| How to pay |  | es id pt ru zh | features/assets/HoldingPay.svelte |
-| How to pay on the next step |  | es id pt zh | components/assets/DonateSheet.svelte |
-| How well does it satisfy "{value}"? | `{value}` | es id pt ru zh | domain/plans.ts |
-| How will it get there? |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| I agree to the community agreement |  | es id pt ru zh | features/account/PhraseSignIn.svelte, features/account/SignupFlow.svelte |
-| I received one |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| I've written them down |  | es id pt zh | features/account/SignupFlow.svelte |
-| IP location is unavailable on localhost. Use search or device location, or try again from a network address. |  | es id pt zh | services/locations.ts |
-| IP location is unavailable right now. |  | es id pt zh | services/locations.ts |
-| IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP. |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| If support is withdrawn, all assets pass to another approved body in the same jurisdiction. |  | es id pt zh | domain/holdingGuides.ts |
-| If this passes, and the other group agrees, the asset is set aside for you. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, another group manages it. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, another holding body holds it. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the asset enters the records. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the asset leaves the records. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the asset records change. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the damage is recorded. Nobody is penalised. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the fund opens for donations. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the fund’s target rises. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the gift enters the records. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the hand-over is recorded. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the loan is written off and its overdue flag clears. Nobody is penalised. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the pinned items change. |  | es id pt ru zh | domain/governance.ts |
-| If this passes, the request settings change. |  | es id pt ru zh | domain/governance.ts |
-| If this passes, the rest of the fund moves on. |  | es id pt zh | domain/assetVotes.ts |
-| If this passes, the {list} change. Everything else stays as it is. | `{list}` | es id pt zh | domain/governance.ts |
-| If this passes, the {list} changes. Everything else stays as it is. | `{list}` | es id pt zh | domain/governance.ts |
-| If this passes, this change is applied. |  | es id pt ru zh | domain/governance.ts |
-| If this passes, this closes and its work continues as a new proposal. |  | es id pt ru zh | domain/governance.ts |
-| If this passes, this member is removed. |  | es id pt ru zh | domain/governance.ts |
-| If this passes, this moves from {from} to {to}. | `{from}` `{to}` | es id pt zh | domain/governance.ts |
-| If this passes, this update is posted. |  | es id pt ru zh | domain/governance.ts |
-| If votes fall short but stay mostly yes, a seat lasts a week before it is lost. |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| Importance {n} of 10 | `{n}` | es id pt ru zh | domain/values.ts |
-| In Chrome, open the ⋮ menu and tap Install app. |  | es id pt ru zh | features/about/getTheApp.ts |
-| In Safari, tap Share, then Add to Home Screen. |  | es id pt ru zh | features/about/getTheApp.ts |
-| In Stripe: Payment Links › New › “Let customers choose what to pay”. |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| In its name, using the EIN. Link a payment provider so the app confirms each donation. |  | es id pt ru zh | domain/holdingGuides.ts |
-| In its name. Link a payment provider so the app confirms each donation. |  | es id pt ru zh | domain/holdingGuides.ts |
-| In person |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/plans/PlanPlace.svelte |
-| In progress |  | es id pt ru zh | components/calendar/CalendarItem.svelte, components/calendar/DayCard.svelte |
-| In the Activity phase the plan becomes dated activities with roles. People sign up for roles, the activity goes ahead once its roles are filled, and afterwards the people who took part check in and rate how it went. |  | es id pt zh | features/about/aboutContent.ts |
-| In use |  | es id pt ru zh | components/assets/AssetRows.svelte, components/assets/NetworkAssetTable.svelte, domain/assetTable.ts, domain/assets.ts, features/assets/HoldingMoney.svelte, features/network/NetworkServers.svelte |
-| In your channels |  | es id pt zh | services/calendar.ts |
-| In {name} | `{name}` | es id pt zh | services/calendar.ts |
-| Include online events |  | es id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Include past |  | es id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte |
-| Include the clauses in the articles and by-laws, especially distribution of property on dissolution. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Incoming |  | es id pt ru zh | features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte |
-| Incoming voice call |  | es id pt ru zh | domain/calls.ts |
-| Incorporated association |  | es id pt ru zh | domain/holdingGuides.ts |
-| IndexedDB request failed |  | es id pt zh | holo/keys.ts |
-| IndexedDB unavailable |  | es id pt zh | holo/keys.ts |
-| Info |  | es id pt zh | features/messages/ChatAboutPage.svelte |
-| Insurance |  | es id pt ru zh | features/assets/HoldingInsurance.svelte |
-| Inventory · {n} | `{n}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Invite |  | es id pt ru zh | features/projects/detail/DetailShare.svelte |
-| Invite by username |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite code |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite code copied. |  | es id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite code or link for {name} | `{name}` | es id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite code: {name} | `{name}` | es id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite link |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite link copied. |  | es id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite link: {name} | `{name}` | es id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Invite only |  | es id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
-| Invite people |  | es id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/CommunityInvitePanel.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Invite people to a gathering |  | es id pt ru zh | features/shell/createLinks.ts |
-| Invite people to {name} | `{name}` | es id pt zh | features/projects/scopes/ScopeHeader.svelte |
-| Invite sent to {name}. They join once they accept. | `{name}` | es id pt ru zh | features/projects/scopes/scopeState.svelte.ts |
-| Invite to event |  | es id pt ru zh | features/projects/detail/DetailShare.svelte |
-| Invite-only ({n} invited). | `{n}` | es id pt zh | components/create/EventAudiencePanel.svelte |
-| Invited |  | es id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte |
-| Invites |  | es id pt ru zh | components/shell/LeftRail.svelte, features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte |
-| Is it still good? A member checks it. |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Is {name} a real person? | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| It applies as soon as you save. |  | es id pt ru zh | components/overlay/EditSheet.svelte |
-| It arrived |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| It arrived, in the condition shown when it was sent. |  | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| It becomes a project, a service or an event when its members approve a plan. |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| It is removed for everyone. |  | es id pt ru zh | components/chat/ChatPanel.svelte |
-| It is removed for everyone. Replies to it stay, under "Comment deleted". |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| It leaves every feed and your profile, with its photos and comments. This can't be undone. |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| It may be private, or it may have been removed. |  | es id pt ru zh | routes/+error.svelte |
-| It puts the project on the map, with lines to what it lends and gives. |  | es id pt ru zh | features/assets/OpenManager.svelte |
-| It shows on its log-in screen under Link with a signed-in device. |  | es id pt ru zh | features/settings/link/LinkApprove.svelte |
-| It starts its own list. |  | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| It will not show on the map. |  | es id pt ru zh | components/create/LocationIntent.svelte |
-| It will use your account. Only confirm a device you are holding or can see. |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| It's a private event, so they get an invite to accept under Invites. |  | es id pt zh | features/projects/detail/DetailShare.svelte |
-| It's private, so you'll need a new invite to come back. |  | es id pt zh | features/projects/detail/ProjectDetail.svelte |
-| Item |  | es id pt ru zh | components/assets/AssetRows.svelte, components/assets/FundRows.svelte, components/assets/NetworkAssetTable.svelte |
-| Items |  | es id pt ru zh | features/assets/HoldingMoney.svelte |
-| Its activities and roles |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Its address: |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network. |  | es id pt ru zh | features/network/NetworkPage.svelte |
-| Its new proposal |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Its web: voted links and what moved |  | es id pt ru zh | features/projects/detail/LinksOnMap.svelte |
-| It’s theirs |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| It’s {n} days late. Members can vote it written off: the flag clears and nobody is penalised. | `{n}` | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| I’d like one |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte, features/projects/distribution/StockRow.svelte |
-| I’m going |  | es id pt zh | features/calendar/CalendarPage.svelte |
-| Join |  | es id pt ru zh | components/activities/ActivityCard.svelte, components/cards/NextSession.svelte, domain/activities.ts, features/projects/detail/JoinActions.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/scopes/CommunityInvitePanel.svelte, features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Join Social Production |  | es id pt ru zh | features/account/Welcome.svelte |
-| Join a project, event or request and its chat shows here, next to everyone taking part. |  | es id pt ru zh | features/messages/PublicChatList.svelte |
-| Join and take the role |  | es id pt ru zh | features/projects/phases/JoinFirst.svelte |
-| Join channels or follow people to fill it. |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Join channels to see them here. |  | es id pt ru zh | components/shell/LeftRail.svelte |
-| Join communities to see them here. |  | es id pt ru zh | components/shell/LeftRail.svelte |
-| Join in |  | es id pt ru zh | features/about/aboutContent.ts |
-| Join meeting |  | es id pt ru zh | components/activities/ActivityCard.svelte |
-| Join this project first. |  | es id pt zh | services/assetWrites.ts |
-| Join to pin items here. |  | es id pt ru zh | features/projects/scopes/scopePins.svelte.ts |
-| Join with invite |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Join {name} | `{name}` | es id pt zh | features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Join {name} first? | `{name}` | es id pt ru zh | features/projects/phases/JoinFirst.svelte |
-| Join {name} with invite | `{name}` | es id pt zh | features/projects/scopes/ScopeHeader.svelte |
-| Join {noun} | `{noun}` | es id pt ru zh | features/projects/detail/JoinActions.svelte |
-| Joined |  | es id pt ru zh | features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Joined {name} | `{name}` | es id pt zh | features/shell/ScopeDiscoverSheet.svelte |
-| Joined · leave? |  | es id pt ru zh | features/projects/detail/ProjectDock.svelte |
-| Joining… |  | es id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
-| Just looking? |  | es id pt ru zh | features/account/Welcome.svelte |
-| Just taking a break? Sign out instead; your 24 words bring everything back. |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Keep |  | es id pt ru zh | components/overlay/ConfirmDialog.svelte |
-| Keep browsing without an account |  | es id pt ru zh | features/account/Welcome.svelte |
-| Keep editing |  | es id pt ru zh | components/create/CreateSheet.svelte |
-| Keep it within the plan's times that day. |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| Keep link |  | es id pt ru zh | components/links/LinksSection.svelte |
-| Keep slot booking and allow standalone written requests. |  | es id pt ru zh | domain/projectTypes.ts |
-| Kept |  | es id pt ru zh | domain/linksPast.ts |
-| Kept up by {n} always-on computers | `{n}` | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Kind |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| Language |  | es id pt ru zh | components/language/LanguagePicker.svelte, features/settings/AppearanceSettings.svelte |
-| Large |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Larger |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Largest |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Last hand-out: {title}, {when} | `{title}` `{when}` | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Later · no rush |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Latest update |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Latest: {update} | `{update}` | es id pt zh | components/cards/EventCard.svelte, components/cards/ProjectCard.svelte |
-| Leading |  | es id pt ru zh | domain/plans.ts |
-| Leave |  | es id pt ru zh | domain/activities.ts, features/messages/ChatMenus.svelte, features/projects/detail/ProjectDetail.svelte, features/projects/help/HelpRolesDock.svelte |
-| Leave group |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/ChatMenus.svelte |
-| Leave it as Players for a session anyone can join. |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| Leave the list |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Leave the list? |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Leave this group? |  | es id pt ru zh | features/messages/ChatMenus.svelte |
-| Leave this list |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Leave {name} | `{name}` | es id pt zh | features/projects/scopes/ScopeHeader.svelte |
-| Leave {noun} | `{noun}` | es id pt ru zh | features/projects/detail/DockMore.svelte |
-| Leave {title}? | `{title}` | es id pt ru zh | features/projects/detail/ProjectDetail.svelte |
-| Legal form |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Legal holder |  | es id pt ru zh | components/assets/NetworkAssetTable.svelte, features/assets/ManagersTab.svelte |
-| Legal name |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Legally held by |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| Legally held by {body} | `{body}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Lend |  | es id pt ru zh | components/assets/FundRows.svelte |
-| Lend · it returns |  | es id pt zh | features/projects/assets/StartFundSheet.svelte |
-| Lend · they return |  | es id pt zh | features/projects/assets/RequestAssetSheet.svelte |
-| Lent |  | es id pt zh | features/map/LinksFilters.svelte |
-| Lent and brought back |  | es id pt zh | components/assets/DonateSheet.svelte |
-| Lent out · {n} | `{n}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Lent, comes back |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte, features/projects/distribution/ItemSheet.svelte |
-| Let people send written requests without calendar booking. |  | es id pt ru zh | domain/projectTypes.ts |
-| Let {name} merge? | `{name}` | es id pt ru zh | domain/softwareVotes.ts |
-| Licence |  | es id pt zh | components/plans/PlanDetails.svelte |
-| Light |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
-| Light [storage] |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Light: only your own data. This desktop asks other nodes for the rest. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Like |  | es id pt ru zh | features/feedback/FeedbackItemPage.svelte |
-| Link |  | es id pt ru zh | domain/linkHistory.ts |
-| Link a device |  | es id pt ru zh | features/settings/DeviceSettings.svelte, features/settings/link/LinkApprove.svelte |
-| Link a project |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Link a public repository under AGPL v3. Assessors need a place they can verify, and the license keeps the software in the commons. |  | es id pt ru zh | domain/planForm.ts |
-| Link copied |  | es id pt ru zh | components/activities/ActivityCard.svelte, components/cards/FeedActions.svelte, components/moderation/ReportMenu.svelte, features/projects/detail/DockMore.svelte, features/projects/detail/GuestShare.svelte |
-| Link copied. |  | es id pt ru zh | features/settings/qr/MyCode.svelte |
-| Link ended |  | es id pt ru zh | domain/linksPast.ts |
-| Link it |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Link the external PR so voters can inspect the change. |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Link to the price |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Link vote |  | es id pt ru zh | domain/activityRail.ts, domain/activityRailHistory.ts, domain/linksPast.ts |
-| Link with a signed-in device |  | es id pt ru zh | features/account/Welcome.svelte, features/settings/link/LinkWaiting.svelte |
-| Link with {title} | `{title}` | es id pt ru zh | components/links/LinkVoteCard.svelte, domain/linkHistory.ts |
-| Linked |  | es id pt ru zh | components/links/LinksSection.svelte, features/projects/detail/LinksOnMap.svelte |
-| Linking with |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Links |  | es id pt ru zh | components/DetailTopTabs.svelte, features/map/LinksFilters.svelte, features/map/LinksLayer.svelte, features/map/MapFilters.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
-| Links could not load |  | es id pt zh | features/map/LinksLayer.svelte |
-| Links of {title} | `{title}` | es id pt zh | features/map/LinksLayer.svelte |
-| Links on the map |  | es id pt zh | features/map/LinksFilters.svelte, features/map/MapFilters.svelte |
-| Linux |  | es id pt zh | features/about/getTheApp.ts |
-| List |  | es id pt ru zh | features/map/MapResults.svelte |
-| Loading |  | es id pt ru zh | components/loading/LoadingLine.svelte |
-| Loading history… |  | es id pt zh | components/governance/HistoryTab.svelte |
-| Loading its commons… |  | es id pt ru zh | components/assets/AssetPicker.svelte |
-| Loading open votes… |  | es id pt ru zh | features/projects/detail/LinksOnMap.svelte |
-| Loading your plans… The first time can take a minute. |  | es id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
-| Loading… |  | es id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
-| Location |  | es id pt ru zh | components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
-| Location intent |  | es id pt ru zh | components/create/LocationIntent.svelte |
-| Location is required. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| Location is turned off on this device. Turn it on in settings, or search for a place. |  | es id pt ru zh | domain/defaultLocation.ts |
-| Location type |  | es id pt ru zh | components/location/PlaceModeRow.svelte |
-| Location will be decided later. |  | es id pt ru zh | components/location/LocationPicker.svelte |
-| Locked |  | es id pt ru zh | components/activities/ActivityRoles.svelte |
-| Log in |  | es id pt ru zh | features/account/PhraseSignIn.svelte, features/account/Welcome.svelte |
-| Log in with a passkey |  | es id pt ru zh | features/account/Welcome.svelte |
-| Look after the assets: record gifts, run funds and lend things out. |  | es id pt ru zh | domain/phaseCopy.ts |
-| Look for what the network already has first. Requests open in Take part. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Looking for your account… |  | es id pt zh | features/account/ProgressSteps.svelte |
-| Looking through the network’s commons… |  | es id pt ru zh | components/assets/AssetSearchList.svelte |
-| Looks right. |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| Lost your 24 words and can’t sign in? Without them nobody can act for your account, the people who run the network included. Your posts stay as they are, and your account counts as inactive after 7 days. |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| Lottery |  | es id pt ru zh | domain/distribution.ts |
-| Lower the most |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Lowercase, with dashes. This is its address. |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Mac |  | es id pt ru zh | features/about/getTheApp.ts |
-| Made, grown or done in person. |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Main account key |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Maintain, update, or operate something already in use — e.g. keep software running, dinner service, shared care. |  | es id pt ru zh | domain/projectTypes.ts |
-| Make founder |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| Make it public? |  | es id pt zh | features/projects/detail/ProposeEditSheet.svelte |
-| Make it together, then share what’s made: plan sessions, register what was produced, and hand it out. |  | es id pt ru zh | domain/phaseCopy.ts |
-| Make manager |  | es id pt ru zh | components/messages/GroupMemberRow.svelte |
-| Make organiser |  | es id pt ru zh | features/projects/members/MembersPage.svelte |
-| Make {name} the founder? | `{name}` | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| Managed by |  | es id pt ru zh | components/assets/NetworkAssetTable.svelte, features/projects/assets/StartFundSheet.svelte |
-| Manager |  | es id pt ru zh | components/messages/GroupMemberRow.svelte, features/messages/ChatAboutPage.svelte |
-| Managers |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Map |  | es id pt ru zh | components/shell/Topbar.svelte, features/projects/detail/LinksOnMap.svelte, maps/load.ts |
-| Map entity filter |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
-| Map events |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Map filters |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
-| Map marker |  | es id pt ru zh | maps/load.ts |
-| Map results list |  | es id pt ru zh | features/map/MapResults.svelte |
-| Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine. |  | es id pt zh | maps/load.ts |
-| Map tiles could not be loaded. |  | es id pt zh | maps/load.ts |
-| Map time window |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
-| Mark all read |  | es id pt ru zh | features/notifications/NotificationsPage.svelte |
-| Mark as bot |  | es id pt ru zh | features/people/TrustSheets.svelte |
-| Mark as gone off |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Mark read |  | es id pt ru zh | components/cards/NotificationCard.svelte |
-| Mark {name} as a bot | `{name}` | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Mark {name} as a possible bot? | `{name}` | es id pt ru zh | features/people/TrustSheets.svelte |
-| Marked plan days become the days where activity can be scheduled from the calendar. |  | es id pt ru zh | domain/planForm.ts |
-| Marked uncompleted — no participants signed up |  | es id pt ru zh | domain/activityHistory.ts |
-| May hold in |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| Media |  | es id pt zh | features/messages/ChatAboutPage.svelte |
-| Medium |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Meet up: every session is on the calendar, so join one or add the next. |  | es id pt ru zh | domain/phaseCopy.ts |
-| Meeting link |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte |
-| Meets regularly or whenever; members add sessions. Makes this a meetup. |  | es id pt ru zh | domain/plans.ts |
-| Meetup |  | es id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/kindGlyphs.ts, domain/plans.ts, domain/search.ts, features/search/SearchOverlay.svelte |
-| Meetup activity |  | es id pt ru zh | domain/railKicker.ts |
-| Meetup chat · |  | es id pt ru zh | features/messages/PublicChatView.svelte |
-| Meetup plan |  | es id pt ru zh | domain/plans.ts |
-| Meetups |  | es id pt ru zh | domain/feedTypes.ts, features/map/panelState.svelte.ts |
-| Member |  | es id pt ru zh | domain/voteSheet.ts |
-| Member removed |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Members |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/ChatAboutPage.svelte, features/projects/detail/DockMore.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopePage.svelte |
-| Members add each session as an activity, and people sign up to the ones they come to. |  | es id pt ru zh | domain/planForm.ts |
-| Members agreed this account belongs to a real person. |  | es id pt zh | domain/botReviewNotifications.ts |
-| Members agreed {name} is a real person. Bot marks on them were cleared. | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| Members approve the receipt and it joins {keeper}’s commons. | `{keeper}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Members asked for a bot review of your account |  | es id pt ru zh | domain/botReviewNotifications.ts |
-| Members can turn requests on in Request settings. |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| Members can turn them on later. |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}. | `{method}` `{name}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Members confirm it was made. Then it’s in stock as its own item, with its own list. |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Members didn’t confirm it. |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Members now review it. If they agree, it's hidden for everyone and the author is told why. Until then it carries an "Under review" label. |  | es id pt ru zh | components/moderation/ReportComposer.svelte |
-| Members of both vote on it. |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Members or invited |  | es id pt ru zh | features/projects/members/MembersPage.svelte |
-| Members rate it on the plan criteria and the project's values. Your proposal counts as your Yes. |  | es id pt ru zh | components/plans/PlanReview.svelte |
-| Members vote |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| Members vote before it appears. |  | es id pt ru zh | components/overlay/UpdateSheet.svelte |
-| Members vote on it, and your proposal counts as your Yes. While few members are active, your Yes alone can be enough, and then it applies straight away. |  | es id pt ru zh | components/overlay/EditSheet.svelte |
-| Members vote on it, project and delivery included. Then plan the drop-off, or ask a delivery service. |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Members vote on the description, picture and cover, and on removing members. This stays as it is. |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Members vote on the fund and its deadline. |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Members vote on these. Join to take part. |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Members vote on who can merge approved pull requests. |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Members vote to confirm it. Once confirmed it’s in stock as its own item, dated today, with its own list. |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Members vote to go back and rework the plans. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Members vote to move on. Proposing counts as your Yes. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Members vote to move the project to a different repository. |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Members vote. Proposing counts as your Yes. |  | es id pt zh | features/projects/phases/PhaseChangeSection.svelte |
-| Members vote: {percent}% yes | `{percent}` | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Members {avg} · {n} answered | `{avg}` `{n}` | es id pt ru zh | components/plans/PlanQuestion.svelte, components/plans/PlanReviewSummary.svelte |
-| Merge |  | es id pt ru zh | features/projects/software/PullRequestSheet.svelte, features/projects/software/SoftwarePanel.svelte |
-| Merge ID |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Merge capability |  | es id pt ru zh | domain/softwareRail.ts, domain/softwareVotes.ts |
-| Merge capability change |  | es id pt ru zh | domain/softwareVotes.ts, features/projects/software/softwareWizard.ts |
-| Merge commit or release ID |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Merge commit or release URL |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Merge confirmation |  | es id pt ru zh | domain/softwareRail.ts, domain/softwareVotes.ts |
-| Merge confirmation needed |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Merge link |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Merge needed |  | es id pt ru zh | domain/softwareRail.ts, features/projects/software/softwareWizard.ts |
-| Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything. |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| Mergers |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Message |  | es id pt ru zh | components/chat/ChatBubble.svelte, components/chat/chatState.svelte.ts, features/people/MessageButton.svelte, features/projects/members/MemberRow.svelte |
-| Message from someone you blocked |  | es id pt ru zh | components/chat/FoldedLine.svelte |
-| Message members... |  | es id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
-| Message requests only |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Message the project... |  | es id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
-| Message {name} | `{name}` | es id pt zh | features/people/MessageButton.svelte |
-| Messages |  | es id pt ru zh | components/shell/Topbar.svelte, features/messages/MessagesPage.svelte, features/shell/navTabs.ts |
-| Messages tabs |  | es id pt ru zh | features/messages/MessagesPage.svelte |
-| Messages you sent stay with the people you sent them to. |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Microphone unavailable |  | es id pt ru zh | features/calls/callSession.svelte.ts |
-| Microphone unavailable. Allow microphone access to call. |  | es id pt zh | features/calls/callSession.svelte.ts |
-| Mine |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| Missed call |  | es id pt ru zh | components/chat/chatFormat.ts |
-| Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund. |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Mixed completion |  | es id pt ru zh | domain/activityHistory.ts |
-| Mode of production |  | es id pt ru zh | features/about/aboutContent.ts |
-| Moderation |  | es id pt ru zh | features/about/aboutContent.ts |
-| Moderators |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte, components/shell/LeftRail.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Moderators look after reports across the whole network. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Mon |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| Money |  | es id pt ru zh | features/assets/HoldingMoney.svelte |
-| Money goes straight to the body’s own account. Its purchasers record each payment. |  | es id pt ru zh | features/assets/HoldingPay.svelte |
-| Month |  | es id pt ru zh | components/calendar/MonthGrid.svelte, domain/feedTypes.ts, features/calendar/CalendarPage.svelte |
-| More |  | es id pt ru zh | components/shell/MobileBottomNav.svelte, features/projects/detail/DockMore.svelte |
-| More actions |  | es id pt ru zh | features/projects/detail/DockMore.svelte |
-| More always-on computers |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| More for {name} | `{name}` | es id pt ru zh | components/messages/GroupMemberRow.svelte, features/people/ProfileMenu.svelte, features/projects/members/MemberRow.svelte |
-| More menu |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte |
-| More needed |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| More {item} | `{item}` | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| Most members |  | es id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
-| Most recent |  | es id pt ru zh | domain/feedTypes.ts, features/feedback/FeedbackPage.svelte |
-| Mostly |  | es id pt ru zh | domain/plans.ts |
-| Move down |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| Move it to another holding body |  | es id pt zh | domain/assetVotes.ts |
-| Move the map until the pin sits on the spot. |  | es id pt ru zh | components/location/PinOnMapSheet.svelte |
-| Move the pin on the map |  | es id pt ru zh | components/location/PinOnMapButton.svelte |
-| Move to {phase} | `{phase}` | es id pt ru zh | domain/voteSheet.ts |
-| Move up |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| Moved → |  | es id pt zh | features/map/LinksLayer.svelte |
-| Moved: commons, produce → |  | es id pt zh | features/map/LinksLayer.svelte |
-| Mute |  | es id pt ru zh | components/calls/CallControls.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
-| Muted |  | es id pt ru zh | components/messages/ChatMarks.svelte |
-| Mutual aid, volunteering and open-source software exist in its gaps, mostly unpaid and squeezed into spare time. They show that other relations are possible; they are not yet how things are made. |  | es id pt zh | features/about/aboutContent.ts |
-| My QR code |  | es id pt ru zh | features/settings/ProfileSettings.svelte, features/settings/qr/QrPanel.svelte |
-| My activity |  | es id pt zh | features/shell/RightRailPanel.svelte |
-| My calendar |  | es id pt zh | features/calendar/CalendarPage.svelte |
-| My channels and communities |  | es id pt ru zh | components/calendar/NearSettingsSheet.svelte, features/map/MapFilterCapsule.svelte |
-| My code |  | es id pt ru zh | features/settings/link/LinkApprove.svelte, features/settings/qr/QrPanel.svelte |
-| My location |  | es id pt ru zh | components/location/PinOnMapSheet.svelte |
-| My projects |  | es id pt zh | features/calendar/CalendarPage.svelte |
-| Name |  | es id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhenStep.svelte, features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| Near |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Near me |  | es id pt zh | features/calendar/CalendarPage.svelte |
-| Near me settings |  | es id pt zh | components/calendar/NearToggle.svelte |
-| Near you |  | es id pt zh | services/calendar.ts |
-| Nearest |  | es id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Needed |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Needs WebKitGTK 4.1. |  | es id pt ru zh | features/about/getTheApp.ts |
-| Needs {n} more yes | `{n}` | es id pt ru zh | domain/history.ts |
-| Network |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/aboutContent.ts, features/network/NetworkPage.svelte, features/network/NetworkServers.svelte, features/settings/SettingsPage.svelte |
-| Network data |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Network location |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| Network vote |  | es id pt ru zh | components/assets/StandingDot.svelte, features/assets/HoldingBodiesTab.svelte |
-| Network/service use still requires publishing modifications (closes the GPL service loophole). |  | es id pt zh | domain/policy.ts |
-| Networks |  | es id pt ru zh | components/shell/Topbar.svelte |
-| Neutral |  | es id pt ru zh | domain/activityRailHistory.ts |
-| New |  | es id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
-| New activity |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| New cover |  | es id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
-| New description |  | es id pt ru zh | domain/voteSheet.ts, features/projects/scopes/scopeGovernance.svelte.ts |
-| New details |  | es id pt ru zh | domain/voteSheet.ts |
-| New follower |  | es id pt ru zh | domain/notifications.ts |
-| New followers must be approved before they see follower-only content. |  | es id pt ru zh | features/settings/FollowSettings.svelte |
-| New group |  | es id pt ru zh | features/messages/NewGroupName.svelte, features/messages/NewMessagePage.svelte |
-| New here? You get 24 words that are your account. |  | es id pt ru zh | features/account/Welcome.svelte |
-| New location |  | es id pt ru zh | domain/voteSheet.ts |
-| New member |  | es id pt ru zh | components/people/standing.ts, domain/personLine.ts |
-| New members can start 10 a week ({n} left). Full members have no limit. | `{n}` | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| New members can start 10 projects per 7 days; full members have no limit. |  | es id pt zh | services/projects.ts |
-| New message |  | es id pt ru zh | features/messages/MessagesPage.svelte, features/messages/NewMessagePage.svelte |
-| New picture |  | es id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
-| New picture and cover |  | es id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
-| New post |  | es id pt ru zh | features/projects/discussions/CreatePost.svelte |
-| New proposal |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| New proposals for this space show up here. |  | es id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
-| New request |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |
-| New session |  | es id pt ru zh | components/activities/ActivityWizard.svelte |
-| New settings |  | es id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
-| New stage |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| New title |  | es id pt ru zh | domain/voteSheet.ts |
-| New update |  | es id pt ru zh | domain/voteSheet.ts |
-| Newest |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Newest first |  | es id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| Next |  | es id pt ru zh | components/activities/ActivityWizard.svelte, components/governance/VoteDock.svelte, features/account/SignupFlow.svelte, features/assets/NetworkAssetsTab.svelte, features/messages/NewMessagePage.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwareWizard.svelte |
-| Next hand-out not planned |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Next hand-out {when} | `{when}` | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Next hand-out: {title}, {when} | `{title}` `{when}` | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Next month |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, components/activities/MiniCalendar.svelte, features/calendar/CalendarPage.svelte |
-| Next photo |  | es id pt ru zh | components/overlay/PhotoViewer.svelte |
-| Next time, just use your fingerprint or face |  | es id pt ru zh | features/account/PasskeyOffer.svelte |
-| Next week |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, components/calendar/WeekStrip.svelte |
-| Next year |  | es id pt zh | components/calendar/MonthPicker.svelte |
-| Next you get 24 words. They are your account; keep them somewhere safe. |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Next you start a fund for the delivery, so people can chip in. |  | es id pt ru zh | components/assets/GettingChoice.svelte |
-| No |  | es id pt ru zh | components/governance/VoteChoiceBar.svelte, components/moderation/ReportMenu.svelte, domain/activityRailHistory.ts, domain/plans.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| No QR code was found in that photo. |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| No account with this recovery phrase on this network. Check the words, or create a new account. |  | es id pt zh | features/account/PhraseSignIn.svelte |
-| No account with this recovery phrase on this network. Check the words. |  | es id pt zh | holo/account.ts |
-| No activities scheduled yet. |  | es id pt ru zh | features/projects/phases/ActivityPhase.svelte |
-| No activity scheduled yet. Tap a marked plan day to add the first activity. |  | es id pt ru zh | features/projects/phases/ActivityPhase.svelte |
-| No activity yet |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| No additional message was provided. |  | es id pt zh | components/moderation/ReportMenu.svelte |
-| No always-on computer heard this week |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| No answer |  | es id pt ru zh | components/chat/chatFormat.ts, features/calls/callSession.svelte.ts |
-| No audio: your networks can't reach each other |  | es id pt ru zh | features/calls/callSession.svelte.ts |
-| No bot marks yet. |  | es id pt zh | features/people/TrustSheets.svelte |
-| No bugs reported yet |  | es id pt ru zh | domain/feedback.ts |
-| No camera here. Read a code from a photo instead. |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| No central server. Your 24 words are your account, and the data lives on members’ devices. |  | es id pt ru zh | features/about/aboutContent.ts |
-| No comments yet. |  | es id pt ru zh | features/feedback/FeedbackItemPage.svelte |
-| No commons management project is open yet: an approved holding body opens one. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
-| No community |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| No community rating yet |  | es id pt ru zh | components/values/ValueCard.svelte |
-| No decisions yet. |  | es id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| No default location yet. |  | es id pt zh | features/settings/RegionalSettings.svelte |
-| No eligible people are assigned on this side yet. |  | es id pt ru zh | domain/activityHistory.ts |
-| No event chat yet. |  | es id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
-| No feedback yet |  | es id pt ru zh | domain/feedback.ts |
-| No files here |  | es id pt ru zh | components/chat/chatState.svelte.ts |
-| No files in this chat yet. |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| No followers yet. |  | es id pt ru zh | features/people/ProfileView.svelte |
-| No funds under way. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| No funds under way. Any project can start one from its Commons tab. |  | es id pt ru zh | features/assets/NetworkFundsTab.svelte |
-| No funds under way. Each fund ends with a new commons item kept here. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| No funds yet. |  | es id pt ru zh | features/assets/HoldingMoney.svelte |
-| No groups with {name} yet. | `{name}` | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| No guide for your country yet, so this shows the United States. |  | es id pt ru zh | features/assets/HoldingGuidePage.svelte |
-| No hand-out planned yet. Plan one on a stage of the distribution plan. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| No history items match this filter. |  | es id pt ru zh | components/rail/RailHistory.svelte |
-| No holding bodies have applied yet. |  | es id pt ru zh | features/assets/HoldingBodiesTab.svelte |
-| No holding body covers your area yet. |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| No holding body covers {place} yet. | `{place}` | es id pt ru zh | features/assets/AssetsPage.svelte |
-| No holding body yet |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| No inbox cell. |  | es id pt zh | holo/signals.ts |
-| No invites waiting |  | es id pt ru zh | features/invites/InvitesPage.svelte |
-| No links in this chat yet. |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| No list and no draw. Borrow, bring it back when you’re done, and say if something breaks. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| No list and no draw. Take what you need and leave the rest for others. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| No list: take what you need, on trust. A pantry, a library, a seed bank. |  | es id pt ru zh | domain/distribution.ts |
-| No matches. |  | es id pt ru zh | components/overlay/PeopleSheet.svelte, components/overlay/ScopeSheet.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| No matching members. |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| No matching people. |  | es id pt ru zh | components/create/InviteList.svelte, components/create/PeoplePicker.svelte |
-| No matching projects or events. |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| No members yet. |  | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| No messages here yet. |  | es id pt ru zh | features/messages/DraftChatView.svelte |
-| No messages yet |  | es id pt ru zh | features/messages/MessagesPage.svelte |
-| No messages yet. |  | es id pt ru zh | features/messages/ConversationView.svelte, features/projects/help/HelpRequestDetail.svelte |
-| No methods |  | es id pt ru zh | domain/distribution.ts |
-| No moderators yet |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| No node configured (VITE\_SP\_GATEWAYS). |  | es id pt zh | holo/account.ts, holo/connection.ts, holo/feed.ts, holo/guest.ts |
-| No notifications from anything they do. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| No notifications yet |  | es id pt ru zh | features/notifications/NotificationsPage.svelte |
-| No one is called {name}. | `{name}` | es id pt zh | services/assetWrites.ts |
-| No one matches “{query}”. | `{query}` | es id pt ru zh | components/overlay/ShareSheet.svelte |
-| No one yet |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| No open votes |  | es id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
-| No other devices paired yet. |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| No passkey was chosen. |  | es id pt zh | holo/passkeys.ts |
-| No passkey was created. |  | es id pt zh | holo/passkeys.ts |
-| No payment details yet. |  | es id pt ru zh | features/assets/HoldingPay.svelte |
-| No people yet. |  | es id pt zh | components/overlay/PeopleSheet.svelte |
-| No photos in this chat yet. |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| No places match yet. |  | es id pt ru zh | components/settings/PlaceSearchField.svelte |
-| No plans yet |  | es id pt ru zh | features/projects/phases/PlanPhase.svelte |
-| No project chat yet. |  | es id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
-| No public chats yet |  | es id pt ru zh | features/messages/PublicChatList.svelte |
-| No pull requests open |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| No quick matches. Press Search to look everywhere. |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| No ratings yet |  | es id pt ru zh | components/activities/ActivityHistory.svelte, components/values/ValueCard.svelte |
-| No relays yet. |  | es id pt ru zh | features/network/PushRelays.svelte |
-| No requests are waiting for a vote. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| No requests for now |  | es id pt ru zh | components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte |
-| No requests to answer |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| No requests yet |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| No results for “{query}” | `{query}` | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/search/SearchPage.svelte |
-| No session yet. Tap a marked day to add the next one. |  | es id pt ru zh | features/projects/phases/ActivityPhase.svelte |
-| No suggestions yet |  | es id pt ru zh | domain/feedback.ts |
-| No tagged channels or communities. |  | es id pt ru zh | components/overlay/ScopeSheet.svelte |
-| No threats and no harassment. Anyone can report a post, and the members vote on whether it stays. |  | es id pt ru zh | domain/agreement.ts |
-| No time requested |  | es id pt zh | components/requests/ServiceRequestCard.svelte |
-| No timezone matches “{query}”. | `{query}` | es id pt ru zh | features/settings/TimezoneSetting.svelte |
-| No to {name} · {n} | `{name}` `{n}` | es id pt ru zh | components/board/BoardRow.svelte |
-| No type yet |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| No usual time; sessions go on the calendar |  | es id pt ru zh | components/create/MeetupSchedule.svelte |
-| No values yet |  | es id pt ru zh | features/projects/phases/ValuePhase.svelte |
-| No votes open. |  | es id pt ru zh | components/links/LinkRequestsSection.svelte |
-| No votes waiting |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| No votes yet |  | es id pt ru zh | domain/board.ts |
-| No vouches yet. |  | es id pt zh | features/people/TrustSheets.svelte |
-| No {noun} has the handle “{handle}” yet. | `{handle}` `{noun}` | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| No {noun} yet | `{noun}` | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| No {things} yet. | `{things}` | es id pt zh | features/shell/ScopeDiscoverSheet.svelte |
-| No, just move the repository |  | es id pt zh | features/projects/software/SoftwareWizard.svelte |
-| Nobody active in the last 7 days |  | es id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
-| Nobody allocates the work. People see what is wanted, where help is short and what is already under way, and choose for themselves. |  | es id pt zh | features/about/aboutContent.ts |
-| Nobody called “{query}”. | `{query}` | es id pt ru zh | features/people/PeoplePage.svelte |
-| Nobody can reset it for you, not even the people who run the seed. Keep it somewhere safe. |  | es id pt ru zh | domain/agreement.ts |
-| Nobody else has joined yet. |  | es id pt ru zh | features/projects/members/MembersPage.svelte |
-| Nobody else is here yet. |  | es id pt ru zh | features/messages/NewMessagePage.svelte |
-| Nobody has been active in the last 7 days, so you'll be seated straight away. Once people are active, your seat needs their votes. Moderators merge approved changes on platform software projects. |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte |
-| Nobody has set up a profile yet. |  | es id pt ru zh | features/people/PeoplePage.svelte |
-| Nobody is waiting: everyone invited has joined. |  | es id pt ru zh | features/projects/members/MembersPage.svelte |
-| Nobody signed up |  | es id pt ru zh | domain/activityHistory.ts |
-| None |  | es id pt ru zh | features/network/NetworkServers.svelte, features/settings/DeviceSettings.svelte |
-| None recorded |  | es id pt ru zh | features/assets/HoldingInsurance.svelte |
-| None yet |  | es id pt zh | features/projects/help/CreateHelpRequest.svelte |
-| None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things. |  | es id pt zh | features/assets/ManagersTab.svelte |
-| Nonprofit corporation, 501(c)(3) |  | es id pt ru zh | domain/holdingGuides.ts |
-| Northside Commons |  | es id pt zh | domain/holdingGuides.ts |
-| Northside Commons CIO |  | es id pt zh | domain/holdingGuides.ts |
-| Northside Commons Inc. |  | es id pt zh | domain/holdingGuides.ts |
-| Northside Commons, Inc. |  | es id pt zh | domain/holdingGuides.ts |
-| Not agreed |  | es id pt ru zh | domain/assets.ts, features/assets/MineTab.svelte |
-| Not allowed |  | es id pt ru zh | services/errors.ts |
-| Not available |  | es id pt zh | domain/assetTable.ts |
-| Not available right now |  | es id pt ru zh | domain/calls.ts |
-| Not enough people |  | es id pt ru zh | domain/activityHistory.ts |
-| Not following anyone yet. |  | es id pt ru zh | features/people/ProfileView.svelte |
-| Not linked |  | es id pt ru zh | domain/linksPast.ts |
-| Not linked to anything yet. |  | es id pt ru zh | components/links/LinksSection.svelte |
-| Not met |  | es id pt zh | components/requests/ServiceRequestCard.svelte |
-| Not on the map. |  | es id pt ru zh | components/plans/PlanPlace.svelte |
-| Not rated |  | es id pt ru zh | domain/plans.ts |
-| Not really |  | es id pt ru zh | domain/plans.ts |
-| Not received yet |  | es id pt ru zh | components/links/LinkVoteCard.svelte |
-| Not running |  | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Not running in the app. |  | es id pt zh | holo/device.ts, holo/osNotify.ts, holo/servers.ts |
-| Not sent yet. |  | es id pt zh | features/messages/DraftChatView.svelte |
-| Not signed in. |  | es id pt zh | holo/connection.ts |
-| Not taking requests right now |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| Not taking requests. |  | es id pt ru zh | domain/serviceRequests.ts |
-| Not this time. You stay on the list for the next hand-out. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| Not yet |  | es id pt ru zh | components/create/LocationIntent.svelte |
-| Not yet here |  | es id pt zh | domain/assets.ts |
-| Not-for-profit corporation (CNCA) |  | es id pt ru zh | domain/holdingGuides.ts |
-| Note for people coming (optional) |  | es id pt ru zh | components/activities/ActivityReview.svelte |
-| Note, or why it’s written off |  | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Note: condition, who took it (optional) |  | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Nothing borrowed right now. |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Nothing borrowed yet. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Nothing borrowed, bought or given yet. Borrow from the network before buying. |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Nothing called “{query}” yet. | `{query}` | es id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
-| Nothing changed: only votes from Full members count, and there weren't enough of them. |  | es id pt ru zh | domain/decided.ts |
-| Nothing for the whole network yet |  | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| Nothing has changed. |  | es id pt zh | features/projects/detail/detailState.svelte.ts |
-| Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects. |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| Nothing here can be requested yet. |  | es id pt ru zh | components/assets/AssetPicker.svelte |
-| Nothing here yet |  | es id pt ru zh | features/map/MapResults.svelte, features/projects/feed/HomeFeedEmpty.svelte |
-| Nothing here yet: move the map |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Nothing in this time |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Nothing in {title} yet | `{title}` | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| Nothing like it in the network? Raise the exact price of one item for {title}. | `{title}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Nothing matches these filters |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
-| Nothing matches. Try another word or filter. |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| Nothing near here yet |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Nothing on the map {where} {when}. | `{when}` `{where}` | es id pt zh | features/map/MapResults.svelte |
-| Nothing on the map {where}. | `{where}` | es id pt zh | features/map/MapResults.svelte |
-| Nothing on the network matches yet. |  | es id pt ru zh | components/assets/AssetSearchList.svelte |
-| Nothing on this day. |  | es id pt zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
-| Nothing produced yet. Add what was made from the + menu; members confirm it. |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Nothing to buy right now |  | es id pt ru zh | features/assets/MineGiving.svelte |
-| Nothing to vote on right now. |  | es id pt ru zh | components/governance/HistoryTab.svelte |
-| Notifications |  | es id pt ru zh | components/shell/Topbar.svelte, features/notifications/NotificationsPage.svelte, features/settings/NotificationSettings.svelte, features/settings/SettingsPage.svelte, features/shell/navTabs.ts |
-| Notifications are blocked for this site in your browser settings. |  | es id pt ru zh | stores/push.svelte.ts |
-| Notifications are off for the app in your system settings. |  | es id pt ru zh | stores/push.svelte.ts |
-| Now |  | es id pt ru zh | domain/nextSession.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| Now in |  | es id pt ru zh | components/governance/PhaseMenu.svelte |
-| OK |  | es id pt ru zh | features/calls/MicPrimer.svelte |
-| Off |  | es id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpNetwork.svelte, features/network/PushRelayApply.svelte |
-| Off-schedule allowed |  | es id pt ru zh | domain/serviceRequests.ts |
-| Off-schedule requests can ask for a time that is not already listed. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Off: a notification only says something is new, so your lock screen stays private. |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds. | `{body}` | es id pt zh | components/assets/DonateExtras.svelte |
-| Oldest |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Oldest first |  | es id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| On |  | es id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpNetwork.svelte |
-| On a regular day |  | es id pt ru zh | components/create/MeetupSchedule.svelte |
-| On an open network anyone can read what’s public, so they can still see your public posts and spaces. Blocking keeps them out of your feed and your messages. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| On another call |  | es id pt ru zh | domain/calls.ts |
-| On behalf of this body, I sign holding agreement v1 and confirm its clauses are in our constitution. |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| On the list |  | es id pt ru zh | features/projects/distribution/StockRow.svelte |
-| On the map, at a place you pick. |  | es id pt ru zh | components/create/LocationIntent.svelte, components/plans/PlanPlace.svelte |
-| On the way |  | es id pt ru zh | features/projects/distribution/StockRow.svelte |
-| On this device |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| On this device. Turn off if your phone has its own back gesture. |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| On your main device, open Settings › Devices › Link a device and scan this, or type the words. Then confirm the request here. |  | es id pt ru zh | features/settings/link/MyLinkCode.svelte |
-| On your phone or computer that is signed in, open Settings › Devices. |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| Once it passes, ask a delivery service from its Services page. |  | es id pt ru zh | components/assets/GettingChoice.svelte |
-| Once the network approves it, a purchaser opens its commons management project. |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| One by one |  | es id pt zh | features/projects/assets/RecordGiftSheet.svelte |
-| One day, or several days in a row. |  | es id pt ru zh | domain/planForm.ts |
-| One day, with a start and finish time. |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| One fewer |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| One mark only flags the account. When three full members mark it, a public review opens and anyone can vote on whether it is a bot. You can clear your mark any time. |  | es id pt ru zh | features/people/TrustSheets.svelte |
-| One more |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| One person offering time or skill through calendar slots and/or written requests. |  | es id pt ru zh | domain/projectTypes.ts |
-| One person offers this service. |  | es id pt zh | domain/phaseCopy.ts |
-| One real person, one account |  | es id pt ru zh | domain/agreement.ts |
-| Ones I’m in |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Online |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/PlaceModeRow.svelte, components/plans/PlanPlace.svelte, domain/activities.ts, domain/activityForm.ts, domain/activityRail.ts, domain/myCalendar.ts, domain/places.ts, domain/planForm.ts, domain/shortPlace.ts, features/projects/create/createState.svelte.ts, features/projects/create/eventCreateState.svelte.ts, features/projects/help/helpCreateState.svelte.ts, features/projects/phases/activitiesState.svelte.ts |
-| Only direct links |  | es id pt zh | features/map/LinksLayer.svelte |
-| Only donations you made with your name show here. A private donation’s donor is sealed so only the holding body can read it, for refunds. |  | es id pt ru zh | features/assets/MineGiving.svelte |
-| Only followers see your projects, threads, events and posts on your profile. |  | es id pt ru zh | domain/privacy.ts |
-| Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone. |  | es id pt zh | features/people/TrustSheets.svelte |
-| Only full members can vouch. |  | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Only invited people and organizers can find it, including on the map. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Only members of one private community can find it on feeds and the map. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Only members take roles. You can leave any time. |  | es id pt ru zh | features/projects/phases/JoinFirst.svelte |
-| Only public channels and communities: a public space stays public. |  | es id pt zh | features/projects/detail/WhereShared.svelte |
-| Only the built-in servers so far. A desktop can run one from the Help tab. |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Only the founder removes purchasers. You stay a purchaser. |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| Only the group that keeps it signs a return |  | es id pt ru zh | domain/handOver.ts |
-| Only you see this tab. Groups see what they borrowed only on their own Commons tab. |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns. | `{community}` | es id pt zh | features/projects/detail/PostedWhere.svelte |
-| Only {left} is left to raise, so your gift is {left}. | `{left}` | es id pt ru zh | components/assets/DonateSheet.svelte |
-| Open |  | es id pt ru zh | components/calendar/CalendarItem.svelte, features/map/MapPeek.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte |
-| Open Settings |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| Open Social Production and sign in. |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| Open [access] |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Open [state] |  | es id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| Open a bank account |  | es id pt ru zh | domain/holdingGuides.ts |
-| Open activity |  | es id pt ru zh | components/shell/Topbar.svelte |
-| Open as list |  | es id pt ru zh | features/map/MapFilters.svelte, features/map/MapResults.svelte |
-| Open calendar |  | es id pt ru zh | features/shell/RailWeek.svelte |
-| Open commons |  | es id pt ru zh | domain/distribution.ts |
-| Open conversation |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| Open item |  | es id pt ru zh | components/cards/FeedSurface.svelte |
-| Open its hand-over |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Open link |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| Open map |  | es id pt ru zh | components/shell/Topbar.svelte |
-| Open networks |  | es id pt ru zh | components/shell/Topbar.svelte |
-| Open post |  | es id pt ru zh | components/cards/PostPhotos.svelte |
-| Open profile |  | es id pt zh | features/settings/qr/Scanned.svelte |
-| Open someone's profile to vouch for them. |  | es id pt zh | features/people/PeoplePage.svelte |
-| Open the commons management project |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte, features/assets/OpenManager.svelte |
-| Open the project |  | es id pt ru zh | features/assets/HoldingMoney.svelte |
-| Open {kind}: {title} | `{kind}` `{title}` | es id pt zh | components/feedback/FeedbackCard.svelte |
-| Open {title} | `{title}` | es id pt zh | components/links/LinkCard.svelte |
-| Opening post |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte, features/projects/discussions/EditSpace.svelte |
-| Openness |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Opens once two full members vouch for you. |  | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Operations |  | es id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
-| Operations plan |  | es id pt ru zh | domain/plans.ts |
-| Oppose |  | es id pt ru zh | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, components/links/LinkVoteCard.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
-| Optional comment |  | es id pt ru zh | components/activities/HistoryRating.svelte |
-| Options |  | es id pt ru zh | components/moderation/ReportMenu.svelte |
-| Or type a distance |  | es id pt ru zh | components/settings/DistanceChoice.svelte |
-| Order |  | es id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/RegionControls.svelte |
-| Organise useful work with the people around you. |  | es id pt ru zh | features/account/Welcome.svelte |
-| Organised by |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Organiser |  | es id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte |
-| Organisers |  | es id pt zh | features/projects/members/MembersPage.svelte |
-| Organisers can invite people and plan activities with you. |  | es id pt ru zh | components/create/InviteList.svelte |
-| Organising useful work together, for use rather than sale. |  | es id pt ru zh | features/about/AboutPage.svelte |
-| Organizer added |  | es id pt zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Organizer controlled: you and organizers you choose |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Organizer-controlled |  | es id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
-| Organizer-controlled private events skip signals, values, and proposal votes. Set the plan now so the event can start in Activity. Members can still join and sign up for roles once activities exist. |  | es id pt ru zh | components/create/EventPlanStep.svelte |
-| Organizers (optional) |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Organizers ({names}) look after these settings. | `{names}` | es id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Organizers decide: read only for you |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Organizers decide: saved at once |  | es id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Organizers decide; members are notified. |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Organizers edit settings and remove members directly. This stays as it is. |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Organizers: {names} | `{names}` | es id pt zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Other amount |  | es id pt zh | components/assets/DonateSheet.svelte |
-| Other distance |  | es id pt ru zh | components/map/RadiusChips.svelte |
-| Other distance in km |  | es id pt ru zh | components/map/RadiusChips.svelte |
-| Others may still see your account |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Others paste it to vouch for you or pair a device. |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Others' answers show once you've answered. |  | es id pt ru zh | components/plans/PlanQuestion.svelte |
-| Out |  | es id pt ru zh | domain/loans.ts |
-| Overdue |  | es id pt ru zh | domain/loans.ts |
-| Overview |  | es id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
-| PDF · four on A4 |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| PDF · round or square |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| PNG · 1080 × 1080 |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| PNG · 1080 × 1920 |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| PNG · for slides, menus |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| PNG · or SVG |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| PR number or ID |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Page |  | es id pt zh | features/messages/ChatAboutPage.svelte |
-| Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves. | `{code}` | es id pt ru zh | components/assets/DonatePay.svelte |
-| Pair |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Pair this device from another one. |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Pair with my main account |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Pair {name} with your account? | `{name}` | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Paired devices |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Pairing request |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Part of |  | es id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhereStep.svelte |
-| Participant |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Participants |  | es id pt zh | components/activities/ActivityHistory.svelte |
-| Participants: |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Participation |  | es id pt ru zh | components/DetailTopTabs.svelte |
-| Pass on its management |  | es id pt zh | domain/assetVotes.ts |
-| Passed |  | es id pt ru zh | components/governance/DecisionHistoryCard.svelte, domain/activityRailHistory.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| Passkey |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Passkey saved on this device. |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Past |  | es id pt ru zh | features/projects/help/HelpRolesDock.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| Past activity |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Past links |  | es id pt ru zh | components/links/LinksPast.svelte, features/map/LinksFilters.svelte |
-| Past sessions |  | es id pt ru zh | features/projects/phases/PastSessions.svelte |
-| Past · {date} | `{date}` | es id pt ru zh | features/projects/help/HelpRolesDock.svelte |
-| Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds. |  | es id pt ru zh | features/assets/HoldingKey.svelte |
-| Paste an invite link or invite code from a community member. |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Paste invite link or invite code |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Paste it on your main account, or paste the main account’s key under “Pair with my main account”. |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Paste the key from “Copy my key” on your main account. |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Paused |  | es id pt ru zh | components/people/PausedBadge.svelte, components/people/standing.ts, domain/personLine.ts |
-| Paused after a bot review. |  | es id pt ru zh | components/people/standing.ts |
-| Paused: a community bot review found this account is a bot. It's read-only. |  | es id pt zh | components/people/PausedBadge.svelte |
-| Pay by card (Stripe) |  | es id pt ru zh | domain/payOptions.ts |
-| Pay by {ways} on the next step | `{ways}` | es id pt ru zh | components/assets/DonateSheet.svelte |
-| Pay on its payment page |  | es id pt ru zh | domain/payOptions.ts |
-| Pay with PayPal |  | es id pt ru zh | domain/payOptions.ts |
-| Pay {amount} to {body} | `{amount}` `{body}` | es id pt zh | components/assets/DonatePay.svelte |
-| PayPal link |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| Payment key |  | es id pt ru zh | features/assets/HoldingKey.svelte |
-| Payment options |  | es id pt ru zh | features/assets/MineGiving.svelte |
-| Peer to peer |  | es id pt ru zh | features/about/aboutContent.ts |
-| Pending |  | es id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
-| People |  | es id pt ru zh | components/overlay/ShareSheet.svelte, features/people/PeoplePage.svelte, features/projects/members/MembersPage.svelte, features/search/SearchOverlay.svelte, features/search/SearchPage.svelte |
-| People are voting on whether this account belongs to a real person. |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| People are voting on whether this account belongs to a real person. You can keep posting while the review is open. |  | es id pt ru zh | domain/botReviewNotifications.ts |
-| People are voting on whether this account belongs to a real person. You can keep using the site meanwhile. |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| People could not be loaded. |  | es id pt ru zh | features/messages/NewMessagePage.svelte |
-| People donate straight into {holder}’s account. The bar only counts confirmed money. | `{holder}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| People nearby find it on the map. |  | es id pt ru zh | components/create/LocationIntent.svelte |
-| People needed |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| People outside the service can ask it for something. Members can change this later by a vote. |  | es id pt ru zh | domain/planForm.ts |
-| People propose what’s needed, decide together, share the work and share what’s made. Nothing is bought or sold. |  | es id pt ru zh | features/about/aboutContent.ts |
-| People who don’t follow you don’t see your posts. |  | es id pt ru zh | domain/privacy.ts |
-| People will see both devices as you once it is confirmed there. |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| People with organizer authority |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Person |  | es id pt zh | features/search/SearchOverlay.svelte |
-| Personal |  | es id pt zh | features/messages/MessagesPage.svelte |
-| Personal Service |  | es id pt ru zh | components/rail/SurfaceTypeLabel.svelte |
-| Personal service |  | es id pt ru zh | domain/projectTypes.ts, domain/projects.ts |
-| Phase |  | es id pt ru zh | components/governance/PhaseMenu.svelte, features/projects/phases/PhaseChangeSection.svelte |
-| Phase change |  | es id pt ru zh | domain/voteSheet.ts |
-| Phase finished |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Phase moves |  | es id pt ru zh | components/governance/PhaseMoveSheet.svelte |
-| Phase votes and approvals that need your input. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Phase {n} of {total} | `{n}` `{total}` | es id pt ru zh | features/projects/detail/ParticipationPanel.svelte |
-| Phases |  | es id pt ru zh | components/governance/PhaseStepper.svelte |
-| Photo |  | es id pt ru zh | components/cards/PostPhotos.svelte, components/chat/ChatPanel.svelte, components/overlay/PhotoViewer.svelte, features/projects/assets/HandOverSheet.svelte, features/projects/assets/RecordGiftSheet.svelte |
-| Photo or file |  | es id pt zh | components/messages/PinBar.svelte |
-| Photo {n} | `{n}` | es id pt zh | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
-| Photo {n} of {total} | `{n}` `{total}` | es id pt ru zh | components/cards/PostPhotos.svelte, components/overlay/PhotoViewer.svelte |
-| Photos |  | es id pt zh | components/photos/PhotoField.svelte |
-| Photos for this post |  | es id pt ru zh | features/projects/discussions/CreatePost.svelte |
-| Photos must be 10MB or smaller. |  | es id pt ru zh | components/chat/attachmentLimits.ts |
-| Physical |  | es id pt ru zh | components/location/PlaceModeRow.svelte, features/projects/create/createState.svelte.ts |
-| Pick a legal form |  | es id pt ru zh | domain/holdingGuides.ts |
-| Pick a place |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/projects/feed/HomeFeedEmpty.svelte, features/settings/RegionalSettings.svelte |
-| Pick at least one channel. The first channel is its main one. |  | es id pt zh | features/projects/scopes/ScopeTagsStep.svelte |
-| Pick at least one. Requests are tagged like threads; the first is the main one. |  | es id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
-| Pick at least one. The first is where it mainly lives. |  | es id pt zh | features/projects/scopes/ScopeTagsStep.svelte |
-| Pick dates |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Pick exactly one private community. Its members can discover this event. |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Pick one |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Pick one to see it |  | es id pt ru zh | features/map/MapSpot.svelte |
-| Pick the channels people follow, and any communities. |  | es id pt zh | features/projects/scopes/ScopeTagsStep.svelte |
-| Pick up {name} | `{name}` | es id pt zh | domain/myCalendar.ts |
-| Pick what you need first. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Pick-up |  | es id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
-| Picture |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Picture image |  | es id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
-| Picture resized to 256×256 ({kb} KB). | `{kb}` | es id pt ru zh | features/settings/ProfileSettings.svelte |
-| Pin |  | es id pt ru zh | components/chat/BubbleMenu.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
-| Pin vote started. |  | es id pt ru zh | features/projects/scopes/scopePins.svelte.ts |
-| Pinned |  | es id pt ru zh | components/messages/ChatMarks.svelte |
-| Pinned message |  | es id pt ru zh | components/messages/PinBar.svelte |
-| Pinned messages |  | es id pt ru zh | components/messages/PinBar.svelte |
-| Pinned spot |  | es id pt ru zh | components/location/PinOnMapButton.svelte |
-| Place |  | es id pt ru zh | components/location/LocationPicker.svelte, domain/plans.ts, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/projects/create/CreateProject.svelte, features/projects/feed/RegionControls.svelte, features/projects/help/CreateHelpRequest.svelte |
-| Place and distance |  | es id pt ru zh | features/map/PlaceSheet.svelte |
-| Place appropriate and accessible? |  | es id pt ru zh | domain/plans.ts |
-| Place it on the map |  | es id pt ru zh | components/location/PinOnMapButton.svelte, components/location/PinOnMapSheet.svelte |
-| Place to be confirmed |  | es id pt zh | components/activities/ActivityCard.svelte |
-| Plan |  | es id pt ru zh | components/plans/PlanQuestion.svelte, domain/eventCreate.ts, domain/history.ts, domain/plans.ts, features/projects/create/CreateEvent.svelte |
-| Plan a drop-off activity. Whoever takes its role takes it over. |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Plan became leading |  | es id pt ru zh | domain/planLeadNotifications.ts, features/settings/NotificationSettings.svelte |
-| Plan could not be submitted |  | es id pt ru zh | components/plans/PlanWizard.svelte |
-| Plan description |  | es id pt ru zh | components/create/EventPlanStep.svelte |
-| Plan details |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Plan kind |  | es id pt ru zh | features/projects/phases/PlanPhase.svelte |
-| Plan location |  | es id pt ru zh | domain/activityForm.ts |
-| Plan request |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| Plan stage |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte |
-| Plan title |  | es id pt ru zh | components/create/EventPlanStep.svelte |
-| Plan type |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Planned |  | es id pt ru zh | components/requests/ServiceRequestCard.svelte |
-| Planned activity |  | es id pt ru zh | domain/activityHistory.ts |
-| Planned for {when} | `{when}` | es id pt ru zh | components/requests/ServiceRequestCard.svelte |
-| Planning cannot advance until a plan clears quorum and approval. |  | es id pt ru zh | domain/phaseCopy.ts |
-| Plans must describe work for direct use only. Do not plan to sell outputs, charge for access, or run paid facilitation. |  | es id pt zh | domain/policy.ts |
-| Platform |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte, components/cards/tagLinks.ts, components/shell/LeftRail.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopePage.svelte |
-| Platform moderators |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Players |  | es id pt ru zh | domain/activityForm.ts |
-| Please sign in again first. |  | es id pt zh | holo/account.ts, holo/linking.ts, holo/push.ts |
-| Point at a Social Production code |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| Point at the code on the other device |  | es id pt ru zh | features/settings/link/LinkApprove.svelte |
-| Port on this computer |  | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Post |  | es id pt ru zh | components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/discussions.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/discussions/CreatePost.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
-| Post [action] |  | es id pt ru zh | components/create/CreateSheet.svelte |
-| Post an update |  | es id pt ru zh | features/projects/detail/DockMore.svelte |
-| Post comment |  | es id pt ru zh | components/discussion/CommentComposer.svelte, components/discussion/DiscussionPanel.svelte |
-| Post reply |  | es id pt ru zh | components/discussion/DiscussionPanel.svelte |
-| Posting... |  | es id pt ru zh | components/create/CreateSheet.svelte, features/projects/discussions/CreatePost.svelte |
-| Posts |  | es id pt ru zh | domain/feedTypes.ts, features/projects/feed/ProfileFeed.svelte, features/search/SearchPage.svelte |
-| Posts and projects |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| Posts, events and projects tagged with this {noun} show up here. | `{noun}` | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| Posts, votes and spaces are copied across many people’s devices and can’t be fully deleted. Private chats stay with their members. |  | es id pt ru zh | domain/agreement.ts |
-| Prepare inventory, materials, and acquisition steps before execution. |  | es id pt zh | domain/phaseCopy.ts |
-| Previous |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| Previous month |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, components/activities/MiniCalendar.svelte, features/calendar/CalendarPage.svelte |
-| Previous photo |  | es id pt ru zh | components/overlay/PhotoViewer.svelte |
-| Previous week |  | es id pt ru zh | components/activities/ActivityCalendar.svelte, components/calendar/WeekStrip.svelte |
-| Previous year |  | es id pt zh | components/calendar/MonthPicker.svelte |
-| Price ({currency}) | `{currency}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Primary |  | es id pt ru zh | components/shell/Topbar.svelte |
-| Primary mobile |  | es id pt ru zh | components/shell/MobileBottomNav.svelte |
-| Primary tag |  | es id pt zh | features/projects/discussions/CreateThread.svelte |
-| Privacy |  | es id pt ru zh | features/settings/FollowSettings.svelte, features/settings/SettingsPage.svelte |
-| Private |  | es id pt ru zh | components/cards/PrivateMark.svelte, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Private audience selected. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Private community |  | es id pt ru zh | components/create/EventAudiencePanel.svelte, features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte, features/projects/detail/PostedWhere.svelte, features/projects/detail/WhereShared.svelte |
-| Private community: |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Private event |  | es id pt ru zh | features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte, features/shell/createLinks.ts |
-| Private proposals can't use what the network owns |  | es id pt zh | features/projects/detail/PostedWhere.svelte |
-| Private to {community} | `{community}` | es id pt zh | features/projects/detail/PrivateRow.svelte |
-| Private: only invited people and members see this |  | es id pt ru zh | components/cards/PrivateMark.svelte |
-| Produce |  | es id pt zh | features/map/LinksFilters.svelte |
-| Produce delivered |  | es id pt zh | domain/linkWeb.ts |
-| Produced |  | es id pt ru zh | features/projects/distribution/StockCard.svelte, features/projects/phases/ActivityPhase.svelte |
-| Produced for distribution |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte, features/projects/phases/takePartAdds.ts |
-| Production |  | es id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
-| Production approach appropriate? |  | es id pt ru zh | domain/plans.ts |
-| Production for profit |  | es id pt ru zh | features/about/aboutContent.ts |
-| Production plan |  | es id pt ru zh | domain/activityForm.ts, domain/history.ts, domain/plans.ts |
-| Profile |  | es id pt ru zh | domain/search.ts, features/messages/ChatAboutPage.svelte, features/settings/ProfileSettings.svelte, features/settings/SettingsPage.svelte, features/shell/ShareHost.svelte, features/shell/shellLoops.svelte.ts |
-| Profile filters |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Profile photo |  | es id pt ru zh | features/people/EditProfileSheet.svelte |
-| Profile photo: {name} | `{name}` | es id pt zh | components/people/ProfileHero.svelte |
-| Profile time window |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Project |  | es id pt ru zh | components/cards/NotificationCard.svelte, components/links/LinksSection.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/projectTypes.ts, domain/projects.ts, domain/search.ts, features/assets/ManagersTab.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/DetailShare.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte |
-| Project activity |  | es id pt ru zh | domain/railKicker.ts |
-| Project activity and event invites from your network. |  | es id pt ru zh | features/notifications/NotificationsPage.svelte |
-| Project chat · |  | es id pt ru zh | features/messages/PublicChatView.svelte |
-| Project detail tabs |  | es id pt ru zh | features/projects/detail/ProjectDetail.svelte |
-| Project location |  | es id pt ru zh | domain/activityForm.ts |
-| Project phase change executed |  | es id pt ru zh | domain/notifications.ts |
-| Project sessions |  | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| Projects |  | es id pt ru zh | domain/feedTypes.ts, features/map/panelState.svelte.ts, features/projects/feed/ProfileFeed.svelte, features/search/SearchPage.svelte |
-| Projects and events tagged #platform show here. |  | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| Projects and services on Social Production are for direct community use. Nothing produced or offered may be sold, and pooled costs cover materials only — not profit. |  | es id pt zh | domain/policy.ts |
-| Projects, events, posts and requests come from members. Making an account takes a minute and needs no email. |  | es id pt ru zh | components/shell/SignInToCreate.svelte |
-| Proposal |  | es id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, features/shell/createLinks.ts |
-| Proposal chat · |  | es id pt ru zh | features/messages/PublicChatView.svelte |
-| Propose |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
-| Propose Edit |  | es id pt ru zh | components/overlay/EditSheet.svelte, features/projects/detail/ProjectDetail.svelte |
-| Propose a change |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Propose a change to the code for members to vote on. |  | es id pt ru zh | features/projects/phases/takePartAdds.ts, features/projects/software/CodeAddDock.svelte |
-| Propose a change to the code; members vote on it before a merger merges it. |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Propose a link |  | es id pt ru zh | features/projects/detail/LinksTab.svelte |
-| Propose a project, a service or a public event |  | es id pt ru zh | features/shell/createLinks.ts |
-| Propose change |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Propose going public |  | es id pt zh | features/projects/detail/ProposeEditSheet.svelte |
-| Propose link |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Propose plan |  | es id pt ru zh | components/plans/PlanWizard.svelte |
-| Propose schedules, locations, and staged plans for the event. |  | es id pt zh | domain/phaseCopy.ts |
-| Proposed |  | es id pt ru zh | features/projects/scopes/ScopeDecisionCard.svelte |
-| Proposed by {name} | `{name}` | es id pt ru zh | components/links/LinkVoteCard.svelte |
-| Proving you are not a bot (a few seconds)… |  | es id pt zh | features/account/ProgressSteps.svelte |
-| Public |  | es id pt zh | features/messages/MessagesPage.svelte, features/projects/create/CreateEvent.svelte, features/projects/detail/PostedWhere.svelte |
-| Public events need at least one channel or community tag. |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Public events stay collaborative. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Public feed time window |  | es id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
-| Public is public, and it lasts |  | es id pt ru zh | domain/agreement.ts |
-| Public only |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes. |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Public · your feed |  | es id pt ru zh | features/projects/discussions/CreatePost.svelte |
-| Publish event |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Publish post |  | es id pt ru zh | features/projects/discussions/CreatePost.svelte |
-| Publish proposal |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| Publish request |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| Publish thread |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte |
-| Pull request |  | es id pt ru zh | domain/softwareVotes.ts, features/projects/phases/takePartAdds.ts, features/projects/software/CodeAddDock.svelte, features/projects/software/PullRequestSheet.svelte |
-| Pull request URL |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Pull request approval |  | es id pt ru zh | domain/softwareVotes.ts |
-| Pull request approved |  | es id pt ru zh | domain/softwareNotifications.ts |
-| Pull request title |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Pull request tools appear here once a leading software plan is approved for this project. |  | es id pt ru zh | features/projects/phases/ActivityPhase.svelte |
-| Pull request vote |  | es id pt ru zh | domain/softwareRail.ts |
-| Pull request vote needed |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Pull requests |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Purchasers · {n} | `{n}` | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| Push notifications |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Push relay |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Push relays |  | es id pt ru zh | features/network/PushRelays.svelte |
-| Put it on your payment so {body}’s purchasers can match it and the bar moves. | `{body}` | es id pt zh | components/assets/DonatePay.svelte |
-| Put the agreement in its Satzung |  | es id pt ru zh | domain/holdingGuides.ts |
-| Put the agreement in its articles |  | es id pt ru zh | domain/holdingGuides.ts |
-| Put the agreement in its by-laws |  | es id pt ru zh | domain/holdingGuides.ts |
-| Put the agreement in its constitution |  | es id pt ru zh | domain/holdingGuides.ts |
-| Put the agreement in its rules |  | es id pt ru zh | domain/holdingGuides.ts |
-| QR code |  | es id pt ru zh | features/settings/qr/QrPanel.svelte |
-| QR code for linking a device |  | es id pt ru zh | features/settings/link/LinkCodeCard.svelte |
-| QR code for {name}'s profile | `{name}` | es id pt ru zh | features/settings/qr/MyCode.svelte |
-| QR code only |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| QR with title |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| Quantity |  | es id pt ru zh | components/assets/AssetRows.svelte, components/assets/NetworkAssetTable.svelte |
-| Question {n} of {total} | `{n}` `{total}` | es id pt ru zh | components/plans/PlanSheet.svelte |
-| Quote in a post |  | es id pt ru zh | components/overlay/ShareActions.svelte |
-| Raise the most |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Raised |  | es id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte |
-| Raising |  | es id pt ru zh | domain/assets.ts |
-| Rate this |  | es id pt ru zh | components/values/ValueCard.svelte |
-| Rate this activity from 1 to 5 stars |  | es id pt ru zh | components/activities/HistoryRating.svelte |
-| Ratings are separate from completion check-in. |  | es id pt ru zh | components/activities/HistoryRating.svelte |
-| Re-review open |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Read |  | es id pt ru zh | components/chat/ChatBubble.svelte |
-| Read [action] |  | es id pt ru zh | components/create/PolicyNotice.svelte, components/plans/PlanWizardStep.svelte |
-| Readable |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Readable is Atkinson Hyperlegible, designed for low vision. |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Ready to submit? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Real person |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Realistically achievable? |  | es id pt ru zh | domain/plans.ts |
-| Reason |  | es id pt ru zh | components/moderation/ReportComposer.svelte, components/moderation/ReportMenu.svelte, features/projects/requests/RequestSettingsSheet.svelte |
-| Reason, shown to members with the vote |  | es id pt ru zh | components/governance/PhaseMoveSheet.svelte |
-| Reason: {reason} | `{reason}` | es id pt zh | components/requests/ServiceRequestCard.svelte |
-| Received |  | es id pt ru zh | domain/handOver.ts, features/projects/distribution/ShareQueue.svelte, features/projects/distribution/TakeDialog.svelte |
-| Received something? Add it here with a photo. It counts once members vote it’s here. |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| Recent |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| Recipients |  | es id pt ru zh | components/plans/PlanDetails.svelte, components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte |
-| Record a gift |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte, features/projects/assets/RecordGiftSheet.svelte |
-| Record a payment |  | es id pt ru zh | components/assets/FundRows.svelte, features/assets/MineGiving.svelte, features/projects/assets/RecordPaymentSheet.svelte |
-| Record a payment or refund |  | es id pt ru zh | components/assets/FundRows.svelte |
-| Record damage |  | es id pt zh | domain/assetVotes.ts |
-| Record merge |  | es id pt ru zh | domain/softwareRail.ts, features/projects/software/SoftwarePanel.svelte, features/shell/RightRailPanel.svelte |
-| Record the merge |  | es id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| Record the payment |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| Record the refund |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| Recorded by {name} | `{name}` | es id pt ru zh | features/projects/software/PullRequestSheet.svelte, features/projects/software/SoftwarePanel.svelte |
-| Recovery phrase |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| Reddit |  | es id pt zh | features/about/aboutContent.ts |
-| Reference |  | es id pt ru zh | components/assets/DonatePay.svelte |
-| Reference in your account |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| Refund owed |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| Refunded |  | es id pt ru zh | domain/assets.ts, features/assets/MineGiving.svelte |
-| Region |  | es id pt ru zh | features/projects/feed/FeedHeader.svelte |
-| Region radius |  | es id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Regional |  | es id pt ru zh | features/settings/RegionalSettings.svelte, features/settings/SettingsPage.svelte |
-| Register it |  | es id pt ru zh | domain/holdingGuides.ts |
-| Registration |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| Registration number |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Rejected |  | es id pt ru zh | domain/history.ts, domain/plans.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| Relay keys |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Relay keys (after approval) |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Relay name |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Remove |  | es id pt ru zh | components/activities/RolesEditor.svelte, components/chat/ChatComposer.svelte, components/plans/PlanStagesEditor.svelte, features/assets/HoldingPurchasers.svelte, features/people/EditProfileSheet.svelte, features/projects/help/HelpRolesStep.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
-| Remove attachment |  | es id pt ru zh | components/chat/ChatComposer.svelte |
-| Remove from group |  | es id pt ru zh | components/messages/GroupMemberRow.svelte |
-| Remove link |  | es id pt ru zh | components/links/LinksSection.svelte |
-| Remove member |  | es id pt ru zh | domain/voteSheet.ts |
-| Remove photo |  | es id pt ru zh | features/settings/ProfileSettings.svelte |
-| Remove photo {n} | `{n}` | es id pt zh | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
-| Remove rating |  | es id pt ru zh | components/activities/HistoryRating.svelte |
-| Remove {name} | `{name}` | es id pt ru zh | components/create/InviteList.svelte, features/messages/NewMessagePage.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/projects/scopes/scopeGovernance.svelte.ts, features/search/SearchOverlay.svelte |
-| Remove {name} as a purchaser? | `{name}` | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| Remove {name}? | `{name}` | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Removed |  | es id pt ru zh | domain/moderation.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| Removed for serious harm |  | es id pt ru zh | domain/moderation.ts |
-| Removed for spam |  | es id pt ru zh | domain/moderation.ts |
-| Removing… |  | es id pt ru zh | components/activities/HistoryRating.svelte |
-| Reopened: a challenge added {n} member the first count left out. / Reopened: a challenge added {n} members the first count left out. | `{n}` | es id pt zh | components/governance/VoteDecisionBody.svelte |
-| Replace repository |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte, features/projects/software/softwareWizard.ts |
-| Replace the key |  | es id pt ru zh | features/assets/HoldingKey.svelte |
-| Replaced |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Replacement repository URL |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Replied to your comment |  | es id pt ru zh | domain/notifications.ts |
-| Replied to your event |  | es id pt ru zh | domain/notifications.ts |
-| Replied to your post |  | es id pt ru zh | domain/notifications.ts |
-| Replied to your project |  | es id pt ru zh | domain/notifications.ts |
-| Replied to your proposal |  | es id pt ru zh | domain/notifications.ts |
-| Replied to your request |  | es id pt ru zh | domain/notifications.ts |
-| Replied to your thread |  | es id pt ru zh | domain/notifications.ts |
-| Replies |  | es id pt ru zh | features/projects/discussions/PostCommentView.svelte |
-| Replies and mentions on your posts and activity. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Replies, votes you are asked for, roles and calls. Choose which ones in Settings. |  | es id pt ru zh | features/account/NotifyOffer.svelte |
-| Reply |  | es id pt ru zh | components/cards/CommentPills.svelte, components/chat/BubbleMenu.svelte, components/chat/ChatBubble.svelte, features/feedback/FeedbackItemPage.svelte |
-| Reply to {name} | `{name}` | es id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte, features/feedback/FeedbackItemPage.svelte |
-| Replying to |  | es id pt ru zh | components/cards/CommentActivityCard.svelte, components/discussion/DiscussionComment.svelte, components/discussion/DiscussionPanel.svelte, features/feedback/FeedbackItemPage.svelte |
-| Replying to {name} | `{name}` | es id pt ru zh | features/feedback/FeedbackItemPage.svelte |
-| Report |  | es id pt zh | components/chat/BubbleMenu.svelte |
-| Report sent |  | es id pt ru zh | components/moderation/ReportComposer.svelte |
-| Report {item} | `{item}` | es id pt ru zh | components/moderation/ReportComposer.svelte, components/moderation/ReportMenu.svelte |
-| Repository |  | es id pt ru zh | components/plans/PlanDetails.svelte, components/plans/PlanReview.svelte, domain/plans.ts, domain/softwareVotes.ts, features/projects/phases/PhaseChangeSection.svelte, features/projects/software/SoftwarePanel.svelte |
-| Repository URL |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Repository clear enough? |  | es id pt ru zh | domain/plans.ts |
-| Repository replacement |  | es id pt ru zh | domain/softwareRail.ts, domain/softwareVotes.ts |
-| Repository replacement history |  | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| Request |  | es id pt ru zh | components/cards/FeedCardTop.svelte, components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/railKicker.ts, domain/search.ts, features/projects/help/HelpRequestDetail.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/requests/RequestComposer.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
-| Request approved by both |  | es id pt ru zh | domain/handOver.ts |
-| Request chat |  | es id pt zh | features/projects/help/HelpRequestDetail.svelte |
-| Request chat · |  | es id pt ru zh | features/messages/PublicChatView.svelte |
-| Request detail tabs |  | es id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
-| Request it |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Request mode |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Request not met |  | es id pt ru zh | domain/requestNotifications.ts |
-| Request sent. Confirm it on that device, under Settings › Devices. |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Request sent. Confirm it on your main account. |  | es id pt zh | features/settings/DeviceSettings.svelte |
-| Request service |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| Request settings |  | es id pt ru zh | domain/voteSheet.ts, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestSettingsSheet.svelte |
-| Request title |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| Request title is required. |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Request {n} items | `{n}` | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Request {status} | `{status}` | es id pt ru zh | domain/requestNotifications.ts |
-| Requested |  | es id pt ru zh | features/people/FollowButton.svelte, features/settings/qr/Scanned.svelte |
-| Requested by {name} | `{name}` | es id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/requestRail.ts |
-| Requester |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Requester: |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Requester: {name} | `{name}` | es id pt zh | components/activities/ActivityHistory.svelte |
-| Requests |  | es id pt ru zh | components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte, components/rail/RailHistory.svelte, domain/feedTypes.ts, domain/voteSheet.ts, features/map/MapFilterCapsule.svelte, features/map/panelState.svelte.ts, features/projects/phases/ActivityPhase.svelte, features/search/SearchPage.svelte, features/shell/RightRailPanel.svelte |
-| Requests & commons |  | es id pt zh | features/calendar/CalendarPage.svelte |
-| Requests in your projects and channels show up here. |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Requests waiting for a vote · {n} | `{n}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Requests · {n} | `{n}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Require approval to follow you |  | es id pt ru zh | features/settings/FollowSettings.svelte |
-| Required |  | es id pt ru zh | components/values/AddValueSheet.svelte, components/values/ValueCard.svelte, domain/values.ts |
-| Restarting… |  | es id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/HelpNetwork.svelte, features/network/NetworkServers.svelte |
-| Restore |  | es id pt ru zh | components/rail/RailCleared.svelte |
-| Restore all |  | es id pt ru zh | components/rail/RailCleared.svelte |
-| Restricted key |  | es id pt ru zh | features/assets/HoldingKey.svelte |
-| Results |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Return by |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Return to {phase} | `{phase}` | es id pt ru zh | domain/history.ts, domain/voteSheet.ts, features/projects/phases/PhaseChangeSection.svelte |
-| Return {name} | `{name}` | es id pt zh | domain/myCalendar.ts |
-| Returned |  | es id pt ru zh | domain/loans.ts |
-| Reveal |  | es id pt ru zh | components/cards/FeedSurface.svelte, components/moderation/RestrictionNotice.svelte |
-| Review and vote |  | es id pt ru zh | components/plans/PlanSheet.svelte |
-| Review this plan |  | es id pt ru zh | components/governance/DecisionHistoryCard.svelte |
-| Revoke |  | es id pt ru zh | domain/softwareRail.ts |
-| Revoke merge capability |  | es id pt ru zh | domain/softwareVotes.ts, features/projects/software/SoftwareWizard.svelte |
-| Ringing… |  | es id pt zh | domain/calls.ts |
-| Roboto |  | es id pt zh | features/settings/AppearanceSettings.svelte |
-| Role |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Role details |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| Role sign-ups and suggested roles on your work. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Role title |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| Role {n} | `{n}` | es id pt zh | features/projects/help/HelpRolesStep.svelte |
-| Role, e.g. Driver |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| Roles |  | es id pt ru zh | components/activities/ActivityRoles.svelte, features/projects/help/CreateHelpRequest.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/help/helpCreateState.svelte.ts, features/settings/NotificationSettings.svelte |
-| Rotation breaks ties |  | es id pt ru zh | components/plans/ShareRuleStep.svelte |
-| Round |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Run a bootstrap server on this computer, so new people can find the network even if the built-in servers stop. Others must be able to reach it: forward the port on your router (or use a server with its own address), and keep the app open. |  | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Run or maintain something in use. Makes this a service. |  | es id pt ru zh | domain/plans.ts |
-| Run scheduled event activities and fill roles. |  | es id pt zh | domain/phaseCopy.ts |
-| Run the service: anyone can ask for help in Requests, and members plan each request into a session. |  | es id pt ru zh | domain/phaseCopy.ts |
-| Running and announced at {url} | `{url}` | es id pt ru zh | features/network/HelpNetwork.svelte |
-| Running without the seed |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Safe while the seed is on |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Same as the production plan |  | es id pt ru zh | components/plans/PlanPlace.svelte |
-| Same flow as public events: signals → values → plans → activity, just inside this private audience. Members can propose, vote, and sign up for roles. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Sat |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| Saturday veg share |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Save |  | es id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte, components/messages/GroupInfoSheet.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/people/EditProfileSheet.svelte, features/projects/detail/ProjectDetail.svelte, features/projects/discussions/EditSpace.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/RegionalSettings.svelte |
-| Save a passkey |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Save a passkey on this device and you won't need your 24 words to sign in. Your words still work. |  | es id pt ru zh | features/account/PasskeyOffer.svelte |
-| Save and restart |  | es id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/HelpNetwork.svelte, features/network/NetworkServers.svelte |
-| Save changes |  | es id pt zh | features/projects/discussions/EditSpace.svelte |
-| Save image |  | es id pt zh | features/settings/qr/MyCode.svelte |
-| Save keys |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Save passkey |  | es id pt ru zh | features/account/PasskeyOffer.svelte |
-| Save profile |  | es id pt ru zh | features/settings/ProfileSettings.svelte |
-| Save rating |  | es id pt ru zh | components/activities/HistoryRating.svelte |
-| Save settings |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Saved |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Saved. |  | es id pt ru zh | features/settings/ProfileSettings.svelte |
-| Saved. This computer relays from its next start. |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Saving photo… |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Saving your account to the network… |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Saving your private chats… |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Saving… |  | es id pt ru zh | components/activities/HistoryRating.svelte, features/people/EditProfileSheet.svelte, features/projects/discussions/EditSpace.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/MyCode.svelte |
-| Say how much, and how it’s shared. |  | es id pt zh | services/stock.ts |
-| Say how this plan meets the support people have shown, and what gap remains. |  | es id pt ru zh | domain/planForm.ts |
-| Say it didn’t happen? |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Say what you saw... |  | es id pt ru zh | components/moderation/ReportComposer.svelte |
-| Scan |  | es id pt ru zh | features/settings/link/LinkApprove.svelte, features/settings/qr/QrPanel.svelte |
-| Scan a QR code |  | es id pt ru zh | features/settings/ProfileSettings.svelte, features/settings/qr/QrPanel.svelte |
-| Scan another |  | es id pt ru zh | features/settings/qr/QrScan.svelte, features/settings/qr/Scanned.svelte |
-| Scan its code or type its three words. |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Scan to join |  | es id pt ru zh | features/projects/qrcard/cardsSticker.ts |
-| Scan to open my profile |  | es id pt ru zh | features/settings/qr/profileCode.ts |
-| Scan to see it and join |  | es id pt ru zh | features/projects/qrcard/cardParts.ts |
-| Scanned |  | es id pt ru zh | features/settings/qr/QrScan.svelte, features/settings/qr/Scanned.svelte |
-| Schedule |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| Scheduled slots and message requests |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Scheduled slots only |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Scheduled slots start from listed times. Message requests let people write in without choosing a listed slot. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Scope |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Seal the key |  | es id pt ru zh | features/assets/HoldingKey.svelte |
-| Sealed to {n} purchasers. | `{n}` | es id pt ru zh | features/assets/HoldingKey.svelte |
-| Search |  | es id pt ru zh | components/shell/Topbar.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte, features/search/SearchOverlay.svelte, features/search/SearchPage.svelte |
-| Search Social Production |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| Search a place |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/LocationPicker.svelte, components/plans/PlanPlace.svelte, components/settings/PlaceSearchField.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte |
-| Search a place or use your location to see what's near it. |  | es id pt zh | features/map/MapResults.svelte |
-| Search all |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Search by name |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Search by username and send a direct invite. |  | es id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
-| Search channels and communities |  | es id pt ru zh | components/overlay/ScopeSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte |
-| Search channels, communities, projects, events, and profiles. |  | es id pt ru zh | features/search/SearchPage.svelte |
-| Search for |  | es id pt ru zh | features/search/SearchOverlay.svelte |
-| Search people |  | es id pt ru zh | components/overlay/PeopleSheet.svelte, components/overlay/ShareSheet.svelte, features/messages/NewMessagePage.svelte, features/people/PeoplePage.svelte, features/projects/members/MembersPage.svelte |
-| Search place |  | es id pt zh | features/map/MapFilterCapsule.svelte |
-| Search projects and events |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Search projects, such as a warehouse |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Search radius |  | es id pt zh | components/map/RadiusCombobox.svelte |
-| Search the commons |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| Search the inventory |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Search the storage place |  | es id pt ru zh | features/assets/OpenManager.svelte |
-| Search username |  | es id pt ru zh | components/activities/ActivityRoles.svelte |
-| Search {n} items | `{n}` | es id pt ru zh | features/assets/NetworkAssetsTab.svelte, features/projects/assets/AssetsTab.svelte |
-| Search {things} | `{things}` | es id pt zh | features/shell/ScopeDiscoverSheet.svelte |
-| Searching |  | es id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Searching… |  | es id pt ru zh | components/links/LinkComposer.svelte, components/location/LocationPicker.svelte, components/overlay/ShareSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
-| Seated |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Seated at the next count |  | es id pt ru zh | domain/board.ts |
-| Seated straight away |  | es id pt ru zh | domain/board.ts |
-| Seats are checked every week. Once people vote, a seat needs their votes and 66% yes. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| See everything the network holds |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| Select project member |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Selected audience |  | es id pt ru zh | components/create/PeoplePicker.svelte |
-| Selected member |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Selected people |  | es id pt ru zh | features/messages/NewMessagePage.svelte |
-| Self-planned activity |  | es id pt ru zh | domain/activityHistory.ts |
-| Send |  | es id pt ru zh | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/messages/ConversationView.svelte, features/messages/DraftChatView.svelte, features/messages/PublicChatView.svelte, features/projects/detail/DetailShare.svelte, features/projects/detail/ProjectChat.svelte |
-| Send for a network vote |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Send for votes |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte, features/projects/assets/StartFundSheet.svelte |
-| Send pairing request |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Send report |  | es id pt ru zh | components/moderation/ReportComposer.svelte |
-| Send to |  | es id pt ru zh | components/overlay/ShareSheet.svelte |
-| Send to confirm |  | es id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| Send to vote |  | es id pt ru zh | components/overlay/UpdateSheet.svelte |
-| Sending… |  | es id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte, components/moderation/ReportComposer.svelte, components/overlay/ShareSheet.svelte, features/messages/DraftChatView.svelte, features/projects/requests/RequestComposer.svelte |
-| Sent |  | es id pt ru zh | domain/handOver.ts |
-| Serious harm |  | es id pt ru zh | components/moderation/ReportComposer.svelte, domain/moderation.ts |
-| Serious harm report — content blurred until you choose to reveal it. |  | es id pt ru zh | components/cards/FeedSurface.svelte, components/moderation/RestrictionNotice.svelte |
-| Server address |  | es id pt ru zh | features/network/NetworkServers.svelte |
-| Servers people can reach |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| Service |  | es id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/kindGlyphs.ts, domain/projectTypes.ts, domain/projects.ts, features/projects/requests/CollectiveRequests.svelte |
-| Service lead |  | es id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
-| Service request |  | es id pt ru zh | domain/railKicker.ts |
-| Service settings |  | es id pt ru zh | features/projects/detail/DockMore.svelte |
-| Set from network |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| Set up a holding body |  | es id pt ru zh | features/assets/AssetsPage.svelte, features/assets/HoldingGuidePage.svelte |
-| Set when members approve the event's plan |  | es id pt zh | features/projects/create/CreateEvent.svelte |
-| Set when the app was started; it can’t be changed here. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/NetworkServers.svelte |
-| Setting up your node… |  | es id pt zh | features/account/ProgressSteps.svelte |
-| Settings |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/SettingsPage.svelte |
-| Settings sections |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/SettingsPage.svelte |
-| Sever |  | es id pt ru zh | domain/linkHistory.ts |
-| Sever link |  | es id pt ru zh | domain/activityRail.ts, domain/activityRailHistory.ts |
-| Sever open |  | es id pt ru zh | domain/links.ts |
-| Several days in a row, like a festival. |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| Shape |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Share |  | es id pt ru zh | components/cards/CommentPills.svelte, components/cards/FeedActions.svelte, components/moderation/ReportMenu.svelte, components/overlay/ShareUserMenu.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/detail/DetailShare.svelte, features/projects/detail/GuestShare.svelte, features/settings/qr/MyCode.svelte, features/shell/ShareHost.svelte |
-| Share activity |  | es id pt ru zh | components/activities/ActivityCard.svelte |
-| Share event |  | es id pt ru zh | features/projects/detail/DetailShare.svelte |
-| Share it as a post |  | es id pt zh | components/assets/DonateExtras.svelte |
-| Share post |  | es id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| Share profile |  | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Share project |  | es id pt ru zh | features/projects/detail/DetailShare.svelte |
-| Share request |  | es id pt ru zh | features/projects/help/HelpRolesDock.svelte |
-| Share thread |  | es id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| Share to your personal feed |  | es id pt ru zh | features/shell/createLinks.ts |
-| Share via… |  | es id pt ru zh | components/overlay/ShareActions.svelte |
-| Shared in this chat |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| Shared projects or events, and invites to join. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Shared seed library |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| Shared value |  | es id pt ru zh | domain/plans.ts |
-| Shared work, follow-on maintenance, related event, etc. |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Shares and invites |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Short of support |  | es id pt zh | components/assets/StandingDot.svelte |
-| Short of support: frozen on {date} unless it gets back to 66%. | `{date}` | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| Show |  | es id pt ru zh | components/calendar/NearSettingsSheet.svelte, components/chat/FoldedLine.svelte, components/rail/RailHistory.svelte, features/map/MapFilterCapsule.svelte, features/settings/DeviceSettings.svelte, features/settings/ProfileSettings.svelte |
-| Show 1 place |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Show a new code |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| Show all time |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Show availability on the calendar and let people request a slot. |  | es id pt ru zh | domain/projectTypes.ts |
-| Show back buttons |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Show comments ({n}) | `{n}` | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Show in my calendar |  | es id pt zh | components/cards/CardFacts.svelte, features/projects/detail/ContextPanel.svelte, features/projects/help/HelpRequestDetail.svelte |
-| Show in {place} | `{place}` | es id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
-| Show it in my calendar |  | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| Show less |  | es id pt ru zh | components/cards/FoldedText.svelte |
-| Show links on the map |  | es id pt ru zh | features/projects/detail/LinksOnMap.svelte |
-| Show more |  | es id pt ru zh | components/cards/FoldedText.svelte |
-| Show my code |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| Show my username |  | es id pt zh | components/assets/DonateExtras.svelte |
-| Show on map |  | es id pt ru zh | components/activities/ActivityCard.svelte |
-| Show on the map |  | es id pt ru zh | components/cards/CardFacts.svelte, components/detail/PlaceFact.svelte, components/plans/PlanDetails.svelte |
-| Show on this profile |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Show on {name}'s profile | `{name}` | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Show one week |  | es id pt ru zh | components/activities/ActivityCalendar.svelte |
-| Show past ({n}) | `{n}` | es id pt ru zh | features/assets/MineTab.svelte |
-| Show photo details |  | es id pt ru zh | components/overlay/PhotoViewer.svelte |
-| Show results |  | es id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/ProfileFeed.svelte |
-| Show the original message |  | es id pt ru zh | components/chat/ChatBubble.svelte |
-| Show the whole month |  | es id pt ru zh | components/activities/ActivityCalendar.svelte |
-| Show the whole web |  | es id pt zh | features/map/LinksLayer.svelte |
-| Show the words again |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Show this comment and its replies |  | es id pt ru zh | components/discussion/DiscussionComment.svelte |
-| Show what it’s about |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Show what was made. Optional. |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Show what's within |  | es id pt zh | components/settings/DistanceChoice.svelte |
-| Show who made this map |  | es id pt ru zh | maps/load.ts |
-| Show {name} in the chat | `{name}` | es id pt zh | features/messages/ChatAboutPage.svelte |
-| Show {n} more tag / Show {n} more tags | `{n}` | es id pt zh | components/cards/FeedCardTop.svelte |
-| Show {n} places | `{n}` | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Showing {country}, from where you are. | `{country}` | es id pt ru zh | features/assets/HoldingGuidePage.svelte |
-| Shown |  | es id pt zh | features/map/LinksFilters.svelte |
-| Shown as a hint; members still add each session |  | es id pt ru zh | components/create/MeetupSchedule.svelte |
-| Sign in |  | es id pt ru zh | components/chat/ChatComposer.svelte, features/shell/AuthActionNotice.svelte |
-| Sign in / Sign up |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte |
-| Sign in again |  | es id pt ru zh | components/loading/ConnectionError.svelte |
-| Sign in on this device with fingerprint, face or screen lock. Your 24 words always work too. |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Sign in on {device}? | `{device}` | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Sign in to comment. |  | es id pt zh | components/discussion/CommentComposer.svelte |
-| Sign in to create |  | es id pt ru zh | components/shell/CreateFab.svelte, components/shell/SignInToCreate.svelte |
-| Sign in to join {handle}. | `{handle}` | es id pt ru zh | features/projects/scopes/scopeState.svelte.ts, features/shell/ScopeDiscoverSheet.svelte |
-| Sign in to reply. |  | es id pt zh | components/discussion/DiscussionPanel.svelte |
-| Sign in to report this {item}. | `{item}` | es id pt ru zh | components/moderation/ReportControl.svelte |
-| Sign in to send it to people here. |  | es id pt ru zh | features/shell/ShareHost.svelte |
-| Sign in to support this project. |  | es id pt zh | features/map/MapResults.svelte, features/projects/detail/detailState.svelte.ts, features/projects/feed/feedState.svelte.ts |
-| Sign out |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Sign out anyway |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Sign out on this device. Sign back in with your 24 words. |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Sign that it went out |  | es id pt zh | features/projects/assets/HandOverSheet.svelte |
-| Sign that it’s back |  | es id pt zh | features/projects/assets/HandOverSheet.svelte |
-| Sign that you received it |  | es id pt zh | features/projects/assets/HandOverSheet.svelte |
-| Sign up |  | es id pt ru zh | components/shell/MobileBottomNav.svelte, features/account/Welcome.svelte |
-| Sign up or log in |  | es id pt ru zh | components/shell/SignInToCreate.svelte |
-| Sign up to join |  | es id pt ru zh | features/projects/detail/JoinActions.svelte |
-| Sign: it’s back |  | es id pt zh | features/projects/assets/HandOverSheet.svelte |
-| Sign: received |  | es id pt zh | features/projects/assets/HandOverSheet.svelte |
-| Sign: sent |  | es id pt zh | features/projects/assets/HandOverSheet.svelte |
-| Signals instead of prices |  | es id pt ru zh | features/about/aboutContent.ts |
-| Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open. |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Single date |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Slot-bound only |  | es id pt ru zh | domain/serviceRequests.ts |
-| Small |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Snap map to radius |  | es id pt ru zh | features/map/MapFilters.svelte |
-| So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it. |  | es id pt zh | features/about/aboutContent.ts |
-| Social Production |  | es id pt zh | components/loading/OpeningScreen.svelte, components/shell/Topbar.svelte, stores/push.svelte.ts |
-| Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform. |  | es id pt zh | features/about/aboutContent.ts |
-| Social Production coordinates through stigmergy, the way ants and termites build without a plan or a boss: each one leaves a trace in the shared environment, and the traces guide what others do next. Here the traces are open and readable by everyone. You can mark a proposed project with Demand or Oppose, join it, take a role in an activity, or ask for help. Each mark changes what others see: projects with strong demand rise in the feed, a role with open places shows on the calendar and in the right rail, a request stays visible until its places are filled or its time has passed. |  | es id pt zh | features/about/aboutContent.ts |
-| Social Production home |  | es id pt ru zh | components/shell/Topbar.svelte |
-| Social Production is run by the people in it. These are the few things everyone agrees to. |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Social Production runs on Holochain. There is no central database: each person has their own signed record of what they did, and shared data is held by the participants themselves. Your account is a key that only your recovery phrase can restore, and the same phrase works in any copy of the app. |  | es id pt zh | features/about/aboutContent.ts |
-| Software |  | es id pt ru zh | domain/plans.ts |
-| Software governance |  | es id pt ru zh | features/projects/phases/ActivityPhase.svelte, features/projects/software/softwareWizard.ts |
-| Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code. |  | es id pt zh | domain/policy.ts |
-| Software {noun} | `{noun}` | es id pt ru zh | domain/plans.ts |
-| Someone |  | es id pt ru zh | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, features/notifications/NotificationsPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/requests/RequestList.svelte, features/projects/scopes/scopeGovernance.svelte.ts |
-| Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Something new |  | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| Something new is waiting for you. |  | es id pt ru zh | stores/push.svelte.ts |
-| Something that was made, ready to share. Members confirm it. |  | es id pt ru zh | features/projects/phases/takePartAdds.ts |
-| Somewhere else |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte |
-| Soonest |  | es id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Sort |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Sort comments |  | es id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| Sort feedback |  | es id pt ru zh | features/feedback/FeedbackPage.svelte |
-| Sort profile feed |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Sort public feed by |  | es id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
-| Source code |  | es id pt ru zh | components/cards/RepositoryRow.svelte, features/projects/scopes/PlatformSource.svelte |
-| Spam |  | es id pt ru zh | components/moderation/ReportComposer.svelte, domain/moderation.ts |
-| Speaker |  | es id pt ru zh | components/calls/CallControls.svelte |
-| Speaker off |  | es id pt ru zh | components/calls/CallControls.svelte |
-| Speaker on |  | es id pt ru zh | components/calls/CallControls.svelte |
-| Spotted a bug or have an idea? Add it here for everyone to vote on. |  | es id pt zh | domain/feedback.ts |
-| Square |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Square post |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| Stage |  | es id pt ru zh | components/assets/FundRows.svelte |
-| Stage 1 of 3: pull request vote needed |  | es id pt ru zh | domain/software.ts |
-| Stage 2 of 3: merge needed |  | es id pt ru zh | domain/software.ts |
-| Stage 3 of 3: merge confirmation needed |  | es id pt ru zh | domain/software.ts |
-| Stages |  | es id pt zh | components/create/EventPlanStep.svelte, components/plans/PlanReview.svelte |
-| Standard |  | es id pt ru zh | domain/plans.ts |
-| Standard {noun} | `{noun}` | es id pt ru zh | domain/plans.ts |
-| Standing |  | es id pt ru zh | features/about/aboutContent.ts |
-| Start "{name}" yourself | `{name}` | es id pt zh | features/shell/ScopeDiscoverSheet.svelte |
-| Start a chat with someone you work with. |  | es id pt ru zh | features/messages/MessagesPage.svelte |
-| Start a conversation |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte |
-| Start a discussion thread |  | es id pt ru zh | features/shell/createLinks.ts |
-| Start a fund |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte, features/projects/assets/StartFundSheet.svelte |
-| Start a platform project |  | es id pt ru zh | features/projects/scopes/ScopePage.svelte |
-| Start a project, event or thread and it shows up here. |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Start a thread |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
-| Start date |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| Start from the selected available time and add the details. |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| Start the new proposal |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Start the vote |  | es id pt ru zh | components/governance/PhaseMoveSheet.svelte |
-| Start time |  | es id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/help/CreateHelpRequest.svelte, features/projects/requests/RequestComposer.svelte |
-| Start time must be in the future. |  | es id pt ru zh | domain/activityForm.ts |
-| Start vote |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Started by |  | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Starts |  | es id pt ru zh | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
-| State why this phase change should happen now. |  | es id pt ru zh | components/governance/PhaseMoveSheet.svelte |
-| Status |  | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| Stay signed in |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Stays |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Step down |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
-| Step down as moderator? |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte |
-| Step {n} of {total} | `{n}` `{total}` | es id pt ru zh | components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/plans/PlanWizardShell.svelte, features/projects/software/SoftwarePanel.svelte |
-| Steps in {country} | `{country}` | es id pt ru zh | features/assets/HoldingGuidePage.svelte |
-| Sticker |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| Stigmergy |  | es id pt ru zh | features/about/aboutContent.ts |
-| Still connecting. This can take a minute on a slow network. |  | es id pt ru zh | components/loading/OpeningScreen.svelte, features/shell/bootSplash.ts |
-| Still good |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| Still loading |  | es id pt zh | components/loading/StartingNote.svelte |
-| Still open |  | es id pt ru zh | domain/activityRailHistory.ts |
-| Still out past its return date |  | es id pt ru zh | components/assets/OverdueWarning.svelte |
-| Stop managing |  | es id pt ru zh | components/messages/GroupMemberRow.svelte |
-| Stop {name} merging? | `{name}` | es id pt ru zh | domain/softwareVotes.ts |
-| Storage |  | es id pt ru zh | components/assets/AssetRows.svelte, components/assets/NetworkAssetTable.svelte, features/network/DeviceStorageCard.svelte |
-| Story |  | es id pt ru zh | features/projects/qrcard/formats.ts |
-| Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}. | `{body}` `{date}` `{title}` | es id pt zh | components/assets/DonateSheet.svelte |
-| Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}. | `{body}` `{date}` `{title}` | es id pt zh | components/assets/DonateSheet.svelte |
-| Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}. | `{body}` `{date}` `{title}` | es id pt ru zh | components/assets/DonateSheet.svelte |
-| Stripe payment link |  | es id pt ru zh | components/assets/PayOptionsFields.svelte |
-| Submit feedback |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
-| Submit for approval |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Submit merge details |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Submit pull request |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Submit replacement vote |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Submit repository replacement for a vote |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Submit this change for a vote |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Submit vote request |  | es id pt ru zh | features/projects/software/softwareWizard.ts |
-| Submitting… |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
-| Suggest |  | es id pt ru zh | components/activities/ActivityRoles.svelte |
-| Suggested |  | es id pt ru zh | components/activities/ActivityRoles.svelte |
-| Suggested for {role} | `{role}` | es id pt ru zh | domain/activityNotifications.ts |
-| Suggested locations |  | es id pt ru zh | components/location/PlaceQuickPicks.svelte |
-| Suggestion |  | es id pt ru zh | components/feedback/FeedbackCard.svelte, components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackItemPage.svelte |
-| Suggestions |  | es id pt ru zh | features/feedback/FeedbackPage.svelte |
-| Summarise the effect in plain language for non-specialist voters. |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Summarize the bug or suggestion |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
-| Sun |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| Support |  | es id pt ru zh | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
-| Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction. |  | es id pt ru zh | features/assets/HoldingBodiesTab.svelte |
-| Support it answers |  | es id pt ru zh | components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte |
-| Support it, ask questions and help plan it. Free, and run by its members. |  | es id pt ru zh | features/projects/qrcard/cardsPrint.ts |
-| Supporters pay for the seed for now. Nothing here is for sale. |  | es id pt ru zh | features/about/aboutContent.ts |
-| Surfaces |  | es id pt ru zh | components/shell/CreateFab.svelte |
-| System |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
-| System follows your device's light or dark setting. |  | es id pt zh | features/settings/AppearanceSettings.svelte |
-| TBD |  | es id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
-| Tag |  | es id pt ru zh | components/cards/tagLinks.ts |
-| Tags |  | es id pt ru zh | domain/eventCreate.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte |
-| Tags use this name, so it stays as it is. |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| Take part |  | es id pt ru zh | components/DetailTopTabs.svelte, features/projects/phases/ActivityPhase.svelte |
-| Take what you need |  | es id pt ru zh | features/projects/distribution/ProducedFact.svelte, features/projects/distribution/StockRow.svelte |
-| Take what you need, on trust |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| Takes requests |  | es id pt zh | components/plans/PlanDetails.svelte |
-| Tap Link a device, then scan this code or type the three words. |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| Tap again to leave |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| Tap an answer to change it. |  | es id pt ru zh | components/plans/PlanReviewSummary.svelte |
-| Tap the other to change your vote. |  | es id pt ru zh | features/people/BotReviewCard.svelte |
-| Tap to add what happens |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| Tap to return |  | es id pt ru zh | features/calls/CallHost.svelte |
-| Tapped |  | es id pt zh | components/calendar/CalendarItem.svelte |
-| Telling the network your account is closed… |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Text |  | es id pt zh | features/projects/discussions/EditSpace.svelte |
-| Thanks, it's under review |  | es id pt zh | components/moderation/ReportComposer.svelte |
-| That channel name is reserved |  | es id pt ru zh | domain/scopes.ts |
-| That code expired. |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| That didn't go through. Try again. |  | es id pt zh | components/board/PlatformBoardPanel.svelte |
-| That handle is already used by a channel or community |  | es id pt zh | services/scopes.ts |
-| That has worked best for information, which costs almost nothing to copy. Social Production carries the pattern into the physical world of workshops, food, repairs, care, events and services, adding what those need: plans, roles, schedules and places, and signals people leave for each other in place of prices (stigmergy, under How it works). |  | es id pt zh | features/about/aboutContent.ts |
-| That image is too large even after shrinking. Try another one. |  | es id pt zh | components/people/avatar.ts |
-| That invite link or code is invalid or expired. |  | es id pt zh | features/projects/scopes/scopeState.svelte.ts |
-| That invite link or code is invalid, or the community hasn't reached you yet. |  | es id pt zh | features/projects/scopes/scopeState.svelte.ts |
-| That is this device’s own code. |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| That photo is still over 1MB after resizing. |  | es id pt zh | components/chat/attachmentLimits.ts |
-| That project has no charter yet. |  | es id pt zh | services/projects.ts |
-| That project isn't listed (yet). Try again in a moment. |  | es id pt zh | services/projects.ts |
-| That recovery phrase is not valid. |  | es id pt zh | holo/phrase.ts |
-| That tick is disputed, so you stay on the list. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| That time is outside the listed availability slots. Off-schedule requests are turned off. |  | es id pt ru zh | domain/serviceRequests.ts |
-| That user could not be invited. Check the username and try again. |  | es id pt zh | features/projects/scopes/scopeState.svelte.ts |
-| That's you |  | es id pt ru zh | features/settings/qr/Scanned.svelte |
-| That's {n} words; a phrase has 24. | `{n}` | es id pt zh | features/account/PhraseSignIn.svelte |
-| The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once. |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| The account is now read-only. You can ask for one re-review from {from}. | `{from}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| The address must start with https:// |  | es id pt zh | holo/servers.ts |
-| The app did not open the account. |  | es id pt zh | holo/device.ts |
-| The app’s own words. What people write stays as they wrote it. |  | es id pt ru zh | components/language/LanguagePicker.svelte, features/settings/AppearanceSettings.svelte |
-| The bot review cleared your account |  | es id pt ru zh | domain/botReviewNotifications.ts |
-| The camera didn't start. Try again, or read a code from a photo. |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| The card could not be drawn. |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| The card could not be saved. Try again. |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| The channel for the whole network. Follow it to see platform-wide projects, events, and governance. |  | es id pt zh | domain/scopes.ts |
-| The code is on |  | es id pt ru zh | features/feedback/FeedbackPage.svelte |
-| The commons and its funds are held by a non-profit for the place they’re in. |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it. |  | es id pt ru zh | features/assets/AssetsPage.svelte |
-| The desktop app can’t sign a browser in. On that device, log in with your 24 words. |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| The desktop app is a full node: it holds a copy of the network and keeps it available for others. A small seed node helps new people find the network and lets browsers take part; the aim is a network that keeps running if that node is ever switched off. |  | es id pt zh | features/about/aboutContent.ts |
-| The distinction this project starts from. |  | es id pt zh | features/about/aboutContent.ts |
-| The draw is when the hand-out starts. Everyone on the list by then is in it. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| The event has ended; outcomes and history remain visible. |  | es id pt zh | domain/phaseCopy.ts |
-| The feed didn't load |  | es id pt zh | features/projects/feed/HomeFeedEmpty.svelte |
-| The finish must be after the start. |  | es id pt ru zh | domain/eventSchedule.ts |
-| The group could not be created. |  | es id pt ru zh | features/messages/NewGroupName.svelte |
-| The holding agreement, v1 |  | es id pt ru zh | features/assets/HoldingGuidePage.svelte |
-| The holding body |  | es id pt ru zh | components/assets/DonateSheet.svelte |
-| The idea, and why it is worth doing. |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| The image could not be saved. Try again. |  | es id pt ru zh | features/settings/qr/MyCode.svelte |
-| The keys aren’t valid JSON. |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| The leading plan decides what this becomes: a project, a service or an event. |  | es id pt zh | domain/phaseCopy.ts |
-| The map could not be loaded. Reload the page to try again. |  | es id pt ru zh | features/map/MapHost.svelte |
-| The map couldn't load |  | es id pt zh | features/map/MapResults.svelte |
-| The message could not be sent. |  | es id pt ru zh | features/messages/DraftChatView.svelte |
-| The moderators couldn’t load. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| The network |  | es id pt ru zh | features/about/aboutContent.ts |
-| The network approved this body. Open its project to start recording the commons. |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| The network is still loading. Try again in a few minutes. |  | es id pt zh | holo/feed.ts |
-| The network may not know yet that your account is closed. If you sign out now, it may never find out. |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| The network’s numbers aren’t available right now. |  | es id pt ru zh | features/network/NetworkPage.svelte |
-| The organizers borrow from the commons for this event. |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| The other project's side of this link hasn't arrived yet. |  | es id pt zh | services/links.ts |
-| The output stays in the commons for direct use — not private commercial enclosure. |  | es id pt zh | domain/policy.ts |
-| The passkey step was cancelled or timed out. |  | es id pt zh | services/errors.ts |
-| The person you suggested declined this role. |  | es id pt ru zh | domain/activityNotifications.ts |
-| The post could not be created. |  | es id pt zh | features/projects/discussions/CreatePost.svelte |
-| The project has finished its lifecycle and is archived for reference. |  | es id pt zh | domain/phaseCopy.ts |
-| The project phase changed to {phase}. | `{phase}` | es id pt ru zh | domain/notifications.ts |
-| The proposed changes were made. |  | es id pt ru zh | domain/decided.ts |
-| The reference stops a payment being counted twice. A private donor’s name stays in your own account, not on the network. |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| The request settings changed. |  | es id pt ru zh | domain/decided.ts |
-| The return date must come after the start. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| The review cleared {name} | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| The review found {name} is a bot | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good. | `{n}` | es id pt ru zh | components/account/LeaveSummary.svelte |
-| The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it. |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| The server answered {status}. | `{status}` | es id pt ru zh | holo/gateway.ts, holo/guest.ts |
-| The server has just restarted. This can take about five minutes. |  | es id pt zh | components/loading/StartingNote.svelte |
-| The site is updating. Please try again in a minute. |  | es id pt zh | holo/gateway.ts |
-| The spot under the pin |  | es id pt ru zh | components/location/PinOnMapSheet.svelte |
-| The three words on the other device |  | es id pt ru zh | features/settings/link/LinkApprove.svelte |
-| The usual place |  | es id pt ru zh | components/activities/ActivityWhereStep.svelte |
-| The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does. | `{sized}` | es id pt zh | components/board/NetworkVoteSheet.svelte |
-| The whole network |  | es id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
-| The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change. |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| The whole network votes. Once approved, its asset management project opens in Activity. |  | es id pt ru zh | domain/holdingGuides.ts |
-| The {n} people still waiting for {item} move onto this one’s list once it runs out, keeping their place. | `{item}` `{n}` | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| Their dated posts, wherever they are |  | es id pt zh | components/calendar/NearSettingsSheet.svelte |
-| Their links |  | es id pt zh | features/map/LinksLayer.svelte |
-| Their use, lending, moves and write-offs are decided by the network’s votes in the app. |  | es id pt zh | domain/holdingGuides.ts |
-| Theme |  | es id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
-| There are no owners and no administrators. Every change to a project, its phase, plans, updates, links and settings, is decided by its members, and the rules are enforced by every participant’s own copy of the software rather than by a server. |  | es id pt zh | features/about/aboutContent.ts |
-| There’s one for you at this hand-out. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| These 24 words |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| These settings apply immediately because the project creator is the only person running this service. |  | es id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| They can no longer spend from the body’s account. The change shows in its history. |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others. |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| They can’t message you or add you to a chat. Your app turns their invitations away. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| They can’t message you, and you don’t see what they post. They aren’t told. |  | es id pt ru zh | features/settings/BlockedSettings.svelte |
-| They get it as a message and a notification. |  | es id pt ru zh | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/projects/detail/DetailShare.svelte, features/shell/ShareHost.svelte |
-| They stop being a member straight away, but anyone who still has the invite link can join again. |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| They won’t be told. You can unblock them any time in Settings. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| This account has no project cell. |  | es id pt zh | holo/cells.ts |
-| This account is read-only: a community review found it's a bot. |  | es id pt zh | components/chat/ChatComposer.svelte |
-| This account was deactivated, so it can no longer sign in. |  | es id pt zh | services/errors.ts |
-| This account was deactivated. Its earlier posts and votes stay. |  | es id pt ru zh | components/people/standing.ts |
-| This activity was scheduled directly on the project calendar. |  | es id pt ru zh | domain/activityHistory.ts |
-| This app finds other people through a bootstrap server. It tries yours first, then the built-in list, and uses the first that answers. |  | es id pt ru zh | features/network/NetworkServers.svelte |
-| This browser can't share your location. Search for a place instead. |  | es id pt zh | domain/defaultLocation.ts |
-| This browser cannot crop images. |  | es id pt zh | components/overlay/cropMath.ts |
-| This browser cannot resize images. |  | es id pt zh | components/people/avatar.ts |
-| This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there. |  | es id pt zh | features/settings/PushSettings.svelte |
-| This can be the same address as the production plan location. |  | es id pt ru zh | domain/planForm.ts |
-| This can take a few minutes. Keep the app open. |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| This change was applied. |  | es id pt ru zh | domain/decided.ts |
-| This chat needs an invitation. Ask someone in it to invite you. |  | es id pt ru zh | holo/cells.ts |
-| This closed and its work continued as a new proposal. |  | es id pt ru zh | domain/decided.ts |
-| This code is for a device that is already signed in. Open it there, or sign in here with a code of your own: |  | es id pt ru zh | features/settings/link/LinkDevicePage.svelte |
-| This code links outside Social Production. |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| This comment is gone. |  | es id pt ru zh | features/projects/discussions/PostCommentView.svelte |
-| This desktop |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| This device |  | es id pt ru zh | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte, features/settings/TimezoneSetting.svelte |
-| This device forgets your keys and your private chats. |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| This device hasn’t accepted the community agreement yet. Everyone here agrees to it. |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back. |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| This device stays signed in until you sign out. An account from another site or app comes along — same identity. |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| This device's |  | es id pt zh | features/settings/TimezoneSetting.svelte |
-| This device’s key |  | es id pt ru zh | features/settings/DeviceSettings.svelte |
-| This didn't pass, so nothing changed. |  | es id pt zh | domain/decided.ts |
-| This event has finished |  | es id pt zh | features/projects/phases/ClosedSummary.svelte |
-| This feedback was not found. |  | es id pt ru zh | features/feedback/feedbackItemState.svelte.ts |
-| This file is still on its way. Try again in a moment. |  | es id pt zh | services/attachments.ts |
-| This holding body isn’t listed (yet). |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks. |  | es id pt zh | features/about/aboutContent.ts |
-| This is how it will look in the feed. |  | es id pt ru zh | components/create/CreatePreview.svelte |
-| This is taking too long to load. |  | es id pt ru zh | features/projects/assets/assetsLoad.ts |
-| This member was removed. |  | es id pt ru zh | domain/decided.ts |
-| This month |  | es id pt ru zh | components/calendar/MonthPicker.svelte, features/map/panelState.svelte.ts |
-| This moved back from {from} to {to}. | `{from}` `{to}` | es id pt ru zh | domain/decided.ts |
-| This moved from {from} to {to}. | `{from}` `{to}` | es id pt ru zh | domain/decided.ts |
-| This page could not open |  | es id pt ru zh | routes/+error.svelte |
-| This page isn't available |  | es id pt ru zh | routes/+error.svelte |
-| This person |  | es id pt zh | features/people/ProfileView.svelte |
-| This personal service is closed and no longer takes requests. |  | es id pt zh | domain/phaseCopy.ts |
-| This post was deleted. |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| This profile could not be found. |  | es id pt ru zh | features/settings/qr/Scanned.svelte |
-| This profile didn't load |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| This project |  | es id pt ru zh | components/links/LinkVoteCard.svelte |
-| This project has finished |  | es id pt zh | features/projects/phases/ClosedSummary.svelte |
-| This project is still loading. Try again in a moment. |  | es id pt ru zh | features/messages/PublicChatView.svelte |
-| This project isn’t linked to an approved holding body, so it can’t take in commons items. |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| This project needs an approved {kind} before it can advance. | `{kind}` | es id pt ru zh | domain/phaseCopy.ts |
-| This project was removed after a {reason} report. | `{reason}` | es id pt ru zh | domain/removedNotifications.ts |
-| This project’s distribution plan needs a method other than delivery to take it in. |  | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| This request-linked activity ended before minimum staffing was met. |  | es id pt ru zh | domain/activityHistory.ts |
-| This service only accepts direct unscheduled requests |  | es id pt ru zh | domain/serviceRequests.ts |
-| This side can no longer approve the request. |  | es id pt zh | domain/links.ts |
-| This stayed in {from}; going back didn't pass. | `{from}` | es id pt ru zh | domain/decided.ts |
-| This stayed in {from}; the move to {to} didn't pass. | `{from}` `{to}` | es id pt ru zh | domain/decided.ts |
-| This thread was deleted. |  | es id pt zh | features/projects/discussions/DiscussionPage.svelte |
-| This update was posted. |  | es id pt ru zh | domain/decided.ts |
-| This week |  | es id pt ru zh | features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |
-| Thread |  | es id pt ru zh | components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/search.ts, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
-| Thread title |  | es id pt ru zh | features/projects/discussions/CreateThread.svelte, features/projects/discussions/EditSpace.svelte |
-| Threads |  | es id pt ru zh | domain/feedTypes.ts, features/search/SearchPage.svelte |
-| Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger. |  | es id pt zh | components/moderation/ReportComposer.svelte |
-| Three full members marked {name}, so anyone can now vote Real person or Bot on their profile for up to 7 days. | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| Thu |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| Tick all that apply. No amounts here: during Activity, whoever makes something adds it from the + menu, picks one of these, and members confirm it. |  | es id pt ru zh | domain/distribution.ts |
-| Tick none if it’s simply published, or said in the description. Still to talk about: by need, and standing orders. Nothing is priced or weighted by hours worked. |  | es id pt ru zh | components/plans/ShareRuleStep.svelte |
-| Tick the borrowing waiver to send it. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Tied |  | es id pt ru zh | domain/plans.ts |
-| Time TBD |  | es id pt ru zh | domain/helpRequests.ts |
-| Times are in {zone}. | `{zone}` | es id pt zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
-| Times are shown in your Display timezone |  | es id pt ru zh | components/activities/ActivityCalendar.svelte |
-| Timezones |  | es id pt ru zh | features/settings/TimezoneSetting.svelte |
-| Timing |  | es id pt ru zh | domain/plans.ts, features/projects/help/helpCreateState.svelte.ts |
-| Timing realistic? |  | es id pt ru zh | domain/plans.ts |
-| Title |  | es id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, components/plans/PlanReview.svelte, components/plans/PlanStagesEditor.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/help/CreateHelpRequest.svelte |
-| To |  | es id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte |
-| To be decided |  | es id pt zh | components/location/LocationPicker.svelte, domain/shortPlace.ts |
-| To continue, add: {what}. | `{what}` | es id pt ru zh | components/create/CreateSheet.svelte |
-| To use them later, make it public from Edit. A public proposal can't become private again. |  | es id pt zh | features/projects/detail/PostedWhere.svelte |
-| Today |  | es id pt ru zh | components/chat/chatFormat.ts, domain/activityTime.ts, domain/feedTypes.ts, domain/nextSession.ts, domain/railDays.ts, features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |
-| Today things get made when they sell at a profit, not because people need them. |  | es id pt ru zh | features/about/aboutContent.ts |
-| Tomorrow |  | es id pt ru zh | domain/activityTime.ts, domain/nextSession.ts, domain/railDays.ts |
-| Too many IP location requests. Wait a moment and try again. |  | es id pt zh | services/locations.ts |
-| Too many searches. Wait a moment and try again. |  | es id pt zh | services/locations.ts |
-| Took it back |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| Top |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Top voted |  | es id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| Topic-based discovery surface |  | es id pt ru zh | features/shell/createLinks.ts |
-| Torch |  | es id pt ru zh | features/settings/qr/QrScan.svelte |
-| Treat people decently |  | es id pt ru zh | domain/agreement.ts |
-| Trending |  | es id pt ru zh | domain/feedTypes.ts, features/feedback/FeedbackPage.svelte |
-| Trust |  | es id pt ru zh | features/people/TrustSheets.svelte |
-| Try a channel name, community name, project title or username. |  | es id pt ru zh | features/search/SearchPage.svelte |
-| Try a longer time or another type. |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
-| Try a longer time. |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Try a wider distance, or start something nearby. |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Try again |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/link/MyLinkCode.svelte, features/settings/qr/QrScan.svelte |
-| Try another code |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| Try {things}. | `{things}` | es id pt zh | features/map/MapResults.svelte |
-| Tue |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| Turn agreed values into a concrete production or operations plan. |  | es id pt zh | domain/phaseCopy.ts |
-| Turn notifications off for the app in your phone’s settings. |  | es id pt ru zh | stores/push.svelte.ts |
-| Turn on notifications |  | es id pt ru zh | features/account/NotifyOffer.svelte |
-| Turn requests on or off, and change how people ask for this service. |  | es id pt ru zh | features/projects/requests/CollectiveRequests.svelte |
-| Twelve bikes fixed on Saturday… |  | es id pt ru zh | components/overlay/UpdateSheet.svelte |
-| Type |  | es id pt ru zh | components/assets/NetworkAssetTable.svelte, components/feedback/FeedbackComposeSheet.svelte, components/plans/PlanDetails.svelte, features/assets/NetworkAssetsTab.svelte, features/projects/feed/FeedFilterSheet.svelte |
-| Type a username |  | es id pt ru zh | components/messages/GroupAddPeople.svelte, features/assets/HoldingPurchasers.svelte, features/projects/scopes/CommunityInvitePanel.svelte |
-| Type at least two letters of its name. |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Type size |  | es id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Type to choose one private community |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Type your 24 words, or use a passkey saved on this device. |  | es id pt ru zh | features/account/Welcome.svelte |
-| Type your name exactly as it shows on your profile. |  | es id pt zh | features/settings/AccountSettings.svelte |
-| Type your name to confirm |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Unblock |  | es id pt ru zh | features/settings/BlockedSettings.svelte |
-| Unblock {name} | `{name}` | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Unblocking shows their content again from then on. Invitations turned away while they were blocked don’t come back. |  | es id pt ru zh | features/settings/BlockedSettings.svelte |
-| Uncompleted |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Under Delete account, read what goes and what stays, type your name and tap Delete account. |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| Under review |  | es id pt ru zh | domain/moderation.ts |
-| Undo |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| Unfollow {name} | `{name}` | es id pt ru zh | features/people/FollowButton.svelte |
-| Unit |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte, features/projects/distribution/BatchSheet.svelte |
-| United Kingdom |  | es id pt ru zh | domain/holdingGuides.ts |
-| United States |  | es id pt ru zh | domain/holdingGuides.ts |
-| Unknown requester |  | es id pt ru zh | domain/requestRail.ts |
-| Unlike |  | es id pt ru zh | features/feedback/FeedbackItemPage.svelte |
-| Unlocks after this project gets a Support signal. |  | es id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
-| Unmute |  | es id pt ru zh | components/calls/CallControls.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
-| Unnamed |  | es id pt zh | components/PersonChip.svelte, components/activities/ActivityHistory.svelte, components/activities/ActivityRoles.svelte, components/board/BoardRow.svelte, components/board/PlatformBoardPanel.svelte, components/cards/PersonalSpaceCard.svelte, components/discussion/DiscussionPanel.svelte, domain/botReviewNotifications.ts, domain/people.ts, features/messages/PublicChatView.svelte, features/people/FollowRequests.svelte, features/people/ProfileView.svelte, features/people/botReviewNotice.ts, features/projects/detail/detailState.svelte.ts, features/projects/detail/linksState.svelte.ts, features/projects/discussions/discussionState.svelte.ts, features/projects/help/helpState.svelte.ts, features/projects/members/MembersPage.svelte, features/settings/DeviceSettings.svelte, features/settings/FollowSettings.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/Scanned.svelte, features/settings/qr/profileCode.ts, services/people.ts, services/profileNotes.ts |
-| Unnecessary |  | es id pt ru zh | components/values/AddValueSheet.svelte, components/values/ValueCard.svelte, domain/values.ts |
-| Unpin |  | es id pt ru zh | components/chat/BubbleMenu.svelte, components/messages/PinBar.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
-| Unpin message |  | es id pt zh | components/messages/PinBar.svelte |
-| Unpin {title} | `{title}` | es id pt zh | components/messages/PinBar.svelte |
-| Unsure |  | es id pt ru zh | domain/plans.ts |
-| Until |  | es id pt ru zh | components/create/MeetupSchedule.svelte |
-| Until {date} | `{date}` | es id pt zh | components/activities/ActivityCard.svelte |
-| Until {day} | `{day}` | es id pt ru zh | domain/planStages.ts |
-| Until {name} says it arrived, it stays here as “On the way”, in both projects. Nothing expires: members of either project can chase it up in chat. | `{name}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| Untitled |  | es id pt zh | components/create/CreatePreview.svelte |
-| Untitled plan |  | es id pt zh | features/projects/create/CreateEvent.svelte |
-| Up to |  | es id pt ru zh | components/activities/RolesEditor.svelte |
-| Up to {n} left for them. | `{n}` | es id pt ru zh | features/projects/distribution/TakeDialog.svelte |
-| Upcoming |  | es id pt ru zh | domain/phaseCopy.ts, features/map/MapFilterCapsule.svelte |
-| Upcoming only |  | es id pt ru zh | features/map/MapFilters.svelte |
-| Update |  | es id pt ru zh | components/overlay/UpdateSheet.svelte, domain/voteSheet.ts |
-| Update decision |  | es id pt ru zh | domain/history.ts |
-| Update request |  | es id pt ru zh | domain/activityRail.ts |
-| Update to {v} and restart | `{v}` | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Updating follow |  | es id pt zh | features/people/FollowButton.svelte |
-| Updating… |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - \_ ' . between words. Start and end with a letter or number. |  | es id pt ru zh | domain/handle.ts |
-| Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators. |  | es id pt zh | domain/scopes.ts |
-| Use UnifiedPush |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Use a JPEG, PNG, or WebP photo. |  | es id pt ru zh | components/chat/attachmentLimits.ts, components/photos/photoPicks.ts |
-| Use a fund’s surplus |  | es id pt zh | domain/assetVotes.ts |
-| Use a short title that matches the change people will vote on. |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Use at most |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Use by (optional) |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Use it here instead |  | es id pt ru zh | features/account/PhraseSignIn.svelte |
-| Use links to connect this with related projects, events and requests. |  | es id pt zh | domain/links.ts |
-| Use my location |  | es id pt ru zh | components/settings/PlaceSearchField.svelte, features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/people/EditProfileSheet.svelte, features/projects/feed/RegionControls.svelte |
-| Use the built-in list |  | es id pt ru zh | features/network/NetworkServers.svelte |
-| Use this spot |  | es id pt ru zh | components/location/PinOnMapSheet.svelte |
-| Use {place} | `{place}` | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| Use “{name}” as the place name | `{name}` | es id pt ru zh | components/location/LocationPicker.svelte |
-| Use-value and exchange-value |  | es id pt ru zh | features/about/aboutContent.ts |
-| Use-value is what a thing is good for. Exchange-value is what it sells for. We make things for their use. |  | es id pt ru zh | features/about/aboutContent.ts |
-| Use-value, exchange-value and value |  | es id pt ru zh | features/about/aboutContent.ts |
-| Used for the Region feed and the map. |  | es id pt ru zh | features/settings/RegionalSettings.svelte |
-| Used up |  | es id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, features/assets/MineTab.svelte, features/map/LinksFilters.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
-| Username |  | es id pt ru zh | features/account/SignupFlow.svelte, features/settings/ProfileSettings.svelte |
-| Username is required |  | es id pt ru zh | domain/handle.ts |
-| Username must be {min}–{max} characters | `{max}` `{min}` | es id pt ru zh | domain/handle.ts |
-| Username to make organizer |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Username to remove |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| Utilities |  | es id pt ru zh | components/shell/Topbar.svelte |
-| VR 12345 |  | es id pt zh | domain/holdingGuides.ts |
-| Value-form theory |  | es id pt ru zh | features/about/aboutContent.ts |
-| Veggie boxes |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Version {v} | `{v}` | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Videos are not supported yet. |  | es id pt ru zh | components/chat/attachmentLimits.ts |
-| View cover |  | es id pt ru zh | features/projects/detail/SpaceArtHeader.svelte |
-| View cover photo: {name} | `{name}` | es id pt zh | components/people/ProfileHero.svelte |
-| View photo {n} | `{n}` | es id pt zh | components/cards/PostPhotos.svelte |
-| View picture |  | es id pt ru zh | components/cards/FeedCardTop.svelte |
-| View profile |  | es id pt ru zh | components/chat/BubbleMenu.svelte, components/messages/GroupMemberRow.svelte, components/shell/MobileMoreSheet.svelte, features/messages/ChatMenus.svelte, features/projects/members/MemberRow.svelte |
-| View profile photo: {name} | `{name}` | es id pt zh | components/people/ProfileHero.svelte |
-| View the report: {item} | `{item}` | es id pt zh | components/moderation/ReportMenu.svelte |
-| View {name} | `{name}` | es id pt zh | components/chat/ChatBubble.svelte |
-| Voice call |  | es id pt ru zh | components/chat/chatFormat.ts, features/calls/CallHost.svelte |
-| Volunteer |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/BoardHowSheet.svelte, components/board/PlatformBoardPanel.svelte |
-| Volunteer and you’re seated straight away. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Volunteer as moderator |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Volunteer as moderator? |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte |
-| Volunteer, and a seat needs votes from {n} people and 66% yes. | `{n}` | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| Vote |  | es id pt ru zh | components/assets/RequestRows.svelte, components/governance/DecisionHistoryCard.svelte, components/governance/VoteDock.svelte, components/plans/PlanCard.svelte, domain/railKicker.ts, features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwarePanel.svelte |
-| Vote down |  | es id pt ru zh | components/cards/VoteStrip.svelte |
-| Vote on advancing to {phase}. | `{phase}` | es id pt ru zh | domain/notifications.ts |
-| Vote recorded |  | es id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
-| Vote recorded. That decision is now settled. |  | es id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
-| Vote started |  | es id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
-| Vote to end the link |  | es id pt ru zh | domain/linksPast.ts |
-| Vote to keep |  | es id pt zh | components/chat/BubbleMenu.svelte |
-| Vote to remove |  | es id pt zh | components/chat/BubbleMenu.svelte |
-| Vote up |  | es id pt ru zh | components/cards/VoteStrip.svelte |
-| Vote · merge capability |  | es id pt zh | domain/railKicker.ts |
-| Vote · pull request |  | es id pt zh | domain/railKicker.ts |
-| Vote · repository |  | es id pt zh | domain/railKicker.ts |
-| Vote: {n} waiting for your vote | `{n}` | es id pt zh | features/projects/scopes/ScopeHeader.svelte |
-| Voted |  | es id pt zh | features/map/LinksFilters.svelte, features/map/LinksLayer.svelte |
-| Voted link |  | es id pt ru zh | features/map/LinksLayer.svelte, features/projects/detail/LinksOnMap.svelte |
-| Voted links |  | es id pt zh | domain/linkWeb.ts |
-| Votes |  | es id pt ru zh | components/governance/VoteTally.svelte, components/rail/RailHistory.svelte, features/about/aboutContent.ts, features/people/BotReviewCard.svelte, features/shell/RightRailPanel.svelte |
-| Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out. |  | es id pt zh | features/about/aboutContent.ts |
-| Votes don’t change: theirs still count, and so do yours. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| Votes needed |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| Votes open |  | es id pt ru zh | components/links/LinkRequestsSection.svelte |
-| Votes, replies, roles and invites from your projects show up here. |  | es id pt ru zh | features/notifications/NotificationsPage.svelte |
-| Voting |  | es id pt ru zh | domain/assets.ts, features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte |
-| Voting on #platform |  | es id pt ru zh | components/board/NetworkVoteSheet.svelte |
-| Voting passed and your pull request is approved for merge. |  | es id pt ru zh | domain/softwareNotifications.ts |
-| Vouch for {name} | `{name}` | es id pt ru zh | features/people/ProfileMenu.svelte |
-| Vouchers |  | es id pt zh | features/people/TrustSheets.svelte |
-| Waiting for a vote |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Waiting for a vote · {n} | `{n}` | es id pt ru zh | features/assets/MineTab.svelte |
-| Waiting for more approvals. |  | es id pt ru zh | domain/links.ts |
-| Waiting for this project to receive the request. |  | es id pt ru zh | domain/links.ts |
-| Waiting for your other device… |  | es id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| Waiting for your passkey… |  | es id pt ru zh | features/account/Welcome.svelte |
-| Waiting for your vote |  | es id pt ru zh | features/shell/RightRailPanel.svelte |
-| Waiting to join |  | es id pt ru zh | features/projects/members/MembersPage.svelte |
-| Waiting… |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Wake people’s phones when their app is closed. Apply first; if the network approves this computer, you’ll be given the relay keys to paste here. Keep it on and online. |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service. |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Was {title} merged? | `{title}` | es id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| We accept the borrowing waiver: we use them at our own risk, look after them and report any damage. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| We collect |  | es id pt ru zh | domain/assets.ts |
-| We couldn't find your location. Search for a place instead. |  | es id pt zh | domain/defaultLocation.ts |
-| We deliver it |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte, features/projects/distribution/BatchSheet.svelte |
-| We paid a refund |  | es id pt zh | features/projects/assets/RecordPaymentSheet.svelte |
-| Wed |  | es id pt zh | components/activities/ActivityCalendar.svelte |
-| Week |  | es id pt ru zh | components/calendar/WeekStrip.svelte, domain/feedTypes.ts, features/calendar/CalendarPage.svelte |
-| What |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| What are the stages? |  | es id pt ru zh | domain/planForm.ts |
-| What are the start and finish times? |  | es id pt ru zh | domain/planForm.ts |
-| What date range should the event cover? |  | es id pt ru zh | domain/planForm.ts |
-| What do you need help with? |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| What do you need help with? (required) |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| What do you need, and what should they expect? (required) |  | es id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| What do you need? |  | es id pt ru zh | components/assets/AssetSearchList.svelte, features/projects/help/CreateHelpRequest.svelte |
-| What do you propose? |  | es id pt ru zh | features/projects/create/createState.svelte.ts |
-| What do you propose? Description |  | es id pt ru zh | features/projects/create/CreateProject.svelte |
-| What does this change? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| What does this pull request change? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| What happened |  | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| What happens |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte, features/account/DeleteAccountPage.svelte |
-| What happens in this stage? |  | es id pt ru zh | components/plans/PlanStagesEditor.svelte |
-| What is happening? |  | es id pt ru zh | domain/eventCreate.ts |
-| What is the official repository URL? |  | es id pt ru zh | domain/planForm.ts |
-| What is the replacement repository URL? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| What is this meetup called, and what happens? |  | es id pt ru zh | domain/planForm.ts |
-| What is this plan called, and what does it deliver? |  | es id pt ru zh | domain/planForm.ts |
-| What is this plan called, and what does it do? |  | es id pt ru zh | domain/planForm.ts |
-| What it is |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| What it’s for (optional) |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| What kind of thing should this become? |  | es id pt ru zh | features/projects/phases/PlanPhase.svelte |
-| What moderators do |  | es id pt zh | components/board/BoardHowSheet.svelte |
-| What should happen in this activity? |  | es id pt ru zh | components/activities/ActivityReview.svelte |
-| What should this achieve? |  | es id pt ru zh | components/values/AddValueSheet.svelte |
-| What should we call this pull request? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| What support does it answer? |  | es id pt ru zh | domain/planForm.ts |
-| What this person does |  | es id pt ru zh | features/projects/help/HelpRolesStep.svelte |
-| What to buy |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| What type of production plan is this? |  | es id pt ru zh | domain/planForm.ts |
-| What was made |  | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| What you need |  | es id pt ru zh | components/assets/AssetPicker.svelte |
-| What you share shows up here. |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| What you've written here will be lost. |  | es id pt zh | components/create/CreateSheet.svelte |
-| What's new? |  | es id pt ru zh | components/overlay/UpdateSheet.svelte |
-| What's on your mind? |  | es id pt zh | features/projects/discussions/CreatePost.svelte |
-| What's on, and when? |  | es id pt ru zh | domain/activityForm.ts |
-| What's wrong? |  | es id pt zh | components/moderation/ReportComposer.svelte |
-| What’s on near me |  | es id pt zh | components/calendar/NearSettingsSheet.svelte, components/calendar/NearToggle.svelte |
-| When |  | es id pt ru zh | components/activities/ActivityReview.svelte, components/plans/PlanReview.svelte, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/ProfileFeed.svelte, features/projects/help/CreateHelpRequest.svelte |
-| When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over. |  | es id pt ru zh | domain/distribution.ts |
-| When a plan becomes the leading option. Off by default. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| When a project or event phase is completed. |  | es id pt ru zh | features/settings/NotificationSettings.svelte |
-| When do you need help? |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| When is it, and what happens? |  | es id pt ru zh | domain/eventCreate.ts |
-| When is it? |  | es id pt ru zh | components/create/EventPlanStep.svelte, domain/planForm.ts |
-| When someone asks this service for help, it shows here. |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| When someone gets one |  | es id pt ru zh | features/projects/distribution/BatchTerms.svelte |
-| When someone invites you to a private community or event, it shows up here. |  | es id pt ru zh | features/invites/InvitesPage.svelte |
-| When they comment, it shows here. |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| When they post or start something, it shows here. |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| When you need help is required. |  | es id pt zh | features/projects/help/helpCreateState.svelte.ts |
-| When {name} comments, it shows here. | `{name}` | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| When {name} posts or starts something, it shows here. | `{name}` | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| Whenever members set a session |  | es id pt ru zh | domain/meetupSchedule.ts |
-| Whenever members set one |  | es id pt ru zh | components/create/MeetupSchedule.svelte |
-| Where |  | es id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhereStep.svelte, components/plans/PlanPlace.svelte, components/plans/PlanReview.svelte |
-| Where are its things kept? |  | es id pt ru zh | features/assets/OpenManager.svelte |
-| Where do you meet? |  | es id pt ru zh | domain/planForm.ts |
-| Where does it happen? |  | es id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts |
-| Where is it posted? |  | es id pt zh | features/projects/detail/PostedWhere.svelte |
-| Where is it shared? |  | es id pt ru zh | features/assets/OpenManager.svelte |
-| Where is it? |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Where is the pull request? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Where it may hold the commons |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Where it runs |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Where it runs, e.g. Melbourne |  | es id pt ru zh | features/network/PushRelayApply.svelte |
-| Where it's shared |  | es id pt zh | components/governance/VoteDecisionBody.svelte, features/projects/detail/WhereShared.svelte |
-| Where people should come, or that it happens online. |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| Where should people find it? |  | es id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts |
-| Where should this go next? |  | es id pt ru zh | components/governance/PhaseMoveSheet.svelte |
-| Where the work continues |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| Where will distribution or access happen? |  | es id pt ru zh | domain/planForm.ts |
-| Where will production or operations happen? |  | es id pt ru zh | domain/planForm.ts |
-| Where will this event happen? |  | es id pt ru zh | domain/planForm.ts |
-| Where your money goes |  | es id pt zh | components/assets/DonateSheet.svelte |
-| Where? |  | es id pt ru zh | domain/activityForm.ts |
-| Which date should the event use? |  | es id pt ru zh | domain/planForm.ts |
-| Which links |  | es id pt zh | features/map/LinksFilters.svelte |
-| Which member? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Which project or event? |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| White |  | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| Who |  | es id pt ru zh | components/activities/ActivityReview.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
-| Who can discover and access this event. |  | es id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Who can find it? |  | es id pt ru zh | domain/eventCreate.ts |
-| Who can see |  | es id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| Who decides |  | es id pt ru zh | features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
-| Who do you need? |  | es id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Who gave it, and its condition (optional) |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| Who is invited? |  | es id pt ru zh | domain/eventCreate.ts |
-| Who is it for? |  | es id pt ru zh | domain/eventCreate.ts |
-| Who it reaches, how often, and how it happens. |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Who receives what this project makes? |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Who runs it? |  | es id pt ru zh | domain/eventCreate.ts |
-| Who would you like to add? |  | es id pt ru zh | features/messages/NewMessagePage.svelte |
-| Who's needed? |  | es id pt ru zh | domain/activityForm.ts |
-| Whoever missed out at the last hand-out is drawn first. |  | es id pt ru zh | components/plans/ShareRuleStep.svelte |
-| Whole network |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Whose |  | es id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Why |  | es id pt ru zh | components/governance/VoteDecisionBody.svelte, features/about/aboutContent.ts |
-| Why (optional) |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Why are these linked? |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Why are you reporting it? |  | es id pt ru zh | components/moderation/ReportComposer.svelte |
-| Why does the repository need replacing? |  | es id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Why should they be linked? |  | es id pt ru zh | components/links/LinkComposer.svelte |
-| Why value under capitalism is a social form expressed in exchange, not a natural property of useful things. |  | es id pt zh | features/about/aboutContent.ts |
-| Will they come back? |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Will this service take requests? |  | es id pt ru zh | domain/planForm.ts |
-| Windows |  | es id pt zh | features/about/getTheApp.ts |
-| Windows 10 or later. |  | es id pt ru zh | features/about/getTheApp.ts |
-| With Corporations Canada or your provincial registry. |  | es id pt zh | domain/holdingGuides.ts |
-| With me · {n} | `{n}` | es id pt ru zh | features/assets/MineTab.svelte |
-| With us · {n} | `{n}` | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Withdraw |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
-| Withdraw dispute |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| Withdraw your candidacy? |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte |
-| Word #{n} | `{n}` | es id pt zh | features/account/SignupFlow.svelte |
-| Word {n} “{word}” | `{n}` `{word}` | es id pt ru zh | holo/phrase.ts |
-| Working... |  | es id pt ru zh | components/governance/PhaseMoveSheet.svelte, components/links/LinkComposer.svelte, components/overlay/EditSheet.svelte, components/overlay/ImageCropper.svelte, components/overlay/UpdateSheet.svelte, components/plans/PlanWizard.svelte, components/values/AddValueSheet.svelte, features/projects/help/HelpRolesDock.svelte |
-| Working… |  | es id pt ru zh | components/board/BoardConfirmSheet.svelte, features/account/NotifyOffer.svelte, features/account/PasskeyOffer.svelte |
-| Worldwide |  | es id pt ru zh | features/map/markerLoader.ts |
-| Write a message... |  | es id pt ru zh | features/messages/ConversationView.svelte, features/messages/DraftChatView.svelte, features/projects/help/HelpRequestDetail.svelte |
-| Write it off |  | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| Write off an asset |  | es id pt zh | domain/assetVotes.ts |
-| Write off an overdue loan |  | es id pt zh | domain/assetVotes.ts |
-| Written off |  | es id pt ru zh | domain/assets.ts, domain/loans.ts |
-| Yes |  | es id pt ru zh | components/governance/VoteChoiceBar.svelte, components/moderation/ReportMenu.svelte, domain/activityRailHistory.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| Yes to {name} · {n} | `{name}` `{n}` | es id pt ru zh | components/board/BoardRow.svelte |
-| Yes, fully |  | es id pt ru zh | domain/plans.ts |
-| Yesterday |  | es id pt ru zh | components/chat/chatFormat.ts |
-| Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices. |  | es id pt zh | features/about/aboutContent.ts |
-| You |  | es id pt ru zh | components/board/BoardRow.svelte, features/messages/ChatAboutPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/members/MemberRow.svelte |
-| You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying. |  | es id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| You buy for · {n} | `{n}` | es id pt ru zh | features/assets/MineGiving.svelte |
-| You can always sign in with your recovery phrase. |  | es id pt zh | features/account/Welcome.svelte |
-| You can ask for one re-review from {date}. | `{date}` | es id pt ru zh | features/people/BotReviewCard.svelte |
-| You can attach up to {n} files | `{n}` | es id pt ru zh | components/chat/composerFiles.svelte.ts |
-| You can delete your account yourself, in the app or the website, at any time. Nobody has to approve it. |  | es id pt ru zh | features/account/DeleteAccountPage.svelte |
-| You can join again any time. |  | es id pt ru zh | features/projects/detail/ProjectDetail.svelte |
-| You can leave |  | es id pt ru zh | domain/agreement.ts |
-| You can step down any time. |  | es id pt zh | components/board/BoardConfirmSheet.svelte |
-| You can still ask. The lenders will see this while they vote. |  | es id pt ru zh | components/assets/OverdueWarning.svelte |
-| You could lose private chats for good |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| You could lose your account for good |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| You did not participate |  | es id pt ru zh | domain/activityRailHistory.ts |
-| You haven’t asked yet |  | es id pt ru zh | features/projects/requests/RequestList.svelte |
-| You haven’t blocked anyone. |  | es id pt ru zh | features/settings/BlockedSettings.svelte |
-| You helped |  | es id pt ru zh | features/projects/help/HelpRolesDock.svelte |
-| You joined after the start. Nothing spare yet. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You joined after the start: you get some if any is left. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You joined after the start: {n} up for grabs. | `{n}` | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You keep full organizer authority. Chosen organizers can invite people, create activities, and manage event decisions; other invitees can only attend and sign up. |  | es id pt ru zh | features/projects/create/CreateEvent.svelte |
-| You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite. |  | es id pt zh | features/projects/create/CreateEvent.svelte |
-| You left the group. |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| You oppose this, {percent} support. Change | `{percent}` | es id pt zh | components/StanceChip.svelte |
-| You participated |  | es id pt ru zh | domain/activityRailHistory.ts |
-| You received one. Join the list again for the next. |  | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You show what’s wanted by marking Demand, joining or asking for help. Others see the marks and choose what to work on. |  | es id pt ru zh | features/about/aboutContent.ts |
-| You signed up |  | es id pt ru zh | domain/activityRailHistory.ts, domain/helpRail.ts |
-| You stay on the list until you receive one at a hand-out. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| You stepped down. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| You stop seeing their posts, comments and messages. Spaces they’re in still show; their part is folded away. |  | es id pt ru zh | features/people/BlockSheet.svelte |
-| You support this, {percent} support. Change | `{percent}` | es id pt zh | components/StanceChip.svelte |
-| You took a role at this hand-out: tick people off as they receive one. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| You took {n}. Join the list again for the next hand-out. | `{n}` | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You voted No |  | es id pt ru zh | components/governance/VoteChoiceBar.svelte |
-| You voted Yes |  | es id pt ru zh | components/governance/VoteChoiceBar.svelte |
-| You voted {choice} | `{choice}` | es id pt ru zh | domain/activityRailHistory.ts |
-| You voted {choice}. | `{choice}` | es id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
-| You vouched for {name} | `{name}` | es id pt ru zh | features/people/ProfileMenu.svelte |
-| You were invited to an event: {title}. Accept or decline it in Invites. | `{title}` | es id pt ru zh | domain/inviteNotifications.ts |
-| You were invited to join {title}. Accept or decline it in Invites. | `{title}` | es id pt ru zh | domain/inviteNotifications.ts |
-| You were mentioned. |  | es id pt ru zh | domain/notifications.ts |
-| You were ticked off as having received one. If you didn’t, this keeps you on the list. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| You withdrew. You can volunteer again any time. |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. / You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. | `{n}` | es id pt zh | components/board/BoardConfirmSheet.svelte |
-| You'll leave the board straight away. To come back, volunteer again. |  | es id pt zh | components/board/BoardConfirmSheet.svelte |
-| You'll leave the candidates list. You can volunteer again later. |  | es id pt zh | components/board/BoardConfirmSheet.svelte |
-| You'll stop getting its messages. Someone in the group can add you back. |  | es id pt zh | features/messages/ChatMenus.svelte |
-| You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back. |  | es id pt zh | features/messages/ChatMenus.svelte |
-| You're a candidate. Members can vote on you now. |  | es id pt zh | components/board/PlatformBoardPanel.svelte |
-| You're all caught up |  | es id pt zh | components/empty/FeedEnd.svelte |
-| You're an organizer, so changes apply straight away. |  | es id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
-| You're seated. |  | es id pt zh | components/board/PlatformBoardPanel.svelte |
-| You're using the installed app. |  | es id pt ru zh | features/about/GetTheApp.svelte |
-| You've been suggested for {role} on {title}. | `{role}` `{title}` | es id pt ru zh | domain/activityNotifications.ts |
-| You: {n} | `{n}` | es id pt zh | components/values/ValueCard.svelte |
-| Your Home is quiet |  | es id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Your account is closed for good: nobody, you included, can sign in or post as you again. |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Your account is saved, but this device may hold the only copy of some private chats or events. If you sign out now, what you wrote there may be lost for good. |  | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Your account is saved. {n} private chat or event hasn’t fully reached the other people in it yet. They may need to open the app first. / Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first. | `{n}` | es id pt ru zh | components/account/LeaveDialogs.svelte |
-| Your account lives on a seed node. |  | es id pt ru zh | features/network/NetworkPage.svelte |
-| Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network. |  | es id pt zh | features/account/PhraseSignIn.svelte |
-| Your answer |  | es id pt ru zh | components/plans/PlanQuestion.svelte |
-| Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word. |  | es id pt ru zh | domain/holdingGuides.ts |
-| Your browser is blocking location for this site. Allow it in the browser's site settings, or search for a place. |  | es id pt zh | domain/defaultLocation.ts |
-| Your chats didn't load |  | es id pt zh | features/messages/MessagesPage.svelte |
-| Your code could not be drawn. |  | es id pt ru zh | features/settings/qr/MyCode.svelte |
-| Your computer shows the categories above while the app runs in the background. |  | es id pt ru zh | features/settings/PushSettings.svelte |
-| Your donations · {n} | `{n}` | es id pt ru zh | features/assets/MineGiving.svelte |
-| Your follow-up |  | es id pt ru zh | components/activities/ActivityHistory.svelte |
-| Your followers see the fund, so they can give too. |  | es id pt zh | components/assets/DonateExtras.svelte |
-| Your gift |  | es id pt ru zh | components/assets/DonateSheet.svelte |
-| Your key |  | es id pt ru zh | features/settings/AccountSettings.svelte |
-| Your map app |  | es id pt ru zh | domain/directions.ts |
-| Your members and {keeper}’s members vote on the fund and its deadline. | `{keeper}` | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Your microphone is blocked |  | es id pt ru zh | features/calls/MicPrimer.svelte |
-| Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| Your name shows as “deactivated” and you leave every space and chat. |  | es id pt ru zh | components/account/LeaveSummary.svelte |
-| Your next requests show this as a flag; nothing is blocked. |  | es id pt ru zh | features/assets/MineTab.svelte |
-| Your own data and spaces you joined are always kept, whatever the limit. |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| Your phone will ask next. Calls go straight between you and the other person. |  | es id pt ru zh | features/calls/MicPrimer.svelte |
-| Your post |  | es id pt zh | components/assets/DonateExtras.svelte, features/projects/discussions/EditSpace.svelte |
-| Your profile and follows are public to everyone on the network. Approval decides whose follow counts; the hide switches decide what the app shows to whom. Everyone on the network can still reach it; the app just doesn't show it. |  | es id pt zh | features/settings/FollowSettings.svelte |
-| Your profile, appearance, notifications, devices, privacy and sign-in. |  | es id pt ru zh | features/settings/SettingsPage.svelte |
-| Your projects, threads and events stay out of your followers’ Home feeds. |  | es id pt ru zh | domain/privacy.ts |
-| Your rating: {n} out of 5 stars | `{n}` | es id pt zh | components/activities/HistoryRating.svelte |
-| Your recovery phrase |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| Your recovery phrase is your account |  | es id pt ru zh | domain/agreement.ts |
-| Your request |  | es id pt ru zh | domain/helpRail.ts |
-| Your review |  | es id pt ru zh | components/plans/PlanSheet.svelte |
-| Your server |  | es id pt ru zh | features/network/NetworkServers.svelte |
-| Your vote |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte, features/people/BotReviewCard.svelte |
-| Your vote didn't go through. Try again. |  | es id pt zh | components/board/PlatformBoardPanel.svelte |
-| Your vote on {name} | `{name}` | es id pt ru zh | components/assets/HoldingBodyRow.svelte, features/network/PushRelays.svelte |
-| You’ll be the custodian. |  | es id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| You’ll lose your place. You can join again later, at the back of the list. |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| You’re #{n} on the list | `{n}` | es id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
-| You’re number {n} on the list. | `{n}` | es id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You’re on the list |  | es id pt ru zh | features/projects/distribution/ProducedFact.svelte |
-| Zoom |  | es id pt ru zh | components/overlay/ImageCropper.svelte |
-| Zoom in |  | es id pt ru zh | maps/load.ts |
-| Zoom out |  | es id pt ru zh | maps/load.ts |
-| a commons item |  | es id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| a desktop |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| a longer time |  | es id pt ru zh | features/map/MapResults.svelte |
-| a meetup |  | es id pt zh | domain/plans.ts |
-| a member |  | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte, features/projects/scopes/scopeState.svelte.ts |
-| a project |  | es id pt zh | domain/plans.ts |
-| a public event |  | es id pt zh | domain/plans.ts |
-| a seat needs {n} votes and 66% yes | `{n}` | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| a service |  | es id pt zh | domain/plans.ts |
-| a wider distance |  | es id pt ru zh | features/map/MapResults.svelte |
-| about here |  | es id pt ru zh | features/map/MapPeek.svelte |
-| about {n} | `{n}` | es id pt ru zh | domain/distribution.ts |
-| accepted your follow request. |  | es id pt zh | domain/notifications.ts |
-| access plan |  | es id pt zh | domain/plans.ts |
-| after {name} | `{name}` | es id pt zh | features/projects/software/SoftwarePanel.svelte |
-| against |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| always-on computers |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| an asset |  | es id pt zh | features/projects/assets/RequestAssetSheet.svelte |
-| and |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| and {n} more | `{n}` | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| anywhere |  | es id pt zh | features/map/MapResults.svelte |
-| are |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| arrived later · if any left |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| back by {date} | `{date}` | es id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| bank transfer |  | es id pt ru zh | components/assets/DonateSheet.svelte |
-| borrowing {n} | `{n}` | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| both sides voted |  | es id pt ru zh | domain/linksPast.ts |
-| boxes, kg, jars |  | es id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| brought it back |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| browser accounts kept by the seed |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| by |  | es id pt ru zh | features/feedback/FeedbackItemPage.svelte |
-| by {name} | `{name}` | es id pt zh | features/projects/software/SoftwarePanel.svelte |
-| card |  | es id pt ru zh | components/assets/DonateSheet.svelte |
-| channels or communities |  | es id pt zh | features/shell/ScopeDiscoverSheet.svelte |
-| comment |  | es id pt ru zh | components/chat/ChatReportComposer.svelte, components/discussion/DiscussionComment.svelte |
-| comments |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| community |  | es id pt ru zh | domain/search.ts |
-| complete |  | es id pt ru zh | components/governance/PhaseStepper.svelte |
-| created {when} | `{when}` | es id pt ru zh | domain/time.ts |
-| current |  | es id pt ru zh | components/governance/PhaseStepper.svelte |
-| decisions |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| description |  | es id pt zh | domain/governance.ts |
-| desktops always on, keeping everything |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| desktops on now and then |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| details |  | es id pt zh | domain/governance.ts |
-| disputed |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| distribution or access plan |  | es id pt zh | domain/phaseCopy.ts |
-| distribution plan |  | es id pt ru zh | domain/plans.ts |
-| e.g. Fitzroy, Melbourne |  | es id pt ru zh | features/people/EditProfileSheet.svelte |
-| e.g. Need a lift to the station |  | es id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| e.g. Public liability and tools, paid by a fund, renews March |  | es id pt ru zh | features/assets/HoldingInsurance.svelte |
-| each |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| edit |  | es id pt ru zh | domain/railKicker.ts |
-| edited |  | es id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte |
-| ended |  | es id pt zh | features/projects/detail/LinksOnMap.svelte |
-| ending a link |  | es id pt zh | domain/railKicker.ts |
-| ends {date} | `{date}` | es id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte |
-| event |  | es id pt ru zh | domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/ProjectDock.svelte |
-| event plan |  | es id pt zh | domain/plans.ts |
-| fern otter lamp |  | es id pt ru zh | features/settings/link/LinkApprove.svelte |
-| follower |  | es id pt zh | features/people/ProfileView.svelte |
-| followers |  | es id pt zh | features/people/ProfileView.svelte |
-| following |  | es id pt ru zh | features/people/ProfileView.svelte |
-| for a person |  | es id pt ru zh | components/assets/RequestRows.svelte |
-| for me |  | es id pt ru zh | features/assets/MineTab.svelte |
-| for you |  | es id pt zh | domain/myCalendar.ts |
-| for {name} | `{name}` | es id pt zh | domain/myCalendar.ts |
-| for {space} | `{space}` | es id pt ru zh | features/assets/MineTab.svelte |
-| founder |  | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| from {name} | `{name}` | es id pt ru zh | domain/stock.ts, features/invites/InvitesPage.svelte, features/projects/distribution/StockCard.svelte |
-| funded, being bought |  | es id pt zh | components/cards/FundLine.svelte |
-| future |  | es id pt ru zh | components/governance/PhaseStepper.svelte |
-| gets one |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| gets {n} | `{n}` | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| help new devices find each other |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| iPhone and iPad |  | es id pt ru zh | features/about/getTheApp.ts |
-| in those dates |  | es id pt zh | features/map/MapResults.svelte |
-| invited by you, {when} | `{when}` | es id pt zh | features/projects/members/MembersPage.svelte |
-| invited by {name}, {when} | `{name}` `{when}` | es id pt zh | features/projects/members/MembersPage.svelte |
-| its holding body |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| its payment page |  | es id pt ru zh | components/assets/DonateSheet.svelte |
-| kept by {body} | `{body}` | es id pt zh | components/assets/DonateSheet.svelte |
-| kg, litres, punnets |  | es id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| km |  | es id pt ru zh | components/map/RadiusChips.svelte, components/settings/DistanceChoice.svelte |
-| left |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| lend |  | es id pt ru zh | components/assets/RequestRows.svelte, features/projects/assets/HandOverSheet.svelte |
-| link |  | es id pt ru zh | domain/railKicker.ts |
-| linked {date} | `{date}` | es id pt zh | components/links/LinksSection.svelte |
-| location |  | es id pt zh | domain/governance.ts |
-| main |  | es id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
-| makes this {kind} | `{kind}` | es id pt zh | domain/plans.ts |
-| managed by {name} | `{name}` | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| managers |  | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| meetup plan |  | es id pt ru zh | components/plans/PlanWizard.svelte |
-| member |  | es id pt zh | domain/softwareRail.ts, domain/softwareVotes.ts |
-| merge capability |  | es id pt ru zh | domain/railKicker.ts |
-| missed out last time · first |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| needs 66% |  | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| needs 66% and {q} votes | `{q}` | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| needs {n} more vote / needs {n} more votes | `{n}` | es id pt ru zh | domain/board.ts |
-| needs {percent}% | `{percent}` | es id pt ru zh | components/governance/VoteTally.svelte |
-| needs {percent}% bot | `{percent}` | es id pt ru zh | features/people/BotReviewCard.svelte |
-| nobody yet |  | es id pt ru zh | features/projects/help/HelpRolesDock.svelte |
-| none |  | es id pt zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| not decided |  | es id pt zh | domain/linksPast.ts |
-| not signed up |  | es id pt zh | domain/myCalendar.ts |
-| now |  | es id pt ru zh | components/create/CreatePreview.svelte |
-| of {total} | `{total}` | es id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte |
-| on the list |  | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| open seats are filled straight away while nobody votes |  | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| operations plan |  | es id pt zh | domain/plans.ts |
-| or |  | es id pt zh | features/map/MapResults.svelte |
-| organizers decide |  | es id pt zh | features/projects/scopes/ScopeHeader.svelte |
-| passed {yes} to {no} | `{no}` `{yes}` | es id pt zh | features/projects/phases/ClosedSummary.svelte |
-| people took part |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| phase change |  | es id pt ru zh | domain/railKicker.ts |
-| photo |  | es id pt ru zh | components/assets/HandOverTimeline.svelte |
-| plan |  | es id pt ru zh | domain/railKicker.ts |
-| platform |  | es id pt zh | domain/search.ts |
-| post |  | es id pt ru zh | features/projects/discussions/PostHeader.svelte |
-| posts |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| posts or projects |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| production or operations plan |  | es id pt zh | domain/phaseCopy.ts |
-| production plan |  | es id pt ru zh | domain/plans.ts |
-| productive |  | es id pt zh | components/cards/QuotedCard.svelte |
-| project |  | es id pt ru zh | domain/plans.ts, domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/ProjectDock.svelte |
-| projects |  | es id pt zh | features/projects/feed/ProfileFeed.svelte |
-| pull request |  | es id pt ru zh | domain/railKicker.ts |
-| pull request merge |  | es id pt zh | domain/railKicker.ts |
-| received |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| repository replacement |  | es id pt ru zh | domain/railKicker.ts |
-| request |  | es id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
-| requested to follow you. |  | es id pt zh | domain/notifications.ts |
-| rk\_live\_… |  | es id pt zh | features/assets/HoldingKey.svelte |
-| seeds always on |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| serious harm |  | es id pt ru zh | domain/removedNotifications.ts, features/projects/detail/outcomeNotices.ts |
-| service |  | es id pt zh | domain/plans.ts |
-| share |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| sized from audience of ~{n} | `{n}` | es id pt zh | domain/moderation.ts |
-| spam |  | es id pt ru zh | domain/removedNotifications.ts |
-| started following you. |  | es id pt zh | domain/notifications.ts |
-| step {n} of 3 | `{n}` | es id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| support |  | es id pt ru zh | components/plans/PlanWizardStep.svelte |
-| tap a linked pin to see its links |  | es id pt zh | features/map/LinksLayer.svelte |
-| that device |  | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| the commons management project |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| the holding body |  | es id pt zh | components/assets/DonateSheet.svelte |
-| the people active in the last 7 days |  | es id pt ru zh | components/board/NetworkVoteSheet.svelte |
-| the price |  | es id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| the required fields |  | es id pt ru zh | components/plans/PlanWizard.svelte |
-| the seed counts as one |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| the {n} person active in the last 7 days / the {n} people active in the last 7 days | `{n}` | es id pt zh | components/board/NetworkVoteSheet.svelte |
-| them |  | es id pt ru zh | features/people/ProfileMenu.svelte, features/people/ProfileView.svelte, features/people/TrustSheets.svelte |
-| they move once they get the app |  | es id pt ru zh | components/network/NetworkOverview.svelte |
-| this device |  | es id pt zh | holo/connection.ts |
-| this member |  | es id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
-| this month |  | es id pt zh | features/map/MapResults.svelte |
-| this project |  | es id pt ru zh | features/projects/phases/JoinFirst.svelte |
-| this project said no |  | es id pt zh | domain/linksPast.ts |
-| this week |  | es id pt zh | features/map/MapResults.svelte |
-| thread |  | es id pt ru zh | features/projects/discussions/ThreadOverview.svelte |
-| title |  | es id pt zh | domain/governance.ts |
-| to {name} | `{name}` | es id pt ru zh | domain/stock.ts |
-| to {time} | `{time}` | es id pt zh | components/calendar/CalendarItem.svelte |
-| today |  | es id pt zh | features/calendar/CalendarPage.svelte, features/map/MapResults.svelte |
-| took {n} | `{n}` | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| uhCAk… |  | es id pt zh | features/settings/DeviceSettings.svelte |
-| unknown |  | es id pt zh | domain/softwareVotes.ts, features/projects/software/PullRequestSheet.svelte, features/projects/software/SoftwarePanel.svelte, features/projects/software/SoftwareWizard.svelte |
-| up to date |  | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| update |  | es id pt ru zh | domain/railKicker.ts |
-| updated {when} | `{when}` | es id pt ru zh | domain/time.ts |
-| updates |  | es id pt ru zh | features/projects/phases/ClosedSummary.svelte |
-| use by {when} | `{when}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| used up |  | es id pt ru zh | components/assets/RequestRows.svelte, features/projects/assets/HandOverSheet.svelte |
-| v{n} · applied {date} | `{date}` `{n}` | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| waiting |  | es id pt ru zh | features/projects/distribution/ShareQueue.svelte |
-| within {n} km | `{n}` | es id pt zh | features/map/MapResults.svelte |
-| your account. Write them down and keep them safe: anyone with them can act as you, and without them a lost device means a lost account. |  | es id pt ru zh | features/account/SignupFlow.svelte |
-| yours would make it {n} | `{n}` | es id pt zh | components/assets/DonateSheet.svelte |
-| {amount} back | `{amount}` | es id pt ru zh | features/assets/MineGiving.svelte |
-| {area} · the first relay | `{area}` | es id pt ru zh | features/network/PushRelays.svelte |
-| {a} and {b} | `{a}` `{b}` | es id pt zh | domain/people.ts |
-| {body} hasn’t added payment details yet. Ask its purchasers how to pay. | `{body}` | es id pt ru zh | components/assets/DonatePay.svelte |
-| {bot} bot · {real} real | `{bot}` `{real}` | es id pt ru zh | features/people/BotReviewCard.svelte |
-| {browser} on {system} | `{browser}` `{system}` | es id pt zh | domain/linkCode.ts |
-| {day}s | `{day}` | es id pt ru zh | domain/meetupSchedule.ts |
-| {device} is signed in. | `{device}` | es id pt ru zh | features/settings/link/LinkConfirm.svelte |
-| {format} for {title} | `{format}` `{title}` | es id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
-| {from} to {to} | `{from}` `{to}` | es id pt zh | domain/activityCalendar.ts, domain/eventSchedule.ts |
-| {from} to {to}. Tap a number from 1 to 10. | `{from}` `{to}` | es id pt zh | components/values/DiscreteScale.svelte |
-| {from}–{to} of {n} | `{from}` `{n}` `{to}` | es id pt ru zh | features/assets/NetworkAssetsTab.svelte |
-| {group} · you gave {amount} on {date} | `{amount}` `{date}` `{group}` | es id pt ru zh | features/assets/MineGiving.svelte |
-| {item} is past its use-by date. | `{item}` | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| {label} cannot contain spaces | `{label}` | es id pt zh | domain/scopes.ts |
-| {label} is required | `{label}` | es id pt zh | domain/scopes.ts |
-| {label} must be 3–32 characters | `{label}` | es id pt zh | domain/scopes.ts |
-| {label} to {n} | `{label}` `{n}` | es id pt ru zh | components/overlay/ShareSheet.svelte |
-| {names} and {more} more | `{more}` `{names}` | es id pt ru zh | domain/people.ts |
-| {name} (Private) | `{name}` | es id pt zh | features/projects/create/CreateEvent.svelte, features/projects/create/eventCreateState.svelte.ts |
-| {name} confirmed it arrived. | `{name}` | es id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
-| {name} is already in this community. | `{name}` | es id pt zh | features/projects/scopes/scopeState.svelte.ts |
-| {name} is in a bot review, and you share a space with them. If you know them, vote Real person or Bot on their profile. | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| {name} is now read-only, and their votes no longer count. | `{name}` | es id pt ru zh | domain/botReviewNotifications.ts |
-| {name} joined the group. | `{name}` | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| {name} left the group. | `{name}` | es id pt zh | components/chat/ChatNote.svelte, features/messages/inboxState.svelte.ts |
-| {name} manages the group too. | `{name}` | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| {name} mentioned you in a chat. | `{name}` | es id pt zh | domain/notifications.ts |
-| {name} mentioned you in {title}. | `{name}` `{title}` | es id pt zh | domain/notifications.ts |
-| {name} no longer manages it. | `{name}` | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| {name} said no | `{name}` | es id pt zh | domain/linksPast.ts |
-| {name} shares their activity with followers | `{name}` | es id pt zh | features/people/ProfileView.svelte |
-| {name} ticked themselves off. If they didn’t take one, this keeps them on the list. | `{name}` | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| {name} took the "{role}" role in {title}. | `{name}` `{role}` `{title}` | es id pt zh | domain/activityNotifications.ts |
-| {name} was removed from the group. | `{name}` | es id pt ru zh | components/messages/GroupInfoSheet.svelte |
-| {name}'s post | `{name}` | es id pt zh | features/projects/discussions/PostHeader.svelte |
-| {name}: due back {date} ({days} days late) | `{date}` `{days}` `{name}` | es id pt ru zh | components/assets/OverdueWarning.svelte |
-| {n} GB | `{n}` | es id pt zh | domain/network.ts, features/network/DeviceStorageCard.svelte |
-| {n} KB | `{n}` | es id pt zh | components/chat/chatFormat.ts, domain/network.ts |
-| {n} MB | `{n}` | es id pt zh | components/chat/chatFormat.ts, domain/network.ts |
-| {n} active in the last 7 days | `{n}` | es id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
-| {n} activity / {n} activities | `{n}` | es id pt ru zh | components/activities/ActivityCalendar.svelte |
-| {n} always-on computers keep everything | `{n}` | es id pt ru zh | components/network/NetworkOverview.svelte |
-| {n} candidate / {n} candidates | `{n}` | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| {n} channel / {n} channels | `{n}` | es id pt ru zh | domain/scopes.ts |
-| {n} comment / {n} comments | `{n}` | es id pt ru zh | components/cards/FeedActions.svelte, components/cards/PostPhotos.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/discussions/DiscussionActions.svelte |
-| {n} community / {n} communities | `{n}` | es id pt zh | domain/scopes.ts |
-| {n} d | `{n}` | es id pt ru zh | components/assets/RequestRows.svelte |
-| {n} day / {n} days | `{n}` | es id pt zh | domain/board.ts |
-| {n} days late | `{n}` | es id pt ru zh | features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
-| {n} device / {n} devices | `{n}` | es id pt zh | components/PersonChip.svelte |
-| {n} direct links | `{n}` | es id pt zh | features/map/LinksLayer.svelte |
-| {n} each | `{n}` | es id pt ru zh | features/projects/distribution/ItemSheet.svelte |
-| {n} followers | `{n}` | es id pt ru zh | features/settings/qr/Scanned.svelte |
-| {n} following | `{n}` | es id pt ru zh | features/settings/qr/Scanned.svelte |
-| {n} funds are full and waiting for you | `{n}` | es id pt ru zh | features/assets/MineGiving.svelte |
-| {n} going | `{n}` | es id pt ru zh | domain/activities.ts, domain/mapMarkers.ts, domain/nextSession.ts, features/map/MapPeek.svelte, features/projects/detail/ContextPanel.svelte |
-| {n} going · needs {more} more | `{more}` `{n}` | es id pt zh | domain/mapMarkers.ts |
-| {n} here | `{n}` | es id pt zh | domain/assets.ts |
-| {n} invite / {n} invites | `{n}` | es id pt zh | features/projects/create/CreateEvent.svelte |
-| {n} km | `{n}` | es id pt zh | components/calendar/NearSettingsSheet.svelte, components/map/RadiusCombobox.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
-| {n} member / {n} members | `{n}` | es id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| {n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab. | `{n}` | es id pt ru zh | components/governance/VoteDecisionBody.svelte |
-| {n} more item / {n} more items | `{n}` | es id pt zh | features/projects/distribution/ProducedFact.svelte |
-| {n} more needed | `{n}` | es id pt zh | domain/activities.ts |
-| {n} more photo / {n} more photos | `{n}` | es id pt ru zh | components/cards/PostPhotos.svelte |
-| {n} more word needed. / {n} more words needed. | `{n}` | es id pt zh | features/account/PhraseSignIn.svelte |
-| {n} near here | `{n}` | es id pt zh | features/map/MapResults.svelte |
-| {n} needed | `{n}` | es id pt zh | features/projects/help/HelpRolesDock.svelte |
-| {n} of 2 vouches; then they can vouch and mark bots. | `{n}` | es id pt ru zh | components/people/standing.ts |
-| {n} of {min} | `{min}` `{n}` | es id pt ru zh | features/map/MapPeek.svelte |
-| {n} of {m} votes | `{m}` `{n}` | es id pt ru zh | components/rail/RailRow.svelte |
-| {n} of {need} | `{need}` `{n}` | es id pt ru zh | components/network/NetworkOverview.svelte |
-| {n} of {of} going | `{n}` `{of}` | es id pt ru zh | domain/nextSession.ts |
-| {n} of {q} votes · needs 66% | `{n}` `{q}` | es id pt ru zh | components/assets/HoldingBodyRow.svelte |
-| {n} of {total} | `{n}` `{total}` | es id pt ru zh | components/links/LinkVoteCard.svelte, domain/activities.ts, features/projects/scopes/ScopeVoteSheet.svelte |
-| {n} of {total} filled | `{n}` `{total}` | es id pt zh | features/projects/help/HelpRolesDock.svelte |
-| {n} of {total} voted | `{n}` `{total}` | es id pt ru zh | components/governance/VoteTally.svelte |
-| {n} of {total} votes | `{n}` `{total}` | es id pt ru zh | features/people/BotReviewCard.svelte |
-| {n} of {total} vouches | `{n}` `{total}` | es id pt zh | components/PersonChip.svelte |
-| {n} on the list | `{n}` | es id pt ru zh | features/projects/distribution/FollowPick.svelte |
-| {n} on the way | `{n}` | es id pt ru zh | features/projects/distribution/StockCard.svelte |
-| {n} open | `{n}` | es id pt ru zh | features/projects/software/SoftwarePanel.svelte |
-| {n} organizer / {n} organizers | `{n}` | es id pt zh | features/projects/create/CreateEvent.svelte |
-| {n} overdue item(s) elsewhere: a flag, not a block | `{n}` | es id pt ru zh | components/assets/RequestRows.svelte |
-| {n} overdue · {name} | `{name}` `{n}` | es id pt ru zh | features/assets/MineTab.svelte |
-| {n} pending | `{n}` | es id pt zh | domain/activityHistory.ts |
-| {n} person has not voted / {n} people have not voted | `{n}` | es id pt zh | domain/history.ts |
-| {n} place / {n} places | `{n}` | es id pt zh | features/map/MapLoading.svelte |
-| {n} plan / {n} plans | `{n}` | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| {n} purchases | `{n}` | es id pt ru zh | features/assets/HoldingPurchasers.svelte |
-| {n} quick questions | `{n}` | es id pt ru zh | components/plans/PlanSheet.svelte |
-| {n} rating / {n} ratings | `{n}` | es id pt zh | components/activities/ActivityHistory.svelte, components/values/ValueCard.svelte |
-| {n} reply / {n} replies | `{n}` | es id pt ru zh | components/cards/CommentPills.svelte, components/discussion/DiscussionComment.svelte, components/feedback/FeedbackCard.svelte |
-| {n} seated | `{n}` | es id pt ru zh | components/board/PlatformBoardPanel.svelte |
-| {n} selected | `{n}` | es id pt zh | features/messages/NewMessagePage.svelte |
-| {n} signed up | `{n}` | es id pt zh | domain/activityRail.ts, domain/helpRail.ts |
-| {n} signed up · {needed} needed | `{needed}` `{n}` | es id pt zh | domain/activityRail.ts, domain/helpRail.ts |
-| {n} spot left / {n} spots left | `{n}` | es id pt ru zh | domain/activities.ts |
-| {n} stage / {n} stages | `{n}` | es id pt ru zh | domain/planStages.ts, features/projects/create/CreateEvent.svelte |
-| {n} things at {place} | `{n}` `{place}` | es id pt ru zh | features/map/MapSpot.svelte |
-| {n} thing here / {n} things here | `{n}` | es id pt zh | features/map/MapSpot.svelte, features/map/mapView.ts, maps/pins.ts |
-| {n} to buy | `{n}` | es id pt ru zh | features/assets/MineGiving.svelte |
-| {n} to go | `{n}` | es id pt zh | components/assets/DonateSheet.svelte |
-| {n} uncompleted | `{n}` | es id pt zh | domain/activityHistory.ts |
-| {n} unread | `{n}` | es id pt zh | features/messages/MessagesPage.svelte |
-| {n} votes | `{n}` | es id pt ru zh | components/assets/HoldingBodyRow.svelte |
-| {n} vote in History / {n} votes in History | `{n}` | es id pt zh | features/projects/phases/ClosedSummary.svelte |
-| {n} waiting | `{n}` | es id pt ru zh | domain/stock.ts |
-| {n} waiting for your answer | `{n}` | es id pt zh | features/invites/InvitesPage.svelte |
-| {n} waiting for your vote | `{n}` | es id pt ru zh | components/DetailTopTabs.svelte |
-| {n}% support | `{n}` | es id pt ru zh | components/assets/HoldingBodyRow.svelte, features/network/PushRelays.svelte |
-| {n}% support · {votes} of {q} votes | `{n}` `{q}` `{votes}` | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| {n}% support · {votes} votes | `{n}` `{votes}` | es id pt ru zh | features/assets/HoldingBodyPage.svelte |
-| {n}/24 words | `{n}` | es id pt zh | features/account/PhraseSignIn.svelte |
-| {n}/{total} committed | `{n}` `{total}` | es id pt zh | maps/markerLook.ts |
-| {n}/{total} completed | `{n}` `{total}` | es id pt zh | domain/activityHistory.ts |
-| {n}/{total} signed up | `{n}` `{total}` | es id pt zh | domain/mapMarkers.ts, maps/markerLook.ts |
-| {n}d | `{n}` | es id pt ru zh | domain/time.ts |
-| {n}d ago | `{n}` | es id pt ru zh | domain/activityHistory.ts, domain/time.ts |
-| {n}h | `{n}` | es id pt ru zh | domain/time.ts |
-| {n}h ago | `{n}` | es id pt ru zh | domain/activityHistory.ts, domain/time.ts |
-| {n}m | `{n}` | es id pt ru zh | domain/time.ts |
-| {n}m ago | `{n}` | es id pt ru zh | domain/activityHistory.ts, domain/time.ts |
-| {percent} support. Support or oppose | `{percent}` | es id pt zh | components/StanceChip.svelte |
-| {percent}% approval | `{percent}` | es id pt zh | domain/history.ts |
-| {percent}% approval needed | `{percent}` | es id pt zh | domain/history.ts |
-| {percent}% approved · {yes} yes · {no} no | `{no}` `{percent}` `{yes}` | es id pt zh | domain/plans.ts |
-| {percent}% yes | `{percent}` | es id pt ru zh | domain/moderation.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| {percent}% yes · {n}/{total} voted · {needed}% needed | `{needed}` `{n}` `{percent}` `{total}` | es id pt zh | domain/software.ts |
-| {phase} phase | `{phase}` | es id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| {raised} of {total} | `{raised}` `{total}` | es id pt ru zh | components/cards/FundLine.svelte, features/assets/MineGiving.svelte, features/projects/detail/DetailFund.svelte |
-| {role} suggestion declined | `{role}` | es id pt zh | domain/activityNotifications.ts |
-| {support} support · {oppose} oppose | `{oppose}` `{support}` | es id pt zh | components/feedback/FeedbackVoteStrip.svelte |
-| {support} support · {oppose} oppose · no signals yet | `{oppose}` `{support}` | es id pt zh | components/cards/SignalStrip.svelte |
-| {support} support · {oppose} oppose · {percent} support | `{oppose}` `{percent}` `{support}` | es id pt zh | components/cards/SignalStrip.svelte |
-| {title} in short | `{title}` | es id pt zh | features/about/AboutPage.svelte |
-| {title} was added. | `{title}` | es id pt zh | domain/activityNotifications.ts |
-| {title} was shared with you. | `{title}` | es id pt zh | domain/share.ts |
-| {title}: {raised} of {total}. Record each payment once your account shows it. | `{raised}` `{title}` `{total}` | es id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
-| {used} of {limit} limit | `{limit}` `{used}` | es id pt ru zh | features/network/DeviceStorageCard.svelte |
-| {what} from {from} | `{from}` `{what}` | es id pt zh | features/projects/detail/LinksOnMap.svelte |
-| {what} → {to} | `{to}` `{what}` | es id pt zh | features/projects/detail/LinksOnMap.svelte |
-| {word} isn't in the word list — check its spelling. | `{word}` | es id pt zh | features/account/PhraseSignIn.svelte |
-| {yes} of {n} yes | `{n}` `{yes}` | es id pt ru zh | domain/board.ts |
-| {yes} yes / {no} no | `{no}` `{yes}` | es id pt zh | domain/activityRail.ts, domain/links.ts, domain/softwareRail.ts |
-| {yes} yes · {no} no | `{no}` `{yes}` | es id pt ru zh | components/board/BoardRow.svelte, components/governance/VoteTally.svelte |
-| {yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name} | `{name}` `{needed}` `{no}` `{percent}` `{yes}` | es id pt zh | features/projects/scopes/ScopeDecisionCard.svelte |
-| {yes} yes, {no} no | `{no}` `{yes}` | es id pt zh | components/governance/DecisionHistoryCard.svelte |
-| {zone} time. Everyone sees it in their own. | `{zone}` | es id pt zh | features/projects/help/CreateHelpRequest.svelte |
-| · Private |  | es id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
-| · you manage it |  | es id pt ru zh | features/messages/ChatAboutPage.svelte |
-| “Always on” means it answered nearly every hour of the last 7 days. With {goal}, run by different people, the data stays up even when some go off. | `{goal}` | es id pt ru zh | components/network/NetworkOverview.svelte |
-| ⚑ Past use-by |  | es id pt ru zh | features/projects/distribution/StockRow.svelte |
+| ␣(you) |  | ar es fr id pt ru zh | components/messages/GroupMemberRow.svelte |
+| # project-chat |  | ar es fr id pt ru zh | features/projects/detail/ProjectChat.svelte |
+| (optional, up to {n}) | `{n}` | ar es fr id pt zh | components/photos/PhotoField.svelte |
+| (required) |  | ar es fr id pt ru zh | components/create/RequiredLabel.svelte |
+| + Add a preferred time (optional) |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| + Add a purchaser |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| + Add a role |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| +{n} more / +{n} more | `{n}` | ar es fr id pt zh | domain/nextSession.ts, features/map/MapPeek.svelte |
+| . Members shape the plan through signals, values, and votes. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| 1 always-on computer keeps everything |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| 1 comment from someone you blocked |  | ar es fr id pt ru zh | components/discussion/DiscussionPanel.svelte |
+| 1 direct link |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| 1 place |  | ar es fr id pt ru zh | features/map/MapLoading.svelte |
+| 1 post from someone you blocked |  | ar es fr id pt ru zh | components/cards/SpaceCard.svelte |
+| 1 quick question |  | ar es fr id pt ru zh | components/plans/PlanSheet.svelte |
+| 1 up to the whole amount. |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| 10 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| 100 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| 1000 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| 25 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| 250 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| 50 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| 500 km |  | ar es fr id pt zh | domain/mapRadius.ts |
+| A CIO with the Charity Commission; a CIC with Companies House and the CIC Regulator. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| A PayPal link starts with https://paypal.me/ or https://www.paypal.com/ |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| A Stripe link starts with https://buy.stripe.com/ |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| A bot review of {name} is open | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| A browser |  | ar es fr id pt zh | domain/linkCode.ts |
+| A channel is a topic surface. It gathers related threads and project activity without defining who belongs together. |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| A charitable incorporated organisation (CIO), or a community interest company (CIC) limited by guarantee, which comes with a statutory asset lock. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| A clear title, and how people will get what is made. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| A clear title, and what people do when they meet. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| A clear title, and what will be made and how. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| A clear title, and what will happen. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| A commons item |  | ar es fr id pt ru zh | components/assets/OverdueWarning.svelte, components/assets/RequestRows.svelte |
+| A community copy of the bootstrap server. Saving restarts the app. |  | ar es fr id pt ru zh | features/network/NetworkServers.svelte |
+| A community is a social space that connects people to projects and discussion, without forcing every topic into one channel. |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| A community review decided this account is a bot, so it is read-only. |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| A community review found this account is a bot, so it can’t vote. |  | ar es fr id pt ru zh | components/governance/VoteDecisionBody.svelte |
+| A community review found this account is a bot. |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| A converted project |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| A decision needs 66% yes, from enough members to be a fair sample of the group. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| A different mode of production |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| A ladder, a trailer, a hall… |  | ar es fr id pt ru zh | components/assets/AssetSearchList.svelte |
+| A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow. |  | ar es fr id pt zh | features/map/LinksFilters.svelte |
+| A link vote with that project is already open. |  | ar es fr id pt zh | features/projects/detail/linksState.svelte.ts |
+| A market coordinates through prices: a high price tells producers that something is wanted and that they can profit by making it. It is a powerful signal, but it only counts wants backed by money, and it tells you nothing about need. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| A member |  | ar es fr id pt ru zh | components/assets/HandOverTimeline.svelte |
+| A member marked it gone off after its use-by date. |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| A member of the borrowing side signs, with a photo |  | ar es fr id pt ru zh | domain/handOver.ts |
+| A member of the group that keeps it signs, with a photo |  | ar es fr id pt ru zh | domain/handOver.ts |
+| A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| A new application. The whole network votes, like a Platform decision. |  | ar es fr id pt ru zh | features/assets/HoldingBodiesTab.svelte |
+| A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  | ar es fr id pt zh | features/assets/HoldingGuidePage.svelte |
+| A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button. |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| A payment came in |  | ar es fr id pt zh | features/projects/assets/RecordPaymentSheet.svelte |
+| A payment page link starts with https:// |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| A phase vote is already open. Vote on it in Pending votes first. |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| A post is a short public note on your personal feed. |  | ar es fr id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| A post was shared with you. |  | ar es fr id pt zh | domain/share.ts |
+| A private event |  | ar es fr id pt ru zh | domain/shortPlace.ts, services/loans.ts |
+| A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one. |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| A profile, project, event or channel opens when it's read. |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| A project |  | ar es fr id pt ru zh | features/projects/detail/outcomeNotices.ts, features/projects/detail/phaseNotice.ts |
+| A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote. |  | ar es fr id pt zh | components/board/NetworkVoteSheet.svelte |
+| A project was shared with you. |  | ar es fr id pt zh | domain/share.ts |
+| A proposal becomes a plan, then dated activities with roles. Members vote at each step, then people sign up and do it. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| A proposal is shared work people can find, join and shape. Its plan decides what it becomes. |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| A read-only key is sealed to you, so this app can confirm Stripe payments. |  | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit). |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| A request asks people to take a role for a specific need, with a time and a place. |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| A request was shared with you. |  | ar es fr id pt zh | domain/share.ts |
+| A review found this account is a bot |  | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| A seat |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then. |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| A session, shift or task people can sign up for. |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, features/projects/distribution/ProducedAddDock.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/software/CodeAddDock.svelte |
+| A slice |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| A slice: your own data and a share of every public space, sized automatically. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives. |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte |
+| A thread was shared with you. |  | ar es fr id pt zh | domain/share.ts |
+| A vote passed and your event plan is now leading. |  | ar es fr id pt ru zh | domain/planLeadNotifications.ts |
+| A vote passed and your plan is now leading. |  | ar es fr id pt zh | domain/planLeadNotifications.ts |
+| A vote to end this link is open |  | ar es fr id pt ru zh | components/links/LinksSection.svelte |
+| A week's grace |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| A {kind} is waiting on quorum before this project can advance. | `{kind}` | ar es fr id pt zh | domain/phaseCopy.ts |
+| A6 flyer |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| AGPL v3 by default — keep the commons open |  | ar es fr id pt zh | domain/policy.ts |
+| About |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/AboutPage.svelte |
+| About Social Production |  | ar es fr id pt ru zh | features/about/AboutPage.svelte |
+| About private proposals |  | ar es fr id pt zh | features/projects/detail/PostedWhere.svelte |
+| About you |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte, features/settings/ProfileSettings.svelte |
+| About {title} | `{title}` | ar es fr id pt zh | components/values/ValueCard.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/PublicChatView.svelte |
+| Accent |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Accept |  | ar es fr id pt ru zh | components/calls/CallControls.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
+| Accept a gift |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Accept follower |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte |
+| Accepted |  | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
+| Access |  | ar es fr id pt ru zh | domain/plans.ts, features/projects/phases/activitiesState.svelte.ts |
+| Access and requests appropriate? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Account |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte, features/settings/AccountSettings.svelte, features/settings/SettingsPage.svelte |
+| Account mode |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Account name, BSB and account number (or IBAN) |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| Accounts that act like bots get marked by members and lose their vote until a review. |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Achievable |  | ar es fr id pt ru zh | domain/plans.ts |
+| Action · merge needed |  | ar es fr id pt zh | domain/railKicker.ts |
+| Active |  | ar es fr id pt ru zh | domain/history.ts |
+| Activities |  | ar es fr id pt ru zh | components/rail/RailHistory.svelte, features/projects/phases/ActivityPhase.svelte |
+| Activities and events you join show up here. |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Activity |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, components/shell/Topbar.svelte, features/projects/distribution/ProducedAddDock.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/software/CodeAddDock.svelte |
+| Activity here is for direct mutual use only. Do not charge fees, sell outputs, gate participation with money, or use this to earn income. |  | ar es fr id pt zh | domain/policy.ts |
+| Activity title |  | ar es fr id pt ru zh | components/activities/ActivityWhenStep.svelte |
+| Activity, event and request times show in it, and you type them in it. |  | ar es fr id pt ru zh | features/settings/TimezoneSetting.svelte |
+| Add |  | ar es fr id pt ru zh | components/governance/AddMenu.svelte, components/messages/GroupAddPeople.svelte, features/assets/HoldingInsurance.svelte, features/projects/assets/AssetsTab.svelte, features/projects/scopes/ScopeWhoDecides.svelte, features/settings/ProfileSettings.svelte, features/settings/RegionalSettings.svelte |
+| Add a comment |  | ar es fr id pt ru zh | components/discussion/CommentComposer.svelte, components/discussion/DiscussionPanel.svelte, features/feedback/FeedbackItemPage.svelte |
+| Add a cover |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte |
+| Add a file |  | ar es fr id pt ru zh | components/chat/AttachButtons.svelte |
+| Add a location |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| Add a location for the event plan. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Add a meeting link |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte |
+| Add a photo |  | ar es fr id pt ru zh | components/chat/AttachButtons.svelte, features/projects/distribution/BatchSheet.svelte |
+| Add a place later. Until then it is not on the map. |  | ar es fr id pt ru zh | components/create/LocationIntent.svelte |
+| Add a plan |  | ar es fr id pt ru zh | features/projects/phases/PlanPhase.svelte |
+| Add a plan description. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Add a plan title. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Add a plan when you are ready to propose how this should work. |  | ar es fr id pt ru zh | features/projects/phases/PlanPhase.svelte |
+| Add a purchaser |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Add a reason before starting the vote. |  | ar es fr id pt zh | components/governance/PhaseMoveSheet.svelte |
+| Add a role |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Add a short summary to continue. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Add a title and details before sending the request. |  | ar es fr id pt ru zh | features/projects/requests/serviceRequestsState.svelte.ts |
+| Add a title to continue. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Add a value, for example: should make use of unused space |  | ar es fr id pt ru zh | components/values/AddValueSheet.svelte |
+| Add activity |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, features/projects/software/CodeAddDock.svelte |
+| Add any you have. Donate shows each one, and money goes straight to your own account. |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| Add at least one role (for example, Driver). |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| Add at least one stage with both a title and details. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Add both a start and a finish time, or neither. |  | ar es fr id pt ru zh | features/projects/requests/serviceRequestsState.svelte.ts |
+| Add both the PR ID and the pull request URL to continue. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Add feedback |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackPage.svelte |
+| Add item |  | ar es fr id pt zh | components/RoundPlusButton.svelte |
+| Add one primary channel or community tag. |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte |
+| Add payment options |  | ar es fr id pt ru zh | features/assets/HoldingPay.svelte |
+| Add people |  | ar es fr id pt ru zh | components/create/InviteList.svelte, components/messages/GroupAddPeople.svelte |
+| Add photos |  | ar es fr id pt ru zh | components/discussion/CommentComposer.svelte, components/photos/PhotoField.svelte |
+| Add plan |  | ar es fr id pt ru zh | features/projects/phases/PlanPhase.svelte |
+| Add stage |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| Add the clauses to its rules or constitution, including where assets go on winding up. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Add the clauses to the CIO constitution or the CIC articles alongside the asset lock. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Add the clauses to the statutes, including the Vermögensbindung on dissolution. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Add the first value this phase should be judged against. |  | ar es fr id pt ru zh | features/projects/phases/ValuePhase.svelte |
+| Add the replacement repository URL to continue. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Add to phone calendar |  | ar es fr id pt zh | components/calendar/CalendarItem.svelte |
+| Add up to {n} photos. | `{n}` | ar es fr id pt zh | components/photos/photoPicks.ts |
+| Add value |  | ar es fr id pt ru zh | components/values/AddValueSheet.svelte, features/projects/phases/ValuePhase.svelte |
+| Add value proposal |  | ar es fr id pt ru zh | features/projects/phases/ValuePhase.svelte |
+| Add what was made |  | ar es fr id pt zh | features/projects/distribution/ProducedAddDock.svelte |
+| Add your home area |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Add your home area to see whether a holding body covers it. |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Added by |  | ar es fr id pt ru zh | components/values/ValueCard.svelte |
+| Added by {name} | `{name}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Adding a public channel or community makes it public when the vote passes. It can then use the network's public means of production. Public proposals can't go back to private. |  | ar es fr id pt zh | features/projects/detail/WhereShared.svelte |
+| Address other people use |  | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Address other people use, e.g. http://203.0.113.5:8787 |  | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Adjust |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
+| Adjust cover |  | ar es fr id pt ru zh | components/overlay/ImageCropper.svelte |
+| Adjust image |  | ar es fr id pt ru zh | components/overlay/ImageCropper.svelte |
+| Adjust picture |  | ar es fr id pt ru zh | components/overlay/ImageCropper.svelte, features/projects/scopes/ScopeSheetArt.svelte |
+| Advance to {phase} | `{phase}` | ar es fr id pt ru zh | domain/activityRailHistory.ts, domain/history.ts, features/projects/phases/PhaseChangeSection.svelte |
+| Advance to {phase}? | `{phase}` | ar es fr id pt ru zh | domain/activityRail.ts |
+| Advance unlocks after this project gets a Support signal. |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Adverts, scams, the same thing posted again and again, or an account run by a bot. |  | ar es fr id pt zh | components/moderation/ReportComposer.svelte |
+| After you use it |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Agreed |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte |
+| Agreement |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| All |  | ar es fr id pt ru zh | components/rail/RailHistory.svelte, domain/feedTypes.ts, features/feedback/FeedbackPage.svelte, features/map/panelState.svelte.ts, features/projects/feed/ProfileFeed.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| All day |  | ar es fr id pt zh | components/calendar/CalendarItem.svelte, components/calendar/DayCard.svelte |
+| All given out |  | ar es fr id pt ru zh | features/projects/distribution/StockRow.svelte |
+| All optional. Shown once the network approves the body. You and any purchaser can change them later on its page. |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| All payment details together fit in 500 characters. |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| All time |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/map/panelState.svelte.ts |
+| All types |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| All words are real, but they are not a valid phrase — check their order. |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| Allow message requests when no slot is listed |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Allow microphone |  | ar es fr id pt ru zh | features/calls/MicPrimer.svelte |
+| Allow off-schedule requests |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again. |  | ar es fr id pt ru zh | features/calls/MicPrimer.svelte |
+| Allow your microphone for calls |  | ar es fr id pt ru zh | features/calls/MicPrimer.svelte |
+| Almost everything people need reaches them as a commodity: something made to be sold. Social Production is a tool for making things the other way, because they are useful, and for organising that on purpose and at scale. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Alongside projects there are events, requests (for one-off help with a time and roles), services that people can request, and channels and communities for discussion. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Already a full member. |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust. |  | ar es fr id pt ru zh | features/network/PushRelays.svelte |
+| Always-on computers, different people |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Amount |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, features/projects/distribution/BatchSheet.svelte |
+| Amount ({currency}) | `{currency}` | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| An active link already exists between these records. |  | ar es fr id pt ru zh | features/projects/detail/linksState.svelte.ts |
+| An early test network, so expect resets. Start something and tell us what breaks. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| An end time is required. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| An event was shared with you. |  | ar es fr id pt zh | domain/share.ts |
+| An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Android |  | ar es fr id pt zh | features/about/getTheApp.ts |
+| Another payment page |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| Another project |  | ar es fr id pt zh | services/links.ts |
+| Answer |  | ar es fr id pt ru zh | components/plans/PlanReviewSummary.svelte |
+| Any |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Any group |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| Any member of the network may enforce these rules. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Any status |  | ar es fr id pt zh | domain/assetTable.ts |
+| Any time |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Anyone can find it, join and vote |  | ar es fr id pt zh | features/projects/detail/PostedWhere.svelte |
+| Anyone can put themselves forward. |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| Anyone can report a post, project, comment or message. Everyone can vote on the report, with a quorum sized from the people involved (its members, commenters and those who signalled on it) and a yes share of at least 66%, higher for older or popular items. Serious harm can be hidden quickly while the vote runs, behind a warning you can choose to look past. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Anyone can report a post. Members vote on whether it stays. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Anyone can volunteer. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Anyone can volunteer. A seat needs votes from {n} people and 66% yes. | `{n}` | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Anyone can volunteer. The first ones are seated straight away. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Anyone can vote on #platform projects |  | ar es fr id pt ru zh | components/governance/VoteDecisionBody.svelte, features/projects/scopes/ScopeHeader.svelte |
+| Anyone still waiting for {item} when it runs out moves onto this one’s list. | `{item}` | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again. |  | ar es fr id pt zh | features/projects/detail/ProposeEditSheet.svelte |
+| Anyone with a phone camera can scan it. Without the app, it opens your profile on the website. |  | ar es fr id pt ru zh | features/settings/qr/MyCode.svelte |
+| Appearance |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte, features/settings/SettingsPage.svelte |
+| Apple silicon (M1 or later). |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| Applied. The network is voting on this computer. |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Apply |  | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte, features/network/PushRelayApply.svelte |
+| Apply here |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Approach |  | ar es fr id pt ru zh | domain/plans.ts |
+| Approval |  | ar es fr id pt zh | features/projects/software/SoftwarePanel.svelte |
+| Approval needs {n} of {members} to vote, and at least 66% Yes. | `{members}` `{n}` | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Approve |  | ar es fr id pt zh | components/links/LinkVoteCard.svelte |
+| Approve a fund |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Approve followers who need your permission before they can see personal content. |  | ar es fr id pt ru zh | features/people/FollowRequests.svelte |
+| Approve “{title}”? | `{title}` | ar es fr id pt ru zh | domain/activityRail.ts |
+| Approved |  | ar es fr id pt ru zh | components/assets/StandingDot.svelte, domain/history.ts, domain/plans.ts, features/assets/HoldingBodiesTab.svelte |
+| Approved holding body |  | ar es fr id pt ru zh | components/assets/StandingDot.svelte |
+| Approved on this side. |  | ar es fr id pt ru zh | domain/links.ts |
+| Area |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte |
+| Ask a delivery service |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Ask for a re-review |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Ask for help with roles and schedule |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Ask for one |  | ar es fr id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte, features/projects/distribution/ProducedFact.svelte |
+| Ask someone (optional) |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Ask the members for something; whoever plans it starts a chat with you. |  | ar es fr id pt ru zh | features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |
+| Ask this device once |  | ar es fr id pt ru zh | components/settings/PlaceSearchField.svelte |
+| Asked |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Asked by |  | ar es fr id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
+| Assess |  | ar es fr id pt ru zh | components/plans/PlanCard.svelte, features/shell/RightRailPanel.svelte |
+| Assess and approve this plan |  | ar es fr id pt ru zh | domain/activityRail.ts |
+| Asset decision |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Assets are held for the network and never sold, rented out or used as security. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| At least 66% of the network supports it. Funds and commons items can be tied to it. |  | ar es fr id pt ru zh | features/assets/HoldingBodiesTab.svelte |
+| At the Vereinsregister of your local Amtsgericht, through a notary. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| At {total} it waits for purchase: {holder} buys it and posts the receipt. | `{holder}` `{total}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Audience |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
+| Australia |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Automatic |  | ar es fr id pt zh | features/projects/detail/LinksOnMap.svelte |
+| Avg {n} | `{n}` | ar es fr id pt zh | components/plans/PlanCard.svelte |
+| Awaiting a merge-capable member to record the merge ID and merge link. |  | ar es fr id pt ru zh | domain/software.ts |
+| Awaiting approval before anyone can record a merge. |  | ar es fr id pt ru zh | domain/software.ts |
+| Awaiting confirmation that the recorded merge matches this pull request. |  | ar es fr id pt ru zh | domain/software.ts |
+| Back |  | ar es fr id pt ru zh | components/BackButton.svelte, components/assets/DonateSheet.svelte, components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/plans/PlanSheet.svelte, components/plans/PlanWizardShell.svelte, features/calendar/CalendarPage.svelte, features/messages/NewGroupName.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte |
+| Back to chats |  | ar es fr id pt ru zh | features/messages/ChatHeader.svelte, features/messages/DraftChatView.svelte, features/messages/PublicChatView.svelte |
+| Back to the app |  | ar es fr id pt ru zh | features/calls/CallHost.svelte |
+| Back to the chat |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| Back with its group |  | ar es fr id pt ru zh | domain/handOver.ts |
+| Background |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Bank details |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| Bank transfer |  | ar es fr id pt ru zh | components/assets/DonatePay.svelte, domain/payOptions.ts |
+| Basics |  | ar es fr id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts, features/projects/scopes/CreateScope.svelte |
+| Become a full member |  | ar es fr id pt ru zh | features/people/ProfileView.svelte |
+| Before you join |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Benkler’s account of production by many contributors, outside firms and markets. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Bio |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| Block |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| Block {name} | `{name}` | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Block {name}? | `{name}` | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| Blocked PR: {id} | `{id}` | ar es fr id pt zh | features/projects/software/SoftwareWizard.svelte |
+| Blocked people |  | ar es fr id pt ru zh | features/settings/BlockedSettings.svelte, features/settings/SettingsPage.svelte |
+| Blocked {date} | `{date}` | ar es fr id pt ru zh | features/settings/BlockedSettings.svelte |
+| Booked |  | ar es fr id pt ru zh | domain/assets.ts, domain/loans.ts |
+| Bootstrap and relay servers |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Borrow |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Borrow from the commons |  | ar es fr id pt ru zh | domain/assetVotes.ts, features/projects/assets/RequestAssetSheet.svelte |
+| Bot |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Bot marks |  | ar es fr id pt zh | features/people/TrustSheets.svelte |
+| Bot review open |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Both sides vote on the request |  | ar es fr id pt ru zh | domain/handOver.ts |
+| Bought by a fund |  | ar es fr id pt zh | domain/linkWeb.ts, features/map/LinksFilters.svelte |
+| Bringing your history from the network. This can take a few minutes… |  | ar es fr id pt zh | features/account/ProgressSteps.svelte |
+| Broken? |  | ar es fr id pt zh | domain/assetTable.ts, domain/assets.ts |
+| Browse a group |  | ar es fr id pt zh | features/projects/assets/RequestAssetSheet.svelte |
+| Browser accounts on the seed |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Bug |  | ar es fr id pt ru zh | components/feedback/FeedbackCard.svelte, components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackItemPage.svelte |
+| Bugs |  | ar es fr id pt ru zh | features/feedback/FeedbackPage.svelte |
+| Build it together: plan work sessions, open pull requests and merge them. |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Build or produce something new — e.g. construction, materials, tools, or software from scratch. |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Build or produce something new. Makes this a project. |  | ar es fr id pt ru zh | domain/plans.ts |
+| Buttons, links and highlights. Each one stays readable in light and dark. |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Buying |  | ar es fr id pt ru zh | domain/assets.ts |
+| By quantity |  | ar es fr id pt zh | features/projects/assets/RecordGiftSheet.svelte |
+| Calendar + direct |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Calendar and direct |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Calendar booking |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Calendar only |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Calendar requests require a start and finish time |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Call |  | ar es fr id pt zh | features/calls/CallHost.svelte, features/messages/ChatAboutPage.svelte |
+| Call declined |  | ar es fr id pt ru zh | components/chat/chatFormat.ts, domain/calls.ts |
+| Call ended |  | ar es fr id pt ru zh | domain/calls.ts |
+| Call {name} | `{name}` | ar es fr id pt ru zh | features/messages/ChatHeader.svelte |
+| Camera access was refused. Allow it in your browser's settings, or read a code from a photo. |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| Can vouch for people and mark bots. |  | ar es fr id pt ru zh | components/people/standing.ts |
+| Can't connect right now |  | ar es fr id pt ru zh | components/loading/ConnectionError.svelte |
+| Can't use the network's public means of production. Make it public from ⋯ › Propose edit. |  | ar es fr id pt zh | features/projects/detail/PrivateRow.svelte |
+| Canada |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Cancel |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/messages/GroupInfoSheet.svelte, components/overlay/ConfirmDialog.svelte, components/overlay/ImageCropper.svelte, components/values/AddValueSheet.svelte, features/account/ProgressSteps.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/feedback/FeedbackItemPage.svelte, features/people/BlockSheet.svelte, features/projects/distribution/TakeDialog.svelte, features/projects/requests/RequestComposer.svelte, features/projects/requests/RequestSettingsSheet.svelte, features/search/SearchOverlay.svelte, features/settings/link/LinkConfirm.svelte |
+| Cancel edit |  | ar es fr id pt zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte |
+| Cancel follow request to {name} | `{name}` | ar es fr id pt ru zh | features/people/FollowButton.svelte |
+| Cancel reply |  | ar es fr id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte |
+| Cancel request |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| Cancelled |  | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
+| Candidates |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Change |  | ar es fr id pt ru zh | features/assets/HoldingInsurance.svelte, features/projects/distribution/BatchSheet.svelte |
+| Change cover |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSheetArt.svelte |
+| Change cover photo |  | ar es fr id pt zh | components/people/ProfileHero.svelte |
+| Change distance |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Change payment options |  | ar es fr id pt ru zh | features/assets/HoldingPay.svelte |
+| Change phase |  | ar es fr id pt zh | components/governance/PhaseMenu.svelte |
+| Change photo |  | ar es fr id pt ru zh | components/messages/GroupFace.svelte, features/projects/distribution/BatchSheet.svelte, features/settings/ProfileSettings.svelte |
+| Change picture |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
+| Change profile photo |  | ar es fr id pt ru zh | components/people/ProfileHero.svelte, features/people/EditProfileSheet.svelte, features/settings/ProfileSettings.svelte |
+| Change the words, remove photos or add more. It will show as edited. |  | ar es fr id pt zh | features/projects/discussions/EditSpace.svelte |
+| Change your stance |  | ar es fr id pt ru zh | components/StanceChip.svelte |
+| Changed |  | ar es fr id pt ru zh | components/overlay/EditSheet.svelte |
+| Changes the size of all text in the app, feed cards included. |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Channel |  | ar es fr id pt ru zh | components/cards/tagLinks.ts, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/search.ts, features/projects/create/createState.svelte.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte, features/shell/createLinks.ts |
+| Channel handle |  | ar es fr id pt zh | features/projects/scopes/CreateScope.svelte |
+| Channel name |  | ar es fr id pt zh | features/projects/scopes/CreateScope.svelte |
+| Channel or community tag |  | ar es fr id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
+| Channels |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte, features/projects/create/CreateProject.svelte, features/projects/help/CreateHelpRequest.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Channels & communities |  | ar es fr id pt zh | components/overlay/ScopeSheet.svelte |
+| Channels and communities |  | ar es fr id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
+| Channels to explore |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| Channels, communities, projects, usernames... |  | ar es fr id pt ru zh | features/search/SearchPage.svelte |
+| Charitable incorporated organisation |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Charity no. 1201234 |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Chat |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte, components/cards/CommentActivityCard.svelte, domain/notifications.ts |
+| Chat info |  | ar es fr id pt ru zh | features/messages/ChatMenus.svelte |
+| Chat menu |  | ar es fr id pt ru zh | features/messages/ChatHeader.svelte |
+| Check and create |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Check and publish |  | ar es fr id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
+| Check it, then send it to a vote |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Check receipt |  | ar es fr id pt ru zh | domain/assets.ts |
+| Check the commit, then confirm. |  | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte |
+| Check the spelling or try fewer words. |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Check your connection, then reload the page. |  | ar es fr id pt ru zh | routes/+error.svelte |
+| Check your internet connection. We'll keep trying in the background. |  | ar es fr id pt ru zh | components/loading/ConnectionError.svelte |
+| Check your phrase |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Checking the code… |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Chip in for {title}! | `{title}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Choose a date. |  | ar es fr id pt ru zh | domain/eventSchedule.ts |
+| Choose a different request setup before adding a reason or starting a vote. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Choose a different request setup to unlock the reason field. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Choose a finish time. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Choose a physical or online location before publishing. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| Choose a place |  | ar es fr id pt ru zh | features/map/MapResults.svelte, features/projects/feed/HomeFeedEmpty.svelte |
+| Choose a place or use your location to see what's near. |  | ar es fr id pt zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Choose a place to see what is near it |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Choose a project member to continue. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Choose a start and end date. |  | ar es fr id pt ru zh | domain/eventSchedule.ts |
+| Choose a start and finish time. |  | ar es fr id pt ru zh | domain/eventSchedule.ts |
+| Choose a start time. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Choose another |  | ar es fr id pt ru zh | components/overlay/ImageCropper.svelte |
+| Choose at least one channel or community tag. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| Choose both the start date and end date. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Choose one |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| Choose one private community. |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte, services/events.ts |
+| Choose personal audience |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Choose physical or online |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| Choose public feed scope |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Choose the event date. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Choose the primary project or production site. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Choose valid start and finish times. |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Choose which activity shows up in your notifications. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Chosen |  | ar es fr id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
+| Clarity |  | ar es fr id pt ru zh | domain/plans.ts |
+| Clear |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte, features/search/SearchOverlay.svelte |
+| Clear all |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| Clear bot mark |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Clear filters |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
+| Clear place |  | ar es fr id pt ru zh | features/projects/feed/RegionControls.svelte |
+| Clear what and why? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Cleared |  | ar es fr id pt ru zh | components/rail/RailCleared.svelte |
+| Close |  | ar es fr id pt ru zh | components/calls/CallControls.svelte, components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/messages/GroupInfoSheet.svelte, components/moderation/ReportMenu.svelte, components/overlay/OverlaySheet.svelte, components/plans/PlanWizardShell.svelte, components/shell/CreateFab.svelte, features/map/LinksLayer.svelte, features/map/MapPeek.svelte, features/map/MapSpot.svelte, features/settings/qr/QrPanel.svelte |
+| Close create menu |  | ar es fr id pt ru zh | components/shell/CreateFab.svelte |
+| Close event |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Close menu |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/members/MemberRow.svelte |
+| Close photo |  | ar es fr id pt ru zh | components/overlay/PhotoViewer.svelte |
+| Close project |  | ar es fr id pt ru zh | domain/history.ts, features/projects/phases/PhaseChangeSection.svelte |
+| Close side panels |  | ar es fr id pt ru zh | features/shell/AppShell.svelte |
+| Closed |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Closes your account for good. Here is exactly what goes and what stays. |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Closes {date} | `{date}` | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Code |  | ar es fr id pt ru zh | features/projects/phases/ActivityPhase.svelte |
+| Code in a public repository, under AGPL v3. |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Collaborative |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
+| Collaborative: all members vote on changes |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Collaborative: all members vote on changes. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members). | `{percent}` | ar es fr id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Collect {name} | `{name}` | ar es fr id pt zh | domain/myCalendar.ts |
+| Coming up |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Comment |  | ar es fr id pt ru zh | features/shell/ShareHost.svelte |
+| Comment deleted |  | ar es fr id pt zh | components/discussion/DiscussionComment.svelte |
+| Comments |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionActions.svelte, features/projects/feed/ProfileFeed.svelte, features/settings/NotificationSettings.svelte |
+| Commit {id} | `{id}` | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte |
+| Committed activity |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Commons |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte, components/shell/LeftRail.svelte, components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, domain/assetVotes.ts, features/assets/AssetsPage.svelte, features/assets/ManagersTab.svelte |
+| Commons given or used up |  | ar es fr id pt zh | domain/linkWeb.ts |
+| Commons lent |  | ar es fr id pt zh | domain/linkWeb.ts |
+| Commons management |  | ar es fr id pt ru zh | domain/plans.ts, features/assets/AssetsPage.svelte, features/assets/HoldingBodyPage.svelte |
+| Commons management project |  | ar es fr id pt ru zh | features/assets/HoldingMoney.svelte, features/assets/NetworkAssetsTab.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Commons · overdue |  | ar es fr id pt zh | domain/myCalendar.ts |
+| Commons · pick up |  | ar es fr id pt zh | domain/myCalendar.ts |
+| Commons · return by |  | ar es fr id pt zh | domain/myCalendar.ts |
+| Commons-based peer production |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Communities |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Community |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte, components/cards/tagLinks.ts, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/search.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte, features/shell/createLinks.ts |
+| Community agreement |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| Community average: {average}/10 | `{average}` | ar es fr id pt zh | components/values/ValueCard.svelte |
+| Community handle |  | ar es fr id pt zh | features/projects/scopes/CreateScope.svelte |
+| Community name |  | ar es fr id pt zh | features/projects/scopes/CreateScope.svelte |
+| Communization |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Complete |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Completed |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Completion pending |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Confirm |  | ar es fr id pt ru zh | components/overlay/ConfirmDialog.svelte, features/settings/DeviceSettings.svelte |
+| Confirm a hand-over |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Confirm a purchase |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Confirm execution is complete and ready for final closure. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Confirm merge |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Confirm there, and this device signs in. |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte |
+| Confirm with your passkey when your device asks… |  | ar es fr id pt zh | features/account/ProgressSteps.svelte |
+| Confirm: {what} | `{what}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Confirmation |  | ar es fr id pt zh | features/projects/software/SoftwarePanel.svelte |
+| Connecting… |  | ar es fr id pt ru zh | domain/calls.ts, features/settings/link/LinkDevicePage.svelte |
+| Constitution |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| Constitution (link) |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Content |  | ar es fr id pt ru zh | components/shell/CreateFab.svelte |
+| Continue |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, features/projects/phases/PlanPhase.svelte, features/settings/link/LinkApprove.svelte |
+| Continues the work of |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Control |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
+| Convert |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| Convert to a new proposal |  | ar es fr id pt ru zh | domain/history.ts, domain/voteSheet.ts, features/projects/phases/PhaseChangeSection.svelte |
+| Converted |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Coordination space around shared activity |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Coordination through traces left in a shared environment, from termites to wikis. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Copied |  | ar es fr id pt ru zh | components/assets/DonatePay.svelte, components/overlay/ShareActions.svelte, features/feedback/FeedbackItemPage.svelte, features/map/DirectionsSheet.svelte |
+| Copied all 24 words |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Copied! |  | ar es fr id pt ru zh | components/CopyKey.svelte |
+| Copies |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Copy |  | ar es fr id pt ru zh | components/assets/DonatePay.svelte, components/chat/BubbleMenu.svelte, features/projects/scopes/CommunityInvitePanel.svelte |
+| Copy a link to this activity |  | ar es fr id pt ru zh | components/activities/ActivityCard.svelte |
+| Copy address |  | ar es fr id pt ru zh | features/map/DirectionsSheet.svelte |
+| Copy all 24 words |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Copy failed |  | ar es fr id pt ru zh | components/cards/FeedActions.svelte, components/overlay/ShareActions.svelte |
+| Copy link |  | ar es fr id pt ru zh | components/moderation/ReportMenu.svelte, components/overlay/ShareActions.svelte, features/projects/detail/DockMore.svelte |
+| Copy my key |  | ar es fr id pt zh | components/CopyKey.svelte |
+| Copy the value manually from the field below. |  | ar es fr id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Copy this device's key |  | ar es fr id pt zh | features/settings/DeviceSettings.svelte |
+| Corp. no. 1234567-8 |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Costs |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Could not add them. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Could not ask for a re-review. |  | ar es fr id pt zh | features/people/trustState.svelte.ts |
+| Could not change that. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Could not copy that message |  | ar es fr id pt zh | components/chat/chatFormat.ts |
+| Could not copy the link |  | ar es fr id pt ru zh | components/moderation/ReportMenu.svelte |
+| Could not crop the image. |  | ar es fr id pt zh | components/overlay/cropMath.ts |
+| Could not deactivate this account. |  | ar es fr id pt zh | features/settings/AccountSettings.svelte |
+| Could not delete that message |  | ar es fr id pt ru zh | components/chat/chatState.svelte.ts |
+| Could not edit message |  | ar es fr id pt ru zh | components/chat/chatState.svelte.ts |
+| Could not find {place} on the map | `{place}` | ar es fr id pt ru zh | features/map/MapPanel.svelte |
+| Could not leave the group. |  | ar es fr id pt ru zh | features/messages/ChatMenus.svelte |
+| Could not leave. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Could not load channels and communities. |  | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| Could not load feedback right now. |  | ar es fr id pt ru zh | features/feedback/feedbackState.svelte.ts |
+| Could not load image. |  | ar es fr id pt zh | components/chat/attachmentLimits.ts |
+| Could not load map markers |  | ar es fr id pt ru zh | features/map/markerLoader.ts |
+| Could not load this feedback. |  | ar es fr id pt zh | features/feedback/feedbackItemState.svelte.ts |
+| Could not make the image. |  | ar es fr id pt zh | features/projects/qrcard/formats.ts |
+| Could not post the comment. |  | ar es fr id pt zh | features/feedback/feedbackItemState.svelte.ts |
+| Could not process image. |  | ar es fr id pt ru zh | components/chat/attachmentLimits.ts, components/chat/composerFiles.svelte.ts, components/photos/photoPicks.ts |
+| Could not read image file. |  | ar es fr id pt zh | components/chat/attachmentLimits.ts |
+| Could not record that vote. |  | ar es fr id pt zh | features/people/trustState.svelte.ts |
+| Could not remove them. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Could not rename it. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Could not save it. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Could not search places right now. |  | ar es fr id pt zh | services/locations.ts |
+| Could not search right now. |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Could not submit feedback. |  | ar es fr id pt zh | features/feedback/feedbackState.svelte.ts |
+| Could not update follow request. Reload and try again. |  | ar es fr id pt ru zh | features/people/followState.svelte.ts |
+| Could not update follow status. Reload and try again. |  | ar es fr id pt ru zh | features/people/followState.svelte.ts |
+| Could not update that stance. |  | ar es fr id pt zh | features/people/trustState.svelte.ts |
+| Could not update the chat |  | ar es fr id pt ru zh | features/messages/ChatMenus.svelte |
+| Could not update the pin |  | ar es fr id pt ru zh | components/chat/chatState.svelte.ts |
+| Couldn't find your location. Check location access, or move the map yourself. |  | ar es fr id pt ru zh | components/location/PinOnMapSheet.svelte |
+| Couldn’t share it as a post. |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Counted |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| Country |  | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte |
+| Country or region codes, comma separated: "AU" for all of Australia, "AU-VIC" for Victoria. |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Cover |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Cover image |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
+| Cover photo |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte |
+| Cover photo: {name} | `{name}` | ar es fr id pt zh | components/people/ProfileHero.svelte |
+| Covers the 3 who asked, weekly. |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Create |  | ar es fr id pt ru zh | components/shell/CreateFab.svelte, components/shell/MobileBottomNav.svelte |
+| Create a channel or a community |  | ar es fr id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
+| Create account |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Create activity |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| Create channel |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Create community |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Create group |  | ar es fr id pt ru zh | features/messages/NewGroupName.svelte |
+| Create session |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| Create thread |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte |
+| Created by |  | ar es fr id pt ru zh | features/projects/discussions/ThreadOverview.svelte |
+| Created with the network |  | ar es fr id pt zh | features/projects/detail/ContextPanel.svelte |
+| Creating the group… |  | ar es fr id pt ru zh | features/messages/NewGroupName.svelte |
+| Creating... |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte |
+| Creating… |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| Current location |  | ar es fr id pt ru zh | domain/defaultLocation.ts, services/locations.ts |
+| Current mode: |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Current only |  | ar es fr id pt zh | features/map/LinksFilters.svelte |
+| Current phase |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Current selection: |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Current support signals |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Current: {yes} yes · {no} no · {total} total | `{no}` `{total}` `{yes}` | ar es fr id pt zh | domain/moderation.ts |
+| Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Custom date range |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/MapPanel.svelte |
+| Custom range |  | ar es fr id pt ru zh | features/map/panelState.svelte.ts |
+| Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone. |  | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| Dark |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/AppearanceSettings.svelte |
+| Date |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/help/CreateHelpRequest.svelte |
+| Date range |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| Dates |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Day |  | ar es fr id pt zh | components/create/MeetupSchedule.svelte |
+| Deactivate any time; your name stops showing and nobody can act as you. |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Deactivated |  | ar es fr id pt ru zh | components/people/standing.ts |
+| Deadline |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Decide how outputs reach the people who need them. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Decide later |  | ar es fr id pt ru zh | features/projects/create/createState.svelte.ts |
+| Decide who can access the service and under what conditions. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Decided |  | ar es fr id pt ru zh | components/governance/HistoryTab.svelte |
+| Decisions |  | ar es fr id pt ru zh | features/about/aboutContent.ts, features/projects/phases/ClosedSummary.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| Decisions that need your vote show up here. Once you vote, they move to History. |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Decline |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte, components/calls/CallControls.svelte, components/cards/NotificationCard.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
+| Declined |  | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
+| Default location |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| Define how the service will operate day to day. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Define what this project should achieve and how strongly members care about each value. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Delete |  | ar es fr id pt ru zh | components/chat/BubbleMenu.svelte, components/chat/ChatPanel.svelte, features/messages/ChatMenus.svelte, features/projects/discussions/DiscussionPage.svelte |
+| Delete account |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Delete at {n} votes cast | `{n}` | ar es fr id pt ru zh | domain/moderation.ts |
+| Delete chat |  | ar es fr id pt ru zh | features/messages/ChatMenus.svelte |
+| Delete comment |  | ar es fr id pt zh | components/discussion/DiscussionComment.svelte |
+| Delete post |  | ar es fr id pt zh | features/projects/discussions/PostHeader.svelte |
+| Delete this comment? |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| Delete this message? |  | ar es fr id pt ru zh | components/chat/ChatPanel.svelte |
+| Delete this post? |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| Delete this thread? |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| Delete thread |  | ar es fr id pt zh | features/projects/discussions/ThreadOverview.svelte |
+| Delete your account |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Deleted |  | ar es fr id pt zh | components/discussion/DiscussionComment.svelte |
+| Deleted message |  | ar es fr id pt ru zh | components/chat/chatState.svelte.ts |
+| Deleting… |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Deliver to other projects |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Delivered |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte, features/projects/distribution/StockRow.svelte |
+| Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked. |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Delivery |  | ar es fr id pt ru zh | domain/assets.ts |
+| Delivery of {what} | `{what}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Delivery service |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Derivative work stays open source instead of becoming proprietary. |  | ar es fr id pt zh | domain/policy.ts |
+| Describe the one-off help needed. |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| Describe what happened, what you expected, or how the platform could improve. |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
+| Describe what you need so they can review the request and reply. |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| Description |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/moderation/ReportMenu.svelte, components/overlay/EditSheet.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateEvent.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| Description is required. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| Desktop apps are unsigned previews, so your computer may warn before opening them. |  | ar es fr id pt ru zh | features/about/GetTheApp.svelte |
+| Details |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte, components/loading/ConnectionError.svelte, features/assets/HoldingBodyPage.svelte |
+| Device location (GPS) |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| Device paired. |  | ar es fr id pt zh | features/settings/DeviceSettings.svelte |
+| Devices |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte, features/settings/SettingsPage.svelte |
+| Did a blocked pull request prompt this? |  | ar es fr id pt zh | features/projects/software/SoftwareWizard.svelte |
+| Did it arrive? {what} | `{what}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Did not pass |  | ar es fr id pt ru zh | domain/activityRailHistory.ts |
+| Didn't happen |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Didn't pass |  | ar es fr id pt zh | components/governance/DecisionHistoryCard.svelte |
+| Direct message |  | ar es fr id pt ru zh | features/messages/inboxState.svelte.ts |
+| Direct messages, group chats, and the same project or event chat rooms you already use elsewhere. |  | ar es fr id pt ru zh | features/messages/MessagesPage.svelte |
+| Direct only |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Direct requests |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Direct use only |  | ar es fr id pt ru zh | components/create/PolicyNotice.svelte |
+| Direct use only: nothing here is sold |  | ar es fr id pt ru zh | components/create/PolicyNotice.svelte |
+| Direct-use policy |  | ar es fr id pt ru zh | components/create/PolicyNotice.svelte |
+| Directions |  | ar es fr id pt ru zh | features/map/DirectionsSheet.svelte, features/map/MapPeek.svelte |
+| Disabled |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Discard |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte |
+| Discard this draft? |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte |
+| Discord |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Discover |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Dismiss |  | ar es fr id pt ru zh | features/shell/AuthActionNotice.svelte |
+| Dismiss activity card |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Dismiss request card |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Dismiss vote card |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Dismissed |  | ar es fr id pt ru zh | domain/moderation.ts |
+| Display timezone |  | ar es fr id pt ru zh | features/settings/TimezoneSetting.svelte |
+| Dispute |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte |
+| Distance |  | ar es fr id pt ru zh | components/map/RadiusChips.svelte, components/map/RadiusCombobox.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte, features/settings/RegionalSettings.svelte |
+| Distance in km |  | ar es fr id pt ru zh | components/settings/DistanceChoice.svelte |
+| Distribution |  | ar es fr id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
+| Distribution methods |  | ar es fr id pt ru zh | components/plans/ShareRuleStep.svelte |
+| Distribution plan |  | ar es fr id pt ru zh | domain/activityForm.ts, domain/history.ts |
+| Does this plan meet the need? Your vote is final. |  | ar es fr id pt ru zh | components/plans/PlanReviewSummary.svelte |
+| Donate |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundLine.svelte, features/projects/detail/DetailFund.svelte |
+| Donate {amount} | `{amount}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Done |  | ar es fr id pt ru zh | components/map/RadiusCombobox.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
+| Donors see these once the network approves this body. |  | ar es fr id pt ru zh | features/assets/HoldingPay.svelte |
+| Donor’s username (empty for a private donor) |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| Download |  | ar es fr id pt ru zh | features/about/GetTheApp.svelte |
+| Download QR card |  | ar es fr id pt ru zh | features/projects/detail/LinksTab.svelte |
+| Download a QR card |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Download as SVG instead |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Download {file} | `{file}` | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Drag to move · pinch to zoom |  | ar es fr id pt ru zh | components/overlay/ImageCropper.svelte |
+| Drag to reorder |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| Drag to turn the map, tap to face north |  | ar es fr id pt ru zh | maps/load.ts |
+| Drawing the card… |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Drawing your code… |  | ar es fr id pt ru zh | features/settings/qr/MyCode.svelte |
+| Due back when the event ends. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| EIN 12-3456789 |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Each app install has its own key. Pair it with your main account so people see one person. |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Each batch is its own item. Tap one to see its list. |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Each batch names a project it goes to, such as a warehouse, which shares it by its own methods. |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Each computer that keeps everything now holds a slice, sized so every piece of data has 20+ copies. Private spaces and chats stay only on their members’ devices. |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Each hand-out serves an item’s list in the order people joined it. |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Each person borrows |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| Each person gets |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| Each side needs {percent}% of its members. | `{percent}` | ar es fr id pt zh | components/links/LinkVoteCard.svelte |
+| Each stage gets a title and what happens in it. Hold ⠿ to reorder. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Each vote runs on its own and applies automatically once it reaches 66% approval and the required vote count. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Edit |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte, components/chat/BubbleMenu.svelte, components/plans/PlanReview.svelte, domain/voteSheet.ts, features/messages/ChatAboutPage.svelte, features/projects/create/CreateProject.svelte, features/projects/detail/DockMore.svelte, features/projects/discussions/EditSpace.svelte, features/projects/help/CreateHelpRequest.svelte |
+| Edit comment |  | ar es fr id pt zh | components/discussion/DiscussionComment.svelte |
+| Edit decision |  | ar es fr id pt ru zh | domain/history.ts |
+| Edit event |  | ar es fr id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Edit group |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Edit message |  | ar es fr id pt ru zh | components/chat/ChatComposer.svelte |
+| Edit post |  | ar es fr id pt zh | features/projects/discussions/EditSpace.svelte, features/projects/discussions/PostHeader.svelte |
+| Edit profile |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte, features/people/ProfileView.svelte |
+| Edit request |  | ar es fr id pt ru zh | domain/activityRail.ts |
+| Edit thread |  | ar es fr id pt zh | features/projects/discussions/EditSpace.svelte, features/projects/discussions/ThreadOverview.svelte |
+| Edit your comment |  | ar es fr id pt zh | components/discussion/DiscussionPanel.svelte |
+| Edited |  | ar es fr id pt zh | features/projects/discussions/PostHeader.svelte, features/projects/discussions/ThreadOverview.svelte |
+| Editing your comment |  | ar es fr id pt zh | components/discussion/DiscussionPanel.svelte |
+| Eingetragener Verein (e.V.) |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Email |  | ar es fr id pt ru zh | domain/share.ts |
+| Enable requests |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| End |  | ar es fr id pt ru zh | components/calls/CallControls.svelte |
+| End call |  | ar es fr id pt ru zh | components/calls/CallControls.svelte |
+| End date |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| End the link with {title} | `{title}` | ar es fr id pt ru zh | components/links/LinkVoteCard.svelte, domain/linkHistory.ts |
+| End this link |  | ar es fr id pt ru zh | components/links/LinksSection.svelte |
+| End time |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| End time must be after the start time. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| Ended |  | ar es fr id pt ru zh | domain/activities.ts, domain/linksPast.ts |
+| Ended {when} | `{when}` | ar es fr id pt zh | components/activities/ActivityHistory.svelte |
+| Ends |  | ar es fr id pt ru zh | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
+| Ends the event and keeps its record. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Ends the work here. Members vote on it. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Enlarge a fund |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Enough participants were assigned before this activity ended. |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away. |  | ar es fr id pt ru zh | components/board/BoardHowSheet.svelte |
+| Enough yes votes so far |  | ar es fr id pt ru zh | domain/history.ts |
+| Enter a code |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte |
+| Enter both the merge ID and the merge link to continue. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Equal shares |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Event |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte, components/links/LinksSection.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/DetailShare.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte |
+| Event activity |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| Event chat |  | ar es fr id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Event chat · |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte |
+| Event detail tabs |  | ar es fr id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Event location |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Event plan |  | ar es fr id pt ru zh | domain/plans.ts |
+| Event plans cannot start in the past. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Event title |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Events |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/map/MapFilterCapsule.svelte, features/map/panelState.svelte.ts, features/search/SearchPage.svelte |
+| Events and meetups |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| Events must stay free to join. Do not plan ticket sales, paid entry, or paid facilitation through this platform. |  | ar es fr id pt zh | domain/policy.ts |
+| Every Full member can vote yes or no on each person, and change it any time. |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| Every account can join projects, talk, help and vote straight away. Full member is a label for accounts that two full members vouched for (or that stayed active for 30 days); the only extra it brings is marking accounts as bots. A full member can mark an account they believe is a bot; three marks open a public review, and if 66% of the voters agree, the account is paused and its votes stop counting. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Every dollar belongs to one fund. No balance is kept. |  | ar es fr id pt ru zh | features/assets/HoldingMoney.svelte |
+| Every member of the service sees your request; whoever plans it starts a chat with you. |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| Every project starts as a proposal. While it collects signals, members add and rate the values it should keep to. Once at least 66% of the signals are Demand, members can vote to move on to planning: a production plan and a distribution plan for a project, an operations plan and an access plan for a service. Members can write competing plans, assess them against the agreed values and vote; the plan that leads is the one carried out. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Everyone |  | ar es fr id pt ru zh | components/values/ValueCard.svelte |
+| Everyone active votes: {percent}% yes | `{percent}` | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over. |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Everyone votes from day one. Accounts that act like bots can be reviewed and paused. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Everyone’s |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Everything |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/network/DeviceStorageCard.svelte, features/projects/feed/ProfileFeed.svelte |
+| Everything people make has a use-value: what it is good for. Bread feeds, a bike carries, a clinic heals. Made as a commodity, it also has an exchange-value: what it trades for on a market. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Everything the network holds. Nothing here is ever sold. |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Exit fullscreen map |  | ar es fr id pt ru zh | features/map/MapPanel.svelte |
+| Expires in {time} · works once | `{time}` | ar es fr id pt ru zh | features/settings/link/LinkCodeCard.svelte |
+| Explain why the official repository must change |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Explain why the repository must change. |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Explain why the request flow should change right now. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Failed |  | ar es fr id pt ru zh | components/governance/DecisionHistoryCard.svelte |
+| Feed filters |  | ar es fr id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
+| Feedback |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte, features/feedback/FeedbackPage.svelte |
+| Feedback type |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
+| Fewer needed |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| File articles with your Secretary of State, then get an EIN from the IRS. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Files |  | ar es fr id pt zh | features/messages/ChatAboutPage.svelte |
+| Files must be 10MB or smaller. |  | ar es fr id pt ru zh | components/chat/attachmentLimits.ts |
+| Filter channels and communities |  | ar es fr id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
+| Filter feedback |  | ar es fr id pt ru zh | features/feedback/FeedbackPage.svelte |
+| Filter its commons |  | ar es fr id pt ru zh | components/assets/AssetPicker.svelte |
+| Filter public feed |  | ar es fr id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
+| Filter search |  | ar es fr id pt ru zh | features/search/SearchPage.svelte |
+| Filter timezones |  | ar es fr id pt ru zh | features/settings/TimezoneSetting.svelte |
+| Filters |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Find a delivery service and request a pick-up from its page. |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Find channels |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Find channels and communities |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Finding this spot… |  | ar es fr id pt ru zh | components/location/PinOnMapSheet.svelte |
+| Finding your location took too long. Try again, or search for a place. |  | ar es fr id pt ru zh | domain/defaultLocation.ts |
+| Finish |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Finish every stage you start. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Finish must be after the event start. |  | ar es fr id pt zh | domain/eventCreate.ts |
+| Finish must be after the start time. |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Finish time |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/requests/RequestComposer.svelte |
+| Finished |  | ar es fr id pt ru zh | components/calendar/CalendarItem.svelte, components/calendar/DayCard.svelte |
+| First come, first served |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Follow |  | ar es fr id pt ru zh | features/people/FollowButton.svelte, features/settings/qr/Scanned.svelte |
+| Follow request |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Follow request accepted |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Follow requests |  | ar es fr id pt ru zh | features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte, features/settings/SettingsPage.svelte |
+| Follow requests, new followers, and accepted requests. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Follow them to see their projects, threads, events and posts here. |  | ar es fr id pt ru zh | features/people/ProfileView.svelte |
+| Follow {name} | `{name}` | ar es fr id pt ru zh | features/people/FollowButton.svelte |
+| Followers |  | ar es fr id pt ru zh | features/people/ProfileView.svelte |
+| Following |  | ar es fr id pt ru zh | features/people/FollowButton.svelte, features/people/ProfileView.svelte, features/settings/qr/Scanned.svelte |
+| Following + popular |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Following only |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Follows |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Font |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| For a person |  | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| For example: Intake desk |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| For food and other things that get used up. |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| For now every computer that keeps everything holds a whole copy. Once there are about {n}, each holds a slice instead. Private spaces and chats stay only on their members’ devices. | `{n}` | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| For now the seed node is paid for by people who believe in the project, with no return expected except the network itself. As more people run the desktop app, the network carries itself and that cost falls away. There is nothing to buy and nothing for sale. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| For posts, stories, stickers and flyers |  | ar es fr id pt ru zh | features/projects/detail/LinksTab.svelte |
+| For the map’s “Use my location” button. Never used in the background. |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| For tools, bikes and other lasting things: the hand-out desk takes them back. |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| For {space} | `{space}` | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| For {title}. As an organizer you approve it here; the group that keeps it votes. | `{title}` | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| For {title}. Your members and the group that keeps it both vote. | `{title}` | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Format |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Found to be a bot |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Founder |  | ar es fr id pt ru zh | components/board/BoardRow.svelte, components/people/standing.ts |
+| Free |  | ar es fr id pt ru zh | domain/assets.ts |
+| Free now |  | ar es fr id pt zh | domain/assetTable.ts |
+| Fri |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| From |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte, features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
+| From idea to activity |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| From photo |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| From the map’s centre. Set a home area in Settings. |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| From {area}, your home area. | `{area}` | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| From {day} | `{day}` | ar es fr id pt ru zh | domain/planStages.ts |
+| From {name} | `{name}` | ar es fr id pt zh | features/settings/DeviceSettings.svelte |
+| Frozen |  | ar es fr id pt ru zh | components/assets/StandingDot.svelte, features/assets/HoldingBodiesTab.svelte |
+| Frozen holder |  | ar es fr id pt zh | components/assets/NetworkAssetTable.svelte |
+| Full |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte, domain/activities.ts, features/projects/help/HelpRolesDock.svelte |
+| Full member |  | ar es fr id pt ru zh | components/people/standing.ts, domain/personLine.ts |
+| Fullscreen map |  | ar es fr id pt ru zh | features/map/MapPanel.svelte |
+| Fund |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Fund it |  | ar es fr id pt ru zh | domain/assets.ts |
+| Fund money is spent only on its item, or returned to donors. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Fund · {space} | `{space}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Funded, being bought |  | ar es fr id pt zh | features/projects/detail/DetailFund.svelte |
+| Funds |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte, features/assets/ManagersTab.svelte |
+| Funds · {n} | `{n}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Further reading |  | ar es fr id pt ru zh | features/about/AboutPage.svelte |
+| Gather interest and define the values this event should optimize for. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Gather interest and name the values this should serve. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Gemeingut Werkzeug e.V. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| General guidance, not legal advice. Have a lawyer check your constitution. |  | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte |
+| Germany |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Get involved! |  | ar es fr id pt ru zh | features/about/AboutPage.svelte |
+| Get the app |  | ar es fr id pt ru zh | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte |
+| Get the categories above on this device, even when the app is closed. |  | ar es fr id pt zh | features/settings/PushSettings.svelte |
+| Get the categories above on this phone, even when the app is closed. |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Get told when someone replies |  | ar es fr id pt ru zh | features/account/NotifyOffer.svelte |
+| Getting a code… |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte, features/settings/link/MyLinkCode.svelte |
+| Getting it there |  | ar es fr id pt ru zh | components/assets/GettingChoice.svelte, features/projects/distribution/BatchSheet.svelte |
+| GitHub |  | ar es fr id pt zh | features/about/aboutContent.ts, features/feedback/FeedbackPage.svelte |
+| Give the group a name. |  | ar es fr id pt ru zh | features/messages/NewGroupName.svelte |
+| Global |  | ar es fr id pt ru zh | components/map/RadiusCombobox.svelte, domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
+| Go back and rework the plan. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Go home |  | ar es fr id pt ru zh | routes/+error.svelte |
+| Go to Settings › Account. |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Go to a month |  | ar es fr id pt zh | components/calendar/MonthPicker.svelte |
+| Goes to |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Gone |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Gone off |  | ar es fr id pt ru zh | features/projects/distribution/StockRow.svelte |
+| Grace |  | ar es fr id pt ru zh | domain/board.ts |
+| Grant |  | ar es fr id pt ru zh | domain/softwareRail.ts |
+| Grant merge capability |  | ar es fr id pt ru zh | domain/softwareVotes.ts, features/projects/software/SoftwareWizard.svelte |
+| Grant or revoke merge capability |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Grant or revoke merge capability? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Group chat |  | ar es fr id pt ru zh | features/messages/inboxState.svelte.ts |
+| Group info |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Group name |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/NewGroupName.svelte |
+| Group name updated. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Group photo updated. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Groups |  | ar es fr id pt zh | features/messages/ChatAboutPage.svelte |
+| Hand-out under way: {title} | `{title}` | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Hand-over |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte |
+| Hand-over photo |  | ar es fr id pt ru zh | components/assets/HandOverTimeline.svelte |
+| Hand-over: {name} | `{name}` | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| Handed over |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte |
+| Happens on a set date or dates. Makes this a public event. |  | ar es fr id pt ru zh | domain/plans.ts |
+| Harassing people or posting spam? Mark them or report what they post as well. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| Harvest Friday |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| Has keys |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Has the votes |  | ar es fr id pt ru zh | domain/board.ts |
+| Help |  | ar es fr id pt ru zh | components/rail/RailHistory.svelte, features/network/NetworkPage.svelte |
+| Help and service activity here is voluntary mutual aid. No payment is expected, accepted, or offered for the work. |  | ar es fr id pt zh | domain/policy.ts |
+| Help needed |  | ar es fr id pt ru zh | components/cards/HelpRequestCard.svelte |
+| Help requests |  | ar es fr id pt ru zh | components/calendar/NearSettingsSheet.svelte |
+| Help the network |  | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Here |  | ar es fr id pt zh | domain/assets.ts |
+| Hidden |  | ar es fr id pt ru zh | domain/moderation.ts, features/map/LinksFilters.svelte |
+| Hidden at {n} votes cast | `{n}` | ar es fr id pt ru zh | domain/moderation.ts |
+| Hidden for serious harm report — reveal to read |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte |
+| Hide again |  | ar es fr id pt ru zh | components/cards/FeedSurface.svelte, components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte, components/moderation/RestrictionNotice.svelte |
+| Hide at {n} votes cast | `{n}` | ar es fr id pt ru zh | domain/moderation.ts |
+| Hide comments |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Hide my public activity from others’ personal feeds |  | ar es fr id pt ru zh | domain/privacy.ts |
+| Hide past |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Hide personal posts from non-followers |  | ar es fr id pt ru zh | domain/privacy.ts |
+| Hide photo details |  | ar es fr id pt ru zh | components/overlay/PhotoViewer.svelte |
+| Hide profile activity from non-followers |  | ar es fr id pt ru zh | domain/privacy.ts |
+| Hide this comment and its replies |  | ar es fr id pt ru zh | components/discussion/DiscussionComment.svelte |
+| History |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte, components/rail/RailHistory.svelte |
+| History filter |  | ar es fr id pt ru zh | components/rail/RailHistory.svelte |
+| Holders |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Holding bodies |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Home |  | ar es fr id pt ru zh | components/shell/Topbar.svelte, features/projects/feed/FeedHeader.svelte, features/shell/navTabs.ts |
+| Home area |  | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte |
+| How |  | ar es fr id pt ru zh | features/about/aboutContent.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| How Wikipedia and Linux get made: everyone picks their part and the result belongs to all. We bring it to physical work. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| How a society organises production, ownership, and the relations through which people make and share things. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| How can it be shared? |  | ar es fr id pt ru zh | domain/distribution.ts |
+| How do you meet? |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte, domain/planForm.ts |
+| How far |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| How far the Region feed looks from your place. |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| How it answers support |  | ar es fr id pt ru zh | components/plans/PlanDetails.svelte |
+| How it works |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte, features/about/aboutContent.ts |
+| How it’s shared |  | ar es fr id pt ru zh | components/plans/PlanReview.svelte, features/projects/distribution/BatchSheet.svelte, features/projects/distribution/ItemSheet.svelte |
+| How it’s shared here |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| How many |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| How many people |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| How many {name} | `{name}` | ar es fr id pt ru zh | components/assets/AssetPicker.svelte |
+| How moderators work |  | ar es fr id pt ru zh | components/board/BoardHowSheet.svelte |
+| How much did you take? |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| How much did {name} take? | `{name}` | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| How much does it matter to you? |  | ar es fr id pt ru zh | components/values/AddValueSheet.svelte |
+| How much this desktop holds |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| How people pay it |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| How the network is doing, and what this device holds. |  | ar es fr id pt ru zh | features/network/NetworkPage.svelte |
+| How this private event is run. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| How to find it |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| How to pay |  | ar es fr id pt ru zh | features/assets/HoldingPay.svelte |
+| How to pay on the next step |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| How well does it satisfy "{value}"? | `{value}` | ar es fr id pt ru zh | domain/plans.ts |
+| How will it get there? |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| I agree to the community agreement |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte, features/account/SignupFlow.svelte |
+| I received one |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| I've written them down |  | ar es fr id pt zh | features/account/SignupFlow.svelte |
+| IP location is unavailable on localhost. Use search or device location, or try again from a network address. |  | ar es fr id pt zh | services/locations.ts |
+| IP location is unavailable right now. |  | ar es fr id pt zh | services/locations.ts |
+| IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP. |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| If support is withdrawn, all assets pass to another approved body in the same jurisdiction. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| If this passes, and the other group agrees, the asset is set aside for you. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, another group manages it. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, another holding body holds it. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the asset enters the records. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the asset leaves the records. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the asset records change. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the damage is recorded. Nobody is penalised. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the fund opens for donations. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the fund’s target rises. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the gift enters the records. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the hand-over is recorded. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the loan is written off and its overdue flag clears. Nobody is penalised. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the pinned items change. |  | ar es fr id pt ru zh | domain/governance.ts |
+| If this passes, the request settings change. |  | ar es fr id pt ru zh | domain/governance.ts |
+| If this passes, the rest of the fund moves on. |  | ar es fr id pt zh | domain/assetVotes.ts |
+| If this passes, the {list} change. Everything else stays as it is. | `{list}` | ar es fr id pt zh | domain/governance.ts |
+| If this passes, the {list} changes. Everything else stays as it is. | `{list}` | ar es fr id pt zh | domain/governance.ts |
+| If this passes, this change is applied. |  | ar es fr id pt ru zh | domain/governance.ts |
+| If this passes, this closes and its work continues as a new proposal. |  | ar es fr id pt ru zh | domain/governance.ts |
+| If this passes, this member is removed. |  | ar es fr id pt ru zh | domain/governance.ts |
+| If this passes, this moves from {from} to {to}. | `{from}` `{to}` | ar es fr id pt zh | domain/governance.ts |
+| If this passes, this update is posted. |  | ar es fr id pt ru zh | domain/governance.ts |
+| If votes fall short but stay mostly yes, a seat lasts a week before it is lost. |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| Importance {n} of 10 | `{n}` | ar es fr id pt ru zh | domain/values.ts |
+| In Chrome, open the ⋮ menu and tap Install app. |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| In Safari, tap Share, then Add to Home Screen. |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| In Stripe: Payment Links › New › “Let customers choose what to pay”. |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| In its name, using the EIN. Link a payment provider so the app confirms each donation. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| In its name. Link a payment provider so the app confirms each donation. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| In person |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/plans/PlanPlace.svelte |
+| In progress |  | ar es fr id pt ru zh | components/calendar/CalendarItem.svelte, components/calendar/DayCard.svelte |
+| In the Activity phase the plan becomes dated activities with roles. People sign up for roles, the activity goes ahead once its roles are filled, and afterwards the people who took part check in and rate how it went. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| In use |  | ar es fr id pt ru zh | components/assets/AssetRows.svelte, components/assets/NetworkAssetTable.svelte, domain/assetTable.ts, domain/assets.ts, features/assets/HoldingMoney.svelte, features/network/NetworkServers.svelte |
+| In your channels |  | ar es fr id pt zh | services/calendar.ts |
+| In {name} | `{name}` | ar es fr id pt zh | services/calendar.ts |
+| Include online events |  | ar es fr id pt ru zh | features/projects/feed/RegionControls.svelte |
+| Include past |  | ar es fr id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte |
+| Include the clauses in the articles and by-laws, especially distribution of property on dissolution. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Incoming |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte |
+| Incoming voice call |  | ar es fr id pt ru zh | domain/calls.ts |
+| Incorporated association |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| IndexedDB request failed |  | ar es fr id pt zh | holo/keys.ts |
+| IndexedDB unavailable |  | ar es fr id pt zh | holo/keys.ts |
+| Info |  | ar es fr id pt zh | features/messages/ChatAboutPage.svelte |
+| Insurance |  | ar es fr id pt ru zh | features/assets/HoldingInsurance.svelte |
+| Inventory · {n} | `{n}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Invite |  | ar es fr id pt ru zh | features/projects/detail/DetailShare.svelte |
+| Invite by username |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite code |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite code copied. |  | ar es fr id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite code or link for {name} | `{name}` | ar es fr id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite code: {name} | `{name}` | ar es fr id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite link |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite link copied. |  | ar es fr id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite link: {name} | `{name}` | ar es fr id pt zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Invite only |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
+| Invite people |  | ar es fr id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/CommunityInvitePanel.svelte, features/projects/scopes/ScopeHeader.svelte |
+| Invite people to a gathering |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Invite people to {name} | `{name}` | ar es fr id pt zh | features/projects/scopes/ScopeHeader.svelte |
+| Invite sent to {name}. They join once they accept. | `{name}` | ar es fr id pt ru zh | features/projects/scopes/scopeState.svelte.ts |
+| Invite to event |  | ar es fr id pt ru zh | features/projects/detail/DetailShare.svelte |
+| Invite-only ({n} invited). | `{n}` | ar es fr id pt zh | components/create/EventAudiencePanel.svelte |
+| Invited |  | ar es fr id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte |
+| Invites |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte, features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte |
+| Is it still good? A member checks it. |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Is {name} a real person? | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| It applies as soon as you save. |  | ar es fr id pt ru zh | components/overlay/EditSheet.svelte |
+| It arrived |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| It arrived, in the condition shown when it was sent. |  | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| It becomes a project, a service or an event when its members approve a plan. |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| It is removed for everyone. |  | ar es fr id pt ru zh | components/chat/ChatPanel.svelte |
+| It is removed for everyone. Replies to it stay, under "Comment deleted". |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| It leaves every feed and your profile, with its photos and comments. This can't be undone. |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| It may be private, or it may have been removed. |  | ar es fr id pt ru zh | routes/+error.svelte |
+| It puts the project on the map, with lines to what it lends and gives. |  | ar es fr id pt ru zh | features/assets/OpenManager.svelte |
+| It shows on its log-in screen under Link with a signed-in device. |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte |
+| It starts its own list. |  | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| It will not show on the map. |  | ar es fr id pt ru zh | components/create/LocationIntent.svelte |
+| It will use your account. Only confirm a device you are holding or can see. |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| It's a private event, so they get an invite to accept under Invites. |  | ar es fr id pt zh | features/projects/detail/DetailShare.svelte |
+| It's private, so you'll need a new invite to come back. |  | ar es fr id pt zh | features/projects/detail/ProjectDetail.svelte |
+| Item |  | ar es fr id pt ru zh | components/assets/AssetRows.svelte, components/assets/FundRows.svelte, components/assets/NetworkAssetTable.svelte |
+| Items |  | ar es fr id pt ru zh | features/assets/HoldingMoney.svelte |
+| Its activities and roles |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Its address: |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network. |  | ar es fr id pt ru zh | features/network/NetworkPage.svelte |
+| Its new proposal |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Its web: voted links and what moved |  | ar es fr id pt ru zh | features/projects/detail/LinksOnMap.svelte |
+| It’s theirs |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| It’s {n} days late. Members can vote it written off: the flag clears and nobody is penalised. | `{n}` | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| I’d like one |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte, features/projects/distribution/StockRow.svelte |
+| I’m going |  | ar es fr id pt zh | features/calendar/CalendarPage.svelte |
+| Join |  | ar es fr id pt ru zh | components/activities/ActivityCard.svelte, components/cards/NextSession.svelte, domain/activities.ts, features/projects/detail/JoinActions.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/scopes/CommunityInvitePanel.svelte, features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Join Social Production |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Join a project, event or request and its chat shows here, next to everyone taking part. |  | ar es fr id pt ru zh | features/messages/PublicChatList.svelte |
+| Join and take the role |  | ar es fr id pt ru zh | features/projects/phases/JoinFirst.svelte |
+| Join channels or follow people to fill it. |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Join channels to see them here. |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte |
+| Join communities to see them here. |  | ar es fr id pt ru zh | components/shell/LeftRail.svelte |
+| Join in |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Join meeting |  | ar es fr id pt ru zh | components/activities/ActivityCard.svelte |
+| Join this project first. |  | ar es fr id pt zh | services/assetWrites.ts |
+| Join to pin items here. |  | ar es fr id pt ru zh | features/projects/scopes/scopePins.svelte.ts |
+| Join with invite |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte, features/projects/scopes/ScopeHeader.svelte |
+| Join {name} | `{name}` | ar es fr id pt zh | features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Join {name} first? | `{name}` | ar es fr id pt ru zh | features/projects/phases/JoinFirst.svelte |
+| Join {name} with invite | `{name}` | ar es fr id pt zh | features/projects/scopes/ScopeHeader.svelte |
+| Join {noun} | `{noun}` | ar es fr id pt ru zh | features/projects/detail/JoinActions.svelte |
+| Joined |  | ar es fr id pt ru zh | features/projects/scopes/ScopeHeader.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| Joined {name} | `{name}` | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| Joined · leave? |  | ar es fr id pt ru zh | features/projects/detail/ProjectDock.svelte |
+| Joining… |  | ar es fr id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
+| Just looking? |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Just taking a break? Sign out instead; your 24 words bring everything back. |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Keep |  | ar es fr id pt ru zh | components/overlay/ConfirmDialog.svelte |
+| Keep browsing without an account |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Keep editing |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte |
+| Keep it within the plan's times that day. |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| Keep link |  | ar es fr id pt ru zh | components/links/LinksSection.svelte |
+| Keep slot booking and allow standalone written requests. |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Kept |  | ar es fr id pt ru zh | domain/linksPast.ts |
+| Kept up by {n} always-on computers | `{n}` | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Kind |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| Language |  | ar es fr id pt ru zh | components/language/LanguagePicker.svelte, features/settings/AppearanceSettings.svelte |
+| Large |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Larger |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Largest |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Last hand-out: {title}, {when} | `{title}` `{when}` | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Later · no rush |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Latest update |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Latest: {update} | `{update}` | ar es fr id pt zh | components/cards/EventCard.svelte, components/cards/ProjectCard.svelte |
+| Leading |  | ar es fr id pt ru zh | domain/plans.ts |
+| Leave |  | ar es fr id pt ru zh | domain/activities.ts, features/messages/ChatMenus.svelte, features/projects/detail/ProjectDetail.svelte, features/projects/help/HelpRolesDock.svelte |
+| Leave group |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/ChatMenus.svelte |
+| Leave it as Players for a session anyone can join. |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| Leave the list |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Leave the list? |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Leave this group? |  | ar es fr id pt ru zh | features/messages/ChatMenus.svelte |
+| Leave this list |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Leave {name} | `{name}` | ar es fr id pt zh | features/projects/scopes/ScopeHeader.svelte |
+| Leave {noun} | `{noun}` | ar es fr id pt ru zh | features/projects/detail/DockMore.svelte |
+| Leave {title}? | `{title}` | ar es fr id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Legal form |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Legal holder |  | ar es fr id pt ru zh | components/assets/NetworkAssetTable.svelte, features/assets/ManagersTab.svelte |
+| Legal name |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Legally held by |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| Legally held by {body} | `{body}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Lend |  | ar es fr id pt ru zh | components/assets/FundRows.svelte |
+| Lend · it returns |  | ar es fr id pt zh | features/projects/assets/StartFundSheet.svelte |
+| Lend · they return |  | ar es fr id pt zh | features/projects/assets/RequestAssetSheet.svelte |
+| Lent |  | ar es fr id pt zh | features/map/LinksFilters.svelte |
+| Lent and brought back |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Lent out · {n} | `{n}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Lent, comes back |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte, features/projects/distribution/ItemSheet.svelte |
+| Let people send written requests without calendar booking. |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Let {name} merge? | `{name}` | ar es fr id pt ru zh | domain/softwareVotes.ts |
+| Licence |  | ar es fr id pt zh | components/plans/PlanDetails.svelte |
+| Light |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
+| Light [storage] |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Light: only your own data. This desktop asks other nodes for the rest. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Like |  | ar es fr id pt ru zh | features/feedback/FeedbackItemPage.svelte |
+| Link |  | ar es fr id pt ru zh | domain/linkHistory.ts |
+| Link a device |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte, features/settings/link/LinkApprove.svelte |
+| Link a project |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Link a public repository under AGPL v3. Assessors need a place they can verify, and the license keeps the software in the commons. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Link copied |  | ar es fr id pt ru zh | components/activities/ActivityCard.svelte, components/cards/FeedActions.svelte, components/moderation/ReportMenu.svelte, features/projects/detail/DockMore.svelte, features/projects/detail/GuestShare.svelte |
+| Link copied. |  | ar es fr id pt ru zh | features/settings/qr/MyCode.svelte |
+| Link ended |  | ar es fr id pt ru zh | domain/linksPast.ts |
+| Link it |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Link the external PR so voters can inspect the change. |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Link to the price |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Link vote |  | ar es fr id pt ru zh | domain/activityRail.ts, domain/activityRailHistory.ts, domain/linksPast.ts |
+| Link with a signed-in device |  | ar es fr id pt ru zh | features/account/Welcome.svelte, features/settings/link/LinkWaiting.svelte |
+| Link with {title} | `{title}` | ar es fr id pt ru zh | components/links/LinkVoteCard.svelte, domain/linkHistory.ts |
+| Linked |  | ar es fr id pt ru zh | components/links/LinksSection.svelte, features/projects/detail/LinksOnMap.svelte |
+| Linking with |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Links |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte, features/map/LinksFilters.svelte, features/map/LinksLayer.svelte, features/map/MapFilters.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
+| Links could not load |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Links of {title} | `{title}` | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Links on the map |  | ar es fr id pt zh | features/map/LinksFilters.svelte, features/map/MapFilters.svelte |
+| Linux |  | ar es fr id pt zh | features/about/getTheApp.ts |
+| List |  | ar es fr id pt ru zh | features/map/MapResults.svelte |
+| Loading |  | ar es fr id pt ru zh | components/loading/LoadingLine.svelte |
+| Loading history… |  | ar es fr id pt zh | components/governance/HistoryTab.svelte |
+| Loading its commons… |  | ar es fr id pt ru zh | components/assets/AssetPicker.svelte |
+| Loading open votes… |  | ar es fr id pt ru zh | features/projects/detail/LinksOnMap.svelte |
+| Loading your plans… The first time can take a minute. |  | ar es fr id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
+| Loading… |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
+| Location |  | ar es fr id pt ru zh | components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
+| Location intent |  | ar es fr id pt ru zh | components/create/LocationIntent.svelte |
+| Location is required. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| Location is turned off on this device. Turn it on in settings, or search for a place. |  | ar es fr id pt ru zh | domain/defaultLocation.ts |
+| Location type |  | ar es fr id pt ru zh | components/location/PlaceModeRow.svelte |
+| Location will be decided later. |  | ar es fr id pt ru zh | components/location/LocationPicker.svelte |
+| Locked |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte |
+| Log in |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte, features/account/Welcome.svelte |
+| Log in with a passkey |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Look after the assets: record gifts, run funds and lend things out. |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Look for what the network already has first. Requests open in Take part. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Looking for your account… |  | ar es fr id pt zh | features/account/ProgressSteps.svelte |
+| Looking through the network’s commons… |  | ar es fr id pt ru zh | components/assets/AssetSearchList.svelte |
+| Looks right. |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| Lost your 24 words and can’t sign in? Without them nobody can act for your account, the people who run the network included. Your posts stay as they are, and your account counts as inactive after 7 days. |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Lottery |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Lower the most |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Lowercase, with dashes. This is its address. |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Mac |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| Made, grown or done in person. |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Main account key |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Maintain, update, or operate something already in use — e.g. keep software running, dinner service, shared care. |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Make founder |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Make it public? |  | ar es fr id pt zh | features/projects/detail/ProposeEditSheet.svelte |
+| Make it together, then share what’s made: plan sessions, register what was produced, and hand it out. |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Make manager |  | ar es fr id pt ru zh | components/messages/GroupMemberRow.svelte |
+| Make organiser |  | ar es fr id pt ru zh | features/projects/members/MembersPage.svelte |
+| Make {name} the founder? | `{name}` | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Managed by |  | ar es fr id pt ru zh | components/assets/NetworkAssetTable.svelte, features/projects/assets/StartFundSheet.svelte |
+| Manager |  | ar es fr id pt ru zh | components/messages/GroupMemberRow.svelte, features/messages/ChatAboutPage.svelte |
+| Managers |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Map |  | ar es fr id pt ru zh | components/shell/Topbar.svelte, features/projects/detail/LinksOnMap.svelte, maps/load.ts |
+| Map entity filter |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map events |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Map filters |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map marker |  | ar es fr id pt ru zh | maps/load.ts |
+| Map results list |  | ar es fr id pt ru zh | features/map/MapResults.svelte |
+| Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine. |  | ar es fr id pt zh | maps/load.ts |
+| Map tiles could not be loaded. |  | ar es fr id pt zh | maps/load.ts |
+| Map time window |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Mark all read |  | ar es fr id pt ru zh | features/notifications/NotificationsPage.svelte |
+| Mark as bot |  | ar es fr id pt ru zh | features/people/TrustSheets.svelte |
+| Mark as gone off |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Mark read |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte |
+| Mark {name} as a bot | `{name}` | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Mark {name} as a possible bot? | `{name}` | ar es fr id pt ru zh | features/people/TrustSheets.svelte |
+| Marked plan days become the days where activity can be scheduled from the calendar. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Marked uncompleted — no participants signed up |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| May hold in |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| Media |  | ar es fr id pt zh | features/messages/ChatAboutPage.svelte |
+| Medium |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Meet up: every session is on the calendar, so join one or add the next. |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Meeting link |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte |
+| Meets regularly or whenever; members add sessions. Makes this a meetup. |  | ar es fr id pt ru zh | domain/plans.ts |
+| Meetup |  | ar es fr id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/kindGlyphs.ts, domain/plans.ts, domain/search.ts, features/search/SearchOverlay.svelte |
+| Meetup activity |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| Meetup chat · |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte |
+| Meetup plan |  | ar es fr id pt ru zh | domain/plans.ts |
+| Meetups |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/map/panelState.svelte.ts |
+| Member |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| Member removed |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Members |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/ChatAboutPage.svelte, features/projects/detail/DockMore.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopePage.svelte |
+| Members add each session as an activity, and people sign up to the ones they come to. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Members agreed this account belongs to a real person. |  | ar es fr id pt zh | domain/botReviewNotifications.ts |
+| Members agreed {name} is a real person. Bot marks on them were cleared. | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| Members approve the receipt and it joins {keeper}’s commons. | `{keeper}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Members asked for a bot review of your account |  | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| Members can turn requests on in Request settings. |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| Members can turn them on later. |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}. | `{method}` `{name}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Members confirm it was made. Then it’s in stock as its own item, with its own list. |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Members didn’t confirm it. |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Members now review it. If they agree, it's hidden for everyone and the author is told why. Until then it carries an "Under review" label. |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte |
+| Members of both vote on it. |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Members or invited |  | ar es fr id pt ru zh | features/projects/members/MembersPage.svelte |
+| Members rate it on the plan criteria and the project's values. Your proposal counts as your Yes. |  | ar es fr id pt ru zh | components/plans/PlanReview.svelte |
+| Members vote |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| Members vote before it appears. |  | ar es fr id pt ru zh | components/overlay/UpdateSheet.svelte |
+| Members vote on it, and your proposal counts as your Yes. While few members are active, your Yes alone can be enough, and then it applies straight away. |  | ar es fr id pt ru zh | components/overlay/EditSheet.svelte |
+| Members vote on it, project and delivery included. Then plan the drop-off, or ask a delivery service. |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Members vote on the description, picture and cover, and on removing members. This stays as it is. |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Members vote on the fund and its deadline. |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Members vote on these. Join to take part. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Members vote on who can merge approved pull requests. |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Members vote to confirm it. Once confirmed it’s in stock as its own item, dated today, with its own list. |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Members vote to go back and rework the plans. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Members vote to move on. Proposing counts as your Yes. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Members vote to move the project to a different repository. |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Members vote. Proposing counts as your Yes. |  | ar es fr id pt zh | features/projects/phases/PhaseChangeSection.svelte |
+| Members vote: {percent}% yes | `{percent}` | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Members {avg} · {n} answered | `{avg}` `{n}` | ar es fr id pt ru zh | components/plans/PlanQuestion.svelte, components/plans/PlanReviewSummary.svelte |
+| Merge |  | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte, features/projects/software/SoftwarePanel.svelte |
+| Merge ID |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Merge capability |  | ar es fr id pt ru zh | domain/softwareRail.ts, domain/softwareVotes.ts |
+| Merge capability change |  | ar es fr id pt ru zh | domain/softwareVotes.ts, features/projects/software/softwareWizard.ts |
+| Merge commit or release ID |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Merge commit or release URL |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Merge confirmation |  | ar es fr id pt ru zh | domain/softwareRail.ts, domain/softwareVotes.ts |
+| Merge confirmation needed |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Merge link |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Merge needed |  | ar es fr id pt ru zh | domain/softwareRail.ts, features/projects/software/softwareWizard.ts |
+| Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything. |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| Mergers |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Message |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte, components/chat/chatState.svelte.ts, features/people/MessageButton.svelte, features/projects/members/MemberRow.svelte |
+| Message from someone you blocked |  | ar es fr id pt ru zh | components/chat/FoldedLine.svelte |
+| Message members... |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
+| Message requests only |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Message the project... |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
+| Message {name} | `{name}` | ar es fr id pt zh | features/people/MessageButton.svelte |
+| Messages |  | ar es fr id pt ru zh | components/shell/Topbar.svelte, features/messages/MessagesPage.svelte, features/shell/navTabs.ts |
+| Messages tabs |  | ar es fr id pt ru zh | features/messages/MessagesPage.svelte |
+| Messages you sent stay with the people you sent them to. |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Microphone unavailable |  | ar es fr id pt ru zh | features/calls/callSession.svelte.ts |
+| Microphone unavailable. Allow microphone access to call. |  | ar es fr id pt zh | features/calls/callSession.svelte.ts |
+| Mine |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| Missed call |  | ar es fr id pt ru zh | components/chat/chatFormat.ts |
+| Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund. |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Mixed completion |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Mode of production |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Moderation |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Moderators |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte, components/shell/LeftRail.svelte, features/projects/scopes/ScopeHeader.svelte |
+| Moderators look after reports across the whole network. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Mon |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| Money |  | ar es fr id pt ru zh | features/assets/HoldingMoney.svelte |
+| Money goes straight to the body’s own account. Its purchasers record each payment. |  | ar es fr id pt ru zh | features/assets/HoldingPay.svelte |
+| Month |  | ar es fr id pt ru zh | components/calendar/MonthGrid.svelte, domain/feedTypes.ts, features/calendar/CalendarPage.svelte |
+| More |  | ar es fr id pt ru zh | components/shell/MobileBottomNav.svelte, features/projects/detail/DockMore.svelte |
+| More actions |  | ar es fr id pt ru zh | features/projects/detail/DockMore.svelte |
+| More always-on computers |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| More for {name} | `{name}` | ar es fr id pt ru zh | components/messages/GroupMemberRow.svelte, features/people/ProfileMenu.svelte, features/projects/members/MemberRow.svelte |
+| More menu |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte |
+| More needed |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| More {item} | `{item}` | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| Most members |  | ar es fr id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
+| Most recent |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/feedback/FeedbackPage.svelte |
+| Mostly |  | ar es fr id pt ru zh | domain/plans.ts |
+| Move down |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| Move it to another holding body |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Move the map until the pin sits on the spot. |  | ar es fr id pt ru zh | components/location/PinOnMapSheet.svelte |
+| Move the pin on the map |  | ar es fr id pt ru zh | components/location/PinOnMapButton.svelte |
+| Move to {phase} | `{phase}` | ar es fr id pt ru zh | domain/voteSheet.ts |
+| Move up |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| Moved → |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Moved: commons, produce → |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Mute |  | ar es fr id pt ru zh | components/calls/CallControls.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
+| Muted |  | ar es fr id pt ru zh | components/messages/ChatMarks.svelte |
+| Mutual aid, volunteering and open-source software exist in its gaps, mostly unpaid and squeezed into spare time. They show that other relations are possible; they are not yet how things are made. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| My QR code |  | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte, features/settings/qr/QrPanel.svelte |
+| My activity |  | ar es fr id pt zh | features/shell/RightRailPanel.svelte |
+| My calendar |  | ar es fr id pt zh | features/calendar/CalendarPage.svelte |
+| My channels and communities |  | ar es fr id pt ru zh | components/calendar/NearSettingsSheet.svelte, features/map/MapFilterCapsule.svelte |
+| My code |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte, features/settings/qr/QrPanel.svelte |
+| My location |  | ar es fr id pt ru zh | components/location/PinOnMapSheet.svelte |
+| My projects |  | ar es fr id pt zh | features/calendar/CalendarPage.svelte |
+| Name |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhenStep.svelte, features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| Near |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Near me |  | ar es fr id pt zh | features/calendar/CalendarPage.svelte |
+| Near me settings |  | ar es fr id pt zh | components/calendar/NearToggle.svelte |
+| Near you |  | ar es fr id pt zh | services/calendar.ts |
+| Nearest |  | ar es fr id pt ru zh | features/projects/feed/RegionControls.svelte |
+| Needed |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Needs WebKitGTK 4.1. |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| Needs {n} more yes | `{n}` | ar es fr id pt ru zh | domain/history.ts |
+| Network |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/aboutContent.ts, features/network/NetworkPage.svelte, features/network/NetworkServers.svelte, features/settings/SettingsPage.svelte |
+| Network data |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Network location |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| Network vote |  | ar es fr id pt ru zh | components/assets/StandingDot.svelte, features/assets/HoldingBodiesTab.svelte |
+| Network/service use still requires publishing modifications (closes the GPL service loophole). |  | ar es fr id pt zh | domain/policy.ts |
+| Networks |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| Neutral |  | ar es fr id pt ru zh | domain/activityRailHistory.ts |
+| New |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
+| New activity |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| New cover |  | ar es fr id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
+| New description |  | ar es fr id pt ru zh | domain/voteSheet.ts, features/projects/scopes/scopeGovernance.svelte.ts |
+| New details |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| New follower |  | ar es fr id pt ru zh | domain/notifications.ts |
+| New followers must be approved before they see follower-only content. |  | ar es fr id pt ru zh | features/settings/FollowSettings.svelte |
+| New group |  | ar es fr id pt ru zh | features/messages/NewGroupName.svelte, features/messages/NewMessagePage.svelte |
+| New here? You get 24 words that are your account. |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| New location |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| New member |  | ar es fr id pt ru zh | components/people/standing.ts, domain/personLine.ts |
+| New members can start 10 a week ({n} left). Full members have no limit. | `{n}` | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| New members can start 10 projects per 7 days; full members have no limit. |  | ar es fr id pt zh | services/projects.ts |
+| New message |  | ar es fr id pt ru zh | features/messages/MessagesPage.svelte, features/messages/NewMessagePage.svelte |
+| New picture |  | ar es fr id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
+| New picture and cover |  | ar es fr id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
+| New post |  | ar es fr id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| New proposal |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| New proposals for this space show up here. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
+| New request |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |
+| New session |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte |
+| New settings |  | ar es fr id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
+| New stage |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| New title |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| New update |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| Newest |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Newest first |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
+| Next |  | ar es fr id pt ru zh | components/activities/ActivityWizard.svelte, components/governance/VoteDock.svelte, features/account/SignupFlow.svelte, features/assets/NetworkAssetsTab.svelte, features/messages/NewMessagePage.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwareWizard.svelte |
+| Next hand-out not planned |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Next hand-out {when} | `{when}` | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Next hand-out: {title}, {when} | `{title}` `{when}` | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Next month |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, components/activities/MiniCalendar.svelte, features/calendar/CalendarPage.svelte |
+| Next photo |  | ar es fr id pt ru zh | components/overlay/PhotoViewer.svelte |
+| Next time, just use your fingerprint or face |  | ar es fr id pt ru zh | features/account/PasskeyOffer.svelte |
+| Next week |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, components/calendar/WeekStrip.svelte |
+| Next year |  | ar es fr id pt zh | components/calendar/MonthPicker.svelte |
+| Next you get 24 words. They are your account; keep them somewhere safe. |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Next you start a fund for the delivery, so people can chip in. |  | ar es fr id pt ru zh | components/assets/GettingChoice.svelte |
+| No |  | ar es fr id pt ru zh | components/governance/VoteChoiceBar.svelte, components/moderation/ReportMenu.svelte, domain/activityRailHistory.ts, domain/plans.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| No QR code was found in that photo. |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| No account with this recovery phrase on this network. Check the words, or create a new account. |  | ar es fr id pt zh | features/account/PhraseSignIn.svelte |
+| No account with this recovery phrase on this network. Check the words. |  | ar es fr id pt zh | holo/account.ts |
+| No activities scheduled yet. |  | ar es fr id pt ru zh | features/projects/phases/ActivityPhase.svelte |
+| No activity scheduled yet. Tap a marked plan day to add the first activity. |  | ar es fr id pt ru zh | features/projects/phases/ActivityPhase.svelte |
+| No activity yet |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| No additional message was provided. |  | ar es fr id pt zh | components/moderation/ReportMenu.svelte |
+| No always-on computer heard this week |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| No answer |  | ar es fr id pt ru zh | components/chat/chatFormat.ts, features/calls/callSession.svelte.ts |
+| No audio: your networks can't reach each other |  | ar es fr id pt ru zh | features/calls/callSession.svelte.ts |
+| No bot marks yet. |  | ar es fr id pt zh | features/people/TrustSheets.svelte |
+| No bugs reported yet |  | ar es fr id pt ru zh | domain/feedback.ts |
+| No camera here. Read a code from a photo instead. |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| No central server. Your 24 words are your account, and the data lives on members’ devices. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| No comments yet. |  | ar es fr id pt ru zh | features/feedback/FeedbackItemPage.svelte |
+| No commons management project is open yet: an approved holding body opens one. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| No community |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| No community rating yet |  | ar es fr id pt ru zh | components/values/ValueCard.svelte |
+| No decisions yet. |  | ar es fr id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| No default location yet. |  | ar es fr id pt zh | features/settings/RegionalSettings.svelte |
+| No eligible people are assigned on this side yet. |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| No event chat yet. |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
+| No feedback yet |  | ar es fr id pt ru zh | domain/feedback.ts |
+| No files here |  | ar es fr id pt ru zh | components/chat/chatState.svelte.ts |
+| No files in this chat yet. |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| No followers yet. |  | ar es fr id pt ru zh | features/people/ProfileView.svelte |
+| No funds under way. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| No funds under way. Any project can start one from its Commons tab. |  | ar es fr id pt ru zh | features/assets/NetworkFundsTab.svelte |
+| No funds under way. Each fund ends with a new commons item kept here. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| No funds yet. |  | ar es fr id pt ru zh | features/assets/HoldingMoney.svelte |
+| No groups with {name} yet. | `{name}` | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| No guide for your country yet, so this shows the United States. |  | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte |
+| No hand-out planned yet. Plan one on a stage of the distribution plan. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| No history items match this filter. |  | ar es fr id pt ru zh | components/rail/RailHistory.svelte |
+| No holding bodies have applied yet. |  | ar es fr id pt ru zh | features/assets/HoldingBodiesTab.svelte |
+| No holding body covers your area yet. |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| No holding body covers {place} yet. | `{place}` | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| No holding body yet |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| No inbox cell. |  | ar es fr id pt zh | holo/signals.ts |
+| No invites waiting |  | ar es fr id pt ru zh | features/invites/InvitesPage.svelte |
+| No links in this chat yet. |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| No list and no draw. Borrow, bring it back when you’re done, and say if something breaks. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| No list and no draw. Take what you need and leave the rest for others. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| No list: take what you need, on trust. A pantry, a library, a seed bank. |  | ar es fr id pt ru zh | domain/distribution.ts |
+| No matches. |  | ar es fr id pt ru zh | components/overlay/PeopleSheet.svelte, components/overlay/ScopeSheet.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| No matching members. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| No matching people. |  | ar es fr id pt ru zh | components/create/InviteList.svelte, components/create/PeoplePicker.svelte |
+| No matching projects or events. |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| No members yet. |  | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| No messages here yet. |  | ar es fr id pt ru zh | features/messages/DraftChatView.svelte |
+| No messages yet |  | ar es fr id pt ru zh | features/messages/MessagesPage.svelte |
+| No messages yet. |  | ar es fr id pt ru zh | features/messages/ConversationView.svelte, features/projects/help/HelpRequestDetail.svelte |
+| No methods |  | ar es fr id pt ru zh | domain/distribution.ts |
+| No moderators yet |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| No node configured (VITE\_SP\_GATEWAYS). |  | ar es fr id pt zh | holo/account.ts, holo/connection.ts, holo/feed.ts, holo/guest.ts |
+| No notifications from anything they do. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| No notifications yet |  | ar es fr id pt ru zh | features/notifications/NotificationsPage.svelte |
+| No one is called {name}. | `{name}` | ar es fr id pt zh | services/assetWrites.ts |
+| No one matches “{query}”. | `{query}` | ar es fr id pt ru zh | components/overlay/ShareSheet.svelte |
+| No one yet |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| No open votes |  | ar es fr id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
+| No other devices paired yet. |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| No passkey was chosen. |  | ar es fr id pt zh | holo/passkeys.ts |
+| No passkey was created. |  | ar es fr id pt zh | holo/passkeys.ts |
+| No payment details yet. |  | ar es fr id pt ru zh | features/assets/HoldingPay.svelte |
+| No people yet. |  | ar es fr id pt zh | components/overlay/PeopleSheet.svelte |
+| No photos in this chat yet. |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| No places match yet. |  | ar es fr id pt ru zh | components/settings/PlaceSearchField.svelte |
+| No plans yet |  | ar es fr id pt ru zh | features/projects/phases/PlanPhase.svelte |
+| No project chat yet. |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
+| No public chats yet |  | ar es fr id pt ru zh | features/messages/PublicChatList.svelte |
+| No pull requests open |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| No quick matches. Press Search to look everywhere. |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| No ratings yet |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte, components/values/ValueCard.svelte |
+| No relays yet. |  | ar es fr id pt ru zh | features/network/PushRelays.svelte |
+| No requests are waiting for a vote. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| No requests for now |  | ar es fr id pt ru zh | components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte |
+| No requests to answer |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| No requests yet |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| No results for “{query}” | `{query}` | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/search/SearchPage.svelte |
+| No session yet. Tap a marked day to add the next one. |  | ar es fr id pt ru zh | features/projects/phases/ActivityPhase.svelte |
+| No suggestions yet |  | ar es fr id pt ru zh | domain/feedback.ts |
+| No tagged channels or communities. |  | ar es fr id pt ru zh | components/overlay/ScopeSheet.svelte |
+| No threats and no harassment. Anyone can report a post, and the members vote on whether it stays. |  | ar es fr id pt ru zh | domain/agreement.ts |
+| No time requested |  | ar es fr id pt zh | components/requests/ServiceRequestCard.svelte |
+| No timezone matches “{query}”. | `{query}` | ar es fr id pt ru zh | features/settings/TimezoneSetting.svelte |
+| No to {name} · {n} | `{name}` `{n}` | ar es fr id pt ru zh | components/board/BoardRow.svelte |
+| No type yet |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| No usual time; sessions go on the calendar |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte |
+| No values yet |  | ar es fr id pt ru zh | features/projects/phases/ValuePhase.svelte |
+| No votes open. |  | ar es fr id pt ru zh | components/links/LinkRequestsSection.svelte |
+| No votes waiting |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| No votes yet |  | ar es fr id pt ru zh | domain/board.ts |
+| No vouches yet. |  | ar es fr id pt zh | features/people/TrustSheets.svelte |
+| No {noun} has the handle “{handle}” yet. | `{handle}` `{noun}` | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| No {noun} yet | `{noun}` | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| No {things} yet. | `{things}` | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| No, just move the repository |  | ar es fr id pt zh | features/projects/software/SoftwareWizard.svelte |
+| Nobody active in the last 7 days |  | ar es fr id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
+| Nobody allocates the work. People see what is wanted, where help is short and what is already under way, and choose for themselves. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Nobody called “{query}”. | `{query}` | ar es fr id pt ru zh | features/people/PeoplePage.svelte |
+| Nobody can reset it for you, not even the people who run the seed. Keep it somewhere safe. |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Nobody else has joined yet. |  | ar es fr id pt ru zh | features/projects/members/MembersPage.svelte |
+| Nobody else is here yet. |  | ar es fr id pt ru zh | features/messages/NewMessagePage.svelte |
+| Nobody has been active in the last 7 days, so you'll be seated straight away. Once people are active, your seat needs their votes. Moderators merge approved changes on platform software projects. |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte |
+| Nobody has set up a profile yet. |  | ar es fr id pt ru zh | features/people/PeoplePage.svelte |
+| Nobody is waiting: everyone invited has joined. |  | ar es fr id pt ru zh | features/projects/members/MembersPage.svelte |
+| Nobody signed up |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| None |  | ar es fr id pt ru zh | features/network/NetworkServers.svelte, features/settings/DeviceSettings.svelte |
+| None recorded |  | ar es fr id pt ru zh | features/assets/HoldingInsurance.svelte |
+| None yet |  | ar es fr id pt zh | features/projects/help/CreateHelpRequest.svelte |
+| None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things. |  | ar es fr id pt zh | features/assets/ManagersTab.svelte |
+| Nonprofit corporation, 501(c)(3) |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Northside Commons |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Northside Commons CIO |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Northside Commons Inc. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Northside Commons, Inc. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Not agreed |  | ar es fr id pt ru zh | domain/assets.ts, features/assets/MineTab.svelte |
+| Not allowed |  | ar es fr id pt ru zh | services/errors.ts |
+| Not available |  | ar es fr id pt zh | domain/assetTable.ts |
+| Not available right now |  | ar es fr id pt ru zh | domain/calls.ts |
+| Not enough people |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Not following anyone yet. |  | ar es fr id pt ru zh | features/people/ProfileView.svelte |
+| Not linked |  | ar es fr id pt ru zh | domain/linksPast.ts |
+| Not linked to anything yet. |  | ar es fr id pt ru zh | components/links/LinksSection.svelte |
+| Not met |  | ar es fr id pt zh | components/requests/ServiceRequestCard.svelte |
+| Not on the map. |  | ar es fr id pt ru zh | components/plans/PlanPlace.svelte |
+| Not rated |  | ar es fr id pt ru zh | domain/plans.ts |
+| Not really |  | ar es fr id pt ru zh | domain/plans.ts |
+| Not received yet |  | ar es fr id pt ru zh | components/links/LinkVoteCard.svelte |
+| Not running |  | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Not running in the app. |  | ar es fr id pt zh | holo/device.ts, holo/osNotify.ts, holo/servers.ts |
+| Not sent yet. |  | ar es fr id pt zh | features/messages/DraftChatView.svelte |
+| Not signed in. |  | ar es fr id pt zh | holo/connection.ts |
+| Not taking requests right now |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| Not taking requests. |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Not this time. You stay on the list for the next hand-out. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| Not yet |  | ar es fr id pt ru zh | components/create/LocationIntent.svelte |
+| Not yet here |  | ar es fr id pt zh | domain/assets.ts |
+| Not-for-profit corporation (CNCA) |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Note for people coming (optional) |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte |
+| Note, or why it’s written off |  | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| Note: condition, who took it (optional) |  | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| Nothing borrowed right now. |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Nothing borrowed yet. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Nothing borrowed, bought or given yet. Borrow from the network before buying. |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Nothing called “{query}” yet. | `{query}` | ar es fr id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
+| Nothing changed: only votes from Full members count, and there weren't enough of them. |  | ar es fr id pt ru zh | domain/decided.ts |
+| Nothing for the whole network yet |  | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| Nothing has changed. |  | ar es fr id pt zh | features/projects/detail/detailState.svelte.ts |
+| Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects. |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| Nothing here can be requested yet. |  | ar es fr id pt ru zh | components/assets/AssetPicker.svelte |
+| Nothing here yet |  | ar es fr id pt ru zh | features/map/MapResults.svelte, features/projects/feed/HomeFeedEmpty.svelte |
+| Nothing here yet: move the map |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Nothing in this time |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Nothing in {title} yet | `{title}` | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| Nothing like it in the network? Raise the exact price of one item for {title}. | `{title}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Nothing matches these filters |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
+| Nothing matches. Try another word or filter. |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| Nothing near here yet |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Nothing on the map {where} {when}. | `{when}` `{where}` | ar es fr id pt zh | features/map/MapResults.svelte |
+| Nothing on the map {where}. | `{where}` | ar es fr id pt zh | features/map/MapResults.svelte |
+| Nothing on the network matches yet. |  | ar es fr id pt ru zh | components/assets/AssetSearchList.svelte |
+| Nothing on this day. |  | ar es fr id pt zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
+| Nothing produced yet. Add what was made from the + menu; members confirm it. |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Nothing to buy right now |  | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| Nothing to vote on right now. |  | ar es fr id pt ru zh | components/governance/HistoryTab.svelte |
+| Notifications |  | ar es fr id pt ru zh | components/shell/Topbar.svelte, features/notifications/NotificationsPage.svelte, features/settings/NotificationSettings.svelte, features/settings/SettingsPage.svelte, features/shell/navTabs.ts |
+| Notifications are blocked for this site in your browser settings. |  | ar es fr id pt ru zh | stores/push.svelte.ts |
+| Notifications are off for the app in your system settings. |  | ar es fr id pt ru zh | stores/push.svelte.ts |
+| Now |  | ar es fr id pt ru zh | domain/nextSession.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| Now in |  | ar es fr id pt ru zh | components/governance/PhaseMenu.svelte |
+| OK |  | ar es fr id pt ru zh | features/calls/MicPrimer.svelte |
+| Off |  | ar es fr id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpNetwork.svelte, features/network/PushRelayApply.svelte |
+| Off-schedule allowed |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Off-schedule requests can ask for a time that is not already listed. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Off: a notification only says something is new, so your lock screen stays private. |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds. | `{body}` | ar es fr id pt zh | components/assets/DonateExtras.svelte |
+| Oldest |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Oldest first |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
+| On |  | ar es fr id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpNetwork.svelte |
+| On a regular day |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte |
+| On an open network anyone can read what’s public, so they can still see your public posts and spaces. Blocking keeps them out of your feed and your messages. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| On another call |  | ar es fr id pt ru zh | domain/calls.ts |
+| On behalf of this body, I sign holding agreement v1 and confirm its clauses are in our constitution. |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| On the list |  | ar es fr id pt ru zh | features/projects/distribution/StockRow.svelte |
+| On the map, at a place you pick. |  | ar es fr id pt ru zh | components/create/LocationIntent.svelte, components/plans/PlanPlace.svelte |
+| On the way |  | ar es fr id pt ru zh | features/projects/distribution/StockRow.svelte |
+| On this device |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| On this device. Turn off if your phone has its own back gesture. |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| On your main device, open Settings › Devices › Link a device and scan this, or type the words. Then confirm the request here. |  | ar es fr id pt ru zh | features/settings/link/MyLinkCode.svelte |
+| On your phone or computer that is signed in, open Settings › Devices. |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte |
+| Once it passes, ask a delivery service from its Services page. |  | ar es fr id pt ru zh | components/assets/GettingChoice.svelte |
+| Once the network approves it, a purchaser opens its commons management project. |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| One by one |  | ar es fr id pt zh | features/projects/assets/RecordGiftSheet.svelte |
+| One day, or several days in a row. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| One day, with a start and finish time. |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| One fewer |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| One mark only flags the account. When three full members mark it, a public review opens and anyone can vote on whether it is a bot. You can clear your mark any time. |  | ar es fr id pt ru zh | features/people/TrustSheets.svelte |
+| One more |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| One person offering time or skill through calendar slots and/or written requests. |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| One person offers this service. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| One real person, one account |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Ones I’m in |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Online |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/PlaceModeRow.svelte, components/plans/PlanPlace.svelte, domain/activities.ts, domain/activityForm.ts, domain/activityRail.ts, domain/myCalendar.ts, domain/places.ts, domain/planForm.ts, domain/shortPlace.ts, features/projects/create/createState.svelte.ts, features/projects/create/eventCreateState.svelte.ts, features/projects/help/helpCreateState.svelte.ts, features/projects/phases/activitiesState.svelte.ts |
+| Only direct links |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Only donations you made with your name show here. A private donation’s donor is sealed so only the holding body can read it, for refunds. |  | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| Only followers see your projects, threads, events and posts on your profile. |  | ar es fr id pt ru zh | domain/privacy.ts |
+| Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone. |  | ar es fr id pt zh | features/people/TrustSheets.svelte |
+| Only full members can vouch. |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Only invited people and organizers can find it, including on the map. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Only members of one private community can find it on feeds and the map. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Only members take roles. You can leave any time. |  | ar es fr id pt ru zh | features/projects/phases/JoinFirst.svelte |
+| Only public channels and communities: a public space stays public. |  | ar es fr id pt zh | features/projects/detail/WhereShared.svelte |
+| Only the built-in servers so far. A desktop can run one from the Help tab. |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Only the founder removes purchasers. You stay a purchaser. |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Only the group that keeps it signs a return |  | ar es fr id pt ru zh | domain/handOver.ts |
+| Only you see this tab. Groups see what they borrowed only on their own Commons tab. |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns. | `{community}` | ar es fr id pt zh | features/projects/detail/PostedWhere.svelte |
+| Only {left} is left to raise, so your gift is {left}. | `{left}` | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| Open |  | ar es fr id pt ru zh | components/calendar/CalendarItem.svelte, features/map/MapPeek.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte |
+| Open Settings |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Open Social Production and sign in. |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Open [access] |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Open [state] |  | ar es fr id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| Open a bank account |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Open activity |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| Open as list |  | ar es fr id pt ru zh | features/map/MapFilters.svelte, features/map/MapResults.svelte |
+| Open calendar |  | ar es fr id pt ru zh | features/shell/RailWeek.svelte |
+| Open commons |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Open conversation |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| Open item |  | ar es fr id pt ru zh | components/cards/FeedSurface.svelte |
+| Open its hand-over |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Open link |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| Open map |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| Open networks |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| Open post |  | ar es fr id pt ru zh | components/cards/PostPhotos.svelte |
+| Open profile |  | ar es fr id pt zh | features/settings/qr/Scanned.svelte |
+| Open someone's profile to vouch for them. |  | ar es fr id pt zh | features/people/PeoplePage.svelte |
+| Open the commons management project |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte, features/assets/OpenManager.svelte |
+| Open the project |  | ar es fr id pt ru zh | features/assets/HoldingMoney.svelte |
+| Open {kind}: {title} | `{kind}` `{title}` | ar es fr id pt zh | components/feedback/FeedbackCard.svelte |
+| Open {title} | `{title}` | ar es fr id pt zh | components/links/LinkCard.svelte |
+| Opening post |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte, features/projects/discussions/EditSpace.svelte |
+| Openness |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Opens once two full members vouch for you. |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Operations |  | ar es fr id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
+| Operations plan |  | ar es fr id pt ru zh | domain/plans.ts |
+| Oppose |  | ar es fr id pt ru zh | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, components/links/LinkVoteCard.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
+| Optional comment |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte |
+| Options |  | ar es fr id pt ru zh | components/moderation/ReportMenu.svelte |
+| Or type a distance |  | ar es fr id pt ru zh | components/settings/DistanceChoice.svelte |
+| Order |  | ar es fr id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Organise useful work with the people around you. |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Organised by |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Organiser |  | ar es fr id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte |
+| Organisers |  | ar es fr id pt zh | features/projects/members/MembersPage.svelte |
+| Organisers can invite people and plan activities with you. |  | ar es fr id pt ru zh | components/create/InviteList.svelte |
+| Organising useful work together, for use rather than sale. |  | ar es fr id pt ru zh | features/about/AboutPage.svelte |
+| Organizer added |  | ar es fr id pt zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Organizer controlled: you and organizers you choose |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Organizer-controlled |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
+| Organizer-controlled private events skip signals, values, and proposal votes. Set the plan now so the event can start in Activity. Members can still join and sign up for roles once activities exist. |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte |
+| Organizers (optional) |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Organizers ({names}) look after these settings. | `{names}` | ar es fr id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Organizers decide: read only for you |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Organizers decide: saved at once |  | ar es fr id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Organizers decide; members are notified. |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Organizers edit settings and remove members directly. This stays as it is. |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| Organizers: {names} | `{names}` | ar es fr id pt zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Other amount |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Other distance |  | ar es fr id pt ru zh | components/map/RadiusChips.svelte |
+| Other distance in km |  | ar es fr id pt ru zh | components/map/RadiusChips.svelte |
+| Others may still see your account |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Others paste it to vouch for you or pair a device. |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Others' answers show once you've answered. |  | ar es fr id pt ru zh | components/plans/PlanQuestion.svelte |
+| Out |  | ar es fr id pt ru zh | domain/loans.ts |
+| Overdue |  | ar es fr id pt ru zh | domain/loans.ts |
+| Overview |  | ar es fr id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
+| PDF · four on A4 |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| PDF · round or square |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| PNG · 1080 × 1080 |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| PNG · 1080 × 1920 |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| PNG · for slides, menus |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| PNG · or SVG |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| PR number or ID |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Page |  | ar es fr id pt zh | features/messages/ChatAboutPage.svelte |
+| Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves. | `{code}` | ar es fr id pt ru zh | components/assets/DonatePay.svelte |
+| Pair |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Pair this device from another one. |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Pair with my main account |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Pair {name} with your account? | `{name}` | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Paired devices |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Pairing request |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Part of |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhereStep.svelte |
+| Participant |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Participants |  | ar es fr id pt zh | components/activities/ActivityHistory.svelte |
+| Participants: |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Participation |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte |
+| Pass on its management |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Passed |  | ar es fr id pt ru zh | components/governance/DecisionHistoryCard.svelte, domain/activityRailHistory.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| Passkey |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Passkey saved on this device. |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Past |  | ar es fr id pt ru zh | features/projects/help/HelpRolesDock.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
+| Past activity |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Past links |  | ar es fr id pt ru zh | components/links/LinksPast.svelte, features/map/LinksFilters.svelte |
+| Past sessions |  | ar es fr id pt ru zh | features/projects/phases/PastSessions.svelte |
+| Past · {date} | `{date}` | ar es fr id pt ru zh | features/projects/help/HelpRolesDock.svelte |
+| Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds. |  | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| Paste an invite link or invite code from a community member. |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Paste invite link or invite code |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Paste it on your main account, or paste the main account’s key under “Pair with my main account”. |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Paste the key from “Copy my key” on your main account. |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Paused |  | ar es fr id pt ru zh | components/people/PausedBadge.svelte, components/people/standing.ts, domain/personLine.ts |
+| Paused after a bot review. |  | ar es fr id pt ru zh | components/people/standing.ts |
+| Paused: a community bot review found this account is a bot. It's read-only. |  | ar es fr id pt zh | components/people/PausedBadge.svelte |
+| Pay by card (Stripe) |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| Pay by {ways} on the next step | `{ways}` | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| Pay on its payment page |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| Pay with PayPal |  | ar es fr id pt ru zh | domain/payOptions.ts |
+| Pay {amount} to {body} | `{amount}` `{body}` | ar es fr id pt zh | components/assets/DonatePay.svelte |
+| PayPal link |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| Payment key |  | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| Payment options |  | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| Peer to peer |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Pending |  | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
+| People |  | ar es fr id pt ru zh | components/overlay/ShareSheet.svelte, features/people/PeoplePage.svelte, features/projects/members/MembersPage.svelte, features/search/SearchOverlay.svelte, features/search/SearchPage.svelte |
+| People are voting on whether this account belongs to a real person. |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| People are voting on whether this account belongs to a real person. You can keep posting while the review is open. |  | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| People are voting on whether this account belongs to a real person. You can keep using the site meanwhile. |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| People could not be loaded. |  | ar es fr id pt ru zh | features/messages/NewMessagePage.svelte |
+| People donate straight into {holder}’s account. The bar only counts confirmed money. | `{holder}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| People nearby find it on the map. |  | ar es fr id pt ru zh | components/create/LocationIntent.svelte |
+| People needed |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| People outside the service can ask it for something. Members can change this later by a vote. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| People propose what’s needed, decide together, share the work and share what’s made. Nothing is bought or sold. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| People who don’t follow you don’t see your posts. |  | ar es fr id pt ru zh | domain/privacy.ts |
+| People will see both devices as you once it is confirmed there. |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| People with organizer authority |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Person |  | ar es fr id pt zh | features/search/SearchOverlay.svelte |
+| Personal |  | ar es fr id pt zh | features/messages/MessagesPage.svelte |
+| Personal Service |  | ar es fr id pt ru zh | components/rail/SurfaceTypeLabel.svelte |
+| Personal service |  | ar es fr id pt ru zh | domain/projectTypes.ts, domain/projects.ts |
+| Phase |  | ar es fr id pt ru zh | components/governance/PhaseMenu.svelte, features/projects/phases/PhaseChangeSection.svelte |
+| Phase change |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| Phase finished |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Phase moves |  | ar es fr id pt ru zh | components/governance/PhaseMoveSheet.svelte |
+| Phase votes and approvals that need your input. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Phase {n} of {total} | `{n}` `{total}` | ar es fr id pt ru zh | features/projects/detail/ParticipationPanel.svelte |
+| Phases |  | ar es fr id pt ru zh | components/governance/PhaseStepper.svelte |
+| Photo |  | ar es fr id pt ru zh | components/cards/PostPhotos.svelte, components/chat/ChatPanel.svelte, components/overlay/PhotoViewer.svelte, features/projects/assets/HandOverSheet.svelte, features/projects/assets/RecordGiftSheet.svelte |
+| Photo or file |  | ar es fr id pt zh | components/messages/PinBar.svelte |
+| Photo {n} | `{n}` | ar es fr id pt zh | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
+| Photo {n} of {total} | `{n}` `{total}` | ar es fr id pt ru zh | components/cards/PostPhotos.svelte, components/overlay/PhotoViewer.svelte |
+| Photos |  | ar es fr id pt zh | components/photos/PhotoField.svelte |
+| Photos for this post |  | ar es fr id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| Photos must be 10MB or smaller. |  | ar es fr id pt ru zh | components/chat/attachmentLimits.ts |
+| Physical |  | ar es fr id pt ru zh | components/location/PlaceModeRow.svelte, features/projects/create/createState.svelte.ts |
+| Pick a legal form |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Pick a place |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/projects/feed/HomeFeedEmpty.svelte, features/settings/RegionalSettings.svelte |
+| Pick at least one channel. The first channel is its main one. |  | ar es fr id pt zh | features/projects/scopes/ScopeTagsStep.svelte |
+| Pick at least one. Requests are tagged like threads; the first is the main one. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
+| Pick at least one. The first is where it mainly lives. |  | ar es fr id pt zh | features/projects/scopes/ScopeTagsStep.svelte |
+| Pick dates |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Pick exactly one private community. Its members can discover this event. |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Pick one |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Pick one to see it |  | ar es fr id pt ru zh | features/map/MapSpot.svelte |
+| Pick the channels people follow, and any communities. |  | ar es fr id pt zh | features/projects/scopes/ScopeTagsStep.svelte |
+| Pick up {name} | `{name}` | ar es fr id pt zh | domain/myCalendar.ts |
+| Pick what you need first. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Pick-up |  | ar es fr id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
+| Picture |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Picture image |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
+| Picture resized to 256×256 ({kb} KB). | `{kb}` | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte |
+| Pin |  | ar es fr id pt ru zh | components/chat/BubbleMenu.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
+| Pin vote started. |  | ar es fr id pt ru zh | features/projects/scopes/scopePins.svelte.ts |
+| Pinned |  | ar es fr id pt ru zh | components/messages/ChatMarks.svelte |
+| Pinned message |  | ar es fr id pt ru zh | components/messages/PinBar.svelte |
+| Pinned messages |  | ar es fr id pt ru zh | components/messages/PinBar.svelte |
+| Pinned spot |  | ar es fr id pt ru zh | components/location/PinOnMapButton.svelte |
+| Place |  | ar es fr id pt ru zh | components/location/LocationPicker.svelte, domain/plans.ts, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/projects/create/CreateProject.svelte, features/projects/feed/RegionControls.svelte, features/projects/help/CreateHelpRequest.svelte |
+| Place and distance |  | ar es fr id pt ru zh | features/map/PlaceSheet.svelte |
+| Place appropriate and accessible? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Place it on the map |  | ar es fr id pt ru zh | components/location/PinOnMapButton.svelte, components/location/PinOnMapSheet.svelte |
+| Place to be confirmed |  | ar es fr id pt zh | components/activities/ActivityCard.svelte |
+| Plan |  | ar es fr id pt ru zh | components/plans/PlanQuestion.svelte, domain/eventCreate.ts, domain/history.ts, domain/plans.ts, features/projects/create/CreateEvent.svelte |
+| Plan a drop-off activity. Whoever takes its role takes it over. |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Plan became leading |  | ar es fr id pt ru zh | domain/planLeadNotifications.ts, features/settings/NotificationSettings.svelte |
+| Plan could not be submitted |  | ar es fr id pt ru zh | components/plans/PlanWizard.svelte |
+| Plan description |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte |
+| Plan details |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Plan kind |  | ar es fr id pt ru zh | features/projects/phases/PlanPhase.svelte |
+| Plan location |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Plan request |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| Plan stage |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte |
+| Plan title |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte |
+| Plan type |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Planned |  | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte |
+| Planned activity |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Planned for {when} | `{when}` | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte |
+| Planning cannot advance until a plan clears quorum and approval. |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Plans must describe work for direct use only. Do not plan to sell outputs, charge for access, or run paid facilitation. |  | ar es fr id pt zh | domain/policy.ts |
+| Platform |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte, components/cards/tagLinks.ts, components/shell/LeftRail.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopePage.svelte |
+| Platform moderators |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Players |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Please sign in again first. |  | ar es fr id pt zh | holo/account.ts, holo/linking.ts, holo/push.ts |
+| Point at a Social Production code |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| Point at the code on the other device |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte |
+| Port on this computer |  | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Post |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/discussions.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/discussions/CreatePost.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
+| Post [action] |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte |
+| Post an update |  | ar es fr id pt ru zh | features/projects/detail/DockMore.svelte |
+| Post comment |  | ar es fr id pt ru zh | components/discussion/CommentComposer.svelte, components/discussion/DiscussionPanel.svelte |
+| Post reply |  | ar es fr id pt ru zh | components/discussion/DiscussionPanel.svelte |
+| Posting... |  | ar es fr id pt ru zh | components/create/CreateSheet.svelte, features/projects/discussions/CreatePost.svelte |
+| Posts |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/projects/feed/ProfileFeed.svelte, features/search/SearchPage.svelte |
+| Posts and projects |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| Posts, events and projects tagged with this {noun} show up here. | `{noun}` | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| Posts, votes and spaces are copied across many people’s devices and can’t be fully deleted. Private chats stay with their members. |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Prepare inventory, materials, and acquisition steps before execution. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Previous |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| Previous month |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, components/activities/MiniCalendar.svelte, features/calendar/CalendarPage.svelte |
+| Previous photo |  | ar es fr id pt ru zh | components/overlay/PhotoViewer.svelte |
+| Previous week |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte, components/calendar/WeekStrip.svelte |
+| Previous year |  | ar es fr id pt zh | components/calendar/MonthPicker.svelte |
+| Price ({currency}) | `{currency}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Primary |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| Primary mobile |  | ar es fr id pt ru zh | components/shell/MobileBottomNav.svelte |
+| Primary tag |  | ar es fr id pt zh | features/projects/discussions/CreateThread.svelte |
+| Privacy |  | ar es fr id pt ru zh | features/settings/FollowSettings.svelte, features/settings/SettingsPage.svelte |
+| Private |  | ar es fr id pt ru zh | components/cards/PrivateMark.svelte, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeHeader.svelte |
+| Private audience selected. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Private community |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte, features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte, features/projects/detail/PostedWhere.svelte, features/projects/detail/WhereShared.svelte |
+| Private community: |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Private event |  | ar es fr id pt ru zh | features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte, features/shell/createLinks.ts |
+| Private proposals can't use what the network owns |  | ar es fr id pt zh | features/projects/detail/PostedWhere.svelte |
+| Private to {community} | `{community}` | ar es fr id pt zh | features/projects/detail/PrivateRow.svelte |
+| Private: only invited people and members see this |  | ar es fr id pt ru zh | components/cards/PrivateMark.svelte |
+| Produce |  | ar es fr id pt zh | features/map/LinksFilters.svelte |
+| Produce delivered |  | ar es fr id pt zh | domain/linkWeb.ts |
+| Produced |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte, features/projects/phases/ActivityPhase.svelte |
+| Produced for distribution |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte, features/projects/phases/takePartAdds.ts |
+| Production |  | ar es fr id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
+| Production approach appropriate? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Production for profit |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Production plan |  | ar es fr id pt ru zh | domain/activityForm.ts, domain/history.ts, domain/plans.ts |
+| Profile |  | ar es fr id pt ru zh | domain/search.ts, features/messages/ChatAboutPage.svelte, features/settings/ProfileSettings.svelte, features/settings/SettingsPage.svelte, features/shell/ShareHost.svelte, features/shell/shellLoops.svelte.ts |
+| Profile filters |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Profile photo |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte |
+| Profile photo: {name} | `{name}` | ar es fr id pt zh | components/people/ProfileHero.svelte |
+| Profile time window |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Project |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte, components/links/LinksSection.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/projectTypes.ts, domain/projects.ts, domain/search.ts, features/assets/ManagersTab.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/DetailShare.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte |
+| Project activity |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| Project activity and event invites from your network. |  | ar es fr id pt ru zh | features/notifications/NotificationsPage.svelte |
+| Project chat · |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte |
+| Project detail tabs |  | ar es fr id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Project location |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Project phase change executed |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Project sessions |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| Projects |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/map/panelState.svelte.ts, features/projects/feed/ProfileFeed.svelte, features/search/SearchPage.svelte |
+| Projects and events tagged #platform show here. |  | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| Projects and services on Social Production are for direct community use. Nothing produced or offered may be sold, and pooled costs cover materials only — not profit. |  | ar es fr id pt zh | domain/policy.ts |
+| Projects, events, posts and requests come from members. Making an account takes a minute and needs no email. |  | ar es fr id pt ru zh | components/shell/SignInToCreate.svelte |
+| Proposal |  | ar es fr id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, features/shell/createLinks.ts |
+| Proposal chat · |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte |
+| Propose |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
+| Propose Edit |  | ar es fr id pt ru zh | components/overlay/EditSheet.svelte, features/projects/detail/ProjectDetail.svelte |
+| Propose a change |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Propose a change to the code for members to vote on. |  | ar es fr id pt ru zh | features/projects/phases/takePartAdds.ts, features/projects/software/CodeAddDock.svelte |
+| Propose a change to the code; members vote on it before a merger merges it. |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Propose a link |  | ar es fr id pt ru zh | features/projects/detail/LinksTab.svelte |
+| Propose a project, a service or a public event |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Propose change |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Propose going public |  | ar es fr id pt zh | features/projects/detail/ProposeEditSheet.svelte |
+| Propose link |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Propose plan |  | ar es fr id pt ru zh | components/plans/PlanWizard.svelte |
+| Propose schedules, locations, and staged plans for the event. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Proposed |  | ar es fr id pt ru zh | features/projects/scopes/ScopeDecisionCard.svelte |
+| Proposed by {name} | `{name}` | ar es fr id pt ru zh | components/links/LinkVoteCard.svelte |
+| Proving you are not a bot (a few seconds)… |  | ar es fr id pt zh | features/account/ProgressSteps.svelte |
+| Public |  | ar es fr id pt zh | features/messages/MessagesPage.svelte, features/projects/create/CreateEvent.svelte, features/projects/detail/PostedWhere.svelte |
+| Public events need at least one channel or community tag. |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Public events stay collaborative. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Public feed time window |  | ar es fr id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
+| Public is public, and it lasts |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Public only |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes. |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Public · your feed |  | ar es fr id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| Publish event |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Publish post |  | ar es fr id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| Publish proposal |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| Publish request |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| Publish thread |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte |
+| Pull request |  | ar es fr id pt ru zh | domain/softwareVotes.ts, features/projects/phases/takePartAdds.ts, features/projects/software/CodeAddDock.svelte, features/projects/software/PullRequestSheet.svelte |
+| Pull request URL |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Pull request approval |  | ar es fr id pt ru zh | domain/softwareVotes.ts |
+| Pull request approved |  | ar es fr id pt ru zh | domain/softwareNotifications.ts |
+| Pull request title |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Pull request tools appear here once a leading software plan is approved for this project. |  | ar es fr id pt ru zh | features/projects/phases/ActivityPhase.svelte |
+| Pull request vote |  | ar es fr id pt ru zh | domain/softwareRail.ts |
+| Pull request vote needed |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Pull requests |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Purchasers · {n} | `{n}` | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Push notifications |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Push relay |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Push relays |  | ar es fr id pt ru zh | features/network/PushRelays.svelte |
+| Put it on your payment so {body}’s purchasers can match it and the bar moves. | `{body}` | ar es fr id pt zh | components/assets/DonatePay.svelte |
+| Put the agreement in its Satzung |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Put the agreement in its articles |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Put the agreement in its by-laws |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Put the agreement in its constitution |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Put the agreement in its rules |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| QR code |  | ar es fr id pt ru zh | features/settings/qr/QrPanel.svelte |
+| QR code for linking a device |  | ar es fr id pt ru zh | features/settings/link/LinkCodeCard.svelte |
+| QR code for {name}'s profile | `{name}` | ar es fr id pt ru zh | features/settings/qr/MyCode.svelte |
+| QR code only |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| QR with title |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| Quantity |  | ar es fr id pt ru zh | components/assets/AssetRows.svelte, components/assets/NetworkAssetTable.svelte |
+| Question {n} of {total} | `{n}` `{total}` | ar es fr id pt ru zh | components/plans/PlanSheet.svelte |
+| Quote in a post |  | ar es fr id pt ru zh | components/overlay/ShareActions.svelte |
+| Raise the most |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Raised |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte |
+| Raising |  | ar es fr id pt ru zh | domain/assets.ts |
+| Rate this |  | ar es fr id pt ru zh | components/values/ValueCard.svelte |
+| Rate this activity from 1 to 5 stars |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte |
+| Ratings are separate from completion check-in. |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte |
+| Re-review open |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Read |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte |
+| Read [action] |  | ar es fr id pt ru zh | components/create/PolicyNotice.svelte, components/plans/PlanWizardStep.svelte |
+| Readable |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Readable is Atkinson Hyperlegible, designed for low vision. |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Ready to submit? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Real person |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Realistically achievable? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Reason |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte, components/moderation/ReportMenu.svelte, features/projects/requests/RequestSettingsSheet.svelte |
+| Reason, shown to members with the vote |  | ar es fr id pt ru zh | components/governance/PhaseMoveSheet.svelte |
+| Reason: {reason} | `{reason}` | ar es fr id pt zh | components/requests/ServiceRequestCard.svelte |
+| Received |  | ar es fr id pt ru zh | domain/handOver.ts, features/projects/distribution/ShareQueue.svelte, features/projects/distribution/TakeDialog.svelte |
+| Received something? Add it here with a photo. It counts once members vote it’s here. |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| Recent |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| Recipients |  | ar es fr id pt ru zh | components/plans/PlanDetails.svelte, components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte |
+| Record a gift |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte, features/projects/assets/RecordGiftSheet.svelte |
+| Record a payment |  | ar es fr id pt ru zh | components/assets/FundRows.svelte, features/assets/MineGiving.svelte, features/projects/assets/RecordPaymentSheet.svelte |
+| Record a payment or refund |  | ar es fr id pt ru zh | components/assets/FundRows.svelte |
+| Record damage |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Record merge |  | ar es fr id pt ru zh | domain/softwareRail.ts, features/projects/software/SoftwarePanel.svelte, features/shell/RightRailPanel.svelte |
+| Record the merge |  | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte |
+| Record the payment |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| Record the refund |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| Recorded by {name} | `{name}` | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte, features/projects/software/SoftwarePanel.svelte |
+| Recovery phrase |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| Reddit |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Reference |  | ar es fr id pt ru zh | components/assets/DonatePay.svelte |
+| Reference in your account |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| Refund owed |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| Refunded |  | ar es fr id pt ru zh | domain/assets.ts, features/assets/MineGiving.svelte |
+| Region |  | ar es fr id pt ru zh | features/projects/feed/FeedHeader.svelte |
+| Region radius |  | ar es fr id pt ru zh | features/projects/feed/RegionControls.svelte |
+| Regional |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte, features/settings/SettingsPage.svelte |
+| Register it |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Registration |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| Registration number |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Rejected |  | ar es fr id pt ru zh | domain/history.ts, domain/plans.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| Relay keys |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Relay keys (after approval) |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Relay name |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Remove |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte, components/chat/ChatComposer.svelte, components/plans/PlanStagesEditor.svelte, features/assets/HoldingPurchasers.svelte, features/people/EditProfileSheet.svelte, features/projects/help/HelpRolesStep.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
+| Remove attachment |  | ar es fr id pt ru zh | components/chat/ChatComposer.svelte |
+| Remove from group |  | ar es fr id pt ru zh | components/messages/GroupMemberRow.svelte |
+| Remove link |  | ar es fr id pt ru zh | components/links/LinksSection.svelte |
+| Remove member |  | ar es fr id pt ru zh | domain/voteSheet.ts |
+| Remove photo |  | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte |
+| Remove photo {n} | `{n}` | ar es fr id pt zh | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
+| Remove rating |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte |
+| Remove {name} | `{name}` | ar es fr id pt ru zh | components/create/InviteList.svelte, features/messages/NewMessagePage.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/projects/scopes/scopeGovernance.svelte.ts, features/search/SearchOverlay.svelte |
+| Remove {name} as a purchaser? | `{name}` | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Remove {name}? | `{name}` | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Removed |  | ar es fr id pt ru zh | domain/moderation.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| Removed for serious harm |  | ar es fr id pt ru zh | domain/moderation.ts |
+| Removed for spam |  | ar es fr id pt ru zh | domain/moderation.ts |
+| Removing… |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte |
+| Reopened: a challenge added {n} member the first count left out. / Reopened: a challenge added {n} members the first count left out. | `{n}` | ar es fr id pt zh | components/governance/VoteDecisionBody.svelte |
+| Replace repository |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte, features/projects/software/softwareWizard.ts |
+| Replace the key |  | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| Replaced |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Replacement repository URL |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Replied to your comment |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replied to your event |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replied to your post |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replied to your project |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replied to your proposal |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replied to your request |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replied to your thread |  | ar es fr id pt ru zh | domain/notifications.ts |
+| Replies |  | ar es fr id pt ru zh | features/projects/discussions/PostCommentView.svelte |
+| Replies and mentions on your posts and activity. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Replies, votes you are asked for, roles and calls. Choose which ones in Settings. |  | ar es fr id pt ru zh | features/account/NotifyOffer.svelte |
+| Reply |  | ar es fr id pt ru zh | components/cards/CommentPills.svelte, components/chat/BubbleMenu.svelte, components/chat/ChatBubble.svelte, features/feedback/FeedbackItemPage.svelte |
+| Reply to {name} | `{name}` | ar es fr id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte, features/feedback/FeedbackItemPage.svelte |
+| Replying to |  | ar es fr id pt ru zh | components/cards/CommentActivityCard.svelte, components/discussion/DiscussionComment.svelte, components/discussion/DiscussionPanel.svelte, features/feedback/FeedbackItemPage.svelte |
+| Replying to {name} | `{name}` | ar es fr id pt ru zh | features/feedback/FeedbackItemPage.svelte |
+| Report |  | ar es fr id pt zh | components/chat/BubbleMenu.svelte |
+| Report sent |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte |
+| Report {item} | `{item}` | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte, components/moderation/ReportMenu.svelte |
+| Repository |  | ar es fr id pt ru zh | components/plans/PlanDetails.svelte, components/plans/PlanReview.svelte, domain/plans.ts, domain/softwareVotes.ts, features/projects/phases/PhaseChangeSection.svelte, features/projects/software/SoftwarePanel.svelte |
+| Repository URL |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Repository clear enough? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Repository replacement |  | ar es fr id pt ru zh | domain/softwareRail.ts, domain/softwareVotes.ts |
+| Repository replacement history |  | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| Request |  | ar es fr id pt ru zh | components/cards/FeedCardTop.svelte, components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/railKicker.ts, domain/search.ts, features/projects/help/HelpRequestDetail.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/requests/RequestComposer.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
+| Request approved by both |  | ar es fr id pt ru zh | domain/handOver.ts |
+| Request chat |  | ar es fr id pt zh | features/projects/help/HelpRequestDetail.svelte |
+| Request chat · |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte |
+| Request detail tabs |  | ar es fr id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
+| Request it |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Request mode |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Request not met |  | ar es fr id pt ru zh | domain/requestNotifications.ts |
+| Request sent. Confirm it on that device, under Settings › Devices. |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Request sent. Confirm it on your main account. |  | ar es fr id pt zh | features/settings/DeviceSettings.svelte |
+| Request service |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| Request settings |  | ar es fr id pt ru zh | domain/voteSheet.ts, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestSettingsSheet.svelte |
+| Request title |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| Request title is required. |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| Request {n} items | `{n}` | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Request {status} | `{status}` | ar es fr id pt ru zh | domain/requestNotifications.ts |
+| Requested |  | ar es fr id pt ru zh | features/people/FollowButton.svelte, features/settings/qr/Scanned.svelte |
+| Requested by {name} | `{name}` | ar es fr id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/requestRail.ts |
+| Requester |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Requester: |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Requester: {name} | `{name}` | ar es fr id pt zh | components/activities/ActivityHistory.svelte |
+| Requests |  | ar es fr id pt ru zh | components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte, components/rail/RailHistory.svelte, domain/feedTypes.ts, domain/voteSheet.ts, features/map/MapFilterCapsule.svelte, features/map/panelState.svelte.ts, features/projects/phases/ActivityPhase.svelte, features/search/SearchPage.svelte, features/shell/RightRailPanel.svelte |
+| Requests & commons |  | ar es fr id pt zh | features/calendar/CalendarPage.svelte |
+| Requests in your projects and channels show up here. |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Requests waiting for a vote · {n} | `{n}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Requests · {n} | `{n}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Require approval to follow you |  | ar es fr id pt ru zh | features/settings/FollowSettings.svelte |
+| Required |  | ar es fr id pt ru zh | components/values/AddValueSheet.svelte, components/values/ValueCard.svelte, domain/values.ts |
+| Restarting… |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/HelpNetwork.svelte, features/network/NetworkServers.svelte |
+| Restore |  | ar es fr id pt ru zh | components/rail/RailCleared.svelte |
+| Restore all |  | ar es fr id pt ru zh | components/rail/RailCleared.svelte |
+| Restricted key |  | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| Results |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Return by |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Return to {phase} | `{phase}` | ar es fr id pt ru zh | domain/history.ts, domain/voteSheet.ts, features/projects/phases/PhaseChangeSection.svelte |
+| Return {name} | `{name}` | ar es fr id pt zh | domain/myCalendar.ts |
+| Returned |  | ar es fr id pt ru zh | domain/loans.ts |
+| Reveal |  | ar es fr id pt ru zh | components/cards/FeedSurface.svelte, components/moderation/RestrictionNotice.svelte |
+| Review and vote |  | ar es fr id pt ru zh | components/plans/PlanSheet.svelte |
+| Review this plan |  | ar es fr id pt ru zh | components/governance/DecisionHistoryCard.svelte |
+| Revoke |  | ar es fr id pt ru zh | domain/softwareRail.ts |
+| Revoke merge capability |  | ar es fr id pt ru zh | domain/softwareVotes.ts, features/projects/software/SoftwareWizard.svelte |
+| Ringing… |  | ar es fr id pt zh | domain/calls.ts |
+| Roboto |  | ar es fr id pt zh | features/settings/AppearanceSettings.svelte |
+| Role |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Role details |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| Role sign-ups and suggested roles on your work. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Role title |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| Role {n} | `{n}` | ar es fr id pt zh | features/projects/help/HelpRolesStep.svelte |
+| Role, e.g. Driver |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| Roles |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte, features/projects/help/CreateHelpRequest.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/help/helpCreateState.svelte.ts, features/settings/NotificationSettings.svelte |
+| Rotation breaks ties |  | ar es fr id pt ru zh | components/plans/ShareRuleStep.svelte |
+| Round |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Run a bootstrap server on this computer, so new people can find the network even if the built-in servers stop. Others must be able to reach it: forward the port on your router (or use a server with its own address), and keep the app open. |  | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Run or maintain something in use. Makes this a service. |  | ar es fr id pt ru zh | domain/plans.ts |
+| Run scheduled event activities and fill roles. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Run the service: anyone can ask for help in Requests, and members plan each request into a session. |  | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| Running and announced at {url} | `{url}` | ar es fr id pt ru zh | features/network/HelpNetwork.svelte |
+| Running without the seed |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Safe while the seed is on |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Same as the production plan |  | ar es fr id pt ru zh | components/plans/PlanPlace.svelte |
+| Same flow as public events: signals → values → plans → activity, just inside this private audience. Members can propose, vote, and sign up for roles. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Sat |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| Saturday veg share |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Save |  | ar es fr id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte, components/messages/GroupInfoSheet.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/people/EditProfileSheet.svelte, features/projects/detail/ProjectDetail.svelte, features/projects/discussions/EditSpace.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/RegionalSettings.svelte |
+| Save a passkey |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Save a passkey on this device and you won't need your 24 words to sign in. Your words still work. |  | ar es fr id pt ru zh | features/account/PasskeyOffer.svelte |
+| Save and restart |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/HelpNetwork.svelte, features/network/NetworkServers.svelte |
+| Save changes |  | ar es fr id pt zh | features/projects/discussions/EditSpace.svelte |
+| Save image |  | ar es fr id pt zh | features/settings/qr/MyCode.svelte |
+| Save keys |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Save passkey |  | ar es fr id pt ru zh | features/account/PasskeyOffer.svelte |
+| Save profile |  | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte |
+| Save rating |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte |
+| Save settings |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Saved |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Saved. |  | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte |
+| Saved. This computer relays from its next start. |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Saving photo… |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Saving your account to the network… |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Saving your private chats… |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Saving… |  | ar es fr id pt ru zh | components/activities/HistoryRating.svelte, features/people/EditProfileSheet.svelte, features/projects/discussions/EditSpace.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/MyCode.svelte |
+| Say how much, and how it’s shared. |  | ar es fr id pt zh | services/stock.ts |
+| Say how this plan meets the support people have shown, and what gap remains. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Say it didn’t happen? |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Say what you saw... |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte |
+| Scan |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte, features/settings/qr/QrPanel.svelte |
+| Scan a QR code |  | ar es fr id pt ru zh | features/settings/ProfileSettings.svelte, features/settings/qr/QrPanel.svelte |
+| Scan another |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte, features/settings/qr/Scanned.svelte |
+| Scan its code or type its three words. |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Scan to join |  | ar es fr id pt ru zh | features/projects/qrcard/cardsSticker.ts |
+| Scan to open my profile |  | ar es fr id pt ru zh | features/settings/qr/profileCode.ts |
+| Scan to see it and join |  | ar es fr id pt ru zh | features/projects/qrcard/cardParts.ts |
+| Scanned |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte, features/settings/qr/Scanned.svelte |
+| Schedule |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| Scheduled slots and message requests |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Scheduled slots only |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Scheduled slots start from listed times. Message requests let people write in without choosing a listed slot. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Scope |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| Seal the key |  | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| Sealed to {n} purchasers. | `{n}` | ar es fr id pt ru zh | features/assets/HoldingKey.svelte |
+| Search |  | ar es fr id pt ru zh | components/shell/Topbar.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte, features/search/SearchOverlay.svelte, features/search/SearchPage.svelte |
+| Search Social Production |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| Search a place |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/LocationPicker.svelte, components/plans/PlanPlace.svelte, components/settings/PlaceSearchField.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Search a place or use your location to see what's near it. |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| Search all |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Search by name |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Search by username and send a direct invite. |  | ar es fr id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
+| Search channels and communities |  | ar es fr id pt ru zh | components/overlay/ScopeSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte |
+| Search channels, communities, projects, events, and profiles. |  | ar es fr id pt ru zh | features/search/SearchPage.svelte |
+| Search for |  | ar es fr id pt ru zh | features/search/SearchOverlay.svelte |
+| Search people |  | ar es fr id pt ru zh | components/overlay/PeopleSheet.svelte, components/overlay/ShareSheet.svelte, features/messages/NewMessagePage.svelte, features/people/PeoplePage.svelte, features/projects/members/MembersPage.svelte |
+| Search place |  | ar es fr id pt zh | features/map/MapFilterCapsule.svelte |
+| Search projects and events |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Search projects, such as a warehouse |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Search radius |  | ar es fr id pt zh | components/map/RadiusCombobox.svelte |
+| Search the commons |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| Search the inventory |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Search the storage place |  | ar es fr id pt ru zh | features/assets/OpenManager.svelte |
+| Search username |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte |
+| Search {n} items | `{n}` | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte, features/projects/assets/AssetsTab.svelte |
+| Search {things} | `{things}` | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| Searching |  | ar es fr id pt ru zh | features/projects/feed/RegionControls.svelte |
+| Searching… |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte, components/location/LocationPicker.svelte, components/overlay/ShareSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
+| Seated |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Seated at the next count |  | ar es fr id pt ru zh | domain/board.ts |
+| Seated straight away |  | ar es fr id pt ru zh | domain/board.ts |
+| Seats are checked every week. Once people vote, a seat needs their votes and 66% yes. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| See everything the network holds |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Select project member |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Selected audience |  | ar es fr id pt ru zh | components/create/PeoplePicker.svelte |
+| Selected member |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Selected people |  | ar es fr id pt ru zh | features/messages/NewMessagePage.svelte |
+| Self-planned activity |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| Send |  | ar es fr id pt ru zh | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/messages/ConversationView.svelte, features/messages/DraftChatView.svelte, features/messages/PublicChatView.svelte, features/projects/detail/DetailShare.svelte, features/projects/detail/ProjectChat.svelte |
+| Send for a network vote |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Send for votes |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| Send pairing request |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Send report |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte |
+| Send to |  | ar es fr id pt ru zh | components/overlay/ShareSheet.svelte |
+| Send to confirm |  | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte |
+| Send to vote |  | ar es fr id pt ru zh | components/overlay/UpdateSheet.svelte |
+| Sending… |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte, components/moderation/ReportComposer.svelte, components/overlay/ShareSheet.svelte, features/messages/DraftChatView.svelte, features/projects/requests/RequestComposer.svelte |
+| Sent |  | ar es fr id pt ru zh | domain/handOver.ts |
+| Serious harm |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte, domain/moderation.ts |
+| Serious harm report — content blurred until you choose to reveal it. |  | ar es fr id pt ru zh | components/cards/FeedSurface.svelte, components/moderation/RestrictionNotice.svelte |
+| Server address |  | ar es fr id pt ru zh | features/network/NetworkServers.svelte |
+| Servers people can reach |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| Service |  | ar es fr id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/kindGlyphs.ts, domain/projectTypes.ts, domain/projects.ts, features/projects/requests/CollectiveRequests.svelte |
+| Service lead |  | ar es fr id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
+| Service request |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| Service settings |  | ar es fr id pt ru zh | features/projects/detail/DockMore.svelte |
+| Set from network |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| Set up a holding body |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte, features/assets/HoldingGuidePage.svelte |
+| Set when members approve the event's plan |  | ar es fr id pt zh | features/projects/create/CreateEvent.svelte |
+| Set when the app was started; it can’t be changed here. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/NetworkServers.svelte |
+| Setting up your node… |  | ar es fr id pt zh | features/account/ProgressSteps.svelte |
+| Settings |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/SettingsPage.svelte |
+| Settings sections |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/SettingsPage.svelte |
+| Sever |  | ar es fr id pt ru zh | domain/linkHistory.ts |
+| Sever link |  | ar es fr id pt ru zh | domain/activityRail.ts, domain/activityRailHistory.ts |
+| Sever open |  | ar es fr id pt ru zh | domain/links.ts |
+| Several days in a row, like a festival. |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| Shape |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Share |  | ar es fr id pt ru zh | components/cards/CommentPills.svelte, components/cards/FeedActions.svelte, components/moderation/ReportMenu.svelte, components/overlay/ShareUserMenu.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/detail/DetailShare.svelte, features/projects/detail/GuestShare.svelte, features/settings/qr/MyCode.svelte, features/shell/ShareHost.svelte |
+| Share activity |  | ar es fr id pt ru zh | components/activities/ActivityCard.svelte |
+| Share event |  | ar es fr id pt ru zh | features/projects/detail/DetailShare.svelte |
+| Share it as a post |  | ar es fr id pt zh | components/assets/DonateExtras.svelte |
+| Share post |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
+| Share profile |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Share project |  | ar es fr id pt ru zh | features/projects/detail/DetailShare.svelte |
+| Share request |  | ar es fr id pt ru zh | features/projects/help/HelpRolesDock.svelte |
+| Share thread |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
+| Share to your personal feed |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Share via… |  | ar es fr id pt ru zh | components/overlay/ShareActions.svelte |
+| Shared in this chat |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| Shared projects or events, and invites to join. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Shared seed library |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| Shared value |  | ar es fr id pt ru zh | domain/plans.ts |
+| Shared work, follow-on maintenance, related event, etc. |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Shares and invites |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Short of support |  | ar es fr id pt zh | components/assets/StandingDot.svelte |
+| Short of support: frozen on {date} unless it gets back to 66%. | `{date}` | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| Show |  | ar es fr id pt ru zh | components/calendar/NearSettingsSheet.svelte, components/chat/FoldedLine.svelte, components/rail/RailHistory.svelte, features/map/MapFilterCapsule.svelte, features/settings/DeviceSettings.svelte, features/settings/ProfileSettings.svelte |
+| Show 1 place |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Show a new code |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte |
+| Show all time |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Show availability on the calendar and let people request a slot. |  | ar es fr id pt ru zh | domain/projectTypes.ts |
+| Show back buttons |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Show comments ({n}) | `{n}` | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Show in my calendar |  | ar es fr id pt zh | components/cards/CardFacts.svelte, features/projects/detail/ContextPanel.svelte, features/projects/help/HelpRequestDetail.svelte |
+| Show in {place} | `{place}` | ar es fr id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
+| Show it in my calendar |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| Show less |  | ar es fr id pt ru zh | components/cards/FoldedText.svelte |
+| Show links on the map |  | ar es fr id pt ru zh | features/projects/detail/LinksOnMap.svelte |
+| Show more |  | ar es fr id pt ru zh | components/cards/FoldedText.svelte |
+| Show my code |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| Show my username |  | ar es fr id pt zh | components/assets/DonateExtras.svelte |
+| Show on map |  | ar es fr id pt ru zh | components/activities/ActivityCard.svelte |
+| Show on the map |  | ar es fr id pt ru zh | components/cards/CardFacts.svelte, components/detail/PlaceFact.svelte, components/plans/PlanDetails.svelte |
+| Show on this profile |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Show on {name}'s profile | `{name}` | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Show one week |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte |
+| Show past ({n}) | `{n}` | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Show photo details |  | ar es fr id pt ru zh | components/overlay/PhotoViewer.svelte |
+| Show results |  | ar es fr id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/ProfileFeed.svelte |
+| Show the original message |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte |
+| Show the whole month |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte |
+| Show the whole web |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Show the words again |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Show this comment and its replies |  | ar es fr id pt ru zh | components/discussion/DiscussionComment.svelte |
+| Show what it’s about |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Show what was made. Optional. |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Show what's within |  | ar es fr id pt zh | components/settings/DistanceChoice.svelte |
+| Show who made this map |  | ar es fr id pt ru zh | maps/load.ts |
+| Show {name} in the chat | `{name}` | ar es fr id pt zh | features/messages/ChatAboutPage.svelte |
+| Show {n} more tag / Show {n} more tags | `{n}` | ar es fr id pt zh | components/cards/FeedCardTop.svelte |
+| Show {n} places | `{n}` | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Showing {country}, from where you are. | `{country}` | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte |
+| Shown |  | ar es fr id pt zh | features/map/LinksFilters.svelte |
+| Shown as a hint; members still add each session |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte |
+| Sign in |  | ar es fr id pt ru zh | components/chat/ChatComposer.svelte, features/shell/AuthActionNotice.svelte |
+| Sign in / Sign up |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte |
+| Sign in again |  | ar es fr id pt ru zh | components/loading/ConnectionError.svelte |
+| Sign in on this device with fingerprint, face or screen lock. Your 24 words always work too. |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Sign in on {device}? | `{device}` | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Sign in to comment. |  | ar es fr id pt zh | components/discussion/CommentComposer.svelte |
+| Sign in to create |  | ar es fr id pt ru zh | components/shell/CreateFab.svelte, components/shell/SignInToCreate.svelte |
+| Sign in to join {handle}. | `{handle}` | ar es fr id pt ru zh | features/projects/scopes/scopeState.svelte.ts, features/shell/ScopeDiscoverSheet.svelte |
+| Sign in to reply. |  | ar es fr id pt zh | components/discussion/DiscussionPanel.svelte |
+| Sign in to report this {item}. | `{item}` | ar es fr id pt ru zh | components/moderation/ReportControl.svelte |
+| Sign in to send it to people here. |  | ar es fr id pt ru zh | features/shell/ShareHost.svelte |
+| Sign in to support this project. |  | ar es fr id pt zh | features/map/MapResults.svelte, features/projects/detail/detailState.svelte.ts, features/projects/feed/feedState.svelte.ts |
+| Sign out |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Sign out anyway |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Sign out on this device. Sign back in with your 24 words. |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Sign that it went out |  | ar es fr id pt zh | features/projects/assets/HandOverSheet.svelte |
+| Sign that it’s back |  | ar es fr id pt zh | features/projects/assets/HandOverSheet.svelte |
+| Sign that you received it |  | ar es fr id pt zh | features/projects/assets/HandOverSheet.svelte |
+| Sign up |  | ar es fr id pt ru zh | components/shell/MobileBottomNav.svelte, features/account/Welcome.svelte |
+| Sign up or log in |  | ar es fr id pt ru zh | components/shell/SignInToCreate.svelte |
+| Sign up to join |  | ar es fr id pt ru zh | features/projects/detail/JoinActions.svelte |
+| Sign: it’s back |  | ar es fr id pt zh | features/projects/assets/HandOverSheet.svelte |
+| Sign: received |  | ar es fr id pt zh | features/projects/assets/HandOverSheet.svelte |
+| Sign: sent |  | ar es fr id pt zh | features/projects/assets/HandOverSheet.svelte |
+| Signals instead of prices |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open. |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Single date |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Slot-bound only |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| Small |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Snap map to radius |  | ar es fr id pt ru zh | features/map/MapFilters.svelte |
+| So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Social Production |  | ar es fr id pt zh | components/loading/OpeningScreen.svelte, components/shell/Topbar.svelte, stores/push.svelte.ts |
+| Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Social Production coordinates through stigmergy, the way ants and termites build without a plan or a boss: each one leaves a trace in the shared environment, and the traces guide what others do next. Here the traces are open and readable by everyone. You can mark a proposed project with Demand or Oppose, join it, take a role in an activity, or ask for help. Each mark changes what others see: projects with strong demand rise in the feed, a role with open places shows on the calendar and in the right rail, a request stays visible until its places are filled or its time has passed. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Social Production home |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| Social Production is run by the people in it. These are the few things everyone agrees to. |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Social Production runs on Holochain. There is no central database: each person has their own signed record of what they did, and shared data is held by the participants themselves. Your account is a key that only your recovery phrase can restore, and the same phrase works in any copy of the app. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Software |  | ar es fr id pt ru zh | domain/plans.ts |
+| Software governance |  | ar es fr id pt ru zh | features/projects/phases/ActivityPhase.svelte, features/projects/software/softwareWizard.ts |
+| Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code. |  | ar es fr id pt zh | domain/policy.ts |
+| Software {noun} | `{noun}` | ar es fr id pt ru zh | domain/plans.ts |
+| Someone |  | ar es fr id pt ru zh | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, features/notifications/NotificationsPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/requests/RequestList.svelte, features/projects/scopes/scopeGovernance.svelte.ts |
+| Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Something new |  | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| Something new is waiting for you. |  | ar es fr id pt ru zh | stores/push.svelte.ts |
+| Something that was made, ready to share. Members confirm it. |  | ar es fr id pt ru zh | features/projects/phases/takePartAdds.ts |
+| Somewhere else |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte |
+| Soonest |  | ar es fr id pt ru zh | features/projects/feed/RegionControls.svelte |
+| Sort |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Sort comments |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
+| Sort feedback |  | ar es fr id pt ru zh | features/feedback/FeedbackPage.svelte |
+| Sort profile feed |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Sort public feed by |  | ar es fr id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
+| Source code |  | ar es fr id pt ru zh | components/cards/RepositoryRow.svelte, features/projects/scopes/PlatformSource.svelte |
+| Spam |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte, domain/moderation.ts |
+| Speaker |  | ar es fr id pt ru zh | components/calls/CallControls.svelte |
+| Speaker off |  | ar es fr id pt ru zh | components/calls/CallControls.svelte |
+| Speaker on |  | ar es fr id pt ru zh | components/calls/CallControls.svelte |
+| Spotted a bug or have an idea? Add it here for everyone to vote on. |  | ar es fr id pt zh | domain/feedback.ts |
+| Square |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Square post |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| Stage |  | ar es fr id pt ru zh | components/assets/FundRows.svelte |
+| Stage 1 of 3: pull request vote needed |  | ar es fr id pt ru zh | domain/software.ts |
+| Stage 2 of 3: merge needed |  | ar es fr id pt ru zh | domain/software.ts |
+| Stage 3 of 3: merge confirmation needed |  | ar es fr id pt ru zh | domain/software.ts |
+| Stages |  | ar es fr id pt zh | components/create/EventPlanStep.svelte, components/plans/PlanReview.svelte |
+| Standard |  | ar es fr id pt ru zh | domain/plans.ts |
+| Standard {noun} | `{noun}` | ar es fr id pt ru zh | domain/plans.ts |
+| Standing |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Start "{name}" yourself | `{name}` | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| Start a chat with someone you work with. |  | ar es fr id pt ru zh | features/messages/MessagesPage.svelte |
+| Start a conversation |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte |
+| Start a discussion thread |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Start a fund |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte, features/projects/assets/StartFundSheet.svelte |
+| Start a platform project |  | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| Start a project, event or thread and it shows up here. |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Start a thread |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
+| Start date |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| Start from the selected available time and add the details. |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| Start the new proposal |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Start the vote |  | ar es fr id pt ru zh | components/governance/PhaseMoveSheet.svelte |
+| Start time |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte, features/projects/help/CreateHelpRequest.svelte, features/projects/requests/RequestComposer.svelte |
+| Start time must be in the future. |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Start vote |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| Started by |  | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Starts |  | ar es fr id pt ru zh | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
+| State why this phase change should happen now. |  | ar es fr id pt ru zh | components/governance/PhaseMoveSheet.svelte |
+| Status |  | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| Stay signed in |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Stays |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Step down |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
+| Step down as moderator? |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte |
+| Step {n} of {total} | `{n}` `{total}` | ar es fr id pt ru zh | components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/plans/PlanWizardShell.svelte, features/projects/software/SoftwarePanel.svelte |
+| Steps in {country} | `{country}` | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte |
+| Sticker |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| Stigmergy |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Still connecting. This can take a minute on a slow network. |  | ar es fr id pt ru zh | components/loading/OpeningScreen.svelte, features/shell/bootSplash.ts |
+| Still good |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| Still loading |  | ar es fr id pt zh | components/loading/StartingNote.svelte |
+| Still open |  | ar es fr id pt ru zh | domain/activityRailHistory.ts |
+| Still out past its return date |  | ar es fr id pt ru zh | components/assets/OverdueWarning.svelte |
+| Stop managing |  | ar es fr id pt ru zh | components/messages/GroupMemberRow.svelte |
+| Stop {name} merging? | `{name}` | ar es fr id pt ru zh | domain/softwareVotes.ts |
+| Storage |  | ar es fr id pt ru zh | components/assets/AssetRows.svelte, components/assets/NetworkAssetTable.svelte, features/network/DeviceStorageCard.svelte |
+| Story |  | ar es fr id pt ru zh | features/projects/qrcard/formats.ts |
+| Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}. | `{body}` `{date}` `{title}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}. | `{body}` `{date}` `{title}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}. | `{body}` `{date}` `{title}` | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| Stripe payment link |  | ar es fr id pt ru zh | components/assets/PayOptionsFields.svelte |
+| Submit feedback |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
+| Submit for approval |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Submit merge details |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Submit pull request |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Submit replacement vote |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Submit repository replacement for a vote |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Submit this change for a vote |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Submit vote request |  | ar es fr id pt ru zh | features/projects/software/softwareWizard.ts |
+| Submitting… |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
+| Suggest |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte |
+| Suggested |  | ar es fr id pt ru zh | components/activities/ActivityRoles.svelte |
+| Suggested for {role} | `{role}` | ar es fr id pt ru zh | domain/activityNotifications.ts |
+| Suggested locations |  | ar es fr id pt ru zh | components/location/PlaceQuickPicks.svelte |
+| Suggestion |  | ar es fr id pt ru zh | components/feedback/FeedbackCard.svelte, components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackItemPage.svelte |
+| Suggestions |  | ar es fr id pt ru zh | features/feedback/FeedbackPage.svelte |
+| Summarise the effect in plain language for non-specialist voters. |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Summarize the bug or suggestion |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte |
+| Sun |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| Support |  | ar es fr id pt ru zh | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
+| Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction. |  | ar es fr id pt ru zh | features/assets/HoldingBodiesTab.svelte |
+| Support it answers |  | ar es fr id pt ru zh | components/plans/PlanReview.svelte, components/plans/PlanWizardStep.svelte |
+| Support it, ask questions and help plan it. Free, and run by its members. |  | ar es fr id pt ru zh | features/projects/qrcard/cardsPrint.ts |
+| Supporters pay for the seed for now. Nothing here is for sale. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Surfaces |  | ar es fr id pt ru zh | components/shell/CreateFab.svelte |
+| System |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
+| System follows your device's light or dark setting. |  | ar es fr id pt zh | features/settings/AppearanceSettings.svelte |
+| TBD |  | ar es fr id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
+| Tag |  | ar es fr id pt ru zh | components/cards/tagLinks.ts |
+| Tags |  | ar es fr id pt ru zh | domain/eventCreate.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte |
+| Tags use this name, so it stays as it is. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Take part |  | ar es fr id pt ru zh | components/DetailTopTabs.svelte, features/projects/phases/ActivityPhase.svelte |
+| Take what you need |  | ar es fr id pt ru zh | features/projects/distribution/ProducedFact.svelte, features/projects/distribution/StockRow.svelte |
+| Take what you need, on trust |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Takes requests |  | ar es fr id pt zh | components/plans/PlanDetails.svelte |
+| Tap Link a device, then scan this code or type the three words. |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte |
+| Tap again to leave |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| Tap an answer to change it. |  | ar es fr id pt ru zh | components/plans/PlanReviewSummary.svelte |
+| Tap the other to change your vote. |  | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| Tap to add what happens |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| Tap to return |  | ar es fr id pt ru zh | features/calls/CallHost.svelte |
+| Tapped |  | ar es fr id pt zh | components/calendar/CalendarItem.svelte |
+| Telling the network your account is closed… |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Text |  | ar es fr id pt zh | features/projects/discussions/EditSpace.svelte |
+| Thanks, it's under review |  | ar es fr id pt zh | components/moderation/ReportComposer.svelte |
+| That channel name is reserved |  | ar es fr id pt ru zh | domain/scopes.ts |
+| That code expired. |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte |
+| That didn't go through. Try again. |  | ar es fr id pt zh | components/board/PlatformBoardPanel.svelte |
+| That handle is already used by a channel or community |  | ar es fr id pt zh | services/scopes.ts |
+| That has worked best for information, which costs almost nothing to copy. Social Production carries the pattern into the physical world of workshops, food, repairs, care, events and services, adding what those need: plans, roles, schedules and places, and signals people leave for each other in place of prices (stigmergy, under How it works). |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| That image is too large even after shrinking. Try another one. |  | ar es fr id pt zh | components/people/avatar.ts |
+| That invite link or code is invalid or expired. |  | ar es fr id pt zh | features/projects/scopes/scopeState.svelte.ts |
+| That invite link or code is invalid, or the community hasn't reached you yet. |  | ar es fr id pt zh | features/projects/scopes/scopeState.svelte.ts |
+| That is this device’s own code. |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| That photo is still over 1MB after resizing. |  | ar es fr id pt zh | components/chat/attachmentLimits.ts |
+| That project has no charter yet. |  | ar es fr id pt zh | services/projects.ts |
+| That project isn't listed (yet). Try again in a moment. |  | ar es fr id pt zh | services/projects.ts |
+| That recovery phrase is not valid. |  | ar es fr id pt zh | holo/phrase.ts |
+| That tick is disputed, so you stay on the list. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| That time is outside the listed availability slots. Off-schedule requests are turned off. |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| That user could not be invited. Check the username and try again. |  | ar es fr id pt zh | features/projects/scopes/scopeState.svelte.ts |
+| That's you |  | ar es fr id pt ru zh | features/settings/qr/Scanned.svelte |
+| That's {n} words; a phrase has 24. | `{n}` | ar es fr id pt zh | features/account/PhraseSignIn.svelte |
+| The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once. |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| The account is now read-only. You can ask for one re-review from {from}. | `{from}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| The address must start with https:// |  | ar es fr id pt zh | holo/servers.ts |
+| The app did not open the account. |  | ar es fr id pt zh | holo/device.ts |
+| The app’s own words. What people write stays as they wrote it. |  | ar es fr id pt ru zh | components/language/LanguagePicker.svelte, features/settings/AppearanceSettings.svelte |
+| The bot review cleared your account |  | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| The camera didn't start. Try again, or read a code from a photo. |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| The card could not be drawn. |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| The card could not be saved. Try again. |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| The channel for the whole network. Follow it to see platform-wide projects, events, and governance. |  | ar es fr id pt zh | domain/scopes.ts |
+| The code is on |  | ar es fr id pt ru zh | features/feedback/FeedbackPage.svelte |
+| The commons and its funds are held by a non-profit for the place they’re in. |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it. |  | ar es fr id pt ru zh | features/assets/AssetsPage.svelte |
+| The desktop app can’t sign a browser in. On that device, log in with your 24 words. |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| The desktop app is a full node: it holds a copy of the network and keeps it available for others. A small seed node helps new people find the network and lets browsers take part; the aim is a network that keeps running if that node is ever switched off. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| The distinction this project starts from. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| The draw is when the hand-out starts. Everyone on the list by then is in it. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| The event has ended; outcomes and history remain visible. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| The feed didn't load |  | ar es fr id pt zh | features/projects/feed/HomeFeedEmpty.svelte |
+| The finish must be after the start. |  | ar es fr id pt ru zh | domain/eventSchedule.ts |
+| The group could not be created. |  | ar es fr id pt ru zh | features/messages/NewGroupName.svelte |
+| The holding agreement, v1 |  | ar es fr id pt ru zh | features/assets/HoldingGuidePage.svelte |
+| The holding body |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| The idea, and why it is worth doing. |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| The image could not be saved. Try again. |  | ar es fr id pt ru zh | features/settings/qr/MyCode.svelte |
+| The keys aren’t valid JSON. |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| The leading plan decides what this becomes: a project, a service or an event. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| The map could not be loaded. Reload the page to try again. |  | ar es fr id pt ru zh | features/map/MapHost.svelte |
+| The map couldn't load |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| The message could not be sent. |  | ar es fr id pt ru zh | features/messages/DraftChatView.svelte |
+| The moderators couldn’t load. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| The network |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| The network approved this body. Open its project to start recording the commons. |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| The network is still loading. Try again in a few minutes. |  | ar es fr id pt zh | holo/feed.ts |
+| The network may not know yet that your account is closed. If you sign out now, it may never find out. |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| The network’s numbers aren’t available right now. |  | ar es fr id pt ru zh | features/network/NetworkPage.svelte |
+| The organizers borrow from the commons for this event. |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| The other project's side of this link hasn't arrived yet. |  | ar es fr id pt zh | services/links.ts |
+| The output stays in the commons for direct use — not private commercial enclosure. |  | ar es fr id pt zh | domain/policy.ts |
+| The passkey step was cancelled or timed out. |  | ar es fr id pt zh | services/errors.ts |
+| The person you suggested declined this role. |  | ar es fr id pt ru zh | domain/activityNotifications.ts |
+| The post could not be created. |  | ar es fr id pt zh | features/projects/discussions/CreatePost.svelte |
+| The project has finished its lifecycle and is archived for reference. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| The project phase changed to {phase}. | `{phase}` | ar es fr id pt ru zh | domain/notifications.ts |
+| The proposed changes were made. |  | ar es fr id pt ru zh | domain/decided.ts |
+| The reference stops a payment being counted twice. A private donor’s name stays in your own account, not on the network. |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| The request settings changed. |  | ar es fr id pt ru zh | domain/decided.ts |
+| The return date must come after the start. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| The review cleared {name} | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| The review found {name} is a bot | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good. | `{n}` | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it. |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| The server answered {status}. | `{status}` | ar es fr id pt ru zh | holo/gateway.ts, holo/guest.ts |
+| The server has just restarted. This can take about five minutes. |  | ar es fr id pt zh | components/loading/StartingNote.svelte |
+| The site is updating. Please try again in a minute. |  | ar es fr id pt zh | holo/gateway.ts |
+| The spot under the pin |  | ar es fr id pt ru zh | components/location/PinOnMapSheet.svelte |
+| The three words on the other device |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte |
+| The usual place |  | ar es fr id pt ru zh | components/activities/ActivityWhereStep.svelte |
+| The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does. | `{sized}` | ar es fr id pt zh | components/board/NetworkVoteSheet.svelte |
+| The whole network |  | ar es fr id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
+| The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| The whole network votes. Once approved, its asset management project opens in Activity. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| The {n} people still waiting for {item} move onto this one’s list once it runs out, keeping their place. | `{item}` `{n}` | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| Their dated posts, wherever they are |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte |
+| Their links |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| Their use, lending, moves and write-offs are decided by the network’s votes in the app. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Theme |  | ar es fr id pt ru zh | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
+| There are no owners and no administrators. Every change to a project, its phase, plans, updates, links and settings, is decided by its members, and the rules are enforced by every participant’s own copy of the software rather than by a server. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| There’s one for you at this hand-out. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| These 24 words |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| These settings apply immediately because the project creator is the only person running this service. |  | ar es fr id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
+| They can no longer spend from the body’s account. The change shows in its history. |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others. |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| They can’t message you or add you to a chat. Your app turns their invitations away. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| They can’t message you, and you don’t see what they post. They aren’t told. |  | ar es fr id pt ru zh | features/settings/BlockedSettings.svelte |
+| They get it as a message and a notification. |  | ar es fr id pt ru zh | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/projects/detail/DetailShare.svelte, features/shell/ShareHost.svelte |
+| They stop being a member straight away, but anyone who still has the invite link can join again. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| They won’t be told. You can unblock them any time in Settings. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| This account has no project cell. |  | ar es fr id pt zh | holo/cells.ts |
+| This account is read-only: a community review found it's a bot. |  | ar es fr id pt zh | components/chat/ChatComposer.svelte |
+| This account was deactivated, so it can no longer sign in. |  | ar es fr id pt zh | services/errors.ts |
+| This account was deactivated. Its earlier posts and votes stay. |  | ar es fr id pt ru zh | components/people/standing.ts |
+| This activity was scheduled directly on the project calendar. |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| This app finds other people through a bootstrap server. It tries yours first, then the built-in list, and uses the first that answers. |  | ar es fr id pt ru zh | features/network/NetworkServers.svelte |
+| This browser can't share your location. Search for a place instead. |  | ar es fr id pt zh | domain/defaultLocation.ts |
+| This browser cannot crop images. |  | ar es fr id pt zh | components/overlay/cropMath.ts |
+| This browser cannot resize images. |  | ar es fr id pt zh | components/people/avatar.ts |
+| This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there. |  | ar es fr id pt zh | features/settings/PushSettings.svelte |
+| This can be the same address as the production plan location. |  | ar es fr id pt ru zh | domain/planForm.ts |
+| This can take a few minutes. Keep the app open. |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| This change was applied. |  | ar es fr id pt ru zh | domain/decided.ts |
+| This chat needs an invitation. Ask someone in it to invite you. |  | ar es fr id pt ru zh | holo/cells.ts |
+| This closed and its work continued as a new proposal. |  | ar es fr id pt ru zh | domain/decided.ts |
+| This code is for a device that is already signed in. Open it there, or sign in here with a code of your own: |  | ar es fr id pt ru zh | features/settings/link/LinkDevicePage.svelte |
+| This code links outside Social Production. |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| This comment is gone. |  | ar es fr id pt ru zh | features/projects/discussions/PostCommentView.svelte |
+| This desktop |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| This device |  | ar es fr id pt ru zh | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte, features/settings/TimezoneSetting.svelte |
+| This device forgets your keys and your private chats. |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| This device hasn’t accepted the community agreement yet. Everyone here agrees to it. |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back. |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| This device stays signed in until you sign out. An account from another site or app comes along — same identity. |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| This device's |  | ar es fr id pt zh | features/settings/TimezoneSetting.svelte |
+| This device’s key |  | ar es fr id pt ru zh | features/settings/DeviceSettings.svelte |
+| This didn't pass, so nothing changed. |  | ar es fr id pt zh | domain/decided.ts |
+| This event has finished |  | ar es fr id pt zh | features/projects/phases/ClosedSummary.svelte |
+| This feedback was not found. |  | ar es fr id pt ru zh | features/feedback/feedbackItemState.svelte.ts |
+| This file is still on its way. Try again in a moment. |  | ar es fr id pt zh | services/attachments.ts |
+| This holding body isn’t listed (yet). |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| This is how it will look in the feed. |  | ar es fr id pt ru zh | components/create/CreatePreview.svelte |
+| This is taking too long to load. |  | ar es fr id pt ru zh | features/projects/assets/assetsLoad.ts |
+| This member was removed. |  | ar es fr id pt ru zh | domain/decided.ts |
+| This month |  | ar es fr id pt ru zh | components/calendar/MonthPicker.svelte, features/map/panelState.svelte.ts |
+| This moved back from {from} to {to}. | `{from}` `{to}` | ar es fr id pt ru zh | domain/decided.ts |
+| This moved from {from} to {to}. | `{from}` `{to}` | ar es fr id pt ru zh | domain/decided.ts |
+| This page could not open |  | ar es fr id pt ru zh | routes/+error.svelte |
+| This page isn't available |  | ar es fr id pt ru zh | routes/+error.svelte |
+| This person |  | ar es fr id pt zh | features/people/ProfileView.svelte |
+| This personal service is closed and no longer takes requests. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| This post was deleted. |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| This profile could not be found. |  | ar es fr id pt ru zh | features/settings/qr/Scanned.svelte |
+| This profile didn't load |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| This project |  | ar es fr id pt ru zh | components/links/LinkVoteCard.svelte |
+| This project has finished |  | ar es fr id pt zh | features/projects/phases/ClosedSummary.svelte |
+| This project is still loading. Try again in a moment. |  | ar es fr id pt ru zh | features/messages/PublicChatView.svelte |
+| This project isn’t linked to an approved holding body, so it can’t take in commons items. |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| This project needs an approved {kind} before it can advance. | `{kind}` | ar es fr id pt ru zh | domain/phaseCopy.ts |
+| This project was removed after a {reason} report. | `{reason}` | ar es fr id pt ru zh | domain/removedNotifications.ts |
+| This project’s distribution plan needs a method other than delivery to take it in. |  | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| This request-linked activity ended before minimum staffing was met. |  | ar es fr id pt ru zh | domain/activityHistory.ts |
+| This service only accepts direct unscheduled requests |  | ar es fr id pt ru zh | domain/serviceRequests.ts |
+| This side can no longer approve the request. |  | ar es fr id pt zh | domain/links.ts |
+| This stayed in {from}; going back didn't pass. | `{from}` | ar es fr id pt ru zh | domain/decided.ts |
+| This stayed in {from}; the move to {to} didn't pass. | `{from}` `{to}` | ar es fr id pt ru zh | domain/decided.ts |
+| This thread was deleted. |  | ar es fr id pt zh | features/projects/discussions/DiscussionPage.svelte |
+| This update was posted. |  | ar es fr id pt ru zh | domain/decided.ts |
+| This week |  | ar es fr id pt ru zh | features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |
+| Thread |  | ar es fr id pt ru zh | components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/search.ts, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
+| Thread title |  | ar es fr id pt ru zh | features/projects/discussions/CreateThread.svelte, features/projects/discussions/EditSpace.svelte |
+| Threads |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/search/SearchPage.svelte |
+| Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger. |  | ar es fr id pt zh | components/moderation/ReportComposer.svelte |
+| Three full members marked {name}, so anyone can now vote Real person or Bot on their profile for up to 7 days. | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| Thu |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| Tick all that apply. No amounts here: during Activity, whoever makes something adds it from the + menu, picks one of these, and members confirm it. |  | ar es fr id pt ru zh | domain/distribution.ts |
+| Tick none if it’s simply published, or said in the description. Still to talk about: by need, and standing orders. Nothing is priced or weighted by hours worked. |  | ar es fr id pt ru zh | components/plans/ShareRuleStep.svelte |
+| Tick the borrowing waiver to send it. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Tied |  | ar es fr id pt ru zh | domain/plans.ts |
+| Time TBD |  | ar es fr id pt ru zh | domain/helpRequests.ts |
+| Times are in {zone}. | `{zone}` | ar es fr id pt zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
+| Times are shown in your Display timezone |  | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte |
+| Timezones |  | ar es fr id pt ru zh | features/settings/TimezoneSetting.svelte |
+| Timing |  | ar es fr id pt ru zh | domain/plans.ts, features/projects/help/helpCreateState.svelte.ts |
+| Timing realistic? |  | ar es fr id pt ru zh | domain/plans.ts |
+| Title |  | ar es fr id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, components/plans/PlanReview.svelte, components/plans/PlanStagesEditor.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/help/CreateHelpRequest.svelte |
+| To |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte |
+| To be decided |  | ar es fr id pt zh | components/location/LocationPicker.svelte, domain/shortPlace.ts |
+| To continue, add: {what}. | `{what}` | ar es fr id pt ru zh | components/create/CreateSheet.svelte |
+| To use them later, make it public from Edit. A public proposal can't become private again. |  | ar es fr id pt zh | features/projects/detail/PostedWhere.svelte |
+| Today |  | ar es fr id pt ru zh | components/chat/chatFormat.ts, domain/activityTime.ts, domain/feedTypes.ts, domain/nextSession.ts, domain/railDays.ts, features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |
+| Today things get made when they sell at a profit, not because people need them. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Tomorrow |  | ar es fr id pt ru zh | domain/activityTime.ts, domain/nextSession.ts, domain/railDays.ts |
+| Too many IP location requests. Wait a moment and try again. |  | ar es fr id pt zh | services/locations.ts |
+| Too many searches. Wait a moment and try again. |  | ar es fr id pt zh | services/locations.ts |
+| Took it back |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| Top |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Top voted |  | ar es fr id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
+| Topic-based discovery surface |  | ar es fr id pt ru zh | features/shell/createLinks.ts |
+| Torch |  | ar es fr id pt ru zh | features/settings/qr/QrScan.svelte |
+| Treat people decently |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Trending |  | ar es fr id pt ru zh | domain/feedTypes.ts, features/feedback/FeedbackPage.svelte |
+| Trust |  | ar es fr id pt ru zh | features/people/TrustSheets.svelte |
+| Try a channel name, community name, project title or username. |  | ar es fr id pt ru zh | features/search/SearchPage.svelte |
+| Try a longer time or another type. |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
+| Try a longer time. |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Try a wider distance, or start something nearby. |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Try again |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/link/MyLinkCode.svelte, features/settings/qr/QrScan.svelte |
+| Try another code |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Try {things}. | `{things}` | ar es fr id pt zh | features/map/MapResults.svelte |
+| Tue |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| Turn agreed values into a concrete production or operations plan. |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| Turn notifications off for the app in your phone’s settings. |  | ar es fr id pt ru zh | stores/push.svelte.ts |
+| Turn on notifications |  | ar es fr id pt ru zh | features/account/NotifyOffer.svelte |
+| Turn requests on or off, and change how people ask for this service. |  | ar es fr id pt ru zh | features/projects/requests/CollectiveRequests.svelte |
+| Twelve bikes fixed on Saturday… |  | ar es fr id pt ru zh | components/overlay/UpdateSheet.svelte |
+| Type |  | ar es fr id pt ru zh | components/assets/NetworkAssetTable.svelte, components/feedback/FeedbackComposeSheet.svelte, components/plans/PlanDetails.svelte, features/assets/NetworkAssetsTab.svelte, features/projects/feed/FeedFilterSheet.svelte |
+| Type a username |  | ar es fr id pt ru zh | components/messages/GroupAddPeople.svelte, features/assets/HoldingPurchasers.svelte, features/projects/scopes/CommunityInvitePanel.svelte |
+| Type at least two letters of its name. |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Type size |  | ar es fr id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Type to choose one private community |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Type your 24 words, or use a passkey saved on this device. |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Type your name exactly as it shows on your profile. |  | ar es fr id pt zh | features/settings/AccountSettings.svelte |
+| Type your name to confirm |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Unblock |  | ar es fr id pt ru zh | features/settings/BlockedSettings.svelte |
+| Unblock {name} | `{name}` | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Unblocking shows their content again from then on. Invitations turned away while they were blocked don’t come back. |  | ar es fr id pt ru zh | features/settings/BlockedSettings.svelte |
+| Uncompleted |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Under Delete account, read what goes and what stays, type your name and tap Delete account. |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Under review |  | ar es fr id pt ru zh | domain/moderation.ts |
+| Undo |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| Unfollow {name} | `{name}` | ar es fr id pt ru zh | features/people/FollowButton.svelte |
+| Unit |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte, features/projects/distribution/BatchSheet.svelte |
+| United Kingdom |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| United States |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Unknown requester |  | ar es fr id pt ru zh | domain/requestRail.ts |
+| Unlike |  | ar es fr id pt ru zh | features/feedback/FeedbackItemPage.svelte |
+| Unlocks after this project gets a Support signal. |  | ar es fr id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
+| Unmute |  | ar es fr id pt ru zh | components/calls/CallControls.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
+| Unnamed |  | ar es fr id pt zh | components/PersonChip.svelte, components/activities/ActivityHistory.svelte, components/activities/ActivityRoles.svelte, components/board/BoardRow.svelte, components/board/PlatformBoardPanel.svelte, components/cards/PersonalSpaceCard.svelte, components/discussion/DiscussionPanel.svelte, domain/botReviewNotifications.ts, domain/people.ts, features/messages/PublicChatView.svelte, features/people/FollowRequests.svelte, features/people/ProfileView.svelte, features/people/botReviewNotice.ts, features/projects/detail/detailState.svelte.ts, features/projects/detail/linksState.svelte.ts, features/projects/discussions/discussionState.svelte.ts, features/projects/help/helpState.svelte.ts, features/projects/members/MembersPage.svelte, features/settings/DeviceSettings.svelte, features/settings/FollowSettings.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/Scanned.svelte, features/settings/qr/profileCode.ts, services/people.ts, services/profileNotes.ts |
+| Unnecessary |  | ar es fr id pt ru zh | components/values/AddValueSheet.svelte, components/values/ValueCard.svelte, domain/values.ts |
+| Unpin |  | ar es fr id pt ru zh | components/chat/BubbleMenu.svelte, components/messages/PinBar.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
+| Unpin message |  | ar es fr id pt zh | components/messages/PinBar.svelte |
+| Unpin {title} | `{title}` | ar es fr id pt zh | components/messages/PinBar.svelte |
+| Unsure |  | ar es fr id pt ru zh | domain/plans.ts |
+| Until |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte |
+| Until {date} | `{date}` | ar es fr id pt zh | components/activities/ActivityCard.svelte |
+| Until {day} | `{day}` | ar es fr id pt ru zh | domain/planStages.ts |
+| Until {name} says it arrived, it stays here as “On the way”, in both projects. Nothing expires: members of either project can chase it up in chat. | `{name}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| Untitled |  | ar es fr id pt zh | components/create/CreatePreview.svelte |
+| Untitled plan |  | ar es fr id pt zh | features/projects/create/CreateEvent.svelte |
+| Up to |  | ar es fr id pt ru zh | components/activities/RolesEditor.svelte |
+| Up to {n} left for them. | `{n}` | ar es fr id pt ru zh | features/projects/distribution/TakeDialog.svelte |
+| Upcoming |  | ar es fr id pt ru zh | domain/phaseCopy.ts, features/map/MapFilterCapsule.svelte |
+| Upcoming only |  | ar es fr id pt ru zh | features/map/MapFilters.svelte |
+| Update |  | ar es fr id pt ru zh | components/overlay/UpdateSheet.svelte, domain/voteSheet.ts |
+| Update decision |  | ar es fr id pt ru zh | domain/history.ts |
+| Update request |  | ar es fr id pt ru zh | domain/activityRail.ts |
+| Update to {v} and restart | `{v}` | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Updating follow |  | ar es fr id pt zh | features/people/FollowButton.svelte |
+| Updating… |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - \_ ' . between words. Start and end with a letter or number. |  | ar es fr id pt ru zh | domain/handle.ts |
+| Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators. |  | ar es fr id pt zh | domain/scopes.ts |
+| Use UnifiedPush |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Use a JPEG, PNG, or WebP photo. |  | ar es fr id pt ru zh | components/chat/attachmentLimits.ts, components/photos/photoPicks.ts |
+| Use a fund’s surplus |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Use a short title that matches the change people will vote on. |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Use at most |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Use by (optional) |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Use it here instead |  | ar es fr id pt ru zh | features/account/PhraseSignIn.svelte |
+| Use links to connect this with related projects, events and requests. |  | ar es fr id pt zh | domain/links.ts |
+| Use my location |  | ar es fr id pt ru zh | components/settings/PlaceSearchField.svelte, features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/people/EditProfileSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Use the built-in list |  | ar es fr id pt ru zh | features/network/NetworkServers.svelte |
+| Use this spot |  | ar es fr id pt ru zh | components/location/PinOnMapSheet.svelte |
+| Use {place} | `{place}` | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| Use “{name}” as the place name | `{name}` | ar es fr id pt ru zh | components/location/LocationPicker.svelte |
+| Use-value and exchange-value |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Use-value is what a thing is good for. Exchange-value is what it sells for. We make things for their use. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Use-value, exchange-value and value |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Used for the Region feed and the map. |  | ar es fr id pt ru zh | features/settings/RegionalSettings.svelte |
+| Used up |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, features/assets/MineTab.svelte, features/map/LinksFilters.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| Username |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte, features/settings/ProfileSettings.svelte |
+| Username is required |  | ar es fr id pt ru zh | domain/handle.ts |
+| Username must be {min}–{max} characters | `{max}` `{min}` | ar es fr id pt ru zh | domain/handle.ts |
+| Username to make organizer |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Username to remove |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| Utilities |  | ar es fr id pt ru zh | components/shell/Topbar.svelte |
+| VR 12345 |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| Value-form theory |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| Veggie boxes |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| Version {v} | `{v}` | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Videos are not supported yet. |  | ar es fr id pt ru zh | components/chat/attachmentLimits.ts |
+| View cover |  | ar es fr id pt ru zh | features/projects/detail/SpaceArtHeader.svelte |
+| View cover photo: {name} | `{name}` | ar es fr id pt zh | components/people/ProfileHero.svelte |
+| View photo {n} | `{n}` | ar es fr id pt zh | components/cards/PostPhotos.svelte |
+| View picture |  | ar es fr id pt ru zh | components/cards/FeedCardTop.svelte |
+| View profile |  | ar es fr id pt ru zh | components/chat/BubbleMenu.svelte, components/messages/GroupMemberRow.svelte, components/shell/MobileMoreSheet.svelte, features/messages/ChatMenus.svelte, features/projects/members/MemberRow.svelte |
+| View profile photo: {name} | `{name}` | ar es fr id pt zh | components/people/ProfileHero.svelte |
+| View the report: {item} | `{item}` | ar es fr id pt zh | components/moderation/ReportMenu.svelte |
+| View {name} | `{name}` | ar es fr id pt zh | components/chat/ChatBubble.svelte |
+| Voice call |  | ar es fr id pt ru zh | components/chat/chatFormat.ts, features/calls/CallHost.svelte |
+| Volunteer |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/BoardHowSheet.svelte, components/board/PlatformBoardPanel.svelte |
+| Volunteer and you’re seated straight away. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Volunteer as moderator |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Volunteer as moderator? |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte |
+| Volunteer, and a seat needs votes from {n} people and 66% yes. | `{n}` | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Vote |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte, components/governance/DecisionHistoryCard.svelte, components/governance/VoteDock.svelte, components/plans/PlanCard.svelte, domain/railKicker.ts, features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwarePanel.svelte |
+| Vote down |  | ar es fr id pt ru zh | components/cards/VoteStrip.svelte |
+| Vote on advancing to {phase}. | `{phase}` | ar es fr id pt ru zh | domain/notifications.ts |
+| Vote recorded |  | ar es fr id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
+| Vote recorded. That decision is now settled. |  | ar es fr id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
+| Vote started |  | ar es fr id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
+| Vote to end the link |  | ar es fr id pt ru zh | domain/linksPast.ts |
+| Vote to keep |  | ar es fr id pt zh | components/chat/BubbleMenu.svelte |
+| Vote to remove |  | ar es fr id pt zh | components/chat/BubbleMenu.svelte |
+| Vote up |  | ar es fr id pt ru zh | components/cards/VoteStrip.svelte |
+| Vote · merge capability |  | ar es fr id pt zh | domain/railKicker.ts |
+| Vote · pull request |  | ar es fr id pt zh | domain/railKicker.ts |
+| Vote · repository |  | ar es fr id pt zh | domain/railKicker.ts |
+| Vote: {n} waiting for your vote | `{n}` | ar es fr id pt zh | features/projects/scopes/ScopeHeader.svelte |
+| Voted |  | ar es fr id pt zh | features/map/LinksFilters.svelte, features/map/LinksLayer.svelte |
+| Voted link |  | ar es fr id pt ru zh | features/map/LinksLayer.svelte, features/projects/detail/LinksOnMap.svelte |
+| Voted links |  | ar es fr id pt zh | domain/linkWeb.ts |
+| Votes |  | ar es fr id pt ru zh | components/governance/VoteTally.svelte, components/rail/RailHistory.svelte, features/about/aboutContent.ts, features/people/BotReviewCard.svelte, features/shell/RightRailPanel.svelte |
+| Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Votes don’t change: theirs still count, and so do yours. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| Votes needed |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| Votes open |  | ar es fr id pt ru zh | components/links/LinkRequestsSection.svelte |
+| Votes, replies, roles and invites from your projects show up here. |  | ar es fr id pt ru zh | features/notifications/NotificationsPage.svelte |
+| Voting |  | ar es fr id pt ru zh | domain/assets.ts, features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte |
+| Voting on #platform |  | ar es fr id pt ru zh | components/board/NetworkVoteSheet.svelte |
+| Voting passed and your pull request is approved for merge. |  | ar es fr id pt ru zh | domain/softwareNotifications.ts |
+| Vouch for {name} | `{name}` | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| Vouchers |  | ar es fr id pt zh | features/people/TrustSheets.svelte |
+| Waiting for a vote |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Waiting for a vote · {n} | `{n}` | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Waiting for more approvals. |  | ar es fr id pt ru zh | domain/links.ts |
+| Waiting for this project to receive the request. |  | ar es fr id pt ru zh | domain/links.ts |
+| Waiting for your other device… |  | ar es fr id pt ru zh | features/settings/link/LinkWaiting.svelte |
+| Waiting for your passkey… |  | ar es fr id pt ru zh | features/account/Welcome.svelte |
+| Waiting for your vote |  | ar es fr id pt ru zh | features/shell/RightRailPanel.svelte |
+| Waiting to join |  | ar es fr id pt ru zh | features/projects/members/MembersPage.svelte |
+| Waiting… |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Wake people’s phones when their app is closed. Apply first; if the network approves this computer, you’ll be given the relay keys to paste here. Keep it on and online. |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service. |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Was {title} merged? | `{title}` | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte |
+| We accept the borrowing waiver: we use them at our own risk, look after them and report any damage. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| We collect |  | ar es fr id pt ru zh | domain/assets.ts |
+| We couldn't find your location. Search for a place instead. |  | ar es fr id pt zh | domain/defaultLocation.ts |
+| We deliver it |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte, features/projects/distribution/BatchSheet.svelte |
+| We paid a refund |  | ar es fr id pt zh | features/projects/assets/RecordPaymentSheet.svelte |
+| Wed |  | ar es fr id pt zh | components/activities/ActivityCalendar.svelte |
+| Week |  | ar es fr id pt ru zh | components/calendar/WeekStrip.svelte, domain/feedTypes.ts, features/calendar/CalendarPage.svelte |
+| What |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| What are the stages? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What are the start and finish times? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What date range should the event cover? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What do you need help with? |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| What do you need help with? (required) |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| What do you need, and what should they expect? (required) |  | ar es fr id pt ru zh | features/projects/requests/RequestComposer.svelte |
+| What do you need? |  | ar es fr id pt ru zh | components/assets/AssetSearchList.svelte, features/projects/help/CreateHelpRequest.svelte |
+| What do you propose? |  | ar es fr id pt ru zh | features/projects/create/createState.svelte.ts |
+| What do you propose? Description |  | ar es fr id pt ru zh | features/projects/create/CreateProject.svelte |
+| What does this change? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| What does this pull request change? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| What happened |  | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| What happens |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte, features/account/DeleteAccountPage.svelte |
+| What happens in this stage? |  | ar es fr id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| What is happening? |  | ar es fr id pt ru zh | domain/eventCreate.ts |
+| What is the official repository URL? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What is the replacement repository URL? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| What is this meetup called, and what happens? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What is this plan called, and what does it deliver? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What is this plan called, and what does it do? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What it is |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| What it’s for (optional) |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| What kind of thing should this become? |  | ar es fr id pt ru zh | features/projects/phases/PlanPhase.svelte |
+| What moderators do |  | ar es fr id pt zh | components/board/BoardHowSheet.svelte |
+| What should happen in this activity? |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte |
+| What should this achieve? |  | ar es fr id pt ru zh | components/values/AddValueSheet.svelte |
+| What should we call this pull request? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| What support does it answer? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What this person does |  | ar es fr id pt ru zh | features/projects/help/HelpRolesStep.svelte |
+| What to buy |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| What type of production plan is this? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| What was made |  | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| What you need |  | ar es fr id pt ru zh | components/assets/AssetPicker.svelte |
+| What you share shows up here. |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| What you've written here will be lost. |  | ar es fr id pt zh | components/create/CreateSheet.svelte |
+| What's new? |  | ar es fr id pt ru zh | components/overlay/UpdateSheet.svelte |
+| What's on your mind? |  | ar es fr id pt zh | features/projects/discussions/CreatePost.svelte |
+| What's on, and when? |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| What's wrong? |  | ar es fr id pt zh | components/moderation/ReportComposer.svelte |
+| What’s on near me |  | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte, components/calendar/NearToggle.svelte |
+| When |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte, components/plans/PlanReview.svelte, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/ProfileFeed.svelte, features/projects/help/CreateHelpRequest.svelte |
+| When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over. |  | ar es fr id pt ru zh | domain/distribution.ts |
+| When a plan becomes the leading option. Off by default. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| When a project or event phase is completed. |  | ar es fr id pt ru zh | features/settings/NotificationSettings.svelte |
+| When do you need help? |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| When is it, and what happens? |  | ar es fr id pt ru zh | domain/eventCreate.ts |
+| When is it? |  | ar es fr id pt ru zh | components/create/EventPlanStep.svelte, domain/planForm.ts |
+| When someone asks this service for help, it shows here. |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| When someone gets one |  | ar es fr id pt ru zh | features/projects/distribution/BatchTerms.svelte |
+| When someone invites you to a private community or event, it shows up here. |  | ar es fr id pt ru zh | features/invites/InvitesPage.svelte |
+| When they comment, it shows here. |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| When they post or start something, it shows here. |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| When you need help is required. |  | ar es fr id pt zh | features/projects/help/helpCreateState.svelte.ts |
+| When {name} comments, it shows here. | `{name}` | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| When {name} posts or starts something, it shows here. | `{name}` | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| Whenever members set a session |  | ar es fr id pt ru zh | domain/meetupSchedule.ts |
+| Whenever members set one |  | ar es fr id pt ru zh | components/create/MeetupSchedule.svelte |
+| Where |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhereStep.svelte, components/plans/PlanPlace.svelte, components/plans/PlanReview.svelte |
+| Where are its things kept? |  | ar es fr id pt ru zh | features/assets/OpenManager.svelte |
+| Where do you meet? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Where does it happen? |  | ar es fr id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts |
+| Where is it posted? |  | ar es fr id pt zh | features/projects/detail/PostedWhere.svelte |
+| Where is it shared? |  | ar es fr id pt ru zh | features/assets/OpenManager.svelte |
+| Where is it? |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| Where is the pull request? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Where it may hold the commons |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| Where it runs |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Where it runs, e.g. Melbourne |  | ar es fr id pt ru zh | features/network/PushRelayApply.svelte |
+| Where it's shared |  | ar es fr id pt zh | components/governance/VoteDecisionBody.svelte, features/projects/detail/WhereShared.svelte |
+| Where people should come, or that it happens online. |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| Where should people find it? |  | ar es fr id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts |
+| Where should this go next? |  | ar es fr id pt ru zh | components/governance/PhaseMoveSheet.svelte |
+| Where the work continues |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| Where will distribution or access happen? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Where will production or operations happen? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Where will this event happen? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Where your money goes |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| Where? |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Which date should the event use? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Which links |  | ar es fr id pt zh | features/map/LinksFilters.svelte |
+| Which member? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Which project or event? |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| White |  | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| Who |  | ar es fr id pt ru zh | components/activities/ActivityReview.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
+| Who can discover and access this event. |  | ar es fr id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Who can find it? |  | ar es fr id pt ru zh | domain/eventCreate.ts |
+| Who can see |  | ar es fr id pt ru zh | features/projects/feed/ProfileFeed.svelte |
+| Who decides |  | ar es fr id pt ru zh | features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
+| Who do you need? |  | ar es fr id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
+| Who gave it, and its condition (optional) |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| Who is invited? |  | ar es fr id pt ru zh | domain/eventCreate.ts |
+| Who is it for? |  | ar es fr id pt ru zh | domain/eventCreate.ts |
+| Who it reaches, how often, and how it happens. |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Who receives what this project makes? |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| Who runs it? |  | ar es fr id pt ru zh | domain/eventCreate.ts |
+| Who would you like to add? |  | ar es fr id pt ru zh | features/messages/NewMessagePage.svelte |
+| Who's needed? |  | ar es fr id pt ru zh | domain/activityForm.ts |
+| Whoever missed out at the last hand-out is drawn first. |  | ar es fr id pt ru zh | components/plans/ShareRuleStep.svelte |
+| Whole network |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte, features/projects/scopes/ScopeHeader.svelte |
+| Whose |  | ar es fr id pt ru zh | features/map/MapFilterCapsule.svelte |
+| Why |  | ar es fr id pt ru zh | components/governance/VoteDecisionBody.svelte, features/about/aboutContent.ts |
+| Why (optional) |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Why are these linked? |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Why are you reporting it? |  | ar es fr id pt ru zh | components/moderation/ReportComposer.svelte |
+| Why does the repository need replacing? |  | ar es fr id pt ru zh | features/projects/software/SoftwareWizard.svelte |
+| Why should they be linked? |  | ar es fr id pt ru zh | components/links/LinkComposer.svelte |
+| Why value under capitalism is a social form expressed in exchange, not a natural property of useful things. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| Will they come back? |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Will this service take requests? |  | ar es fr id pt ru zh | domain/planForm.ts |
+| Windows |  | ar es fr id pt zh | features/about/getTheApp.ts |
+| Windows 10 or later. |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| With Corporations Canada or your provincial registry. |  | ar es fr id pt zh | domain/holdingGuides.ts |
+| With me · {n} | `{n}` | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| With us · {n} | `{n}` | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Withdraw |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
+| Withdraw dispute |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| Withdraw your candidacy? |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte |
+| Word #{n} | `{n}` | ar es fr id pt zh | features/account/SignupFlow.svelte |
+| Word {n} “{word}” | `{n}` `{word}` | ar es fr id pt ru zh | holo/phrase.ts |
+| Working... |  | ar es fr id pt ru zh | components/governance/PhaseMoveSheet.svelte, components/links/LinkComposer.svelte, components/overlay/EditSheet.svelte, components/overlay/ImageCropper.svelte, components/overlay/UpdateSheet.svelte, components/plans/PlanWizard.svelte, components/values/AddValueSheet.svelte, features/projects/help/HelpRolesDock.svelte |
+| Working… |  | ar es fr id pt ru zh | components/board/BoardConfirmSheet.svelte, features/account/NotifyOffer.svelte, features/account/PasskeyOffer.svelte |
+| Worldwide |  | ar es fr id pt ru zh | features/map/markerLoader.ts |
+| Write a message... |  | ar es fr id pt ru zh | features/messages/ConversationView.svelte, features/messages/DraftChatView.svelte, features/projects/help/HelpRequestDetail.svelte |
+| Write it off |  | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| Write off an asset |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Write off an overdue loan |  | ar es fr id pt zh | domain/assetVotes.ts |
+| Written off |  | ar es fr id pt ru zh | domain/assets.ts, domain/loans.ts |
+| Yes |  | ar es fr id pt ru zh | components/governance/VoteChoiceBar.svelte, components/moderation/ReportMenu.svelte, domain/activityRailHistory.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| Yes to {name} · {n} | `{name}` `{n}` | ar es fr id pt ru zh | components/board/BoardRow.svelte |
+| Yes, fully |  | ar es fr id pt ru zh | domain/plans.ts |
+| Yesterday |  | ar es fr id pt ru zh | components/chat/chatFormat.ts |
+| Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices. |  | ar es fr id pt zh | features/about/aboutContent.ts |
+| You |  | ar es fr id pt ru zh | components/board/BoardRow.svelte, features/messages/ChatAboutPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/members/MemberRow.svelte |
+| You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying. |  | ar es fr id pt ru zh | features/assets/HoldingApplyForm.svelte |
+| You buy for · {n} | `{n}` | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| You can always sign in with your recovery phrase. |  | ar es fr id pt zh | features/account/Welcome.svelte |
+| You can ask for one re-review from {date}. | `{date}` | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| You can attach up to {n} files | `{n}` | ar es fr id pt ru zh | components/chat/composerFiles.svelte.ts |
+| You can delete your account yourself, in the app or the website, at any time. Nobody has to approve it. |  | ar es fr id pt ru zh | features/account/DeleteAccountPage.svelte |
+| You can join again any time. |  | ar es fr id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| You can leave |  | ar es fr id pt ru zh | domain/agreement.ts |
+| You can step down any time. |  | ar es fr id pt zh | components/board/BoardConfirmSheet.svelte |
+| You can still ask. The lenders will see this while they vote. |  | ar es fr id pt ru zh | components/assets/OverdueWarning.svelte |
+| You could lose private chats for good |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| You could lose your account for good |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| You did not participate |  | ar es fr id pt ru zh | domain/activityRailHistory.ts |
+| You haven’t asked yet |  | ar es fr id pt ru zh | features/projects/requests/RequestList.svelte |
+| You haven’t blocked anyone. |  | ar es fr id pt ru zh | features/settings/BlockedSettings.svelte |
+| You helped |  | ar es fr id pt ru zh | features/projects/help/HelpRolesDock.svelte |
+| You joined after the start. Nothing spare yet. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| You joined after the start: you get some if any is left. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| You joined after the start: {n} up for grabs. | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| You keep full organizer authority. Chosen organizers can invite people, create activities, and manage event decisions; other invitees can only attend and sign up. |  | ar es fr id pt ru zh | features/projects/create/CreateEvent.svelte |
+| You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite. |  | ar es fr id pt zh | features/projects/create/CreateEvent.svelte |
+| You left the group. |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| You oppose this, {percent} support. Change | `{percent}` | ar es fr id pt zh | components/StanceChip.svelte |
+| You participated |  | ar es fr id pt ru zh | domain/activityRailHistory.ts |
+| You received one. Join the list again for the next. |  | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| You show what’s wanted by marking Demand, joining or asking for help. Others see the marks and choose what to work on. |  | ar es fr id pt ru zh | features/about/aboutContent.ts |
+| You signed up |  | ar es fr id pt ru zh | domain/activityRailHistory.ts, domain/helpRail.ts |
+| You stay on the list until you receive one at a hand-out. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| You stepped down. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| You stop seeing their posts, comments and messages. Spaces they’re in still show; their part is folded away. |  | ar es fr id pt ru zh | features/people/BlockSheet.svelte |
+| You support this, {percent} support. Change | `{percent}` | ar es fr id pt zh | components/StanceChip.svelte |
+| You took a role at this hand-out: tick people off as they receive one. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| You took {n}. Join the list again for the next hand-out. | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| You voted No |  | ar es fr id pt ru zh | components/governance/VoteChoiceBar.svelte |
+| You voted Yes |  | ar es fr id pt ru zh | components/governance/VoteChoiceBar.svelte |
+| You voted {choice} | `{choice}` | ar es fr id pt ru zh | domain/activityRailHistory.ts |
+| You voted {choice}. | `{choice}` | ar es fr id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
+| You vouched for {name} | `{name}` | ar es fr id pt ru zh | features/people/ProfileMenu.svelte |
+| You were invited to an event: {title}. Accept or decline it in Invites. | `{title}` | ar es fr id pt ru zh | domain/inviteNotifications.ts |
+| You were invited to join {title}. Accept or decline it in Invites. | `{title}` | ar es fr id pt ru zh | domain/inviteNotifications.ts |
+| You were mentioned. |  | ar es fr id pt ru zh | domain/notifications.ts |
+| You were ticked off as having received one. If you didn’t, this keeps you on the list. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| You withdrew. You can volunteer again any time. |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. / You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. | `{n}` | ar es fr id pt zh | components/board/BoardConfirmSheet.svelte |
+| You'll leave the board straight away. To come back, volunteer again. |  | ar es fr id pt zh | components/board/BoardConfirmSheet.svelte |
+| You'll leave the candidates list. You can volunteer again later. |  | ar es fr id pt zh | components/board/BoardConfirmSheet.svelte |
+| You'll stop getting its messages. Someone in the group can add you back. |  | ar es fr id pt zh | features/messages/ChatMenus.svelte |
+| You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back. |  | ar es fr id pt zh | features/messages/ChatMenus.svelte |
+| You're a candidate. Members can vote on you now. |  | ar es fr id pt zh | components/board/PlatformBoardPanel.svelte |
+| You're all caught up |  | ar es fr id pt zh | components/empty/FeedEnd.svelte |
+| You're an organizer, so changes apply straight away. |  | ar es fr id pt zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| You're seated. |  | ar es fr id pt zh | components/board/PlatformBoardPanel.svelte |
+| You're using the installed app. |  | ar es fr id pt ru zh | features/about/GetTheApp.svelte |
+| You've been suggested for {role} on {title}. | `{role}` `{title}` | ar es fr id pt ru zh | domain/activityNotifications.ts |
+| You: {n} | `{n}` | ar es fr id pt zh | components/values/ValueCard.svelte |
+| Your Home is quiet |  | ar es fr id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
+| Your account is closed for good: nobody, you included, can sign in or post as you again. |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Your account is saved, but this device may hold the only copy of some private chats or events. If you sign out now, what you wrote there may be lost for good. |  | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Your account is saved. {n} private chat or event hasn’t fully reached the other people in it yet. They may need to open the app first. / Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first. | `{n}` | ar es fr id pt ru zh | components/account/LeaveDialogs.svelte |
+| Your account lives on a seed node. |  | ar es fr id pt ru zh | features/network/NetworkPage.svelte |
+| Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network. |  | ar es fr id pt zh | features/account/PhraseSignIn.svelte |
+| Your answer |  | ar es fr id pt ru zh | components/plans/PlanQuestion.svelte |
+| Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word. |  | ar es fr id pt ru zh | domain/holdingGuides.ts |
+| Your browser is blocking location for this site. Allow it in the browser's site settings, or search for a place. |  | ar es fr id pt zh | domain/defaultLocation.ts |
+| Your chats didn't load |  | ar es fr id pt zh | features/messages/MessagesPage.svelte |
+| Your code could not be drawn. |  | ar es fr id pt ru zh | features/settings/qr/MyCode.svelte |
+| Your computer shows the categories above while the app runs in the background. |  | ar es fr id pt ru zh | features/settings/PushSettings.svelte |
+| Your donations · {n} | `{n}` | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| Your follow-up |  | ar es fr id pt ru zh | components/activities/ActivityHistory.svelte |
+| Your followers see the fund, so they can give too. |  | ar es fr id pt zh | components/assets/DonateExtras.svelte |
+| Your gift |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| Your key |  | ar es fr id pt ru zh | features/settings/AccountSettings.svelte |
+| Your map app |  | ar es fr id pt ru zh | domain/directions.ts |
+| Your members and {keeper}’s members vote on the fund and its deadline. | `{keeper}` | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| Your microphone is blocked |  | ar es fr id pt ru zh | features/calls/MicPrimer.svelte |
+| Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Your name shows as “deactivated” and you leave every space and chat. |  | ar es fr id pt ru zh | components/account/LeaveSummary.svelte |
+| Your next requests show this as a flag; nothing is blocked. |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| Your own data and spaces you joined are always kept, whatever the limit. |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Your phone will ask next. Calls go straight between you and the other person. |  | ar es fr id pt ru zh | features/calls/MicPrimer.svelte |
+| Your post |  | ar es fr id pt zh | components/assets/DonateExtras.svelte, features/projects/discussions/EditSpace.svelte |
+| Your profile and follows are public to everyone on the network. Approval decides whose follow counts; the hide switches decide what the app shows to whom. Everyone on the network can still reach it; the app just doesn't show it. |  | ar es fr id pt zh | features/settings/FollowSettings.svelte |
+| Your profile, appearance, notifications, devices, privacy and sign-in. |  | ar es fr id pt ru zh | features/settings/SettingsPage.svelte |
+| Your projects, threads and events stay out of your followers’ Home feeds. |  | ar es fr id pt ru zh | domain/privacy.ts |
+| Your rating: {n} out of 5 stars | `{n}` | ar es fr id pt zh | components/activities/HistoryRating.svelte |
+| Your recovery phrase |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| Your recovery phrase is your account |  | ar es fr id pt ru zh | domain/agreement.ts |
+| Your request |  | ar es fr id pt ru zh | domain/helpRail.ts |
+| Your review |  | ar es fr id pt ru zh | components/plans/PlanSheet.svelte |
+| Your server |  | ar es fr id pt ru zh | features/network/NetworkServers.svelte |
+| Your vote |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte, features/people/BotReviewCard.svelte |
+| Your vote didn't go through. Try again. |  | ar es fr id pt zh | components/board/PlatformBoardPanel.svelte |
+| Your vote on {name} | `{name}` | ar es fr id pt ru zh | components/assets/HoldingBodyRow.svelte, features/network/PushRelays.svelte |
+| You’ll be the custodian. |  | ar es fr id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| You’ll lose your place. You can join again later, at the back of the list. |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| You’re #{n} on the list | `{n}` | ar es fr id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
+| You’re number {n} on the list. | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareYou.svelte |
+| You’re on the list |  | ar es fr id pt ru zh | features/projects/distribution/ProducedFact.svelte |
+| Zoom |  | ar es fr id pt ru zh | components/overlay/ImageCropper.svelte |
+| Zoom in |  | ar es fr id pt ru zh | maps/load.ts |
+| Zoom out |  | ar es fr id pt ru zh | maps/load.ts |
+| a commons item |  | ar es fr id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| a desktop |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| a longer time |  | ar es fr id pt ru zh | features/map/MapResults.svelte |
+| a meetup |  | ar es fr id pt zh | domain/plans.ts |
+| a member |  | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte, features/projects/scopes/scopeState.svelte.ts |
+| a project |  | ar es fr id pt zh | domain/plans.ts |
+| a public event |  | ar es fr id pt zh | domain/plans.ts |
+| a seat needs {n} votes and 66% yes | `{n}` | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| a service |  | ar es fr id pt zh | domain/plans.ts |
+| a wider distance |  | ar es fr id pt ru zh | features/map/MapResults.svelte |
+| about here |  | ar es fr id pt ru zh | features/map/MapPeek.svelte |
+| about {n} | `{n}` | ar es fr id pt ru zh | domain/distribution.ts |
+| accepted your follow request. |  | ar es fr id pt zh | domain/notifications.ts |
+| access plan |  | ar es fr id pt zh | domain/plans.ts |
+| after {name} | `{name}` | ar es fr id pt zh | features/projects/software/SoftwarePanel.svelte |
+| against |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| always-on computers |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| an asset |  | ar es fr id pt zh | features/projects/assets/RequestAssetSheet.svelte |
+| and |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| and {n} more | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| anywhere |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| are |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| arrived later · if any left |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| back by {date} | `{date}` | ar es fr id pt ru zh | features/projects/assets/HandOverSheet.svelte |
+| bank transfer |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| borrowing {n} | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| both sides voted |  | ar es fr id pt ru zh | domain/linksPast.ts |
+| boxes, kg, jars |  | ar es fr id pt ru zh | features/projects/distribution/BatchSheet.svelte |
+| brought it back |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| browser accounts kept by the seed |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| by |  | ar es fr id pt ru zh | features/feedback/FeedbackItemPage.svelte |
+| by {name} | `{name}` | ar es fr id pt zh | features/projects/software/SoftwarePanel.svelte |
+| card |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| channel |  | ar es fr id pt ru zh | features/projects/scopes/ScopePage.svelte |
+| channels |  | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| channels or communities |  | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| comment |  | ar es fr id pt ru zh | components/chat/ChatReportComposer.svelte, components/discussion/DiscussionComment.svelte |
+| comments |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| communities |  | ar es fr id pt zh | features/shell/ScopeDiscoverSheet.svelte |
+| community |  | ar es fr id pt ru zh | domain/search.ts, features/projects/scopes/ScopePage.svelte |
+| complete |  | ar es fr id pt ru zh | components/governance/PhaseStepper.svelte |
+| created {when} | `{when}` | ar es fr id pt ru zh | domain/time.ts |
+| current |  | ar es fr id pt ru zh | components/governance/PhaseStepper.svelte |
+| decisions |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| description |  | ar es fr id pt zh | domain/governance.ts |
+| desktops always on, keeping everything |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| desktops on now and then |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| details |  | ar es fr id pt zh | domain/governance.ts |
+| disputed |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| distribution or access plan |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| distribution plan |  | ar es fr id pt ru zh | domain/plans.ts |
+| e.g. Fitzroy, Melbourne |  | ar es fr id pt ru zh | features/people/EditProfileSheet.svelte |
+| e.g. Need a lift to the station |  | ar es fr id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| e.g. Public liability and tools, paid by a fund, renews March |  | ar es fr id pt ru zh | features/assets/HoldingInsurance.svelte |
+| each |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| edit |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| edited |  | ar es fr id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte |
+| ended |  | ar es fr id pt zh | features/projects/detail/LinksOnMap.svelte |
+| ending a link |  | ar es fr id pt zh | domain/railKicker.ts |
+| ends {date} | `{date}` | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte |
+| event |  | ar es fr id pt ru zh | domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/ProjectDock.svelte |
+| event plan |  | ar es fr id pt zh | domain/plans.ts |
+| fern otter lamp |  | ar es fr id pt ru zh | features/settings/link/LinkApprove.svelte |
+| follower |  | ar es fr id pt zh | features/people/ProfileView.svelte |
+| followers |  | ar es fr id pt zh | features/people/ProfileView.svelte |
+| following |  | ar es fr id pt ru zh | features/people/ProfileView.svelte |
+| for a person |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte |
+| for me |  | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| for you |  | ar es fr id pt zh | domain/myCalendar.ts |
+| for {name} | `{name}` | ar es fr id pt zh | domain/myCalendar.ts |
+| for {space} | `{space}` | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| founder |  | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| from {name} | `{name}` | ar es fr id pt ru zh | domain/stock.ts, features/invites/InvitesPage.svelte, features/projects/distribution/StockCard.svelte |
+| funded, being bought |  | ar es fr id pt zh | components/cards/FundLine.svelte |
+| future |  | ar es fr id pt ru zh | components/governance/PhaseStepper.svelte |
+| gets one |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| gets {n} | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| help new devices find each other |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| iPhone and iPad |  | ar es fr id pt ru zh | features/about/getTheApp.ts |
+| in those dates |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| invited by you, {when} | `{when}` | ar es fr id pt zh | features/projects/members/MembersPage.svelte |
+| invited by {name}, {when} | `{name}` `{when}` | ar es fr id pt zh | features/projects/members/MembersPage.svelte |
+| its holding body |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| its payment page |  | ar es fr id pt ru zh | components/assets/DonateSheet.svelte |
+| kept by {body} | `{body}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| kg, litres, punnets |  | ar es fr id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
+| km |  | ar es fr id pt ru zh | components/map/RadiusChips.svelte, components/settings/DistanceChoice.svelte |
+| left |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| lend |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte, features/projects/assets/HandOverSheet.svelte |
+| link |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| linked {date} | `{date}` | ar es fr id pt zh | components/links/LinksSection.svelte |
+| location |  | ar es fr id pt zh | domain/governance.ts |
+| main |  | ar es fr id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
+| makes this {kind} | `{kind}` | ar es fr id pt zh | domain/plans.ts |
+| managed by {name} | `{name}` | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| managers |  | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| meetup plan |  | ar es fr id pt ru zh | components/plans/PlanWizard.svelte |
+| member |  | ar es fr id pt zh | domain/softwareRail.ts, domain/softwareVotes.ts |
+| merge capability |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| missed out last time · first |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| needs 66% |  | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| needs 66% and {q} votes | `{q}` | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| needs {n} more vote / needs {n} more votes | `{n}` | ar es fr id pt ru zh | domain/board.ts |
+| needs {percent}% | `{percent}` | ar es fr id pt ru zh | components/governance/VoteTally.svelte |
+| needs {percent}% bot | `{percent}` | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| nobody yet |  | ar es fr id pt ru zh | features/projects/help/HelpRolesDock.svelte |
+| none |  | ar es fr id pt zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| not decided |  | ar es fr id pt zh | domain/linksPast.ts |
+| not signed up |  | ar es fr id pt zh | domain/myCalendar.ts |
+| now |  | ar es fr id pt ru zh | components/create/CreatePreview.svelte |
+| of {total} | `{total}` | ar es fr id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte |
+| on the list |  | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| open seats are filled straight away while nobody votes |  | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| operations plan |  | ar es fr id pt zh | domain/plans.ts |
+| or |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| organizers decide |  | ar es fr id pt zh | features/projects/scopes/ScopeHeader.svelte |
+| passed {yes} to {no} | `{no}` `{yes}` | ar es fr id pt zh | features/projects/phases/ClosedSummary.svelte |
+| people took part |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| phase change |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| photo |  | ar es fr id pt ru zh | components/assets/HandOverTimeline.svelte |
+| plan |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| platform |  | ar es fr id pt zh | domain/search.ts |
+| post |  | ar es fr id pt ru zh | features/projects/discussions/PostHeader.svelte |
+| posts |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| posts or projects |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| production or operations plan |  | ar es fr id pt zh | domain/phaseCopy.ts |
+| production plan |  | ar es fr id pt ru zh | domain/plans.ts |
+| productive |  | ar es fr id pt zh | components/cards/QuotedCard.svelte |
+| project |  | ar es fr id pt ru zh | domain/plans.ts, domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/ProjectDock.svelte |
+| projects |  | ar es fr id pt zh | features/projects/feed/ProfileFeed.svelte |
+| pull request |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| pull request merge |  | ar es fr id pt zh | domain/railKicker.ts |
+| received |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| repository replacement |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| request |  | ar es fr id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
+| requested to follow you. |  | ar es fr id pt zh | domain/notifications.ts |
+| rk\_live\_… |  | ar es fr id pt zh | features/assets/HoldingKey.svelte |
+| seeds always on |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| serious harm |  | ar es fr id pt ru zh | domain/removedNotifications.ts, features/projects/detail/outcomeNotices.ts |
+| service |  | ar es fr id pt zh | domain/plans.ts |
+| share |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| sized from audience of ~{n} | `{n}` | ar es fr id pt zh | domain/moderation.ts |
+| spam |  | ar es fr id pt ru zh | domain/removedNotifications.ts |
+| started following you. |  | ar es fr id pt zh | domain/notifications.ts |
+| step {n} of 3 | `{n}` | ar es fr id pt ru zh | features/projects/software/PullRequestSheet.svelte |
+| support |  | ar es fr id pt ru zh | components/plans/PlanWizardStep.svelte |
+| tap a linked pin to see its links |  | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| that device |  | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| the commons management project |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| the holding body |  | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| the people active in the last 7 days |  | ar es fr id pt ru zh | components/board/NetworkVoteSheet.svelte |
+| the price |  | ar es fr id pt ru zh | features/projects/assets/StartFundSheet.svelte |
+| the required fields |  | ar es fr id pt ru zh | components/plans/PlanWizard.svelte |
+| the seed counts as one |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| the {n} person active in the last 7 days / the {n} people active in the last 7 days | `{n}` | ar es fr id pt zh | components/board/NetworkVoteSheet.svelte |
+| them |  | ar es fr id pt ru zh | features/people/ProfileMenu.svelte, features/people/ProfileView.svelte, features/people/TrustSheets.svelte |
+| they move once they get the app |  | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| this device |  | ar es fr id pt zh | holo/connection.ts |
+| this member |  | ar es fr id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| this month |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| this project |  | ar es fr id pt ru zh | features/projects/phases/JoinFirst.svelte |
+| this project said no |  | ar es fr id pt zh | domain/linksPast.ts |
+| this week |  | ar es fr id pt zh | features/map/MapResults.svelte |
+| thread |  | ar es fr id pt ru zh | features/projects/discussions/ThreadOverview.svelte |
+| title |  | ar es fr id pt zh | domain/governance.ts |
+| to {name} | `{name}` | ar es fr id pt ru zh | domain/stock.ts |
+| to {time} | `{time}` | ar es fr id pt zh | components/calendar/CalendarItem.svelte |
+| today |  | ar es fr id pt zh | features/calendar/CalendarPage.svelte, features/map/MapResults.svelte |
+| took {n} | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| uhCAk… |  | ar es fr id pt zh | features/settings/DeviceSettings.svelte |
+| unknown |  | ar es fr id pt zh | domain/softwareVotes.ts, features/projects/software/PullRequestSheet.svelte, features/projects/software/SoftwarePanel.svelte, features/projects/software/SoftwareWizard.svelte |
+| up to date |  | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| update |  | ar es fr id pt ru zh | domain/railKicker.ts |
+| updated {when} | `{when}` | ar es fr id pt ru zh | domain/time.ts |
+| updates |  | ar es fr id pt ru zh | features/projects/phases/ClosedSummary.svelte |
+| use by {when} | `{when}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| used up |  | ar es fr id pt ru zh | components/assets/RequestRows.svelte, features/projects/assets/HandOverSheet.svelte |
+| v{n} · applied {date} | `{date}` `{n}` | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| waiting |  | ar es fr id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| within {n} km | `{n}` | ar es fr id pt zh | features/map/MapResults.svelte |
+| your account. Write them down and keep them safe: anyone with them can act as you, and without them a lost device means a lost account. |  | ar es fr id pt ru zh | features/account/SignupFlow.svelte |
+| yours would make it {n} | `{n}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| {amount} back | `{amount}` | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| {area} · the first relay | `{area}` | ar es fr id pt ru zh | features/network/PushRelays.svelte |
+| {a} and {b} | `{a}` `{b}` | ar es fr id pt zh | domain/people.ts |
+| {body} hasn’t added payment details yet. Ask its purchasers how to pay. | `{body}` | ar es fr id pt ru zh | components/assets/DonatePay.svelte |
+| {bot} bot · {real} real | `{bot}` `{real}` | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| {browser} on {system} | `{browser}` `{system}` | ar es fr id pt zh | domain/linkCode.ts |
+| {day}s | `{day}` | ar es fr id pt ru zh | domain/meetupSchedule.ts |
+| {device} is signed in. | `{device}` | ar es fr id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| {format} for {title} | `{format}` `{title}` | ar es fr id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
+| {from} to {to} | `{from}` `{to}` | ar es fr id pt zh | domain/activityCalendar.ts, domain/eventSchedule.ts |
+| {from} to {to}. Tap a number from 1 to 10. | `{from}` `{to}` | ar es fr id pt zh | components/values/DiscreteScale.svelte |
+| {from}–{to} of {n} | `{from}` `{n}` `{to}` | ar es fr id pt ru zh | features/assets/NetworkAssetsTab.svelte |
+| {group} · you gave {amount} on {date} | `{amount}` `{date}` `{group}` | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| {item} is past its use-by date. | `{item}` | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| {label} cannot contain spaces | `{label}` | ar es fr id pt zh | domain/scopes.ts |
+| {label} is required | `{label}` | ar es fr id pt zh | domain/scopes.ts |
+| {label} must be 3–32 characters | `{label}` | ar es fr id pt zh | domain/scopes.ts |
+| {label} to {n} | `{label}` `{n}` | ar es fr id pt ru zh | components/overlay/ShareSheet.svelte |
+| {names} and {more} more | `{more}` `{names}` | ar es fr id pt ru zh | domain/people.ts |
+| {name} (Private) | `{name}` | ar es fr id pt zh | features/projects/create/CreateEvent.svelte, features/projects/create/eventCreateState.svelte.ts |
+| {name} confirmed it arrived. | `{name}` | ar es fr id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
+| {name} is already in this community. | `{name}` | ar es fr id pt zh | features/projects/scopes/scopeState.svelte.ts |
+| {name} is in a bot review, and you share a space with them. If you know them, vote Real person or Bot on their profile. | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| {name} is now read-only, and their votes no longer count. | `{name}` | ar es fr id pt ru zh | domain/botReviewNotifications.ts |
+| {name} joined the group. | `{name}` | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| {name} left the group. | `{name}` | ar es fr id pt zh | components/chat/ChatNote.svelte, features/messages/inboxState.svelte.ts |
+| {name} manages the group too. | `{name}` | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| {name} mentioned you in a chat. | `{name}` | ar es fr id pt zh | domain/notifications.ts |
+| {name} mentioned you in {title}. | `{name}` `{title}` | ar es fr id pt zh | domain/notifications.ts |
+| {name} no longer manages it. | `{name}` | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| {name} said no | `{name}` | ar es fr id pt zh | domain/linksPast.ts |
+| {name} shares their activity with followers | `{name}` | ar es fr id pt zh | features/people/ProfileView.svelte |
+| {name} ticked themselves off. If they didn’t take one, this keeps them on the list. | `{name}` | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| {name} took the "{role}" role in {title}. | `{name}` `{role}` `{title}` | ar es fr id pt zh | domain/activityNotifications.ts |
+| {name} was removed from the group. | `{name}` | ar es fr id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| {name}'s post | `{name}` | ar es fr id pt zh | features/projects/discussions/PostHeader.svelte |
+| {name}: due back {date} ({days} days late) | `{date}` `{days}` `{name}` | ar es fr id pt ru zh | components/assets/OverdueWarning.svelte |
+| {n} GB | `{n}` | ar es fr id pt zh | domain/network.ts, features/network/DeviceStorageCard.svelte |
+| {n} KB | `{n}` | ar es fr id pt zh | components/chat/chatFormat.ts, domain/network.ts |
+| {n} MB | `{n}` | ar es fr id pt zh | components/chat/chatFormat.ts, domain/network.ts |
+| {n} active in the last 7 days | `{n}` | ar es fr id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
+| {n} activity / {n} activities | `{n}` | ar es fr id pt ru zh | components/activities/ActivityCalendar.svelte |
+| {n} always-on computers keep everything | `{n}` | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| {n} candidate / {n} candidates | `{n}` | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| {n} channel / {n} channels | `{n}` | ar es fr id pt ru zh | domain/scopes.ts |
+| {n} comment / {n} comments | `{n}` | ar es fr id pt ru zh | components/cards/FeedActions.svelte, components/cards/PostPhotos.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/discussions/DiscussionActions.svelte |
+| {n} community / {n} communities | `{n}` | ar es fr id pt zh | domain/scopes.ts |
+| {n} d | `{n}` | ar es fr id pt ru zh | components/assets/RequestRows.svelte |
+| {n} day / {n} days | `{n}` | ar es fr id pt zh | domain/board.ts |
+| {n} days late | `{n}` | ar es fr id pt ru zh | features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
+| {n} device / {n} devices | `{n}` | ar es fr id pt zh | components/PersonChip.svelte |
+| {n} direct links | `{n}` | ar es fr id pt zh | features/map/LinksLayer.svelte |
+| {n} each | `{n}` | ar es fr id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| {n} followers | `{n}` | ar es fr id pt ru zh | features/settings/qr/Scanned.svelte |
+| {n} following | `{n}` | ar es fr id pt ru zh | features/settings/qr/Scanned.svelte |
+| {n} funds are full and waiting for you | `{n}` | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| {n} going | `{n}` | ar es fr id pt ru zh | domain/activities.ts, domain/mapMarkers.ts, domain/nextSession.ts, features/map/MapPeek.svelte, features/projects/detail/ContextPanel.svelte |
+| {n} going · needs {more} more | `{more}` `{n}` | ar es fr id pt zh | domain/mapMarkers.ts |
+| {n} here | `{n}` | ar es fr id pt zh | domain/assets.ts |
+| {n} invite / {n} invites | `{n}` | ar es fr id pt zh | features/projects/create/CreateEvent.svelte |
+| {n} km | `{n}` | ar es fr id pt zh | components/calendar/NearSettingsSheet.svelte, components/map/RadiusCombobox.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
+| {n} member / {n} members | `{n}` | ar es fr id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
+| {n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab. | `{n}` | ar es fr id pt ru zh | components/governance/VoteDecisionBody.svelte |
+| {n} more item / {n} more items | `{n}` | ar es fr id pt zh | features/projects/distribution/ProducedFact.svelte |
+| {n} more needed | `{n}` | ar es fr id pt zh | domain/activities.ts |
+| {n} more photo / {n} more photos | `{n}` | ar es fr id pt ru zh | components/cards/PostPhotos.svelte |
+| {n} more word needed. / {n} more words needed. | `{n}` | ar es fr id pt zh | features/account/PhraseSignIn.svelte |
+| {n} near here | `{n}` | ar es fr id pt zh | features/map/MapResults.svelte |
+| {n} needed | `{n}` | ar es fr id pt zh | features/projects/help/HelpRolesDock.svelte |
+| {n} of 2 vouches; then they can vouch and mark bots. | `{n}` | ar es fr id pt ru zh | components/people/standing.ts |
+| {n} of {min} | `{min}` `{n}` | ar es fr id pt ru zh | features/map/MapPeek.svelte |
+| {n} of {m} votes | `{m}` `{n}` | ar es fr id pt ru zh | components/rail/RailRow.svelte |
+| {n} of {need} | `{need}` `{n}` | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| {n} of {of} going | `{n}` `{of}` | ar es fr id pt ru zh | domain/nextSession.ts |
+| {n} of {q} votes · needs 66% | `{n}` `{q}` | ar es fr id pt ru zh | components/assets/HoldingBodyRow.svelte |
+| {n} of {total} | `{n}` `{total}` | ar es fr id pt ru zh | components/links/LinkVoteCard.svelte, domain/activities.ts, features/projects/scopes/ScopeVoteSheet.svelte |
+| {n} of {total} filled | `{n}` `{total}` | ar es fr id pt zh | features/projects/help/HelpRolesDock.svelte |
+| {n} of {total} voted | `{n}` `{total}` | ar es fr id pt ru zh | components/governance/VoteTally.svelte |
+| {n} of {total} votes | `{n}` `{total}` | ar es fr id pt ru zh | features/people/BotReviewCard.svelte |
+| {n} of {total} vouches | `{n}` `{total}` | ar es fr id pt zh | components/PersonChip.svelte |
+| {n} on the list | `{n}` | ar es fr id pt ru zh | features/projects/distribution/FollowPick.svelte |
+| {n} on the way | `{n}` | ar es fr id pt ru zh | features/projects/distribution/StockCard.svelte |
+| {n} open | `{n}` | ar es fr id pt ru zh | features/projects/software/SoftwarePanel.svelte |
+| {n} organizer / {n} organizers | `{n}` | ar es fr id pt zh | features/projects/create/CreateEvent.svelte |
+| {n} overdue item(s) elsewhere: a flag, not a block | `{n}` | ar es fr id pt ru zh | components/assets/RequestRows.svelte |
+| {n} overdue · {name} | `{name}` `{n}` | ar es fr id pt ru zh | features/assets/MineTab.svelte |
+| {n} pending | `{n}` | ar es fr id pt zh | domain/activityHistory.ts |
+| {n} person has not voted / {n} people have not voted | `{n}` | ar es fr id pt zh | domain/history.ts |
+| {n} place / {n} places | `{n}` | ar es fr id pt zh | features/map/MapLoading.svelte |
+| {n} plan / {n} plans | `{n}` | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| {n} purchases | `{n}` | ar es fr id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| {n} quick questions | `{n}` | ar es fr id pt ru zh | components/plans/PlanSheet.svelte |
+| {n} rating / {n} ratings | `{n}` | ar es fr id pt zh | components/activities/ActivityHistory.svelte, components/values/ValueCard.svelte |
+| {n} reply / {n} replies | `{n}` | ar es fr id pt ru zh | components/cards/CommentPills.svelte, components/discussion/DiscussionComment.svelte, components/feedback/FeedbackCard.svelte |
+| {n} seated | `{n}` | ar es fr id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| {n} selected | `{n}` | ar es fr id pt zh | features/messages/NewMessagePage.svelte |
+| {n} signed up | `{n}` | ar es fr id pt zh | domain/activityRail.ts, domain/helpRail.ts |
+| {n} signed up · {needed} needed | `{needed}` `{n}` | ar es fr id pt zh | domain/activityRail.ts, domain/helpRail.ts |
+| {n} spot left / {n} spots left | `{n}` | ar es fr id pt ru zh | domain/activities.ts |
+| {n} stage / {n} stages | `{n}` | ar es fr id pt ru zh | domain/planStages.ts, features/projects/create/CreateEvent.svelte |
+| {n} things at {place} | `{n}` `{place}` | ar es fr id pt ru zh | features/map/MapSpot.svelte |
+| {n} thing here / {n} things here | `{n}` | ar es fr id pt zh | features/map/MapSpot.svelte, features/map/mapView.ts, maps/pins.ts |
+| {n} to buy | `{n}` | ar es fr id pt ru zh | features/assets/MineGiving.svelte |
+| {n} to go | `{n}` | ar es fr id pt zh | components/assets/DonateSheet.svelte |
+| {n} uncompleted | `{n}` | ar es fr id pt zh | domain/activityHistory.ts |
+| {n} unread | `{n}` | ar es fr id pt zh | features/messages/MessagesPage.svelte |
+| {n} votes | `{n}` | ar es fr id pt ru zh | components/assets/HoldingBodyRow.svelte |
+| {n} vote in History / {n} votes in History | `{n}` | ar es fr id pt zh | features/projects/phases/ClosedSummary.svelte |
+| {n} waiting | `{n}` | ar es fr id pt ru zh | domain/stock.ts |
+| {n} waiting for your answer | `{n}` | ar es fr id pt zh | features/invites/InvitesPage.svelte |
+| {n} waiting for your vote | `{n}` | ar es fr id pt ru zh | components/DetailTopTabs.svelte |
+| {n}% support | `{n}` | ar es fr id pt ru zh | components/assets/HoldingBodyRow.svelte, features/network/PushRelays.svelte |
+| {n}% support · {votes} of {q} votes | `{n}` `{q}` `{votes}` | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| {n}% support · {votes} votes | `{n}` `{votes}` | ar es fr id pt ru zh | features/assets/HoldingBodyPage.svelte |
+| {n}/24 words | `{n}` | ar es fr id pt zh | features/account/PhraseSignIn.svelte |
+| {n}/{total} committed | `{n}` `{total}` | ar es fr id pt zh | maps/markerLook.ts |
+| {n}/{total} completed | `{n}` `{total}` | ar es fr id pt zh | domain/activityHistory.ts |
+| {n}/{total} signed up | `{n}` `{total}` | ar es fr id pt zh | domain/mapMarkers.ts, maps/markerLook.ts |
+| {n}d | `{n}` | ar es fr id pt ru zh | domain/time.ts |
+| {n}d ago | `{n}` | ar es fr id pt ru zh | domain/activityHistory.ts, domain/time.ts |
+| {n}h | `{n}` | ar es fr id pt ru zh | domain/time.ts |
+| {n}h ago | `{n}` | ar es fr id pt ru zh | domain/activityHistory.ts, domain/time.ts |
+| {n}m | `{n}` | ar es fr id pt ru zh | domain/time.ts |
+| {n}m ago | `{n}` | ar es fr id pt ru zh | domain/activityHistory.ts, domain/time.ts |
+| {percent} support. Support or oppose | `{percent}` | ar es fr id pt zh | components/StanceChip.svelte |
+| {percent}% approval | `{percent}` | ar es fr id pt zh | domain/history.ts |
+| {percent}% approval needed | `{percent}` | ar es fr id pt zh | domain/history.ts |
+| {percent}% approved · {yes} yes · {no} no | `{no}` `{percent}` `{yes}` | ar es fr id pt zh | domain/plans.ts |
+| {percent}% yes | `{percent}` | ar es fr id pt ru zh | domain/moderation.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| {percent}% yes · {n}/{total} voted · {needed}% needed | `{needed}` `{n}` `{percent}` `{total}` | ar es fr id pt zh | domain/software.ts |
+| {phase} phase | `{phase}` | ar es fr id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| {raised} of {total} | `{raised}` `{total}` | ar es fr id pt ru zh | components/cards/FundLine.svelte, features/assets/MineGiving.svelte, features/projects/detail/DetailFund.svelte |
+| {role} suggestion declined | `{role}` | ar es fr id pt zh | domain/activityNotifications.ts |
+| {support} support · {oppose} oppose | `{oppose}` `{support}` | ar es fr id pt zh | components/feedback/FeedbackVoteStrip.svelte |
+| {support} support · {oppose} oppose · no signals yet | `{oppose}` `{support}` | ar es fr id pt zh | components/cards/SignalStrip.svelte |
+| {support} support · {oppose} oppose · {percent} support | `{oppose}` `{percent}` `{support}` | ar es fr id pt zh | components/cards/SignalStrip.svelte |
+| {title} in short | `{title}` | ar es fr id pt zh | features/about/AboutPage.svelte |
+| {title} was added. | `{title}` | ar es fr id pt zh | domain/activityNotifications.ts |
+| {title} was shared with you. | `{title}` | ar es fr id pt zh | domain/share.ts |
+| {title}: {raised} of {total}. Record each payment once your account shows it. | `{raised}` `{title}` `{total}` | ar es fr id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
+| {used} of {limit} limit | `{limit}` `{used}` | ar es fr id pt ru zh | features/network/DeviceStorageCard.svelte |
+| {what} from {from} | `{from}` `{what}` | ar es fr id pt zh | features/projects/detail/LinksOnMap.svelte |
+| {what} → {to} | `{to}` `{what}` | ar es fr id pt zh | features/projects/detail/LinksOnMap.svelte |
+| {word} isn't in the word list — check its spelling. | `{word}` | ar es fr id pt zh | features/account/PhraseSignIn.svelte |
+| {yes} of {n} yes | `{n}` `{yes}` | ar es fr id pt ru zh | domain/board.ts |
+| {yes} yes / {no} no | `{no}` `{yes}` | ar es fr id pt zh | domain/activityRail.ts, domain/links.ts, domain/softwareRail.ts |
+| {yes} yes · {no} no | `{no}` `{yes}` | ar es fr id pt ru zh | components/board/BoardRow.svelte, components/governance/VoteTally.svelte |
+| {yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name} | `{name}` `{needed}` `{no}` `{percent}` `{yes}` | ar es fr id pt zh | features/projects/scopes/ScopeDecisionCard.svelte |
+| {yes} yes, {no} no | `{no}` `{yes}` | ar es fr id pt zh | components/governance/DecisionHistoryCard.svelte |
+| {zone} time. Everyone sees it in their own. | `{zone}` | ar es fr id pt zh | features/projects/help/CreateHelpRequest.svelte |
+| · Private |  | ar es fr id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
+| · you manage it |  | ar es fr id pt ru zh | features/messages/ChatAboutPage.svelte |
+| “Always on” means it answered nearly every hour of the last 7 days. With {goal}, run by different people, the data stays up even when some go off. | `{goal}` | ar es fr id pt ru zh | components/network/NetworkOverview.svelte |
+| ⚑ Past use-by |  | ar es fr id pt ru zh | features/projects/distribution/StockRow.svelte |
 
 ## Sent to other people
 
@@ -3281,317 +3284,317 @@ Not listed, because nothing here can translate them:
 
 | Text | Slots | Languages | From | File |
 | --- | --- | --- | --- | --- |
-| A call lasts at most a day |  | es id pt zh | zome | crates/sp_call/src/lib.rs |
-| A call needs a short id |  | es id pt zh | zome | crates/sp_call/src/lib.rs |
+| A call lasts at most a day |  | ar es fr id pt zh | zome | crates/sp_call/src/lib.rs |
+| A call needs a short id |  | ar es fr id pt zh | zome | crates/sp_call/src/lib.rs |
 | A chat has at most {MEMBERS\_MAX} people. | `{MEMBERS_MAX}` |  | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| A community review found this account is a bot, so it can't vote or propose. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| A community review found this account is a bot, so it is read-only. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs, dnas/directory/zomes/coordinator/identity/src/standing.rs |
-| A direct chat is between two people. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| A group needs at least one manager. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| A merge ID |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| A merge link |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| A notice needs a short kind and category. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/notices/src/lib.rs |
-| A notice needs a title, and its text must be short. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/notices/src/lib.rs |
-| A notice's link must be a path in the app. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/notices/src/lib.rs |
-| A project can only move to its next phase. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| A project can only return to an earlier planning phase. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| A project converts after its Proposal phase and before it closes. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| A proposal takes this once its plan has made it a project or a service. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| A pull request's ID |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| A pull request's link |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| A pull request's summary |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| A pull request's title |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| A rating is between 1 and 5. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| A re-review opens 30 days after the review |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| A community review found this account is a bot, so it can't vote or propose. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| A community review found this account is a bot, so it is read-only. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs, dnas/directory/zomes/coordinator/identity/src/standing.rs |
+| A direct chat is between two people. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| A group needs at least one manager. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| A merge ID |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| A merge link |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| A notice needs a short kind and category. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/notices/src/lib.rs |
+| A notice needs a title, and its text must be short. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/notices/src/lib.rs |
+| A notice's link must be a path in the app. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/notices/src/lib.rs |
+| A project can only move to its next phase. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| A project can only return to an earlier planning phase. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| A project converts after its Proposal phase and before it closes. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| A proposal takes this once its plan has made it a project or a service. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| A pull request's ID |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| A pull request's link |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| A pull request's summary |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| A pull request's title |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| A rating is between 1 and 5. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| A re-review opens 30 days after the review |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
 | A reason is at most {REASON\_MAX} characters | `{REASON_MAX}` |  | zome | crates/sp_service/src/lib.rs, crates/sp_service/src/settings.rs |
-| A reason is required for governed request settings changes |  | es id pt zh | zome | crates/sp_service/src/settings.rs |
-| A recovery phrase is 32 bytes. |  | es id pt zh | native app | native/src/account.rs |
-| A recovery seed is exactly 32 bytes. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| A request names its service |  | es id pt zh | zome | crates/sp_service/src/lib.rs |
+| A reason is required for governed request settings changes |  | ar es fr id pt zh | zome | crates/sp_service/src/settings.rs |
+| A recovery phrase is 32 bytes. |  | ar es fr id pt zh | native app | native/src/account.rs |
+| A recovery seed is exactly 32 bytes. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| A request names its service |  | ar es fr id pt zh | zome | crates/sp_service/src/lib.rs |
 | A request needs a title of at most {TITLE\_MAX} characters | `{TITLE_MAX}` |  | zome | crates/sp_service/src/lib.rs |
 | A request needs details of at most {BODY\_MAX} characters | `{BODY_MAX}` |  | zome | crates/sp_service/src/lib.rs |
-| A review cleared this account, so you can't mark it again for 30 days. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| A review is already open |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| A timed request has a start and a finish |  | es id pt zh | zome | dnas/conversation/zomes/integrity/messages/src/service.rs |
-| A title is 1–200 characters. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
+| A review cleared this account, so you can't mark it again for 30 days. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| A review is already open |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| A timed request has a start and a finish |  | ar es fr id pt zh | zome | dnas/conversation/zomes/integrity/messages/src/service.rs |
+| A title is 1–200 characters. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
 | A value is at most {LABEL\_MAX} characters. | `{LABEL_MAX}` |  | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| A vote is already open — approve or reject it first. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| Accepting requests |  | es id pt zh | seed node | services/archive/src/markers.rs |
-| Access Plan |  | es id pt ru zh | zome | crates/sp_governance/src/phases.rs |
-| Activities can only be created during the activity phase |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Activity |  | es id pt ru zh | zome | crates/sp_governance/src/phases.rs |
-| Activity has not ended yet |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/history.rs |
-| Add a reason before submitting this conversion. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| Add a reason before submitting this phase change. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Add a reason before submitting this return request. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| Add both a start and a finish time, or neither. |  | es id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
+| A vote is already open — approve or reject it first. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| Accepting requests |  | ar es fr id pt zh | seed node | services/archive/src/markers.rs |
+| Access Plan |  | ar es fr id pt ru zh | zome | crates/sp_governance/src/phases.rs |
+| Activities can only be created during the activity phase |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Activity |  | ar es fr id pt ru zh | zome | crates/sp_governance/src/phases.rs |
+| Activity has not ended yet |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/history.rs |
+| Add a reason before submitting this conversion. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| Add a reason before submitting this phase change. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Add a reason before submitting this return request. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| Add both a start and a finish time, or neither. |  | ar es fr id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
 | Add up to {PHOTOS\_MAX} photos. | `{PHOTOS_MAX}` |  | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
-| An activity has to start in the future. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| An approved plan is required before advancing this project phase. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| An activity has to start in the future. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| An approved plan is required before advancing this project phase. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
 | At most {MAX\_SPACES} spaces at a time. | `{MAX_SPACES}` |  | zome | dnas/project/zomes/coordinator/project/src/glance.rs |
-| Availability rule not found |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
-| Board candidate/member not found |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
-| Booked through a service request. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
-| Calendar requests require a start and finish time |  | es id pt ru zh | zome | crates/sp_service/src/settings.rs |
-| Calls are only in direct chats. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/calls.rs |
-| Cannot link a record to itself. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Cannot revoke the event creator's organizer authority. |  | es id pt zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
-| Choose the port you forwarded (1-65535). |  | es id pt zh | native app | native/src/helping.rs |
-| Closed |  | es id pt ru zh | zome | crates/sp_governance/src/phases.rs |
-| Conversation is not a group |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| Creator cannot remove self |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| Distribution Plan |  | es id pt ru zh | zome | crates/sp_governance/src/phases.rs |
-| Does the plan clearly explain what will happen and why? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| Does this plan seem realistically achievable? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| Every member from when this was proposed is already counted. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |
-| Files must be 10MB or smaller |  | es id pt zh | zome | crates/sp_attachment/src/lib.rs |
-| Founding seat |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/seats.rs |
-| Help requests don't take proposals. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Availability rule not found |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
+| Board candidate/member not found |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
+| Booked through a service request. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
+| Calendar requests require a start and finish time |  | ar es fr id pt ru zh | zome | crates/sp_service/src/settings.rs |
+| Calls are only in direct chats. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/calls.rs |
+| Cannot link a record to itself. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
+| Cannot revoke the event creator's organizer authority. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
+| Choose the port you forwarded (1-65535). |  | ar es fr id pt zh | native app | native/src/helping.rs |
+| Closed |  | ar es fr id pt ru zh | zome | crates/sp_governance/src/phases.rs |
+| Conversation is not a group |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| Creator cannot remove self |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| Distribution Plan |  | ar es fr id pt ru zh | zome | crates/sp_governance/src/phases.rs |
+| Does the plan clearly explain what will happen and why? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| Does this plan seem realistically achievable? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| Every member from when this was proposed is already counted. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |
+| Files must be 10MB or smaller |  | ar es fr id pt zh | zome | crates/sp_attachment/src/lib.rs |
+| Founding seat |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/seats.rs |
+| Help requests don't take proposals. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
 | How well does this plan satisfy "{label}"? | `{label}` |  | zome | crates/sp_governance/src/values.rs |
-| Importance is between 1 and 10. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| Invitations go through the inbox cell. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
-| Is the access and request approach appropriate? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| Is the location appropriate and accessible? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| Is the proposed production approach appropriate? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| Is the repository/setup clear enough? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| Is the timing and schedule realistic? |  | es id pt zh | zome | crates/sp_governance/src/rubric.rs |
-| It can only follow a batch of this project. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
+| Importance is between 1 and 10. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| Invitations go through the inbox cell. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
+| Is the access and request approach appropriate? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| Is the location appropriate and accessible? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| Is the proposed production approach appropriate? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| Is the repository/setup clear enough? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| Is the timing and schedule realistic? |  | ar es fr id pt zh | zome | crates/sp_governance/src/rubric.rs |
+| It can only follow a batch of this project. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
 | It has already moved: it is in {} now. |  |  | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| Its list opens once members confirm it. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
-| Join the project to add values. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| Join the project to challenge a decision. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |
-| Join the project to propose changes. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/asset_write.rs, dnas/project/zomes/coordinator/governance/src/write.rs |
-| Join the project to rate its plans. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| Join the project to rate its values. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| Join the project to take part in activities. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs, dnas/project/zomes/coordinator/activities/src/write.rs |
-| Join the project to vote. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Keep the link label to 120 characters. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Link not found. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Log-in cancelled. |  | es id pt zh | native app | native/src/account.rs |
-| Maintain and upgrade the network's software: review pull requests, merge them and publish updates. |  | es id pt zh | zome | crates/sp_scope/src/lib.rs |
-| Marking as a bot opens once a full member vouches for you. |  | es id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| Members are already voting on this arrival. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
-| Members check what's in stock. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
-| Merge confirmation needed |  | es id pt ru zh | zome | crates/sp_software/src/lib.rs |
-| Merge needed |  | es id pt ru zh | zome | crates/sp_software/src/lib.rs |
-| Message body is required |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs |
-| Network software |  | es id pt zh | zome | crates/sp_scope/src/lib.rs |
-| No account with this phrase on this site. Check the words, or use Restore. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| No account with this recovery phrase on this network. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| No open review |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| No space chosen for this call. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/scope.rs, dnas/project/zomes/coordinator/space_scope/src/lib.rs |
-| No such role. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Not an agent key. |  | es id pt zh | seed node | services/gateway/src/routes/link.rs |
-| Not eligible to vote on this report |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs |
-| Not taking requests. |  | es id pt ru zh | zome | crates/sp_service/src/settings.rs |
+| Its list opens once members confirm it. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
+| Join the project to add values. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| Join the project to challenge a decision. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |
+| Join the project to propose changes. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/asset_write.rs, dnas/project/zomes/coordinator/governance/src/write.rs |
+| Join the project to rate its plans. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| Join the project to rate its values. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| Join the project to take part in activities. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs, dnas/project/zomes/coordinator/activities/src/write.rs |
+| Join the project to vote. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Keep the link label to 120 characters. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
+| Link not found. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
+| Log-in cancelled. |  | ar es fr id pt zh | native app | native/src/account.rs |
+| Maintain and upgrade the network's software: review pull requests, merge them and publish updates. |  | ar es fr id pt zh | zome | crates/sp_scope/src/lib.rs |
+| Marking as a bot opens once a full member vouches for you. |  | ar es fr id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| Members are already voting on this arrival. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
+| Members check what's in stock. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
+| Merge confirmation needed |  | ar es fr id pt ru zh | zome | crates/sp_software/src/lib.rs |
+| Merge needed |  | ar es fr id pt ru zh | zome | crates/sp_software/src/lib.rs |
+| Message body is required |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs |
+| Network software |  | ar es fr id pt zh | zome | crates/sp_scope/src/lib.rs |
+| No account with this phrase on this site. Check the words, or use Restore. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| No account with this recovery phrase on this network. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| No open review |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| No space chosen for this call. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/scope.rs, dnas/project/zomes/coordinator/space_scope/src/lib.rs |
+| No such role. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Not an agent key. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/link.rs |
+| Not eligible to vote on this report |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs |
+| Not taking requests. |  | ar es fr id pt ru zh | zome | crates/sp_service/src/settings.rs |
 | Not yet: {e}. Or ask {VOUCHES\_FOR\_FULL} full members to vouch. | `{VOUCHES_FOR_FULL}` `{e}` |  | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
-| Nothing's left at this hand-out. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| On #platform projects platform moderators merge; there is no capability to grant |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
-| Only a completed call has a length |  | es id pt zh | zome | crates/sp_call/src/lib.rs |
-| Only a decline has a reason |  | es id pt zh | zome | crates/sp_service/src/lib.rs |
-| Only a delivery to this project arrives. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
-| Only a manager of this group can do that. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| Only a pending request can be cancelled |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
-| Only assigned participants can set participant completion |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/history.rs |
-| Only collective services plan requests into activities. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
-| Only full members can vouch. |  | es id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
-| Only full members vote on reports. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/reports.rs |
-| Only group chats can be left. Delete a direct chat instead. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| Only its author can change this. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
-| Only its author can delete it. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
-| Only members with merge capability can record merges |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
-| Only organizers can invite people to a private event. |  | es id pt zh | zome | dnas/project/zomes/coordinator/project/src/invites.rs |
+| Nothing's left at this hand-out. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
+| On #platform projects platform moderators merge; there is no capability to grant |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Only a completed call has a length |  | ar es fr id pt zh | zome | crates/sp_call/src/lib.rs |
+| Only a decline has a reason |  | ar es fr id pt zh | zome | crates/sp_service/src/lib.rs |
+| Only a delivery to this project arrives. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
+| Only a manager of this group can do that. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| Only a pending request can be cancelled |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
+| Only assigned participants can set participant completion |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/history.rs |
+| Only collective services plan requests into activities. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
+| Only full members can vouch. |  | ar es fr id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
+| Only full members vote on reports. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/reports.rs |
+| Only group chats can be left. Delete a direct chat instead. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| Only its author can change this. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
+| Only its author can delete it. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
+| Only members with merge capability can record merges |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Only organizers can invite people to a private event. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/project/src/invites.rs |
 | Only organizers can {what} organizers. | `{what}` | zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
-| Only participants or the requester can rate activities |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/rate.rs, dnas/project/zomes/integrity/project/src/history.rs |
-| Only people in the group can manage it. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| Only personal-service projects support availability rules |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
-| Only plans are rated. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| Only platform moderators record merges on #platform projects |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
-| Only posts and threads can be deleted. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
-| Only private events have co-organizers. |  | es id pt zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
-| Only project members can perform this action |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
-| Only project members can perform this action. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Only project members can suggest a role |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Only request reviewers can update service requests |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
-| Only service projects support service requests |  | es id pt zh | zome | crates/sp_service/src/settings.rs |
-| Only the body's purchasers hold its payment key. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/keys.rs |
-| Only the body's purchasers open its project. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
-| Only the creator or chosen organizers can create activities for this event |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Only the creator or co-organizers can link this event. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Only the creator or co-organizers can manage this organizer-controlled event. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Only the desktop app can help the network this way. |  | es id pt zh | native app | native/src/helping.rs |
-| Only the group creator can pin messages |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| Only the person asking adds a help request's activity. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Only the person offering this service adds its activities. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Only the person who started this chat can invite people. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| Only the receiver disputes someone else's tick. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
-| Only the requester can cancel this request |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
-| Only the service creator can edit availability |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs, dnas/project/zomes/integrity/project/src/availability.rs |
-| Only the service creator can update personal service request settings |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Only the suggested user can decline |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Only whoever took a role at this hand-out disputes it. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
-| Only whoever took a role at this hand-out takes things back. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
-| Only whoever took a role at this hand-out ticks people off. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
+| Only participants or the requester can rate activities |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/rate.rs, dnas/project/zomes/integrity/project/src/history.rs |
+| Only people in the group can manage it. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| Only personal-service projects support availability rules |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
+| Only plans are rated. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| Only platform moderators record merges on #platform projects |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Only posts and threads can be deleted. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
+| Only private events have co-organizers. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
+| Only project members can perform this action |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Only project members can perform this action. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
+| Only project members can suggest a role |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only request reviewers can update service requests |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
+| Only service projects support service requests |  | ar es fr id pt zh | zome | crates/sp_service/src/settings.rs |
+| Only the body's purchasers hold its payment key. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/keys.rs |
+| Only the body's purchasers open its project. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
+| Only the creator or chosen organizers can create activities for this event |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only the creator or co-organizers can link this event. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
+| Only the creator or co-organizers can manage this organizer-controlled event. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Only the desktop app can help the network this way. |  | ar es fr id pt zh | native app | native/src/helping.rs |
+| Only the group creator can pin messages |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| Only the person asking adds a help request's activity. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only the person offering this service adds its activities. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only the person who started this chat can invite people. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| Only the receiver disputes someone else's tick. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
+| Only the requester can cancel this request |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
+| Only the service creator can edit availability |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs, dnas/project/zomes/integrity/project/src/availability.rs |
+| Only the service creator can update personal service request settings |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Only the suggested user can decline |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Only whoever took a role at this hand-out disputes it. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
+| Only whoever took a role at this hand-out takes things back. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
+| Only whoever took a role at this hand-out ticks people off. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
 | Only {l} left for them. | `{l}` |  | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| Open spots |  | es id pt zh | seed node | services/archive/src/markers.rs |
-| Organizer-controlled events can't return to Proposal. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| Organizer-controlled events don't use proposal signals. |  | es id pt zh | zome | dnas/project/zomes/coordinator/project/src/lib.rs |
-| Organizer-controlled events don't use proposal values. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| Open spots |  | ar es fr id pt zh | seed node | services/archive/src/markers.rs |
+| Organizer-controlled events can't return to Proposal. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| Organizer-controlled events don't use proposal signals. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/project/src/lib.rs |
+| Organizer-controlled events don't use proposal values. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
 | Passkey not accepted: {e} | `{e}` |  | seed node | services/gateway/src/routes/passkey.rs |
-| Paste a restricted key from Stripe: it starts with rk\_live\_ or rk\_test\_. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/keys.rs |
-| People are ticked off while the hand-out is under way. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| Personal services don't take proposals. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Photos must be 1MB or smaller |  | es id pt zh | zome | crates/sp_attachment/src/lib.rs |
-| Pick one of the ways the distribution plan allows. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
-| Pick one of the ways this project's plan allows. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
-| Plan |  | es id pt ru zh | zome | crates/sp_governance/src/phases.rs |
-| Planning opens once support is above 66% of all signals. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
-| Plans can only be submitted during the matching lifecycle phase. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| Please sign in again first. |  | es id pt zh | seed node | services/gateway/src/routes/link.rs, services/gateway/src/routes/passkey.rs |
-| Please sign in again. |  | es id pt zh | seed node | services/gateway/src/routes/awake.rs, services/gateway/src/routes/session.rs, services/gateway/src/routes/web_push.rs |
-| Proposal |  | es id pt ru zh | zome | crates/sp_governance/src/phases.rs |
-| Propose severing this link. |  | es id pt zh | zome | crates/sp_governance/src/links.rs |
-| Pull request must be approved before merge recording |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Paste a restricted key from Stripe: it starts with rk\_live\_ or rk\_test\_. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/keys.rs |
+| People are ticked off while the hand-out is under way. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
+| Personal services don't take proposals. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Photos must be 1MB or smaller |  | ar es fr id pt zh | zome | crates/sp_attachment/src/lib.rs |
+| Pick one of the ways the distribution plan allows. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
+| Pick one of the ways this project's plan allows. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/stock.rs |
+| Plan |  | ar es fr id pt ru zh | zome | crates/sp_governance/src/phases.rs |
+| Planning opens once support is above 66% of all signals. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/moves.rs |
+| Plans can only be submitted during the matching lifecycle phase. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| Please sign in again first. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/link.rs, services/gateway/src/routes/passkey.rs |
+| Please sign in again. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/awake.rs, services/gateway/src/routes/session.rs, services/gateway/src/routes/web_push.rs |
+| Proposal |  | ar es fr id pt ru zh | zome | crates/sp_governance/src/phases.rs |
+| Propose severing this link. |  | ar es fr id pt zh | zome | crates/sp_governance/src/links.rs |
+| Pull request must be approved before merge recording |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
 | Reason: {} |  |  | zome | crates/sp_service/src/lib.rs |
-| Record assets in the project that manages them. |  | es id pt zh | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
-| Related pull request not found |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Record assets in the project that manages them. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
+| Related pull request not found |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
 | Request "{}" · {} |  |  | zome | crates/sp_service/src/lib.rs |
-| Role is already full |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Role not found |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Roles are locked once an activity has ended. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Say why these should be linked. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
-| Service request not found |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
-| Sign in to continue. |  | es id pt zh | seed node | services/gateway/src/routes/public.rs |
+| Role is already full |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Role not found |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Roles are locked once an activity has ended. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Say why these should be linked. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
+| Service request not found |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
+| Sign in to continue. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/public.rs |
 | Sign-in failed: {e} | `{e}` |  | seed node | services/gateway/src/routes/account.rs |
-| Social Production |  | es id pt zh | seed node | native/src/lib.rs, services/gateway/src/auth/passkeys.rs, services/gateway/src/routes/passkey.rs, services/push/src/relay/apns.rs |
-| Social Production seed |  | es id pt zh | seed node | services/gateway/src/node/relaying.rs |
-| Software governance requires a software project |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
-| Someone else plans your request. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
-| Someone you vouched for was found to be a bot, so you can't vouch for 30 days. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
-| Something new |  | es id pt ru zh | seed node | services/push/src/relay/apns.rs |
-| Something new on Social Production |  | es id pt zh | seed node | services/push/src/lib.rs |
-| Start a fund from the project raising it. |  | es id pt zh | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
+| Social Production |  | ar es fr id pt zh | seed node | native/src/lib.rs, services/gateway/src/auth/passkeys.rs, services/gateway/src/routes/passkey.rs, services/push/src/relay/apns.rs |
+| Social Production seed |  | ar es fr id pt zh | seed node | services/gateway/src/node/relaying.rs |
+| Software governance requires a software project |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/software.rs |
+| Someone else plans your request. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs |
+| Someone you vouched for was found to be a bot, so you can't vouch for 30 days. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
+| Something new |  | ar es fr id pt ru zh | seed node | services/push/src/relay/apns.rs |
+| Something new on Social Production |  | ar es fr id pt zh | seed node | services/push/src/lib.rs |
+| Start a fund from the project raising it. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
 | Stripe can't be reached: {e} | `{e}` |  | native app | native/src/stripe.rs |
 | Stripe refused the key ({}). It needs read access to Checkout Sessions. |  |  | native app | native/src/stripe.rs |
-| Suggest someone else for this role |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| That asset isn't recorded. |  | es id pt zh | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
-| That channel name is reserved |  | es id pt ru zh | zome | crates/sp_scope/src/lib.rs |
-| That chat's name is too long to send. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
-| That code has expired or was already used. Ask for a new one. |  | es id pt zh | seed node | services/gateway/src/routes/link.rs |
-| That holding body isn't approved, so it can't hold new assets or funds. |  | es id pt zh | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
-| That holding body isn't listed (yet). |  | es id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
-| That is not part of a file. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/files.rs, dnas/project/zomes/coordinator/discussion/src/files.rs |
-| That isn't a chat or a private event. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
-| That isn't a project. |  | es id pt zh | zome | dnas/project/zomes/coordinator/space_scope/src/lib.rs |
-| That isn't listed. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
-| That message was deleted. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/edits.rs |
-| That payment is already recorded. |  | es id pt zh | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
-| That photo is too large. Try a smaller one. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
-| That project isn't listed. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
-| That tick is gone. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
-| That value is already listed. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| The address must look like http://203.0.113.5:8787 or https://boot.example.org |  | es id pt zh | native app | native/src/helping.rs |
-| The answer is too long. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
-| The app is waiting for membrane proofs. |  | es id pt zh | native app | native/src/account.rs |
-| The body's project opens once the network approves it. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
-| The channel for the whole network. Follow it to see platform-wide projects, events, and governance. |  | es id pt zh | zome | crates/sp_scope/src/lib.rs |
-| The creator is already an organizer. |  | es id pt zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
-| The file is empty |  | es id pt zh | zome | crates/sp_attachment/src/lib.rs |
-| The finish time must be after the start time |  | es id pt zh | zome | crates/sp_service/src/lib.rs |
-| The message you are replying to isn't here yet. Try again in a moment. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs, dnas/project/zomes/coordinator/discussion/src/lib.rs |
-| The one re-review has been used |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| The query is too long. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
-| The replacement repository |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| The sign-up check expired. Please try again. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| The signature doesn't match this account. |  | es id pt zh | seed node | services/gateway/src/routes/retire.rs |
-| The time to challenge this decision has passed. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |
+| Suggest someone else for this role |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| That asset isn't recorded. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
+| That channel name is reserved |  | ar es fr id pt ru zh | zome | crates/sp_scope/src/lib.rs |
+| That chat's name is too long to send. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
+| That code has expired or was already used. Ask for a new one. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/link.rs |
+| That holding body isn't approved, so it can't hold new assets or funds. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
+| That holding body isn't listed (yet). |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
+| That is not part of a file. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/files.rs, dnas/project/zomes/coordinator/discussion/src/files.rs |
+| That isn't a chat or a private event. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
+| That isn't a project. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/space_scope/src/lib.rs |
+| That isn't listed. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
+| That message was deleted. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/edits.rs |
+| That payment is already recorded. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/assets/src/lib.rs |
+| That photo is too large. Try a smaller one. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/group.rs |
+| That project isn't listed. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
+| That tick is gone. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
+| That value is already listed. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| The address must look like http://203.0.113.5:8787 or https://boot.example.org |  | ar es fr id pt zh | native app | native/src/helping.rs |
+| The answer is too long. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
+| The app is waiting for membrane proofs. |  | ar es fr id pt zh | native app | native/src/account.rs |
+| The body's project opens once the network approves it. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
+| The channel for the whole network. Follow it to see platform-wide projects, events, and governance. |  | ar es fr id pt zh | zome | crates/sp_scope/src/lib.rs |
+| The creator is already an organizer. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/project/src/organizers.rs |
+| The file is empty |  | ar es fr id pt zh | zome | crates/sp_attachment/src/lib.rs |
+| The finish time must be after the start time |  | ar es fr id pt zh | zome | crates/sp_service/src/lib.rs |
+| The message you are replying to isn't here yet. Try again in a moment. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs, dnas/project/zomes/coordinator/discussion/src/lib.rs |
+| The one re-review has been used |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| The query is too long. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
+| The replacement repository |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| The sign-up check expired. Please try again. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| The signature doesn't match this account. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/retire.rs |
+| The time to challenge this decision has passed. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |
 | There is no privacy switch called {}. |  |  | zome | dnas/directory/zomes/coordinator/identity/src/privacy.rs |
-| They said they didn't get one. Talk it through; they can tick themselves. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| They're already ticked off at this hand-out. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| They're not on the list. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| This account can't be restored: the network holds proof that it was used on two devices at once. |  | es id pt zh | seed node | native/src/account.rs, services/gateway/src/routes/mod.rs |
-| This account isn't paused |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| They said they didn't get one. Talk it through; they can tick themselves. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
+| They're already ticked off at this hand-out. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
+| They're not on the list. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
+| This account can't be restored: the network holds proof that it was used on two devices at once. |  | ar es fr id pt zh | seed node | native/src/account.rs, services/gateway/src/routes/mod.rs |
+| This account isn't paused |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
 | This account moved to the desktop app. {how} | `{how}` | zh | seed node | services/gateway/src/routes/retire.rs |
-| This activity hasn't reached your node yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/history.rs, dnas/project/zomes/coordinator/activities/src/write.rs |
-| This already has its photos. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
-| This body's project is already open. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
-| This build doesn't update itself. |  | es id pt zh | native app | native/src/update.rs |
-| This comment isn't here yet. Try again in a moment. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/votes.rs |
-| This computer's clock is too far off. Check the date and time. |  | es id pt zh | seed node | services/gateway/src/routes/retire.rs |
-| This device already has an account. Sign out first. |  | es id pt zh | native app | native/src/account.rs |
-| This is already being reviewed. Vote on that report instead. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
-| This is the inbox, not a chat. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| This isn't in stock. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
-| This message isn't here yet. Try again in a moment. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs |
-| This one has no list: take what you need. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
-| This passkey isn't registered here. Sign in with your recovery phrase. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| This plan hasn't reached your node yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| This project has no charter yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| This project isn't on this node yet. |  | es id pt zh | seed node | services/gateway/src/routes/public.rs |
-| This project isn't set up. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/calls.rs |
-| This project mode does not take this kind of plan. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| This proposal hasn't reached your node yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs, dnas/project/zomes/coordinator/governance/src/write.rs |
-| This recovery phrase already has an account. Sign in instead. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| This report is already resolved. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
-| This report isn't here yet. Try again in a moment. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
-| This request has already been settled. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
-| This service only accepts direct unscheduled requests |  | es id pt ru zh | zome | crates/sp_service/src/settings.rs |
-| This suggestion hasn't reached your node yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| This value hasn't reached your node yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| This vote has closed. |  | es id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Threads and posts don't have activities. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| Threads and posts don't take proposals. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Too many comments at once. |  | es id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/lib.rs |
-| Too many messages at once. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs |
-| Too many reads from this address today. Sign in to keep going. |  | es id pt zh | seed node | services/gateway/src/routes/public.rs |
-| Too many requests from this network today. |  | es id pt zh | seed node | services/gateway/src/routes/retire.rs |
-| Too many sign-in attempts from this network today. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| Too many sign-ups from this network today. |  | es id pt zh | seed node | services/gateway/src/routes/account.rs |
-| Too many tries from this network today. |  | es id pt zh | seed node | services/gateway/src/routes/link.rs |
-| Undo your own tick instead. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
-| Unknown call outcome |  | es id pt zh | zome | crates/sp_call/src/lib.rs |
-| Unknown index route. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
-| Unknown plan criterion. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| Unknown request mode |  | es id pt zh | zome | crates/sp_service/src/settings.rs |
-| Unknown request status |  | es id pt zh | zome | crates/sp_service/src/lib.rs |
-| Update the app from your phone's app store. |  | es id pt zh | native app | native/src/update.rs |
-| Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - \_ ' . between words. Start and end with a letter or number. |  | es id pt ru zh | zome | crates/sp_core/src/handle.rs |
-| Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators. |  | es id pt zh | zome | crates/sp_core/src/handle.rs |
-| Use a JPEG, PNG, or WebP photo |  | es id pt zh | zome | crates/sp_attachment/src/lib.rs |
-| Use it there, or choose “Use it here instead” if you no longer use it on that computer. |  | es id pt zh | seed node | services/gateway/src/routes/retire.rs |
-| Use it there, or log in with your recovery phrase to use it here instead. |  | es id pt zh | seed node | services/gateway/src/routes/retire.rs |
-| Use the address other people reach, not this computer's own. |  | es id pt zh | native app | native/src/helping.rs |
-| Username can't start or end with a space |  | es id pt zh | zome | crates/sp_core/src/handle.rs |
-| Username cannot contain spaces |  | es id pt zh | zome | crates/sp_core/src/handle.rs |
-| Username is required |  | es id pt ru zh | zome | crates/sp_core/src/handle.rs |
+| This activity hasn't reached your node yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/history.rs, dnas/project/zomes/coordinator/activities/src/write.rs |
+| This already has its photos. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/media.rs |
+| This body's project is already open. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
+| This build doesn't update itself. |  | ar es fr id pt zh | native app | native/src/update.rs |
+| This comment isn't here yet. Try again in a moment. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/votes.rs |
+| This computer's clock is too far off. Check the date and time. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/retire.rs |
+| This device already has an account. Sign out first. |  | ar es fr id pt zh | native app | native/src/account.rs |
+| This is already being reviewed. Vote on that report instead. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
+| This is the inbox, not a chat. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| This isn't in stock. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/give.rs |
+| This message isn't here yet. Try again in a moment. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs |
+| This one has no list: take what you need. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
+| This passkey isn't registered here. Sign in with your recovery phrase. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| This plan hasn't reached your node yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| This project has no charter yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| This project isn't on this node yet. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/public.rs |
+| This project isn't set up. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/calls.rs |
+| This project mode does not take this kind of plan. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| This proposal hasn't reached your node yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs, dnas/project/zomes/coordinator/governance/src/write.rs |
+| This recovery phrase already has an account. Sign in instead. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| This report is already resolved. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
+| This report isn't here yet. Try again in a moment. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
+| This request has already been settled. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/service.rs |
+| This service only accepts direct unscheduled requests |  | ar es fr id pt ru zh | zome | crates/sp_service/src/settings.rs |
+| This suggestion hasn't reached your node yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| This value hasn't reached your node yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| This vote has closed. |  | ar es fr id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Threads and posts don't have activities. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Threads and posts don't take proposals. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Too many comments at once. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/discussion/src/lib.rs |
+| Too many messages at once. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs |
+| Too many reads from this address today. Sign in to keep going. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/public.rs |
+| Too many requests from this network today. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/retire.rs |
+| Too many sign-in attempts from this network today. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| Too many sign-ups from this network today. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/account.rs |
+| Too many tries from this network today. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/link.rs |
+| Undo your own tick instead. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/ticks.rs |
+| Unknown call outcome |  | ar es fr id pt zh | zome | crates/sp_call/src/lib.rs |
+| Unknown index route. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
+| Unknown plan criterion. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
+| Unknown request mode |  | ar es fr id pt zh | zome | crates/sp_service/src/settings.rs |
+| Unknown request status |  | ar es fr id pt zh | zome | crates/sp_service/src/lib.rs |
+| Update the app from your phone's app store. |  | ar es fr id pt zh | native app | native/src/update.rs |
+| Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - \_ ' . between words. Start and end with a letter or number. |  | ar es fr id pt ru zh | zome | crates/sp_core/src/handle.rs |
+| Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators. |  | ar es fr id pt zh | zome | crates/sp_core/src/handle.rs |
+| Use a JPEG, PNG, or WebP photo |  | ar es fr id pt zh | zome | crates/sp_attachment/src/lib.rs |
+| Use it there, or choose “Use it here instead” if you no longer use it on that computer. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/retire.rs |
+| Use it there, or log in with your recovery phrase to use it here instead. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/retire.rs |
+| Use the address other people reach, not this computer's own. |  | ar es fr id pt zh | native app | native/src/helping.rs |
+| Username can't start or end with a space |  | ar es fr id pt zh | zome | crates/sp_core/src/handle.rs |
+| Username cannot contain spaces |  | ar es fr id pt zh | zome | crates/sp_core/src/handle.rs |
+| Username is required |  | ar es fr id pt ru zh | zome | crates/sp_core/src/handle.rs |
 | Username must be {HANDLE\_MIN}–{HANDLE\_MAX} characters | `{HANDLE_MAX}` `{HANDLE_MIN}` |  | zome | crates/sp_core/src/handle.rs |
 | Username must be {USERNAME\_MIN}–{USERNAME\_MAX} characters | `{USERNAME_MAX}` `{USERNAME_MIN}` |  | zome | crates/sp_core/src/handle.rs |
-| Values can only be added during the proposal phase. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| Values can only be voted on during the proposal phase. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| Videos are not supported yet |  | es id pt zh | zome | crates/sp_attachment/src/lib.rs |
+| Values can only be added during the proposal phase. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| Values can only be voted on during the proposal phase. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| Videos are not supported yet |  | ar es fr id pt zh | zome | crates/sp_attachment/src/lib.rs |
 | View request: {href} | `{href}` |  | zome | crates/sp_service/src/lib.rs |
-| Volunteering as a moderator |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
-| Vote needed |  | es id pt zh | zome | crates/sp_software/src/lib.rs |
-| Voting on moderators |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
+| Volunteering as a moderator |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
+| Vote needed |  | ar es fr id pt zh | zome | crates/sp_software/src/lib.rs |
+| Voting on moderators |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
 | When: {start} – {end} | `{end}` `{start}` |  | zome | crates/sp_service/src/lib.rs |
-| Which project? This space has no charter yet. |  | es id pt zh | zome | dnas/project/zomes/coordinator/space_scope/src/lib.rs |
-| Write the value first. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| You already have a role in this activity. |  | es id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
-| You already have full standing. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
+| Which project? This space has no charter yet. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/space_scope/src/lib.rs |
+| Write the value first. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
+| You already have a role in this activity. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| You already have full standing. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
 | You can attach up to {ATTACHMENTS\_MAX} files | `{ATTACHMENTS_MAX}` |  | zome | crates/sp_attachment/src/lib.rs |
-| You can only delete your own message. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs, dnas/project/zomes/coordinator/discussion/src/lib.rs |
-| You can only edit your own message. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs, dnas/project/zomes/coordinator/discussion/src/edits.rs |
-| You can only pair your own device. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/devices.rs |
+| You can only delete your own message. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs, dnas/project/zomes/coordinator/discussion/src/lib.rs |
+| You can only edit your own message. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs, dnas/project/zomes/coordinator/discussion/src/edits.rs |
+| You can only pair your own device. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/devices.rs |
 | You can pin at most {PINS\_MAX} messages | `{PINS_MAX}` |  | zome | dnas/conversation/zomes/coordinator/messages/src/pins.rs |
-| You can't mark yourself. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| You can't report yourself |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
-| You can't vote on your own review |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
-| You can't vote on yourself. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
-| You can't vouch for yourself. |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
-| You cannot follow yourself |  | es id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/follows.rs |
-| You're already on the list. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
-| You're not in this chat anymore. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| You've already voted on this. |  | es id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Your account's history is still on its way from the network. Try again in a minute. |  | es id pt zh | seed node | services/gateway/src/routes/mod.rs |
-| Your invitation to this chat hasn't arrived yet. Try again in a moment. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| Your manager role hasn't arrived yet. Try again in a moment. |  | es id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| You can't mark yourself. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| You can't report yourself |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
+| You can't vote on your own review |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
+| You can't vote on yourself. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
+| You can't vouch for yourself. |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
+| You cannot follow yourself |  | ar es fr id pt zh | zome | dnas/directory/zomes/coordinator/identity/src/follows.rs |
+| You're already on the list. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
+| You're not in this chat anymore. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| You've already voted on this. |  | ar es fr id pt zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Your account's history is still on its way from the network. Try again in a minute. |  | ar es fr id pt zh | seed node | services/gateway/src/routes/mod.rs |
+| Your invitation to this chat hasn't arrived yet. Try again in a moment. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
+| Your manager role hasn't arrived yet. Try again in a moment. |  | ar es fr id pt zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |

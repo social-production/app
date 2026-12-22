@@ -92,9 +92,9 @@
   );
   const emptyNoun = $derived(
     activeFilter === 'channel'
-      ? 'channels'
+      ? t('channels')
       : activeFilter === 'community'
-        ? 'communities'
+        ? t('communities')
         : t('channels or communities'),
   );
 

@@ -108,4 +108,7 @@ export const part28: Record<string, Entry> = {
   'Save a copy of your chats': '保存你的聊天副本',
   'Your chat with {name}': '你与 {name} 的聊天',
   someone: '某人',
+  channel: '频道',
+  channels: '频道',
+  communities: '社区',
 };

@@ -115,4 +115,7 @@ export const part28: Record<string, Entry> = {
   'Save a copy of your chats': 'Guardar una copia de tus chats',
   'Your chat with {name}': 'Tu chat con {name}',
   someone: 'alguien',
+  channel: 'canal',
+  channels: 'canales',
+  communities: 'comunidades',
 };

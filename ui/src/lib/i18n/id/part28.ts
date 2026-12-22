@@ -113,4 +113,7 @@ export const part28: Record<string, Entry> = {
   'Save a copy of your chats': 'Simpan salinan obrolanmu',
   'Your chat with {name}': 'Obrolanmu dengan {name}',
   someone: 'seseorang',
+  channel: 'kanal',
+  channels: 'kanal',
+  communities: 'komunitas',
 };
