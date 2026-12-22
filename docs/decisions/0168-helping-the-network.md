@@ -18,4 +18,6 @@ The Network page's Help tab was a list of settings with words like "bootstrap se
 - `/reach` makes the seed call an address a stranger names. It tries only public addresses (looked up once and pinned), sends one GET of `/`, follows no redirect, answers the same "no" for every failure, and allows 50 tests a day per address.
 - The test covers TCP on IPv4 or IPv6 from the seed's network. It doesn't prove that iroh peers can use the relay (still open in ADR 0094).
 - The first yes is a moment in time: a home address that changes later isn't noticed.
+- Some Linux desktops (GNOME without an extension) show no such icons. Opening the app again then brings its window up.
+- Linux builds need `libayatana-appindicator3-dev` (`desktop.yml`), or bundling fails.
 - Desktop and gateway only. No DNA changes.
