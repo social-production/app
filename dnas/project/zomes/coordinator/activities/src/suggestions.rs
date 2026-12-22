@@ -3,9 +3,7 @@
 use std::collections::BTreeMap;
 
 use hdk::prelude::*;
-use project_integrity::{
-    EntryTypes, LinkTypes, RoleSuggestion, SuggestionDecline, UnitEntryTypes,
-};
+use project_integrity::{EntryTypes, LinkTypes, RoleSuggestion, SuggestionDecline, UnitEntryTypes};
 
 use crate::calls;
 use crate::reads::{self, Found};
