@@ -4,9 +4,10 @@
 
 use hdk::prelude::*;
 use project_integrity::{
-    Activity, ActivityRole, Booking, EntryTypes, LinkTypes, Place, RoleSuggestion,
+    Activity, ActivityRole, Booking, EntryTypes, LinkTypes, Place, RoleSuggestion, Safety,
     SuggestionDecline,
 };
+use sp_activity::safety::{check_safety, TICKED};
 use sp_activity::{check_activity, roles_open, ActivitySpec, RoleSpec};
 
 use crate::calls;
@@ -46,6 +47,9 @@ pub struct NewActivity {
     /// The request a collective service's member plans into this activity (ADR 0089).
     #[serde(default)]
     pub booking: Option<Booking>,
+    /// Safety steps people tick before they take a role (ADR 0170).
+    #[serde(default)]
+    pub safety: Option<Safety>,
 }
 
 fn member() -> ExternResult<ActionHash> {
@@ -135,7 +139,11 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
         membership: membership.clone(),
         organizer,
         booking: input.booking,
+        safety: input.safety.map(tidy),
     };
+    if let Some(s) = &activity.safety {
+        check_safety(&s.needs, &s.ticket, &s.other).map_err(guest)?;
+    }
     check_activity(&spec(&activity)).map_err(guest)?;
     let hash = create_entry(EntryTypes::Activity(activity))?;
     create_link(reads::anchor()?, hash.clone(), LinkTypes::Activities, ())?;
@@ -146,6 +154,14 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
         }
     }
     Ok(hash)
+}
+
+fn tidy(s: Safety) -> Safety {
+    Safety {
+        needs: s.needs,
+        ticket: s.ticket.trim().to_string(),
+        other: s.other.trim().to_string(),
+    }
 }
 
 pub fn spec(a: &Activity) -> ActivitySpec<'_> {
@@ -192,6 +208,9 @@ fn open(a: &Activity) -> ExternResult<()> {
 pub struct RoleInput {
     pub activity: ActionHash,
     pub role: u8,
+    /// You ticked the activity's safety steps.
+    #[serde(default)]
+    pub ticked: bool,
 }
 
 /// Take a role: one per person per activity, while it hasn't ended and isn't full.
@@ -202,6 +221,10 @@ pub fn take(input: RoleInput) -> ExternResult<ActionHash> {
     let Some(role) = found.entry.roles.get(usize::from(input.role)) else {
         return Err(guest("Role not found"));
     };
+    let safety = found.entry.safety.is_some();
+    if safety && !input.ticked {
+        return Err(guest("Tick the safety steps before you join."));
+    }
     let holders = view::holders(&input.activity, &found.entry)?;
     let me = agent_info()?.agent_initial_pubkey;
     if holders.iter().flatten().any(|a| *a == me) {
@@ -213,6 +236,9 @@ pub fn take(input: RoleInput) -> ExternResult<ActionHash> {
     }
     let mut tag = vec![input.role];
     tag.extend_from_slice(membership.get_raw_39());
+    if safety {
+        tag.push(TICKED);
+    }
     create_link(
         input.activity,
         me,

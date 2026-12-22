@@ -16,6 +16,7 @@
   import ActivityWhenStep from './ActivityWhenStep.svelte';
   import ActivityWhereStep from './ActivityWhereStep.svelte';
   import RolesEditor from './RolesEditor.svelte';
+  import SafetyEditor from './SafetyEditor.svelte';
 
   import '#lib/components/styles/activities.css';
   import '#lib/components/styles/ux/activitywizard.css';
@@ -167,6 +168,7 @@
             {t('Leave it as Players for a session anyone can join.')}
           </p>{/if}
         <RolesEditor bind:roles={form.roles} {searchPeople} />
+        <SafetyEditor safety={form.safety} onChange={(safety) => (form = { ...form, safety })} />
       {:else}
         <ActivityReview
           {form}

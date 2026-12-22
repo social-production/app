@@ -6,6 +6,7 @@
 //! the last place at once is the view's (`sp_activity::fill`).
 
 use hdi::prelude::*;
+use sp_activity::safety::{check_safety, split_ticked};
 use sp_activity::{check_activity, roles_open, ActivitySpec, RoleSpec};
 
 use crate::links::{is_membership, membership_space};
@@ -19,6 +20,17 @@ pub struct ActivityRole {
     /// web's help-request role description (ADR 0067); empty elsewhere.
     #[serde(default)]
     pub description: String,
+}
+
+/// What people must have to take part (ADR 0170, `sp_activity::safety`).
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct Safety {
+    /// Picked ones, by their names in `sp_activity::safety::NEEDS`.
+    pub needs: Vec<String>,
+    /// Which licence or ticket, when `needs` has one.
+    pub ticket: String,
+    /// The organiser's own words; may be empty.
+    pub other: String,
 }
 
 #[hdk_entry_helper]
@@ -46,6 +58,10 @@ pub struct Activity {
     /// The service request this books (ADR 0077); `None` for every other activity.
     #[serde(default)]
     pub booking: Option<crate::availability::Booking>,
+    /// Safety steps (ADR 0170): taking a role then needs the tick in its tag. Left out when
+    /// there are none, so an activity without them has the bytes it always had.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub safety: Option<Safety>,
 }
 
 /// A member suggests someone else for a role (web's role suggestion); the latest per role
@@ -97,6 +113,11 @@ pub fn validate_activity(
     let at = origin.time;
     if let Err(reason) = check_activity(&spec(a)) {
         return invalid(&reason);
+    }
+    if let Some(s) = &a.safety {
+        if let Err(reason) = check_safety(&s.needs, &s.ticket, &s.other) {
+            return invalid(&reason);
+        }
     }
     if let Some(p) = &a.location {
         if let Err(reason) = crate::place::check(p, &a.place) {
@@ -167,7 +188,8 @@ pub fn validate_decline(
     }
 }
 
-/// Taking a role: activity → yourself, tag `[role]` + your `Members` link, before it ends.
+/// Taking a role: activity → yourself, tag `[role]` + your `Members` link (+ the safety
+/// steps' tick, ADR 0170), before it ends.
 pub fn validate_assignment(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
@@ -182,9 +204,13 @@ pub fn validate_assignment(
     let Some(activity) = activity_at(&activity_hash)? else {
         return invalid("a role belongs to an activity");
     };
-    let Some((&role, membership)) = action.tag.0.split_first() else {
+    let Some((&role, rest)) = action.tag.0.split_first() else {
         return invalid("an assignment names its role");
     };
+    let (membership, ticked) = split_ticked(rest);
+    if ticked != activity.safety.is_some() {
+        return invalid("a role in an activity with safety steps needs their tick, and only there");
+    }
     if usize::from(role) >= activity.roles.len() {
         return invalid("no such role");
     }

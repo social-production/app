@@ -233,5 +233,6 @@ fn booking_of(input: BookInput, project: &calls::Glance, membership: ActionHash)
             request: input.request,
             requester: input.requester,
         }),
+        safety: None,
     }
 }

@@ -17,7 +17,7 @@
     highlighted: string | null;
     readOnly: boolean;
     canSuggest: boolean;
-    onCommit: (activity: string, role: number | null) => void;
+    onCommit: (activity: string, role: number | null, ticked?: boolean) => void;
     onSuggest: (activity: string, role: number, agent: string) => void;
     onDecline: (suggestion: string) => void;
     searchPeople: (q: string) => Promise<{ agent: string; name: string }[]>;
@@ -63,7 +63,7 @@
               highlighted={p.highlighted === activity.id}
               readOnly={p.readOnly}
               canSuggest={p.canSuggest}
-              onCommit={(role) => p.onCommit(activity.id, role)}
+              onCommit={(role, ticked) => p.onCommit(activity.id, role, ticked)}
               onSuggest={(role, agent) => p.onSuggest(activity.id, role, agent)}
               onDecline={p.onDecline}
               searchPeople={p.searchPeople}

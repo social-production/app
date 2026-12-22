@@ -11,9 +11,12 @@
   import { fillChip, placeLabel, signupTone, type Activity } from '#lib/domain/activities.ts';
   import { clockTime, dateLine, multiDayEnd, zoneOf } from '#lib/domain/activityTime.ts';
 
+  import { safetyLine } from '#lib/domain/safety.ts';
+
   import ActivityRoles from './ActivityRoles.svelte';
 
   import '#lib/components/styles/activities.css';
+  import '#lib/components/styles/ux/safety.css';
 
   /**
    * web's CollapsibleActivityCard in agenda mode: a row (time | title + place | fill chip)
@@ -28,7 +31,7 @@
     highlighted: boolean;
     readOnly: boolean;
     canSuggest: boolean;
-    onCommit: (role: number | null) => void;
+    onCommit: (role: number | null, ticked?: boolean) => void;
     onSuggest: (role: number, agent: string) => void;
     onDecline: (suggestion: string) => void;
     searchPeople: (q: string) => Promise<{ agent: string; name: string }[]>;
@@ -191,6 +194,11 @@
       {#if p.planStage}
         <p class="activity-stage sheet-line">
           <ToolbarIcon name="layers" /><span>{p.planStage}</span>
+        </p>
+      {/if}
+      {#if a.safety}
+        <p class="safety-line sheet-line">
+          <ToolbarIcon name="safety" /><span><b>{t('Safety steps')}</b>{safetyLine(a.safety)}</span>
         </p>
       {/if}
       {#if a.note.trim() && a.note.trim() !== a.title.trim()}

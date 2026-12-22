@@ -31,12 +31,21 @@ struct NewActivity {
     note: String,
     plan_stage: Option<String>,
     roles: Vec<NewRole>,
+    safety: Option<Safety>,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
+struct Safety {
+    needs: Vec<String>,
+    ticket: String,
+    other: String,
 }
 
 #[derive(Serialize, Debug)]
 struct RoleInput {
     activity: ActionHash,
     role: u8,
+    ticked: bool,
 }
 
 #[derive(Serialize, Debug)]
@@ -79,6 +88,7 @@ struct ActivityView {
     my_role: Option<u8>,
     ratings: Vec<RatingView>,
     completion: CompletionView,
+    safety: Option<Safety>,
 }
 
 #[derive(Serialize, Debug)]
@@ -111,6 +121,7 @@ fn activity(title: &str, starts: i64, ends: i64, roles: Vec<NewRole>) -> NewActi
         note: "Bring tools.".into(),
         plan_stage: None,
         roles,
+        safety: None,
     }
 }
 
@@ -119,9 +130,20 @@ async fn create(net: &Net, i: usize, a: NewActivity) -> Result<ActionHash, Strin
 }
 
 async fn take(net: &Net, i: usize, activity: &ActionHash, role: u8) -> Result<ActionHash, String> {
+    join(net, i, activity, role, false).await
+}
+
+async fn join(
+    net: &Net,
+    i: usize,
+    activity: &ActionHash,
+    role: u8,
+    ticked: bool,
+) -> Result<ActionHash, String> {
     let input = RoleInput {
         activity: activity.clone(),
         role,
+        ticked,
     };
     net.try_call(i, "activities", "take_role", input).await
 }
@@ -181,6 +203,31 @@ async fn roles_fill_and_free(net: &Net) -> ActionHash {
         .await
         .expect_err("still has the helper role");
     repairs
+}
+
+/// Safety steps (ADR 0170): shown to everyone, and nobody joins without ticking them.
+async fn safety_steps(net: &Net) {
+    let steps = |needs: &[&str], ticket: &str| Safety {
+        needs: needs.iter().map(ToString::to_string).collect(),
+        ticket: ticket.into(),
+        other: String::new(),
+    };
+    let shed = |safety| NewActivity {
+        safety: Some(safety),
+        ..activity("Shed frame", 60, 3600, vec![role("Builder", None)])
+    };
+    for bad in [steps(&[], ""), steps(&["cape"], ""), steps(&["ticket"], "")] {
+        assert!(create(net, 0, shed(bad)).await.is_err(), "not safety steps");
+    }
+    let asked = steps(&["boots", "ticket"], "White card");
+    let frame = create(net, 0, shed(asked.clone())).await.expect("created");
+    net.settle().await;
+    assert_eq!(view(net, 1, &frame).await.safety, Some(asked));
+    assert!(take(net, 1, &frame, 0).await.is_err(), "not ticked");
+    join(net, 1, &frame, 0, true).await.expect("ticked and in");
+    net.settle().await;
+    let seen = view(net, 0, &frame).await;
+    assert_eq!(seen.roles[0].people, vec![agent(net, 1)]);
 }
 
 /// The latest suggestion per role stands until its person declines it.

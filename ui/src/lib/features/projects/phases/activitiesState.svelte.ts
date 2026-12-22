@@ -50,7 +50,7 @@ export class ActivitiesState {
   /** Opens the stock card's batch form (ADR 0141), once the distribution plan allows a method. */
   produced = $state<(() => void) | null>(null);
   /** A role a non-member tapped Join on, waiting for "Join the project first?" (2026-12-15). */
-  joinFirst = $state<{ activity: string; role: number } | null>(null);
+  joinFirst = $state<{ activity: string; role: number; ticked: boolean } | null>(null);
   error = $state('');
   composing = $state(false);
   /** The Activity phase's tab (ADR 0102): upcoming activities, or past ones. */
@@ -176,6 +176,7 @@ export class ActivitiesState {
         planStage: f.planStage,
         roles: roles.map((r) => ({ ...r, suggest: r.suggest?.agent ?? null })),
         booking: this.planning,
+        safety: f.safety,
       });
       const made = { id, title: f.title.trim() };
       this.added(made);
@@ -194,9 +195,9 @@ export class ActivitiesState {
     }
   }
 
-  commit = (activity: string, role: number | null): Promise<void> =>
+  commit = (activity: string, role: number | null, ticked = false): Promise<void> =>
     this.write(async () => {
-      await setCommitment(this.projectId, activity, role);
+      await setCommitment(this.projectId, activity, role, ticked);
       const [a, label] = this.roleOf(activity, role);
       if (a && label && a.author !== this.me())
         void roleTakenNotice(a.author, this.projectId, a, label);
