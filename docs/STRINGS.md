@@ -58,6 +58,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A decision needs 66% yes, from enough members to be a fair sample of the group. |  | ru | features/about/aboutContent.ts |
 | A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share. |  |  | features/about/aboutContent.ts |
 | A different mode of production |  | ru | features/about/aboutContent.ts |
+| A file you can open and read on any phone or computer, without this app. |  |  | components/messages/SaveCopySheet.svelte |
 | A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote. |  | ru | features/projects/assets/AssetsTab.svelte |
 | A ladder, a trailer, a hall… |  | ru | components/assets/AssetSearchList.svelte |
 | A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow. |  |  | features/map/LinksFilters.svelte |
@@ -136,6 +137,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Add a location |  | ru | features/projects/help/helpCreateState.svelte.ts |
 | Add a location for the event plan. |  |  | domain/eventCreate.ts |
 | Add a meeting link |  | ru | components/activities/ActivityWhereStep.svelte |
+| Add a password |  |  | components/messages/SaveCopySheet.svelte |
 | Add a photo |  | ru | components/chat/AttachButtons.svelte, features/projects/distribution/BatchSheet.svelte |
 | Add a place later. Until then it is not on the map. |  | ru | components/create/LocationIntent.svelte |
 | Add a plan |  | ru | features/projects/phases/PlanPhase.svelte |
@@ -324,7 +326,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Calendar only |  | ru | domain/serviceRequests.ts |
 | Calendar requests require a start and finish time |  | ru | domain/serviceRequests.ts |
 | Call |  |  | features/calls/CallHost.svelte, features/messages/ChatAboutPage.svelte |
-| Call declined |  | ru | components/chat/chatFormat.ts, domain/calls.ts |
+| Call declined |  | ru | domain/callText.ts, domain/calls.ts |
 | Call ended |  | ru | domain/calls.ts |
 | Call {name} | `{name}` | ru | features/messages/ChatHeader.svelte |
 | Camera access was refused. Allow it in your browser's settings, or read a code from a photo. |  | ru | features/settings/qr/QrScan.svelte |
@@ -530,6 +532,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Couldn't find your location. Check location access, or move the map yourself. |  | ru | components/location/PinOnMapSheet.svelte |
 | Couldn’t share it as a post. |  |  | components/assets/DonateSheet.svelte |
 | Counted |  | ru | features/projects/assets/RecordGiftSheet.svelte |
+| Counting… |  |  | components/messages/SaveCopySheet.svelte |
 | Country |  | ru | features/assets/HoldingGuidePage.svelte |
 | Country or region codes, comma separated: "AU" for all of Australia, "AU-VIC" for Victoria. |  | ru | features/assets/HoldingApplyForm.svelte |
 | Cover |  | ru | features/projects/detail/ContextPanel.svelte |
@@ -840,7 +843,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Grant merge capability |  | ru | domain/softwareVotes.ts, features/projects/software/SoftwareWizard.svelte |
 | Grant or revoke merge capability |  | ru | features/projects/phases/PhaseChangeSection.svelte |
 | Grant or revoke merge capability? |  | ru | features/projects/software/SoftwareWizard.svelte |
-| Group chat |  | ru | features/messages/inboxState.svelte.ts |
+| Group chat |  | ru | features/messages/inboxState.svelte.ts, services/chatCopy.ts |
 | Group info |  | ru | components/messages/GroupInfoSheet.svelte |
 | Group name |  | ru | components/messages/GroupInfoSheet.svelte, features/messages/NewGroupName.svelte |
 | Group name updated. |  | ru | components/messages/GroupInfoSheet.svelte |
@@ -863,6 +866,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Hidden |  | ru | domain/moderation.ts, features/map/LinksFilters.svelte |
 | Hidden at {n} votes cast | `{n}` | ru | domain/moderation.ts |
 | Hidden for serious harm report — reveal to read |  | ru | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte |
+| Hide |  |  | components/messages/SaveCopySheet.svelte |
 | Hide again |  | ru | components/cards/FeedSurface.svelte, components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte, components/moderation/RestrictionNotice.svelte |
 | Hide at {n} votes cast | `{n}` | ru | domain/moderation.ts |
 | Hide comments |  | ru | components/activities/ActivityHistory.svelte |
@@ -936,6 +940,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | If this passes, this moves from {from} to {to}. | `{from}` `{to}` |  | domain/governance.ts |
 | If this passes, this update is posted. |  | ru | domain/governance.ts |
 | If votes fall short but stay mostly yes, a seat lasts a week before it is lost. |  |  | components/board/BoardHowSheet.svelte |
+| If you forget this password, nobody can open the copy, including us. |  |  | components/messages/SaveCopySheet.svelte |
 | Importance {n} of 10 | `{n}` | ru | domain/values.ts |
 | In Chrome, open the ⋮ menu and tap Install app. |  | ru | features/about/getTheApp.ts |
 | In Safari, tap Share, then Add to Home Screen. |  | ru | features/about/getTheApp.ts |
@@ -1031,6 +1036,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Keep |  | ru | components/overlay/ConfirmDialog.svelte |
 | Keep browsing without an account |  | ru | features/account/Welcome.svelte |
 | Keep editing |  | ru | components/create/CreateSheet.svelte |
+| Keep it somewhere safe, and open it once to check it. |  |  | components/messages/SaveCopySheet.svelte |
 | Keep it within the plan's times that day. |  | ru | components/activities/ActivityWizard.svelte |
 | Keep link |  | ru | components/links/LinksSection.svelte |
 | Keep more |  |  | features/network/HelpTab.svelte |
@@ -1221,7 +1227,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Microphone unavailable |  | ru | features/calls/callSession.svelte.ts |
 | Microphone unavailable. Allow microphone access to call. |  |  | features/calls/callSession.svelte.ts |
 | Mine |  | ru | features/assets/AssetsPage.svelte |
-| Missed call |  | ru | components/chat/chatFormat.ts |
+| Missed call |  | ru | domain/callText.ts |
 | Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund. |  | ru | features/projects/assets/StartFundSheet.svelte |
 | Mixed completion |  | ru | domain/activityHistory.ts |
 | Mode of production |  | ru | features/about/aboutContent.ts |
@@ -1324,7 +1330,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No activity yet |  | ru | features/shell/RightRailPanel.svelte |
 | No additional message was provided. |  |  | components/moderation/ReportMenu.svelte |
 | No always-on computer heard this week |  | ru | components/network/NetworkOverview.svelte |
-| No answer |  | ru | components/chat/chatFormat.ts, features/calls/callSession.svelte.ts |
+| No answer |  | ru | domain/callText.ts, features/calls/callSession.svelte.ts |
 | No audio: your networks can't reach each other |  | ru | features/calls/callSession.svelte.ts |
 | No bot marks yet. |  |  | features/people/TrustSheets.svelte |
 | No bugs reported yet |  | ru | domain/feedback.ts |
@@ -1365,6 +1371,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No matching people. |  | ru | components/create/InviteList.svelte, components/create/PeoplePicker.svelte |
 | No matching projects or events. |  | ru | components/links/LinkComposer.svelte |
 | No members yet. |  | ru | features/projects/scopes/ScopePage.svelte |
+| No messages |  |  | domain/chatCopy.ts |
 | No messages here yet. |  | ru | features/messages/DraftChatView.svelte |
 | No messages yet |  | ru | features/messages/MessagesPage.svelte |
 | No messages yet. |  | ru | features/messages/ConversationView.svelte, features/projects/help/HelpRequestDetail.svelte |
@@ -1427,6 +1434,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Nobody is waiting: everyone invited has joined. |  | ru | features/projects/members/MembersPage.svelte |
 | Nobody signed up |  | ru | domain/activityHistory.ts |
 | None |  | ru | features/settings/DeviceSettings.svelte |
+| None in here |  |  | components/messages/SaveCopySheet.svelte |
 | None recorded |  | ru | features/assets/HoldingInsurance.svelte |
 | None yet |  |  | features/projects/help/CreateHelpRequest.svelte |
 | None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things. |  |  | features/assets/ManagersTab.svelte |
@@ -1535,15 +1543,17 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Only invited people and organizers can find it, including on the map. |  | ru | components/create/EventAudiencePanel.svelte |
 | Only members of one private community can find it on feeds and the map. |  | ru | components/create/EventAudiencePanel.svelte |
 | Only members take roles. You can leave any time. |  | ru | features/projects/phases/JoinFirst.svelte |
+| Only people who know it can open the copy |  |  | components/messages/SaveCopySheet.svelte |
 | Only public channels and communities: a public space stays public. |  |  | features/projects/detail/WhereShared.svelte |
 | Only the built-in servers so far. A desktop can run one from the Help tab. |  | ru | components/network/NetworkOverview.svelte |
 | Only the founder removes purchasers. You stay a purchaser. |  | ru | features/assets/HoldingPurchasers.svelte |
 | Only the group that keeps it signs a return |  | ru | domain/handOver.ts |
+| Only the newest 200 messages go in for now: {chats} | `{chats}` |  | components/messages/SaveCopySheet.svelte |
 | Only you see this tab. Groups see what they borrowed only on their own Commons tab. |  | ru | features/assets/MineTab.svelte |
 | Only your own things. This computer asks others for the rest. |  |  | features/network/DeviceStorageCard.svelte |
 | Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns. | `{community}` |  | features/projects/detail/PostedWhere.svelte |
 | Only {left} is left to raise, so your gift is {left}. | `{left}` | ru | components/assets/DonateSheet.svelte |
-| Open |  | ru | components/calendar/CalendarItem.svelte, components/governance/HistoryTab.svelte, features/map/MapPeek.svelte, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte |
+| Open |  | ru | components/calendar/CalendarItem.svelte, components/governance/HistoryTab.svelte, domain/lockedPage.ts, features/map/MapPeek.svelte, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte |
 | Open Settings |  | ru | features/account/DeleteAccountPage.svelte |
 | Open Social Production and sign in. |  | ru | features/account/DeleteAccountPage.svelte |
 | Open a bank account |  | ru | domain/holdingGuides.ts |
@@ -1562,6 +1572,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Open someone's profile to vouch for them. |  |  | features/people/PeoplePage.svelte |
 | Open the commons management project |  | ru | features/assets/HoldingBodyPage.svelte, features/assets/OpenManager.svelte |
 | Open the project |  | ru | features/assets/HoldingMoney.svelte |
+| Open this file in a web browser, such as Chrome, Safari or Firefox, to type the password. |  |  | domain/lockedPage.ts |
 | Open {kind}: {title} | `{kind}` `{title}` |  | components/feedback/FeedbackCard.svelte |
 | Open {title} | `{title}` |  | components/links/LinkCard.svelte |
 | Opening post |  | ru | features/projects/discussions/CreateThread.svelte, features/projects/discussions/EditSpace.svelte |
@@ -1681,6 +1692,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Photo {n} | `{n}` |  | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
 | Photo {n} of {total} | `{n}` `{total}` | ru | components/cards/PostPhotos.svelte, components/overlay/PhotoViewer.svelte |
 | Photos |  |  | components/photos/PhotoField.svelte |
+| Photos and files |  |  | components/messages/SaveCopySheet.svelte |
+| Photos and files left out: {n} | `{n}` |  | domain/chatCopy.ts |
 | Photos for this post |  | ru | features/projects/discussions/CreatePost.svelte |
 | Photos must be 10MB or smaller. |  | ru | components/chat/attachmentLimits.ts |
 | Physical |  | ru | components/location/PlaceModeRow.svelte, features/projects/create/createState.svelte.ts |
@@ -1991,10 +2004,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Sat |  |  | components/activities/ActivityCalendar.svelte |
 | Saturday veg share |  | ru | components/plans/PlanWizardStep.svelte |
 | Save |  | ru | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte, components/messages/GroupInfoSheet.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/people/EditProfileSheet.svelte, features/projects/detail/ProjectDetail.svelte, features/projects/discussions/EditSpace.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/settings/RegionalSettings.svelte |
+| Save a copy |  |  | features/messages/ChatMenus.svelte |
+| Save a copy of this chat |  |  | features/messages/ChatMenus.svelte |
+| Save a copy of your chats |  |  | features/settings/AccountSettings.svelte |
 | Save a passkey |  | ru | features/settings/AccountSettings.svelte |
 | Save a passkey on this device and you won't need your 24 words to sign in. Your words still work. |  | ru | features/account/PasskeyOffer.svelte |
 | Save and restart |  | ru | features/network/AdvancedServers.svelte, features/network/DeviceStorageCard.svelte |
 | Save changes |  |  | features/projects/discussions/EditSpace.svelte |
+| Save copy |  |  | components/messages/SaveCopySheet.svelte |
 | Save image |  |  | features/settings/qr/MyCode.svelte |
 | Save key |  |  | features/network/WakePhonesSheet.svelte |
 | Save passkey |  | ru | features/account/PasskeyOffer.svelte |
@@ -2002,10 +2019,13 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Save rating |  | ru | components/activities/HistoryRating.svelte |
 | Save settings |  | ru | features/projects/requests/RequestSettingsSheet.svelte |
 | Saved |  | ru | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Saved by {name} on {date}. | `{date}` `{name}` |  | domain/chatCopy.ts |
+| Saved chat |  |  | domain/lockedPage.ts |
 | Saved. |  | ru | features/settings/ProfileSettings.svelte |
 | Saved. This computer starts waking phones the next time the app opens. |  |  | features/network/WakePhonesSheet.svelte |
 | Saving photo… |  | ru | components/messages/GroupInfoSheet.svelte |
 | Saving… |  | ru | components/activities/HistoryRating.svelte, features/people/EditProfileSheet.svelte, features/projects/discussions/EditSpace.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/MyCode.svelte |
+| Saving… {n}% | `{n}` |  | components/messages/SaveCopySheet.svelte |
 | Say how much, and how it’s shared. |  |  | services/stock.ts |
 | Say how this plan meets the support people have shown, and what gap remains. |  | ru | domain/planForm.ts |
 | Say it didn’t happen? |  | ru | features/projects/distribution/ItemSheet.svelte |
@@ -2107,7 +2127,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Shares and invites |  | ru | features/settings/NotificationSettings.svelte |
 | Short of support |  |  | components/assets/StandingDot.svelte |
 | Short of support: frozen on {date} unless it gets back to 66%. | `{date}` | ru | features/assets/HoldingBodyPage.svelte |
-| Show |  | ru | components/calendar/NearSettingsSheet.svelte, components/chat/FoldedLine.svelte, components/rail/RailHistory.svelte, features/map/MapFilterCapsule.svelte, features/settings/DeviceSettings.svelte, features/settings/ProfileSettings.svelte |
+| Show |  | ru | components/calendar/NearSettingsSheet.svelte, components/chat/FoldedLine.svelte, components/messages/SaveCopySheet.svelte, components/rail/RailHistory.svelte, features/map/MapFilterCapsule.svelte, features/settings/DeviceSettings.svelte, features/settings/ProfileSettings.svelte |
 | Show 1 place |  | ru | features/map/MapFilterCapsule.svelte |
 | Show a new code |  | ru | features/settings/link/LinkWaiting.svelte |
 | Show all time |  | ru | features/projects/feed/ProfileFeed.svelte |
@@ -2312,6 +2332,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | That invite link or code is invalid, or the community hasn't reached you yet. |  |  | features/projects/scopes/scopeState.svelte.ts |
 | That is this device’s own code. |  | ru | features/settings/link/LinkConfirm.svelte |
 | That isn’t the whole key. Copy all of it and paste it again. |  |  | features/network/WakePhonesSheet.svelte |
+| That password didn’t open it. Check it and try again. |  |  | domain/lockedPage.ts |
 | That photo is still over 1MB after resizing. |  |  | components/chat/attachmentLimits.ts |
 | That project has no charter yet. |  |  | services/projects.ts |
 | That project isn't listed (yet). Try again in a moment. |  |  | services/projects.ts |
@@ -2407,6 +2428,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This browser cannot crop images. |  |  | components/overlay/cropMath.ts |
 | This browser cannot resize images. |  |  | components/people/avatar.ts |
 | This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there. |  |  | features/settings/PushSettings.svelte |
+| This browser can’t open it. Try a newer one, or a computer. |  |  | domain/lockedPage.ts |
 | This can be the same address as the production plan location. |  | ru | domain/planForm.ts |
 | This change was applied. |  | ru | domain/decided.ts |
 | This chat needs an invitation. Ask someone in it to invite you. |  | ru | holo/cells.ts |
@@ -2417,6 +2439,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This computer is a meeting point at {address}. | `{address}` |  | features/network/MeetingPointSheet.svelte |
 | This computer only keeps your own things. Choose “A slice” below to share the public data too. |  |  | features/network/HelpTab.svelte |
 | This computer should be a meeting point at {address}, but it isn’t working. | `{address}` |  | features/network/MeetingPointSheet.svelte |
+| This copy has a password |  |  | domain/lockedPage.ts |
 | This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit. |  | ru | features/network/DeviceStorageCard.svelte |
 | This device |  | ru | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte, features/settings/TimezoneSetting.svelte |
 | This device forgets your keys and your private chats. |  | ru | components/account/LeaveSummary.svelte |
@@ -2533,7 +2556,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Unlike |  | ru | features/feedback/FeedbackItemPage.svelte |
 | Unlocks after this project gets a Support signal. |  | ru | features/projects/phases/PhaseChangeSection.svelte |
 | Unmute |  | ru | components/calls/CallControls.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
-| Unnamed |  |  | components/PersonChip.svelte, components/activities/ActivityHistory.svelte, components/activities/ActivityRoles.svelte, components/board/BoardRow.svelte, components/board/PlatformBoardPanel.svelte, components/cards/PersonalSpaceCard.svelte, components/discussion/DiscussionPanel.svelte, domain/botReviewNotifications.ts, domain/people.ts, features/messages/PublicChatView.svelte, features/people/FollowRequests.svelte, features/people/ProfileView.svelte, features/people/botReviewNotice.ts, features/projects/detail/detailState.svelte.ts, features/projects/detail/linksState.svelte.ts, features/projects/discussions/discussionState.svelte.ts, features/projects/help/helpState.svelte.ts, features/projects/members/MembersPage.svelte, features/settings/DeviceSettings.svelte, features/settings/FollowSettings.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/Scanned.svelte, features/settings/qr/profileCode.ts, services/people.ts, services/profileNotes.ts |
+| Unnamed |  |  | components/PersonChip.svelte, components/activities/ActivityHistory.svelte, components/activities/ActivityRoles.svelte, components/board/BoardRow.svelte, components/board/PlatformBoardPanel.svelte, components/cards/PersonalSpaceCard.svelte, components/discussion/DiscussionPanel.svelte, domain/botReviewNotifications.ts, domain/people.ts, features/messages/PublicChatView.svelte, features/people/FollowRequests.svelte, features/people/ProfileView.svelte, features/people/botReviewNotice.ts, features/projects/detail/detailState.svelte.ts, features/projects/detail/linksState.svelte.ts, features/projects/discussions/discussionState.svelte.ts, features/projects/help/helpState.svelte.ts, features/projects/members/MembersPage.svelte, features/settings/DeviceSettings.svelte, features/settings/FollowSettings.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/Scanned.svelte, features/settings/qr/profileCode.ts, services/chatCopy.ts, services/people.ts, services/profileNotes.ts |
 | Unnecessary |  | ru | components/values/AddValueSheet.svelte, components/values/ValueCard.svelte, domain/values.ts |
 | Unpin |  | ru | components/chat/BubbleMenu.svelte, components/messages/PinBar.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
 | Unpin message |  |  | components/messages/PinBar.svelte |
@@ -2595,7 +2618,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | View profile photo: {name} | `{name}` |  | components/people/ProfileHero.svelte |
 | View the report: {item} | `{item}` |  | components/moderation/ReportMenu.svelte |
 | View {name} | `{name}` |  | components/chat/ChatBubble.svelte |
-| Voice call |  | ru | components/chat/chatFormat.ts, features/calls/CallHost.svelte |
+| Voice call |  | ru | domain/callText.ts, features/calls/CallHost.svelte |
 | Volunteer |  | ru | components/board/BoardConfirmSheet.svelte, components/board/BoardHowSheet.svelte, components/board/PlatformBoardPanel.svelte |
 | Volunteer and you’re seated straight away. |  | ru | components/board/PlatformBoardPanel.svelte |
 | Volunteer as moderator |  | ru | components/board/PlatformBoardPanel.svelte |
@@ -2665,6 +2688,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | What happens in this stage? |  | ru | components/plans/PlanStagesEditor.svelte |
 | What is happening? |  | ru | domain/eventCreate.ts |
 | What is the official repository URL? |  | ru | domain/planForm.ts |
+| What is the password? |  |  | domain/lockedPage.ts |
 | What is the replacement repository URL? |  | ru | features/projects/software/SoftwareWizard.svelte |
 | What is this meetup called, and what happens? |  | ru | domain/planForm.ts |
 | What is this plan called, and what does it deliver? |  | ru | domain/planForm.ts |
@@ -2674,6 +2698,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | What kind of thing should this become? |  | ru | features/projects/phases/PlanPhase.svelte |
 | What moderators do |  |  | components/board/BoardHowSheet.svelte |
 | What should happen in this activity? |  | ru | components/activities/ActivityReview.svelte |
+| What should the password be? |  |  | components/messages/SaveCopySheet.svelte |
 | What should this achieve? |  | ru | components/values/AddValueSheet.svelte |
 | What should we call it? |  |  | features/network/WakePhonesSheet.svelte |
 | What should we call this pull request? |  | ru | features/projects/software/SoftwareWizard.svelte |
@@ -2786,7 +2811,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Yes, fully |  | ru | domain/plans.ts |
 | Yesterday |  | ru | components/chat/chatFormat.ts |
 | Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices. |  |  | features/about/aboutContent.ts |
-| You |  | ru | components/board/BoardRow.svelte, features/messages/ChatAboutPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/members/MemberRow.svelte |
+| You |  | ru | components/board/BoardRow.svelte, features/messages/ChatAboutPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/members/MemberRow.svelte, services/chatCopy.ts |
 | You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying. |  | ru | features/assets/HoldingApplyForm.svelte |
 | You buy for · {n} | `{n}` | ru | features/assets/MineGiving.svelte |
 | You can always sign in with your recovery phrase. |  |  | features/account/Welcome.svelte |
@@ -2798,6 +2823,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You can step down any time. |  |  | components/board/BoardConfirmSheet.svelte |
 | You can still ask. The lenders will see this while they vote. |  | ru | components/assets/OverdueWarning.svelte |
 | You did not participate |  | ru | domain/activityRailHistory.ts |
+| You have no private chats to save. |  |  | components/messages/SaveCopySheet.svelte |
 | You have the newest version. |  |  | features/network/DeviceStorageCard.svelte |
 | You haven’t asked yet |  | ru | features/projects/requests/RequestList.svelte |
 | You haven’t blocked anyone. |  | ru | features/settings/BlockedSettings.svelte |
@@ -2850,9 +2876,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your answer |  | ru | components/plans/PlanQuestion.svelte |
 | Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word. |  | ru | domain/holdingGuides.ts |
 | Your browser is blocking location for this site. Allow it in the browser's site settings, or search for a place. |  |  | domain/defaultLocation.ts |
+| Your chat with {name} | `{name}` |  | services/chatCopy.ts |
+| Your chats |  |  | domain/chatCopy.ts, services/chatCopy.ts |
 | Your chats didn't load |  |  | features/messages/MessagesPage.svelte |
 | Your code could not be drawn. |  | ru | features/settings/qr/MyCode.svelte |
 | Your computer shows the categories above while the app runs in the background. |  | ru | features/settings/PushSettings.svelte |
+| Your copy is ready: {name} | `{name}` |  | components/messages/SaveCopySheet.svelte |
 | Your donations · {n} | `{n}` | ru | features/assets/MineGiving.svelte |
 | Your follow-up |  | ru | components/activities/ActivityHistory.svelte |
 | Your followers see the fund, so they can give too. |  |  | components/assets/DonateExtras.svelte |
@@ -3031,6 +3060,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | service |  |  | domain/plans.ts |
 | share |  | ru | components/plans/PlanWizardStep.svelte |
 | sized from audience of ~{n} | `{n}` |  | domain/moderation.ts |
+| someone |  |  | services/chatCopy.ts |
 | spam |  | ru | domain/removedNotifications.ts |
 | started following you. |  |  | domain/notifications.ts |
 | step {n} of 3 | `{n}` | ru | features/projects/software/PullRequestSheet.svelte |
@@ -3079,7 +3109,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {day}s | `{day}` | ru | domain/meetupSchedule.ts |
 | {device} is signed in. | `{device}` | ru | features/settings/link/LinkConfirm.svelte |
 | {format} for {title} | `{format}` `{title}` | ru | features/projects/qrcard/QrCardSheet.svelte |
-| {from} to {to} | `{from}` `{to}` |  | domain/activityCalendar.ts, domain/eventSchedule.ts |
+| {from} to {to} | `{from}` `{to}` |  | domain/activityCalendar.ts, domain/chatCopy.ts, domain/eventSchedule.ts |
 | {from} to {to}. Tap a number from 1 to 10. | `{from}` `{to}` |  | components/values/DiscreteScale.svelte |
 | {from}–{to} of {n} | `{from}` `{n}` `{to}` | ru | features/assets/NetworkAssetsTab.svelte |
 | {group} · you gave {amount} on {date} | `{amount}` `{date}` `{group}` | ru | features/assets/MineGiving.svelte |
@@ -3091,11 +3121,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {names} and {more} more | `{more}` `{names}` | ru | domain/people.ts |
 | {name} (Private) | `{name}` |  | features/projects/create/CreateEvent.svelte, features/projects/create/eventCreateState.svelte.ts |
 | {name} confirmed it arrived. | `{name}` | ru | features/projects/distribution/BatchInfoSheet.svelte |
+| {name} could not be saved | `{name}` |  | domain/chatCopy.ts |
 | {name} is already in this community. | `{name}` |  | features/projects/scopes/scopeState.svelte.ts |
 | {name} is in a bot review, and you share a space with them. If you know them, vote Real person or Bot on their profile. | `{name}` | ru | domain/botReviewNotifications.ts |
 | {name} is now read-only, and their votes no longer count. | `{name}` | ru | domain/botReviewNotifications.ts |
 | {name} joined the group. | `{name}` | ru | components/messages/GroupInfoSheet.svelte |
-| {name} left the group. | `{name}` |  | components/chat/ChatNote.svelte, features/messages/inboxState.svelte.ts |
+| {name} left the group. | `{name}` |  | components/chat/ChatNote.svelte, features/messages/inboxState.svelte.ts, services/chatCopy.ts |
 | {name} manages the group too. | `{name}` | ru | components/messages/GroupInfoSheet.svelte |
 | {name} mentioned you in a chat. | `{name}` |  | domain/notifications.ts |
 | {name} mentioned you in {title}. | `{name}` `{title}` |  | domain/notifications.ts |
@@ -3115,6 +3146,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} always-on computers keep everything | `{n}` | ru | components/network/NetworkOverview.svelte |
 | {n} candidate / {n} candidates | `{n}` | ru | components/board/PlatformBoardPanel.svelte |
 | {n} channel / {n} channels | `{n}` | ru | domain/scopes.ts |
+| {n} chat can’t be read right now, so it won’t be in the copy. / {n} chats can’t be read right now, so they won’t be in the copy. | `{n}` |  | components/messages/SaveCopySheet.svelte |
 | {n} comment / {n} comments | `{n}` | ru | components/cards/FeedActions.svelte, components/cards/PostPhotos.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/discussions/DiscussionActions.svelte |
 | {n} community / {n} communities | `{n}` |  | domain/scopes.ts |
 | {n} d | `{n}` | ru | components/assets/RequestRows.svelte |
@@ -3123,6 +3155,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} device / {n} devices | `{n}` |  | components/PersonChip.svelte |
 | {n} direct links | `{n}` |  | features/map/LinksLayer.svelte |
 | {n} each | `{n}` | ru | features/projects/distribution/ItemSheet.svelte |
+| {n} file / {n} files | `{n}` |  | components/messages/SaveCopySheet.svelte |
 | {n} followers | `{n}` | ru | features/settings/qr/Scanned.svelte |
 | {n} following | `{n}` | ru | features/settings/qr/Scanned.svelte |
 | {n} funds are full and waiting for you | `{n}` | ru | features/assets/MineGiving.svelte |
@@ -3158,6 +3191,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} overdue · {name} | `{name}` `{n}` | ru | features/assets/MineTab.svelte |
 | {n} pending | `{n}` |  | domain/activityHistory.ts |
 | {n} person has not voted / {n} people have not voted | `{n}` |  | domain/history.ts |
+| {n} photo / {n} photos | `{n}` |  | components/messages/SaveCopySheet.svelte |
+| {n} photo or file isn’t in it, because nobody who has it is online. Try again later. / {n} photos or files aren’t in it, because nobody who has them is online. Try again later. | `{n}` |  | components/messages/SaveCopySheet.svelte |
 | {n} place / {n} places | `{n}` |  | features/map/MapLoading.svelte |
 | {n} plan / {n} plans | `{n}` | ru | features/projects/detail/ContextPanel.svelte |
 | {n} purchases | `{n}` | ru | features/assets/HoldingPurchasers.svelte |
@@ -3206,6 +3241,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {support} support · {oppose} oppose | `{oppose}` `{support}` |  | components/feedback/FeedbackVoteStrip.svelte |
 | {support} support · {oppose} oppose · no signals yet | `{oppose}` `{support}` |  | components/cards/SignalStrip.svelte |
 | {support} support · {oppose} oppose · {percent} support | `{oppose}` `{percent}` `{support}` |  | components/cards/SignalStrip.svelte |
+| {things}, about {size} | `{size}` `{things}` |  | components/messages/SaveCopySheet.svelte |
 | {title} in short | `{title}` |  | features/about/AboutPage.svelte |
 | {title} was added. | `{title}` |  | domain/activityNotifications.ts |
 | {title} was shared with you. | `{title}` |  | domain/share.ts |

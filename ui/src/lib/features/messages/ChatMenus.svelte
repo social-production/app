@@ -3,7 +3,10 @@
   import { resolve } from '$app/paths';
   import ChatMenu, { type ChatMenuItem } from '#lib/components/messages/ChatMenu.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
-  import type { ListPrefs } from '#lib/domain/messages.ts';
+  import SaveCopySheet from '#lib/components/messages/SaveCopySheet.svelte';
+  import type { ChatSummary, ListPrefs } from '#lib/domain/messages.ts';
+  import { keepOnDevice, makeCopy, readForCopy } from '#lib/services/chatCopy.ts';
+  import { explain } from '#lib/services/errors.ts';
 
   import type { InboxState } from './inboxState.svelte.ts';
   import type { PublicState } from './publicState.svelte.ts';
@@ -19,7 +22,7 @@
 
   /**
    * web's chat menu (MessagesPage `chatMenu`): View profile (direct), Pin, Mute, Chat info
-   * (groups), Delete, and Leave group after a divider. A project chat's face opens its page instead
+   * (groups), Save a copy (ADR 0169), Delete, and Leave group after a divider. A project chat's face opens its page instead
    * (owner, 2026-11-24), where Mute and Pin are.
    * Leaving asks first, as on web.
    */
@@ -36,6 +39,7 @@
 
   let { menu, inbox, publicChats, onClose, onInfo, onGone, onError }: Props = $props();
 
+  let copying = $state<ChatSummary | null>(null);
   let leaving = $state<{ id: string; started: boolean } | null>(null);
 
   function apply(at: MenuAt, prefs: ListPrefs): void {
@@ -93,6 +97,7 @@
         onSelect: () => apply(at, { muted: !chat.muted }),
       },
     );
+    list.push({ label: t('Save a copy'), icon: 'save', onSelect: () => (copying = chat) });
     if (group) list.push({ label: t('Chat info'), icon: 'info', onSelect: () => onInfo(at.id) });
     // web: deleting a group from your list is leaving it.
     const del = group ? () => leave(at.id) : () => apply(at, { hidden: true });
@@ -126,6 +131,18 @@
 
 {#if menu}
   <ChatMenu x={menu.x} y={menu.y} items={items(menu)} {onClose} />
+{/if}
+
+{#if copying}
+  {@const chat = copying}
+  <SaveCopySheet
+    title={t('Save a copy of this chat')}
+    read={() => readForCopy(chat)}
+    make={makeCopy}
+    keep={keepOnDevice}
+    {explain}
+    onClose={() => (copying = null)}
+  />
 {/if}
 
 <ConfirmDialog

@@ -9,6 +9,7 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod coordinators;
+mod downloads;
 mod feed;
 mod helping;
 mod keystore;
@@ -58,6 +59,7 @@ pub fn run() {
             account::open_account,
             account::sign_out,
             announced::remember_servers,
+            downloads::save_to_downloads,
             feed::feed_index,
             helping::help_network_state,
             helping::set_help_network,

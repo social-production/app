@@ -1,0 +1,89 @@
+/* "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026). Portaled outside the shell. */
+.overlay-root.overlay-root.save-copy .overlay-body {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 6px 18px 12px;
+}
+
+.overlay-root.save-copy p {
+  margin: 0;
+  color: var(--text-soft);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.overlay-root.save-copy .set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+}
+
+.overlay-root.save-copy .set-row-label {
+  flex: 1;
+  color: var(--text-main);
+  font-size: 16px;
+}
+
+.overlay-root.save-copy .set-row-label small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.save-copy .copy-field {
+  display: grid;
+  gap: 6px;
+}
+
+.save-copy .copy-field b {
+  font-size: 14px;
+}
+
+.save-copy .copy-password {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 13px;
+}
+
+.save-copy .copy-password:focus-within {
+  border-color: var(--brand);
+}
+
+.save-copy .copy-password input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 13px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 16px;
+}
+
+.save-copy .copy-password button {
+  min-width: 64px;
+  border: 0;
+  background: transparent;
+  color: var(--brand-strong);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overlay-root.save-copy p.copy-note {
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--warning, #b7791f) 14%, var(--panel));
+  color: var(--text-main);
+  font-size: 14px;
+}
+
+.overlay-root.save-copy p.copy-done {
+  color: var(--brand-strong);
+  font-weight: 600;
+}

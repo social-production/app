@@ -501,6 +501,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `GroupInfoSheet.svelte`: A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25):
 - `GroupMemberRow.svelte`: One member on a group's page: face, name, Manager pill, and for a manager a ⋮ with a floating menu (Make manager or Stop managing, View profile, Remo…
 - `PinBar.svelte`: web's Telegram-style pin bar: shows the newest pin; each tap jumps to it and moves on to the next older one. People who may pin can unpin from here.
+- `SaveCopySheet.svelte`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026; ADR 0169):
 - `SuggestionList.svelte`: web's SuggestionList with avatars: people matching what was typed.
 
 #### `ui/src/lib/components/moderation/`
@@ -1042,6 +1043,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `requestdecline.css`: A request whose time has passed fades on the Requests tab (approved mockup, 2026-12-09).
 - `requestroles.css`: A request's "Who do you need?" step (owner, 2026-12-15:
 - `requestsheet.css`: The Request service sheet: fields sit straight on the sheet, as soft borderless fields like the other modern sheets, not inside a bordered card.
+- `savecopy.css`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026).
 - `scopeart.css`: ADR 0109: the cover and picture themselves, and the controls that change them.
 - `scopes.css`: A channel's, community's or the Platform's header (Remaining Screens, 3):
 - `scopesheets.css`: A channel's or community's Settings, Decisions and Vote sheets (Channel Pictures mockups §2–3):
