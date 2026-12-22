@@ -27,8 +27,10 @@ await ann.getByRole('button', { name: /^Support/ }).click();
 // ADR 0099: the dock takes the nav's place; with a stance, Support and Oppose fold into a
 // chip in the capsule, and tapping it opens them again.
 const chip = ann.locator('.dock-capsule .dock-chip');
-await chip.waitFor({ timeout: 60_000 });
-assert.match((await chip.getAttribute('aria-label')) ?? '', /^You support this, 100% support/);
+// The chip is there before a vote too (ADR 0125), so wait for its words, not for it.
+await ann
+  .locator('.dock-capsule .dock-chip[aria-label^="You support this, 100% support"]')
+  .waitFor({ timeout: 60_000 });
 assert.equal(await ann.getByRole('button', { name: /^Oppose/ }).count(), 0, 'the strip folded away');
 assert.equal(await ann.locator('.mobile-bottom-nav').isVisible(), false, 'the dock replaces the nav');
 await chip.click();
