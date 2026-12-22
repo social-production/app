@@ -2,7 +2,7 @@
 //! from `active.day.<day>` to their author, at most one an hour, counted over the seven days
 //! before any moment by any reader.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use hdk::prelude::*;
 use identity_integrity::{active_path, LinkTypes};
@@ -57,11 +57,21 @@ pub struct Window {
 impl Window {
     /// Every link that counts at any moment in `from..=to`.
     pub fn load(from: i64, to: i64) -> ExternResult<Self> {
+        Self::load_for(from, to, None)
+    }
+
+    /// As `load`, but only `only`'s links (when given): asking about a project's members
+    /// needn't read every active person's bot review (owner, 2026-12-22: pages took 14 s).
+    pub fn load_for(
+        from: i64,
+        to: i64,
+        only: Option<&BTreeSet<AgentPubKey>>,
+    ) -> ExternResult<Self> {
         let mut found = Vec::new();
         for day in *window_days(from).start()..=day_of(to) {
             for l in links(active_path(day).path_entry_hash()?, LinkTypes::Active)? {
                 if let Some(who) = l.target.into_agent_pub_key() {
-                    if who == l.author {
+                    if who == l.author && only.is_none_or(|o| o.contains(&who)) {
                         found.push((who, l.timestamp.as_micros()));
                     }
                 }
@@ -119,7 +129,8 @@ pub struct Among {
 
 pub fn among(q: Among) -> ExternResult<Vec<AgentPubKey>> {
     let at = q.at.as_micros();
-    let window = Window::load(at, at)?;
+    let asked: BTreeSet<AgentPubKey> = q.agents.iter().cloned().collect();
+    let window = Window::load_for(at, at, Some(&asked))?;
     Ok(q.agents
         .into_iter()
         .filter(|a| window.active(a, at))

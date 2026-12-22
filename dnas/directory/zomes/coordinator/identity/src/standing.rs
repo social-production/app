@@ -83,6 +83,21 @@ pub fn votes_at_many(queries: &[(AgentPubKey, Timestamp)]) -> ExternResult<Vec<b
     Ok(out)
 }
 
+/// What `votes_at` reads about each agent: its deactivation and its bot-review pauses.
+pub fn histories(agents: &[AgentPubKey]) -> ExternResult<Vec<crate::StandingHistory>> {
+    agents
+        .iter()
+        .map(|agent| {
+            Ok(crate::StandingHistory {
+                gone: crate::deactivation::since(agent)?,
+                paused: crate::bot_review::state(agent)?
+                    .map(|s| s.paused)
+                    .unwrap_or_default(),
+            })
+        })
+        .collect()
+}
+
 /// Since when `agent` has had Full standing (`i64::MIN` for founders). Only marking an account
 /// as a possible bot needs it (ADR 0118): a brand-new account can't start a review.
 pub fn full_since(agent: &AgentPubKey) -> ExternResult<Option<i64>> {
