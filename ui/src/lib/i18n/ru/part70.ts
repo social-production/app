@@ -102,9 +102,9 @@ export const part70: Record<string, Entry> = {
   'What’s on near me': 'Что происходит рядом со мной',
   'Show it in my calendar': 'Показывать в моём календаре',
   'How far': 'Как далеко',
-  'From {area}, your home area.': 'От вашего родного района: {area}.',
+  'From {area}, your home area.': 'От вашего района: {area}.',
   'From the map’s centre. Set a home area in Settings.':
-    'От центра карты. Родной район можно указать в настройках.',
+    'От центра карты. Свой район можно указать в настройках.',
   '{n} km': '{n} км',
   'Their dated posts, wherever they are': 'Их посты с датами, где бы они ни были',
   'Near me settings': 'Настройки «Рядом со мной»',

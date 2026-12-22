@@ -16,11 +16,16 @@ and continue from Next."
 - **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project; Arabic also at 1280 px (home, calendar, messages, settings). `chat.mjs` and `projects.mjs` pass on a fresh seed.
 - **`activities.mjs` settled: it was not #580.** The cause is on main and live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 is waiting for the owner.
 - **To add or change words:** `docs/HANDOFF_LANGUAGES.md`. The translation sources and tools are on branch `claude/languages-tools` (`languages-work/`).
-- **Left:**
-  - Russian lacks about 700 texts, which show in English (`node scripts/strings.mjs --missing ru`).
-  - 26 server error messages with values inside, and the 5 files in `WAITING` (`scripts/strings/rules.mjs`), stay English in every language.
-  - An account without a name shows as "Unnamed" in its own chat messages, in English.
-  - Not looked at: calls, project pages in Arabic on a wide screen, the desktop and phone apps in the new languages.
+- **Finished afterwards (PR FINPR, no reset):**
+  - **Russian is complete:** 1,120 texts added, by machine; the older ones were partly by hand. Its project tabs fit a phone again, and the light theme is no longer called "easy".
+  - **Server messages with a value inside** ("You can pin at most 3 messages") are found by their pattern in `ui/src/lib/services/serverTexts.ts`. `strings.mjs --check` fails when a new one isn't listed there.
+  - **A browser's own "Load failed"** is now said in the reader's language.
+  - **Pushes that can't be opened** and Android's notification channels use the phone's language.
+- **Checked:** a voice call in all ten languages, each side in a different one; the real Linux desktop app (#589's build) signed up on a throwaway local network, in nine languages; Arabic project pages at 1280 px. PHONESTATE
+- **Still English, on purpose or for later:**
+  - What a server writes into a chat for another person ("Request … · Pending", "When:", "Reason:", "View request:"), and notices sent to other people: the sender's side writes them, in English.
+  - The iPhone app's permission questions (`native/Info.ios.plist`); there is no iPhone release yet.
+  - Not checked: a real phone, Windows and Mac.
 - **Local testing:** a seed that has had an hour of tests hangs on publishing ("Creating…"). Restart it before trusting a failure.
 
 ## Update (23 Dec 2026, ~5 am Melbourne, cloud session): the lag fix is live (PRs #582, #584, #585, no reset)

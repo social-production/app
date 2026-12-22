@@ -9,5 +9,4 @@ export const part32: Record<string, Entry> = {
   Square: 'Квадратная',
   Background: 'Фон',
   White: 'Белый',
-  Dark: 'Тёмный',
 };
