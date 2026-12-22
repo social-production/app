@@ -6035,6 +6035,7 @@ version = "0.0.1"
 dependencies = [
  "anyhow",
  "archive",
+ "futures",
  "geo",
  "holo_hash",
  "holochain",

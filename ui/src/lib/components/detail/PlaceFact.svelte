@@ -37,5 +37,5 @@
     onclick={show}
   />
 {:else if where}
-  <FactRow icon="where" title={where} />
+  <FactRow icon="where" title={shortPlace(where)} />
 {/if}

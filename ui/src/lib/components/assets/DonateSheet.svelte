@@ -161,7 +161,7 @@
   {:else if fund}
     <div class="donate-bar" aria-hidden="true">
       <i class={`fund-${fund.band}`} style={`width:${bar.now}%`}></i>
-      <i class="donate-yours" style={`left:${bar.now}%;width:${bar.yours}%`}></i>
+      <i class="donate-yours" style={`inset-inline-start:${bar.now}%;width:${bar.yours}%`}></i>
     </div>
     <p class="donate-key" aria-hidden="true">
       {#if fund.raised > 0}<span><i class={`fund-${fund.band}`}></i>{t('Raised')}</span>{/if}

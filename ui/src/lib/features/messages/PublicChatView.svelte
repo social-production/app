@@ -18,6 +18,7 @@
   import { mentionPool } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
+  import { chatFirst } from '#lib/services/priority.ts';
   import { replyNotice } from '#lib/services/pushAsks.ts';
   import { markProjectChatRead, projectChatMembers } from '#lib/services/publicChats.ts';
 
@@ -51,7 +52,7 @@
   const project = { seed: id };
   const talk = new ChatState(
     {
-      list: () => listMessages(project),
+      list: chatFirst(id, () => listMessages(project)),
       post: async (body, replyTo, files) => {
         const sent = await inTurn(() => postMessage(project, body, replyTo, files));
         const link = `${location.pathname}${location.search}`;
@@ -160,7 +161,7 @@
     title={t('Back to chats')}
     onclick={onBack}
   >
-    <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
+    <svg class="flip" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22">
       <path
         d="M15 5l-7 7 7 7"
         fill="none"

@@ -1,0 +1,161 @@
+import type { Entry } from '../languages.ts';
+
+export const part19: Record<string, Entry> = {
+  'Publish thread': '发布讨论帖',
+  'Add one primary channel or community tag.': '请添加一个主要的频道或社区标签。',
+  Comments: '评论',
+  'This post was deleted.': '这条帖子已删除。',
+  'This thread was deleted.': '这个讨论帖已删除。',
+  'Delete this post?': '删除这条帖子？',
+  'Delete this thread?': '删除这个讨论帖？',
+  "It leaves every feed and your profile, with its photos and comments. This can't be undone.":
+    '它会连同照片和评论，从所有动态和你的个人资料中消失。此操作无法撤销。',
+  'Delete this comment?': '删除这条评论？',
+  'It is removed for everyone. Replies to it stay, under "Comment deleted".':
+    '所有人都将看不到它。对它的回复会保留在“评论已删除”下。',
+  'Oldest first': '最早的在前',
+  'Newest first': '最新的在前',
+  'Top voted': '得票最多',
+  'Share thread': '分享讨论帖',
+  'Share post': '分享帖子',
+  'Sort comments': '评论排序',
+  Text: '正文',
+  'Edit post': '编辑帖子',
+  'Edit thread': '编辑讨论帖',
+  'Change the words, remove photos or add more. It will show as edited.':
+    '修改文字、移除照片或添加更多。会显示为“已编辑”。',
+  'Save changes': '保存更改',
+  'This comment is gone.': '这条评论已不存在。',
+  Replies: '回复',
+  Edited: '已编辑',
+  post: '帖子',
+  'Delete post': '删除帖子',
+  "{name}'s post": '{name} 的帖子',
+  thread: '讨论帖',
+  'Delete thread': '删除讨论帖',
+  'Created by': '创建者',
+  'Confirm: {what}': '确认：{what}',
+  'Did it arrive? {what}': '送到了吗？{what}',
+  'Added by {name}': '由 {name} 添加',
+  'a member': '一位成员',
+  'use by {when}': '请在 {when} 前使用',
+  'Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}.':
+    '成员确认它从 {name} 送达后，就会成为这里的存货，按{method}分享。',
+  'Members confirm it was made. Then it’s in stock as its own item, with its own list.':
+    '成员确认它已做好后，它就会作为单独的物品入库，并有自己的名单。',
+  'How will it get there?': '怎么送过去？',
+  'We deliver it': '我们自己送',
+  'Plan a drop-off activity. Whoever takes its role takes it over.':
+    '安排一次送货活动。担任该角色的人负责送过去。',
+  'Ask a delivery service': '请配送服务帮忙',
+  'Find a delivery service and request a pick-up from its page.':
+    '找一个配送服务，在它的页面上请求取件。',
+  'Until {name} says it arrived, it stays here as “On the way”, in both projects. Nothing expires: members of either project can chase it up in chat.':
+    '在 {name} 确认送达之前，它会以“运送中”显示在两个项目里。没有期限：两边的成员都可以在聊天中询问进展。',
+  '{name} confirmed it arrived.': '{name} 确认已送达。',
+  'A member marked it gone off after its use-by date.': '一位成员在保质期后把它标记为已变质。',
+  'Members didn’t confirm it.': '成员没有确认。',
+  Propose: '提议',
+  'Produced for distribution': '为分配而生产',
+  'Show what was made. Optional.': '展示做出来的东西。可选。',
+  What: '什么',
+  'Veggie boxes': '蔬菜盒',
+  'boxes, kg, jars': '盒、公斤、罐',
+  'Use by (optional)': '使用期限（可选）',
+  'Pick one': '请选择一个',
+  'Goes to': '送往',
+  'Search projects, such as a warehouse': '搜索项目，例如仓库',
+  'Delivery service': '配送服务',
+  'Members vote on it, project and delivery included. Then plan the drop-off, or ask a delivery service.':
+    '成员对它投票，包括去向的项目和配送方式。然后安排送货，或请配送服务帮忙。',
+  'Members vote to confirm it. Once confirmed it’s in stock as its own item, dated today, with its own list.':
+    '由成员投票确认。确认后它会作为单独的物品入库，日期为今天，并有自己的名单。',
+  'Each person borrows': '每人借用',
+  'Each person gets': '每人得到',
+  '1 up to the whole amount.': '从 1 到全部数量。',
+  'When someone gets one': '拿到之后',
+  'It’s theirs': '归对方所有',
+  'Lent, comes back': '借用，要归还',
+  'For tools, bikes and other lasting things: the hand-out desk takes them back.':
+    '适合工具、自行车和其他耐用品：由分发处收回。',
+  'For food and other things that get used up.': '适合食物和其他会用完的东西。',
+  'Legally held by': '法定持有人',
+  'No holding body yet': '还没有持有机构',
+  'What was made': '做了什么',
+  'More {item}': '更多{item}',
+  '{n} on the list': '名单上有 {n} 人',
+  'Something new': '新的东西',
+  'It starts its own list.': '它有自己的新名单。',
+  'The {n} people still waiting for {item} move onto this one’s list once it runs out, keeping their place.':
+    '{item}发完后，还在等待的 {n} 人会移到这份名单上，并保留原来的位置。',
+  'Anyone still waiting for {item} when it runs out moves onto this one’s list.':
+    '{item}发完后，还在等待的人会移到这份名单上。',
+  'You were ticked off as having received one. If you didn’t, this keeps you on the list.':
+    '你被勾选为已领取。如果没有领到，这样可以把你留在名单上。',
+  '{name} ticked themselves off. If they didn’t take one, this keeps them on the list.':
+    '{name} 勾选了自己已领取。如果对方没有拿，这样可以把对方留在名单上。',
+  '{n} each': '每人 {n}',
+  'Take what you need, on trust': '凭信任，需要多少拿多少',
+  'Hand-out under way: {title}': '正在分发：{title}',
+  'Next hand-out: {title}, {when}': '下次分发：{title}，{when}',
+  'Last hand-out: {title}, {when}': '上次分发：{title}，{when}',
+  'No hand-out planned yet. Plan one on a stage of the distribution plan.':
+    '还没有安排分发。请在分配计划的某个步骤中安排一次。',
+  'No list and no draw. Borrow, bring it back when you’re done, and say if something breaks.':
+    '没有名单，也不抽签。借走，用完还回来，坏了说一声。',
+  'No list and no draw. Take what you need and leave the rest for others.':
+    '没有名单，也不抽签。需要多少拿多少，其余留给别人。',
+  'on the list': '在名单上',
+  left: '剩余',
+  each: '每人',
+  'You took a role at this hand-out: tick people off as they receive one.':
+    '你在这次分发中担任了角色：请在大家领取时逐一勾选。',
+  'Leave this list': '离开这份名单',
+  'I’d like one': '我想要一份',
+  'You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners.':
+    '领到之前你会一直在名单上。抽签的种子来自所有登记，所以每位成员的应用都会算出同样的结果，没有人能指定中签者。',
+  'You stay on the list until you receive one at a hand-out.':
+    '在分发中领到之前，你会一直在名单上。',
+  'How much did you take?': '你拿了多少？',
+  'How much did {name} take?': '{name} 拿了多少？',
+  'Leave the list?': '离开名单？',
+  'You’ll lose your place. You can join again later, at the back of the list.':
+    '你会失去现在的位置。以后可以重新加入，但要排到名单最后。',
+  'Leave the list': '离开名单',
+  'Say it didn’t happen?': '要说明这没有发生吗？',
+  Dispute: '提出异议',
+  'Add what was made': '添加做出来的东西',
+  'You’re on the list': '你在名单上',
+  'Take what you need': '需要多少拿多少',
+  '{n} more items': { other: '还有 {n} 件物品' },
+  disputed: '有异议',
+  'brought it back': '已归还',
+  'borrowing {n}': '借用 {n}',
+  'took {n}': '拿了 {n}',
+  received: '已领取',
+  'missed out last time · first': '上次没拿到 · 优先',
+  'arrived later · if any left': '后来的 · 有剩余才有',
+  waiting: '等待中',
+  'gets {n}': '得到 {n}',
+  'gets one': '得到一份',
+  'Took it back': '已收回',
+  Undo: '撤销',
+  'Withdraw dispute': '撤回异议',
+  'and {n} more': '以及另外 {n} 项',
+  'You took {n}. Join the list again for the next hand-out.':
+    '你拿了 {n}。想参加下次分发，请重新加入名单。',
+  'You received one. Join the list again for the next.':
+    '你已领取一份。想参加下次，请重新加入名单。',
+  'That tick is disputed, so you stay on the list.': '那次勾选有异议，所以你仍在名单上。',
+  'The draw is when the hand-out starts. Everyone on the list by then is in it.':
+    '分发开始时抽签。到那时在名单上的人都会参加。',
+  'There’s one for you at this hand-out.': '这次分发有你的一份。',
+  'You joined after the start: you get some if any is left.':
+    '你是在开始后加入的：如果有剩余，你就能拿到。',
+  'You joined after the start: {n} up for grabs.': '你是在开始后加入的：还有 {n} 可以领取。',
+  'You joined after the start. Nothing spare yet.': '你是在开始后加入的。暂时还没有剩余。',
+  'Not this time. You stay on the list for the next hand-out.':
+    '这次没有轮到你。你仍在名单上，等待下次分发。',
+  'You’re number {n} on the list.': '你在名单上排第 {n} 位。',
+  'I received one': '我已领取一份',
+};

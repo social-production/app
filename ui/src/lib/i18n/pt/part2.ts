@@ -1,0 +1,166 @@
+import type { Entry } from '../languages.ts';
+
+export const part2: Record<string, Entry> = {
+  'Filter its commons': 'Filtrar os bens comuns dele',
+  'Loading its commons…': 'Carregando os bens comuns dele…',
+  'Nothing here can be requested yet.': 'Ainda não há nada aqui para pedir.',
+  'How many {name}': 'Quantidade de {name}',
+  Item: 'Item',
+  Quantity: 'Quantidade',
+  Storage: 'Guardado',
+  'In use': 'Em uso',
+  'What do you need?': 'Do que você precisa?',
+  'A ladder, a trailer, a hall…': 'Uma escada, um reboque, um salão…',
+  'Looking through the network’s commons…': 'Procurando nos bens comuns da rede…',
+  'Nothing on the network matches yet.': 'Nada na rede corresponde ainda.',
+  'Show my username': 'Mostrar meu nome de usuário',
+  'Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds.':
+    'Desativado: você aparece como “doação privada”. Só {body} pode ver que é você, para reembolsos.',
+  'Share it as a post': 'Compartilhar em uma publicação',
+  'Your followers see the fund, so they can give too.':
+    'Quem segue você vê o fundo e também pode doar.',
+  'Your post': 'Sua publicação',
+  'Pay {amount} to {body}': 'Pagar {amount} para {body}',
+  '{body} hasn’t added payment details yet. Ask its purchasers how to pay.':
+    '{body} ainda não adicionou os dados de pagamento. Pergunte a quem faz as compras como pagar.',
+  'Bank transfer': 'Transferência bancária',
+  Reference: 'Referência',
+  Copied: 'Copiado',
+  Copy: 'Copiar',
+  'Put it on your payment so {body}’s purchasers can match it and the bar moves.':
+    'Coloque isto no seu pagamento, para que quem faz as compras para {body} o identifique e a barra avance.',
+  'Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves.':
+    'Já pagou? Seu código é {code}. Quem faz as compras da entidade o associa ao seu pagamento e faz o registro; aí a barra avança.',
+  'Chip in for {title}!': 'Contribua para {title}!',
+  'Fund · {space}': 'Fundo · {space}',
+  Fund: 'Fundo',
+  'Used up': 'Para consumo',
+  'Lent and brought back': 'Emprestado e devolvido',
+  'kept by {body}': 'guardado por {body}',
+  'ends {date}': 'termina em {date}',
+  'the holding body': 'a entidade titular',
+  card: 'cartão',
+  'its payment page': 'página de pagamento',
+  'bank transfer': 'transferência bancária',
+  'Pay by {ways} on the next step': 'Pague por {ways} no próximo passo',
+  'How to pay on the next step': 'Como pagar aparece no próximo passo',
+  'Couldn’t share it as a post.': 'Não foi possível compartilhar em uma publicação.',
+  Donate: 'Doar',
+  Raised: 'Arrecadado',
+  'Your gift': 'Sua doação',
+  'of {total}': 'de {total}',
+  'yours would make it {n}': 'com a sua, seriam {n}',
+  '{n} to go': 'faltam {n}',
+  Amount: 'Valor',
+  'Other amount': 'Outro valor',
+  'Only {left} is left to raise, so your gift is {left}.':
+    'Só faltam {left} para arrecadar, então sua doação é de {left}.',
+  'The holding body': 'A entidade titular',
+  'Where your money goes': 'Para onde vai seu dinheiro',
+  'Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}.':
+    'Direto para {body}, na conta bancária da própria entidade (com cartão pela Stripe ou por transferência bancária), nunca para a rede. Conta na barra depois de confirmado. Se o fundo não chegar lá até {date}, você recebe tudo de volta. Só pode ser gasto com {title}.',
+  'Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.':
+    'Direto para {body}, na conta bancária da entidade, pela Stripe, nunca para a rede. Conta na barra quando a Stripe confirmar. Se o fundo não chegar lá até {date}, você recebe tudo de volta. Só pode ser gasto com {title}.',
+  'Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.':
+    'Direto para {body}, na conta da própria entidade, nunca para a rede. Conta na barra quando quem faz as compras da entidade registrar. Se o fundo não chegar lá até {date}, você recebe tudo de volta. Só pode ser gasto com {title}.',
+  'Loading…': 'Carregando…',
+  'Donate {amount}': 'Doar {amount}',
+  Stage: 'Etapa',
+  Lend: 'Empréstimo',
+  'Record a payment or refund': 'Registrar pagamento ou reembolso',
+  'Record a payment': 'Registrar pagamento',
+  'Getting it there': 'Como vai chegar lá',
+  'Once it passes, ask a delivery service from its Services page.':
+    'Quando for aprovado, peça a um serviço de entrega na página de Serviços dele.',
+  'Next you start a fund for the delivery, so people can chip in.':
+    'Em seguida, você abre um fundo para a entrega, para que as pessoas possam contribuir.',
+  'A member': 'Um membro',
+  photo: 'foto',
+  'Hand-over photo': 'Foto da entrega',
+  '{n}% support': '{n}% de apoio',
+  '{n} votes': '{n} votos',
+  '{n} of {q} votes · needs 66%': '{n} de {q} votos · precisa de 66%',
+  'Your vote on {name}': 'Seu voto sobre {name}',
+  Support: 'A favor',
+  Oppose: 'Contra',
+  Type: 'Tipo',
+  'Managed by': 'Gestão',
+  'Legal holder': 'Titular legal',
+  'Frozen holder': 'Titular congelada',
+  'Still out past its return date': 'Ainda fora após a data de devolução',
+  '{name}: due back {date} ({days} days late)':
+    '{name}: devolução prevista para {date} ({days} dias de atraso)',
+  'A commons item': 'Um item dos bens comuns',
+  'You can still ask. The lenders will see this while they vote.':
+    'Você ainda pode pedir. Quem empresta verá isto ao votar.',
+  'How people pay it': 'Como as pessoas pagam',
+  'Add any you have. Donate shows each one, and money goes straight to your own account.':
+    'Adicione as que você tiver. A tela de doação mostra cada uma, e o dinheiro vai direto para a sua própria conta.',
+  'Stripe payment link': 'Link de pagamento da Stripe',
+  'In Stripe: Payment Links › New › “Let customers choose what to pay”.':
+    'Na Stripe: Payment Links › New › “Let customers choose what to pay”.',
+  'PayPal link': 'Link do PayPal',
+  'Another payment page': 'Outra página de pagamento',
+  'Bank details': 'Dados bancários',
+  'Account name, BSB and account number (or IBAN)':
+    'Nome do titular, BSB e número da conta (ou IBAN)',
+  'used up': 'para consumo',
+  lend: 'empréstimo',
+  'for a person': 'para uma pessoa',
+  '{n} overdue item(s) elsewhere: a flag, not a block':
+    '{n} item(ns) em atraso em outro lugar: é um aviso, não um bloqueio',
+  'Hand-over': 'Entrega',
+  Vote: 'Votar',
+  '{n} d': '{n} d',
+  'Handed over': 'Entregue',
+  Agreed: 'Combinado',
+  Approved: 'Aprovada',
+  'Short of support': 'Apoio insuficiente',
+  'Network vote': 'Voto da rede',
+  Frozen: 'Congelada',
+  'Approved holding body': 'Entidade titular aprovada',
+  'Withdraw your candidacy?': 'Retirar sua candidatura?',
+  "You'll leave the candidates list. You can volunteer again later.":
+    'Você sai da lista de candidaturas. Pode se candidatar de novo depois.',
+  Withdraw: 'Retirar',
+  'Step down as moderator?': 'Deixar a moderação?',
+  "You'll leave the board straight away. To come back, volunteer again.":
+    'Você sai do grupo na hora. Para voltar, candidate-se de novo.',
+  'Step down': 'Deixar a moderação',
+  "Nobody has been active in the last 7 days, so you'll be seated straight away. Once people are active, your seat needs their votes. Moderators merge approved changes on platform software projects.":
+    'Ninguém esteve ativo nos últimos 7 dias, então você assume a vaga na hora. Quando houver pessoas ativas, sua vaga vai precisar dos votos delas. A moderação faz o merge das mudanças aprovadas nos projetos de software da plataforma.',
+  "You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.":
+    {
+      one: 'Seu nome entra na lista de candidaturas. Quando {n} pessoa tiver votado e pelo menos 66% disserem sim, você assume a vaga e pode fazer o merge das mudanças aprovadas nos projetos de software da plataforma.',
+      other:
+        'Seu nome entra na lista de candidaturas. Quando {n} pessoas tiverem votado e pelo menos 66% disserem sim, você assume a vaga e pode fazer o merge das mudanças aprovadas nos projetos de software da plataforma.',
+    },
+  'Volunteer as moderator?': 'Candidatar-se à moderação?',
+  'You can step down any time.': 'Você pode sair quando quiser.',
+  Volunteer: 'Candidatar-se',
+  'Working…': 'Processando…',
+  'Anyone can put themselves forward.': 'Qualquer pessoa pode se candidatar.',
+  'Members vote': 'Os membros votam',
+  'Every Full member can vote yes or no on each person, and change it any time.':
+    'Cada membro pleno pode votar sim ou não em cada pessoa e mudar o voto quando quiser.',
+  'A seat': 'Uma vaga',
+  'Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away.':
+    'Votos suficientes (calculados pelas pessoas ativas nos últimos 7 dias) e pelo menos 66% de sim. Se ninguém esteve ativo nos últimos 7 dias, quem se candidata assume a vaga na hora.',
+  "A week's grace": 'Uma semana de tolerância',
+  'If votes fall short but stay mostly yes, a seat lasts a week before it is lost.':
+    'Se faltarem votos, mas a maioria continuar no sim, a vaga dura uma semana antes de ser perdida.',
+  'What moderators do': 'O que a moderação faz',
+  "Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.":
+    'Faz o merge das mudanças que os membros aprovaram nos projetos de software da plataforma. Nada mais: não decide sozinha e não pode bloquear nada.',
+  'How moderators work': 'Como funciona a moderação',
+  You: 'Você',
+  Founder: 'Fundador(a)',
+  '{yes} yes · {no} no': '{yes} sim · {no} não',
+  'Yes to {name} · {n}': 'Sim para {name} · {n}',
+  'No to {name} · {n}': 'Não para {name} · {n}',
+  'the people active in the last 7 days': 'as pessoas ativas nos últimos 7 dias',
+  'the {n} people active in the last 7 days': {
+    one: 'a {n} pessoa ativa nos últimos 7 dias',
+    other: 'as {n} pessoas ativas nos últimos 7 dias',
+  },
+};

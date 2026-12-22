@@ -16,6 +16,14 @@
 
   /** web's Appearance section: language, type size, theme, accent colour and font, kept on this
    * device, and the Display timezone (ADR 0114 for the language). */
+  const colorNames: Record<string, string> = {
+    green: t('Green'),
+    blue: t('Blue'),
+    purple: t('Purple'),
+    orange: t('Orange'),
+    pink: t('Pink'),
+    teal: t('Teal'),
+  };
   const ACCENT_SWATCHES: Record<string, string> = {
     green: '#2f8a57',
     blue: '#2563eb',
@@ -41,7 +49,6 @@
     { value: 'larger', label: t('Larger') },
     { value: 'largest', label: t('Largest') },
   ];
-  const title = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 </script>
 
 <section class="settings-section" id="settings-appearance">
@@ -74,7 +81,7 @@
       value={appearance.accent}
       options={ACCENT_COLORS.map((a) => ({
         value: a,
-        label: title(a),
+        label: colorNames[a] ?? a,
         swatch: ACCENT_SWATCHES[a] ?? '',
       }))}
       onChange={(accent) => setAppearance({ accent })}

@@ -43,9 +43,15 @@ const HARMLESS = new Set([
   'glance',
 ]);
 
+<<<<<<< HEAD
 /** Reads by their name, which don't need the second forgetting after a write. A write must
  * never match; a read that doesn't only costs a repeated answer. */
 const READS = /^(get|list|my|peer|is|has)_|^(summary|pins)$/;
+=======
+/** Whether `fn` only reads: what a background task may be made to wait for. */
+export const isRead = (fn: string): boolean =>
+  fn in KEEP_MS || HARMLESS.has(fn) || fn === 'summary';
+>>>>>>> origin/main
 
 interface Kept {
   at: number;

@@ -25,7 +25,9 @@
     /></svg
   >
   <span>{t('Direct use only: nothing here is sold')}</span>
-  <button type="button" aria-haspopup="dialog" onclick={() => (open = true)}>{t('Read')}</button>
+  <button type="button" aria-haspopup="dialog" onclick={() => (open = true)}
+    >{t('Read [action]')}</button
+  >
 </aside>
 
 <OverlaySheet

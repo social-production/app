@@ -149,7 +149,7 @@
           <p class="empty-card">{t('No decisions yet.')}</p>
         {/if}
         {#if gov.open.length > 0}
-          <h3 class="decisions-head">{t('Open')}</h3>
+          <h3 class="decisions-head">{t('Open [state]')}</h3>
           {#each gov.open as item (item.id)}
             <ScopeDecisionCard
               {item}

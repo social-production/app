@@ -1,4 +1,4 @@
-import { msg, t } from '#lib/i18n/index.ts';
+import { locale, msg, t } from '#lib/i18n/index.ts';
 import type { HandOverStep } from './handOver.ts';
 
 /**
@@ -148,7 +148,7 @@ export const LIVE_STAGES = ['proposed', 'raising', 'buying', 'check_receipt'];
 /** "$288" from 28800 cents in AUD. */
 export function money(cents: number, currency: string): string {
   try {
-    return new Intl.NumberFormat(undefined, {
+    return new Intl.NumberFormat(locale(), {
       style: 'currency',
       currency,
       maximumFractionDigits: cents % 100 === 0 ? 0 : 2,

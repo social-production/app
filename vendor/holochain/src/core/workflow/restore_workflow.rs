@@ -101,6 +101,31 @@ pub(crate) async fn restore_workflow(
     }
 }
 
+/// Social Production patch (ADR 0092): the head up to which a restore would bring `agent`'s chain
+/// back now, or `None` while it would not finish. One attempt of [`restore_workflow`]'s own two
+/// steps, asked of other nodes only, with nothing written. An agent named in a warrant counts as
+/// not restorable, since a validated one ends a restore for good.
+pub(crate) async fn restorable_head(
+    cascade: &CascadeImpl,
+    agent: &AgentPubKey,
+    quorum: u8,
+) -> WorkflowResult<Option<ActionHash>> {
+    let (outcome, warrants) = agent_activity::acquire_responses(cascade, agent, quorum).await?;
+    let AcquireOutcome::Agreed {
+        head_seq,
+        head_hash,
+        records,
+    } = outcome
+    else {
+        return Ok(None);
+    };
+    let whole = matches!(
+        chain_reconstruction::reconstruct_chain(records, head_seq, &head_hash),
+        ReconstructionOutcome::Complete(_)
+    );
+    Ok((whole && warrants.is_empty()).then_some(head_hash))
+}
+
 #[cfg(test)]
 mod tests {
     use std::sync::atomic::{AtomicUsize, Ordering};
