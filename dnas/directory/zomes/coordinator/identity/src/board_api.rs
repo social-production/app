@@ -85,3 +85,11 @@ pub fn full_standing_before_many(queries: Vec<crate::StandingAt>) -> ExternResul
     let pairs: Vec<_> = queries.into_iter().map(|q| (q.agent, q.at)).collect();
     crate::standing::votes_at_many(&pairs)
 }
+
+/// Each agent's standing history (`standing::histories`): a project page reads it once per
+/// person instead of asking `full_standing_before` once per vote (owner, 2026-12-22: pages
+/// took 14 s).
+#[hdk_extern]
+pub fn standing_histories(agents: Vec<AgentPubKey>) -> ExternResult<Vec<crate::StandingHistory>> {
+    crate::standing::histories(&agents)
+}

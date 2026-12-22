@@ -65,6 +65,14 @@ pub struct StandingAt {
     pub at: Timestamp,
 }
 
+/// What `votes_at` reads about one agent, so a project can answer it for any moment itself:
+/// when the account deactivated, if it did, and when a bot review had it paused (from, until).
+#[derive(Serialize, Deserialize, Debug)]
+pub struct StandingHistory {
+    pub gone: Option<Timestamp>,
+    pub paused: Vec<(i64, Option<i64>)>,
+}
+
 /// Whether the agent's votes count at `at`: not found to be a bot then (ADR 0118). The name
 /// is older than the rule; project cells call it by name.
 #[hdk_extern]

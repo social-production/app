@@ -36,7 +36,7 @@ import { myScopes } from './scopes.ts';
 import { myServiceRequests } from './serviceRequests.ts';
 import { listStock } from './stock.ts';
 import { loadSoftware } from './software.ts';
-import { fewAtATime } from '#lib/domain/fewAtATime.ts';
+import { inBackground } from '#lib/holo/priority.ts';
 
 /** The part of `get_project` the rail reads. */
 interface GlanceWire {
@@ -104,7 +104,7 @@ export async function myActivityRail(): Promise<{
 }> {
   const [me, seeds] = await Promise.all([myAgent(), myProjectSeeds()]);
   const [settled, requests, openHelp, loans] = await Promise.all([
-    fewAtATime(seeds, 4, railProject),
+    Promise.allSettled(seeds.map((seed) => inBackground(() => railProject(seed)))),
     railRequests().catch(() => []),
     scopeHelpRequests().catch(() => []),
     myLoans().catch(() => []),

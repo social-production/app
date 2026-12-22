@@ -35,7 +35,7 @@ import { myAgent, namesOf, viewer } from './people.ts';
 import { myServiceRequests } from './serviceRequests.ts';
 import { listingIdOf, myProjectSeeds } from './projects.ts';
 import { loadSoftware } from './software.ts';
-import { limiter } from '#lib/domain/fewAtATime.ts';
+import { inBackground } from '#lib/holo/priority.ts';
 
 /** The part of `get_project` notifications read. */
 interface GlanceWire {
@@ -63,8 +63,8 @@ export async function myNotifications(
     myProjectSeeds(),
     myChats(),
   ]);
-  // A few spaces at a time, so the bell doesn't crowd out the page you're on.
-  const gate = limiter(4);
+  // A few spaces at a time, after the page you're on (ADR 0161).
+  const gate = inBackground;
   const spaces = [
     ...seeds.map((seed) => gate(() => fromProject(seed, me, name, { planLeads, prs }))),
     ...chats.map((c) => gate(() => fromChat(c.seed, c.at, me, name))),
