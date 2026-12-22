@@ -7,9 +7,7 @@ use hdk::prelude::*;
 use sp_attachment::preview_text;
 use sp_core::chat::preview;
 
-use crate::{
-    anchor, edits, media, own, Before, MessageView, OlderInput, OlderPage, ReplyRef,
-};
+use crate::{anchor, edits, media, own, Before, MessageView, OlderInput, OlderPage, ReplyRef};
 
 /// One record: the local copy first (messages never change once written), then the network.
 pub fn record(hash: &ActionHash) -> ExternResult<Option<Record>> {

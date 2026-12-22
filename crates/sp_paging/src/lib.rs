@@ -154,6 +154,9 @@ mod tests {
     #[test]
     fn an_empty_chat_ends_at_once() {
         assert!(all(&[], 200).is_empty());
-        assert_eq!((size(None), size(Some(0)), size(Some(9_999))), (200, 1, 1_000));
+        assert_eq!(
+            (size(None), size(Some(0)), size(Some(9_999))),
+            (200, 1, 1_000)
+        );
     }
 }

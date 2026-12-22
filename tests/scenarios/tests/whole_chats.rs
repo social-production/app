@@ -81,7 +81,10 @@ where
             limit: Some(limit),
         };
         let page = older(input).await;
-        assert!(page.messages.len() <= limit as usize, "a page keeps its size");
+        assert!(
+            page.messages.len() <= limit as usize,
+            "a page keeps its size"
+        );
         assert_eq!(page.missing, 0, "everything is held here");
         out.splice(0..0, bodies(&page.messages));
         if page.next.is_none() {
@@ -122,7 +125,11 @@ async fn a_private_chat_reads_back_to_its_first_message() {
     await_consistency(&chats).await.expect("consistency");
 
     let newest: Vec<MessageView> = conductors[1].call(&chat(1), "list_messages", ()).await;
-    assert_eq!(bodies(&newest), expected(MANY - 200..MANY), "the newest 200");
+    assert_eq!(
+        bodies(&newest),
+        expected(MANY - 200..MANY),
+        "the newest 200"
+    );
     let input = OlderInput {
         before: Some(oldest_of(&newest)),
         limit: None,
@@ -134,7 +141,10 @@ async fn a_private_chat_reads_back_to_its_first_message() {
     for (who, limit) in [(0, 1_000), (1, 60)] {
         let conductor = &conductors[who];
         let zome = chat(who);
-        let all = whole(limit, |input| conductor.call(&zome, "older_messages", input)).await;
+        let all = whole(limit, |input| {
+            conductor.call(&zome, "older_messages", input)
+        })
+        .await;
         assert_eq!(all, expected(0..MANY), "{limit} a page");
     }
     common::shut_down(conductors).await;
@@ -150,7 +160,11 @@ async fn a_project_chat_reads_back_to_its_first_message() {
     net.settle().await;
 
     let newest: Vec<MessageView> = net.call(1, "discussion", "list_messages", ()).await;
-    assert_eq!(bodies(&newest), expected(MANY - 200..MANY), "the newest 200");
+    assert_eq!(
+        bodies(&newest),
+        expected(MANY - 200..MANY),
+        "the newest 200"
+    );
     let input = OlderInput {
         before: Some(oldest_of(&newest)),
         limit: None,
