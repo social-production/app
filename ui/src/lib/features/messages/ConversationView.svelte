@@ -34,6 +34,7 @@
   } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
+  import { chatFirst } from '#lib/services/priority.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
 
   import type { InboxState } from './inboxState.svelte.ts';
@@ -78,7 +79,7 @@
   // svelte-ignore state_referenced_locally
   const thread = new ChatState(
     {
-      list: () => listChatMessages(seed),
+      list: chatFirst(seed, () => listChatMessages(seed)),
       post: async (body, replyTo, files) => {
         const id = await inTurn(() => postChatMessage(seed, body, replyTo, files));
         const link = `${location.pathname}?conversation=${encodeURIComponent(seed)}`;
