@@ -24,28 +24,67 @@ pub struct Decision {
     pub closed_by: AgentPubKey,
 }
 
-/// Whose votes count (not bots, ADR 0118; not deactivated, ADR 0088), from the directory cell,
-/// asked once per (agent, proposal time), and each agent's deactivation once.
+/// Whose votes count (not bots, ADR 0118; not deactivated, ADR 0088). Each agent's standing
+/// history is read from the directory cell once (`know` reads many in one call), then any
+/// moment is answered here: a page used to ask the directory once per vote (ADR 0161).
 #[derive(Default)]
 pub struct Standing {
-    full: BTreeMap<(AgentPubKey, Timestamp), bool>,
+    known: BTreeMap<AgentPubKey, calls::History>,
+    /// A directory without `standing_histories` (an older coordinator): asked per moment.
+    fallback: BTreeMap<(AgentPubKey, Timestamp), bool>,
     gone: BTreeMap<AgentPubKey, Option<Timestamp>>,
+    old_directory: bool,
 }
 
 impl Standing {
+    /// Read these agents' histories now, in one call (those not known yet).
+    pub fn know(&mut self, agents: impl IntoIterator<Item = AgentPubKey>) -> ExternResult<()> {
+        if self.old_directory {
+            return Ok(());
+        }
+        let missing: Vec<AgentPubKey> = agents
+            .into_iter()
+            .filter(|a| !self.known.contains_key(a))
+            .collect::<std::collections::BTreeSet<_>>()
+            .into_iter()
+            .collect();
+        if missing.is_empty() {
+            return Ok(());
+        }
+        match calls::standing_histories(&missing) {
+            Ok(found) if found.len() == missing.len() => {
+                self.known.extend(missing.into_iter().zip(found));
+            }
+            _ => self.old_directory = true,
+        }
+        Ok(())
+    }
+
     pub fn full(&mut self, agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
+        self.know([agent.clone()])?;
+        if let Some(h) = self.known.get(agent) {
+            let micros = at.as_micros();
+            let paused = h
+                .paused
+                .iter()
+                .any(|(from, to)| *from <= micros && to.is_none_or(|t| micros < t));
+            return Ok(h.gone.is_none_or(|d| d > at) && !paused);
+        }
         let key = (agent.clone(), at);
-        if let Some(full) = self.full.get(&key) {
+        if let Some(full) = self.fallback.get(&key) {
             return Ok(*full);
         }
         let full = calls::full_before(agent, at)?;
-        self.full.insert(key, full);
+        self.fallback.insert(key, full);
         Ok(full)
     }
 
     /// Whether something `agent` wrote at `at` counts: not after it deactivated (ADR 0088).
     pub fn before_leaving(&mut self, agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
-        let since = if let Some(since) = self.gone.get(agent) {
+        self.know([agent.clone()])?;
+        let since = if let Some(h) = self.known.get(agent) {
+            h.gone
+        } else if let Some(since) = self.gone.get(agent) {
             *since
         } else {
             let since = calls::deactivated_since(agent)?;
@@ -86,6 +125,8 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
     } else {
         BTreeMap::new()
     };
+    // Everyone on the roll in one directory call; anyone else (a voter who left) on first use.
+    standing.know(roll.agents())?;
     for proposal in reads::proposals()? {
         let count = count(&proposal, roll)?;
         let Some(outcome) = count.decided.as_ref().filter(|o| o.entry.passed) else {

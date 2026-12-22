@@ -22,11 +22,17 @@ export async function osNotificationsAllowed(): Promise<boolean> {
   return answer === 'granted';
 }
 
-/** Show one notification. Best effort: a refusal changes nothing in the app. Android shows the
- * logo on green beside it (`largeIcon`, native/gen/android res/drawable-nodpi) and the white logo
- * in the status bar (tauri.conf.json's notification icon); desktops use the app's own icon. */
+/** Android's notification looks: the logo on green beside it (`largeIcon`, res/drawable-nodpi)
+ * and the white logo in the status bar, tinted green (res/drawable-*). They're named here, per
+ * notification, because the plugin takes no `plugins.notification` config: a map there stops
+ * the desktop and Android apps from starting (nightly desktop smoke, 19–21 Dec 2026). */
+const ANDROID_LOOK = { icon: 'ic_stat_notify', iconColor: '#5DD691', largeIcon: 'notify_large' };
+
+/** Show one notification. Best effort: a refusal changes nothing in the app. Desktops use the
+ * app's own icon, so they get only the words. */
 export async function osNotify(title: string, body: string): Promise<void> {
+  const android = /Android/i.test(navigator.userAgent);
   await invoke('plugin:notification|notify', {
-    options: { title, body, largeIcon: 'notify_large' },
+    options: { title, body, ...(android ? ANDROID_LOOK : {}) },
   });
 }

@@ -60,6 +60,11 @@ impl Roll {
         })
     }
 
+    /// Everyone who was ever on the roll.
+    pub fn agents(&self) -> Vec<AgentPubKey> {
+        self.spans.iter().map(|s| s.agent.clone()).collect()
+    }
+
     /// A #platform project (ADR 0095, 0109).
     pub fn platform(&self) -> bool {
         self.platform

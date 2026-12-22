@@ -122,6 +122,25 @@ pub fn full_before(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
     decode(response, "identity/full_standing_before")
 }
 
+/// What the directory knows of an agent's standing (its `StandingHistory`).
+#[derive(Deserialize, Debug)]
+pub struct History {
+    pub gone: Option<Timestamp>,
+    pub paused: Vec<(i64, Option<i64>)>,
+}
+
+/// Many agents' standing histories in one call to the caller's directory cell (ADR 0161).
+pub fn standing_histories(agents: &[AgentPubKey]) -> ExternResult<Vec<History>> {
+    let response = call(
+        CallTargetCell::OtherRole("directory".into()),
+        ZomeName::from("identity"),
+        "standing_histories".into(),
+        None,
+        agents.to_vec(),
+    )?;
+    decode(response, "identity/standing_histories")
+}
+
 /// When `agent` deactivated its account, if it did, from the caller's directory cell (ADR 0088).
 pub fn deactivated_since(agent: &AgentPubKey) -> ExternResult<Option<Timestamp>> {
     let response = call(

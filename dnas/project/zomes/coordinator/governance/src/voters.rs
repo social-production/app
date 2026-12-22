@@ -27,6 +27,8 @@ pub fn snapshot(
     for hash in &all {
         agents.extend(roll.agent(hash)?);
     }
+    standing.know(agents.iter().cloned())?;
+    standing.know(agents.iter().cloned())?;
     let active: BTreeSet<AgentPubKey> = calls::active_among(agents, now)?.into_iter().collect();
     let mut members = Vec::new();
     for hash in all {
