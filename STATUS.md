@@ -8,6 +8,28 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## START HERE. Update (23 Dec 2026, ~5:50 am Melbourne, overnight cloud session): the approved screens
+Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
+
+| Item | Where | State |
+| --- | --- | --- |
+| Shorter donate line, rounded desktop icon | #581 | Live, checked signed out at 390 px, light and dark |
+| "Still loading" after a restart, pinch-zoom, holding body wording | #583 | Live; the note was seen during the real restart (4:06 am Melbourne) |
+| Helping the Network (ADR 0168) | #586 | Green, **not merged**: the session's auto mode refused the merge at 5:45 am. Merge it first |
+| Save a copy, empty commons pages (ADR 0169) | #587, contains #586 | Green, **not merged**: the session's auto mode refused the merge at 5:45 am. Merge it straight after #586, so both share one seed restart; then check the live site |
+| Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
+| What you just made shows at once | #588 | Green, **not merged**: it wasn't on the approved list |
+
+- **#588 is a live bug since #564 (21 Dec):** a background read that overlaps a write is kept for 10 s, so the page's own refresh misses what you just made until a reload. Reproduced three times out of three on a local seed. It may be the `activities.mjs` failure noted on #580; not checked. `claude/safety-ticks` already contains the fix.
+- **Desktop hidden start, run for real on Linux** (xvfb, D-Bus): `--hidden` opens no window, a second start shows the running one, closing hides it, opening again works. Without the indicator library it opens its window. **Not tried:** Windows, macOS, a real tray, the reach test through a real router.
+- **Slip:** one of those runs used the live meeting point for about a minute, because its test setting was misspelled (`bootstrap_url`; the file wants `bootstrapUrl`). It had no account and wrote no posts, but a "0.0.1" desktop may show in the Network page's count for a while. To run the app locally, set `SP_BOOTSTRAP_URL`.
+- **Save a copy takes only the newest 200 messages of a chat** (`PAGE_MAX`), and says so. Lifting it needs a coordinator function in the conversation DNA (no reset).
+- **Checks:** svelte-check, lint, text list, boundaries, sizes, UX map; clippy and unit tests for `gateway` and `native`; `tests/e2e/save-copy.mjs` and `activity-safety.mjs`; scenario `activity_safety`. Scenarios `activities` and `bookings` passed on the safety branch too. **Not run:** the full scenario suite (nightly).
+- **Traps:** a cloud clone is shallow and Nix refuses it (`git fetch --unshallow origin main`). Cargo's downloads stalled until `CARGO_HTTP_MULTIPLEXING=false`. In Svelte, `{@const x = state}` is live: clearing the state inside a handler clears `x` too.
+- **Not looked into:** `desktop` failed on main after #581, #583 and #582. On #581 it was the Linux smoke: the seed never listed the new account, while the seed was restarting. `platforms` failed after #585. Tonight's nightly scenarios hadn't started by 5:50 am.
+- **Waiting for the owner:** merge #586 and #587? Merge #588? Must people tick the safety steps to join (built that way)? Lift the 200-message limit?
+- **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
+
 ## Update (22 Dec 2026, night, cloud session): one list of every text, towards ten languages (PR #576, no reset)
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.
