@@ -149,11 +149,11 @@ try {
   await goto('/settings');
   const key = await until('the agent key', `return document.querySelector('#settings-account .key')?.innerText`);
   // ADR 0091: the app picked Railway's bootstrap from its list (the first, and it is up).
-  // The "In use" row shows the bootstrap server's host (its full address is in the row's sheet).
+  // Advanced (folded) shows the bootstrap server's host.
   // The servers live on the Network page's Help tab (ADR 0132).
   await goto('/network');
   await until('the Help tab', `const tab = [...document.querySelectorAll('.segmented button')].find((b) => b.innerText.trim() === 'Help'); tab?.click(); return tab ? true : null`);
-  const server = await until('the network section', `return document.querySelector('#network-servers .set-row-value')?.innerText`);
+  const server = await until('the network section', `return document.querySelector('#network-servers .net-address')?.textContent`);
   if (!server.includes('railway.app')) throw new Error(`booted with ${server}, not Railway's bootstrap`);
   log(`network: ${server}`);
   await goto('/profile');

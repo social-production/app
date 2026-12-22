@@ -12,6 +12,7 @@ mod map;
 mod maps;
 pub mod passkey;
 pub mod public;
+mod reach;
 mod region;
 pub mod retire;
 pub mod session;
@@ -42,6 +43,8 @@ pub struct AppState {
     pub signin_limit: Arc<SignupLimit>,
     /// Guest reads (`/public/read`) per IP per day.
     pub read_limit: Arc<SignupLimit>,
+    /// Reach tests (`/reach`) per IP per day.
+    pub reach_limit: Arc<SignupLimit>,
     /// Web Push to the browsers of hosted agents (ADR 0108).
     pub pusher: Arc<::push::Pusher>,
     /// Whose signals the seed node hears for push (ADR 0108).
@@ -85,6 +88,7 @@ pub fn router(state: AppState) -> Router {
         .route("/index/region", get(region::region))
         .route("/index/network", get(index::network))
         .route("/public/read", post(public::read))
+        .route("/reach", post(reach::reach))
         .route("/locations/search", get(locations::search))
         .route("/locations/reverse", get(locations::reverse))
         .route("/locations/ip-hint", get(locations::ip_hint))

@@ -6,7 +6,7 @@
 use std::path::{Path, PathBuf};
 
 use archive::Calls;
-use holochain::prelude::ActionHash;
+use holochain::prelude::{ActionHash, AgentPubKey};
 use serde::Serialize;
 use tauri::{AppHandle, Manager};
 use tauri_plugin_hc::HolochainExt;
@@ -39,15 +39,47 @@ pub struct RelayState {
     keys: bool,
     /// It can relay at all: desktops only.
     possible: bool,
+    /// Where members stand on it: "pending", "approved", "grace" or "frozen"; `None` before
+    /// it applied (or while the network can't say).
+    standing: Option<String>,
+}
+
+#[derive(serde::Deserialize, Debug)]
+struct Listed {
+    agent: AgentPubKey,
+    standing: String,
 }
 
 #[tauri::command]
-pub fn push_relay_state(app: AppHandle) -> Result<RelayState, String> {
+pub async fn push_relay_state(app: AppHandle) -> Result<RelayState, String> {
     let keys = keys_path(&data_dir(&app)?).exists();
+    let standing = if cfg!(desktop) {
+        Box::pin(standing(&app))
+            .await
+            .inspect_err(|e| log::warn!("push relay standing: {e:#}"))
+            .ok()
+            .flatten()
+    } else {
+        None
+    };
     Ok(RelayState {
         keys,
         possible: cfg!(desktop),
+        standing,
     })
+}
+
+/// This desktop's newest application in the directory's list (its archivist is the relay).
+async fn standing(app: &AppHandle) -> anyhow::Result<Option<String>> {
+    let runtime = app.holochain()?.try_runtime()?;
+    let Some((calls, cells)) = Box::pin(crate::archivist::existing(&runtime)).await? else {
+        return Ok(None);
+    };
+    let all: Vec<Listed> = calls
+        .call(&cells.directory, "relays", "list_relays", ())
+        .await?;
+    let mine = all.into_iter().find(|r| r.agent == calls.agent);
+    Ok(mine.map(|r| r.standing))
 }
 
 /// Save the keys the operator was given (JSON: `{ fcm, apns }`); used from the next start.

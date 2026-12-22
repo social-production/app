@@ -6,6 +6,8 @@
 
 import type { AppWebsocket } from '@holochain/client';
 
+import { homeGateway } from './nodes.ts';
+
 export interface NetworkServer {
   bootstrap: string;
   relay: string;
@@ -17,6 +19,8 @@ export interface NetworkServers {
   shipped: NetworkServer[];
   /** Set by `SP_BOOTSTRAP_URL` (local dev, CI): Settings can't change it. */
   fixed: boolean;
+  /** The one in use answered when the app started. */
+  answered: boolean;
 }
 
 interface TauriWindow {
@@ -76,6 +80,26 @@ export function helpNetworkState(): Promise<HelpState | null> {
 /** Save the choice and restart the app to apply it. */
 export async function setHelpNetwork(settings: HelpSettings): Promise<void> {
   await invoke<null>('set_help_network', { settings });
+}
+
+/** What a test from outside found: reached, not reached, the port is taken here, or nobody
+ * outside could test. */
+export type Reach = 'yes' | 'no' | 'port_busy' | 'no_tester';
+
+/** Ask a gateway to reach this computer at `address` (ADR 0168), before it's announced. */
+export function testReach(port: number, address: string): Promise<Reach> {
+  const gateway = homeGateway();
+  if (!gateway) return Promise.resolve('no_tester');
+  return invoke<Reach>('test_reach', { gateway, port, address });
+}
+
+/** Whether the app opens with the computer; null where it can't (phones, browsers). */
+export function startsWithComputer(): Promise<boolean | null> {
+  return invoke<boolean | null>('start_with_computer').catch(() => null);
+}
+
+export async function setStartsWithComputer(on: boolean): Promise<void> {
+  await invoke<null>('set_start_with_computer', { on });
 }
 
 interface Announced {
@@ -141,6 +165,8 @@ export async function installUpdate(): Promise<void> {
 export interface PushRelayState {
   keys: boolean;
   possible: boolean;
+  /** Where members stand on it; null before it applied. */
+  standing: 'pending' | 'approved' | 'grace' | 'frozen' | null;
 }
 
 /** Null outside the desktop app. */

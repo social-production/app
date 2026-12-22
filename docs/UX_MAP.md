@@ -513,6 +513,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/network/`
 
+- `HelpCard.svelte`: One way to help (drawing "Helping the network"):
 - `NetworkOverview.svelte`: The Network page's Network tab (ADR 0132; owner's mockup, 2026-12-02):
 
 #### `ui/src/lib/components/overlay/`
@@ -677,12 +678,14 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/network/`
 
+- `AdvancedServers.svelte`: Desktop only, folded away (ADR 0091, 0168):
 - `DeviceStorageCard.svelte`: The Network page's This device tab (mockup B, ADR 0132; ADR 0037's Storage setting):
-- `HelpNetwork.svelte`: Desktop only (ADR 0094): run a bootstrap server others can reach, and announce it in the directory, so people can still find each other if the built-…
+- `HelpTab.svelte`: Network › Help, desktop only (approved drawing, 23 Dec 2026; ADR 0168):
+- `MeetingPointSheet.svelte`: Become a meeting point (ADR 0094's bootstrap server, ADR 0168):
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
-- `NetworkServers.svelte`: Desktop only (ADR 0091): which bootstrap/relay server this node uses, and a field to add one (a community copy, docs/RUN-A-BOOTSTRAP.md). Saving rest…
-- `PushRelayApply.svelte`: Network › Help, desktop only (ADR 0150): offer this always-on computer as a push relay. Applying puts it to the network's vote; once approved, its op…
 - `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
+- `StartSwitch.svelte`: Network › This device, desktop only (ADR 0168):
+- `WakePhonesSheet.svelte`: Offer this computer to wake people's phones (a push relay, ADR 0150).
 
 #### `ui/src/lib/features/notifications/`
 
@@ -985,6 +988,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
 - `help.css`: A request's page as drawn (Invites, Help Requests and Software Screens, 2):
+- `helping.css`: Network › Help and its popups (approved drawing "Helping the network", 23 Dec 2026).
 - `index.css`: The UX pass's styles (docs/plans/UX.md), loaded by AppShell after the ported styles.
 - `invites.css`: Invites as drawn (Invites, Help Requests and Software Screens, 1):
 - `item.css`: A post or thread page's own item (ADR 0100):

@@ -66,12 +66,16 @@ export {
   saveNetworkServer,
   setDeviceStorage,
   setHelpNetwork,
+  setStartsWithComputer,
+  startsWithComputer,
+  testReach,
   type DeviceStorage,
   type HelpSettings,
   type HelpState,
   type NetworkServer,
   type NetworkServers,
   type PushRelayState,
+  type Reach,
   type UpdateState,
 } from './servers.ts';
 export { acceptSignals, onSignal, sendSignal } from './signals.ts';
