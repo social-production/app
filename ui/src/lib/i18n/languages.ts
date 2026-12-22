@@ -1,8 +1,7 @@
-import { ru } from './ru.ts';
-
 /**
  * The languages the app speaks (ADR 0114). To add one: a catalogue like `ru.ts` (English text
- * → that language), then a line here. The picker, the first-open guess and dates follow.
+ * → that language, exported under its code), a line here, and its code in `app.html`, which
+ * picks the language and loads only its words (ADR 0166; `scripts/strings.mjs` checks they match).
  */
 
 /** A plural entry: Intl.PluralRules' categories for the language (Russian: one, few, many). */
@@ -14,13 +13,13 @@ export interface LanguageInfo {
   value: string;
   /** The language's own name, so people can find theirs whatever is showing. */
   label: string;
-  /** For dates and numbers. */
+  /** For dates and numbers, when the device's own locale is another language's. */
   locale: string;
-  /** English text → this language; English has none. */
-  catalogue: Record<string, Entry> | null;
+  /** Reads right to left. */
+  rtl?: boolean;
 }
 
 export const LANGUAGES: LanguageInfo[] = [
-  { value: 'en', label: 'English', locale: 'en-AU', catalogue: null },
-  { value: 'ru', label: 'Русский', locale: 'ru-RU', catalogue: ru },
+  { value: 'en', label: 'English', locale: 'en-AU' },
+  { value: 'ru', label: 'Русский', locale: 'ru-RU' },
 ];

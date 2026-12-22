@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { locale, t } from '#lib/i18n/index.ts';
   import type { LoanItem } from '#lib/domain/loans.ts';
 
   /** A borrower's loans still out past their return date: a flag the lenders see, never a block. */
@@ -14,7 +14,7 @@
         <li>
           {t('{name}: due back {date} ({days} days late)', {
             name: f.assetName || t('A commons item'),
-            date: f.until ? new Date(f.until).toLocaleDateString() : '',
+            date: f.until ? new Date(f.until).toLocaleDateString(locale()) : '',
             days: f.daysOverdue,
           })}
         </li>

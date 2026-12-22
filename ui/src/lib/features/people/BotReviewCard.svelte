@@ -39,7 +39,9 @@
     </div>
     <div class="bot-review-tally" aria-label={t('Votes')}>
       <div class="bot-review-bar">
-        <i style={`width: ${botShare}%`}></i><span style={`left: ${APPROVAL_PERCENT}%`}></span>
+        <i style={`width: ${botShare}%`}></i><span
+          style={`inset-inline-start: ${APPROVAL_PERCENT}%`}
+        ></span>
       </div>
       <div class="bot-review-line">
         <span

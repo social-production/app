@@ -58,7 +58,7 @@
       </span>
       <span class="comment-quote-copy">
         <small
-          >{scope ? `${scope} · ` : ''}{spaceKind(comment.space.mode)}{#if chat}
+          >{scope ? `${scope} · ` : ''}{t(spaceKind(comment.space.mode))}{#if chat}
             <span class="comment-chat-tag"><ToolbarIcon name="message" />{t('Chat')}</span
             >{/if}</small
         >

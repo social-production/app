@@ -62,12 +62,17 @@
       month: 'long',
       timeZone: 'UTC',
     });
-  const titleOf = (iso: string): string =>
+  const monthName = (iso: string, month: 'long' | 'short'): string =>
     new Date(`${iso}T12:00:00Z`).toLocaleDateString(locale(), {
-      month: 'long',
+      month,
       year: 'numeric',
       timeZone: 'UTC',
     });
+  /** "December 2026"; the short name where the full one is too long for a phone's row. */
+  const titleOf = (iso: string): string => {
+    const full = monthName(iso, 'long');
+    return full.length > 14 ? monthName(iso, 'short') : full;
+  };
   const monthIso = $derived(`${cal.month[0]}-${String(cal.month[1]).padStart(2, '0')}-15`);
   const area = $derived(readDefaultLocation(me)?.place?.displayLabel || null);
   const dayHeading = $derived(

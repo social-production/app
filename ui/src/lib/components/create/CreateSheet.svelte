@@ -116,7 +116,7 @@
         aria-disabled={blocked}
         disabled={p.submitting}
         onclick={advance}
-        >{p.submitting ? (p.submittingLabel ?? t('Posting...')) : t('Post')}</button
+        >{p.submitting ? (p.submittingLabel ?? t('Posting...')) : t('Post [action]')}</button
       >
     {/if}
   {/snippet}

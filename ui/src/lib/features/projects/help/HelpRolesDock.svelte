@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { locale, t } from '#lib/i18n/index.ts';
   import SignalStrip from '#lib/components/cards/SignalStrip.svelte';
   import StanceChip from '#lib/components/StanceChip.svelte';
   import DetailActionDock from '#lib/components/DetailActionDock.svelte';
@@ -74,7 +74,7 @@
       <span
         >{past
           ? t('Past · {date}', {
-              date: new Date((help.activity?.endsAt ?? 0) / 1000).toLocaleDateString(),
+              date: new Date((help.activity?.endsAt ?? 0) / 1000).toLocaleDateString(locale()),
             })
           : t('{n} of {total} filled', { n: filled, total: roles.length })}</span
       >

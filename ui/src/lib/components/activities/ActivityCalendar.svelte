@@ -116,7 +116,7 @@
       type="button"
       onclick={() => shift(-1)}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
         <path
           d="M14.5 6.5 9 12l5.5 5.5"
           fill="none"
@@ -230,7 +230,7 @@
               class={`timeline-item tone-${bar.tone}`}
               class:hovered-activity={hoveredActivity === bar.id}
               class:selected-activity={p.selectedActivity === bar.id}
-              style={`top:${bar.top}%;height:${bar.height}%;left:${bar.left}%;width:${bar.width}%;`}
+              style={`top:${bar.top}%;height:${bar.height}%;inset-inline-start:${bar.left}%;width:${bar.width}%;`}
               type="button"
               aria-label={`${bar.title}, ${bar.label}`}
               title={`${bar.title}, ${bar.label}`}
