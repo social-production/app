@@ -18,13 +18,14 @@ const KEEP_MS: Record<string, number> = {
   // Chat is live: only calls in flight together are shared.
   list_messages: 0,
   read_at: 0,
+  // Asked by every part of the shell as a page loads: five and nine times at once.
+  my_spaces: 0,
+  my_agent: 600_000,
 };
 
 /** Reads that change nothing, so they leave the kept answers alone. */
 const HARMLESS = new Set([
   'inbox',
-  'my_spaces',
-  'my_agent',
   'get_listing',
   'my_signals',
   'post_media',
@@ -45,13 +46,17 @@ const HARMLESS = new Set([
 interface Kept {
   at: number;
   answer: Promise<unknown>;
-  /** A glance's answer (glance.ts): good until then, and only once for live reads. */
+  /** A glance's answer (glance.ts): good until then. */
   until?: number;
 }
 
-/** How long a glance's answers are kept for the reads that follow it. */
-const PRIMED_MS = 10_000;
+/** How long a glance's answer to a live read (chat) is kept: long enough for the background
+ * reads waiting on it, too short for a chat you open to miss a message. */
+const LIVE_PRIMED_MS = 2_000;
 const kept = new Map<string, Map<string, Kept>>();
+
+const nameOf = (fn: string) => fn.slice(fn.indexOf('.') + 1);
+const keyOf = (fn: string, payload: unknown) => `${fn} ${JSON.stringify(payload, bytesAsText)}`;
 
 export async function sharedRead<T>(
   cellKey: string,
@@ -60,7 +65,7 @@ export async function sharedRead<T>(
   payload: unknown,
   call: () => Promise<T>,
 ): Promise<T> {
-  const name = fn.slice(fn.indexOf('.') + 1);
+  const name = nameOf(fn);
   const keep = KEEP_MS[name];
   if (keep === undefined) {
     if (!HARMLESS.has(name)) kept.delete(cellKey);
@@ -68,13 +73,10 @@ export async function sharedRead<T>(
   }
   let reads = kept.get(cellKey);
   if (!reads) kept.set(cellKey, (reads = new Map()));
-  const key = `${fn} ${JSON.stringify(payload, bytesAsText)}`;
+  const key = keyOf(fn, payload);
   const found = reads.get(key);
   if (found?.until !== undefined) {
-    if (Date.now() < found.until) {
-      if (keep === 0) reads.delete(key);
-      return found.answer as Promise<T>;
-    }
+    if (Date.now() < found.until) return found.answer as Promise<T>;
   } else if (found && (found.at === 0 || Date.now() - found.at < keep)) {
     return found.answer as Promise<T>;
   }
@@ -93,6 +95,14 @@ export async function sharedRead<T>(
   return entry.answer as Promise<T>;
 }
 
+/** Whether an answer to `fn` is kept and will be for a moment yet, so a glance can skip it. */
+export function stillKept(cellKey: string, fn: string, payload: unknown): boolean {
+  const found = kept.get(cellKey)?.get(keyOf(fn, payload));
+  if (!found || found.at === 0) return false;
+  const until = found.until ?? found.at + (KEEP_MS[nameOf(fn)] ?? 0);
+  return until - Date.now() > 1_000;
+}
+
 /**
  * Before a glance (glance.ts): returns how to keep its answers, as if each had just been read.
  * If something was written on the cell meanwhile, the answers may predate it and are dropped.
@@ -104,10 +114,10 @@ export function primer(cellKey: string) {
   return (fn: string, payload: unknown, answer: unknown): void => {
     if (kept.get(cellKey) !== mine) return;
     const now = Date.now();
-    mine.set(`${fn} ${JSON.stringify(payload, bytesAsText)}`, {
+    mine.set(keyOf(fn, payload), {
       at: now,
       answer: Promise.resolve(answer),
-      until: now + PRIMED_MS,
+      until: now + (KEEP_MS[nameOf(fn)] || LIVE_PRIMED_MS),
     });
   };
 }
