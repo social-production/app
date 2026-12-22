@@ -88,7 +88,6 @@
 
   // A new message (anyone's) scrolls the log to the bottom, as on web; a poll that brings
   // nothing new leaves the reader where they are. A linked message is shown first instead.
-  // The log shows whole once its newest photos are in, then goes to the link or the end.
   const first = warmFirst(
     () => p.lines,
     () => p.fileUrl,

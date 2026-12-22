@@ -13,12 +13,8 @@
   import type { PublicChat } from '#lib/domain/messages.ts';
   import type { Person } from '#lib/domain/people.ts';
   import { projectAttachmentBlob } from '#lib/services/attachments.ts';
-  import {
-    deleteMessage,
-    listMessages,
-    olderProjectMessages,
-    postMessage,
-  } from '#lib/services/chat.ts';
+  import { deleteMessage, listMessages, postMessage } from '#lib/services/chat.ts';
+  import { olderProjectMessages } from '#lib/services/olderMessages.ts';
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';

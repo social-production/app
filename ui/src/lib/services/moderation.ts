@@ -7,7 +7,8 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
-import { inGroups, queued } from './chat.ts';
+import { queued } from './chat.ts';
+import { inGroups } from './olderMessages.ts';
 import { cellFor, type ProjectRef } from './projects.ts';
 
 /**

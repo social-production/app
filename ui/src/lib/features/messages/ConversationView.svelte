@@ -28,12 +28,12 @@
     editChatMessage,
     listChatMessages,
     markChatRead,
-    olderChatMessages,
     mentionPool,
     pinChatMessage,
     postChatMessage,
   } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
+  import { olderChatMessages } from '#lib/services/olderMessages.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
   import { chatFirst } from '#lib/services/priority.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';

@@ -55,6 +55,7 @@ pub(crate) fn decode(record: &Record) -> ExternResult<Option<ChatMessage>> {
 }
 
 type Place = sp_paging::Place<ActionHash>;
+type Stretch = sp_paging::Page<ActionHash, (Record, ChatMessage)>;
 
 /// One page, oldest first, each message with its newest edit (ADR 0151). Deleted ones are gone
 /// with their link. A space's photos and edits (`media`, `title`, `edit…`) are not among them.
@@ -107,7 +108,7 @@ fn stretch(
     before: Option<&Place>,
     deleted: &BTreeSet<ActionHash>,
     count: usize,
-) -> ExternResult<(sp_paging::Page<ActionHash, (Record, ChatMessage)>, u32)> {
+) -> ExternResult<(Stretch, u32)> {
     let photos = own::not_comments()?;
     let own: BTreeMap<ActionHash, Record> = own::messages()?
         .into_iter()

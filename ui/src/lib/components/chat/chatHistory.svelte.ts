@@ -1,6 +1,7 @@
 import type { ChatAttachment, ChatMessage, ChatPlace, OlderMessages } from '#lib/domain/chat.ts';
 
 import { warmPhotos } from './chatWarm.svelte.ts';
+import { lookup } from './lookup.ts';
 
 /** A newest page shorter than this is the whole chat (a full one is 200, less a few). */
 const MAYBE_MORE = 150;
@@ -46,7 +47,7 @@ export class ChatHistory {
       this.more = false;
       return newest;
     }
-    const ids = new Set(newest.map((m) => m.id));
+    const ids = lookup(newest.map((m) => m.id));
     // Away for more than a page of new messages: start again from here, or some would be
     // missing in between.
     if (shown.length > 0 && !shown.some((m) => ids.has(m.id))) this.restart();
@@ -86,7 +87,7 @@ export class ChatHistory {
         page.messages.flatMap((m) => m.attachments ?? []),
       );
       if (round !== this.round) return;
-      const ids = new Set(this.chat.messages.map((m) => m.id));
+      const ids = lookup(this.chat.messages.map((m) => m.id));
       this.next = page.next;
       this.more = page.next !== null;
       this.missing += page.missing;

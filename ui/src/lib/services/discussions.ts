@@ -15,15 +15,8 @@ import {
 import { callCell, hashToString, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
 import { projectAttachmentBlob, uploadProjectFiles } from './attachments.ts';
-import {
-  allBefore,
-  inGroups,
-  listMessages,
-  olderProjectMessages,
-  postMessage,
-  queued,
-  type AttachmentWire,
-} from './chat.ts';
+import { listMessages, postMessage, queued, type AttachmentWire } from './chat.ts';
+import { allBefore, inGroups, olderProjectMessages } from './olderMessages.ts';
 import { getMessageModeration } from './moderation.ts';
 import { sendNewChat } from './messages.ts';
 import { cellFor, createProject } from './projects.ts';

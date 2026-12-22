@@ -6,12 +6,8 @@
   import { ChatState } from '#lib/components/chat/chatState.svelte.ts';
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import { projectAttachmentBlob } from '#lib/services/attachments.ts';
-  import {
-    deleteMessage,
-    listMessages,
-    olderProjectMessages,
-    postMessage,
-  } from '#lib/services/chat.ts';
+  import { deleteMessage, listMessages, postMessage } from '#lib/services/chat.ts';
+  import { olderProjectMessages } from '#lib/services/olderMessages.ts';
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { getMessageModeration, reportMessage, voteOnReport } from '#lib/services/moderation.ts';

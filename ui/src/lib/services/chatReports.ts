@@ -7,8 +7,8 @@ import {
   type ActionHash,
 } from '#lib/holo/index.ts';
 
-import { inGroups } from './chat.ts';
 import { toModeration, type ModerationWire } from './moderation.ts';
+import { inGroups } from './olderMessages.ts';
 
 /**
  * Reports on direct and group chat messages (ADR 0075, web's `message` target): the

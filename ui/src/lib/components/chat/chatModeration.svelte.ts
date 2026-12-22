@@ -1,5 +1,7 @@
 import type { Moderation, ReportReason } from '#lib/domain/moderation.ts';
 
+import { lookup } from './lookup.ts';
+
 /** The report calls of one chat: a space's (the project DNA's discussion zome) or a direct or
  * group chat's (the conversation DNA, ADR 0075). */
 export interface ChatReportCalls {
@@ -29,11 +31,11 @@ export class ChatModeration {
     const same = !!known && ids.length === known.length && ids.every((id, i) => id === known[i]);
     if (same && !force) return;
     this.ids = ids;
-    const before = new Set(known);
+    const before = lookup(known ?? []);
     const wanted = ids.filter((id, i) => i >= ids.length - NEWEST || !before.has(id));
     try {
       const read = wanted.length ? await this.calls.read(wanted) : {};
-      const again = new Set(wanted);
+      const again = lookup(wanted);
       const kept = Object.entries(this.byId).filter(([id]) => !again.has(id));
       this.byId = { ...Object.fromEntries(kept), ...read };
     } catch {
