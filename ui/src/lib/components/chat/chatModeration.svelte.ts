@@ -8,6 +8,9 @@ export interface ChatReportCalls {
   vote: (report: string, yes: boolean) => Promise<Moderation>;
 }
 
+/** How many of the newest messages' reports are read again every time. */
+const NEWEST = 200;
+
 /**
  * Reports on a chat's messages (ADR 0071 part b, ADR 0075; web's comment and message
  * reports): which of the chat's messages are reported, read when new messages arrive and
@@ -19,14 +22,20 @@ export class ChatModeration {
 
   constructor(private readonly calls: ChatReportCalls) {}
 
-  /** Read the reports when the messages changed (or `force`, the 30 s re-read). */
+  /** Read the reports when the messages changed (or `force`, the 30 s re-read). Of a long chat
+   * read far back, only the newest are read again; older ones once, as they arrive. */
   async refresh(ids: string[], force = false): Promise<void> {
     const known = this.ids;
     const same = !!known && ids.length === known.length && ids.every((id, i) => id === known[i]);
     if (same && !force) return;
     this.ids = ids;
+    const before = new Set(known);
+    const wanted = ids.filter((id, i) => i >= ids.length - NEWEST || !before.has(id));
     try {
-      this.byId = ids.length === 0 ? {} : await this.calls.read(ids);
+      const read = wanted.length ? await this.calls.read(wanted) : {};
+      const again = new Set(wanted);
+      const kept = Object.entries(this.byId).filter(([id]) => !again.has(id));
+      this.byId = { ...Object.fromEntries(kept), ...read };
     } catch {
       // Unreadable reports leave the bubbles as they are until the next read.
     }

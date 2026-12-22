@@ -1097,6 +1097,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Loading |  | ar bn es fr hi id pt ru zh | components/loading/LoadingLine.svelte |
 | Loading history… |  | ar bn es fr hi id pt zh | components/governance/HistoryTab.svelte |
 | Loading its commons… |  | ar bn es fr hi id pt ru zh | components/assets/AssetPicker.svelte |
+| Loading older messages… |  |  | components/chat/ChatTop.svelte |
 | Loading open votes… |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksOnMap.svelte |
 | Loading your plans… The first time can take a minute. |  | ar bn es fr hi id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
 | Loading… |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
@@ -1488,6 +1489,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Off-schedule requests can ask for a time that is not already listed. |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Off: a notification only says something is new, so your lock screen stays private. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds. | `{body}` | ar bn es fr hi id pt zh | components/assets/DonateExtras.svelte |
+| Older messages |  |  | components/chat/ChatTop.svelte |
+| Older messages didn't load. |  |  | components/chat/ChatTop.svelte |
 | Oldest |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Oldest first |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
 | On |  | ar bn es fr hi id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpNetwork.svelte |
@@ -2428,6 +2431,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks. |  | ar bn es fr hi id pt zh | features/about/aboutContent.ts |
 | This is how it will look in the feed. |  | ar bn es fr hi id pt ru zh | components/create/CreatePreview.svelte |
 | This is taking too long to load. |  | ar bn es fr hi id pt ru zh | features/projects/assets/assetsLoad.ts |
+| This is the start of the chat. |  |  | components/chat/ChatTop.svelte |
 | This member was removed. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
 | This month |  | ar bn es fr hi id pt ru zh | components/calendar/MonthPicker.svelte, features/map/panelState.svelte.ts |
 | This moved back from {from} to {to}. | `{from}` `{to}` | ar bn es fr hi id pt ru zh | domain/decided.ts |
@@ -2492,7 +2496,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Try a longer time or another type. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
 | Try a longer time. |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Try a wider distance, or start something nearby. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Try again |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/link/MyLinkCode.svelte, features/settings/qr/QrScan.svelte |
+| Try again |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte, components/chat/ChatTop.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/link/MyLinkCode.svelte, features/settings/qr/QrScan.svelte |
 | Try another code |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
 | Try {things}. | `{things}` | ar bn es fr hi id pt zh | features/map/MapResults.svelte |
 | Tue |  | ar bn es fr hi id pt zh | components/activities/ActivityCalendar.svelte |
@@ -3138,6 +3142,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} of {total} voted | `{n}` `{total}` | ar bn es fr hi id pt ru zh | components/governance/VoteTally.svelte |
 | {n} of {total} votes | `{n}` `{total}` | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | {n} of {total} vouches | `{n}` `{total}` | ar bn es fr hi id pt zh | components/PersonChip.svelte |
+| {n} older message is on a device that is offline now. / {n} older messages are on devices that are offline now. | `{n}` |  | components/chat/ChatTop.svelte |
 | {n} on the list | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/FollowPick.svelte |
 | {n} on the way | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
 | {n} open | `{n}` | ar bn es fr hi id pt ru zh | features/projects/software/SoftwarePanel.svelte |

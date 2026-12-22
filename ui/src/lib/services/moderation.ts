@@ -7,7 +7,7 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
-import { queued } from './chat.ts';
+import { inGroups, queued } from './chat.ts';
 import { cellFor, type ProjectRef } from './projects.ts';
 
 /**
@@ -106,12 +106,15 @@ export async function getMessageModeration(
   messages: string[],
 ): Promise<Record<string, Moderation>> {
   if (messages.length === 0) return {};
-  const wire = await callCell<MessageModerationWire[]>(
-    await cellFor(id),
-    'discussion',
-    'message_moderation',
-    messages.map(stringToHash),
-  );
+  const cell = await cellFor(id);
+  const read = (group: string[]) =>
+    callCell<MessageModerationWire[]>(
+      cell,
+      'discussion',
+      'message_moderation',
+      group.map(stringToHash),
+    );
+  const wire = (await Promise.all(inGroups(messages).map(read))).flat();
   return Object.fromEntries(wire.map((m) => [hashToString(m.id), toModeration(m.moderation)]));
 }
 

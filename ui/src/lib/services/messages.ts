@@ -1,4 +1,10 @@
-import type { CallLine, ChatKindOfLine, ChatMessage } from '#lib/domain/chat.ts';
+import type {
+  CallLine,
+  ChatKindOfLine,
+  ChatMessage,
+  ChatPlace,
+  OlderMessages,
+} from '#lib/domain/chat.ts';
 import type {
   ChatKind,
   ChatPin,
@@ -20,7 +26,7 @@ import {
 } from '#lib/holo/index.ts';
 
 import { uploadFiles } from './attachments.ts';
-import { toChatMessage, type MessageWire } from './chat.ts';
+import { olderInput, toChatMessage, toOlder, type MessageWire, type OlderWire } from './chat.ts';
 import type { MentionPool } from '#lib/domain/mentions.ts';
 import { followCircles } from './follows.ts';
 import { listPeople, myAgent, namesOf } from './people.ts';
@@ -142,6 +148,15 @@ export async function startChat(
 
 export async function listChatMessages(seed: string): Promise<ChatMessage[]> {
   return (await chat<MessageWire[]>(seed, 'list_messages')).map(toChatMessage);
+}
+
+/** A direct or group chat's messages before `before`, back to the first (ADR 0171). */
+export async function olderChatMessages(
+  seed: string,
+  before: ChatPlace | null,
+  limit?: number,
+): Promise<OlderMessages> {
+  return toOlder(await chat<OlderWire>(seed, 'older_messages', olderInput(before, limit)));
 }
 
 /** A message, with any photos and files written first (ADR 0049). */

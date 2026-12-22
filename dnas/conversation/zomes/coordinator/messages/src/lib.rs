@@ -188,8 +188,7 @@ pub fn edit_message(input: EditInput) -> ExternResult<()> {
 /// The newest messages (up to `sp_core::chat::PAGE_MAX`), oldest first.
 #[hdk_extern]
 pub fn list_messages() -> ExternResult<Vec<MessageView>> {
-    let page = reads::page(&people::load()?, &OlderInput::default())?;
-    Ok(page.messages)
+    reads::list(&people::load()?)
 }
 
 /// A page of messages further back, so a chat can be read to its first one (ADR 0171).

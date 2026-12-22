@@ -223,7 +223,7 @@ pub fn my_chat_spaces(_: ()) -> ExternResult<Vec<ActionHash>> {
 #[hdk_extern]
 pub fn list_messages(call: In<()>) -> ExternResult<Vec<MessageView>> {
     enter(call)?;
-    Ok(reads::page(&OlderInput::default())?.messages)
+    reads::list()
 }
 
 /// A page of messages further back, so a chat can be read to its first one (ADR 0171).

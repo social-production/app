@@ -15,7 +15,15 @@ import {
 import { callCell, hashToString, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
 import { projectAttachmentBlob, uploadProjectFiles } from './attachments.ts';
-import { listMessages, postMessage, queued, type AttachmentWire } from './chat.ts';
+import {
+  allBefore,
+  inGroups,
+  listMessages,
+  olderProjectMessages,
+  postMessage,
+  queued,
+  type AttachmentWire,
+} from './chat.ts';
 import { getMessageModeration } from './moderation.ts';
 import { sendNewChat } from './messages.ts';
 import { cellFor, createProject } from './projects.ts';
@@ -123,14 +131,28 @@ interface VoteWire {
   mine: VoteDirection;
 }
 
-/** The comments (newest 200) as web's tree, each with its score, your vote and its report. */
+/** A newest page this long may have more before it (a full one is 200, less a few). */
+const MAYBE_MORE = 150;
+
+/** Every comment as web's tree, each with its score, your vote and its report. */
 export async function listComments(id: string): Promise<DiscussionComment[]> {
-  const messages = await listMessages(id);
+  let messages = await listMessages(id);
+  const first = messages[0];
+  if (first && messages.length >= MAYBE_MORE) {
+    const from = { at: first.createdAt, id: first.id };
+    const before = await allBefore((at, limit) => olderProjectMessages(id, at, limit), from);
+    messages = [...before.messages, ...messages];
+  }
   const votes: Record<string, CommentVotes> = {};
   if (!messages.length) return [];
   const ids = messages.map((m) => m.id);
+  const cell = await cellFor(id);
   const [wire, moderation] = await Promise.all([
-    callCell<VoteWire[]>(await cellFor(id), 'discussion', 'message_votes', ids.map(stringToHash)),
+    Promise.all(
+      inGroups(ids).map((g) =>
+        callCell<VoteWire[]>(cell, 'discussion', 'message_votes', g.map(stringToHash)),
+      ),
+    ).then((groups) => groups.flat()),
     // An unreadable report leaves the comments shown as they are.
     getMessageModeration(id, ids).catch(() => ({})),
   ]);

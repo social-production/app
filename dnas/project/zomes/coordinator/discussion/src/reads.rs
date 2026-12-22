@@ -95,6 +95,11 @@ pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
     })
 }
 
+/// The newest page.
+pub fn list() -> ExternResult<Vec<MessageView>> {
+    Ok(page(&OlderInput::default())?.messages)
+}
+
 /// The `count` newest messages before `before`, the caller's own among them even before the
 /// network lists them, and how many nobody could be found for.
 fn stretch(

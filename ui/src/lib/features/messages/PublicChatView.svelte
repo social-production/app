@@ -13,7 +13,12 @@
   import type { PublicChat } from '#lib/domain/messages.ts';
   import type { Person } from '#lib/domain/people.ts';
   import { projectAttachmentBlob } from '#lib/services/attachments.ts';
-  import { deleteMessage, listMessages, postMessage } from '#lib/services/chat.ts';
+  import {
+    deleteMessage,
+    listMessages,
+    olderProjectMessages,
+    postMessage,
+  } from '#lib/services/chat.ts';
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
@@ -53,6 +58,7 @@
   const talk = new ChatState(
     {
       list: chatFirst(id, () => listMessages(project)),
+      older: (before) => olderProjectMessages(project, before),
       post: async (body, replyTo, files) => {
         const sent = await inTurn(() => postMessage(project, body, replyTo, files));
         const link = `${location.pathname}${location.search}`;
@@ -108,6 +114,10 @@
 
   // The chat's page (Owner Notes Mockups §7): tap the name, as for a person.
   let about = $state(false);
+  $effect(() => {
+    if (about && talk.history.more && !talk.history.loading && !talk.history.error)
+      untrack(() => void talk.history.load());
+  });
   let pageHref = $state<string | null>(null);
   let memberAgents = $state<string[]>([]);
 
@@ -214,6 +224,7 @@
   error={talk.error}
   onSend={(body, replyTo, files) => talk.send(body, replyTo, files)}
   fileUrl={talk.fileUrl}
+  history={talk.history}
   onDelete={(messageId) => talk.remove(messageId)}
   mentionSearch={mentions.search}
   mentionAgent={mentions.agentOf}

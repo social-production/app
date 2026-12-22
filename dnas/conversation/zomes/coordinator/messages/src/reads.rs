@@ -125,6 +125,11 @@ pub fn page(chat: &Chat, input: &OlderInput) -> ExternResult<OlderPage> {
     })
 }
 
+/// The newest page.
+pub fn list(chat: &Chat) -> ExternResult<Vec<MessageView>> {
+    Ok(page(chat, &OlderInput::default())?.messages)
+}
+
 fn leaves(chat: &Chat) -> impl Iterator<Item = MessageView> + '_ {
     chat.leaves.iter().map(|f| MessageView {
         id: f.hash.clone(),
