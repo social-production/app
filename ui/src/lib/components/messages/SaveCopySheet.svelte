@@ -21,6 +21,7 @@
   import { saveFile } from '#lib/components/qr/saveFile.ts';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
 
+  import '#lib/components/styles/settings.css';
   import '#lib/components/styles/ux/savecopy.css';
 
   /**

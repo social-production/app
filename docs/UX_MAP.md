@@ -313,6 +313,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
 - `AssetRows.svelte`: An inventory as columns: the item and where it's kept, then quantity, in storage, in use.
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
+- `CommonsHowSheet.svelte`: What the empty commons pages open (approved drawing "First pages in the commons", 23 Dec 2026):
 - `DonateExtras.svelte`: The Donate sheet's two choices (approved mockup "Donate"):
 - `DonatePay.svelte`: The Donate sheet's second step (ADR 0158):
 - `DonateSheet.svelte`: Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec):

@@ -60,6 +60,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A different mode of production |  | ru | features/about/aboutContent.ts |
 | A file you can open and read on any phone or computer, without this app. |  |  | components/messages/SaveCopySheet.svelte |
 | A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote. |  | ru | features/projects/assets/AssetsTab.svelte |
+| A holding body is a non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  |  | features/assets/HoldingBodiesTab.svelte |
 | A ladder, a trailer, a hall… |  | ru | components/assets/AssetSearchList.svelte |
 | A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow. |  |  | features/map/LinksFilters.svelte |
 | A link vote with that project is already open. |  |  | features/projects/detail/linksState.svelte.ts |
@@ -70,6 +71,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A member of the group that keeps it signs, with a photo |  | ru | domain/handOver.ts |
 | A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange. |  |  | features/about/aboutContent.ts |
 | A new application. The whole network votes, like a Platform decision. |  | ru | features/assets/HoldingBodiesTab.svelte |
+| A non-profit that legally holds things for everyone. The whole network votes on it. |  |  | components/assets/CommonsHowSheet.svelte |
 | A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  |  | features/assets/HoldingGuidePage.svelte |
 | A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible. |  | ru | domain/holdingGuides.ts |
 | A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional. |  | ru | domain/holdingGuides.ts |
@@ -83,6 +85,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one. |  | ru | features/projects/create/CreateEvent.svelte |
 | A profile, project, event or channel opens when it's read. |  | ru | features/settings/qr/QrScan.svelte |
 | A project |  | ru | features/projects/detail/outcomeNotices.ts, features/projects/detail/phaseNotice.ts |
+| A project asks |  |  | components/assets/CommonsHowSheet.svelte |
+| A project can raise money for something everyone will share, like a trailer or a workshop. An approved holding body keeps it safe. |  |  | features/assets/NetworkFundsTab.svelte |
 | A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote. |  |  | components/board/NetworkVoteSheet.svelte |
 | A project was shared with you. |  |  | domain/share.ts |
 | A proposal becomes a plan, then dated activities with roles. Members vote at each step, then people sign up and do it. |  | ru | features/about/aboutContent.ts |
@@ -227,7 +231,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Any member of the network may enforce these rules. |  |  | domain/holdingGuides.ts |
 | Any status |  |  | domain/assetTable.ts |
 | Any time |  | ru | features/map/MapFilterCapsule.svelte |
+| Anyone can ask to use them |  |  | components/assets/CommonsHowSheet.svelte |
 | Anyone can find it, join and vote |  |  | features/projects/detail/PostedWhere.svelte |
+| Anyone can join it and help look after the things. |  |  | components/assets/CommonsHowSheet.svelte |
 | Anyone can put themselves forward. |  |  | components/board/BoardHowSheet.svelte |
 | Anyone can report a post, project, comment or message. Everyone can vote on the report, with a quorum sized from the people involved (its members, commenters and those who signalled on it) and a yes share of at least 66%, higher for older or popular items. Serious harm can be hidden quickly while the vote runs, behind a warning you can choose to look past. |  |  | features/about/aboutContent.ts |
 | Anyone can report a post. Members vote on whether it stays. |  | ru | features/about/aboutContent.ts |
@@ -288,6 +294,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Bank transfer |  | ru | components/assets/DonatePay.svelte, domain/payOptions.ts |
 | Basics |  | ru | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts, features/projects/scopes/CreateScope.svelte |
 | Be a meeting point |  |  | features/network/HelpTab.svelte, features/network/MeetingPointSheet.svelte |
+| Be the first to look after things for everyone |  |  | features/assets/HoldingBodiesTab.svelte |
 | Become a full member |  | ru | features/people/ProfileView.svelte |
 | Before you join |  | ru | features/account/SignupFlow.svelte |
 | Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling. |  |  | features/about/aboutContent.ts |
@@ -889,6 +896,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | How do you meet? |  | ru | components/create/MeetupSchedule.svelte, domain/planForm.ts |
 | How far |  |  | components/calendar/NearSettingsSheet.svelte |
 | How far the Region feed looks from your place. |  | ru | features/settings/RegionalSettings.svelte |
+| How funds work |  |  | components/assets/CommonsHowSheet.svelte, features/assets/NetworkFundsTab.svelte |
 | How it answers support |  | ru | components/plans/PlanDetails.svelte |
 | How it works |  | ru | components/board/PlatformBoardPanel.svelte, features/about/aboutContent.ts |
 | How it’s shared |  | ru | components/plans/PlanReview.svelte, features/projects/distribution/BatchSheet.svelte, features/projects/distribution/ItemSheet.svelte |
@@ -902,6 +910,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | How much does it matter to you? |  | ru | components/values/AddValueSheet.svelte |
 | How much this computer keeps |  |  | features/network/DeviceStorageCard.svelte |
 | How people pay it |  | ru | components/assets/PayOptionsFields.svelte |
+| How sharing starts |  |  | components/assets/CommonsHowSheet.svelte, features/assets/NetworkAssetsTab.svelte |
 | How the network is doing, and what this device holds. |  | ru | features/network/NetworkPage.svelte |
 | How this private event is run. |  | ru | components/create/EventAudiencePanel.svelte |
 | How to find it |  | ru | features/projects/assets/RequestAssetSheet.svelte |
@@ -917,6 +926,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP. |  | ru | features/settings/RegionalSettings.svelte |
 | If members agree, you’ll get a message here with a key to paste in. Nothing changes until then. |  |  | features/network/WakePhonesSheet.svelte |
 | If support is withdrawn, all assets pass to another approved body in the same jurisdiction. |  |  | domain/holdingGuides.ts |
+| If the fund misses its date, donors get it all back. |  |  | components/assets/CommonsHowSheet.svelte |
 | If this passes, and the other group agrees, the asset is set aside for you. |  |  | domain/assetVotes.ts |
 | If this passes, another group manages it. |  |  | domain/assetVotes.ts |
 | If this passes, another holding body holds it. |  |  | domain/assetVotes.ts |
@@ -988,11 +998,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | It arrived |  | ru | features/projects/distribution/StockCard.svelte |
 | It arrived, in the condition shown when it was sent. |  | ru | features/projects/assets/HandOverSheet.svelte |
 | It becomes a project, a service or an event when its members approve a plan. |  | ru | features/projects/create/CreateProject.svelte |
+| It gets bought |  |  | components/assets/CommonsHowSheet.svelte |
 | It is removed for everyone. |  | ru | components/chat/ChatPanel.svelte |
 | It is removed for everyone. Replies to it stay, under "Comment deleted". |  |  | features/projects/discussions/DiscussionPage.svelte |
 | It leaves every feed and your profile, with its photos and comments. This can't be undone. |  |  | features/projects/discussions/DiscussionPage.svelte |
 | It may be private, or it may have been removed. |  | ru | routes/+error.svelte |
+| It opens a commons project |  |  | components/assets/CommonsHowSheet.svelte |
 | It puts the project on the map, with lines to what it lends and gives. |  | ru | features/assets/OpenManager.svelte |
+| It says what it wants to buy, what it costs and by when. The project votes on it first. |  |  | components/assets/CommonsHowSheet.svelte |
 | It shows on its log-in screen under Link with a signed-in device. |  | ru | features/settings/link/LinkApprove.svelte |
 | It starts its own list. |  | ru | features/projects/distribution/FollowPick.svelte |
 | It stays on this computer. |  |  | features/network/WakePhonesSheet.svelte |
@@ -1236,6 +1249,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Moderators look after reports across the whole network. |  | ru | components/board/PlatformBoardPanel.svelte |
 | Mon |  |  | components/activities/ActivityCalendar.svelte |
 | Money |  | ru | features/assets/HoldingMoney.svelte |
+| Money goes straight to an approved holding body’s own account, never to the network. |  |  | components/assets/CommonsHowSheet.svelte |
 | Money goes straight to the body’s own account. Its purchasers record each payment. |  | ru | features/assets/HoldingPay.svelte |
 | Month |  | ru | components/calendar/MonthGrid.svelte, domain/feedTypes.ts, features/calendar/CalendarPage.svelte |
 | More |  | ru | components/shell/MobileBottomNav.svelte, features/projects/detail/DockMore.svelte |
@@ -1349,14 +1363,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No files in this chat yet. |  | ru | features/messages/ChatAboutPage.svelte |
 | No followers yet. |  | ru | features/people/ProfileView.svelte |
 | No funds under way. |  | ru | features/projects/assets/AssetsTab.svelte |
-| No funds under way. Any project can start one from its Commons tab. |  | ru | features/assets/NetworkFundsTab.svelte |
 | No funds under way. Each fund ends with a new commons item kept here. |  | ru | features/projects/assets/AssetsTab.svelte |
 | No funds yet. |  | ru | features/assets/HoldingMoney.svelte |
 | No groups with {name} yet. | `{name}` | ru | features/messages/ChatAboutPage.svelte |
 | No guide for your country yet, so this shows the United States. |  | ru | features/assets/HoldingGuidePage.svelte |
 | No hand-out planned yet. Plan one on a stage of the distribution plan. |  | ru | features/projects/distribution/ItemSheet.svelte |
 | No history items match this filter. |  | ru | components/rail/RailHistory.svelte |
-| No holding bodies have applied yet. |  | ru | features/assets/HoldingBodiesTab.svelte |
 | No holding body covers your area yet. |  | ru | features/assets/AssetsPage.svelte |
 | No holding body covers {place} yet. | `{place}` | ru | features/assets/AssetsPage.svelte |
 | No holding body yet |  | ru | features/projects/distribution/BatchTerms.svelte |
@@ -1381,6 +1393,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No notifications from anything they do. |  | ru | features/people/BlockSheet.svelte |
 | No notifications yet |  | ru | features/notifications/NotificationsPage.svelte |
 | No one is called {name}. | `{name}` |  | services/assetWrites.ts |
+| No one is raising money yet |  |  | features/assets/NetworkFundsTab.svelte |
 | No one matches “{query}”. | `{query}` | ru | components/overlay/ShareSheet.svelte |
 | No one yet |  | ru | features/projects/software/SoftwarePanel.svelte |
 | No open votes |  | ru | features/projects/scopes/ScopeVoteSheet.svelte |
@@ -1477,12 +1490,13 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Nothing changed: only votes from Full members count, and there weren't enough of them. |  | ru | domain/decided.ts |
 | Nothing for the whole network yet |  | ru | features/projects/scopes/ScopePage.svelte |
 | Nothing has changed. |  |  | features/projects/detail/detailState.svelte.ts |
-| Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects. |  | ru | features/assets/NetworkAssetsTab.svelte |
 | Nothing here can be requested yet. |  | ru | components/assets/AssetPicker.svelte |
 | Nothing here yet |  | ru | features/map/MapResults.svelte, features/projects/feed/HomeFeedEmpty.svelte |
 | Nothing here yet: move the map |  | ru | features/map/MapFilterCapsule.svelte |
+| Nothing in the commons is ever sold. |  |  | components/assets/CommonsHowSheet.svelte |
 | Nothing in this time |  | ru | features/projects/feed/ProfileFeed.svelte |
 | Nothing in {title} yet | `{title}` | ru | features/projects/scopes/ScopePage.svelte |
+| Nothing is shared here yet |  |  | features/assets/NetworkAssetsTab.svelte |
 | Nothing like it in the network? Raise the exact price of one item for {title}. | `{title}` | ru | features/projects/assets/StartFundSheet.svelte |
 | Nothing matches these filters |  | ru | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
 | Nothing matches. Try another word or filter. |  | ru | features/assets/NetworkAssetsTab.svelte |
@@ -1584,6 +1598,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Oppose |  | ru | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, components/links/LinkVoteCard.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
 | Optional comment |  | ru | components/activities/HistoryRating.svelte |
 | Options |  | ru | components/moderation/ReportMenu.svelte |
+| Or everyone is paid back |  |  | components/assets/CommonsHowSheet.svelte |
 | Or type a distance |  | ru | components/settings/DistanceChoice.svelte |
 | Order |  | ru | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/RegionControls.svelte |
 | Organise useful work with the people around you. |  | ru | features/account/Welcome.svelte |
@@ -1668,6 +1683,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | People are voting on whether this account belongs to a real person. You can keep using the site meanwhile. |  | ru | features/people/BotReviewCard.svelte |
 | People could not be loaded. |  | ru | features/messages/NewMessagePage.svelte |
 | People donate straight into {holder}’s account. The bar only counts confirmed money. | `{holder}` | ru | features/projects/assets/StartFundSheet.svelte |
+| People give |  |  | components/assets/CommonsHowSheet.svelte |
+| People give them, or a project raises the money to buy them. |  |  | components/assets/CommonsHowSheet.svelte |
 | People nearby find it on the map. |  | ru | components/create/LocationIntent.svelte |
 | People needed |  | ru | features/projects/help/HelpRolesStep.svelte |
 | People outside the service can ask it for something. Members can change this later by a vote. |  | ru | domain/planForm.ts |
@@ -2097,7 +2114,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Service settings |  | ru | features/projects/detail/DockMore.svelte |
 | Set from network |  | ru | features/settings/RegionalSettings.svelte |
 | Set it up |  |  | features/network/HelpTab.svelte |
-| Set up a holding body |  | ru | features/assets/AssetsPage.svelte, features/assets/HoldingGuidePage.svelte |
+| Set up a holding body |  | ru | features/assets/AssetsPage.svelte, features/assets/HoldingBodiesTab.svelte, features/assets/HoldingGuidePage.svelte |
 | Set when members approve the event's plan |  |  | features/projects/create/CreateEvent.svelte |
 | Set when the app was started; it can’t be changed here. |  | ru | features/network/AdvancedServers.svelte, features/network/DeviceStorageCard.svelte |
 | Setting up your node… |  |  | features/account/ProgressSteps.svelte |
@@ -2208,6 +2225,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Software {noun} | `{noun}` | ru | domain/plans.ts |
 | Someone |  | ru | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, features/notifications/NotificationsPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/requests/RequestList.svelte, features/projects/scopes/scopeGovernance.svelte.ts |
 | Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it. |  | ru | features/projects/assets/RequestAssetSheet.svelte |
+| Someone sets up a holding body |  |  | components/assets/CommonsHowSheet.svelte |
 | Something new |  | ru | features/projects/distribution/FollowPick.svelte |
 | Something new is waiting for you. |  | ru | stores/push.svelte.ts |
 | Something that was made, ready to share. Members confirm it. |  | ru | features/projects/phases/takePartAdds.ts |
@@ -2372,6 +2390,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The map couldn't load |  |  | features/map/MapResults.svelte |
 | The message could not be sent. |  | ru | features/messages/DraftChatView.svelte |
 | The moderators couldn’t load. |  | ru | components/board/PlatformBoardPanel.svelte |
+| The money can only be spent on that one thing, and it then belongs to the commons. |  |  | components/assets/CommonsHowSheet.svelte |
 | The network |  | ru | features/about/aboutContent.ts |
 | The network approved this body. Open its project to start recording the commons. |  | ru | features/assets/HoldingBodyPage.svelte |
 | The network is still loading. Try again in a few minutes. |  |  | holo/feed.ts |
@@ -2419,6 +2438,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | They get it as a message and a notification. |  | ru | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/projects/detail/DetailShare.svelte, features/shell/ShareHost.svelte |
 | They stop being a member straight away, but anyone who still has the invite link can join again. |  | ru | features/projects/scopes/ScopeWhoDecides.svelte |
 | They won’t be told. You can unblock them any time in Settings. |  | ru | features/people/BlockSheet.svelte |
+| Things come in |  |  | components/assets/CommonsHowSheet.svelte |
 | This account has no project cell. |  |  | holo/cells.ts |
 | This account is read-only: a community review found it's a bot. |  |  | components/chat/ChatComposer.svelte |
 | This account was deactivated, so it can no longer sign in. |  |  | services/errors.ts |
@@ -2455,6 +2475,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks. |  |  | features/about/aboutContent.ts |
 | This is how it will look in the feed. |  | ru | components/create/CreatePreview.svelte |
 | This is taking too long to load. |  | ru | features/projects/assets/assetsLoad.ts |
+| This is where tools, vehicles, buildings and land that belong to everyone will show up, ready to borrow or use. |  |  | features/assets/NetworkAssetsTab.svelte |
 | This member was removed. |  | ru | domain/decided.ts |
 | This month |  | ru | components/calendar/MonthPicker.svelte, features/map/panelState.svelte.ts |
 | This moved back from {from} to {to}. | `{from}` `{to}` | ru | domain/decided.ts |
