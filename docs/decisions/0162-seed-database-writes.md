@@ -2,6 +2,10 @@
 
 Date: 2026-12-22. Status: accepted. Seed node only (vendored `holochain` and the gateway). No DNA change.
 
+> **Amended 2026-12-22 (night, Melbourne): the nonce mutex is taken out as a live test.** `gateway.sqlite` keeps WAL.
+> With the mutex live (from 8:06 pm), single nonce writes still took 1-5 s at ordinary times, and up to 148 s during disk freezes from 8:27 to 9:33 pm. The mutex can't speed up a stuck write, and it makes every other zome call wait behind it. We measure the same pages with and without it. If pages are no faster without it, the mutex is not the cause.
+> Without the queue, `slow nonce write` carries only `wrote_ms`. It is now a warning: as an info line, `RUST_LOG=info,holochain=warn` on the seed hid it.
+
 ## Context
 After ADR 0159 a typical signed-in call on the live seed still took about 1.1 s. The owner's PC session read three days of seed-node logs (19–22 Dec) and Railway's metrics:
 - **The box is not the limit.** CPU averaged 0.57 of 8 vCPU and peaked at 5.0. Memory peaked at 3.17 of 8 GB. The six restarts were all deploys, with no OOM, panics or slow `init()`.
