@@ -51,6 +51,8 @@ impl Node {
             installed_app_id: id.to_string(),
         })
         .await?;
+        // It slept through any coordinator update since (`update_coordinators`).
+        Box::pin(self.refresh_coordinators(&app, None)).await?;
         Ok(true)
     }
 }

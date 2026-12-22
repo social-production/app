@@ -38,12 +38,19 @@ const HARMLESS = new Set([
   'space_loans',
   'loan_flags',
   'privacy_of',
+  // Many spaces' reads at once (glance.ts): it primes the answers below itself.
+  'glance',
 ]);
 
 interface Kept {
   at: number;
   answer: Promise<unknown>;
+  /** A glance's answer (glance.ts): good until then, and only once for live reads. */
+  until?: number;
 }
+
+/** How long a glance's answers are kept for the reads that follow it. */
+const PRIMED_MS = 10_000;
 const kept = new Map<string, Map<string, Kept>>();
 
 export async function sharedRead<T>(
@@ -63,7 +70,14 @@ export async function sharedRead<T>(
   if (!reads) kept.set(cellKey, (reads = new Map()));
   const key = `${fn} ${JSON.stringify(payload, bytesAsText)}`;
   const found = reads.get(key);
-  if (found && (found.at === 0 || Date.now() - found.at < keep)) return found.answer as Promise<T>;
+  if (found?.until !== undefined) {
+    if (Date.now() < found.until) {
+      if (keep === 0) reads.delete(key);
+      return found.answer as Promise<T>;
+    }
+  } else if (found && (found.at === 0 || Date.now() - found.at < keep)) {
+    return found.answer as Promise<T>;
+  }
   const entry: Kept = { at: 0, answer: call() };
   reads.set(key, entry);
   const mine = reads;
@@ -77,6 +91,25 @@ export async function sharedRead<T>(
     },
   );
   return entry.answer as Promise<T>;
+}
+
+/**
+ * Before a glance (glance.ts): returns how to keep its answers, as if each had just been read.
+ * If something was written on the cell meanwhile, the answers may predate it and are dropped.
+ */
+export function primer(cellKey: string) {
+  let reads = kept.get(cellKey);
+  if (!reads) kept.set(cellKey, (reads = new Map()));
+  const mine = reads;
+  return (fn: string, payload: unknown, answer: unknown): void => {
+    if (kept.get(cellKey) !== mine) return;
+    const now = Date.now();
+    mine.set(`${fn} ${JSON.stringify(payload, bytesAsText)}`, {
+      at: now,
+      answer: Promise.resolve(answer),
+      until: now + PRIMED_MS,
+    });
+  };
 }
 
 /** Signed out or switched account: nothing kept carries over. */

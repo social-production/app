@@ -163,3 +163,4 @@ One file per decision. To change a decision, write a new ADR that supersedes the
 - [0160](0160-project-page-copies.md) Project pages show this device's last copy at once while the fresh read runs; opening a commons management project asks for a channel; UI only; accepted
 - [0161](0161-page-first-cheaper-standing.md) The open page goes before background refreshes; governance reads each voter's standing history once (new directory extern `standing_histories`); `active_among` reads only the asked agents; coordinator and UI only; accepted
 - [0162](0162-seed-database-writes.md) The seed queues every zome call's nonce write behind one mutex instead of 17 connections racing for SQLite's write lock; `gateway.sqlite` uses WAL; seed node only, no DNA change; accepted
+- [0163](0163-glance-many-spaces.md) One `project.glance` call reads many projects for the bell, chats and rail; coordinator updates skip sleeping accounts and reach them on wake; no reset; accepted

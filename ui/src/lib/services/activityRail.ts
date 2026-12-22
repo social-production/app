@@ -36,7 +36,19 @@ import { myScopes } from './scopes.ts';
 import { myServiceRequests } from './serviceRequests.ts';
 import { listStock } from './stock.ts';
 import { loadSoftware } from './software.ts';
+import { glanceEach } from '#lib/holo/glance.ts';
 import { inBackground } from '#lib/holo/priority.ts';
+
+/** What the rail reads of each project, fetched together first (ADR 0163). */
+const RAIL_READS = [
+  ['project', 'get_project'],
+  ['discussion', 'moderation'],
+  ['activities', 'list_activities'],
+  ['governance', 'list_proposals'],
+  ['governance', 'asset_decisions'],
+  ['governance', 'list_plans'],
+  ['governance', 'link_sides'],
+] as const;
 
 /** The part of `get_project` the rail reads. */
 interface GlanceWire {
@@ -104,7 +116,7 @@ export async function myActivityRail(): Promise<{
 }> {
   const [me, seeds] = await Promise.all([myAgent(), myProjectSeeds()]);
   const [settled, requests, openHelp, loans] = await Promise.all([
-    Promise.allSettled(seeds.map((seed) => inBackground(() => railProject(seed)))),
+    glanceEach(seeds, RAIL_READS, inBackground, railProject),
     railRequests().catch(() => []),
     scopeHelpRequests().catch(() => []),
     myLoans().catch(() => []),

@@ -94,9 +94,11 @@ impl Node {
         }))
     }
 
-    /// Give every cell of this hApp version the bundle's coordinators; returns how many cells
-    /// were updated. Holochain 0.7 keeps a ribosome per cell, not per DNA, so each cell is
-    /// updated on its own (ADR 0063).
+    /// Give every running cell of this hApp version the bundle's coordinators; returns how many
+    /// cells were updated. Holochain 0.7 keeps a ribosome per cell, not per DNA, so each cell is
+    /// updated on its own (ADR 0063). A sleeping account's cells don't run, so they get theirs
+    /// when it wakes (`wake`); one account that fails is logged and the rest still updated:
+    /// one sleeping account used to stop the update for everyone after it (2026-12-22).
     pub async fn update_coordinators(&self) -> anyhow::Result<usize> {
         let AdminResponse::AppsListed(apps) = self
             .admin(AdminRequest::ListApps {
@@ -107,11 +109,16 @@ impl Node {
             return Ok(0);
         };
         let mut updated = 0;
-        for app in apps
-            .iter()
-            .filter(|a| a.installed_app_id.ends_with(&self.happ_version))
-        {
-            updated += self.refresh_coordinators(app, None).await?;
+        for app in apps.iter().filter(|a| {
+            a.installed_app_id.ends_with(&self.happ_version)
+                && matches!(a.status, AppStatus::Enabled)
+        }) {
+            match self.refresh_coordinators(app, None).await {
+                Ok(n) => updated += n,
+                Err(error) => {
+                    tracing::warn!(app = %app.installed_app_id, %error, "coordinator update skipped");
+                }
+            }
         }
         Ok(updated)
     }

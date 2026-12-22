@@ -8,7 +8,15 @@ import { callCell, hashToString, projectCell, type AgentPubKey } from '#lib/holo
 import { chatReadAt, listMessages, markChatRead } from './chat.ts';
 import { getPerson, myAgent } from './people.ts';
 import { myProjectSeeds } from './projects.ts';
+import { glanceEach } from '#lib/holo/glance.ts';
 import { inBackground } from '#lib/holo/priority.ts';
+
+/** What a project's chat row reads, fetched together first (ADR 0163). */
+const CHAT_READS = [
+  ['project', 'get_project'],
+  ['discussion', 'list_messages'],
+  ['discussion', 'read_at'],
+] as const;
 
 /** The part of `get_project` the list shows. */
 interface GlanceWire {
@@ -37,8 +45,8 @@ export async function myProjectChats(): Promise<PublicChat[]> {
   const seeds = await myProjectSeeds();
   if (seeds.length === 0) return [];
   const me = await myAgent();
-  const settled = await Promise.allSettled(
-    seeds.map((seed) => inBackground(() => projectChat(seed, me))),
+  const settled = await glanceEach(seeds, CHAT_READS, inBackground, (seed) =>
+    projectChat(seed, me),
   );
   return settled.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
 }

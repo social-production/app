@@ -35,7 +35,18 @@ import { myAgent, namesOf, viewer } from './people.ts';
 import { myServiceRequests } from './serviceRequests.ts';
 import { listingIdOf, myProjectSeeds } from './projects.ts';
 import { loadSoftware } from './software.ts';
+import { glanceEach, type GlanceRead } from '#lib/holo/glance.ts';
 import { inBackground } from '#lib/holo/priority.ts';
+
+/** What the bell reads of each project, fetched together first (ADR 0163). */
+const BELL_READS: GlanceRead[] = [
+  ['project', 'get_project'],
+  ['governance', 'list_proposals'],
+  ['governance', 'asset_decisions'],
+  ['discussion', 'list_messages'],
+  ['activities', 'list_activities'],
+  ['discussion', 'moderation'],
+];
 
 /** The part of `get_project` notifications read. */
 interface GlanceWire {
@@ -63,14 +74,20 @@ export async function myNotifications(
     myProjectSeeds(),
     myChats(),
   ]);
-  // A few spaces at a time, after the page you're on (ADR 0161).
+  // A few spaces at a time, after the page you're on (ADR 0161), read together (ADR 0163).
   const gate = inBackground;
-  const spaces = [
-    ...seeds.map((seed) => gate(() => fromProject(seed, me, name, { planLeads, prs }))),
-    ...chats.map((c) => gate(() => fromChat(c.seed, c.at, me, name))),
-  ];
+  const reads = planLeads
+    ? [...BELL_READS, ['governance', 'plan_lead_changes'] as const]
+    : BELL_READS;
+  const projects = glanceEach(seeds, reads, gate, (seed) =>
+    fromProject(seed, me, name, { planLeads, prs }),
+  );
+  const direct = Promise.allSettled(chats.map((c) => gate(() => fromChat(c.seed, c.at, me, name))));
+  const spaces = Promise.all([projects, direct]).then((all) =>
+    all.flat().flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
+  );
   const settled = await Promise.allSettled([
-    ...spaces.map((s) => s.then((found) => found.items)),
+    spaces.then((all) => all.flatMap((s) => s.items)),
     followView(me).then(followNotifications),
     pendingInvites().then(inviteNotifications),
     fromBotReviews(me, off, sharedPeople(spaces)),
@@ -93,10 +110,8 @@ interface Space {
 type Unread = Omit<NotificationItem, 'isUnread'>;
 
 /** Everyone in the projects and chats read for cards, once each. */
-async function sharedPeople(spaces: Promise<Space>[]): Promise<string[]> {
-  const settled = await Promise.allSettled(spaces);
-  const people = settled.flatMap((r) => (r.status === 'fulfilled' ? r.value.people : []));
-  return [...new Set(people)];
+async function sharedPeople(spaces: Promise<Space[]>): Promise<string[]> {
+  return [...new Set((await spaces).flatMap((s) => s.people))];
 }
 
 /** Reads a switched-off category would only drop: plan leads, approved pull requests. */
