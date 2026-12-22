@@ -10,7 +10,7 @@ use holochain::{
         config::{ConductorConfig, KeystoreConfig, NetworkConfig},
         ConductorBuilder, ConductorHandle,
     },
-    prelude::{AgentPubKey, AppStatus, CellId, InstallAppPayload, InstalledAppId, ZomeCallParams},
+    prelude::{ActionHash, AgentPubKey, AppStatus, CellId, InstallAppPayload, InstalledAppId, ZomeCallParams},
 };
 use holochain_keystore::MetaLairClient;
 use holochain_types::network::HolochainTransportStats;
@@ -389,6 +389,20 @@ impl Runtime {
             AdminResponse::CoordinatorsUpdated => Ok(()),
             fail => Err(RuntimeError::AdminApiBadResponse(Box::new(fail))),
         }
+    }
+
+    /// Social Production patch (vendor/README.md): the last action on `cell_id`'s own chain here.
+    pub async fn own_chain_head(&self, cell_id: &CellId) -> RuntimeResult<Option<ActionHash>> {
+        Ok(self.conductor.own_chain_head(cell_id).await?)
+    }
+
+    /// Social Production patch (vendor/README.md): the head up to which other nodes would give
+    /// `cell_id`'s chain back to a device that restores it now, or `None` if none would.
+    pub async fn restorable_chain_head(
+        &self,
+        cell_id: &CellId,
+    ) -> RuntimeResult<Option<ActionHash>> {
+        Ok(self.conductor.restorable_chain_head(cell_id).await?)
     }
 
     /// Dump the conductor's networking stats.

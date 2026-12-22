@@ -84,8 +84,8 @@ async function logInOnDevice(words: string[], progress: Progress): Promise<void>
 
 /** Stop a desktop log-in that is still waiting for its history: the half-installed app goes
  * and nothing was written. The hosted copy can come back with "Use it here instead". */
-export function cancelLogIn(): Promise<void> {
-  return signOutOnDevice();
+export async function cancelLogIn(): Promise<void> {
+  await signOutOnDevice(true);
 }
 
 /** Retire every gateway's hosted copy, and ask the rest whether they know the account: true

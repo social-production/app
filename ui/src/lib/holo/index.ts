@@ -37,6 +37,7 @@ export {
   type Role,
 } from './connection.ts';
 export { ACCOUNT_MOVED, GatewayError } from './gateway.ts';
+export { unsavedOnDevice as accountUnsaved, type Unsaved } from './device.ts';
 export { pingAlive } from './awake.ts';
 export {
   approveLink,

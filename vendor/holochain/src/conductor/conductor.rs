@@ -65,7 +65,9 @@ use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CHANNEL_BOUN
 use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CONCURRENT_LIMIT;
 use crate::core::ribosome::real_ribosome::module_cache::ModuleCache;
 use crate::core::ribosome::real_ribosome::WasmBackend;
-use crate::core::workflow::restore_workflow::{restore_workflow, RestoreOutcome};
+use crate::core::workflow::restore_workflow::{
+    restorable_head, restore_workflow, RestoreOutcome,
+};
 use crate::core::workflow::ZomeCallResult;
 use crate::{
     conductor::api::error::ConductorApiResult, core::ribosome::real_ribosome::RealRibosome,
@@ -1792,6 +1794,37 @@ mod restore_impls {
                     Ok(())
                 },
             );
+        }
+    }
+
+    /// Social Production patch (ADR 0092): what a device asks before it deletes its copy of an
+    /// account.
+    impl Conductor {
+        /// The last action on `cell_id`'s own chain here.
+        pub async fn own_chain_head(&self, cell_id: &CellId) -> ConductorResult<Option<ActionHash>> {
+            let head = self
+                .get_or_create_space(cell_id.dna_hash())?
+                .dht_store
+                .chain_head_for_author(cell_id.agent_pubkey())
+                .await
+                .map_err(ConductorError::other)?;
+            Ok(head.map(|head| head.action))
+        }
+
+        /// The head up to which other nodes would give `cell_id`'s chain back to a device that
+        /// restores it (`restore_from_dht`) now, or `None` if such a restore would not finish.
+        pub async fn restorable_chain_head(
+            &self,
+            cell_id: &CellId,
+        ) -> ConductorResult<Option<ActionHash>> {
+            let space = self.get_or_create_space(cell_id.dna_hash())?;
+            let network = Arc::new(holochain_p2p::HolochainP2pDna::new(
+                self.holochain_p2p().clone(),
+                cell_id.dna_hash().clone(),
+            ));
+            let cascade = CascadeImpl::empty(space.dht_store.clone()).with_network(network);
+            let quorum = self.config.restore_chain_quorum;
+            Ok(restorable_head(&cascade, cell_id.agent_pubkey(), quorum).await?)
         }
     }
 
