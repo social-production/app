@@ -52,6 +52,7 @@ pub fn use_by_check(batch: &ActionHash) -> ExternResult<Option<(bool, AgentPubKe
 pub fn arrival(batch: &ActionHash) -> ExternResult<Option<(Rule, AgentPubKey, Timestamp)>> {
     let me = agent_info()?.agent_initial_pubkey;
     let roll = Roll::load()?;
+    let mut standing = Standing::default();
     let mut passed = Vec::new();
     for p in reads::proposals()? {
         let ProposalKind::Arrival(a) = &p.entry.kind else {
@@ -60,7 +61,7 @@ pub fn arrival(batch: &ActionHash) -> ExternResult<Option<(Rule, AgentPubKey, Ti
         if &a.delivery != batch {
             continue;
         }
-        let t = tally_view(&p, &me, &roll)?;
+        let t = tally_view(&p, &me, &roll, &mut standing)?;
         if let (Verdict::Passed, Some(at), Some(rule)) =
             (t.status, t.closed_at, Rule::parse(&a.method))
         {
@@ -115,7 +116,7 @@ pub fn shared(hash: &ActionHash) -> ExternResult<Option<Shared>> {
         }
     } else {
         let me = agent_info()?.agent_initial_pubkey;
-        let t = tally_view(&p, &me, &Roll::load()?)?;
+        let t = tally_view(&p, &me, &Roll::load()?, &mut Standing::default())?;
         match (t.status, t.closed_at, batch.rule()) {
             (Verdict::Passed, Some(at), Some(rule)) => (rule, at),
             _ => return Ok(None),
@@ -198,10 +199,14 @@ pub fn check_arrival(a: &Arrival) -> ExternResult<()> {
     }
     let me = agent_info()?.agent_initial_pubkey;
     let roll = Roll::load()?;
+    let mut standing = Standing::default();
     for p in reads::proposals()? {
         if let ProposalKind::Arrival(other) = &p.entry.kind {
             if other.delivery == a.delivery
-                && !matches!(tally_view(&p, &me, &roll)?.status, Verdict::Rejected)
+                && !matches!(
+                    tally_view(&p, &me, &roll, &mut standing)?.status,
+                    Verdict::Rejected
+                )
             {
                 return Err(guest("Members are already voting on this arrival."));
             }
