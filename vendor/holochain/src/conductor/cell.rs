@@ -101,6 +101,9 @@ pub struct Cell {
     queue_triggers: QueueTriggers,
     signal_tx: broadcast::Sender<Signal>,
     init_mutex: tokio::sync::Mutex<()>,
+    /// Social Production patch (ADR 0165): set once this cell's init is known to be complete.
+    /// Init never becomes incomplete again, so later calls skip `init_mutex`.
+    init_complete: std::sync::atomic::AtomicBool,
     /// We store the P2P config overrides used to create this cell here
     /// so we can later check for conflicts if we try to install a cell with the same dna
     overrides: CellConfigOverrides,
@@ -147,6 +150,7 @@ impl Cell {
                     signal_tx,
                     overrides,
                     init_mutex: Default::default(),
+                    init_complete: Default::default(),
                 },
                 initial_queue_triggers,
             ))
@@ -836,6 +840,13 @@ impl Cell {
     /// Check if each Zome's init callback has been run, and if not, run it.
     #[cfg_attr(feature = "instrument", tracing::instrument(skip(self)))]
     pub(crate) async fn check_or_run_zome_init(&self) -> CellResult<()> {
+        // Social Production patch (ADR 0165): upstream takes the mutex and reads the database
+        // on every zome call, so all calls to one cell queued behind the slowest read. Every
+        // public space shares one cell, and one stuck read froze them all for 30 s.
+        if self.init_complete.load(std::sync::atomic::Ordering::Acquire) {
+            return Ok(());
+        }
+
         // Ensure that only one init check is run at a time
         let _guard = tokio::time::timeout(
             std::time::Duration::from_secs(INIT_MUTEX_TIMEOUT_SECS),
@@ -861,6 +872,8 @@ impl Cell {
 
         // Check if initialization has run
         if workspace.source_chain().zomes_initialized().await? {
+            self.init_complete
+                .store(true, std::sync::atomic::Ordering::Release);
             return Ok(());
         }
         trace!("running init");
@@ -884,7 +897,9 @@ impl Cell {
         .map_err(Box::new)?;
         trace!(?init_result);
         match init_result {
-            InitResult::Pass => {}
+            InitResult::Pass => self
+                .init_complete
+                .store(true, std::sync::atomic::Ordering::Release),
             r => return Err(CellError::InitFailed(Box::new(r))),
         }
         Ok(())
