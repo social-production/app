@@ -1,4 +1,4 @@
-import { isDeactivated, signOut } from '#lib/services/account.ts';
+import { accountUnsaved, inNativeApp, isDeactivated, signOut } from '#lib/services/account.ts';
 import { DEACTIVATED } from '#lib/services/errors.ts';
 import { authNotice } from '#lib/stores/authNotice.svelte.ts';
 
@@ -14,7 +14,16 @@ export async function refuseIfDeactivated(agent: string): Promise<void> {
   } catch {
     // Private mode: sign out without the reason.
   }
-  await signOut();
+  await closedElsewhere();
+  await signOut(true);
+}
+
+/** In the app this device may be the only one that knows the account is closed: wait until others
+ * do before its copy goes (ADR 0092). */
+async function closedElsewhere(): Promise<void> {
+  if (!inNativeApp()) return;
+  while ((await accountUnsaved().catch(() => null))?.account !== 0)
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
 }
 
 /** After the reload: say why the account was signed out. */

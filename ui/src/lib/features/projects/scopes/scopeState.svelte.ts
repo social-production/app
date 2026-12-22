@@ -17,6 +17,7 @@ import {
 } from '#lib/services/closedCommunities.ts';
 import { explain } from '#lib/services/errors.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
+import { pageFirst } from '#lib/services/priority.ts';
 import { getProject, joinProject } from '#lib/services/projects.ts';
 import { findScope, foundPlatform, myScopes } from '#lib/services/scopes.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
@@ -114,7 +115,8 @@ export class ScopeState {
 
   private async load(): Promise<void> {
     if (!this.scope?.id) return;
-    this.project = await getProject(this.scope.id);
+    const { id } = this.scope;
+    this.project = await pageFirst(id, () => getProject(id));
     this.me ||= await myAgent().catch(() => '');
     this.members = await Promise.all(this.project.members.map(getPerson));
     if (this.scope.isPrivate) await this.loadPrivateFeed();

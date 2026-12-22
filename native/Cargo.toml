@@ -26,6 +26,7 @@ geo = { workspace = true }
 # The feed index on the device, as the gateway runs it (ADR 0123).
 archive = { workspace = true }
 anyhow = "1"
+futures = "0.3"
 mr_bundle = "=0.7.1"
 sha2 = "0.10"
 serde_urlencoded = "0.7"

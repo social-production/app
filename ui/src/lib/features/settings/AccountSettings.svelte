@@ -4,19 +4,21 @@
   import CopyKey from '#lib/components/CopyKey.svelte';
   import SaveCopySheet from '#lib/components/messages/SaveCopySheet.svelte';
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
+<<<<<<< HEAD
   import SettingRow from '#lib/components/settings/SettingRow.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
+=======
+>>>>>>> claude/helping-the-network
   import {
     addPasskey,
     deactivateAccount,
     devicePasskeysAvailable,
     inNativeApp,
-    listedOnNetwork,
-    signOut,
   } from '#lib/services/account.ts';
   import { keepOnDevice, makeCopy, readForCopy } from '#lib/services/chatCopy.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson } from '#lib/services/people.ts';
+  import { leaving } from '#lib/stores/leaving.svelte.ts';
   import { viewer } from '#lib/stores/viewer.svelte.ts';
 
   let { me }: { me: string } = $props();
@@ -26,8 +28,6 @@
   let busy = $state(false);
   let message = $state<string>();
   let error = $state<string>();
-  /** Desktop only: no other node lists the account yet (ADR 0092). */
-  let unheld = $state(false);
 
   $effect(() => {
     void devicePasskeysAvailable().then((available) => (passkeys = available));
@@ -63,19 +63,12 @@
         return;
       }
       await deactivateAccount();
-      await signOut();
+      await leaving.leave(true);
+      deactivating = false;
     } catch (e) {
       deactivateError = explain(e) || t('Could not deactivate this account.');
       deactivating = false;
     }
-  }
-
-  async function leave(): Promise<void> {
-    if (inNativeApp() && (await listedOnNetwork()) !== true) {
-      unheld = true;
-      return;
-    }
-    await signOut();
   }
 </script>
 
@@ -123,7 +116,9 @@
     >
       {#snippet footer()}
         <div class="sheet-actions">
-          <button class="sheet-submit" type="button" onclick={leave}>{t('Sign out')}</button>
+          <button class="sheet-submit" type="button" onclick={() => void leaving.leave()}
+            >{t('Sign out')}</button
+          >
         </div>
       {/snippet}
     </SettingPanel>
@@ -156,6 +151,7 @@
     </SettingPanel>
   </div>
 </section>
+<<<<<<< HEAD
 
 {#if copying}
   <SaveCopySheet
@@ -178,3 +174,5 @@
   danger
   onSettle={(ok) => (ok ? void signOut() : (unheld = false))}
 />
+=======
+>>>>>>> claude/helping-the-network

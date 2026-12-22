@@ -57,10 +57,19 @@ export async function openOnDevice(seed: Uint8Array, restore: boolean): Promise<
   return opened;
 }
 
-/** Remove the account from this device; the words bring it back. */
-export function signOutOnDevice(): Promise<void> {
-  return invoke<null>('sign_out').then(() => undefined);
+/** How many of the person's chains only this device is known to hold in full: the account's own,
+ * and private chats and events (native/src/leaving.rs, ADR 0092). */
+export interface Unsaved {
+  account: number;
+  private: number;
 }
+
+export const unsavedOnDevice = (): Promise<Unsaved> => invoke<Unsaved>('account_unsaved');
+
+/** Remove the account from this device. Unless `anyway`, it stays and answers `false` while
+ * other computers don't hold all of it, since the words couldn't bring that part back. */
+export const signOutOnDevice = (anyway: boolean): Promise<boolean> =>
+  invoke<boolean>('sign_out', { anyway });
 
 const BIND_WAIT_MS = 10_000;
 

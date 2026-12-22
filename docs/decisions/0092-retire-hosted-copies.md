@@ -47,3 +47,18 @@ new chain lost it (CI showed this: same key, empty profile).
 - Tested: gateway and native unit tests (signature round trip, the exact statement bytes);
   `tests/e2e/retire.mjs` against a local seed node (wrong key and stale time refused, retire,
   log-in shows the move, "Use it here instead" brings the profile back).
+
+## Update, 23 Dec 2026: sign-out waits until the account would come back
+Being listed in a gateway's people index shows only that one gateway read the profile. The chain behind it could still be missing its latest records, or most of them, and signing out deleted the only full copy.
+
+- **The question is now the restore's own.** Before deleting anything, the device asks other nodes for each of the person's chains exactly as a log-in's restore does (`restorable_head` in `vendor/holochain`'s `restore_workflow.rs`: the same request, the same agreement on the head, the same walk back to the first record). The chain is saved when that would end at this device's own last action. Any node may answer, not only a gateway; accounts on this same device don't count.
+- **Every chain counts:** the directory and the commons (the account), and each private chat and event. Those are held only by the people in them.
+- **The device decides, not the page** (`native/src/leaving.rs`). `sign_out` refuses while a chain isn't saved. When all are, it cuts the page off, checks that nothing was written meanwhile, and only then deletes.
+- **The person sees** "Saving your account to the network…" and can stay. "Sign out anyway" leads to a second dialog, which says that the account may be lost for good and that the 24 words won't bring it back. "Stay signed in" has the focus in both.
+- **Delete account** waits the same way for the news of the closed account to get out. It doesn't wait for private chats, which deleting gives up anyway.
+- **Cancelling a log-in** that is still waiting for its history never asks: nothing was written.
+- **Room for a copy of private chats** (approved, not built): `stores/leaving.svelte.ts`, between the wait and the sign-out. Being held by others doesn't bring a chat back by itself: a restore covers only the directory, the commons and the base chat network (ADR 0128).
+
+Limits: "saved" is true when it is asked. If the only node that answered later loses its data, the account goes with it. A person who is warranted (two devices used at once) is never "saved", because a restore would refuse them.
+
+Tested: `tests/scenarios/tests/sign_out.rs` (nobody else there, an older head, a private entry, and a restore that ends at the last action). The desktop smoke signs out through the same wait.

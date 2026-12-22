@@ -290,6 +290,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/account/`
 
 - `CommunityAgreement.svelte`: The community agreement's points, numbered (ADR 0133), for sign-up and About.
+- `LeaveDialogs.svelte`: Signing out of the app (ADR 0092): the wait until other computers hold the account, and the warning before leaving without that.
 - `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
 
 #### `ui/src/lib/components/activities/`
@@ -847,7 +848,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/settings/`
 
-- `AccountSettings.svelte`: Desktop only: no other node lists the account yet (ADR 0092).
+- `AccountSettings.svelte`: (no description)
 - `AppearanceSettings.svelte`: web's Appearance section: language, type size, theme, accent colour and font, kept on this device, and the Display timezone (ADR 0114 for the languag…
 - `BlockedSettings.svelte`: Settings › Blocked people (ADR 0133, approved mockup):
 - `DeviceSettings.svelte`: Settings > Devices: this device, paired devices, pairing.

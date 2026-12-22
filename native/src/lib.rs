@@ -13,6 +13,7 @@ mod downloads;
 mod feed;
 mod helping;
 mod keystore;
+mod leaving;
 mod migrating;
 mod network;
 mod nodes;
@@ -57,12 +58,13 @@ pub fn run() {
             account::account_retirement,
             account::account_state,
             account::open_account,
-            account::sign_out,
             announced::remember_servers,
             downloads::save_to_downloads,
             feed::feed_index,
             helping::help_network_state,
             helping::set_help_network,
+            leaving::account_unsaved,
+            leaving::sign_out,
             nodes::device_storage,
             nodes::set_device_storage,
             pay::open_payment,
