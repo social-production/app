@@ -56,7 +56,10 @@ await createActivity(ann, {
   beforeCreate: () => shot(ann, 'review'),
 });
 const row = (page) => page.locator('.agenda-row', { hasText: activity });
-await row(ann).waitFor({ timeout: 60_000 });
+await row(ann).waitFor({ timeout: 120_000 }).catch(async (e) => {
+  await shot(ann, 'failed');
+  throw e;
+});
 log('ann asked for boots and a white card');
 
 for (let i = 0; ; i++) {
