@@ -8,6 +8,15 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (22 Dec 2026, late night, cloud and PC sessions): why live is slow
+
+- **#575 merged 10:58 pm.** One live run after it: bell 37 s, project titles 9–19 s. Quieter runs just before (that build against the old one): bell 23–26 s against over 50 s; titles 5.5–11.6 s either way. Still far too slow.
+- **Found in Railway by the PC session:** whole-disk write freezes (up to 148 s) from 8:27 to 9:33 pm Melbourne, starting before #573 and #574 were live. #569 is not ruled out. Outside the freezes nearly all slow statements are nonce writes, 1–5 s each, and every zome call waits for one.
+- **Treat every merge to main as a seed restart,** docs-only too: Railway built the seed for #572 and #575 although `watchPatterns` doesn't match them. Not understood.
+- **This PR:** the database key no longer reaches the logs, and slow nonce writes log `waited_ms` and `wrote_ms`. The old log lines still hold the key; the owner knows. **At the launch reset, bump `GENERATION` in `services/gateway/src/wipe.rs`** (it already reads `launch`): that clears the data and makes a new key.
+- **Agreed order, one deploy at a time, `ab.mjs` before and after each:** overnight logs, this PR, then (if the owner agrees) #569's mutex reverted as a test, keeping `gateway.sqlite` in WAL.
+- **Idea, not built, owner decides:** check nonces in memory, so no call waits for the disk. To close the replay gap after a crash: refuse expiries more than 5 min (plus a margin) ahead, and for the first minutes refuse any expiry at or before start plus that limit. First check that the gateway, the native app and sweettest also sign for 5 min or less.
+
 ## Update (22 Dec 2026, night, cloud session): combined requests, slower live server
 
 - **Merged:** #573 and #574 (ADR 0163). The gateway fix (coordinator updates reach sleeping accounts) stays.
