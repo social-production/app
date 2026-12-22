@@ -50,6 +50,9 @@ url2 = "0.0.6"
 uuid = { version = "1", features = ["v4"] }
 webauthn-rs = { version = "0.5", features = ["conditional-ui"] }
 
+[dev-dependencies]
+log = "0.4"
+
 [features]
 # On for the seed node's release build (deploy/seed-node/Dockerfile, `RELEASE=1` dev seed).
 # Off by default: jemalloc's configure fails in debug builds under Nix's hardening flags.

@@ -991,12 +991,25 @@ mod network_impls {
             // burst of calls turned a one-row insert into seconds on the seed node. Queue the
             // writes here instead (tokio's mutex is first come, first served).
             static NONCE_WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+            let asked = std::time::Instant::now();
             let _turn = NONCE_WRITES.lock().await;
-            self.spaces
+            let waited = asked.elapsed();
+            let witnessed = self
+                .spaces
                 .conductor_store
                 .witness_nonce(agent, nonce, Timestamp::now(), expires)
                 .await
-                .map_err(ConductorError::other)
+                .map_err(ConductorError::other);
+            // Tells the queue apart from the disk when calls are slow (ADR 0162).
+            let took = asked.elapsed();
+            if took > std::time::Duration::from_millis(200) {
+                tracing::info!(
+                    waited_ms = waited.as_millis() as u64,
+                    wrote_ms = (took - waited).as_millis() as u64,
+                    "slow nonce write"
+                );
+            }
+            witnessed
         }
 
         /// Check if some target is blocked.
