@@ -5,6 +5,7 @@ mod auth;
 mod config;
 mod dev_accounts;
 mod hex;
+pub mod log_filter;
 mod node;
 mod notices;
 mod routes;
