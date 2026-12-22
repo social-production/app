@@ -68,7 +68,10 @@ mod tests {
 
     #[test]
     fn names_come_back_whole() {
-        assert_eq!(decoded("Ray%20%2B%20Zo%C3%AB.html").as_deref(), Some("Ray + Zoë.html"));
+        assert_eq!(
+            decoded("Ray%20%2B%20Zo%C3%AB.html").as_deref(),
+            Some("Ray + Zoë.html")
+        );
     }
 
     #[test]
@@ -78,7 +81,13 @@ mod tests {
         let second = save(&folder, "chat.html", b"two").expect("saved");
         assert_eq!(std::fs::read(&first).expect("kept"), b"one");
         assert_eq!(second, folder.join("chat (2).html"));
-        for bad in ["../chat.html", "a/b.html", ".html", "chat.exe", "C:chat.html"] {
+        for bad in [
+            "../chat.html",
+            "a/b.html",
+            ".html",
+            "chat.exe",
+            "C:chat.html",
+        ] {
             assert!(save(&folder, bad, b"x").is_err(), "{bad} should be refused");
         }
         std::fs::remove_dir_all(folder).expect("cleaned");

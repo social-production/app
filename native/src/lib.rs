@@ -87,9 +87,11 @@ pub fn run() {
         })
         .build(tauri::generate_context!())
         .expect("failed to run the Social Production app")
-        .run(|_app, _event| {
+        .run(|app, event| {
             #[cfg(desktop)]
-            background::on_event(_app, &_event);
+            background::on_event(app, &event);
+            #[cfg(mobile)]
+            let _ = (app, event);
         });
 }
 
@@ -121,8 +123,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let server = servers::choose(&data_dir, own);
     app.manage(servers::managed_path(&data_dir));
     let config = HolochainPluginConfig::new(data_dir, network::config(&server));
-    app
-        .plugin(tauri_plugin_hc::init(passphrase, config))?;
+    app.plugin(tauri_plugin_hc::init(passphrase, config))?;
     Ok(())
 }
 
