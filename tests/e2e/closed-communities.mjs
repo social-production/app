@@ -45,7 +45,7 @@ log('one made the private community');
 
 // The invite panel: the link carries the seed in its fragment; invite two by name.
 await a.getByRole('button', { name: `Invite people to ${handle}` }).click();
-const link = await a.getByLabel(`${handle} invite link`).inputValue();
+const link = await a.getByLabel(`Invite link: ${handle}`).inputValue();
 assert.match(link, new RegExp(`/communities/${handle}#invite=`), 'the seed rides in the fragment');
 await a.screenshot({ path: `${out}/phone390-community-invite.png` });
 const picker = a.getByLabel('Invite by username');

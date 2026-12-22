@@ -63,7 +63,7 @@ log('created a channel');
 await createProject(ann, title, channel);
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
 await ann.getByRole('button', { name: 'More actions' }).waitFor(); // joined: the ⋯ dock
-assert.equal((await ann.getByRole('button', { name: '1 members' }).count()), 1, 'creator is the first member');
+assert.equal((await ann.getByRole('button', { name: '1 member', exact: true }).count()), 1, 'creator is the first member');
 log('created; the creator is a member');
 const projectUrl = ann.url();
 
@@ -173,7 +173,7 @@ const firstTag = tagged.locator('a.tag-plain');
 assert.equal(await firstTag.count(), 1, 'one tag shows on a phone');
 assert.equal(await firstTag.getAttribute('href'), `/channels/${channel}`);
 assert.equal(await firstTag.locator('svg').count(), 1, 'the tag has its channel icon');
-await tagged.getByRole('button', { name: 'Show 1 more tags' }).click();
+await tagged.getByRole('button', { name: 'Show 1 more tag' }).click();
 const sheet = guest.locator('.scope-sheet');
 await sheet.locator('.scope-row', { hasText: 'testing' }).waitFor();
 assert.equal(await sheet.locator('.scope-row').count(), 2, 'the sheet lists both tags');
