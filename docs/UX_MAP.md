@@ -234,7 +234,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/` | `ui/src/routes/+page.svelte` | `account/NotifyOffer`, `account/PasskeyOffer`, `projects/feed/ProjectFeed` |
 | `/about` | `ui/src/routes/about/+page.svelte` | `about/AboutPage` |
 | `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
-| `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage` |
+| `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage`, `projects/scopes/ScopeTagsStep` |
 | `/assets/guide` | `ui/src/routes/assets/guide/+page.svelte` | `account/AccountGate`, `assets/HoldingGuidePage` |
 | `/calendar` | `ui/src/routes/calendar/+page.svelte` | `account/AccountGate`, `calendar/CalendarPage` |
 | `/channels/[slug]` | `ui/src/routes/channels/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |

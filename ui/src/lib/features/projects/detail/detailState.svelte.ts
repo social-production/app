@@ -25,6 +25,7 @@ import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
 import { tellDecisions } from './outcomeNotices.ts';
+import { keepPageCopy, showPageCopy } from './pageCopy.ts';
 import { tellMembers } from './phaseNotice.ts';
 import { SoftwareState } from '../software/softwareState.svelte.ts';
 
@@ -90,8 +91,9 @@ export class DetailState {
 
   phaseLabel = (id: string): string => this.project?.phases.find((p) => p.id === id)?.label ?? id;
 
-  /** First load: a project just created elsewhere may take a few seconds to reach this node. */
+  /** First load (a new project may take seconds to arrive); a page seen before shows at once. */
   async open(): Promise<void> {
+    await showPageCopy(this);
     for (let attempt = 1; ; attempt++) {
       try {
         await this.fetch();
@@ -116,12 +118,8 @@ export class DetailState {
   }
 
   private read() {
-    return Promise.all([
-      getProject(this.id),
-      listProposals(this.id),
-      listPlans(this.id),
-      listValues(this.id),
-    ]);
+    const id = this.id;
+    return Promise.all([getProject(id), listProposals(id), listPlans(id), listValues(id)]);
   }
 
   private async fetch(): Promise<void> {
@@ -157,6 +155,7 @@ export class DetailState {
       ...project.updates.map((u) => u.author),
     ];
     await this.loadNames([...members.map((m) => m.agent), ...keys], members);
+    keepPageCopy(this);
   }
 
   private async loadViewer(): Promise<void> {

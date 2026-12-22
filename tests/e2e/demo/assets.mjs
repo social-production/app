@@ -79,6 +79,12 @@ export async function openManager(
       .first();
     await first.waitFor({ timeout: 45_000 });
     await first.click();
+    // …and, like every project, which channel it's shared in (owner, 2026-12-22).
+    await page
+      .getByRole("listbox", { name: "Channels and communities" })
+      .getByRole("option")
+      .first()
+      .click();
     await open.click();
   } else await go.click();
   await page.waitForURL(/\/projects\//, slow);
