@@ -20,6 +20,7 @@ and continue from Next."
   | `list_proposals` | 0.6 s (0.3–1.6) | 0.2 s (0.2–0.6) |
 
 - **#584, the open page first** (inside #585): the bell, chats and rail send 8 reads at a time and stop while a page loads. Local figures in ADR 0161. **Not measured signed in on live:** this session had no account there. The next one with Ann's words should repeat the 12 page opens and 3 bells.
+- **#585 is live** (merged 5:14 am, seed up 5:29 am). Three spaced checks after it: titles in 2.3–2.8 s and no page errors on the front page, a project, Network, Commons, sign-up and the map. The desktop smoke on main passed through the new sign-out wait against the live seed.
 - **#585, sign-out:** the desktop deletes its copy only once other computers would give all of it back, and says so meanwhile (ADR 0092, update). Tested with the real app on Linux against a local seed. The offer to save a copy of private chats goes in `stores/leaving.svelte.ts`.
 - **Scenarios run here:** governance, plans, restore, links, all `migrate*`, `zome_info`, and the new `sign_out`. **Left to the nightly:** challenges, projects, software, distribution, identity, health, proposals and the rest.
 - **Found, not fixed:**
