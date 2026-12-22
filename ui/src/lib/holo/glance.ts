@@ -26,8 +26,12 @@ interface Glanced {
 
 /** Spaces per call: each runs all its reads in turn, and a call must end within a minute. */
 const PER_CALL = 3;
-/** The server doesn't have `glance` yet (an older coordinator): stop asking until reload. */
-let unsupported = false;
+/**
+ * Switched off (2026-12-22): on live the bell filled 1 to 12 s sooner without it in each of
+ * three paired runs, though it makes far fewer calls (ADR 0163, "Measured on live"). Set to
+ * `false` to try it again; a server without `glance` also turns it off until reload.
+ */
+let unsupported = true;
 
 const keyOf = (cell: CellId) => `${cell[0].join('.')}/${cell[1].join('.')}`;
 

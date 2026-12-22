@@ -1,6 +1,6 @@
 # 0163: Many projects' reads in one call, and coordinators reach sleeping accounts
 
-Date: 2026-12-22. Status: accepted. Coordinator, gateway and UI only: no integrity change, so no reset.
+Date: 2026-12-22. Status: accepted; the UI half is switched off (see below). Coordinator, gateway and UI only: no integrity change, so no reset.
 
 ## Context
 - **Too many calls.** A trace of one signed-in person on live (Demo Founder Ann, 22 Dec) counted about 1,600 zome calls in 3.7 minutes. Almost all came from the bell, unread chats and the right rail, which read every project the person is in, about eight reads each.
@@ -19,6 +19,20 @@ Date: 2026-12-22. Status: accepted. Coordinator, gateway and UI only: no integri
 
 ## Result
 Local seed with demo data, Dev Founder One, 3 minutes on Home: 252 calls before, 102 after, with an earlier version that glanced everything first. The final version glances per batch and leaves no per-project read on Home. The live figures are in STATUS.md.
+
+## Measured on live: switched off in the UI
+22 Dec, as Ann at phone width, versions run in turns against the same server. Both have the shared reads below.
+
+| | Bell fills | Project title (median of 12) |
+|---|---|---|
+| With `glance` | 46, 32, 25 s | 8.6 s |
+| Without | 34, 31, 22 s | 9.6 s |
+
+The version live at the time took over 50 s for the bell. `glance` cut Ann's calls on Home from 937 to 188 in 1.5 minutes, but the server does the same work either way, and a batch's answers all wait for its slowest read. So the UI has it off (`unsupported` in `holo/glance.ts`), and the coordinator function stays. The gateway fix stays on.
+
+What did help: `my_spaces` and `my_agent`, asked five and nine times at once as a page loads, are now shared (`holo/sharedReads.ts`).
+
+The server itself was slower that evening: page titles rose from about 4 s to 6–10 s with either version, and `/readyz` took 0.3–0.8 s when idle. The cause isn't known; it needs the Railway logs and metrics.
 
 ## Consequences
 - A person in N projects makes about N/3 glance calls per refresh instead of about 6N reads.
