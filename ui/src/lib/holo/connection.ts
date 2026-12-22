@@ -184,11 +184,14 @@ export async function attach(
   return client;
 }
 
-/** Forget this device's session. Reloading drops the open websocket with the page. */
-export async function signOut(): Promise<void> {
+/** Forget this device's session. Reloading drops the open websocket with the page. In the app,
+ * answers `false` and stays signed in while other computers don't hold all of the account,
+ * unless `anyway` (ADR 0092). */
+export async function signOut(anyway = false): Promise<boolean> {
   const gateway = homeGateway();
-  if (inNativeApp()) await signOutOnDevice();
-  else if (gateway) {
+  if (inNativeApp()) {
+    if (!(await signOutOnDevice(anyway))) return false;
+  } else if (gateway) {
     // No pushes for this account in this browser once signed out (ADR 0108).
     await turnPushOff().catch(() => undefined);
     await forgetSession(gateway);
@@ -196,6 +199,7 @@ export async function signOut(): Promise<void> {
   client = undefined;
   deviceSession = undefined;
   window.location.reload();
+  return true;
 }
 
 /** Signed out: reads go to the gateway as a guest (guest.ts). */

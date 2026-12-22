@@ -1,7 +1,8 @@
 // Desktop smoke test (SEEDLESS step 1, ADR 0090): drives the real Tauri app through
 // tauri-driver (W3C WebDriver on :4444, WebKitWebDriver underneath on Linux). It signs up
-// with a new phrase on the device's own node, checks the profile, signs out, and logs back
-// in with the words (the chain comes back from the network).
+// with a new phrase on the device's own node, checks the profile, signs out (which waits
+// until another node holds the whole account), and logs back in with the words (the chain comes
+// back from the network).
 //
 //   tauri-driver &   # then
 //   node tests/desktop/smoke.mjs target/release/social-production
@@ -82,8 +83,8 @@ async function fill(label, text) {
   );
 }
 
-const signedIn = (state) =>
-  until(`signed-in=${state}`, `return document.querySelector('.shell[data-signed-in="${state}"]')`, 180_000);
+const signedIn = (state, timeout = 180_000) =>
+  until(`signed-in=${state}`, `return document.querySelector('.shell[data-signed-in="${state}"]')`, timeout);
 
 async function goto(path) {
   const origin = await js('return location.origin');
@@ -169,18 +170,18 @@ try {
     throw DONE;
   }
 
-  // Signing out removes the only copy until another node holds the chain (ADR 0090), so the
-  // seed node must have it first: this also proves the desktop shares the live network.
-  // (2026-11-11: listed after 59 s. If this fails, run scripts/check-bootstrap.sh: the
-  // seed's bootstrap entries were once missing for hours, see STATUS.md.)
-  if (!(await waitForSeed(name, 300_000))) throw new Error(`the seed node never listed ${name}`);
-  log('the seed node holds the profile');
-
+  // Signing out deletes this device's copy, so the app itself waits until another node holds
+  // the whole chain (ADR 0092), which also proves the desktop shares the live network. If this
+  // times out, run scripts/check-bootstrap.sh: the seed's bootstrap entries were once missing
+  // for hours, see STATUS.md.
   log('sign out, then log in with the words');
   await goto('/settings');
   await click('Sign out'); // the row, which opens its sheet
   await click('Sign out', '[role=dialog] button');
-  await signedIn('false');
+  await signedIn('false', 600_000);
+  log('other nodes hold the whole account; signed out');
+  // Log-in asks the seed whether it knows the account (ADR 0128): its people index fills later.
+  if (!(await waitForSeed(name, 300_000))) throw new Error(`the seed node never listed ${name}`);
   await goto('/onboarding');
   await click('Log in');
   await fill('Recovery phrase', words.join(' '));

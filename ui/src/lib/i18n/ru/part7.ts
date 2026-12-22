@@ -72,8 +72,6 @@ export const part7: Record<string, Entry> = {
   'No one yet': 'Пока никого',
   'No open votes': 'Нет открытых голосований',
   'No other devices paired yet.': 'Других устройств пока нет.',
-  'No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway.':
-    'Пока ни один другой узел его не хранит, и этот компьютер может держать единственную копию. Если выйти сейчас, профиль и история могут пропасть: ваши слова вернут пустой аккаунт. Подождите несколько минут и попробуйте снова или всё равно выйдите.',
   'No photos in this chat yet.': 'В этом чате пока нет фото.',
   'No places match yet.': 'Пока нет подходящих мест.',
   'No plans yet': 'Планов пока нет',

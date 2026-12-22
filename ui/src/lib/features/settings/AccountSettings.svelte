@@ -3,17 +3,15 @@
   import LeaveSummary from '#lib/components/account/LeaveSummary.svelte';
   import CopyKey from '#lib/components/CopyKey.svelte';
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
-  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import {
     addPasskey,
     deactivateAccount,
     devicePasskeysAvailable,
     inNativeApp,
-    listedOnNetwork,
-    signOut,
   } from '#lib/services/account.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson } from '#lib/services/people.ts';
+  import { leaving } from '#lib/stores/leaving.svelte.ts';
   import { viewer } from '#lib/stores/viewer.svelte.ts';
 
   let { me }: { me: string } = $props();
@@ -22,8 +20,6 @@
   let busy = $state(false);
   let message = $state<string>();
   let error = $state<string>();
-  /** Desktop only: no other node lists the account yet (ADR 0092). */
-  let unheld = $state(false);
 
   $effect(() => {
     void devicePasskeysAvailable().then((available) => (passkeys = available));
@@ -59,19 +55,12 @@
         return;
       }
       await deactivateAccount();
-      await signOut();
+      await leaving.leave(true);
+      deactivating = false;
     } catch (e) {
       deactivateError = explain(e) || t('Could not deactivate this account.');
       deactivating = false;
     }
-  }
-
-  async function leave(): Promise<void> {
-    if (inNativeApp() && (await listedOnNetwork()) !== true) {
-      unheld = true;
-      return;
-    }
-    await signOut();
   }
 </script>
 
@@ -117,7 +106,9 @@
     >
       {#snippet footer()}
         <div class="sheet-actions">
-          <button class="sheet-submit" type="button" onclick={leave}>{t('Sign out')}</button>
+          <button class="sheet-submit" type="button" onclick={() => void leaving.leave()}
+            >{t('Sign out')}</button
+          >
         </div>
       {/snippet}
     </SettingPanel>
@@ -150,14 +141,3 @@
     </SettingPanel>
   </div>
 </section>
-
-<ConfirmDialog
-  open={unheld}
-  title={t('Your account may not have reached the network yet')}
-  body={t(
-    'No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway.',
-  )}
-  confirmLabel={t('Sign out anyway')}
-  danger
-  onSettle={(ok) => (ok ? void signOut() : (unheld = false))}
-/>
