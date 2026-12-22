@@ -46,7 +46,7 @@ after. **All 68 answers were byte-identical.**
 | `list_proposals` | 7 | 1268 ms | 1202 ms | 580 ms |
 | `get_standing` | 5 | 496 ms | 518 ms | 189 ms |
 
-Live runs a release build on a shared, busy machine, so its gain has to be measured there.
+On live (release build, shared machine), signed out: a project page's title went from 5.4–7.0 s to 2.3–3.9 s, and `list_plans` from 0.9–4.8 s to 0.2–1.8 s (STATUS.md, 23 Dec).
 
 ## Not done
 **Reusing wasm instances between calls.** It would save more, but zomes keep per-call state in
