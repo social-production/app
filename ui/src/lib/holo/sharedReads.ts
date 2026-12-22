@@ -43,6 +43,10 @@ const HARMLESS = new Set([
   'glance',
 ]);
 
+/** Reads by their name, which don't need the second forgetting after a write. A write must
+ * never match; a read that doesn't only costs a repeated answer. */
+const READS = /^(get|list|my|peer|is|has)_|^(summary|pins)$/;
+
 interface Kept {
   at: number;
   answer: Promise<unknown>;
@@ -68,8 +72,16 @@ export async function sharedRead<T>(
   const name = nameOf(fn);
   const keep = KEEP_MS[name];
   if (keep === undefined) {
-    if (!HARMLESS.has(name)) kept.delete(cellKey);
-    return call();
+    if (HARMLESS.has(name)) return call();
+    kept.delete(cellKey);
+    if (READS.test(name)) return call();
+    // A background read that overlaps the write is answered as things were before it, and
+    // would hide your own change from the page's next read: forget again once it's written.
+    try {
+      return await call();
+    } finally {
+      kept.delete(cellKey);
+    }
   }
   let reads = kept.get(cellKey);
   if (!reads) kept.set(cellKey, (reads = new Map()));
