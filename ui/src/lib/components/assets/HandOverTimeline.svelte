@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { locale, t } from '#lib/i18n/index.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import type { TimelineRow } from '#lib/domain/handOver.ts';
 
@@ -18,7 +18,7 @@
   let { rows, names, photos }: Props = $props();
 
   const time = (ms: number) =>
-    `${shortDate(ms)}, ${new Date(ms).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}`;
+    `${shortDate(ms)}, ${new Date(ms).toLocaleTimeString(locale(), { hour: 'numeric', minute: '2-digit' })}`;
 </script>
 
 <ol class="ho-line">

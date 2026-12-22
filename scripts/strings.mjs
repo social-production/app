@@ -13,7 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { catalogues, hasText, slotProblems } from './strings/catalogue.mjs';
+import { catalogues, hasText, languageProblems, slotProblems } from './strings/catalogue.mjs';
 import { outsideTexts } from './strings/outside.mjs';
 import { render } from './strings/render.mjs';
 import { WAITING } from './strings/rules.mjs';
@@ -88,6 +88,7 @@ function problems(found, page) {
             .filter(Boolean)
             .join(' and '),
       );
+  out.push(...languageProblems(root));
   if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== page)
     out.push('docs/STRINGS.md is out of date: run node scripts/strings.mjs');
   return out;

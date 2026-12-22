@@ -1,4 +1,4 @@
-import { LANGUAGES, type LanguageInfo } from './languages.ts';
+import { LANGUAGES, type Entry, type LanguageInfo } from './languages.ts';
 
 export { LANGUAGES, type LanguageInfo } from './languages.ts';
 
@@ -14,30 +14,20 @@ const KEY = 'sp_language';
 const known = (code: string | null | undefined): LanguageInfo | undefined =>
   LANGUAGES.find((l) => l.value === code);
 
-function stored(): string | null {
-  try {
-    return known(localStorage.getItem(KEY))?.value ?? null;
-  } catch {
-    return null;
-  }
-}
+/** What `app.html` set before the app started: the language, and its words (ADR 0166). */
+const page = globalThis as {
+  spLanguage?: string;
+  spWords?: Record<string, Entry>;
+  spWordsFor?: string;
+};
 
-/**
- * The first time, the browser's (or the device's) main language decides (owner, 2026-11-18):
- * only the first one, so a phone set to English that also lists Russian stays English.
- */
-function detect(): string {
-  const s = stored();
-  if (s) return s;
-  const main =
-    typeof navigator === 'undefined' ? '' : (navigator.languages?.[0] ?? navigator.language);
-  return known(main?.toLowerCase().split('-')[0])?.value ?? 'en';
-}
+const current: LanguageInfo = known(page.spLanguage) ?? (LANGUAGES[0] as LanguageInfo);
+export const language: Language = current.value;
+/** Null in English, and when the words failed to arrive: the English shows instead. */
+const catalogue = page.spWordsFor === language ? (page.spWords ?? null) : null;
 
-export const language: Language = detect();
-const current: LanguageInfo = known(language) ?? (LANGUAGES[0] as LanguageInfo);
-
-if (typeof document !== 'undefined') document.documentElement.lang = language;
+/** Arabic reads from the right: "next" is to the left. */
+export const rightToLeft = current.rtl === true;
 
 /** Switch language: kept on this device, and the app reloads in it. */
 export function setLanguage(next: Language): void {
@@ -53,7 +43,10 @@ export function setLanguage(next: Language): void {
 /** The device's own form of the chosen language (en-US, en-GB…), else the language's default. */
 function regional(): string {
   const device = typeof navigator === 'undefined' ? '' : (navigator.language ?? '');
-  return device.toLowerCase().split('-')[0] === current.value ? device : current.locale;
+  const own = device.toLowerCase().split('-')[0] === current.value ? device : current.locale;
+  // Dates in the everyday calendar and 0–9 digits everywhere: some regions default to others
+  // (ar-SA, ar-EG, bn-BD), and the numbers inside sentences are always 0–9.
+  return `${own.split('-u-')[0]}-u-ca-gregory-nu-latn`;
 }
 
 const shownLocale = regional();
@@ -61,11 +54,17 @@ const shownLocale = regional();
 /** The locale for dates and numbers. */
 export const locale = (): string => shownLocale;
 
+/** In Arabic, a name or number from elsewhere keeps its own direction inside the sentence. */
+const placed = (value: string | number): string =>
+  rightToLeft ? `\u2068${value}\u2069` : String(value);
+
 const fill = (text: string, vars?: Record<string, string | number>): string =>
-  vars ? text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? String(vars[k]) : m)) : text;
+  vars
+    ? text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? placed(vars[k] ?? '') : m))
+    : text;
 
 export function t(text: string, vars?: Record<string, string | number>): string {
-  const hit = current.catalogue?.[text];
+  const hit = catalogue?.[text];
   return fill(typeof hit === 'string' ? hit : text, vars);
 }
 
@@ -89,7 +88,7 @@ export function plural(
   vars?: Record<string, string | number>,
 ): string {
   const all = { n: n.toLocaleString(shownLocale), ...vars };
-  const hit = current.catalogue?.[other];
+  const hit = catalogue?.[other];
   if (hit && typeof hit === 'object') {
     const form = hit[rules.select(n)] ?? hit.other ?? hit.many;
     if (form) return fill(form, all);

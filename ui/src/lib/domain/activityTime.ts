@@ -25,7 +25,7 @@ export function clockTime(micros: number): string {
 export function multiDayEnd(start: number, end: number): string {
   if (dayKey(start) === dayKey(end)) return '';
   return at(end)
-    .toLocaleDateString('en-GB', inZone({ weekday: 'short', day: 'numeric' }))
+    .toLocaleDateString(locale(), inZone({ weekday: 'short', day: 'numeric' }))
     .replace(',', '');
 }
 

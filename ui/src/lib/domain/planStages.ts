@@ -1,4 +1,4 @@
-import { locale, plural, t } from '#lib/i18n/index.ts';
+import { locale, plural, rightToLeft, t } from '#lib/i18n/index.ts';
 
 import type { PlanForm } from './planForm.ts';
 
@@ -23,7 +23,7 @@ export function shortDay(value: string): string {
 /** "Dec 6 → Feb 28", "From Dec 6", "Until Feb 28" or "". */
 export function dayRange(start: string, end: string): string {
   const [a, b] = [shortDay(start), shortDay(end)];
-  if (a && b) return a === b ? a : `${a} → ${b}`;
+  if (a && b) return a === b ? a : `${a} ${rightToLeft ? '←' : '→'} ${b}`;
   if (a) return t('From {day}', { day: a });
   if (b) return t('Until {day}', { day: b });
   return '';

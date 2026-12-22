@@ -78,7 +78,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A phase vote is already open. Vote on it in Pending votes first. |  | ru | features/projects/phases/PhaseChangeSection.svelte |
 | A post is a short public note on your personal feed. |  | ru | features/projects/discussions/CreatePost.svelte |
 | A post was shared with you. |  |  | domain/share.ts |
-| A private event |  | ru | services/loans.ts |
+| A private event |  | ru | domain/shortPlace.ts, services/loans.ts |
 | A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one. |  | ru | features/projects/create/CreateEvent.svelte |
 | A profile, project, event or channel opens when it's read. |  | ru | features/settings/qr/QrScan.svelte |
 | A project |  | ru | features/projects/detail/outcomeNotices.ts, features/projects/detail/phaseNotice.ts |
@@ -1512,7 +1512,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | One person offers this service. |  |  | domain/phaseCopy.ts |
 | One real person, one account |  | ru | domain/agreement.ts |
 | Ones I’m in |  | ru | features/map/MapFilterCapsule.svelte |
-| Online |  | ru | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/PlaceModeRow.svelte, components/plans/PlanPlace.svelte, domain/activities.ts, domain/activityForm.ts, domain/activityRail.ts, domain/myCalendar.ts, domain/places.ts, domain/planForm.ts, features/projects/create/createState.svelte.ts, features/projects/create/eventCreateState.svelte.ts, features/projects/help/helpCreateState.svelte.ts, features/projects/phases/activitiesState.svelte.ts |
+| Online |  | ru | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/PlaceModeRow.svelte, components/plans/PlanPlace.svelte, domain/activities.ts, domain/activityForm.ts, domain/activityRail.ts, domain/myCalendar.ts, domain/places.ts, domain/planForm.ts, domain/shortPlace.ts, features/projects/create/createState.svelte.ts, features/projects/create/eventCreateState.svelte.ts, features/projects/help/helpCreateState.svelte.ts, features/projects/phases/activitiesState.svelte.ts |
 | Only direct links |  |  | features/map/LinksLayer.svelte |
 | Only donations you made with your name show here. A private donation’s donor is sealed so only the holding body can read it, for refunds. |  | ru | features/assets/MineGiving.svelte |
 | Only followers see your projects, threads, events and posts on your profile. |  | ru | domain/privacy.ts |
@@ -2450,7 +2450,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Timing realistic? |  | ru | domain/plans.ts |
 | Title |  | ru | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, components/plans/PlanReview.svelte, components/plans/PlanStagesEditor.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/help/CreateHelpRequest.svelte |
 | To |  | ru | features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte |
-| To be decided |  |  | components/location/LocationPicker.svelte |
+| To be decided |  |  | components/location/LocationPicker.svelte, domain/shortPlace.ts |
 | To continue, add: {what}. | `{what}` | ru | components/create/CreateSheet.svelte |
 | To use them later, make it public from Edit. A public proposal can't become private again. |  |  | features/projects/detail/PostedWhere.svelte |
 | Today |  | ru | components/chat/chatFormat.ts, domain/activityTime.ts, domain/feedTypes.ts, domain/nextSession.ts, domain/railDays.ts, features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |

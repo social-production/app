@@ -13,6 +13,7 @@ The P2P rebuild of Social Production. It runs in parallel with the live FastAPI 
 - `ui/`: SvelteKit 3 static SPA. Layers: `routes → lib/features → lib/services → lib/holo`. Only `lib/holo` imports `@holochain/client`.
   Every screen, dock, sheet, card, button and stylesheet is indexed in `docs/UX_MAP.md`; after adding or removing a component run `python3 scripts/ux-map.py` (CI checks it).
   Every text a person can see is listed in `docs/STRINGS.md` (generated, ADR 0164). Write visible text as `t('…')`, `plural(n, …)`, or `msg('…')` for a label the code also compares or saves (then `t(label)` where it's shown); whole sentences with `{slots}`, never glued pieces, and never `t()` on what people wrote. After changing any text run `node scripts/strings.mjs`; CI fails on a stale list, unwrapped text or wrong `{slots}`. `node scripts/strings.mjs --missing ru` lists what a language still needs.
+  Languages load one at a time and Arabic mirrors the layout (ADR 0166): dates and numbers take `locale()`, arrows drawn along the line get `class="flip"`, and a style's `left`/`right` become start/end at build time.
 - `native/`: Tauri 2 + Holochain's `tauri-plugin-hc` (ADR 0021). The UI talks to the device's conductor over IPC; browsers use gateways.
 - `deploy/`: seed-node + bootstrap Dockerfiles, Railway configs. `tests/scenarios`: sweettest multi-agent tests.
 

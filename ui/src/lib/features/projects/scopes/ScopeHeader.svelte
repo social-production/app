@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { plural, t } from '#lib/i18n/index.ts';
+  import { locale, plural, t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
 
   import IconPopoverMenu from '#lib/components/IconPopoverMenu.svelte';
@@ -73,7 +73,7 @@
     if (n === undefined) return t('The whole network');
     return n === 0
       ? t('Nobody active in the last 7 days')
-      : t('{n} active in the last 7 days', { n: n.toLocaleString() });
+      : t('{n} active in the last 7 days', { n: n.toLocaleString(locale()) });
   });
   let networkOpen = $state(false);
   const faces = $derived((board?.moderators ?? []).slice(0, 3));

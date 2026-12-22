@@ -114,7 +114,9 @@
 <div class="members-page" role="dialog" aria-modal="true" aria-label={t('People')}>
   <header class="members-head">
     <button type="button" class="members-back" aria-label={t('Back')} onclick={onClose}>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
+        ><path d="M14.5 5.5 8 12l6.5 6.5" /></svg
+      >
     </button>
     <h1>{t('People')}</h1>
   </header>

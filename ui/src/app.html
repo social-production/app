@@ -43,6 +43,31 @@
         } catch (e) {}
       })();
     </script>
+    <!-- The language, and only its words, before the app starts (ADR 0166): the one chosen in
+         Settings, else the device's main one. `words` lists the languages besides English. -->
+    <script>
+      (function () {
+        var words = { ru: 1 };
+        var rightToLeft = { ar: 1 };
+        var language = null;
+        try {
+          language = localStorage.getItem('sp_language');
+        } catch (e) {}
+        if (language !== 'en' && !words[language]) {
+          // Only the first: a phone set to English that also lists Russian stays English.
+          var main = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          language = main.toLowerCase().split('-')[0].replace(/^in$/, 'id');
+          if (!words[language]) language = 'en';
+        }
+        window.spLanguage = language;
+        document.documentElement.lang = language === 'zh' ? 'zh-Hans' : language;
+        if (rightToLeft[language]) document.documentElement.dir = 'rtl';
+        if (language !== 'en') {
+          var file = '%sveltekit.assets%/_app/immutable/words/' + language + '.js';
+          document.write('<script src="' + file + '?v=%sveltekit.version%"><\/script>');
+        }
+      })();
+    </script>
     <!-- The opening screen before the app's code arrives (owner's fix 3c, option A of the
          mockup): the breathing logo, the name and green dots, no status line (owner, 2026-12-15); the app removes it once the first connection settles. -->
     <style>
