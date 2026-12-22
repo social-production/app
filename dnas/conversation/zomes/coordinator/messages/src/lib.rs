@@ -68,6 +68,31 @@ impl MessageView {
     }
 }
 
+/// Where a page of older messages starts: before this one.
+#[derive(Serialize, Deserialize, Debug, Clone)]
+pub struct Before {
+    pub at: Timestamp,
+    pub id: ActionHash,
+}
+
+#[derive(Serialize, Deserialize, Debug, Default)]
+pub struct OlderInput {
+    /// The oldest message already read; `None` starts from the newest.
+    pub before: Option<Before>,
+    /// At most this many (200 when not said, 1,000 at most).
+    pub limit: Option<u32>,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct OlderPage {
+    /// Oldest first.
+    pub messages: Vec<MessageView>,
+    /// Ask for what comes before this next; `None` once the chat's start is reached.
+    pub next: Option<Before>,
+    /// Messages in this stretch that nobody online has right now.
+    pub missing: u32,
+}
+
 #[derive(Serialize, Deserialize, Debug)]
 pub struct EditInput {
     pub id: ActionHash,
@@ -163,5 +188,12 @@ pub fn edit_message(input: EditInput) -> ExternResult<()> {
 /// The newest messages (up to `sp_core::chat::PAGE_MAX`), oldest first.
 #[hdk_extern]
 pub fn list_messages() -> ExternResult<Vec<MessageView>> {
-    reads::list(&people::load()?)
+    let page = reads::page(&people::load()?, &OlderInput::default())?;
+    Ok(page.messages)
+}
+
+/// A page of messages further back, so a chat can be read to its first one (ADR 0171).
+#[hdk_extern]
+pub fn older_messages(input: OlderInput) -> ExternResult<OlderPage> {
+    reads::page(&people::load()?, &input)
 }

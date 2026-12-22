@@ -12,6 +12,7 @@ crate-type = ["cdylib", "rlib"]
 migrate_origin = { workspace = true }
 sp_discussion = { workspace = true }
 sp_moderation = { workspace = true }
+sp_paging = { workspace = true }
 hdk = { workspace = true }
 serde = { workspace = true }
 discussion_integrity = { workspace = true }
