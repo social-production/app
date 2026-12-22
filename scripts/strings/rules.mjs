@@ -23,7 +23,7 @@ export const TECHNICAL_CALLS = set(`
   querySelector querySelectorAll closest matches getItem setItem removeItem addEventListener
   removeEventListener dispatchEvent CustomEvent createElement createElementNS setAttribute
   getAttribute removeAttribute log warn error debug info getContext setContext import callZome
-  callCell projectCell requireViewer RegExp URL onVote onChoose vote cardCalendarHref measureText fillText`);
+  callCell projectCell sharedRead requireViewer RegExp URL onVote onChoose vote cardCalendarHref measureText fillText`);
 
 /**
  * Files whose plain strings are listed without a `msg()`. The holo layer may not import i18n;

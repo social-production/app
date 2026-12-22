@@ -93,7 +93,6 @@ export class DetailState {
   }
 
   phaseLabel = (id: string): string => t(stageName(this.project, id));
-
   /** First load (a new project may take seconds to arrive); a page seen before shows at once. */
   async open(): Promise<void> {
     await showPageCopy(this);
