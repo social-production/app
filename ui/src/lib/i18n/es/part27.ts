@@ -92,4 +92,106 @@ export const part27: Record<string, Entry> = {
   'Open [access]': 'Abierto',
   'Light [storage]': 'Ligero',
   'Post [action]': 'Publicar',
+  'Telling the network your account is closed…': 'Avisando a la red de que tu cuenta está cerrada…',
+  'This can take a few minutes. Keep the app open.':
+    'Puede tardar unos minutos. Mantén la app abierta.',
+  'Saving your private chats…': 'Guardando tus chats privados…',
+  'Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first.':
+    {
+      one: 'Tu cuenta está guardada. {n} chat o evento privado aún no ha llegado del todo a las demás personas que están en él. Puede que antes tengan que abrir la app.',
+      other:
+        'Tu cuenta está guardada. {n} chats o eventos privados aún no han llegado del todo a las demás personas que están en ellos. Puede que antes tengan que abrir la app.',
+    },
+  'Saving your account to the network…': 'Guardando tu cuenta en la red…',
+  'Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open.':
+    'Al cerrar sesión, tu cuenta se borra de este dispositivo, así que antes otros equipos necesitan una copia completa. Puede tardar unos minutos. Mantén la app abierta.',
+  'Others may still see your account': 'Es posible que otros sigan viendo tu cuenta',
+  'The network may not know yet that your account is closed. If you sign out now, it may never find out.':
+    'Puede que la red aún no sepa que tu cuenta está cerrada. Si cierras sesión ahora, quizá nunca se entere.',
+  'You could lose private chats for good': 'Podrías perder chats privados para siempre',
+  'Your account is saved, but this device may hold the only copy of some private chats or events. If you sign out now, what you wrote there may be lost for good.':
+    'Tu cuenta está guardada, pero puede que este dispositivo tenga la única copia de algunos chats o eventos privados. Si cierras sesión ahora, lo que escribiste ahí podría perderse para siempre.',
+  'You could lose your account for good': 'Podrías perder tu cuenta para siempre',
+  'This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back.':
+    'Puede que este dispositivo tenga la única copia completa. Si cierras sesión ahora, tu perfil, tu historial y tus chats podrían perderse para siempre. Tus 24 palabras no los recuperarán.',
+  'Stay signed in': 'No cerrar sesión',
+  productive: 'productivo',
+  'Still loading': 'Aún cargando',
+  'The server has just restarted. This can take about five minutes.':
+    'El servidor acaba de reiniciarse. Puede tardar unos cinco minutos.',
+  'A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.':
+    'Una entidad sin ánimo de lucro que tiene legalmente cosas para la red. Nunca las vende y no decide cómo se usan. Eso lo organizan entre todos quienes usan esta app, y cualquiera puede participar.',
+  'None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things.':
+    'Aún no hay ninguno. Una entidad titular aprobada abre uno desde su página. Cualquiera puede unirse y ayudar a cuidar las cosas.',
+  'The network is still loading. Try again in a few minutes.':
+    'La red aún se está cargando. Vuelve a intentarlo en unos minutos.',
+  Advanced: 'Avanzado',
+  'Meeting point in use': 'Punto de encuentro en uso',
+  Working: 'Funciona',
+  'Not answering': 'No responde',
+  'Use a different meeting point first': 'Usar primero otro punto de encuentro',
+  'Starts with https://. Leave it empty to use the built-in list.':
+    'Empieza por https://. Déjalo vacío para usar la lista incluida.',
+  'Only your own things. This computer asks others for the rest.':
+    'Solo tus propias cosas. Este equipo pide el resto a otros.',
+  'Your own things, plus a share of what’s public. Private chats stay with the people in them.':
+    'Tus propias cosas, más una parte de lo público. Los chats privados se quedan con quienes están en ellos.',
+  'Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them.':
+    'Tus propias cosas y todo lo público, para que los teléfonos cercanos puedan usar este equipo. Los chats privados se quedan con quienes están en ellos.',
+  'You have the newest version.': 'Tienes la versión más reciente.',
+  'How much this computer keeps': 'Cuánto guarda este equipo',
+  'On now': 'Activado',
+  'Not working': 'No funciona',
+  'Members said yes': 'Los miembros dijeron que sí',
+  'Members are voting': 'Los miembros están votando',
+  'There’s no company behind this network. It runs on people’s computers. Here’s how yours can help, easiest first.':
+    'No hay ninguna empresa detrás de esta red. Funciona en los equipos de la gente. Así puede ayudar el tuyo, de lo más fácil a lo más difícil.',
+  'Leave this app open': 'Deja esta app abierta',
+  'While it’s open, this computer keeps a copy of the public data and shares it with others.':
+    'Mientras está abierta, este equipo guarda una copia de los datos públicos y la comparte con otros.',
+  'This computer only keeps your own things. Choose “A slice” below to share the public data too.':
+    'Este equipo solo guarda tus propias cosas. Elige «Una parte» más abajo para compartir también los datos públicos.',
+  'Keep more': 'Guarda más',
+  'Choose how much space to give. You’re using {size}.':
+    'Elige cuánto espacio dar. Estás usando {size}.',
+  'Choose how much': 'Elegir cuánto',
+  'Be a meeting point': 'Sé un punto de encuentro',
+  'New people’s apps need a place to ask “who’s here?”. Yours can be one of those places. Takes some setting up.':
+    'Las apps de la gente nueva necesitan un lugar donde preguntar «¿quién está aquí?». El tuyo puede ser uno de ellos. Requiere algo de configuración.',
+  'Set it up': 'Configurarlo',
+  'Wake people’s phones': 'Despierta los teléfonos',
+  'Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.':
+    'Avisa a un teléfono de que ha llegado algo nuevo mientras su app está cerrada. Tú nunca ves qué es. Los miembros votan quién puede hacerlo.',
+  'Paste your key': 'Pegar tu clave',
+  'Offer this computer': 'Ofrecer este equipo',
+  'Where people can reach you': 'Dónde te pueden encontrar',
+  'This computer is a meeting point at {address}.':
+    'Este equipo es un punto de encuentro en {address}.',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    'Este equipo debería ser un punto de encuentro en {address}, pero no funciona.',
+  'To change the address, turn it off first, then set it up again.':
+    'Para cambiar la dirección, desactívalo primero y vuelve a configurarlo.',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    'Cuando alguien nuevo instala la app, esta pregunta a un punto de encuentro dónde están los demás. Cuantos más haya, más difícil es apagar la red.',
+  'You’ll need': 'Necesitarás',
+  'A computer that stays on and online': 'Un equipo siempre encendido y conectado',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    'Cambiar un ajuste de tu router de internet, llamado «redirección de puertos» (port forwarding). La guía de tu router explica cómo.',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    'Quienes se conecten pueden ver la dirección de internet de tu casa. Si prefieres mantenerla en privado, no actives esto.',
+  'Your internet address': 'Tu dirección de internet',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    'La página de tu router la muestra, a menudo como «WAN» o «IP pública».',
+  'Port number': 'Número de puerto',
+  'Use the same number on your router. Most people can leave this.':
+    'Usa el mismo número en tu router. La mayoría puede dejarlo como está.',
+  'Others can reach this computer.': 'Otros pueden conectarse a este equipo.',
+  'Others can’t reach this computer yet.': 'Otros aún no pueden conectarse a este equipo.',
+  'Check that port {port} on your router points to this computer, then try again.':
+    'Comprueba que el puerto {port} de tu router apunta a este equipo y vuelve a intentarlo.',
+  'Another program on this computer uses port {port}.':
+    'Otro programa de este equipo usa el puerto {port}.',
+  'Choose another number here and on your router, then try again.':
+    'Elige otro número aquí y en tu router, y vuelve a intentarlo.',
+  'Nobody could test it right now.': 'Nadie pudo probarlo ahora mismo.',
 };
