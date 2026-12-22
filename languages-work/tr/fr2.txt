@@ -406,7 +406,7 @@
 866|Créer
 867|Contenu
 868|Espaces
-869|Trouver des canaux et communautés
+869|Canaux et communautés
 870|Canaux
 871|Rejoignez des canaux pour les voir ici.
 872|Communautés

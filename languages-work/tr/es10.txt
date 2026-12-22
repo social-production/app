@@ -1,0 +1,26 @@
+3222|Un chat tiene como máximo {MEMBERS_MAX} personas.
+3198|Un motivo tiene como máximo {REASON_MAX} caracteres
+3200|Una solicitud necesita un título de {TITLE_MAX} caracteres como máximo
+3201|Una solicitud necesita detalles de {BODY_MAX} caracteres como máximo
+3394|Un valor tiene como máximo {LABEL_MAX} caracteres.
+3331|Añade hasta {PHOTOS_MAX} fotos.
+3416|Como máximo {MAX_SPACES} espacios a la vez.
+3365|Ya ha avanzado: ahora está en {}.
+3286|Todavía no: {e}. O pide a {VOUCHES_FOR_FULL} miembros plenos que te avalen.
+3420|Solo quienes organizan pueden {what} organizadores.
+3346|Solo quedan {l} para esta persona.
+3455|Llave de acceso no aceptada: {e}
+3443|No se pudo iniciar sesión: {e}
+3433|No se puede conectar con Stripe: {e}
+3434|Stripe rechazó la clave ({}). Necesita acceso de lectura a Checkout Sessions.
+3284|No existe ningún ajuste de privacidad llamado {}.
+3460|Esta cuenta se trasladó a la app de escritorio. {how}
+3184|El nombre de usuario debe tener entre {USERNAME_MIN} y {USERNAME_MAX} caracteres
+3183|El nombre de usuario debe tener entre {HANDLE_MIN} y {HANDLE_MAX} caracteres
+3176|Puedes adjuntar hasta {ATTACHMENTS_MAX} archivos
+3244|Puedes fijar como máximo {PINS_MAX} mensajes
+3629|la actividad constante necesita {STEADY_ACTIVE_DAYS} días activos, y llevas {days}
+3630|la actividad constante necesita una cuenta de al menos 30 días
+3631|añadir
+3632|quitar
+3633|registro vinculado

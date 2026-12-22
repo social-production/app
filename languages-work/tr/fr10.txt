@@ -1,0 +1,26 @@
+3222|Une conversation compte au plus {MEMBERS_MAX} personnes.
+3198|Un motif compte au plus {REASON_MAX} caractères
+3200|Une demande a besoin d’un titre de {TITLE_MAX} caractères au plus
+3201|Une demande a besoin de détails de {BODY_MAX} caractères au plus
+3394|Une valeur compte au plus {LABEL_MAX} caractères.
+3331|Ajoutez jusqu’à {PHOTOS_MAX} photos.
+3416|Au plus {MAX_SPACES} espaces à la fois.
+3365|C’est déjà passé à la suite : phase actuelle, {}.
+3286|Pas encore : {e}. Ou demandez à {VOUCHES_FOR_FULL} membres à part entière de vous parrainer.
+3420|Seule l’organisation peut {what} des organisateur·rices.
+3346|Il ne reste que {l} pour cette personne.
+3455|Clé d’accès refusée : {e}
+3443|Échec de la connexion : {e}
+3433|Impossible de joindre Stripe : {e}
+3434|Stripe a refusé la clé ({}). Elle a besoin d’un accès en lecture à Checkout Sessions.
+3284|Il n’y a pas d’option de confidentialité nommée {}.
+3460|Ce compte est passé à l’application pour ordinateur. {how}
+3184|Le nom d’utilisateur doit compter de {USERNAME_MIN} à {USERNAME_MAX} caractères
+3183|Le nom d’utilisateur doit compter de {HANDLE_MIN} à {HANDLE_MAX} caractères
+3176|Vous pouvez joindre jusqu’à {ATTACHMENTS_MAX} fichiers
+3244|Vous pouvez épingler au plus {PINS_MAX} messages
+3629|une activité régulière demande {STEADY_ACTIVE_DAYS} jours actifs, vous en avez {days}
+3630|une activité régulière demande un compte d’au moins 30 jours
+3631|ajouter
+3632|retirer
+3633|fiche liée

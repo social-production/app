@@ -1,0 +1,26 @@
+3222|A chat has at most {MEMBERS_MAX} people.
+3198|A reason is at most {REASON_MAX} characters
+3200|A request needs a title of at most {TITLE_MAX} characters
+3201|A request needs details of at most {BODY_MAX} characters
+3394|A value is at most {LABEL_MAX} characters.
+3331|Add up to {PHOTOS_MAX} photos.
+3416|At most {MAX_SPACES} spaces at a time.
+3365|It has already moved: it is in {} now.
+3286|Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.
+3420|Only organizers can {what} organizers.
+3346|Only {l} left for them.
+3455|Passkey not accepted: {e}
+3443|Sign-in failed: {e}
+3433|Stripe can't be reached: {e}
+3434|Stripe refused the key ({}). It needs read access to Checkout Sessions.
+3284|There is no privacy switch called {}.
+3460|This account moved to the desktop app. {how}
+3184|Username must be {USERNAME_MIN}–{USERNAME_MAX} characters
+3183|Username must be {HANDLE_MIN}–{HANDLE_MAX} characters
+3176|You can attach up to {ATTACHMENTS_MAX} files
+3244|You can pin at most {PINS_MAX} messages
+3629|steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}
+3630|steady activity needs a chain at least 30 days old
+3631|add
+3632|remove
+3633|linked record

@@ -1,0 +1,26 @@
+3222|Satu obrolan maksimal {MEMBERS_MAX} orang.
+3198|Alasan maksimal {REASON_MAX} karakter
+3200|Permintaan perlu judul maksimal {TITLE_MAX} karakter
+3201|Permintaan perlu rincian maksimal {BODY_MAX} karakter
+3394|Satu nilai maksimal {LABEL_MAX} karakter.
+3331|Tambahkan hingga {PHOTOS_MAX} foto.
+3416|Maksimal {MAX_SPACES} ruang sekaligus.
+3365|Ini sudah maju: sekarang ada di {}.
+3286|Belum: {e}. Atau minta {VOUCHES_FOR_FULL} anggota penuh untuk menjaminmu.
+3420|Hanya penyelenggara yang bisa {what} penyelenggara.
+3346|Hanya tersisa {l} untuk orang ini.
+3455|Kunci sandi tidak diterima: {e}
+3443|Gagal masuk: {e}
+3433|Stripe tidak bisa dihubungi: {e}
+3434|Stripe menolak kunci ini ({}). Kunci perlu akses baca ke Checkout Sessions.
+3284|Tidak ada tombol privasi bernama {}.
+3460|Akun ini sudah pindah ke aplikasi desktop. {how}
+3184|Nama pengguna harus {USERNAME_MIN}–{USERNAME_MAX} karakter
+3183|Nama pengguna harus {HANDLE_MIN}–{HANDLE_MAX} karakter
+3176|Kamu bisa melampirkan hingga {ATTACHMENTS_MAX} file
+3244|Kamu bisa menyematkan maksimal {PINS_MAX} pesan
+3629|aktivitas rutin butuh {STEADY_ACTIVE_DAYS} hari aktif, baru ada {days}
+3630|aktivitas rutin butuh akun yang berumur minimal 30 hari
+3631|menambahkan
+3632|menghapus
+3633|catatan tertaut

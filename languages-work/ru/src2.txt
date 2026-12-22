@@ -1,0 +1,520 @@
+@features/about/aboutContent.ts
+1622|For now the seed node is paid for by people who believe in the project, with no return expected except the network itself. As more people run the desktop app, the network carries itself and that cost falls away. There is nothing to buy and nothing for sale.
+1625|This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks.
+1626|GitHub
+1627|Discord
+1628|Reddit
+@features/about/getTheApp.ts
+1629|Windows
+1633|Linux
+1635|Android
+@features/account/PhraseSignIn
+1653|{word} isn't in the word list — check its spelling.
+1654#{n} more word needed.||{n} more words needed.
+1655|That's {n} words; a phrase has 24.
+1658|No account with this recovery phrase on this network. Check the words, or create a new account.
+1660|{n}/24 words
+1667|Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network.
+@features/account/ProgressSteps
+1668|Proving you are not a bot (a few seconds)…
+1669|Confirm with your passkey when your device asks…
+1670|Setting up your node…
+1671|Looking for your account…
+1672|Bringing your history from the network. This can take a few minutes…
+@features/account/SignupFlow
+1681|I've written them down
+1683|Word #{n}
+@features/account/Welcome
+1690|You can always sign in with your recovery phrase.
+@features/assets/HoldingKey
+1758|rk_live_…
+@features/calendar/CalendarPage
+1822|today
+1823|My calendar
+1824|I’m going
+1825|My projects
+1826|Requests & commons
+1827|Near me
+@features/calls/CallHost
+1828|Call
+@features/calls/callSession.ts
+1838|Microphone unavailable. Allow microphone access to call.
+@features/feedback/feedbackItemState.ts
+1851|Could not load this feedback.
+1852|Could not post the comment.
+@features/feedback/feedbackState.ts
+1854|Could not submit feedback.
+@features/invites/InvitesPage
+1855|{n} waiting for your answer
+@features/map/LinksFilters
+1861|Voted
+1862|Lent
+1863|Produce
+1864|Links on the map
+1865|Shown
+1866|A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow.
+1867|Which links
+1868|Current only
+@features/map/LinksLayer
+1870|Links of {title}
+1871|1 direct link
+1872|{n} direct links
+1873|tap a linked pin to see its links
+1875|Moved: commons, produce →
+1876|Their links
+1877|Only direct links
+1878|Show the whole web
+1879|Moved →
+1880|Links could not load
+@features/map/MapFilterCapsule
+1888|Search place
+@features/map/MapLoading
+1904#{n} place||{n} places
+@features/map/MapResults
+1910|this week
+1911|this month
+1912|in those dates
+1913|anywhere
+1914|within {n} km
+1917|or
+1918|Nothing on the map {where} {when}.
+1919|Nothing on the map {where}.
+1920|Try {things}.
+1921|Sign in to support this project.
+1923|The map couldn't load
+1925|Search a place or use your location to see what's near it.
+1927|{n} near here
+@features/map/MapSpot
+1929#{n} thing here||{n} things here
+@features/messages/ChatAboutPage
+1937|Media
+1938|Files
+1939|Groups
+1942|Page
+1943|Info
+1947|Show {name} in the chat
+@features/messages/ChatMenus
+1959|You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back.
+1960|You'll stop getting its messages. Someone in the group can add you back.
+@features/messages/DraftChatView
+1965|Not sent yet.
+@features/messages/MessagesPage
+1968|Personal
+1969|Public
+1970|Your chats didn't load
+1974|{n} unread
+@features/messages/NewMessagePage
+1980|{n} selected
+@features/people/FollowButton
+2086|Updating follow
+@features/people/MessageButton
+2095|Message {name}
+@features/people/PeoplePage
+2096|Open someone's profile to vouch for them.
+@features/people/ProfileView
+2111|follower
+2112|followers
+2118|{name} shares their activity with followers
+2119|This person
+@features/people/TrustSheets
+2121|Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone.
+2122|Vouchers
+2123|No vouches yet.
+2124|Bot marks
+2125|No bot marks yet.
+@features/people/trustState.ts
+2132|Could not update that stance.
+2133|Could not record that vote.
+2134|Could not ask for a re-review.
+@features/projects/assets/HandOverSheet
+2156|Sign: sent
+2157|Sign: received
+2158|Sign: it’s back
+2164|Sign that you received it
+2165|Sign that it went out
+2166|Sign that it’s back
+@features/projects/assets/RecordGiftSheet
+2178|One by one
+2179|By quantity
+@features/projects/assets/RecordPaymentSheet
+2188|A payment came in
+2189|We paid a refund
+@features/projects/assets/RequestAssetSheet
+2199|an asset
+2209|Browse a group
+2211|Lend · they return
+@features/projects/assets/StartFundSheet
+2224|Lend · it returns
+@features/projects/create/CreateEvent
+2237|You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite.
+2245|{name} (Private)
+2250#{n} organizer||{n} organizers
+2251#{n} invite||{n} invites
+2252|Untitled plan
+2254|Set when members approve the event's plan
+@features/projects/detail/ContextPanel
+2272|Created with the network
+@features/projects/detail/DetailFund
+2278|Funded, being bought
+@features/projects/detail/DetailShare
+2283|It's a private event, so they get an invite to accept under Invites.
+@features/projects/detail/LinksOnMap
+2290|{what} → {to}
+2291|{what} from {from}
+2295|Automatic
+2296|ended
+@features/projects/detail/PostedWhere
+2301|Where is it posted?
+2302|Anyone can find it, join and vote
+2303|About private proposals
+2304|Private proposals can't use what the network owns
+2305|Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns.
+2306|To use them later, make it public from Edit. A public proposal can't become private again.
+@features/projects/detail/PrivateRow
+2307|Private to {community}
+2308|Can't use the network's public means of production. Make it public from ⋯ › Propose edit.
+@features/projects/detail/ProjectDetail
+2315|It's private, so you'll need a new invite to come back.
+@features/projects/detail/ProposeEditSheet
+2318|Make it public?
+2319|Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again.
+2320|Propose going public
+@features/projects/detail/WhereShared
+2322|Adding a public channel or community makes it public when the vote passes. It can then use the network's public means of production. Public proposals can't go back to private.
+2323|Only public channels and communities: a public space stays public.
+@features/projects/detail/detailState.ts
+2324|Nothing has changed.
+@features/projects/detail/linksState.ts
+2325|A link vote with that project is already open.
+@features/projects/discussions/CreatePost
+2328|The post could not be created.
+2332|What's on your mind?
+@features/projects/discussions/CreateThread
+2338|Primary tag
+@features/projects/discussions/DiscussionPage
+2344|This post was deleted.
+2345|This thread was deleted.
+2346|Delete this post?
+2347|Delete this thread?
+2348|It leaves every feed and your profile, with its photos and comments. This can't be undone.
+2349|Delete this comment?
+2350|It is removed for everyone. Replies to it stay, under "Comment deleted".
+@features/projects/discussions/EditSpace
+2357|Text
+2358|Edit post
+2359|Edit thread
+2360|Change the words, remove photos or add more. It will show as edited.
+2361|Save changes
+@features/projects/discussions/PostHeader
+2364|Edited
+2366|Delete post
+2367|{name}'s post
+@features/projects/discussions/ThreadOverview
+2369|Delete thread
+@features/projects/distribution/ProducedAddDock
+2442|Add what was made
+@features/projects/distribution/ProducedFact
+2445#{n} more item||{n} more items
+@features/projects/feed/HomeFeedEmpty
+2506|The feed didn't load
+2507|Choose a place or use your location to see what's near.
+@features/projects/feed/ProfileFeed
+2527|When {name} comments, it shows here.
+2528|When {name} posts or starts something, it shows here.
+2529|When they comment, it shows here.
+2530|When they post or start something, it shows here.
+2531|posts or projects
+2532|posts
+2533|comments
+2534|projects
+2536|What you share shows up here.
+2538|This profile didn't load
+@features/projects/help/CreateHelpRequest
+2559|{zone} time. Everyone sees it in their own.
+2560|None yet
+@features/projects/help/HelpRequestDetail
+2564|Request chat
+@features/projects/help/HelpRolesDock
+2568|{n} of {total} filled
+2569|{n} needed
+@features/projects/help/HelpRolesStep
+2572|Role {n}
+@features/projects/help/helpCreateState.ts
+2590|Description is required.
+2591|Choose a physical or online location before publishing.
+2592|Location is required.
+2593|When you need help is required.
+2594|An end time is required.
+2595|End time must be after the start time.
+2596|Choose at least one channel or community tag.
+2597|Add at least one role (for example, Driver).
+@features/projects/members/MembersPage
+2598|invited by you, {when}
+2599|invited by {name}, {when}
+2604|Organisers
+@features/projects/phases/ClosedSummary
+2613|This event has finished
+2614|This project has finished
+2615|passed {yes} to {no}
+2625#{n} vote in History||{n} votes in History
+@features/projects/phases/PhaseChangeSection
+2632|Members vote. Proposing counts as your Yes.
+2636|Ends the event and keeps its record.
+2637|Ends the work here. Members vote on it.
+2638|Members vote to move on. Proposing counts as your Yes.
+2639|Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it.
+2640|Go back and rework the plan.
+2641|Members vote to go back and rework the plans.
+@features/projects/qrcard/formats.ts
+2690|Could not make the image.
+@features/projects/scopes/CommunityInvitePanel
+2727|Copy the value manually from the field below.
+2729|Invite link: {name}
+2730|Invite link copied.
+2732|Invite code: {name}
+2733|Invite code copied.
+2738|Invite code or link for {name}
+@features/projects/scopes/CreateScope
+2740|Channel name
+2741|Community name
+2742|Channel handle
+2743|Community handle
+@features/projects/scopes/ScopeDecisionCard
+2757|{yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name}
+@features/projects/scopes/ScopeHeader
+2758|organizers decide
+2762|Join {name} with invite
+2763|Leave {name}
+2764|Join {name}
+2766|Invite people to {name}
+2767|Vote: {n} waiting for your vote
+@features/projects/scopes/ScopeSettingsSheet
+2775|Organizers decide: saved at once
+2784|You're an organizer, so changes apply straight away.
+2785|Organizers ({names}) look after these settings.
+2787|Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members).
+@features/projects/scopes/ScopeTagsStep
+2794|Pick at least one channel. The first channel is its main one.
+2795|Pick at least one. The first is where it mainly lives.
+2797|Pick the channels people follow, and any communities.
+@features/projects/scopes/ScopeWhoDecides
+2807|Organizer added
+2809|Organizers: {names}
+2810|none
+@features/projects/scopes/scopeState.ts
+2824|That invite link or code is invalid, or the community hasn't reached you yet.
+2826|That invite link or code is invalid or expired.
+2827|{name} is already in this community.
+2829|That user could not be invited. Check the username and try again.
+@features/projects/software/SoftwarePanel
+2838|Approval
+2839|Confirmation
+2846|by {name}
+2852|after {name}
+@features/projects/software/SoftwareWizard
+2873|Did a blocked pull request prompt this?
+2874|No, just move the repository
+2880|Blocked PR: {id}
+@features/search/SearchOverlay
+2897|Person
+@features/settings/AccountSettings
+2909|Type your name exactly as it shows on your profile.
+2910|Could not deactivate this account.
+@features/settings/AppearanceSettings
+2926|Roboto
+2934|System follows your device's light or dark setting.
+@features/settings/DeviceSettings
+2958|From {name}
+2959|Device paired.
+2962|Copy this device's key
+2966|uhCAk…
+2967|Request sent. Confirm it on your main account.
+@features/settings/FollowSettings
+2970|Your profile and follows are public to everyone on the network. Approval decides whose follow counts; the hide switches decide what the app shows to whom. Everyone on the network can still reach it; the app just doesn't show it.
+@features/settings/PushSettings
+2992|Get the categories above on this device, even when the app is closed.
+2995|This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.
+@features/settings/RegionalSettings
+3013|No default location yet.
+@features/settings/TimezoneSetting
+3019|This device's
+@features/settings/qr/MyCode
+3058|Save image
+@features/settings/qr/Scanned
+3076|Open profile
+@features/shell/RightRailPanel
+3083|My activity
+@features/shell/ScopeDiscoverSheet
+3094|Could not load channels and communities.
+3095|channels or communities
+3096|Search {things}
+3098|No {things} yet.
+3101|Joined {name}
+3103|Start "{name}" yourself
+@holo/account.ts
+3114|No account with this recovery phrase on this network. Check the words.
+3115|Please sign in again first.
+3116|No node configured (VITE_SP_GATEWAYS).
+@holo/cells.ts
+3117|This account has no project cell.
+@holo/connection.ts
+3119|this device
+3120|Not signed in.
+@holo/device.ts
+3121|Not running in the app.
+3122|The app did not open the account.
+@holo/gateway.ts
+3124|The site is updating. Please try again in a minute.
+@holo/keys.ts
+3125|IndexedDB unavailable
+3126|IndexedDB request failed
+@holo/passkeys.ts
+3127|No passkey was created.
+3128|No passkey was chosen.
+@holo/phrase.ts
+3129|That recovery phrase is not valid.
+@holo/servers.ts
+3131|The address must start with https://
+@holo/signals.ts
+3132|No inbox cell.
+@maps/load.ts
+3133|Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine.
+3139|Map tiles could not be loaded.
+@maps/markerLook.ts
+3140|{n}/{total} committed
+@services/assetWrites.ts
+3141|Join this project first.
+3142|No one is called {name}.
+@services/attachments.ts
+3143|This file is still on its way. Try again in a moment.
+@services/calendar.ts
+3144|Near you
+3145|In your channels
+3146|In {name}
+@services/errors.ts
+3147|The passkey step was cancelled or timed out.
+3149|This account was deactivated, so it can no longer sign in.
+@services/links.ts
+3150|Another project
+3151|The other project's side of this link hasn't arrived yet.
+@services/locations.ts
+3152|Could not search places right now.
+3153|Too many searches. Wait a moment and try again.
+3154|Too many IP location requests. Wait a moment and try again.
+3155|IP location is unavailable on localhost. Use search or device location, or try again from a network address.
+3156|IP location is unavailable right now.
+@services/projects.ts
+3157|New members can start 10 projects per 7 days; full members have no limit.
+3158|That project isn't listed (yet). Try again in a moment.
+3159|That project has no charter yet.
+@services/scopes.ts
+3160|That handle is already used by a channel or community
+@services/stock.ts
+3161|Say how much, and how it’s shared.
+@~crates/sp_attachment/src/lib.rs
+3171|Files must be 10MB or smaller
+3172|Photos must be 1MB or smaller
+3173|The file is empty
+3174|Use a JPEG, PNG, or WebP photo
+3175|Videos are not supported yet
+3176|You can attach up to {ATTACHMENTS_MAX} files
+@~crates/sp_call/src/lib.rs
+3177|A call lasts at most a day
+3178|A call needs a short id
+3179|Only a completed call has a length
+3180|Unknown call outcome
+@~crates/sp_core/src/handle.rs
+3181|Username can't start or end with a space
+3182|Username cannot contain spaces
+3183|Username must be {HANDLE_MIN}–{HANDLE_MAX} characters
+3184|Username must be {USERNAME_MIN}–{USERNAME_MAX} characters
+@~crates/sp_governance/src/links.rs
+3185|Propose severing this link.
+@~crates/sp_governance/src/rubric.rs
+3188|Does the plan clearly explain what will happen and why?
+3189|Does this plan seem realistically achievable?
+3190|Is the access and request approach appropriate?
+3191|Is the location appropriate and accessible?
+3192|Is the proposed production approach appropriate?
+3193|Is the repository/setup clear enough?
+3194|Is the timing and schedule realistic?
+@~crates/sp_scope/src/lib.rs
+3196|Maintain and upgrade the network's software: review pull requests, merge them and publish updates.
+3197|Network software
+@~crates/sp_service/src/lib.rs
+3198|A reason is at most {REASON_MAX} characters
+3199|A request names its service
+3200|A request needs a title of at most {TITLE_MAX} characters
+3201|A request needs details of at most {BODY_MAX} characters
+3202|Only a decline has a reason
+3205|The finish time must be after the start time
+3206|Unknown request status
+@~crates/sp_service/src/settings.rs
+3209|A reason is required for governed request settings changes
+3210|Only service projects support service requests
+3211|Unknown request mode
+@~crates/sp_software/src/lib.rs
+3212|A merge ID
+3213|A merge link
+3214|A pull request's ID
+3215|A pull request's link
+3216|A pull request's summary
+3217|A pull request's title
+3218|The replacement repository
+3219|Vote needed
+@~dnas/conversation/zomes/coordinator/messages/src/calls.rs
+3220|Calls are only in direct chats.
+@~dnas/conversation/zomes/coordinator/messages/src/files.rs
+3221|That is not part of a file.
+@~dnas/conversation/zomes/coordinator/messages/src/group.rs
+3222|A chat has at most {MEMBERS_MAX} people.
+3223|A direct chat is between two people.
+3224|A group needs at least one manager.
+3225|Creator cannot remove self
+3226|Only group chats can be left. Delete a direct chat instead.
+3227|Only people in the group can manage it.
+3228|Only the person who started this chat can invite people.
+3229|That photo is too large. Try a smaller one.
+@~dnas/conversation/zomes/coordinator/messages/src/inbox.rs
+3230|Invitations go through the inbox cell.
+3231|That chat's name is too long to send.
+3232|That isn't a chat or a private event.
+@~dnas/conversation/zomes/coordinator/messages/src/lib.rs
+3233|Message body is required
+3234|The message you are replying to isn't here yet. Try again in a moment.
+3235|You can only delete your own message.
+3236|You can only edit your own message.
+@~dnas/conversation/zomes/coordinator/messages/src/people.rs
+3237|Conversation is not a group
+3238|Only a manager of this group can do that.
+3239|Only the group creator can pin messages
+3240|This is the inbox, not a chat.
+3241|You're not in this chat anymore.
+3242|Your invitation to this chat hasn't arrived yet. Try again in a moment.
+3243|Your manager role hasn't arrived yet. Try again in a moment.
+@~dnas/conversation/zomes/coordinator/messages/src/pins.rs
+3244|You can pin at most {PINS_MAX} messages
+@~dnas/conversation/zomes/coordinator/messages/src/reports.rs
+3245|Not eligible to vote on this report
+3246|This is already being reviewed. Vote on that report instead.
+3247|This message isn't here yet. Try again in a moment.
+3248|This report is already resolved.
+3249|This report isn't here yet. Try again in a moment.
+3250|Too many messages at once.
+3251|You can't report yourself
+@~dnas/conversation/zomes/coordinator/messages/src/service.rs
+3252|Only a pending request can be cancelled
+3253|Only request reviewers can update service requests
+3254|Only the requester can cancel this request
+3255|Service request not found
+3256|This request has already been settled.
+@~dnas/conversation/zomes/integrity/messages/src/service.rs
+3257|A timed request has a start and a finish
+@~dnas/directory/zomes/coordinator/holding/src/keys.rs
+3258|Only the body's purchasers hold its payment key.
+3259|Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.
+@~dnas/directory/zomes/coordinator/holding/src/project.rs
+3260|Only the body's purchasers open its project.
+3261|That holding body isn't listed (yet).
+3262|The body's project opens once the network approves it.
+3263|This body's project is already open.

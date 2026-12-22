@@ -1,0 +1,424 @@
+@~dnas/directory/zomes/coordinator/identity/src/board.rs
+3264|Board candidate/member not found
+3265|Volunteering as a moderator
+3266|Voting on moderators
+3267|You can't vote on yourself.
+@~dnas/directory/zomes/coordinator/identity/src/bot_review.rs
+3268|A community review found this account is a bot, so it is read-only.
+3269|A re-review opens 30 days after the review
+3270|A review cleared this account, so you can't mark it again for 30 days.
+3271|A review is already open
+3273|No open review
+3274|The one re-review has been used
+3275|This account isn't paused
+3276|You can't mark yourself.
+3277|You can't vote on your own review
+@~dnas/directory/zomes/coordinator/identity/src/devices.rs
+3278|You can only pair your own device.
+@~dnas/directory/zomes/coordinator/identity/src/follows.rs
+3279|You cannot follow yourself
+@~dnas/directory/zomes/coordinator/identity/src/listings.rs
+3280|Only its author can delete it.
+3281|Only posts and threads can be deleted.
+3282|That isn't listed.
+3283|That project isn't listed.
+@~dnas/directory/zomes/coordinator/identity/src/privacy.rs
+3284|There is no privacy switch called {}.
+@~dnas/directory/zomes/coordinator/identity/src/seats.rs
+3285|Founding seat
+@~dnas/directory/zomes/coordinator/identity/src/standing.rs
+3286|Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.
+3287|Someone you vouched for was found to be a bot, so you can't vouch for 30 days.
+3288|You already have full standing.
+3289|You can't vouch for yourself.
+@~dnas/directory/zomes/coordinator/index_relay/src/lib.rs
+3290|The answer is too long.
+3291|The query is too long.
+3292|Unknown index route.
+@~dnas/directory/zomes/coordinator/notices/src/lib.rs
+3293|A notice needs a short kind and category.
+3294|A notice needs a title, and its text must be short.
+3295|A notice's link must be a path in the app.
+@~dnas/project/zomes/coordinator/activities/src/booking.rs
+3296|Availability rule not found
+3297|Booked through a service request.
+3298|Join the project to take part in activities.
+3299|Only collective services plan requests into activities.
+3300|Only personal-service projects support availability rules
+3301|Only the service creator can edit availability
+3302|Someone else plans your request.
+@~dnas/project/zomes/coordinator/activities/src/calls.rs
+3303|This project isn't set up.
+@~dnas/project/zomes/coordinator/activities/src/history.rs
+3304|Activity has not ended yet
+3305|Only assigned participants can set participant completion
+3306|This activity hasn't reached your node yet.
+@~dnas/project/zomes/coordinator/activities/src/rate.rs
+3307|Only participants or the requester can rate activities
+@~dnas/project/zomes/coordinator/activities/src/write.rs
+3308|Activities can only be created during the activity phase
+3309|An activity has to start in the future.
+3310|No such role.
+3311|Only project members can suggest a role
+3312|Only the creator or chosen organizers can create activities for this event
+3313|Only the person asking adds a help request's activity.
+3314|Only the person offering this service adds its activities.
+3315|Only the suggested user can decline
+3316|Role is already full
+3317|Role not found
+3318|Roles are locked once an activity has ended.
+3319|Suggest someone else for this role
+3320|This suggestion hasn't reached your node yet.
+3321|Threads and posts don't have activities.
+3322|You already have a role in this activity.
+@~dnas/project/zomes/coordinator/assets/src/bodies.rs
+3323|That asset isn't recorded.
+3324|That holding body isn't approved, so it can't hold new assets or funds.
+@~dnas/project/zomes/coordinator/assets/src/lib.rs
+3325|Record assets in the project that manages them.
+3326|Start a fund from the project raising it.
+3327|That payment is already recorded.
+@~dnas/project/zomes/coordinator/discussion/src/edits.rs
+3328|That message was deleted.
+@~dnas/project/zomes/coordinator/discussion/src/lib.rs
+3329|Too many comments at once.
+@~dnas/project/zomes/coordinator/discussion/src/media.rs
+3330|A title is 1–200 characters.
+3331|Add up to {PHOTOS_MAX} photos.
+3332|Only its author can change this.
+3333|This already has its photos.
+@~dnas/project/zomes/coordinator/discussion/src/reports.rs
+3334|Only full members vote on reports.
+@~dnas/project/zomes/coordinator/discussion/src/scope.rs
+3335|No space chosen for this call.
+@~dnas/project/zomes/coordinator/discussion/src/votes.rs
+3336|This comment isn't here yet. Try again in a moment.
+@~dnas/project/zomes/coordinator/governance/src/asset_write.rs
+3337|Join the project to propose changes.
+@~dnas/project/zomes/coordinator/governance/src/challenge_write.rs
+3338|Every member from when this was proposed is already counted.
+3339|Join the project to challenge a decision.
+3340|The time to challenge this decision has passed.
+3341|This proposal hasn't reached your node yet.
+@~dnas/project/zomes/coordinator/governance/src/distribution.rs
+3342|Its list opens once members confirm it.
+3343|This one has no list: take what you need.
+3344|You're already on the list.
+@~dnas/project/zomes/coordinator/governance/src/give.rs
+3345|Nothing's left at this hand-out.
+3346|Only {l} left for them.
+3347|People are ticked off while the hand-out is under way.
+3348|They said they didn't get one. Talk it through; they can tick themselves.
+3349|They're already ticked off at this hand-out.
+3350|They're not on the list.
+3351|This isn't in stock.
+@~dnas/project/zomes/coordinator/governance/src/link_write.rs
+3352|Cannot link a record to itself.
+3353|Keep the link label to 120 characters.
+3354|Link not found.
+3355|Only project members can perform this action.
+3356|Only the creator or co-organizers can link this event.
+3357|Say why these should be linked.
+@~dnas/project/zomes/coordinator/governance/src/moves.rs
+3358|A project can only move to its next phase.
+3359|A project can only return to an earlier planning phase.
+3360|A project converts after its Proposal phase and before it closes.
+3361|A vote is already open — approve or reject it first.
+3362|Add a reason before submitting this conversion.
+3363|Add a reason before submitting this return request.
+3364|An approved plan is required before advancing this project phase.
+3365|It has already moved: it is in {} now.
+3366|Organizer-controlled events can't return to Proposal.
+3367|Planning opens once support is above 66% of all signals.
+@~dnas/project/zomes/coordinator/governance/src/plan_write.rs
+3368|A rating is between 1 and 5.
+3369|Join the project to rate its plans.
+3370|Only plans are rated.
+3371|Plans can only be submitted during the matching lifecycle phase.
+3372|This plan hasn't reached your node yet.
+3373|This project mode does not take this kind of plan.
+3374|Unknown plan criterion.
+@~dnas/project/zomes/coordinator/governance/src/software.rs
+3375|On #platform projects platform moderators merge; there is no capability to grant
+3376|Only members with merge capability can record merges
+3377|Only platform moderators record merges on #platform projects
+3378|Only project members can perform this action
+3379|Pull request must be approved before merge recording
+3380|Related pull request not found
+3381|Software governance requires a software project
+@~dnas/project/zomes/coordinator/governance/src/stock.rs
+3382|It can only follow a batch of this project.
+3383|Members are already voting on this arrival.
+3384|Members check what's in stock.
+3385|Only a delivery to this project arrives.
+3386|Pick one of the ways the distribution plan allows.
+3387|Pick one of the ways this project's plan allows.
+@~dnas/project/zomes/coordinator/governance/src/ticks.rs
+3388|Only the receiver disputes someone else's tick.
+3389|Only whoever took a role at this hand-out disputes it.
+3390|Only whoever took a role at this hand-out takes things back.
+3391|Only whoever took a role at this hand-out ticks people off.
+3392|That tick is gone.
+3393|Undo your own tick instead.
+@~dnas/project/zomes/coordinator/governance/src/values.rs
+3394|A value is at most {LABEL_MAX} characters.
+3395|Importance is between 1 and 10.
+3396|Join the project to add values.
+3397|Join the project to rate its values.
+3398|Organizer-controlled events don't use proposal values.
+3399|That value is already listed.
+3400|This value hasn't reached your node yet.
+3401|Values can only be added during the proposal phase.
+3402|Values can only be voted on during the proposal phase.
+3403|Write the value first.
+@~dnas/project/zomes/coordinator/governance/src/write.rs
+3404|A community review found this account is a bot, so it can't vote or propose.
+3405|A proposal takes this once its plan has made it a project or a service.
+3406|Add a reason before submitting this phase change.
+3407|Help requests don't take proposals.
+3408|Join the project to vote.
+3409|Only the creator or co-organizers can manage this organizer-controlled event.
+3410|Only the service creator can update personal service request settings
+3411|Personal services don't take proposals.
+3412|This project has no charter yet.
+3414|Threads and posts don't take proposals.
+3415|You've already voted on this.
+@~dnas/project/zomes/coordinator/project/src/glance.rs
+3416|At most {MAX_SPACES} spaces at a time.
+@~dnas/project/zomes/coordinator/project/src/invites.rs
+3417|Only organizers can invite people to a private event.
+@~dnas/project/zomes/coordinator/project/src/lib.rs
+3418|Organizer-controlled events don't use proposal signals.
+@~dnas/project/zomes/coordinator/project/src/organizers.rs
+3419|Cannot revoke the event creator's organizer authority.
+3420|Only organizers can {what} organizers.
+3421|Only private events have co-organizers.
+3422|The creator is already an organizer.
+@~dnas/project/zomes/coordinator/space_scope/src/lib.rs
+3423|That isn't a project.
+3424|Which project? This space has no charter yet.
+@~native/src/account.rs
+3425|A recovery phrase is 32 bytes.
+3426|Log-in cancelled.
+3427|The app is waiting for membrane proofs.
+3428|This device already has an account. Sign out first.
+@~native/src/helping.rs
+3429|Choose the port you forwarded (1-65535).
+3430|Only the desktop app can help the network this way.
+3431|The address must look like http://203.0.113.5:8787 or https://boot.example.org
+3432|Use the address other people reach, not this computer's own.
+@~native/src/stripe.rs
+3433|Stripe can't be reached: {e}
+3434|Stripe refused the key ({}). It needs read access to Checkout Sessions.
+@~native/src/update.rs
+3435|This build doesn't update itself.
+3436|Update the app from your phone's app store.
+@~services/archive/src/markers.rs
+3437|Accepting requests
+3438|Open spots
+@~services/gateway/src/node/relaying.rs
+3439|Social Production seed
+@~services/gateway/src/routes/account.rs
+3440|A recovery seed is exactly 32 bytes.
+3441|No account with this phrase on this site. Check the words, or use Restore.
+3442|No account with this recovery phrase on this network.
+3443|Sign-in failed: {e}
+3444|The sign-up check expired. Please try again.
+3445|This passkey isn't registered here. Sign in with your recovery phrase.
+3446|This recovery phrase already has an account. Sign in instead.
+3447|Too many sign-in attempts from this network today.
+3448|Too many sign-ups from this network today.
+@~services/gateway/src/routes/awake.rs
+3449|Please sign in again.
+@~services/gateway/src/routes/link.rs
+3450|Not an agent key.
+3451|That code has expired or was already used. Ask for a new one.
+3452|Too many tries from this network today.
+@~services/gateway/src/routes/mod.rs
+3453|This account can't be restored: the network holds proof that it was used on two devices at once.
+3454|Your account's history is still on its way from the network. Try again in a minute.
+@~services/gateway/src/routes/passkey.rs
+3455|Passkey not accepted: {e}
+@~services/gateway/src/routes/public.rs
+3456|Sign in to continue.
+3457|This project isn't on this node yet.
+3458|Too many reads from this address today. Sign in to keep going.
+@~services/gateway/src/routes/retire.rs
+3459|The signature doesn't match this account.
+3460|This account moved to the desktop app. {how}
+3461|This computer's clock is too far off. Check the date and time.
+3462|Too many requests from this network today.
+3463|Use it there, or choose “Use it here instead” if you no longer use it on that computer.
+3464|Use it there, or log in with your recovery phrase to use it here instead.
+@~services/push/src/lib.rs
+3465|Something new on Social Production
+@cards/QuotedCard
+3484|productive
+@loading/StartingNote
+3485|Still loading
+3486|The server has just restarted. This can take about five minutes.
+@features/assets/HoldingGuidePage
+3487|A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.
+@features/assets/ManagersTab
+3488|None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things.
+@holo/feed.ts
+3489|The network is still loading. Try again in a few minutes.
+@features/network/AdvancedServers
+3490|Advanced
+3491|Meeting point in use
+3492|Working
+3493|Not answering
+3494|Use a different meeting point first
+3495|Starts with https://. Leave it empty to use the built-in list.
+@features/network/DeviceStorageCard
+3496|Only your own things. This computer asks others for the rest.
+3497|Your own things, plus a share of what’s public. Private chats stay with the people in them.
+3498|Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them.
+3499|You have the newest version.
+3500|How much this computer keeps
+@features/network/HelpTab
+3501|On now
+3502|Not working
+3503|Members said yes
+3504|Members are voting
+3505|There’s no company behind this network. It runs on people’s computers. Here’s how yours can help, easiest first.
+3506|Leave this app open
+3507|While it’s open, this computer keeps a copy of the public data and shares it with others.
+3508|This computer only keeps your own things. Choose “A slice” below to share the public data too.
+3509|Keep more
+3510|Choose how much space to give. You’re using {size}.
+3511|Choose how much
+3512|Be a meeting point
+3513|New people’s apps need a place to ask “who’s here?”. Yours can be one of those places. Takes some setting up.
+3514|Set it up
+3515|Wake people’s phones
+3516|Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.
+3517|Paste your key
+3518|Offer this computer
+@features/network/MeetingPointSheet
+3519|Where people can reach you
+3520|This computer is a meeting point at {address}.
+3521|This computer should be a meeting point at {address}, but it isn’t working.
+3522|To change the address, turn it off first, then set it up again.
+3523|When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.
+3524|You’ll need
+3525|A computer that stays on and online
+3526|To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.
+3527|People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.
+3528|Your internet address
+3529|Your router’s page shows this, often as “WAN” or “public IP”.
+3530|Port number
+3531|Use the same number on your router. Most people can leave this.
+3532|Others can reach this computer.
+3533|Others can’t reach this computer yet.
+3534|Check that port {port} on your router points to this computer, then try again.
+3535|Another program on this computer uses port {port}.
+3536|Choose another number here and on your router, then try again.
+3537|Nobody could test it right now.
+3538|Try again later, or turn it on without a test.
+3539|Turn off and restart
+3540|Testing…
+3541|Test again
+3542|Turn on and restart
+3543|Test
+@features/network/StartSwitch
+3544|Start when I turn on this computer
+3545|Opens quietly in the background, so you keep helping without thinking about it. A small icon near the clock opens or stops it.
+@features/network/WakePhonesSheet
+3546|That isn’t the whole key. Copy all of it and paste it again.
+3547|Saved. This computer starts waking phones the next time the app opens.
+3548|Asked. Members are voting on this computer.
+3549|Paste the key you were given
+3550|It stays on this computer.
+3551|Members vote on who can wake people’s phones, because it needs a computer that stays on.
+3552|What should we call it?
+3553|If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.
+3554|Save key
+3555|Ask members
+@~native/src/reach.rs
+3556|Only the desktop app can be a meeting point.
+@~native/src/startup.rs
+3557|Only the desktop app can start with the computer.
+@~native/src/background.rs
+3558|Open Social Production
+@~services/gateway/src/routes/reach.rs
+3559|Too many tests from this address today.
+@assets/CommonsHowSheet
+3560|Someone sets up a holding body
+3561|A non-profit that legally holds things for everyone. The whole network votes on it.
+3562|It opens a commons project
+3563|Anyone can join it and help look after the things.
+3564|Things come in
+3565|People give them, or a project raises the money to buy them.
+3566|Anyone can ask to use them
+3567|Nothing in the commons is ever sold.
+3568|A project asks
+3569|It says what it wants to buy, what it costs and by when. The project votes on it first.
+3570|People give
+3571|Money goes straight to an approved holding body’s own account, never to the network.
+3572|It gets bought
+3573|The money can only be spent on that one thing, and it then belongs to the commons.
+3574|Or everyone is paid back
+3575|If the fund misses its date, donors get it all back.
+3576|How sharing starts
+3577|How funds work
+@messages/SaveCopySheet
+3578|Counting…
+3579#{n} photo||{n} photos
+3580#{n} file||{n} files
+3581|None in here
+3582|{things}, about {size}
+3583|Your copy is ready: {name}
+3584|Keep it somewhere safe, and open it once to check it.
+3585#{n} photo or file isn’t in it, because nobody who has it is online. Try again later.||{n} photos or files aren’t in it, because nobody who has them is online. Try again later.
+3586|A file you can open and read on any phone or computer, without this app.
+3587|Photos and files
+3588|Add a password
+3589|Only people who know it can open the copy
+3590|What should the password be?
+3591|Hide
+3592|If you forget this password, nobody can open the copy, including us.
+3593|You have no private chats to save.
+3594|Only the newest 200 messages go in for now: {chats}
+3595#{n} chat can’t be read right now, so it won’t be in the copy.||{n} chats can’t be read right now, so they won’t be in the copy.
+3596|Save copy
+3597|Saving… {n}%
+@domain/chatCopy.ts
+3598|{name} could not be saved
+3599|Photos and files left out: {n}
+3600|No messages
+3601|Your chats
+3602|Saved by {name} on {date}.
+@domain/lockedPage.ts
+3603|Saved chat
+3604|This copy has a password
+3605|Open this file in a web browser, such as Chrome, Safari or Firefox, to type the password.
+3606|What is the password?
+3607|That password didn’t open it. Check it and try again.
+3608|This browser can’t open it. Try a newer one, or a computer.
+@features/assets/HoldingBodiesTab
+3609|Be the first to look after things for everyone
+3610|A holding body is a non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.
+@features/assets/NetworkAssetsTab
+3611|Nothing is shared here yet
+3612|This is where tools, vehicles, buildings and land that belong to everyone will show up, ready to borrow or use.
+@features/assets/NetworkFundsTab
+3613|No one is raising money yet
+3614|A project can raise money for something everyone will share, like a trailer or a workshop. An approved holding body keeps it safe.
+@features/messages/ChatMenus
+3615|Save a copy
+3616|Save a copy of this chat
+@features/settings/AccountSettings
+3617|Save a copy of your chats
+@services/chatCopy.ts
+3618|Your chat with {name}
+3619|someone
+@features/shell/ScopeDiscoverSheet
+3621|channels
+3622|communities
+@services/serverTexts.ts
+3629|steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}
+3630|steady activity needs a chain at least 30 days old
+3631|add
+3632|remove
+3633|linked record

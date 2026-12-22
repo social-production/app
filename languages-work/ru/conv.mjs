@@ -1,0 +1,6 @@
+// ru/ruN.txt → ui/src/lib/i18n/ru/part70.ts… beside the hand-made parts
+import fs from 'fs';const T=import.meta.dirname+'/';const R=T+'../lang/ui/src/lib/i18n/';const k=JSON.parse(fs.readFileSync(T+'../keys-all.json'));const e=[];
+for(const f of fs.readdirSync(T).filter(f=>/^ru\d\.txt$/.test(f)).sort())for(const l of fs.readFileSync(T+f,'utf8').split('\n').filter(Boolean)){const m=l.match(/^(\d+)([|#])(.*)$/);const v=m[2]==='#'?Object.fromEntries(['one','few','many'].map((c,i)=>[c,m[3].split('||')[i]])):m[3];e.push([k[+m[1]].text,v])}
+const q=JSON.stringify;const names=[];for(let i=0;i<e.length;i+=125){const n=70+i/125;names.push(n);fs.writeFileSync(`${R}ru/part${n}.ts`,`/** Russian, part of the catalogue (ADR 0114; see ../ru.ts). Machine translation (ADR 0166). */\nimport type { Entry } from '../languages.ts';\n\nexport const part${n}: Record<string, Entry> = {\n${e.slice(i,i+125).map(([a,v])=>`  ${q(a)}: ${typeof v==='string'?q(v):`{ ${Object.entries(v).map(([c,x])=>`${c}: ${q(x)}`).join(', ')} }`},`).join('\n')}\n};\n`)}
+let s=fs.readFileSync(R+'ru.ts','utf8');for(const n of names)if(!s.includes(`part${n} `)){s=s.replace(/(import \{ part69 \}[^\n]*\n(?:import \{ part7\d \}[^\n]*\n)*)/,`$1import { part${n} } from './ru/part${n}.ts';\n`).replace(/\};\s*$/,`  ...part${n},\n};\n`)}
+fs.writeFileSync(R+'ru.ts',s);console.log(e.length,names.join());

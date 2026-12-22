@@ -1,0 +1,506 @@
+@CopyKey
+1|Copy my key
+@PersonChip
+11|{n} of {total} vouches
+12#{n} device||{n} devices
+13|Unnamed
+@RoundPlusButton
+14|Add item
+@StanceChip
+15|You oppose this, {percent} support. Change
+16|You support this, {percent} support. Change
+17|{percent} support. Support or oppose
+@activities/ActivityCalendar
+31|Mon
+32|Tue
+33|Wed
+34|Thu
+35|Fri
+36|Sat
+37|Sun
+@activities/ActivityCard
+49|Until {date}
+50|Place to be confirmed
+@activities/ActivityHistory
+60|Requester: {name}
+61|Ended {when}
+64|Participants
+68#{n} rating||{n} ratings
+@activities/HistoryRating
+107|Your rating: {n} out of 5 stars
+@assets/DonateExtras
+142|Show my username
+143|Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds.
+144|Share it as a post
+145|Your followers see the fund, so they can give too.
+146|Your post
+@assets/DonatePay
+147|Pay {amount} to {body}
+153|Put it on your payment so {body}’s purchasers can match it and the bar moves.
+@assets/DonateSheet
+155|Chip in for {title}!
+156|Fund · {space}
+157|Fund
+159|Lent and brought back
+160|kept by {body}
+162|the holding body
+167|How to pay on the next step
+168|Couldn’t share it as a post.
+173|yours would make it {n}
+174|{n} to go
+176|Other amount
+179|Where your money goes
+181|Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+182|Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+184|Donate {amount}
+@assets/NetworkAssetTable
+204|Frozen holder
+@assets/StandingDot
+227|Short of support
+@board/BoardConfirmSheet
+232|You'll leave the candidates list. You can volunteer again later.
+235|You'll leave the board straight away. To come back, volunteer again.
+238#You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.||You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.
+240|You can step down any time.
+@board/BoardHowSheet
+243|Anyone can put themselves forward.
+244|Members vote
+245|Every Full member can vote yes or no on each person, and change it any time.
+246|A seat
+248|A week's grace
+249|If votes fall short but stay mostly yes, a seat lasts a week before it is lost.
+250|What moderators do
+251|Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.
+@board/NetworkVoteSheet
+259#the {n} person active in the last 7 days||the {n} people active in the last 7 days
+261|A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote.
+262|The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does.
+@board/PlatformBoardPanel
+272|Your vote didn't go through. Try again.
+275|You're seated.
+276|You're a candidate. Members can vote on you now.
+277|That didn't go through. Try again.
+@calendar/CalendarItem
+290|All day
+291|to {time}
+292|Tapped
+296|Add to phone calendar
+@calendar/DayCard
+298|Nothing on this day.
+@calendar/MonthPicker
+300|Go to a month
+301|Previous year
+302|Next year
+@calendar/NearSettingsSheet
+304|Events and meetups
+305|Project sessions
+308|What’s on near me
+309|Show it in my calendar
+310|How far
+311|From {area}, your home area.
+312|From the map’s centre. Set a home area in Settings.
+313|{n} km
+315|Their dated posts, wherever they are
+@calendar/NearToggle
+316|Near me settings
+@cards/CardFacts
+327|Show in my calendar
+@cards/EventCard
+333|Latest: {update}
+@cards/FeedCardTop
+338#Show {n} more tag||Show {n} more tags
+@cards/FundLine
+346|funded, being bought
+@cards/PostPhotos
+356|View photo {n}
+@cards/SignalStrip
+364|{support} support · {oppose} oppose · {percent} support
+365|{support} support · {oppose} oppose · no signals yet
+@chat/BubbleMenu
+376|Vote to remove
+377|Vote to keep
+379|Report
+@chat/ChatBubble
+387|View {name}
+@chat/ChatComposer
+389|Cancel edit
+393|This account is read-only: a community review found it's a bot.
+@chat/ChatNote
+396|{name} left the group.
+@chat/attachmentLimits.ts
+406|That photo is still over 1MB after resizing.
+407|Could not load image.
+408|Could not read image file.
+@chat/chatFormat.ts
+415|{n} KB
+416|{n} MB
+417|Could not copy that message
+@create/CreatePreview
+426|Untitled
+@create/CreateSheet
+433|What you've written here will be lost.
+@create/EventAudiencePanel
+449|Invite-only ({n} invited).
+@create/EventPlanStep
+469|Times are in {zone}.
+470|Stages
+@create/MeetupSchedule
+489|Day
+@discussion/CommentComposer
+500|Sign in to comment.
+@discussion/DiscussionComment
+502|Edit comment
+503|Delete comment
+504|Deleted
+507|Comment deleted
+@discussion/DiscussionPanel
+508|Sign in to reply.
+509|Photo {n}
+510|Remove photo {n}
+511|Editing your comment
+512|Edit your comment
+@empty/FeedEnd
+515|You're all caught up
+@feedback/FeedbackCard
+516|Open {kind}: {title}
+@feedback/FeedbackVoteStrip
+528|{support} support · {oppose} oppose
+@governance/DecisionHistoryCard
+530|{yes} yes, {no} no
+534|Didn't pass
+@governance/HistoryTab
+537|Loading history…
+@governance/PhaseMenu
+540|Change phase
+@governance/PhaseMoveSheet
+542|Add a reason before starting the vote.
+@governance/VoteDecisionBody
+560|Where it's shared
+562#Reopened: a challenge added {n} member the first count left out.||Reopened: a challenge added {n} members the first count left out.
+@links/LinkCard
+569|Open {title}
+@links/LinkVoteCard
+587|Approve
+594|Each side needs {percent}% of its members.
+@links/LinksSection
+598|linked {date}
+@loading/OpeningScreen
+607|Social Production
+@location/LocationPicker
+609|To be decided
+@map/RadiusCombobox
+629|Search radius
+@messages/PinBar
+667|Photo or file
+668|Unpin {title}
+669|Unpin message
+@moderation/ReportComposer
+671|Adverts, scams, the same thing posted again and again, or an account run by a bot.
+673|Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger.
+676|Thanks, it's under review
+680|What's wrong?
+@moderation/ReportMenu
+685|View the report: {item}
+688|No additional message was provided.
+@overlay/PeopleSheet
+730|No people yet.
+@overlay/ScopeSheet
+738|Channels & communities
+@overlay/cropMath.ts
+754|This browser cannot crop images.
+755|Could not crop the image.
+@people/PausedBadge
+756|Paused: a community bot review found this account is a bot. It's read-only.
+@people/ProfileHero
+758|View cover photo: {name}
+759|Change cover photo
+760|View profile photo: {name}
+762|Cover photo: {name}
+763|Profile photo: {name}
+@people/avatar.ts
+764|This browser cannot resize images.
+765|That image is too large even after shrinking. Try another one.
+@photos/PhotoField
+773|Photos
+774|(optional, up to {n})
+@photos/photoPicks.ts
+775|Add up to {n} photos.
+@plans/PlanCard
+777|Avg {n}
+@plans/PlanDetails
+778|Licence
+779|Takes requests
+@requests/ServiceRequestCard
+846|Not met
+853|No time requested
+855|Reason: {reason}
+@settings/DistanceChoice
+856|Show what's within
+@values/DiscreteScale
+910|{from} to {to}. Tap a number from 1 to 10.
+@values/ValueCard
+911|You: {n}
+913|About {title}
+914|Community average: {average}/10
+@domain/activities.ts
+920|{n} more needed
+@domain/activityCalendar.ts
+923|{from} to {to}
+@domain/activityHistory.ts
+938|{n}/{total} completed
+939|{n} uncompleted
+940|{n} pending
+@domain/activityNotifications.ts
+956|{title} was added.
+959|{role} suggestion declined
+961|{name} took the "{role}" role in {title}.
+@domain/activityRail.ts
+963|{n} signed up
+964|{n} signed up · {needed} needed
+965|{yes} yes / {no} no
+@domain/assetTable.ts
+992|Any status
+993|Free now
+994|Broken?
+995|Not available
+@domain/assetVotes.ts
+997|Approve a fund
+998|Enlarge a fund
+999|Use a fund’s surplus
+1000|Confirm a purchase
+1001|Confirm a hand-over
+1002|Accept a gift
+1003|Record damage
+1004|Write off an asset
+1005|Write off an overdue loan
+1006|Pass on its management
+1007|Move it to another holding body
+1008|If this passes, and the other group agrees, the asset is set aside for you.
+1009|If this passes, the fund opens for donations.
+1010|If this passes, the fund’s target rises.
+1011|If this passes, the rest of the fund moves on.
+1012|If this passes, the asset enters the records.
+1013|If this passes, the hand-over is recorded.
+1014|If this passes, the gift enters the records.
+1015|If this passes, the damage is recorded. Nobody is penalised.
+1016|If this passes, the asset leaves the records.
+1017|If this passes, the loan is written off and its overdue flag clears. Nobody is penalised.
+1018|If this passes, another group manages it.
+1019|If this passes, another holding body holds it.
+1020|Asset decision
+1021|If this passes, the asset records change.
+@domain/assets.ts
+1026|Not yet here
+1027|{n} here
+1028|Here
+@domain/board.ts
+1038#{n} day||{n} days
+@domain/botReviewNotifications.ts
+1050|Members agreed this account belongs to a real person.
+@domain/calls.ts
+1060|Ringing…
+@domain/decided.ts
+1075|This didn't pass, so nothing changed.
+@domain/defaultLocation.ts
+1078|Your browser is blocking location for this site. Allow it in the browser's site settings, or search for a place.
+1080|This browser can't share your location. Search for a place instead.
+1082|We couldn't find your location. Search for a place instead.
+@domain/eventCreate.ts
+1110|Add a plan title.
+1111|Add a plan description.
+1112|Add a location for the event plan.
+1113|Choose the event date.
+1114|Choose both the start date and end date.
+1115|Choose a start time.
+1116|Choose a finish time.
+1117|Event plans cannot start in the past.
+1118|Finish must be after the event start.
+1119|Finish every stage you start.
+1120|Add at least one stage with both a title and details.
+@domain/feedback.ts
+1133|Spotted a bug or have an idea? Add it here for everyone to vote on.
+@domain/governance.ts
+1141|If this passes, this moves from {from} to {to}.
+1144|title
+1145|description
+1146|location
+1147|details
+1148|If this passes, the {list} changes. Everything else stays as it is.
+1149|If this passes, the {list} change. Everything else stays as it is.
+@domain/history.ts
+1168|{percent}% approval needed
+1171#{n} person has not voted||{n} people have not voted
+1172|{percent}% approval
+@domain/holdingGuides.ts
+1180|Northside Commons, Inc.
+1182|EIN 12-3456789
+1191|Northside Commons CIO
+1193|Charity no. 1201234
+1199|Northside Commons
+1201|Corp. no. 1234567-8
+1205|With Corporations Canada or your provincial registry.
+1207|Northside Commons Inc.
+1214|Gemeingut Werkzeug e.V.
+1216|VR 12345
+1221|Assets are held for the network and never sold, rented out or used as security.
+1222|Their use, lending, moves and write-offs are decided by the network’s votes in the app.
+1223|Fund money is spent only on its item, or returned to donors.
+1224|If support is withdrawn, all assets pass to another approved body in the same jurisdiction.
+1225|Any member of the network may enforce these rules.
+@domain/linkCode.ts
+1228|A browser
+1229|{browser} on {system}
+@domain/linkWeb.ts
+1232|Voted links
+1233|Commons lent
+1234|Commons given or used up
+1235|Produce delivered
+1236|Bought by a fund
+@domain/links.ts
+1237|Use links to connect this with related projects, events and requests.
+1240|This side can no longer approve the request.
+@domain/linksPast.ts
+1243|not decided
+1244|{name} said no
+1245|this project said no
+@domain/mapMarkers.ts
+1254|{n} going · needs {more} more
+1255|{n}/{total} signed up
+@domain/mapRadius.ts
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+@domain/moderation.ts
+1269|sized from audience of ~{n}
+1274|Current: {yes} yes · {no} no · {total} total
+@domain/myCalendar.ts
+1277|not signed up
+1278|for you
+1279|for {name}
+1280|Pick up {name}
+1281|Collect {name}
+1282|Commons · pick up
+1283|Return {name}
+1284|Commons · return by
+1285|Commons · overdue
+@domain/network.ts
+1286|{n} GB
+@domain/nextSession.ts
+1288#+{n} more||+{n} more
+@domain/notifications.ts
+1301|{name} mentioned you in a chat.
+1302|{name} mentioned you in {title}.
+1305|started following you.
+1306|requested to follow you.
+1308|accepted your follow request.
+@domain/people.ts
+1316|{a} and {b}
+@domain/phaseCopy.ts
+1318|Define what this project should achieve and how strongly members care about each value.
+1319|Turn agreed values into a concrete production or operations plan.
+1320|Decide how outputs reach the people who need them.
+1321|Prepare inventory, materials, and acquisition steps before execution.
+1323|Confirm execution is complete and ready for final closure.
+1324|The project has finished its lifecycle and is archived for reference.
+1325|Define how the service will operate day to day.
+1326|Decide who can access the service and under what conditions.
+1328|One person offers this service.
+1329|This personal service is closed and no longer takes requests.
+1330|Gather interest and name the values this should serve.
+1331|The leading plan decides what this becomes: a project, a service or an event.
+1332|Gather interest and define the values this event should optimize for.
+1333|Propose schedules, locations, and staged plans for the event.
+1334|Run scheduled event activities and fill roles.
+1335|The event has ended; outcomes and history remain visible.
+1343|distribution or access plan
+1344|production or operations plan
+1346|A {kind} is waiting on quorum before this project can advance.
+@domain/planLeadNotifications.ts
+1377|A vote passed and your plan is now leading.
+@domain/plans.ts
+1384|operations plan
+1385|access plan
+1386|event plan
+1391|service
+1395|a project
+1398|a service
+1401|a public event
+1404|a meetup
+1405|makes this {kind}
+1427|{percent}% approved · {yes} yes · {no} no
+@domain/policy.ts
+1428|Activity here is for direct mutual use only. Do not charge fees, sell outputs, gate participation with money, or use this to earn income.
+1429|Projects and services on Social Production are for direct community use. Nothing produced or offered may be sold, and pooled costs cover materials only — not profit.
+1430|Events must stay free to join. Do not plan ticket sales, paid entry, or paid facilitation through this platform.
+1431|Help and service activity here is voluntary mutual aid. No payment is expected, accepted, or offered for the work.
+1432|Plans must describe work for direct use only. Do not plan to sell outputs, charge for access, or run paid facilitation.
+1433|AGPL v3 by default — keep the commons open
+1434|Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code.
+1435|Derivative work stays open source instead of becoming proprietary.
+1436|Network/service use still requires publishing modifications (closes the GPL service loophole).
+1437|The output stays in the commons for direct use — not private commercial enclosure.
+@domain/railKicker.ts
+1454|Action · merge needed
+1455|Vote · pull request
+1456|Vote · merge capability
+1457|Vote · repository
+1463|ending a link
+1465|pull request merge
+@domain/scopes.ts
+1478|{label} is required
+1479|{label} cannot contain spaces
+1480|{label} must be 3–32 characters
+1481|Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators.
+1484#{n} community||{n} communities
+1485|The channel for the whole network. Follow it to see platform-wide projects, events, and governance.
+@domain/search.ts
+1487|platform
+@domain/share.ts
+1501|A project was shared with you.
+1502|An event was shared with you.
+1503|A request was shared with you.
+1504|A thread was shared with you.
+1505|A post was shared with you.
+1506|{title} was shared with you.
+@domain/software.ts
+1514|{percent}% yes · {n}/{total} voted · {needed}% needed
+@domain/softwareRail.ts
+1524|member
+@domain/softwareVotes.ts
+1532|unknown
+@features/about/AboutPage
+1556|{title} in short
+@features/about/aboutContent.ts
+1567|Almost everything people need reaches them as a commodity: something made to be sold. Social Production is a tool for making things the other way, because they are useful, and for organising that on purpose and at scale.
+1570|Everything people make has a use-value: what it is good for. Bread feeds, a bike carries, a clinic heals. Made as a commodity, it also has an exchange-value: what it trades for on a market.
+1571|Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling.
+1574|Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise.
+1575|So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it.
+1578|A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange.
+1579|Mutual aid, volunteering and open-source software exist in its gaps, mostly unpaid and squeezed into spare time. They show that other relations are possible; they are not yet how things are made.
+1580|Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform.
+1583|Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices.
+1584|That has worked best for information, which costs almost nothing to copy. Social Production carries the pattern into the physical world of workshops, food, repairs, care, events and services, adding what those need: plans, roles, schedules and places, and signals people leave for each other in place of prices (stigmergy, under How it works).
+1585|Benkler’s account of production by many contributors, outside firms and markets.
+1587|Coordination through traces left in a shared environment, from termites to wikis.
+1589|The distinction this project starts from.
+1591|How a society organises production, ownership, and the relations through which people make and share things.
+1593|Why value under capitalism is a social form expressed in exchange, not a natural property of useful things.
+1595|Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners.
+1598|A market coordinates through prices: a high price tells producers that something is wanted and that they can profit by making it. It is a powerful signal, but it only counts wants backed by money, and it tells you nothing about need.
+1599|Social Production coordinates through stigmergy, the way ants and termites build without a plan or a boss: each one leaves a trace in the shared environment, and the traces guide what others do next. Here the traces are open and readable by everyone. You can mark a proposed project with Demand or Oppose, join it, take a role in an activity, or ask for help. Each mark changes what others see: projects with strong demand rise in the feed, a role with open places shows on the calendar and in the right rail, a request stays visible until its places are filled or its time has passed.
+1600|Nobody allocates the work. People see what is wanted, where help is short and what is already under way, and choose for themselves.
+1603|Every project starts as a proposal. While it collects signals, members add and rate the values it should keep to. Once at least 66% of the signals are Demand, members can vote to move on to planning: a production plan and a distribution plan for a project, an operations plan and an access plan for a service. Members can write competing plans, assess them against the agreed values and vote; the plan that leads is the one carried out.
+1604|In the Activity phase the plan becomes dated activities with roles. People sign up for roles, the activity goes ahead once its roles are filled, and afterwards the people who took part check in and rate how it went.
+1605|Alongside projects there are events, requests (for one-off help with a time and roles), services that people can request, and channels and communities for discussion.
+1606|There are no owners and no administrators. Every change to a project, its phase, plans, updates, links and settings, is decided by its members, and the rules are enforced by every participant’s own copy of the software rather than by a server.
+1608|A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.
+1609|Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.
+1612|Every account can join projects, talk, help and vote straight away. Full member is a label for accounts that two full members vouched for (or that stayed active for 30 days); the only extra it brings is marking accounts as bots. A full member can mark an account they believe is a bot; three marks open a public review, and if 66% of the voters agree, the account is paused and its votes stop counting.
+1615|Anyone can report a post, project, comment or message. Everyone can vote on the report, with a quorum sized from the people involved (its members, commenters and those who signalled on it) and a yes share of at least 66%, higher for older or popular items. Serious harm can be hidden quickly while the vote runs, behind a warning you can choose to look past.
+1618|Social Production runs on Holochain. There is no central database: each person has their own signed record of what they did, and shared data is held by the participants themselves. Your account is a key that only your recovery phrase can restore, and the same phrase works in any copy of the app.
+1619|The desktop app is a full node: it holds a copy of the network and keeps it available for others. A small seed node helps new people find the network and lets browsers take part; the aim is a network that keeps running if that node is ever switched off.
