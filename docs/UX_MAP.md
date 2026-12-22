@@ -290,6 +290,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/account/`
 
 - `CommunityAgreement.svelte`: The community agreement's points, numbered (ADR 0133), for sign-up and About.
+- `LeaveDialogs.svelte`: Signing out of the app (ADR 0092): the wait until other computers hold the account, and the warning before leaving without that.
 - `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
 
 #### `ui/src/lib/components/activities/`
@@ -475,6 +476,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `OpeningScreen.svelte`: Owner's fix 3c (option A), without the status line (owner, 2026-12-15):
 - `SkeletonDetail.svelte`: A detail page while it loads (owner, 2026-11-18:
 - `SkeletonRows.svelte`: Owner's fix 3b: grey rows in the shape of what is coming, so the page doesn't jump when it arrives. `card` is a feed card (header, title, two lines);…
+- `StartingNote.svelte`: Above a skeleton: why it is taking minutes, when the server has just restarted (`on` is the `indexWait` store's).
 
 #### `ui/src/lib/components/location/`
 
@@ -841,7 +843,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/settings/`
 
-- `AccountSettings.svelte`: Desktop only: no other node lists the account yet (ADR 0092).
+- `AccountSettings.svelte`: (no description)
 - `AppearanceSettings.svelte`: web's Appearance section: language, type size, theme, accent colour and font, kept on this device, and the Display timezone (ADR 0114 for the languag…
 - `BlockedSettings.svelte`: Settings › Blocked people (ADR 0133, approved mockup):
 - `DeviceSettings.svelte`: Settings > Devices: this device, paired devices, pairing.

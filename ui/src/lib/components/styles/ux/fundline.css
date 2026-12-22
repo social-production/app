@@ -4,10 +4,20 @@
   position: relative;
   z-index: 1;
   display: block;
+  /* As wide as its words, like the card's place and date rows, and never the whole card
+     (owner, 23 Dec 2026). A long name shortens; the amount always shows. */
+  width: fit-content;
+  max-width: min(100%, 340px);
   margin-top: 6px;
   color: var(--text-soft);
   font-size: 14.5px;
   text-decoration: none;
+}
+
+@media (min-width: 700px) {
+  .shell .fund-line {
+    max-width: 440px;
+  }
 }
 
 .shell .fund-line .fund-copy {
@@ -17,7 +27,7 @@
   min-height: 28px;
 }
 
-.shell .fund-line .fund-copy > span:first-of-type {
+.shell .fund-line .fund-copy > .fund-name {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -40,9 +50,14 @@
   font-weight: 600;
 }
 
+.shell .fund-line .fund-sum {
+  flex: none;
+  margin-left: -4px;
+}
+
 .shell .fund-line .fund-give {
   flex: none;
-  margin-left: auto;
+  margin-left: 4px;
   color: var(--brand-strong);
   font-size: 14px;
   font-weight: 600;

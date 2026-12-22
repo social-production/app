@@ -113,6 +113,19 @@
   gap: 8px;
 }
 
+.starting-note {
+  margin: 0;
+  padding: 14px 16px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.starting-note b {
+  display: block;
+  color: var(--text-main);
+}
+
 /* A detail page while it loads (SkeletonDetail): each shape where its content lands. */
 .skeleton-detail {
   display: grid;
