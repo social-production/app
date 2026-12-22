@@ -45,7 +45,7 @@ export class FeedbackState {
       this.composeOpen = false;
       void this.learnNames();
     } catch (e) {
-      this.composeMessage = explain(e) || 'Could not submit feedback.';
+      this.composeMessage = explain(e) || t('Could not submit feedback.');
     } finally {
       this.composePending = false;
     }

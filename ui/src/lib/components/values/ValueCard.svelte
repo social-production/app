@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, t } from '#lib/i18n/index.ts';
+  import { locale, plural, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { IMPORTANCE_OPTIONS, type Importance, type ProjectValue } from '#lib/domain/values.ts';
 
@@ -29,7 +29,7 @@
   );
   const needsVote = $derived(canVote && localVote === 0);
   const average = $derived(value.importanceScore.toFixed(1).replace(/\.0$/, ''));
-  const ratings = $derived(`${value.voteCount} rating${value.voteCount === 1 ? '' : 's'}`);
+  const ratings = $derived(plural(value.voteCount, '{n} rating', '{n} ratings'));
 </script>
 
 <article
@@ -38,16 +38,16 @@
   data-participation-action={needsVote ? 'rate-value' : undefined}
 >
   <div class="value-head">
-    <strong class="value-title">{t(value.label)}</strong>
+    <strong class="value-title">{value.label}</strong>
     {#if localVote > 0}
-      <span class="value-chip mine">You: {localVote}</span>
+      <span class="value-chip mine">{t('You: {n}', { n: localVote })}</span>
     {:else if canVote}
       <span class="value-chip need">{t('Rate this')}</span>
     {/if}
     <button
       class="value-more"
       type="button"
-      aria-label={`About ${value.label}`}
+      aria-label={t('About {title}', { title: value.label })}
       onclick={() => (about = true)}
     >
       <svg aria-hidden="true" viewBox="0 0 24 24"
@@ -74,7 +74,9 @@
 
   <div
     class="value-average"
-    aria-label={value.voteCount ? `Community average: ${average}/10` : t('No community rating yet')}
+    aria-label={value.voteCount
+      ? t('Community average: {average}/10', { average })
+      : t('No community rating yet')}
   >
     <span>{t('Everyone')}</span>
     <i style={`--share: ${value.voteCount ? value.importanceScore * 10 : 0}%`}></i>

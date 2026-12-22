@@ -40,10 +40,10 @@ log('profile saved; reload kept the session');
 
 // web's ProfilePage: the photo opens full screen (PhotoViewer); Escape closes it.
 await a.goto(`${BASE}/profile`);
-await a.getByRole('button', { name: 'View AnnTester profile photo' }).click({ timeout: 60_000 });
-await a.getByRole('dialog', { name: 'AnnTester profile photo' }).locator('img').waitFor();
+await a.getByRole('button', { name: 'View profile photo: AnnTester' }).click({ timeout: 60_000 });
+await a.getByRole('dialog', { name: 'Profile photo: AnnTester' }).locator('img').waitFor();
 await a.keyboard.press('Escape');
-await a.getByRole('dialog', { name: 'AnnTester profile photo' }).waitFor({ state: 'detached' });
+await a.getByRole('dialog', { name: 'Profile photo: AnnTester' }).waitFor({ state: 'detached' });
 log('the profile photo opens in the photo viewer');
 
 await signOut(a);

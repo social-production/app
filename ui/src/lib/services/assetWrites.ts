@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
 import { listHoldingBodies } from './holding.ts';
@@ -44,7 +45,7 @@ const spaceId = (cell: Awaited<ReturnType<typeof cellFor>>) =>
 
 async function membership(cell: Awaited<ReturnType<typeof cellFor>>): Promise<ActionHash> {
   const m = await callCell<ActionHash | null>(cell, 'project', 'my_membership', null);
-  if (!m) throw new Error('Join this project first.');
+  if (!m) throw new Error(t('Join this project first.'));
   return m;
 }
 
@@ -155,7 +156,7 @@ async function agentNamed(name: string): Promise<string> {
   const people = await listPeople();
   const names = await namesOf(people);
   const found = people.find((a) => names[a]?.toLowerCase() === name.trim().toLowerCase());
-  if (!found) throw new Error(`No one is called ${name.trim()}.`);
+  if (!found) throw new Error(t('No one is called {name}.', { name: name.trim() }));
   return found;
 }
 

@@ -11,7 +11,7 @@
     children: Snippet;
   }
 
-  let { folded, label = 'Message from someone you blocked', children }: Props = $props();
+  let { folded, label = t('Message from someone you blocked'), children }: Props = $props();
   let shown = $state(false);
 </script>
 

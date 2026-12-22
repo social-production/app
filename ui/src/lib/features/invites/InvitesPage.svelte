@@ -54,7 +54,7 @@
   <header class="invites-head">
     <h1>{t('Invites')}</h1>
     {#if !loading && invites.length > 0}
-      <span>{invites.length} waiting for your answer</span>
+      <span>{t('{n} waiting for your answer', { n: invites.length })}</span>
     {/if}
   </header>
   {#if error}<p class="muted" role="alert">{error}</p>{/if}
@@ -81,7 +81,9 @@
                 >{invite.kind === 'community'
                   ? t('Private community')
                   : t('Private event')}{#if invite.invitedBy}
-                  · from {invite.invitedBy}{/if} · {endedAgo(invite.at)}</span
+                  · {t('from {name}', { name: invite.invitedBy })}{/if} · {endedAgo(
+                  invite.at,
+                )}</span
               >
             </span>
           </div>

@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { VoteChoice } from '#lib/domain/governance.ts';
 import type {
   LinkHalf,
@@ -107,7 +108,7 @@ function card(p: PairWire, here: Project, others: Map<string, Other>): LinkReque
     proposedHere,
     target: {
       id: otherId,
-      title: o?.charter?.title ?? 'Another project',
+      title: o?.charter?.title ?? t('Another project'),
       description: o?.charter?.description ?? '',
       mode: o?.charter?.mode ?? 'productive',
       stageLabel: o?.stage ?? '',
@@ -122,7 +123,7 @@ function card(p: PairWire, here: Project, others: Map<string, Other>): LinkReque
     },
     otherSide: {
       projectId: otherId,
-      projectTitle: o?.charter?.title ?? 'Another project',
+      projectTitle: o?.charter?.title ?? t('Another project'),
       half: theirs,
       canVote: votable(theirs, other.amMember),
     },
@@ -221,7 +222,7 @@ export function proposeLink(here: Project, otherId: string, summary: string): Pr
 /** web's "Start sever vote" (both projects' create halves are cited). */
 export async function proposeSever(here: Project, link: ProjectLink): Promise<void> {
   const theirs = link.create.otherSide.half;
-  if (!theirs) throw new Error("The other project's side of this link hasn't arrived yet.");
+  if (!theirs) throw new Error(t("The other project's side of this link hasn't arrived yet."));
   await request(here, link.create.target.id, '', [link.id, theirs.id]);
 }
 

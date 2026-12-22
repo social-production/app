@@ -74,7 +74,7 @@
           <button
             type="button"
             class="invite-remove"
-            aria-label={`Remove ${person.name}`}
+            aria-label={t('Remove {name}', { name: person.name })}
             onclick={() => onRemove(person.agent)}>×</button
           >
         </li>

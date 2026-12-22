@@ -1,3 +1,4 @@
+import { msg, t } from '#lib/i18n/index.ts';
 import type { Avatar, Person, Profile, Standing, StandingLevel } from '#lib/domain/people.ts';
 import { cleanUsername } from '#lib/domain/handle.ts';
 import {
@@ -55,7 +56,7 @@ export async function viewer(): Promise<{ agent: string; name: string; paused: b
   const person = await getPerson(await myAgent());
   return {
     agent: person.agent,
-    name: person.profile?.name ?? 'Unnamed',
+    name: person.profile?.name ?? msg('Unnamed'),
     paused: person.standing.level === 'Paused',
   };
 }
@@ -65,7 +66,7 @@ export async function namesOf(agents: string[]): Promise<Record<string, string>>
   const profiles = await Promise.all(
     agents.map((a) => identity<Profile | null>('get_profile', stringToHash(a))),
   );
-  return Object.fromEntries(agents.map((a, i) => [a, profiles[i]?.name ?? 'Unnamed']));
+  return Object.fromEntries(agents.map((a, i) => [a, profiles[i]?.name ?? t('Unnamed')]));
 }
 
 export async function listPeople(): Promise<string[]> {

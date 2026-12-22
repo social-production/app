@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { assetState, type AssetItem } from './assets.ts';
 
 /** Filtering and paging the network's asset table (approved mockup "Main", 3 Dec). */
@@ -15,11 +16,11 @@ export interface AssetFilter {
 export const EMPTY_FILTER: AssetFilter = { query: '', type: '', status: '', manager: '' };
 
 export const STATUS_FILTERS: { value: string; label: string }[] = [
-  { value: '', label: 'Any status' },
-  { value: 'here', label: 'Free now' },
-  { value: 'use', label: 'In use' },
-  { value: 'bad', label: 'Broken?' },
-  { value: 'off', label: 'Not available' },
+  { value: '', label: t('Any status') },
+  { value: 'here', label: t('Free now') },
+  { value: 'use', label: t('In use') },
+  { value: 'bad', label: t('Broken?') },
+  { value: 'off', label: t('Not available') },
 ];
 
 type Filterable = AssetItem & { manager: string };

@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /**
  * Device-linking codes (ADR 0145): three words, shown as "FERN · OTTER · LAMP" and held in a
  * QR code as a link to `/link-device?code=fern-otter-lamp`, which any phone camera opens.
@@ -43,7 +45,7 @@ export function deviceName(ua: string): string {
         ? 'Chrome'
         : /Safari\//.test(ua)
           ? 'Safari'
-          : 'A browser';
+          : t('A browser');
   const os = /iPhone|iPad/.test(ua)
     ? 'iPhone'
     : /Android/.test(ua)
@@ -55,5 +57,5 @@ export function deviceName(ua: string): string {
           : /Linux/.test(ua)
             ? 'Linux'
             : '';
-  return os ? `${browser} on ${os}` : browser;
+  return os ? t('{browser} on {system}', { browser, system: os }) : browser;
 }

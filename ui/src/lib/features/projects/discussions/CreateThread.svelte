@@ -30,11 +30,11 @@
 
   const missing = $derived(
     step === 0
-      ? [!title.trim() && 'Thread title', !body.trim() && 'Opening post'].filter(
+      ? [!title.trim() && t('Thread title'), !body.trim() && t('Opening post')].filter(
           (m): m is string => !!m,
         )
       : tags.length === 0
-        ? ['Primary tag']
+        ? [t('Primary tag')]
         : [],
   );
 

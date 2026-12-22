@@ -28,24 +28,24 @@ export function feedTypesFrom(saved: unknown): FeedTypes | null {
 /** Every kind a feed holds has its own Type (owner, 2026-11-17: "type doesn't have all content
  * types, like request or post"). */
 export const FEED_TYPES: { value: FeedType; label: string }[] = [
-  { value: 'all', label: 'All' },
-  { value: 'projects', label: 'Projects' },
-  { value: 'events', label: 'Events' },
-  { value: 'meetups', label: 'Meetups' },
-  { value: 'requests', label: 'Requests' },
-  { value: 'threads', label: 'Threads' },
-  { value: 'posts', label: 'Posts' },
+  { value: 'all', label: t('All') },
+  { value: 'projects', label: t('Projects') },
+  { value: 'events', label: t('Events') },
+  { value: 'meetups', label: t('Meetups') },
+  { value: 'requests', label: t('Requests') },
+  { value: 'threads', label: t('Threads') },
+  { value: 'posts', label: t('Posts') },
 ];
 
 export const FEED_SORTS: { value: FeedSort; label: string }[] = [
-  { value: 'trending', label: 'Trending' },
+  { value: 'trending', label: t('Trending') },
   { value: 'recent', label: t('Most recent') },
 ];
 
 export const FEED_WINDOWS: { value: FeedWindow; label: string }[] = [
-  { value: 'today', label: 'Today' },
-  { value: 'week', label: 'Week' },
-  { value: 'month', label: 'Month' },
+  { value: 'today', label: t('Today') },
+  { value: 'week', label: t('Week') },
+  { value: 'month', label: t('Month') },
   { value: 'all', label: t('All time') },
 ];
 
@@ -73,7 +73,7 @@ export function keepRow(row: HomeFeedRow, types: FeedTypes): boolean {
 /** "Trending · All time", the filter bar's summary. */
 export function feedSummary(sort: FeedSort, window: FeedWindow, types: FeedTypes): string {
   const parts = [
-    FEED_SORTS.find((s) => s.value === sort)?.label ?? 'Trending',
+    FEED_SORTS.find((s) => s.value === sort)?.label ?? t('Trending'),
     FEED_WINDOWS.find((w) => w.value === window)?.label ?? t('All time'),
   ];
   if (types.length)

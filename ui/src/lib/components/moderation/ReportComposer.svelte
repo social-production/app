@@ -39,14 +39,16 @@
     {
       value: 'spam',
       label: t('Spam'),
-      examples:
+      examples: t(
         'Adverts, scams, the same thing posted again and again, or an account run by a bot.',
+      ),
     },
     {
       value: 'serious-harm',
       label: t('Serious harm'),
-      examples:
+      examples: t(
         "Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger.",
+      ),
     },
   ];
 </script>

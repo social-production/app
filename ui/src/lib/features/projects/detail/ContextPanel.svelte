@@ -1,6 +1,6 @@
 <script lang="ts">
   import { isNetworkSoftware } from '#lib/domain/software.ts';
-  import { locale, plural, t } from '#lib/i18n/index.ts';
+  import { locale, msg, plural, t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import DetailFacts from '#lib/components/detail/DetailFacts.svelte';
   import FactRow from '#lib/components/detail/FactRow.svelte';
@@ -81,7 +81,7 @@
       at: b.start,
       end: b.end,
       href: here,
-      kicker: event ? 'Event' : 'Project',
+      kicker: event ? msg('Event') : t('Project'),
     });
   });
   const timeLabel = $derived(leading?.schedule ? scheduleLine(leading.schedule, zoneOf) : '');
@@ -105,7 +105,7 @@
   const going = $derived(project.members.slice(0, 3));
   const count = $derived(project.members.length);
   const peopleTitle = $derived(
-    event ? `${count} going` : `${plural(count, '{n} member', '{n} members')}`,
+    event ? t('{n} going', { n: count }) : `${plural(count, '{n} member', '{n} members')}`,
   );
   const peopleLine = $derived(
     namesLine(
@@ -142,7 +142,7 @@
         icon="people"
         title={peopleTitle}
         sub={peopleLine}
-        label={`${count} members`}
+        label={plural(count, '{n} member', '{n} members')}
         onclick={() => onMembers?.()}
       >
         {#snippet aside()}
@@ -192,7 +192,7 @@
       >
         <ReportControl
           id={project.id}
-          itemLabel={event ? 'event' : 'project'}
+          itemLabel={event ? msg('event') : msg('project')}
           {moderation}
           owner={project.creator}
           copyUrl={`${location.origin}${location.pathname}`}

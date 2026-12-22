@@ -15,7 +15,7 @@
 
   const label = $derived(
     busy
-      ? 'Updating follow'
+      ? t('Updating follow')
       : status === 'accepted'
         ? t('Unfollow {name}', { name })
         : status === 'pending'

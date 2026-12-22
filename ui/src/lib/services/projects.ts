@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import {
   audienceOf,
   isPrivateSeed,
@@ -102,7 +103,7 @@ export async function projectAllowance(): Promise<number | null> {
  * directory listing names that space. */
 export async function createProject(charter: Charter): Promise<string> {
   if ((await projectAllowance()) === 0) {
-    throw new Error('New members can start 10 projects per 7 days; full members have no limit.');
+    throw new Error(t('New members can start 10 projects per 7 days; full members have no limit.'));
   }
   const space = await callCell<ActionHash>(
     await commonsCell(),
@@ -138,7 +139,7 @@ function listing(id: string): Promise<ListingWire> {
   const kept = listings.get(id);
   if (kept && Date.now() - kept.at < 60_000) return kept.read;
   const read = directory<ListingWire | null>('get_listing', stringToHash(id)).then((found) => {
-    if (!found) throw new Error("That project isn't listed (yet). Try again in a moment.");
+    if (!found) throw new Error(t("That project isn't listed (yet). Try again in a moment."));
     return found;
   });
   read.catch(() => listings.delete(id));
@@ -194,7 +195,7 @@ export async function listingIdOf(seed: string): Promise<string | null> {
 export async function getProject(id: string): Promise<Project> {
   const { cell, seed } = await cellOf(id);
   const p = await callCell<ProjectWire | null>(cell, 'project', 'get_project');
-  if (!p) throw new Error('That project has no charter yet.');
+  if (!p) throw new Error(t('That project has no charter yet.'));
   return {
     id,
     networkSeed: seed,

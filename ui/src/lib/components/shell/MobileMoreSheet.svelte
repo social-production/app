@@ -13,9 +13,9 @@
    * language (ADR 0114: here so people who aren't signed in can change it too). */
   type Theme = 'system' | 'light' | 'dark';
   const THEMES: [Theme, string][] = [
-    ['system', 'System'],
-    ['light', 'Light'],
-    ['dark', 'Dark'],
+    ['system', t('System')],
+    ['light', t('Light')],
+    ['dark', t('Dark')],
   ];
 
   interface Props {

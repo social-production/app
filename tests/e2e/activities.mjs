@@ -188,7 +188,7 @@ await quickSheet.getByText('1/1 completed · 0 uncompleted').waitFor({ timeout: 
 await quickSheet.getByRole('button', { name: '4★' }).click();
 await quickSheet.getByPlaceholder('Optional comment').fill('Smooth gears.');
 await quickSheet.getByRole('button', { name: 'Save rating' }).click();
-await quickSheet.getByText('4★ · 1 ratings').waitFor({ timeout: 60_000 });
+await quickSheet.getByText('4★ · 1 rating').waitFor({ timeout: 60_000 });
 await bob.screenshot({ path: `${out}/phone390-activity-history.png` });
 log('bob checked in and rated the past activity');
 

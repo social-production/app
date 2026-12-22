@@ -114,8 +114,8 @@
         value={counting}
         ariaLabel={t('Counted')}
         options={[
-          { value: 'each', label: 'One by one' },
-          { value: 'quantity', label: 'By quantity' },
+          { value: 'each', label: t('One by one') },
+          { value: 'quantity', label: t('By quantity') },
         ]}
         onChange={(v) => (counting = v)}
       />

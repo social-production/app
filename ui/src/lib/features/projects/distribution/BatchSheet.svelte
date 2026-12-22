@@ -171,8 +171,8 @@
         value={form.service ? 'service' : 'us'}
         ariaLabel={t('Getting it there')}
         options={[
-          { value: 'us', label: 'We deliver it' },
-          { value: 'service', label: 'Delivery service' },
+          { value: 'us', label: t('We deliver it') },
+          { value: 'service', label: t('Delivery service') },
         ]}
         onChange={(v) => (form.service = v === 'service')}
       />

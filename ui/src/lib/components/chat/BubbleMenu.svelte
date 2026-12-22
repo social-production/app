@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import type { ChatLine } from '#lib/domain/chat.ts';
@@ -43,10 +43,12 @@
 <!-- The floating card of the Chats mockups: an icon on each row, Delete and Report in red
      below a line. -->
 <div class="bubble-menu" role="menu" style="left: {p.x}px; top: {p.y}px">
-  {#if p.canWrite && sent}{@render item('reply', 'Reply', () => p.onReply(m))}{/if}
-  {@render item('copy', 'Copy', () => p.onCopy(m))}
-  {#if p.canPin && sent}{@render item('pin', m.pinned ? 'Unpin' : 'Pin', () => p.onPin(m))}{/if}
-  {#if p.canEdit && p.canWrite && m.own && sent}{@render item('pencil', 'Edit', () =>
+  {#if p.canWrite && sent}{@render item('reply', t('Reply'), () => p.onReply(m))}{/if}
+  {@render item('copy', t('Copy'), () => p.onCopy(m))}
+  {#if p.canPin && sent}{@render item('pin', m.pinned ? t('Unpin') : t('Pin'), () =>
+      p.onPin(m),
+    )}{/if}
+  {#if p.canEdit && p.canWrite && m.own && sent}{@render item('pencil', msg('Edit'), () =>
       p.onEdit(m),
     )}{/if}
   {#if !m.own}
@@ -55,12 +57,12 @@
     >
   {/if}
   {#if report && p.onVote}
-    {@render item('thumb-down', 'Vote to remove', () => p.onVote?.(m, report, true))}
-    {@render item('thumb-up', 'Vote to keep', () => p.onVote?.(m, report, false))}
+    {@render item('thumb-down', t('Vote to remove'), () => p.onVote?.(m, report, true))}
+    {@render item('thumb-up', t('Vote to keep'), () => p.onVote?.(m, report, false))}
   {/if}
   {#if sent && (m.own || p.onReport)}
     <hr class="menu-divider" />
-    {#if m.own}{@render item('trash', 'Delete', () => p.onDelete(m), true)}{/if}
-    {#if !m.own && p.onReport}{@render item('flag', 'Report', () => p.onReport?.(m), true)}{/if}
+    {#if m.own}{@render item('trash', t('Delete'), () => p.onDelete(m), true)}{/if}
+    {#if !m.own && p.onReport}{@render item('flag', t('Report'), () => p.onReport?.(m), true)}{/if}
   {/if}
 </div>

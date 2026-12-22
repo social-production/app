@@ -66,6 +66,7 @@ import { part29 } from './ru/part29.ts';
 import { part23 } from './ru/part23.ts';
 import { part25 } from './ru/part25.ts';
 import { part24 } from './ru/part24.ts';
+import { part69 } from './ru/part69.ts';
 
 /**
  * Russian (ADR 0114): English text → Russian, split into parts to keep files short. A plural
@@ -143,4 +144,5 @@ export const ru: Record<string, Entry> = {
   ...part23,
   ...part25,
   ...part24,
+  ...part69,
 };

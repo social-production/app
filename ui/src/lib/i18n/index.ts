@@ -69,6 +69,13 @@ export function t(text: string, vars?: Record<string, string | number>): string 
   return fill(typeof hit === 'string' ? hit : text, vars);
 }
 
+/**
+ * Marks English text that is translated later, where it is shown (`t(label)`): use it when the
+ * code also compares or saves the English word. Everywhere else, use `t()` in place. It returns
+ * the text as it is, and puts it in the list of the app's words (ADR 0164, docs/STRINGS.md).
+ */
+export const msg = <const T extends string>(text: T): T => text;
+
 const rules = new Intl.PluralRules(current.locale);
 
 /**

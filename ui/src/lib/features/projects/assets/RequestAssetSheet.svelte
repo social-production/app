@@ -223,8 +223,8 @@
         value={mode}
         ariaLabel={t('How to find it')}
         options={[
-          { value: 'search', label: 'Search all' },
-          { value: 'browse', label: 'Browse a group' },
+          { value: 'search', label: t('Search all') },
+          { value: 'browse', label: t('Browse a group') },
         ]}
         onChange={(v) => (mode = v)}
       />
@@ -253,8 +253,8 @@
         value={kind}
         ariaLabel={t('Will they come back?')}
         options={[
-          { value: 'lend', label: 'Lend · they return' },
-          { value: 'use', label: 'Used up' },
+          { value: 'lend', label: t('Lend · they return') },
+          { value: 'use', label: t('Used up') },
         ]}
         onChange={(v) => (kind = v)}
       />

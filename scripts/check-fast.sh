@@ -6,6 +6,7 @@ cd "$(dirname "$0")/.."
 bash scripts/check-boundaries.sh
 bash scripts/check-sizes.sh
 python3 scripts/ux-map.py --check
+node scripts/strings.mjs --check
 
 npm run check -w ui
 npm run lint -w ui

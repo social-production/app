@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /**
  * The crop screen's sums (Edit, Plan and Meetup mockups §A, owner 2026-11-24): an image shown
  * at `zoom` times the scale that just covers the frame, moved by `x`, `y` (CSS pixels from
@@ -61,12 +63,12 @@ export async function cropToFile(
   canvas.width = outW;
   canvas.height = outH;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('This browser cannot crop images.');
+  if (!ctx) throw new Error(t('This browser cannot crop images.'));
   const size = { w: img.naturalWidth, h: img.naturalHeight };
   ctx.drawImage(img, ...sourceRect(view, size, frame), 0, 0, outW, outH);
   const blob = await new Promise<Blob>((resolve, reject) =>
     canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Could not crop the image.'))),
+      (b) => (b ? resolve(b) : reject(new Error(t('Could not crop the image.')))),
       'image/jpeg',
       0.92,
     ),

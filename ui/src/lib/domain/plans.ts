@@ -4,7 +4,7 @@
  */
 
 import type { Distribution } from './distribution.ts';
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import type { EventSchedule } from './eventSchedule.ts';
 import type { Place } from './places.ts';
 import type { ProposalStatus, VoteChoice } from './governance.ts';
@@ -93,11 +93,11 @@ export interface PlanBoard {
 
 /** "production plan", "operations plan"… (web's submit labels). */
 export const PLAN_KIND_NAMES: Record<PlanKind, string> = {
-  Production: 'production plan',
-  Distribution: 'distribution plan',
-  Organisation: 'operations plan',
-  Access: 'access plan',
-  Event: 'event plan',
+  Production: t('production plan'),
+  Distribution: t('distribution plan'),
+  Organisation: t('operations plan'),
+  Access: t('access plan'),
+  Event: t('event plan'),
 };
 
 /** "Production plan", "Operations plan"… (an opened plan's kind line). */
@@ -107,15 +107,15 @@ export const PLAN_KIND_LABELS: Record<PlanKind, string> = Object.fromEntries(
 
 /** web-backend `_subtype_label`. */
 export const SUBTYPE_LABELS: Record<ProjectSubtype, string> = {
-  standard: 'Standard',
-  software: 'Software',
-  'asset-management': 'Commons management',
-  meetup: 'Meetup',
+  standard: t('Standard'),
+  software: msg('Software'),
+  'asset-management': t('Commons management'),
+  meetup: msg('Meetup'),
 };
 
 /** web's `projectSubtypeOptions`, for the wizard's subtype step. */
 export function subtypeOptions(mode: ProjectMode): { value: ProjectSubtype; label: string }[] {
-  const noun = mode === 'collective-service' ? 'service' : 'project';
+  const noun = mode === 'collective-service' ? t('service') : t('project');
   return [
     { value: 'standard', label: t('Standard {noun}', { noun: t(noun) }) },
     { value: 'software', label: t('Software {noun}', { noun: t(noun) }) },
@@ -140,7 +140,7 @@ export const PLAN_MAKES: {
     mode: 'productive',
     label: t('Production plan'),
     summary: t('Build or produce something new. Makes this a project.'),
-    makes: 'a project',
+    makes: t('a project'),
   },
   {
     value: 'Organisation',
@@ -148,7 +148,7 @@ export const PLAN_MAKES: {
     mode: 'collective-service',
     label: t('Operations plan'),
     summary: t('Run or maintain something in use. Makes this a service.'),
-    makes: 'a service',
+    makes: t('a service'),
   },
   {
     value: 'Event',
@@ -156,7 +156,7 @@ export const PLAN_MAKES: {
     mode: 'event',
     label: t('Event plan'),
     summary: t('Happens on a set date or dates. Makes this a public event.'),
-    makes: 'a public event',
+    makes: t('a public event'),
   },
   {
     value: 'Meetup',
@@ -164,14 +164,14 @@ export const PLAN_MAKES: {
     mode: 'event',
     label: t('Meetup plan'),
     summary: t('Meets regularly or whenever; members add sessions. Makes this a meetup.'),
-    makes: 'a meetup',
+    makes: t('a meetup'),
   },
 ];
 
 /** "Production plan · makes this a project", for a plan on a proposal. */
 export function planMakesLine(kind: PlanKind, meetup = false): string | null {
   const made = PLAN_MAKES.find((m) => m.value === (meetup && kind === 'Event' ? 'Meetup' : kind));
-  return made ? `${made.label} · makes this ${made.makes}` : null;
+  return made ? `${t(made.label)} · ${t('makes this {kind}', { kind: t(made.makes) })}` : null;
 }
 
 /** The plan kind a phase of this mode takes (sp_governance `PlanKind::for_phase`). A
@@ -201,19 +201,19 @@ export const PLAN_RATING_OPTIONS: { value: PlanRating; label: string }[] = [
 
 /** Each rubric question's tag and short form (sp_governance::rubric ids). */
 const RUBRIC_SHORT: Record<string, [string, string]> = {
-  'rubric:description-clarity': ['Clarity', 'Clear what and why?'],
-  'rubric:achievability': ['Achievable', 'Realistically achievable?'],
-  'rubric:timing-suitable': ['Timing', 'Timing realistic?'],
-  'rubric:location-appropriate': ['Place', 'Place appropriate and accessible?'],
-  'rubric:production-approach': ['Approach', 'Production approach appropriate?'],
-  'rubric:repository-clear': ['Repository', 'Repository clear enough?'],
-  'rubric:access-approach': ['Access', 'Access and requests appropriate?'],
+  'rubric:description-clarity': [t('Clarity'), t('Clear what and why?')],
+  'rubric:achievability': [t('Achievable'), t('Realistically achievable?')],
+  'rubric:timing-suitable': [t('Timing'), t('Timing realistic?')],
+  'rubric:location-appropriate': [t('Place'), t('Place appropriate and accessible?')],
+  'rubric:production-approach': [t('Approach'), t('Production approach appropriate?')],
+  'rubric:repository-clear': [msg('Repository'), t('Repository clear enough?')],
+  'rubric:access-approach': [msg('Access'), t('Access and requests appropriate?')],
 };
 
 /** The small tag over a question: what it asks about, or "Shared value". */
 export function criterionTag(c: PlanCriterion): string {
   if (c.kind === 'Value') return t('Shared value');
-  return t(RUBRIC_SHORT[c.id]?.[0] ?? 'Plan');
+  return t(RUBRIC_SHORT[c.id]?.[0] ?? msg('Plan'));
 }
 
 /** The full question, as asked one per screen. */
@@ -239,14 +239,14 @@ export function allCriteriaRated(criteria: PlanCriterion[]): boolean {
 
 /** web's card chip: Approved once the leader has passed, else Leading or Tied. */
 export function planChip(p: PlanView): string | null {
-  if (p.leader === 'Leading') return p.approved ? 'Approved' : 'Leading';
-  if (p.leader === 'Tied') return 'Tied';
-  return p.tally.status === 'Rejected' ? 'Rejected' : null;
+  if (p.leader === 'Leading') return p.approved ? msg('Approved') : msg('Leading');
+  if (p.leader === 'Tied') return msg('Tied');
+  return p.tally.status === 'Rejected' ? msg('Rejected') : null;
 }
 
 /** "67% approved · 2 yes · 1 no" (web's plan footer). */
-export function approvalLine(t: Pick<PlanTally, 'yes' | 'no'>): string {
-  const total = t.yes + t.no;
-  const percent = total === 0 ? 0 : Math.round((t.yes / total) * 100);
-  return `${percent}% approved · ${t.yes} yes · ${t.no} no`;
+export function approvalLine({ yes, no }: Pick<PlanTally, 'yes' | 'no'>): string {
+  const total = yes + no;
+  const percent = total === 0 ? 0 : Math.round((yes / total) * 100);
+  return t('{percent}% approved · {yes} yes · {no} no', { percent, yes, no });
 }

@@ -1,5 +1,5 @@
 import type { Pickup } from '#lib/domain/stock.ts';
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import { roleSuggestedNotice, roleTakenNotice } from '#lib/services/pushNotices.ts';
 import { wallMicros } from '#lib/domain/zone.ts';
 import type { Activity } from '#lib/domain/activities.ts';
@@ -156,7 +156,10 @@ export class ActivitiesState {
   /** Returns whether the activity was written. */
   async submit(): Promise<boolean> {
     const f = this.form;
-    const place = fitLabel(f.online ? f.place.trim() || 'Online' : f.place, LOCATION_LABEL_MAX);
+    const place = fitLabel(
+      f.online ? f.place.trim() || msg('Online') : f.place,
+      LOCATION_LABEL_MAX,
+    );
     this.busy = true;
     try {
       const roles = namedRoles(f.roles);

@@ -101,7 +101,7 @@
       <article class="essay">
         <h2>{title}</h2>
         {#if summaries.length > 1}
-          <ul class="about-summary" aria-label={`${title} in short`}>
+          <ul class="about-summary" aria-label={t('{title} in short', { title })}>
             {#each summaries as card (card.title)}
               <li><strong>{card.title}</strong><span>{card.lead}</span></li>
             {/each}

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
   import ChatMarks from '#lib/components/messages/ChatMarks.svelte';
@@ -63,7 +63,7 @@
     <button
       class="identity-trigger"
       type="button"
-      aria-label={`About ${p.title}`}
+      aria-label={t('About {title}', { title: p.title })}
       onclick={p.onAbout}
     >
       <div>
@@ -72,7 +72,7 @@
           <ChatMarks muted={p.chat.muted} header />
         </h2>
         {#if p.chat.kind === 'group'}<p class="identity-note">
-            {p.chat.members.length} members
+            {plural(p.chat.members.length, '{n} member', '{n} members')}
           </p>{/if}
       </div>
       <AvatarBadge size="md" name={p.title} {avatar} src={p.chat.picture} />
@@ -83,7 +83,7 @@
       <button
         class="call-button"
         type="button"
-        aria-label={`Call ${p.title}`}
+        aria-label={t('Call {name}', { name: p.title })}
         title={t('Call {name}', { name: p.title })}
         onclick={p.onCall}
       >

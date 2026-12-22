@@ -44,7 +44,7 @@
   });
 
   const missing = $derived(
-    [kind === 'thread' && !title.trim() && 'Thread title', !text.trim() && 'Text'].filter(
+    [kind === 'thread' && !title.trim() && t('Thread title'), !text.trim() && t('Text')].filter(
       (m): m is string => !!m,
     ),
   );

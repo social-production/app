@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
 
   /**
@@ -16,7 +16,11 @@
   const sized = $derived(
     !weeklyActive
       ? t('the people active in the last 7 days')
-      : `the ${weeklyActive.toLocaleString()} ${weeklyActive === 1 ? 'person' : 'people'} active in the last 7 days`,
+      : plural(
+          weeklyActive,
+          'the {n} person active in the last 7 days',
+          'the {n} people active in the last 7 days',
+        ),
   );
 </script>
 
@@ -35,8 +39,10 @@
       )}
     </p>
     <p class="soft">
-      The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote
-      here does.
+      {t(
+        'The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does.',
+        { sized },
+      )}
     </p>
   </div>
 </OverlaySheet>

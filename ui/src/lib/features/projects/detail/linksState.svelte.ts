@@ -42,7 +42,7 @@ export class LinksState {
         .filter((a, i, list) => list.indexOf(a) === i && !(a in this.names));
       const people = await Promise.all(missing.map(getPerson));
       const names = { ...this.names };
-      for (const p of people) names[p.agent] = p.profile?.name ?? 'Unnamed';
+      for (const p of people) names[p.agent] = p.profile?.name ?? t('Unnamed');
       this.names = names;
       this.frame = this.withCast(frame);
       this.error = undefined;
@@ -62,7 +62,7 @@ export class LinksState {
     if (open || linked) {
       this.composerMessage = linked
         ? t('An active link already exists between these records.')
-        : 'A link vote with that project is already open.';
+        : t('A link vote with that project is already open.');
       return false;
     }
     this.saving = true;

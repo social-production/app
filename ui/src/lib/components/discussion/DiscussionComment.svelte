@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { msg, plural, t } from '#lib/i18n/index.ts';
   import CommentPills from '#lib/components/cards/CommentPills.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -222,7 +222,7 @@
           <ReportControl
             id={space}
             message={comment.id}
-            itemLabel="comment"
+            itemLabel={msg('comment')}
             {moderation}
             owner={comment.author}
             {owned}

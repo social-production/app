@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /**
  * A holding body's ways to be paid (ADR 0139, owner 8 Dec): any of a Stripe payment link, a
  * PayPal link, another payment page and bank details. They travel in the body's one `pay` text
@@ -59,12 +61,12 @@ export function payProblem(o: PayOptions): string | null {
   const s = (o.stripe ?? '').trim();
   const p = (o.paypal ?? '').trim();
   const l = (o.link ?? '').trim();
-  if (s && !STRIPE.test(s)) return 'A Stripe link starts with https://buy.stripe.com/';
+  if (s && !STRIPE.test(s)) return t('A Stripe link starts with https://buy.stripe.com/');
   if (p && !PAYPAL.test(p))
-    return 'A PayPal link starts with https://paypal.me/ or https://www.paypal.com/';
-  if (l && !LINK.test(l)) return 'A payment page link starts with https://';
+    return t('A PayPal link starts with https://paypal.me/ or https://www.paypal.com/');
+  if (l && !LINK.test(l)) return t('A payment page link starts with https://');
   if ((formatPay(o) ?? '').length > PAY_MAX)
-    return 'All payment details together fit in 500 characters.';
+    return t('All payment details together fit in 500 characters.');
   return null;
 }
 
@@ -72,10 +74,10 @@ export function payProblem(o: PayOptions): string | null {
 export const bankLines = (s: string | undefined): string => (s ?? '').split(' · ').join('\n');
 
 export const PAY_LABELS: Record<PayKind, string> = {
-  stripe: 'Pay by card (Stripe)',
-  paypal: 'Pay with PayPal',
-  link: 'Pay on its payment page',
-  bank: 'Bank transfer',
+  stripe: t('Pay by card (Stripe)'),
+  paypal: t('Pay with PayPal'),
+  link: t('Pay on its payment page'),
+  bank: t('Bank transfer'),
 };
 
 /** A short code the donor's payment carries, so purchasers can match it (ADR 0140). */

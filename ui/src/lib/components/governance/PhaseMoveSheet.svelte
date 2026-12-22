@@ -63,7 +63,7 @@
   function submit(): void {
     if (!move) return;
     if (!reason.trim()) {
-      local = 'Add a reason before starting the vote.';
+      local = t('Add a reason before starting the vote.');
       return;
     }
     local = '';

@@ -10,7 +10,7 @@
 </script>
 
 <a
-  aria-label={`Message ${person.name}`}
+  aria-label={t('Message {name}', { name: person.name })}
   class="action"
   title={t('Message')}
   href={resolve(`/messages?to=${encodeURIComponent(person.agent)}` as '/messages')}

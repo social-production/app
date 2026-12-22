@@ -53,7 +53,7 @@
         type="button"
         class:on={settings.km === km}
         aria-pressed={settings.km === km}
-        onclick={() => onChange({ km })}>{km} km</button
+        onclick={() => onChange({ km })}>{t('{n} km', { n: km })}</button
       >
     {/each}
   </div>

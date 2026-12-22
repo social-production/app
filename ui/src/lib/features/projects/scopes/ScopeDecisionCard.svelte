@@ -52,7 +52,9 @@
     open ? Math.min(100, Math.round((item.yes / Math.max(item.required, 1)) * 100)) : share,
   );
   const tag = $derived(
-    open ? t('Open') : `${item.status === 'Passed' ? t('Passed') : t('Rejected')} · ${share}% yes`,
+    open
+      ? t('Open')
+      : `${item.status === 'Passed' ? t('Passed') : t('Rejected')} · ${t('{percent}% yes', { percent: share })}`,
   );
   const text = $derived('Edit' in item.kind ? item.kind.Edit.description : null);
 </script>
@@ -85,7 +87,13 @@
   {/if}
   <div class="decision-bar" aria-hidden="true"><i style={`width: ${Math.max(fill, 3)}%`}></i></div>
   <p class="decision-line">
-    {item.yes} yes · {item.no} no · {item.required} votes needed, {APPROVAL_PERCENT}% yes · by {item.proposer}
+    {t('{yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name}', {
+      yes: item.yes,
+      no: item.no,
+      needed: item.required,
+      percent: APPROVAL_PERCENT,
+      name: item.proposer,
+    })}
   </p>
   {#if onVote}
     <div class="decision-choices">

@@ -101,7 +101,7 @@
       {#if member}
         <hr />
         <button type="button" role="menuitem" class="danger" onclick={() => pick(onLeave)}>
-          <ToolbarIcon name="leave" />Leave {noun}
+          <ToolbarIcon name="leave" />{t('Leave {noun}', { noun: t(noun) })}
         </button>
       {/if}
     </div>

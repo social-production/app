@@ -63,7 +63,7 @@ log('created a channel');
 await createProject(ann, title, channel);
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
 await ann.getByRole('button', { name: 'More actions' }).waitFor(); // joined: the ⋯ dock
-assert.equal((await ann.getByRole('button', { name: '1 members' }).count()), 1, 'creator is the first member');
+assert.equal((await ann.getByRole('button', { name: '1 member', exact: true }).count()), 1, 'creator is the first member');
 log('created; the creator is a member');
 const projectUrl = ann.url();
 
@@ -157,7 +157,8 @@ for (let i = 0; ; i++) {
   await bob.getByRole('heading', { name: channel }).waitFor({ timeout: 60_000 });
   const card = bob.locator('.project-card', { hasText: title });
   await bob.locator('.feed-page .skeleton-list').waitFor({ state: 'detached', timeout: 60_000 });
-  if (await card.count()) break;
+  // The list may not have started loading yet, so give the card a moment.
+  if (await card.first().waitFor({ timeout: 15_000 }).then(() => true, () => false)) break;
   if (i >= 20) throw new Error('the project never showed on its channel page');
   await bob.waitForTimeout(3000);
 }
@@ -173,7 +174,7 @@ const firstTag = tagged.locator('a.tag-plain');
 assert.equal(await firstTag.count(), 1, 'one tag shows on a phone');
 assert.equal(await firstTag.getAttribute('href'), `/channels/${channel}`);
 assert.equal(await firstTag.locator('svg').count(), 1, 'the tag has its channel icon');
-await tagged.getByRole('button', { name: 'Show 1 more tags' }).click();
+await tagged.getByRole('button', { name: 'Show 1 more tag' }).click();
 const sheet = guest.locator('.scope-sheet');
 await sheet.locator('.scope-row', { hasText: 'testing' }).waitFor();
 assert.equal(await sheet.locator('.scope-row').count(), 2, 'the sheet lists both tags');
@@ -182,8 +183,9 @@ await guest.waitForURL(/\/channels\/testing/);
 log('tags show their icons and open their channel; "+1" lists them all');
 
 await ann.goto(`${BASE}/create/project`);
-await ann.getByText('(0 left)').waitFor({ timeout: 60_000 });
-log('a New member sees 0 projects left after a channel and a project');
+await ann.getByText('No type yet').waitFor({ timeout: 60_000 });
+assert.equal(await ann.getByText('New members can start').count(), 0, 'the limit shows near its end');
+log('a New member with most of the week left sees no limit note');
 
 assert.deepEqual(errors, [], 'no page errors');
 log('all M2 project checks passed');

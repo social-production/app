@@ -26,26 +26,29 @@
   let { s, onHover, onLeave, onSelect, onClose, onList }: Props = $props();
 
   const WHEN: Record<string, string> = {
-    today: ' today',
-    week: ' this week',
-    month: ' this month',
-    custom: ' in those dates',
+    today: t('today'),
+    week: t('this week'),
+    month: t('this month'),
+    custom: t('in those dates'),
   };
   // The empty map says what was searched and what to change (Scope Filters' empty states).
   const nothingText = $derived.by(() => {
-    const where = s.radiusKm === 'global' ? 'anywhere' : `within ${s.radiusKm} km`;
+    const where = s.radiusKm === 'global' ? t('anywhere') : t('within {n} km', { n: s.radiusKm });
     const when = WHEN[s.windowFilter] ?? '';
     const wider = s.radiusKm === 'global' ? '' : t('a wider distance');
     const longer = when ? t('a longer time') : '';
-    const tryThis = [wider, longer].filter(Boolean).join(' or ');
-    return `Nothing on the map ${where}${when}.${tryThis ? ` Try ${tryThis}.` : ''}`;
+    const tryThis = [wider, longer].filter(Boolean).join(` ${t('or')} `);
+    const nothing = when
+      ? t('Nothing on the map {where} {when}.', { where, when })
+      : t('Nothing on the map {where}.', { where });
+    return tryThis ? `${nothing} ${t('Try {things}.', { things: tryThis })}` : nothing;
   });
 
   const isPast = (iso: string | null): boolean => !!iso && new Date(iso).getTime() < Date.now();
 
   async function signal(id: string, next: Stance | null): Promise<void> {
     if (!requireViewer('Sign in to support this project.')) {
-      throw new Error('Sign in to support this project.');
+      throw new Error(t('Sign in to support this project.'));
     }
     await setSignal(id, next);
   }
@@ -67,7 +70,7 @@
   {:else}
     {#if s.overlayFilters}
       <header class="results-head">
-        <strong>{s.listItems.length} near here</strong>
+        <strong>{t('{n} near here', { n: s.listItems.length })}</strong>
         <button aria-label={t('Open as list')} class="results-list" type="button" onclick={onList}>
           <ToolbarIcon name="list" /><span>{t('List')}</span>
         </button>

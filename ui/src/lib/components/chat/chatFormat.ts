@@ -156,8 +156,8 @@ function mentionParts(text: string, known?: (name: string) => boolean): BodyPart
 /** web LiveChatPanel's formatByteSize, for file bubbles. */
 export function formatByteSize(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes < 1024 * 1024) return t('{n} KB', { n: Math.max(1, Math.round(bytes / 1024)) });
+  return t('{n} MB', { n: (bytes / (1024 * 1024)).toFixed(1) });
 }
 
 /** Copy a message's text; returns the error to show, or ''. */
@@ -166,6 +166,6 @@ export async function copyText(text: string): Promise<string> {
     await navigator.clipboard.writeText(text);
     return '';
   } catch {
-    return 'Could not copy that message';
+    return t('Could not copy that message');
   }
 }

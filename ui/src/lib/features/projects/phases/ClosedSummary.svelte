@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, t } from '#lib/i18n/index.ts';
+  import { locale, plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
 
   import type { DetailState } from '../detail/detailState.svelte.ts';
@@ -55,12 +55,17 @@
       <span class="closed-chip"
         >{t('Closed')}{#if closing}{` · ${when}`}{/if}</span
       >
-      <strong>This {noun} has finished</strong>
+      <strong
+        >{noun === 'event' ? t('This event has finished') : t('This project has finished')}</strong
+      >
       {#if closing}
         <p>
           “{reason}”
           <span class="closed-vote"
-            >{detail.names[closing.author] ?? '…'} · passed {closing.yes} to {closing.no}</span
+            >{detail.names[closing.author] ?? '…'} · {t('passed {yes} to {no}', {
+              yes: closing.yes,
+              no: closing.no,
+            })}</span
           >
         </p>
       {/if}
@@ -90,7 +95,13 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
       </button>
       <a href={historyHref}>
-        <span><small>{t('Decisions')}</small>{decided} votes in History</span>
+        <span
+          ><small>{t('Decisions')}</small>{plural(
+            decided,
+            '{n} vote in History',
+            '{n} votes in History',
+          )}</span
+        >
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
       </a>
     </div>

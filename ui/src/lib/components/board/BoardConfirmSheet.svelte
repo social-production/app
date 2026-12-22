@@ -3,7 +3,7 @@
 </script>
 
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
 
   /**
@@ -24,14 +24,14 @@
     if (ask === 'withdraw') {
       return {
         title: t('Withdraw your candidacy?'),
-        body: ["You'll leave the candidates list. You can volunteer again later."],
+        body: [t("You'll leave the candidates list. You can volunteer again later.")],
         yes: t('Withdraw'),
       };
     }
     if (ask === 'step-down') {
       return {
         title: t('Step down as moderator?'),
-        body: ["You'll leave the board straight away. To come back, volunteer again."],
+        body: [t("You'll leave the board straight away. To come back, volunteer again.")],
         yes: t('Step down'),
       };
     }
@@ -40,10 +40,14 @@
         ? t(
             "Nobody has been active in the last 7 days, so you'll be seated straight away. Once people are active, your seat needs their votes. Moderators merge approved changes on platform software projects.",
           )
-        : `You'll be listed as a candidate. Once ${quorum} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.`;
+        : plural(
+            quorum,
+            "You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.",
+            "You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.",
+          );
     return {
       title: t('Volunteer as moderator?'),
-      body: [seat, 'You can step down any time.'],
+      body: [seat, t('You can step down any time.')],
       yes: t('Volunteer'),
     };
   });

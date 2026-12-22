@@ -65,7 +65,7 @@
 
   const monthGrid = $derived(monthDays(month, p.activities, Date.now(), p.toneOf));
   const days = $derived(strip ? weekOf(monthGrid, isoOf(cursor)) : monthGrid);
-  const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const WEEKDAYS = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
   const label = $derived(month.toLocaleDateString(locale(), { month: 'long', year: 'numeric' }));
   const zone = zoneOf(new Date());
   const today = isoOf(wall(Date.now()));

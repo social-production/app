@@ -1,5 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
-import { plural } from '#lib/i18n/index.ts';
+import { msg, plural, t } from '#lib/i18n/index.ts';
 /**
  * Activities and roles (ADR 0056), shaped like web's `ProjectActivityItem` as far as the card
  * needs. Times are Holochain microseconds; agents are base64 keys.
@@ -82,13 +81,16 @@ export const committedOf = (a: Activity): number =>
 /** A role's pill (Feed Headers and Activity Phase §3, as a help request's): "Join", "Leave",
  * or "Full" once every place is taken. */
 export function roleButton(role: ActivityRole, mine: boolean): 'Join' | 'Leave' | 'Full' {
-  if (mine) return 'Leave';
-  return role.maximum === null || role.people.length < role.maximum ? 'Join' : 'Full';
+  if (mine) return msg('Leave');
+  return role.maximum === null || role.people.length < role.maximum ? msg('Join') : msg('Full');
 }
 
 /** A role's line under its name: "Mika, Jo · 2 of 2", or "0 of 2" while nobody is in. */
 export function roleLine(role: ActivityRole, nameOf: (agent: string) => string): string {
-  const count = `${role.people.length} of ${role.maximum ?? role.required}`;
+  const count = t('{n} of {total}', {
+    n: role.people.length,
+    total: role.maximum ?? role.required,
+  });
   return role.people.length ? `${role.people.map(nameOf).join(', ')} · ${count}` : count;
 }
 
@@ -97,18 +99,18 @@ export function fillChip(a: Activity): {
   label: string;
   tone: 'locked' | 'need' | 'full' | 'open';
 } {
-  if (!a.rolesOpen) return { label: 'Ended', tone: 'locked' };
+  if (!a.rolesOpen) return { label: t('Ended'), tone: 'locked' };
   const committed = committedOf(a);
   const needed = Math.max(0, minimumOf(a) - committed);
-  if (needed > 0) return { label: `${needed} more needed`, tone: 'need' };
+  if (needed > 0) return { label: t('{n} more needed', { n: needed }), tone: 'need' };
   const capped = a.roles.every((r) => r.maximum !== null);
   const left = capped
     ? Math.max(0, a.roles.reduce((n, r) => n + (r.maximum ?? 0), 0) - committed)
     : null;
-  if (left === 0) return { label: 'Full', tone: 'full' };
+  if (left === 0) return { label: msg('Full'), tone: 'full' };
   if (left !== null)
-    return { label: `${plural(left, '{n} spot', '{n} spots')} left`, tone: 'open' };
-  return { label: `${committed} going`, tone: 'open' };
+    return { label: plural(left, '{n} spot left', '{n} spots left'), tone: 'open' };
+  return { label: t('{n} going', { n: committed }), tone: 'open' };
 }
 
 /** web's status stripe: red nobody yet, yellow below the minimum, green minimum met. */

@@ -112,7 +112,7 @@
   const gate: { readonly rows: typeof items } = photoGate(() => (ready ? items : []));
   const shown = $derived(gate.rows);
   const narrowed = $derived(type.length > 0 || s.feed.window !== 'all');
-  const title = $derived(s.platform ? 'Platform' : (s.scope?.handle ?? slug));
+  const title = $derived(s.platform ? t('Platform') : (s.scope?.handle ?? slug));
   const threadHref = $derived(
     `${resolve('/create/thread')}?tag=${encodeURIComponent(scopeTag(kind, slug))}`,
   );

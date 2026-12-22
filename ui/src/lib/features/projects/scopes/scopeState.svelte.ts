@@ -81,7 +81,7 @@ export class ScopeState {
       await this.gov.load();
     } catch (e) {
       this.error = this.invite
-        ? `That invite link or code is invalid, or the community hasn't reached you yet. ${explain(e)}`
+        ? `${t("That invite link or code is invalid, or the community hasn't reached you yet.")} ${explain(e)}`
         : explain(e);
       this.loaded = true;
       this.settled = true;
@@ -164,7 +164,7 @@ export class ScopeState {
 export async function redeemInvite(s: ScopeState): Promise<Scope | null> {
   const seed = parseInvite(s.inviteDraft);
   if (!seed || s.invitePending) {
-    s.inviteFeedback = 'That invite link or code is invalid or expired.';
+    s.inviteFeedback = t('That invite link or code is invalid or expired.');
     s.inviteWarning = true;
     return null;
   }
@@ -172,7 +172,7 @@ export async function redeemInvite(s: ScopeState): Promise<Scope | null> {
   s.inviteFeedback = '';
   try {
     const scope = await closedCommunity(seed);
-    if (!scope) throw new Error('That invite link or code is invalid or expired.');
+    if (!scope) throw new Error(t('That invite link or code is invalid or expired.'));
     await joinProject(seed, true);
     showMyScopes(await myScopes().catch(() => []));
     if (seed === s.scope?.id) await s.reload();
@@ -194,7 +194,7 @@ export async function sendInvite(s: ScopeState, contact: Contact): Promise<void>
   s.inviteWarning = false;
   try {
     if (s.project?.members.includes(contact.agent)) {
-      s.inviteFeedback = `${contact.name} is already in this community.`;
+      s.inviteFeedback = t('{name} is already in this community.', { name: contact.name });
       return;
     }
     await inviteToCommunity(contact.agent, s.scope.id);
@@ -202,7 +202,7 @@ export async function sendInvite(s: ScopeState, contact: Contact): Promise<void>
       name: contact.name,
     });
   } catch {
-    s.inviteFeedback = 'That user could not be invited. Check the username and try again.';
+    s.inviteFeedback = t('That user could not be invited. Check the username and try again.');
     s.inviteWarning = true;
   } finally {
     s.invitePending = false;

@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import {
   commentPath,
   type CommentSort,
@@ -111,7 +112,7 @@ export class DiscussionState {
     const people = await Promise.all(missing.map(getPerson));
     this.names = {
       ...this.names,
-      ...Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? 'Unnamed'])),
+      ...Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? t('Unnamed')])),
     };
   }
 

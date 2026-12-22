@@ -81,7 +81,9 @@
     </a>
     <SettingPanel
       label={t('Paired devices')}
-      value={paired.length ? paired.map((d) => d.profile?.name ?? 'Unnamed').join(', ') : t('None')}
+      value={paired.length
+        ? paired.map((d) => d.profile?.name ?? t('Unnamed')).join(', ')
+        : t('None')}
     >
       {#each paired as device (device.agent)}
         <p class="setting-line">{taggedName(device)}</p>
@@ -94,10 +96,12 @@
       <div class="set-row set-action">
         <span class="set-row-label">
           {t('Pairing request')}
-          <small>From {taggedName(request.from)}</small>
+          <small>{t('From {name}', { name: taggedName(request.from) })}</small>
         </span>
-        <button class="set-pill" type="button" onclick={() => act(request.link, 'Device paired.')}
-          >{t('Confirm')}</button
+        <button
+          class="set-pill"
+          type="button"
+          onclick={() => act(request.link, t('Device paired.'))}>{t('Confirm')}</button
         >
       </div>
     {/each}
@@ -122,7 +126,7 @@
       <input
         bind:value={mainKey}
         aria-label={t('Main account key')}
-        placeholder="uhCAk…"
+        placeholder={t('uhCAk…')}
         spellcheck="false"
       />
       {#snippet footer()}
@@ -135,7 +139,7 @@
               pairing = false;
               void act(
                 { primary: mainKey.trim(), device: me },
-                'Request sent. Confirm it on your main account.',
+                t('Request sent. Confirm it on your main account.'),
               );
             }}>{t('Send pairing request')}</button
           >

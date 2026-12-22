@@ -55,7 +55,7 @@ export function compressChatPhoto(file: File): Promise<File> {
         const context = canvas.getContext('2d');
 
         if (!context) {
-          reject(new Error('Could not process image.'));
+          reject(new Error(t('Could not process image.')));
           return;
         }
 
@@ -63,12 +63,12 @@ export function compressChatPhoto(file: File): Promise<File> {
         canvas.toBlob(
           (blob) => {
             if (!blob) {
-              reject(new Error('Could not process image.'));
+              reject(new Error(t('Could not process image.')));
               return;
             }
 
             if (blob.size > MAX_STORED_PHOTO_BYTES) {
-              reject(new Error('That photo is still over 1MB after resizing.'));
+              reject(new Error(t('That photo is still over 1MB after resizing.')));
               return;
             }
 
@@ -80,11 +80,11 @@ export function compressChatPhoto(file: File): Promise<File> {
         );
       };
 
-      img.onerror = () => reject(new Error('Could not load image.'));
+      img.onerror = () => reject(new Error(t('Could not load image.')));
       img.src = typeof reader.result === 'string' ? reader.result : '';
     };
 
-    reader.onerror = () => reject(reader.error ?? new Error('Could not read image file.'));
+    reader.onerror = () => reject(reader.error ?? new Error(t('Could not read image file.')));
     reader.readAsDataURL(file);
   });
 }

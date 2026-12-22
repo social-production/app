@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { locale, t } from '#lib/i18n/index.ts';
+  import { locale, msg, t } from '#lib/i18n/index.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import FoldedText from '#lib/components/cards/FoldedText.svelte';
@@ -51,7 +51,7 @@
           title: help.project.charter.title,
           at: help.activity.startsAt / 1000,
           href: page.url.pathname,
-          kicker: 'Request',
+          kicker: msg('Request'),
           where: help.project.charter.location_label,
         })
       : '',
@@ -174,9 +174,9 @@
               highlighted={commentLink}
               onWrote={() => (commentLink = null)}
               copy={{
-                title: 'Request chat',
-                placeholder: 'Write a message...',
-                empty: 'No messages yet.',
+                title: t('Request chat'),
+                placeholder: t('Write a message...'),
+                empty: t('No messages yet.'),
               }}
             />
           </div>

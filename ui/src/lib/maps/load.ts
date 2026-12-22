@@ -1,5 +1,6 @@
 /** web's map start (`maps/maplibre.ts` `mount`): Carto's Positron style, falling back to
  * MapLibre's demo style when Carto can't be reached within 4.5 s or fails to load. */
+import { t } from '#lib/i18n/index.ts';
 import {
   AttributionControl,
   Map as MapLibreMap,
@@ -16,9 +17,22 @@ setWorkerUrl(workerUrl);
 const DEFAULT_STYLE = 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json';
 const FALLBACK_STYLE = 'https://demotiles.maplibre.org/style.json';
 const FALLBACK_AFTER_MS = 4500;
-export const CARTO_FAILURE =
-  'Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine.';
+export const CARTO_FAILURE = t(
+  'Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine.',
+);
 const CARTO_PATTERN = /networkerror|failed to fetch|ajaxerror|cartocdn|basemaps\.cartocdn/i;
+
+/** MapLibre's own words: what its buttons say to a screen reader and on hover. */
+function controlWords(): Record<string, string> {
+  return {
+    'AttributionControl.ToggleAttribution': t('Show who made this map'),
+    'Map.Title': t('Map'),
+    'Marker.Title': t('Map marker'),
+    'NavigationControl.ResetBearing': t('Drag to turn the map, tap to face north'),
+    'NavigationControl.ZoomIn': t('Zoom in'),
+    'NavigationControl.ZoomOut': t('Zoom out'),
+  };
+}
 
 /** Resolves once a style has loaded; reports a failure through `onError` and rejects. */
 export function loadMap(
@@ -32,6 +46,7 @@ export function loadMap(
     center: [viewport.center.longitude, viewport.center.latitude],
     zoom: viewport.zoom,
     attributionControl: false,
+    locale: controlWords(),
   });
   map.addControl(new NavigationControl({ visualizePitch: false }), 'top-right');
   // The credit has to stay (OpenStreetMap, CARTO): a small ⓘ, closed until it is tapped.
@@ -64,11 +79,11 @@ export function loadMap(
       }
     };
     const timer = window.setTimeout(() => {
-      if (!settled && !fallBack()) finish('Map tiles could not be loaded.');
+      if (!settled && !fallBack()) finish(t('Map tiles could not be loaded.'));
     }, FALLBACK_AFTER_MS);
     map.once('load', () => finish());
     map.on('error', (event) => {
-      const raw = event.error?.message?.trim() || 'Map tiles could not be loaded.';
+      const raw = event.error?.message?.trim() || t('Map tiles could not be loaded.');
       const carto = CARTO_PATTERN.test(raw);
       if (carto && fallBack()) return;
       finish(carto ? CARTO_FAILURE : raw);

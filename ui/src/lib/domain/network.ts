@@ -1,3 +1,5 @@
+import { t } from '#lib/i18n/index.ts';
+
 /** The Network page's numbers (ADR 0132), as `/index/network` sends them. */
 export interface NodeCounts {
   everything: number;
@@ -58,9 +60,9 @@ export function alwaysOn(s: NetworkSummary): AlwaysOn {
 
 /** "412 MB", "1.4 GB": bytes for people. */
 export function bytesLabel(bytes: number): string {
-  if (bytes < 1024 * 1024) return `${Math.max(1, Math.round(bytes / 1024))} KB`;
-  if (bytes < 1024 ** 3) return `${Math.round(bytes / 1024 ** 2)} MB`;
-  return `${(bytes / 1024 ** 3).toFixed(1)} GB`;
+  if (bytes < 1024 * 1024) return t('{n} KB', { n: Math.max(1, Math.round(bytes / 1024)) });
+  if (bytes < 1024 ** 3) return t('{n} MB', { n: Math.round(bytes / 1024 ** 2) });
+  return t('{n} GB', { n: (bytes / 1024 ** 3).toFixed(1) });
 }
 
 /** A server's address from its announcement (`{"bootstrap":…}`), or its raw note. */

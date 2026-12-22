@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { CommentActivity } from '#lib/domain/commentNotes.ts';
 import { noteExcerpt, readExcerpt } from '#lib/domain/commentNotes.ts';
 import type { Avatar } from '#lib/domain/people.ts';
@@ -108,11 +109,11 @@ export async function commentsOf(agents: string[]): Promise<CommentActivity[]> {
     out.push({
       id: hashToString(n.id),
       author,
-      authorName: names[author] ?? 'Unnamed',
+      authorName: names[author] ?? t('Unnamed'),
       createdAt: n.created_at,
       ...readExcerpt(n.note.excerpt),
       message: hashToString(n.note.message),
-      replyToName: n.note.reply_to ? (names[hashToString(n.note.reply_to)] ?? 'Unnamed') : null,
+      replyToName: n.note.reply_to ? (names[hashToString(n.note.reply_to)] ?? t('Unnamed')) : null,
       space: {
         id: hashToString(n.note.space),
         title: space.listing.title,

@@ -1,3 +1,5 @@
+import { msg, t } from '#lib/i18n/index.ts';
+
 /**
  * A request's hand-over story (ADR 0136, 0138; approved mockup "Handover", 3 Dec): approved,
  * sent, received and, for a lend, back with its manager. Each side signs its own step, with a
@@ -38,22 +40,22 @@ export function timeline(r: Story): TimelineRow[] {
   const rows: TimelineRow[] = [
     {
       key: 'approved',
-      label: 'Request approved by both',
-      todo: 'Both sides vote on the request',
+      label: t('Request approved by both'),
+      todo: t('Both sides vote on the request'),
       step: null,
       done: r.status === 'passed' && r.won,
     },
     {
       key: 'Sent',
-      label: 'Sent',
-      todo: 'A member of the group that keeps it signs, with a photo',
+      label: msg('Sent'),
+      todo: t('A member of the group that keeps it signs, with a photo'),
       step: signed('Sent'),
       done: false,
     },
     {
       key: 'Received',
-      label: 'Received',
-      todo: 'A member of the borrowing side signs, with a photo',
+      label: msg('Received'),
+      todo: t('A member of the borrowing side signs, with a photo'),
       step: signed('Received'),
       done: false,
     },
@@ -61,8 +63,8 @@ export function timeline(r: Story): TimelineRow[] {
   if (!r.useUp)
     rows.push({
       key: 'Returned',
-      label: 'Back with its group',
-      todo: 'Only the group that keeps it signs a return',
+      label: t('Back with its group'),
+      todo: t('Only the group that keeps it signs a return'),
       step: signed('Returned'),
       done: false,
     });

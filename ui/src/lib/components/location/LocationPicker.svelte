@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { onMount, tick } from 'svelte';
   import { portal } from '#lib/components/actions/portal.ts';
   import {
@@ -42,7 +42,7 @@
     modes = ['physical', 'online'],
     compact = false,
     elevated = false,
-    placeholder = 'Search a place',
+    placeholder = t('Search a place'),
     disabled = false,
     portaled = false,
     preferAbove = false,
@@ -179,7 +179,8 @@
   function selectMode(mode: PlaceMode) {
     editing = false;
     if (mode === 'online') setValue(onlinePlaceValue());
-    else if (mode === 'tbd') setValue({ ...emptyPlaceValue('tbd'), displayLabel: 'To be decided' });
+    else if (mode === 'tbd')
+      setValue({ ...emptyPlaceValue('tbd'), displayLabel: msg('To be decided') });
     else setValue(emptyPlaceValue('physical'));
   }
 
@@ -217,7 +218,7 @@
           onmousedown={(e) => e.preventDefault()}
           onclick={() => pick(suggestion)}
         >
-          {t(suggestion.displayLabel)}
+          {suggestion.displayLabel}
         </button>
       </li>
     {/each}

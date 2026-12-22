@@ -44,7 +44,7 @@
         </div>
       </div>
     </div>
-    <strong class="create-preview-title">{title || 'Untitled'}</strong>
+    <strong class="create-preview-title">{title || t('Untitled')}</strong>
     {#if body}<p class="create-preview-body">{body}</p>{/if}
     <CardFacts {when} {place} />
   </div>

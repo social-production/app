@@ -74,8 +74,13 @@
       <span class="history-copy">
         <span class="history-kicker">{t(entry.kindLabel)}</span>
         <span class="history-meta"
-          >{names[entry.author] ?? '…'} · {relativeTime(entry.createdAt)} · {entry.yes} yes, {entry.no}
-          no</span
+          >{names[entry.author] ?? '…'} · {relativeTime(entry.createdAt)} · {t(
+            '{yes} yes, {no} no',
+            {
+              yes: entry.yes,
+              no: entry.no,
+            },
+          )}</span
         >
       </span>
       {#if entry.status !== 'open'}

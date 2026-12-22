@@ -61,18 +61,18 @@
     onVote,
   }: Props = $props();
 
-  let copyLabel = $state('Copy link');
+  let copyLabel = $state(t('Copy link'));
   const status = $derived(moderationStatusLabel(moderation, report));
   const canVote = $derived(
     !!report && report.resolution !== 'removed' && report.resolution !== 'dismissed',
   );
   const triggerLabel = $derived(
-    `${status ? `${status} · ` : ''}${report || status ? `View ${itemLabel} report` : `Report ${itemLabel}`}`,
+    `${status ? `${status} · ` : ''}${report || status ? t('View the report: {item}', { item: t(itemLabel) }) : t('Report {item}', { item: t(itemLabel) })}`,
   );
   const title = $derived(report ? resolutionLabel(report.resolution) : t('Options'));
 
   $effect(() => {
-    if (!open) copyLabel = 'Copy link';
+    if (!open) copyLabel = t('Copy link');
   });
 
   /** web shows a "Link copied" toast; the app has no toasts, so the item says it. */
@@ -218,7 +218,7 @@
             <div class="review-field">
               <span class="field-label">{t('Description')}</span>
               <p class="report-message">
-                {report.description.trim() || 'No additional message was provided.'}
+                {report.description.trim() || t('No additional message was provided.')}
               </p>
             </div>
             <div class="review-meta">
@@ -239,7 +239,7 @@
                   stroke-linejoin="round"
                 /></svg
               >
-              <span>Report {t(itemLabel)}</span>
+              <span>{t('Report {item}', { item: t(itemLabel) })}</span>
             </button>
           {/if}
         </div>

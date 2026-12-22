@@ -1,6 +1,6 @@
 <script lang="ts">
   import { blockedSet } from '#lib/services/blocks.ts';
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import { getContext, untrack, type Snippet } from 'svelte';
   import { SPACE_PICTURES, type SpacePictureOf } from '#lib/domain/scopes.ts';
   import { kindOfSpace, type Kind } from '#lib/domain/kindGlyphs.ts';
@@ -85,10 +85,10 @@
   const kind = $derived(kindOfSpace(chat.mode, chat.subtype));
   const gathering = $derived(kind === 'event' || kind === 'meetup');
   const CHAT_LABELS: Partial<Record<Kind, string>> = {
-    event: 'Event chat ·',
-    meetup: 'Meetup chat ·',
-    request: 'Request chat ·',
-    proposal: 'Proposal chat ·',
+    event: t('Event chat ·'),
+    meetup: t('Meetup chat ·'),
+    request: t('Request chat ·'),
+    proposal: t('Proposal chat ·'),
   };
 
   const members = $derived(`${plural(chat.members, '{n} member', '{n} members')}`);
@@ -117,7 +117,7 @@
       projectPageOf(id).catch(() => null),
     ]);
     memberAgents = found.map((person) => person.agent);
-    for (const person of found) talk.names[person.agent] ??= person.profile?.name ?? 'Unnamed';
+    for (const person of found) talk.names[person.agent] ??= person.profile?.name ?? t('Unnamed');
     pageHref = listing ? spaceHref(chat.mode, listing) : null;
   }
 
@@ -190,7 +190,7 @@
       <button
         class="avatar-hit"
         type="button"
-        aria-label={`About ${chat.title}`}
+        aria-label={t('About {title}', { title: chat.title })}
         onclick={() => void openAbout()}
       >
         <AvatarBadge size="md" name={chat.title} src={picture} />

@@ -6,11 +6,11 @@
     $props();
 
   const labels: Record<AccountStep, string> = {
-    checking: 'Proving you are not a bot (a few seconds)…',
-    passkey: 'Confirm with your passkey when your device asks…',
-    connecting: 'Setting up your node…',
-    finding: 'Looking for your account…',
-    restoring: 'Bringing your history from the network. This can take a few minutes…',
+    checking: t('Proving you are not a bot (a few seconds)…'),
+    passkey: t('Confirm with your passkey when your device asks…'),
+    connecting: t('Setting up your node…'),
+    finding: t('Looking for your account…'),
+    restoring: t('Bringing your history from the network. This can take a few minutes…'),
   };
 </script>
 

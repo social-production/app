@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import type { ProjectCard } from '#lib/domain/projects.ts';
 import {
   PLATFORM_DESCRIPTION,
@@ -72,7 +73,7 @@ export async function createScope(
 ): Promise<string> {
   const slug = slugOf(handle);
   if (await findScope(slug))
-    throw new Error('That handle is already used by a channel or community');
+    throw new Error(t('That handle is already used by a channel or community'));
   if (kind === 'community' && closed) {
     return (await createClosedCommunity(handle, description, closed.organized, art)).slug;
   }

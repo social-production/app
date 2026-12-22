@@ -1,3 +1,5 @@
+import { msg, t } from '#lib/i18n/index.ts';
+
 /** web's search result kinds (types/search.ts) that the app has (no activities yet). */
 export type SearchResultKind =
   | 'project'
@@ -44,19 +46,19 @@ export interface SearchResultItem {
 
 /** web's searchKindLabels. */
 export const searchKindLabels: Record<SearchResultKind, string> = {
-  project: 'Project',
-  thread: 'Thread',
-  event: 'Event',
-  meetup: 'Meetup',
-  channel: 'Channel',
-  community: 'Community',
-  profile: 'Profile',
-  'help-request': 'Request',
-  post: 'Post',
+  project: t('Project'),
+  thread: msg('Thread'),
+  event: msg('Event'),
+  meetup: msg('Meetup'),
+  channel: t('Channel'),
+  community: t('Community'),
+  profile: t('Profile'),
+  'help-request': msg('Request'),
+  post: msg('Post'),
 };
 
 /** web's DEFAULT_SUGGESTED_QUERIES: chips shown before anything is typed. */
-export const suggestedQueries = ['platform', 'community', 'project', 'event'];
+export const suggestedQueries = [msg('platform'), msg('community'), msg('project'), msg('event')];
 
 /** web's formatSearchMeta: schedule labels pass through; everything else shows its kind. */
 export function formatSearchMeta(_meta: string, kind: SearchResultKind): string {

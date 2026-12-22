@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t, plural } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import { displayZone } from '#lib/domain/zone.ts';
   import {
     SOFTWARE_LICENSE_BODY,
@@ -227,7 +227,9 @@
   {/if}
   <!-- web's TimeZoneNote, without its Settings link: the app has no display time zone yet. -->
   <p class="helper-copy">
-    Times are in {zoneOf(new Date()) ? `${zoneOf(new Date())} (${zone})` : zone}.
+    {t('Times are in {zone}.', {
+      zone: zoneOf(new Date()) ? `${zoneOf(new Date())} (${zone})` : zone,
+    })}
   </p>
 {:else if step.id === 'stages'}
   <PlanStagesEditor bind:stages={form.stages} {dated} />

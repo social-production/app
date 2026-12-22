@@ -1,9 +1,10 @@
+import { msg, t } from '#lib/i18n/index.ts';
 import { keyTag, type Person, type StandingLevel } from './people.ts';
 
 const STANDING: Record<StandingLevel, string> = {
-  Full: 'Full member',
-  New: 'New member',
-  Paused: 'Paused',
+  Full: t('Full member'),
+  New: t('New member'),
+  Paused: msg('Paused'),
 };
 
 /** Where someone picks a person (Detail Pages Cleanup §5): "Fitzroy · Full member". */

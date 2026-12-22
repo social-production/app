@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
 
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -33,7 +33,7 @@
   const g = $derived(sw.governance);
   const open = $derived(g?.pullRequests.filter(inProgress) ?? []);
   const history = $derived(g?.repositoryRequests.filter((r) => r.tally.status === 'Passed') ?? []);
-  const name = (agent: string): string => sw.names[agent] || 'unknown';
+  const name = (agent: string): string => sw.names[agent] || t('unknown');
   /** "owner/repo" for GitHub-style links, else the link without its scheme. */
   const shortRepo = (url: string): string =>
     url
@@ -58,7 +58,7 @@
     sw.open(pr.stage === 'awaiting-merge' ? 'record-merge' : 'vote-pr', pr);
   }
 
-  const STAGE_NAMES = ['Approval', 'Merge', 'Confirmation'];
+  const STAGE_NAMES = [t('Approval'), msg('Merge'), t('Confirmation')];
 
   /** The card's action: vote while approving, record the merge, then confirm it. */
   function actionLabel(pr: SoftwarePullRequest): string {
@@ -135,7 +135,7 @@
           <a href={externalUrl(pr.pullRequestUrl)} rel="noreferrer" target="_blank"
             >{pr.pullRequestId}</a
           >
-          · by {name(pr.author)} · {relativeTime(pr.createdAt)}
+          · {t('by {name}', { name: name(pr.author) })} · {relativeTime(pr.createdAt)}
         </span>
         <span class="pr-steps" aria-label={stageTooltip(pr.stage)}>
           {#each [1, 2, 3] as step (step)}
@@ -143,7 +143,9 @@
           {/each}
         </span>
         <span class="pr-meta"
-          >Step {filled} of 3 · {STAGE_NAMES[filled - 1]} · {compactVoteStatus(pr.tally)}</span
+          >{t('Step {n} of {total}', { n: filled, total: 3 })} · {STAGE_NAMES[filled - 1]} · {compactVoteStatus(
+            pr.tally,
+          )}</span
         >
         {#if isOpen}
           <div class="pr-card-body">
@@ -194,11 +196,11 @@
                   rel="noreferrer"
                   target="_blank">{entry.previousRepositoryUrl}</a
                 >
-                {#if entry.pullRequest}after {prId(entry.pullRequest)}{/if}
+                {#if entry.pullRequest}{t('after {name}', { name: prId(entry.pullRequest) })}{/if}
               </small>
               <small>{entry.reason}</small>
               <small>
-                Recorded by {name(entry.author)}
+                {t('Recorded by {name}', { name: name(entry.author) })}
                 {entry.tally.closedAt ? relativeTime(entry.tally.closedAt) : ''}
               </small>
             </div>

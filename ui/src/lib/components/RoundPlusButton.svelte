@@ -18,7 +18,7 @@
 
   let {
     label = '',
-    ariaLabel = 'Add item',
+    ariaLabel = t('Add item'),
     active = false,
     standout = false,
     plus = true,

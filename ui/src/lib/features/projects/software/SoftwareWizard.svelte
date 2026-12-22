@@ -22,7 +22,7 @@
   const mode = $derived(sw.mode);
   const pr = $derived(sw.active);
   const replaceable = $derived(g?.pullRequests.filter((p) => p.stage === 'awaiting-merge') ?? []);
-  const name = (agent: string): string => sw.names[agent] || 'unknown';
+  const name = (agent: string): string => sw.names[agent] || t('unknown');
 
   let step = $state(0);
   let forms = $state(emptyForms());
@@ -159,7 +159,10 @@
           {:else}
             <h2>{t('Submit this change for a vote')}</h2>
             <div class="review-card">
-              <strong>{forms.action === 'grant' ? t('Grant') : t('Revoke')} merge capability</strong
+              <strong
+                >{forms.action === 'grant'
+                  ? t('Grant merge capability')
+                  : t('Revoke merge capability')}</strong
               >
               <span>{forms.targetAgent ? name(forms.targetAgent) : t('Selected member')}</span>
             </div>
@@ -193,8 +196,11 @@
               <strong>{forms.repositoryUrl}</strong>
               {#if forms.relatedPullRequest}
                 <span>
-                  Blocked PR: {replaceable.find((p) => p.id === forms.relatedPullRequest)
-                    ?.pullRequestId ?? forms.relatedPullRequest}
+                  {t('Blocked PR: {id}', {
+                    id:
+                      replaceable.find((p) => p.id === forms.relatedPullRequest)?.pullRequestId ??
+                      forms.relatedPullRequest,
+                  })}
                 </span>
               {/if}
               <p>{forms.reason}</p>

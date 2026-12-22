@@ -1,3 +1,4 @@
+import { msg, t } from '#lib/i18n/index.ts';
 import type { HandOverStep } from './handOver.ts';
 
 /**
@@ -50,9 +51,9 @@ export interface FundItem {
 export type Getting = 'Collect' | 'Delivery' | 'Fund';
 
 export const GETTING_LABELS: Record<Getting, string> = {
-  Collect: 'We collect',
-  Delivery: 'Delivery',
-  Fund: 'Fund it',
+  Collect: t('We collect'),
+  Delivery: msg('Delivery'),
+  Fund: t('Fund it'),
 };
 
 export interface AssetRequestItem {
@@ -92,13 +93,14 @@ export interface AssetRequestItem {
 
 /** What an asset's status line says: "3 here", "In use", "Broken?", "Written off". */
 export function assetState(a: AssetItem): { label: string; tone: 'here' | 'use' | 'bad' | 'off' } {
-  if (a.status === 'written_off') return { label: 'Written off', tone: 'off' };
-  if (a.status === 'awaiting') return { label: 'Not yet here', tone: 'off' };
-  if (a.damageReports > 0) return { label: 'Broken?', tone: 'bad' };
+  if (a.status === 'written_off') return { label: t('Written off'), tone: 'off' };
+  if (a.status === 'awaiting') return { label: t('Not yet here'), tone: 'off' };
+  if (a.damageReports > 0) return { label: t('Broken?'), tone: 'bad' };
   const here = Math.max(0, a.count - a.lent);
-  if (here === 0) return { label: 'In use', tone: 'use' };
-  if (a.counting === 'each' && a.count > 1) return { label: `${here} here`, tone: 'here' };
-  return { label: 'Here', tone: 'here' };
+  if (here === 0) return { label: t('In use'), tone: 'use' };
+  if (a.counting === 'each' && a.count > 1)
+    return { label: t('{n} here', { n: here }), tone: 'here' };
+  return { label: t('Here'), tone: 'here' };
 }
 
 /** An inventory row's columns: how many in all, in storage, and out in use. A booked space
@@ -116,8 +118,8 @@ export function assetColumns(a: AssetItem): {
   if (a.counting === 'booked')
     return {
       qty: '—',
-      stored: a.lent ? '—' : 'Free',
-      inUse: a.lent ? 'Booked' : '—',
+      stored: a.lent ? '—' : t('Free'),
+      inUse: a.lent ? t('Booked') : '—',
       out: a.lent > 0,
       tag,
     };
@@ -157,13 +159,13 @@ export function money(cents: number, currency: string): string {
 }
 
 export const STAGE_LABELS: Record<string, string> = {
-  proposed: 'Voting',
-  raising: 'Raising',
-  buying: 'Buying',
-  check_receipt: 'Check receipt',
-  done: 'Done',
-  refunded: 'Refunded',
-  rejected: 'Not agreed',
+  proposed: t('Voting'),
+  raising: t('Raising'),
+  buying: t('Buying'),
+  check_receipt: t('Check receipt'),
+  done: t('Done'),
+  refunded: t('Refunded'),
+  rejected: t('Not agreed'),
 };
 
 /** How many purchases each purchaser made: funds that are done, by who posted the receipt. */

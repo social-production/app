@@ -37,7 +37,7 @@
   <tbody>
     {#each rows as a (a.id)}
       {@const c = assetColumns(a)}
-      {@const tag = a.frozen ? { label: 'Frozen holder', tone: 'off' } : c.tag}
+      {@const tag = a.frozen ? { label: t('Frozen holder'), tone: 'off' } : c.tag}
       <tr>
         <td>
           <a class="assets-link" href={href(a)}>{a.name}</a>

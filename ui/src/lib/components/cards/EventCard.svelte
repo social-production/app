@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { t } from '#lib/i18n/index.ts';
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
   import CardReport from '#lib/components/moderation/CardReport.svelte';
   import { localDateTime } from '#lib/domain/helpRequests.ts';
@@ -58,7 +59,7 @@
     <a class="title" href={resolve('/events/[id]', { id: card.id })}>{card.title}</a>
     <p class="body">{card.summary}</p>
     {#if card.latestUpdate}
-      <p class="latest-summary">Latest: {card.latestUpdate}</p>
+      <p class="latest-summary">{t('Latest: {update}', { update: card.latestUpdate })}</p>
     {/if}
     {#if card.nextActivity}<NextSession next={card.nextActivity} {href} />{/if}
     {#if card.fund}<FundLine fund={card.fund} {href} space={card.id} title={card.title} />{/if}

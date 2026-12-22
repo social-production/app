@@ -74,7 +74,7 @@
   const steps = $derived(planSteps(kind, form));
   const step = $derived(steps[Math.min(index, steps.length - 1)]);
   const reviewing = $derived(step?.id === 'review');
-  const name = $derived(meetup && kind === 'Event' ? 'meetup plan' : PLAN_KIND_NAMES[kind]);
+  const name = $derived(meetup && kind === 'Event' ? t('meetup plan') : PLAN_KIND_NAMES[kind]);
 
   // A meetup plan starts on a usual day; an event plan on a date.
   $effect(() => {

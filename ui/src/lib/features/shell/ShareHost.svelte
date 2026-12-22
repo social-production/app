@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
   import ShareSheet from '#lib/components/overlay/ShareSheet.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -20,13 +20,13 @@
   const signedIn = $derived(connection.current.status === 'connected');
   const url = $derived(subject ? new URL(subject.path, location.origin).href : '');
   const KIND_LABELS = {
-    project: 'Project',
-    event: 'Event',
-    'help request': 'Request',
-    thread: 'Thread',
-    post: 'Post',
-    comment: 'Comment',
-    profile: 'Profile',
+    project: t('Project'),
+    event: msg('Event'),
+    'help request': msg('Request'),
+    thread: msg('Thread'),
+    post: msg('Post'),
+    comment: t('Comment'),
+    profile: t('Profile'),
   } as const;
   let faces = $state<Contact[]>([]);
 
@@ -65,8 +65,8 @@
   searchContacts={(q) => (signedIn ? searchShareContacts(q) : Promise.resolve([]))}
   submitShare={send}
   recipientHint={signedIn
-    ? 'They get it as a message and a notification.'
-    : 'Sign in to send it to people here.'}
+    ? t('They get it as a message and a notification.')
+    : t('Sign in to send it to people here.')}
   onQuote={signedIn && subject?.kind !== 'comment' ? quote : null}
   onClose={() => (shareHost.subject = null)}
 />

@@ -33,8 +33,8 @@
     value={form.durable ? 'lent' : 'theirs'}
     ariaLabel={t('When someone gets one')}
     options={[
-      { value: 'theirs', label: 'It’s theirs' },
-      { value: 'lent', label: 'Lent, comes back' },
+      { value: 'theirs', label: t('It’s theirs') },
+      { value: 'lent', label: t('Lent, comes back') },
     ]}
     onChange={(v) => (form.durable = v === 'lent')}
   />

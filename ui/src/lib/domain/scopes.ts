@@ -1,4 +1,4 @@
-import { plural } from '#lib/i18n/index.ts';
+import { plural, t } from '#lib/i18n/index.ts';
 /** Channels and communities (ADR 0068), with web's handle rules (web/src/lib/utils/handles.ts). */
 
 export type ScopeKind = 'channel' | 'community';
@@ -48,18 +48,20 @@ export function checkHandle(
   kind: ScopeKind,
 ): { ok: true; slug: string } | { ok: false; error: string } {
   const display = handle.trim();
-  if (!display) return { ok: false, error: `${label} is required` };
-  if (/\s/.test(display)) return { ok: false, error: `${label} cannot contain spaces` };
+  if (!display) return { ok: false, error: t('{label} is required', { label }) };
+  if (/\s/.test(display))
+    return { ok: false, error: t('{label} cannot contain spaces', { label }) };
   if (display.length < 3 || display.length > 32)
-    return { ok: false, error: `${label} must be 3–32 characters` };
+    return { ok: false, error: t('{label} must be 3–32 characters', { label }) };
   if (!/^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$/.test(display))
     return {
       ok: false,
-      error:
+      error: t(
         'Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators.',
+      ),
     };
   if (kind === 'channel' && RESERVED.includes(slugOf(display)))
-    return { ok: false, error: 'That channel name is reserved' };
+    return { ok: false, error: t('That channel name is reserved') };
   return { ok: true, slug: slugOf(display) };
 }
 
@@ -103,15 +105,14 @@ export function tagCounts(tags: string[]): string {
   const kinds = tags.map((t) => tagScope(t)?.kind);
   const channels = kinds.filter((k) => k === 'channel').length;
   const communities = kinds.filter((k) => k === 'community').length;
-  return `${plural(channels, '{n} channel', '{n} channels')} · ${communities} ${
-    communities === 1 ? 'community' : 'communities'
-  }`;
+  return `${plural(channels, '{n} channel', '{n} channels')} · ${plural(communities, '{n} community', '{n} communities')}`;
 }
 
 /** The Platform channel (ADR 0095): fixed, with web's description; nobody manages it. */
 export const PLATFORM_SLUG = 'platform';
-export const PLATFORM_DESCRIPTION =
-  'The channel for the whole network. Follow it to see platform-wide projects, events, and governance.';
+export const PLATFORM_DESCRIPTION = t(
+  'The channel for the whole network. Follow it to see platform-wide projects, events, and governance.',
+);
 
 export const isPlatform = (kind: ScopeKind, slug: string): boolean =>
   kind === 'channel' && slugOf(slug) === PLATFORM_SLUG;
