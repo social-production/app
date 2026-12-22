@@ -8,6 +8,7 @@ What changed on the test network, newest first. Moved out of the README on 15 De
 (it runs alongside the current FastAPI site; that site is unaffected). Latest (25 Nov, late): rolling 7-day active counts, active-only vote populations, group photos and co-managers (accounts and chats reset, demo reseeded).
 
 What works today:
+- **What you just made shows at once (no reset).** Since 21 Dec, a new session, vote or edit could stay hidden until a reload, when a background refresh ran while it was being saved. Shared answers are now forgotten after a write as well as before it (ADR 0159).
 - **The server does far less work per read (PR #582, no reset).** Holochain started a new copy of the program each time our code named a kind of link or record, dozens of times a page; it now remembers the answer. Votes, standing and links are read together instead of one by one. On a local server `list_plans` took 875 ms instead of 3,886 ms for four pages and `get_project` 998 ms instead of 2,528 ms for seven, with identical answers (ADR 0167). Live figures: STATUS.md.
 - **Start-up check once per account (PR #579, 23 Dec 2026, about 12:18 am Melbourne, no reset).** Every call took a lock and read the account's history to see whether its setup was finished; now it remembers (ADR 0165). Page times on live didn't measurably change.
 - **The database key stays out of the server's logs (PR #577, 22 Dec 2026, 11:49 pm Melbourne, no reset).** Slow replay-check writes also say whether they waited or the disk was slow.
