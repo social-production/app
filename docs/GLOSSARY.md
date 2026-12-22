@@ -1,6 +1,6 @@
 # Glossary for translations
 
-One agreed word per language, so a term reads the same on every screen. Status: **proposed on 22 Dec 2026, waiting for the owner**. Translation starts once it is agreed. The words are machine-made and need a native speaker's check. Russian is what the app already uses.
+One agreed word per language, so a term reads the same on every screen. Status: **agreed by the owner on 22 Dec 2026**, the tone below included. The words are machine-made and need a native speaker's check. Russian is what the app already uses.
 
 Every text is listed in [STRINGS.md](STRINGS.md); how the list works is in [ADR 0164](decisions/0164-list-of-all-text.md).
 

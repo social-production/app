@@ -12,7 +12,7 @@ and continue from Next."
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.
 - **Merge order (owner, 22 Dec):** merge nothing until the PC session or the "#569 rollback test" session gives a slot; #577 and #578 go first. Merge main in and rerun the script just before.
-- **Next:** Part 2, the app made ready (load only the chosen language, right-to-left, fonts, dates and plurals). Known: some `toLocaleDateString(undefined, …)` calls ignore the chosen language; `DetailPhaseContext` cuts summaries at `. ! ?` only, not `。` or `।`; place labels such as "Online" show untranslated on cards. Part 3, translating, waits for the owner's yes to `docs/GLOSSARY.md`.
+- **Next:** Part 2, the app made ready (load only the chosen language, right-to-left, fonts, dates and plurals). Known: some `toLocaleDateString(undefined, …)` calls ignore the chosen language; `DetailPhaseContext` cuts summaries at `. ! ?` only, not `。` or `।`; place labels such as "Online" show untranslated on cards. Part 3, translating, follows Part 2; the owner agreed `docs/GLOSSARY.md` and its tone.
 
 ## Update (22 Dec 2026, night, cloud session): combined requests, slower live server
 
