@@ -1067,7 +1067,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Let people send written requests without calendar booking. |  | ru | domain/projectTypes.ts |
 | Let {name} merge? | `{name}` | ru | domain/softwareVotes.ts |
 | Licence |  |  | components/plans/PlanDetails.svelte |
-| Light |  | ru | components/shell/MobileMoreSheet.svelte, features/network/DeviceStorageCard.svelte, features/settings/AppearanceSettings.svelte |
+| Light |  | ru | components/shell/MobileMoreSheet.svelte, features/settings/AppearanceSettings.svelte |
+| Light [storage] |  | ru | features/network/DeviceStorageCard.svelte |
 | Light: only your own data. This desktop asks other nodes for the rest. |  | ru | features/network/DeviceStorageCard.svelte |
 | Like |  | ru | features/feedback/FeedbackItemPage.svelte |
 | Link |  | ru | domain/linkHistory.ts |
@@ -1528,9 +1529,11 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Only you see this tab. Groups see what they borrowed only on their own Commons tab. |  | ru | features/assets/MineTab.svelte |
 | Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns. | `{community}` |  | features/projects/detail/PostedWhere.svelte |
 | Only {left} is left to raise, so your gift is {left}. | `{left}` | ru | components/assets/DonateSheet.svelte |
-| Open |  | ru | components/calendar/CalendarItem.svelte, components/governance/HistoryTab.svelte, features/map/MapPeek.svelte, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte |
+| Open |  | ru | components/calendar/CalendarItem.svelte, features/map/MapPeek.svelte, features/projects/software/SoftwarePanel.svelte, features/settings/DeviceSettings.svelte |
 | Open Settings |  | ru | features/account/DeleteAccountPage.svelte |
 | Open Social Production and sign in. |  | ru | features/account/DeleteAccountPage.svelte |
+| Open [access] |  | ru | features/projects/scopes/CreateScope.svelte |
+| Open [state] |  | ru | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
 | Open a bank account |  | ru | domain/holdingGuides.ts |
 | Open activity |  | ru | components/shell/Topbar.svelte |
 | Open as list |  | ru | features/map/MapFilters.svelte, features/map/MapResults.svelte |
@@ -1714,7 +1717,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Point at a Social Production code |  | ru | features/settings/qr/QrScan.svelte |
 | Point at the code on the other device |  | ru | features/settings/link/LinkApprove.svelte |
 | Port on this computer |  | ru | features/network/HelpNetwork.svelte |
-| Post |  | ru | components/cards/NotificationCard.svelte, components/create/CreateSheet.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/discussions.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/discussions/CreatePost.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
+| Post |  | ru | components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/discussions.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/discussions/CreatePost.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte, features/shell/createLinks.ts |
+| Post [action] |  | ru | components/create/CreateSheet.svelte |
 | Post an update |  | ru | features/projects/detail/DockMore.svelte |
 | Post comment |  | ru | components/discussion/CommentComposer.svelte, components/discussion/DiscussionPanel.svelte |
 | Post reply |  | ru | components/discussion/DiscussionPanel.svelte |
@@ -1831,7 +1835,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Rate this activity from 1 to 5 stars |  | ru | components/activities/HistoryRating.svelte |
 | Ratings are separate from completion check-in. |  | ru | components/activities/HistoryRating.svelte |
 | Re-review open |  | ru | features/people/BotReviewCard.svelte |
-| Read |  | ru | components/chat/ChatBubble.svelte, components/create/PolicyNotice.svelte, components/plans/PlanWizardStep.svelte |
+| Read |  | ru | components/chat/ChatBubble.svelte |
+| Read [action] |  | ru | components/create/PolicyNotice.svelte, components/plans/PlanWizardStep.svelte |
 | Readable |  | ru | features/settings/AppearanceSettings.svelte |
 | Readable is Atkinson Hyperlegible, designed for low vision. |  | ru | features/settings/AppearanceSettings.svelte |
 | Ready to submit? |  | ru | features/projects/software/SoftwareWizard.svelte |
@@ -2947,7 +2952,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | meetup plan |  | ru | components/plans/PlanWizard.svelte |
 | member |  |  | domain/softwareRail.ts, domain/softwareVotes.ts |
 | merge capability |  | ru | domain/railKicker.ts |
-| min(80%, 1200px) |  |  | features/shell/AppShell.svelte |
 | missed out last time · first |  | ru | features/projects/distribution/ShareQueue.svelte |
 | needs 66% |  | ru | features/assets/HoldingBodyPage.svelte |
 | needs 66% and {q} votes | `{q}` | ru | features/assets/HoldingBodyPage.svelte |
@@ -2956,7 +2960,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | needs {percent}% bot | `{percent}` | ru | features/people/BotReviewCard.svelte |
 | nobody yet |  | ru | features/projects/help/HelpRolesDock.svelte |
 | none |  |  | features/projects/scopes/ScopeWhoDecides.svelte |
-| noopener noreferrer |  |  | components/detail/FactRow.svelte |
 | not decided |  |  | domain/linksPast.ts |
 | not signed up |  |  | domain/myCalendar.ts |
 | now |  | ru | components/create/CreatePreview.svelte |
@@ -2977,6 +2980,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | posts or projects |  |  | features/projects/feed/ProfileFeed.svelte |
 | production or operations plan |  |  | domain/phaseCopy.ts |
 | production plan |  | ru | domain/plans.ts |
+| productive |  |  | components/cards/QuotedCard.svelte |
 | project |  | ru | domain/plans.ts, domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/ProjectDock.svelte |
 | projects |  |  | features/projects/feed/ProfileFeed.svelte |
 | pull request |  | ru | domain/railKicker.ts |

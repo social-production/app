@@ -63,9 +63,13 @@ const fill = (text: string, vars?: Record<string, string | number>): string =>
     ? text.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars ? placed(vars[k] ?? '') : m))
     : text;
 
+/** A word with two meanings carries a hint for translators, never shown: `t('Open [state]')`. */
+const bare = (text: string): string =>
+  text.endsWith(']') ? text.replace(/ \[[a-z]+\]$/, '') : text;
+
 export function t(text: string, vars?: Record<string, string | number>): string {
   const hit = catalogue?.[text];
-  return fill(typeof hit === 'string' ? hit : text, vars);
+  return fill(typeof hit === 'string' ? hit : bare(text), vars);
 }
 
 /**

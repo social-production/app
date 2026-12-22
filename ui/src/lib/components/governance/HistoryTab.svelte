@@ -71,7 +71,7 @@
 <section class="history-shell">
   <section class="history-group">
     <h2 class="links-heading">
-      {t('Open')}{#if active.length > 0}<span class="links-count">{active.length}</span>{/if}
+      {t('Open [state]')}{#if active.length > 0}<span class="links-count">{active.length}</span>{/if}
     </h2>
     {#if active.length === 0}
       <p class="links-quiet">{t('Nothing to vote on right now.')}</p>

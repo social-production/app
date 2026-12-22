@@ -66,7 +66,7 @@
   // Sign-up has its own logo, so the top bar goes as it does for an open chat.
   const shellTopbarHeight = $derived(immersive || authSurface ? 0 : topbarHeight);
   const frameMaxWidth = $derived(
-    !compact && !leftOpen && !rightOpen ? t('min(80%, 1200px)') : 'none',
+    !compact && !leftOpen && !rightOpen ? 'min(80%, 1200px)' : 'none',
   );
   const bottomNav = $derived(compact && !immersive ? 'var(--shell-bottom-nav-height)' : '0px');
   // Known to be signed out (not still connecting): no Notifications or Messages to offer.

@@ -15,6 +15,7 @@ Date: 2026-12-22. Status: accepted. UI, build helpers and docs only: no zome cha
 - **People's own words** keep their own direction in Arabic but line up on the right. Values put into a sentence are isolated, so a Latin name can't scramble it.
 - **Numbers and dates:** `locale()` everywhere, never `undefined` or `[]`. Always the everyday calendar and the digits 0–9, because some Arabic regions and Bengali would otherwise mix two kinds of digits in one sentence.
 - **Fonts:** Roboto for Latin and Cyrillic, the device's own font for Chinese, Hindi, Bengali and Arabic. Phones and desktops all have one, and a Chinese font would be a download of several megabytes.
+- **A word with two meanings** carries a hint in square brackets, `t('Open [state]')` beside `t('Open')`: its own entry for translators, and the hint is dropped where it shows.
 - **The app's own place words** ("Online", "To be decided", "A private event") are saved in English and translated where they show (`placeWords`).
 
 ## To add a language

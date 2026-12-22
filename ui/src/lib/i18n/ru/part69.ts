@@ -29,4 +29,10 @@ export const part69: Record<string, Entry> = {
   'It may be private, or it may have been removed.': 'Возможно, она закрытая или её удалили.',
   'Check your connection, then reload the page.': 'Проверьте подключение и обновите страницу.',
   'Go home': 'На главную',
+  // Words with two meanings (ADR 0166).
+  'Read [action]': 'Читать',
+  'Open [state]': 'Открыто',
+  'Open [access]': 'Открытый',
+  'Light [storage]': 'Облегчённый',
+  'Post [action]': 'Опубликовать',
 };
