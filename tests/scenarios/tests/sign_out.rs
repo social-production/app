@@ -42,6 +42,28 @@ async fn saved(device: &SweetConductor, cell: &CellId) -> bool {
     false
 }
 
+/// Restore `agent`'s account from the network, as the 24 words do on a new computer.
+async fn log_in(device: &mut SweetConductor, agent: &AgentPubKey, dnas: &[DnaFile]) {
+    let restore = InstallAppCommonFlags {
+        restore_from_dht: true,
+        ..Default::default()
+    };
+    device
+        .install_app("sp", Some(agent.clone()), dnas, Some(restore))
+        .await
+        .expect("log in");
+    let id = "sp".to_string();
+    for _ in 0..240 {
+        let info = device.raw_handle().get_app_info(&id).await;
+        let status = info.expect("app info").map(|app| app.status);
+        if status == Some(AppStatus::Disabled(DisabledAppReason::NeverStarted)) {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(500)).await;
+    }
+    panic!("the log-in never finished");
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn a_device_lets_go_only_of_a_chain_others_hold_to_its_head() {
     let rendezvous = SweetLocalRendezvous::new().await;
@@ -99,28 +121,7 @@ async fn a_device_lets_go_only_of_a_chain_others_hold_to_its_head() {
     let conductor = desktop.raw_handle();
     conductor.uninstall_app(&id, false).await.expect("sign out");
     let mut other = Box::pin(device(&rendezvous, Some(&desktop))).await;
-    let restore = InstallAppCommonFlags {
-        restore_from_dht: true,
-        ..Default::default()
-    };
-    let agent = Some(alice.agent_pubkey().clone());
-    let install = other.install_app("sp", agent, dnas, Some(restore));
-    install.await.expect("log in");
-    let mut restored = false;
-    for _ in 0..240 {
-        let info = other
-            .raw_handle()
-            .get_app_info(&id)
-            .await
-            .expect("app info");
-        restored = info
-            .is_some_and(|app| app.status == AppStatus::Disabled(DisabledAppReason::NeverStarted));
-        if restored {
-            break;
-        }
-        tokio::time::sleep(Duration::from_millis(500)).await;
-    }
-    assert!(restored, "the log-in never finished");
+    log_in(&mut other, alice.agent_pubkey(), dnas).await;
     assert_eq!(head(&other, alice.cell_id()).await, last);
 
     drop(keeper);
