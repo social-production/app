@@ -83,7 +83,11 @@ async fn one_glance_reads_both(pair: &Pair) {
     assert_eq!(found.len(), 2, "one answer per space");
     for (p, glanced) in found.into_iter().enumerate() {
         assert_eq!(glanced.space, pair.spaces[p]);
-        let sides: LinkSides = glanced.ok.expect("the read ran").decode().expect("link sides");
+        let sides: LinkSides = glanced
+            .ok
+            .expect("the read ran")
+            .decode()
+            .expect("link sides");
         let own: LinkSides = pair.call(0, p, "governance", "link_sides", ()).await;
         assert_eq!(sides.network_seed, own.network_seed, "scoped to its space");
         assert_eq!(sides.halves.len(), own.halves.len());
