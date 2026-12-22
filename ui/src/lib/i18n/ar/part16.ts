@@ -85,7 +85,7 @@ export const part16: Record<string, Entry> = {
   'Port on this computer': 'المنفذ على هذا الحاسوب',
   'Address other people use': 'العنوان الذي يستخدمه الآخرون',
   'Address other people use, e.g. http://203.0.113.5:8787':
-    'العنوان الذي يستخدمه الآخرون، مثال: http://203.0.113.5:8787',
+    'العنوان الذي يستخدمه الآخرون، مثال: ⁦http://203.0.113.5:8787⁩',
   'How the network is doing, and what this device holds.': 'حال الشبكة، وما يحفظه هذا الجهاز.',
   'Your account lives on a seed node.': 'حسابك موجود على عقدة بذرة.',
   'Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network.':

@@ -38,7 +38,7 @@ export const part27: Record<string, Entry> = {
   'Only the desktop app can help the network this way.':
     'لا يستطيع مساعدة الشبكة بهذه الطريقة إلا تطبيق الحاسوب المكتبي.',
   'The address must look like http://203.0.113.5:8787 or https://boot.example.org':
-    'يجب أن يكون العنوان على شكل http://203.0.113.5:8787 أو https://boot.example.org',
+    'يجب أن يكون العنوان على شكل ⁦http://203.0.113.5:8787⁩ أو ⁦https://boot.example.org⁩',
   "Use the address other people reach, not this computer's own.":
     'يلزم استخدام العنوان الذي يصل إليه الآخرون، لا عنوان هذا الحاسوب الداخلي.',
   "This build doesn't update itself.": 'هذه النسخة لا تحدّث نفسها.',

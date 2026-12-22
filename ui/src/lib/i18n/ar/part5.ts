@@ -40,7 +40,7 @@ export const part5: Record<string, Entry> = {
   Yes: 'نعم',
   'A community review found this account is a bot, so it can’t vote.':
     'وجدت مراجعة المجتمع أن هذا الحساب بوت، لذا لا يمكنه التصويت.',
-  'Anyone can vote on #platform projects': 'يمكن لأي شخص التصويت على مشاريع #platform',
+  'Anyone can vote on #platform projects': 'يمكن لأي شخص التصويت على مشاريع ⁦#platform⁩',
   Location: 'الموقع',
   "Where it's shared": 'مكان المشاركة',
   Why: 'السبب',

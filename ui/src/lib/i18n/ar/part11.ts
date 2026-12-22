@@ -10,9 +10,9 @@ export const part11: Record<string, Entry> = {
   'Follow request accepted': 'قُبل طلب المتابعة',
   'accepted your follow request.': 'قَبِل طلب متابعتك.',
   'A Stripe link starts with https://buy.stripe.com/':
-    'يبدأ رابط Stripe بـ https://buy.stripe.com/',
+    'يبدأ رابط Stripe بـ ⁦https://buy.stripe.com/⁩',
   'A PayPal link starts with https://paypal.me/ or https://www.paypal.com/':
-    'يبدأ رابط PayPal بـ https://paypal.me/ أو https://www.paypal.com/',
+    'يبدأ رابط PayPal بـ ⁦https://paypal.me/⁩ أو ⁦https://www.paypal.com/⁩',
   'A payment page link starts with https://': 'يبدأ رابط صفحة الدفع بـ https://',
   'All payment details together fit in 500 characters.':
     'يجب ألا يتجاوز مجموع تفاصيل الدفع 500 حرف.',

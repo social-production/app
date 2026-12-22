@@ -1,9 +1,9 @@
 import type { Entry } from '../languages.ts';
 
 export const part3: Record<string, Entry> = {
-  'Voting on #platform': 'التصويت على #platform',
+  'Voting on #platform': 'التصويت على ⁦#platform⁩',
   'A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote.':
-    'المشروع الذي يحمل الوسم #platform يغيّر الشبكة كلها، لذا يمكن لأي شخص، لا لأعضائه فقط، التصويت على خططه وانتقاله بين المراحل وتعديلاته وتحديثاته. ولا أحد ملزم بالتصويت.',
+    'المشروع الذي يحمل الوسم ⁦#platform⁩ يغيّر الشبكة كلها، لذا يمكن لأي شخص، لا لأعضائه فقط، التصويت على خططه وانتقاله بين المراحل وتعديلاته وتحديثاته. ولا أحد ملزم بالتصويت.',
   'The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does.':
     'يُحدَّد عدد الأصوات اللازمة للقرار بحسب {sized}، وينجح القرار بنسبة 66% «نعم»، مثل كل تصويت هنا.',
   'Moderators look after reports across the whole network.':

@@ -20,11 +20,11 @@ export const part10: Record<string, Entry> = {
     'باسمها. يُربط مزوّد دفع ليؤكد التطبيق كل تبرع.',
   'United States': 'الولايات المتحدة',
   'Northside Commons, Inc.': 'Northside Commons, Inc.',
-  'Nonprofit corporation, 501(c)(3)': 'شركة غير ربحية، 501(c)(3)',
+  'Nonprofit corporation, 501(c)(3)': 'شركة غير ربحية، ⁦501(c)(3)⁩',
   'EIN 12-3456789': 'EIN 12-3456789',
   'Pick a legal form': 'اختيار شكل قانوني',
   'A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible.':
-    'شركة غير ربحية (nonprofit corporation) في ولايتك. يُقدَّم طلب إلى مصلحة الضرائب IRS للحصول على صفة 501(c)(3) (النموذج 1023-EZ إذا كانت صغيرة) لتكون التبرعات قابلة للخصم الضريبي.',
+    'شركة غير ربحية (nonprofit corporation) في ولايتك. يُقدَّم طلب إلى مصلحة الضرائب IRS للحصول على صفة ⁦501(c)(3)⁩ (النموذج ⁦1023-EZ⁩ إذا كانت صغيرة) لتكون التبرعات قابلة للخصم الضريبي.',
   'Put the agreement in its articles': 'إدراج الاتفاقية في عقد التأسيس',
   'Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word.':
     'يحتاج عقد التأسيس (articles of incorporation) إلى بند للحل على أي حال: يمكن جعله اتفاقية الحيازة، حرفيًا.',
@@ -66,11 +66,11 @@ export const part10: Record<string, Entry> = {
   'With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN.':
     'لدى الجهة التنظيمية في ولايتك (مثل Consumer Affairs Victoria) أو لدى ASIC، ثم يُطلب رقم ABN.',
   Germany: 'ألمانيا',
-  'Gemeingut Werkzeug e.V.': 'Gemeingut Werkzeug e.V.',
-  'Eingetragener Verein (e.V.)': 'Eingetragener Verein (e.V.)',
+  'Gemeingut Werkzeug e.V.': '⁦Gemeingut Werkzeug e.V.⁩',
+  'Eingetragener Verein (e.V.)': '⁦Eingetragener Verein (e.V.)⁩',
   'VR 12345': 'VR 12345',
   'A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit).':
-    'جمعية مسجَّلة (e.V.) يؤسسها 7 أعضاء على الأقل. تُطلب صفة النفع العام (Gemeinnützigkeit) من مكتب الضرائب Finanzamt.',
+    'جمعية مسجَّلة (⁦e.V.⁩) يؤسسها 7 أعضاء على الأقل. تُطلب صفة النفع العام (Gemeinnützigkeit) من مكتب الضرائب Finanzamt.',
   'Put the agreement in its Satzung': 'إدراج الاتفاقية في النظام الأساسي (Satzung)',
   'Add the clauses to the statutes, including the Vermögensbindung on dissolution.':
     'تُضاف البنود إلى النظام الأساسي، بما في ذلك تقييد الأصول عند الحل (Vermögensbindung).',
@@ -149,7 +149,7 @@ export const part10: Record<string, Entry> = {
   'Return {name}': 'إعادة {name}',
   'Commons · return by': 'موارد مشتركة · موعد الإعادة',
   'Commons · overdue': 'موارد مشتركة · متأخر',
-  '{n} GB': '{n} GB',
+  '{n} GB': '⁦{n} GB⁩',
   '{n} of {of} going': 'الحاضرون: {n} من {of}',
   '+{n} more': {
     zero: 'لا المزيد',

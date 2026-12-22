@@ -86,7 +86,7 @@ export const part14: Record<string, Entry> = {
   'Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds.':
     'يُلصق هنا مفتاح مقيَّد من حساب Stripe الخاص بالجهة له إذن واحد، Checkout Sessions: Read. ويُشفَّر لكل مسؤول شراء؛ ولا يستطيع أحد غيرهم قراءته. وعند فتح تبويب الموارد في أحد المشاريع على هذا التطبيق، تُسجَّل تبرعات Stripe المدفوعة في صناديقه.',
   'Restricted key': 'مفتاح مقيَّد',
-  'rk_live_…': 'rk_live_…',
+  'rk_live_…': '⁦rk_live_…⁩',
   'Replace the key': 'استبدال المفتاح',
   'Seal the key': 'تشفير المفتاح',
   'Commons management project': 'مشروع إدارة الموارد المشتركة',

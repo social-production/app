@@ -46,7 +46,7 @@ export const part22: Record<string, Entry> = {
   'No {noun} has the handle “{handle}” yet.': 'ما من {noun} بالمعرّف «{handle}» بعد.',
   'Nothing for the whole network yet': 'لا شيء للشبكة كلها بعد',
   'Projects and events tagged #platform show here.':
-    'تظهر هنا المشاريع والفعاليات التي تحمل الوسم #platform.',
+    'تظهر هنا المشاريع والفعاليات التي تحمل الوسم ⁦#platform⁩.',
   'Start a platform project': 'بدء مشروع للمنصة',
   'Nothing in {title} yet': 'لا شيء في {title} بعد',
   'Posts, events and projects tagged with this {noun} show up here.':

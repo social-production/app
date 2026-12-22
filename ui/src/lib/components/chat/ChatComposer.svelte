@@ -159,7 +159,7 @@
   {#if p.editing}
     <div class="composer-context">
       <svg
-        class="composer-context-icon"
+        class="composer-context-icon flip"
         aria-hidden="true"
         viewBox="0 0 24 24"
         width="20"
@@ -251,7 +251,7 @@
           type="button"
           onclick={submit}
         >
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+          <svg class="flip" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
             <path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" fill="currentColor" />
           </svg>
         </button>

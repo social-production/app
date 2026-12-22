@@ -341,7 +341,9 @@ html[dir='rtl']
     .plan-lede,
     .body-text,
     .overview-copy,
-    .overview-copy *
+    .overview-copy *,
+    .plan-stage-list > span,
+    .caption-block > p
   ) {
   unicode-bidi: plaintext;
   /* physical */

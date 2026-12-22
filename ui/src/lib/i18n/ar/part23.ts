@@ -46,7 +46,7 @@ export const part23: Record<string, Entry> = {
   'Search for': 'البحث عن',
   'No quick matches. Press Search to look everywhere.':
     'لا نتائج سريعة. الضغط على «بحث» يبحث في كل مكان.',
-  'Channels, communities, projects, usernames...': 'قنوات، مجتمعات، مشاريع، أسماء مستخدمين...',
+  'Channels, communities, projects, usernames...': 'قنوات، مجتمعات، مشاريع، أشخاص...',
   'Filter search': 'تصفية البحث',
   'Search channels, communities, projects, events, and profiles.':
     'البحث في القنوات والمجتمعات والمشاريع والفعاليات والملفات الشخصية.',
@@ -151,7 +151,7 @@ export const part23: Record<string, Entry> = {
   'When a plan becomes the leading option. Off by default.':
     'عندما تصبح خطة ما هي المتصدرة. متوقف افتراضيًا.',
   'Choose which activity shows up in your notifications.': 'اختيار الأنشطة التي تظهر في إشعاراتك.',
-  'Picture resized to 256×256 ({kb} KB).': 'غُيّر حجم الصورة إلى 256×256 ({kb} KB).',
+  'Picture resized to 256×256 ({kb} KB).': 'غُيّر حجم الصورة إلى ⁦256×256⁩ (⁦{kb} KB⁩).',
   'Saved.': 'تم الحفظ.',
   'Remove photo': 'إزالة الصورة',
   'Home area': 'منطقتك',

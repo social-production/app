@@ -150,7 +150,7 @@ export const part25: Record<string, Entry> = {
   "Only the body's purchasers hold its payment key.":
     'لا يحمل مفتاح الدفع إلا مسؤولو الشراء في الجهة.',
   'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'يُلصق هنا مفتاح مقيَّد من Stripe: يبدأ بـ rk_live_ أو rk_test_.',
+    'يُلصق هنا مفتاح مقيَّد من Stripe: يبدأ بـ ⁦rk_live_⁩ أو ⁦rk_test_⁩.',
   "Only the body's purchasers open its project.": 'لا يفتح مشروع الجهة إلا مسؤولو الشراء فيها.',
   "That holding body isn't listed (yet).": 'هذه الجهة الحائزة غير مدرجة (بعد).',
   "The body's project opens once the network approves it.":

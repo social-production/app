@@ -135,11 +135,11 @@ export const part26: Record<string, Entry> = {
     'لا يقبل هذا النوع من المشاريع هذا النوع من الخطط.',
   'Unknown plan criterion.': 'معيار خطة غير معروف.',
   'On #platform projects platform moderators merge; there is no capability to grant':
-    'في مشاريع #platform يتولى مشرفو المنصة الدمج؛ ولا توجد صلاحية لمنحها',
+    'في مشاريع ⁦#platform⁩ يتولى مشرفو المنصة الدمج؛ ولا توجد صلاحية لمنحها',
   'Only members with merge capability can record merges':
     'لا يستطيع تسجيل عمليات الدمج إلا الأعضاء الذين لديهم صلاحية الدمج',
   'Only platform moderators record merges on #platform projects':
-    'لا يسجل عمليات الدمج في مشاريع #platform إلا مشرفو المنصة',
+    'لا يسجل عمليات الدمج في مشاريع ⁦#platform⁩ إلا مشرفو المنصة',
   'Only project members can perform this action': 'لا يستطيع القيام بهذا الإجراء إلا أعضاء المشروع',
   'Pull request must be approved before merge recording':
     'تلزم الموافقة على طلب السحب قبل تسجيل الدمج',
