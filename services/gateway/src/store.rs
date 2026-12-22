@@ -4,7 +4,7 @@
 
 use std::path::Path;
 
-use sqlx::sqlite::{SqliteConnectOptions, SqlitePool};
+use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqliteSynchronous};
 use sqlx::Row;
 
 const SCHEMA: &str = "
@@ -32,9 +32,14 @@ pub struct Store {
 impl Store {
     pub async fn open(data_dir: &Path) -> anyhow::Result<Self> {
         std::fs::create_dir_all(data_dir)?;
+        // WAL with synchronous=NORMAL (ADR 0162): Railway's volume takes 6–10 ms per fsync, and
+        // the default rollback journal fsyncs several times per write and blocks readers meanwhile.
         let options = SqliteConnectOptions::new()
             .filename(data_dir.join("gateway.sqlite"))
-            .create_if_missing(true);
+            .create_if_missing(true)
+            .journal_mode(SqliteJournalMode::Wal)
+            .synchronous(SqliteSynchronous::Normal)
+            .busy_timeout(std::time::Duration::from_secs(10));
         let pool = SqlitePool::connect_with(options).await?;
         sqlx::raw_sql(SCHEMA).execute(&pool).await?;
         // M1.1: device secrets. Older databases lack the column; adding it twice fails harmlessly.

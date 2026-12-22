@@ -985,6 +985,13 @@ mod network_impls {
             nonce: Nonce256Bits,
             expires: Timestamp,
         ) -> ConductorResult<WitnessNonceResult> {
+            // Social Production patch (ADR 0162): every zome call writes its nonce to the one
+            // conductor database. Upstream lets up to `db_max_readers + 1` pooled connections
+            // race for SQLite's write lock, and the losers sleep in its busy handler, so a
+            // burst of calls turned a one-row insert into seconds on the seed node. Queue the
+            // writes here instead (tokio's mutex is first come, first served).
+            static NONCE_WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+            let _turn = NONCE_WRITES.lock().await;
             self.spaces
                 .conductor_store
                 .witness_nonce(agent, nonce, Timestamp::now(), expires)
