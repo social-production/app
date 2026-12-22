@@ -155,9 +155,17 @@ mod tests {
     #[test]
     fn an_address_is_an_origin() {
         let (url, host, port) = target("http://8.8.8.8:8787").expect("fine");
-        assert_eq!((url.as_str(), host.as_str(), port), ("http://8.8.8.8:8787/", "8.8.8.8", 8787));
+        assert_eq!(
+            (url.as_str(), host.as_str(), port),
+            ("http://8.8.8.8:8787/", "8.8.8.8", 8787)
+        );
         assert_eq!(target("https://boot.example.org").expect("fine").2, 443);
-        for bad in ["8.8.8.8:8787", "ftp://a.org", "http://a.org/x", "http://u:p@a.org"] {
+        for bad in [
+            "8.8.8.8:8787",
+            "ftp://a.org",
+            "http://a.org/x",
+            "http://u:p@a.org",
+        ] {
             assert!(target(bad).is_none(), "{bad} should be refused");
         }
     }
@@ -166,7 +174,9 @@ mod tests {
     async fn only_the_word_counts() {
         let word = "0123456789abcdef0123456789abcdef";
         let app = axum::Router::new().route("/", axum::routing::get(move || async move { word }));
-        let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.expect("bind");
+        let listener = tokio::net::TcpListener::bind("127.0.0.1:0")
+            .await
+            .expect("bind");
         let at = listener.local_addr().expect("bound");
         tokio::spawn(async move { axum::serve(listener, app).await });
         let url = format!("http://boot.test:{}/", at.port());

@@ -43,11 +43,8 @@ pub async fn serve(
     let relay =
         push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?;
     tracing::info!(platforms = ?relay.platforms(), "push relay");
-    tokio::spawn(node::relay_loop(
-        node.clone(),
-        config.happ_path.clone(),
-        Arc::new(relay),
-    ));
+    let relaying = node::relay_loop(node.clone(), config.happ_path.clone(), Arc::new(relay));
+    tokio::spawn(relaying);
     let state = routes::AppState {
         store,
         pusher,
