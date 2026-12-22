@@ -8,6 +8,15 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (22 Dec 2026, night, cloud session): combined requests, slower live server
+
+- **Merged:** #573 and #574 (ADR 0163). The gateway fix (coordinator updates reach sleeping accounts) stays.
+- **The combined `glance` request is switched off in the UI.** It cut calls from 937 to 188 in 1.5 minutes, but the bell filled later in all three paired runs. Figures in ADR 0163.
+- **Same change:** `my_spaces` and `my_agent` are shared across a page load.
+- **Open, needs Railway:** live got slower during the evening with any version of the UI. Project titles went from about 4 s to 6–10 s, and `/readyz` took 0.3–0.8 s when idle, while `/healthz` stayed at 0.07 s. Check the `/data` volume's latency and CPU from 8 pm to midnight Melbourne on 22 Dec, and compare before and after #573.
+- **Checks run:** UI check, lint, boundaries, sizes; the links scenario (covers `glance`); gateway tests. **Not run:** the full scenario suite (nightly).
+- **Next:** a separate cloud session may take on a central text list and eight more languages.
+
 ## Update (22 Dec 2026, ~8 pm Melbourne, owner's PC session): desktop crash, seed logs, nonce queue (PRs #567, #569, no reset)
 - **PC synced:** app/ was 729 commits behind (now main). web/ and web-backend/ were current, with no local changes anywhere. `npm ci` + `check-fast.sh` passed on main (335 Rust tests). Stale worktrees `app-ux` and `wt-screens` were removed.
 - **Nightly:** last night's scenarios shard 7 failed because GitHub's runner died ("lost communication"), and 20 Dec shard 1 was the known `migrate_listing` consistency flake. **The desktop nightly was a real fault:** since #540, `tauri.conf.json`'s `plugins.notification` stopped the desktop and (almost certainly) Android apps at startup. Fixed in #567 (live 7:06 pm). The Linux smoke now gets past startup, but **the 24-word log-in restore times out after 180 s** (it last passed 18 Dec, before the crash hid it). Recheck it on tonight's nightly; it may be the seed slowness.

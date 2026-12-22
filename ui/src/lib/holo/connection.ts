@@ -143,6 +143,7 @@ async function openNative(): Promise<AppWebsocket | undefined> {
 /** The device's own node, once the window is bound to the person's app (holo/device.ts).
  * Holochain's Tauri runtime injected the connection and signs our zome calls. */
 export async function attachNative(beforeShow?: () => Promise<void>): Promise<AppWebsocket> {
+  forgetSharedReads();
   client = await AppWebsocket.connect();
   relaySignals(client);
   const agent = (await client.appInfo())?.agent_pub_key;
@@ -166,6 +167,7 @@ export async function attach(
     const cellId: CellId = [decodeHashFromBase64(cell.dna), decodeHashFromBase64(cell.agent)];
     setSigningCredentials(cellId, session);
   }
+  forgetSharedReads();
   client = await AppWebsocket.connect({ url: new URL(appWsUrl), token });
   relaySignals(client);
   deviceSession = session;
@@ -217,11 +219,16 @@ export async function callZome<T>(
   if (!ws && isGuest() && role === 'directory') return guestRead<T>(undefined, zome, fn, payload);
   if (!ws) throw new Error('Not signed in.');
   try {
-    const out = await traced(fn, () =>
-      withHeadRetry(() =>
-        ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
-      ),
-    );
+    const call = () =>
+      traced(fn, () =>
+        withHeadRetry(() =>
+          ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
+        ),
+      );
+    // Who you are doesn't change while you're signed in; every part of a page asks.
+    const out = await (fn === 'my_agent'
+      ? sharedRead(`me ${role}`, `${zome}.${fn}`, payload, call)
+      : call());
     noteCall(fn, recordActive);
     return out;
   } catch (error) {
