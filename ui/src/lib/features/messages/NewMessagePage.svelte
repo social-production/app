@@ -168,7 +168,7 @@
         disabled={chosen.length === 0}
         onclick={() => (naming = true)}
       >
-        <svg aria-hidden="true" viewBox="0 0 24 24">
+        <svg class="flip" aria-hidden="true" viewBox="0 0 24 24">
           <path
             d="M5 12h14M13 6l6 6-6 6"
             fill="none"

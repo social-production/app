@@ -1,6 +1,6 @@
 <script lang="ts">
   import { shareLink } from '#lib/components/overlay/shareLink.ts';
-  import { t } from '#lib/i18n/index.ts';
+  import { locale, t } from '#lib/i18n/index.ts';
   import { inZone } from '#lib/domain/zone.ts';
   import type { Snippet } from 'svelte';
 
@@ -65,7 +65,7 @@
   const until = $derived(multiDayEnd(a.startsAt, a.endsAt));
   const shortDay = $derived(
     new Date(a.startsAt / 1000).toLocaleDateString(
-      undefined,
+      locale(),
       inZone({ day: 'numeric', month: 'short' }),
     ),
   );

@@ -24,6 +24,7 @@ Date: 2026-12-22. Status: accepted. UI, build helpers and docs only: no zome cha
 3. Its code in `words` in `app.html` (and in `rightToLeft`). `node scripts/strings.mjs --check` fails if the two lists differ.
 
 ## Consequences
+- The translations after Russian are made by machine. [TRANSLATION_REVIEW.md](../TRANSLATION_REVIEW.md) lists the 30 strings per language that matter most. The owner decided on 23 Dec 2026 that a language may go live once its screens are checked, without waiting for a native speaker; corrections are welcome.
 - A person downloads one language, or none for English.
 - A style's `left` now means "start". Use `/* physical */` for the rare rule about the real left.
 - A small Linux desktop without Asian fonts may show boxes until its fonts are installed.

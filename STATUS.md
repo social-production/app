@@ -8,16 +8,19 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## Update (23 Dec 2026, cloud session): the app made ready for ten languages (branch `claude/languages-ready`, no reset)
-- **Only the chosen language is downloaded.** A script in `app.html` picks it and loads `/_app/immutable/words/<code>.js` before the app starts, so nothing flashes in English (ADR 0166). Russian left the app bundle: 263 kB less for everyone else.
-- **Right to left:** the build turns left and right into start and end (`ui/right-to-left.js`); arrows carry the `flip` class; `/* physical */` in a stylesheet opts out. No right-to-left language is listed yet, so nothing changes on screen today.
-- **To add a language:** a catalogue in `ui/src/lib/i18n/<code>.ts`, a line in `languages.ts`, its code in `app.html`; `strings.mjs --check` fails if they differ.
-- **A word with two meanings** takes a hint, `t('Open [state]')`, never shown. Project tabs and the calendar title now shrink to fit longer words.
-- **#576 is live** (merged 12:45 am Melbourne, 23 Dec). A signed-out check in English and Russian found no page errors. The seed's project list stayed empty for 4 to 5 minutes after its restart.
-- **When to merge #580:** after the lag fix (ADR 0167) is on main, main's latest merge is over 30 minutes old and CI is green. Merge main in and rerun `strings.mjs` and `ux-map.py` first.
-- **Not settled:** `activities.mjs` failed twice against this branch on the local seed, at two different waits (a role notification; an agenda row after 60 s). It passed on main and on #576. The projects and chat tests passed. Find out whether it is this branch or a busy machine before merging.
-- **Languages in progress:** `claude/spanish` (complete, screens checked) and `claude/mandarin` (translated, screens not checked).
-- **Next:** Spanish, Mandarin, French, Hindi, Portuguese, Indonesian, Bengali, Arabic, one PR each, gathered on one branch so main (and the seed) restarts as few times as possible.
+## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
+- **Live since #580** (merged 9:07 am): only the chosen language's words are downloaded, and the layout can read right to left (ADR 0166).
+- **Eight new languages:** Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic. All are machine translations. The owner decided on 23 Dec that they go live without a native speaker's check; the 30 strings that matter most are in `docs/TRANSLATION_REVIEW.md`.
+- **Also translated ahead of time:** the new texts of the open PRs #586 and #587.
+- **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project; Arabic also at 1280 px (home, calendar, messages, settings). `chat.mjs` and `projects.mjs` pass on a fresh seed.
+- **`activities.mjs` settled: it was not #580.** The cause is on main and live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 is waiting for the owner.
+- **To add or change words:** `docs/HANDOFF_LANGUAGES.md`. The translation sources and tools are on branch `claude/languages-tools` (`languages-work/`).
+- **Left:**
+  - Russian lacks about 700 texts, which show in English (`node scripts/strings.mjs --missing ru`).
+  - 26 server error messages with values inside, and the 5 files in `WAITING` (`scripts/strings/rules.mjs`), stay English in every language.
+  - An account without a name shows as "Unnamed" in its own chat messages, in English.
+  - Not looked at: calls, project pages in Arabic on a wide screen, the desktop and phone apps in the new languages.
+- **Local testing:** a seed that has had an hour of tests hangs on publishing ("Creating…"). Restart it before trusting a failure.
 
 ## Update (23 Dec 2026, ~5 am Melbourne, cloud session): the lag fix is live (PRs #582, #584, #585, no reset)
 
@@ -56,7 +59,7 @@ and continue from Next."
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.
 - **Merge order (owner, 22 Dec):** merge nothing until the PC session or the "#569 rollback test" session gives a slot; #577 and #578 go first. Merge main in and rerun the script just before.
-- **Next:** Part 2, the app made ready (load only the chosen language, right-to-left, fonts, dates and plurals). Known: some `toLocaleDateString(undefined, …)` calls ignore the chosen language; `DetailPhaseContext` cuts summaries at `. ! ?` only, not `。` or `।`; place labels such as "Online" show untranslated on cards. Part 3, translating, follows Part 2; the owner agreed `docs/GLOSSARY.md` and its tone.
+- **Next:** done, see the update of 23 Dec above.
 
 ## Update (22 Dec 2026, late night, cloud and PC sessions): why live is slow
 

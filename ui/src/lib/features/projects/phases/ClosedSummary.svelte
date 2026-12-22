@@ -79,7 +79,9 @@
       {#if lineage?.continuedBy}
         <a href={resolve('/projects/[id]', { id: lineage.continuedBy })}>
           <span><small>{t('Where the work continues')}</small>{t('Its new proposal')}</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+          <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
+            ><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg
+          >
         </a>
       {:else if lineage?.converted && project.amMember}
         <a
@@ -87,12 +89,16 @@
           href={`${resolve('/create/project')}?continues=${encodeURIComponent(detail.id)}`}
         >
           <span><small>{t('Converted')}</small>{t('Start the new proposal')}</span>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+          <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
+            ><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg
+          >
         </a>
       {/if}
       <button type="button" onclick={onActivity}>
         <span><small>{t('Past activity')}</small>{t('Its activities and roles')}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+        <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
+          ><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg
+        >
       </button>
       <a href={historyHref}>
         <span
@@ -102,7 +108,9 @@
             '{n} votes in History',
           )}</span
         >
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg>
+        <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"
+          ><path d="M9.5 6.5 15 12l-5.5 5.5" /></svg
+        >
       </a>
     </div>
   </section>

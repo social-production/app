@@ -49,7 +49,7 @@ export function dateLine(start: number, end: number): string {
 export function dayHeading(micros: number, now = Date.now()): string {
   const date = at(micros);
   const base = date.toLocaleDateString(
-    undefined,
+    locale(),
     inZone({ weekday: 'short', day: 'numeric', month: 'short' }),
   );
   const day = dayKey(micros);

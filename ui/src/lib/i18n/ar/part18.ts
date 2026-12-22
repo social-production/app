@@ -1,0 +1,183 @@
+import type { Entry } from '../languages.ts';
+
+export const part18: Record<string, Entry> = {
+  'Due back when the event ends.': 'موعد الإعادة عند انتهاء الفعالية.',
+  'What it’s for (optional)': 'لأي غرض (اختياري)',
+  'We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.':
+    'نقبل إقرار الاستعارة: نستخدمها على مسؤوليتنا، ونعتني بها ونبلغ عن أي ضرر.',
+  'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.':
+    'طلب شخص آخر هذا في تواريخ متداخلة. يُطرح الطلبان للتصويت؛ ومن ينجح أولًا يحصل عليه.',
+  'the commons management project': 'مشروع إدارة الموارد المشتركة',
+  'its holding body': 'الجهة الحائزة الخاصة به',
+  'Nothing like it in the network? Raise the exact price of one item for {title}.':
+    'لا يوجد مثله في الشبكة؟ يمكن جمع السعر الدقيق لغرض واحد من أجل {title}.',
+  'What to buy': 'المراد شراؤه',
+  'Link to the price': 'رابط السعر',
+  'Price ({currency})': 'السعر ({currency})',
+  'After you use it': 'بعد الاستخدام',
+  'Lend · it returns': 'إعارة · يُعاد',
+  'Legally held by {body}': 'الحيازة القانونية لدى {body}',
+  Deadline: 'الموعد النهائي',
+  'Why (optional)': 'السبب (اختياري)',
+  'Members vote on the fund and its deadline.': 'يصوّت الأعضاء على الصندوق وموعده النهائي.',
+  'Your members and {keeper}’s members vote on the fund and its deadline.':
+    'يصوّت أعضاؤكم وأعضاء {keeper} على الصندوق وموعده النهائي.',
+  'People donate straight into {holder}’s account. The bar only counts confirmed money.':
+    'يتبرع الناس مباشرة إلى حساب {holder}. ولا يحتسب شريط التقدم إلا المال المؤكد.',
+  'At {total} it waits for purchase: {holder} buys it and posts the receipt.':
+    'عند بلوغ {total} ينتظر الشراء: يتولى {holder} الشراء ونشر الإيصال.',
+  'the price': 'السعر',
+  'Members approve the receipt and it joins {keeper}’s commons.':
+    'يوافق الأعضاء على الإيصال، فينضم إلى الموارد المشتركة لدى {keeper}.',
+  'Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund.':
+    'إذا فات الموعد النهائي: تُرد الأموال إلى الجميع. إذا ارتفع السعر: يصوّت الأعضاء على زيادة الصندوق. إذا انخفض السعر: يصوّت الأعضاء على رد الأموال إلى آخر المتبرعين أو نقل الفرق إلى صندوق آخر.',
+  'This is taking too long to load.': 'يستغرق التحميل وقتًا أطول من اللازم.',
+  'You keep full organizer authority. Chosen organizers can invite people, create activities, and manage event decisions; other invitees can only attend and sign up.':
+    'تبقى لك كامل صلاحيات المنظم. يمكن للمنظمين المختارين دعوة الناس وإنشاء الأنشطة وإدارة قرارات الفعالية؛ أما بقية المدعوين فيمكنهم الحضور والتسجيل فقط.',
+  'You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite.':
+    'تبقى لك كامل صلاحيات المنظم. يمكن للمنظمين المختارين دعوة الناس؛ ويمكن لبقية المدعوين إنشاء الأنشطة والخطط والمقترحات، لكن الدعوة للمنظمين فقط.',
+  'Plan details': 'تفاصيل الخطة',
+  'A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one.':
+    'تجمع الفعالية الخاصة الأشخاص المدعوين من جهتك، أو مجتمعًا خاصًا واحدًا. ويمكن تحديد تواريخها الآن. أما الفعالية العامة فتبدأ بمقترح: خطة الفعالية هي التي تجعله كذلك.',
+  'Publish event': 'نشر الفعالية',
+  'Event title': 'عنوان الفعالية',
+  'Public events need at least one channel or community tag.':
+    'تحتاج الفعاليات العامة إلى وسم قناة أو مجتمع واحد على الأقل.',
+  'Type to choose one private community': 'الكتابة لاختيار مجتمع خاص واحد',
+  'Pick exactly one private community. Its members can discover this event.':
+    'يلزم اختيار مجتمع خاص واحد فقط. ويمكن لأعضائه العثور على هذه الفعالية.',
+  '{name} (Private)': '{name} (خاص)',
+  'Choose one private community.': 'يلزم اختيار مجتمع خاص واحد.',
+  'Organizers (optional)': 'المنظمون (اختياري)',
+  'People with organizer authority': 'أشخاص لديهم صلاحيات المنظم',
+  'No community': 'بلا مجتمع',
+  '{n} organizers': {
+    zero: 'لا منظمين',
+    one: 'منظم واحد',
+    two: 'منظمان',
+    few: '{n} منظمين',
+    many: '{n} منظمًا',
+    other: '{n} منظم',
+  },
+  '{n} invites': {
+    zero: 'لا دعوات',
+    one: 'دعوة واحدة',
+    two: 'دعوتان',
+    few: '{n} دعوات',
+    many: '{n} دعوة',
+    other: '{n} دعوة',
+  },
+  'Untitled plan': 'خطة بلا عنوان',
+  Dates: 'التواريخ',
+  "Set when members approve the event's plan": 'تُحدَّد عندما يوافق الأعضاء على خطة الفعالية',
+  'New proposal': 'مقترح جديد',
+  'A proposal is shared work people can find, join and shape. Its plan decides what it becomes.':
+    'المقترح عمل مشترك يمكن للناس العثور عليه والانضمام إليه وتشكيله. وتحدد خطته ما سيصبح عليه.',
+  'Publish proposal': 'نشر المقترح',
+  'Shared seed library': 'مكتبة بذور مشتركة',
+  'What do you propose? Description': 'ما اقتراحك؟ الوصف',
+  'The idea, and why it is worth doing.': 'الفكرة، ولماذا تستحق التنفيذ.',
+  'No type yet': 'لا نوع بعد',
+  'It becomes a project, a service or an event when its members approve a plan.':
+    'يصبح مشروعًا أو خدمة أو فعالية عندما يوافق أعضاؤه على خطة.',
+  'New members can start 10 a week ({n} left). Full members have no limit.':
+    'يمكن للأعضاء الجدد بدء 10 في الأسبوع (المتبقي {n}). ولا حد للأعضاء الكاملين.',
+  'What do you propose?': 'ما اقتراحك؟',
+  'Decide later': 'يُقرَّر لاحقًا',
+  TBD: 'يُحدَّد لاحقًا',
+  'Channel or community tag': 'وسم قناة أو مجتمع',
+  '{n} plans': {
+    zero: 'لا خطط',
+    one: 'خطة واحدة',
+    two: 'خطتان',
+    few: '{n} خطط',
+    many: '{n} خطة',
+    other: '{n} خطة',
+  },
+  'A converted project': 'مشروع تم تحويله',
+  'Continues the work of': 'يواصل عمل',
+  '{phase} phase': 'مرحلة {phase}',
+  'Created with the network': 'أُنشئ مع الشبكة',
+  'Organised by': 'تنظيم',
+  'Started by': 'بدأه',
+  'Latest update': 'آخر تحديث',
+  Cover: 'الغلاف',
+  Picture: 'الصورة',
+  'Funded, being bought': 'اكتمل التمويل، وجارٍ الشراء',
+  'Invite to event': 'دعوة إلى الفعالية',
+  'Share event': 'مشاركة الفعالية',
+  'Share project': 'مشاركة المشروع',
+  Invite: 'دعوة',
+  "It's a private event, so they get an invite to accept under Invites.":
+    'هذه فعالية خاصة، لذا تصلهم دعوة يقبلونها من قسم الدعوات.',
+  'More actions': 'إجراءات أخرى',
+  'Post an update': 'نشر تحديث',
+  'Service settings': 'إعدادات الخدمة',
+  'Leave {noun}': 'مغادرة {noun}',
+  'Sign up to join': 'إنشاء حساب للانضمام',
+  'Join {noun}': 'انضمام إلى {noun}',
+  '{what} → {to}': '{what} → {to}',
+  '{what} from {from}': '{what} من {from}',
+  'Show links on the map': 'عرض الروابط على الخريطة',
+  'Its web: voted links and what moved': 'شبكة روابطه: الروابط بالتصويت وما انتقل',
+  'Loading open votes…': 'جارٍ تحميل التصويتات المفتوحة…',
+  Automatic: 'تلقائي',
+  ended: 'انتهى',
+  'Propose a link': 'اقتراح رابط',
+  'Download QR card': 'تنزيل بطاقة QR',
+  'For posts, stories, stickers and flyers': 'للمنشورات والقصص والملصقات والمنشورات الورقية',
+  'Phase {n} of {total}': 'المرحلة {n} من {total}',
+  'Where is it posted?': 'أين يُنشر؟',
+  'Anyone can find it, join and vote': 'يمكن لأي شخص العثور عليه والانضمام والتصويت',
+  'About private proposals': 'حول المقترحات الخاصة',
+  "Private proposals can't use what the network owns":
+    'لا يمكن للمقترحات الخاصة استخدام ما تملكه الشبكة',
+  "Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns.":
+    'لا يراه إلا أعضاء {community}. ويمكن أن يتطور إلى أي نوع، بما في ذلك مشروع إنتاجي. وما دام خاصًا، لا يمكنه استخدام وسائل الإنتاج العامة للشبكة ولا الموارد المشتركة، حتى لا تتحكم أي مجموعة خاصة فيما يملكه الجميع.',
+  "To use them later, make it public from Edit. A public proposal can't become private again.":
+    'لاستخدامها لاحقًا، يمكن جعله عامًا من «تعديل». لا يمكن أن يعود المقترح العام خاصًا.',
+  'Private to {community}': 'خاص بـ{community}',
+  "Can't use the network's public means of production. Make it public from ⋯ › Propose edit.":
+    'لا يمكنه استخدام وسائل الإنتاج العامة للشبكة. يمكن جعله عامًا من ⋯ › اقتراح تعديل.',
+  '# project-chat': '# دردشة-المشروع',
+  'Event chat': 'دردشة الفعالية',
+  'Edit event': 'تعديل الفعالية',
+  'Event detail tabs': 'تبويبات تفاصيل الفعالية',
+  'Project detail tabs': 'تبويبات تفاصيل المشروع',
+  'Leave {title}?': 'مغادرة {title}؟',
+  "It's private, so you'll need a new invite to come back.":
+    'هذا خاص، لذا ستلزمك دعوة جديدة للعودة.',
+  'You can join again any time.': 'يمكنك الانضمام مرة أخرى في أي وقت.',
+  'Joined · leave?': 'تم الانضمام · مغادرة؟',
+  'Make it public?': 'جعله عامًا؟',
+  "Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again.":
+    'سيتمكن أي شخص من العثور عليه وقراءته والانضمام إليه: تفاصيله وخططه وتحديثاته وسجله ودردشته. وعندها يمكنه استخدام وسائل الإنتاج العامة للشبكة والموارد المشتركة. يصوّت الأعضاء على ذلك مثل أي تعديل (66%). ولا يمكن أبدًا أن يعود المقترح العام خاصًا.',
+  'Propose going public': 'اقتراح جعله عامًا',
+  'View cover': 'عرض الغلاف',
+  "Adding a public channel or community makes it public when the vote passes. It can then use the network's public means of production. Public proposals can't go back to private.":
+    'إضافة قناة عامة أو مجتمع عام تجعله عامًا عند نجاح التصويت. وعندها يمكنه استخدام وسائل الإنتاج العامة للشبكة. لا يمكن أن تعود المقترحات العامة خاصة.',
+  'Only public channels and communities: a public space stays public.':
+    'القنوات والمجتمعات العامة فقط: المساحة العامة تبقى عامة.',
+  'Nothing has changed.': 'لم يتغير شيء.',
+  'A link vote with that project is already open.':
+    'يوجد بالفعل تصويت مفتوح على رابط مع هذا المشروع.',
+  'An active link already exists between these records.': 'يوجد بالفعل رابط نشط بين هذين السجلين.',
+  'A project': 'مشروع',
+  'The post could not be created.': 'تعذر إنشاء المنشور.',
+  'New post': 'منشور جديد',
+  'A post is a short public note on your personal feed.':
+    'المنشور ملاحظة عامة قصيرة في خلاصتك الشخصية.',
+  'Publish post': 'نشر المنشور',
+  "What's on your mind?": 'ماذا يدور في ذهنك؟',
+  'Photos for this post': 'صور لهذا المنشور',
+  'Public · your feed': 'عام · خلاصتك',
+  'Start a conversation': 'بدء محادثة',
+  'Thread title': 'عنوان النقاش',
+  'Opening post': 'المنشور الافتتاحي',
+  'Primary tag': 'الوسم الرئيسي',
+  'Create thread': 'إنشاء نقاش',
+  'A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives.':
+    'النقاش حوار يمكن للناس متابعته والرد عليه. يوضع له وسم قناة أو مجتمع ليظهر حيث يوجد هذا الموضوع أصلًا.',
+  'Publish thread': 'نشر النقاش',
+  'Add one primary channel or community tag.': 'يلزم إضافة وسم رئيسي واحد لقناة أو مجتمع.',
+};
