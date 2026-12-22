@@ -35,10 +35,6 @@
         "https://github.com/social-production/app/releases/download/desktop-latest/latest.json"
       ],
       "pubkey": ""
-    },
-    "notification": {
-      "icon": "ic_stat_notify",
-      "iconColor": "#5DD691"
     }
   }
 }
