@@ -32,10 +32,7 @@ async fn swap(
         .update_coordinators(cell.cell_id().clone(), zomes, code)
         .await
         .unwrap();
-    conductor
-        .raw_handle()
-        .get_ribosome(cell.cell_id())
-        .unwrap()
+    conductor.raw_handle().get_ribosome(cell.cell_id()).unwrap()
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -47,10 +44,7 @@ async fn a_coordinator_update_changes_what_zomes_are_told() {
         .await
         .unwrap();
     let cell = app.into_cells().remove(0);
-    let old = conductor
-        .raw_handle()
-        .get_ribosome(cell.cell_id())
-        .unwrap();
+    let old = conductor.raw_handle().get_ribosome(cell.cell_id()).unwrap();
     let all = dna.dna_def().coordinator_zomes.clone();
     let integrity = dna.dna_def().integrity_zomes.len();
     let place = |i: usize| ZomeIndex(u8::try_from(integrity + i).unwrap());
@@ -68,7 +62,12 @@ async fn a_coordinator_update_changes_what_zomes_are_told() {
     // A release changes one zome's code and adds a zome (an update keeps the others in place).
     let governance = ZomeName::from("governance");
     let (project, extra) = (ZomeName::from("project"), ZomeName::from("extra"));
-    let code = all.iter().find(|(n, _)| n == &governance).unwrap().1.clone();
+    let code = all
+        .iter()
+        .find(|(n, _)| n == &governance)
+        .unwrap()
+        .1
+        .clone();
     let new = swap(
         &mut conductor,
         &cell,

@@ -8,6 +8,17 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (23 Dec 2026, early morning, cloud session): the lag traced to our own reads (PR #582, no reset)
+
+- **Main cause found:** Holochain built wasm instances to answer `zome_info`, about 13 ms each on a debug build, and the HDK asks for it on every link and entry type conversion. The answer is now kept per loaded DNA, and links, votes and standing are read in batches. Figures and method: ADR 0167.
+- **Live before this** (Ann, phone width, medians of 12 page opens and 3 bells): #575 title 8.6 s, bell 29.0 s; #577 7.3 s, 21.0 s; #579 7.1 s, 22.5 s. #577 changed no speed, so differences of that size are noise and **#579 had no measurable effect on page times**. Repeat after this deploys.
+- **The host is busy (PC session):** load 100–114 on 48 shared vCPUs; under a burst the seed's threads waited for a turn more than twice as long as they ran. Compare builds on a local seed; live timings swing.
+- **#569 rollback test (#578) postponed:** the owner approved it, but the noise above is larger than what it would show. Reconsider if nonce writes still take over a second.
+- **Desktop sign-out can lose an account (read in the code, not reproduced):** `leave()` in `AccountSettings.svelte` only checks that the profile is listed, and `sign_out` in `native/src/account.rs` checks nothing. Signing out before the network holds the whole chain could lose it. Don't sign out of a desktop account that matters. Fix next: wait until peers hold the chain up to its head in every cell, and say so.
+- **Still waiting for the owner:** checking nonces in memory instead of on disk (a security check).
+- **Scenarios here:** `zome_info` passes. The migrate, plans, governance, challenges, restore, links, projects, software, distribution, bot_reviews, identity, health and proposals files were still running when this was written; see PR #582. The full suite is nightly.
+- **Next:** measure live, then stop background reads from competing with an open page (about 45 are in flight when one opens), then the sign-out fix.
+
 ## Update (22 Dec 2026, night, cloud session): one list of every text, towards ten languages (PR #576, no reset)
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.
