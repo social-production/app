@@ -3651,7 +3651,8 @@ mod accessor_impls {
         }
 
         /// Get the Ribosome for a given CellId from the RibosomeStore
-        pub(crate) fn get_ribosome(&self, cell_id: &CellId) -> ConductorResult<Ribosome> {
+        /// (Social Production patch, ADR 0167: public, for the `zome_info` test.)
+        pub fn get_ribosome(&self, cell_id: &CellId) -> ConductorResult<Ribosome> {
             self.ribosome_store
                 .share_ref(|d| match d.get_ribosome(cell_id) {
                     Some(r) => Ok(r),
