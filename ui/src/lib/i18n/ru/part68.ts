@@ -22,4 +22,5 @@ export const part68: Record<string, string> = {
   'Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}.':
     'Прямо на собственный банковский счёт {body} (картой через Stripe или банковским переводом), а не сети. Сумма появится на шкале после подтверждения. Если фонд не соберёт нужное к {date}, вам всё вернут. Деньги можно потратить только на {title}.',
   'Nothing here yet: move the map': 'Здесь пока пусто: сдвиньте карту',
+  'Where is it shared?': 'Где он опубликован?',
 };

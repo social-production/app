@@ -145,7 +145,11 @@ export async function setHoldingInsurance(id: string, insurance: string): Promis
 }
 
 /** A purchaser opens the approved body's asset management project; returns its listing id. */
-export async function openHoldingProject(body: HoldingBody, place: Place): Promise<string> {
+export async function openHoldingProject(
+  body: HoldingBody,
+  place: Place,
+  tags: string[],
+): Promise<string> {
   const listing = await createProject({
     title: `${body.legalName} assets`,
     description: `Looking after the tools, spaces and materials ${body.legalName} holds for the network.`,
@@ -154,7 +158,7 @@ export async function openHoldingProject(body: HoldingBody, place: Place): Promi
     location_label: place.label,
     place,
     phase: 'Proposal',
-    tags: [],
+    tags,
     picture: null,
     cover: null,
   });

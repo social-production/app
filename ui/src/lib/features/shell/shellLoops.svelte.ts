@@ -12,6 +12,7 @@ import { getPerson } from '#lib/services/people.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
 import { forgetRailCopies } from '#lib/stores/activityRail.svelte.ts';
+import { forgetPageCopies } from '#lib/stores/pageCopies.ts';
 import { connection } from '#lib/stores/connection.svelte.ts';
 import { viewer } from '#lib/stores/viewer.svelte.ts';
 
@@ -55,7 +56,10 @@ export function startShellLoops(): void {
   });
   $effect(() => {
     const current = connection.current;
-    if (current.status === 'signed-out') forgetRailCopies();
+    if (current.status === 'signed-out') {
+      forgetRailCopies();
+      forgetPageCopies();
+    }
     if (current.status !== 'connected') return;
     return untrack(() => startActivityRail(current.agent));
   });

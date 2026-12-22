@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import BackButton from '#lib/components/BackButton.svelte';
@@ -24,9 +25,11 @@
   /** A holding body's page (approved mockup "Body", 3 Dec; ADR 0136). */
   interface Props {
     id: string;
+    /** The create flow's channel step, lent by the route for the commons project. */
+    pickTags: Snippet<[string[], (tags: string[]) => void]>;
   }
 
-  let { id }: Props = $props();
+  let { id, pickTags }: Props = $props();
 
   let body = $state<HoldingBody | null>();
   let me = $state('');
@@ -66,9 +69,9 @@
   const mark = (m: 'support' | 'oppose') =>
     run(() => markHoldingBody(id, body?.myMark === m ? 'neutral' : m));
 
-  async function openProject(b: HoldingBody, place: Place): Promise<void> {
+  async function openProject(b: HoldingBody, place: Place, tags: string[]): Promise<void> {
     await run(async () => {
-      const listing = await openHoldingProject(b, place);
+      const listing = await openHoldingProject(b, place, tags);
       location.assign(resolve('/projects/[id]', { id: listing }));
     });
   }
@@ -179,7 +182,11 @@
       <p class="assets-soft">
         {t('The network approved this body. Open its project to start recording the commons.')}
       </p>
-      <OpenManager {busy} onOpen={(place) => body && void openProject(body, place)} />
+      <OpenManager
+        {busy}
+        {pickTags}
+        onOpen={(place, tags) => body && void openProject(body, place, tags)}
+      />
     {:else}
       <p class="assets-soft">
         {t('Once the network approves it, a purchaser opens its commons management project.')}
