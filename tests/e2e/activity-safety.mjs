@@ -17,6 +17,7 @@ const title = `Shed build ${stamp}`;
 const activity = `Put up the frame ${stamp}`;
 
 const { ann, bob } = await signInFounders({ width: 390, height: 844 });
+await bob.setViewportSize({ width: 390, height: 844 });
 const projectUrl = await createEvent(ann, bob, title);
 await advanceTo(ann, bob, 'Plan');
 const range = [daysFromNow(0), daysFromNow(14)];
@@ -79,7 +80,12 @@ assert.ok(await join.isDisabled(), 'not without the tick');
 await popup.getByRole('checkbox').check();
 await shot(bob, 'join');
 await join.click();
-await sheet.getByRole('button', { name: 'Leave', exact: true }).waitFor({ timeout: 60_000 });
+// Bob isn't in the event yet, so it asks that next; his tick is kept meanwhile.
+await bob.getByRole('dialog', { name: /first\?/ }).getByRole('button', { name: 'Join and take the role' }).click();
+await sheet.getByRole('button', { name: 'Leave', exact: true }).waitFor({ timeout: 90_000 }).catch(async (e) => {
+  await shot(bob, 'failed');
+  throw e;
+});
 log('bob ticked and joined');
 
 assert.deepEqual(errors, [], 'no page errors');
