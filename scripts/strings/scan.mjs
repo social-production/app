@@ -152,7 +152,8 @@ class FileScan {
       if (texts.some((a) => choices(a).open)) this.dynamic.push(this.at(node, 'plural'));
     } else {
       const { texts: fixed, open } = choices(texts[0]);
-      fixed.forEach((n) => this.keys.push({ text: textOf(n), deferred: name === 'msg' }));
+      const said = fixed.map(textOf).filter((text) => text.trim());
+      said.forEach((text) => this.keys.push({ text, deferred: name === 'msg' }));
       if (open) this.dynamic.push(this.at(node, name));
     }
     node.arguments.forEach((a, i) => {

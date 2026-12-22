@@ -14,7 +14,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 
 | Text | Slots | Languages | Used in |
 | --- | --- | --- | --- |
-|  |  |  | components/assets/RequestRows.svelte, domain/feedTypes.ts, features/projects/qrcard/QrCardSheet.svelte |
 | ␣(you) |  | ru | components/messages/GroupMemberRow.svelte |
 | # project-chat |  | ru | features/projects/detail/ProjectChat.svelte |
 | (optional, up to {n}) | `{n}` |  | components/photos/PhotoField.svelte |

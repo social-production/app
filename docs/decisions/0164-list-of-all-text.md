@@ -14,6 +14,7 @@ Date: 2026-12-22. Status: accepted. UI, scripts and docs only: no zome change, s
 - **`check-fast.sh` runs `--check`.** It fails when the list is stale, when visible text isn't marked, or when a translation's slots differ from the English. Missing translations are only reported (`--missing <code>`).
 - **Exceptions are written down.** `// i18n-ignore: <why>` for text that isn't words to translate; `// i18n-sent: <why>` for text sent to other people, which stays English because the sender doesn't know the reader's language. Brand names and per-file data are in `scripts/strings/rules.mjs`.
 - **What people write is never passed to `t()`**: posts, names, titles, tags, roles.
+- **One word per term** in each language is agreed in [docs/GLOSSARY.md](../GLOSSARY.md) before translating.
 
 ## Consequences
 - New visible text can't reach main without being in the list.
