@@ -1,0 +1,84 @@
+//! Many spaces' reads in one call (ADR 0163). The bell, unread chats and the right rail read
+//! every project a person is in, about eight reads each: one signed-in person made ~1,600
+//! calls in under four minutes (traced 2026-12-22), and every call costs a round trip and a
+//! write on the conductor's database. This runs those reads inside the cell instead and
+//! returns each answer's bytes as the read itself would.
+
+use hdk::prelude::*;
+use space_scope::In;
+
+/// The reads a glance may run: reads only, so it can never write on the caller's behalf.
+const READS: &[(&str, &str)] = &[
+    ("project", "get_project"),
+    ("discussion", "moderation"),
+    ("discussion", "list_messages"),
+    ("discussion", "read_at"),
+    ("activities", "list_activities"),
+    ("governance", "list_proposals"),
+    ("governance", "asset_decisions"),
+    ("governance", "list_plans"),
+    ("governance", "link_sides"),
+    ("governance", "plan_lead_changes"),
+    ("governance", "software"),
+];
+
+/// At most this many spaces, so one glance can't hold the cell for long.
+const MAX_SPACES: usize = 8;
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct GlanceInput {
+    pub spaces: Vec<ActionHash>,
+    /// `(zome, fn)` pairs from `READS`, each run with no input of its own.
+    pub reads: Vec<(String, String)>,
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct Glanced {
+    pub space: ActionHash,
+    pub zome: String,
+    pub func: String,
+    /// The read's answer, encoded as the read itself returns it.
+    pub ok: Option<ExternIO>,
+    pub error: Option<String>,
+}
+
+#[hdk_extern]
+pub fn glance(input: GlanceInput) -> ExternResult<Vec<Glanced>> {
+    if input.spaces.len() > MAX_SPACES {
+        return Err(wasm_error!(WasmErrorInner::Guest(format!(
+            "At most {MAX_SPACES} spaces at a time."
+        ))));
+    }
+    let mut out = Vec::new();
+    for space in &input.spaces {
+        for (zome, func) in &input.reads {
+            if !READS.iter().any(|(z, f)| z == zome && f == func) {
+                return Err(wasm_error!(WasmErrorInner::Guest(format!(
+                    "{zome}.{func} isn't a read a glance runs."
+                ))));
+            }
+            let response = call(
+                CallTargetCell::Local,
+                ZomeName::from(zome.as_str()),
+                func.as_str().into(),
+                None,
+                In {
+                    space: Some(space.clone()),
+                    input: (),
+                },
+            )?;
+            let (ok, error) = match response {
+                ZomeCallResponse::Ok(io) => (Some(io), None),
+                other => (None, Some(format!("{other:?}"))),
+            };
+            out.push(Glanced {
+                space: space.clone(),
+                zome: zome.clone(),
+                func: func.clone(),
+                ok,
+                error,
+            });
+        }
+    }
+    Ok(out)
+}

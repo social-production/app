@@ -1,7 +1,7 @@
-//! Project DNA API (docs/plans/M2-projects.md, M3-governance.md): charter, membership,
-//! signals, and the project view with passed decisions applied (ADR 0033).
+//! Project DNA API (M2-projects, M3-governance): charter, membership, signals, the view (0033).
 
 mod charter;
+mod glance;
 mod invites;
 mod lineage;
 mod organizers;

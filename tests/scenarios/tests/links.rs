@@ -2,12 +2,13 @@
 //! link and mirrors it into the other; each project votes on its own half, and the link is
 //! active once both pass. Severing works the same way.
 
-use holochain::prelude::ActionHash;
+use holochain::prelude::{ActionHash, ExternIO};
+use serde::{Deserialize, Serialize};
 use sp_governance::links::SideStatus;
 
 mod common;
 
-use common::links::{link, Pair};
+use common::links::{link, LinkSides, Pair};
 
 #[tokio::test(flavor = "multi_thread")]
 async fn both_projects_approve_a_link_and_either_can_sever_it() {
@@ -47,12 +48,55 @@ async fn both_projects_approve_a_link_and_either_can_sever_it() {
         (1, 1),
         "both sides see the link"
     );
+    one_glance_reads_both(&pair).await;
     let creates = [
         Some(a.active[0].create.mine.id.clone()),
         Some(b.active[0].create.mine.id.clone()),
     ];
     sever_both_ways(&pair, creates).await;
     pair.shut_down().await;
+}
+
+/// Mirrors `project::glance::{GlanceInput, Glanced}` (ADR 0163).
+#[derive(Serialize, Debug)]
+struct GlanceInput {
+    spaces: Vec<ActionHash>,
+    reads: Vec<(String, String)>,
+}
+
+#[derive(Deserialize, Debug)]
+struct Glanced {
+    space: ActionHash,
+    ok: Option<ExternIO>,
+}
+
+/// A glance answers for each space as that space's own read does, and refuses a write.
+async fn one_glance_reads_both(pair: &Pair) {
+    let ask = |zome: &str, func: &str| GlanceInput {
+        spaces: pair.spaces.to_vec(),
+        reads: vec![(zome.into(), func.into())],
+    };
+    let project = pair.cells[0].zome("project");
+    let found: Vec<Glanced> =
+        Box::pin(pair.conductors[0].call(&project, "glance", ask("governance", "link_sides")))
+            .await;
+    assert_eq!(found.len(), 2, "one answer per space");
+    for (p, glanced) in found.into_iter().enumerate() {
+        assert_eq!(glanced.space, pair.spaces[p]);
+        let sides: LinkSides = glanced
+            .ok
+            .expect("the read ran")
+            .decode()
+            .expect("link sides");
+        let own: LinkSides = pair.call(0, p, "governance", "link_sides", ()).await;
+        assert_eq!(sides.network_seed, own.network_seed, "scoped to its space");
+        assert_eq!(sides.halves.len(), own.halves.len());
+        assert!(!sides.halves.is_empty());
+    }
+    let write: Result<Vec<Glanced>, _> =
+        Box::pin(pair.conductors[0].call_fallible(&project, "glance", ask("project", "join")))
+            .await;
+    assert!(write.is_err(), "a glance only reads");
 }
 
 /// B proposes a sever and A keeps the link; then A proposes one and both pass it.
