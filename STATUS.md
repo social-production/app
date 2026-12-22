@@ -24,7 +24,8 @@ and continue from Next."
 - **Scenarios run here:** governance, plans, restore, links, all `migrate*`, `zome_info`, and the new `sign_out`. **Left to the nightly:** challenges, projects, software, distribution, identity, health, proposals and the rest.
 - **Found, not fixed:**
   - **Sign-up can fail when the server is busy:** installing the account hit "database is locked" twice in local browser tests and the gateway gave up at once. It should try again, as the UI does for new chats (`retryWhenBusy`).
-  - **The desktop smoke on main failed twice tonight** (#581, #583): a new account hadn't reached the live seed within 5 minutes, and gossip rounds timed out just after its restart. The smoke now waits 10 minutes, for the account itself.
+  - **The desktop smoke on main failed once** (#581): a new account hadn't reached the live seed within 5 minutes of its restart, and gossip rounds timed out. It passed on #583 and #582 (3.9 minutes on #582). The smoke now waits up to 10 minutes, for the whole account.
+  - **The desktop and phones runs show red because GitHub had no Mac machines** ("not acquired by Runner"), so there is no new macOS or iPhone build from tonight. Windows and Linux built.
   - **Stale browser tests** (they fail the same way on the old UI, or wait for wording the app no longer uses): `help-requests.mjs` ("0 signed up · 1 needed" on the card), `threads.mjs` (`a.linked-subject`), `notifications.mjs` ("Replied to your project" is now "proposal").
   - **A person used on two devices at once can never sign out without the warning,** because the network refuses to restore them.
 - **Cloud sessions:** Nix fails in a second git worktree of a shallow clone ("getting Git object"); run it from the main clone and `cd` inside.
