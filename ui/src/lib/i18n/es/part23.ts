@@ -80,7 +80,7 @@ export const part23: Record<string, Entry> = {
   'Your account may not have reached the network yet':
     'Puede que tu cuenta aún no haya llegado a la red',
   'No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway.':
-    'Ningún otro nodo la tiene todavía, y este ordenador podría tener la única copia. Si cierras sesión ahora, podrías perder tu perfil y tu historial: tus palabras recuperarían una cuenta vacía. Espera unos minutos e inténtalo de nuevo, o cierra sesión de todos modos.',
+    'Ningún otro nodo la tiene todavía, y esta computadora podría tener la única copia. Si cierras sesión ahora, podrías perder tu perfil y tu historial: tus palabras recuperarían una cuenta vacía. Espera unos minutos e inténtalo de nuevo, o cierra sesión de todos modos.',
   'Sign out anyway': 'Cerrar sesión de todos modos',
   Roboto: 'Roboto',
   Readable: 'Legible',

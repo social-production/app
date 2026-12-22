@@ -56,25 +56,25 @@ export const part16: Record<string, Entry> = {
   'Group chat': 'Chat de grupo',
   'A slice': 'Una parte',
   'Light: only your own data. This desktop asks other nodes for the rest.':
-    'Ligero: solo tus propios datos. Este ordenador pide el resto a otros nodos.',
+    'Ligero: solo tus propios datos. Esta computadora pide el resto a otros nodos.',
   'A slice: your own data and a share of every public space, sized automatically.':
     'Una parte: tus datos y una porción de cada espacio público, calculada automáticamente.',
   'Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop.':
-    'Todo: una copia completa de cada espacio público y del índice del inicio, para que los teléfonos cercanos puedan usar este ordenador.',
-  'This desktop': 'Este ordenador',
+    'Todo: una copia completa de cada espacio público y del índice del inicio, para que los teléfonos cercanos puedan usar esta computadora.',
+  'This desktop': 'Esta computadora',
   'Version {v}': 'Versión {v}',
   'up to date': 'al día',
   'Updating…': 'Actualizando…',
   'Update to {v} and restart': 'Actualizar a {v} y reiniciar',
   '{used} of {limit} limit': '{used} de un límite de {limit}',
-  'How much this desktop holds': 'Cuánto guarda este ordenador',
+  'How much this desktop holds': 'Cuánto guarda esta computadora',
   'Set when the app was started; it can’t be changed here.':
     'Se fijó al iniciar la app; no se puede cambiar aquí.',
   'Use at most': 'Usar como máximo',
   'Your own data and spaces you joined are always kept, whatever the limit.':
     'Tus datos y los espacios a los que te uniste se guardan siempre, sea cual sea el límite.',
   'This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit.':
-    'Este ordenador guarda más que tu límite. Mientras la red sea pequeña, cada nodo siempre encendido guarda una copia completa; cuando haya unos 30, cada uno guardará una parte dentro de su límite.',
+    'Esta computadora guarda más que tu límite. Mientras la red sea pequeña, cada nodo siempre encendido guarda una copia completa; cuando haya unos 30, cada uno guardará una parte dentro de su límite.',
   'While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them.':
     'Mientras la red sea pequeña, cada nodo siempre encendido guarda una copia completa. Cuando haya unos 30, cada uno guardará una parte dentro de su límite y se repartirán el resto.',
   'Restarting…': 'Reiniciando…',
@@ -82,9 +82,9 @@ export const part16: Record<string, Entry> = {
   'Help the network': 'Ayudar a la red',
   'Not running': 'Parado',
   'Run a bootstrap server on this computer, so new people can find the network even if the built-in servers stop. Others must be able to reach it: forward the port on your router (or use a server with its own address), and keep the app open.':
-    'Pon en marcha un servidor de arranque en este ordenador para que la gente nueva encuentre la red aunque se paren los servidores incluidos. Los demás tienen que poder llegar a él: redirige el puerto en tu router (o usa un servidor con dirección propia) y mantén la app abierta.',
+    'Pon en marcha un servidor de arranque en esta computadora para que la gente nueva encuentre la red aunque se paren los servidores incluidos. Los demás tienen que poder llegar a él: redirige el puerto en tu router (o usa un servidor con dirección propia) y mantén la app abierta.',
   'Running and announced at {url}': 'En marcha y anunciado en {url}',
-  'Port on this computer': 'Puerto en este ordenador',
+  'Port on this computer': 'Puerto en esta computadora',
   'Address other people use': 'Dirección que usan los demás',
   'Address other people use, e.g. http://203.0.113.5:8787':
     'Dirección que usan los demás, p. ej. http://203.0.113.5:8787',
@@ -92,7 +92,7 @@ export const part16: Record<string, Entry> = {
     'Cómo va la red y qué guarda este dispositivo.',
   'Your account lives on a seed node.': 'Tu cuenta vive en un nodo semilla.',
   'Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network.':
-    'Quien mantiene la semilla guarda sus claves y tus chats. Pásate a la app para tenerlos en tu propio teléfono u ordenador y ayudar a sostener la red.',
+    'Quien mantiene la semilla guarda sus claves y tus chats. Pásate a la app para tenerlos en tu propio teléfono o computadora y ayudar a sostener la red.',
   'The network’s numbers aren’t available right now.':
     'Los datos de la red no están disponibles ahora mismo.',
   'This app finds other people through a bootstrap server. It tries yours first, then the built-in list, and uses the first that answers.':
@@ -104,14 +104,14 @@ export const part16: Record<string, Entry> = {
   'Server address': 'Dirección del servidor',
   'Use the built-in list': 'Usar la lista incluida',
   'Applied. The network is voting on this computer.':
-    'Solicitud enviada. La red está votando sobre este ordenador.',
+    'Solicitud enviada. La red está votando sobre esta computadora.',
   'The keys aren’t valid JSON.': 'Las claves no son JSON válido.',
   'Saved. This computer relays from its next start.':
-    'Guardado. Este ordenador enviará avisos a partir del próximo inicio.',
+    'Guardado. Esta computadora enviará avisos a partir del próximo inicio.',
   'Push relay': 'Relé de avisos',
   'Has keys': 'Tiene claves',
   'Wake people’s phones when their app is closed. Apply first; if the network approves this computer, you’ll be given the relay keys to paste here. Keep it on and online.':
-    'Despierta los teléfonos de la gente cuando tienen la app cerrada. Primero solicítalo; si la red aprueba este ordenador, recibirás las claves del relé para pegarlas aquí. Déjalo encendido y conectado.',
+    'Despierta los teléfonos de la gente cuando tienen la app cerrada. Primero solicítalo; si la red aprueba esta computadora, recibirás las claves del relé para pegarlas aquí. Déjala encendida y conectada.',
   'Relay name': 'Nombre del relé',
   'Where it runs': 'Dónde está',
   'Where it runs, e.g. Melbourne': 'Dónde está, p. ej. Melbourne',
@@ -120,7 +120,7 @@ export const part16: Record<string, Entry> = {
   'Save keys': 'Guardar claves',
   'Push relays': 'Relés de avisos',
   'Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.':
-    'Ordenadores siempre encendidos que despiertan tu teléfono cuando llega algo con la app cerrada. Pasan avisos cifrados que no pueden leer; la red vota en cuáles confiar.',
+    'Computadoras siempre encendidas que despiertan tu teléfono cuando llega algo con la app cerrada. Pasan avisos cifrados que no pueden leer; la red vota en cuáles confiar.',
   'No relays yet.': 'Todavía no hay relés.',
   '{area} · the first relay': '{area} · el primer relé',
   'Project activity and event invites from your network.':

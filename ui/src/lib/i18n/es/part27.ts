@@ -45,7 +45,7 @@ export const part27: Record<string, Entry> = {
   'The address must look like http://203.0.113.5:8787 or https://boot.example.org':
     'La dirección debe parecerse a http://203.0.113.5:8787 o https://boot.example.org',
   "Use the address other people reach, not this computer's own.":
-    'Usa la dirección a la que llegan los demás, no la propia de este ordenador.',
+    'Usa la dirección a la que llegan los demás, no la propia de esta computadora.',
   "This build doesn't update itself.": 'Esta versión no se actualiza sola.',
   "Update the app from your phone's app store.": 'Actualiza la app desde la tienda de tu teléfono.',
   'Accepting requests': 'Acepta solicitudes',
@@ -80,10 +80,10 @@ export const part27: Record<string, Entry> = {
     'Demasiadas lecturas desde esta dirección hoy. Inicia sesión para seguir.',
   "The signature doesn't match this account.": 'La firma no corresponde a esta cuenta.',
   "This computer's clock is too far off. Check the date and time.":
-    'El reloj de este ordenador está muy desajustado. Revisa la fecha y la hora.',
+    'El reloj de esta computadora está muy desajustado. Revisa la fecha y la hora.',
   'Too many requests from this network today.': 'Demasiadas solicitudes desde esta red hoy.',
   'Use it there, or choose “Use it here instead” if you no longer use it on that computer.':
-    'Úsala allí, o elige «Usarla aquí» si ya no la usas en ese ordenador.',
+    'Úsala allí, o elige «Usarla aquí» si ya no la usas en esa computadora.',
   'Use it there, or log in with your recovery phrase to use it here instead.':
     'Úsala allí, o entra con tu frase de recuperación para usarla aquí.',
   'Something new on Social Production': 'Hay algo nuevo en Social Production',
@@ -104,7 +104,7 @@ export const part27: Record<string, Entry> = {
     },
   'Saving your account to the network…': 'Guardando tu cuenta en la red…',
   'Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open.':
-    'Al cerrar sesión, tu cuenta se borra de este dispositivo, así que antes otros equipos necesitan una copia completa. Puede tardar unos minutos. Mantén la app abierta.',
+    'Al cerrar sesión, tu cuenta se borra de este dispositivo, así que antes otras computadoras necesitan una copia completa. Puede tardar unos minutos. Mantén la app abierta.',
   'Others may still see your account': 'Es posible que otros sigan viendo tu cuenta',
   'The network may not know yet that your account is closed. If you sign out now, it may never find out.':
     'Puede que la red aún no sepa que tu cuenta está cerrada. Si cierras sesión ahora, quizá nunca se entere.',
@@ -133,48 +133,48 @@ export const part27: Record<string, Entry> = {
   'Starts with https://. Leave it empty to use the built-in list.':
     'Empieza por https://. Déjalo vacío para usar la lista incluida.',
   'Only your own things. This computer asks others for the rest.':
-    'Solo tus propias cosas. Este equipo pide el resto a otros.',
+    'Solo tus propias cosas. Esta computadora pide el resto a otros.',
   'Your own things, plus a share of what’s public. Private chats stay with the people in them.':
     'Tus propias cosas, más una parte de lo público. Los chats privados se quedan con quienes están en ellos.',
   'Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them.':
-    'Tus propias cosas y todo lo público, para que los teléfonos cercanos puedan usar este equipo. Los chats privados se quedan con quienes están en ellos.',
+    'Tus propias cosas y todo lo público, para que los teléfonos cercanos puedan usar esta computadora. Los chats privados se quedan con quienes están en ellos.',
   'You have the newest version.': 'Tienes la versión más reciente.',
-  'How much this computer keeps': 'Cuánto guarda este equipo',
+  'How much this computer keeps': 'Cuánto guarda esta computadora',
   'On now': 'Activado',
   'Not working': 'No funciona',
   'Members said yes': 'Los miembros dijeron que sí',
   'Members are voting': 'Los miembros están votando',
   'There’s no company behind this network. It runs on people’s computers. Here’s how yours can help, easiest first.':
-    'No hay ninguna empresa detrás de esta red. Funciona en los equipos de la gente. Así puede ayudar el tuyo, de lo más fácil a lo más difícil.',
+    'No hay ninguna empresa detrás de esta red. Funciona en las computadoras de la gente. Así puede ayudar la tuya, de lo más fácil a lo más difícil.',
   'Leave this app open': 'Deja esta app abierta',
   'While it’s open, this computer keeps a copy of the public data and shares it with others.':
-    'Mientras está abierta, este equipo guarda una copia de los datos públicos y la comparte con otros.',
+    'Mientras está abierta, esta computadora guarda una copia de los datos públicos y la comparte con otros.',
   'This computer only keeps your own things. Choose “A slice” below to share the public data too.':
-    'Este equipo solo guarda tus propias cosas. Elige «Una parte» más abajo para compartir también los datos públicos.',
+    'Esta computadora solo guarda tus propias cosas. Elige «Una parte» más abajo para compartir también los datos públicos.',
   'Keep more': 'Guarda más',
   'Choose how much space to give. You’re using {size}.':
     'Elige cuánto espacio dar. Estás usando {size}.',
   'Choose how much': 'Elegir cuánto',
   'Be a meeting point': 'Sé un punto de encuentro',
   'New people’s apps need a place to ask “who’s here?”. Yours can be one of those places. Takes some setting up.':
-    'Las apps de la gente nueva necesitan un lugar donde preguntar «¿quién está aquí?». El tuyo puede ser uno de ellos. Requiere algo de configuración.',
+    'Las apps de la gente nueva necesitan un lugar donde preguntar «¿quién está aquí?». La tuya puede ser uno de ellos. Requiere algo de configuración.',
   'Set it up': 'Configurarlo',
   'Wake people’s phones': 'Despierta los teléfonos',
   'Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.':
     'Avisa a un teléfono de que ha llegado algo nuevo mientras su app está cerrada. Tú nunca ves qué es. Los miembros votan quién puede hacerlo.',
   'Paste your key': 'Pegar tu clave',
-  'Offer this computer': 'Ofrecer este equipo',
+  'Offer this computer': 'Ofrecer esta computadora',
   'Where people can reach you': 'Dónde te pueden encontrar',
   'This computer is a meeting point at {address}.':
-    'Este equipo es un punto de encuentro en {address}.',
+    'Esta computadora es un punto de encuentro en {address}.',
   'This computer should be a meeting point at {address}, but it isn’t working.':
-    'Este equipo debería ser un punto de encuentro en {address}, pero no funciona.',
+    'Esta computadora debería ser un punto de encuentro en {address}, pero no funciona.',
   'To change the address, turn it off first, then set it up again.':
     'Para cambiar la dirección, desactívalo primero y vuelve a configurarlo.',
   'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
     'Cuando alguien nuevo instala la app, esta pregunta a un punto de encuentro dónde están los demás. Cuantos más haya, más difícil es apagar la red.',
   'You’ll need': 'Necesitarás',
-  'A computer that stays on and online': 'Un equipo siempre encendido y conectado',
+  'A computer that stays on and online': 'Una computadora siempre encendida y conectada',
   'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
     'Cambiar un ajuste de tu router de internet, llamado «redirección de puertos» (port forwarding). La guía de tu router explica cómo.',
   'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
@@ -185,12 +185,12 @@ export const part27: Record<string, Entry> = {
   'Port number': 'Número de puerto',
   'Use the same number on your router. Most people can leave this.':
     'Usa el mismo número en tu router. La mayoría puede dejarlo como está.',
-  'Others can reach this computer.': 'Otros pueden conectarse a este equipo.',
-  'Others can’t reach this computer yet.': 'Otros aún no pueden conectarse a este equipo.',
+  'Others can reach this computer.': 'Otros pueden conectarse a esta computadora.',
+  'Others can’t reach this computer yet.': 'Otros aún no pueden conectarse a esta computadora.',
   'Check that port {port} on your router points to this computer, then try again.':
-    'Comprueba que el puerto {port} de tu router apunta a este equipo y vuelve a intentarlo.',
+    'Comprueba que el puerto {port} de tu router apunta a esta computadora y vuelve a intentarlo.',
   'Another program on this computer uses port {port}.':
-    'Otro programa de este equipo usa el puerto {port}.',
+    'Otro programa de esta computadora usa el puerto {port}.',
   'Choose another number here and on your router, then try again.':
     'Elige otro número aquí y en tu router, y vuelve a intentarlo.',
   'Nobody could test it right now.': 'Nadie pudo probarlo ahora mismo.',

@@ -7,19 +7,19 @@ export const part28: Record<string, Entry> = {
   'Test again': 'Probar otra vez',
   'Turn on and restart': 'Activar y reiniciar',
   Test: 'Probar',
-  'Start when I turn on this computer': 'Iniciar al encender este equipo',
+  'Start when I turn on this computer': 'Iniciar al encender esta computadora',
   'Opens quietly in the background, so you keep helping without thinking about it. A small icon near the clock opens or stops it.':
     'Se abre en segundo plano sin molestar, para que sigas ayudando sin pensar en ello. Un pequeño icono junto al reloj la abre o la detiene.',
   'That isn’t the whole key. Copy all of it and paste it again.':
     'Esa no es la clave completa. Cópiala entera y pégala de nuevo.',
   'Saved. This computer starts waking phones the next time the app opens.':
-    'Guardada. Este equipo empezará a despertar teléfonos la próxima vez que se abra la app.',
+    'Guardada. Esta computadora empezará a despertar teléfonos la próxima vez que se abra la app.',
   'Asked. Members are voting on this computer.':
-    'Solicitud enviada. Los miembros están votando sobre este equipo.',
+    'Solicitud enviada. Los miembros están votando sobre esta computadora.',
   'Paste the key you were given': 'Pega la clave que te dieron',
-  'It stays on this computer.': 'Se queda en este equipo.',
+  'It stays on this computer.': 'Se queda en esta computadora.',
   'Members vote on who can wake people’s phones, because it needs a computer that stays on.':
-    'Los miembros votan quién puede despertar los teléfonos de la gente, porque hace falta un equipo siempre encendido.',
+    'Los miembros votan quién puede despertar los teléfonos de la gente, porque hace falta una computadora siempre encendida.',
   'What should we call it?': '¿Cómo lo llamamos?',
   'If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.':
     'Si los miembros están de acuerdo, recibirás aquí un mensaje con una clave para pegar. Hasta entonces no cambia nada.',
@@ -28,7 +28,7 @@ export const part28: Record<string, Entry> = {
   'Only the desktop app can be a meeting point.':
     'Solo la app de escritorio puede ser un punto de encuentro.',
   'Only the desktop app can start with the computer.':
-    'Solo la app de escritorio puede iniciarse con el equipo.',
+    'Solo la app de escritorio puede iniciarse con la computadora.',
   'Open Social Production': 'Abrir Social Production',
   'Too many tests from this address today.': 'Demasiadas pruebas desde esta dirección hoy.',
   'Someone sets up a holding body': 'Alguien crea una entidad titular',

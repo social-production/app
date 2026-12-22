@@ -4,7 +4,7 @@ export const part13: Record<string, Entry> = {
   'This device': 'Este dispositivo',
   Download: 'Descargar',
   'Desktop apps are unsigned previews, so your computer may warn before opening them.':
-    'Las apps de escritorio son versiones previas sin firmar, así que tu ordenador puede avisarte antes de abrirlas.',
+    'Las apps de escritorio son versiones previas sin firmar, así que tu computadora puede avisarte antes de abrirlas.',
   How: 'Cómo',
   Decisions: 'Decisiones',
   'The network': 'La red',
@@ -133,7 +133,7 @@ export const part13: Record<string, Entry> = {
     'Puedes eliminar tu cuenta cuando quieras, en la app o en la web. Nadie tiene que aprobarlo.',
   'Open Settings': 'Abrir Ajustes',
   'The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once.':
-    'Los 30 días se aplican a las cuentas creadas en un navegador, cuyas claves guarda un nodo semilla. Una cuenta creada en la app del teléfono o del ordenador guarda sus claves solo en tus dispositivos, así que al eliminarla ahí desaparecen al momento.',
+    'Los 30 días se aplican a las cuentas creadas en un navegador, cuyas claves guarda un nodo semilla. Una cuenta creada en la app del teléfono o de la computadora guarda sus claves solo en tus dispositivos, así que al eliminarla ahí desaparecen al momento.',
   'Lost your 24 words and can’t sign in? Without them nobody can act for your account, the people who run the network included. Your posts stay as they are, and your account counts as inactive after 7 days.':
     '¿Has perdido tus 24 palabras y no puedes entrar? Sin ellas nadie puede actuar por tu cuenta, tampoco quienes mantienen la red. Tus publicaciones se quedan como están y tu cuenta pasa a contar como inactiva a los 7 días.',
   'Get told when someone replies': 'Entérate cuando alguien responda',
@@ -164,7 +164,7 @@ export const part13: Record<string, Entry> = {
   'This device stays signed in until you sign out. An account from another site or app comes along — same identity.':
     'Este dispositivo mantiene la sesión hasta que la cierres. Si vienes de otro sitio o app, tu cuenta viene contigo: es la misma identidad.',
   'Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network.':
-    'Tu cuenta vive ahora en este ordenador. Si la usabas en una web, esa web deja de alojarla en cuanto tu historial llegue aquí (puedes volver a llevarla allí con tus palabras). Entrar puede tardar unos minutos mientras llega tu historial desde la red.',
+    'Tu cuenta vive ahora en esta computadora. Si la usabas en una web, esa web deja de alojarla en cuanto tu historial llegue aquí (puedes volver a llevarla allí con tus palabras). Entrar puede tardar unos minutos mientras llega tu historial desde la red.',
   'Proving you are not a bot (a few seconds)…': 'Comprobando que no eres un bot (unos segundos)…',
   'Confirm with your passkey when your device asks…':
     'Confirma con tu llave de acceso cuando te lo pida tu dispositivo…',

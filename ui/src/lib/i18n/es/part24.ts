@@ -7,7 +7,7 @@ export const part24: Record<string, Entry> = {
   'Get the categories above on this phone, even when the app is closed.':
     'Recibe las categorías de arriba en este teléfono, incluso con la app cerrada.',
   'Your computer shows the categories above while the app runs in the background.':
-    'Tu ordenador muestra las categorías de arriba mientras la app funciona en segundo plano.',
+    'Tu computadora muestra las categorías de arriba mientras la app funciona en segundo plano.',
   'This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.':
     'Este navegador no puede recibir notificaciones. En un iPhone o iPad, añade Social Production a tu pantalla de inicio y ábrela desde ahí.',
   'On this device': 'En este dispositivo',
@@ -73,7 +73,7 @@ export const part24: Record<string, Entry> = {
   'This code is for a device that is already signed in. Open it there, or sign in here with a code of your own:':
     'Este código es para un dispositivo que ya tiene sesión. Ábrelo allí, o entra aquí con un código propio:',
   'On your phone or computer that is signed in, open Settings › Devices.':
-    'En tu teléfono u ordenador con sesión iniciada, abre Ajustes › Dispositivos.',
+    'En tu teléfono o computadora con sesión iniciada, abre Ajustes › Dispositivos.',
   'Tap Link a device, then scan this code or type the three words.':
     'Toca Vincular un dispositivo y escanea este código o escribe las tres palabras.',
   'Confirm there, and this device signs in.': 'Confirma allí y este dispositivo inicia sesión.',
