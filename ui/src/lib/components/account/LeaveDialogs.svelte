@@ -19,7 +19,7 @@
 
   let { leaving }: Props = $props();
 
-  const chatsOnly = $derived(leaving.unsaved.account === 0);
+  const chatsOnly = $derived(leaving.unsaved.account === 0 && leaving.unsaved.private > 0);
 
   const waiting = $derived.by(() => {
     if (leaving.closing)
