@@ -1,0 +1,460 @@
+1381#{n} etapa||{n} etapas
+1382|plano de produção
+1383|plano de distribuição
+1384|plano de operação
+1385|plano de acesso
+1386|plano de evento
+1387|Padrão
+1388|Software
+1389|Gestão dos bens comuns
+1390|projeto
+1391|serviço
+1392|Padrão: {noun}
+1393|Software: {noun}
+1394|Construir ou produzir algo novo. Torna isto um projeto.
+1395|um projeto
+1396|Plano de operação
+1397|Operar ou manter algo em uso. Torna isto um serviço.
+1398|um serviço
+1399|Plano de evento
+1400|Acontece em uma ou mais datas marcadas. Torna isto um evento público.
+1401|um evento público
+1402|Plano de encontro
+1403|Encontra-se com regularidade ou quando der; os membros adicionam sessões. Torna isto um encontro.
+1404|um encontro
+1405|torna isto {kind}
+1406|Na verdade, não
+1407|Não sei
+1408|Em grande parte
+1409|Sim, totalmente
+1410|Clareza
+1411|Está claro o quê e por quê?
+1412|Viável
+1413|É realista e viável?
+1414|Prazos
+1415|Os prazos são realistas?
+1416|O lugar é adequado e acessível?
+1417|Abordagem
+1418|A forma de produção é adequada?
+1419|O repositório está claro o suficiente?
+1420|Acesso
+1421|O acesso e os pedidos são adequados?
+1422|Valor em comum
+1423|Quanto satisfaz “{value}”?
+1424|Sem avaliação
+1425|Na frente
+1426|Empatado
+1427|{percent}% de aprovação · {yes} sim · {no} não
+1428|O que se faz aqui é só para uso direto e mútuo. Não cobre taxas, não venda o que for produzido, não condicione a participação a dinheiro nem use isto para obter renda.
+1429|Projetos e serviços no Social Production são para uso direto da comunidade. Nada do que é produzido ou oferecido pode ser vendido, e os custos divididos cobrem só materiais, não lucro.
+1430|Os eventos devem ser sempre gratuitos. Não planeje venda de ingressos, entrada paga nem facilitação paga por esta plataforma.
+1431|A ajuda e os serviços aqui são ajuda mútua voluntária. Nenhum pagamento é esperado, aceito nem oferecido pelo trabalho.
+1432|Os planos devem descrever trabalho só para uso direto. Não planeje vender o que for produzido, cobrar pelo acesso nem realizar facilitação paga.
+1433|AGPL v3 por padrão: mantenha os bens comuns abertos
+1434|Os planos de software no Social Production usam a GNU Affero General Public License v3. Ela mantém o código aberto, exige que as melhorias voltem quando o software é oferecido como serviço e impede a apropriação privada de código produzido coletivamente.
+1435|Trabalhos derivados continuam em código aberto em vez de se tornarem proprietários.
+1436|O uso em rede ou como serviço também exige publicar as modificações (fecha a brecha de serviços da GPL).
+1437|O resultado fica nos bens comuns para uso direto, sem cercamento comercial privado.
+1438|Ocultar a atividade do perfil de quem não me segue
+1439|Só quem segue você vê seus projetos, tópicos, eventos e publicações no seu perfil.
+1440|Ocultar publicações pessoais de quem não me segue
+1441|Quem não segue você não vê suas publicações.
+1442|Ocultar minha atividade pública dos feeds pessoais de outras pessoas
+1443|Seus projetos, tópicos e eventos ficam fora do Início de quem segue você.
+1444|Construir ou produzir algo novo: por exemplo, obras, materiais, ferramentas ou software do zero.
+1445|Manter, atualizar ou operar algo já em uso: por exemplo, manter um software funcionando, servir jantares, cuidados compartilhados.
+1446|Serviço pessoal
+1447|Uma pessoa que oferece tempo ou habilidade por horários no calendário e/ou pedidos por escrito.
+1448|Reserva pelo calendário
+1449|Mostre sua disponibilidade no calendário e deixe as pessoas pedirem um horário.
+1450|Pedidos diretos
+1451|Deixe as pessoas enviarem pedidos por escrito sem reservar no calendário.
+1452|Calendário + direto
+1453|Mantenha a reserva de horários e permita também pedidos avulsos por escrito.
+1454|Ação · falta o merge
+1455|Voto · pull request
+1456|Voto · permissão de merge
+1457|Voto · repositório
+1458|mudança de fase
+1459|plano
+1460|atualização
+1461|edição
+1462|link
+1463|encerramento de link
+1464|pull request
+1465|merge de pull request
+1466|permissão de merge
+1467|troca de repositório
+1468|Pedido de serviço
+1469|Atividade de encontro
+1470|Atividade de evento
+1471|Atividade de projeto
+1472|dano grave
+1473|spam
+1474|Este projeto foi removido após uma denúncia de {reason}.
+1475|Pedido {status}
+1476|Pedido não atendido
+1477|Pessoa desconhecida
+1478|Campo obrigatório: {label}
+1479|{label}: não pode conter espaços
+1480|{label}: deve ter de 3 a 32 caracteres
+1481|Use de 3 a 32 caracteres: letras, números, hífens ou sublinhados. Sem espaços e sem separadores no início, no fim ou repetidos.
+1482|Esse nome de canal é reservado
+1483#{n} canal||{n} canais
+1484#{n} comunidade||{n} comunidades
+1485|O canal de toda a rede. Siga-o para ver projetos, eventos e decisões de toda a plataforma.
+1486|Perfil
+1487|plataforma
+1488|comunidade
+1489|evento
+1490|Não aceita pedidos.
+1491|Pedidos pelo calendário precisam de horário de início e de término
+1492|Este serviço só aceita pedidos diretos, sem horário
+1493|Esse horário está fora dos horários disponíveis. Pedidos fora da agenda estão desativados.
+1494|Desativados
+1495|Calendário e diretos
+1496|Só diretos
+1497|Só calendário
+1498|Só nos horários listados
+1499|Fora da agenda permitido
+1500|E-mail
+1501|Compartilharam um projeto com você.
+1502|Compartilharam um evento com você.
+1503|Compartilharam um pedido com você.
+1504|Compartilharam um tópico com você.
+1505|Compartilharam uma publicação com você.
+1506|Compartilharam {title} com você.
+1507|Um evento privado
+1508|Etapa 2 de 3: falta o merge
+1509|Etapa 3 de 3: falta confirmar o merge
+1510|Etapa 1 de 3: falta votar o pull request
+1511|Esperando um membro com permissão de merge registrar o ID e o link do merge.
+1512|Esperando a confirmação de que o merge registrado corresponde a este pull request.
+1513|Esperando aprovação antes que alguém possa registrar um merge.
+1514|{percent}% sim · {n}/{total} votaram · precisa de {needed}%
+1515|Pull request aprovado
+1516|A votação foi aprovada e seu pull request está liberado para merge.
+1517|Retirar
+1518|Conceder
+1519|Votação do pull request
+1520|Confirmação do merge
+1521|Falta o merge
+1522|Registrar merge
+1523|Permissão de merge
+1524|membro
+1525|Troca de repositório
+1526|Retirar permissão de merge
+1527|Conceder permissão de merge
+1528|Impedir {name} de fazer merge?
+1529|Permitir que {name} faça merge?
+1530|Pull request
+1531|Aprovação do pull request
+1532|desconhecido
+1533|Mudança na permissão de merge
+1534|de {name}
+1535|para {name}
+1536|{n} à espera
+1537|{n} min
+1538|{n} h
+1539|{n} d
+1540|criado {when}
+1541|atualizado {when}
+1542|Importância {n} de 10
+1543|Membro
+1544|Converter
+1545|Mudança de fase
+1546|Novos detalhes
+1547|Novo título
+1548|Nova descrição
+1549|Novo local
+1550|Nova atualização
+1551|Remover membro
+1552|Configuração de pedidos
+1553|Mudar para {phase}
+1554|Sobre o Social Production
+1555|Organizar juntos o trabalho útil, para o uso e não para a venda.
+1556|{title} em resumo
+1557|Para ler mais
+1558|Participe!
+1559|Instale o app
+1560|Você está usando o app instalado.
+1561|Este dispositivo
+1562|Baixar
+1563|Os apps para computador são versões prévias não assinadas, então seu computador pode mostrar um aviso antes de abri-los.
+1564|Como
+1565|Decisões
+1566|A rede
+1567|Quase tudo de que as pessoas precisam chega a elas como mercadoria: algo feito para ser vendido. O Social Production é uma ferramenta para fazer as coisas de outro modo, porque são úteis, e para organizar isso de propósito e em grande escala.
+1568|Valor de uso, valor de troca e valor
+1569|Valor de uso é aquilo para que uma coisa serve. Valor de troca é por quanto ela se vende. Nós fazemos as coisas para o uso.
+1570|Tudo o que as pessoas fazem tem um valor de uso: aquilo para que serve. O pão alimenta, a bicicleta transporta, o posto de saúde cura. Feita como mercadoria, a coisa tem também um valor de troca: aquilo pelo que se troca em um mercado.
+1571|Por trás do valor de troca, Marx encontrou o valor: a parte do tempo de trabalho da sociedade pela qual uma mercadoria conta quando encontra outras na troca. O valor não está no pão. É uma relação social entre produtores ligados apenas por comprar e vender.
+1572|Produção para o lucro
+1573|Hoje as coisas são feitas quando se vendem com lucro, não porque as pessoas precisam delas.
+1574|Capital é valor posto em movimento para gerar mais valor. Os donos dos meios de produção compram força de trabalho por um salário e vendem o que ela faz por mais do que pagaram; a diferença é a mais-valia, e produzi-la é o objetivo de tudo.
+1575|Assim, a produção segue o que se vende com lucro, não o que é necessário. Uma coisa útil com a qual ninguém pode lucrar não é feita, uma prejudicial que vende é feita, e o trabalho é organizado para o dono, e não para quem o faz ou usa.
+1576|Um modo de produção diferente
+1577|As pessoas propõem o que é necessário, decidem juntas, dividem o trabalho e compartilham o que é feito. Nada é comprado nem vendido.
+1578|Um modo de produção é como uma sociedade organiza seu trabalho: quem detém os meios de produção, quem decide e como os resultados são repartidos. O nosso se apoia na propriedade privada, no trabalho assalariado e na troca de mercado.
+1579|A ajuda mútua, o voluntariado e o software de código aberto existem em suas brechas, em geral sem pagamento e espremidos no tempo livre. Mostram que outras relações são possíveis; ainda não são o modo como as coisas são feitas.
+1580|O Social Production constrói essas relações diretamente, em vez de gerir o mercado de forma mais justa ou entregá-lo a novos donos, uma ideia que a teoria da comunização nomeia: as pessoas propõem o que é necessário, decidem abertamente, dividem o trabalho e compartilham o resultado. Nada do que se faz aqui é comprado nem vendido. Não há preços, salários, anúncios nem venda de dados, e ninguém é dono da plataforma.
+1581|Produção entre pares baseada nos bens comuns
+1582|Como são feitos a Wikipédia e o Linux: cada pessoa escolhe sua parte e o resultado é de todos. Nós levamos isso ao trabalho físico.
+1583|Yochai Benkler deu nome ao modo como a Wikipédia, o Linux e o OpenStreetMap são feitos: produção entre pares baseada nos bens comuns. Muitas pessoas contribuem, cada uma escolhendo em que trabalhar; o resultado é de todos; e a coordenação vem do próprio trabalho em comum, não de gerentes ou preços.
+1584|Isso funcionou melhor com a informação, que não custa quase nada para copiar. O Social Production leva esse padrão ao mundo físico das oficinas, da comida, dos consertos, dos cuidados, dos eventos e dos serviços, e acrescenta o que eles precisam: planos, funções, horários e lugares, e sinais que as pessoas deixam umas para as outras no lugar dos preços (estigmergia, em Como funciona).
+1585|A explicação de Benkler sobre a produção por muitos colaboradores, fora de empresas e mercados.
+1586|Estigmergia
+1587|Coordenação por rastros deixados em um ambiente compartilhado, dos cupins aos wikis.
+1588|Valor de uso e valor de troca
+1589|A distinção da qual este projeto parte.
+1590|Modo de produção
+1591|Como uma sociedade organiza a produção, a propriedade e as relações pelas quais as pessoas fazem e compartilham as coisas.
+1592|Teoria da forma-valor
+1593|Por que o valor no capitalismo é uma forma social expressa na troca, e não uma propriedade natural das coisas úteis.
+1594|Comunização
+1595|Correntes que enfatizam abolir a troca e construir novas relações diretamente, em vez de gerir as antigas sob novos donos.
+1596|Sinais em vez de preços
+1597|Você mostra o que é desejado marcando Demanda, participando ou pedindo ajuda. As outras pessoas veem as marcas e escolhem em que trabalhar.
+1598|Um mercado coordena por meio de preços: um preço alto diz aos produtores que algo é desejado e que podem lucrar ao fazê-lo. É um sinal poderoso, mas só conta os desejos que têm dinheiro por trás, e não diz nada sobre a necessidade.
+1599|O Social Production coordena por estigmergia, como as formigas e os cupins constroem sem plano nem chefe: cada um deixa um rastro no ambiente compartilhado, e os rastros orientam o que os outros fazem depois. Aqui os rastros são abertos e todos podem lê-los. Você pode marcar um projeto proposto com Demanda ou Contra, participar dele, assumir uma função em uma atividade ou pedir ajuda. Cada marca muda o que os outros veem: projetos com muita demanda sobem no feed, uma função com vagas aparece no calendário e na coluna direita, um pedido continua visível até suas vagas serem preenchidas ou seu horário passar.
+1600|Ninguém distribui o trabalho. As pessoas veem o que é desejado, onde falta ajuda e o que já está em andamento, e escolhem por si mesmas.
+1601|Da ideia à atividade
+1602|Uma proposta vira um plano e depois atividades com data e funções. Os membros votam em cada passo; então as pessoas se inscrevem e fazem.
+1603|Todo projeto começa como uma proposta. Enquanto ela reúne sinais, os membros adicionam e avaliam os valores que deve seguir. Quando pelo menos 66% dos sinais forem Demanda, os membros podem votar para passar ao planejamento: um plano de produção e um de distribuição para um projeto, um plano de operação e um de acesso para um serviço. Os membros podem escrever planos concorrentes, avaliá-los segundo os valores combinados e votar; o plano que estiver na frente é o que se realiza.
+1604|Na fase Atividade, o plano vira atividades com data e funções. As pessoas se inscrevem nas funções, a atividade acontece quando elas estão preenchidas, e depois quem participou confirma e avalia como foi.
+1605|Além dos projetos há eventos, pedidos (para ajuda pontual, com horário e funções), serviços que as pessoas podem pedir, e canais e comunidades para conversar.
+1606|Não há donos nem administradores. Cada mudança em um projeto, suas fases, planos, atualizações, links e configurações, é decidida por seus membros, e as regras são aplicadas pela cópia do software de cada participante, não por um servidor.
+1607|Uma decisão precisa de 66% de sim, de membros suficientes para ser uma amostra justa do grupo.
+1608|Uma decisão passa com pelo menos 66% de sim entre os votos dados, depois que membros suficientes votarem. Quantos são suficientes cresce com o grupo, mas bem mais devagar que o tamanho dele: é a amostra de que uma pesquisa de opinião precisaria para uma resposta confiável (a fórmula de Cochran, com uma margem de erro que diminui conforme o grupo cresce), e nunca mais que três quartos dos membros. Grupos pequenos precisam da maioria dos seus membros; os grandes, de uma parte representativa.
+1609|Os votos são definitivos depois de dados. Um voto conta, a menos que a conta de quem votou já tivesse sido considerada um bot quando a proposta foi feita, e qualquer pessoa pode contestar uma contagem que deixou de fora membros com direito a voto.
+1610|Situação dos membros
+1611|Todos votam desde o primeiro dia. Contas que agem como bots podem ser analisadas e pausadas.
+1612|Qualquer conta pode participar de projetos, conversar, ajudar e votar desde o início. Membro pleno é a etiqueta das contas que receberam aval de dois membros plenos (ou que ficaram ativas por 30 dias); a única coisa a mais que ela traz é marcar contas como bots. Um membro pleno pode marcar uma conta que acredita ser um bot; três marcas abrem uma análise pública e, se 66% dos votantes concordarem, a conta é pausada e seus votos deixam de contar.
+1613|Moderação
+1614|Qualquer pessoa pode denunciar uma publicação. Os membros votam se ela fica.
+1615|Qualquer pessoa pode denunciar uma publicação, um projeto, um comentário ou uma mensagem. Todos podem votar na denúncia, com um quórum calculado pelas pessoas envolvidas (membros, quem comentou e quem deu sinais) e uma parcela de sim de pelo menos 66%, maior para itens antigos ou populares. O dano grave pode ser ocultado rapidamente enquanto a votação corre, atrás de um aviso que você pode escolher ignorar.
+1616|Entre pares
+1617|Sem servidor central. Suas 24 palavras são a sua conta, e os dados vivem nos dispositivos dos membros.
+1618|O Social Production funciona sobre o Holochain. Não há banco de dados central: cada pessoa tem seu próprio registro assinado do que fez, e os dados compartilhados são guardados pelos próprios participantes. Sua conta é uma chave que só sua frase de recuperação pode restaurar, e a mesma frase funciona em qualquer cópia do app.
+1619|O app para computador é um nó completo: guarda uma cópia da rede e a mantém disponível para os outros. Um pequeno nó semente ajuda pessoas novas a encontrar a rede e permite que navegadores participem; o objetivo é uma rede que continue funcionando se esse nó for desligado algum dia.
+1620|Custos
+1621|Apoiadores pagam a semente por enquanto. Nada aqui está à venda.
+1622|Por enquanto, o nó semente é pago por pessoas que acreditam no projeto, sem esperar retorno além da própria rede. Conforme mais gente usa o app para computador, a rede se sustenta sozinha e esse custo desaparece. Não há nada para comprar e nada à venda.
+1623|Participe
+1624|Uma rede de teste inicial, então espere reinícios do zero. Comece algo e conte para nós o que falha.
+1625|Esta é uma rede de teste inicial: espere arestas e algum reinício do zero enquanto ela cresce. Use, comece algo útil e conte para nós o que falha.
+1626|GitHub
+1627|Discord
+1628|Reddit
+1629|Windows
+1630|Windows 10 ou mais recente.
+1631|Mac
+1632|Apple silicon (M1 ou mais recente).
+1633|Linux
+1634|Precisa do WebKitGTK 4.1.
+1635|Android
+1636|No Chrome, abra o menu ⋮ e toque em Instalar app.
+1637|iPhone e iPad
+1638|No Safari, toque em Compartilhar e depois em Adicionar à Tela de Início.
+1639|Abra o Social Production e entre na sua conta.
+1640|Vá em Configurações › Conta.
+1641|Em Excluir conta, leia o que some e o que fica, digite seu nome e toque em Excluir conta.
+1642|Excluir sua conta
+1643|Você pode excluir sua conta por conta própria, no app ou no site, a qualquer momento. Ninguém precisa aprovar.
+1644|Abrir Configurações
+1645|Os 30 dias valem para contas criadas em um navegador, cujas chaves ficam guardadas em um nó semente. Uma conta criada no app do celular ou do computador mantém as chaves só nos seus dispositivos, então excluí-la ali as remove na hora.
+1646|Perdeu suas 24 palavras e não consegue entrar? Sem elas ninguém pode agir pela sua conta, nem mesmo quem opera a rede. Suas publicações ficam como estão, e sua conta conta como inativa após 7 dias.
+1647|Saiba quando alguém responder
+1648|Respostas, votações em que pedem seu voto, funções e chamadas. Escolha quais nas Configurações.
+1649|Ativar notificações
+1650|Da próxima vez, use só sua digital ou seu rosto
+1651|Salve uma chave de acesso neste dispositivo e você não vai precisar das 24 palavras para entrar. Suas palavras continuam funcionando.
+1652|Salvar chave de acesso
+1653|{word} não está na lista de palavras. Confira a grafia.
+1654#Falta {n} palavra.||Faltam {n} palavras.
+1655|Aí há {n} palavras; uma frase tem 24.
+1656|Todas as palavras existem, mas não formam uma frase válida. Confira a ordem.
+1657|Parece certo.
+1658|Nenhuma conta com esta frase de recuperação nesta rede. Confira as palavras ou crie uma conta nova.
+1659|Frase de recuperação
+1660|{n}/24 palavras
+1661|Acordo da comunidade
+1662|Este dispositivo ainda não aceitou o acordo da comunidade. Todos aqui concordam com ele.
+1663|Concordo com o acordo da comunidade
+1664|Entrar
+1665|Usar aqui em vez de lá
+1666|Este dispositivo continua conectado até você sair da conta. Uma conta de outro site ou app vem junto, com a mesma identidade.
+1667|Sua conta agora vive neste computador. Se você a usava em um site, ele deixa de hospedá-la quando seu histórico chegar aqui (você pode levá-la de volta para lá com suas palavras). Entrar pode levar alguns minutos enquanto seu histórico chega da rede.
+1668|Provando que você não é um bot (alguns segundos)…
+1669|Confirme com sua chave de acesso quando o dispositivo pedir…
+1670|Preparando seu nó…
+1671|Procurando sua conta…
+1672|Trazendo seu histórico da rede. Pode levar alguns minutos…
+1673|Nome de usuário
+1674|Agora você recebe 24 palavras. Elas são a sua conta; guarde-as em um lugar seguro.
+1675|Sua frase de recuperação
+1676|Estas 24 palavras
+1677|são
+1678|a sua conta. Anote-as e guarde-as em segurança: quem as tiver pode agir como você e, sem elas, perder o dispositivo é perder a conta.
+1679|As 24 palavras foram copiadas
+1680|Copiar as 24 palavras
+1681|Já anotei
+1682|Confira sua frase
+1683|Palavra nº {n}
+1684|Mostrar as palavras de novo
+1685|Antes de entrar
+1686|O Social Production é conduzido pelas pessoas que fazem parte dele. Estas são as poucas coisas com que todos concordam.
+1687|Criar conta
+1688|Primeira vez aqui? Você recebe 24 palavras que são a sua conta.
+1689|Digite suas 24 palavras ou use uma chave de acesso salva neste dispositivo.
+1690|Você sempre pode entrar com sua frase de recuperação.
+1691|Participe do Social Production
+1692|Organize trabalho útil com as pessoas ao seu redor.
+1693|Modo de acesso à conta
+1694|Esperando sua chave de acesso…
+1695|Entrar com chave de acesso
+1696|Vincular com um dispositivo conectado
+1697|Só dando uma olhada?
+1698|Continuar navegando sem conta
+1699|Meus
+1700|Gestão
+1701|Entidades titulares
+1702|Titulares
+1703|Fundos
+1704|Tudo o que a rede mantém. Nada aqui é vendido, nunca.
+1705|Adicione sua região para ver se alguma entidade titular a atende.
+1706|Os bens comuns e seus fundos são mantidos por uma organização sem fins lucrativos do lugar em que estão.
+1707|Adicionar sua região
+1708|Nenhuma entidade titular atende {place} ainda.
+1709|Nenhuma entidade titular atende sua região ainda.
+1710|Os bens comuns e seus fundos precisam de uma organização sem fins lucrativos que os mantenha para a rede, então nada pode ser adicionado aqui até que uma seja aprovada. Você pode criar uma: o guia mostra o passo a passo.
+1711|Criar uma entidade titular
+1712|Razão social
+1713|Forma jurídica
+1714|Número de registro
+1715|Onde pode manter os bens comuns
+1716|Códigos de país ou região, separados por vírgulas: “AU” para toda a Austrália, “AU-VIC” para Victoria.
+1717|Estatuto (link)
+1718|Tudo opcional. Aparece quando a rede aprovar a entidade. Você e quem faz as compras podem mudar isso depois na página dela.
+1719|Você se torna fundador(a) e a primeira pessoa responsável pelas compras: isso aparece publicamente na página da entidade, e você recebe um aviso quando um fundo está completo e é preciso comprar o item.
+1720|Em nome desta entidade, assino o acordo de titularidade v1 e confirmo que suas cláusulas estão no nosso estatuto.
+1721|Enviar para votação da rede
+1722|Nenhuma entidade titular se candidatou ainda.
+1723|Pelo menos 66% da rede apoia. Fundos e itens dos bens comuns podem ser ligados a ela.
+1724|Uma nova candidatura. A rede inteira vota, como em uma decisão da Plataforma.
+1725|O apoio ficou abaixo de 66% por tempo demais. Os itens dos bens comuns continuam na lista e precisam passar para outra entidade aprovada na mesma jurisdição.
+1726|Esta entidade titular não está na lista (ainda).
+1727|{n}% de apoio · {votes} votos
+1728|{n}% de apoio · {votes} de {q} votos
+1729|precisa de 66%
+1730|precisa de 66% e {q} votos
+1731|Apoio insuficiente: será congelada em {date} se não voltar a 66%.
+1732|Seu voto
+1733|Registro
+1734|Pode atuar em
+1735|Acordo
+1736|v{n} · candidatura em {date}
+1737|Estatuto
+1738|Abrir o projeto de gestão dos bens comuns
+1739|A rede aprovou esta entidade. Abra o projeto dela para começar a registrar os bens comuns.
+1740|Quando a rede aprovar, uma pessoa responsável pelas compras abre o projeto de gestão dos bens comuns.
+1741|Mostrando {country}, de acordo com onde você está.
+1742|Ainda não há guia para o seu país, então aqui aparece o dos Estados Unidos.
+1744|País
+1745|Passos em {country}
+1746|Orientação geral, não aconselhamento jurídico. Peça a um advogado para revisar seu estatuto.
+1747|O acordo de titularidade, v1
+1748|Candidatar
+1749|Seguro
+1750|ex.: Responsabilidade civil e ferramentas, pago por um fundo, renova em março
+1751|Nenhum registrado
+1752|Mudar
+1753|Selada para {n} responsáveis pelas compras.
+1754|Chave de pagamentos
+1755|Uma chave somente leitura está selada para você, para que este app possa confirmar pagamentos da Stripe.
+1756|Cole uma chave restrita da conta Stripe da entidade com uma única permissão, Checkout Sessions: Read. Ela é selada para cada responsável pelas compras; ninguém mais pode lê-la. Depois, abrir a aba Bens comuns de um projeto neste app registra nos fundos dele as doações pagas pela Stripe.
+1757|Chave restrita
+1758|rk_live_…
+1759|Trocar a chave
+1760|Selar a chave
+1761|Projeto de gestão dos bens comuns
+1762|Itens
+1763|Abrir o projeto
+1764|Dinheiro
+1765|Cada centavo pertence a um fundo. Nenhum saldo é mantido.
+1766|Ainda não há fundos.
+1767|Como pagar
+1768|Ainda não há dados de pagamento.
+1769|Quem doa vê isto quando a rede aprovar esta entidade.
+1770|O dinheiro vai direto para a conta da própria entidade. Quem faz as compras dela registra cada pagamento.
+1771|Mudar formas de pagamento
+1772|Adicionar formas de pagamento
+1773|Quem faz as compras · {n}
+1774|Podem gastar da conta bancária da entidade. Recebem um aviso quando um fundo está completo e compram o item. Qualquer uma dessas pessoas pode adicionar outras.
+1775|fundador(a)
+1776|{n} compras
+1777|Tornar fundador(a)
+1778|Adicionar responsável pelas compras
+1779|+ Adicionar responsável pelas compras
+1780|Remover {name} das compras?
+1781|Tornar {name} fundador(a)?
+1782|A pessoa não poderá mais gastar da conta da entidade. A mudança aparece no histórico dela.
+1783|Só quem é fundador(a) remove responsáveis pelas compras. Você continua responsável pelas compras.
+1785|Você compra para · {n}
+1786|{n} fundos estão completos e esperam por você
+1787|Nada para comprar agora
+1788|Formas de pagamento
+1789|{n} para comprar
+1790|Suas doações · {n}
+1791|{group} · você deu {amount} em {date}
+1792|{amount} de volta
+1793|Só aparecem aqui as doações que você fez com seu nome. Em uma doação privada, a identidade de quem doou é selada para que só a entidade titular possa lê-la, para reembolsos.
+1794|para {space}
+1795|para mim
+1796|{n} dias de atraso
+1797|Esperando votação
+1798|Só você vê esta aba. Os grupos veem o que pegaram emprestado só na própria aba Bens comuns.
+1799|Nada emprestado, comprado ou doado ainda. Pegue emprestado da rede antes de comprar.
+1800|{n} em atraso · {name}
+1801|Seus próximos pedidos mostram isto como um aviso; nada é bloqueado.
+1802|Abrir a entrega
+1803|Comigo · {n}
+1804|Ocultar anteriores
+1805|Mostrar anteriores ({n})
+1806|Nada emprestado agora.
+1807|Esperando votação · {n}
+1808|Buscar nos bens comuns
+1809|Buscar em {n} itens
+1810|Todos os tipos
+1811|Situação
+1812|Qualquer grupo
+1813|Ainda não há nada. As coisas entram nos bens comuns como doações ou por meio de fundos, e projetos de gestão dos bens comuns cuidam delas.
+1814|Nada corresponde. Tente outra palavra ou filtro.
+1815|{from}–{to} de {n}
+1816|Anterior
+1817|Nenhum fundo em andamento. Qualquer projeto pode abrir um na aba Bens comuns.
+1818|Onde ficam guardadas as coisas dele?
+1819|Buscar o lugar onde ficam
+1820|Isso coloca o projeto no mapa, com linhas para o que ele empresta e doa.
+1821|Onde é compartilhado?
+1822|hoje
+1823|Meu calendário
+1824|Eu vou
+1825|Meus projetos
+1826|Pedidos e bens comuns
+1827|Perto de mim
+1828|Chamada
+1829|Toque para voltar
+1830|Voltar ao app
+1831|Seu microfone está bloqueado
+1832|Permitir seu microfone para chamadas
+1833|Permita o microfone para este site nas configurações do navegador (o ícone ao lado do endereço ou as configurações do site) e ligue de novo.
+1834|Seu celular vai perguntar em seguida. As chamadas vão direto entre você e a outra pessoa.
+1835|OK
+1836|Permitir microfone
+1837|Sem áudio: as redes de vocês não conseguem se conectar
+1838|Microfone indisponível. Permita o acesso ao microfone para ligar.
+1839|Microfone indisponível
+1840|de
+1841|Respondendo a {name}
+1842|Descurtir

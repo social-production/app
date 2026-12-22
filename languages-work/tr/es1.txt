@@ -687,35 +687,35 @@
 686|Opciones
 687|No se pudo copiar el enlace
 688|No se añadió ningún mensaje.
-689|Esta semana no se ha detectado ningún ordenador siempre encendido
+689|Esta semana no se ha detectado ninguna computadora siempre encendida
 690|A salvo mientras la semilla esté encendida
-691|La mantienen {n} ordenadores siempre encendidos
+691|La mantienen {n} computadoras siempre encendidas
 692|Datos de la red
-693|1 ordenador siempre encendido lo guarda todo
-694|{n} ordenadores siempre encendidos lo guardan todo
-695|Ordenadores siempre encendidos, de personas distintas
+693|1 computadora siempre encendida lo guarda todo
+694|{n} computadoras siempre encendidas lo guardan todo
+695|Computadoras siempre encendidas, de personas distintas
 696|la semilla cuenta como uno
 697|Servidores de arranque y de enlace
 698|ayudan a los dispositivos nuevos a encontrarse
 699|Cuentas de navegador en la semilla
 700|se trasladan al instalar la app
 701|semillas siempre encendidas
-702|ordenadores siempre encendidos que lo guardan todo
-703|ordenadores que se encienden a ratos
+702|computadoras siempre encendidas que lo guardan todo
+703|computadoras que se encienden a ratos
 704|cuentas de navegador guardadas por la semilla
-705|Más ordenadores siempre encendidos
+705|Más computadoras siempre encendidas
 706|«Siempre encendido» significa que respondió casi todas las horas de los últimos 7 días. Con {goal}, de personas distintas, los datos siguen disponibles aunque algunos se apaguen.
 707|{n} de {need}
-708|ordenadores siempre encendidos
+708|computadoras siempre encendidas
 709|Más adelante · sin prisa
 710|Funcionar sin la semilla
 711|La semilla seguirá encendida mucho tiempo. La app ya puede funcionar sin ella; aquí se ve cuánto falta para que la red no la necesite.
 712|Copias
-713|Cada ordenador que lo guardaba todo guarda ahora una parte, calculada para que cada dato tenga más de 20 copias. Los espacios y chats privados solo están en los dispositivos de sus miembros.
-714|Por ahora, cada ordenador que lo guarda todo tiene una copia completa. Cuando haya unos {n}, cada uno guardará una parte. Los espacios y chats privados solo están en los dispositivos de sus miembros.
+713|Cada computadora que lo guardaba todo guarda ahora una parte, calculada para que cada dato tenga más de 20 copias. Los espacios y chats privados solo están en los dispositivos de sus miembros.
+714|Por ahora, cada computadora que lo guarda todo tiene una copia completa. Cuando haya unas {n}, cada una guardará una parte. Los espacios y chats privados solo están en los dispositivos de sus miembros.
 715|Servidores accesibles
-716|un ordenador
-717|De momento solo los servidores incluidos. Un ordenador puede ofrecer uno desde la pestaña Ayudar.
+716|una computadora
+717|De momento solo los servidores incluidos. Una computadora puede ofrecer uno desde la pestaña Ayudar.
 718|Confirmar
 719|Conservar
 720|Proponer edición

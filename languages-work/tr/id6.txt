@@ -1,0 +1,460 @@
+2303|Tentang usulan privat
+2304|Usulan privat tidak bisa memakai apa yang dimiliki jaringan
+2305|Hanya {community} yang bisa melihatnya. Usulan ini bisa berkembang jadi jenis apa pun, termasuk proyek produktif. Selama masih privat, usulan ini tidak bisa memakai alat produksi publik jaringan atau milik bersama, supaya tidak ada kelompok privat yang menguasai apa yang dimiliki semua orang.
+2306|Untuk memakainya nanti, jadikan publik lewat Edit. Usulan publik tidak bisa jadi privat lagi.
+2307|Privat untuk {community}
+2308|Tidak bisa memakai alat produksi publik jaringan. Jadikan publik lewat ⋯ › Usulkan edit.
+2309|# obrolan-proyek
+2310|Obrolan acara
+2311|Edit acara
+2312|Tab detail acara
+2313|Tab detail proyek
+2314|Keluar dari {title}?
+2315|Ini privat, jadi kamu butuh undangan baru untuk kembali.
+2316|Kamu bisa bergabung lagi kapan saja.
+2317|Sudah gabung · keluar?
+2318|Jadikan publik?
+2319|Siapa saja akan bisa menemukan, membaca, dan bergabung: detail, rencana, kabar, riwayat, dan obrolannya. Setelah itu usulan ini bisa memakai alat produksi publik jaringan dan milik bersama. Anggota memberi suara seperti untuk edit lainnya (66%). Usulan publik tidak akan pernah bisa jadi privat lagi.
+2320|Usulkan jadi publik
+2321|Lihat sampul
+2322|Menambahkan kanal atau komunitas publik menjadikannya publik saat pemungutan suara lolos. Setelah itu usulan ini bisa memakai alat produksi publik jaringan. Usulan publik tidak bisa kembali jadi privat.
+2323|Hanya kanal dan komunitas publik: ruang publik tetap publik.
+2324|Tidak ada yang berubah.
+2325|Pemungutan suara tautan dengan proyek itu sudah terbuka.
+2326|Sudah ada tautan aktif di antara keduanya.
+2327|Sebuah proyek
+2328|Postingan tidak bisa dibuat.
+2329|Postingan baru
+2330|Postingan adalah catatan publik singkat di feed pribadimu.
+2331|Terbitkan postingan
+2332|Apa yang kamu pikirkan?
+2333|Foto untuk postingan ini
+2334|Publik · feed-mu
+2335|Mulai percakapan
+2336|Judul utas
+2337|Postingan pembuka
+2338|Tag utama
+2339|Buat utas
+2340|Utas adalah diskusi yang bisa diikuti dan dibalas orang. Beri tag kanal atau komunitas supaya tampil di tempat topik itu sudah dibahas.
+2341|Terbitkan utas
+2342|Tambahkan satu tag kanal atau komunitas utama.
+2343|Komentar
+2344|Postingan ini sudah dihapus.
+2345|Utas ini sudah dihapus.
+2346|Hapus postingan ini?
+2347|Hapus utas ini?
+2348|Ini akan hilang dari semua feed dan profilmu, beserta foto dan komentarnya. Tindakan ini tidak bisa dibatalkan.
+2349|Hapus komentar ini?
+2350|Komentar dihapus untuk semua orang. Balasannya tetap ada, di bawah “Komentar dihapus”.
+2351|Terlama dulu
+2352|Terbaru dulu
+2353|Suara terbanyak
+2354|Bagikan utas
+2355|Bagikan postingan
+2356|Urutkan komentar
+2357|Teks
+2358|Edit postingan
+2359|Edit utas
+2360|Ubah kata-katanya, hapus foto, atau tambahkan lagi. Ini akan tampil sebagai diedit.
+2361|Simpan perubahan
+2362|Komentar ini sudah tidak ada.
+2363|Balasan
+2364|Diedit
+2365|postingan
+2366|Hapus postingan
+2367|Postingan {name}
+2368|utas
+2369|Hapus utas
+2370|Dibuat oleh
+2371|Konfirmasi: {what}
+2372|Sudah sampai? {what}
+2373|Ditambahkan oleh {name}
+2374|seorang anggota
+2375|pakai sebelum {when}
+2376|Anggota mengonfirmasi bahwa ini sudah sampai dari {name}. Setelah itu masuk stok di sini, dibagikan lewat {method}.
+2377|Anggota mengonfirmasi bahwa ini sudah dibuat. Setelah itu masuk stok sebagai barang sendiri, dengan daftarnya sendiri.
+2378|Bagaimana cara mengantarnya?
+2379|Kami yang mengantar
+2380|Rencanakan kegiatan pengantaran. Siapa pun yang mengambil perannya yang membawanya.
+2381|Minta layanan pengantaran
+2382|Cari layanan pengantaran dan minta penjemputan dari halamannya.
+2383|Sampai {name} menyatakan barangnya tiba, barang ini tetap di sini sebagai “Dalam perjalanan”, di kedua proyek. Tidak ada yang kedaluwarsa: anggota kedua proyek bisa menanyakannya di obrolan.
+2384|{name} mengonfirmasi barangnya sudah sampai.
+2385|Seorang anggota menandainya sudah tidak layak setelah tanggal pakainya lewat.
+2386|Anggota tidak mengonfirmasinya.
+2387|Usulkan
+2388|Dibuat untuk dibagikan
+2389|Tunjukkan apa yang dibuat. Opsional.
+2390|Apa
+2391|Kotak sayur
+2392|kotak, kg, stoples
+2393|Pakai sebelum (opsional)
+2394|Pilih satu
+2395|Tujuan
+2396|Cari proyek, misalnya gudang
+2397|Layanan pengantaran
+2398|Anggota memberi suara untuk ini, termasuk proyek dan pengantarannya. Setelah itu rencanakan pengantaran, atau minta layanan pengantaran.
+2399|Anggota memberi suara untuk mengonfirmasinya. Setelah dikonfirmasi, ini masuk stok sebagai barang sendiri, bertanggal hari ini, dengan daftarnya sendiri.
+2400|Setiap orang meminjam
+2401|Setiap orang mendapat
+2402|1 sampai seluruh jumlahnya.
+2403|Saat seseorang mendapatkannya
+2404|Jadi miliknya
+2405|Dipinjam, kembali lagi
+2406|Untuk alat, sepeda, dan barang tahan lama lainnya: meja pembagian menerimanya kembali.
+2407|Untuk makanan dan barang lain yang habis dipakai.
+2408|Dipegang secara hukum oleh
+2409|Belum ada lembaga pemegang
+2410|Yang dibuat
+2411|{item} tambahan
+2412|{n} di daftar
+2413|Sesuatu yang baru
+2414|Ini memulai daftarnya sendiri.
+2415|{n} orang yang masih menunggu {item} pindah ke daftar ini setelah stoknya habis, dengan urutan yang sama.
+2416|Siapa pun yang masih menunggu {item} saat stoknya habis pindah ke daftar ini.
+2417|Kamu dicentang sudah menerima satu. Kalau belum, ini membuatmu tetap di daftar.
+2418|{name} mencentang dirinya sendiri. Kalau ternyata tidak mengambil, ini membuatnya tetap di daftar.
+2419|masing-masing {n}
+2420|Ambil sesuai kebutuhanmu, atas dasar saling percaya
+2421|Pembagian sedang berlangsung: {title}
+2422|Pembagian berikutnya: {title}, {when}
+2423|Pembagian terakhir: {title}, {when}
+2424|Belum ada pembagian yang direncanakan. Rencanakan satu di sebuah langkah rencana distribusi.
+2425|Tanpa daftar dan tanpa undian. Pinjam, kembalikan setelah selesai, dan beri tahu kalau ada yang rusak.
+2426|Tanpa daftar dan tanpa undian. Ambil sesuai kebutuhanmu dan sisakan untuk yang lain.
+2427|di daftar
+2428|tersisa
+2429|per orang
+2430|Kamu mengambil peran di pembagian ini: centang orang saat mereka menerimanya.
+2431|Keluar dari daftar ini
+2432|Aku mau satu
+2433|Kamu tetap di daftar sampai menerima satu. Undian dihitung dari semua yang terdaftar, jadi aplikasi anggota mana pun menghasilkan hasil yang sama dan tidak ada yang bisa memilih pemenangnya.
+2434|Kamu tetap di daftar sampai menerima satu di sebuah pembagian.
+2435|Berapa banyak yang kamu ambil?
+2436|Berapa banyak yang diambil {name}?
+2437|Keluar dari daftar?
+2438|Kamu akan kehilangan urutanmu. Kamu bisa mendaftar lagi nanti, di urutan paling belakang.
+2439|Keluar dari daftar
+2440|Nyatakan ini tidak terjadi?
+2441|Sanggah
+2442|Tambahkan yang dibuat
+2443|Kamu ada di daftar
+2444|Ambil sesuai kebutuhanmu
+2445#{n} barang lagi
+2446|disanggah
+2447|sudah mengembalikan
+2448|meminjam {n}
+2449|mengambil {n}
+2450|sudah menerima
+2451|tidak kebagian terakhir kali · duluan
+2452|datang belakangan · kalau ada sisa
+2453|menunggu
+2454|mendapat {n}
+2455|mendapat satu
+2456|Terima kembali
+2457|Urungkan
+2458|Tarik sanggahan
+2459|dan {n} lagi
+2460|Kamu mengambil {n}. Masuk daftar lagi untuk pembagian berikutnya.
+2461|Kamu sudah menerima satu. Masuk daftar lagi untuk yang berikutnya.
+2462|Centang itu disanggah, jadi kamu tetap di daftar.
+2463|Undian dilakukan saat pembagian dimulai. Semua orang yang ada di daftar saat itu diikutkan.
+2464|Ada satu untukmu di pembagian ini.
+2465|Kamu mendaftar setelah pembagian dimulai: kamu mendapat bagian kalau ada sisa.
+2466|Kamu mendaftar setelah pembagian dimulai: masih ada {n} yang bisa diambil.
+2467|Kamu mendaftar setelah pembagian dimulai. Belum ada sisa.
+2468|Belum kali ini. Kamu tetap di daftar untuk pembagian berikutnya.
+2469|Kamu nomor {n} di daftar.
+2470|Aku sudah menerima satu
+2471|Akan datang
+2472|{n} dalam perjalanan
+2473|Cara membagikannya di sini
+2474|Sudah sampai
+2475|Rencana distribusi proyek ini butuh cara selain pengantaran untuk bisa menerimanya.
+2476|Kiriman tetap di sini sampai anggota memberi suara bahwa barangnya tiba, supaya kedua proyek bisa melihat apa yang kurang. Setelah itu barangnya masuk stok proyek ini, dibagikan dengan cara yang kamu pilih.
+2477|Hasil
+2478|Pembagian berikutnya {when}
+2479|Pembagian berikutnya belum direncanakan
+2480|Belum ada hasil. Tambahkan yang dibuat dari menu +; anggota mengonfirmasinya.
+2481|{item} sudah lewat tanggal pakainya.
+2482|Masih layak? Seorang anggota memeriksanya.
+2483|Masih layak
+2484|Tandai tidak layak
+2485|Setiap hasil adalah barang sendiri. Ketuk satu untuk melihat daftarnya.
+2486|⚑ Lewat tanggal pakai
+2487|Dalam perjalanan
+2488|Tidak layak
+2489|Sudah habis dibagikan
+2490|Di daftar
+2491|Tersisa maksimal {n} untuknya.
+2492|Filter feed
+2493|Tampilkan di {place}
+2494|Saring feed publik
+2495|Urutan
+2496|Urutkan feed publik menurut
+2497|Rentang waktu feed publik
+2498|Tampilkan hasil
+2499|Wilayah
+2500|Hanya yang diikuti
+2501|Diikuti + populer
+2502|Pilih cakupan feed publik
+2503|Dekat
+2504|Pilih tempat untuk melihat apa yang ada di dekatnya
+2505|Pilih audiens pribadi
+2506|Feed tidak bisa dimuat
+2507|Pilih tempat atau pakai lokasimu untuk melihat apa yang ada di dekatnya.
+2508|Tidak ada yang cocok dengan filter ini
+2509|Coba waktu yang lebih panjang atau jenis lain.
+2510|Hapus filter
+2511|Tidak ada hasil untuk “{query}”
+2512|Periksa ejaannya atau coba lebih sedikit kata.
+2513|Berandamu masih sepi
+2514|Gabung ke kanal atau ikuti orang untuk mengisinya.
+2515|Cari kanal
+2516|Belum ada apa-apa di dekat sini
+2517|Coba jarak yang lebih jauh, atau mulai sesuatu di sekitarmu.
+2518|Ubah jarak
+2519|Mulai proyek, acara, atau utas dan itu akan tampil di sini.
+2520|Mulai utas
+2521|Publik saja
+2522|Tampilkan di profil {name}
+2523|Tampilkan di profil ini
+2524|Terbaru
+2525|Teratas
+2526|Terlama
+2527|Saat {name} berkomentar, komentarnya tampil di sini.
+2528|Saat {name} memposting atau memulai sesuatu, itu tampil di sini.
+2529|Saat orang ini berkomentar, komentarnya tampil di sini.
+2530|Saat orang ini memposting atau memulai sesuatu, itu tampil di sini.
+2531|postingan atau proyek
+2532|postingan
+2533|komentar
+2534|proyek
+2535|Belum ada {noun}
+2536|Yang kamu bagikan tampil di sini.
+2537|Filter profil
+2538|Profil ini tidak bisa dimuat
+2539|Tidak ada apa-apa dalam rentang waktu ini
+2540|Coba waktu yang lebih panjang.
+2541|Tampilkan sepanjang waktu
+2542|Urutkan
+2543|Urutkan feed profil
+2544|Rentang waktu profil
+2545|Siapa yang bisa melihat
+2546|Mencari
+2547|Hapus tempat
+2548|Radius wilayah
+2549|Terdekat
+2550|Paling cepat
+2551|Sertakan acara online
+2552|Permintaan baru
+2553|Permintaan mengajak orang mengambil peran untuk kebutuhan tertentu, dengan waktu dan tempat.
+2554|Terbitkan permintaan
+2555|misalnya Butuh tumpangan ke stasiun
+2556|Jelaskan bantuan sekali waktu yang dibutuhkan.
+2557|Ke mana orang harus datang, atau bahwa ini berlangsung online.
+2558|Waktu selesai
+2559|Waktu {zone}. Setiap orang melihatnya dalam zona waktunya sendiri.
+2560|Belum ada
+2561|Tab detail permintaan
+2562|permintaan
+2563|Diminta oleh
+2564|Obrolan permintaan
+2565|Kamu membantu
+2566|Sudah lewat
+2567|Sudah lewat · {date}
+2568|{n} dari {total} terisi
+2569|butuh {n}
+2570|belum ada siapa-siapa
+2571|Bagikan permintaan
+2572|Peran {n}
+2573|Nama peran
+2574|Peran, misalnya Pengemudi
+2575|Detail peran
+2576|Apa yang dilakukan orang ini
+2577|Berapa orang
+2578|Kurangi satu
+2579|Orang yang dibutuhkan
+2580|Tambah satu
+2581|+ Tambah peran
+2582|Kamu butuh bantuan apa?
+2583|Di mana?
+2584|Kapan kamu butuh bantuan?
+2585|Cakupan
+2586|Siapa yang kamu butuhkan?
+2587|Pilih tatap muka atau online
+2588|Tambahkan lokasi
+2589|Judul permintaan wajib diisi.
+2590|Deskripsi wajib diisi.
+2591|Pilih lokasi tatap muka atau online sebelum menerbitkan.
+2592|Lokasi wajib diisi.
+2593|Kapan kamu butuh bantuan wajib diisi.
+2594|Waktu selesai wajib diisi.
+2595|Waktu selesai harus setelah waktu mulai.
+2596|Pilih minimal satu tag kanal atau komunitas.
+2597|Tambahkan minimal satu peran (misalnya, Pengemudi).
+2598|diundang olehmu, {when}
+2599|diundang oleh {name}, {when}
+2600|Jadikan penyelenggara
+2601|Anggota atau yang diundang
+2602|Belum bergabung
+2603|Tidak ada yang ditunggu: semua yang diundang sudah bergabung.
+2604|Penyelenggara
+2605|Belum ada orang lain yang bergabung.
+2606|Kode
+2607|Tata kelola perangkat lunak
+2608|Alat pull request muncul di sini setelah rencana perangkat lunak yang unggul disetujui untuk proyek ini.
+2609|Belum ada kegiatan yang dijadwalkan.
+2610|Belum ada sesi. Ketuk hari yang ditandai untuk menambahkan yang berikutnya.
+2611|Belum ada kegiatan yang dijadwalkan. Ketuk hari rencana yang ditandai untuk menambahkan kegiatan pertama.
+2612|Ditutup
+2613|Acara ini sudah selesai
+2614|Proyek ini sudah selesai
+2615|lolos {yes} banding {no}
+2616|orang ikut serta
+2617|keputusan
+2618|kabar
+2619|Tempat kerjanya berlanjut
+2620|Usulan barunya
+2621|Sudah diubah
+2622|Mulai usulan baru
+2623|Aktivitas sebelumnya
+2624|Kegiatan dan perannya
+2625#{n} pemungutan suara di Riwayat
+2626|Gabung dulu ke {name}?
+2627|proyek ini
+2628|Hanya anggota yang mengambil peran. Kamu bisa keluar kapan saja.
+2629|Gabung dan ambil peran
+2630|Sesi yang lalu
+2631|Penyelenggara memutuskan; anggota diberi tahu.
+2632|Anggota memberi suara. Mengusulkan dihitung sebagai Ya darimu.
+2633|Pemungutan suara tahap sudah terbuka. Beri suara dulu di Suara tertunda.
+2634|Terbuka setelah proyek ini mendapat sinyal Dukung.
+2635|Tutup acara
+2636|Mengakhiri acara dan menyimpan catatannya.
+2637|Mengakhiri pekerjaan di sini. Anggota memberi suara.
+2638|Anggota memberi suara untuk lanjut. Mengusulkan dihitung sebagai Ya darimu.
+2639|Menutup ini dan melanjutkan pekerjaannya sebagai usulan baru dengan judul, tempat, dan tag yang sama. Anggota memberi suara.
+2640|Kembali dan perbaiki rencananya.
+2641|Anggota memberi suara untuk kembali dan memperbaiki rencananya.
+2642|Ganti repositori
+2643|Anggota memberi suara untuk memindahkan proyek ke repositori lain.
+2644|Berikan atau cabut hak penggabungan
+2645|Anggota memberi suara siapa yang bisa menggabungkan pull request yang disetujui.
+2646|Maju terbuka setelah proyek ini mendapat sinyal Dukung.
+2647|Tambahkan rencana
+2648|Ini sebaiknya jadi apa?
+2649|Jenis rencana
+2650|Belum ada rencana
+2651|Tambahkan rencana saat kamu siap mengusulkan bagaimana ini berjalan.
+2652|Tambah rencana
+2653|Belum ada nilai
+2654|Tambahkan nilai pertama yang menjadi ukuran untuk tahap ini.
+2655|Tambah usulan nilai
+2656|Pemimpin layanan
+2657|Produksi
+2658|Operasional
+2659|Distribusi
+2660|Sesuatu yang sudah dibuat dan siap dibagikan. Anggota mengonfirmasinya.
+2661|Usulkan perubahan kode untuk diputuskan anggota lewat suara.
+2662|Kartu tidak bisa digambar.
+2663|Kartu tidak bisa disimpan. Coba lagi.
+2664|Unduh kartu QR
+2665|{format} untuk {title}
+2666|Menggambar kartu…
+2667|Format
+2668|Bentuk
+2669|Bulat
+2670|Kotak
+2671|Latar belakang
+2672|Putih
+2673|Unduh sebagai SVG saja
+2674|Unduh {file}
+2675|Pindai untuk melihat dan bergabung
+2676|Dukung, ajukan pertanyaan, dan bantu rencanakan. Gratis, dan dijalankan oleh anggotanya.
+2677|Pindai untuk gabung
+2678|Postingan kotak
+2679|PNG · 1080 × 1080
+2680|Story
+2681|PNG · 1080 × 1920
+2682|Stiker
+2683|PDF · bulat atau kotak
+2684|Selebaran A6
+2685|PDF · empat di A4
+2686|Kode QR saja
+2687|PNG · atau SVG
+2688|QR dengan judul
+2689|PNG · untuk presentasi, menu
+2690|Tidak bisa membuat gambar.
+2691|Aktifkan atau nonaktifkan permintaan, dan ubah cara orang meminta layanan ini.
+2692|Minta sesuatu kepada anggota; siapa pun yang merencanakannya memulai obrolan denganmu.
+2693|Minta layanan
+2694|Setiap anggota layanan melihat permintaanmu; siapa pun yang merencanakannya memulai obrolan denganmu.
+2695|Mulai dari waktu tersedia yang dipilih lalu tambahkan detailnya.
+2696|Jelaskan yang kamu butuhkan supaya mereka bisa meninjau permintaan dan membalas.
+2697|Judul permintaan
+2698|+ Tambah waktu yang diinginkan (opsional)
+2699|Kamu butuh bantuan apa? (wajib)
+2700|Apa yang kamu butuhkan, dan apa yang perlu mereka ketahui? (wajib)
+2701|Sedang tidak menerima permintaan
+2702|Anggota bisa mengaktifkan permintaan di Pengaturan permintaan.
+2703|Belum ada permintaan
+2704|Kamu belum meminta apa pun
+2705|Saat seseorang meminta bantuan layanan ini, permintaannya tampil di sini.
+2706|Rencanakan permintaan
+2707|Batalkan permintaan
+2708|Buka percakapan
+2709|Setiap pemungutan suara berjalan sendiri dan berlaku otomatis begitu mencapai persetujuan 66% dan jumlah suara yang dibutuhkan.
+2710|Pengaturan ini langsung berlaku karena pembuat proyek adalah satu-satunya orang yang menjalankan layanan ini.
+2711|Aktifkan permintaan
+2712|Mode permintaan
+2713|Hanya slot terjadwal
+2714|Hanya permintaan lewat pesan
+2715|Slot terjadwal dan permintaan lewat pesan
+2716|Izinkan permintaan lewat pesan saat tidak ada slot
+2717|Izinkan permintaan di luar jadwal
+2718|Slot terjadwal dimulai dari waktu yang tercantum. Permintaan lewat pesan memungkinkan orang menulis tanpa memilih slot yang tercantum.
+2719|Permintaan di luar jadwal bisa meminta waktu yang belum tercantum.
+2720|Pilih pengaturan permintaan yang berbeda sebelum menambahkan alasan atau memulai pemungutan suara.
+2721|Jelaskan kenapa alur permintaan perlu diubah sekarang.
+2722|Pilih pengaturan permintaan yang berbeda untuk membuka kolom alasan.
+2723|Mulai pemungutan suara
+2724|Simpan pengaturan
+2725|Tambahkan judul dan detail sebelum mengirim permintaan.
+2726|Isi waktu mulai dan selesai, atau kosongkan keduanya.
+2727|Salin sendiri isinya dari kolom di bawah.
+2728|Tautan undangan
+2729|Tautan undangan: {name}
+2730|Tautan undangan disalin.
+2731|Kode undangan
+2732|Kode undangan: {name}
+2733|Kode undangan disalin.
+2734|Undang dengan nama pengguna
+2735|Cari dengan nama pengguna dan kirim undangan langsung.
+2736|Gabung dengan undangan
+2737|Tempelkan tautan atau kode undangan dari anggota komunitas.
+2738|Kode atau tautan undangan untuk {name}
+2739|Tempel tautan atau kode undangan
+2740|Nama kanal
+2741|Nama komunitas
+2742|Alamat kanal
+2743|Alamat komunitas
+2744|Buat kanal
+2745|Buat komunitas
+2746|Kanal adalah tempat untuk satu topik. Kanal mengumpulkan utas dan aktivitas proyek yang terkait tanpa menentukan siapa yang menjadi satu kelompok.
+2747|Komunitas adalah ruang sosial yang menghubungkan orang dengan proyek dan diskusi, tanpa memaksa semua topik masuk ke satu kanal.
+2748|Huruf kecil, dengan tanda hubung. Ini alamatnya.
+2749|Alamatnya:
+2750|Keterbukaan
+2751|Siapa yang memutuskan
+2752|Kolaboratif: semua anggota memberi suara untuk perubahan
+2753|Dikendalikan penyelenggara: kamu dan penyelenggara pilihanmu
+2754|Penyelenggara langsung mengedit pengaturan dan mengeluarkan anggota. Ini tidak bisa diubah nanti.
+2755|Anggota memberi suara untuk deskripsi, gambar, dan sampul, serta untuk mengeluarkan anggota. Ini tidak bisa diubah nanti.
+2756|Diusulkan
+2757|{yes} ya · {no} tidak · butuh {needed} suara, {percent}% ya · oleh {name}
+2758|penyelenggara memutuskan
+2759|Seluruh jaringan
+2760|Tidak ada yang aktif dalam 7 hari terakhir
+2761|{n} aktif dalam 7 hari terakhir
+2762|Gabung ke {name} dengan undangan

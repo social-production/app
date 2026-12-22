@@ -1,0 +1,460 @@
+921#{n} place restante||{n} places restantes
+922|{n} y vont
+923|De {from} à {to}
+924|Participant·es
+925|Que se passe-t-il, et quand ?
+926|Où ?
+927|De qui a-t-on besoin ?
+928|Vérifier et créer
+929|Lieu de l’événement
+930|Lieu du plan
+931|Lieu du projet
+932|Plan de production
+933|Plan de distribution
+934|Choisissez des heures de début et de fin valides.
+935|La fin doit être après le début.
+936|Le début doit être dans le futur.
+937|Personne d’éligible n’est encore inscrit de ce côté.
+938|{n}/{total} réalisées
+939|{n} non réalisées
+940|{n} en attente
+941|Marquée non réalisée : personne ne s’est inscrit
+942|Réalisation à confirmer
+943|Pas assez de monde
+944|Personne ne s’est inscrit
+945|N’a pas eu lieu
+946|Réalisation partagée
+947|Activité prévue par soi-même
+948|Cette activité a été ajoutée directement au calendrier du projet.
+949|Activité confirmée
+950|Assez de personnes étaient inscrites avant la fin de cette activité.
+951|Activité prévue
+952|Cette activité liée à une demande s’est terminée sans avoir réuni assez de monde.
+953|il y a {n} min
+954|il y a {n} h
+955|il y a {n} j
+956|Ajout : {title}.
+957|On vous propose pour : {role}
+958|On vous propose le rôle {role} pour {title}.
+959|Proposition de rôle refusée : {role}
+960|La personne que vous avez proposée a refusé ce rôle.
+961|{name} a pris le rôle « {role} » dans {title}.
+962|Quelqu’un
+963|inscriptions : {n}
+964|inscriptions : {n} · il en faut {needed}
+965|{yes} oui / {no} non
+966|Passer à la phase {phase} ?
+967|Demande d’actualité
+968|Demande de modification
+969|Vote sur un lien
+970|Rompre le lien
+971|Évaluer et approuver ce plan
+972|Approuver « {title} » ?
+973|Votre inscription est faite
+974|Neutre
+975|Passer à la phase {phase}
+976|Vous avez voté {choice}
+977|Non adopté
+978|Encore en cours
+979|Vous avez participé
+980|Vous n’avez pas participé
+981|Demain
+982|Une vraie personne, un compte
+983|Les comptes qui se comportent comme des bots sont marqués par les membres et perdent leur vote jusqu’à un examen.
+984|Traiter les gens correctement
+985|Pas de menaces, pas de harcèlement. Tout le monde peut signaler une publication, et les membres votent pour savoir si elle reste.
+986|Ce qui est public est public, et ça dure
+987|Les publications, les votes et les espaces sont copiés sur les appareils de nombreuses personnes et ne peuvent pas être entièrement supprimés. Les conversations privées restent chez leurs membres.
+988|Votre phrase de récupération est votre compte
+989|Personne ne peut la réinitialiser pour vous, pas même les gens qui gèrent le nœud de départ. Gardez-la en lieu sûr.
+990|Vous pouvez partir
+991|Désactivez votre compte à tout moment ; votre nom n’apparaît plus et personne ne peut agir à votre place.
+992|Tous les états
+993|Libre maintenant
+994|En panne ?
+995|Pas disponible
+996|Emprunter aux communs
+997|Approuver une cagnotte
+998|Augmenter une cagnotte
+999|Utiliser le surplus d’une cagnotte
+1000|Confirmer un achat
+1001|Confirmer une remise
+1002|Accepter un don
+1003|Enregistrer un dommage
+1004|Sortir un bien du registre
+1005|Clore un prêt en retard
+1006|Transmettre sa gestion
+1007|Le confier à un autre organisme détenteur
+1008|Si c’est adopté, et si l’autre groupe est d’accord, le bien vous est réservé.
+1009|Si c’est adopté, la cagnotte s’ouvre aux dons.
+1010|Si c’est adopté, l’objectif de la cagnotte augmente.
+1011|Si c’est adopté, le reste de la cagnotte est transféré.
+1012|Si c’est adopté, le bien entre au registre.
+1013|Si c’est adopté, la remise est enregistrée.
+1014|Si c’est adopté, le don entre au registre.
+1015|Si c’est adopté, le dommage est enregistré. Personne n’est pénalisé.
+1016|Si c’est adopté, le bien sort du registre.
+1017|Si c’est adopté, le prêt est clos comme perdu et son signalement de retard disparaît. Personne n’est pénalisé.
+1018|Si c’est adopté, un autre groupe le gère.
+1019|Si c’est adopté, un autre organisme détenteur le détient.
+1020|Décision sur un bien
+1021|Si c’est adopté, le registre des biens change.
+1022|On vient le chercher
+1023|Livraison
+1024|Lancer une cagnotte
+1025|Sorti du registre
+1026|Pas encore là
+1027|{n} ici
+1028|Ici
+1029|Libre
+1030|Réservé
+1031|Vote en cours
+1032|Collecte
+1033|Achat
+1034|Vérifier le reçu
+1035|Remboursé
+1036|Pas d’accord
+1037|Sursis
+1038#{n} jour||{n} jours
+1039|A les votes
+1040|Pas encore de votes
+1041|Siège obtenu tout de suite
+1042|Siège obtenu au prochain décompte
+1043|{yes} oui sur {n}
+1044#il manque {n} vote||il manque {n} votes
+1045|Des membres ont demandé un examen de bot pour votre compte
+1046|Les gens votent pour dire si ce compte appartient à une vraie personne. Vous pouvez continuer à publier pendant l’examen.
+1047|Un examen a conclu que ce compte est un bot
+1048|Le compte est maintenant en lecture seule. Vous pouvez demander un seul réexamen à partir du {from}.
+1049|L’examen de bot a donné raison à votre compte
+1050|Les membres sont d’accord : ce compte appartient à une vraie personne.
+1051|{name}, est-ce une vraie personne ?
+1052|{name} fait l’objet d’un examen de bot, et vous avez un espace en commun. Si vous connaissez cette personne, votez Vraie personne ou Bot sur son profil.
+1053|Un examen de bot est ouvert : {name}
+1054|Trois membres à part entière ont marqué {name}. Tout le monde peut donc voter Vraie personne ou Bot sur son profil pendant 7 jours au plus.
+1055|L’examen a conclu que {name} est un bot
+1056|{name} est maintenant en lecture seule, et ses votes ne comptent plus.
+1057|L’examen a donné raison à {name}
+1058|Les membres sont d’accord : {name} est une vraie personne. Ses marques de bot ont été effacées.
+1059|Connexion…
+1060|Ça sonne…
+1061|Appel vocal entrant
+1062|Pas disponible pour le moment
+1063|Déjà en appel
+1064|Appel terminé
+1065|Cette actualité a été publiée.
+1066|Ce membre a été retiré.
+1067|Les réglages des demandes ont changé.
+1068|Ce changement a été appliqué.
+1069|Passage de « {from} » à « {to} ».
+1070|Retour de « {from} » à « {to} ».
+1071|Ceci a été clos et son travail a continué dans une nouvelle proposition.
+1072|Les changements proposés ont été faits.
+1073|Toujours en phase « {from} » : le passage à « {to} » n’a pas été adopté.
+1074|Toujours en phase « {from} » : le retour en arrière n’a pas été adopté.
+1075|Ceci n’a pas été adopté, rien n’a donc changé.
+1076|Rien n’a changé : seuls les votes des membres à part entière comptent, et il n’y en avait pas assez.
+1077|Position actuelle
+1078|Votre navigateur bloque la localisation pour ce site. Autorisez-la dans les réglages du site ou cherchez un lieu.
+1079|Trouver votre position a pris trop de temps. Réessayez ou cherchez un lieu.
+1080|Ce navigateur ne peut pas partager votre position. Cherchez plutôt un lieu.
+1081|La localisation est désactivée sur cet appareil. Activez-la dans les réglages ou cherchez un lieu.
+1082|Impossible de trouver votre position. Cherchez plutôt un lieu.
+1083|Votre application de cartes
+1084|Premier arrivé, premier servi
+1085|Chaque distribution suit la liste d’un article dans l’ordre d’inscription.
+1086|Tirage au sort
+1087|Quand une distribution commence, un tirage au sort que chacun peut vérifier désigne qui reçoit ce qui est en stock. Les personnes arrivées après prennent ce qui reste, s’il en reste.
+1088|Parts égales
+1089|Toutes les personnes inscrites sur la liste d’un article quand une distribution commence se le partagent. Les personnes arrivées après prennent ce qui reste, s’il en reste.
+1090|Communs en libre accès
+1091|Pas de liste : prenez ce qu’il vous faut, en confiance. Un garde-manger, une bibliothèque, une grainothèque.
+1092|Livrer à d’autres projets
+1093|Chaque lot indique le projet auquel il est destiné, un entrepôt par exemple, qui le partage selon ses propres modes.
+1094|Comment peut-on le partager ?
+1095|Cochez tout ce qui convient. Pas de quantités ici : pendant la phase Activité, la personne qui fabrique quelque chose l’ajoute depuis le menu +, choisit l’un de ces modes, et les membres le confirment.
+1096|Aucun mode
+1097|environ {n}
+1098|L’essentiel
+1099|Que se passe-t-il ?
+1100|Pour qui ?
+1101|Étiquettes
+1102|Où les gens doivent-ils le trouver ?
+1103|Où cela se passe-t-il ?
+1104|Aperçu
+1105|Vérifier et publier
+1106|Qui peut le trouver ?
+1107|Qui est invité ?
+1108|Qui l’organise ?
+1109|C’est quand, et que se passe-t-il ?
+1110|Ajoutez un titre au plan.
+1111|Ajoutez une description au plan.
+1112|Ajoutez un lieu au plan de l’événement.
+1113|Choisissez la date de l’événement.
+1114|Choisissez la date de début et la date de fin.
+1115|Choisissez une heure de début.
+1116|Choisissez une heure de fin.
+1117|Un plan d’événement ne peut pas commencer dans le passé.
+1118|La fin doit être après le début de l’événement.
+1119|Complétez chaque étape commencée.
+1120|Ajoutez au moins une étape avec un titre et des détails.
+1121|Choisissez une date.
+1122|Choisissez une date de début et une date de fin.
+1123|Choisissez une heure de début et une heure de fin.
+1124|La fin doit être après le début.
+1125|Projets
+1126|Événements
+1127|Rencontres
+1128|Discussions
+1129|Publications
+1130|Tendances
+1131|Plus récents
+1132|Depuis toujours
+1133|Vous avez vu un bug ou vous avez une idée ? Ajoutez-la ici pour que tout le monde vote.
+1134|Aucun bug signalé pour l’instant
+1135|Pas encore de suggestions
+1136|Pas encore d’avis
+1137|Si c’est adopté, cette actualité est publiée.
+1138|Si c’est adopté, ce membre est retiré.
+1139|Si c’est adopté, les réglages des demandes changent.
+1140|Si c’est adopté, ce changement est appliqué.
+1141|Si c’est adopté, passage de « {from} » à « {to} ».
+1142|Si c’est adopté, ceci est clos et son travail continue dans une nouvelle proposition.
+1143|Si c’est adopté, les éléments épinglés changent.
+1144|titre
+1145|description
+1146|lieu
+1147|détails
+1148|Si c’est adopté, ceci change : {list}. Tout le reste demeure tel quel.
+1149|Si c’est adopté, ceci change : {list}. Tout le reste demeure tel quel.
+1150|Demande approuvée des deux côtés
+1151|Les deux côtés votent sur la demande
+1152|Envoyé
+1153|Un membre du groupe qui le garde signe, avec une photo
+1154|Reçu
+1155|Un membre du côté qui emprunte signe, avec une photo
+1156|De retour dans son groupe
+1157|Seul le groupe qui le garde signe un retour
+1158|Utilisez 2 à 32 caractères : des lettres de tout alphabet, des chiffres, des espaces simples, et - _ ' . entre les mots. Commencez et finissez par une lettre ou un chiffre.
+1159|Le nom d’utilisateur est obligatoire
+1160|Le nom d’utilisateur doit avoir de {min} à {max} caractères
+1161|Votre demande
+1162|Heure à définir
+1163|Décision sur une actualité
+1164|Décision sur une modification
+1165|Revenir à la phase {phase}
+1166|Convertir en nouvelle proposition
+1167|Clore le projet
+1168|Il faut {percent} % d’approbation
+1169|Assez de votes oui jusqu’ici
+1170|Il manque {n} oui
+1171#{n} personne n’a pas voté||{n} personnes n’ont pas voté
+1172|{percent} % d’approbation
+1173|Active
+1174|Rejetée
+1175|Déposez votre demande ici
+1176|Tout le réseau vote. Une fois l’organisme approuvé, son projet de gestion des biens s’ouvre en phase Activité.
+1177|Ouvrez un compte bancaire
+1178|À son nom. Reliez un prestataire de paiement pour que l’application confirme chaque don.
+1179|États-Unis
+1180|Northside Commons, Inc.
+1181|Nonprofit corporation, 501(c)(3)
+1182|EIN 12-3456789
+1183|Choisissez une forme juridique
+1184|Une nonprofit corporation (organisation à but non lucratif) dans votre État. Demandez à l’IRS le statut 501(c)(3) (formulaire 1023-EZ si elle est petite) pour que les dons soient déductibles des impôts.
+1185|Mettez l’accord dans ses statuts
+1186|Vos statuts (articles of incorporation) doivent de toute façon contenir une clause de dissolution : reprenez-y l’accord de détention, mot pour mot.
+1187|Enregistrez-le
+1188|Déposez les statuts auprès du Secretary of State de votre État, puis obtenez un EIN auprès de l’IRS.
+1189|À son nom, avec l’EIN. Reliez un prestataire de paiement pour que l’application confirme chaque don.
+1190|Royaume-Uni
+1191|Northside Commons CIO
+1192|Charitable incorporated organisation
+1193|Charity no. 1201234
+1194|Une charitable incorporated organisation (CIO), ou une community interest company (CIC) limitée par garantie, qui comporte un verrouillage légal des actifs (asset lock).
+1195|Mettez l’accord dans ses statuts
+1196|Ajoutez les clauses à la constitution de la CIO ou aux articles de la CIC, à côté du verrouillage des actifs.
+1197|Une CIO auprès de la Charity Commission ; une CIC auprès de Companies House et du CIC Regulator.
+1198|Canada
+1199|Northside Commons
+1200|Organisation à but non lucratif (loi BNL)
+1201|Société n° 1234567-8
+1202|Une organisation à but non lucratif, au niveau fédéral sous la loi BNL ou dans votre province. L’enregistrement comme organisme de bienfaisance auprès de l’ARC est facultatif.
+1203|Mettez l’accord dans ses règlements administratifs
+1204|Incluez les clauses dans les statuts et les règlements administratifs, surtout pour la répartition des biens en cas de dissolution.
+1205|Auprès de Corporations Canada ou du registre de votre province.
+1206|Australie
+1207|Northside Commons Inc.
+1208|Incorporated association
+1209|Une incorporated association dans votre État, ou une company limited by guarantee pour toute l’Australie. L’enregistrement comme organisme caritatif auprès de l’ACNC est facultatif.
+1210|Mettez l’accord dans son règlement
+1211|Ajoutez les clauses à son règlement ou à ses statuts, y compris la destination des actifs en cas de liquidation.
+1212|Auprès de l’autorité de votre État (p. ex. Consumer Affairs Victoria) ou de l’ASIC, puis obtenez un ABN.
+1213|Allemagne
+1214|Gemeingut Werkzeug e.V.
+1215|Eingetragener Verein (e.V.)
+1216|VR 12345
+1217|Une association enregistrée (e.V.), fondée par au moins 7 membres. Demandez au Finanzamt le statut d’utilité publique (Gemeinnützigkeit).
+1218|Mettez l’accord dans sa Satzung
+1219|Ajoutez les clauses aux statuts, y compris la Vermögensbindung en cas de dissolution.
+1220|Au Vereinsregister de votre Amtsgericht local, par l’intermédiaire d’un notaire.
+1221|Les biens sont détenus pour le réseau et jamais vendus, loués ni donnés en garantie.
+1222|Leur usage, leurs prêts, leurs transferts et leurs sorties du registre sont décidés par les votes du réseau dans l’application.
+1223|L’argent d’une cagnotte est dépensé uniquement pour son objet, ou rendu aux personnes qui ont donné.
+1224|Si le soutien est retiré, tous les biens passent à un autre organisme approuvé du même ressort juridique.
+1225|Tout membre du réseau peut faire respecter ces règles.
+1226|On vous invite à un événement : {title}. Acceptez ou refusez dans Invitations.
+1227|On vous invite à rejoindre {title}. Acceptez ou refusez dans Invitations.
+1228|Un navigateur
+1229|{browser} sur {system}
+1230|Lier
+1231|Rompre
+1232|Liens votés
+1233|Communs prêtés
+1234|Communs donnés ou consommés
+1235|Production livrée
+1236|Acheté par une cagnotte
+1237|Les liens relient ceci à des projets, événements et demandes proches.
+1238|En attente que ce projet reçoive la demande.
+1239|Approuvé de ce côté.
+1240|Ce côté ne peut plus approuver la demande.
+1241|En attente d’autres approbations.
+1242|Rupture en cours
+1243|pas décidé
+1244|{name} a dit non
+1245|ce projet a dit non
+1246|Lien terminé
+1247|les deux côtés ont voté
+1248|Vote pour mettre fin au lien
+1249|Pas lié
+1250|Gardé
+1251|Prêté
+1252|En retard
+1253|Rendu
+1254|{n} y vont · encore {more}
+1255|{n}/{total} inscriptions
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+1263|Le {day}
+1264|Quand des membres fixent une séance
+1265|Masqué
+1266|En cours d’examen
+1267|Retiré
+1268|Classé sans suite
+1269|calculé pour un public d’environ {n}
+1270|Suppression à {n} votes exprimés
+1271|{percent} % de oui
+1272|Masquage à {n} votes exprimés
+1273|Masqué à {n} votes exprimés
+1274|Actuellement : {yes} oui · {no} non · {total} au total
+1275|Retiré pour spam
+1276|Retiré pour préjudice grave
+1277|sans inscription
+1278|pour vous
+1279|pour {name}
+1280|À récupérer : {name}
+1281|À récupérer : {name}
+1282|Communs · à récupérer
+1283|À rendre : {name}
+1284|Communs · à rendre
+1285|Communs · en retard
+1286|{n} Go
+1287|{n} sur {of} y vont
+1288#+{n} autre||+{n} autres
+1289|Maintenant
+1290|Votez sur le passage à la phase {phase}.
+1291|Changement de phase du projet effectué
+1292|Le projet est maintenant en phase {phase}.
+1293|A répondu à votre discussion
+1294|A répondu à votre publication
+1295|A répondu à votre événement
+1296|A répondu à votre demande
+1297|A répondu à votre proposition
+1298|Quelqu’un parle de vous.
+1299|A répondu à votre projet
+1300|A répondu à votre commentaire
+1301|{name} parle de vous dans une conversation.
+1302|{name} parle de vous dans {title}.
+1303|Nouvel abonnement
+1304|Demande d’abonnement
+1305|vous suit maintenant.
+1306|demande à vous suivre.
+1307|Demande d’abonnement acceptée
+1308|a accepté votre demande d’abonnement.
+1309|Un lien Stripe commence par https://buy.stripe.com/
+1310|Un lien PayPal commence par https://paypal.me/ ou https://www.paypal.com/
+1311|Un lien de page de paiement commence par https://
+1312|Toutes les informations de paiement réunies doivent tenir en 500 caractères.
+1313|Payer par carte (Stripe)
+1314|Payer avec PayPal
+1315|Payer sur sa page de paiement
+1316|{a} et {b}
+1317|{names} et {more} de plus
+1318|Définissez ce que ce projet doit accomplir et l’importance que les membres accordent à chaque valeur.
+1319|Transformez les valeurs convenues en un plan concret de production ou de fonctionnement.
+1320|Décidez comment ce qui est produit parvient aux personnes qui en ont besoin.
+1321|Préparez le stock, les matériaux et les acquisitions avant de vous lancer.
+1322|Fabriquez ensemble, puis partagez ce qui est fait : prévoyez des séances, enregistrez ce qui a été produit et distribuez-le.
+1323|Confirmez que la réalisation est terminée et prête pour la clôture finale.
+1324|Le projet est arrivé au bout de son parcours et est archivé pour mémoire.
+1325|Définissez comment le service fonctionnera au quotidien.
+1326|Décidez qui peut accéder au service et à quelles conditions.
+1327|Faites vivre le service : tout le monde peut demander de l’aide dans Demandes, et les membres prévoient une séance pour chaque demande.
+1328|Une seule personne propose ce service.
+1329|Ce service personnel est fermé et n’accepte plus de demandes.
+1330|Réunissez les personnes intéressées et nommez les valeurs à servir.
+1331|Le plan en tête décide de ce que cela devient : un projet, un service ou un événement.
+1332|Réunissez les personnes intéressées et définissez les valeurs que cet événement doit privilégier.
+1333|Proposez des horaires, des lieux et des plans par étapes pour l’événement.
+1334|Menez les activités prévues de l’événement et pourvoyez les rôles.
+1335|L’événement est terminé ; ses résultats et son historique restent visibles.
+1336|Retrouvez-vous : chaque séance est dans le calendrier, rejoignez-en une ou ajoutez la suivante.
+1337|Construisez ensemble : prévoyez des séances de travail, ouvrez des pull requests et fusionnez-les.
+1338|Prenez soin des biens : enregistrez les dons, menez les cagnottes et prêtez.
+1339|Phase actuelle
+1340|À venir
+1341|Terminée
+1342|La planification ne peut pas avancer tant qu’un plan n’a pas atteint le quorum et l’approbation.
+1343|plan de distribution ou d’accès
+1344|plan de production ou de fonctionnement
+1345|Ce projet a besoin d’un {kind} approuvé avant de pouvoir avancer.
+1346|Un {kind} attend le quorum avant que ce projet puisse avancer.
+1347|Vérifiez, puis soumettez au vote
+1348|À quel soutien répond-il ?
+1349|Dites comment ce plan répond au soutien exprimé, et ce qui manque encore.
+1350|Quelles sont les étapes ?
+1351|Chaque étape a un titre et décrit ce qui s’y passe. Maintenez ⠿ pour réordonner.
+1352|Quelle date pour l’événement ?
+1353|Quelles dates pour l’événement ?
+1354|Quelles sont les heures de début et de fin ?
+1355|Les jours marqués dans le plan deviennent ceux où l’on peut prévoir des activités depuis le calendrier.
+1356|Comment s’appelle ce plan, et que fait-il ?
+1357|Un titre clair, et ce qui va se passer.
+1358|Un jour, ou plusieurs jours de suite.
+1359|Où cet événement aura-t-il lieu ?
+1360|Comment s’appelle cette rencontre, et que s’y passe-t-il ?
+1361|Un titre clair, et ce que les gens font quand ils se retrouvent.
+1362|Les membres ajoutent chaque séance comme une activité, et les gens s’inscrivent à celles où ils viennent.
+1363|Où vous retrouvez-vous ?
+1364|Comment s’appelle ce plan, et qu’apporte-t-il ?
+1365|Un titre clair, et comment les gens recevront ce qui est fait.
+1366|Un titre clair, et ce qui sera fait et comment.
+1367|Où la distribution ou l’accès aura-t-il lieu ?
+1368|Cela peut être la même adresse que celle du plan de production.
+1369|De quel type de plan de production s’agit-il ?
+1370|Où se fera la production ou le fonctionnement ?
+1371|Choisissez le lieu principal du projet ou de la production.
+1372|Quelle est l’URL du dépôt officiel ?
+1373|Mettez un lien vers un dépôt public sous AGPL v3. Les personnes qui évaluent doivent pouvoir vérifier, et la licence garde le logiciel dans les communs.
+1374|Ce service acceptera-t-il des demandes ?
+1375|Des personnes extérieures au service peuvent lui demander quelque chose. Les membres peuvent changer cela plus tard par un vote.
+1376|Un plan passe en tête
+1377|Un vote a été adopté et votre plan est maintenant en tête.
+1378|Un vote a été adopté et votre plan d’événement est maintenant en tête.
+1379|À partir du {day}
+1380|Jusqu’au {day}

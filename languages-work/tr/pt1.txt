@@ -1,0 +1,460 @@
+0|Voltar
+1|Copiar minha chave
+2|Copiado!
+3|Detalhes
+4|Participação
+5|Participar
+6|Bens comuns
+7|Chat
+8|Links
+9|Histórico
+10|{n} à espera do seu voto
+11|{n} de {total} avais
+12#{n} dispositivo||{n} dispositivos
+13|Sem nome
+14|Adicionar item
+15|Você é contra; {percent} de apoio. Mudar
+16|Você é a favor; {percent} de apoio. Mudar
+17|{percent} de apoio. Fique a favor ou contra
+18|Mudar sua posição
+19|Sua conta é encerrada para sempre: ninguém, nem você, pode voltar a entrar ou publicar em seu nome.
+20|Seu nome aparece como “desativado” e você sai de todos os espaços e chats.
+21|Este dispositivo esquece suas chaves e seus chats privados.
+22|O nó semente mantém por {n} dias as chaves e os chats privados que guarda para você e depois os apaga para sempre.
+23|Publicações, comentários e votos públicos e os espaços que você criou, com seu nome antigo. Os dispositivos de outras pessoas guardam cópias, e os espaços dependem dos votos.
+24|As mensagens que você enviou ficam com quem as recebeu.
+25|O que some
+26|O que fica
+27|Só quer dar um tempo? Em vez disso, saia da conta; suas 24 palavras trazem tudo de volta.
+28|Retirada
+29|Você é o nº {n} da lista
+30|Pedir um
+31|Seg
+32|Ter
+33|Qua
+34|Qui
+35|Sex
+36|Sáb
+37|Dom
+38|Semana anterior
+39|Mês anterior
+40|Os horários aparecem no seu fuso horário de exibição
+41|Mostrar uma semana
+42|Mostrar o mês inteiro
+43|Próxima semana
+44|Próximo mês
+45#{n} atividade||{n} atividades
+46|Atividade
+47|Uma sessão, um turno ou uma tarefa em que as pessoas podem se inscrever.
+48|Adicionar atividade
+49|Até {date}
+50|Lugar a confirmar
+51|Participar
+52|Ver no mapa
+53|Entrar na reunião
+54|Copiar um link desta atividade
+55|Link copiado
+56|Compartilhar atividade
+57|Ainda sem avaliações
+58|Concluída
+59|Não concluída
+60|Quem pediu: {name}
+61|Terminou {when}
+62|Seu retorno
+63|Quem pediu
+64|Participantes
+65|Comunidade
+66|Quem pediu:
+67|Participantes:
+68#{n} avaliação||{n} avaliações
+69|Ocultar comentários
+70|Mostrar comentários ({n})
+71|Participante
+72|Editar
+73|Nome
+74|Quando
+75|Onde
+76|Faz parte de
+77|Quem
+78|Recado para quem vem (opcional)
+79|O que deve acontecer nesta atividade?
+80|Funções
+81|Indicação
+82|Recusar
+83|Buscar nome de usuário
+84|Bloqueado
+85|Completo
+86|Indicar
+87|Título da atividade
+88|Começa
+89|Termina
+90|O lugar de sempre
+91|Outro lugar
+92|Presencial
+93|Buscar um lugar
+94|Online
+95|Adicionar link da reunião
+96|Link da reunião
+97|Etapa do plano
+98|Nova sessão
+99|Nova atividade
+100|Criando…
+101|Criar sessão
+102|Criar atividade
+103|Avançar
+104|Fique dentro dos horários do plano nesse dia.
+105|Uma sessão em uma etapa de distribuição serve para distribuir as coisas: quem tem função nela atende, e as pessoas das listas retiram o que houver em estoque na hora.
+106|Deixe como Participantes se qualquer pessoa puder entrar na sessão.
+107|Sua avaliação: {n} de 5 estrelas
+108|Removendo…
+109|Remover avaliação
+110|As avaliações são separadas da confirmação de conclusão.
+111|Avalie esta atividade de 1 a 5 estrelas
+112|Comentário opcional
+113|Salvando…
+114|Salvar avaliação
+115|Função
+116|Por exemplo: Recepção
+117|Remover
+118|Necessárias
+119|Menos pessoas necessárias
+120|Mais pessoas necessárias
+121|Até
+122|Diminuir o máximo
+123|Sem limite
+124|Aumentar o máximo
+125|Convite para
+126|Limpar
+127|Convidar alguém (opcional)
+128|Adicionar função
+129|Do que você precisa
+130|Filtrar os bens comuns dele
+131|Carregando os bens comuns dele…
+132|Ainda não há nada aqui para pedir.
+133|Quantidade de {name}
+134|Item
+135|Quantidade
+136|Guardado
+137|Em uso
+138|Do que você precisa?
+139|Uma escada, um reboque, um salão…
+140|Procurando nos bens comuns da rede…
+141|Nada na rede corresponde ainda.
+142|Mostrar meu nome de usuário
+143|Desativado: você aparece como “doação privada”. Só {body} pode ver que é você, para reembolsos.
+144|Compartilhar em uma publicação
+145|Quem segue você vê o fundo e também pode doar.
+146|Sua publicação
+147|Pagar {amount} para {body}
+148|{body} ainda não adicionou os dados de pagamento. Pergunte a quem faz as compras como pagar.
+149|Transferência bancária
+150|Referência
+151|Copiado
+152|Copiar
+153|Coloque isto no seu pagamento, para que quem faz as compras para {body} o identifique e a barra avance.
+154|Já pagou? Seu código é {code}. Quem faz as compras da entidade o associa ao seu pagamento e faz o registro; aí a barra avança.
+155|Contribua para {title}!
+156|Fundo · {space}
+157|Fundo
+158|Para consumo
+159|Emprestado e devolvido
+160|guardado por {body}
+161|termina em {date}
+162|a entidade titular
+163|cartão
+164|página de pagamento
+165|transferência bancária
+166|Pague por {ways} no próximo passo
+167|Como pagar aparece no próximo passo
+168|Não foi possível compartilhar em uma publicação.
+169|Doar
+170|Arrecadado
+171|Sua doação
+172|de {total}
+173|com a sua, seriam {n}
+174|faltam {n}
+175|Valor
+176|Outro valor
+177|Só faltam {left} para arrecadar, então sua doação é de {left}.
+178|A entidade titular
+179|Para onde vai seu dinheiro
+180|Direto para {body}, na conta bancária da própria entidade (com cartão pela Stripe ou por transferência bancária), nunca para a rede. Conta na barra depois de confirmado. Se o fundo não chegar lá até {date}, você recebe tudo de volta. Só pode ser gasto com {title}.
+181|Direto para {body}, na conta bancária da entidade, pela Stripe, nunca para a rede. Conta na barra quando a Stripe confirmar. Se o fundo não chegar lá até {date}, você recebe tudo de volta. Só pode ser gasto com {title}.
+182|Direto para {body}, na conta da própria entidade, nunca para a rede. Conta na barra quando quem faz as compras da entidade registrar. Se o fundo não chegar lá até {date}, você recebe tudo de volta. Só pode ser gasto com {title}.
+183|Carregando…
+184|Doar {amount}
+185|Etapa
+186|Empréstimo
+187|Registrar pagamento ou reembolso
+188|Registrar pagamento
+189|Como vai chegar lá
+190|Quando for aprovado, peça a um serviço de entrega na página de Serviços dele.
+191|Em seguida, você abre um fundo para a entrega, para que as pessoas possam contribuir.
+192|Um membro
+193|foto
+194|Foto da entrega
+195|{n}% de apoio
+196|{n} votos
+197|{n} de {q} votos · precisa de 66%
+198|Seu voto sobre {name}
+199|A favor
+200|Contra
+201|Tipo
+202|Gestão
+203|Titular legal
+204|Titular congelada
+205|Ainda fora após a data de devolução
+206|{name}: devolução prevista para {date} ({days} dias de atraso)
+207|Um item dos bens comuns
+208|Você ainda pode pedir. Quem empresta verá isto ao votar.
+209|Como as pessoas pagam
+210|Adicione as que você tiver. A tela de doação mostra cada uma, e o dinheiro vai direto para a sua própria conta.
+211|Link de pagamento da Stripe
+212|Na Stripe: Payment Links › New › “Let customers choose what to pay”.
+213|Link do PayPal
+214|Outra página de pagamento
+215|Dados bancários
+216|Nome do titular, BSB e número da conta (ou IBAN)
+217|para consumo
+218|empréstimo
+219|para uma pessoa
+220|{n} item(ns) em atraso em outro lugar: é um aviso, não um bloqueio
+221|Entrega
+222|Votar
+223|{n} d
+224|Entregue
+225|Combinado
+226|Aprovada
+227|Apoio insuficiente
+228|Voto da rede
+229|Congelada
+230|Entidade titular aprovada
+231|Retirar sua candidatura?
+232|Você sai da lista de candidaturas. Pode se candidatar de novo depois.
+233|Retirar
+234|Deixar a moderação?
+235|Você sai do grupo na hora. Para voltar, candidate-se de novo.
+236|Deixar a moderação
+237|Ninguém esteve ativo nos últimos 7 dias, então você assume a vaga na hora. Quando houver pessoas ativas, sua vaga vai precisar dos votos delas. A moderação faz o merge das mudanças aprovadas nos projetos de software da plataforma.
+238#Seu nome entra na lista de candidaturas. Quando {n} pessoa tiver votado e pelo menos 66% disserem sim, você assume a vaga e pode fazer o merge das mudanças aprovadas nos projetos de software da plataforma.||Seu nome entra na lista de candidaturas. Quando {n} pessoas tiverem votado e pelo menos 66% disserem sim, você assume a vaga e pode fazer o merge das mudanças aprovadas nos projetos de software da plataforma.
+239|Candidatar-se à moderação?
+240|Você pode sair quando quiser.
+241|Candidatar-se
+242|Processando…
+243|Qualquer pessoa pode se candidatar.
+244|Os membros votam
+245|Cada membro pleno pode votar sim ou não em cada pessoa e mudar o voto quando quiser.
+246|Uma vaga
+247|Votos suficientes (calculados pelas pessoas ativas nos últimos 7 dias) e pelo menos 66% de sim. Se ninguém esteve ativo nos últimos 7 dias, quem se candidata assume a vaga na hora.
+248|Uma semana de tolerância
+249|Se faltarem votos, mas a maioria continuar no sim, a vaga dura uma semana antes de ser perdida.
+250|O que a moderação faz
+251|Faz o merge das mudanças que os membros aprovaram nos projetos de software da plataforma. Nada mais: não decide sozinha e não pode bloquear nada.
+252|Como funciona a moderação
+253|Você
+254|Fundador(a)
+255|{yes} sim · {no} não
+256|Sim para {name} · {n}
+257|Não para {name} · {n}
+258|as pessoas ativas nos últimos 7 dias
+259#a {n} pessoa ativa nos últimos 7 dias||as {n} pessoas ativas nos últimos 7 dias
+260|Votar em #platform
+261|Um projeto com a tag #platform muda a rede inteira, então qualquer pessoa pode votar nos planos, mudanças de fase, edições e atualizações dele, não só os membros. Ninguém é obrigado a votar.
+262|Os votos necessários para uma decisão são calculados com base nisto: {sized}. Ela passa com 66% de sim, como toda votação aqui.
+263|A moderação cuida das denúncias em toda a rede.
+264|{n} em exercício
+265#{n} candidatura||{n} candidaturas
+266|vagas abertas são preenchidas na hora enquanto ninguém vota
+267|uma vaga precisa de {n} votos e 66% de sim
+268|Candidate-se e assuma a vaga na hora.
+269|Qualquer pessoa pode se candidatar. As primeiras assumem a vaga na hora.
+270|Candidate-se; uma vaga precisa dos votos de {n} pessoas e 66% de sim.
+271|Qualquer pessoa pode se candidatar. Uma vaga precisa dos votos de {n} pessoas e 66% de sim.
+272|Seu voto não foi enviado. Tente de novo.
+273|Você retirou sua candidatura. Pode se candidatar de novo quando quiser.
+274|Você deixou a moderação.
+275|Você assumiu a vaga.
+276|Sua candidatura está aberta. Os membros já podem votar em você.
+277|Não deu certo. Tente de novo.
+278|Moderação
+279|Plataforma
+280|Toda a rede
+281|Como funciona
+282|Ainda não há ninguém na moderação
+283|Em exercício
+284|Candidaturas
+285|As vagas são conferidas toda semana. Quando as pessoas votarem, uma vaga vai precisar dos votos delas e de 66% de sim.
+286|Não foi possível carregar a moderação.
+287|Tentar de novo
+288|Qualquer pessoa pode se candidatar.
+289|Candidatar-se à moderação
+290|O dia todo
+291|até {time}
+292|Selecionado
+293|Em andamento
+294|Encerrado
+295|Abrir
+296|Adicionar ao calendário do celular
+297|Carregando seus planos… Na primeira vez pode levar um minuto.
+298|Nada neste dia.
+299|Mês
+300|Ir para um mês
+301|Ano anterior
+302|Próximo ano
+303|Este mês
+304|Eventos e encontros
+305|Sessões de projetos
+306|Pedidos de ajuda
+307|Meus canais e comunidades
+308|O que há perto de mim
+309|Mostrar no meu calendário
+310|Até que distância
+311|A partir de {area}, sua região.
+312|A partir do centro do mapa. Defina sua região nas Configurações.
+313|{n} km
+314|Mostrar
+315|As publicações deles com data, onde quer que estejam
+316|Ajustes de “Perto de mim”
+317|Semana
+318|Aceitar
+319|Ativar microfone
+320|Silenciar
+321|Alto-falante desligado
+322|Alto-falante ligado
+323|Alto-falante
+324|Encerrar chamada
+325|Encerrar
+326|Fechar
+327|Ver no meu calendário
+328|Ver no mapa
+329|Em resposta a
+330#{n} resposta||{n} respostas
+331|Responder
+332|Compartilhar
+333|Última: {update}
+334#{n} comentário||{n} comentários
+335|Não foi possível copiar
+336#{n} membro||{n} membros
+337|Pedido
+338#Mostrar mais {n} tag||Mostrar mais {n} tags
+339|Ver imagem
+340|Abrir item
+341|Denúncia de dano grave: conteúdo desfocado até você decidir mostrar.
+342|Ocultar de novo
+343|Mostrar
+344|Mostrar menos
+345|Mostrar mais
+346|valor completo, em compra
+347|{raised} de {total}
+348|Precisa-se de ajuda
+349|Conta
+350|Tópico
+351|Publicação
+352|Evento
+353|Projeto
+354|Aceitar seguidor
+355|Marcar como lida
+356|Ver foto {n}
+357|Foto {n} de {total}
+358#mais {n} foto||mais {n} fotos
+359|Foto
+360|Abrir publicação
+361|Privado: só pessoas convidadas e membros veem isto
+362|Privado
+363|Código-fonte
+364|{support} a favor · {oppose} contra · {percent} de apoio
+365|{support} a favor · {oppose} contra · ainda sem sinais
+366|1 publicação de alguém que você bloqueou
+367|Votar a favor
+368|Votar contra
+369|Tag
+370|Canal
+371|Adicionar foto
+372|Adicionar arquivo
+373|Desafixar
+374|Fixar
+375|Ver perfil
+376|Votar por remover
+377|Votar por manter
+378|Apagar
+379|Denunciar
+380|Enviando…
+381|Lida
+382|Entregue
+383|editada
+384|Mostrar a mensagem original
+385|Mensagem
+386|Oculta por denúncia de dano grave: toque em mostrar para ler
+387|Ver {name}
+388|Editar mensagem
+389|Cancelar edição
+390|Responder a {name}
+391|Cancelar resposta
+392|Remover anexo
+393|Esta conta é somente leitura: uma análise da comunidade concluiu que é um bot.
+394|Entrar
+395|Salvar
+396|{name} saiu do grupo.
+397|Apagar esta mensagem?
+398|Ela é removida para todos.
+399|comentário
+400|Mensagem de alguém que você bloqueou
+401|Vídeos ainda não são aceitos.
+402|Use uma foto JPEG, PNG ou WebP.
+403|As fotos devem ter no máximo 10 MB.
+404|Os arquivos devem ter no máximo 10 MB.
+405|Não foi possível processar a imagem.
+406|Essa foto ainda passa de 1 MB depois de reduzida.
+407|Não foi possível carregar a imagem.
+408|Não foi possível ler o arquivo de imagem.
+409|Hoje
+410|Ontem
+411|Chamada de voz
+412|Chamada recusada
+413|Chamada perdida
+414|Sem resposta
+415|{n} KB
+416|{n} MB
+417|Não foi possível copiar essa mensagem
+418|Mensagem apagada
+419|Nenhum arquivo aqui
+420|Não foi possível editar a mensagem
+421|Não foi possível atualizar a mensagem fixada
+422|Não foi possível apagar essa mensagem
+423|Você pode anexar até {n} arquivos
+424|É assim que vai aparecer no feed.
+425|agora
+426|Sem título
+427|Publicando...
+428|Passo {n} de {total}
+429|Para continuar, adicione: {what}.
+430|Criando...
+431|Continuar
+432|Descartar este rascunho?
+433|O que você escreveu aqui será perdido.
+434|Continuar editando
+435|Descartar
+436|Público
+437|Quem pode encontrar e acessar este evento.
+438|Comunidade privada
+439|Só os membros de uma comunidade privada podem encontrá-lo nos feeds e no mapa.
+440|Só com convite
+441|Só pessoas convidadas e quem organiza podem encontrá-lo, inclusive no mapa.
+442|Controle
+443|Eventos públicos são sempre colaborativos.
+444|Modo atual:
+445|Colaborativo
+446|. Os membros dão forma ao plano com sinais, valores e votos.
+447|Como este evento privado é conduzido.
+448|Comunidade privada:
+449|Só com convite ({n} pessoas convidadas).
+450|Público privado selecionado.
+451|O mesmo caminho dos eventos públicos: sinais → valores → planos → atividade, só que dentro deste público privado. Os membros podem propor, votar e se inscrever em funções.
+452|Controlado por quem organiza
+453|Pule sinais, valores e votações de propostas. Defina o plano desde já e comece em Atividade. Quem criou e quem coorganiza cuidam das mudanças; os membros ainda podem participar e se inscrever em funções.
+454|Seleção atual:
+455|Eventos privados controlados por quem organiza pulam sinais, valores e votações de propostas. Defina o plano agora para que o evento comece em Atividade. Os membros ainda podem participar e se inscrever em funções quando houver atividades.
+456|Título do plano
+457|Descrição do plano
+458|Quando é?
+459|Programação

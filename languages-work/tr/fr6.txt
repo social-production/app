@@ -1,0 +1,460 @@
+2303|À propos des propositions privées
+2304|Les propositions privées ne peuvent pas utiliser ce qui appartient au réseau
+2305|Seule la communauté {community} peut la voir. Elle peut devenir n’importe quel type, y compris un projet productif. Tant qu’elle est privée, elle ne peut pas utiliser les moyens de production publics du réseau ni les communs, pour qu’aucun groupe privé ne contrôle ce qui appartient à tout le monde.
+2306|Pour les utiliser plus tard, rendez-la publique depuis Modifier. Une proposition publique ne peut pas redevenir privée.
+2307|Réservé à {community}
+2308|Ne peut pas utiliser les moyens de production publics du réseau. Rendez-la publique depuis ⋯ › Proposer une modification.
+2309|# chat-du-projet
+2310|Chat de l’événement
+2311|Modifier l’événement
+2312|Onglets de l’événement
+2313|Onglets du projet
+2314|Quitter {title} ?
+2315|C’est privé : il vous faudra une nouvelle invitation pour revenir.
+2316|Vous pouvez revenir quand vous voulez.
+2317|Membre · quitter ?
+2318|Rendre public ?
+2319|Tout le monde pourra trouver, lire et rejoindre cette proposition : ses détails, plans, actualités, historique et chat. Elle pourra alors utiliser les moyens de production publics du réseau et les communs. Les membres votent comme pour toute modification (66 %). Une proposition publique ne peut plus jamais redevenir privée.
+2320|Proposer de rendre public
+2321|Voir la couverture
+2322|Ajouter un canal ou une communauté publics rend la proposition publique une fois le vote adopté. Elle peut alors utiliser les moyens de production publics du réseau. Une proposition publique ne peut pas redevenir privée.
+2323|Uniquement des canaux et communautés publics : un espace public reste public.
+2324|Rien n’a changé.
+2325|Un vote sur un lien avec ce projet est déjà en cours.
+2326|Un lien actif existe déjà entre les deux.
+2327|Un projet
+2328|La publication n’a pas pu être créée.
+2329|Nouvelle publication
+2330|Une publication est une courte note publique sur votre fil personnel.
+2331|Publier
+2332|Qu’avez-vous en tête ?
+2333|Photos pour cette publication
+2334|Public · votre fil
+2335|Lancer une conversation
+2336|Titre de la discussion
+2337|Message d’ouverture
+2338|Étiquette principale
+2339|Créer la discussion
+2340|Une discussion peut être suivie et chacun peut y répondre. Ajoutez l’étiquette d’un canal ou d’une communauté pour qu’elle apparaisse là où le sujet est déjà abordé.
+2341|Publier la discussion
+2342|Ajoutez une étiquette principale de canal ou de communauté.
+2343|Commentaires
+2344|Cette publication a été supprimée.
+2345|Cette discussion a été supprimée.
+2346|Supprimer cette publication ?
+2347|Supprimer cette discussion ?
+2348|Elle disparaît de tous les fils et de votre profil, avec ses photos et ses commentaires. C’est irréversible.
+2349|Supprimer ce commentaire ?
+2350|Il est supprimé pour tout le monde. Les réponses restent, sous « Commentaire supprimé ».
+2351|Plus anciens d’abord
+2352|Plus récents d’abord
+2353|Les mieux votés
+2354|Partager la discussion
+2355|Partager la publication
+2356|Trier les commentaires
+2357|Texte
+2358|Modifier la publication
+2359|Modifier la discussion
+2360|Changez les mots, retirez des photos ou ajoutez-en. La mention « modifié » apparaîtra.
+2361|Enregistrer
+2362|Ce commentaire n’existe plus.
+2363|Réponses
+2364|Modifié
+2365|publication
+2366|Supprimer la publication
+2367|Publication de {name}
+2368|discussion
+2369|Supprimer la discussion
+2370|Créé par
+2371|Confirmer : {what}
+2372|Est-ce arrivé ? {what}
+2373|Ajouté par {name}
+2374|un membre
+2375|à utiliser avant le {when}
+2376|Les membres confirment que c’est arrivé de {name}. C’est alors en stock ici, partagé ainsi : {method}.
+2377|Les membres confirment que cela a été fait. C’est alors en stock comme article à part, avec sa propre liste.
+2378|Comment cela sera-t-il acheminé ?
+2379|Nous livrons
+2380|Prévoyez une activité de dépôt. La personne qui prend ce rôle l’apporte.
+2381|Demander un service de livraison
+2382|Trouvez un service de livraison et demandez un enlèvement depuis sa page.
+2383|Tant que {name} ne dit pas que c’est arrivé, cela reste ici « En route », dans les deux projets. Rien n’expire : les membres de chaque projet peuvent relancer dans le chat.
+2384|{name} a confirmé l’arrivée.
+2385|Un membre l’a marqué comme périmé après sa date limite d’utilisation.
+2386|Les membres ne l’ont pas confirmé.
+2387|Proposer
+2388|Produit à distribuer
+2389|Montrez ce qui a été fait. Facultatif.
+2390|Quoi
+2391|Paniers de légumes
+2392|caisses, kg, bocaux
+2393|À utiliser avant (facultatif)
+2394|Choisissez
+2395|Destination
+2396|Chercher des projets, un entrepôt par exemple
+2397|Service de livraison
+2398|Les membres votent dessus, projet et livraison compris. Prévoyez ensuite le dépôt ou demandez un service de livraison.
+2399|Les membres votent pour le confirmer. Une fois confirmé, c’est en stock comme article à part, daté d’aujourd’hui, avec sa propre liste.
+2400|Chaque personne emprunte
+2401|Chaque personne reçoit
+2402|De 1 à la quantité totale.
+2403|Quand quelqu’un en reçoit un
+2404|C’est à garder
+2405|Prêté, à rendre
+2406|Pour les outils, vélos et autres choses durables : le stand de distribution les récupère.
+2407|Pour la nourriture et les autres choses qui se consomment.
+2408|Détenu légalement par
+2409|Pas encore d’organisme détenteur
+2410|Ce qui a été fait
+2411|Encore : {item}
+2412|{n} sur la liste
+2413|Quelque chose de nouveau
+2414|Cela commence sa propre liste.
+2415|Les {n} personnes qui attendent encore ({item}) passent sur la liste de celui-ci une fois le stock épuisé, en gardant leur place.
+2416|Les personnes qui attendent encore ({item}) quand le stock est épuisé passent sur la liste de celui-ci.
+2417|Quelqu’un a coché que vous en avez reçu un. Si ce n’est pas le cas, ceci vous garde sur la liste.
+2418|{name} a coché en avoir reçu un. Si ce n’est pas le cas, ceci garde cette personne sur la liste.
+2419|{n} par personne
+2420|Prenez ce qu’il vous faut, en confiance
+2421|Distribution en cours : {title}
+2422|Prochaine distribution : {title}, {when}
+2423|Dernière distribution : {title}, {when}
+2424|Aucune distribution prévue. Prévoyez-en une sur une étape du plan de distribution.
+2425|Pas de liste ni de tirage au sort. Empruntez, rapportez quand vous avez fini, et dites-le si quelque chose casse.
+2426|Pas de liste ni de tirage au sort. Prenez ce qu’il vous faut et laissez le reste aux autres.
+2427|sur la liste
+2428|restants
+2429|par personne
+2430|Vous avez pris un rôle à cette distribution : cochez les personnes au fur et à mesure qu’elles reçoivent leur part.
+2431|Quitter cette liste
+2432|J’en voudrais un
+2433|Vous restez sur la liste jusqu’à en recevoir un. Le tirage part de toutes les inscriptions : l’application de chaque membre le calcule donc de la même façon, et personne ne peut choisir qui gagne.
+2434|Vous restez sur la liste jusqu’à en recevoir un lors d’une distribution.
+2435|Combien en avez-vous pris ?
+2436|Combien {name} en a pris ?
+2437|Quitter la liste ?
+2438|Vous perdrez votre place. Vous pourrez revenir plus tard, en fin de liste.
+2439|Quitter la liste
+2440|Dire que cela n’a pas eu lieu ?
+2441|Contester
+2442|Ajouter ce qui a été fait
+2443|Vous êtes sur la liste
+2444|Prenez ce qu’il vous faut
+2445#{n} autre article||{n} autres articles
+2446|contesté
+2447|a rapporté
+2448|emprunte {n}
+2449|a pris {n}
+2450|reçu
+2451|n’a rien eu la dernière fois · en premier
+2452|arrivée plus tardive · s’il en reste
+2453|en attente
+2454|reçoit {n}
+2455|en reçoit un
+2456|Récupéré
+2457|Annuler
+2458|Retirer la contestation
+2459|et {n} de plus
+2460|Vous en avez pris {n}. Revenez sur la liste pour la prochaine distribution.
+2461|Vous en avez reçu un. Revenez sur la liste pour la prochaine.
+2462|Ce pointage est contesté, vous restez donc sur la liste.
+2463|Le tirage a lieu au début de la distribution. Toutes les personnes alors sur la liste y participent.
+2464|Il y en a un pour vous à cette distribution.
+2465|Votre inscription est arrivée après le début : vous en aurez s’il en reste.
+2466|Votre inscription est arrivée après le début : {n} encore à prendre.
+2467|Votre inscription est arrivée après le début. Rien en trop pour l’instant.
+2468|Pas cette fois. Vous restez sur la liste pour la prochaine distribution.
+2469|Vous êtes numéro {n} sur la liste.
+2470|J’en ai reçu un
+2471|Arrivages
+2472|{n} en route
+2473|Comment c’est partagé ici
+2474|C’est arrivé
+2475|Le plan de distribution de ce projet doit avoir un autre mode que la livraison pour l’accueillir.
+2476|Les livraisons restent ici jusqu’à ce que les membres votent qu’elles sont arrivées, pour que les deux projets voient ce qui manque. Elles rejoignent ensuite le stock de ce projet, partagées comme vous l’avez choisi.
+2477|Produit
+2478|Prochaine distribution : {when}
+2479|Prochaine distribution pas encore prévue
+2480|Rien de produit pour l’instant. Ajoutez ce qui a été fait depuis le menu + ; les membres confirment.
+2481|Date limite d’utilisation dépassée : {item}.
+2482|Est-ce encore bon ? Un membre vérifie.
+2483|Encore bon
+2484|Marquer comme périmé
+2485|Chaque lot est un article à part. Touchez-en un pour voir sa liste.
+2486|⚑ Date dépassée
+2487|En route
+2488|Périmé
+2489|Tout est distribué
+2490|Sur la liste
+2491|Il en reste jusqu’à {n} pour cette personne.
+2492|Filtres du fil
+2493|Afficher dans {place}
+2494|Filtrer le fil public
+2495|Ordre
+2496|Trier le fil public par
+2497|Période du fil public
+2498|Voir les résultats
+2499|Région
+2500|Abonnements seulement
+2501|Abonnements + populaires
+2502|Choisir la portée du fil public
+2503|Près de
+2504|Choisissez un lieu pour voir ce qu’il y a autour
+2505|Choisir ce que montre votre fil personnel
+2506|Le fil n’a pas pu être chargé
+2507|Choisissez un lieu ou utilisez votre position pour voir ce qu’il y a autour.
+2508|Rien ne correspond à ces filtres
+2509|Essayez une période plus longue ou un autre type.
+2510|Effacer les filtres
+2511|Aucun résultat pour « {query} »
+2512|Vérifiez l’orthographe ou essayez moins de mots.
+2513|Votre accueil est calme
+2514|Rejoignez des canaux ou suivez des gens pour le remplir.
+2515|Trouver des canaux
+2516|Rien près d’ici pour l’instant
+2517|Essayez une distance plus grande, ou lancez quelque chose à proximité.
+2518|Changer la distance
+2519|Lancez un projet, un événement ou une discussion et cela apparaît ici.
+2520|Lancer une discussion
+2521|Public seulement
+2522|Afficher sur le profil de {name}
+2523|Afficher sur ce profil
+2524|Plus récents
+2525|Meilleurs
+2526|Plus anciens
+2527|Quand {name} commente, cela s’affiche ici.
+2528|Quand {name} publie ou lance quelque chose, cela s’affiche ici.
+2529|Quand cette personne commente, cela s’affiche ici.
+2530|Quand cette personne publie ou lance quelque chose, cela s’affiche ici.
+2531|publications ni de projets
+2532|publications
+2533|commentaires
+2534|projets
+2535|Pas encore de {noun}
+2536|Ce que vous partagez s’affiche ici.
+2537|Filtres du profil
+2538|Ce profil n’a pas pu être chargé
+2539|Rien sur cette période
+2540|Essayez une période plus longue.
+2541|Tout afficher
+2542|Tri
+2543|Trier le fil du profil
+2544|Période du profil
+2545|Qui peut voir
+2546|Recherche
+2547|Effacer le lieu
+2548|Rayon de la région
+2549|Plus proches
+2550|Plus tôt
+2551|Inclure les événements en ligne
+2552|Nouvelle demande
+2553|Une demande invite des gens à prendre un rôle pour un besoin précis, avec une heure et un lieu.
+2554|Publier la demande
+2555|p. ex. Besoin d’un trajet jusqu’à la gare
+2556|Décrivez l’aide ponctuelle dont vous avez besoin.
+2557|Où les gens doivent venir, ou que cela se passe en ligne.
+2558|Heure de fin
+2559|Heure de {zone}. Chacun la voit dans la sienne.
+2560|Aucun pour l’instant
+2561|Onglets de la demande
+2562|demande
+2563|Demandé par
+2564|Chat de la demande
+2565|Vous avez aidé
+2566|Passé
+2567|Passé · {date}
+2568|{n} places prises sur {total}
+2569|il en faut {n}
+2570|encore personne
+2571|Partager la demande
+2572|Rôle {n}
+2573|Titre du rôle
+2574|Rôle, p. ex. Conduite
+2575|Détails du rôle
+2576|Ce que fait cette personne
+2577|Combien de personnes
+2578|Une de moins
+2579|Personnes nécessaires
+2580|Une de plus
+2581|+ Ajouter un rôle
+2582|De quelle aide avez-vous besoin ?
+2583|Où est-ce ?
+2584|Quand avez-vous besoin d’aide ?
+2585|Portée
+2586|De qui avez-vous besoin ?
+2587|Choisissez sur place ou en ligne
+2588|Ajoutez un lieu
+2589|Le titre de la demande est obligatoire.
+2590|La description est obligatoire.
+2591|Choisissez un lieu sur place ou en ligne avant de publier.
+2592|Le lieu est obligatoire.
+2593|Il faut dire quand vous avez besoin d’aide.
+2594|Une heure de fin est obligatoire.
+2595|L’heure de fin doit être après l’heure de début.
+2596|Choisissez au moins une étiquette de canal ou de communauté.
+2597|Ajoutez au moins un rôle (par exemple, Conduite).
+2598|sur votre invitation, {when}
+2599|sur invitation de {name}, {when}
+2600|Nommer organisateur·rice
+2601|Membres ou personnes invitées
+2602|En attente
+2603|Personne n’attend : toutes les personnes invitées ont rejoint.
+2604|Organisateur·rices
+2605|Personne d’autre n’a encore rejoint.
+2606|Code
+2607|Gestion du logiciel
+2608|Les outils de pull request apparaissent ici une fois qu’un plan logiciel en tête est approuvé pour ce projet.
+2609|Pas encore d’activités prévues.
+2610|Pas encore de séance. Touchez un jour marqué pour ajouter la prochaine.
+2611|Pas encore d’activité prévue. Touchez un jour marqué du plan pour ajouter la première.
+2612|Clos
+2613|Cet événement est terminé
+2614|Ce projet est terminé
+2615|adopté par {yes} contre {no}
+2616|personnes ont participé
+2617|décisions
+2618|actualités
+2619|Où le travail continue
+2620|Sa nouvelle proposition
+2621|Converti
+2622|Lancer la nouvelle proposition
+2623|Activités passées
+2624|Ses activités et ses rôles
+2625#{n} vote dans l’historique||{n} votes dans l’historique
+2626|Rejoindre d’abord {name} ?
+2627|ce projet
+2628|Seuls les membres prennent des rôles. Vous pouvez partir à tout moment.
+2629|Rejoindre et prendre le rôle
+2630|Séances passées
+2631|L’organisation décide ; les membres en sont informés.
+2632|Les membres votent. Proposer compte comme votre Oui.
+2633|Un vote de phase est déjà en cours. Votez d’abord dans Votes en attente.
+2634|Se débloque quand ce projet reçoit un signal Pour.
+2635|Clore l’événement
+2636|Met fin à l’événement et en garde la trace.
+2637|Met fin au travail ici. Les membres votent.
+2638|Les membres votent pour continuer. Proposer compte comme votre Oui.
+2639|Clôt ceci et continue son travail dans une nouvelle proposition avec le même titre, le même lieu et les mêmes étiquettes. Les membres votent.
+2640|Revenir en arrière et retravailler le plan.
+2641|Les membres votent pour revenir en arrière et retravailler les plans.
+2642|Remplacer le dépôt
+2643|Les membres votent pour déplacer le projet vers un autre dépôt.
+2644|Accorder ou retirer le droit de fusion
+2645|Les membres votent pour choisir qui peut fusionner les pull requests approuvées.
+2646|Le passage à la suite se débloque quand ce projet reçoit un signal Pour.
+2647|Ajouter un plan
+2648|Que doit devenir cette proposition ?
+2649|Type de plan
+2650|Pas encore de plans
+2651|Ajoutez un plan quand vous voulez proposer comment cela devrait fonctionner.
+2652|Ajouter un plan
+2653|Pas encore de valeurs
+2654|Ajoutez la première valeur selon laquelle juger cette phase.
+2655|Proposer une valeur
+2656|Responsable du service
+2657|Production
+2658|Fonctionnement
+2659|Distribution
+2660|Quelque chose qui a été fait, prêt à partager. Les membres le confirment.
+2661|Proposez un changement du code sur lequel les membres votent.
+2662|La carte n’a pas pu être dessinée.
+2663|La carte n’a pas pu être enregistrée. Réessayez.
+2664|Télécharger une carte QR
+2665|{format} pour {title}
+2666|Création de la carte…
+2667|Format
+2668|Forme
+2669|Rond
+2670|Carré
+2671|Fond
+2672|Blanc
+2673|Télécharger plutôt en SVG
+2674|Télécharger {file}
+2675|Scannez pour voir et rejoindre
+2676|Soutenez, posez des questions et aidez à le préparer. Gratuit, et géré par ses membres.
+2677|Scannez pour rejoindre
+2678|Publication carrée
+2679|PNG · 1080 × 1080
+2680|Story
+2681|PNG · 1080 × 1920
+2682|Autocollant
+2683|PDF · rond ou carré
+2684|Flyer A6
+2685|PDF · quatre par A4
+2686|Code QR seul
+2687|PNG · ou SVG
+2688|QR avec titre
+2689|PNG · pour diapos, menus
+2690|Impossible de créer l’image.
+2691|Activez ou désactivez les demandes, et changez la façon de solliciter ce service.
+2692|Demandez quelque chose aux membres ; la personne qui l’organise ouvre une conversation avec vous.
+2693|Demander ce service
+2694|Chaque membre du service voit votre demande ; la personne qui l’organise ouvre une conversation avec vous.
+2695|Partez de l’horaire disponible choisi et ajoutez les détails.
+2696|Décrivez ce qu’il vous faut pour que votre demande puisse être examinée et recevoir une réponse.
+2697|Titre de la demande
+2698|+ Ajouter un horaire souhaité (facultatif)
+2699|De quelle aide avez-vous besoin ? (obligatoire)
+2700|Que vous faut-il, et à quoi faut-il s’attendre ? (obligatoire)
+2701|N’accepte pas de demandes pour le moment
+2702|Les membres peuvent activer les demandes dans Réglages des demandes.
+2703|Pas encore de demandes
+2704|Vous n’avez encore rien demandé
+2705|Quand quelqu’un demande de l’aide à ce service, cela s’affiche ici.
+2706|Planifier la demande
+2707|Annuler la demande
+2708|Ouvrir la conversation
+2709|Chaque vote se déroule séparément et s’applique automatiquement dès qu’il atteint 66 % d’approbation et le nombre de votes requis.
+2710|Ces réglages s’appliquent tout de suite, car la personne qui a créé le projet est la seule à gérer ce service.
+2711|Activer les demandes
+2712|Mode de demande
+2713|Créneaux prévus seulement
+2714|Demandes par message seulement
+2715|Créneaux prévus et demandes par message
+2716|Autoriser les demandes par message quand aucun créneau n’est proposé
+2717|Autoriser les demandes hors créneaux
+2718|Les créneaux prévus partent des horaires proposés. Les demandes par message permettent d’écrire sans choisir de créneau.
+2719|Les demandes hors créneaux peuvent porter sur un horaire qui n’est pas encore proposé.
+2720|Choisissez une autre configuration des demandes avant d’ajouter une raison ou de lancer un vote.
+2721|Expliquez pourquoi le fonctionnement des demandes devrait changer maintenant.
+2722|Choisissez une autre configuration des demandes pour débloquer le champ de la raison.
+2723|Lancer le vote
+2724|Enregistrer
+2725|Ajoutez un titre et des détails avant d’envoyer la demande.
+2726|Ajoutez une heure de début et une heure de fin, ou aucune des deux.
+2727|Copiez la valeur à la main depuis le champ ci-dessous.
+2728|Lien d’invitation
+2729|Lien d’invitation : {name}
+2730|Lien d’invitation copié.
+2731|Code d’invitation
+2732|Code d’invitation : {name}
+2733|Code d’invitation copié.
+2734|Inviter par nom d’utilisateur
+2735|Cherchez un nom d’utilisateur et envoyez une invitation directe.
+2736|Rejoindre avec une invitation
+2737|Collez un lien ou un code d’invitation reçu d’un membre de la communauté.
+2738|Code ou lien d’invitation pour {name}
+2739|Collez le lien ou le code d’invitation
+2740|Nom du canal
+2741|Nom de la communauté
+2742|Identifiant du canal
+2743|Identifiant de la communauté
+2744|Créer le canal
+2745|Créer la communauté
+2746|Un canal est un espace autour d’un sujet. Il réunit les discussions et l’activité des projets liés, sans définir qui fait partie du groupe.
+2747|Une communauté est un espace social qui relie des gens à des projets et des discussions, sans tout ramener à un seul canal.
+2748|En minuscules, avec des tirets. C’est son adresse.
+2749|Son adresse :
+2750|Ouverture
+2751|Qui décide
+2752|Collaboratif : tous les membres votent sur les changements
+2753|Géré par l’organisation : vous et les organisateur·rices que vous choisissez
+2754|L’organisation modifie les réglages et retire des membres directement. Cela reste ainsi.
+2755|Les membres votent sur la description, l’image et la couverture, et sur le retrait de membres. Cela reste ainsi.
+2756|Proposé
+2757|{yes} oui · {no} non · il faut {needed} votes et {percent} % de oui · par {name}
+2758|l’organisation décide
+2759|Tout le réseau
+2760|Personne d’actif ces 7 derniers jours
+2761|personnes actives ces 7 derniers jours : {n}
+2762|Rejoindre {name} avec une invitation

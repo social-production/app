@@ -1,0 +1,529 @@
+@features/feedback/FeedbackItemPage
+1843|Like
+1844|No comments yet.
+@features/feedback/FeedbackPage
+1845|Bugs
+1846|Suggestions
+1847|Filter feedback
+1848|Sort feedback
+1849|The code is on
+@features/feedback/feedbackItemState.ts
+1850|This feedback was not found.
+1851|Could not load this feedback.
+1852|Could not post the comment.
+@features/feedback/feedbackState.ts
+1853|Could not load feedback right now.
+1854|Could not submit feedback.
+@features/invites/InvitesPage
+1855|{n} waiting for your answer
+1856|No invites waiting
+1857|When someone invites you to a private community or event, it shows up here.
+1858|Private event
+@features/map/DirectionsSheet
+1859|Directions
+1860|Copy address
+@features/map/LinksFilters
+1861|Voted
+1862|Lent
+1863|Produce
+1864|Links on the map
+1865|Shown
+1866|A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow.
+1867|Which links
+1868|Current only
+1869|Include past
+@features/map/LinksLayer
+1870|Links of {title}
+1871|1 direct link
+1872|{n} direct links
+1873|tap a linked pin to see its links
+1874|Voted link
+1875|Moved: commons, produce →
+1876|Their links
+1877|Only direct links
+1878|Show the whole web
+1879|Moved →
+1880|Links could not load
+@features/map/MapFilterCapsule
+1881|Pick a place
+1882|Any time
+1883|Pick dates
+1884|Everything
+1885|Everyone’s
+1886|Ones I’m in
+1887|Map filters
+1888|Search place
+1889|Filters
+1890|Map events
+1891|Map time window
+1892|Custom date range
+1893|To
+1894|Map entity filter
+1895|Whose
+1896|Nothing here yet: move the map
+1897|Show 1 place
+1898|Show {n} places
+@features/map/MapFilters
+1899|Snap map to radius
+1900|Upcoming only
+1901|Open as list
+@features/map/MapHost
+1902|The map could not be loaded. Reload the page to try again.
+@features/map/MapLoading
+1903|1 place
+1904#{n} place||{n} places
+@features/map/MapPanel
+1905|Could not find {place} on the map
+1906|Exit fullscreen map
+1907|Fullscreen map
+@features/map/MapPeek
+1908|about here
+1909|{n} of {min}
+@features/map/MapResults
+1910|this week
+1911|this month
+1912|in those dates
+1913|anywhere
+1914|within {n} km
+1915|a wider distance
+1916|a longer time
+1917|or
+1918|Nothing on the map {where} {when}.
+1919|Nothing on the map {where}.
+1920|Try {things}.
+1921|Sign in to support this project.
+1922|Map results list
+1923|The map couldn't load
+1924|Choose a place
+1925|Search a place or use your location to see what's near it.
+1926|Nothing here yet
+1927|{n} near here
+1928|List
+@features/map/MapSpot
+1929#{n} thing here||{n} things here
+1930|{n} things at {place}
+1931|Pick one to see it
+@features/map/PlaceSheet
+1932|Place and distance
+@features/map/markerLoader.ts
+1933|Could not load map markers
+1934|Worldwide
+@features/map/panelState.ts
+1935|This week
+1936|Custom range
+@features/messages/ChatAboutPage
+1937|Media
+1938|Files
+1939|Groups
+1940|Back to the chat
+1941|· you manage it
+1942|Page
+1943|Info
+1944|Bio
+1945|Shared in this chat
+1946|No photos in this chat yet.
+1947|Show {name} in the chat
+1948|No files in this chat yet.
+1949|No links in this chat yet.
+1950|No groups with {name} yet.
+@features/messages/ChatHeader
+1951|Back to chats
+1952|Call {name}
+1953|Chat menu
+@features/messages/ChatMenus
+1954|Could not update the chat
+1955|Chat info
+1956|Delete chat
+1957|Could not leave the group.
+1958|Leave this group?
+1959|You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back.
+1960|You'll stop getting its messages. Someone in the group can add you back.
+@features/messages/ConversationView
+1961|Write a message...
+1962|No messages yet.
+@features/messages/DraftChatView
+1963|The message could not be sent.
+1964|No messages here yet.
+1965|Not sent yet.
+@features/messages/MessagesPage
+1966|Direct messages, group chats, and the same project or event chat rooms you already use elsewhere.
+1967|Messages tabs
+1968|Personal
+1969|Public
+1970|Your chats didn't load
+1971|No messages yet
+1972|Start a chat with someone you work with.
+1973|New message
+1974|{n} unread
+@features/messages/NewGroupName
+1975|Give the group a name.
+1976|The group could not be created.
+1977|New group
+1978|Creating the group…
+1979|Create group
+@features/messages/NewMessagePage
+1980|{n} selected
+1981|Selected people
+1982|Who would you like to add?
+1983|People could not be loaded.
+1984|Nobody else is here yet.
+@features/messages/PublicChatList
+1985|No public chats yet
+1986|Join a project, event or request and its chat shows here, next to everyone taking part.
+@features/messages/PublicChatView
+1987|Event chat ·
+1988|Meetup chat ·
+1989|Request chat ·
+1990|Proposal chat ·
+1991|This project is still loading. Try again in a moment.
+1992|Project chat ·
+1993|Message members...
+1994|Message the project...
+1995|No event chat yet.
+1996|No project chat yet.
+@features/messages/inboxState.ts
+1997|Direct message
+1998|Group chat
+@features/network/DeviceStorageCard
+1999|A slice
+2000|Light: only your own data. This desktop asks other nodes for the rest.
+2001|A slice: your own data and a share of every public space, sized automatically.
+2002|Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop.
+2003|This desktop
+2004|Version {v}
+2005|up to date
+2006|Updating…
+2007|Update to {v} and restart
+2008|{used} of {limit} limit
+2009|How much this desktop holds
+2010|Set when the app was started; it can’t be changed here.
+2011|Use at most
+2012|Your own data and spaces you joined are always kept, whatever the limit.
+2013|This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit.
+2014|While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them.
+2015|Restarting…
+2016|Save and restart
+@features/network/HelpNetwork
+2017|Help the network
+2018|Not running
+2019|Run a bootstrap server on this computer, so new people can find the network even if the built-in servers stop. Others must be able to reach it: forward the port on your router (or use a server with its own address), and keep the app open.
+2020|Running and announced at {url}
+2021|Port on this computer
+2022|Address other people use
+2023|Address other people use, e.g. http://203.0.113.5:8787
+@features/network/NetworkPage
+2024|How the network is doing, and what this device holds.
+2025|Your account lives on a seed node.
+2026|Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network.
+2027|The network’s numbers aren’t available right now.
+@features/network/NetworkServers
+2028|This app finds other people through a bootstrap server. It tries yours first, then the built-in list, and uses the first that answers.
+2029|Your server
+2030|None
+2031|A community copy of the bootstrap server. Saving restarts the app.
+2032|Server address
+2033|Use the built-in list
+@features/network/PushRelayApply
+2034|Applied. The network is voting on this computer.
+2035|The keys aren’t valid JSON.
+2036|Saved. This computer relays from its next start.
+2037|Push relay
+2038|Has keys
+2039|Wake people’s phones when their app is closed. Apply first; if the network approves this computer, you’ll be given the relay keys to paste here. Keep it on and online.
+2040|Relay name
+2041|Where it runs
+2042|Where it runs, e.g. Melbourne
+2043|Relay keys
+2044|Relay keys (after approval)
+2045|Save keys
+@features/network/PushRelays
+2046|Push relays
+2047|Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust.
+2048|No relays yet.
+2049|{area} · the first relay
+@features/notifications/NotificationsPage
+2050|Project activity and event invites from your network.
+2051|Mark all read
+2052|No notifications yet
+2053|Votes, replies, roles and invites from your projects show up here.
+@features/people/BlockSheet
+2054|Block
+2055|Block {name}?
+2056|They won’t be told. You can unblock them any time in Settings.
+2057|You stop seeing their posts, comments and messages. Spaces they’re in still show; their part is folded away.
+2058|They can’t message you or add you to a chat. Your app turns their invitations away.
+2059|No notifications from anything they do.
+2060|Votes don’t change: theirs still count, and so do yours.
+2061|On an open network anyone can read what’s public, so they can still see your public posts and spaces. Blocking keeps them out of your feed and your messages.
+2062|Harassing people or posting spam? Mark them or report what they post as well.
+@features/people/BotReviewCard
+2063|Re-review open
+2064|Bot review open
+2065|People are voting on whether this account belongs to a real person. You can keep using the site meanwhile.
+2066|People are voting on whether this account belongs to a real person.
+2067|{bot} bot · {real} real
+2068|{n} of {total} votes
+2069|needs {percent}% bot
+2070|Closes {date}
+2071|Real person
+2072|Bot
+2073|Tap the other to change your vote.
+2074|Found to be a bot
+2075|A community review decided this account is a bot, so it is read-only.
+2076|Ask for a re-review
+2077|You can ask for one re-review from {date}.
+@features/people/EditProfileSheet
+2078|Edit profile
+2079|Change cover
+2080|Add a cover
+2081|Cover photo
+2082|Profile photo
+2083|About you
+2084|Area
+2085|e.g. Fitzroy, Melbourne
+@features/people/FollowButton
+2086|Updating follow
+2087|Unfollow {name}
+2088|Cancel follow request to {name}
+2089|Follow {name}
+2090|Requested
+2091|Following
+2092|Follow
+@features/people/FollowRequests
+2093|Follow requests
+2094|Approve followers who need your permission before they can see personal content.
+@features/people/MessageButton
+2095|Message {name}
+@features/people/PeoplePage
+2096|Open someone's profile to vouch for them.
+2097|Nobody called “{query}”.
+2098|Nobody has set up a profile yet.
+@features/people/ProfileMenu
+2099|them
+2100|Already a full member.
+2101|A community review found this account is a bot.
+2102|Only full members can vouch.
+2103|You vouched for {name}
+2104|Vouch for {name}
+2105|Opens once two full members vouch for you.
+2106|Clear bot mark
+2107|Mark {name} as a bot
+2108|Share profile
+2109|Unblock {name}
+2110|Block {name}
+@features/people/ProfileView
+2111|follower
+2112|followers
+2113|following
+2114|Followers
+2115|No followers yet.
+2116|Not following anyone yet.
+2117|Become a full member
+2118|{name} shares their activity with followers
+2119|This person
+2120|Follow them to see their projects, threads, events and posts here.
+@features/people/TrustSheets
+2121|Only full members can vouch or mark bots. Three bot marks open a public review that anyone can vote in; marks alone never pause anyone.
+2122|Vouchers
+2123|No vouches yet.
+2124|Bot marks
+2125|No bot marks yet.
+2126|Trust
+2127|Mark {name} as a possible bot?
+2128|One mark only flags the account. When three full members mark it, a public review opens and anyone can vote on whether it is a bot. You can clear your mark any time.
+2129|Mark as bot
+@features/people/followState.ts
+2130|Could not update follow request. Reload and try again.
+2131|Could not update follow status. Reload and try again.
+@features/people/trustState.ts
+2132|Could not update that stance.
+2133|Could not record that vote.
+2134|Could not ask for a re-review.
+@features/projects/assets/AssetsTab
+2135|Delivery of {what}
+2136|Requests waiting for a vote · {n}
+2137|No requests are waiting for a vote.
+2138|Lent out · {n}
+2139|Inventory · {n}
+2140|Search the inventory
+2141|Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest.
+2142|The organizers borrow from the commons for this event.
+2143|Borrow
+2144|Start a fund
+2145|Look for what the network already has first. Requests open in Take part.
+2146|With us · {n}
+2147|Nothing borrowed yet.
+2148|Requests · {n}
+2149|Funds · {n}
+2150|No funds under way. Each fund ends with a new commons item kept here.
+2151|No funds under way.
+2152|A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.
+2153|Record a gift
+2154|See everything the network holds
+2155|a commons item
+@features/projects/assets/HandOverSheet
+2156|Sign: sent
+2157|Sign: received
+2158|Sign: it’s back
+2159|Write it off
+2160|Hand-over: {name}
+2161|For {space}
+2162|For a person
+2163|back by {date}
+2164|Sign that you received it
+2165|Sign that it went out
+2166|Sign that it’s back
+2167|Note, or why it’s written off
+2168|Note: condition, who took it (optional)
+2169|It arrived, in the condition shown when it was sent.
+2170|It’s {n} days late. Members can vote it written off: the flag clears and nobody is penalised.
+2171|Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone.
+@features/projects/assets/RecordGiftSheet
+2172|Send for votes
+2173|Received something? Add it here with a photo. It counts once members vote it’s here.
+2174|This project isn’t linked to an approved holding body, so it can’t take in commons items.
+2175|What it is
+2176|Kind
+2177|Counted
+2178|One by one
+2179|By quantity
+2180|How many
+2181|Unit
+2182|kg, litres, punnets
+2183|Who gave it, and its condition (optional)
+@features/projects/assets/RecordPaymentSheet
+2184|Record the payment
+2185|Record the refund
+2186|{title}: {raised} of {total}. Record each payment once your account shows it.
+2187|What happened
+2188|A payment came in
+2189|We paid a refund
+2190|Amount ({currency})
+2191|Donor’s username (empty for a private donor)
+2192|Refund owed
+2193|Choose one
+2194|Reference in your account
+2195|The reference stops a payment being counted twice. A private donor’s name stays in your own account, not on the network.
+@features/projects/assets/RequestAssetSheet
+2196|Pick what you need first.
+2197|The return date must come after the start.
+2198|Tick the borrowing waiver to send it.
+2199|an asset
+2200|Request {n} items
+2201|Request it
+2202|For {title}. As an organizer you approve it here; the group that keeps it votes.
+2203|For {title}. Your members and the group that keeps it both vote.
+2204|You’ll be the custodian.
+2205|Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.
+2206|No commons management project is open yet: an approved holding body opens one.
+2207|How to find it
+2208|Search all
+2209|Browse a group
+2210|Will they come back?
+2211|Lend · they return
+2212|Return by
+2213|Due back when the event ends.
+2214|What it’s for (optional)
+2215|We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.
+2216|Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.
+@features/projects/assets/StartFundSheet
+2217|the commons management project
+2218|its holding body
+2219|Nothing like it in the network? Raise the exact price of one item for {title}.
+2220|What to buy
+2221|Link to the price
+2222|Price ({currency})
+2223|After you use it
+2224|Lend · it returns
+2225|Legally held by {body}
+2226|Deadline
+2227|Why (optional)
+2228|Members vote on the fund and its deadline.
+2229|Your members and {keeper}’s members vote on the fund and its deadline.
+2230|People donate straight into {holder}’s account. The bar only counts confirmed money.
+2231|At {total} it waits for purchase: {holder} buys it and posts the receipt.
+2232|the price
+2233|Members approve the receipt and it joins {keeper}’s commons.
+2234|Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund.
+@features/projects/assets/assetsLoad.ts
+2235|This is taking too long to load.
+@features/projects/create/CreateEvent
+2236|You keep full organizer authority. Chosen organizers can invite people, create activities, and manage event decisions; other invitees can only attend and sign up.
+2237|You keep full organizer authority. Chosen organizers can invite people; other invitees can create activities, plans, and proposals, but only organizers can invite.
+2238|Plan details
+2239|A private event gathers the people you invite, or one private community. It can get its dates now. For a public event, start a proposal: an event plan makes it one.
+2240|Publish event
+2241|Event title
+2242|Public events need at least one channel or community tag.
+2243|Type to choose one private community
+2244|Pick exactly one private community. Its members can discover this event.
+2245|{name} (Private)
+2246|Choose one private community.
+2247|Organizers (optional)
+2248|People with organizer authority
+2249|No community
+2250#{n} organizer||{n} organizers
+2251#{n} invite||{n} invites
+2252|Untitled plan
+2253|Dates
+2254|Set when members approve the event's plan
+@features/projects/create/CreateProject
+2255|New proposal
+2256|A proposal is shared work people can find, join and shape. Its plan decides what it becomes.
+2257|Publish proposal
+2258|Shared seed library
+2259|What do you propose? Description
+2260|The idea, and why it is worth doing.
+2261|No type yet
+2262|It becomes a project, a service or an event when its members approve a plan.
+2263|New members can start 10 a week ({n} left). Full members have no limit.
+@features/projects/create/createState.ts
+2264|What do you propose?
+2265|Decide later
+@features/projects/create/eventCreateState.ts
+2266|TBD
+2267|Channel or community tag
+@features/projects/detail/ContextPanel
+2268#{n} plan||{n} plans
+2269|A converted project
+2270|Continues the work of
+2271|{phase} phase
+2272|Created with the network
+2273|Organised by
+2274|Started by
+2275|Latest update
+2276|Cover
+2277|Picture
+@features/projects/detail/DetailFund
+2278|Funded, being bought
+@features/projects/detail/DetailShare
+2279|Invite to event
+2280|Share event
+2281|Share project
+2282|Invite
+2283|It's a private event, so they get an invite to accept under Invites.
+@features/projects/detail/DockMore
+2284|More actions
+2285|Post an update
+2286|Service settings
+2287|Leave {noun}
+@features/projects/detail/JoinActions
+2288|Sign up to join
+2289|Join {noun}
+@features/projects/detail/LinksOnMap
+2290|{what} → {to}
+2291|{what} from {from}
+2292|Show links on the map
+2293|Its web: voted links and what moved
+2294|Loading open votes…
+2295|Automatic
+2296|ended
+@features/projects/detail/LinksTab
+2297|Propose a link
+2298|Download QR card
+2299|For posts, stories, stickers and flyers
+@features/projects/detail/ParticipationPanel
+2300|Phase {n} of {total}
+@features/projects/detail/PostedWhere
+2301|Where is it posted?
+2302|Anyone can find it, join and vote

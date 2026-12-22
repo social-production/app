@@ -1,0 +1,370 @@
+3236|Você só pode editar sua própria mensagem.
+3237|Esta conversa não é um grupo
+3238|Só quem administra este grupo pode fazer isso.
+3239|Só quem criou o grupo pode fixar mensagens
+3240|Esta é a caixa de entrada, não um chat.
+3241|Você não está mais neste chat.
+3242|Seu convite para este chat ainda não chegou. Tente de novo em instantes.
+3243|Sua função de administração ainda não chegou. Tente de novo em instantes.
+3245|Você não pode votar nesta denúncia
+3246|Isto já está em análise. Vote nessa denúncia.
+3247|Esta mensagem ainda não chegou aqui. Tente de novo em instantes.
+3248|Esta denúncia já foi resolvida.
+3249|Esta denúncia ainda não chegou aqui. Tente de novo em instantes.
+3250|Mensagens demais de uma vez.
+3251|Você não pode denunciar sua própria conta
+3252|Só um pedido pendente pode ser cancelado
+3253|Só quem analisa os pedidos pode atualizar pedidos de serviço
+3254|Só quem fez o pedido pode cancelá-lo
+3255|Pedido de serviço não encontrado
+3256|Este pedido já foi resolvido.
+3257|Um pedido com horário tem início e término
+3258|Só quem faz as compras da entidade tem a chave de pagamentos dela.
+3259|Cole uma chave restrita da Stripe: ela começa com rk_live_ ou rk_test_.
+3260|Só quem faz as compras da entidade abre o projeto dela.
+3261|Essa entidade titular não está na lista (ainda).
+3262|O projeto da entidade abre quando a rede a aprovar.
+3263|O projeto desta entidade já está aberto.
+3264|Pessoa candidata ou da moderação não encontrada
+3265|Candidatar-se à moderação
+3266|Votar na moderação
+3267|Você não pode votar em sua própria candidatura.
+3268|Uma análise da comunidade concluiu que esta conta é um bot, então ela é somente leitura.
+3269|Uma nova análise pode ser aberta 30 dias após a análise
+3270|Uma análise liberou esta conta, então você não pode marcá-la de novo por 30 dias.
+3271|Já há uma análise aberta
+3272|Marcar como bot fica disponível quando um membro pleno der aval a você.
+3273|Nenhuma análise aberta
+3274|A única nova análise já foi usada
+3275|Esta conta não está pausada
+3276|Você não pode marcar sua própria conta.
+3277|Você não pode votar na sua própria análise
+3278|Você só pode parear seu próprio dispositivo.
+3279|Você não pode seguir sua própria conta
+3280|Só quem criou pode apagar.
+3281|Só publicações e tópicos podem ser apagados.
+3282|Isso não está na lista.
+3283|Esse projeto não está na lista.
+3285|Vaga fundadora
+3287|Alguém a quem você deu aval foi considerado um bot, então você não pode dar aval por 30 dias.
+3288|Você já é membro pleno.
+3289|Você não pode dar aval à sua própria conta.
+3290|A resposta é longa demais.
+3291|A busca é longa demais.
+3292|Rota de índice desconhecida.
+3293|Um aviso precisa de um tipo e uma categoria curtos.
+3294|Um aviso precisa de um título, e o texto deve ser curto.
+3295|O link de um aviso precisa ser um caminho dentro do app.
+3296|Regra de disponibilidade não encontrada
+3297|Reservado por um pedido de serviço.
+3298|Participe do projeto para tomar parte nas atividades.
+3299|Só serviços coletivos planejam pedidos como atividades.
+3300|Só projetos de serviço pessoal aceitam regras de disponibilidade
+3301|Só quem criou o serviço pode editar a disponibilidade
+3302|Outra pessoa planeja seu pedido.
+3303|Este projeto não está configurado.
+3304|A atividade ainda não terminou
+3305|Só participantes com função podem indicar a conclusão de participantes
+3306|Esta atividade ainda não chegou ao seu nó.
+3307|Só participantes ou quem pediu podem avaliar atividades
+3308|Atividades só podem ser criadas na fase Atividade
+3309|Uma atividade precisa começar no futuro.
+3310|Essa função não existe.
+3311|Só membros do projeto podem indicar alguém para uma função
+3312|Só quem criou o evento ou quem foi escolhido para organizar pode criar atividades para ele
+3313|Só quem pede ajuda adiciona a atividade do pedido.
+3314|Só a pessoa que oferece este serviço adiciona as atividades dele.
+3315|Só a pessoa indicada pode recusar
+3316|A função já está completa
+3317|Função não encontrada
+3318|As funções ficam bloqueadas quando uma atividade termina.
+3319|Indique outra pessoa para esta função
+3320|Esta indicação ainda não chegou ao seu nó.
+3321|Tópicos e publicações não têm atividades.
+3322|Você já tem uma função nesta atividade.
+3323|Esse item não está registrado.
+3324|Essa entidade titular não está aprovada, então não pode receber novos itens nem fundos.
+3325|Registre os itens no projeto que cuida deles.
+3326|Abra o fundo a partir do projeto que arrecada.
+3327|Esse pagamento já está registrado.
+3328|Essa mensagem foi apagada.
+3329|Comentários demais de uma vez.
+3330|Um título tem de 1 a 200 caracteres.
+3332|Só quem criou pode mudar isto.
+3333|Isto já tem suas fotos.
+3334|Só membros plenos votam em denúncias.
+3335|Nenhum espaço escolhido para esta chamada.
+3336|Este comentário ainda não chegou aqui. Tente de novo em instantes.
+3337|Participe do projeto para propor mudanças.
+3338|Todos os membros de quando isto foi proposto já estão contados.
+3339|Participe do projeto para contestar uma decisão.
+3340|O prazo para contestar esta decisão já passou.
+3341|Esta proposta ainda não chegou ao seu nó.
+3342|A lista abre quando os membros confirmarem.
+3343|Este não tem lista: pegue o que precisar.
+3344|Você já está na lista.
+3345|Não resta nada nesta distribuição.
+3347|As pessoas são marcadas durante a distribuição.
+3348|A pessoa disse que não recebeu. Conversem; ela mesma pode se marcar.
+3349|A pessoa já está marcada nesta distribuição.
+3350|A pessoa não está na lista.
+3351|Isto não está em estoque.
+3352|Não é possível vincular algo a si mesmo.
+3353|O rótulo do link pode ter até 120 caracteres.
+3354|Link não encontrado.
+3355|Só membros do projeto podem fazer isto.
+3356|Só quem criou ou coorganiza o evento pode vinculá-lo.
+3357|Diga por que devem ser vinculados.
+3358|Um projeto só pode avançar para a fase seguinte.
+3359|Um projeto só pode voltar a uma fase de planejamento anterior.
+3360|Um projeto pode ser convertido depois da fase Proposta e antes de ser encerrado.
+3361|Já há uma votação aberta: primeiro aprove-a ou rejeite-a.
+3362|Adicione um motivo antes de enviar esta conversão.
+3363|Adicione um motivo antes de enviar este pedido de volta.
+3364|É preciso um plano aprovado para avançar esta fase do projeto.
+3366|Eventos controlados por quem organiza não podem voltar à fase Proposta.
+3367|O planejamento abre quando o apoio passar de 66% de todos os sinais.
+3368|Uma avaliação vai de 1 a 5.
+3369|Participe do projeto para avaliar os planos dele.
+3370|Só planos são avaliados.
+3371|Planos só podem ser enviados na fase correspondente.
+3372|Este plano ainda não chegou ao seu nó.
+3373|Este modo de projeto não aceita esse tipo de plano.
+3374|Critério de plano desconhecido.
+3375|Nos projetos #platform, quem faz o merge é a moderação da plataforma; não há permissão a conceder
+3376|Só membros com permissão de merge podem registrar merges
+3377|Só a moderação da plataforma registra merges nos projetos #platform
+3378|Só membros do projeto podem fazer isto
+3379|O pull request precisa ser aprovado antes de registrar o merge
+3380|Pull request relacionado não encontrado
+3381|As decisões sobre software exigem um projeto de software
+3382|Só pode dar continuidade a um lote deste projeto.
+3383|Os membros já estão votando sobre esta chegada.
+3384|Os membros verificam o que há em estoque.
+3385|Só uma entrega para este projeto pode chegar.
+3386|Escolha uma das formas que o plano de distribuição permite.
+3387|Escolha uma das formas que o plano deste projeto permite.
+3388|Só quem recebe contesta a marcação feita por outra pessoa.
+3389|Só quem assumiu uma função nesta distribuição contesta isto.
+3390|Só quem assumiu uma função nesta distribuição recebe coisas de volta.
+3391|Só quem assumiu uma função nesta distribuição marca as pessoas.
+3392|Essa marcação não existe mais.
+3393|Em vez disso, desfaça sua própria marcação.
+3395|A importância vai de 1 a 10.
+3396|Participe do projeto para adicionar valores.
+3397|Participe do projeto para avaliar os valores dele.
+3398|Eventos controlados por quem organiza não usam valores de proposta.
+3399|Esse valor já está na lista.
+3400|Este valor ainda não chegou ao seu nó.
+3401|Valores só podem ser adicionados na fase de proposta.
+3402|Valores só podem ser votados na fase de proposta.
+3403|Primeiro, escreva o valor.
+3404|Uma análise da comunidade concluiu que esta conta é um bot, então ela não pode votar nem propor.
+3405|Uma proposta só aceita isto quando seu plano a transformar em um projeto ou serviço.
+3406|Adicione um motivo antes de enviar esta mudança de fase.
+3407|Pedidos de ajuda não aceitam propostas.
+3408|Participe do projeto para votar.
+3409|Só quem criou ou coorganiza pode gerir este evento controlado por quem organiza.
+3410|Só quem criou o serviço pode mudar as configurações de pedidos do serviço pessoal
+3411|Serviços pessoais não aceitam propostas.
+3412|Este projeto ainda não tem carta de fundação.
+3413|Esta votação foi encerrada.
+3414|Tópicos e publicações não aceitam propostas.
+3415|Você já votou nisto.
+3417|Só quem organiza pode convidar pessoas para um evento privado.
+3418|Eventos controlados por quem organiza não usam sinais de proposta.
+3419|Não é possível retirar a autoridade de organização de quem criou o evento.
+3421|Só eventos privados têm coorganização.
+3422|Quem criou o evento já está entre quem o organiza.
+3423|Isso não é um projeto.
+3424|Qual projeto? Este espaço ainda não tem carta de fundação.
+3425|Uma frase de recuperação tem 32 bytes.
+3426|Entrada cancelada.
+3427|O app está esperando as provas de acesso à rede.
+3428|Este dispositivo já tem uma conta. Primeiro, saia dela.
+3429|Escolha a porta que você redirecionou (1-65535).
+3430|Só o app para computador pode ajudar a rede dessa forma.
+3431|O endereço deve ser parecido com http://203.0.113.5:8787 ou https://boot.example.org
+3432|Use o endereço que as outras pessoas acessam, não o deste computador.
+3435|Esta versão não se atualiza sozinha.
+3436|Atualize o app pela loja de apps do seu celular.
+3437|Aceita pedidos
+3438|Vagas abertas
+3439|Semente do Social Production
+3440|Uma semente de recuperação tem exatamente 32 bytes.
+3441|Nenhuma conta com esta frase neste site. Confira as palavras ou use Restaurar.
+3442|Nenhuma conta com esta frase de recuperação nesta rede.
+3444|A verificação de cadastro expirou. Tente de novo.
+3445|Esta chave de acesso não está registrada aqui. Entre com sua frase de recuperação.
+3446|Esta frase de recuperação já tem uma conta. Em vez de criar outra, entre nela.
+3447|Tentativas de entrada demais desta rede hoje.
+3448|Cadastros demais desta rede hoje.
+3449|Entre de novo na sua conta.
+3450|Não é uma chave de agente.
+3451|Esse código expirou ou já foi usado. Peça um novo.
+3452|Tentativas demais desta rede hoje.
+3453|Esta conta não pode ser restaurada: a rede tem provas de que ela foi usada em dois dispositivos ao mesmo tempo.
+3454|O histórico da sua conta ainda está vindo da rede. Tente de novo em um minuto.
+3456|Entre para continuar.
+3457|Este projeto ainda não está neste nó.
+3458|Leituras demais deste endereço hoje. Entre para continuar.
+3459|A assinatura não corresponde a esta conta.
+3461|O relógio deste computador está muito errado. Confira a data e a hora.
+3462|Solicitações demais desta rede hoje.
+3463|Use-a lá ou escolha “Usar aqui em vez de lá” se você não a usa mais naquele computador.
+3464|Use-a lá ou entre com sua frase de recuperação para usá-la aqui.
+3465|Novidade no Social Production
+3466|Ler
+3467|Abertas
+3468|Aberto
+3469|Leve
+3470|Publicar
+3471|Avisando a rede de que sua conta foi encerrada…
+3472|Pode levar alguns minutos. Mantenha o app aberto.
+3473|Salvando seus chats privados…
+3474#Sua conta está salva. {n} chat ou evento privado ainda não chegou por completo às outras pessoas que participam dele. Talvez elas precisem abrir o app primeiro.||Sua conta está salva. {n} chats ou eventos privados ainda não chegaram por completo às outras pessoas que participam deles. Talvez elas precisem abrir o app primeiro.
+3475|Salvando sua conta na rede…
+3476|Ao sair, sua conta é removida deste dispositivo, então outros computadores precisam antes de uma cópia completa. Pode levar alguns minutos. Mantenha o app aberto.
+3477|Outras pessoas ainda podem ver sua conta
+3478|A rede talvez ainda não saiba que sua conta foi encerrada. Se você sair agora, ela pode nunca ficar sabendo.
+3479|Você pode perder chats privados para sempre
+3480|Sua conta está salva, mas este dispositivo pode ter a única cópia de alguns chats ou eventos privados. Se você sair agora, o que escreveu neles pode se perder para sempre.
+3481|Você pode perder sua conta para sempre
+3482|Este dispositivo pode ter a única cópia completa. Se você sair agora, seu perfil, histórico e chats podem se perder para sempre. Suas 24 palavras não os trarão de volta.
+3483|Continuar na conta
+3484|produtivo
+3485|Ainda carregando
+3486|O servidor acabou de reiniciar. Isso pode levar cerca de cinco minutos.
+3487|Uma organização sem fins lucrativos que mantém legalmente as coisas para a rede. Ela nunca as vende e não decide como são usadas. As pessoas que usam este app organizam isso juntas, e qualquer pessoa pode participar.
+3488|Ainda nenhum. Uma entidade titular aprovada abre um na página dela. Qualquer pessoa pode participar e ajudar a cuidar das coisas.
+3489|A rede ainda está carregando. Tente de novo em alguns minutos.
+3490|Avançado
+3491|Ponto de encontro em uso
+3492|Funcionando
+3493|Não responde
+3494|Tentar antes outro ponto de encontro
+3495|Começa com https://. Deixe vazio para usar a lista incluída.
+3496|Só as suas próprias coisas. Este computador pede o resto a outros.
+3497|As suas próprias coisas, mais uma parcela do que é público. Chats privados ficam com quem participa deles.
+3498|As suas próprias coisas e tudo o que é público, para que celulares por perto possam usar este computador. Chats privados ficam com quem participa deles.
+3499|Você tem a versão mais recente.
+3500|Quanto este computador guarda
+3501|Ativo agora
+3502|Não funciona
+3503|Os membros disseram sim
+3504|Os membros estão votando
+3505|Não há empresa por trás desta rede. Ela funciona nos computadores das pessoas. Veja como o seu pode ajudar, começando pelo mais fácil.
+3506|Deixe este app aberto
+3507|Enquanto está aberto, este computador guarda uma cópia dos dados públicos e a compartilha com os outros.
+3508|Este computador guarda só as suas próprias coisas. Escolha “Uma parte” abaixo para compartilhar também os dados públicos.
+3509|Guarde mais
+3510|Escolha quanto espaço ceder. Você está usando {size}.
+3511|Escolher quanto
+3512|Seja um ponto de encontro
+3513|Os apps de pessoas novas precisam de um lugar onde perguntar “quem está aí?”. O seu pode ser um desses lugares. Exige alguma configuração.
+3514|Configurar
+3515|Acorde os celulares das pessoas
+3516|Avisa um celular de que algo novo chegou enquanto o app dele está fechado. Você nunca vê o que é. Os membros votam em quem pode fazer isso.
+3517|Colar sua chave
+3518|Oferecer este computador
+3519|Onde as pessoas podem encontrar você
+3520|Este computador é um ponto de encontro em {address}.
+3521|Este computador deveria ser um ponto de encontro em {address}, mas não está funcionando.
+3522|Para mudar o endereço, primeiro desative e depois configure de novo.
+3523|Quando alguém novo instala o app, ele pergunta a um ponto de encontro onde estão todos. Quanto mais houver, mais difícil é desligar a rede.
+3524|Você vai precisar de
+3525|Um computador que fique ligado e online
+3526|Mudar uma configuração no seu roteador de internet, chamada “redirecionamento de portas”. O guia do roteador mostra como.
+3527|Quem se conecta pode ver o endereço de internet da sua casa. Se você prefere mantê-lo privado, não ative isto.
+3528|Seu endereço de internet
+3529|A página do seu roteador mostra isto, muitas vezes como “WAN” ou “IP público”.
+3530|Número da porta
+3531|Use o mesmo número no seu roteador. A maioria das pessoas pode deixar como está.
+3532|As outras pessoas conseguem acessar este computador.
+3533|As outras pessoas ainda não conseguem acessar este computador.
+3534|Confira se a porta {port} do seu roteador aponta para este computador e tente de novo.
+3535|Outro programa neste computador usa a porta {port}.
+3536|Escolha outro número aqui e no seu roteador e tente de novo.
+3537|Ninguém pôde testar agora.
+3538|Tente de novo mais tarde ou ative sem testar.
+3539|Desativar e reiniciar
+3540|Testando…
+3541|Testar de novo
+3542|Ativar e reiniciar
+3543|Testar
+3544|Abrir quando eu ligar este computador
+3545|Abre discretamente em segundo plano, para você continuar ajudando sem pensar nisso. Um pequeno ícone perto do relógio abre ou encerra o app.
+3546|Essa não é a chave inteira. Copie-a por completo e cole de novo.
+3547|Salvo. Este computador começa a acordar celulares na próxima vez que o app abrir.
+3548|Pedido enviado. Os membros estão votando sobre este computador.
+3549|Cole a chave que você recebeu
+3550|Ela fica neste computador.
+3551|Os membros votam em quem pode acordar os celulares das pessoas, porque isso precisa de um computador que fique ligado.
+3552|Como devemos chamá-lo?
+3553|Se os membros concordarem, você receberá aqui uma mensagem com uma chave para colar. Nada muda até lá.
+3554|Salvar chave
+3555|Pedir aos membros
+3556|Só o app para computador pode ser um ponto de encontro.
+3557|Só o app para computador pode iniciar com o computador.
+3558|Abrir o Social Production
+3559|Testes demais deste endereço hoje.
+3560|Alguém cria uma entidade titular
+3561|Uma organização sem fins lucrativos que mantém legalmente as coisas para todos. A rede inteira vota nela.
+3562|Ela abre um projeto dos bens comuns
+3563|Qualquer pessoa pode participar e ajudar a cuidar das coisas.
+3564|As coisas chegam
+3565|As pessoas as doam, ou um projeto arrecada o dinheiro para comprá-las.
+3566|Qualquer pessoa pode pedir para usá-las
+3567|Nada nos bens comuns é vendido, nunca.
+3568|Um projeto pede
+3569|Ele diz o que quer comprar, quanto custa e até quando. Primeiro, o projeto vota.
+3570|As pessoas doam
+3571|O dinheiro vai direto para a conta da própria entidade titular aprovada, nunca para a rede.
+3572|A compra é feita
+3573|O dinheiro só pode ser gasto nessa única coisa, que então passa a fazer parte dos bens comuns.
+3574|Ou todos recebem de volta
+3575|Se o fundo não cumprir o prazo, quem doou recebe tudo de volta.
+3576|Como começa o compartilhamento
+3577|Como funcionam os fundos
+3578|Contando…
+3579#{n} foto||{n} fotos
+3580#{n} arquivo||{n} arquivos
+3581|Nada aqui
+3582|{things}, cerca de {size}
+3583|Sua cópia está pronta: {name}
+3584|Guarde-a em um lugar seguro e abra-a uma vez para conferir.
+3585#{n} foto ou arquivo não está nela, porque ninguém que tem o item está online. Tente de novo mais tarde.||{n} fotos ou arquivos não estão nela, porque ninguém que tem os itens está online. Tente de novo mais tarde.
+3586|Um arquivo que você pode abrir e ler em qualquer celular ou computador, sem este app.
+3587|Fotos e arquivos
+3588|Adicionar senha
+3589|Só quem souber a senha pode abrir a cópia
+3590|Qual deve ser a senha?
+3591|Ocultar
+3592|Se você esquecer esta senha, ninguém poderá abrir a cópia, nem nós.
+3593|Você não tem chats privados para salvar.
+3594|Por enquanto, só entram as 200 mensagens mais recentes: {chats}
+3595#{n} chat não pode ser lido agora, então não estará na cópia.||{n} chats não podem ser lidos agora, então não estarão na cópia.
+3596|Salvar cópia
+3597|Salvando… {n}%
+3598|Não foi possível salvar {name}
+3599|Fotos e arquivos deixados de fora: {n}
+3600|Sem mensagens
+3601|Seus chats
+3602|Salvo por {name} em {date}.
+3603|Chat salvo
+3604|Esta cópia tem uma senha
+3605|Abra este arquivo em um navegador, como Chrome, Safari ou Firefox, para digitar a senha.
+3606|Qual é a senha?
+3607|Essa senha não abriu a cópia. Confira e tente de novo.
+3608|Este navegador não consegue abri-la. Tente um mais novo ou um computador.
+3609|Seja a primeira pessoa a cuidar das coisas para todos
+3610|Uma entidade titular é uma organização sem fins lucrativos que mantém legalmente as coisas para a rede. Ela nunca as vende e não decide como são usadas. As pessoas que usam este app organizam isso juntas, e qualquer pessoa pode participar.
+3611|Nada é compartilhado aqui ainda
+3612|É aqui que vão aparecer ferramentas, veículos, prédios e terras que são de todos, prontos para pegar emprestado ou usar.
+3613|Ninguém está arrecadando dinheiro ainda
+3614|Um projeto pode arrecadar dinheiro para algo que todos vão compartilhar, como um reboque ou uma oficina. Uma entidade titular aprovada o mantém em segurança.
+3615|Salvar uma cópia
+3616|Salvar uma cópia deste chat
+3617|Salvar uma cópia dos seus chats
+3618|Seu chat com {name}
+3619|alguém

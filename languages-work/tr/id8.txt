@@ -1,0 +1,370 @@
+3236|Kamu hanya bisa mengedit pesanmu sendiri.
+3237|Percakapan ini bukan grup
+3238|Hanya pengelola grup ini yang bisa melakukannya.
+3239|Hanya pembuat grup yang bisa menyematkan pesan
+3240|Ini kotak masuk, bukan obrolan.
+3241|Kamu sudah tidak ada di obrolan ini.
+3242|Undanganmu ke obrolan ini belum sampai. Coba lagi sebentar lagi.
+3243|Peran pengelolamu belum sampai. Coba lagi sebentar lagi.
+3245|Tidak berhak memberi suara untuk laporan ini
+3246|Ini sudah sedang ditinjau. Beri suara di laporan itu saja.
+3247|Pesan ini belum sampai di sini. Coba lagi sebentar lagi.
+3248|Laporan ini sudah diselesaikan.
+3249|Laporan ini belum sampai di sini. Coba lagi sebentar lagi.
+3250|Terlalu banyak pesan sekaligus.
+3251|Kamu tidak bisa melaporkan dirimu sendiri
+3252|Hanya permintaan yang masih menunggu yang bisa dibatalkan
+3253|Hanya peninjau permintaan yang bisa memperbarui permintaan layanan
+3254|Hanya peminta yang bisa membatalkan permintaan ini
+3255|Permintaan layanan tidak ditemukan
+3256|Permintaan ini sudah diselesaikan.
+3257|Permintaan berwaktu punya waktu mulai dan selesai
+3258|Hanya petugas pembelian lembaga ini yang memegang kunci pembayarannya.
+3259|Tempelkan kunci terbatas dari Stripe: diawali dengan rk_live_ atau rk_test_.
+3260|Hanya petugas pembelian lembaga ini yang membuka proyeknya.
+3261|Lembaga pemegang itu (belum) terdaftar.
+3262|Proyek lembaga ini terbuka setelah jaringan menyetujuinya.
+3263|Proyek lembaga ini sudah dibuka.
+3264|Kandidat/anggota dewan tidak ditemukan
+3265|Mencalonkan diri sebagai moderator
+3266|Memberi suara untuk moderator
+3267|Kamu tidak bisa memberi suara untuk dirimu sendiri.
+3268|Tinjauan komunitas menyatakan akun ini bot, jadi akun ini hanya bisa membaca.
+3269|Tinjauan ulang terbuka 30 hari setelah tinjauan
+3270|Sebuah tinjauan menyatakan akun ini bukan bot, jadi kamu tidak bisa menandainya lagi selama 30 hari.
+3271|Sudah ada tinjauan yang terbuka
+3272|Menandai sebagai bot terbuka setelah seorang anggota penuh menjaminmu.
+3273|Tidak ada tinjauan yang terbuka
+3274|Satu-satunya tinjauan ulang sudah dipakai
+3275|Akun ini tidak dijeda
+3276|Kamu tidak bisa menandai dirimu sendiri.
+3277|Kamu tidak bisa memberi suara di tinjauanmu sendiri
+3278|Kamu hanya bisa memasangkan perangkatmu sendiri.
+3279|Kamu tidak bisa mengikuti dirimu sendiri
+3280|Hanya pembuatnya yang bisa menghapusnya.
+3281|Hanya postingan dan utas yang bisa dihapus.
+3282|Itu tidak terdaftar.
+3283|Proyek itu tidak terdaftar.
+3285|Kursi pendiri
+3287|Orang yang kamu jamin dinyatakan bot, jadi kamu tidak bisa menjamin selama 30 hari.
+3288|Kamu sudah menjadi anggota penuh.
+3289|Kamu tidak bisa menjamin dirimu sendiri.
+3290|Jawabannya terlalu panjang.
+3291|Pencariannya terlalu panjang.
+3292|Rute indeks tidak dikenal.
+3293|Pemberitahuan butuh jenis dan kategori yang singkat.
+3294|Pemberitahuan butuh judul, dan teksnya harus singkat.
+3295|Tautan pemberitahuan harus berupa alamat di dalam aplikasi.
+3296|Aturan ketersediaan tidak ditemukan
+3297|Dipesan lewat permintaan layanan.
+3298|Gabung ke proyek untuk ikut kegiatan.
+3299|Hanya layanan bersama yang merencanakan permintaan menjadi kegiatan.
+3300|Hanya proyek layanan perorangan yang mendukung aturan ketersediaan
+3301|Hanya pembuat layanan yang bisa mengedit ketersediaan
+3302|Orang lain yang merencanakan permintaanmu.
+3303|Proyek ini belum disiapkan.
+3304|Kegiatan belum berakhir
+3305|Hanya peserta yang terdaftar yang bisa menandai peserta selesai
+3306|Kegiatan ini belum sampai ke node-mu.
+3307|Hanya peserta atau peminta yang bisa memberi rating kegiatan
+3308|Kegiatan hanya bisa dibuat selama tahap Kegiatan
+3309|Kegiatan harus dimulai di masa mendatang.
+3310|Tidak ada peran seperti itu.
+3311|Hanya anggota proyek yang bisa menyarankan peran
+3312|Hanya pembuat atau penyelenggara yang dipilih yang bisa membuat kegiatan untuk acara ini
+3313|Hanya orang yang meminta yang menambahkan kegiatan untuk permintaan bantuan.
+3314|Hanya orang yang menawarkan layanan ini yang menambahkan kegiatannya.
+3315|Hanya pengguna yang disarankan yang bisa menolak
+3316|Peran sudah penuh
+3317|Peran tidak ditemukan
+3318|Peran dikunci setelah kegiatan berakhir.
+3319|Sarankan orang lain untuk peran ini
+3320|Saran ini belum sampai ke node-mu.
+3321|Utas dan postingan tidak punya kegiatan.
+3322|Kamu sudah punya peran di kegiatan ini.
+3323|Aset itu tidak tercatat.
+3324|Lembaga pemegang itu tidak disetujui, jadi tidak bisa memegang aset atau dana baru.
+3325|Catat aset di proyek yang mengelolanya.
+3326|Mulai dana dari proyek yang mengumpulkannya.
+3327|Pembayaran itu sudah dicatat.
+3328|Pesan itu sudah dihapus.
+3329|Terlalu banyak komentar sekaligus.
+3330|Judul terdiri dari 1–200 karakter.
+3332|Hanya pembuatnya yang bisa mengubah ini.
+3333|Ini sudah punya fotonya.
+3334|Hanya anggota penuh yang memberi suara untuk laporan.
+3335|Belum ada ruang yang dipilih untuk panggilan ini.
+3336|Komentar ini belum sampai di sini. Coba lagi sebentar lagi.
+3337|Gabung ke proyek untuk mengusulkan perubahan.
+3338|Semua anggota saat ini diusulkan sudah terhitung.
+3339|Gabung ke proyek untuk mengajukan keberatan atas keputusan.
+3340|Waktu untuk mengajukan keberatan atas keputusan ini sudah lewat.
+3341|Usulan ini belum sampai ke node-mu.
+3342|Daftarnya terbuka setelah anggota mengonfirmasinya.
+3343|Yang ini tanpa daftar: ambil sesuai kebutuhanmu.
+3344|Kamu sudah ada di daftar.
+3345|Tidak ada yang tersisa di pembagian ini.
+3347|Orang dicentang selama pembagian berlangsung.
+3348|Orang itu bilang belum mendapat satu. Bicarakan dulu; ia bisa mencentang dirinya sendiri.
+3349|Orang itu sudah dicentang di pembagian ini.
+3350|Orang itu tidak ada di daftar.
+3351|Ini tidak ada di stok.
+3352|Tidak bisa menautkan sesuatu ke dirinya sendiri.
+3353|Label tautan maksimal 120 karakter.
+3354|Tautan tidak ditemukan.
+3355|Hanya anggota proyek yang bisa melakukan tindakan ini.
+3356|Hanya pembuat atau penyelenggara bersama yang bisa menautkan acara ini.
+3357|Jelaskan kenapa ini perlu ditautkan.
+3358|Proyek hanya bisa pindah ke tahap berikutnya.
+3359|Proyek hanya bisa kembali ke tahap perencanaan sebelumnya.
+3360|Proyek bisa diubah jadi usulan setelah tahap Usulan dan sebelum ditutup.
+3361|Pemungutan suara sudah terbuka — setujui atau tolak dulu.
+3362|Tambahkan alasan sebelum mengirim perubahan jadi usulan ini.
+3363|Tambahkan alasan sebelum mengirim permintaan kembali ini.
+3364|Rencana yang disetujui dibutuhkan sebelum memajukan tahap proyek ini.
+3366|Acara yang dikendalikan penyelenggara tidak bisa kembali ke tahap Usulan.
+3367|Perencanaan terbuka setelah dukungan di atas 66% dari semua sinyal.
+3368|Penilaian antara 1 dan 5.
+3369|Gabung ke proyek untuk menilai rencananya.
+3370|Hanya rencana yang dinilai.
+3371|Rencana hanya bisa dikirim selama tahap yang sesuai.
+3372|Rencana ini belum sampai ke node-mu.
+3373|Mode proyek ini tidak menerima jenis rencana ini.
+3374|Kriteria rencana tidak dikenal.
+3375|Di proyek #platform, moderator platform yang menggabungkan; tidak ada hak yang bisa diberikan
+3376|Hanya anggota dengan hak penggabungan yang bisa mencatat penggabungan
+3377|Hanya moderator platform yang mencatat penggabungan di proyek #platform
+3378|Hanya anggota proyek yang bisa melakukan tindakan ini
+3379|Pull request harus disetujui sebelum penggabungan dicatat
+3380|Pull request terkait tidak ditemukan
+3381|Tata kelola perangkat lunak butuh proyek perangkat lunak
+3382|Ini hanya bisa melanjutkan hasil dari proyek ini.
+3383|Anggota sudah memberi suara untuk kedatangan ini.
+3384|Anggota yang memeriksa stok.
+3385|Hanya kiriman ke proyek ini yang bisa tiba.
+3386|Pilih salah satu cara yang diizinkan rencana distribusi.
+3387|Pilih salah satu cara yang diizinkan rencana proyek ini.
+3388|Hanya penerima yang menyanggah centang dari orang lain.
+3389|Hanya yang mengambil peran di pembagian ini yang menyanggahnya.
+3390|Hanya yang mengambil peran di pembagian ini yang menerima barang kembali.
+3391|Hanya yang mengambil peran di pembagian ini yang mencentang orang.
+3392|Centang itu sudah tidak ada.
+3393|Urungkan centangmu sendiri saja.
+3395|Tingkat penting antara 1 dan 10.
+3396|Gabung ke proyek untuk menambahkan nilai.
+3397|Gabung ke proyek untuk menilai nilai-nilainya.
+3398|Acara yang dikendalikan penyelenggara tidak memakai nilai usulan.
+3399|Nilai itu sudah ada di daftar.
+3400|Nilai ini belum sampai ke node-mu.
+3401|Nilai hanya bisa ditambahkan selama tahap Usulan.
+3402|Nilai hanya bisa diberi suara selama tahap Usulan.
+3403|Tulis dulu nilainya.
+3404|Tinjauan komunitas menyatakan akun ini bot, jadi tidak bisa memberi suara atau mengusulkan.
+3405|Usulan bisa menerima ini setelah rencananya menjadikannya proyek atau layanan.
+3406|Tambahkan alasan sebelum mengirim perubahan tahap ini.
+3407|Permintaan bantuan tidak menerima usulan.
+3408|Gabung ke proyek untuk memberi suara.
+3409|Hanya pembuat atau penyelenggara bersama yang bisa mengelola acara yang dikendalikan penyelenggara ini.
+3410|Hanya pembuat layanan yang bisa memperbarui pengaturan permintaan layanan perorangan
+3411|Layanan perorangan tidak menerima usulan.
+3412|Proyek ini belum punya piagam.
+3413|Pemungutan suara ini sudah ditutup.
+3414|Utas dan postingan tidak menerima usulan.
+3415|Kamu sudah memberi suara untuk ini.
+3417|Hanya penyelenggara yang bisa mengundang orang ke acara privat.
+3418|Acara yang dikendalikan penyelenggara tidak memakai sinyal usulan.
+3419|Wewenang penyelenggara milik pembuat acara tidak bisa dicabut.
+3421|Hanya acara privat yang punya penyelenggara bersama.
+3422|Pembuatnya sudah menjadi penyelenggara.
+3423|Itu bukan proyek.
+3424|Proyek yang mana? Ruang ini belum punya piagam.
+3425|Frasa pemulihan berukuran 32 byte.
+3426|Masuk dibatalkan.
+3427|Aplikasi sedang menunggu bukti keanggotaan.
+3428|Perangkat ini sudah punya akun. Keluar dulu.
+3429|Pilih port yang kamu teruskan (1-65535).
+3430|Hanya aplikasi desktop yang bisa membantu jaringan dengan cara ini.
+3431|Alamatnya harus seperti http://203.0.113.5:8787 atau https://boot.example.org
+3432|Pakai alamat yang bisa dijangkau orang lain, bukan alamat lokal komputer ini.
+3435|Versi ini tidak memperbarui dirinya sendiri.
+3436|Perbarui aplikasi dari toko aplikasi di HP-mu.
+3437|Menerima permintaan
+3438|Masih ada tempat
+3439|Seed Social Production
+3440|Seed pemulihan berukuran tepat 32 byte.
+3441|Tidak ada akun dengan frasa ini di situs ini. Periksa kata-katanya, atau pakai Pulihkan.
+3442|Tidak ada akun dengan frasa pemulihan ini di jaringan ini.
+3444|Pemeriksaan pendaftaran sudah kedaluwarsa. Coba lagi.
+3445|Kunci sandi ini tidak terdaftar di sini. Masuk dengan frasa pemulihanmu.
+3446|Frasa pemulihan ini sudah punya akun. Masuk saja.
+3447|Terlalu banyak percobaan masuk dari jaringan ini hari ini.
+3448|Terlalu banyak pendaftaran dari jaringan ini hari ini.
+3449|Silakan masuk lagi.
+3450|Bukan kunci agen.
+3451|Kode itu sudah kedaluwarsa atau sudah dipakai. Minta yang baru.
+3452|Terlalu banyak percobaan dari jaringan ini hari ini.
+3453|Akun ini tidak bisa dipulihkan: jaringan punya bukti bahwa akun ini dipakai di dua perangkat sekaligus.
+3454|Riwayat akunmu masih dalam perjalanan dari jaringan. Coba lagi dalam semenit.
+3456|Masuk untuk lanjut.
+3457|Proyek ini belum ada di node ini.
+3458|Terlalu banyak yang dibaca dari alamat ini hari ini. Masuk untuk lanjut.
+3459|Tanda tangannya tidak cocok dengan akun ini.
+3461|Jam komputer ini terlalu melenceng. Periksa tanggal dan waktunya.
+3462|Terlalu banyak permintaan dari jaringan ini hari ini.
+3463|Pakai di sana, atau pilih “Pakai di sini saja” kalau kamu tidak lagi memakainya di komputer itu.
+3464|Pakai di sana, atau masuk dengan frasa pemulihanmu untuk memakainya di sini saja.
+3465|Ada yang baru di Social Production
+3466|Baca
+3467|Terbuka
+3468|Terbuka
+3469|Ringan
+3470|Posting
+3471|Memberi tahu jaringan bahwa akunmu ditutup…
+3472|Ini bisa makan waktu beberapa menit. Biarkan aplikasi terbuka.
+3473|Menyimpan obrolan privatmu…
+3474#Akunmu sudah tersimpan. {n} obrolan atau acara privat belum sepenuhnya sampai ke orang lain di dalamnya. Mereka mungkin perlu membuka aplikasinya dulu.
+3475|Menyimpan akunmu ke jaringan…
+3476|Keluar akan menghapus akunmu dari perangkat ini, jadi komputer lain perlu punya salinan utuh dulu. Ini bisa makan waktu beberapa menit. Biarkan aplikasi terbuka.
+3477|Orang lain mungkin masih melihat akunmu
+3478|Jaringan mungkin belum tahu bahwa akunmu sudah ditutup. Kalau kamu keluar sekarang, jaringan mungkin tidak akan pernah tahu.
+3479|Kamu bisa kehilangan obrolan privat selamanya
+3480|Akunmu sudah tersimpan, tapi perangkat ini mungkin menyimpan satu-satunya salinan beberapa obrolan atau acara privat. Kalau kamu keluar sekarang, yang kamu tulis di sana bisa hilang selamanya.
+3481|Kamu bisa kehilangan akunmu selamanya
+3482|Perangkat ini mungkin menyimpan satu-satunya salinan utuh. Kalau kamu keluar sekarang, profil, riwayat, dan obrolanmu bisa hilang selamanya. 24 katamu tidak akan mengembalikannya.
+3483|Tetap masuk
+3484|produktif
+3485|Masih memuat
+3486|Server baru saja dimulai ulang. Ini bisa makan waktu sekitar lima menit.
+3487|Lembaga nirlaba yang memegang barang secara hukum untuk jaringan. Lembaga ini tidak pernah menjualnya, dan tidak menentukan cara pemakaiannya. Orang-orang yang memakai aplikasi ini mengaturnya bersama, dan siapa saja bisa ikut.
+3488|Belum ada. Lembaga pemegang yang disetujui membukanya dari halamannya. Siapa saja bisa bergabung dan membantu merawat barang-barangnya.
+3489|Jaringan masih dimuat. Coba lagi dalam beberapa menit.
+3490|Lanjutan
+3491|Titik temu yang dipakai
+3492|Berfungsi
+3493|Tidak menjawab
+3494|Pakai titik temu lain lebih dulu
+3495|Diawali dengan https://. Kosongkan untuk memakai daftar bawaan.
+3496|Hanya milikmu sendiri. Komputer ini meminta sisanya ke komputer lain.
+3497|Milikmu sendiri, ditambah sebagian dari yang publik. Obrolan privat tetap ada pada orang-orang di dalamnya.
+3498|Milikmu sendiri dan semua yang publik, supaya HP di sekitar bisa memakai komputer ini. Obrolan privat tetap ada pada orang-orang di dalamnya.
+3499|Kamu punya versi terbaru.
+3500|Seberapa banyak yang disimpan komputer ini
+3501|Sedang aktif
+3502|Tidak berfungsi
+3503|Anggota memilih ya
+3504|Anggota sedang memberi suara
+3505|Tidak ada perusahaan di balik jaringan ini. Jaringan ini berjalan di komputer orang-orang. Inilah cara komputermu bisa membantu, mulai dari yang termudah.
+3506|Biarkan aplikasi ini terbuka
+3507|Selama terbuka, komputer ini menyimpan salinan data publik dan membagikannya ke yang lain.
+3508|Komputer ini hanya menyimpan milikmu sendiri. Pilih “Sebagian” di bawah untuk ikut membagikan data publik.
+3509|Simpan lebih banyak
+3510|Pilih seberapa banyak ruang yang kamu berikan. Kamu memakai {size}.
+3511|Pilih seberapa banyak
+3512|Jadi titik temu
+3513|Aplikasi orang baru butuh tempat untuk bertanya “siapa yang ada di sini?”. Komputermu bisa jadi salah satunya. Perlu sedikit pengaturan.
+3514|Atur sekarang
+3515|Bangunkan HP orang
+3516|Memberi tahu HP bahwa ada yang baru masuk saat aplikasinya tertutup. Kamu tidak pernah melihat isinya. Anggota memberi suara siapa yang bisa melakukan ini.
+3517|Tempel kuncimu
+3518|Tawarkan komputer ini
+3519|Tempat orang bisa menjangkaumu
+3520|Komputer ini jadi titik temu di {address}.
+3521|Komputer ini seharusnya jadi titik temu di {address}, tapi tidak berfungsi.
+3522|Untuk mengubah alamatnya, matikan dulu, lalu atur lagi.
+3523|Saat orang baru memasang aplikasi, aplikasinya bertanya ke titik temu di mana semua orang berada. Makin banyak titik temu, makin sulit jaringan ini dimatikan.
+3524|Yang kamu butuhkan
+3525|Komputer yang tetap menyala dan online
+3526|Mengubah satu pengaturan di router internetmu, yang disebut “port forwarding”. Panduan router-mu menunjukkan caranya.
+3527|Orang yang terhubung bisa melihat alamat internet rumahmu. Kalau kamu ingin merahasiakannya, jangan aktifkan ini.
+3528|Alamat internetmu
+3529|Halaman router-mu menampilkannya, sering tertulis “WAN” atau “public IP”.
+3530|Nomor port
+3531|Pakai nomor yang sama di router-mu. Kebanyakan orang tidak perlu mengubahnya.
+3532|Orang lain bisa menjangkau komputer ini.
+3533|Orang lain belum bisa menjangkau komputer ini.
+3534|Pastikan port {port} di router-mu mengarah ke komputer ini, lalu coba lagi.
+3535|Program lain di komputer ini memakai port {port}.
+3536|Pilih nomor lain di sini dan di router-mu, lalu coba lagi.
+3537|Saat ini tidak ada yang bisa mengujinya.
+3538|Coba lagi nanti, atau aktifkan tanpa uji coba.
+3539|Matikan dan mulai ulang
+3540|Menguji…
+3541|Uji lagi
+3542|Aktifkan dan mulai ulang
+3543|Uji
+3544|Mulai saat aku menyalakan komputer ini
+3545|Terbuka diam-diam di latar belakang, jadi kamu terus membantu tanpa perlu memikirkannya. Ikon kecil di dekat jam bisa membuka atau menghentikannya.
+3546|Kuncinya belum lengkap. Salin semuanya lalu tempel lagi.
+3547|Tersimpan. Komputer ini mulai membangunkan HP saat aplikasi dibuka berikutnya.
+3548|Sudah diminta. Anggota sedang memberi suara untuk komputer ini.
+3549|Tempel kunci yang diberikan kepadamu
+3550|Kuncinya tetap di komputer ini.
+3551|Anggota memberi suara siapa yang bisa membangunkan HP orang, karena ini butuh komputer yang tetap menyala.
+3552|Mau diberi nama apa?
+3553|Kalau anggota setuju, kamu akan mendapat pesan di sini dengan kunci untuk ditempel. Sampai saat itu tidak ada yang berubah.
+3554|Simpan kunci
+3555|Minta ke anggota
+3556|Hanya aplikasi desktop yang bisa jadi titik temu.
+3557|Hanya aplikasi desktop yang bisa mulai bersama komputer.
+3558|Buka Social Production
+3559|Terlalu banyak uji coba dari alamat ini hari ini.
+3560|Seseorang mendirikan lembaga pemegang
+3561|Lembaga nirlaba yang memegang barang secara hukum untuk semua orang. Seluruh jaringan memberi suara untuk ini.
+3562|Lembaga itu membuka proyek milik bersama
+3563|Siapa saja bisa bergabung dan membantu merawat barang-barangnya.
+3564|Barang berdatangan
+3565|Orang memberikannya, atau sebuah proyek mengumpulkan uang untuk membelinya.
+3566|Siapa saja bisa minta memakainya
+3567|Tidak ada milik bersama yang pernah dijual.
+3568|Sebuah proyek meminta
+3569|Proyek menyebutkan apa yang ingin dibeli, berapa harganya, dan kapan batas waktunya. Proyek itu memberi suara dulu.
+3570|Orang memberi
+3571|Uang langsung masuk ke rekening lembaga pemegang yang disetujui, tidak pernah ke jaringan.
+3572|Barangnya dibeli
+3573|Uangnya hanya bisa dipakai untuk satu barang itu, dan barangnya lalu menjadi milik bersama.
+3574|Atau uang semua orang dikembalikan
+3575|Kalau dana tidak tercapai sampai tanggalnya, donatur mendapat semua uangnya kembali.
+3576|Cara berbagi dimulai
+3577|Cara kerja dana
+3578|Menghitung…
+3579#{n} foto
+3580#{n} file
+3581|Tidak ada di sini
+3582|{things}, sekitar {size}
+3583|Salinanmu sudah siap: {name}
+3584|Simpan di tempat yang aman, dan buka sekali untuk memeriksanya.
+3585#{n} foto atau file tidak ada di dalamnya, karena tidak satu pun orang yang menyimpannya sedang online. Coba lagi nanti.
+3586|File yang bisa kamu buka dan baca di HP atau komputer mana pun, tanpa aplikasi ini.
+3587|Foto dan file
+3588|Tambah kata sandi
+3589|Hanya orang yang tahu kata sandinya yang bisa membuka salinan ini
+3590|Mau pakai kata sandi apa?
+3591|Sembunyikan
+3592|Kalau kamu lupa kata sandi ini, tidak ada yang bisa membuka salinannya, termasuk kami.
+3593|Kamu tidak punya obrolan privat untuk disimpan.
+3594|Untuk saat ini hanya 200 pesan terbaru yang masuk: {chats}
+3595#{n} obrolan tidak bisa dibaca saat ini, jadi tidak akan ada di salinan.
+3596|Simpan salinan
+3597|Menyimpan… {n}%
+3598|{name} tidak bisa disimpan
+3599|Foto dan file yang tidak disertakan: {n}
+3600|Tidak ada pesan
+3601|Obrolanmu
+3602|Disimpan oleh {name} pada {date}.
+3603|Obrolan tersimpan
+3604|Salinan ini punya kata sandi
+3605|Buka file ini di browser web, seperti Chrome, Safari, atau Firefox, untuk mengetik kata sandinya.
+3606|Apa kata sandinya?
+3607|Kata sandi itu tidak bisa membukanya. Periksa dan coba lagi.
+3608|Browser ini tidak bisa membukanya. Coba yang lebih baru, atau pakai komputer.
+3609|Jadilah yang pertama merawat barang untuk semua orang
+3610|Lembaga pemegang adalah lembaga nirlaba yang memegang barang secara hukum untuk jaringan. Lembaga ini tidak pernah menjualnya, dan tidak menentukan cara pemakaiannya. Orang-orang yang memakai aplikasi ini mengaturnya bersama, dan siapa saja bisa ikut.
+3611|Belum ada yang dibagikan di sini
+3612|Di sinilah alat, kendaraan, bangunan, dan tanah milik semua orang akan tampil, siap dipinjam atau dipakai.
+3613|Belum ada yang mengumpulkan uang
+3614|Sebuah proyek bisa mengumpulkan uang untuk sesuatu yang akan dipakai bersama, seperti gerobak atau bengkel. Lembaga pemegang yang disetujui menjaganya tetap aman.
+3615|Simpan salinan
+3616|Simpan salinan obrolan ini
+3617|Simpan salinan obrolanmu
+3618|Obrolanmu dengan {name}
+3619|seseorang

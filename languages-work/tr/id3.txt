@@ -1,0 +1,460 @@
+921#sisa {n} tempat
+922|{n} akan datang
+923|{from} sampai {to}
+924|Pemain
+925|Ada apa, dan kapan?
+926|Di mana?
+927|Siapa yang dibutuhkan?
+928|Periksa dan buat
+929|Lokasi acara
+930|Lokasi rencana
+931|Lokasi proyek
+932|Rencana produksi
+933|Rencana distribusi
+934|Pilih waktu mulai dan selesai yang valid.
+935|Waktu selesai harus setelah waktu mulai.
+936|Waktu mulai harus di masa mendatang.
+937|Belum ada orang yang memenuhi syarat di pihak ini.
+938|{n}/{total} selesai
+939|{n} tidak selesai
+940|{n} menunggu
+941|Ditandai tidak selesai — tidak ada peserta yang mendaftar
+942|Menunggu konfirmasi selesai
+943|Orangnya kurang
+944|Tidak ada yang mendaftar
+945|Tidak terjadi
+946|Selesai sebagian
+947|Kegiatan yang direncanakan sendiri
+948|Kegiatan ini dijadwalkan langsung di kalender proyek.
+949|Kegiatan yang pasti jalan
+950|Peserta sudah cukup sebelum kegiatan ini berakhir.
+951|Kegiatan yang direncanakan
+952|Kegiatan dari sebuah permintaan ini berakhir sebelum jumlah minimum orangnya terpenuhi.
+953|{n} mnt lalu
+954|{n} jam lalu
+955|{n} hr lalu
+956|{title} ditambahkan.
+957|Disarankan untuk {role}
+958|Kamu disarankan untuk peran {role} di {title}.
+959|Saran untuk {role} ditolak
+960|Orang yang kamu sarankan menolak peran ini.
+961|{name} mengambil peran “{role}” di {title}.
+962|Seseorang
+963|{n} mendaftar
+964|{n} mendaftar · butuh {needed}
+965|{yes} ya / {no} tidak
+966|Maju ke {phase}?
+967|Permintaan kabar
+968|Permintaan edit
+969|Suara tautan
+970|Putuskan tautan
+971|Nilai dan setujui rencana ini
+972|Setujui “{title}”?
+973|Kamu mendaftar
+974|Netral
+975|Maju ke {phase}
+976|Kamu memilih {choice}
+977|Tidak lolos
+978|Masih terbuka
+979|Kamu ikut serta
+980|Kamu tidak ikut serta
+981|Besok
+982|Satu orang asli, satu akun
+983|Akun yang bertingkah seperti bot ditandai oleh anggota dan kehilangan suaranya sampai ada tinjauan.
+984|Perlakukan orang dengan baik
+985|Tidak ada ancaman, tidak ada pelecehan. Siapa saja bisa melaporkan postingan, dan anggota memberi suara apakah postingan itu tetap ada.
+986|Publik berarti publik, dan bertahan lama
+987|Postingan, suara, dan ruang disalin ke perangkat banyak orang dan tidak bisa dihapus sepenuhnya. Obrolan privat tetap berada pada anggotanya.
+988|Frasa pemulihanmu adalah akunmu
+989|Tidak ada yang bisa meresetnya untukmu, termasuk orang yang menjalankan seed. Simpan di tempat yang aman.
+990|Kamu bisa pergi
+991|Nonaktifkan kapan saja; namamu berhenti tampil dan tidak ada yang bisa bertindak sebagai kamu.
+992|Semua status
+993|Tersedia sekarang
+994|Rusak?
+995|Tidak tersedia
+996|Pinjam dari milik bersama
+997|Setujui dana
+998|Perbesar dana
+999|Pakai kelebihan dana
+1000|Konfirmasi pembelian
+1001|Konfirmasi serah terima
+1002|Terima pemberian
+1003|Catat kerusakan
+1004|Hapus aset dari catatan
+1005|Hapuskan pinjaman yang terlambat
+1006|Serahkan pengelolaannya
+1007|Pindahkan ke lembaga pemegang lain
+1008|Kalau ini lolos, dan kelompok yang lain setuju, asetnya disisihkan untukmu.
+1009|Kalau ini lolos, dana dibuka untuk donasi.
+1010|Kalau ini lolos, target dana naik.
+1011|Kalau ini lolos, sisa dana dialihkan.
+1012|Kalau ini lolos, aset masuk ke catatan.
+1013|Kalau ini lolos, serah terima dicatat.
+1014|Kalau ini lolos, pemberian masuk ke catatan.
+1015|Kalau ini lolos, kerusakan dicatat. Tidak ada yang dihukum.
+1016|Kalau ini lolos, aset dikeluarkan dari catatan.
+1017|Kalau ini lolos, pinjaman dihapuskan dan tanda terlambatnya hilang. Tidak ada yang dihukum.
+1018|Kalau ini lolos, kelompok lain yang mengelolanya.
+1019|Kalau ini lolos, lembaga pemegang lain yang memegangnya.
+1020|Keputusan aset
+1021|Kalau ini lolos, catatan aset berubah.
+1022|Kami ambil
+1023|Pengantaran
+1024|Galang dana
+1025|Dihapus dari catatan
+1026|Belum di sini
+1027|{n} di sini
+1028|Di sini
+1029|Tersedia
+1030|Dipesan
+1031|Pemungutan suara
+1032|Mengumpulkan dana
+1033|Sedang dibeli
+1034|Periksa tanda terima
+1035|Dana dikembalikan
+1036|Tidak disepakati
+1037|Tenggang
+1038#{n} hari
+1039|Suaranya cukup
+1040|Belum ada suara
+1041|Langsung mendapat kursi
+1042|Mendapat kursi di hitungan berikutnya
+1043|{yes} dari {n} ya
+1044#butuh {n} suara lagi
+1045|Anggota meminta tinjauan bot untuk akunmu
+1046|Orang-orang sedang memberi suara apakah akun ini milik orang asli. Kamu tetap bisa memposting selama tinjauan terbuka.
+1047|Tinjauan menyatakan akun ini bot
+1048|Akun ini sekarang hanya bisa membaca. Kamu bisa meminta satu kali tinjauan ulang mulai {from}.
+1049|Tinjauan bot menyatakan akunmu bukan bot
+1050|Anggota sepakat akun ini milik orang asli.
+1051|Apakah {name} orang asli?
+1052|{name} sedang dalam tinjauan bot, dan kalian berada di ruang yang sama. Kalau kamu mengenalnya, pilih Orang asli atau Bot di profilnya.
+1053|Tinjauan bot untuk {name} terbuka
+1054|Tiga anggota penuh menandai {name}, jadi siapa saja kini bisa memilih Orang asli atau Bot di profilnya selama maksimal 7 hari.
+1055|Tinjauan menyatakan {name} bot
+1056|{name} sekarang hanya bisa membaca, dan suaranya tidak lagi dihitung.
+1057|Tinjauan menyatakan {name} bukan bot
+1058|Anggota sepakat {name} orang asli. Tanda bot padanya sudah dihapus.
+1059|Menghubungkan…
+1060|Berdering…
+1061|Panggilan suara masuk
+1062|Sedang tidak tersedia
+1063|Sedang dalam panggilan lain
+1064|Panggilan berakhir
+1065|Kabar ini diposting.
+1066|Anggota ini dikeluarkan.
+1067|Pengaturan permintaan berubah.
+1068|Perubahan ini diterapkan.
+1069|Ini pindah dari {from} ke {to}.
+1070|Ini kembali dari {from} ke {to}.
+1071|Ini ditutup dan pekerjaannya berlanjut sebagai usulan baru.
+1072|Perubahan yang diusulkan sudah dilakukan.
+1073|Ini tetap di {from}; perpindahan ke {to} tidak lolos.
+1074|Ini tetap di {from}; usulan kembali tidak lolos.
+1075|Ini tidak lolos, jadi tidak ada yang berubah.
+1076|Tidak ada yang berubah: hanya suara Anggota penuh yang dihitung, dan jumlahnya tidak cukup.
+1077|Lokasi saat ini
+1078|Browsermu memblokir lokasi untuk situs ini. Izinkan di pengaturan situs pada browser, atau cari tempat.
+1079|Mencari lokasimu terlalu lama. Coba lagi, atau cari tempat.
+1080|Browser ini tidak bisa membagikan lokasimu. Cari tempat saja.
+1081|Lokasi dimatikan di perangkat ini. Nyalakan di pengaturan, atau cari tempat.
+1082|Lokasimu tidak ditemukan. Cari tempat saja.
+1083|Aplikasi petamu
+1084|Siapa cepat dia dapat
+1085|Setiap pembagian melayani daftar sebuah barang sesuai urutan orang mendaftar.
+1086|Undian
+1087|Saat pembagian dimulai, undian yang bisa diperiksa siapa saja menentukan siapa yang mendapat stok yang ada. Yang datang belakangan mendapat sisanya, kalau ada.
+1088|Bagi rata
+1089|Semua orang di daftar sebuah barang saat pembagian dimulai membaginya rata. Yang datang belakangan mendapat sisanya, kalau ada.
+1090|Milik bersama terbuka
+1091|Tanpa daftar: ambil sesuai kebutuhanmu, atas dasar saling percaya. Lumbung pangan, perpustakaan, bank benih.
+1092|Antar ke proyek lain
+1093|Setiap hasil menyebutkan proyek tujuannya, misalnya gudang, yang lalu membagikannya dengan caranya sendiri.
+1094|Bagaimana ini bisa dibagikan?
+1095|Centang semua yang sesuai. Tidak perlu jumlah di sini: selama tahap Kegiatan, siapa pun yang membuat sesuatu menambahkannya dari menu +, memilih salah satu cara ini, dan anggota mengonfirmasinya.
+1096|Tanpa cara
+1097|sekitar {n}
+1098|Dasar
+1099|Apa yang akan berlangsung?
+1100|Untuk siapa?
+1101|Tag
+1102|Di mana orang bisa menemukannya?
+1103|Di mana tempatnya?
+1104|Ringkasan
+1105|Periksa dan terbitkan
+1106|Siapa yang bisa menemukannya?
+1107|Siapa yang diundang?
+1108|Siapa yang menjalankannya?
+1109|Kapan, dan apa yang terjadi?
+1110|Tambahkan judul rencana.
+1111|Tambahkan deskripsi rencana.
+1112|Tambahkan lokasi untuk rencana acara.
+1113|Pilih tanggal acara.
+1114|Pilih tanggal mulai dan tanggal selesai.
+1115|Pilih waktu mulai.
+1116|Pilih waktu selesai.
+1117|Rencana acara tidak bisa dimulai di masa lalu.
+1118|Waktu selesai harus setelah acara dimulai.
+1119|Lengkapi setiap langkah yang sudah kamu mulai.
+1120|Tambahkan minimal satu langkah dengan judul dan detail.
+1121|Pilih tanggal.
+1122|Pilih tanggal mulai dan selesai.
+1123|Pilih waktu mulai dan selesai.
+1124|Waktu selesai harus setelah waktu mulai.
+1125|Proyek
+1126|Acara
+1127|Pertemuan
+1128|Utas
+1129|Postingan
+1130|Sedang tren
+1131|Paling baru
+1132|Sepanjang waktu
+1133|Menemukan bug atau punya ide? Tambahkan di sini supaya semua orang bisa memberi suara.
+1134|Belum ada bug yang dilaporkan
+1135|Belum ada saran
+1136|Belum ada masukan
+1137|Kalau ini lolos, kabar ini diposting.
+1138|Kalau ini lolos, anggota ini dikeluarkan.
+1139|Kalau ini lolos, pengaturan permintaan berubah.
+1140|Kalau ini lolos, perubahan ini diterapkan.
+1141|Kalau ini lolos, ini pindah dari {from} ke {to}.
+1142|Kalau ini lolos, ini ditutup dan pekerjaannya berlanjut sebagai usulan baru.
+1143|Kalau ini lolos, item yang disematkan berubah.
+1144|judul
+1145|deskripsi
+1146|lokasi
+1147|detail
+1148|Kalau ini lolos, {list} berubah. Yang lainnya tetap seperti sekarang.
+1149|Kalau ini lolos, {list} berubah. Yang lainnya tetap seperti sekarang.
+1150|Permintaan disetujui keduanya
+1151|Kedua pihak memberi suara untuk permintaan ini
+1152|Dikirim
+1153|Anggota kelompok yang menyimpannya menandatangani, dengan foto
+1154|Diterima
+1155|Anggota pihak peminjam menandatangani, dengan foto
+1156|Kembali ke kelompoknya
+1157|Hanya kelompok yang menyimpannya yang menandatangani pengembalian
+1158|Pakai 2–32 karakter: huruf dari alfabet apa pun, angka, spasi tunggal, serta - _ ' . di antara kata. Awali dan akhiri dengan huruf atau angka.
+1159|Nama pengguna wajib diisi
+1160|Nama pengguna harus {min}–{max} karakter
+1161|Permintaanmu
+1162|Waktu menyusul
+1163|Keputusan kabar
+1164|Keputusan edit
+1165|Kembali ke {phase}
+1166|Ubah jadi usulan baru
+1167|Tutup proyek
+1168|Butuh persetujuan {percent}%
+1169|Sejauh ini suara ya cukup
+1170|Butuh {n} ya lagi
+1171#{n} orang belum memberi suara
+1172|persetujuan {percent}%
+1173|Aktif
+1174|Ditolak
+1175|Ajukan di sini
+1176|Seluruh jaringan memberi suara. Setelah disetujui, proyek pengelolaan asetnya dibuka di tahap Kegiatan.
+1177|Buka rekening bank
+1178|Atas namanya. Hubungkan penyedia pembayaran supaya aplikasi mengonfirmasi setiap donasi.
+1179|Amerika Serikat
+1180|Northside Commons, Inc.
+1181|Korporasi nirlaba, 501(c)(3)
+1182|EIN 12-3456789
+1183|Pilih bentuk hukum
+1184|Korporasi nirlaba di negara bagianmu. Ajukan status 501(c)(3) ke IRS (Formulir 1023-EZ kalau kecil) supaya donasi bisa mengurangi pajak.
+1185|Masukkan perjanjian ke akta pendiriannya
+1186|Akta pendirianmu memang butuh klausul pembubaran: jadikan perjanjian pemegangan sebagai klausul itu, kata demi kata.
+1187|Daftarkan
+1188|Serahkan akta pendirian ke Secretary of State di negara bagianmu, lalu dapatkan EIN dari IRS.
+1189|Atas namanya, dengan EIN. Hubungkan penyedia pembayaran supaya aplikasi mengonfirmasi setiap donasi.
+1190|Britania Raya
+1191|Northside Commons CIO
+1192|Organisasi amal berbadan hukum (CIO)
+1193|No. badan amal 1201234
+1194|Organisasi amal berbadan hukum (CIO), atau perusahaan kepentingan komunitas (CIC) dengan tanggung jawab terbatas pada jaminan, yang sudah punya penguncian aset menurut undang-undang.
+1195|Masukkan perjanjian ke anggaran dasarnya
+1196|Tambahkan klausul-klausulnya ke anggaran dasar CIO atau akta CIC, di samping penguncian aset.
+1197|CIO ke Charity Commission; CIC ke Companies House dan CIC Regulator.
+1198|Kanada
+1199|Northside Commons
+1200|Korporasi nirlaba (CNCA)
+1201|No. korporasi 1234567-8
+1202|Korporasi nirlaba, di tingkat federal menurut CNCA atau di provinsimu. Pendaftaran sebagai badan amal di CRA bersifat opsional.
+1203|Masukkan perjanjian ke anggaran rumah tangganya
+1204|Sertakan klausul-klausulnya di akta pendirian dan anggaran rumah tangga, terutama soal pembagian harta saat pembubaran.
+1205|Ke Corporations Canada atau kantor pendaftaran provinsimu.
+1206|Australia
+1207|Northside Commons Inc.
+1208|Perkumpulan berbadan hukum
+1209|Perkumpulan berbadan hukum di negara bagianmu, atau perusahaan dengan tanggung jawab terbatas pada jaminan untuk seluruh Australia. Pendaftaran badan amal di ACNC bersifat opsional.
+1210|Masukkan perjanjian ke aturannya
+1211|Tambahkan klausul-klausulnya ke aturan atau anggaran dasarnya, termasuk ke mana aset pergi saat dibubarkan.
+1212|Ke regulator negara bagianmu (misalnya Consumer Affairs Victoria) atau ke ASIC, lalu dapatkan ABN.
+1213|Jerman
+1214|Gemeingut Werkzeug e.V.
+1215|Eingetragener Verein (e.V.)
+1216|VR 12345
+1217|Perkumpulan terdaftar (e.V.), didirikan oleh minimal 7 anggota. Minta status nirlaba (Gemeinnützigkeit) ke Finanzamt.
+1218|Masukkan perjanjian ke Satzung-nya
+1219|Tambahkan klausul-klausulnya ke anggaran dasar, termasuk Vermögensbindung saat pembubaran.
+1220|Di Vereinsregister pada Amtsgericht setempat, lewat notaris.
+1221|Aset dipegang untuk jaringan dan tidak pernah dijual, disewakan, atau dijadikan agunan.
+1222|Penggunaan, peminjaman, pemindahan, dan penghapusannya dari catatan diputuskan lewat suara jaringan di aplikasi.
+1223|Uang dana hanya dipakai untuk barangnya, atau dikembalikan ke donatur.
+1224|Kalau dukungan ditarik, semua aset beralih ke lembaga lain yang disetujui di wilayah hukum yang sama.
+1225|Setiap anggota jaringan boleh menegakkan aturan ini.
+1226|Kamu diundang ke acara: {title}. Terima atau tolak di Undangan.
+1227|Kamu diundang bergabung ke {title}. Terima atau tolak di Undangan.
+1228|Sebuah browser
+1229|{browser} di {system}
+1230|Tautkan
+1231|Putuskan
+1232|Tautan hasil suara
+1233|Milik bersama yang dipinjamkan
+1234|Milik bersama yang diberikan atau habis dipakai
+1235|Hasil yang diantar
+1236|Dibeli dengan dana
+1237|Pakai tautan untuk menghubungkan ini dengan proyek, acara, dan permintaan terkait.
+1238|Menunggu proyek ini menerima permintaannya.
+1239|Disetujui di pihak ini.
+1240|Pihak ini tidak bisa lagi menyetujui permintaan itu.
+1241|Menunggu persetujuan lainnya.
+1242|Usulan putus terbuka
+1243|belum diputuskan
+1244|{name} memilih tidak
+1245|proyek ini memilih tidak
+1246|Tautan diakhiri
+1247|kedua pihak memberi suara
+1248|Beri suara untuk mengakhiri tautan
+1249|Tidak ditautkan
+1250|Tetap ada
+1251|Dipinjam
+1252|Terlambat
+1253|Dikembalikan
+1254|{n} akan datang · butuh {more} lagi
+1255|{n}/{total} mendaftar
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+1263|Setiap {day}
+1264|Kapan pun anggota menentukan sesi
+1265|Disembunyikan
+1266|Sedang ditinjau
+1267|Dihapus
+1268|Laporan ditolak
+1269|dihitung dari audiens sekitar {n}
+1270|Dihapus pada {n} suara masuk
+1271|{percent}% ya
+1272|Disembunyikan pada {n} suara masuk
+1273|Disembunyikan setelah {n} suara masuk
+1274|Saat ini: {yes} ya · {no} tidak · total {total}
+1275|Dihapus karena spam
+1276|Dihapus karena bahaya serius
+1277|belum mendaftar
+1278|untukmu
+1279|untuk {name}
+1280|Ambil {name}
+1281|Jemput {name}
+1282|Milik bersama · ambil
+1283|Kembalikan {name}
+1284|Milik bersama · batas kembali
+1285|Milik bersama · terlambat
+1286|{n} GB
+1287|{n} dari {of} akan datang
+1288#+{n} lagi
+1289|Sekarang
+1290|Beri suara untuk maju ke {phase}.
+1291|Perubahan tahap proyek dijalankan
+1292|Tahap proyek berubah menjadi {phase}.
+1293|Membalas utasmu
+1294|Membalas postinganmu
+1295|Membalas acaramu
+1296|Membalas permintaanmu
+1297|Membalas usulanmu
+1298|Kamu disebut.
+1299|Membalas proyekmu
+1300|Membalas komentarmu
+1301|{name} menyebutmu dalam obrolan.
+1302|{name} menyebutmu di {title}.
+1303|Pengikut baru
+1304|Permintaan mengikuti
+1305|mulai mengikutimu.
+1306|meminta untuk mengikutimu.
+1307|Permintaan mengikuti diterima
+1308|menerima permintaanmu untuk mengikuti.
+1309|Tautan Stripe diawali dengan https://buy.stripe.com/
+1310|Tautan PayPal diawali dengan https://paypal.me/ atau https://www.paypal.com/
+1311|Tautan halaman pembayaran diawali dengan https://
+1312|Semua info pembayaran digabung maksimal 500 karakter.
+1313|Bayar dengan kartu (Stripe)
+1314|Bayar dengan PayPal
+1315|Bayar di halaman pembayarannya
+1316|{a} dan {b}
+1317|{names} dan {more} lainnya
+1318|Tentukan apa yang ingin dicapai proyek ini dan seberapa penting setiap nilai bagi anggota.
+1319|Ubah nilai yang disepakati menjadi rencana produksi atau operasional yang konkret.
+1320|Tentukan bagaimana hasilnya sampai ke orang yang membutuhkan.
+1321|Siapkan persediaan, bahan, dan cara mendapatkannya sebelum mulai bekerja.
+1322|Buat bersama, lalu bagikan hasilnya: rencanakan sesi, catat apa yang dihasilkan, dan bagikan.
+1323|Pastikan pekerjaan sudah selesai dan siap ditutup.
+1324|Proyek sudah menyelesaikan semua tahapnya dan diarsipkan sebagai rujukan.
+1325|Tentukan bagaimana layanan ini berjalan sehari-hari.
+1326|Tentukan siapa yang bisa mengakses layanan ini dan dengan syarat apa.
+1327|Jalankan layanan: siapa saja bisa minta bantuan di Permintaan, dan anggota merencanakan setiap permintaan menjadi sesi.
+1328|Satu orang menawarkan layanan ini.
+1329|Layanan perorangan ini sudah ditutup dan tidak lagi menerima permintaan.
+1330|Kumpulkan minat dan sebutkan nilai yang ingin dilayani.
+1331|Rencana yang unggul menentukan ini jadi apa: proyek, layanan, atau acara.
+1332|Kumpulkan minat dan tentukan nilai yang diutamakan acara ini.
+1333|Usulkan jadwal, lokasi, dan rencana bertahap untuk acara ini.
+1334|Jalankan kegiatan acara yang terjadwal dan isi perannya.
+1335|Acara sudah berakhir; hasil dan riwayatnya tetap terlihat.
+1336|Bertemulah: setiap sesi ada di kalender, jadi ikuti salah satunya atau tambahkan yang berikutnya.
+1337|Bangun bersama: rencanakan sesi kerja, buka pull request, dan gabungkan.
+1338|Rawat asetnya: catat pemberian, jalankan dana, dan pinjamkan barang.
+1339|Tahap saat ini
+1340|Mendatang
+1341|Selesai
+1342|Perencanaan tidak bisa maju sebelum ada rencana yang memenuhi kuorum dan persetujuan.
+1343|rencana distribusi atau akses
+1344|rencana produksi atau operasional
+1345|Proyek ini butuh {kind} yang disetujui sebelum bisa maju.
+1346|Ada {kind} yang menunggu kuorum sebelum proyek ini bisa maju.
+1347|Periksa, lalu kirim ke pemungutan suara
+1348|Dukungan apa yang dijawab?
+1349|Jelaskan bagaimana rencana ini menjawab dukungan yang sudah ditunjukkan orang, dan kekurangan apa yang masih ada.
+1350|Apa saja langkahnya?
+1351|Setiap langkah punya judul dan isi kegiatannya. Tahan ⠿ untuk mengubah urutan.
+1352|Tanggal berapa acaranya?
+1353|Dari tanggal berapa sampai berapa acaranya?
+1354|Jam berapa mulai dan selesainya?
+1355|Hari yang ditandai di rencana menjadi hari untuk menjadwalkan kegiatan dari kalender.
+1356|Apa nama rencana ini, dan apa gunanya?
+1357|Judul yang jelas, dan apa yang akan terjadi.
+1358|Satu hari, atau beberapa hari berturut-turut.
+1359|Di mana acara ini akan berlangsung?
+1360|Apa nama pertemuan ini, dan apa yang terjadi?
+1361|Judul yang jelas, dan apa yang dilakukan orang saat bertemu.
+1362|Anggota menambahkan setiap sesi sebagai kegiatan, dan orang mendaftar ke sesi yang akan mereka datangi.
+1363|Di mana kalian bertemu?
+1364|Apa nama rencana ini, dan apa yang dibagikannya?
+1365|Judul yang jelas, dan bagaimana orang mendapatkan hasilnya.
+1366|Judul yang jelas, serta apa yang akan dibuat dan bagaimana caranya.
+1367|Di mana distribusi atau aksesnya berlangsung?
+1368|Boleh sama dengan alamat lokasi rencana produksi.
+1369|Jenis rencana produksi apa ini?
+1370|Di mana produksi atau operasionalnya berlangsung?
+1371|Pilih lokasi utama proyek atau produksinya.
+1372|Apa URL repositori resminya?
+1373|Tautkan repositori publik dengan lisensi AGPL v3. Penilai butuh tempat yang bisa mereka periksa, dan lisensi itu menjaga perangkat lunak tetap jadi milik bersama.
+1374|Apakah layanan ini akan menerima permintaan?
+1375|Orang di luar layanan bisa meminta sesuatu. Anggota bisa mengubahnya nanti lewat pemungutan suara.
+1376|Rencana jadi unggulan
+1377|Pemungutan suara lolos dan rencanamu sekarang unggul.
+1378|Pemungutan suara lolos dan rencana acaramu sekarang unggul.
+1379|Dari {day}
+1380|Sampai {day}

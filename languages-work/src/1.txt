@@ -1,0 +1,540 @@
+@BackButton
+0|Back
+@CopyKey
+1|Copy my key
+2|Copied!
+@DetailTopTabs
+3|Details
+4|Participation
+5|Take part
+6|Commons
+7|Chat
+8|Links
+9|History
+10|{n} waiting for your vote
+@PersonChip
+11|{n} of {total} vouches
+12#{n} device||{n} devices
+13|Unnamed
+@RoundPlusButton
+14|Add item
+@StanceChip
+15|You oppose this, {percent} support. Change
+16|You support this, {percent} support. Change
+17|{percent} support. Support or oppose
+18|Change your stance
+@account/LeaveSummary
+19|Your account is closed for good: nobody, you included, can sign in or post as you again.
+20|Your name shows as “deactivated” and you leave every space and chat.
+21|This device forgets your keys and your private chats.
+22|The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good.
+23|Public posts, comments, votes and spaces you made, under your old name. Other people’s devices hold copies, and spaces depend on the votes.
+24|Messages you sent stay with the people you sent them to.
+25|Gone
+26|Stays
+27|Just taking a break? Sign out instead; your 24 words bring everything back.
+@activities/ActivityAgenda
+28|Pick-up
+29|You’re #{n} on the list
+30|Ask for one
+@activities/ActivityCalendar
+31|Mon
+32|Tue
+33|Wed
+34|Thu
+35|Fri
+36|Sat
+37|Sun
+38|Previous week
+39|Previous month
+40|Times are shown in your Display timezone
+41|Show one week
+42|Show the whole month
+43|Next week
+44|Next month
+45#{n} activity||{n} activities
+46|Activity
+47|A session, shift or task people can sign up for.
+48|Add activity
+@activities/ActivityCard
+49|Until {date}
+50|Place to be confirmed
+51|Join
+52|Show on map
+53|Join meeting
+54|Copy a link to this activity
+55|Link copied
+56|Share activity
+@activities/ActivityHistory
+57|No ratings yet
+58|Completed
+59|Uncompleted
+60|Requester: {name}
+61|Ended {when}
+62|Your follow-up
+63|Requester
+64|Participants
+65|Community
+66|Requester:
+67|Participants:
+68#{n} rating||{n} ratings
+69|Hide comments
+70|Show comments ({n})
+71|Participant
+@activities/ActivityReview
+72|Edit
+73|Name
+74|When
+75|Where
+76|Part of
+77|Who
+78|Note for people coming (optional)
+79|What should happen in this activity?
+@activities/ActivityRoles
+80|Roles
+81|Suggested
+82|Decline
+83|Search username
+84|Locked
+85|Full
+86|Suggest
+@activities/ActivityWhenStep
+87|Activity title
+88|Starts
+89|Ends
+@activities/ActivityWhereStep
+90|The usual place
+91|Somewhere else
+92|In person
+93|Search a place
+94|Online
+95|Add a meeting link
+96|Meeting link
+97|Plan stage
+@activities/ActivityWizard
+98|New session
+99|New activity
+100|Creating…
+101|Create session
+102|Create activity
+103|Next
+104|Keep it within the plan's times that day.
+105|A session on a distribution stage is a hand-out: its roles staff it, and people on the lists collect what’s in stock then.
+106|Leave it as Players for a session anyone can join.
+@activities/HistoryRating
+107|Your rating: {n} out of 5 stars
+108|Removing…
+109|Remove rating
+110|Ratings are separate from completion check-in.
+111|Rate this activity from 1 to 5 stars
+112|Optional comment
+113|Saving…
+114|Save rating
+@activities/RolesEditor
+115|Role
+116|For example: Intake desk
+117|Remove
+118|Needed
+119|Fewer needed
+120|More needed
+121|Up to
+122|Lower the most
+123|Any
+124|Raise the most
+125|Asked
+126|Clear
+127|Ask someone (optional)
+128|Add a role
+@assets/AssetPicker
+129|What you need
+130|Filter its commons
+131|Loading its commons…
+132|Nothing here can be requested yet.
+133|How many {name}
+@assets/AssetRows
+134|Item
+135|Quantity
+136|Storage
+137|In use
+@assets/AssetSearchList
+138|What do you need?
+139|A ladder, a trailer, a hall…
+140|Looking through the network’s commons…
+141|Nothing on the network matches yet.
+@assets/DonateExtras
+142|Show my username
+143|Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds.
+144|Share it as a post
+145|Your followers see the fund, so they can give too.
+146|Your post
+@assets/DonatePay
+147|Pay {amount} to {body}
+148|{body} hasn’t added payment details yet. Ask its purchasers how to pay.
+149|Bank transfer
+150|Reference
+151|Copied
+152|Copy
+153|Put it on your payment so {body}’s purchasers can match it and the bar moves.
+154|Paid? Your code is {code}. The body’s purchasers match it to your payment and record it, then the bar moves.
+@assets/DonateSheet
+155|Chip in for {title}!
+156|Fund · {space}
+157|Fund
+158|Used up
+159|Lent and brought back
+160|kept by {body}
+161|ends {date}
+162|the holding body
+163|card
+164|its payment page
+165|bank transfer
+166|Pay by {ways} on the next step
+167|How to pay on the next step
+168|Couldn’t share it as a post.
+169|Donate
+170|Raised
+171|Your gift
+172|of {total}
+173|yours would make it {n}
+174|{n} to go
+175|Amount
+176|Other amount
+177|Only {left} is left to raise, so your gift is {left}.
+178|The holding body
+179|Where your money goes
+180|Straight to {body}’s own bank account (by card through Stripe, or by bank transfer), never to the network. It counts on the bar once it’s confirmed. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+181|Straight to {body}’s bank account through Stripe, never to the network. It counts on the bar once Stripe confirms it. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+182|Straight to {body}’s own account, never to the network. It counts on the bar once its purchasers record it. If the fund misses {date}, you get it all back. It can only be spent on {title}.
+183|Loading…
+184|Donate {amount}
+@assets/FundRows
+185|Stage
+186|Lend
+187|Record a payment or refund
+188|Record a payment
+@assets/GettingChoice
+189|Getting it there
+190|Once it passes, ask a delivery service from its Services page.
+191|Next you start a fund for the delivery, so people can chip in.
+@assets/HandOverTimeline
+192|A member
+193|photo
+194|Hand-over photo
+@assets/HoldingBodyRow
+195|{n}% support
+196|{n} votes
+197|{n} of {q} votes · needs 66%
+198|Your vote on {name}
+199|Support
+200|Oppose
+@assets/NetworkAssetTable
+201|Type
+202|Managed by
+203|Legal holder
+204|Frozen holder
+@assets/OverdueWarning
+205|Still out past its return date
+206|{name}: due back {date} ({days} days late)
+207|A commons item
+208|You can still ask. The lenders will see this while they vote.
+@assets/PayOptionsFields
+209|How people pay it
+210|Add any you have. Donate shows each one, and money goes straight to your own account.
+211|Stripe payment link
+212|In Stripe: Payment Links › New › “Let customers choose what to pay”.
+213|PayPal link
+214|Another payment page
+215|Bank details
+216|Account name, BSB and account number (or IBAN)
+@assets/RequestRows
+217|used up
+218|lend
+219|for a person
+220|{n} overdue item(s) elsewhere: a flag, not a block
+221|Hand-over
+222|Vote
+223|{n} d
+224|Handed over
+225|Agreed
+@assets/StandingDot
+226|Approved
+227|Short of support
+228|Network vote
+229|Frozen
+230|Approved holding body
+@board/BoardConfirmSheet
+231|Withdraw your candidacy?
+232|You'll leave the candidates list. You can volunteer again later.
+233|Withdraw
+234|Step down as moderator?
+235|You'll leave the board straight away. To come back, volunteer again.
+236|Step down
+237|Nobody has been active in the last 7 days, so you'll be seated straight away. Once people are active, your seat needs their votes. Moderators merge approved changes on platform software projects.
+238#You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.||You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects.
+239|Volunteer as moderator?
+240|You can step down any time.
+241|Volunteer
+242|Working…
+@board/BoardHowSheet
+243|Anyone can put themselves forward.
+244|Members vote
+245|Every Full member can vote yes or no on each person, and change it any time.
+246|A seat
+247|Enough votes (sized from the people active in the last 7 days) and at least 66% yes. With nobody active in the last 7 days, a volunteer is seated straight away.
+248|A week's grace
+249|If votes fall short but stay mostly yes, a seat lasts a week before it is lost.
+250|What moderators do
+251|Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.
+252|How moderators work
+@board/BoardRow
+253|You
+254|Founder
+255|{yes} yes · {no} no
+256|Yes to {name} · {n}
+257|No to {name} · {n}
+@board/NetworkVoteSheet
+258|the people active in the last 7 days
+259#the {n} person active in the last 7 days||the {n} people active in the last 7 days
+260|Voting on #platform
+261|A project tagged #platform changes the whole network, so anyone can vote on its plans, phase moves, edits and updates, not only its members. Nobody has to vote.
+262|The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does.
+@board/PlatformBoardPanel
+263|Moderators look after reports across the whole network.
+264|{n} seated
+265#{n} candidate||{n} candidates
+266|open seats are filled straight away while nobody votes
+267|a seat needs {n} votes and 66% yes
+268|Volunteer and you’re seated straight away.
+269|Anyone can volunteer. The first ones are seated straight away.
+270|Volunteer, and a seat needs votes from {n} people and 66% yes.
+271|Anyone can volunteer. A seat needs votes from {n} people and 66% yes.
+272|Your vote didn't go through. Try again.
+273|You withdrew. You can volunteer again any time.
+274|You stepped down.
+275|You're seated.
+276|You're a candidate. Members can vote on you now.
+277|That didn't go through. Try again.
+278|Moderators
+279|Platform
+280|Whole network
+281|How it works
+282|No moderators yet
+283|Seated
+284|Candidates
+285|Seats are checked every week. Once people vote, a seat needs their votes and 66% yes.
+286|The moderators couldn’t load.
+287|Try again
+288|Anyone can volunteer.
+289|Volunteer as moderator
+@calendar/CalendarItem
+290|All day
+291|to {time}
+292|Tapped
+293|In progress
+294|Finished
+295|Open
+296|Add to phone calendar
+@calendar/DayCard
+297|Loading your plans… The first time can take a minute.
+298|Nothing on this day.
+@calendar/MonthGrid
+299|Month
+@calendar/MonthPicker
+300|Go to a month
+301|Previous year
+302|Next year
+303|This month
+@calendar/NearSettingsSheet
+304|Events and meetups
+305|Project sessions
+306|Help requests
+307|My channels and communities
+308|What’s on near me
+309|Show it in my calendar
+310|How far
+311|From {area}, your home area.
+312|From the map’s centre. Set a home area in Settings.
+313|{n} km
+314|Show
+315|Their dated posts, wherever they are
+@calendar/NearToggle
+316|Near me settings
+@calendar/WeekStrip
+317|Week
+@calls/CallControls
+318|Accept
+319|Unmute
+320|Mute
+321|Speaker off
+322|Speaker on
+323|Speaker
+324|End call
+325|End
+326|Close
+@cards/CardFacts
+327|Show in my calendar
+328|Show on the map
+@cards/CommentActivityCard
+329|Replying to
+@cards/CommentPills
+330#{n} reply||{n} replies
+331|Reply
+332|Share
+@cards/EventCard
+333|Latest: {update}
+@cards/FeedActions
+334#{n} comment||{n} comments
+335|Copy failed
+336#{n} member||{n} members
+@cards/FeedCardTop
+337|Request
+338#Show {n} more tag||Show {n} more tags
+339|View picture
+@cards/FeedSurface
+340|Open item
+341|Serious harm report — content blurred until you choose to reveal it.
+342|Hide again
+343|Reveal
+@cards/FoldedText
+344|Show less
+345|Show more
+@cards/FundLine
+346|funded, being bought
+347|{raised} of {total}
+@cards/HelpRequestCard
+348|Help needed
+@cards/NotificationCard
+349|Account
+350|Thread
+351|Post
+352|Event
+353|Project
+354|Accept follower
+355|Mark read
+@cards/PostPhotos
+356|View photo {n}
+357|Photo {n} of {total}
+358#{n} more photo||{n} more photos
+359|Photo
+360|Open post
+@cards/PrivateMark
+361|Private: only invited people and members see this
+362|Private
+@cards/RepositoryRow
+363|Source code
+@cards/SignalStrip
+364|{support} support · {oppose} oppose · {percent} support
+365|{support} support · {oppose} oppose · no signals yet
+@cards/SpaceCard
+366|1 post from someone you blocked
+@cards/VoteStrip
+367|Vote up
+368|Vote down
+@cards/tagLinks.ts
+369|Tag
+370|Channel
+@chat/AttachButtons
+371|Add a photo
+372|Add a file
+@chat/BubbleMenu
+373|Unpin
+374|Pin
+375|View profile
+376|Vote to remove
+377|Vote to keep
+378|Delete
+379|Report
+@chat/ChatBubble
+380|Sending…
+381|Read
+382|Delivered
+383|edited
+384|Show the original message
+385|Message
+386|Hidden for serious harm report — reveal to read
+387|View {name}
+@chat/ChatComposer
+388|Edit message
+389|Cancel edit
+390|Reply to {name}
+391|Cancel reply
+392|Remove attachment
+393|This account is read-only: a community review found it's a bot.
+394|Sign in
+395|Save
+@chat/ChatNote
+396|{name} left the group.
+@chat/ChatPanel
+397|Delete this message?
+398|It is removed for everyone.
+@chat/ChatReportComposer
+399|comment
+@chat/FoldedLine
+400|Message from someone you blocked
+@chat/attachmentLimits.ts
+401|Videos are not supported yet.
+402|Use a JPEG, PNG, or WebP photo.
+403|Photos must be 10MB or smaller.
+404|Files must be 10MB or smaller.
+405|Could not process image.
+406|That photo is still over 1MB after resizing.
+407|Could not load image.
+408|Could not read image file.
+@chat/chatFormat.ts
+409|Today
+410|Yesterday
+411|Voice call
+412|Call declined
+413|Missed call
+414|No answer
+415|{n} KB
+416|{n} MB
+417|Could not copy that message
+@chat/chatState.ts
+418|Deleted message
+419|No files here
+420|Could not edit message
+421|Could not update the pin
+422|Could not delete that message
+@chat/composerFiles.ts
+423|You can attach up to {n} files
+@create/CreatePreview
+424|This is how it will look in the feed.
+425|now
+426|Untitled
+@create/CreateSheet
+427|Posting...
+428|Step {n} of {total}
+429|To continue, add: {what}.
+430|Creating...
+431|Continue
+432|Discard this draft?
+433|What you've written here will be lost.
+434|Keep editing
+435|Discard
+@create/EventAudiencePanel
+436|Audience
+437|Who can discover and access this event.
+438|Private community
+439|Only members of one private community can find it on feeds and the map.
+440|Invite only
+441|Only invited people and organizers can find it, including on the map.
+442|Control
+443|Public events stay collaborative.
+444|Current mode:
+445|Collaborative
+446|. Members shape the plan through signals, values, and votes.
+447|How this private event is run.
+448|Private community:
+449|Invite-only ({n} invited).
+450|Private audience selected.
+451|Same flow as public events: signals → values → plans → activity, just inside this private audience. Members can propose, vote, and sign up for roles.
+452|Organizer-controlled
+453|Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles.
+454|Current selection:
+@create/EventPlanStep
+455|Organizer-controlled private events skip signals, values, and proposal votes. Set the plan now so the event can start in Activity. Members can still join and sign up for roles once activities exist.
+456|Plan title
+457|Plan description
+458|When is it?
+459|Schedule

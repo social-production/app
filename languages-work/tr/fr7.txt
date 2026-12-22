@@ -1,0 +1,460 @@
+2763|Quitter {name}
+2764|Rejoindre {name}
+2765|Membre
+2766|Inviter des personnes dans {name}
+2767|Vote : {n} en attente de votre vote
+2768|Rien n’a encore l’identifiant « {handle} » ({noun}).
+2769|Rien encore pour tout le réseau
+2770|Les projets et événements avec l’étiquette #platform s’affichent ici.
+2771|Lancer un projet de plateforme
+2772|Rien encore dans {title}
+2773|Les publications, événements et projets avec cette étiquette ({noun}) s’affichent ici.
+2774|Pas encore de membres.
+2775|L’organisation décide : enregistré aussitôt
+2776|L’organisation décide : lecture seule pour vous
+2777|Toutes les personnes actives votent : {percent} % de oui
+2778|Les membres votent : {percent} % de oui
+2779|Enregistré
+2780|Vote lancé
+2781|Sections des réglages
+2782|Les membres votent sur ces réglages. Rejoignez pour participer.
+2783|Les étiquettes utilisent ce nom, il reste donc tel quel.
+2784|Vous faites partie de l’organisation : les changements s’appliquent tout de suite.
+2785|L’organisation ({names}) s’occupe de ces réglages.
+2786|Tout le réseau décide : toute personne active ces 7 derniers jours peut voter. Suivez le canal pour proposer un changement.
+2787|Collaboratif : les changements passent par un vote des membres ({percent} % de oui, avec un quorum selon le nombre de membres).
+2788|Proposer le changement
+2789|Nouveau
+2790|Ajuster
+2791|Changer l’image
+2792|Image de couverture
+2793|Image principale
+2794|Choisissez au moins un canal. Le premier est le canal principal.
+2795|Choisissez-en au moins un. Le premier est l’endroit principal.
+2796|Choisissez-en au moins un. Les demandes s’étiquettent comme les discussions ; le premier est le principal.
+2797|Choisissez les canaux que les gens suivent, et des communautés si vous voulez.
+2798|Choix
+2799|principal
+2800|Canaux et communautés
+2801|Rien ne s’appelle encore « {query} ».
+2802|Vote enregistré
+2803|Vote enregistré. Cette décision est maintenant prise.
+2804|Vous avez voté {choice}.
+2805|Aucun vote en cours
+2806|Les nouvelles propositions pour cet espace s’affichent ici.
+2807|Organisateur·rice ajouté·e
+2808|Membre retiré
+2809|Organisation : {names}
+2810|personne
+2811|Collaboratif : tous les membres votent sur les changements.
+2812|Nom d’utilisateur à ajouter à l’organisation
+2813|Aucun membre ne correspond.
+2814|Nom d’utilisateur à retirer
+2815|Retirer {name} ?
+2816|ce membre
+2817|Cette personne cesse d’être membre tout de suite, mais quiconque a encore le lien d’invitation peut revenir.
+2818|Nouvelle couverture
+2819|Nouvelle image
+2820|Nouveaux réglages
+2821|Nouvelles image et couverture
+2822|Rejoignez pour épingler des éléments ici.
+2823|Vote sur l’épingle lancé.
+2824|Ce lien ou code d’invitation n’est pas valide, ou la communauté ne vous est pas encore parvenue.
+2825|Connectez-vous pour rejoindre {handle}.
+2826|Ce lien ou code d’invitation n’est pas valide ou a expiré.
+2827|{name} est déjà dans cette communauté.
+2828|Invitation envoyée à {name}, qui deviendra membre en l’acceptant.
+2829|Impossible d’inviter cette personne. Vérifiez le nom d’utilisateur et réessayez.
+2830|Enregistrer la fusion
+2831|Cette pull request a-t-elle été fusionnée ? {title}
+2832|Enregistré par {name}
+2833|Fusion
+2834|étape {n} sur 3
+2835|Commit {id}
+2836|Vérifiez le commit, puis confirmez.
+2837|Envoyer pour confirmation
+2838|Approbation
+2839|Confirmation
+2840|Confirmer la fusion
+2841|Droit de fusion
+2842|Modérateur·rices de la plateforme
+2843|Personne pour l’instant
+2844|Pull requests
+2845|{n} en cours
+2846|par {name}
+2847|Aucune pull request en cours
+2848|Proposez un changement du code ; les membres votent avant qu’une personne ayant le droit de fusion ne le fusionne.
+2849|Proposer un changement
+2850|Historique des remplacements du dépôt
+2851|Remplacé
+2852|après {name}
+2853|ID de fusion
+2854|ID du commit de fusion ou de la version
+2855|Lien de la fusion
+2856|URL du commit de fusion ou de la version
+2857|Comment appeler cette pull request ?
+2858|Utilisez un titre court qui correspond au changement soumis au vote.
+2859|Titre de la pull request
+2860|Où se trouve la pull request ?
+2861|Mettez le lien de la PR externe pour que les personnes qui votent puissent examiner le changement.
+2862|Numéro ou ID de la PR
+2863|URL de la pull request
+2864|Qu’est-ce que cela change ?
+2865|Résumez l’effet en langage simple, pour les personnes non spécialistes qui votent.
+2866|Que change cette pull request ?
+2867|Tout est prêt ?
+2868|Quel membre ?
+2869|Choisir un membre du projet
+2870|Accorder ou retirer le droit de fusion ?
+2871|Soumettre ce changement au vote
+2872|Membre choisi
+2873|Est-ce à cause d’une pull request bloquée ?
+2874|Non, juste déplacer le dépôt
+2875|Quelle est l’URL du nouveau dépôt ?
+2876|URL du nouveau dépôt
+2877|Pourquoi faut-il remplacer le dépôt ?
+2878|Expliquez pourquoi le dépôt officiel doit changer
+2879|Soumettre le remplacement du dépôt au vote
+2880|PR bloquée : {id}
+2881|Envoyer la pull request
+2882|Vote sur la pull request nécessaire
+2883|Confirmation de fusion nécessaire
+2884|Soumettre pour approbation
+2885|Envoyer les détails de la fusion
+2886|Soumettre au vote
+2887|Soumettre le remplacement au vote
+2888|Terminer
+2889|Ajoutez un titre pour continuer.
+2890|Ajoutez l’ID et l’URL de la pull request pour continuer.
+2891|Ajoutez un court résumé pour continuer.
+2892|Saisissez l’ID et le lien de la fusion pour continuer.
+2893|Choisissez un membre du projet pour continuer.
+2894|Ajoutez l’URL du nouveau dépôt pour continuer.
+2895|Expliquez pourquoi le dépôt doit changer.
+2896|Publications et projets
+2897|Personne
+2898|Rechercher sur Social Production
+2899|Récents
+2900|Tout effacer
+2901|Canaux à découvrir
+2902|Rechercher
+2903|Pas de résultat rapide. Appuyez sur Rechercher pour chercher partout.
+2904|Canaux, communautés, projets, gens…
+2905|Filtrer la recherche
+2906|Cherchez des canaux, des communautés, des projets, des événements et des profils.
+2907|Essayez un nom de canal, de communauté, un titre de projet ou un nom d’utilisateur.
+2908|Clé d’accès enregistrée sur cet appareil.
+2909|Tapez votre nom exactement comme il apparaît sur votre profil.
+2910|Impossible de désactiver ce compte.
+2911|Votre clé
+2912|D’autres la collent pour vous parrainer ou associer un appareil.
+2913|Clé d’accès
+2914|Connectez-vous sur cet appareil avec votre empreinte, votre visage ou le verrouillage de l’écran. Vos 24 mots fonctionnent toujours aussi.
+2915|En attente…
+2916|Enregistrer une clé d’accès
+2917|Se déconnecter
+2918|Se déconnecter sur cet appareil. Reconnectez-vous avec vos 24 mots.
+2919|Supprimer le compte
+2920|Ferme votre compte définitivement. Voici exactement ce qui disparaît et ce qui reste.
+2921|Tapez votre nom pour confirmer
+2922|Suppression…
+2923|Votre compte n’est peut-être pas encore arrivé sur le réseau
+2924|Aucun autre nœud ne le connaît encore, et cet ordinateur a peut-être la seule copie. Si vous vous déconnectez maintenant, votre profil et votre historique pourraient être perdus : vos mots feraient revenir un compte vide. Attendez quelques minutes et réessayez, ou déconnectez-vous quand même.
+2925|Se déconnecter quand même
+2926|Roboto
+2927|Lisible
+2928|Petit
+2929|Moyen
+2930|Grand
+2931|Plus grand
+2932|Très grand
+2933|Apparence
+2934|Système suit le réglage clair ou sombre de votre appareil.
+2935|Taille du texte
+2936|Change la taille de tout le texte de l’application, y compris dans les cartes du fil.
+2937|Couleur
+2938|Boutons, liens et mises en valeur. Chacune reste lisible en clair et en sombre.
+2939|Police
+2940|Lisible est Atkinson Hyperlegible, conçue pour les personnes malvoyantes.
+2941|Afficher les boutons de retour
+2942|Sur cet appareil. Désactivez si votre téléphone a son propre geste de retour.
+2943|Personnes bloquées
+2944|Elles ne peuvent pas vous écrire, et vous ne voyez pas ce qu’elles publient. Elles n’en sont pas informées.
+2945|Blocage : {date}
+2946|Débloquer
+2947|Vous n’avez bloqué personne.
+2948|Le déblocage affiche à nouveau ses contenus à partir de ce moment. Les invitations refusées pendant le blocage ne reviennent pas.
+2949|Appareils
+2950|Chaque installation de l’application a sa propre clé. Associez-la à votre compte principal pour que les autres voient une seule personne.
+2951|Associer un appareil
+2952|Scannez son code ou tapez ses trois mots.
+2953|Afficher mon code
+2954|Associez cet appareil depuis un autre.
+2955|Appareils associés
+2956|Aucun autre appareil associé pour l’instant.
+2957|Demande d’association
+2958|De {name}
+2959|Appareil associé.
+2960|La clé de cet appareil
+2961|Collez-la dans votre compte principal, ou collez la clé du compte principal sous « Associer à mon compte principal ».
+2962|Copier la clé de cet appareil
+2963|Associer à mon compte principal
+2964|Collez la clé obtenue avec « Copier ma clé » dans votre compte principal.
+2965|Clé du compte principal
+2966|uhCAk…
+2967|Demande envoyée. Confirmez-la dans votre compte principal.
+2968|Envoyer la demande d’association
+2969|Confidentialité
+2970|Votre profil et vos abonnements sont publics pour tout le réseau. L’approbation décide quels abonnements comptent ; les options de masquage décident ce que l’application montre et à qui. Tout le monde sur le réseau peut quand même y accéder ; l’application ne l’affiche simplement pas.
+2971|Exiger votre accord pour vous suivre
+2972|Les nouvelles personnes doivent être approuvées avant de voir les contenus réservés aux abonné·es.
+2973|Abonnements
+2974|Demandes d’abonnement, nouvelles personnes qui vous suivent et demandes acceptées.
+2975|Réponses et mentions sur vos publications et votre activité.
+2976|Partages et invitations
+2977|Projets ou événements partagés, et invitations à rejoindre.
+2978|Inscriptions à des rôles et rôles proposés dans ce que vous organisez.
+2979|Votes attendus
+2980|Votes de phase et approbations qui attendent votre avis.
+2981|Phase terminée
+2982|Quand une phase d’un projet ou d’un événement est terminée.
+2983|Quand un plan passe en tête. Désactivé par défaut.
+2984|Choisissez l’activité qui apparaît dans vos notifications.
+2985|Image redimensionnée en 256×256 ({kb} Ko).
+2986|Enregistré.
+2987|Retirer la photo
+2988|Votre zone
+2989|Mon code QR
+2990|Scanner un code QR
+2991|Enregistrer le profil
+2992|Recevez les catégories ci-dessus sur cet appareil, même quand l’application est fermée.
+2993|Recevez les catégories ci-dessus sur ce téléphone, même quand l’application est fermée.
+2994|Votre ordinateur affiche les catégories ci-dessus tant que l’application tourne en arrière-plan.
+2995|Ce navigateur ne peut pas recevoir de notifications. Sur un iPhone ou un iPad, ajoutez Social Production à votre écran d’accueil et ouvrez-le depuis là.
+2996|Sur cet appareil
+2997|Notifications push
+2998|Afficher de quoi il s’agit
+2999|Désactivé : une notification dit seulement qu’il y a du nouveau, et votre écran verrouillé reste privé.
+3000|Utiliser UnifiedPush
+3001|Réveille ce téléphone via votre application UnifiedPush (ntfy, par exemple) au lieu du service de Google.
+3002|La localisation par IP n’est pas disponible. Sur localhost, utilisez la recherche ou la position de l’appareil ; sur un site déployé, votre IP publique est utilisée.
+3003|Région
+3004|Lieu par défaut
+3005|Utilisé pour le fil Région et la carte.
+3006|Utiliser {place}
+3007|Jusqu’où le fil Région regarde autour de votre lieu.
+3008|Position de l’appareil (GPS)
+3009|Pour le bouton « Utiliser ma position » de la carte. Jamais utilisée en arrière-plan.
+3010|Position par le réseau
+3011|Définit une fois votre lieu par défaut d’après votre IP publique, quand le GPS n’est pas disponible ou que vous n’en voulez pas. Moins précis que le GPS, et uniquement quand vous touchez le bouton.
+3012|Définir par le réseau
+3013|Pas encore de lieu par défaut.
+3014|Votre profil, l’apparence, les notifications, les appareils, la confidentialité et la connexion.
+3015|Fuseau horaire d’affichage
+3016|Les heures des activités, événements et demandes s’y affichent, et vous les saisissez dans ce fuseau.
+3017|Filtrer les fuseaux horaires
+3018|Fuseaux horaires
+3019|Celui de cet appareil
+3020|Aucun fuseau horaire ne correspond à « {query} ».
+3021|Scanner
+3022|Saisir un code
+3023|Mon code
+3024|Visez le code sur l’autre appareil
+3025|Il s’affiche sur son écran de connexion, sous Associer à un appareil connecté.
+3026|Les trois mots sur l’autre appareil
+3027|fern otter lamp
+3028|Code QR pour associer un appareil
+3029|Expire dans {time} · une seule utilisation
+3030|{device} est maintenant connecté.
+3031|Demande envoyée. Confirmez-la sur cet appareil-là, dans Réglages › Appareils.
+3032|Essayer un autre code
+3033|Vérification du code…
+3034|Connecter {device} ?
+3035|Il utilisera votre compte. Ne confirmez que pour un appareil que vous tenez ou que vous voyez.
+3036|C’est le code de cet appareil lui-même.
+3037|Associer {name} à votre compte ?
+3038|cet appareil-là
+3039|Une fois confirmé là-bas, les gens verront les deux appareils comme étant vous.
+3040|L’application pour ordinateur ne peut pas connecter un navigateur. Sur cet appareil-là, connectez-vous avec vos 24 mots.
+3041|L’associer
+3042|Associer
+3043|Ce code est destiné à un appareil déjà connecté. Ouvrez-le là-bas, ou connectez-vous ici avec un code à vous :
+3044|Sur votre téléphone ou ordinateur déjà connecté, ouvrez Réglages › Appareils.
+3045|Touchez Associer un appareil, puis scannez ce code ou tapez les trois mots.
+3046|Confirmez là-bas, et cet appareil se connecte.
+3047|En attente de votre autre appareil…
+3048|Ce code a expiré.
+3049|Afficher un nouveau code
+3050|Obtention d’un code…
+3051|Sur votre appareil principal, ouvrez Réglages › Appareils › Associer un appareil et scannez ceci, ou tapez les mots. Confirmez ensuite la demande ici.
+3052|Votre code n’a pas pu être dessiné.
+3053|L’image n’a pas pu être enregistrée. Réessayez.
+3054|Lien copié.
+3055|Code QR du profil de {name}
+3056|Création de votre code…
+3057|N’importe quel téléphone avec appareil photo peut le scanner. Sans l’application, il ouvre votre profil sur le site.
+3058|Enregistrer l’image
+3059|Code QR
+3060|L’accès à la caméra a été refusé. Autorisez-le dans les réglages de votre navigateur, ou lisez un code depuis une photo.
+3061|Pas de caméra ici. Lisez plutôt un code depuis une photo.
+3062|La caméra n’a pas démarré. Réessayez, ou lisez un code depuis une photo.
+3063|Aucun code QR trouvé dans cette photo.
+3064|Lampe
+3065|Visez un code Social Production
+3066|Un profil, un projet, un événement ou un canal s’ouvre dès qu’il est lu.
+3067|Depuis une photo
+3068|Scanné
+3069|Ce code mène en dehors de Social Production.
+3070|Ouvrir le lien
+3071|En scanner un autre
+3072|Ce profil est introuvable.
+3073|{n} abonné·es
+3074|{n} abonnements
+3075|C’est vous
+3076|Ouvrir le profil
+3077|Scannez pour ouvrir mon profil
+3079|Fermer les panneaux latéraux
+3080|Ignorer
+3081|Ouvrir le calendrier
+3082|À venir
+3083|Mon activité
+3084|Ignorer la carte d’activité
+3085|Pas encore d’activité
+3086|Les activités et événements que vous rejoignez s’affichent ici.
+3087|En attente de votre vote
+3088|Ignorer la carte de vote
+3089|Aucun vote en attente
+3090|Les décisions qui attendent votre vote s’affichent ici. Une fois votées, elles passent dans l’Historique.
+3091|Ignorer la carte de demande
+3092|Aucune demande en attente de réponse
+3093|Les demandes de vos projets et canaux s’affichent ici.
+3094|Impossible de charger les canaux et communautés.
+3095|canaux ou communautés
+3096|Chercher : {things}
+3097|Filtrer les canaux et communautés
+3098|Pas encore de {things}.
+3099|Le plus de membres
+3100|· Privée
+3101|Vous avez rejoint {name}
+3102|En cours…
+3103|Lancez « {name} » vous-même
+3104|Créer un canal ou une communauté
+3105|Commentaire
+3106|Connectez-vous pour l’envoyer à des personnes ici.
+3107|Partager sur votre fil personnel
+3108|Ouvrir un sujet de discussion
+3109|Demander de l’aide avec des rôles et des horaires
+3110|Proposer un projet, un service ou un événement public
+3111|Inviter des personnes à se réunir
+3112|Un espace pour s’organiser autour d’une activité commune
+3113|Un espace pour découvrir par sujet
+3114|Aucun compte avec cette phrase de récupération sur ce réseau. Vérifiez les mots.
+3115|Reconnectez-vous d’abord.
+3116|Aucun nœud configuré (VITE_SP_GATEWAYS).
+3117|Ce compte n’a pas de cellule de projet.
+3118|Il faut une invitation pour cette conversation. Demandez à quelqu’un qui en fait partie de vous inviter.
+3119|cet appareil
+3120|Non connecté.
+3121|Ne fonctionne pas dans l’application.
+3122|L’application n’a pas ouvert le compte.
+3123|Le serveur a répondu {status}.
+3124|Le site se met à jour. Réessayez dans une minute.
+3125|IndexedDB n’est pas disponible
+3126|La requête IndexedDB a échoué
+3127|Aucune clé d’accès n’a été créée.
+3128|Aucune clé d’accès n’a été choisie.
+3129|Cette phrase de récupération n’est pas valide.
+3130|Mot {n} « {word} »
+3131|L’adresse doit commencer par https://
+3132|Pas de cellule de boîte de réception.
+3133|Les tuiles de la carte n’ont pas pu être chargées depuis internet (fonds de carte Carto). La connexion locale et les fils peuvent encore fonctionner : vérifiez le DNS, le pare-feu, le VPN ou les bloqueurs de publicité si le reste de l’application marche bien.
+3134|Voir qui a fait cette carte
+3135|Repère de carte
+3136|Glissez pour tourner la carte, touchez pour la remettre au nord
+3137|Zoom avant
+3138|Zoom arrière
+3139|Les tuiles de la carte n’ont pas pu être chargées.
+3140|{n}/{total} confirmées
+3141|Rejoignez d’abord ce projet.
+3142|Personne ne s’appelle {name}.
+3143|Ce fichier est encore en route. Réessayez dans un instant.
+3144|Près de vous
+3145|Dans vos canaux
+3146|Dans {name}
+3147|L’étape de la clé d’accès a été annulée ou a expiré.
+3148|Non autorisé
+3149|Ce compte a été désactivé, il ne peut donc plus se connecter.
+3150|Un autre projet
+3151|La part de l’autre projet dans ce lien n’est pas encore arrivée.
+3152|Impossible de chercher des lieux pour le moment.
+3153|Trop de recherches. Attendez un instant et réessayez.
+3154|Trop de demandes de localisation par IP. Attendez un instant et réessayez.
+3155|La localisation par IP n’est pas disponible sur localhost. Utilisez la recherche ou la position de l’appareil, ou réessayez depuis une adresse réseau.
+3156|La localisation par IP n’est pas disponible pour le moment.
+3157|Les nouveaux membres peuvent lancer 10 projets par période de 7 jours ; les membres à part entière n’ont pas de limite.
+3158|Ce projet n’est pas (encore) listé. Réessayez dans un instant.
+3159|Ce projet n’a pas encore de charte.
+3160|Cet identifiant est déjà utilisé par un canal ou une communauté
+3161|Dites combien, et comment c’est partagé.
+3162|Quelque chose de nouveau vous attend.
+3163|Désactivez les notifications de l’application dans les réglages de votre téléphone.
+3164|Les notifications de l’application sont désactivées dans les réglages de votre système.
+3165|Les notifications de ce site sont bloquées dans les réglages de votre navigateur.
+3166|Cette page n’est pas disponible
+3167|Cette page n’a pas pu s’ouvrir
+3168|Elle est peut-être privée, ou elle a peut-être été retirée.
+3169|Vérifiez votre connexion, puis rechargez la page.
+3170|Aller à l’accueil
+3171|Les fichiers ne doivent pas dépasser 10 Mo
+3172|Les photos ne doivent pas dépasser 1 Mo
+3173|Le fichier est vide
+3174|Utilisez une photo JPEG, PNG ou WebP
+3175|Les vidéos ne sont pas encore prises en charge
+3177|Un appel dure au plus un jour
+3178|Un appel a besoin d’un identifiant court
+3179|Seul un appel abouti a une durée
+3180|Issue d’appel inconnue
+3181|Un nom d’utilisateur ne peut pas commencer ou finir par une espace
+3182|Un nom d’utilisateur ne peut pas contenir d’espaces
+3185|Proposer de rompre ce lien.
+3186|Plan d’accès
+3187|Plan de distribution
+3188|Le plan explique-t-il clairement ce qui va se passer et pourquoi ?
+3189|Ce plan semble-t-il réalisable ?
+3190|L’approche pour l’accès et les demandes est-elle adaptée ?
+3191|Le lieu est-il adapté et accessible ?
+3192|L’approche de production proposée est-elle adaptée ?
+3193|Le dépôt et sa mise en place sont-ils assez clairs ?
+3194|Le calendrier et les horaires sont-ils réalistes ?
+3196|Entretenir et améliorer le logiciel du réseau : examiner les pull requests, les fusionner et publier les mises à jour.
+3197|Logiciel du réseau
+3199|Une demande nomme son service
+3202|Seul un refus a une raison
+3205|L’heure de fin doit être après l’heure de début
+3206|État de demande inconnu
+3209|Il faut une raison pour changer des réglages de demandes soumis au vote
+3210|Seuls les projets de service acceptent les demandes de service
+3211|Mode de demande inconnu
+3212|Un ID de fusion
+3213|Un lien de fusion
+3214|L’ID d’une pull request
+3215|Le lien d’une pull request
+3216|Le résumé d’une pull request
+3217|Le titre d’une pull request
+3218|Le nouveau dépôt
+3219|Vote nécessaire
+3220|Les appels existent seulement dans les conversations directes.
+3221|Cela ne fait pas partie d’un fichier.
+3223|Une conversation directe a lieu entre deux personnes.
+3224|Un groupe a besoin d’au moins une personne responsable.
+3225|La personne qui a créé le groupe ne peut pas se retirer elle-même
+3226|On ne peut quitter que les conversations de groupe. Supprimez plutôt une conversation directe.
+3227|Seules les personnes du groupe peuvent le gérer.
+3228|Seule la personne qui a lancé cette conversation peut inviter.
+3229|Cette photo est trop lourde. Essayez-en une plus petite.
+3230|Les invitations passent par la cellule de boîte de réception.
+3231|Le nom de cette conversation est trop long pour être envoyé.
+3232|Ce n’est ni une conversation ni un événement privé.
+3233|Le message ne peut pas être vide
+3234|Le message auquel vous répondez n’est pas encore arrivé ici. Réessayez dans un instant.
+3235|Vous pouvez supprimer uniquement vos propres messages.

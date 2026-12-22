@@ -1,0 +1,149 @@
+3471|Telling the network your account is closed…
+3472|This can take a few minutes. Keep the app open.
+3473|Saving your private chats…
+3474#Your account is saved. {n} private chat or event hasn’t fully reached the other people in it yet. They may need to open the app first.||Your account is saved. {n} private chats or events haven’t fully reached the other people in them yet. They may need to open the app first.
+3475|Saving your account to the network…
+3476|Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open.
+3477|Others may still see your account
+3478|The network may not know yet that your account is closed. If you sign out now, it may never find out.
+3479|You could lose private chats for good
+3480|Your account is saved, but this device may hold the only copy of some private chats or events. If you sign out now, what you wrote there may be lost for good.
+3481|You could lose your account for good
+3482|This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back.
+3483|Stay signed in
+3484|productive
+3485|Still loading
+3486|The server has just restarted. This can take about five minutes.
+3487|A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.
+3488|None yet. An approved holding body opens one from its page. Anyone can join it and help look after the things.
+3489|The network is still loading. Try again in a few minutes.
+3490|Advanced
+3491|Meeting point in use
+3492|Working
+3493|Not answering
+3494|Use a different meeting point first
+3495|Starts with https://. Leave it empty to use the built-in list.
+3496|Only your own things. This computer asks others for the rest.
+3497|Your own things, plus a share of what’s public. Private chats stay with the people in them.
+3498|Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them.
+3499|You have the newest version.
+3500|How much this computer keeps
+3501|On now
+3502|Not working
+3503|Members said yes
+3504|Members are voting
+3505|There’s no company behind this network. It runs on people’s computers. Here’s how yours can help, easiest first.
+3506|Leave this app open
+3507|While it’s open, this computer keeps a copy of the public data and shares it with others.
+3508|This computer only keeps your own things. Choose “A slice” below to share the public data too.
+3509|Keep more
+3510|Choose how much space to give. You’re using {size}.
+3511|Choose how much
+3512|Be a meeting point
+3513|New people’s apps need a place to ask “who’s here?”. Yours can be one of those places. Takes some setting up.
+3514|Set it up
+3515|Wake people’s phones
+3516|Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.
+3517|Paste your key
+3518|Offer this computer
+3519|Where people can reach you
+3520|This computer is a meeting point at {address}.
+3521|This computer should be a meeting point at {address}, but it isn’t working.
+3522|To change the address, turn it off first, then set it up again.
+3523|When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.
+3524|You’ll need
+3525|A computer that stays on and online
+3526|To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.
+3527|People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.
+3528|Your internet address
+3529|Your router’s page shows this, often as “WAN” or “public IP”.
+3530|Port number
+3531|Use the same number on your router. Most people can leave this.
+3532|Others can reach this computer.
+3533|Others can’t reach this computer yet.
+3534|Check that port {port} on your router points to this computer, then try again.
+3535|Another program on this computer uses port {port}.
+3536|Choose another number here and on your router, then try again.
+3537|Nobody could test it right now.
+3538|Try again later, or turn it on without a test.
+3539|Turn off and restart
+3540|Testing…
+3541|Test again
+3542|Turn on and restart
+3543|Test
+3544|Start when I turn on this computer
+3545|Opens quietly in the background, so you keep helping without thinking about it. A small icon near the clock opens or stops it.
+3546|That isn’t the whole key. Copy all of it and paste it again.
+3547|Saved. This computer starts waking phones the next time the app opens.
+3548|Asked. Members are voting on this computer.
+3549|Paste the key you were given
+3550|It stays on this computer.
+3551|Members vote on who can wake people’s phones, because it needs a computer that stays on.
+3552|What should we call it?
+3553|If members agree, you’ll get a message here with a key to paste in. Nothing changes until then.
+3554|Save key
+3555|Ask members
+3556|Only the desktop app can be a meeting point.
+3557|Only the desktop app can start with the computer.
+3558|Open Social Production
+3559|Too many tests from this address today.
+3560|Someone sets up a holding body
+3561|A non-profit that legally holds things for everyone. The whole network votes on it.
+3562|It opens a commons project
+3563|Anyone can join it and help look after the things.
+3564|Things come in
+3565|People give them, or a project raises the money to buy them.
+3566|Anyone can ask to use them
+3567|Nothing in the commons is ever sold.
+3568|A project asks
+3569|It says what it wants to buy, what it costs and by when. The project votes on it first.
+3570|People give
+3571|Money goes straight to an approved holding body’s own account, never to the network.
+3572|It gets bought
+3573|The money can only be spent on that one thing, and it then belongs to the commons.
+3574|Or everyone is paid back
+3575|If the fund misses its date, donors get it all back.
+3576|How sharing starts
+3577|How funds work
+3578|Counting…
+3579#{n} photo||{n} photos
+3580#{n} file||{n} files
+3581|None in here
+3582|{things}, about {size}
+3583|Your copy is ready: {name}
+3584|Keep it somewhere safe, and open it once to check it.
+3585#{n} photo or file isn’t in it, because nobody who has it is online. Try again later.||{n} photos or files aren’t in it, because nobody who has them is online. Try again later.
+3586|A file you can open and read on any phone or computer, without this app.
+3587|Photos and files
+3588|Add a password
+3589|Only people who know it can open the copy
+3590|What should the password be?
+3591|Hide
+3592|If you forget this password, nobody can open the copy, including us.
+3593|You have no private chats to save.
+3594|Only the newest 200 messages go in for now: {chats}
+3595#{n} chat can’t be read right now, so it won’t be in the copy.||{n} chats can’t be read right now, so they won’t be in the copy.
+3596|Save copy
+3597|Saving… {n}%
+3598|{name} could not be saved
+3599|Photos and files left out: {n}
+3600|No messages
+3601|Your chats
+3602|Saved by {name} on {date}.
+3603|Saved chat
+3604|This copy has a password
+3605|Open this file in a web browser, such as Chrome, Safari or Firefox, to type the password.
+3606|What is the password?
+3607|That password didn’t open it. Check it and try again.
+3608|This browser can’t open it. Try a newer one, or a computer.
+3609|Be the first to look after things for everyone
+3610|A holding body is a non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.
+3611|Nothing is shared here yet
+3612|This is where tools, vehicles, buildings and land that belong to everyone will show up, ready to borrow or use.
+3613|No one is raising money yet
+3614|A project can raise money for something everyone will share, like a trailer or a workshop. An approved holding body keeps it safe.
+3615|Save a copy
+3616|Save a copy of this chat
+3617|Save a copy of your chats
+3618|Your chat with {name}
+3619|someone

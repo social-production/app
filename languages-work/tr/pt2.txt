@@ -1,0 +1,460 @@
+460|Uma data
+461|Um dia, com hora de início e de término.
+462|Vários dias
+463|Vários dias seguidos, como um festival.
+464|Data
+465|Data de início
+466|Data de término
+467|Hora de início
+468|Hora de término
+469|Os horários estão em {zone}.
+470|Etapas
+471|Adicionar pessoas
+472|Convidar pessoas
+473|Nenhuma pessoa corresponde.
+474|Com convite
+475|Organizador(a)
+476|Remover {name}
+477|Quem organiza pode convidar pessoas e planejar atividades com você.
+478|As pessoas por perto o encontram no mapa.
+479|Não vai aparecer no mapa.
+480|Ainda não
+481|Adicione um lugar depois. Até lá, não fica no mapa.
+482|Intenção de local
+483|No mapa, em um lugar que você escolher.
+484|Como vocês se encontram?
+485|Em um dia fixo
+486|Aparece como sugestão; os membros ainda adicionam cada sessão
+487|Quando os membros marcarem
+488|Sem horário fixo; as sessões vão para o calendário
+489|Dia
+490|De
+491|Até
+492|Público selecionado
+493|Política de uso direto
+494|Só para uso direto: nada aqui é vendido
+495|Só para uso direto
+496|(obrigatório)
+498|Adicione um comentário
+499|Publicar comentário
+500|Entre para comentar.
+501|Adicionar fotos
+502|Editar comentário
+503|Apagar comentário
+504|Apagado
+505|Mostrar este comentário e suas respostas
+506|Ocultar este comentário e suas respostas
+507|Comentário apagado
+508|Entre para responder.
+509|Foto {n}
+510|Remover foto {n}
+511|Editando seu comentário
+512|Edite seu comentário
+513|Publicar resposta
+514|1 comentário de alguém que você bloqueou
+515|Você já viu tudo
+516|Abrir {kind}: {title}
+517|Erro
+518|Sugestão
+519|Enviar feedback
+520|Tipo de feedback
+521|Título
+522|Resuma o erro ou a sugestão
+523|Descrição
+524|Descreva o que aconteceu, o que você esperava ou como a plataforma poderia melhorar.
+525|Cancelar
+526|Enviando…
+527|Enviar feedback
+528|{support} a favor · {oppose} contra
+529|Adicionar
+530|{yes} sim, {no} não
+531|Aprovada
+532|Rejeitada
+533|Avaliar este plano
+534|Não passou
+535|Nada para votar agora.
+536|Decididas
+537|Carregando histórico…
+538|Ainda não há decisões.
+539|Fase
+540|Mudar de fase
+541|Agora em
+542|Adicione um motivo antes de iniciar a votação.
+543|Para onde isto deve ir agora?
+544|Mudanças de fase
+545|Motivo, mostrado aos membros com a votação
+546|Diga por que esta mudança de fase deve acontecer agora.
+547|Processando...
+548|Iniciar a votação
+549|concluída
+550|atual
+551|futura
+552|Fases
+553|Você votou Sim
+554|Você votou Não
+555|Não
+556|Sim
+557|Uma análise da comunidade concluiu que esta conta é um bot, então ela não pode votar.
+558|Qualquer pessoa pode votar em projetos #platform
+559|Local
+560|Onde é compartilhado
+561|Por quê
+562#Reaberta: uma contestação incluiu {n} membro que a primeira contagem deixou de fora.||Reaberta: uma contestação incluiu {n} membros que a primeira contagem deixou de fora.
+563#{n} membro que entrou antes desta proposta não foi contado. Conteste a contagem na aba Participação.||{n} membros que entraram antes desta proposta não foram contados. Conteste a contagem na aba Participação.
+564|Votos
+565|{n} de {total} votaram
+566|precisa de {percent}%
+567|Idioma
+568|Os textos do próprio app. O que as pessoas escrevem fica como elas escreveram.
+569|Abrir {title}
+570|Não foi possível buscar agora.
+571|Criar link com um projeto
+572|Qual projeto ou evento?
+573|Buscar por nome
+574|Buscar projetos e eventos
+575|Buscando…
+576|Nenhum projeto ou evento corresponde.
+577|Resultados
+578|Digite pelo menos duas letras do nome.
+579|Por que devem ser vinculados?
+580|Link com
+581|Por que estão vinculados?
+582|Trabalho em comum, manutenção posterior, evento relacionado etc.
+583|Os membros dos dois votam.
+584|Propor link
+585|Votações abertas
+586|Nenhuma votação aberta.
+587|Aprovar
+588|Encerrar o link com {title}
+589|Link com {title}
+590|{n} de {total}
+591|Ainda não recebido
+592|Proposta de {name}
+593|Este projeto
+594|Cada lado precisa de {percent}% dos seus membros.
+595|Links anteriores
+596|Vinculados
+597|Ainda sem links.
+598|vinculado em {date}
+599|Há uma votação aberta para encerrar este link
+600|Remover link
+601|Manter link
+602|Encerrar este link
+603|Não foi possível conectar agora
+604|Verifique sua conexão com a internet. Vamos continuar tentando em segundo plano.
+605|Entrar de novo
+606|Carregando
+607|Social Production
+608|Ainda conectando. Em uma rede lenta, pode levar um minuto.
+609|A definir
+610|Lugar
+611|Usar “{name}” como nome do lugar
+612|O local será decidido depois.
+613|Mover o marcador no mapa
+614|Marcar no mapa
+615|Ponto marcado
+616|Mova o mapa até o marcador ficar no lugar certo.
+617|Minha localização
+618|Não foi possível encontrar sua localização. Verifique a permissão de localização ou mova o mapa manualmente.
+619|Localizando este ponto…
+620|O ponto sob o marcador
+621|Usar este ponto
+622|Presencial
+623|Tipo de local
+624|Locais sugeridos
+625|Distância
+626|Outra distância
+627|Outra distância em km
+628|km
+629|Raio de busca
+630|Global
+631|Concluir
+632|Fixada
+633|Silenciada
+634|Digite um nome de usuário
+635|Trocar foto
+636|e
+637|{name} entrou no grupo.
+638|Não foi possível adicionar.
+639|Salvando foto…
+640|Foto do grupo atualizada.
+641|Não foi possível salvar.
+642|{name} agora também administra o grupo.
+643|{name} não administra mais o grupo.
+644|Não foi possível mudar isso.
+645|Nome do grupo atualizado.
+646|Não foi possível mudar o nome.
+647|Você saiu do grupo.
+648|Não foi possível sair.
+649|Editar grupo
+650|Dados do grupo
+651|Nome do grupo
+652|administrado por {name}
+653|Membros
+654|administração
+655|{name} foi removido(a) do grupo.
+656|Não foi possível remover.
+657|Toque de novo para sair
+658|Sair do grupo
+659| (você)
+660|Admin
+661|Mais opções para {name}
+662|Tirar da administração
+663|Tornar admin
+664|Remover do grupo
+665|Mensagens fixadas
+666|Mensagem fixada
+667|Foto ou arquivo
+668|Desafixar {title}
+669|Desafixar mensagem
+670|Spam
+671|Anúncios, golpes, a mesma coisa publicada várias vezes ou uma conta operada por um bot.
+672|Dano grave
+673|Ameaças, assédio, ódio, divulgação de dados privados de alguém ou qualquer coisa que coloque alguém em perigo.
+674|Denúncia enviada
+675|Denunciar {item}
+676|Agradecemos. Está em análise
+677|Agora os membros analisam. Se concordarem, o conteúdo é ocultado para todos e quem o criou é informado do motivo. Até lá, ele leva a etiqueta “Em análise”.
+678|Motivo
+679|Por que você está denunciando?
+680|O que há de errado?
+681|Conte o que você viu...
+682|Enviar denúncia
+683|Entre para denunciar: {item}.
+684|Copiar link
+685|Ver a denúncia: {item}
+686|Opções
+687|Não foi possível copiar o link
+688|Nenhuma mensagem adicional foi enviada.
+689|Nenhum computador sempre ligado deu sinal esta semana
+690|Em segurança enquanto a semente estiver ligada
+691|Mantida por {n} computadores sempre ligados
+692|Dados da rede
+693|1 computador sempre ligado guarda tudo
+694|{n} computadores sempre ligados guardam tudo
+695|Computadores sempre ligados, de pessoas diferentes
+696|a semente conta como um
+697|Servidores de entrada e de retransmissão
+698|ajudam dispositivos novos a se encontrarem
+699|Contas de navegador na semente
+700|elas saem de lá quando as pessoas instalam o app
+701|sementes sempre ligadas
+702|computadores sempre ligados que guardam tudo
+703|computadores ligados de vez em quando
+704|contas de navegador guardadas pela semente
+705|Mais computadores sempre ligados
+706|“Sempre ligado” quer dizer que respondeu em quase todas as horas dos últimos 7 dias. Com {goal}, de pessoas diferentes, os dados continuam disponíveis mesmo quando alguns desligam.
+707|{n} de {need}
+708|computadores sempre ligados
+709|Mais tarde · sem pressa
+710|Funcionar sem a semente
+711|A semente ficará ligada por muito tempo. O app já pode funcionar sem ela; aqui você vê quão perto a rede está de não precisar dela.
+712|Cópias
+713|Agora cada computador que guarda tudo mantém só uma parte, dimensionada para que cada dado tenha mais de 20 cópias. Espaços e chats privados ficam só nos dispositivos dos seus membros.
+714|Por enquanto, cada computador que guarda tudo mantém uma cópia inteira. Quando houver cerca de {n}, cada um guardará uma parte. Espaços e chats privados ficam só nos dispositivos dos seus membros.
+715|Servidores acessíveis para as pessoas
+716|um computador
+717|Por enquanto, só os servidores incluídos. Um computador pode operar um pela aba Ajuda.
+718|Confirmar
+719|Manter
+720|Propor edição
+721|Alterado
+722|Vale assim que você salvar.
+723|Os membros votam, e sua proposta conta como seu Sim. Enquanto houver poucos membros ativos, só o seu Sim pode bastar; nesse caso, vale na hora.
+724|Ajustar imagem
+725|Ajustar capa
+726|Ajustar foto
+727|Arraste para mover · aproxime com os dedos
+728|Zoom
+729|Escolher outra
+730|Ainda não há ninguém.
+731|Buscar pessoas
+732|Nenhum resultado.
+733|Mostrar detalhes da foto
+734|Ocultar detalhes da foto
+735|Fechar foto
+736|Foto anterior
+737|Próxima foto
+738|Canais e comunidades
+739|Buscar canais e comunidades
+740|Nenhum canal ou comunidade marcado.
+741|Compartilhar por…
+742|Citar em uma publicação
+743|Enviar
+744|A pessoa recebe como mensagem e notificação.
+745|Enviar para
+746|Pessoas
+747|Ninguém corresponde a “{query}”.
+748|{label} ({n})
+749|Quais são as novidades?
+750|Atualização
+751|Doze bicicletas consertadas no sábado…
+752|Os membros votam antes de aparecer.
+753|Enviar para votação
+754|Este navegador não consegue recortar imagens.
+755|Não foi possível recortar a imagem.
+756|Pausada: uma análise da comunidade concluiu que esta conta é um bot. Ela é somente leitura.
+757|Pausada
+758|Ver foto de capa: {name}
+759|Trocar foto de capa
+760|Ver foto de perfil: {name}
+761|Trocar foto de perfil
+762|Foto de capa: {name}
+763|Foto de perfil: {name}
+764|Este navegador não consegue redimensionar imagens.
+765|Essa imagem é grande demais mesmo depois de reduzida. Tente outra.
+766|Conta desativada
+767|Membro pleno
+768|Membro novo
+769|Esta conta foi desativada. As publicações e os votos anteriores permanecem.
+770|Pode dar aval a pessoas e marcar bots.
+771|Pausada após uma análise de bot.
+772|{n} de 2 avais; depois disso, pode dar aval e marcar bots.
+773|Fotos
+774|(opcional, até {n})
+775|Adicione até {n} fotos.
+776|Avaliar
+777|Média {n}
+778|Licença
+779|Aceita pedidos
+780|Quem recebe
+781|Como responde ao apoio
+782|Repositório
+783|O mesmo do plano de produção
+784|Não está no mapa.
+785|Plano
+786|Sua resposta
+787|As respostas das outras pessoas aparecem depois da sua.
+788|Membros {avg} · {n} responderam
+789|Sem pedidos por enquanto
+790|Como é compartilhado
+791|Pedidos
+792|Apoio a que responde
+793|Os membros avaliam pelos critérios do plano e pelos valores do projeto. Sua proposta conta como seu Sim.
+794|Resposta
+795|Toque em uma resposta para mudá-la.
+796|Este plano atende à necessidade? Seu voto é definitivo.
+797|Sua avaliação
+798|Pergunta {n} de {total}
+799|Avaliar e votar
+800|1 pergunta rápida
+801|{n} perguntas rápidas
+802|Nova etapa
+803|Toque para dizer o que acontece
+804|Arraste para reordenar
+805|Sexta da colheita
+806|O que acontece
+807|O que acontece nesta etapa?
+808|Mover para cima
+809|Mover para baixo
+810|Adicionar etapa
+811|plano de encontro
+812|os campos obrigatórios
+813|Propor plano
+814|Não foi possível enviar o plano
+815|Feito, cultivado ou realizado presencialmente.
+816|Código em um repositório público, sob AGPL v3.
+817|Partilha de verduras aos sábados
+818|A quem chega, com que frequência e como acontece.
+819|Tipo de plano
+820|URL do repositório
+821|Quem recebe o que este projeto faz?
+822|Os membros podem ativar isso depois.
+823|Sinais de apoio atuais
+824|a favor
+825|contra
+826|de apoio
+827|Atende as 3 pessoas que pediram, toda semana.
+828|Para aprovar, {n} de {members} precisam votar, com pelo menos 66% de Sim.
+829|Formas de distribuição
+830|O rodízio desempata
+831|Quem ficou sem na última distribuição é sorteado primeiro.
+832|Não marque nenhuma se for só publicado ou se a descrição já disser. Ainda a discutir: por necessidade e pedidos fixos. Nada tem preço nem conta por horas trabalhadas.
+833|Arquivados
+834|Restaurar tudo
+835|Restaurar
+836|Filtro do histórico
+837|Tudo
+838|Atividades
+839|Ajuda
+840|Nenhum item do histórico corresponde a este filtro.
+841|{n} de {m} votos
+842|Encontro
+843|Proposta
+844|Serviço
+845|Serviço pessoal
+846|Não atendido
+847|Aceito
+848|Recusado
+849|Cancelado
+850|Pendente
+851|Planejado para {when}
+852|Planejado
+853|Nenhum horário pedido
+854|Pedido por {name}
+855|Motivo: {reason}
+856|Mostrar o que está a até
+857|Ou digite uma distância
+858|Distância em km
+859|Nenhum lugar corresponde ainda.
+860|Usar minha localização
+861|Perguntar a este dispositivo uma vez
+862|Ativado
+863|Desativado
+864|Entre para criar
+865|Fechar menu de criação
+866|Criar
+867|Conteúdo
+868|Espaços
+869|Encontrar canais e comunidades
+870|Canais
+871|Entre em canais para vê-los aqui.
+872|Comunidades
+873|Convites
+874|Entre em comunidades para vê-las aqui.
+875|Descobrir
+876|Feedback
+877|Principal (celular)
+878|Criar conta
+879|Mais
+880|Sistema
+881|Claro
+882|Escuro
+883|Fechar menu
+884|Mais opções do menu
+885|Configurações
+886|Entrar / Criar conta
+887|Rede
+888|Sobre
+889|Tema
+890|Projetos, eventos, publicações e pedidos vêm dos membros. Criar uma conta leva um minuto e não precisa de e-mail.
+891|Criar conta ou entrar
+892|Início do Social Production
+893|Abrir redes
+894|Redes
+895|Abrir mapa
+896|Mapa
+897|Abrir atividade
+898|Buscar
+899|Principal
+900|Início
+901|Notificações
+902|Mensagens
+903|Utilitários
+904|Adicionar valor
+905|O que isto deve alcançar?
+906|Adicione um valor, por exemplo: deve aproveitar um espaço sem uso
+907|Quanto isso importa para você?
+908|Desnecessário
+909|Obrigatório
+910|De {from} a {to}. Toque em um número de 1 a 10.
+911|Você: {n}
+912|Avalie isto
+913|Sobre {title}
+914|Média da comunidade: {average}/10
+915|Ainda sem avaliação da comunidade
+916|Todos
+917|Adicionado por
+918|Sair
+919|Encerrada
+920|faltam {n}

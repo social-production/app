@@ -1,0 +1,460 @@
+1843|Suka
+1844|Belum ada komentar.
+1845|Bug
+1846|Saran
+1847|Filter masukan
+1848|Urutkan masukan
+1849|Kodenya ada di
+1850|Masukan ini tidak ditemukan.
+1851|Tidak bisa memuat masukan ini.
+1852|Tidak bisa mengirim komentar.
+1853|Tidak bisa memuat masukan saat ini.
+1854|Tidak bisa mengirim masukan.
+1855|{n} menunggu jawabanmu
+1856|Tidak ada undangan yang menunggu
+1857|Saat seseorang mengundangmu ke komunitas atau acara privat, undangannya tampil di sini.
+1858|Acara privat
+1859|Petunjuk arah
+1860|Salin alamat
+1861|Hasil suara
+1862|Dipinjamkan
+1863|Hasil
+1864|Tautan di peta
+1865|Ditampilkan
+1866|Garis tampil saat kedua pinnya ada di layar. Garis penuh: anggota memberi suara. Garis putus-putus: barang berpindah, dengan panah.
+1867|Tautan yang mana
+1868|Yang sekarang saja
+1869|Termasuk yang lalu
+1870|Tautan {title}
+1871|1 tautan langsung
+1872|{n} tautan langsung
+1873|ketuk pin yang tertaut untuk melihat tautannya
+1874|Tautan hasil suara
+1875|Berpindah: milik bersama, hasil →
+1876|Tautan mereka
+1877|Hanya tautan langsung
+1878|Tampilkan seluruh jejaring
+1879|Berpindah →
+1880|Tautan tidak bisa dimuat
+1881|Pilih tempat
+1882|Kapan saja
+1883|Pilih tanggal
+1884|Semuanya
+1885|Milik semua orang
+1886|Yang kuikuti
+1887|Filter peta
+1888|Cari tempat
+1889|Filter
+1890|Acara di peta
+1891|Rentang waktu peta
+1892|Rentang tanggal khusus
+1893|Sampai
+1894|Filter jenis di peta
+1895|Milik siapa
+1896|Belum ada apa-apa di sini: geser petanya
+1897|Tampilkan 1 tempat
+1898|Tampilkan {n} tempat
+1899|Paskan peta ke radius
+1900|Hanya yang mendatang
+1901|Buka sebagai daftar
+1902|Peta tidak bisa dimuat. Muat ulang halaman untuk mencoba lagi.
+1903|1 tempat
+1904#{n} tempat
+1905|Tidak bisa menemukan {place} di peta
+1906|Keluar dari peta layar penuh
+1907|Peta layar penuh
+1908|sekitar sini
+1909|{n} dari {min}
+1910|minggu ini
+1911|bulan ini
+1912|pada tanggal itu
+1913|di mana saja
+1914|dalam jarak {n} km
+1915|jarak yang lebih jauh
+1916|waktu yang lebih panjang
+1917|atau
+1918|Tidak ada apa-apa di peta {where} {when}.
+1919|Tidak ada apa-apa di peta {where}.
+1920|Coba {things}.
+1921|Masuk untuk mendukung proyek ini.
+1922|Daftar hasil peta
+1923|Peta tidak bisa dimuat
+1924|Pilih tempat
+1925|Cari tempat atau pakai lokasimu untuk melihat apa yang ada di dekatnya.
+1926|Belum ada apa-apa di sini
+1927|{n} di dekat sini
+1928|Daftar
+1929#{n} hal di sini
+1930|{n} hal di {place}
+1931|Pilih satu untuk melihatnya
+1932|Tempat dan jarak
+1933|Tidak bisa memuat penanda peta
+1934|Seluruh dunia
+1935|Minggu ini
+1936|Rentang khusus
+1937|Media
+1938|File
+1939|Grup
+1940|Kembali ke obrolan
+1941|· kamu mengelolanya
+1942|Halaman
+1943|Info
+1944|Bio
+1945|Dibagikan di obrolan ini
+1946|Belum ada foto di obrolan ini.
+1947|Tampilkan {name} di obrolan
+1948|Belum ada file di obrolan ini.
+1949|Belum ada tautan di obrolan ini.
+1950|Belum ada grup bersama {name}.
+1951|Kembali ke daftar obrolan
+1952|Telepon {name}
+1953|Menu obrolan
+1954|Tidak bisa memperbarui obrolan
+1955|Info obrolan
+1956|Hapus obrolan
+1957|Tidak bisa keluar dari grup.
+1958|Keluar dari grup ini?
+1959|Kamu tidak akan menerima pesannya lagi. Kamu yang memulainya, jadi anggota terlama mengambil alih pengelolaannya. Orang di grup bisa menambahkanmu kembali.
+1960|Kamu tidak akan menerima pesannya lagi. Orang di grup bisa menambahkanmu kembali.
+1961|Tulis pesan...
+1962|Belum ada pesan.
+1963|Pesan tidak bisa dikirim.
+1964|Belum ada pesan di sini.
+1965|Belum dikirim.
+1966|Pesan langsung, obrolan grup, dan ruang obrolan proyek atau acara yang sama dengan yang sudah kamu pakai di tempat lain.
+1967|Tab pesan
+1968|Pribadi
+1969|Publik
+1970|Obrolanmu tidak bisa dimuat
+1971|Belum ada pesan
+1972|Mulai obrolan dengan orang yang bekerja bersamamu.
+1973|Pesan baru
+1974|{n} belum dibaca
+1975|Beri nama grupnya.
+1976|Grup tidak bisa dibuat.
+1977|Grup baru
+1978|Membuat grup…
+1979|Buat grup
+1980|{n} dipilih
+1981|Orang yang dipilih
+1982|Siapa yang mau kamu tambahkan?
+1983|Daftar orang tidak bisa dimuat.
+1984|Belum ada orang lain di sini.
+1985|Belum ada obrolan publik
+1986|Gabung ke proyek, acara, atau permintaan dan obrolannya tampil di sini, bersama semua orang yang ikut serta.
+1987|Obrolan acara ·
+1988|Obrolan pertemuan ·
+1989|Obrolan permintaan ·
+1990|Obrolan usulan ·
+1991|Proyek ini masih dimuat. Coba lagi sebentar lagi.
+1992|Obrolan proyek ·
+1993|Kirim pesan ke anggota...
+1994|Kirim pesan ke proyek...
+1995|Belum ada obrolan acara.
+1996|Belum ada obrolan proyek.
+1997|Pesan langsung
+1998|Obrolan grup
+1999|Sebagian
+2000|Ringan: hanya datamu sendiri. Desktop ini meminta sisanya ke node lain.
+2001|Sebagian: datamu sendiri dan satu bagian dari setiap ruang publik, ukurannya diatur otomatis.
+2002|Semuanya: salinan utuh setiap ruang publik dan indeks feed, supaya HP di sekitar bisa memakai desktop ini.
+2003|Desktop ini
+2004|Versi {v}
+2005|sudah terbaru
+2006|Memperbarui…
+2007|Perbarui ke {v} dan mulai ulang
+2008|{used} dari batas {limit}
+2009|Seberapa banyak yang disimpan desktop ini
+2010|Diatur saat aplikasi dimulai; tidak bisa diubah di sini.
+2011|Pakai paling banyak
+2012|Datamu sendiri dan ruang yang kamu ikuti selalu disimpan, berapa pun batasnya.
+2013|Desktop ini menyimpan lebih dari batasmu. Selama jaringan masih kecil, setiap node yang selalu menyala menyimpan salinan utuh; begitu ada sekitar 30, masing-masing menyimpan satu bagian sesuai batasnya.
+2014|Selama jaringan masih kecil, setiap node yang selalu menyala menyimpan salinan utuh. Begitu ada sekitar 30, masing-masing menyimpan satu bagian sesuai batasnya dan mereka membagi sisanya di antara mereka.
+2015|Memulai ulang…
+2016|Simpan dan mulai ulang
+2017|Bantu jaringan
+2018|Tidak berjalan
+2019|Jalankan server bootstrap di komputer ini, supaya orang baru bisa menemukan jaringan walau server bawaan berhenti. Orang lain harus bisa menjangkaunya: teruskan port di router-mu (atau pakai server dengan alamat sendiri), dan biarkan aplikasi terbuka.
+2020|Berjalan dan diumumkan di {url}
+2021|Port di komputer ini
+2022|Alamat yang dipakai orang lain
+2023|Alamat yang dipakai orang lain, misalnya http://203.0.113.5:8787
+2024|Bagaimana keadaan jaringan, dan apa yang disimpan perangkat ini.
+2025|Akunmu berada di node seed.
+2026|Kunci dan obrolanmu disimpan oleh pengelola seed. Pindah ke aplikasi untuk menyimpannya di HP atau desktop-mu sendiri, dan ikut membantu menopang jaringan.
+2027|Angka-angka jaringan sedang tidak tersedia.
+2028|Aplikasi ini menemukan orang lain lewat server bootstrap. Aplikasi mencoba punyamu dulu, lalu daftar bawaan, dan memakai yang pertama menjawab.
+2029|Server-mu
+2030|Tidak ada
+2031|Salinan server bootstrap milik komunitas. Menyimpan akan memulai ulang aplikasi.
+2032|Alamat server
+2033|Pakai daftar bawaan
+2034|Sudah diajukan. Jaringan sedang memberi suara untuk komputer ini.
+2035|Kuncinya bukan JSON yang valid.
+2036|Tersimpan. Komputer ini mulai meneruskan saat dinyalakan berikutnya.
+2037|Relay push
+2038|Punya kunci
+2039|Bangunkan HP orang saat aplikasinya tertutup. Ajukan dulu; kalau jaringan menyetujui komputer ini, kamu akan diberi kunci relay untuk ditempel di sini. Biarkan tetap menyala dan online.
+2040|Nama relay
+2041|Tempat menjalankannya
+2042|Tempat menjalankannya, misalnya Melbourne
+2043|Kunci relay
+2044|Kunci relay (setelah disetujui)
+2045|Simpan kunci
+2046|Relay push
+2047|Komputer yang selalu menyala dan membangunkan HP-mu saat ada yang masuk ketika aplikasi tertutup. Mereka meneruskan sinyal tersegel yang tidak bisa mereka baca; jaringan memberi suara mana yang dipercaya.
+2048|Belum ada relay.
+2049|{area} · relay pertama
+2050|Aktivitas proyek dan undangan acara dari jaringanmu.
+2051|Tandai semua dibaca
+2052|Belum ada notifikasi
+2053|Suara, balasan, peran, dan undangan dari proyekmu tampil di sini.
+2054|Blokir
+2055|Blokir {name}?
+2056|Orang ini tidak akan diberi tahu. Kamu bisa membuka blokirnya kapan saja di Pengaturan.
+2057|Kamu tidak lagi melihat postingan, komentar, dan pesannya. Ruang tempat ia berada tetap tampil; bagiannya dilipat.
+2058|Orang ini tidak bisa mengirimimu pesan atau menambahkanmu ke obrolan. Aplikasimu menolak undangannya.
+2059|Tidak ada notifikasi dari apa pun yang dilakukannya.
+2060|Suara tidak berubah: suaranya tetap dihitung, begitu juga suaramu.
+2061|Di jaringan terbuka siapa saja bisa membaca yang publik, jadi orang ini masih bisa melihat postingan dan ruang publikmu. Memblokir membuatnya tidak muncul di feed dan pesanmu.
+2062|Melecehkan orang atau memposting spam? Tandai juga orangnya atau laporkan postingannya.
+2063|Tinjauan ulang terbuka
+2064|Tinjauan bot terbuka
+2065|Orang-orang sedang memberi suara apakah akun ini milik orang asli. Sementara itu kamu tetap bisa memakai situs ini.
+2066|Orang-orang sedang memberi suara apakah akun ini milik orang asli.
+2067|{bot} bot · {real} asli
+2068|{n} dari {total} suara
+2069|butuh {percent}% bot
+2070|Ditutup {date}
+2071|Orang asli
+2072|Bot
+2073|Ketuk yang lain untuk mengubah suaramu.
+2074|Dinyatakan bot
+2075|Tinjauan komunitas memutuskan akun ini bot, jadi akun ini hanya bisa membaca.
+2076|Minta tinjauan ulang
+2077|Kamu bisa meminta satu kali tinjauan ulang mulai {date}.
+2078|Edit profil
+2079|Ganti sampul
+2080|Tambah sampul
+2081|Foto sampul
+2082|Foto profil
+2083|Tentang kamu
+2084|Area
+2085|misalnya Fitzroy, Melbourne
+2086|Memperbarui status mengikuti
+2087|Berhenti mengikuti {name}
+2088|Batalkan permintaan mengikuti {name}
+2089|Ikuti {name}
+2090|Diminta
+2091|Mengikuti
+2092|Ikuti
+2093|Permintaan mengikuti
+2094|Setujui pengikut yang butuh izinmu sebelum bisa melihat konten pribadi.
+2095|Kirim pesan ke {name}
+2096|Buka profil seseorang untuk menjaminnya.
+2097|Tidak ada yang bernama “{query}”.
+2098|Belum ada yang membuat profil.
+2099|orang ini
+2100|Sudah menjadi anggota penuh.
+2101|Tinjauan komunitas menyatakan akun ini bot.
+2102|Hanya anggota penuh yang bisa menjamin.
+2103|Kamu menjamin {name}
+2104|Jamin {name}
+2105|Terbuka setelah dua anggota penuh menjaminmu.
+2106|Hapus tanda bot
+2107|Tandai {name} sebagai bot
+2108|Bagikan profil
+2109|Buka blokir {name}
+2110|Blokir {name}
+2111|pengikut
+2112|pengikut
+2113|mengikuti
+2114|Pengikut
+2115|Belum ada pengikut.
+2116|Belum mengikuti siapa pun.
+2117|Jadi anggota penuh
+2118|{name} membagikan aktivitasnya kepada pengikut
+2119|Orang ini
+2120|Ikuti untuk melihat proyek, utas, acara, dan postingannya di sini.
+2121|Hanya anggota penuh yang bisa menjamin atau menandai bot. Tiga tanda bot membuka tinjauan publik yang bisa diikuti siapa saja dengan memberi suara; tanda saja tidak pernah menjeda siapa pun.
+2122|Penjamin
+2123|Belum ada jaminan.
+2124|Tanda bot
+2125|Belum ada tanda bot.
+2126|Kepercayaan
+2127|Tandai {name} sebagai kemungkinan bot?
+2128|Satu tanda hanya memberi penanda pada akun. Saat tiga anggota penuh menandainya, tinjauan publik terbuka dan siapa saja bisa memberi suara apakah itu bot. Kamu bisa menghapus tandamu kapan saja.
+2129|Tandai sebagai bot
+2130|Tidak bisa memperbarui permintaan mengikuti. Muat ulang dan coba lagi.
+2131|Tidak bisa memperbarui status mengikuti. Muat ulang dan coba lagi.
+2132|Tidak bisa memperbarui sikap itu.
+2133|Tidak bisa mencatat suara itu.
+2134|Tidak bisa meminta tinjauan ulang.
+2135|Pengantaran {what}
+2136|Permintaan yang menunggu suara · {n}
+2137|Tidak ada permintaan yang menunggu suara.
+2138|Dipinjamkan · {n}
+2139|Inventaris · {n}
+2140|Cari di inventaris
+2141|Belum ada yang dicatat. Pemberian diterima oleh anggota dan disahkan lewat suara; sisanya dibeli dengan dana.
+2142|Penyelenggara meminjam dari milik bersama untuk acara ini.
+2143|Pinjam
+2144|Mulai dana
+2145|Cari dulu apa yang sudah ada di jaringan. Permintaan dibuka di Ikut serta.
+2146|Ada pada kami · {n}
+2147|Belum ada yang dipinjam.
+2148|Permintaan · {n}
+2149|Dana · {n}
+2150|Tidak ada dana yang berjalan. Setiap dana berakhir dengan barang milik bersama baru yang disimpan di sini.
+2151|Tidak ada dana yang berjalan.
+2152|Pemberian: seorang anggota menerimanya, menambahkan foto, dan anggota memberi suara bahwa barangnya ada di sini. Biaya rutin (sewa, asuransi, perbaikan) adalah dana yang dikumpulkan berdasarkan penawaran harga.
+2153|Catat pemberian
+2154|Lihat semua yang dipegang jaringan
+2155|barang milik bersama
+2156|Tanda tangan: dikirim
+2157|Tanda tangan: diterima
+2158|Tanda tangan: sudah kembali
+2159|Hapuskan dari catatan
+2160|Serah terima: {name}
+2161|Untuk {space}
+2162|Untuk perorangan
+2163|kembali sebelum {date}
+2164|Tanda tangani bahwa kamu menerimanya
+2165|Tanda tangani bahwa barangnya sudah keluar
+2166|Tanda tangani bahwa barangnya sudah kembali
+2167|Catatan, atau kenapa dihapuskan
+2168|Catatan: kondisi, siapa yang mengambil (opsional)
+2169|Sudah sampai, dalam kondisi seperti saat dikirim.
+2170|Terlambat {n} hari. Anggota bisa memberi suara untuk menghapuskannya: penandanya hilang dan tidak ada yang dihukum.
+2171|Kerusakan atau kehilangan dicatat dan kedua pihak memberi suara tentang apa yang terjadi. Selain itu tidak ada akibat apa pun bagi siapa pun.
+2172|Kirim ke pemungutan suara
+2173|Menerima sesuatu? Tambahkan di sini dengan foto. Baru dihitung setelah anggota memberi suara bahwa barangnya ada.
+2174|Proyek ini tidak tertaut dengan lembaga pemegang yang disetujui, jadi tidak bisa menerima barang milik bersama.
+2175|Barang apa ini
+2176|Jenis
+2177|Cara hitung
+2178|Satu per satu
+2179|Berdasarkan jumlah
+2180|Berapa banyak
+2181|Satuan
+2182|kg, liter, keranjang
+2183|Siapa yang memberi, dan kondisinya (opsional)
+2184|Catat pembayaran
+2185|Catat pengembalian dana
+2186|{title}: {raised} dari {total}. Catat setiap pembayaran setelah muncul di rekeningmu.
+2187|Apa yang terjadi
+2188|Ada pembayaran masuk
+2189|Kami mengembalikan dana
+2190|Jumlah ({currency})
+2191|Nama pengguna donatur (kosongkan untuk donatur privat)
+2192|Dana yang harus dikembalikan
+2193|Pilih satu
+2194|Referensi di rekeningmu
+2195|Referensi mencegah satu pembayaran dihitung dua kali. Nama donatur privat tetap ada di rekeningmu sendiri, bukan di jaringan.
+2196|Pilih dulu yang kamu butuhkan.
+2197|Tanggal kembali harus setelah tanggal mulai.
+2198|Centang pernyataan peminjaman untuk mengirimnya.
+2199|sebuah aset
+2200|Minta {n} barang
+2201|Minta
+2202|Untuk {title}. Sebagai penyelenggara kamu menyetujuinya di sini; kelompok yang menyimpannya memberi suara.
+2203|Untuk {title}. Anggotamu dan kelompok yang menyimpannya sama-sama memberi suara.
+2204|Kamu yang akan menjaganya.
+2205|Namamu tercantum di permintaan dan kamu bertanggung jawab atasnya sampai kembali. Kelompok yang meminjamkan hanya melihat “Acara privat”.
+2206|Belum ada proyek pengelolaan milik bersama yang dibuka: lembaga pemegang yang disetujui yang membukanya.
+2207|Cara mencarinya
+2208|Cari semua
+2209|Lihat satu kelompok
+2210|Apakah barangnya akan kembali?
+2211|Pinjam · barang kembali
+2212|Kembalikan sebelum
+2213|Harus kembali saat acara berakhir.
+2214|Untuk apa (opsional)
+2215|Kami menerima pernyataan peminjaman: kami memakainya dengan risiko sendiri, merawatnya, dan melaporkan kerusakan apa pun.
+2216|Orang lain juga meminta ini untuk tanggal yang bertumpang tindih. Kedua permintaan dikirim ke pemungutan suara; yang lolos lebih dulu yang mendapatkannya.
+2217|proyek pengelolaan milik bersama
+2218|lembaga pemegangnya
+2219|Tidak ada yang seperti ini di jaringan? Kumpulkan dana seharga persis satu barang untuk {title}.
+2220|Apa yang dibeli
+2221|Tautan ke harganya
+2222|Harga ({currency})
+2223|Setelah kalian memakainya
+2224|Pinjam · barang kembali
+2225|Dipegang secara hukum oleh {body}
+2226|Tenggat
+2227|Alasan (opsional)
+2228|Anggota memberi suara untuk dana dan tenggatnya.
+2229|Anggotamu dan anggota {keeper} memberi suara untuk dana dan tenggatnya.
+2230|Orang berdonasi langsung ke rekening {holder}. Bilah hanya menghitung uang yang sudah dikonfirmasi.
+2231|Saat mencapai {total}, dana menunggu pembelian: {holder} membelinya dan memposting tanda terimanya.
+2232|harga itu
+2233|Anggota menyetujui tanda terimanya dan barang itu masuk ke milik bersama yang disimpan {keeper}.
+2234|Lewat tenggat: uang semua orang dikembalikan. Harga naik: anggota memberi suara untuk memperbesar dana. Harga turun: anggota memberi suara untuk mengembalikan uang donatur terakhir atau memindahkan selisihnya ke dana lain.
+2235|Ini terlalu lama dimuat.
+2236|Kamu tetap memegang wewenang penuh sebagai penyelenggara. Penyelenggara yang dipilih bisa mengundang orang, membuat kegiatan, dan mengatur keputusan acara; undangan lainnya hanya bisa hadir dan mendaftar.
+2237|Kamu tetap memegang wewenang penuh sebagai penyelenggara. Penyelenggara yang dipilih bisa mengundang orang; undangan lainnya bisa membuat kegiatan, rencana, dan usulan, tapi hanya penyelenggara yang bisa mengundang.
+2238|Detail rencana
+2239|Acara privat mengumpulkan orang yang kamu undang, atau satu komunitas privat. Tanggalnya bisa ditentukan sekarang. Untuk acara publik, mulai sebuah usulan: rencana acara akan menjadikannya acara publik.
+2240|Terbitkan acara
+2241|Judul acara
+2242|Acara publik butuh minimal satu tag kanal atau komunitas.
+2243|Ketik untuk memilih satu komunitas privat
+2244|Pilih tepat satu komunitas privat. Anggotanya bisa menemukan acara ini.
+2245|{name} (Privat)
+2246|Pilih satu komunitas privat.
+2247|Penyelenggara (opsional)
+2248|Orang dengan wewenang penyelenggara
+2249|Tanpa komunitas
+2250#{n} penyelenggara
+2251#{n} undangan
+2252|Rencana tanpa judul
+2253|Tanggal
+2254|Ditetapkan saat anggota menyetujui rencana acara
+2255|Usulan baru
+2256|Usulan adalah kerja bersama yang bisa ditemukan, diikuti, dan dibentuk orang. Rencananya menentukan jadi apa nanti.
+2257|Terbitkan usulan
+2258|Perpustakaan benih bersama
+2259|Apa yang kamu usulkan? Deskripsi
+2260|Idenya, dan kenapa layak dikerjakan.
+2261|Belum ada jenis
+2262|Ini menjadi proyek, layanan, atau acara saat anggotanya menyetujui sebuah rencana.
+2263|Anggota baru bisa memulai 10 per minggu (sisa {n}). Anggota penuh tidak dibatasi.
+2264|Apa yang kamu usulkan?
+2265|Tentukan nanti
+2266|Menyusul
+2267|Tag kanal atau komunitas
+2268#{n} rencana
+2269|Proyek yang diubah jadi usulan
+2270|Melanjutkan kerja dari
+2271|Tahap {phase}
+2272|Dibuat bersama jaringan
+2273|Diselenggarakan oleh
+2274|Dimulai oleh
+2275|Kabar terbaru
+2276|Sampul
+2277|Gambar
+2278|Dana terkumpul, sedang dibeli
+2279|Undang ke acara
+2280|Bagikan acara
+2281|Bagikan proyek
+2282|Undang
+2283|Ini acara privat, jadi mereka mendapat undangan untuk diterima di Undangan.
+2284|Tindakan lainnya
+2285|Posting kabar
+2286|Pengaturan layanan
+2287|Keluar dari {noun}
+2288|Daftar untuk gabung
+2289|Gabung {noun}
+2290|{what} → {to}
+2291|{what} dari {from}
+2292|Tampilkan tautan di peta
+2293|Jejaringnya: tautan hasil suara dan yang berpindah
+2294|Memuat pemungutan suara yang terbuka…
+2295|Otomatis
+2296|berakhir
+2297|Usulkan tautan
+2298|Unduh kartu QR
+2299|Untuk postingan, story, stiker, dan selebaran
+2300|Tahap {n} dari {total}
+2301|Di mana ini diposting?
+2302|Siapa saja bisa menemukan, bergabung, dan memberi suara

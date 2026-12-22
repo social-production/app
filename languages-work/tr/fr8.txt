@@ -1,0 +1,370 @@
+3236|Vous pouvez modifier uniquement vos propres messages.
+3237|Cette conversation n’est pas un groupe
+3238|Seule une personne responsable de ce groupe peut faire cela.
+3239|Seule la personne qui a créé le groupe peut épingler des messages
+3240|C’est la boîte de réception, pas une conversation.
+3241|Vous n’êtes plus dans cette conversation.
+3242|Votre invitation à cette conversation n’est pas encore arrivée. Réessayez dans un instant.
+3243|Votre rôle de responsable n’est pas encore arrivé. Réessayez dans un instant.
+3245|Vous ne pouvez pas voter sur ce signalement
+3246|C’est déjà en cours d’examen. Votez plutôt sur ce signalement-là.
+3247|Ce message n’est pas encore arrivé ici. Réessayez dans un instant.
+3248|Ce signalement est déjà réglé.
+3249|Ce signalement n’est pas encore arrivé ici. Réessayez dans un instant.
+3250|Trop de messages à la fois.
+3251|Vous ne pouvez pas vous signaler vous-même
+3252|Seule une demande en attente peut être annulée
+3253|Seules les personnes qui examinent les demandes peuvent les mettre à jour
+3254|Seule la personne qui a fait cette demande peut l’annuler
+3255|Demande de service introuvable
+3256|Cette demande a déjà été réglée.
+3257|Une demande avec horaire a un début et une fin
+3258|Seules les personnes responsables des achats de l’organisme détiennent sa clé de paiement.
+3259|Collez une clé restreinte de Stripe : elle commence par rk_live_ ou rk_test_.
+3260|Seules les personnes responsables des achats de l’organisme ouvrent son projet.
+3261|Cet organisme détenteur n’est pas (encore) listé.
+3262|Le projet de l’organisme s’ouvre une fois que le réseau l’a approuvé.
+3263|Le projet de cet organisme est déjà ouvert.
+3264|Membre ou candidature à la modération introuvable
+3265|Se proposer à la modération
+3266|Voter pour la modération
+3267|Vous ne pouvez pas voter pour vous-même.
+3268|Un examen de la communauté a conclu que ce compte est un bot, il est donc en lecture seule.
+3269|Un réexamen est possible 30 jours après l’examen
+3270|Un examen a donné raison à ce compte : vous ne pouvez pas le marquer à nouveau pendant 30 jours.
+3271|Un examen est déjà en cours
+3272|Vous pourrez marquer des bots après le parrainage d’un membre à part entière.
+3273|Aucun examen en cours
+3274|L’unique réexamen a déjà été utilisé
+3275|Ce compte n’est pas en pause
+3276|Vous ne pouvez pas vous marquer vous-même.
+3277|Vous ne pouvez pas voter sur votre propre examen
+3278|Vous pouvez associer uniquement votre propre appareil.
+3279|Vous ne pouvez pas vous suivre vous-même
+3280|Seule la personne qui l’a écrit peut le supprimer.
+3281|Seules les publications et les discussions peuvent être supprimées.
+3282|Ce n’est pas listé.
+3283|Ce projet n’est pas listé.
+3285|Siège fondateur
+3287|Une personne que vous avez parrainée a été reconnue comme bot : vous ne pouvez pas parrainer pendant 30 jours.
+3288|Vous êtes déjà membre à part entière.
+3289|Vous ne pouvez pas vous parrainer vous-même.
+3290|La réponse est trop longue.
+3291|La requête est trop longue.
+3292|Route d’index inconnue.
+3293|Une notification a besoin d’un type et d’une catégorie courts.
+3294|Une notification a besoin d’un titre, et son texte doit être court.
+3295|Le lien d’une notification doit être un chemin dans l’application.
+3296|Règle de disponibilité introuvable
+3297|Réservé par une demande de service.
+3298|Rejoignez le projet pour participer aux activités.
+3299|Seuls les services collectifs transforment les demandes en activités.
+3300|Seuls les services personnels ont des règles de disponibilité
+3301|Seule la personne qui a créé le service peut modifier les disponibilités
+3302|C’est à quelqu’un d’autre de planifier votre demande.
+3303|Ce projet n’est pas configuré.
+3304|L’activité n’est pas encore terminée
+3305|Seules les personnes inscrites peuvent confirmer la participation
+3306|Cette activité n’est pas encore arrivée sur votre nœud.
+3307|Seules les personnes qui ont participé ou fait la demande peuvent noter les activités
+3308|Les activités peuvent être créées seulement pendant la phase Activité
+3309|Une activité doit commencer dans le futur.
+3310|Ce rôle n’existe pas.
+3311|Seuls les membres du projet peuvent proposer un rôle
+3312|Seules la personne qui a créé l’événement et les organisateur·rices choisi·es peuvent y créer des activités
+3313|Seule la personne qui demande de l’aide ajoute l’activité de sa demande.
+3314|Seule la personne qui propose ce service ajoute ses activités.
+3315|Seule la personne proposée peut refuser
+3316|Le rôle est déjà complet
+3317|Rôle introuvable
+3318|Les rôles sont verrouillés une fois l’activité terminée.
+3319|Proposez quelqu’un d’autre pour ce rôle
+3320|Cette suggestion n’est pas encore arrivée sur votre nœud.
+3321|Les discussions et les publications n’ont pas d’activités.
+3322|Vous avez déjà un rôle dans cette activité.
+3323|Ce bien n’est pas enregistré.
+3324|Cet organisme détenteur n’est pas approuvé, il ne peut donc pas détenir de nouveaux biens ni de nouvelles cagnottes.
+3325|Enregistrez les biens dans le projet qui les gère.
+3326|Lancez une cagnotte depuis le projet qui récolte l’argent.
+3327|Ce paiement est déjà enregistré.
+3328|Ce message a été supprimé.
+3329|Trop de commentaires à la fois.
+3330|Un titre a de 1 à 200 caractères.
+3332|Seule la personne qui l’a écrit peut le modifier.
+3333|Les photos y sont déjà.
+3334|Seuls les membres à part entière votent sur les signalements.
+3335|Aucun espace choisi pour cet appel.
+3336|Ce commentaire n’est pas encore arrivé ici. Réessayez dans un instant.
+3337|Rejoignez le projet pour proposer des changements.
+3338|Tous les membres présents au moment de cette proposition sont déjà comptés.
+3339|Rejoignez le projet pour contester une décision.
+3340|Le délai pour contester cette décision est passé.
+3341|Cette proposition n’est pas encore arrivée sur votre nœud.
+3342|Sa liste s’ouvre une fois que les membres l’ont confirmé.
+3343|Celui-ci n’a pas de liste : prenez ce qu’il vous faut.
+3344|Vous êtes déjà sur la liste.
+3345|Il ne reste rien à cette distribution.
+3347|On coche les personnes pendant que la distribution est en cours.
+3348|Cette personne dit ne pas en avoir reçu. Parlez-en ensemble ; elle peut cocher elle-même.
+3349|Cette personne est déjà cochée pour cette distribution.
+3350|Cette personne n’est pas sur la liste.
+3351|Ce n’est pas en stock.
+3352|Impossible de lier un élément à lui-même.
+3353|Le libellé du lien ne doit pas dépasser 120 caractères.
+3354|Lien introuvable.
+3355|Seuls les membres du projet peuvent faire cela.
+3356|Seules la personne qui a créé l’événement et les coorganisateur·rices peuvent le lier.
+3357|Dites pourquoi il faudrait les lier.
+3358|Un projet peut passer uniquement à sa phase suivante.
+3359|Un projet peut revenir uniquement à une phase de préparation antérieure.
+3360|Un projet se convertit après sa phase Proposition et avant sa clôture.
+3361|Un vote est déjà en cours : approuvez-le ou rejetez-le d’abord.
+3362|Ajoutez une raison avant d’envoyer cette conversion.
+3363|Ajoutez une raison avant d’envoyer cette demande de retour.
+3364|Il faut un plan approuvé avant de faire avancer ce projet.
+3366|Les événements gérés par l’organisation ne peuvent pas revenir à la phase Proposition.
+3367|La planification s’ouvre quand le soutien dépasse 66 % de tous les signaux.
+3368|Une note va de 1 à 5.
+3369|Rejoignez le projet pour noter ses plans.
+3370|Seuls les plans sont notés.
+3371|Un plan peut être envoyé seulement pendant la phase correspondante.
+3372|Ce plan n’est pas encore arrivé sur votre nœud.
+3373|Ce type de projet n’accepte pas ce type de plan.
+3374|Critère de plan inconnu.
+3375|Sur les projets #platform, la modération de la plateforme fusionne ; il n’y a pas de droit à accorder
+3376|Seuls les membres ayant le droit de fusion peuvent enregistrer des fusions
+3377|Seule la modération de la plateforme enregistre les fusions sur les projets #platform
+3378|Seuls les membres du projet peuvent faire cela
+3379|La pull request doit être approuvée avant d’enregistrer la fusion
+3380|Pull request liée introuvable
+3381|La gestion du logiciel demande un projet logiciel
+3382|Il peut seulement suivre un lot de ce projet.
+3383|Les membres votent déjà sur cette arrivée.
+3384|Ce sont les membres qui vérifient ce qui est en stock.
+3385|Seule une livraison destinée à ce projet peut y arriver.
+3386|Choisissez l’un des modes prévus par le plan de distribution.
+3387|Choisissez l’un des modes prévus par le plan de ce projet.
+3388|Seule la personne qui reçoit conteste ce qu’une autre a coché.
+3389|Seule une personne ayant pris un rôle à cette distribution peut le contester.
+3390|Seule une personne ayant pris un rôle à cette distribution récupère les choses rendues.
+3391|Seule une personne ayant pris un rôle à cette distribution coche les autres.
+3392|Ce pointage n’existe plus.
+3393|Annulez plutôt votre propre pointage.
+3395|L’importance va de 1 à 10.
+3396|Rejoignez le projet pour ajouter des valeurs.
+3397|Rejoignez le projet pour noter ses valeurs.
+3398|Les événements gérés par l’organisation n’utilisent pas de valeurs de proposition.
+3399|Cette valeur est déjà dans la liste.
+3400|Cette valeur n’est pas encore arrivée sur votre nœud.
+3401|Les valeurs peuvent être ajoutées seulement pendant la phase Proposition.
+3402|On peut voter sur les valeurs seulement pendant la phase Proposition.
+3403|Écrivez d’abord la valeur.
+3404|Un examen de la communauté a conclu que ce compte est un bot, il ne peut donc ni voter ni proposer.
+3405|Une proposition permet cela une fois que son plan en a fait un projet ou un service.
+3406|Ajoutez une raison avant d’envoyer ce changement de phase.
+3407|Les demandes d’aide n’acceptent pas de propositions.
+3408|Rejoignez le projet pour voter.
+3409|Seules la personne qui a créé cet événement et les coorganisateur·rices peuvent le gérer.
+3410|Seule la personne qui a créé le service peut changer les réglages des demandes d’un service personnel
+3411|Les services personnels n’acceptent pas de propositions.
+3412|Ce projet n’a pas encore de charte.
+3413|Ce vote est clos.
+3414|Les discussions et les publications n’acceptent pas de propositions.
+3415|Vous avez déjà voté.
+3417|Seule l’organisation peut inviter des personnes à un événement privé.
+3418|Les événements gérés par l’organisation n’utilisent pas de signaux de proposition.
+3419|Impossible de retirer les droits d’organisation à la personne qui a créé l’événement.
+3421|Seuls les événements privés ont des coorganisateur·rices.
+3422|La personne qui a créé l’événement fait déjà partie de l’organisation.
+3423|Ce n’est pas un projet.
+3424|Quel projet ? Cet espace n’a pas encore de charte.
+3425|Une phrase de récupération fait 32 octets.
+3426|Connexion annulée.
+3427|L’application attend les preuves d’adhésion.
+3428|Cet appareil a déjà un compte. Déconnectez-vous d’abord.
+3429|Choisissez le port que vous avez redirigé (1-65535).
+3430|Seule l’application pour ordinateur peut aider le réseau de cette façon.
+3431|L’adresse doit ressembler à http://203.0.113.5:8787 ou https://boot.example.org
+3432|Utilisez l’adresse par laquelle les autres vous joignent, pas celle de cet ordinateur lui-même.
+3435|Cette version ne se met pas à jour toute seule.
+3436|Mettez l’application à jour depuis la boutique d’applications de votre téléphone.
+3437|Accepte les demandes
+3438|Places libres
+3439|Nœud de départ de Social Production
+3440|Une graine de récupération fait exactement 32 octets.
+3441|Aucun compte avec cette phrase sur ce site. Vérifiez les mots ou utilisez Restaurer.
+3442|Aucun compte avec cette phrase de récupération sur ce réseau.
+3444|La vérification d’inscription a expiré. Réessayez.
+3445|Cette clé d’accès n’est pas enregistrée ici. Connectez-vous avec votre phrase de récupération.
+3446|Cette phrase de récupération a déjà un compte. Connectez-vous plutôt.
+3447|Trop de tentatives de connexion depuis ce réseau aujourd’hui.
+3448|Trop d’inscriptions depuis ce réseau aujourd’hui.
+3449|Reconnectez-vous.
+3450|Ce n’est pas une clé d’agent.
+3451|Ce code a expiré ou a déjà été utilisé. Demandez-en un nouveau.
+3452|Trop d’essais depuis ce réseau aujourd’hui.
+3453|Ce compte ne peut pas être restauré : le réseau détient la preuve qu’il a été utilisé sur deux appareils à la fois.
+3454|L’historique de votre compte est encore en route depuis le réseau. Réessayez dans une minute.
+3456|Connectez-vous pour continuer.
+3457|Ce projet n’est pas encore sur ce nœud.
+3458|Trop de lectures depuis cette adresse aujourd’hui. Connectez-vous pour continuer.
+3459|La signature ne correspond pas à ce compte.
+3461|L’horloge de cet ordinateur est trop décalée. Vérifiez la date et l’heure.
+3462|Trop de requêtes depuis ce réseau aujourd’hui.
+3463|Utilisez-le là-bas, ou choisissez « L’utiliser plutôt ici » si vous ne l’utilisez plus sur cet ordinateur-là.
+3464|Utilisez-le là-bas, ou connectez-vous avec votre phrase de récupération pour l’utiliser plutôt ici.
+3465|Du nouveau sur Social Production
+3466|Lire
+3467|En cours
+3468|Ouvert
+3469|Léger
+3470|Publier
+3471|Le réseau est prévenu que votre compte est fermé…
+3472|Cela peut prendre quelques minutes. Gardez l’application ouverte.
+3473|Enregistrement de vos conversations privées…
+3474#Votre compte est enregistré. {n} conversation ou événement privé n’est pas encore entièrement parvenu aux autres personnes qui y sont. Il faudra peut-être qu’elles ouvrent d’abord l’application.||Votre compte est enregistré. {n} conversations ou événements privés ne sont pas encore entièrement parvenus aux autres personnes qui y sont. Il faudra peut-être qu’elles ouvrent d’abord l’application.
+3475|Enregistrement de votre compte sur le réseau…
+3476|Se déconnecter retire votre compte de cet appareil, il faut donc d’abord que d’autres ordinateurs en aient une copie complète. Cela peut prendre quelques minutes. Gardez l’application ouverte.
+3477|D’autres peuvent encore voir votre compte
+3478|Le réseau ne sait peut-être pas encore que votre compte est fermé. Si vous vous déconnectez maintenant, il pourrait ne jamais l’apprendre.
+3479|Vous pourriez perdre définitivement des conversations privées
+3480|Votre compte est enregistré, mais cet appareil a peut-être la seule copie de certaines conversations ou de certains événements privés. Si vous vous déconnectez maintenant, ce que vous y avez écrit pourrait être perdu définitivement.
+3481|Vous pourriez perdre définitivement votre compte
+3482|Cet appareil a peut-être la seule copie complète. Si vous vous déconnectez maintenant, votre profil, votre historique et vos conversations pourraient être perdus définitivement. Vos 24 mots ne les feront pas revenir.
+3483|Ne pas se déconnecter
+3484|productif
+3485|Encore en cours de chargement
+3486|Le serveur vient de redémarrer. Cela peut prendre environ cinq minutes.
+3487|Une organisation à but non lucratif qui détient légalement des choses pour le réseau. Elle ne les vend jamais, et elle ne décide pas de leur usage. Les personnes qui utilisent cette application organisent cela ensemble, et tout le monde peut participer.
+3488|Aucun pour l’instant. Un organisme détenteur approuvé en ouvre un depuis sa page. Tout le monde peut le rejoindre et aider à prendre soin des choses.
+3489|Le réseau est encore en cours de chargement. Réessayez dans quelques minutes.
+3490|Avancé
+3491|Point de rencontre utilisé
+3492|Fonctionne
+3493|Ne répond pas
+3494|Essayer d’abord un autre point de rencontre
+3495|Commence par https://. Laissez vide pour utiliser la liste intégrée.
+3496|Uniquement vos propres choses. Cet ordinateur demande le reste aux autres.
+3497|Vos propres choses, plus une part de ce qui est public. Les conversations privées restent chez les personnes qui y participent.
+3498|Vos propres choses et tout ce qui est public, pour que les téléphones à proximité puissent utiliser cet ordinateur. Les conversations privées restent chez les personnes qui y participent.
+3499|Vous avez la version la plus récente.
+3500|Ce que garde cet ordinateur
+3501|En marche
+3502|Ne fonctionne pas
+3503|Les membres ont dit oui
+3504|Les membres votent
+3505|Il n’y a pas d’entreprise derrière ce réseau. Il tourne sur les ordinateurs des gens. Voici comment le vôtre peut aider, du plus simple au plus avancé.
+3506|Laisser cette application ouverte
+3507|Tant qu’elle est ouverte, cet ordinateur garde une copie des données publiques et la partage avec les autres.
+3508|Cet ordinateur garde uniquement vos propres choses. Choisissez « Une part » ci-dessous pour partager aussi les données publiques.
+3509|Garder plus
+3510|Choisissez combien d’espace donner. Vous utilisez {size}.
+3511|Choisir combien
+3512|Être un point de rencontre
+3513|Les applications des nouvelles personnes ont besoin d’un endroit où demander « qui est là ? ». La vôtre peut en être un. Demande un peu de configuration.
+3514|Configurer
+3515|Réveiller les téléphones des gens
+3516|Prévient un téléphone que quelque chose de nouveau est arrivé pendant que son application est fermée. Vous ne voyez jamais ce que c’est. Les membres votent pour choisir qui peut le faire.
+3517|Coller votre clé
+3518|Proposer cet ordinateur
+3519|Où les gens peuvent vous joindre
+3520|Cet ordinateur est un point de rencontre à l’adresse {address}.
+3521|Cet ordinateur devrait être un point de rencontre à l’adresse {address}, mais cela ne fonctionne pas.
+3522|Pour changer l’adresse, désactivez-le d’abord, puis configurez-le à nouveau.
+3523|Quand une nouvelle personne installe l’application, celle-ci demande à un point de rencontre où se trouvent les autres. Plus il y en a, plus il est difficile d’éteindre le réseau.
+3524|Il vous faudra
+3525|Un ordinateur qui reste allumé et en ligne
+3526|Changer un réglage de votre box ou routeur internet, appelé « redirection de port ». Son guide explique comment faire.
+3527|Les personnes qui se connectent peuvent voir l’adresse internet de votre domicile. Si vous préférez la garder privée, n’activez pas ceci.
+3528|Votre adresse internet
+3529|La page de votre routeur l’affiche, souvent sous « WAN » ou « IP publique ».
+3530|Numéro de port
+3531|Utilisez le même numéro sur votre routeur. La plupart des gens peuvent le laisser tel quel.
+3532|Les autres peuvent joindre cet ordinateur.
+3533|Les autres ne peuvent pas encore joindre cet ordinateur.
+3534|Vérifiez que le port {port} de votre routeur pointe vers cet ordinateur, puis réessayez.
+3535|Un autre programme de cet ordinateur utilise le port {port}.
+3536|Choisissez un autre numéro ici et sur votre routeur, puis réessayez.
+3537|Personne n’a pu faire le test pour le moment.
+3538|Réessayez plus tard, ou activez-le sans test.
+3539|Désactiver et redémarrer
+3540|Test en cours…
+3541|Tester à nouveau
+3542|Activer et redémarrer
+3543|Tester
+3544|Démarrer quand j’allume cet ordinateur
+3545|S’ouvre discrètement en arrière-plan, pour que vous continuiez d’aider sans y penser. Une petite icône près de l’horloge permet de l’ouvrir ou de l’arrêter.
+3546|Ce n’est pas la clé entière. Copiez-la en entier et collez-la à nouveau.
+3547|Enregistré. Cet ordinateur commencera à réveiller des téléphones à la prochaine ouverture de l’application.
+3548|Demande faite. Les membres votent sur cet ordinateur.
+3549|Collez la clé que vous avez reçue
+3550|Elle reste sur cet ordinateur.
+3551|Les membres votent pour choisir qui peut réveiller les téléphones des gens, car il faut un ordinateur qui reste allumé.
+3552|Comment faut-il l’appeler ?
+3553|Si les membres sont d’accord, vous recevrez ici un message avec une clé à coller. Rien ne change d’ici là.
+3554|Enregistrer la clé
+3555|Demander aux membres
+3556|Seule l’application pour ordinateur peut être un point de rencontre.
+3557|Seule l’application pour ordinateur peut démarrer avec l’ordinateur.
+3558|Ouvrir Social Production
+3559|Trop de tests depuis cette adresse aujourd’hui.
+3560|Quelqu’un crée un organisme détenteur
+3561|Une organisation à but non lucratif qui détient légalement des choses pour tout le monde. Tout le réseau vote dessus.
+3562|Il ouvre un projet de communs
+3563|Tout le monde peut le rejoindre et aider à prendre soin des choses.
+3564|Des choses arrivent
+3565|Des gens les donnent, ou un projet récolte l’argent pour les acheter.
+3566|Tout le monde peut demander à les utiliser
+3567|Rien de ce qui est dans les communs n’est jamais vendu.
+3568|Un projet demande
+3569|Il dit ce qu’il veut acheter, combien cela coûte et pour quand. Le projet vote d’abord.
+3570|Les gens donnent
+3571|L’argent va directement sur le compte d’un organisme détenteur approuvé, jamais au réseau.
+3572|L’achat est fait
+3573|L’argent peut être dépensé uniquement pour cette chose-là, qui appartient ensuite aux communs.
+3574|Ou tout le monde est remboursé
+3575|Si la cagnotte n’aboutit pas à temps, les personnes qui ont donné récupèrent tout.
+3576|Comment le partage commence
+3577|Comment marchent les cagnottes
+3578|Comptage…
+3579#{n} photo||{n} photos
+3580#{n} fichier||{n} fichiers
+3581|Rien ici
+3582|{things}, environ {size}
+3583|Votre copie est prête : {name}
+3584|Gardez-la en lieu sûr, et ouvrez-la une fois pour la vérifier.
+3585#{n} photo ou fichier n’y est pas, car aucune personne qui l’a n’est en ligne. Réessayez plus tard.||{n} photos ou fichiers n’y sont pas, car aucune personne qui les a n’est en ligne. Réessayez plus tard.
+3586|Un fichier que vous pouvez ouvrir et lire sur n’importe quel téléphone ou ordinateur, sans cette application.
+3587|Photos et fichiers
+3588|Ajouter un mot de passe
+3589|Seules les personnes qui le connaissent peuvent ouvrir la copie
+3590|Quel doit être le mot de passe ?
+3591|Masquer
+3592|Si vous oubliez ce mot de passe, personne ne peut ouvrir la copie, nous y compris.
+3593|Vous n’avez aucune conversation privée à enregistrer.
+3594|Pour l’instant, seuls les 200 messages les plus récents sont inclus : {chats}
+3595#{n} conversation ne peut pas être lue pour le moment et ne sera donc pas dans la copie.||{n} conversations ne peuvent pas être lues pour le moment et ne seront donc pas dans la copie.
+3596|Enregistrer la copie
+3597|Enregistrement… {n} %
+3598|Impossible d’enregistrer {name}
+3599|Photos et fichiers non inclus : {n}
+3600|Aucun message
+3601|Vos conversations
+3602|Enregistré par {name} le {date}.
+3603|Conversation enregistrée
+3604|Cette copie a un mot de passe
+3605|Ouvrez ce fichier dans un navigateur web, comme Chrome, Safari ou Firefox, pour taper le mot de passe.
+3606|Quel est le mot de passe ?
+3607|Ce mot de passe ne l’a pas ouverte. Vérifiez-le et réessayez.
+3608|Ce navigateur ne peut pas l’ouvrir. Essayez-en un plus récent, ou un ordinateur.
+3609|Commencez à prendre soin de choses pour tout le monde
+3610|Un organisme détenteur est une organisation à but non lucratif qui détient légalement des choses pour le réseau. Il ne les vend jamais, et il ne décide pas de leur usage. Les personnes qui utilisent cette application organisent cela ensemble, et tout le monde peut participer.
+3611|Rien n’est encore partagé ici
+3612|C’est ici qu’apparaîtront les outils, véhicules, bâtiments et terrains qui appartiennent à tout le monde, prêts à être empruntés ou utilisés.
+3613|Personne ne récolte encore d’argent
+3614|Un projet peut récolter de l’argent pour quelque chose que tout le monde partagera, comme une remorque ou un atelier. Un organisme détenteur approuvé le garde en lieu sûr.
+3615|Enregistrer une copie
+3616|Enregistrer une copie de cette conversation
+3617|Enregistrer une copie de vos conversations
+3618|Votre conversation avec {name}
+3619|quelqu’un

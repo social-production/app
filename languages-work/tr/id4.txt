@@ -1,0 +1,460 @@
+1381#{n} langkah
+1382|rencana produksi
+1383|rencana distribusi
+1384|rencana operasional
+1385|rencana akses
+1386|rencana acara
+1387|Standar
+1388|Perangkat lunak
+1389|Pengelolaan milik bersama
+1390|proyek
+1391|layanan
+1392|{noun} standar
+1393|{noun} perangkat lunak
+1394|Membangun atau membuat sesuatu yang baru. Menjadikan ini proyek.
+1395|proyek
+1396|Rencana operasional
+1397|Menjalankan atau merawat sesuatu yang sudah dipakai. Menjadikan ini layanan.
+1398|layanan
+1399|Rencana acara
+1400|Berlangsung pada satu atau beberapa tanggal tertentu. Menjadikan ini acara publik.
+1401|acara publik
+1402|Rencana pertemuan
+1403|Bertemu rutin atau kapan saja; anggota menambahkan sesi. Menjadikan ini pertemuan.
+1404|pertemuan
+1405|menjadikan ini {kind}
+1406|Kurang
+1407|Tidak yakin
+1408|Sebagian besar
+1409|Ya, sepenuhnya
+1410|Kejelasan
+1411|Jelas apa dan kenapa?
+1412|Bisa dicapai
+1413|Realistis untuk dicapai?
+1414|Waktu
+1415|Waktunya realistis?
+1416|Tempatnya cocok dan mudah diakses?
+1417|Pendekatan
+1418|Pendekatan produksinya cocok?
+1419|Repositorinya cukup jelas?
+1420|Akses
+1421|Akses dan permintaannya cocok?
+1422|Nilai bersama
+1423|Seberapa baik ini memenuhi “{value}”?
+1424|Belum dinilai
+1425|Unggul
+1426|Seri
+1427|{percent}% setuju · {yes} ya · {no} tidak
+1428|Kegiatan di sini hanya untuk saling dipakai langsung. Jangan menarik biaya, menjual hasil, membatasi keikutsertaan dengan uang, atau memakainya untuk mencari penghasilan.
+1429|Proyek dan layanan di Social Production adalah untuk dipakai langsung oleh komunitas. Tidak ada yang dihasilkan atau ditawarkan boleh dijual, dan biaya patungan hanya menutup bahan — bukan keuntungan.
+1430|Acara harus tetap gratis untuk diikuti. Jangan merencanakan penjualan tiket, biaya masuk, atau fasilitator berbayar lewat platform ini.
+1431|Kegiatan bantuan dan layanan di sini adalah gotong royong sukarela. Tidak ada bayaran yang diharapkan, diterima, atau ditawarkan untuk pekerjaannya.
+1432|Rencana harus menjelaskan pekerjaan yang hasilnya hanya untuk dipakai langsung. Jangan merencanakan untuk menjual hasil, menarik biaya akses, atau memakai fasilitator berbayar.
+1433|AGPL v3 sebagai bawaan — jaga milik bersama tetap terbuka
+1434|Rencana perangkat lunak di Social Production memakai GNU Affero General Public License v3. Lisensi ini menjaga kode sumber tetap terbuka, mewajibkan perbaikan dibagikan kembali saat perangkat lunaknya ditawarkan sebagai layanan, dan mencegah kode hasil kerja bersama dikuasai secara privat.
+1435|Karya turunan tetap open source dan tidak menjadi tertutup.
+1436|Penggunaan lewat jaringan atau sebagai layanan tetap mewajibkan perubahan dipublikasikan (menutup celah layanan pada GPL).
+1437|Hasilnya tetap jadi milik bersama untuk dipakai langsung — tidak dikurung secara komersial oleh pihak privat.
+1438|Sembunyikan aktivitas profil dari yang bukan pengikut
+1439|Hanya pengikut yang melihat proyek, utas, acara, dan postinganmu di profilmu.
+1440|Sembunyikan postingan pribadi dari yang bukan pengikut
+1441|Orang yang tidak mengikutimu tidak melihat postinganmu.
+1442|Sembunyikan aktivitas publikku dari feed pribadi orang lain
+1443|Proyek, utas, dan acaramu tidak muncul di feed Beranda pengikutmu.
+1444|Membangun atau membuat sesuatu yang baru — misalnya konstruksi, bahan, alat, atau perangkat lunak dari nol.
+1445|Merawat, memperbarui, atau menjalankan sesuatu yang sudah dipakai — misalnya menjaga perangkat lunak tetap jalan, layanan makan malam, perawatan bersama.
+1446|Layanan perorangan
+1447|Satu orang menawarkan waktu atau keahlian lewat slot kalender dan/atau permintaan tertulis.
+1448|Pemesanan lewat kalender
+1449|Tampilkan ketersediaan di kalender dan biarkan orang meminta slot.
+1450|Permintaan langsung
+1451|Biarkan orang mengirim permintaan tertulis tanpa memesan di kalender.
+1452|Kalender + langsung
+1453|Tetap pakai pemesanan slot dan izinkan permintaan tertulis terpisah.
+1454|Tindakan · perlu digabungkan
+1455|Suara · pull request
+1456|Suara · hak penggabungan
+1457|Suara · repositori
+1458|perubahan tahap
+1459|rencana
+1460|kabar
+1461|edit
+1462|tautan
+1463|mengakhiri tautan
+1464|pull request
+1465|penggabungan pull request
+1466|hak penggabungan
+1467|penggantian repositori
+1468|Permintaan layanan
+1469|Kegiatan pertemuan
+1470|Kegiatan acara
+1471|Kegiatan proyek
+1472|bahaya serius
+1473|spam
+1474|Proyek ini dihapus setelah laporan {reason}.
+1475|Permintaan {status}
+1476|Permintaan tidak terpenuhi
+1477|Peminta tidak dikenal
+1478|{label} wajib diisi
+1479|{label} tidak boleh mengandung spasi
+1480|{label} harus 3–32 karakter
+1481|Pakai 3–32 karakter: huruf, angka, tanda hubung, atau garis bawah. Tanpa spasi, dan tanpa pemisah di awal, di akhir, atau berulang.
+1482|Nama kanal itu sudah dikhususkan
+1483#{n} kanal
+1484#{n} komunitas
+1485|Kanal untuk seluruh jaringan. Ikuti untuk melihat proyek, acara, dan tata kelola yang mencakup seluruh platform.
+1486|Profil
+1487|platform
+1488|komunitas
+1489|acara
+1490|Tidak menerima permintaan.
+1491|Permintaan lewat kalender butuh waktu mulai dan selesai
+1492|Layanan ini hanya menerima permintaan langsung tanpa jadwal
+1493|Waktu itu di luar slot yang tersedia. Permintaan di luar jadwal dinonaktifkan.
+1494|Dinonaktifkan
+1495|Kalender dan langsung
+1496|Langsung saja
+1497|Kalender saja
+1498|Hanya di slot
+1499|Boleh di luar jadwal
+1500|Email
+1501|Sebuah proyek dibagikan kepadamu.
+1502|Sebuah acara dibagikan kepadamu.
+1503|Sebuah permintaan dibagikan kepadamu.
+1504|Sebuah utas dibagikan kepadamu.
+1505|Sebuah postingan dibagikan kepadamu.
+1506|{title} dibagikan kepadamu.
+1507|Acara privat
+1508|Langkah 2 dari 3: perlu digabungkan
+1509|Langkah 3 dari 3: penggabungan perlu dikonfirmasi
+1510|Langkah 1 dari 3: pull request perlu suara
+1511|Menunggu anggota yang punya hak penggabungan mencatat ID dan tautan penggabungan.
+1512|Menunggu konfirmasi bahwa penggabungan yang dicatat cocok dengan pull request ini.
+1513|Menunggu persetujuan sebelum ada yang bisa mencatat penggabungan.
+1514|{percent}% ya · {n}/{total} memberi suara · butuh {needed}%
+1515|Pull request disetujui
+1516|Pemungutan suara lolos dan pull request-mu disetujui untuk digabungkan.
+1517|Cabut
+1518|Berikan
+1519|Suara pull request
+1520|Konfirmasi penggabungan
+1521|Perlu digabungkan
+1522|Catat penggabungan
+1523|Hak penggabungan
+1524|anggota
+1525|Penggantian repositori
+1526|Cabut hak penggabungan
+1527|Berikan hak penggabungan
+1528|Hentikan {name} melakukan penggabungan?
+1529|Izinkan {name} melakukan penggabungan?
+1530|Pull request
+1531|Persetujuan pull request
+1532|tidak diketahui
+1533|Perubahan hak penggabungan
+1534|dari {name}
+1535|ke {name}
+1536|{n} menunggu
+1537|{n} mnt
+1538|{n} jam
+1539|{n} hr
+1540|dibuat {when}
+1541|diperbarui {when}
+1542|Tingkat penting {n} dari 10
+1543|Anggota
+1544|Ubah jadi usulan
+1545|Perubahan tahap
+1546|Detail baru
+1547|Judul baru
+1548|Deskripsi baru
+1549|Lokasi baru
+1550|Kabar baru
+1551|Keluarkan anggota
+1552|Pengaturan permintaan
+1553|Pindah ke {phase}
+1554|Tentang Social Production
+1555|Mengatur kerja yang berguna bersama-sama, untuk dipakai, bukan dijual.
+1556|{title} secara singkat
+1557|Bacaan lanjutan
+1558|Ayo terlibat!
+1559|Unduh aplikasi
+1560|Kamu memakai aplikasi yang sudah terpasang.
+1561|Perangkat ini
+1562|Unduh
+1563|Aplikasi desktop masih pratinjau tanpa tanda tangan digital, jadi komputermu mungkin memberi peringatan sebelum membukanya.
+1564|Cara kerja
+1565|Keputusan
+1566|Jaringan
+1567|Hampir semua yang dibutuhkan orang sampai kepada mereka sebagai komoditas: sesuatu yang dibuat untuk dijual. Social Production adalah alat untuk membuat barang dengan cara lain, karena barang itu berguna, dan untuk mengaturnya dengan sengaja dan dalam skala besar.
+1568|Nilai guna, nilai tukar, dan nilai
+1569|Nilai guna adalah manfaat suatu barang. Nilai tukar adalah harga jualnya. Kami membuat barang untuk dipakai.
+1570|Semua yang dibuat orang punya nilai guna: manfaatnya. Roti mengenyangkan, sepeda mengangkut, klinik menyembuhkan. Kalau dibuat sebagai komoditas, barang itu juga punya nilai tukar: apa yang didapat saat ditukar di pasar.
+1571|Di balik nilai tukar, Marx menemukan nilai: bagian dari waktu kerja masyarakat yang diwakili sebuah komoditas begitu ia bertemu komoditas lain dalam pertukaran. Nilai tidak ada di dalam roti. Nilai adalah hubungan sosial antara para produsen yang hanya terhubung lewat jual beli.
+1572|Produksi demi keuntungan
+1573|Saat ini barang dibuat kalau bisa dijual dengan untung, bukan karena orang membutuhkannya.
+1574|Kapital adalah nilai yang digerakkan untuk menghasilkan lebih banyak nilai. Pemilik alat produksi membeli tenaga kerja dengan upah dan menjual hasilnya lebih mahal daripada yang mereka bayar; selisihnya adalah nilai lebih, dan menghasilkan nilai lebih itulah tujuan semuanya.
+1575|Jadi produksi mengikuti apa yang laku dengan untung, bukan apa yang dibutuhkan. Barang berguna yang tidak menguntungkan siapa pun tidak dibuat, barang berbahaya yang laku tetap dibuat, dan kerja diatur demi pemiliknya, bukan demi orang yang mengerjakan atau memakainya.
+1576|Cara produksi yang berbeda
+1577|Orang mengusulkan apa yang dibutuhkan, memutuskan bersama, berbagi kerja, dan berbagi hasilnya. Tidak ada yang dibeli atau dijual.
+1578|Cara produksi adalah bagaimana sebuah masyarakat mengatur kerjanya: siapa yang memegang alat produksi, siapa yang memutuskan, dan bagaimana hasilnya dibagi. Cara produksi kita sekarang bertumpu pada kepemilikan pribadi, kerja upahan, dan pertukaran pasar.
+1579|Gotong royong, kerja sukarela, dan perangkat lunak open source hidup di celah-celahnya, kebanyakan tanpa bayaran dan dikerjakan di sela waktu luang. Semua itu menunjukkan bahwa hubungan lain itu mungkin; tetapi belum menjadi cara barang dibuat pada umumnya.
+1580|Social Production membangun hubungan itu secara langsung, bukan mengelola pasar dengan lebih adil atau menyerahkannya ke pemilik baru, sebuah gagasan yang dalam teori disebut komunisasi: orang mengusulkan apa yang dibutuhkan, memutuskan secara terbuka, berbagi kerja, dan berbagi hasil. Tidak ada yang dibuat di sini yang dibeli atau dijual. Tidak ada harga, upah, iklan, atau penjualan data, dan tidak ada yang memiliki platform ini.
+1581|Produksi sesama berbasis milik bersama
+1582|Cara Wikipedia dan Linux dibuat: setiap orang memilih bagiannya dan hasilnya milik semua. Kami membawanya ke kerja fisik.
+1583|Yochai Benkler memberi nama pada cara Wikipedia, Linux, dan OpenStreetMap dibuat: commons-based peer production, atau produksi sesama berbasis milik bersama. Banyak orang berkontribusi, masing-masing memilih apa yang dikerjakan; hasilnya milik semua orang; dan koordinasinya datang dari kerja bersama itu sendiri, bukan dari manajer atau harga.
+1584|Cara itu paling berhasil untuk informasi, yang hampir tidak butuh biaya untuk disalin. Social Production membawa pola ini ke dunia fisik: bengkel, makanan, perbaikan, perawatan, acara, dan layanan, dengan menambahkan yang dibutuhkan semua itu: rencana, peran, jadwal, dan tempat, serta sinyal yang orang tinggalkan untuk satu sama lain sebagai pengganti harga (stigmergi, di bagian Cara kerjanya).
+1585|Penjelasan Benkler tentang produksi oleh banyak kontributor, di luar perusahaan dan pasar.
+1586|Stigmergi
+1587|Koordinasi lewat jejak yang ditinggalkan di lingkungan bersama, dari rayap sampai wiki.
+1588|Nilai guna dan nilai tukar
+1589|Pembedaan yang menjadi titik awal proyek ini.
+1590|Cara produksi
+1591|Bagaimana sebuah masyarakat mengatur produksi, kepemilikan, dan hubungan yang dijalani orang saat membuat dan berbagi barang.
+1592|Teori bentuk nilai
+1593|Kenapa nilai dalam kapitalisme adalah bentuk sosial yang tampak dalam pertukaran, bukan sifat alami barang yang berguna.
+1594|Komunisasi
+1595|Aliran-aliran yang menekankan penghapusan pertukaran dan pembangunan hubungan baru secara langsung, bukan mengelola hubungan lama di bawah pemilik baru.
+1596|Sinyal, bukan harga
+1597|Kamu menunjukkan apa yang diinginkan dengan menandai Dukung, bergabung, atau meminta bantuan. Orang lain melihat tandanya dan memilih apa yang mau dikerjakan.
+1598|Pasar berkoordinasi lewat harga: harga tinggi memberi tahu produsen bahwa sesuatu diinginkan dan bahwa mereka bisa untung dengan membuatnya. Itu sinyal yang kuat, tetapi hanya menghitung keinginan yang didukung uang, dan tidak mengatakan apa-apa tentang kebutuhan.
+1599|Social Production berkoordinasi lewat stigmergi, cara semut dan rayap membangun tanpa rencana atau bos: masing-masing meninggalkan jejak di lingkungan bersama, dan jejak itu memandu apa yang dilakukan yang lain berikutnya. Di sini jejaknya terbuka dan bisa dibaca semua orang. Kamu bisa menandai proyek yang diusulkan dengan Dukung atau Tolak, bergabung, mengambil peran dalam kegiatan, atau meminta bantuan. Setiap tanda mengubah apa yang dilihat orang lain: proyek yang banyak didukung naik di feed, peran yang masih punya tempat tampil di kalender dan di panel kanan, permintaan tetap terlihat sampai tempatnya terisi atau waktunya lewat.
+1600|Tidak ada yang membagi-bagi pekerjaan. Orang melihat apa yang diinginkan, di mana bantuan kurang, dan apa yang sudah berjalan, lalu memilih sendiri.
+1601|Dari ide ke kegiatan
+1602|Sebuah usulan menjadi rencana, lalu kegiatan bertanggal dengan peran. Anggota memberi suara di setiap langkah, lalu orang mendaftar dan mengerjakannya.
+1603|Setiap proyek bermula sebagai usulan. Sambil mengumpulkan sinyal, anggota menambahkan dan menilai nilai-nilai yang harus dipegangnya. Setelah minimal 66% sinyalnya adalah Dukung, anggota bisa memberi suara untuk maju ke perencanaan: rencana produksi dan rencana distribusi untuk proyek, rencana operasional dan rencana akses untuk layanan. Anggota bisa menulis rencana yang bersaing, menilainya terhadap nilai yang disepakati, dan memberi suara; rencana yang unggul adalah yang dijalankan.
+1604|Di tahap Kegiatan, rencana menjadi kegiatan bertanggal dengan peran. Orang mendaftar untuk peran, kegiatan berjalan setelah perannya terisi, dan sesudahnya orang yang ikut melapor dan menilai bagaimana jalannya.
+1605|Selain proyek, ada acara, permintaan (untuk bantuan sekali waktu dengan waktu dan peran), layanan yang bisa diminta orang, serta kanal dan komunitas untuk berdiskusi.
+1606|Tidak ada pemilik dan tidak ada administrator. Setiap perubahan pada proyek, tahap, rencana, kabar, tautan, dan pengaturannya diputuskan oleh anggotanya, dan aturannya ditegakkan oleh salinan perangkat lunak milik setiap peserta, bukan oleh server.
+1607|Sebuah keputusan butuh 66% ya, dari cukup banyak anggota untuk mewakili kelompok secara adil.
+1608|Sebuah keputusan lolos dengan minimal 66% ya dari suara yang masuk, setelah cukup banyak anggota memberi suara. Berapa yang cukup bertambah seiring besarnya kelompok, tetapi jauh lebih lambat daripada ukurannya: jumlahnya setara dengan sampel yang dibutuhkan lembaga survei untuk jawaban yang meyakinkan (rumus Cochran, dengan batas kesalahan yang makin ketat saat kelompok membesar), dan tidak pernah lebih dari tiga perempat anggota. Kelompok kecil butuh sebagian besar anggotanya; kelompok besar butuh bagian yang mewakili.
+1609|Suara yang sudah diberikan bersifat final. Sebuah suara dihitung kecuali akun pemilihnya sudah dinyatakan bot saat usulan dibuat, dan siapa saja bisa mengajukan keberatan atas hitungan yang melewatkan anggota yang berhak.
+1610|Status anggota
+1611|Semua orang memberi suara sejak hari pertama. Akun yang bertingkah seperti bot bisa ditinjau dan dijeda.
+1612|Setiap akun bisa langsung bergabung ke proyek, mengobrol, membantu, dan memberi suara. Anggota penuh adalah sebutan untuk akun yang dijamin oleh dua anggota penuh (atau yang aktif selama 30 hari); satu-satunya tambahan yang didapat adalah bisa menandai akun sebagai bot. Anggota penuh bisa menandai akun yang mereka yakini bot; tiga tanda membuka tinjauan publik, dan kalau 66% pemilih setuju, akun itu dijeda dan suaranya tidak lagi dihitung.
+1613|Moderasi
+1614|Siapa saja bisa melaporkan postingan. Anggota memberi suara apakah postingan itu tetap ada.
+1615|Siapa saja bisa melaporkan postingan, proyek, komentar, atau pesan. Semua orang bisa memberi suara untuk laporan itu, dengan kuorum yang dihitung dari orang-orang yang terlibat (anggota, pemberi komentar, dan yang memberi sinyal) dan bagian ya minimal 66%, lebih tinggi untuk item lama atau populer. Bahaya serius bisa cepat disembunyikan selama pemungutan suara berjalan, di balik peringatan yang bisa kamu pilih untuk dilewati.
+1616|Antarsesama (peer to peer)
+1617|Tidak ada server pusat. 24 katamu adalah akunmu, dan datanya hidup di perangkat para anggota.
+1618|Social Production berjalan di Holochain. Tidak ada basis data pusat: setiap orang punya catatan bertanda tangan sendiri tentang apa yang mereka lakukan, dan data bersama dipegang oleh para peserta sendiri. Akunmu adalah kunci yang hanya bisa dipulihkan dengan frasa pemulihanmu, dan frasa yang sama berlaku di salinan aplikasi mana pun.
+1619|Aplikasi desktop adalah node penuh: ia menyimpan salinan jaringan dan membuatnya tetap tersedia bagi yang lain. Sebuah node seed kecil membantu orang baru menemukan jaringan dan memungkinkan browser ikut serta; tujuannya adalah jaringan yang tetap berjalan kalau node itu suatu saat dimatikan.
+1620|Biaya
+1621|Untuk saat ini pendukung membayar biaya seed. Tidak ada yang dijual di sini.
+1622|Untuk saat ini node seed dibayar oleh orang-orang yang percaya pada proyek ini, tanpa mengharapkan imbalan selain jaringan itu sendiri. Makin banyak orang menjalankan aplikasi desktop, jaringan makin bisa menopang dirinya sendiri dan biaya itu hilang. Tidak ada yang perlu dibeli dan tidak ada yang dijual.
+1623|Ikut bergabung
+1624|Ini jaringan uji coba awal, jadi bisa saja direset. Mulai sesuatu dan beri tahu kami apa yang rusak.
+1625|Ini jaringan uji coba awal: akan ada yang belum mulus dan sesekali direset selama jaringan tumbuh. Pakai, mulai sesuatu yang berguna, dan beri tahu kami apa yang rusak.
+1626|GitHub
+1627|Discord
+1628|Reddit
+1629|Windows
+1630|Windows 10 atau lebih baru.
+1631|Mac
+1632|Apple silicon (M1 atau lebih baru).
+1633|Linux
+1634|Butuh WebKitGTK 4.1.
+1635|Android
+1636|Di Chrome, buka menu ⋮ lalu ketuk Instal aplikasi.
+1637|iPhone dan iPad
+1638|Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.
+1639|Buka Social Production dan masuk.
+1640|Buka Pengaturan › Akun.
+1641|Di bagian Hapus akun, baca apa yang hilang dan apa yang tetap ada, ketik namamu, lalu ketuk Hapus akun.
+1642|Hapus akunmu
+1643|Kamu bisa menghapus akunmu sendiri, di aplikasi atau situs web, kapan saja. Tidak perlu persetujuan siapa pun.
+1644|Buka Pengaturan
+1645|Masa 30 hari berlaku untuk akun yang dibuat di browser web, yang kuncinya disimpan node seed. Akun yang dibuat di aplikasi HP atau desktop hanya menyimpan kuncinya di perangkatmu, jadi menghapusnya di sana langsung menghapus kuncinya.
+1646|Kehilangan 24 katamu dan tidak bisa masuk? Tanpa kata-kata itu tidak ada yang bisa bertindak atas nama akunmu, termasuk orang yang menjalankan jaringan. Postinganmu tetap seperti adanya, dan akunmu dihitung tidak aktif setelah 7 hari.
+1647|Dapat kabar saat ada yang membalas
+1648|Balasan, pemungutan suara yang menunggumu, peran, dan panggilan. Pilih yang mana di Pengaturan.
+1649|Aktifkan notifikasi
+1650|Lain kali, cukup pakai sidik jari atau wajahmu
+1651|Simpan kunci sandi di perangkat ini dan kamu tidak perlu 24 katamu untuk masuk. Kata-katamu tetap berlaku.
+1652|Simpan kunci sandi
+1653|{word} tidak ada di daftar kata — periksa ejaannya.
+1654#Kurang {n} kata lagi.
+1655|Itu {n} kata; satu frasa berisi 24.
+1656|Semua katanya benar ada, tapi bukan frasa yang valid — periksa urutannya.
+1657|Sepertinya benar.
+1658|Tidak ada akun dengan frasa pemulihan ini di jaringan ini. Periksa kata-katanya, atau buat akun baru.
+1659|Frasa pemulihan
+1660|{n}/24 kata
+1661|Kesepakatan komunitas
+1662|Perangkat ini belum menerima kesepakatan komunitas. Semua orang di sini menyetujuinya.
+1663|Saya menyetujui kesepakatan komunitas
+1664|Masuk
+1665|Pakai di sini saja
+1666|Perangkat ini tetap masuk sampai kamu keluar. Akun dari situs atau aplikasi lain ikut terbawa — identitasnya sama.
+1667|Akunmu sekarang berada di komputer ini. Kalau kamu dulu memakainya di situs web, situs itu berhenti menyimpannya begitu riwayatmu sampai di sini (kamu bisa mengembalikannya ke sana dengan kata-katamu). Proses masuk bisa makan waktu beberapa menit selama riwayatmu tiba dari jaringan.
+1668|Membuktikan kamu bukan bot (beberapa detik)…
+1669|Konfirmasi dengan kunci sandimu saat diminta perangkat…
+1670|Menyiapkan node-mu…
+1671|Mencari akunmu…
+1672|Mengambil riwayatmu dari jaringan. Ini bisa makan waktu beberapa menit…
+1673|Nama pengguna
+1674|Berikutnya kamu mendapat 24 kata. Itulah akunmu; simpan di tempat yang aman.
+1675|Frasa pemulihanmu
+1676|24 kata ini
+1677|adalah
+1678|akunmu. Tulis dan simpan baik-baik: siapa pun yang memilikinya bisa bertindak sebagai kamu, dan tanpanya, kehilangan perangkat berarti kehilangan akun.
+1679|Semua 24 kata disalin
+1680|Salin semua 24 kata
+1681|Sudah kutulis
+1682|Periksa frasamu
+1683|Kata ke-{n}
+1684|Tampilkan kata-katanya lagi
+1685|Sebelum kamu bergabung
+1686|Social Production dijalankan oleh orang-orang di dalamnya. Inilah beberapa hal yang disepakati semua orang.
+1687|Buat akun
+1688|Baru di sini? Kamu mendapat 24 kata yang merupakan akunmu.
+1689|Ketik 24 katamu, atau pakai kunci sandi yang tersimpan di perangkat ini.
+1690|Kamu selalu bisa masuk dengan frasa pemulihanmu.
+1691|Gabung ke Social Production
+1692|Atur kerja yang berguna bersama orang-orang di sekitarmu.
+1693|Mode akun
+1694|Menunggu kunci sandimu…
+1695|Masuk dengan kunci sandi
+1696|Tautkan dengan perangkat yang sudah masuk
+1697|Cuma lihat-lihat?
+1698|Lanjut menjelajah tanpa akun
+1699|Punyaku
+1700|Pengelola
+1701|Lembaga pemegang
+1702|Pemegang
+1703|Dana
+1704|Semua yang dipegang jaringan. Tidak ada yang pernah dijual di sini.
+1705|Tambahkan area rumahmu untuk melihat apakah ada lembaga pemegang yang mencakupnya.
+1706|Milik bersama dan dananya dipegang oleh lembaga nirlaba untuk wilayah tempat keduanya berada.
+1707|Tambahkan area rumahmu
+1708|Belum ada lembaga pemegang yang mencakup {place}.
+1709|Belum ada lembaga pemegang yang mencakup areamu.
+1710|Milik bersama dan dananya butuh lembaga nirlaba yang memegangnya untuk jaringan, jadi belum ada yang bisa ditambahkan di sini sebelum ada yang disetujui. Kamu bisa memulainya: panduan akan memandumu langkah demi langkah.
+1711|Dirikan lembaga pemegang
+1712|Nama resmi
+1713|Bentuk hukum
+1714|Nomor pendaftaran
+1715|Tempat lembaga ini boleh memegang milik bersama
+1716|Kode negara atau wilayah, dipisah koma: “AU” untuk seluruh Australia, “AU-VIC” untuk Victoria.
+1717|Anggaran dasar (tautan)
+1718|Semua opsional. Ditampilkan setelah jaringan menyetujui lembaga ini. Kamu dan petugas pembelian mana pun bisa mengubahnya nanti di halamannya.
+1719|Kamu menjadi pendiri dan petugas pembelian pertamanya: ditampilkan secara publik di halamannya, dan diberi tahu saat dana penuh dan barangnya perlu dibeli.
+1720|Atas nama lembaga ini, saya menandatangani perjanjian pemegangan v1 dan memastikan klausulnya ada di anggaran dasar kami.
+1721|Kirim ke suara jaringan
+1722|Belum ada lembaga pemegang yang mengajukan diri.
+1723|Minimal 66% jaringan mendukungnya. Dana dan barang milik bersama bisa dikaitkan dengannya.
+1724|Pengajuan baru. Seluruh jaringan memberi suara, seperti keputusan Platform.
+1725|Dukungan berada di bawah 66% terlalu lama. Barang milik bersamanya tetap tercantum dan harus pindah ke lembaga lain yang disetujui di wilayah hukum yang sama.
+1726|Lembaga pemegang ini (belum) terdaftar.
+1727|dukungan {n}% · {votes} suara
+1728|dukungan {n}% · {votes} dari {q} suara
+1729|butuh 66%
+1730|butuh 66% dan {q} suara
+1731|Dukungan kurang: dibekukan pada {date} kecuali kembali ke 66%.
+1732|Suaramu
+1733|Pendaftaran
+1734|Boleh memegang di
+1735|Perjanjian
+1736|v{n} · diajukan {date}
+1737|Anggaran dasar
+1738|Buka proyek pengelolaan milik bersama
+1739|Jaringan menyetujui lembaga ini. Buka proyeknya untuk mulai mencatat milik bersama.
+1740|Setelah jaringan menyetujuinya, seorang petugas pembelian membuka proyek pengelolaan milik bersamanya.
+1741|Menampilkan {country}, sesuai lokasimu.
+1742|Belum ada panduan untuk negaramu, jadi ini menampilkan Amerika Serikat.
+1744|Negara
+1745|Langkah di {country}
+1746|Panduan umum, bukan nasihat hukum. Minta pengacara memeriksa anggaran dasarmu.
+1747|Perjanjian pemegangan, v1
+1748|Ajukan
+1749|Asuransi
+1750|misalnya Tanggung jawab publik dan alat, dibayar dari dana, diperpanjang Maret
+1751|Belum ada yang dicatat
+1752|Ubah
+1753|Disegel untuk {n} petugas pembelian.
+1754|Kunci pembayaran
+1755|Sebuah kunci yang hanya bisa membaca disegel untukmu, supaya aplikasi ini bisa mengonfirmasi pembayaran Stripe.
+1756|Tempelkan kunci terbatas dari akun Stripe lembaga ini dengan satu izin, Checkout Sessions: Read. Kunci itu disegel untuk setiap petugas pembelian; tidak ada orang lain yang bisa membacanya. Setelah itu, membuka tab Aset sebuah proyek di aplikasi ini akan mencatat donasi Stripe yang sudah dibayar ke dana-dananya.
+1757|Kunci terbatas
+1758|rk_live_…
+1759|Ganti kunci
+1760|Segel kunci
+1761|Proyek pengelolaan milik bersama
+1762|Barang
+1763|Buka proyek
+1764|Uang
+1765|Setiap uang yang masuk terikat pada satu dana. Tidak ada saldo yang disimpan.
+1766|Belum ada dana.
+1767|Cara membayar
+1768|Belum ada info pembayaran.
+1769|Donatur melihat ini setelah jaringan menyetujui lembaga ini.
+1770|Uang langsung masuk ke rekening lembaga itu sendiri. Petugas pembeliannya mencatat setiap pembayaran.
+1771|Ubah opsi pembayaran
+1772|Tambah opsi pembayaran
+1773|Petugas pembelian · {n}
+1774|Mereka bisa memakai uang dari rekening banknya. Mereka diberi tahu saat dana penuh, lalu membeli barangnya. Petugas pembelian mana pun bisa menambahkan yang lain.
+1775|pendiri
+1776|{n} pembelian
+1777|Jadikan pendiri
+1778|Tambah petugas pembelian
+1779|+ Tambah petugas pembelian
+1780|Hapus {name} dari petugas pembelian?
+1781|Jadikan {name} pendiri?
+1782|Orang ini tidak bisa lagi memakai uang dari rekening lembaga. Perubahannya tampil di riwayat.
+1783|Hanya pendiri yang bisa menghapus petugas pembelian. Kamu tetap menjadi petugas pembelian.
+1785|Yang kamu belikan · {n}
+1786|{n} dana sudah penuh dan menunggumu
+1787|Tidak ada yang perlu dibeli sekarang
+1788|Opsi pembayaran
+1789|{n} perlu dibeli
+1790|Donasimu · {n}
+1791|{group} · kamu memberi {amount} pada {date}
+1792|{amount} kembali
+1793|Hanya donasi yang kamu buat dengan namamu yang tampil di sini. Donatur pada donasi privat disegel sehingga hanya lembaga pemegang yang bisa membacanya, untuk pengembalian dana.
+1794|untuk {space}
+1795|untukku
+1796|terlambat {n} hari
+1797|Menunggu pemungutan suara
+1798|Hanya kamu yang melihat tab ini. Kelompok melihat apa yang mereka pinjam hanya di tab Milik bersama mereka sendiri.
+1799|Belum ada yang dipinjam, dibeli, atau diberikan. Pinjam dulu dari jaringan sebelum membeli.
+1800|{n} terlambat · {name}
+1801|Permintaanmu berikutnya menampilkan ini sebagai penanda; tidak ada yang diblokir.
+1802|Buka serah terimanya
+1803|Ada padaku · {n}
+1804|Sembunyikan yang lalu
+1805|Tampilkan yang lalu ({n})
+1806|Tidak ada yang sedang dipinjam.
+1807|Menunggu pemungutan suara · {n}
+1808|Cari di milik bersama
+1809|Cari {n} barang
+1810|Semua jenis
+1811|Status
+1812|Semua kelompok
+1813|Belum ada yang dipegang. Barang masuk ke milik bersama sebagai pemberian atau lewat dana, dan disimpan oleh proyek pengelolaan milik bersama.
+1814|Tidak ada yang cocok. Coba kata atau filter lain.
+1815|{from}–{to} dari {n}
+1816|Sebelumnya
+1817|Tidak ada dana yang berjalan. Proyek mana pun bisa memulainya dari tab Milik bersama.
+1818|Di mana barang-barangnya disimpan?
+1819|Cari tempat penyimpanannya
+1820|Ini menampilkan proyek di peta, dengan garis ke yang dipinjamkan dan diberikannya.
+1821|Di mana ini dibagikan?
+1822|hari ini
+1823|Kalenderku
+1824|Aku datang
+1825|Proyekku
+1826|Permintaan & milik bersama
+1827|Di dekatku
+1828|Panggilan
+1829|Ketuk untuk kembali
+1830|Kembali ke aplikasi
+1831|Mikrofonmu diblokir
+1832|Izinkan mikrofon untuk panggilan
+1833|Izinkan mikrofon untuk situs ini di pengaturan browsermu (ikon di dekat alamat, atau pengaturan situs), lalu telepon lagi.
+1834|Setelah ini HP-mu akan meminta izin. Panggilan berjalan langsung antara kamu dan lawan bicaramu.
+1835|Oke
+1836|Izinkan mikrofon
+1837|Tidak ada suara: jaringan kalian tidak bisa saling terhubung
+1838|Mikrofon tidak tersedia. Izinkan akses mikrofon untuk menelepon.
+1839|Mikrofon tidak tersedia
+1840|oleh
+1841|Membalas {name}
+1842|Batal suka

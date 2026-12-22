@@ -1,0 +1,460 @@
+921#{n} vaga restante||{n} vagas restantes
+922|{n} vão
+923|{from} a {to}
+924|Participantes
+925|O que vai ter e quando?
+926|Onde?
+927|De quem você precisa?
+928|Conferir e criar
+929|Local do evento
+930|Local do plano
+931|Local do projeto
+932|Plano de produção
+933|Plano de distribuição
+934|Escolha horários de início e término válidos.
+935|O término precisa ser depois do início.
+936|O início precisa ser no futuro.
+937|Ainda não há pessoas habilitadas designadas deste lado.
+938|{n}/{total} concluídas
+939|{n} não concluídas
+940|{n} pendentes
+941|Marcada como não concluída: ninguém se inscreveu
+942|Conclusão pendente
+943|Faltou gente
+944|Ninguém se inscreveu
+945|Não aconteceu
+946|Concluída em parte
+947|Atividade por conta própria
+948|Esta atividade foi marcada direto no calendário do projeto.
+949|Atividade confirmada
+950|Havia participantes suficientes antes do fim desta atividade.
+951|Atividade planejada
+952|Esta atividade, ligada a um pedido, terminou antes de atingir o mínimo de pessoas.
+953|há {n} min
+954|há {n} h
+955|há {n} d
+956|{title} foi adicionado.
+957|Indicação para {role}
+958|Você recebeu uma indicação para {role} em {title}.
+959|Indicação para {role} recusada
+960|A pessoa que você indicou recusou esta função.
+961|{name} assumiu a função “{role}” em {title}.
+962|Alguém
+963|{n} inscrições
+964|{n} inscrições · {needed} necessárias
+965|{yes} sim / {no} não
+966|Avançar para {phase}?
+967|Atualizar pedido
+968|Editar pedido
+969|Votação de link
+970|Desfazer link
+971|Avaliar e aprovar este plano
+972|Aprovar “{title}”?
+973|Você se inscreveu
+974|Neutro
+975|Avançar para {phase}
+976|Seu voto: {choice}
+977|Não passou
+978|Ainda aberta
+979|Você participou
+980|Você não participou
+981|Amanhã
+982|Uma pessoa real, uma conta
+983|Contas que agem como bots são marcadas pelos membros e perdem o voto até uma análise.
+984|Trate as pessoas com respeito
+985|Sem ameaças e sem assédio. Qualquer pessoa pode denunciar uma publicação, e os membros votam se ela fica.
+986|O que é público é público, e permanece
+987|Publicações, votos e espaços são copiados em dispositivos de muitas pessoas e não podem ser totalmente apagados. Chats privados ficam com seus membros.
+988|Sua frase de recuperação é a sua conta
+989|Ninguém pode redefini-la para você, nem mesmo quem opera a semente. Guarde-a em um lugar seguro.
+990|Você pode sair
+991|Desative quando quiser; seu nome deixa de aparecer e ninguém pode agir como você.
+992|Qualquer situação
+993|Livres agora
+994|Quebrado?
+995|Não disponíveis
+996|Pegar emprestado dos bens comuns
+997|Aprovar um fundo
+998|Aumentar um fundo
+999|Usar a sobra de um fundo
+1000|Confirmar uma compra
+1001|Confirmar uma entrega
+1002|Aceitar uma doação
+1003|Registrar dano
+1004|Dar baixa em um item
+1005|Dar baixa em um empréstimo em atraso
+1006|Passar a gestão adiante
+1007|Transferir para outra entidade titular
+1008|Se for aprovado, e o outro grupo concordar, o item fica reservado para você.
+1009|Se for aprovado, o fundo abre para doações.
+1010|Se for aprovado, a meta do fundo sobe.
+1011|Se for aprovado, o resto do fundo vai para outro destino.
+1012|Se for aprovado, o item entra nos registros.
+1013|Se for aprovado, a entrega fica registrada.
+1014|Se for aprovado, a doação entra nos registros.
+1015|Se for aprovado, o dano fica registrado. Ninguém é penalizado.
+1016|Se for aprovado, o item sai dos registros.
+1017|Se for aprovado, é dada baixa no empréstimo e o aviso de atraso some. Ninguém é penalizado.
+1018|Se for aprovado, outro grupo passa a cuidar da gestão.
+1019|Se for aprovado, outra entidade titular passa a ser a detentora.
+1020|Decisão sobre um item
+1021|Se for aprovado, os registros do item mudam.
+1022|Nós retiramos
+1023|Entrega
+1024|Abrir um fundo
+1025|Baixado
+1026|Ainda não chegou
+1027|{n} aqui
+1028|Aqui
+1029|Livre
+1030|Reservado
+1031|Em votação
+1032|Arrecadando
+1033|Comprando
+1034|Conferir recibo
+1035|Reembolsado
+1036|Não aprovado
+1037|Tolerância
+1038#{n} dia||{n} dias
+1039|Tem os votos
+1040|Ainda sem votos
+1041|Assumiu a vaga na hora
+1042|Assume a vaga na próxima contagem
+1043|{yes} de {n} sim
+1044#falta {n} voto||faltam {n} votos
+1045|Membros pediram uma análise de bot da sua conta
+1046|As pessoas estão votando se esta conta pertence a uma pessoa real. Você pode continuar publicando enquanto a análise estiver aberta.
+1047|Uma análise concluiu que esta conta é um bot
+1048|A conta agora é somente leitura. Você pode pedir uma única nova análise a partir de {from}.
+1049|A análise de bot liberou sua conta
+1050|Os membros concordaram que esta conta pertence a uma pessoa real.
+1051|{name} é uma pessoa real?
+1052|{name} está em uma análise de bot, e vocês têm um espaço em comum. Se você conhece a pessoa, vote em Pessoa real ou Bot no perfil dela.
+1053|Há uma análise de bot aberta sobre {name}
+1054|Três membros plenos marcaram {name}, então agora qualquer pessoa pode votar em Pessoa real ou Bot no perfil, por até 7 dias.
+1055|A análise concluiu que {name} é um bot
+1056|{name} agora só pode ler, e seus votos não contam mais.
+1057|A análise liberou {name}
+1058|Os membros concordaram que {name} é uma pessoa real. As marcas de bot foram removidas.
+1059|Conectando…
+1060|Chamando…
+1061|Chamada de voz recebida
+1062|Não disponível agora
+1063|Em outra chamada
+1064|Chamada encerrada
+1065|Esta atualização foi publicada.
+1066|Este membro foi removido.
+1067|A configuração de pedidos mudou.
+1068|Esta mudança foi aplicada.
+1069|Isto passou de {from} para {to}.
+1070|Isto voltou de {from} para {to}.
+1071|Isto foi encerrado e o trabalho continuou como uma nova proposta.
+1072|As mudanças propostas foram feitas.
+1073|Isto ficou em {from}; a mudança para {to} não passou.
+1074|Isto ficou em {from}; a volta não passou.
+1075|Não passou, então nada mudou.
+1076|Nada mudou: só contam os votos de membros plenos, e não houve votos suficientes deles.
+1077|Localização atual
+1078|Seu navegador está bloqueando a localização para este site. Permita nas configurações de site do navegador ou busque um lugar.
+1079|Demorou demais para encontrar sua localização. Tente de novo ou busque um lugar.
+1080|Este navegador não consegue compartilhar sua localização. Busque um lugar.
+1081|A localização está desligada neste dispositivo. Ative-a nas configurações ou busque um lugar.
+1082|Não conseguimos encontrar sua localização. Busque um lugar.
+1083|Seu app de mapas
+1084|Por ordem de chegada
+1085|Cada distribuição atende a lista de um item na ordem em que as pessoas entraram.
+1086|Sorteio
+1087|Quando uma distribuição começa, um sorteio que qualquer pessoa pode conferir define quem recebe o que há em estoque. Quem chega depois recebe o que sobrar.
+1088|Partes iguais
+1089|Todos que estiverem na lista de um item quando a distribuição começar dividem o que há. Quem chega depois recebe o que sobrar.
+1090|Bens comuns abertos
+1091|Sem lista: pegue o que precisar, na confiança. Uma despensa, uma biblioteca, um banco de sementes.
+1092|Entregar a outros projetos
+1093|Cada lote indica o projeto de destino, como um depósito, que o compartilha do seu próprio jeito.
+1094|Como pode ser compartilhado?
+1095|Marque todas as que servirem. Aqui não entram quantidades: durante a Atividade, quem faz algo adiciona pelo menu +, escolhe uma destas formas e os membros confirmam.
+1096|Nenhuma forma
+1097|cerca de {n}
+1098|Básico
+1099|O que vai acontecer?
+1100|Para quem é?
+1101|Tags
+1102|Onde as pessoas devem encontrar?
+1103|Onde acontece?
+1104|Resumo
+1105|Conferir e publicar
+1106|Quem pode encontrar?
+1107|Quem recebe convite?
+1108|Quem conduz?
+1109|Quando é e o que acontece?
+1110|Adicione um título ao plano.
+1111|Adicione uma descrição ao plano.
+1112|Adicione um local ao plano do evento.
+1113|Escolha a data do evento.
+1114|Escolha a data de início e a de término.
+1115|Escolha uma hora de início.
+1116|Escolha uma hora de término.
+1117|Planos de evento não podem começar no passado.
+1118|O término precisa ser depois do início do evento.
+1119|Termine de preencher cada etapa que você começar.
+1120|Adicione pelo menos uma etapa com título e detalhes.
+1121|Escolha uma data.
+1122|Escolha uma data de início e uma de término.
+1123|Escolha uma hora de início e uma de término.
+1124|O término precisa ser depois do início.
+1125|Projetos
+1126|Eventos
+1127|Encontros
+1128|Tópicos
+1129|Publicações
+1130|Em alta
+1131|Mais recentes
+1132|Todo o período
+1133|Encontrou um erro ou tem uma ideia? Adicione aqui para todos votarem.
+1134|Nenhum erro relatado ainda
+1135|Nenhuma sugestão ainda
+1136|Nenhum feedback ainda
+1137|Se for aprovado, esta atualização é publicada.
+1138|Se for aprovado, este membro é removido.
+1139|Se for aprovado, a configuração de pedidos muda.
+1140|Se for aprovado, esta mudança é aplicada.
+1141|Se for aprovado, isto passa de {from} para {to}.
+1142|Se for aprovado, isto é encerrado e o trabalho continua como uma nova proposta.
+1143|Se for aprovado, os itens fixados mudam.
+1144|título
+1145|descrição
+1146|local
+1147|detalhes
+1148|Se for aprovado, muda: {list}. Todo o resto fica como está.
+1149|Se for aprovado, mudam: {list}. Todo o resto fica como está.
+1150|Pedido aprovado pelos dois
+1151|Os dois lados votam no pedido
+1152|Enviado
+1153|Um membro do grupo que o guarda assina, com uma foto
+1154|Recebido
+1155|Um membro do lado que pega emprestado assina, com uma foto
+1156|De volta com seu grupo
+1157|Só o grupo que o guarda assina uma devolução
+1158|Use de 2 a 32 caracteres: letras de qualquer alfabeto, números, espaços simples e - _ ' . entre palavras. Comece e termine com letra ou número.
+1159|O nome de usuário é obrigatório
+1160|O nome de usuário deve ter de {min} a {max} caracteres
+1161|Seu pedido
+1162|Horário a definir
+1163|Decisão sobre atualização
+1164|Decisão sobre edição
+1165|Voltar para {phase}
+1166|Converter em nova proposta
+1167|Encerrar projeto
+1168|Precisa de {percent}% de aprovação
+1169|Votos sim suficientes até agora
+1170|Faltam {n} votos sim
+1171#{n} pessoa não votou||{n} pessoas não votaram
+1172|{percent}% de aprovação
+1173|Ativa
+1174|Rejeitada
+1175|Candidate aqui
+1176|A rede inteira vota. Depois da aprovação, o projeto de gestão dos bens comuns abre em Atividade.
+1177|Abra uma conta bancária
+1178|Em nome da entidade. Conecte um provedor de pagamento para que o app confirme cada doação.
+1179|Estados Unidos
+1180|Northside Commons, Inc.
+1181|Corporação sem fins lucrativos, 501(c)(3)
+1182|EIN 12-3456789
+1183|Escolha uma forma jurídica
+1184|Uma corporação sem fins lucrativos no seu estado. Solicite ao IRS o status 501(c)(3) (formulário 1023-EZ, se for pequena) para que as doações sejam dedutíveis do imposto.
+1185|Inclua o acordo no ato constitutivo
+1186|O ato constitutivo já precisa de uma cláusula de dissolução: use nela o acordo de titularidade, palavra por palavra.
+1187|Registre a entidade
+1188|Registre o ato constitutivo no Secretary of State do seu estado e depois obtenha um EIN do IRS.
+1189|Em nome da entidade, usando o EIN. Conecte um provedor de pagamento para que o app confirme cada doação.
+1190|Reino Unido
+1191|Northside Commons CIO
+1192|Organização beneficente com personalidade jurídica
+1193|Charity no. 1201234
+1194|Uma organização beneficente com personalidade jurídica (CIO) ou uma empresa de interesse comunitário (CIC) limitada por garantia, que já vem com uma trava legal de bens (asset lock).
+1195|Inclua o acordo no estatuto
+1196|Adicione as cláusulas ao estatuto da CIO ou ao ato constitutivo da CIC, junto com a trava de bens.
+1197|Uma CIO, na Charity Commission; uma CIC, na Companies House e no CIC Regulator.
+1198|Canadá
+1199|Northside Commons
+1200|Corporação sem fins lucrativos (CNCA)
+1201|Corp. no. 1234567-8
+1202|Uma corporação sem fins lucrativos, federal (sob a CNCA) ou da sua província. O registro beneficente na CRA é opcional.
+1203|Inclua o acordo no regimento interno
+1204|Inclua as cláusulas no ato constitutivo e no regimento interno, principalmente sobre o destino dos bens na dissolução.
+1205|Na Corporations Canada ou no registro da sua província.
+1206|Austrália
+1207|Northside Commons Inc.
+1208|Associação com personalidade jurídica
+1209|Uma associação com personalidade jurídica no seu estado ou uma empresa limitada por garantia para toda a Austrália. O registro beneficente na ACNC é opcional.
+1210|Inclua o acordo nas regras da associação
+1211|Adicione as cláusulas às regras ou ao estatuto, incluindo para onde vão os bens no encerramento.
+1212|No órgão regulador do seu estado (por exemplo, Consumer Affairs Victoria) ou na ASIC; depois obtenha um ABN.
+1213|Alemanha
+1214|Gemeingut Werkzeug e.V.
+1215|Associação registrada (e.V.)
+1216|VR 12345
+1217|Uma associação registrada (e.V.), fundada por pelo menos 7 membros. Peça ao Finanzamt o status de entidade sem fins lucrativos (Gemeinnützigkeit).
+1218|Inclua o acordo no estatuto (Satzung)
+1219|Adicione as cláusulas ao estatuto, incluindo a Vermögensbindung (destino dos bens) na dissolução.
+1220|No Vereinsregister do Amtsgericht local, por meio de um tabelião.
+1221|Os bens são mantidos para a rede e nunca são vendidos, alugados nem usados como garantia.
+1222|O uso, os empréstimos, as transferências e as baixas são decididos pelas votações da rede no app.
+1223|O dinheiro de um fundo só é gasto no item dele ou devolvido a quem doou.
+1224|Se o apoio for retirado, todos os bens passam para outra entidade aprovada na mesma jurisdição.
+1225|Qualquer membro da rede pode exigir o cumprimento destas regras.
+1226|Você recebeu um convite para um evento: {title}. Aceite ou recuse em Convites.
+1227|Você recebeu um convite para participar de {title}. Aceite ou recuse em Convites.
+1228|Um navegador
+1229|{browser} no {system}
+1230|Vincular
+1231|Desfazer link
+1232|Links votados
+1233|Bens comuns emprestados
+1234|Bens comuns doados ou consumidos
+1235|Produção entregue
+1236|Comprado por um fundo
+1237|Use links para conectar isto a projetos, eventos e pedidos relacionados.
+1238|Esperando este projeto receber o pedido.
+1239|Aprovado deste lado.
+1240|Este lado não pode mais aprovar o pedido.
+1241|Esperando mais aprovações.
+1242|Fim em votação
+1243|não decidido
+1244|{name} disse não
+1245|este projeto disse não
+1246|Link encerrado
+1247|os dois lados votaram
+1248|Votação para encerrar o link
+1249|Não vinculado
+1250|Mantido
+1251|Emprestado
+1252|Em atraso
+1253|Devolvido
+1254|{n} vão · faltam {more}
+1255|{n}/{total} inscrições
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+1263|Toda semana: {day}
+1264|Quando os membros marcarem uma sessão
+1265|Oculto
+1266|Em análise
+1267|Removido
+1268|Descartada
+1269|calculado para um público de ~{n}
+1270|Apagar com {n} votos registrados
+1271|{percent}% sim
+1272|Ocultar com {n} votos registrados
+1273|Ocultado com {n} votos registrados
+1274|Agora: {yes} sim · {no} não · {total} no total
+1275|Removido por spam
+1276|Removido por dano grave
+1277|sem inscrição
+1278|para você
+1279|para {name}
+1280|Pegar {name}
+1281|Retirar {name}
+1282|Bens comuns · retirada
+1283|Devolver {name}
+1284|Bens comuns · devolver até
+1285|Bens comuns · em atraso
+1286|{n} GB
+1287|{n} de {of} vão
+1288#+{n}||+{n}
+1289|Agora
+1290|Vote sobre avançar para {phase}.
+1291|Mudança de fase do projeto realizada
+1292|A fase do projeto mudou para {phase}.
+1293|Respondeu ao seu tópico
+1294|Respondeu à sua publicação
+1295|Respondeu ao seu evento
+1296|Respondeu ao seu pedido
+1297|Respondeu à sua proposta
+1298|Você foi mencionado(a).
+1299|Respondeu ao seu projeto
+1300|Respondeu ao seu comentário
+1301|{name} mencionou você em um chat.
+1302|{name} mencionou você em {title}.
+1303|Novo seguidor
+1304|Pedido para seguir
+1305|começou a seguir você.
+1306|pediu para seguir você.
+1307|Pedido para seguir aceito
+1308|aceitou seu pedido para seguir.
+1309|Um link da Stripe começa com https://buy.stripe.com/
+1310|Um link do PayPal começa com https://paypal.me/ ou https://www.paypal.com/
+1311|Um link de página de pagamento começa com https://
+1312|Todos os dados de pagamento juntos cabem em 500 caracteres.
+1313|Pagar com cartão (Stripe)
+1314|Pagar com PayPal
+1315|Pagar na página de pagamento
+1316|{a} e {b}
+1317|{names} e mais {more}
+1318|Definir o que este projeto deve alcançar e quanto cada valor importa para os membros.
+1319|Transformar os valores combinados em um plano concreto de produção ou operação.
+1320|Decidir como o que for produzido chega a quem precisa.
+1321|Preparar estoque, materiais e aquisições antes da execução.
+1322|Fazer juntos e depois compartilhar o que foi feito: planejar sessões, registrar o que foi produzido e distribuir.
+1323|Confirmar que a execução está completa e pronta para o encerramento.
+1324|O projeto terminou seu ciclo e está arquivado para consulta.
+1325|Definir como o serviço vai funcionar no dia a dia.
+1326|Decidir quem pode acessar o serviço e em que condições.
+1327|Manter o serviço: qualquer pessoa pode pedir ajuda em Pedidos, e os membros planejam cada pedido como uma sessão.
+1328|Uma pessoa oferece este serviço.
+1329|Este serviço pessoal está encerrado e não aceita mais pedidos.
+1330|Reunir interesse e dizer a que valores isto deve servir.
+1331|O plano que estiver na frente decide o que isto se torna: um projeto, um serviço ou um evento.
+1332|Reunir interesse e definir os valores que este evento deve priorizar.
+1333|Propor horários, locais e planos por etapas para o evento.
+1334|Realizar as atividades marcadas do evento e preencher as funções.
+1335|O evento terminou; os resultados e o histórico continuam visíveis.
+1336|Encontrar-se: todas as sessões estão no calendário, então participe de uma ou adicione a próxima.
+1337|Construir juntos: planejar sessões de trabalho, abrir pull requests e fazer o merge.
+1338|Cuidar dos bens comuns: registrar doações, conduzir fundos e emprestar coisas.
+1339|Fase atual
+1340|Em breve
+1341|Concluída
+1342|O planejamento só avança quando um plano atingir o quórum e a aprovação.
+1343|plano de distribuição ou acesso
+1344|plano de produção ou operação
+1345|Este projeto precisa de um {kind} aprovado para poder avançar.
+1346|Um {kind} ainda espera o quórum para que este projeto possa avançar.
+1347|Confira e envie para votação
+1348|A que apoio ele responde?
+1349|Diga como este plano atende ao apoio que as pessoas mostraram e o que ainda falta.
+1350|Quais são as etapas?
+1351|Cada etapa tem um título e o que acontece nela. Segure ⠿ para reordenar.
+1352|Que data o evento deve usar?
+1353|Que período o evento deve cobrir?
+1354|Quais são os horários de início e término?
+1355|Os dias marcados no plano são aqueles em que se pode agendar atividades pelo calendário.
+1356|Como se chama este plano e o que ele faz?
+1357|Um título claro e o que vai acontecer.
+1358|Um dia ou vários dias seguidos.
+1359|Onde este evento vai acontecer?
+1360|Como se chama este encontro e o que acontece nele?
+1361|Um título claro e o que as pessoas fazem quando se encontram.
+1362|Os membros adicionam cada sessão como uma atividade, e as pessoas se inscrevem naquelas a que vão.
+1363|Onde vocês se encontram?
+1364|Como se chama este plano e o que ele entrega?
+1365|Um título claro e como as pessoas vão receber o que for feito.
+1366|Um título claro, o que será feito e como.
+1367|Onde vai acontecer a distribuição ou o acesso?
+1368|Pode ser o mesmo endereço do plano de produção.
+1369|Que tipo de plano de produção é este?
+1370|Onde vai acontecer a produção ou a operação?
+1371|Escolha o local principal do projeto ou da produção.
+1372|Qual é a URL do repositório oficial?
+1373|Informe um repositório público sob AGPL v3. Quem avalia precisa de um lugar que possa verificar, e a licença mantém o software nos bens comuns.
+1374|Este serviço vai aceitar pedidos?
+1375|Pessoas de fora do serviço podem pedir algo a ele. Os membros podem mudar isso depois por votação.
+1376|Plano passou à frente
+1377|Uma votação foi aprovada e seu plano agora está na frente.
+1378|Uma votação foi aprovada e o seu plano de evento agora está na frente.
+1379|A partir de {day}
+1380|Até {day}

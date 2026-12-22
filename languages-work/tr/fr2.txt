@@ -1,0 +1,460 @@
+460|Une seule date
+461|Un jour, avec une heure de début et de fin.
+462|Plusieurs dates
+463|Plusieurs jours de suite, comme un festival.
+464|Date
+465|Date de début
+466|Date de fin
+467|Heure de début
+468|Heure de fin
+469|Heures : {zone}.
+470|Étapes
+471|Ajouter des personnes
+472|Inviter des personnes
+473|Personne ne correspond.
+474|Invité·e
+475|Organisateur·rice
+476|Retirer {name}
+477|Les organisateur·rices peuvent inviter des personnes et prévoir des activités avec vous.
+478|Les personnes à proximité le trouvent sur la carte.
+479|Il n’apparaîtra pas sur la carte.
+480|Pas encore
+481|Ajoutez un lieu plus tard. D’ici là, il n’est pas sur la carte.
+482|Type de lieu
+483|Sur la carte, à l’endroit de votre choix.
+484|Comment vous retrouvez-vous ?
+485|Un jour régulier
+486|Affiché à titre indicatif ; les membres ajoutent quand même chaque séance
+487|Quand des membres le décident
+488|Pas d’horaire habituel ; les séances vont dans le calendrier
+489|Jour
+490|De
+491|Jusqu’à
+492|Public choisi
+493|Règle d’usage direct
+494|Usage direct uniquement : rien n’est vendu ici
+495|Usage direct uniquement
+496|(obligatoire)
+498|Ajouter un commentaire
+499|Publier le commentaire
+500|Connectez-vous pour commenter.
+501|Ajouter des photos
+502|Modifier le commentaire
+503|Supprimer le commentaire
+504|Supprimé
+505|Afficher ce commentaire et ses réponses
+506|Masquer ce commentaire et ses réponses
+507|Commentaire supprimé
+508|Connectez-vous pour répondre.
+509|Photo {n}
+510|Retirer la photo {n}
+511|Modification de votre commentaire
+512|Modifiez votre commentaire
+513|Publier la réponse
+514|1 commentaire d’une personne que vous avez bloquée
+515|Vous avez tout vu
+516|Ouvrir ({kind}) : {title}
+517|Bug
+518|Suggestion
+519|Donner un avis
+520|Type d’avis
+521|Titre
+522|Résumez le bug ou la suggestion
+523|Description
+524|Décrivez ce qui s’est passé, ce que vous attendiez ou comment la plateforme pourrait s’améliorer.
+525|Annuler
+526|Envoi…
+527|Envoyer l’avis
+528|{support} pour · {oppose} contre
+529|Ajouter
+530|{yes} oui, {no} non
+531|Adoptée
+532|Rejetée
+533|Évaluer ce plan
+534|Non adoptée
+535|Aucun vote à faire pour le moment.
+536|Décidé
+537|Chargement de l’historique…
+538|Pas encore de décisions.
+539|Phase
+540|Changer de phase
+541|Phase actuelle :
+542|Ajoutez une raison avant de lancer le vote.
+543|Quelle est la prochaine étape ?
+544|Changements de phase
+545|Raison, montrée aux membres avec le vote
+546|Dites pourquoi ce changement de phase devrait avoir lieu maintenant.
+547|En cours…
+548|Lancer le vote
+549|terminée
+550|en cours
+551|à venir
+552|Phases
+553|Vous avez voté Oui
+554|Vous avez voté Non
+555|Non
+556|Oui
+557|Un examen de la communauté a conclu que ce compte est un bot, il ne peut donc pas voter.
+558|Tout le monde peut voter sur les projets #platform
+559|Lieu
+560|Où c’est partagé
+561|Pourquoi
+562#Rouvert : une contestation a ajouté {n} membre oublié au premier décompte.||Rouvert : une contestation a ajouté {n} membres oubliés au premier décompte.
+563#{n} membre arrivé avant cette proposition n’est pas compté. Contestez le décompte dans l’onglet Participation.||{n} membres arrivés avant cette proposition ne sont pas comptés. Contestez le décompte dans l’onglet Participation.
+564|Votes
+565|{n} votes sur {total}
+566|il faut {percent} %
+567|Langue
+568|Les textes de l’application. Ce que les gens écrivent reste tel qu’ils l’ont écrit.
+569|Ouvrir {title}
+570|Recherche impossible pour le moment.
+571|Lier un projet
+572|Quel projet ou événement ?
+573|Chercher par nom
+574|Chercher des projets et événements
+575|Recherche…
+576|Aucun projet ou événement ne correspond.
+577|Résultats
+578|Tapez au moins deux lettres de son nom.
+579|Pourquoi les lier ?
+580|Lien avec
+581|Pourquoi sont-ils liés ?
+582|Travail commun, suite d’entretien, événement lié, etc.
+583|Les membres des deux côtés votent.
+584|Proposer le lien
+585|Votes en cours
+586|Aucun vote en cours.
+587|Approuver
+588|Mettre fin au lien avec {title}
+589|Lien avec {title}
+590|{n} sur {total}
+591|Pas encore reçu
+592|Proposé par {name}
+593|Ce projet
+594|Chaque côté a besoin de {percent} % de ses membres.
+595|Anciens liens
+596|Lié
+597|Aucun lien pour le moment.
+598|lié le {date}
+599|Un vote pour mettre fin à ce lien est en cours
+600|Retirer le lien
+601|Garder le lien
+602|Mettre fin à ce lien
+603|Connexion impossible pour le moment
+604|Vérifiez votre connexion internet. Nous continuons d’essayer en arrière-plan.
+605|Se reconnecter
+606|Chargement
+607|Social Production
+608|Connexion en cours. Cela peut prendre une minute sur un réseau lent.
+609|À décider
+610|Lieu
+611|Utiliser « {name} » comme nom du lieu
+612|Le lieu sera décidé plus tard.
+613|Déplacer l’épingle sur la carte
+614|Placer sur la carte
+615|Endroit épinglé
+616|Déplacez la carte jusqu’à ce que l’épingle soit au bon endroit.
+617|Ma position
+618|Position introuvable. Vérifiez l’accès à la localisation ou déplacez la carte vous-même.
+619|Recherche de cet endroit…
+620|L’endroit sous l’épingle
+621|Choisir cet endroit
+622|Sur place
+623|Type de lieu
+624|Lieux suggérés
+625|Distance
+626|Autre distance
+627|Autre distance en km
+628|km
+629|Rayon de recherche
+630|Monde entier
+631|Terminé
+632|Épinglé
+633|En sourdine
+634|Tapez un nom d’utilisateur
+635|Changer la photo
+636|et
+637|{name} a rejoint le groupe.
+638|Impossible d’ajouter cette personne.
+639|Enregistrement de la photo…
+640|Photo du groupe mise à jour.
+641|Enregistrement impossible.
+642|{name} gère aussi le groupe.
+643|{name} ne gère plus le groupe.
+644|Changement impossible.
+645|Nom du groupe mis à jour.
+646|Impossible de le renommer.
+647|Vous avez quitté le groupe.
+648|Impossible de quitter le groupe.
+649|Modifier le groupe
+650|Infos du groupe
+651|Nom du groupe
+652|géré par {name}
+653|Membres
+654|responsables
+655|{name} ne fait plus partie du groupe.
+656|Impossible de retirer cette personne.
+657|Touchez encore pour quitter
+658|Quitter le groupe
+659| (vous)
+660|Responsable
+661|Plus d’options pour {name}
+662|Ne plus gérer
+663|Nommer responsable
+664|Retirer du groupe
+665|Messages épinglés
+666|Message épinglé
+667|Photo ou fichier
+668|Désépingler {title}
+669|Désépingler le message
+670|Spam
+671|Publicités, arnaques, la même chose publiée encore et encore, ou un compte géré par un bot.
+672|Préjudice grave
+673|Menaces, harcèlement, haine, partage d’informations privées de quelqu’un, ou tout ce qui met une personne en danger.
+674|Signalement envoyé
+675|Signaler : {item}
+676|Merci, c’est en cours d’examen
+677|Les membres l’examinent maintenant. S’ils sont d’accord, c’est masqué pour tout le monde et la personne qui l’a écrit en connaît la raison. D’ici là, la mention « En cours d’examen » est affichée.
+678|Raison
+679|Pourquoi signalez-vous ceci ?
+680|Quel est le problème ?
+681|Dites ce que vous avez vu…
+682|Envoyer
+683|Connectez-vous pour signaler ceci ({item}).
+684|Copier le lien
+685|Voir le signalement : {item}
+686|Options
+687|Impossible de copier le lien
+688|Aucun message supplémentaire n’a été fourni.
+689|Aucun ordinateur toujours allumé détecté cette semaine
+690|En sécurité tant que le nœud de départ tourne
+691|Maintenu par {n} ordinateurs toujours allumés
+692|Données du réseau
+693|1 ordinateur toujours allumé garde tout
+694|{n} ordinateurs toujours allumés gardent tout
+695|Ordinateurs toujours allumés, de personnes différentes
+696|le nœud de départ compte pour un
+697|Serveurs d’amorçage et relais
+698|aident les nouveaux appareils à se trouver
+699|Comptes de navigateur sur le nœud de départ
+700|ils déménagent quand la personne installe l’application
+701|nœuds de départ toujours allumés
+702|ordinateurs toujours allumés, qui gardent tout
+703|ordinateurs allumés de temps en temps
+704|comptes de navigateur gardés par le nœud de départ
+705|Plus d’ordinateurs toujours allumés
+706|« Toujours allumé » veut dire qu’il a répondu presque à chaque heure des 7 derniers jours. Avec {goal}, gérés par des personnes différentes, les données restent disponibles même si certains s’éteignent.
+707|{n} sur {need}
+708|ordinateurs toujours allumés
+709|Plus tard · rien ne presse
+710|Fonctionner sans le nœud de départ
+711|Le nœud de départ restera allumé longtemps. L’application peut déjà fonctionner sans lui ; ceci montre à quel point le réseau est près de ne plus en avoir besoin.
+712|Copies
+713|Désormais, chaque ordinateur qui garde tout conserve une part, calculée pour que chaque donnée ait au moins 20 copies. Les espaces privés et les conversations restent uniquement sur les appareils de leurs membres.
+714|Pour l’instant, chaque ordinateur qui garde tout a une copie entière. Quand il y en aura environ {n}, chacun gardera une part à la place. Les espaces privés et les conversations restent uniquement sur les appareils de leurs membres.
+715|Serveurs joignables
+716|un ordinateur
+717|Seulement les serveurs intégrés pour l’instant. Un ordinateur peut en faire tourner un depuis l’onglet Aider.
+718|Confirmer
+719|Garder
+720|Proposer une modification
+721|Modifié
+722|Appliqué dès que vous enregistrez.
+723|Les membres votent, et votre proposition compte comme votre Oui. Tant que peu de membres sont actifs, votre Oui seul peut suffire, et la modification s’applique alors tout de suite.
+724|Ajuster l’image
+725|Ajuster la couverture
+726|Ajuster la photo
+727|Glissez pour déplacer · pincez pour zoomer
+728|Zoom
+729|En choisir une autre
+730|Personne pour le moment.
+731|Chercher des personnes
+732|Aucun résultat.
+733|Afficher les détails de la photo
+734|Masquer les détails de la photo
+735|Fermer la photo
+736|Photo précédente
+737|Photo suivante
+738|Canaux et communautés
+739|Chercher des canaux et communautés
+740|Aucun canal ni communauté en étiquette.
+741|Partager via…
+742|Citer dans une publication
+743|Envoyer
+744|Les personnes le reçoivent en message, avec une notification.
+745|Envoyer à
+746|Personnes
+747|Personne ne correspond à « {query} ».
+748|{label} ({n})
+749|Quoi de neuf ?
+750|Actualité
+751|Douze vélos réparés samedi…
+752|Les membres votent avant que cela apparaisse.
+753|Soumettre au vote
+754|Ce navigateur ne peut pas recadrer les images.
+755|Impossible de recadrer l’image.
+756|En pause : un examen de la communauté a conclu que ce compte est un bot. Il est en lecture seule.
+757|En pause
+758|Voir la photo de couverture : {name}
+759|Changer la photo de couverture
+760|Voir la photo de profil : {name}
+761|Changer la photo de profil
+762|Photo de couverture : {name}
+763|Photo de profil : {name}
+764|Ce navigateur ne peut pas redimensionner les images.
+765|Cette image reste trop grande même après réduction. Essayez-en une autre.
+766|Désactivé
+767|Membre à part entière
+768|Nouveau membre
+769|Ce compte a été désactivé. Ses publications et ses votes passés restent.
+770|Peut parrainer des personnes et marquer des bots.
+771|En pause après un examen de bot.
+772|{n} parrainages sur 2 ; ensuite, ce membre pourra parrainer et marquer des bots.
+773|Photos
+774|(facultatif, jusqu’à {n})
+775|Ajoutez jusqu’à {n} photos.
+776|Évaluer
+777|Moy. {n}
+778|Licence
+779|Accepte les demandes
+780|Destinataires
+781|Comment il répond au soutien
+782|Dépôt
+783|Comme le plan de production
+784|Pas sur la carte.
+785|Plan
+786|Votre réponse
+787|Les réponses des autres s’affichent une fois que vous avez répondu.
+788|Membres {avg} · réponses : {n}
+789|Pas de demandes pour l’instant
+790|Comment c’est partagé
+791|Demandes
+792|Le soutien auquel il répond
+793|Les membres le notent selon les critères du plan et les valeurs du projet. Votre proposition compte comme votre Oui.
+794|Réponse
+795|Touchez une réponse pour la changer.
+796|Ce plan répond-il au besoin ? Votre vote est définitif.
+797|Votre évaluation
+798|Question {n} sur {total}
+799|Vérifier et voter
+800|1 question rapide
+801|{n} questions rapides
+802|Nouvelle étape
+803|Touchez pour ajouter ce qui se passe
+804|Glisser pour réordonner
+805|Récolte du vendredi
+806|Ce qui se passe
+807|Que se passe-t-il à cette étape ?
+808|Monter
+809|Descendre
+810|Ajouter une étape
+811|plan de rencontre
+812|les champs obligatoires
+813|Proposer le plan
+814|Impossible d’envoyer le plan
+815|Fabriqué, cultivé ou fait en personne.
+816|Du code dans un dépôt public, sous AGPL v3.
+817|Partage de légumes du samedi
+818|Qui cela touche, à quelle fréquence et comment.
+819|Type de plan
+820|URL du dépôt
+821|Qui reçoit ce que fait ce projet ?
+822|Les membres peuvent les activer plus tard.
+823|Signaux de soutien actuels
+824|pour
+825|contre
+826|part
+827|Couvre les 3 personnes qui ont demandé, chaque semaine.
+828|Pour être approuvé, il faut que {n} membres sur {members} votent, avec au moins 66 % de Oui.
+829|Modes de distribution
+830|La rotation départage
+831|Qui n’a rien eu à la dernière distribution est tiré au sort en premier.
+832|Ne cochez rien si c’est simplement publié, ou expliqué dans la description. Encore à discuter : selon le besoin, et les commandes régulières. Rien n’a de prix ni ne dépend des heures travaillées.
+833|Effacé
+834|Tout rétablir
+835|Rétablir
+836|Filtre de l’historique
+837|Tout
+838|Activités
+839|Aide
+840|Rien dans l’historique ne correspond à ce filtre.
+841|{n} votes sur {m}
+842|Rencontre
+843|Proposition
+844|Service
+845|Service personnel
+846|Non satisfaite
+847|Acceptée
+848|Refusée
+849|Annulée
+850|En attente
+851|Prévue pour {when}
+852|Prévue
+853|Aucun horaire demandé
+854|Demande de {name}
+855|Raison : {reason}
+856|Afficher ce qui se trouve à moins de
+857|Ou tapez une distance
+858|Distance en km
+859|Aucun lieu ne correspond encore.
+860|Utiliser ma position
+861|Demander une fois à cet appareil
+862|Activé
+863|Désactivé
+864|Se connecter pour créer
+865|Fermer le menu de création
+866|Créer
+867|Contenu
+868|Espaces
+869|Trouver des canaux et communautés
+870|Canaux
+871|Rejoignez des canaux pour les voir ici.
+872|Communautés
+873|Invitations
+874|Rejoignez des communautés pour les voir ici.
+875|Découvrir
+876|Avis
+877|Navigation principale mobile
+878|S’inscrire
+879|Plus
+880|Système
+881|Clair
+882|Sombre
+883|Fermer le menu
+884|Menu Plus
+885|Réglages
+886|Connexion / inscription
+887|Réseau
+888|À propos
+889|Thème
+890|Les projets, événements, publications et demandes viennent des membres. Créer un compte prend une minute et ne demande pas d’e-mail.
+891|S’inscrire ou se connecter
+892|Accueil de Social Production
+893|Ouvrir les réseaux
+894|Réseaux
+895|Ouvrir la carte
+896|Carte
+897|Ouvrir l’activité
+898|Rechercher
+899|Navigation principale
+900|Accueil
+901|Notifications
+902|Messages
+903|Outils
+904|Ajouter une valeur
+905|Que faut-il accomplir ?
+906|Ajoutez une valeur, par exemple : devrait utiliser des espaces inoccupés
+907|Quelle importance cela a-t-il pour vous ?
+908|Inutile
+909|Indispensable
+910|De {from} à {to}. Touchez un nombre de 1 à 10.
+911|Vous : {n}
+912|Noter ceci
+913|À propos : {title}
+914|Moyenne de la communauté : {average}/10
+915|Pas encore de note de la communauté
+916|Tout le monde
+917|Ajoutée par
+918|Quitter
+919|Terminé
+920|encore {n}

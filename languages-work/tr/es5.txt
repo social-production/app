@@ -238,7 +238,7 @@
 3429|Elige el puerto que has redirigido (1-65535).
 3430|Solo la app de escritorio puede ayudar así a la red.
 3431|La dirección debe parecerse a http://203.0.113.5:8787 o https://boot.example.org
-3432|Usa la dirección a la que llegan los demás, no la propia de este ordenador.
+3432|Usa la dirección a la que llegan los demás, no la propia de esta computadora.
 3435|Esta versión no se actualiza sola.
 3436|Actualiza la app desde la tienda de tu teléfono.
 3437|Acepta solicitudes
@@ -259,9 +259,9 @@
 3457|Este proyecto aún no está en este nodo.
 3458|Demasiadas lecturas desde esta dirección hoy. Inicia sesión para seguir.
 3459|La firma no corresponde a esta cuenta.
-3461|El reloj de este ordenador está muy desajustado. Revisa la fecha y la hora.
+3461|El reloj de esta computadora está muy desajustado. Revisa la fecha y la hora.
 3462|Demasiadas solicitudes desde esta red hoy.
-3463|Úsala allí, o elige «Usarla aquí» si ya no la usas en ese ordenador.
+3463|Úsala allí, o elige «Usarla aquí» si ya no la usas en esa computadora.
 3464|Úsala allí, o entra con tu frase de recuperación para usarla aquí.
 3465|Hay algo nuevo en Social Production
 3448|Demasiados registros desde esta red hoy.

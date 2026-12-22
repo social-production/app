@@ -299,33 +299,33 @@
 1997|Mensaje directo
 1998|Chat de grupo
 1999|Una parte
-2000|Ligero: solo tus propios datos. Este ordenador pide el resto a otros nodos.
+2000|Ligero: solo tus propios datos. Esta computadora pide el resto a otros nodos.
 2001|Una parte: tus datos y una porción de cada espacio público, calculada automáticamente.
-2002|Todo: una copia completa de cada espacio público y del índice del inicio, para que los teléfonos cercanos puedan usar este ordenador.
-2003|Este ordenador
+2002|Todo: una copia completa de cada espacio público y del índice del inicio, para que los teléfonos cercanos puedan usar esta computadora.
+2003|Esta computadora
 2004|Versión {v}
 2005|al día
 2006|Actualizando…
 2007|Actualizar a {v} y reiniciar
 2008|{used} de un límite de {limit}
-2009|Cuánto guarda este ordenador
+2009|Cuánto guarda esta computadora
 2010|Se fijó al iniciar la app; no se puede cambiar aquí.
 2011|Usar como máximo
 2012|Tus datos y los espacios a los que te uniste se guardan siempre, sea cual sea el límite.
-2013|Este ordenador guarda más que tu límite. Mientras la red sea pequeña, cada nodo siempre encendido guarda una copia completa; cuando haya unos 30, cada uno guardará una parte dentro de su límite.
+2013|Esta computadora guarda más que tu límite. Mientras la red sea pequeña, cada nodo siempre encendido guarda una copia completa; cuando haya unos 30, cada uno guardará una parte dentro de su límite.
 2014|Mientras la red sea pequeña, cada nodo siempre encendido guarda una copia completa. Cuando haya unos 30, cada uno guardará una parte dentro de su límite y se repartirán el resto.
 2015|Reiniciando…
 2016|Guardar y reiniciar
 2017|Ayudar a la red
 2018|Parado
-2019|Pon en marcha un servidor de arranque en este ordenador para que la gente nueva encuentre la red aunque se paren los servidores incluidos. Los demás tienen que poder llegar a él: redirige el puerto en tu router (o usa un servidor con dirección propia) y mantén la app abierta.
+2019|Pon en marcha un servidor de arranque en esta computadora para que la gente nueva encuentre la red aunque se paren los servidores incluidos. Los demás tienen que poder llegar a él: redirige el puerto en tu router (o usa un servidor con dirección propia) y mantén la app abierta.
 2020|En marcha y anunciado en {url}
-2021|Puerto en este ordenador
+2021|Puerto en esta computadora
 2022|Dirección que usan los demás
 2023|Dirección que usan los demás, p. ej. http://203.0.113.5:8787
 2024|Cómo va la red y qué guarda este dispositivo.
 2025|Tu cuenta vive en un nodo semilla.
-2026|Quien mantiene la semilla guarda sus claves y tus chats. Pásate a la app para tenerlos en tu propio teléfono u ordenador y ayudar a sostener la red.
+2026|Quien mantiene la semilla guarda sus claves y tus chats. Pásate a la app para tenerlos en tu propio teléfono o computadora y ayudar a sostener la red.
 2027|Los datos de la red no están disponibles ahora mismo.
 2028|Esta app encuentra a otras personas mediante un servidor de arranque. Prueba primero el tuyo, luego la lista incluida, y usa el primero que responda.
 2029|Tu servidor
@@ -333,12 +333,12 @@
 2031|Una copia comunitaria del servidor de arranque. Al guardar se reinicia la app.
 2032|Dirección del servidor
 2033|Usar la lista incluida
-2034|Solicitud enviada. La red está votando sobre este ordenador.
+2034|Solicitud enviada. La red está votando sobre esta computadora.
 2035|Las claves no son JSON válido.
-2036|Guardado. Este ordenador enviará avisos a partir del próximo inicio.
+2036|Guardado. Esta computadora enviará avisos a partir del próximo inicio.
 2037|Relé de avisos
 2038|Tiene claves
-2039|Despierta los teléfonos de la gente cuando tienen la app cerrada. Primero solicítalo; si la red aprueba este ordenador, recibirás las claves del relé para pegarlas aquí. Déjalo encendido y conectado.
+2039|Despierta los teléfonos de la gente cuando tienen la app cerrada. Primero solicítalo; si la red aprueba esta computadora, recibirás las claves del relé para pegarlas aquí. Déjala encendida y conectada.
 2040|Nombre del relé
 2041|Dónde está
 2042|Dónde está, p. ej. Melbourne
@@ -346,7 +346,7 @@
 2044|Claves del relé (tras la aprobación)
 2045|Guardar claves
 2046|Relés de avisos
-2047|Ordenadores siempre encendidos que despiertan tu teléfono cuando llega algo con la app cerrada. Pasan avisos cifrados que no pueden leer; la red vota en cuáles confiar.
+2047|Computadoras siempre encendidas que despiertan tu teléfono cuando llega algo con la app cerrada. Pasan avisos cifrados que no pueden leer; la red vota en cuáles confiar.
 2048|Todavía no hay relés.
 2049|{area} · el primer relé
 2050|Actividad de proyectos e invitaciones a eventos de tu red.

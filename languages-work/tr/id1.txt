@@ -1,0 +1,460 @@
+0|Kembali
+1|Salin kunciku
+2|Disalin!
+3|Detail
+4|Partisipasi
+5|Ikut serta
+6|Milik bersama
+7|Obrolan
+8|Tautan
+9|Riwayat
+10|{n} menunggu suaramu
+11|{n} dari {total} jaminan
+12#{n} perangkat
+13|Tanpa nama
+14|Tambah barang
+15|Kamu menolak ini, dukungan {percent}. Ubah
+16|Kamu mendukung ini, dukungan {percent}. Ubah
+17|Dukungan {percent}. Dukung atau tolak
+18|Ubah sikapmu
+19|Akunmu ditutup selamanya: tidak ada yang bisa masuk atau memposting sebagai kamu lagi, termasuk kamu sendiri.
+20|Namamu tampil sebagai “dinonaktifkan” dan kamu keluar dari semua ruang dan obrolan.
+21|Perangkat ini melupakan kunci dan obrolan privatmu.
+22|Server seed menyimpan kunci dan obrolan privat yang dipegangnya untukmu selama {n} hari, lalu menghapusnya selamanya.
+23|Postingan, komentar, dan suara publik serta ruang yang kamu buat, dengan nama lamamu. Perangkat orang lain menyimpan salinannya, dan ruang bergantung pada suara itu.
+24|Pesan yang kamu kirim tetap ada pada orang yang menerimanya.
+25|Hilang
+26|Tetap ada
+27|Cuma mau istirahat? Keluar saja dari akun; 24 katamu akan mengembalikan semuanya.
+28|Pengambilan
+29|Kamu nomor {n} di daftar
+30|Minta satu
+31|Sen
+32|Sel
+33|Rab
+34|Kam
+35|Jum
+36|Sab
+37|Min
+38|Minggu sebelumnya
+39|Bulan sebelumnya
+40|Waktu ditampilkan dalam zona waktu tampilanmu
+41|Tampilkan satu minggu
+42|Tampilkan sebulan penuh
+43|Minggu berikutnya
+44|Bulan berikutnya
+45#{n} kegiatan
+46|Kegiatan
+47|Sesi, giliran kerja, atau tugas yang bisa diikuti orang.
+48|Tambah kegiatan
+49|Sampai {date}
+50|Tempat menyusul
+51|Gabung
+52|Lihat di peta
+53|Gabung rapat
+54|Salin tautan ke kegiatan ini
+55|Tautan disalin
+56|Bagikan kegiatan
+57|Belum ada rating
+58|Selesai
+59|Tidak selesai
+60|Peminta: {name}
+61|Berakhir {when}
+62|Tindak lanjutmu
+63|Peminta
+64|Peserta
+65|Komunitas
+66|Peminta:
+67|Peserta:
+68#{n} rating
+69|Sembunyikan komentar
+70|Tampilkan komentar ({n})
+71|Peserta
+72|Edit
+73|Nama
+74|Kapan
+75|Di mana
+76|Bagian dari
+77|Siapa
+78|Catatan untuk yang datang (opsional)
+79|Apa yang akan dilakukan di kegiatan ini?
+80|Peran
+81|Disarankan
+82|Tolak
+83|Cari nama pengguna
+84|Terkunci
+85|Penuh
+86|Sarankan
+87|Judul kegiatan
+88|Mulai
+89|Selesai
+90|Tempat biasa
+91|Tempat lain
+92|Tatap muka
+93|Cari tempat
+94|Online
+95|Tambah tautan rapat
+96|Tautan rapat
+97|Langkah rencana
+98|Sesi baru
+99|Kegiatan baru
+100|Membuat…
+101|Buat sesi
+102|Buat kegiatan
+103|Lanjut
+104|Pilih waktu yang masih dalam jadwal rencana hari itu.
+105|Sesi pada langkah distribusi adalah pembagian: orang yang mengambil perannya bertugas di sana, dan orang di daftar mengambil stok yang ada saat itu.
+106|Biarkan sebagai Pemain untuk sesi yang bisa diikuti siapa saja.
+107|Ratingmu: {n} dari 5 bintang
+108|Menghapus…
+109|Hapus rating
+110|Rating terpisah dari konfirmasi penyelesaian.
+111|Beri kegiatan ini 1 sampai 5 bintang
+112|Komentar opsional
+113|Menyimpan…
+114|Simpan rating
+115|Peran
+116|Contoh: Meja penerimaan
+117|Hapus
+118|Dibutuhkan
+119|Kurangi yang dibutuhkan
+120|Tambah yang dibutuhkan
+121|Maksimal
+122|Turunkan maksimal
+123|Bebas
+124|Naikkan maksimal
+125|Diajak
+126|Kosongkan
+127|Ajak seseorang (opsional)
+128|Tambah peran
+129|Yang kamu butuhkan
+130|Saring milik bersamanya
+131|Memuat milik bersamanya…
+132|Belum ada yang bisa diminta di sini.
+133|Berapa banyak {name}
+134|Barang
+135|Jumlah
+136|Penyimpanan
+137|Dipakai
+138|Apa yang kamu butuhkan?
+139|Tangga, gerobak, aula…
+140|Mencari di milik bersama jaringan…
+141|Belum ada yang cocok di jaringan.
+142|Tampilkan nama penggunaku
+143|Nonaktif: kamu tercantum sebagai “donatur privat”. Hanya {body} yang bisa melihat bahwa itu kamu, untuk pengembalian dana.
+144|Bagikan sebagai postingan
+145|Pengikutmu melihat dana ini, jadi mereka juga bisa ikut memberi.
+146|Postinganmu
+147|Bayar {amount} ke {body}
+148|{body} belum menambahkan info pembayaran. Tanyakan cara membayar kepada petugas pembeliannya.
+149|Transfer bank
+150|Referensi
+151|Disalin
+152|Salin
+153|Cantumkan di pembayaranmu supaya petugas pembelian {body} bisa mencocokkannya dan bilahnya bergerak.
+154|Sudah bayar? Kodemu {code}. Petugas pembelian lembaga itu mencocokkannya dengan pembayaranmu dan mencatatnya, lalu bilahnya bergerak.
+155|Ikut patungan untuk {title}!
+156|Dana · {space}
+157|Dana
+158|Habis dipakai
+159|Dipinjamkan dan dikembalikan
+160|disimpan oleh {body}
+161|berakhir {date}
+162|lembaga pemegang
+163|kartu
+164|halaman pembayarannya
+165|transfer bank
+166|Bayar dengan {ways} di langkah berikutnya
+167|Cara membayar ada di langkah berikutnya
+168|Tidak bisa membagikannya sebagai postingan.
+169|Donasi
+170|Terkumpul
+171|Pemberianmu
+172|dari {total}
+173|dengan pemberianmu jadi {n}
+174|kurang {n} lagi
+175|Jumlah
+176|Jumlah lain
+177|Tinggal {left} yang perlu dikumpulkan, jadi pemberianmu {left}.
+178|Lembaga pemegang
+179|Ke mana uangmu pergi
+180|Langsung ke rekening bank {body} sendiri (dengan kartu lewat Stripe, atau transfer bank), tidak pernah ke jaringan. Donasimu dihitung di bilah setelah dikonfirmasi. Kalau dana ini tidak tercapai sampai {date}, semua uangmu kembali. Uangnya hanya bisa dipakai untuk {title}.
+181|Langsung ke rekening bank {body} lewat Stripe, tidak pernah ke jaringan. Donasimu dihitung di bilah setelah dikonfirmasi Stripe. Kalau dana ini tidak tercapai sampai {date}, semua uangmu kembali. Uangnya hanya bisa dipakai untuk {title}.
+182|Langsung ke rekening {body} sendiri, tidak pernah ke jaringan. Donasimu dihitung di bilah setelah dicatat petugas pembeliannya. Kalau dana ini tidak tercapai sampai {date}, semua uangmu kembali. Uangnya hanya bisa dipakai untuk {title}.
+183|Memuat…
+184|Donasi {amount}
+185|Langkah
+186|Pinjamkan
+187|Catat pembayaran atau pengembalian dana
+188|Catat pembayaran
+189|Cara mengantarnya
+190|Setelah lolos, minta layanan pengantaran dari halaman Layanannya.
+191|Berikutnya kamu memulai dana untuk pengantaran, supaya orang bisa ikut patungan.
+192|Seorang anggota
+193|foto
+194|Foto serah terima
+195|dukungan {n}%
+196|{n} suara
+197|{n} dari {q} suara · butuh 66%
+198|Suaramu untuk {name}
+199|Dukung
+200|Tolak
+201|Jenis
+202|Dikelola oleh
+203|Pemegang hukum
+204|Pemegang dibekukan
+205|Belum kembali padahal sudah lewat tanggalnya
+206|{name}: harus kembali {date} (terlambat {days} hari)
+207|Barang milik bersama
+208|Kamu tetap bisa meminta. Pihak yang meminjamkan akan melihat ini saat memberi suara.
+209|Cara orang membayarnya
+210|Tambahkan yang kamu punya. Halaman donasi menampilkan semuanya, dan uang langsung masuk ke rekeningmu sendiri.
+211|Tautan pembayaran Stripe
+212|Di Stripe: Payment Links › New › “Let customers choose what to pay”.
+213|Tautan PayPal
+214|Halaman pembayaran lain
+215|Info rekening bank
+216|Nama rekening, BSB, dan nomor rekening (atau IBAN)
+217|habis dipakai
+218|pinjaman
+219|untuk perorangan
+220|{n} barang terlambat di tempat lain: hanya penanda, bukan larangan
+221|Serah terima
+222|Suara
+223|{n} hr
+224|Sudah diserahkan
+225|Disepakati
+226|Disetujui
+227|Dukungan kurang
+228|Suara seluruh jaringan
+229|Dibekukan
+230|Lembaga pemegang yang disetujui
+231|Tarik pencalonanmu?
+232|Kamu akan dihapus dari daftar kandidat. Kamu bisa mencalonkan diri lagi nanti.
+233|Tarik
+234|Mundur sebagai moderator?
+235|Kamu langsung keluar dari dewan moderator. Untuk kembali, calonkan diri lagi.
+236|Mundur
+237|Tidak ada yang aktif dalam 7 hari terakhir, jadi kamu langsung mendapat kursi. Begitu ada yang aktif, kursimu butuh suara mereka. Moderator menggabungkan perubahan yang sudah disetujui di proyek perangkat lunak platform.
+238#Kamu akan tercantum sebagai kandidat. Setelah {n} orang memberi suara dan minimal 66% memilih ya, kamu mendapat kursi dan bisa menggabungkan perubahan yang sudah disetujui di proyek perangkat lunak platform.
+239|Calonkan diri sebagai moderator?
+240|Kamu bisa mundur kapan saja.
+241|Calonkan diri
+242|Memproses…
+243|Siapa saja bisa mencalonkan diri.
+244|Anggota memberi suara
+245|Setiap Anggota penuh bisa memilih ya atau tidak untuk setiap orang, dan mengubahnya kapan saja.
+246|Kursi
+247|Cukup suara (jumlahnya mengikuti orang yang aktif dalam 7 hari terakhir) dan minimal 66% ya. Kalau tidak ada yang aktif dalam 7 hari terakhir, orang yang mencalonkan diri langsung mendapat kursi.
+248|Masa tenggang seminggu
+249|Kalau suaranya kurang tapi mayoritas masih ya, kursi bertahan seminggu sebelum hilang.
+250|Tugas moderator
+251|Menggabungkan perubahan yang disetujui anggota di proyek perangkat lunak platform. Tidak lebih: mereka tidak memutuskan sendiri, dan tidak bisa menghalangi apa pun.
+252|Cara kerja moderator
+253|Kamu
+254|Pendiri
+255|{yes} ya · {no} tidak
+256|Ya untuk {name} · {n}
+257|Tidak untuk {name} · {n}
+258|orang yang aktif dalam 7 hari terakhir
+259#{n} orang yang aktif dalam 7 hari terakhir
+260|Pemungutan suara di #platform
+261|Proyek bertanda #platform mengubah seluruh jaringan, jadi siapa saja bisa memberi suara untuk rencana, perpindahan tahap, edit, dan kabarnya, bukan hanya anggotanya. Tidak ada yang wajib memberi suara.
+262|Jumlah suara yang dibutuhkan sebuah keputusan dihitung dari {sized}, dan keputusan lolos dengan 66% ya, sama seperti semua pemungutan suara di sini.
+263|Moderator mengurus laporan di seluruh jaringan.
+264|{n} menjabat
+265#{n} kandidat
+266|kursi kosong langsung terisi selama belum ada yang memberi suara
+267|satu kursi butuh {n} suara dan 66% ya
+268|Calonkan diri dan kamu langsung mendapat kursi.
+269|Siapa saja bisa mencalonkan diri. Yang pertama langsung mendapat kursi.
+270|Calonkan diri. Satu kursi butuh suara dari {n} orang dan 66% ya.
+271|Siapa saja bisa mencalonkan diri. Satu kursi butuh suara dari {n} orang dan 66% ya.
+272|Suaramu tidak terkirim. Coba lagi.
+273|Pencalonanmu ditarik. Kamu bisa mencalonkan diri lagi kapan saja.
+274|Kamu sudah mundur.
+275|Kamu mendapat kursi.
+276|Kamu jadi kandidat. Sekarang anggota bisa memberi suara untukmu.
+277|Gagal diproses. Coba lagi.
+278|Moderator
+279|Platform
+280|Seluruh jaringan
+281|Cara kerjanya
+282|Belum ada moderator
+283|Menjabat
+284|Kandidat
+285|Kursi diperiksa setiap minggu. Begitu orang memberi suara, satu kursi butuh suara mereka dan 66% ya.
+286|Daftar moderator tidak bisa dimuat.
+287|Coba lagi
+288|Siapa saja bisa mencalonkan diri.
+289|Calonkan diri sebagai moderator
+290|Sepanjang hari
+291|sampai {time}
+292|Diketuk
+293|Berlangsung
+294|Selesai
+295|Buka
+296|Tambah ke kalender HP
+297|Memuat jadwalmu… Yang pertama kali bisa makan waktu semenit.
+298|Tidak ada apa-apa di hari ini.
+299|Bulan
+300|Buka bulan tertentu
+301|Tahun sebelumnya
+302|Tahun berikutnya
+303|Bulan ini
+304|Acara dan pertemuan
+305|Sesi proyek
+306|Permintaan bantuan
+307|Kanal dan komunitasku
+308|Yang ada di dekatku
+309|Tampilkan di kalenderku
+310|Seberapa jauh
+311|Dari {area}, area rumahmu.
+312|Dari tengah peta. Atur area rumah di Pengaturan.
+313|{n} km
+314|Tampilkan
+315|Postingan mereka yang bertanggal, di mana pun mereka berada
+316|Pengaturan di dekatku
+317|Minggu
+318|Terima
+319|Bunyikan
+320|Bisukan
+321|Matikan speaker
+322|Nyalakan speaker
+323|Speaker
+324|Akhiri panggilan
+325|Akhiri
+326|Tutup
+327|Tampilkan di kalenderku
+328|Tampilkan di peta
+329|Membalas
+330#{n} balasan
+331|Balas
+332|Bagikan
+333|Terbaru: {update}
+334#{n} komentar
+335|Gagal menyalin
+336#{n} anggota
+337|Permintaan
+338#Tampilkan {n} tag lagi
+339|Lihat gambar
+340|Buka item
+341|Laporan bahaya serius — konten diburamkan sampai kamu memilih menampilkannya.
+342|Sembunyikan lagi
+343|Tampilkan
+344|Lebih sedikit
+345|Selengkapnya
+346|dana terkumpul, sedang dibeli
+347|{raised} dari {total}
+348|Butuh bantuan
+349|Akun
+350|Utas
+351|Postingan
+352|Acara
+353|Proyek
+354|Terima pengikut
+355|Tandai dibaca
+356|Lihat foto {n}
+357|Foto {n} dari {total}
+358#{n} foto lagi
+359|Foto
+360|Buka postingan
+361|Privat: hanya orang yang diundang dan anggota yang melihat ini
+362|Privat
+363|Kode sumber
+364|{support} dukung · {oppose} tolak · dukungan {percent}
+365|{support} dukung · {oppose} tolak · belum ada sinyal
+366|1 postingan dari orang yang kamu blokir
+367|Suara naik
+368|Suara turun
+369|Tag
+370|Kanal
+371|Tambah foto
+372|Tambah file
+373|Lepas sematan
+374|Sematkan
+375|Lihat profil
+376|Suara untuk hapus
+377|Suara untuk pertahankan
+378|Hapus
+379|Laporkan
+380|Mengirim…
+381|Dibaca
+382|Terkirim
+383|diedit
+384|Tampilkan pesan asli
+385|Pesan
+386|Disembunyikan karena laporan bahaya serius — tampilkan untuk membaca
+387|Lihat {name}
+388|Edit pesan
+389|Batal edit
+390|Balas {name}
+391|Batal balas
+392|Hapus lampiran
+393|Akun ini hanya bisa membaca: tinjauan komunitas menyatakan ini bot.
+394|Masuk
+395|Simpan
+396|{name} keluar dari grup.
+397|Hapus pesan ini?
+398|Pesan ini dihapus untuk semua orang.
+399|komentar
+400|Pesan dari orang yang kamu blokir
+401|Video belum didukung.
+402|Pakai foto JPEG, PNG, atau WebP.
+403|Ukuran foto maksimal 10 MB.
+404|Ukuran file maksimal 10 MB.
+405|Tidak bisa memproses gambar.
+406|Foto itu masih di atas 1 MB setelah dikecilkan.
+407|Tidak bisa memuat gambar.
+408|Tidak bisa membaca file gambar.
+409|Hari ini
+410|Kemarin
+411|Panggilan suara
+412|Panggilan ditolak
+413|Panggilan tak terjawab
+414|Tidak dijawab
+415|{n} KB
+416|{n} MB
+417|Tidak bisa menyalin pesan itu
+418|Pesan dihapus
+419|Tidak ada file di sini
+420|Tidak bisa mengedit pesan
+421|Tidak bisa memperbarui sematan
+422|Tidak bisa menghapus pesan itu
+423|Kamu bisa melampirkan sampai {n} file
+424|Begini tampilannya di feed.
+425|sekarang
+426|Tanpa judul
+427|Memposting...
+428|Langkah {n} dari {total}
+429|Untuk lanjut, tambahkan: {what}.
+430|Membuat...
+431|Lanjut
+432|Buang draf ini?
+433|Yang sudah kamu tulis di sini akan hilang.
+434|Lanjut mengedit
+435|Buang
+436|Audiens
+437|Siapa yang bisa menemukan dan mengakses acara ini.
+438|Komunitas privat
+439|Hanya anggota satu komunitas privat yang bisa menemukannya di feed dan peta.
+440|Khusus undangan
+441|Hanya orang yang diundang dan penyelenggara yang bisa menemukannya, termasuk di peta.
+442|Kendali
+443|Acara publik tetap kolaboratif.
+444|Mode saat ini:
+445|Kolaboratif
+446|. Anggota membentuk rencana lewat sinyal, nilai, dan suara.
+447|Cara acara privat ini dijalankan.
+448|Komunitas privat:
+449|Khusus undangan ({n} diundang).
+450|Audiens privat dipilih.
+451|Alurnya sama dengan acara publik: sinyal → nilai → rencana → kegiatan, hanya saja di dalam audiens privat ini. Anggota bisa mengusulkan, memberi suara, dan mendaftar untuk peran.
+452|Dikendalikan penyelenggara
+453|Lewati sinyal, nilai, dan pemungutan suara usulan. Tetapkan rencana di awal dan mulai di tahap Kegiatan. Pembuat dan penyelenggara bersama mengatur perubahan; anggota tetap bisa bergabung dan mendaftar untuk peran.
+454|Pilihan saat ini:
+455|Acara privat yang dikendalikan penyelenggara melewati sinyal, nilai, dan pemungutan suara usulan. Tetapkan rencananya sekarang supaya acara bisa mulai di tahap Kegiatan. Anggota tetap bisa bergabung dan mendaftar untuk peran begitu ada kegiatan.
+456|Judul rencana
+457|Deskripsi rencana
+458|Kapan acaranya?
+459|Jadwal

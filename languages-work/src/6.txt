@@ -1,0 +1,527 @@
+@features/projects/detail/PostedWhere
+2303|About private proposals
+2304|Private proposals can't use what the network owns
+2305|Only {community} can see it. It can grow into any type, a productive project too. While it's private it can't use the network's public means of production or the commons, so no private group controls what everyone owns.
+2306|To use them later, make it public from Edit. A public proposal can't become private again.
+@features/projects/detail/PrivateRow
+2307|Private to {community}
+2308|Can't use the network's public means of production. Make it public from ⋯ › Propose edit.
+@features/projects/detail/ProjectChat
+2309|# project-chat
+@features/projects/detail/ProjectDetail
+2310|Event chat
+2311|Edit event
+2312|Event detail tabs
+2313|Project detail tabs
+2314|Leave {title}?
+2315|It's private, so you'll need a new invite to come back.
+2316|You can join again any time.
+@features/projects/detail/ProjectDock
+2317|Joined · leave?
+@features/projects/detail/ProposeEditSheet
+2318|Make it public?
+2319|Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again.
+2320|Propose going public
+@features/projects/detail/SpaceArtHeader
+2321|View cover
+@features/projects/detail/WhereShared
+2322|Adding a public channel or community makes it public when the vote passes. It can then use the network's public means of production. Public proposals can't go back to private.
+2323|Only public channels and communities: a public space stays public.
+@features/projects/detail/detailState.ts
+2324|Nothing has changed.
+@features/projects/detail/linksState.ts
+2325|A link vote with that project is already open.
+2326|An active link already exists between these records.
+@features/projects/detail/outcomeNotices.ts
+2327|A project
+@features/projects/discussions/CreatePost
+2328|The post could not be created.
+2329|New post
+2330|A post is a short public note on your personal feed.
+2331|Publish post
+2332|What's on your mind?
+2333|Photos for this post
+2334|Public · your feed
+@features/projects/discussions/CreateThread
+2335|Start a conversation
+2336|Thread title
+2337|Opening post
+2338|Primary tag
+2339|Create thread
+2340|A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives.
+2341|Publish thread
+2342|Add one primary channel or community tag.
+@features/projects/discussions/DiscussionActions
+2343|Comments
+@features/projects/discussions/DiscussionPage
+2344|This post was deleted.
+2345|This thread was deleted.
+2346|Delete this post?
+2347|Delete this thread?
+2348|It leaves every feed and your profile, with its photos and comments. This can't be undone.
+2349|Delete this comment?
+2350|It is removed for everyone. Replies to it stay, under "Comment deleted".
+@features/projects/discussions/DiscussionTools
+2351|Oldest first
+2352|Newest first
+2353|Top voted
+2354|Share thread
+2355|Share post
+2356|Sort comments
+@features/projects/discussions/EditSpace
+2357|Text
+2358|Edit post
+2359|Edit thread
+2360|Change the words, remove photos or add more. It will show as edited.
+2361|Save changes
+@features/projects/discussions/PostCommentView
+2362|This comment is gone.
+2363|Replies
+@features/projects/discussions/PostHeader
+2364|Edited
+2365|post
+2366|Delete post
+2367|{name}'s post
+@features/projects/discussions/ThreadOverview
+2368|thread
+2369|Delete thread
+2370|Created by
+@features/projects/distribution/BatchInfoSheet
+2371|Confirm: {what}
+2372|Did it arrive? {what}
+2373|Added by {name}
+2374|a member
+2375|use by {when}
+2376|Members confirm it arrived from {name}. Then it’s in stock here, shared by {method}.
+2377|Members confirm it was made. Then it’s in stock as its own item, with its own list.
+2378|How will it get there?
+2379|We deliver it
+2380|Plan a drop-off activity. Whoever takes its role takes it over.
+2381|Ask a delivery service
+2382|Find a delivery service and request a pick-up from its page.
+2383|Until {name} says it arrived, it stays here as “On the way”, in both projects. Nothing expires: members of either project can chase it up in chat.
+2384|{name} confirmed it arrived.
+2385|A member marked it gone off after its use-by date.
+2386|Members didn’t confirm it.
+@features/projects/distribution/BatchSheet
+2387|Propose
+2388|Produced for distribution
+2389|Show what was made. Optional.
+2390|What
+2391|Veggie boxes
+2392|boxes, kg, jars
+2393|Use by (optional)
+2394|Pick one
+2395|Goes to
+2396|Search projects, such as a warehouse
+2397|Delivery service
+2398|Members vote on it, project and delivery included. Then plan the drop-off, or ask a delivery service.
+2399|Members vote to confirm it. Once confirmed it’s in stock as its own item, dated today, with its own list.
+@features/projects/distribution/BatchTerms
+2400|Each person borrows
+2401|Each person gets
+2402|1 up to the whole amount.
+2403|When someone gets one
+2404|It’s theirs
+2405|Lent, comes back
+2406|For tools, bikes and other lasting things: the hand-out desk takes them back.
+2407|For food and other things that get used up.
+2408|Legally held by
+2409|No holding body yet
+@features/projects/distribution/FollowPick
+2410|What was made
+2411|More {item}
+2412|{n} on the list
+2413|Something new
+2414|It starts its own list.
+2415|The {n} people still waiting for {item} move onto this one’s list once it runs out, keeping their place.
+2416|Anyone still waiting for {item} when it runs out moves onto this one’s list.
+@features/projects/distribution/ItemSheet
+2417|You were ticked off as having received one. If you didn’t, this keeps you on the list.
+2418|{name} ticked themselves off. If they didn’t take one, this keeps them on the list.
+2419|{n} each
+2420|Take what you need, on trust
+2421|Hand-out under way: {title}
+2422|Next hand-out: {title}, {when}
+2423|Last hand-out: {title}, {when}
+2424|No hand-out planned yet. Plan one on a stage of the distribution plan.
+2425|No list and no draw. Borrow, bring it back when you’re done, and say if something breaks.
+2426|No list and no draw. Take what you need and leave the rest for others.
+2427|on the list
+2428|left
+2429|each
+2430|You took a role at this hand-out: tick people off as they receive one.
+2431|Leave this list
+2432|I’d like one
+2433|You stay on the list until you receive one. The draw is seeded from every entry, so any member’s app works it out the same way and nobody can pick the winners.
+2434|You stay on the list until you receive one at a hand-out.
+2435|How much did you take?
+2436|How much did {name} take?
+2437|Leave the list?
+2438|You’ll lose your place. You can join again later, at the back of the list.
+2439|Leave the list
+2440|Say it didn’t happen?
+2441|Dispute
+@features/projects/distribution/ProducedAddDock
+2442|Add what was made
+@features/projects/distribution/ProducedFact
+2443|You’re on the list
+2444|Take what you need
+2445#{n} more item||{n} more items
+@features/projects/distribution/ShareQueue
+2446|disputed
+2447|brought it back
+2448|borrowing {n}
+2449|took {n}
+2450|received
+2451|missed out last time · first
+2452|arrived later · if any left
+2453|waiting
+2454|gets {n}
+2455|gets one
+2456|Took it back
+2457|Undo
+2458|Withdraw dispute
+2459|and {n} more
+@features/projects/distribution/ShareYou
+2460|You took {n}. Join the list again for the next hand-out.
+2461|You received one. Join the list again for the next.
+2462|That tick is disputed, so you stay on the list.
+2463|The draw is when the hand-out starts. Everyone on the list by then is in it.
+2464|There’s one for you at this hand-out.
+2465|You joined after the start: you get some if any is left.
+2466|You joined after the start: {n} up for grabs.
+2467|You joined after the start. Nothing spare yet.
+2468|Not this time. You stay on the list for the next hand-out.
+2469|You’re number {n} on the list.
+2470|I received one
+@features/projects/distribution/StockCard
+2471|Incoming
+2472|{n} on the way
+2473|How it’s shared here
+2474|It arrived
+2475|This project’s distribution plan needs a method other than delivery to take it in.
+2476|Deliveries stay here until members vote that it arrived, so both projects can see what’s missing. Then it joins this project’s stock, shared the way you picked.
+2477|Produced
+2478|Next hand-out {when}
+2479|Next hand-out not planned
+2480|Nothing produced yet. Add what was made from the + menu; members confirm it.
+2481|{item} is past its use-by date.
+2482|Is it still good? A member checks it.
+2483|Still good
+2484|Mark as gone off
+2485|Each batch is its own item. Tap one to see its list.
+@features/projects/distribution/StockRow
+2486|⚑ Past use-by
+2487|On the way
+2488|Gone off
+2489|All given out
+2490|On the list
+@features/projects/distribution/TakeDialog
+2491|Up to {n} left for them.
+@features/projects/feed/FeedFilterBar
+2492|Feed filters
+2493|Show in {place}
+@features/projects/feed/FeedFilterSheet
+2494|Filter public feed
+2495|Order
+2496|Sort public feed by
+2497|Public feed time window
+2498|Show results
+@features/projects/feed/FeedHeader
+2499|Region
+2500|Following only
+2501|Following + popular
+2502|Choose public feed scope
+2503|Near
+2504|Choose a place to see what is near it
+2505|Choose personal audience
+@features/projects/feed/HomeFeedEmpty
+2506|The feed didn't load
+2507|Choose a place or use your location to see what's near.
+2508|Nothing matches these filters
+2509|Try a longer time or another type.
+2510|Clear filters
+2511|No results for “{query}”
+2512|Check the spelling or try fewer words.
+2513|Your Home is quiet
+2514|Join channels or follow people to fill it.
+2515|Find channels
+2516|Nothing near here yet
+2517|Try a wider distance, or start something nearby.
+2518|Change distance
+2519|Start a project, event or thread and it shows up here.
+2520|Start a thread
+@features/projects/feed/ProfileFeed
+2521|Public only
+2522|Show on {name}'s profile
+2523|Show on this profile
+2524|Newest
+2525|Top
+2526|Oldest
+2527|When {name} comments, it shows here.
+2528|When {name} posts or starts something, it shows here.
+2529|When they comment, it shows here.
+2530|When they post or start something, it shows here.
+2531|posts or projects
+2532|posts
+2533|comments
+2534|projects
+2535|No {noun} yet
+2536|What you share shows up here.
+2537|Profile filters
+2538|This profile didn't load
+2539|Nothing in this time
+2540|Try a longer time.
+2541|Show all time
+2542|Sort
+2543|Sort profile feed
+2544|Profile time window
+2545|Who can see
+@features/projects/feed/RegionControls
+2546|Searching
+2547|Clear place
+2548|Region radius
+2549|Nearest
+2550|Soonest
+2551|Include online events
+@features/projects/help/CreateHelpRequest
+2552|New request
+2553|A request asks people to take a role for a specific need, with a time and a place.
+2554|Publish request
+2555|e.g. Need a lift to the station
+2556|Describe the one-off help needed.
+2557|Where people should come, or that it happens online.
+2558|End time
+2559|{zone} time. Everyone sees it in their own.
+2560|None yet
+@features/projects/help/HelpRequestDetail
+2561|Request detail tabs
+2562|request
+2563|Asked by
+2564|Request chat
+@features/projects/help/HelpRolesDock
+2565|You helped
+2566|Past
+2567|Past · {date}
+2568|{n} of {total} filled
+2569|{n} needed
+2570|nobody yet
+2571|Share request
+@features/projects/help/HelpRolesStep
+2572|Role {n}
+2573|Role title
+2574|Role, e.g. Driver
+2575|Role details
+2576|What this person does
+2577|How many people
+2578|One fewer
+2579|People needed
+2580|One more
+2581|+ Add a role
+@features/projects/help/helpCreateState.ts
+2582|What do you need help with?
+2583|Where is it?
+2584|When do you need help?
+2585|Scope
+2586|Who do you need?
+2587|Choose physical or online
+2588|Add a location
+2589|Request title is required.
+2590|Description is required.
+2591|Choose a physical or online location before publishing.
+2592|Location is required.
+2593|When you need help is required.
+2594|An end time is required.
+2595|End time must be after the start time.
+2596|Choose at least one channel or community tag.
+2597|Add at least one role (for example, Driver).
+@features/projects/members/MembersPage
+2598|invited by you, {when}
+2599|invited by {name}, {when}
+2600|Make organiser
+2601|Members or invited
+2602|Waiting to join
+2603|Nobody is waiting: everyone invited has joined.
+2604|Organisers
+2605|Nobody else has joined yet.
+@features/projects/phases/ActivityPhase
+2606|Code
+2607|Software governance
+2608|Pull request tools appear here once a leading software plan is approved for this project.
+2609|No activities scheduled yet.
+2610|No session yet. Tap a marked day to add the next one.
+2611|No activity scheduled yet. Tap a marked plan day to add the first activity.
+@features/projects/phases/ClosedSummary
+2612|Closed
+2613|This event has finished
+2614|This project has finished
+2615|passed {yes} to {no}
+2616|people took part
+2617|decisions
+2618|updates
+2619|Where the work continues
+2620|Its new proposal
+2621|Converted
+2622|Start the new proposal
+2623|Past activity
+2624|Its activities and roles
+2625#{n} vote in History||{n} votes in History
+@features/projects/phases/JoinFirst
+2626|Join {name} first?
+2627|this project
+2628|Only members take roles. You can leave any time.
+2629|Join and take the role
+@features/projects/phases/PastSessions
+2630|Past sessions
+@features/projects/phases/PhaseChangeSection
+2631|Organizers decide; members are notified.
+2632|Members vote. Proposing counts as your Yes.
+2633|A phase vote is already open. Vote on it in Pending votes first.
+2634|Unlocks after this project gets a Support signal.
+2635|Close event
+2636|Ends the event and keeps its record.
+2637|Ends the work here. Members vote on it.
+2638|Members vote to move on. Proposing counts as your Yes.
+2639|Closes this and continues its work as a new proposal with the same title, place and tags. Members vote on it.
+2640|Go back and rework the plan.
+2641|Members vote to go back and rework the plans.
+2642|Replace repository
+2643|Members vote to move the project to a different repository.
+2644|Grant or revoke merge capability
+2645|Members vote on who can merge approved pull requests.
+2646|Advance unlocks after this project gets a Support signal.
+@features/projects/phases/PlanPhase
+2647|Add a plan
+2648|What kind of thing should this become?
+2649|Plan kind
+2650|No plans yet
+2651|Add a plan when you are ready to propose how this should work.
+2652|Add plan
+@features/projects/phases/ValuePhase
+2653|No values yet
+2654|Add the first value this phase should be judged against.
+2655|Add value proposal
+@features/projects/phases/activitiesState.ts
+2656|Service lead
+2657|Production
+2658|Operations
+2659|Distribution
+@features/projects/phases/takePartAdds.ts
+2660|Something that was made, ready to share. Members confirm it.
+2661|Propose a change to the code for members to vote on.
+@features/projects/qrcard/QrCardSheet
+2662|The card could not be drawn.
+2663|The card could not be saved. Try again.
+2664|Download a QR card
+2665|{format} for {title}
+2666|Drawing the card…
+2667|Format
+2668|Shape
+2669|Round
+2670|Square
+2671|Background
+2672|White
+2673|Download as SVG instead
+2674|Download {file}
+@features/projects/qrcard/cardParts.ts
+2675|Scan to see it and join
+@features/projects/qrcard/cardsPrint.ts
+2676|Support it, ask questions and help plan it. Free, and run by its members.
+@features/projects/qrcard/cardsSticker.ts
+2677|Scan to join
+@features/projects/qrcard/formats.ts
+2678|Square post
+2679|PNG · 1080 × 1080
+2680|Story
+2681|PNG · 1080 × 1920
+2682|Sticker
+2683|PDF · round or square
+2684|A6 flyer
+2685|PDF · four on A4
+2686|QR code only
+2687|PNG · or SVG
+2688|QR with title
+2689|PNG · for slides, menus
+2690|Could not make the image.
+@features/projects/requests/CollectiveRequests
+2691|Turn requests on or off, and change how people ask for this service.
+2692|Ask the members for something; whoever plans it starts a chat with you.
+@features/projects/requests/RequestComposer
+2693|Request service
+2694|Every member of the service sees your request; whoever plans it starts a chat with you.
+2695|Start from the selected available time and add the details.
+2696|Describe what you need so they can review the request and reply.
+2697|Request title
+2698|+ Add a preferred time (optional)
+2699|What do you need help with? (required)
+2700|What do you need, and what should they expect? (required)
+@features/projects/requests/RequestList
+2701|Not taking requests right now
+2702|Members can turn requests on in Request settings.
+2703|No requests yet
+2704|You haven’t asked yet
+2705|When someone asks this service for help, it shows here.
+2706|Plan request
+2707|Cancel request
+2708|Open conversation
+@features/projects/requests/RequestSettingsSheet
+2709|Each vote runs on its own and applies automatically once it reaches 66% approval and the required vote count.
+2710|These settings apply immediately because the project creator is the only person running this service.
+2711|Enable requests
+2712|Request mode
+2713|Scheduled slots only
+2714|Message requests only
+2715|Scheduled slots and message requests
+2716|Allow message requests when no slot is listed
+2717|Allow off-schedule requests
+2718|Scheduled slots start from listed times. Message requests let people write in without choosing a listed slot.
+2719|Off-schedule requests can ask for a time that is not already listed.
+2720|Choose a different request setup before adding a reason or starting a vote.
+2721|Explain why the request flow should change right now.
+2722|Choose a different request setup to unlock the reason field.
+2723|Start vote
+2724|Save settings
+@features/projects/requests/serviceRequestsState.ts
+2725|Add a title and details before sending the request.
+2726|Add both a start and a finish time, or neither.
+@features/projects/scopes/CommunityInvitePanel
+2727|Copy the value manually from the field below.
+2728|Invite link
+2729|Invite link: {name}
+2730|Invite link copied.
+2731|Invite code
+2732|Invite code: {name}
+2733|Invite code copied.
+2734|Invite by username
+2735|Search by username and send a direct invite.
+2736|Join with invite
+2737|Paste an invite link or invite code from a community member.
+2738|Invite code or link for {name}
+2739|Paste invite link or invite code
+@features/projects/scopes/CreateScope
+2740|Channel name
+2741|Community name
+2742|Channel handle
+2743|Community handle
+2744|Create channel
+2745|Create community
+2746|A channel is a topic surface. It gathers related threads and project activity without defining who belongs together.
+2747|A community is a social space that connects people to projects and discussion, without forcing every topic into one channel.
+2748|Lowercase, with dashes. This is its address.
+2749|Its address:
+2750|Openness
+2751|Who decides
+2752|Collaborative: all members vote on changes
+2753|Organizer controlled: you and organizers you choose
+2754|Organizers edit settings and remove members directly. This stays as it is.
+2755|Members vote on the description, picture and cover, and on removing members. This stays as it is.
+@features/projects/scopes/ScopeDecisionCard
+2756|Proposed
+2757|{yes} yes · {no} no · {needed} votes needed, {percent}% yes · by {name}
+@features/projects/scopes/ScopeHeader
+2758|organizers decide
+2759|The whole network
+2760|Nobody active in the last 7 days
+2761|{n} active in the last 7 days
+2762|Join {name} with invite

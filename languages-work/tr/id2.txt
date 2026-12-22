@@ -1,0 +1,460 @@
+460|Satu tanggal
+461|Satu hari, dengan waktu mulai dan selesai.
+462|Rentang tanggal
+463|Beberapa hari berturut-turut, seperti festival.
+464|Tanggal
+465|Tanggal mulai
+466|Tanggal selesai
+467|Waktu mulai
+468|Waktu selesai
+469|Waktu dalam zona {zone}.
+470|Langkah
+471|Tambah orang
+472|Undang orang
+473|Tidak ada orang yang cocok.
+474|Diundang
+475|Penyelenggara
+476|Hapus {name}
+477|Penyelenggara bisa mengundang orang dan merencanakan kegiatan bersamamu.
+478|Orang di sekitar menemukannya di peta.
+479|Tidak akan tampil di peta.
+480|Belum
+481|Tambahkan tempat nanti. Sampai saat itu, ini belum ada di peta.
+482|Pilihan lokasi
+483|Di peta, di tempat yang kamu pilih.
+484|Bagaimana kalian bertemu?
+485|Di hari tetap
+486|Ditampilkan sebagai petunjuk; anggota tetap menambahkan setiap sesi
+487|Kapan pun anggota menentukannya
+488|Tidak ada waktu tetap; sesi masuk ke kalender
+489|Hari
+490|Dari
+491|Sampai
+492|Audiens terpilih
+493|Kebijakan pakai langsung
+494|Hanya untuk dipakai langsung: tidak ada yang dijual di sini
+495|Hanya untuk dipakai langsung
+496|(wajib)
+498|Tambah komentar
+499|Kirim komentar
+500|Masuk untuk berkomentar.
+501|Tambah foto
+502|Edit komentar
+503|Hapus komentar
+504|Dihapus
+505|Tampilkan komentar ini dan balasannya
+506|Sembunyikan komentar ini dan balasannya
+507|Komentar dihapus
+508|Masuk untuk membalas.
+509|Foto {n}
+510|Hapus foto {n}
+511|Mengedit komentarmu
+512|Edit komentarmu
+513|Kirim balasan
+514|1 komentar dari orang yang kamu blokir
+515|Kamu sudah melihat semuanya
+516|Buka {kind}: {title}
+517|Bug
+518|Saran
+519|Tambah masukan
+520|Jenis masukan
+521|Judul
+522|Ringkas bug atau saranmu
+523|Deskripsi
+524|Jelaskan apa yang terjadi, apa yang kamu harapkan, atau bagaimana platform ini bisa jadi lebih baik.
+525|Batal
+526|Mengirim…
+527|Kirim masukan
+528|{support} dukung · {oppose} tolak
+529|Tambah
+530|{yes} ya, {no} tidak
+531|Lolos
+532|Gagal
+533|Tinjau rencana ini
+534|Tidak lolos
+535|Tidak ada yang perlu dipilih saat ini.
+536|Sudah diputuskan
+537|Memuat riwayat…
+538|Belum ada keputusan.
+539|Tahap
+540|Ubah tahap
+541|Sekarang di
+542|Tambahkan alasan sebelum memulai pemungutan suara.
+543|Ke mana ini selanjutnya?
+544|Perpindahan tahap
+545|Alasan, ditampilkan ke anggota bersama pemungutan suara
+546|Jelaskan kenapa perubahan tahap ini perlu dilakukan sekarang.
+547|Memproses...
+548|Mulai pemungutan suara
+549|selesai
+550|saat ini
+551|berikutnya
+552|Tahap
+553|Kamu memilih Ya
+554|Kamu memilih Tidak
+555|Tidak
+556|Ya
+557|Tinjauan komunitas menyatakan akun ini bot, jadi tidak bisa memberi suara.
+558|Siapa saja bisa memberi suara di proyek #platform
+559|Lokasi
+560|Tempat dibagikan
+561|Alasan
+562#Dibuka lagi: sebuah keberatan menambahkan {n} anggota yang terlewat dalam hitungan pertama.
+563#{n} anggota yang bergabung sebelum ini diusulkan tidak terhitung. Ajukan keberatan atas hitungannya di tab Partisipasi.
+564|Suara
+565|{n} dari {total} sudah memilih
+566|butuh {percent}%
+567|Bahasa
+568|Kata-kata milik aplikasi. Yang ditulis orang tetap seperti aslinya.
+569|Buka {title}
+570|Tidak bisa mencari saat ini.
+571|Tautkan proyek
+572|Proyek atau acara yang mana?
+573|Cari berdasarkan nama
+574|Cari proyek dan acara
+575|Mencari…
+576|Tidak ada proyek atau acara yang cocok.
+577|Hasil
+578|Ketik minimal dua huruf dari namanya.
+579|Kenapa perlu ditautkan?
+580|Menautkan dengan
+581|Kenapa ini ditautkan?
+582|Pekerjaan bersama, perawatan lanjutan, acara terkait, dan lain-lain.
+583|Anggota keduanya memberi suara.
+584|Usulkan tautan
+585|Pemungutan suara terbuka
+586|Belum ada pemungutan suara.
+587|Setujui
+588|Akhiri tautan dengan {title}
+589|Tautkan dengan {title}
+590|{n} dari {total}
+591|Belum diterima
+592|Diusulkan oleh {name}
+593|Proyek ini
+594|Setiap pihak butuh {percent}% anggotanya.
+595|Tautan lama
+596|Tertaut
+597|Belum tertaut dengan apa pun.
+598|ditautkan {date}
+599|Pemungutan suara untuk mengakhiri tautan ini sedang terbuka
+600|Hapus tautan
+601|Pertahankan tautan
+602|Akhiri tautan ini
+603|Tidak bisa terhubung saat ini
+604|Periksa koneksi internetmu. Kami akan terus mencoba di latar belakang.
+605|Masuk lagi
+606|Memuat
+607|Social Production
+608|Masih menghubungkan. Di jaringan lambat, ini bisa makan waktu semenit.
+609|Belum ditentukan
+610|Tempat
+611|Pakai “{name}” sebagai nama tempat
+612|Lokasi akan ditentukan nanti.
+613|Pindahkan pin di peta
+614|Tempatkan di peta
+615|Titik yang disematkan
+616|Geser peta sampai pin berada di titiknya.
+617|Lokasiku
+618|Lokasimu tidak ditemukan. Periksa akses lokasi, atau geser sendiri petanya.
+619|Mencari titik ini…
+620|Titik di bawah pin
+621|Pakai titik ini
+622|Tatap muka
+623|Jenis lokasi
+624|Saran lokasi
+625|Jarak
+626|Jarak lain
+627|Jarak lain dalam km
+628|km
+629|Radius pencarian
+630|Seluruh dunia
+631|Selesai
+632|Disematkan
+633|Dibisukan
+634|Ketik nama pengguna
+635|Ganti foto
+636|dan
+637|{name} bergabung ke grup.
+638|Tidak bisa menambahkan mereka.
+639|Menyimpan foto…
+640|Foto grup diperbarui.
+641|Tidak bisa menyimpannya.
+642|{name} sekarang ikut mengelola grup.
+643|{name} tidak lagi mengelolanya.
+644|Tidak bisa mengubahnya.
+645|Nama grup diperbarui.
+646|Tidak bisa mengganti namanya.
+647|Kamu keluar dari grup.
+648|Tidak bisa keluar.
+649|Edit grup
+650|Info grup
+651|Nama grup
+652|dikelola oleh {name}
+653|Anggota
+654|pengelola
+655|{name} dikeluarkan dari grup.
+656|Tidak bisa mengeluarkannya.
+657|Ketuk lagi untuk keluar
+658|Keluar dari grup
+659| (kamu)
+660|Pengelola
+661|Opsi lain untuk {name}
+662|Berhenti mengelola
+663|Jadikan pengelola
+664|Keluarkan dari grup
+665|Pesan yang disematkan
+666|Pesan yang disematkan
+667|Foto atau file
+668|Lepas sematan {title}
+669|Lepas sematan pesan
+670|Spam
+671|Iklan, penipuan, hal yang sama diposting berulang kali, atau akun yang dijalankan bot.
+672|Bahaya serius
+673|Ancaman, pelecehan, kebencian, menyebarkan data pribadi seseorang, atau apa pun yang membahayakan orang.
+674|Laporan terkirim
+675|Laporkan {item}
+676|Terima kasih, sedang ditinjau
+677|Sekarang anggota meninjaunya. Kalau mereka setuju, ini disembunyikan untuk semua orang dan pembuatnya diberi tahu alasannya. Sampai saat itu, ada label “Sedang ditinjau” di sini.
+678|Alasan
+679|Kenapa kamu melaporkannya?
+680|Apa yang salah?
+681|Tulis apa yang kamu lihat...
+682|Kirim laporan
+683|Masuk untuk melaporkan {item} ini.
+684|Salin tautan
+685|Lihat laporan: {item}
+686|Opsi
+687|Tidak bisa menyalin tautan
+688|Tidak ada pesan tambahan.
+689|Tidak ada kabar dari komputer yang selalu menyala minggu ini
+690|Aman selama seed menyala
+691|Dijaga oleh {n} komputer yang selalu menyala
+692|Data jaringan
+693|1 komputer yang selalu menyala menyimpan semuanya
+694|{n} komputer yang selalu menyala menyimpan semuanya
+695|Komputer yang selalu menyala, milik orang berbeda
+696|seed dihitung satu
+697|Server bootstrap dan relay
+698|membantu perangkat baru saling menemukan
+699|Akun browser di seed
+700|akan pindah begitu mereka memasang aplikasi
+701|seed yang selalu menyala
+702|desktop yang selalu menyala dan menyimpan semuanya
+703|desktop yang kadang menyala
+704|akun browser yang disimpan seed
+705|Lebih banyak komputer yang selalu menyala
+706|“Selalu menyala” berarti komputer itu menjawab hampir setiap jam selama 7 hari terakhir. Dengan {goal}, yang dijalankan orang berbeda, data tetap tersedia walau sebagian mati.
+707|{n} dari {need}
+708|komputer yang selalu menyala
+709|Nanti · tidak buru-buru
+710|Berjalan tanpa seed
+711|Seed akan tetap menyala untuk waktu yang lama. Aplikasi sudah bisa berjalan tanpanya; ini menunjukkan seberapa dekat jaringan untuk tidak lagi membutuhkannya.
+712|Salinan
+713|Setiap komputer yang menyimpan semuanya kini memegang satu bagian, dengan ukuran yang membuat setiap data punya 20+ salinan. Ruang dan obrolan privat hanya ada di perangkat anggotanya.
+714|Untuk saat ini, setiap komputer yang menyimpan semuanya memegang salinan utuh. Begitu ada sekitar {n}, masing-masing cukup memegang satu bagian. Ruang dan obrolan privat hanya ada di perangkat anggotanya.
+715|Server yang bisa dijangkau orang
+716|sebuah desktop
+717|Sejauh ini baru ada server bawaan. Desktop bisa menjalankannya dari tab Bantuan.
+718|Konfirmasi
+719|Pertahankan
+720|Usulkan Edit
+721|Berubah
+722|Langsung berlaku begitu kamu simpan.
+723|Anggota memberi suara, dan usulanmu dihitung sebagai Ya darimu. Selama anggota yang aktif masih sedikit, Ya darimu saja bisa cukup, dan perubahannya langsung berlaku.
+724|Sesuaikan gambar
+725|Sesuaikan sampul
+726|Sesuaikan foto
+727|Geser untuk memindahkan · cubit untuk memperbesar
+728|Zoom
+729|Pilih yang lain
+730|Belum ada orang.
+731|Cari orang
+732|Tidak ada yang cocok.
+733|Tampilkan detail foto
+734|Sembunyikan detail foto
+735|Tutup foto
+736|Foto sebelumnya
+737|Foto berikutnya
+738|Kanal & komunitas
+739|Cari kanal dan komunitas
+740|Tidak ada kanal atau komunitas yang ditandai.
+741|Bagikan lewat…
+742|Kutip dalam postingan
+743|Kirim
+744|Mereka menerimanya sebagai pesan dan notifikasi.
+745|Kirim ke
+746|Orang
+747|Tidak ada yang cocok dengan “{query}”.
+748|{label} ke {n}
+749|Ada kabar apa?
+750|Kabar
+751|Dua belas sepeda selesai diperbaiki hari Sabtu…
+752|Anggota memberi suara sebelum ini tampil.
+753|Kirim ke pemungutan suara
+754|Browser ini tidak bisa memotong gambar.
+755|Tidak bisa memotong gambar.
+756|Dijeda: tinjauan bot oleh komunitas menyatakan akun ini bot. Akun ini hanya bisa membaca.
+757|Dijeda
+758|Lihat foto sampul: {name}
+759|Ganti foto sampul
+760|Lihat foto profil: {name}
+761|Ganti foto profil
+762|Foto sampul: {name}
+763|Foto profil: {name}
+764|Browser ini tidak bisa mengubah ukuran gambar.
+765|Gambar itu masih terlalu besar walau sudah dikecilkan. Coba yang lain.
+766|Dinonaktifkan
+767|Anggota penuh
+768|Anggota baru
+769|Akun ini sudah dinonaktifkan. Postingan dan suara lamanya tetap ada.
+770|Bisa menjamin orang dan menandai bot.
+771|Dijeda setelah tinjauan bot.
+772|{n} dari 2 jaminan; setelah itu bisa menjamin orang dan menandai bot.
+773|Foto
+774|(opsional, maksimal {n})
+775|Tambahkan maksimal {n} foto.
+776|Nilai
+777|Rata-rata {n}
+778|Lisensi
+779|Menerima permintaan
+780|Penerima
+781|Cara menjawab dukungan
+782|Repositori
+783|Sama dengan rencana produksi
+784|Tidak ada di peta.
+785|Rencana
+786|Jawabanmu
+787|Jawaban orang lain tampil setelah kamu menjawab.
+788|Anggota {avg} · {n} menjawab
+789|Belum menerima permintaan
+790|Cara membagikannya
+791|Permintaan
+792|Dukungan yang dijawab
+793|Anggota menilainya berdasarkan kriteria rencana dan nilai-nilai proyek. Usulanmu dihitung sebagai Ya darimu.
+794|Jawab
+795|Ketuk jawaban untuk mengubahnya.
+796|Apakah rencana ini memenuhi kebutuhan? Suaramu bersifat final.
+797|Tinjauanmu
+798|Pertanyaan {n} dari {total}
+799|Tinjau dan beri suara
+800|1 pertanyaan singkat
+801|{n} pertanyaan singkat
+802|Langkah baru
+803|Ketuk untuk menambahkan apa yang terjadi
+804|Geser untuk mengubah urutan
+805|Panen Jumat
+806|Apa yang terjadi
+807|Apa yang terjadi di langkah ini?
+808|Naikkan
+809|Turunkan
+810|Tambah langkah
+811|rencana pertemuan
+812|kolom yang wajib diisi
+813|Usulkan rencana
+814|Rencana tidak bisa dikirim
+815|Dibuat, ditanam, atau dikerjakan langsung di tempat.
+816|Kode di repositori publik, dengan lisensi AGPL v3.
+817|Bagi-bagi sayur Sabtu
+818|Siapa yang dijangkau, seberapa sering, dan bagaimana caranya.
+819|Jenis rencana
+820|URL repositori
+821|Siapa yang menerima hasil proyek ini?
+822|Anggota bisa mengaktifkannya nanti.
+823|Sinyal dukungan saat ini
+824|dukung
+825|tolak
+826|dukungan
+827|Mencukupi 3 orang yang meminta, setiap minggu.
+828|Persetujuan butuh {n} dari {members} memberi suara, dan minimal 66% Ya.
+829|Cara distribusi
+830|Giliran menentukan kalau seri
+831|Yang tidak kebagian di pembagian terakhir diundi lebih dulu.
+832|Jangan centang apa pun kalau hasilnya cukup dipublikasikan, atau sudah dijelaskan di deskripsi. Masih perlu dibahas: berdasarkan kebutuhan, dan pesanan rutin. Tidak ada yang diberi harga atau dihitung dari jam kerja.
+833|Dibersihkan
+834|Pulihkan semua
+835|Pulihkan
+836|Filter riwayat
+837|Semua
+838|Kegiatan
+839|Bantuan
+840|Tidak ada riwayat yang cocok dengan filter ini.
+841|{n} dari {m} suara
+842|Pertemuan
+843|Usulan
+844|Layanan
+845|Layanan Perorangan
+846|Tidak terpenuhi
+847|Diterima
+848|Ditolak
+849|Dibatalkan
+850|Menunggu
+851|Direncanakan untuk {when}
+852|Direncanakan
+853|Tidak ada waktu yang diminta
+854|Diminta oleh {name}
+855|Alasan: {reason}
+856|Tampilkan yang ada dalam jarak
+857|Atau ketik jaraknya
+858|Jarak dalam km
+859|Belum ada tempat yang cocok.
+860|Pakai lokasiku
+861|Tanya perangkat ini sekali
+862|Aktif
+863|Nonaktif
+864|Masuk untuk membuat
+865|Tutup menu buat
+866|Buat
+867|Konten
+868|Ruang
+869|Cari kanal dan komunitas
+870|Kanal
+871|Gabung ke kanal supaya tampil di sini.
+872|Komunitas
+873|Undangan
+874|Gabung ke komunitas supaya tampil di sini.
+875|Jelajahi
+876|Masukan
+877|Navigasi utama seluler
+878|Daftar
+879|Lainnya
+880|Sistem
+881|Terang
+882|Gelap
+883|Tutup menu
+884|Menu lainnya
+885|Pengaturan
+886|Masuk / Daftar
+887|Jaringan
+888|Tentang
+889|Tema
+890|Proyek, acara, postingan, dan permintaan dibuat oleh anggota. Membuat akun cuma butuh semenit dan tidak perlu email.
+891|Daftar atau masuk
+892|Beranda Social Production
+893|Buka jaringan
+894|Jaringan
+895|Buka peta
+896|Peta
+897|Buka aktivitas
+898|Cari
+899|Utama
+900|Beranda
+901|Notifikasi
+902|Pesan
+903|Alat
+904|Tambah nilai
+905|Apa yang ingin dicapai?
+906|Tambahkan nilai, misalnya: memanfaatkan ruang yang tidak terpakai
+907|Seberapa penting ini buatmu?
+908|Tidak perlu
+909|Wajib
+910|{from} sampai {to}. Ketuk angka dari 1 sampai 10.
+911|Kamu: {n}
+912|Beri nilai
+913|Tentang {title}
+914|Rata-rata komunitas: {average}/10
+915|Belum ada penilaian komunitas
+916|Semua orang
+917|Ditambahkan oleh
+918|Keluar
+919|Berakhir
+920|kurang {n} lagi

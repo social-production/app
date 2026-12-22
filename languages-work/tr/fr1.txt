@@ -1,0 +1,460 @@
+0|Retour
+1|Copier ma clé
+2|Copié !
+3|Détails
+4|Participation
+5|Participer
+6|Communs
+7|Chat
+8|Liens
+9|Historique
+10|{n} en attente de votre vote
+11|{n} parrainages sur {total}
+12#{n} appareil||{n} appareils
+13|Sans nom
+14|Ajouter
+15|Vous êtes contre, {percent} de soutien. Changer
+16|Vous êtes pour, {percent} de soutien. Changer
+17|{percent} de soutien. Se dire pour ou contre
+18|Changer votre position
+19|Votre compte est fermé définitivement : personne, pas même vous, ne peut plus s’y connecter ni publier en votre nom.
+20|Votre nom apparaît comme « désactivé » et vous quittez tous les espaces et toutes les conversations.
+21|Cet appareil oublie vos clés et vos conversations privées.
+22|Le nœud de départ garde pendant {n} jours les clés et les conversations privées qu’il conserve pour vous, puis les supprime définitivement.
+23|Les publications, commentaires et votes publics et les espaces que vous avez créés, sous votre ancien nom. D’autres personnes en ont des copies sur leurs appareils, et les espaces dépendent des votes.
+24|Les messages que vous avez envoyés restent chez les personnes qui les ont reçus.
+25|Disparaît
+26|Reste
+27|Juste besoin d’une pause ? Déconnectez-vous plutôt ; vos 24 mots font tout revenir.
+28|À récupérer
+29|Vous êtes n° {n} sur la liste
+30|En demander un
+31|Lun
+32|Mar
+33|Mer
+34|Jeu
+35|Ven
+36|Sam
+37|Dim
+38|Semaine précédente
+39|Mois précédent
+40|Les heures sont affichées dans votre fuseau horaire d’affichage
+41|Afficher une semaine
+42|Afficher tout le mois
+43|Semaine suivante
+44|Mois suivant
+45#{n} activité||{n} activités
+46|Activité
+47|Une séance, un créneau ou une tâche où l’on peut s’inscrire.
+48|Ajouter une activité
+49|Jusqu’au {date}
+50|Lieu à confirmer
+51|Rejoindre
+52|Voir sur la carte
+53|Rejoindre la réunion
+54|Copier un lien vers cette activité
+55|Lien copié
+56|Partager l’activité
+57|Pas encore de notes
+58|Réalisée
+59|Non réalisée
+60|À la demande de : {name}
+61|Terminée {when}
+62|Votre suivi
+63|Demande de
+64|Participant·es
+65|Communauté
+66|À la demande de :
+67|Participant·es :
+68#{n} note||{n} notes
+69|Masquer les commentaires
+70|Voir les commentaires ({n})
+71|Participant·e
+72|Modifier
+73|Nom
+74|Quand
+75|Où
+76|Fait partie de
+77|Qui
+78|Note pour les personnes qui viennent (facultatif)
+79|Que doit-il se passer pendant cette activité ?
+80|Rôles
+81|Proposé
+82|Refuser
+83|Chercher un nom d’utilisateur
+84|Verrouillé
+85|Complet
+86|Proposer
+87|Titre de l’activité
+88|Début
+89|Fin
+90|Le lieu habituel
+91|Ailleurs
+92|Sur place
+93|Chercher un lieu
+94|En ligne
+95|Ajouter un lien de réunion
+96|Lien de réunion
+97|Étape du plan
+98|Nouvelle séance
+99|Nouvelle activité
+100|Création…
+101|Créer la séance
+102|Créer l’activité
+103|Suivant
+104|Restez dans les horaires du plan ce jour-là.
+105|Une séance sur une étape de distribution est une distribution : ses rôles la font tourner, et les personnes inscrites sur les listes récupèrent ce qui est en stock à ce moment-là.
+106|Laissez Participant·es pour une séance ouverte à tout le monde.
+107|Votre note : {n} étoiles sur 5
+108|Suppression…
+109|Supprimer la note
+110|Les notes sont distinctes de la confirmation de réalisation.
+111|Notez cette activité de 1 à 5 étoiles
+112|Commentaire facultatif
+113|Enregistrement…
+114|Enregistrer la note
+115|Rôle
+116|Par exemple : accueil
+117|Retirer
+118|Il faut
+119|Moins de personnes
+120|Plus de personnes
+121|Jusqu’à
+122|Baisser le maximum
+123|Illimité
+124|Augmenter le maximum
+125|Demandé à
+126|Effacer
+127|Demander à quelqu’un (facultatif)
+128|Ajouter un rôle
+129|Ce qu’il vous faut
+130|Filtrer ses communs
+131|Chargement de ses communs…
+132|Rien ne peut encore être demandé ici.
+133|Combien : {name}
+134|Objet
+135|Quantité
+136|Stockage
+137|En usage
+138|De quoi avez-vous besoin ?
+139|Une échelle, une remorque, une salle…
+140|Recherche dans les communs du réseau…
+141|Rien ne correspond encore sur le réseau.
+142|Afficher mon nom d’utilisateur
+143|Désactivé : vous apparaissez comme « don privé ». Seul l’organisme ({body}) peut voir que c’est vous, pour les remboursements.
+144|En faire une publication
+145|Vos abonné·es voient la cagnotte et peuvent donner aussi.
+146|Votre publication
+147|Payer {amount} à {body}
+148|{body} n’a pas encore ajouté ses informations de paiement. Demandez à ses responsables des achats comment payer.
+149|Virement bancaire
+150|Référence
+151|Copié
+152|Copier
+153|Indiquez-la dans votre paiement pour que les responsables des achats de {body} puissent l’identifier et que la barre avance.
+154|C’est payé ? Votre code est {code}. Les responsables des achats de l’organisme l’associent à votre paiement et l’enregistrent, puis la barre avance.
+155|Participez pour {title} !
+156|Cagnotte · {space}
+157|Cagnotte
+158|Consommé
+159|Prêté puis rendu
+160|confié à {body}
+161|se termine le {date}
+162|l’organisme détenteur
+163|carte
+164|sa page de paiement
+165|virement bancaire
+166|Payez par {ways} à l’étape suivante
+167|Comment payer, à l’étape suivante
+168|Impossible d’en faire une publication.
+169|Faire un don
+170|Récolté
+171|Votre don
+172|sur {total}
+173|avec le vôtre : {n}
+174|encore {n}
+175|Montant
+176|Autre montant
+177|Il ne reste que {left} à récolter, votre don est donc de {left}.
+178|L’organisme détenteur
+179|Où va votre argent
+180|Directement sur le compte bancaire de {body} (par carte via Stripe, ou par virement), jamais au réseau. Votre don compte dans la barre une fois confirmé. Si la cagnotte n’aboutit pas pour le {date}, vous récupérez tout. L’argent ne peut servir qu’à ceci : {title}.
+181|Directement sur le compte bancaire de {body} via Stripe, jamais au réseau. Votre don compte dans la barre une fois confirmé par Stripe. Si la cagnotte n’aboutit pas pour le {date}, vous récupérez tout. L’argent ne peut servir qu’à ceci : {title}.
+182|Directement sur le compte de {body}, jamais au réseau. Votre don compte dans la barre une fois enregistré par ses responsables des achats. Si la cagnotte n’aboutit pas pour le {date}, vous récupérez tout. L’argent ne peut servir qu’à ceci : {title}.
+183|Chargement…
+184|Donner {amount}
+185|Étape
+186|Prêter
+187|Enregistrer un paiement ou un remboursement
+188|Enregistrer un paiement
+189|L’acheminement
+190|Une fois la demande adoptée, demandez un service de livraison depuis sa page Services.
+191|Ensuite, vous lancez une cagnotte pour la livraison, afin que chacun puisse participer.
+192|Un membre
+193|photo
+194|Photo de la remise
+195|{n} % de soutien
+196|{n} votes
+197|{n} votes sur {q} · il faut 66 %
+198|Votre vote sur {name}
+199|Pour
+200|Contre
+201|Type
+202|Géré par
+203|Détenteur légal
+204|Détenteur gelé
+205|Toujours pas rendu après la date de retour
+206|{name} : à rendre le {date} ({days} jours de retard)
+207|Un bien des communs
+208|Vous pouvez quand même demander. Les personnes qui prêtent le verront au moment de voter.
+209|Comment lui verser de l’argent
+210|Ajoutez ceux que vous avez. La page de don les affiche tous, et l’argent va directement sur votre propre compte.
+211|Lien de paiement Stripe
+212|Dans Stripe : Payment Links › New › « Let customers choose what to pay ».
+213|Lien PayPal
+214|Autre page de paiement
+215|Coordonnées bancaires
+216|Titulaire, BSB et numéro de compte (ou IBAN)
+217|consommé
+218|prêt
+219|pour une personne
+220|{n} objet(s) en retard ailleurs : un signalement, pas un blocage
+221|Remise
+222|Vote
+223|{n} j
+224|Remis
+225|Accepté
+226|Approuvé
+227|Soutien insuffisant
+228|Vote du réseau
+229|Gelé
+230|Organisme détenteur approuvé
+231|Retirer votre candidature ?
+232|Vous quitterez la liste des candidatures. Vous pourrez vous proposer à nouveau plus tard.
+233|Retirer
+234|Quitter la modération ?
+235|Vous quitterez l’équipe tout de suite. Pour revenir, proposez-vous à nouveau.
+236|Quitter
+237|Personne n’a été actif ces 7 derniers jours, vous aurez donc votre siège tout de suite. Dès que des gens seront actifs, votre siège aura besoin de leurs votes. L’équipe de modération fusionne les changements approuvés sur les projets logiciels de la plateforme.
+238#Vous apparaîtrez dans la liste des candidatures. Quand {n} personne aura voté avec au moins 66 % de oui, vous aurez votre siège et pourrez fusionner les changements approuvés sur les projets logiciels de la plateforme.||Vous apparaîtrez dans la liste des candidatures. Quand {n} personnes auront voté avec au moins 66 % de oui, vous aurez votre siège et pourrez fusionner les changements approuvés sur les projets logiciels de la plateforme.
+239|Vous proposer à la modération ?
+240|Vous pouvez quitter ce rôle à tout moment.
+241|Me proposer
+242|En cours…
+243|Tout le monde peut se proposer.
+244|Les membres votent
+245|Chaque membre à part entière peut voter oui ou non pour chaque personne, et changer son vote à tout moment.
+246|Un siège
+247|Assez de votes (selon le nombre de personnes actives ces 7 derniers jours) et au moins 66 % de oui. Si personne n’a été actif ces 7 derniers jours, une personne qui se propose obtient son siège tout de suite.
+248|Une semaine de sursis
+249|Si les votes ne suffisent plus mais restent majoritairement des oui, un siège dure encore une semaine avant d’être perdu.
+250|Ce que fait la modération
+251|Fusionner les changements que les membres ont approuvés sur les projets logiciels de la plateforme. Rien d’autre : l’équipe ne décide pas seule et ne peut rien bloquer.
+252|Comment fonctionne la modération
+253|Vous
+254|Fondateur·rice
+255|{yes} oui · {no} non
+256|Oui à {name} · {n}
+257|Non à {name} · {n}
+258|les personnes actives ces 7 derniers jours
+259#{n} personne active ces 7 derniers jours||les {n} personnes actives ces 7 derniers jours
+260|Voter sur #platform
+261|Un projet avec l’étiquette #platform change tout le réseau. Tout le monde peut donc voter sur ses plans, changements de phase, modifications et actualités, pas seulement ses membres. Personne n’est obligé de voter.
+262|Le nombre de votes nécessaires à une décision dépend de ce groupe : {sized}. Elle est adoptée avec 66 % de oui, comme tous les votes ici.
+263|L’équipe de modération s’occupe des signalements sur tout le réseau.
+264|{n} en poste
+265#{n} candidature||{n} candidatures
+266|les sièges libres sont pourvus tout de suite tant que personne ne vote
+267|il faut {n} votes et 66 % de oui pour un siège
+268|Proposez-vous et vous avez votre siège tout de suite.
+269|Tout le monde peut se proposer. Les premières personnes ont leur siège tout de suite.
+270|Proposez-vous ; il faut les votes de {n} personnes et 66 % de oui pour un siège.
+271|Tout le monde peut se proposer. Il faut les votes de {n} personnes et 66 % de oui pour un siège.
+272|Votre vote n’a pas été pris en compte. Réessayez.
+273|Candidature retirée. Vous pouvez vous proposer à nouveau quand vous voulez.
+274|Vous avez quitté la modération.
+275|Vous avez votre siège.
+276|Votre candidature est posée. Les membres peuvent voter dès maintenant.
+277|Ça n’a pas fonctionné. Réessayez.
+278|Modérateur·rices
+279|Plateforme
+280|Tout le réseau
+281|Comment ça marche
+282|Pas encore de modération
+283|En poste
+284|Candidatures
+285|Les sièges sont vérifiés chaque semaine. Dès que des gens votent, un siège a besoin de leurs votes et de 66 % de oui.
+286|Impossible de charger la liste de modération.
+287|Réessayer
+288|Tout le monde peut se proposer.
+289|Me proposer à la modération
+290|Toute la journée
+291|jusqu’à {time}
+292|Sélectionné
+293|En cours
+294|Terminé
+295|Ouvrir
+296|Ajouter au calendrier du téléphone
+297|Chargement de vos plans… La première fois, cela peut prendre une minute.
+298|Rien ce jour-là.
+299|Mois
+300|Aller à un mois
+301|Année précédente
+302|Année suivante
+303|Ce mois-ci
+304|Événements et rencontres
+305|Séances de projets
+306|Demandes d’aide
+307|Mes canaux et communautés
+308|Ce qui se passe près de moi
+309|L’afficher dans mon calendrier
+310|Jusqu’où
+311|Depuis {area}, votre zone.
+312|Depuis le centre de la carte. Indiquez votre zone dans les Réglages.
+313|{n} km
+314|Afficher
+315|Leurs publications datées, où qu’elles soient
+316|Réglages « Près de moi »
+317|Semaine
+318|Accepter
+319|Activer micro
+320|Couper micro
+321|Désactiver le haut-parleur
+322|Activer le haut-parleur
+323|Haut-parleur
+324|Terminer l’appel
+325|Raccrocher
+326|Fermer
+327|Afficher dans mon calendrier
+328|Voir sur la carte
+329|En réponse à
+330#{n} réponse||{n} réponses
+331|Répondre
+332|Partager
+333|Dernière actualité : {update}
+334#{n} commentaire||{n} commentaires
+335|Échec de la copie
+336#{n} membre||{n} membres
+337|Demande
+338#Voir {n} autre étiquette||Voir {n} autres étiquettes
+339|Voir l’image
+340|Ouvrir
+341|Signalé pour préjudice grave : contenu flouté jusqu’à ce que vous choisissiez de l’afficher.
+342|Masquer à nouveau
+343|Afficher
+344|Voir moins
+345|Voir plus
+346|financé, achat en cours
+347|{raised} sur {total}
+348|Besoin d’aide
+349|Compte
+350|Discussion
+351|Publication
+352|Événement
+353|Projet
+354|Accepter l’abonnement
+355|Marquer comme lu
+356|Voir la photo {n}
+357|Photo {n} sur {total}
+358#{n} autre photo||{n} autres photos
+359|Photo
+360|Ouvrir la publication
+361|Privé : seuls les membres et les personnes invitées voient ceci
+362|Privé
+363|Code source
+364|{support} pour · {oppose} contre · {percent} de soutien
+365|{support} pour · {oppose} contre · pas encore de signaux
+366|1 publication d’une personne que vous avez bloquée
+367|Voter pour
+368|Voter contre
+369|Étiquette
+370|Canal
+371|Ajouter une photo
+372|Ajouter un fichier
+373|Désépingler
+374|Épingler
+375|Voir le profil
+376|Voter pour retirer
+377|Voter pour garder
+378|Supprimer
+379|Signaler
+380|Envoi…
+381|Lu
+382|Distribué
+383|modifié
+384|Afficher le message d’origine
+385|Message
+386|Masqué car signalé pour préjudice grave : affichez-le pour le lire
+387|Voir {name}
+388|Modifier le message
+389|Annuler la modification
+390|Répondre à {name}
+391|Annuler la réponse
+392|Retirer la pièce jointe
+393|Ce compte est en lecture seule : un examen de la communauté a conclu que c’est un bot.
+394|Se connecter
+395|Enregistrer
+396|{name} a quitté le groupe.
+397|Supprimer ce message ?
+398|Il est supprimé pour tout le monde.
+399|commentaire
+400|Message d’une personne que vous avez bloquée
+401|Les vidéos ne sont pas encore prises en charge.
+402|Utilisez une photo JPEG, PNG ou WebP.
+403|Les photos ne doivent pas dépasser 10 Mo.
+404|Les fichiers ne doivent pas dépasser 10 Mo.
+405|Impossible de traiter l’image.
+406|Cette photo dépasse encore 1 Mo après réduction.
+407|Impossible de charger l’image.
+408|Impossible de lire le fichier image.
+409|Aujourd’hui
+410|Hier
+411|Appel vocal
+412|Appel refusé
+413|Appel manqué
+414|Pas de réponse
+415|{n} Ko
+416|{n} Mo
+417|Impossible de copier ce message
+418|Message supprimé
+419|Pas de fichiers ici
+420|Impossible de modifier le message
+421|Impossible de mettre à jour l’épingle
+422|Impossible de supprimer ce message
+423|Vous pouvez joindre jusqu’à {n} fichiers
+424|Voici à quoi cela ressemblera dans le fil.
+425|maintenant
+426|Sans titre
+427|Publication…
+428|Étape {n} sur {total}
+429|Pour continuer, ajoutez : {what}.
+430|Création…
+431|Continuer
+432|Abandonner ce brouillon ?
+433|Ce que vous avez écrit ici sera perdu.
+434|Continuer à écrire
+435|Abandonner
+436|Public
+437|Qui peut découvrir cet événement et y accéder.
+438|Communauté privée
+439|Seuls les membres d’une communauté privée peuvent le trouver dans les fils et sur la carte.
+440|Sur invitation
+441|Seules les personnes invitées et les organisateur·rices peuvent le trouver, y compris sur la carte.
+442|Contrôle
+443|Les événements publics restent collaboratifs.
+444|Mode actuel :
+445|Collaboratif
+446|. Les membres façonnent le plan par des signaux, des valeurs et des votes.
+447|Comment cet événement privé est géré.
+448|Communauté privée :
+449|Sur invitation (invitations : {n}).
+450|Public privé sélectionné.
+451|Même parcours que les événements publics : signaux → valeurs → plans → activité, mais au sein de ce public privé. Les membres peuvent proposer, voter et s’inscrire à des rôles.
+452|Géré par l’organisation
+453|Pas de signaux, de valeurs ni de votes sur les propositions. Fixez le plan d’avance et commencez en phase Activité. La personne qui crée l’événement et les coorganisateur·rices gèrent les changements ; les membres peuvent toujours rejoindre et s’inscrire à des rôles.
+454|Sélection actuelle :
+455|Les événements privés gérés par l’organisation n’ont pas de signaux, de valeurs ni de votes sur les propositions. Fixez le plan maintenant pour que l’événement puisse commencer en phase Activité. Les membres pourront toujours rejoindre et s’inscrire à des rôles une fois les activités créées.
+456|Titre du plan
+457|Description du plan
+458|C’est quand ?
+459|Horaires

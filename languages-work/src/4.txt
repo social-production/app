@@ -1,0 +1,513 @@
+@domain/planStages.ts
+1381#{n} stage||{n} stages
+@domain/plans.ts
+1382|production plan
+1383|distribution plan
+1384|operations plan
+1385|access plan
+1386|event plan
+1387|Standard
+1388|Software
+1389|Commons management
+1390|project
+1391|service
+1392|Standard {noun}
+1393|Software {noun}
+1394|Build or produce something new. Makes this a project.
+1395|a project
+1396|Operations plan
+1397|Run or maintain something in use. Makes this a service.
+1398|a service
+1399|Event plan
+1400|Happens on a set date or dates. Makes this a public event.
+1401|a public event
+1402|Meetup plan
+1403|Meets regularly or whenever; members add sessions. Makes this a meetup.
+1404|a meetup
+1405|makes this {kind}
+1406|Not really
+1407|Unsure
+1408|Mostly
+1409|Yes, fully
+1410|Clarity
+1411|Clear what and why?
+1412|Achievable
+1413|Realistically achievable?
+1414|Timing
+1415|Timing realistic?
+1416|Place appropriate and accessible?
+1417|Approach
+1418|Production approach appropriate?
+1419|Repository clear enough?
+1420|Access
+1421|Access and requests appropriate?
+1422|Shared value
+1423|How well does it satisfy "{value}"?
+1424|Not rated
+1425|Leading
+1426|Tied
+1427|{percent}% approved · {yes} yes · {no} no
+@domain/policy.ts
+1428|Activity here is for direct mutual use only. Do not charge fees, sell outputs, gate participation with money, or use this to earn income.
+1429|Projects and services on Social Production are for direct community use. Nothing produced or offered may be sold, and pooled costs cover materials only — not profit.
+1430|Events must stay free to join. Do not plan ticket sales, paid entry, or paid facilitation through this platform.
+1431|Help and service activity here is voluntary mutual aid. No payment is expected, accepted, or offered for the work.
+1432|Plans must describe work for direct use only. Do not plan to sell outputs, charge for access, or run paid facilitation.
+1433|AGPL v3 by default — keep the commons open
+1434|Software plans on Social Production use the GNU Affero General Public License v3. That keeps source open, requires improvements to flow back when the software is offered as a service, and blocks private capture of collectively produced code.
+1435|Derivative work stays open source instead of becoming proprietary.
+1436|Network/service use still requires publishing modifications (closes the GPL service loophole).
+1437|The output stays in the commons for direct use — not private commercial enclosure.
+@domain/privacy.ts
+1438|Hide profile activity from non-followers
+1439|Only followers see your projects, threads, events and posts on your profile.
+1440|Hide personal posts from non-followers
+1441|People who don’t follow you don’t see your posts.
+1442|Hide my public activity from others’ personal feeds
+1443|Your projects, threads and events stay out of your followers’ Home feeds.
+@domain/projectTypes.ts
+1444|Build or produce something new — e.g. construction, materials, tools, or software from scratch.
+1445|Maintain, update, or operate something already in use — e.g. keep software running, dinner service, shared care.
+1446|Personal service
+1447|One person offering time or skill through calendar slots and/or written requests.
+1448|Calendar booking
+1449|Show availability on the calendar and let people request a slot.
+1450|Direct requests
+1451|Let people send written requests without calendar booking.
+1452|Calendar + direct
+1453|Keep slot booking and allow standalone written requests.
+@domain/railKicker.ts
+1454|Action · merge needed
+1455|Vote · pull request
+1456|Vote · merge capability
+1457|Vote · repository
+1458|phase change
+1459|plan
+1460|update
+1461|edit
+1462|link
+1463|ending a link
+1464|pull request
+1465|pull request merge
+1466|merge capability
+1467|repository replacement
+1468|Service request
+1469|Meetup activity
+1470|Event activity
+1471|Project activity
+@domain/removedNotifications.ts
+1472|serious harm
+1473|spam
+1474|This project was removed after a {reason} report.
+@domain/requestNotifications.ts
+1475|Request {status}
+1476|Request not met
+@domain/requestRail.ts
+1477|Unknown requester
+@domain/scopes.ts
+1478|{label} is required
+1479|{label} cannot contain spaces
+1480|{label} must be 3–32 characters
+1481|Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators.
+1482|That channel name is reserved
+1483#{n} channel||{n} channels
+1484#{n} community||{n} communities
+1485|The channel for the whole network. Follow it to see platform-wide projects, events, and governance.
+@domain/search.ts
+1486|Profile
+1487|platform
+1488|community
+1489|event
+@domain/serviceRequests.ts
+1490|Not taking requests.
+1491|Calendar requests require a start and finish time
+1492|This service only accepts direct unscheduled requests
+1493|That time is outside the listed availability slots. Off-schedule requests are turned off.
+1494|Disabled
+1495|Calendar and direct
+1496|Direct only
+1497|Calendar only
+1498|Slot-bound only
+1499|Off-schedule allowed
+@domain/share.ts
+1500|Email
+1501|A project was shared with you.
+1502|An event was shared with you.
+1503|A request was shared with you.
+1504|A thread was shared with you.
+1505|A post was shared with you.
+1506|{title} was shared with you.
+@domain/shortPlace.ts
+1507|A private event
+@domain/software.ts
+1508|Stage 2 of 3: merge needed
+1509|Stage 3 of 3: merge confirmation needed
+1510|Stage 1 of 3: pull request vote needed
+1511|Awaiting a merge-capable member to record the merge ID and merge link.
+1512|Awaiting confirmation that the recorded merge matches this pull request.
+1513|Awaiting approval before anyone can record a merge.
+1514|{percent}% yes · {n}/{total} voted · {needed}% needed
+@domain/softwareNotifications.ts
+1515|Pull request approved
+1516|Voting passed and your pull request is approved for merge.
+@domain/softwareRail.ts
+1517|Revoke
+1518|Grant
+1519|Pull request vote
+1520|Merge confirmation
+1521|Merge needed
+1522|Record merge
+1523|Merge capability
+1524|member
+1525|Repository replacement
+@domain/softwareVotes.ts
+1526|Revoke merge capability
+1527|Grant merge capability
+1528|Stop {name} merging?
+1529|Let {name} merge?
+1530|Pull request
+1531|Pull request approval
+1532|unknown
+1533|Merge capability change
+@domain/stock.ts
+1534|from {name}
+1535|to {name}
+1536|{n} waiting
+@domain/time.ts
+1537|{n}m
+1538|{n}h
+1539|{n}d
+1540|created {when}
+1541|updated {when}
+@domain/values.ts
+1542|Importance {n} of 10
+@domain/voteSheet.ts
+1543|Member
+1544|Convert
+1545|Phase change
+1546|New details
+1547|New title
+1548|New description
+1549|New location
+1550|New update
+1551|Remove member
+1552|Request settings
+1553|Move to {phase}
+@features/about/AboutPage
+1554|About Social Production
+1555|Organising useful work together, for use rather than sale.
+1556|{title} in short
+1557|Further reading
+1558|Get involved!
+@features/about/GetTheApp
+1559|Get the app
+1560|You're using the installed app.
+1561|This device
+1562|Download
+1563|Desktop apps are unsigned previews, so your computer may warn before opening them.
+@features/about/aboutContent.ts
+1564|How
+1565|Decisions
+1566|The network
+1567|Almost everything people need reaches them as a commodity: something made to be sold. Social Production is a tool for making things the other way, because they are useful, and for organising that on purpose and at scale.
+1568|Use-value, exchange-value and value
+1569|Use-value is what a thing is good for. Exchange-value is what it sells for. We make things for their use.
+1570|Everything people make has a use-value: what it is good for. Bread feeds, a bike carries, a clinic heals. Made as a commodity, it also has an exchange-value: what it trades for on a market.
+1571|Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling.
+1572|Production for profit
+1573|Today things get made when they sell at a profit, not because people need them.
+1574|Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise.
+1575|So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it.
+1576|A different mode of production
+1577|People propose what’s needed, decide together, share the work and share what’s made. Nothing is bought or sold.
+1578|A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange.
+1579|Mutual aid, volunteering and open-source software exist in its gaps, mostly unpaid and squeezed into spare time. They show that other relations are possible; they are not yet how things are made.
+1580|Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform.
+1581|Commons-based peer production
+1582|How Wikipedia and Linux get made: everyone picks their part and the result belongs to all. We bring it to physical work.
+1583|Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices.
+1584|That has worked best for information, which costs almost nothing to copy. Social Production carries the pattern into the physical world of workshops, food, repairs, care, events and services, adding what those need: plans, roles, schedules and places, and signals people leave for each other in place of prices (stigmergy, under How it works).
+1585|Benkler’s account of production by many contributors, outside firms and markets.
+1586|Stigmergy
+1587|Coordination through traces left in a shared environment, from termites to wikis.
+1588|Use-value and exchange-value
+1589|The distinction this project starts from.
+1590|Mode of production
+1591|How a society organises production, ownership, and the relations through which people make and share things.
+1592|Value-form theory
+1593|Why value under capitalism is a social form expressed in exchange, not a natural property of useful things.
+1594|Communization
+1595|Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners.
+1596|Signals instead of prices
+1597|You show what’s wanted by marking Demand, joining or asking for help. Others see the marks and choose what to work on.
+1598|A market coordinates through prices: a high price tells producers that something is wanted and that they can profit by making it. It is a powerful signal, but it only counts wants backed by money, and it tells you nothing about need.
+1599|Social Production coordinates through stigmergy, the way ants and termites build without a plan or a boss: each one leaves a trace in the shared environment, and the traces guide what others do next. Here the traces are open and readable by everyone. You can mark a proposed project with Demand or Oppose, join it, take a role in an activity, or ask for help. Each mark changes what others see: projects with strong demand rise in the feed, a role with open places shows on the calendar and in the right rail, a request stays visible until its places are filled or its time has passed.
+1600|Nobody allocates the work. People see what is wanted, where help is short and what is already under way, and choose for themselves.
+1601|From idea to activity
+1602|A proposal becomes a plan, then dated activities with roles. Members vote at each step, then people sign up and do it.
+1603|Every project starts as a proposal. While it collects signals, members add and rate the values it should keep to. Once at least 66% of the signals are Demand, members can vote to move on to planning: a production plan and a distribution plan for a project, an operations plan and an access plan for a service. Members can write competing plans, assess them against the agreed values and vote; the plan that leads is the one carried out.
+1604|In the Activity phase the plan becomes dated activities with roles. People sign up for roles, the activity goes ahead once its roles are filled, and afterwards the people who took part check in and rate how it went.
+1605|Alongside projects there are events, requests (for one-off help with a time and roles), services that people can request, and channels and communities for discussion.
+1606|There are no owners and no administrators. Every change to a project, its phase, plans, updates, links and settings, is decided by its members, and the rules are enforced by every participant’s own copy of the software rather than by a server.
+1607|A decision needs 66% yes, from enough members to be a fair sample of the group.
+1608|A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.
+1609|Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.
+1610|Standing
+1611|Everyone votes from day one. Accounts that act like bots can be reviewed and paused.
+1612|Every account can join projects, talk, help and vote straight away. Full member is a label for accounts that two full members vouched for (or that stayed active for 30 days); the only extra it brings is marking accounts as bots. A full member can mark an account they believe is a bot; three marks open a public review, and if 66% of the voters agree, the account is paused and its votes stop counting.
+1613|Moderation
+1614|Anyone can report a post. Members vote on whether it stays.
+1615|Anyone can report a post, project, comment or message. Everyone can vote on the report, with a quorum sized from the people involved (its members, commenters and those who signalled on it) and a yes share of at least 66%, higher for older or popular items. Serious harm can be hidden quickly while the vote runs, behind a warning you can choose to look past.
+1616|Peer to peer
+1617|No central server. Your 24 words are your account, and the data lives on members’ devices.
+1618|Social Production runs on Holochain. There is no central database: each person has their own signed record of what they did, and shared data is held by the participants themselves. Your account is a key that only your recovery phrase can restore, and the same phrase works in any copy of the app.
+1619|The desktop app is a full node: it holds a copy of the network and keeps it available for others. A small seed node helps new people find the network and lets browsers take part; the aim is a network that keeps running if that node is ever switched off.
+1620|Costs
+1621|Supporters pay for the seed for now. Nothing here is for sale.
+1622|For now the seed node is paid for by people who believe in the project, with no return expected except the network itself. As more people run the desktop app, the network carries itself and that cost falls away. There is nothing to buy and nothing for sale.
+1623|Join in
+1624|An early test network, so expect resets. Start something and tell us what breaks.
+1625|This is an early test network: expect rough edges and the occasional reset while it grows. Use it, start something useful, and tell us what breaks.
+1626|GitHub
+1627|Discord
+1628|Reddit
+@features/about/getTheApp.ts
+1629|Windows
+1630|Windows 10 or later.
+1631|Mac
+1632|Apple silicon (M1 or later).
+1633|Linux
+1634|Needs WebKitGTK 4.1.
+1635|Android
+1636|In Chrome, open the ⋮ menu and tap Install app.
+1637|iPhone and iPad
+1638|In Safari, tap Share, then Add to Home Screen.
+@features/account/DeleteAccountPage
+1639|Open Social Production and sign in.
+1640|Go to Settings › Account.
+1641|Under Delete account, read what goes and what stays, type your name and tap Delete account.
+1642|Delete your account
+1643|You can delete your account yourself, in the app or the website, at any time. Nobody has to approve it.
+1644|Open Settings
+1645|The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once.
+1646|Lost your 24 words and can’t sign in? Without them nobody can act for your account, the people who run the network included. Your posts stay as they are, and your account counts as inactive after 7 days.
+@features/account/NotifyOffer
+1647|Get told when someone replies
+1648|Replies, votes you are asked for, roles and calls. Choose which ones in Settings.
+1649|Turn on notifications
+@features/account/PasskeyOffer
+1650|Next time, just use your fingerprint or face
+1651|Save a passkey on this device and you won't need your 24 words to sign in. Your words still work.
+1652|Save passkey
+@features/account/PhraseSignIn
+1653|{word} isn't in the word list — check its spelling.
+1654#{n} more word needed.||{n} more words needed.
+1655|That's {n} words; a phrase has 24.
+1656|All words are real, but they are not a valid phrase — check their order.
+1657|Looks right.
+1658|No account with this recovery phrase on this network. Check the words, or create a new account.
+1659|Recovery phrase
+1660|{n}/24 words
+1661|Community agreement
+1662|This device hasn’t accepted the community agreement yet. Everyone here agrees to it.
+1663|I agree to the community agreement
+1664|Log in
+1665|Use it here instead
+1666|This device stays signed in until you sign out. An account from another site or app comes along — same identity.
+1667|Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take a few minutes while your history arrives from the network.
+@features/account/ProgressSteps
+1668|Proving you are not a bot (a few seconds)…
+1669|Confirm with your passkey when your device asks…
+1670|Setting up your node…
+1671|Looking for your account…
+1672|Bringing your history from the network. This can take a few minutes…
+@features/account/SignupFlow
+1673|Username
+1674|Next you get 24 words. They are your account; keep them somewhere safe.
+1675|Your recovery phrase
+1676|These 24 words
+1677|are
+1678|your account. Write them down and keep them safe: anyone with them can act as you, and without them a lost device means a lost account.
+1679|Copied all 24 words
+1680|Copy all 24 words
+1681|I've written them down
+1682|Check your phrase
+1683|Word #{n}
+1684|Show the words again
+1685|Before you join
+1686|Social Production is run by the people in it. These are the few things everyone agrees to.
+1687|Create account
+@features/account/Welcome
+1688|New here? You get 24 words that are your account.
+1689|Type your 24 words, or use a passkey saved on this device.
+1690|You can always sign in with your recovery phrase.
+1691|Join Social Production
+1692|Organise useful work with the people around you.
+1693|Account mode
+1694|Waiting for your passkey…
+1695|Log in with a passkey
+1696|Link with a signed-in device
+1697|Just looking?
+1698|Keep browsing without an account
+@features/assets/AssetsPage
+1699|Mine
+1700|Managers
+1701|Holding bodies
+1702|Holders
+1703|Funds
+1704|Everything the network holds. Nothing here is ever sold.
+1705|Add your home area to see whether a holding body covers it.
+1706|The commons and its funds are held by a non-profit for the place they’re in.
+1707|Add your home area
+1708|No holding body covers {place} yet.
+1709|No holding body covers your area yet.
+1710|The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it.
+1711|Set up a holding body
+@features/assets/HoldingApplyForm
+1712|Legal name
+1713|Legal form
+1714|Registration number
+1715|Where it may hold the commons
+1716|Country or region codes, comma separated: "AU" for all of Australia, "AU-VIC" for Victoria.
+1717|Constitution (link)
+1718|All optional. Shown once the network approves the body. You and any purchaser can change them later on its page.
+1719|You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying.
+1720|On behalf of this body, I sign holding agreement v1 and confirm its clauses are in our constitution.
+1721|Send for a network vote
+@features/assets/HoldingBodiesTab
+1722|No holding bodies have applied yet.
+1723|At least 66% of the network supports it. Funds and commons items can be tied to it.
+1724|A new application. The whole network votes, like a Platform decision.
+1725|Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction.
+@features/assets/HoldingBodyPage
+1726|This holding body isn’t listed (yet).
+1727|{n}% support · {votes} votes
+1728|{n}% support · {votes} of {q} votes
+1729|needs 66%
+1730|needs 66% and {q} votes
+1731|Short of support: frozen on {date} unless it gets back to 66%.
+1732|Your vote
+1733|Registration
+1734|May hold in
+1735|Agreement
+1736|v{n} · applied {date}
+1737|Constitution
+1738|Open the commons management project
+1739|The network approved this body. Open its project to start recording the commons.
+1740|Once the network approves it, a purchaser opens its commons management project.
+@features/assets/HoldingGuidePage
+1741|Showing {country}, from where you are.
+1742|No guide for your country yet, so this shows the United States.
+1744|Country
+1745|Steps in {country}
+1746|General guidance, not legal advice. Have a lawyer check your constitution.
+1747|The holding agreement, v1
+1748|Apply
+@features/assets/HoldingInsurance
+1749|Insurance
+1750|e.g. Public liability and tools, paid by a fund, renews March
+1751|None recorded
+1752|Change
+@features/assets/HoldingKey
+1753|Sealed to {n} purchasers.
+1754|Payment key
+1755|A read-only key is sealed to you, so this app can confirm Stripe payments.
+1756|Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds.
+1757|Restricted key
+1758|rk_live_…
+1759|Replace the key
+1760|Seal the key
+@features/assets/HoldingMoney
+1761|Commons management project
+1762|Items
+1763|Open the project
+1764|Money
+1765|Every dollar belongs to one fund. No balance is kept.
+1766|No funds yet.
+@features/assets/HoldingPay
+1767|How to pay
+1768|No payment details yet.
+1769|Donors see these once the network approves this body.
+1770|Money goes straight to the body’s own account. Its purchasers record each payment.
+1771|Change payment options
+1772|Add payment options
+@features/assets/HoldingPurchasers
+1773|Purchasers · {n}
+1774|They can spend from its bank account. They’re told when a fund is full and buy the item. Any purchaser can add others.
+1775|founder
+1776|{n} purchases
+1777|Make founder
+1778|Add a purchaser
+1779|+ Add a purchaser
+1780|Remove {name} as a purchaser?
+1781|Make {name} the founder?
+1782|They can no longer spend from the body’s account. The change shows in its history.
+1783|Only the founder removes purchasers. You stay a purchaser.
+@features/assets/MineGiving
+1785|You buy for · {n}
+1786|{n} funds are full and waiting for you
+1787|Nothing to buy right now
+1788|Payment options
+1789|{n} to buy
+1790|Your donations · {n}
+1791|{group} · you gave {amount} on {date}
+1792|{amount} back
+1793|Only donations you made with your name show here. A private donation’s donor is sealed so only the holding body can read it, for refunds.
+@features/assets/MineTab
+1794|for {space}
+1795|for me
+1796|{n} days late
+1797|Waiting for a vote
+1798|Only you see this tab. Groups see what they borrowed only on their own Commons tab.
+1799|Nothing borrowed, bought or given yet. Borrow from the network before buying.
+1800|{n} overdue · {name}
+1801|Your next requests show this as a flag; nothing is blocked.
+1802|Open its hand-over
+1803|With me · {n}
+1804|Hide past
+1805|Show past ({n})
+1806|Nothing borrowed right now.
+1807|Waiting for a vote · {n}
+@features/assets/NetworkAssetsTab
+1808|Search the commons
+1809|Search {n} items
+1810|All types
+1811|Status
+1812|Any group
+1813|Nothing held yet. Things join the commons as gifts or through funds, kept by commons management projects.
+1814|Nothing matches. Try another word or filter.
+1815|{from}–{to} of {n}
+1816|Previous
+@features/assets/NetworkFundsTab
+1817|No funds under way. Any project can start one from its Commons tab.
+@features/assets/OpenManager
+1818|Where are its things kept?
+1819|Search the storage place
+1820|It puts the project on the map, with lines to what it lends and gives.
+1821|Where is it shared?
+@features/calendar/CalendarPage
+1822|today
+1823|My calendar
+1824|I’m going
+1825|My projects
+1826|Requests & commons
+1827|Near me
+@features/calls/CallHost
+1828|Call
+1829|Tap to return
+1830|Back to the app
+@features/calls/MicPrimer
+1831|Your microphone is blocked
+1832|Allow your microphone for calls
+1833|Allow the microphone for this site in your browser's settings (the icon by the address, or the site settings), then call again.
+1834|Your phone will ask next. Calls go straight between you and the other person.
+1835|OK
+1836|Allow microphone
+@features/calls/callSession.ts
+1837|No audio: your networks can't reach each other
+1838|Microphone unavailable. Allow microphone access to call.
+1839|Microphone unavailable
+@features/feedback/FeedbackItemPage
+1840|by
+1841|Replying to {name}
+1842|Unlike

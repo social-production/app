@@ -1,0 +1,511 @@
+@domain/activities.ts
+921#{n} spot left||{n} spots left
+922|{n} going
+@domain/activityCalendar.ts
+923|{from} to {to}
+@domain/activityForm.ts
+924|Players
+925|What's on, and when?
+926|Where?
+927|Who's needed?
+928|Check and create
+929|Event location
+930|Plan location
+931|Project location
+932|Production plan
+933|Distribution plan
+934|Choose valid start and finish times.
+935|Finish must be after the start time.
+936|Start time must be in the future.
+@domain/activityHistory.ts
+937|No eligible people are assigned on this side yet.
+938|{n}/{total} completed
+939|{n} uncompleted
+940|{n} pending
+941|Marked uncompleted — no participants signed up
+942|Completion pending
+943|Not enough people
+944|Nobody signed up
+945|Didn't happen
+946|Mixed completion
+947|Self-planned activity
+948|This activity was scheduled directly on the project calendar.
+949|Committed activity
+950|Enough participants were assigned before this activity ended.
+951|Planned activity
+952|This request-linked activity ended before minimum staffing was met.
+953|{n}m ago
+954|{n}h ago
+955|{n}d ago
+@domain/activityNotifications.ts
+956|{title} was added.
+957|Suggested for {role}
+958|You've been suggested for {role} on {title}.
+959|{role} suggestion declined
+960|The person you suggested declined this role.
+961|{name} took the "{role}" role in {title}.
+962|Someone
+@domain/activityRail.ts
+963|{n} signed up
+964|{n} signed up · {needed} needed
+965|{yes} yes / {no} no
+966|Advance to {phase}?
+967|Update request
+968|Edit request
+969|Link vote
+970|Sever link
+971|Assess and approve this plan
+972|Approve “{title}”?
+@domain/activityRailHistory.ts
+973|You signed up
+974|Neutral
+975|Advance to {phase}
+976|You voted {choice}
+977|Did not pass
+978|Still open
+979|You participated
+980|You did not participate
+@domain/activityTime.ts
+981|Tomorrow
+@domain/agreement.ts
+982|One real person, one account
+983|Accounts that act like bots get marked by members and lose their vote until a review.
+984|Treat people decently
+985|No threats and no harassment. Anyone can report a post, and the members vote on whether it stays.
+986|Public is public, and it lasts
+987|Posts, votes and spaces are copied across many people’s devices and can’t be fully deleted. Private chats stay with their members.
+988|Your recovery phrase is your account
+989|Nobody can reset it for you, not even the people who run the seed. Keep it somewhere safe.
+990|You can leave
+991|Deactivate any time; your name stops showing and nobody can act as you.
+@domain/assetTable.ts
+992|Any status
+993|Free now
+994|Broken?
+995|Not available
+@domain/assetVotes.ts
+996|Borrow from the commons
+997|Approve a fund
+998|Enlarge a fund
+999|Use a fund’s surplus
+1000|Confirm a purchase
+1001|Confirm a hand-over
+1002|Accept a gift
+1003|Record damage
+1004|Write off an asset
+1005|Write off an overdue loan
+1006|Pass on its management
+1007|Move it to another holding body
+1008|If this passes, and the other group agrees, the asset is set aside for you.
+1009|If this passes, the fund opens for donations.
+1010|If this passes, the fund’s target rises.
+1011|If this passes, the rest of the fund moves on.
+1012|If this passes, the asset enters the records.
+1013|If this passes, the hand-over is recorded.
+1014|If this passes, the gift enters the records.
+1015|If this passes, the damage is recorded. Nobody is penalised.
+1016|If this passes, the asset leaves the records.
+1017|If this passes, the loan is written off and its overdue flag clears. Nobody is penalised.
+1018|If this passes, another group manages it.
+1019|If this passes, another holding body holds it.
+1020|Asset decision
+1021|If this passes, the asset records change.
+@domain/assets.ts
+1022|We collect
+1023|Delivery
+1024|Fund it
+1025|Written off
+1026|Not yet here
+1027|{n} here
+1028|Here
+1029|Free
+1030|Booked
+1031|Voting
+1032|Raising
+1033|Buying
+1034|Check receipt
+1035|Refunded
+1036|Not agreed
+@domain/board.ts
+1037|Grace
+1038#{n} day||{n} days
+1039|Has the votes
+1040|No votes yet
+1041|Seated straight away
+1042|Seated at the next count
+1043|{yes} of {n} yes
+1044#needs {n} more vote||needs {n} more votes
+@domain/botReviewNotifications.ts
+1045|Members asked for a bot review of your account
+1046|People are voting on whether this account belongs to a real person. You can keep posting while the review is open.
+1047|A review found this account is a bot
+1048|The account is now read-only. You can ask for one re-review from {from}.
+1049|The bot review cleared your account
+1050|Members agreed this account belongs to a real person.
+1051|Is {name} a real person?
+1052|{name} is in a bot review, and you share a space with them. If you know them, vote Real person or Bot on their profile.
+1053|A bot review of {name} is open
+1054|Three full members marked {name}, so anyone can now vote Real person or Bot on their profile for up to 7 days.
+1055|The review found {name} is a bot
+1056|{name} is now read-only, and their votes no longer count.
+1057|The review cleared {name}
+1058|Members agreed {name} is a real person. Bot marks on them were cleared.
+@domain/calls.ts
+1059|Connecting…
+1060|Ringing…
+1061|Incoming voice call
+1062|Not available right now
+1063|On another call
+1064|Call ended
+@domain/decided.ts
+1065|This update was posted.
+1066|This member was removed.
+1067|The request settings changed.
+1068|This change was applied.
+1069|This moved from {from} to {to}.
+1070|This moved back from {from} to {to}.
+1071|This closed and its work continued as a new proposal.
+1072|The proposed changes were made.
+1073|This stayed in {from}; the move to {to} didn't pass.
+1074|This stayed in {from}; going back didn't pass.
+1075|This didn't pass, so nothing changed.
+1076|Nothing changed: only votes from Full members count, and there weren't enough of them.
+@domain/defaultLocation.ts
+1077|Current location
+1078|Your browser is blocking location for this site. Allow it in the browser's site settings, or search for a place.
+1079|Finding your location took too long. Try again, or search for a place.
+1080|This browser can't share your location. Search for a place instead.
+1081|Location is turned off on this device. Turn it on in settings, or search for a place.
+1082|We couldn't find your location. Search for a place instead.
+@domain/directions.ts
+1083|Your map app
+@domain/distribution.ts
+1084|First come, first served
+1085|Each hand-out serves an item’s list in the order people joined it.
+1086|Lottery
+1087|When a hand-out starts, a draw anyone can check picks who gets what’s in stock. Later arrivals get any left over.
+1088|Equal shares
+1089|Everyone on an item’s list when a hand-out starts splits it. Later arrivals get any left over.
+1090|Open commons
+1091|No list: take what you need, on trust. A pantry, a library, a seed bank.
+1092|Deliver to other projects
+1093|Each batch names a project it goes to, such as a warehouse, which shares it by its own methods.
+1094|How can it be shared?
+1095|Tick all that apply. No amounts here: during Activity, whoever makes something adds it from the + menu, picks one of these, and members confirm it.
+1096|No methods
+1097|about {n}
+@domain/eventCreate.ts
+1098|Basics
+1099|What is happening?
+1100|Who is it for?
+1101|Tags
+1102|Where should people find it?
+1103|Where does it happen?
+1104|Overview
+1105|Check and publish
+1106|Who can find it?
+1107|Who is invited?
+1108|Who runs it?
+1109|When is it, and what happens?
+1110|Add a plan title.
+1111|Add a plan description.
+1112|Add a location for the event plan.
+1113|Choose the event date.
+1114|Choose both the start date and end date.
+1115|Choose a start time.
+1116|Choose a finish time.
+1117|Event plans cannot start in the past.
+1118|Finish must be after the event start.
+1119|Finish every stage you start.
+1120|Add at least one stage with both a title and details.
+@domain/eventSchedule.ts
+1121|Choose a date.
+1122|Choose a start and end date.
+1123|Choose a start and finish time.
+1124|The finish must be after the start.
+@domain/feedTypes.ts
+1125|Projects
+1126|Events
+1127|Meetups
+1128|Threads
+1129|Posts
+1130|Trending
+1131|Most recent
+1132|All time
+@domain/feedback.ts
+1133|Spotted a bug or have an idea? Add it here for everyone to vote on.
+1134|No bugs reported yet
+1135|No suggestions yet
+1136|No feedback yet
+@domain/governance.ts
+1137|If this passes, this update is posted.
+1138|If this passes, this member is removed.
+1139|If this passes, the request settings change.
+1140|If this passes, this change is applied.
+1141|If this passes, this moves from {from} to {to}.
+1142|If this passes, this closes and its work continues as a new proposal.
+1143|If this passes, the pinned items change.
+1144|title
+1145|description
+1146|location
+1147|details
+1148|If this passes, the {list} changes. Everything else stays as it is.
+1149|If this passes, the {list} change. Everything else stays as it is.
+@domain/handOver.ts
+1150|Request approved by both
+1151|Both sides vote on the request
+1152|Sent
+1153|A member of the group that keeps it signs, with a photo
+1154|Received
+1155|A member of the borrowing side signs, with a photo
+1156|Back with its group
+1157|Only the group that keeps it signs a return
+@domain/handle.ts
+1158|Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - _ ' . between words. Start and end with a letter or number.
+1159|Username is required
+1160|Username must be {min}–{max} characters
+@domain/helpRail.ts
+1161|Your request
+@domain/helpRequests.ts
+1162|Time TBD
+@domain/history.ts
+1163|Update decision
+1164|Edit decision
+1165|Return to {phase}
+1166|Convert to a new proposal
+1167|Close project
+1168|{percent}% approval needed
+1169|Enough yes votes so far
+1170|Needs {n} more yes
+1171#{n} person has not voted||{n} people have not voted
+1172|{percent}% approval
+1173|Active
+1174|Rejected
+@domain/holdingGuides.ts
+1175|Apply here
+1176|The whole network votes. Once approved, its asset management project opens in Activity.
+1177|Open a bank account
+1178|In its name. Link a payment provider so the app confirms each donation.
+1179|United States
+1180|Northside Commons, Inc.
+1181|Nonprofit corporation, 501(c)(3)
+1182|EIN 12-3456789
+1183|Pick a legal form
+1184|A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible.
+1185|Put the agreement in its articles
+1186|Your articles of incorporation need a dissolution clause anyway: make it the holding agreement, word for word.
+1187|Register it
+1188|File articles with your Secretary of State, then get an EIN from the IRS.
+1189|In its name, using the EIN. Link a payment provider so the app confirms each donation.
+1190|United Kingdom
+1191|Northside Commons CIO
+1192|Charitable incorporated organisation
+1193|Charity no. 1201234
+1194|A charitable incorporated organisation (CIO), or a community interest company (CIC) limited by guarantee, which comes with a statutory asset lock.
+1195|Put the agreement in its constitution
+1196|Add the clauses to the CIO constitution or the CIC articles alongside the asset lock.
+1197|A CIO with the Charity Commission; a CIC with Companies House and the CIC Regulator.
+1198|Canada
+1199|Northside Commons
+1200|Not-for-profit corporation (CNCA)
+1201|Corp. no. 1234567-8
+1202|A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional.
+1203|Put the agreement in its by-laws
+1204|Include the clauses in the articles and by-laws, especially distribution of property on dissolution.
+1205|With Corporations Canada or your provincial registry.
+1206|Australia
+1207|Northside Commons Inc.
+1208|Incorporated association
+1209|An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional.
+1210|Put the agreement in its rules
+1211|Add the clauses to its rules or constitution, including where assets go on winding up.
+1212|With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN.
+1213|Germany
+1214|Gemeingut Werkzeug e.V.
+1215|Eingetragener Verein (e.V.)
+1216|VR 12345
+1217|A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit).
+1218|Put the agreement in its Satzung
+1219|Add the clauses to the statutes, including the Vermögensbindung on dissolution.
+1220|At the Vereinsregister of your local Amtsgericht, through a notary.
+1221|Assets are held for the network and never sold, rented out or used as security.
+1222|Their use, lending, moves and write-offs are decided by the network’s votes in the app.
+1223|Fund money is spent only on its item, or returned to donors.
+1224|If support is withdrawn, all assets pass to another approved body in the same jurisdiction.
+1225|Any member of the network may enforce these rules.
+@domain/inviteNotifications.ts
+1226|You were invited to an event: {title}. Accept or decline it in Invites.
+1227|You were invited to join {title}. Accept or decline it in Invites.
+@domain/linkCode.ts
+1228|A browser
+1229|{browser} on {system}
+@domain/linkHistory.ts
+1230|Link
+1231|Sever
+@domain/linkWeb.ts
+1232|Voted links
+1233|Commons lent
+1234|Commons given or used up
+1235|Produce delivered
+1236|Bought by a fund
+@domain/links.ts
+1237|Use links to connect this with related projects, events and requests.
+1238|Waiting for this project to receive the request.
+1239|Approved on this side.
+1240|This side can no longer approve the request.
+1241|Waiting for more approvals.
+1242|Sever open
+@domain/linksPast.ts
+1243|not decided
+1244|{name} said no
+1245|this project said no
+1246|Link ended
+1247|both sides voted
+1248|Vote to end the link
+1249|Not linked
+1250|Kept
+@domain/loans.ts
+1251|Out
+1252|Overdue
+1253|Returned
+@domain/mapMarkers.ts
+1254|{n} going · needs {more} more
+1255|{n}/{total} signed up
+@domain/mapRadius.ts
+1256|10 km
+1257|25 km
+1258|50 km
+1259|100 km
+1260|250 km
+1261|500 km
+1262|1000 km
+@domain/meetupSchedule.ts
+1263|{day}s
+1264|Whenever members set a session
+@domain/moderation.ts
+1265|Hidden
+1266|Under review
+1267|Removed
+1268|Dismissed
+1269|sized from audience of ~{n}
+1270|Delete at {n} votes cast
+1271|{percent}% yes
+1272|Hide at {n} votes cast
+1273|Hidden at {n} votes cast
+1274|Current: {yes} yes · {no} no · {total} total
+1275|Removed for spam
+1276|Removed for serious harm
+@domain/myCalendar.ts
+1277|not signed up
+1278|for you
+1279|for {name}
+1280|Pick up {name}
+1281|Collect {name}
+1282|Commons · pick up
+1283|Return {name}
+1284|Commons · return by
+1285|Commons · overdue
+@domain/network.ts
+1286|{n} GB
+@domain/nextSession.ts
+1287|{n} of {of} going
+1288#+{n} more||+{n} more
+1289|Now
+@domain/notifications.ts
+1290|Vote on advancing to {phase}.
+1291|Project phase change executed
+1292|The project phase changed to {phase}.
+1293|Replied to your thread
+1294|Replied to your post
+1295|Replied to your event
+1296|Replied to your request
+1297|Replied to your proposal
+1298|You were mentioned.
+1299|Replied to your project
+1300|Replied to your comment
+1301|{name} mentioned you in a chat.
+1302|{name} mentioned you in {title}.
+1303|New follower
+1304|Follow request
+1305|started following you.
+1306|requested to follow you.
+1307|Follow request accepted
+1308|accepted your follow request.
+@domain/payOptions.ts
+1309|A Stripe link starts with https://buy.stripe.com/
+1310|A PayPal link starts with https://paypal.me/ or https://www.paypal.com/
+1311|A payment page link starts with https://
+1312|All payment details together fit in 500 characters.
+1313|Pay by card (Stripe)
+1314|Pay with PayPal
+1315|Pay on its payment page
+@domain/people.ts
+1316|{a} and {b}
+1317|{names} and {more} more
+@domain/phaseCopy.ts
+1318|Define what this project should achieve and how strongly members care about each value.
+1319|Turn agreed values into a concrete production or operations plan.
+1320|Decide how outputs reach the people who need them.
+1321|Prepare inventory, materials, and acquisition steps before execution.
+1322|Make it together, then share what’s made: plan sessions, register what was produced, and hand it out.
+1323|Confirm execution is complete and ready for final closure.
+1324|The project has finished its lifecycle and is archived for reference.
+1325|Define how the service will operate day to day.
+1326|Decide who can access the service and under what conditions.
+1327|Run the service: anyone can ask for help in Requests, and members plan each request into a session.
+1328|One person offers this service.
+1329|This personal service is closed and no longer takes requests.
+1330|Gather interest and name the values this should serve.
+1331|The leading plan decides what this becomes: a project, a service or an event.
+1332|Gather interest and define the values this event should optimize for.
+1333|Propose schedules, locations, and staged plans for the event.
+1334|Run scheduled event activities and fill roles.
+1335|The event has ended; outcomes and history remain visible.
+1336|Meet up: every session is on the calendar, so join one or add the next.
+1337|Build it together: plan work sessions, open pull requests and merge them.
+1338|Look after the assets: record gifts, run funds and lend things out.
+1339|Current phase
+1340|Upcoming
+1341|Complete
+1342|Planning cannot advance until a plan clears quorum and approval.
+1343|distribution or access plan
+1344|production or operations plan
+1345|This project needs an approved {kind} before it can advance.
+1346|A {kind} is waiting on quorum before this project can advance.
+@domain/planForm.ts
+1347|Check it, then send it to a vote
+1348|What support does it answer?
+1349|Say how this plan meets the support people have shown, and what gap remains.
+1350|What are the stages?
+1351|Each stage gets a title and what happens in it. Hold ⠿ to reorder.
+1352|Which date should the event use?
+1353|What date range should the event cover?
+1354|What are the start and finish times?
+1355|Marked plan days become the days where activity can be scheduled from the calendar.
+1356|What is this plan called, and what does it do?
+1357|A clear title, and what will happen.
+1358|One day, or several days in a row.
+1359|Where will this event happen?
+1360|What is this meetup called, and what happens?
+1361|A clear title, and what people do when they meet.
+1362|Members add each session as an activity, and people sign up to the ones they come to.
+1363|Where do you meet?
+1364|What is this plan called, and what does it deliver?
+1365|A clear title, and how people will get what is made.
+1366|A clear title, and what will be made and how.
+1367|Where will distribution or access happen?
+1368|This can be the same address as the production plan location.
+1369|What type of production plan is this?
+1370|Where will production or operations happen?
+1371|Choose the primary project or production site.
+1372|What is the official repository URL?
+1373|Link a public repository under AGPL v3. Assessors need a place they can verify, and the license keeps the software in the commons.
+1374|Will this service take requests?
+1375|People outside the service can ask it for something. Members can change this later by a vote.
+@domain/planLeadNotifications.ts
+1376|Plan became leading
+1377|A vote passed and your plan is now leading.
+1378|A vote passed and your event plan is now leading.
+@domain/planStages.ts
+1379|From {day}
+1380|Until {day}

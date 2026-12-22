@@ -1,0 +1,460 @@
+2303|Sobre propostas privadas
+2304|Propostas privadas não podem usar o que pertence à rede
+2305|Só {community} pode vê-la. Ela pode se tornar qualquer tipo, até um projeto produtivo. Enquanto for privada, não pode usar os meios públicos de produção da rede nem os bens comuns, para que nenhum grupo privado controle o que é de todos.
+2306|Para usá-los depois, torne-a pública em Editar. Uma proposta pública não pode voltar a ser privada.
+2307|Privada para {community}
+2308|Não pode usar os meios públicos de produção da rede. Torne-a pública em ⋯ › Propor edição.
+2309|# chat-do-projeto
+2310|Chat do evento
+2311|Editar evento
+2312|Abas de detalhes do evento
+2313|Abas de detalhes do projeto
+2314|Sair de {title}?
+2315|É privado, então você vai precisar de um novo convite para voltar.
+2316|Você pode voltar quando quiser.
+2317|Participando · sair?
+2318|Tornar pública?
+2319|Qualquer pessoa poderá encontrá-la, lê-la e participar: detalhes, planos, atualizações, histórico e chat. Ela poderá então usar os meios públicos de produção da rede e os bens comuns. Os membros votam como em qualquer edição (66%). Uma proposta pública nunca mais pode voltar a ser privada.
+2320|Propor tornar pública
+2321|Ver capa
+2322|Adicionar um canal ou uma comunidade pública a torna pública quando a votação for aprovada. Ela poderá então usar os meios públicos de produção da rede. Propostas públicas não podem voltar a ser privadas.
+2323|Só canais e comunidades públicos: um espaço público continua público.
+2324|Nada mudou.
+2325|Já há uma votação aberta sobre um link com esse projeto.
+2326|Já existe um link ativo entre estes dois.
+2327|Um projeto
+2328|Não foi possível criar a publicação.
+2329|Nova publicação
+2330|Uma publicação é uma nota pública curta no seu feed pessoal.
+2331|Publicar
+2332|No que você está pensando?
+2333|Fotos para esta publicação
+2334|Público · seu feed
+2335|Comece uma conversa
+2336|Título do tópico
+2337|Primeira mensagem
+2338|Tag principal
+2339|Criar tópico
+2340|Um tópico é uma discussão que as pessoas podem seguir e responder. Marque-o com um canal ou uma comunidade para que apareça onde esse assunto já vive.
+2341|Publicar tópico
+2342|Adicione uma tag principal de canal ou comunidade.
+2343|Comentários
+2344|Esta publicação foi apagada.
+2345|Este tópico foi apagado.
+2346|Apagar esta publicação?
+2347|Apagar este tópico?
+2348|Sai de todos os feeds e do seu perfil, com as fotos e os comentários. Isto não pode ser desfeito.
+2349|Apagar este comentário?
+2350|Ele é removido para todos. As respostas a ele ficam, sob “Comentário apagado”.
+2351|Mais antigos primeiro
+2352|Mais recentes primeiro
+2353|Mais votados
+2354|Compartilhar tópico
+2355|Compartilhar publicação
+2356|Ordenar comentários
+2357|Texto
+2358|Editar publicação
+2359|Editar tópico
+2360|Mude o texto, remova fotos ou adicione outras. Vai aparecer como editado.
+2361|Salvar alterações
+2362|Este comentário não existe mais.
+2363|Respostas
+2364|Editado
+2365|publicação
+2366|Apagar publicação
+2367|Publicação de {name}
+2368|tópico
+2369|Apagar tópico
+2370|Criado por
+2371|Confirmar: {what}
+2372|Chegou? {what}
+2373|Adicionado por {name}
+2374|um membro
+2375|usar até {when}
+2376|Os membros confirmam que chegou de {name}. Depois disso, fica em estoque aqui, compartilhado assim: {method}.
+2377|Os membros confirmam que foi feito. Depois disso, fica em estoque como um item próprio, com sua própria lista.
+2378|Como vai chegar lá?
+2379|Nós entregamos
+2380|Planeje uma atividade de entrega. Quem assumir a função leva tudo até lá.
+2381|Pedir a um serviço de entrega
+2382|Encontre um serviço de entrega e peça uma retirada na página dele.
+2383|Até {name} dizer que chegou, continua aqui como “A caminho”, nos dois projetos. Nada expira: os membros de qualquer um dos projetos podem perguntar por ele no chat.
+2384|{name} confirmou que chegou.
+2385|Um membro marcou como estragado após a data de validade.
+2386|Os membros não confirmaram.
+2387|Propor
+2388|Produzido para distribuição
+2389|Mostre o que foi feito. Opcional.
+2390|O quê
+2391|Caixas de verduras
+2392|caixas, kg, potes
+2393|Usar até (opcional)
+2394|Escolha um
+2395|Vai para
+2396|Busque projetos, como um depósito
+2397|Serviço de entrega
+2398|Os membros votam, com projeto e entrega incluídos. Depois, planeje a entrega ou peça a um serviço de entrega.
+2399|Os membros votam para confirmar. Depois de confirmado, fica em estoque como um item próprio, com a data de hoje e sua própria lista.
+2400|Cada pessoa pega emprestado
+2401|Cada pessoa recebe
+2402|De 1 até a quantidade total.
+2403|Quando alguém recebe um
+2404|Fica com a pessoa
+2405|Emprestado, volta
+2406|Para ferramentas, bicicletas e outras coisas duráveis: quem atende na distribuição as recebe de volta.
+2407|Para comida e outras coisas que se consomem.
+2408|Titularidade legal
+2409|Ainda sem entidade titular
+2410|O que foi feito
+2411|Mais {item}
+2412|{n} na lista
+2413|Algo novo
+2414|Começa sua própria lista.
+2415|As {n} pessoas que ainda esperam por {item} passam para a lista deste quando acabar e mantêm seu lugar.
+2416|Quem ainda estiver esperando por {item} quando acabar passa para a lista deste.
+2417|Marcaram que você já recebeu um. Se não recebeu, isto mantém você na lista.
+2418|{name} marcou que já recebeu. Se não pegou nenhum, isto mantém a pessoa na lista.
+2419|{n} para cada pessoa
+2420|Pegue o que precisar, na confiança
+2421|Distribuição em andamento: {title}
+2422|Próxima distribuição: {title}, {when}
+2423|Última distribuição: {title}, {when}
+2424|Ainda não há distribuição planejada. Planeje uma em uma etapa do plano de distribuição.
+2425|Sem lista nem sorteio. Pegue emprestado, devolva quando terminar e avise se algo quebrar.
+2426|Sem lista nem sorteio. Pegue o que precisar e deixe o resto para os outros.
+2427|na lista
+2428|restam
+2429|por pessoa
+2430|Você assumiu uma função nesta distribuição: marque cada pessoa quando ela receber.
+2431|Sair desta lista
+2432|Quero um
+2433|Você fica na lista até receber um. O sorteio é gerado a partir de todas as inscrições, então o app de qualquer membro chega ao mesmo resultado e ninguém pode escolher quem ganha.
+2434|Você fica na lista até receber um em uma distribuição.
+2435|Quanto você pegou?
+2436|Quanto {name} pegou?
+2437|Sair da lista?
+2438|Você vai perder seu lugar. Pode entrar de novo depois, no fim da lista.
+2439|Sair da lista
+2440|Dizer que não aconteceu?
+2441|Contestar
+2442|Adicionar o que foi feito
+2443|Você está na lista
+2444|Pegue o que precisar
+2445#mais {n} item||mais {n} itens
+2446|contestado
+2447|devolveu
+2448|pegou {n} emprestado
+2449|pegou {n}
+2450|recebeu
+2451|ficou sem da última vez · primeiro
+2452|chegou depois · se sobrar
+2453|à espera
+2454|recebe {n}
+2455|recebe um
+2456|Recebi de volta
+2457|Desfazer
+2458|Retirar contestação
+2459|e mais {n}
+2460|Você pegou {n}. Entre na lista de novo para a próxima distribuição.
+2461|Você recebeu um. Entre na lista de novo para o próximo.
+2462|Essa marcação foi contestada, então você continua na lista.
+2463|O sorteio acontece quando a distribuição começa. Quem estiver na lista até lá participa.
+2464|Há um para você nesta distribuição.
+2465|Você entrou depois do início: recebe se sobrar.
+2466|Você entrou depois do início: {n} disponíveis.
+2467|Você entrou depois do início. Nada sobrando ainda.
+2468|Desta vez não. Você continua na lista para a próxima distribuição.
+2469|Você é o número {n} da lista.
+2470|Recebi um
+2471|A receber
+2472|{n} a caminho
+2473|Como é compartilhado aqui
+2474|Chegou
+2475|O plano de distribuição deste projeto precisa de uma forma além da entrega para poder receber isto.
+2476|As entregas ficam aqui até os membros votarem que chegaram, para que os dois projetos vejam o que falta. Depois entram no estoque deste projeto, compartilhadas da forma que você escolheu.
+2477|Produzido
+2478|Próxima distribuição {when}
+2479|Próxima distribuição não planejada
+2480|Nada produzido ainda. Adicione o que foi feito pelo menu +; os membros confirmam.
+2481|{item} passou da data de validade.
+2482|Ainda está bom? Um membro verifica.
+2483|Ainda está bom
+2484|Marcar como estragado
+2485|Cada lote é um item próprio. Toque em um para ver a lista dele.
+2486|⚑ Vencido
+2487|A caminho
+2488|Estragado
+2489|Tudo distribuído
+2490|Na lista
+2491|Restam até {n} para essa pessoa.
+2492|Filtros do feed
+2493|Mostrar em {place}
+2494|Filtrar feed público
+2495|Ordem
+2496|Ordenar feed público por
+2497|Período do feed público
+2498|Mostrar resultados
+2499|Região
+2500|Só quem sigo
+2501|Quem sigo + populares
+2502|Escolher alcance do feed público
+2503|Perto de
+2504|Escolha um lugar para ver o que há por perto
+2505|Escolher público pessoal
+2506|Não foi possível carregar o feed
+2507|Escolha um lugar ou use sua localização para ver o que há por perto.
+2508|Nada corresponde a estes filtros
+2509|Tente um período maior ou outro tipo.
+2510|Limpar filtros
+2511|Nenhum resultado para “{query}”
+2512|Confira a grafia ou tente menos palavras.
+2513|Seu Início está quieto
+2514|Entre em canais ou siga pessoas para movimentá-lo.
+2515|Encontrar canais
+2516|Nada por perto ainda
+2517|Tente uma distância maior ou comece algo por perto.
+2518|Mudar distância
+2519|Comece um projeto, evento ou tópico e ele aparece aqui.
+2520|Começar um tópico
+2521|Só público
+2522|Mostrar no perfil de {name}
+2523|Mostrar neste perfil
+2524|Mais recentes
+2525|Populares
+2526|Mais antigos
+2527|Quando {name} comentar, aparece aqui.
+2528|Quando {name} publicar ou começar algo, aparece aqui.
+2529|Quando a pessoa comentar, aparece aqui.
+2530|Quando a pessoa publicar ou começar algo, aparece aqui.
+2531|publicações ou projetos
+2532|publicações
+2533|comentários
+2534|projetos
+2535|Ainda sem {noun}
+2536|O que você compartilha aparece aqui.
+2537|Filtros do perfil
+2538|Não foi possível carregar este perfil
+2539|Nada neste período
+2540|Tente um período maior.
+2541|Mostrar todo o período
+2542|Ordenar
+2543|Ordenar feed do perfil
+2544|Período do perfil
+2545|Quem pode ver
+2546|Buscando
+2547|Limpar lugar
+2548|Raio da região
+2549|Mais perto
+2550|Mais cedo
+2551|Incluir eventos online
+2552|Novo pedido
+2553|Um pedido convida pessoas a assumir uma função para uma necessidade específica, com hora e lugar.
+2554|Publicar pedido
+2555|ex.: Preciso de carona até a estação
+2556|Descreva a ajuda pontual de que você precisa.
+2557|Aonde as pessoas devem ir, ou que é online.
+2558|Hora de término
+2559|Horário de {zone}. Cada pessoa vê no seu próprio fuso.
+2560|Ainda nenhuma
+2561|Abas de detalhes do pedido
+2562|pedido
+2563|Pedido por
+2564|Chat do pedido
+2565|Você ajudou
+2566|Passado
+2567|Passado · {date}
+2568|{n} de {total} preenchidas
+2569|precisa de {n}
+2570|ninguém ainda
+2571|Compartilhar pedido
+2572|Função {n}
+2573|Título da função
+2574|Função, ex.: Motorista
+2575|Detalhes da função
+2576|O que esta pessoa faz
+2577|Quantas pessoas
+2578|Uma a menos
+2579|Pessoas necessárias
+2580|Uma a mais
+2581|+ Adicionar função
+2582|Com o que você precisa de ajuda?
+2583|Onde é?
+2584|Quando você precisa de ajuda?
+2585|Alcance
+2586|De quem você precisa?
+2587|Escolha presencial ou online
+2588|Adicione um local
+2589|O título do pedido é obrigatório.
+2590|A descrição é obrigatória.
+2591|Escolha um local presencial ou online antes de publicar.
+2592|O local é obrigatório.
+2593|É obrigatório dizer quando você precisa de ajuda.
+2594|A hora de término é obrigatória.
+2595|A hora de término precisa ser depois da hora de início.
+2596|Escolha pelo menos uma tag de canal ou comunidade.
+2597|Adicione pelo menos uma função (por exemplo, Motorista).
+2598|convite seu, {when}
+2599|convite de {name}, {when}
+2600|Tornar organizador(a)
+2601|Membros ou convites
+2602|À espera de entrar
+2603|Ninguém está à espera: todas as pessoas convidadas já entraram.
+2604|Quem organiza
+2605|Ninguém mais entrou ainda.
+2606|Código
+2607|Decisões sobre o software
+2608|As ferramentas de pull request aparecem aqui quando um plano de software que esteja na frente for aprovado para este projeto.
+2609|Ainda não há atividades marcadas.
+2610|Ainda não há sessão. Toque em um dia marcado para adicionar a próxima.
+2611|Ainda não há atividade marcada. Toque em um dia marcado no plano para adicionar a primeira.
+2612|Encerrado
+2613|Este evento terminou
+2614|Este projeto terminou
+2615|aprovado por {yes} a {no}
+2616|pessoas participaram
+2617|decisões
+2618|atualizações
+2619|Onde o trabalho continua
+2620|Sua nova proposta
+2621|Convertido
+2622|Começar a nova proposta
+2623|Atividade anterior
+2624|Suas atividades e funções
+2625#{n} voto no Histórico||{n} votos no Histórico
+2626|Participar primeiro de {name}?
+2627|este projeto
+2628|Só membros assumem funções. Você pode sair quando quiser.
+2629|Participar e assumir a função
+2630|Sessões anteriores
+2631|Quem organiza decide; os membros recebem um aviso.
+2632|Os membros votam. Propor conta como seu Sim.
+2633|Já há uma votação de fase aberta. Vote nela primeiro em Votações pendentes.
+2634|Disponível quando este projeto receber um sinal A favor.
+2635|Encerrar evento
+2636|Termina o evento e mantém seu registro.
+2637|Termina o trabalho aqui. Os membros votam.
+2638|Os membros votam para avançar. Propor conta como seu Sim.
+2639|Encerra isto e continua o trabalho como uma nova proposta com o mesmo título, lugar e tags. Os membros votam.
+2640|Voltar e refazer o plano.
+2641|Os membros votam para voltar e refazer os planos.
+2642|Trocar repositório
+2643|Os membros votam para mover o projeto para outro repositório.
+2644|Conceder ou retirar permissão de merge
+2645|Os membros votam em quem pode fazer o merge dos pull requests aprovados.
+2646|Avançar fica disponível quando este projeto receber um sinal A favor.
+2647|Adicionar um plano
+2648|Que tipo de coisa isto deve se tornar?
+2649|Tipo de plano
+2650|Ainda não há planos
+2651|Adicione um plano quando quiser propor como isto deve funcionar.
+2652|Adicionar plano
+2653|Ainda não há valores
+2654|Adicione o primeiro valor pelo qual esta fase deve ser julgada.
+2655|Propor valor
+2656|Responsável pelo serviço
+2657|Produção
+2658|Operação
+2659|Distribuição
+2660|Algo que foi feito, pronto para compartilhar. Os membros confirmam.
+2661|Proponha uma mudança no código para os membros votarem.
+2662|Não foi possível desenhar o cartão.
+2663|Não foi possível salvar o cartão. Tente de novo.
+2664|Baixar um cartão com QR
+2665|{format} para {title}
+2666|Desenhando o cartão…
+2667|Formato
+2668|Forma
+2669|Redondo
+2670|Quadrado
+2671|Fundo
+2672|Branco
+2673|Baixar como SVG
+2674|Baixar {file}
+2675|Escaneie para ver e participar
+2676|Apoie, faça perguntas e ajude a planejar. Gratuito e conduzido por seus membros.
+2677|Escaneie e participe
+2678|Publicação quadrada
+2679|PNG · 1080 × 1080
+2680|Story
+2681|PNG · 1080 × 1920
+2682|Adesivo
+2683|PDF · redondo ou quadrado
+2684|Folheto A6
+2685|PDF · quatro em A4
+2686|Só o código QR
+2687|PNG · ou SVG
+2688|QR com título
+2689|PNG · para slides, cardápios
+2690|Não foi possível criar a imagem.
+2691|Ative ou desative os pedidos e mude como as pessoas pedem este serviço.
+2692|Peça algo aos membros; quem planejar começa um chat com você.
+2693|Pedir serviço
+2694|Todos os membros do serviço veem seu pedido; quem o planejar começa um chat com você.
+2695|Comece pelo horário disponível selecionado e adicione os detalhes.
+2696|Descreva do que você precisa para que possam avaliar o pedido e responder.
+2697|Título do pedido
+2698|+ Adicionar horário preferido (opcional)
+2699|Com o que você precisa de ajuda? (obrigatório)
+2700|Do que você precisa e o que devem esperar? (obrigatório)
+2701|Não aceita pedidos agora
+2702|Os membros podem ativar os pedidos em Configuração de pedidos.
+2703|Ainda não há pedidos
+2704|Você ainda não pediu nada
+2705|Quando alguém pedir ajuda a este serviço, aparece aqui.
+2706|Planejar pedido
+2707|Cancelar pedido
+2708|Abrir conversa
+2709|Cada votação corre por conta própria e é aplicada automaticamente ao chegar a 66% de aprovação e ao número de votos necessário.
+2710|Estas configurações valem na hora porque quem criou o projeto é a única pessoa que conduz este serviço.
+2711|Ativar pedidos
+2712|Modo de pedidos
+2713|Só horários marcados
+2714|Só pedidos por mensagem
+2715|Horários marcados e pedidos por mensagem
+2716|Permitir pedidos por mensagem quando não houver horário listado
+2717|Permitir pedidos fora da agenda
+2718|Os horários marcados partem da lista de horários. Os pedidos por mensagem deixam as pessoas escreverem sem escolher um horário da lista.
+2719|Pedidos fora da agenda podem pedir um horário que ainda não está na lista.
+2720|Escolha outra configuração de pedidos antes de adicionar um motivo ou iniciar uma votação.
+2721|Explique por que a forma de pedir deve mudar agora.
+2722|Escolha outra configuração de pedidos para liberar o campo de motivo.
+2723|Iniciar votação
+2724|Salvar configurações
+2725|Adicione um título e detalhes antes de enviar o pedido.
+2726|Adicione a hora de início e a de término, ou nenhuma.
+2727|Copie manualmente o valor do campo abaixo.
+2728|Link de convite
+2729|Link de convite: {name}
+2730|Link de convite copiado.
+2731|Código de convite
+2732|Código de convite: {name}
+2733|Código de convite copiado.
+2734|Convidar por nome de usuário
+2735|Busque pelo nome de usuário e envie um convite direto.
+2736|Entrar com convite
+2737|Cole um link ou código de convite de um membro da comunidade.
+2738|Código ou link de convite para {name}
+2739|Cole o link ou código de convite
+2740|Nome do canal
+2741|Nome da comunidade
+2742|Identificador do canal
+2743|Identificador da comunidade
+2744|Criar canal
+2745|Criar comunidade
+2746|Um canal é um espaço para um assunto. Reúne tópicos e atividade de projetos relacionados sem definir quem forma um grupo.
+2747|Uma comunidade é um espaço social que conecta pessoas a projetos e conversas, sem forçar todos os assuntos em um só canal.
+2748|Minúsculas, com hífens. Este é o endereço dele.
+2749|O endereço:
+2750|Abertura
+2751|Quem decide
+2752|Colaborativo: todos os membros votam nas mudanças
+2753|Controlado por quem organiza: você e quem você escolher
+2754|Quem organiza edita as configurações e remove membros diretamente. Isto fica como está.
+2755|Os membros votam na descrição, na imagem e na capa, e na remoção de membros. Isto fica como está.
+2756|Proposta
+2757|{yes} sim · {no} não · precisa de {needed} votos, {percent}% de sim · por {name}
+2758|quem organiza decide
+2759|Toda a rede
+2760|Ninguém ativo nos últimos 7 dias
+2761|{n} pessoas ativas nos últimos 7 dias
+2762|Entrar em {name} com convite

@@ -531,7 +531,7 @@
 2901|Canales para explorar
 2902|Buscar
 2903|Sin resultados rápidos. Pulsa Buscar para mirar en todas partes.
-2904|Canales, comunidades, proyectos, usuarios…
+2904|Canales, comunidades, proyectos, gente…
 2905|Filtrar búsqueda
 2906|Busca canales, comunidades, proyectos, eventos y perfiles.
 2907|Prueba con el nombre de un canal, una comunidad, un proyecto o un usuario.
@@ -551,7 +551,7 @@
 2921|Escribe tu nombre para confirmar
 2922|Eliminando…
 2923|Puede que tu cuenta aún no haya llegado a la red
-2924|Ningún otro nodo la tiene todavía, y este ordenador podría tener la única copia. Si cierras sesión ahora, podrías perder tu perfil y tu historial: tus palabras recuperarían una cuenta vacía. Espera unos minutos e inténtalo de nuevo, o cierra sesión de todos modos.
+2924|Ningún otro nodo la tiene todavía, y esta computadora podría tener la única copia. Si cierras sesión ahora, podrías perder tu perfil y tu historial: tus palabras recuperarían una cuenta vacía. Espera unos minutos e inténtalo de nuevo, o cierra sesión de todos modos.
 2925|Cerrar sesión de todos modos
 2926|Roboto
 2927|Legible
@@ -621,7 +621,7 @@
 2991|Guardar perfil
 2992|Recibe las categorías de arriba en este dispositivo, incluso con la app cerrada.
 2993|Recibe las categorías de arriba en este teléfono, incluso con la app cerrada.
-2994|Tu ordenador muestra las categorías de arriba mientras la app funciona en segundo plano.
+2994|Tu computadora muestra las categorías de arriba mientras la app funciona en segundo plano.
 2995|Este navegador no puede recibir notificaciones. En un iPhone o iPad, añade Social Production a tu pantalla de inicio y ábrela desde ahí.
 2996|En este dispositivo
 2997|Notificaciones push
@@ -671,7 +671,7 @@
 3041|Vincular
 3042|Vincular
 3043|Este código es para un dispositivo que ya tiene sesión. Ábrelo allí, o entra aquí con un código propio:
-3044|En tu teléfono u ordenador con sesión iniciada, abre Ajustes › Dispositivos.
+3044|En tu teléfono o computadora con sesión iniciada, abre Ajustes › Dispositivos.
 3045|Toca Vincular un dispositivo y escanea este código o escribe las tres palabras.
 3046|Confirma allí y este dispositivo inicia sesión.
 3047|Esperando a tu otro dispositivo…

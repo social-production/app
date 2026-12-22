@@ -1,0 +1,149 @@
+3471|Avisando a la red de que tu cuenta está cerrada…
+3472|Puede tardar unos minutos. Mantén la app abierta.
+3473|Guardando tus chats privados…
+3474#Tu cuenta está guardada. {n} chat o evento privado aún no ha llegado del todo a las demás personas que están en él. Puede que antes tengan que abrir la app.||Tu cuenta está guardada. {n} chats o eventos privados aún no han llegado del todo a las demás personas que están en ellos. Puede que antes tengan que abrir la app.
+3475|Guardando tu cuenta en la red…
+3476|Al cerrar sesión, tu cuenta se borra de este dispositivo, así que antes otras computadoras necesitan una copia completa. Puede tardar unos minutos. Mantén la app abierta.
+3477|Es posible que otros sigan viendo tu cuenta
+3478|Puede que la red aún no sepa que tu cuenta está cerrada. Si cierras sesión ahora, quizá nunca se entere.
+3479|Podrías perder chats privados para siempre
+3480|Tu cuenta está guardada, pero puede que este dispositivo tenga la única copia de algunos chats o eventos privados. Si cierras sesión ahora, lo que escribiste ahí podría perderse para siempre.
+3481|Podrías perder tu cuenta para siempre
+3482|Puede que este dispositivo tenga la única copia completa. Si cierras sesión ahora, tu perfil, tu historial y tus chats podrían perderse para siempre. Tus 24 palabras no los recuperarán.
+3483|No cerrar sesión
+3484|productivo
+3485|Aún cargando
+3486|El servidor acaba de reiniciarse. Puede tardar unos cinco minutos.
+3487|Una entidad sin ánimo de lucro que tiene legalmente cosas para la red. Nunca las vende y no decide cómo se usan. Eso lo organizan entre todos quienes usan esta app, y cualquiera puede participar.
+3488|Aún no hay ninguno. Una entidad titular aprobada abre uno desde su página. Cualquiera puede unirse y ayudar a cuidar las cosas.
+3489|La red aún se está cargando. Vuelve a intentarlo en unos minutos.
+3490|Avanzado
+3491|Punto de encuentro en uso
+3492|Funciona
+3493|No responde
+3494|Usar primero otro punto de encuentro
+3495|Empieza por https://. Déjalo vacío para usar la lista incluida.
+3496|Solo tus propias cosas. Esta computadora pide el resto a otros.
+3497|Tus propias cosas, más una parte de lo público. Los chats privados se quedan con quienes están en ellos.
+3498|Tus propias cosas y todo lo público, para que los teléfonos cercanos puedan usar esta computadora. Los chats privados se quedan con quienes están en ellos.
+3499|Tienes la versión más reciente.
+3500|Cuánto guarda esta computadora
+3501|Activado
+3502|No funciona
+3503|Los miembros dijeron que sí
+3504|Los miembros están votando
+3505|No hay ninguna empresa detrás de esta red. Funciona en las computadoras de la gente. Así puede ayudar la tuya, de lo más fácil a lo más difícil.
+3506|Deja esta app abierta
+3507|Mientras está abierta, esta computadora guarda una copia de los datos públicos y la comparte con otros.
+3508|Esta computadora solo guarda tus propias cosas. Elige «Una parte» más abajo para compartir también los datos públicos.
+3509|Guarda más
+3510|Elige cuánto espacio dar. Estás usando {size}.
+3511|Elegir cuánto
+3512|Sé un punto de encuentro
+3513|Las apps de la gente nueva necesitan un lugar donde preguntar «¿quién está aquí?». La tuya puede ser uno de ellos. Requiere algo de configuración.
+3514|Configurarlo
+3515|Despierta los teléfonos
+3516|Avisa a un teléfono de que ha llegado algo nuevo mientras su app está cerrada. Tú nunca ves qué es. Los miembros votan quién puede hacerlo.
+3517|Pegar tu clave
+3518|Ofrecer esta computadora
+3519|Dónde te pueden encontrar
+3520|Esta computadora es un punto de encuentro en {address}.
+3521|Esta computadora debería ser un punto de encuentro en {address}, pero no funciona.
+3522|Para cambiar la dirección, desactívalo primero y vuelve a configurarlo.
+3523|Cuando alguien nuevo instala la app, esta pregunta a un punto de encuentro dónde están los demás. Cuantos más haya, más difícil es apagar la red.
+3524|Necesitarás
+3525|Una computadora siempre encendida y conectada
+3526|Cambiar un ajuste de tu router de internet, llamado «redirección de puertos» (port forwarding). La guía de tu router explica cómo.
+3527|Quienes se conecten pueden ver la dirección de internet de tu casa. Si prefieres mantenerla en privado, no actives esto.
+3528|Tu dirección de internet
+3529|La página de tu router la muestra, a menudo como «WAN» o «IP pública».
+3530|Número de puerto
+3531|Usa el mismo número en tu router. La mayoría puede dejarlo como está.
+3532|Otros pueden conectarse a esta computadora.
+3533|Otros aún no pueden conectarse a esta computadora.
+3534|Comprueba que el puerto {port} de tu router apunta a esta computadora y vuelve a intentarlo.
+3535|Otro programa de esta computadora usa el puerto {port}.
+3536|Elige otro número aquí y en tu router, y vuelve a intentarlo.
+3537|Nadie pudo probarlo ahora mismo.
+3538|Inténtalo más tarde o actívalo sin probarlo.
+3539|Desactivar y reiniciar
+3540|Probando…
+3541|Probar otra vez
+3542|Activar y reiniciar
+3543|Probar
+3544|Iniciar al encender esta computadora
+3545|Se abre en segundo plano sin molestar, para que sigas ayudando sin pensar en ello. Un pequeño icono junto al reloj la abre o la detiene.
+3546|Esa no es la clave completa. Cópiala entera y pégala de nuevo.
+3547|Guardada. Esta computadora empezará a despertar teléfonos la próxima vez que se abra la app.
+3548|Solicitud enviada. Los miembros están votando sobre esta computadora.
+3549|Pega la clave que te dieron
+3550|Se queda en esta computadora.
+3551|Los miembros votan quién puede despertar los teléfonos de la gente, porque hace falta una computadora siempre encendida.
+3552|¿Cómo lo llamamos?
+3553|Si los miembros están de acuerdo, recibirás aquí un mensaje con una clave para pegar. Hasta entonces no cambia nada.
+3554|Guardar clave
+3555|Preguntar a los miembros
+3556|Solo la app de escritorio puede ser un punto de encuentro.
+3557|Solo la app de escritorio puede iniciarse con la computadora.
+3558|Abrir Social Production
+3559|Demasiadas pruebas desde esta dirección hoy.
+3560|Alguien crea una entidad titular
+3561|Una entidad sin ánimo de lucro que tiene legalmente cosas para todos. Toda la red vota sobre ella.
+3562|Abre un proyecto de bienes comunes
+3563|Cualquiera puede unirse y ayudar a cuidar las cosas.
+3564|Llegan las cosas
+3565|La gente las da, o un proyecto reúne el dinero para comprarlas.
+3566|Cualquiera puede pedir usarlas
+3567|Nada de los bienes comunes se vende nunca.
+3568|Un proyecto lo pide
+3569|Dice qué quiere comprar, cuánto cuesta y para cuándo. Primero lo vota el proyecto.
+3570|La gente da
+3571|El dinero va directo a la cuenta de una entidad titular aprobada, nunca a la red.
+3572|Se compra
+3573|El dinero solo puede gastarse en esa única cosa, que pasa a ser de los bienes comunes.
+3574|O se devuelve todo
+3575|Si el fondo no llega a tiempo, los donantes lo recuperan todo.
+3576|Cómo empieza el compartir
+3577|Cómo funcionan los fondos
+3578|Contando…
+3579#{n} foto||{n} fotos
+3580#{n} archivo||{n} archivos
+3581|Aquí no hay
+3582|{things}, unos {size}
+3583|Tu copia está lista: {name}
+3584|Guárdala en un lugar seguro y ábrela una vez para comprobarla.
+3585#{n} foto o archivo no está en la copia porque nadie que lo tenga está en línea. Inténtalo más tarde.||{n} fotos o archivos no están en la copia porque nadie que los tenga está en línea. Inténtalo más tarde.
+3586|Un archivo que puedes abrir y leer en cualquier teléfono o computadora, sin esta app.
+3587|Fotos y archivos
+3588|Añadir contraseña
+3589|Solo quienes la sepan podrán abrir la copia
+3590|¿Cuál será la contraseña?
+3591|Ocultar
+3592|Si olvidas esta contraseña, nadie podrá abrir la copia, tampoco nosotros.
+3593|No tienes chats privados que guardar.
+3594|De momento solo se incluyen los 200 mensajes más recientes: {chats}
+3595#{n} chat no se puede leer ahora mismo, así que no estará en la copia.||{n} chats no se pueden leer ahora mismo, así que no estarán en la copia.
+3596|Guardar copia
+3597|Guardando… {n}%
+3598|No se pudo guardar {name}
+3599|Fotos y archivos omitidos: {n}
+3600|Sin mensajes
+3601|Tus chats
+3602|Guardado por {name} el {date}.
+3603|Chat guardado
+3604|Esta copia tiene contraseña
+3605|Abre este archivo en un navegador web, como Chrome, Safari o Firefox, para escribir la contraseña.
+3606|¿Cuál es la contraseña?
+3607|Esa contraseña no la abrió. Revísala e inténtalo de nuevo.
+3608|Este navegador no puede abrirla. Prueba con uno más nuevo o con una computadora.
+3609|Empieza a cuidar cosas para todos
+3610|Una entidad titular es una entidad sin ánimo de lucro que tiene legalmente cosas para la red. Nunca las vende y no decide cómo se usan. Eso lo organizan entre todos quienes usan esta app, y cualquiera puede participar.
+3611|Aún no se comparte nada aquí
+3612|Aquí aparecerán herramientas, vehículos, edificios y terrenos que son de todos, listos para pedir prestados o usar.
+3613|Nadie está reuniendo dinero aún
+3614|Un proyecto puede reunir dinero para algo que todos compartirán, como un remolque o un taller. Una entidad titular aprobada lo guarda de forma segura.
+3615|Guardar una copia
+3616|Guardar una copia de este chat
+3617|Guardar una copia de tus chats
+3618|Tu chat con {name}
+3619|alguien

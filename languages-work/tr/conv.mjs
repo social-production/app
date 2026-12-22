@@ -1,5 +1,5 @@
 // node conv.mjs <code> <repo> : tr/<code>*.txt → ui/src/lib/i18n/<code>/partN.ts + <code>.ts
-import fs from 'fs';const [,,code,repo,cats='one,other']=process.argv;const T='/tmp/claude-0/s/913259675012/scratchpad/';
+import fs from 'fs';const [,,code,repo,cats='one,other']=process.argv;const T='/tmp/claude-0/-home-user-app/52cbd661-e4f8-51a9-b0f7-9c0d46148c96/scratchpad/work/';
 const keys=JSON.parse(fs.readFileSync(T+'keys-all.json'));const C=cats.split(',');const seen=new Map();const bad=[];
 const rows=fs.readdirSync(T+'tr').filter(f=>new RegExp(`^${code}\\d*\\.txt$`).test(f)).sort().flatMap(f=>fs.readFileSync(T+'tr/'+f,'utf8').split('\n').filter(Boolean));
 for(const r of rows){const m=r.match(/^(\d+)([|#])(.*)$/s);if(!m){bad.push('? '+r);continue}const k=keys[+m[1]];if(!k){bad.push('no key '+r);continue}

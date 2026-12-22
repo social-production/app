@@ -1,0 +1,555 @@
+@create/EventPlanStep
+460|Single date
+461|One day, with a start and finish time.
+462|Date range
+463|Several days in a row, like a festival.
+464|Date
+465|Start date
+466|End date
+467|Start time
+468|Finish time
+469|Times are in {zone}.
+470|Stages
+@create/InviteList
+471|Add people
+472|Invite people
+473|No matching people.
+474|Invited
+475|Organiser
+476|Remove {name}
+477|Organisers can invite people and plan activities with you.
+@create/LocationIntent
+478|People nearby find it on the map.
+479|It will not show on the map.
+480|Not yet
+481|Add a place later. Until then it is not on the map.
+482|Location intent
+483|On the map, at a place you pick.
+@create/MeetupSchedule
+484|How do you meet?
+485|On a regular day
+486|Shown as a hint; members still add each session
+487|Whenever members set one
+488|No usual time; sessions go on the calendar
+489|Day
+490|From
+491|Until
+@create/PeoplePicker
+492|Selected audience
+@create/PolicyNotice
+493|Direct-use policy
+494|Direct use only: nothing here is sold
+495|Direct use only
+@create/RequiredLabel
+496|(required)
+@discussion/CommentComposer
+498|Add a comment
+499|Post comment
+500|Sign in to comment.
+501|Add photos
+@discussion/DiscussionComment
+502|Edit comment
+503|Delete comment
+504|Deleted
+505|Show this comment and its replies
+506|Hide this comment and its replies
+507|Comment deleted
+@discussion/DiscussionPanel
+508|Sign in to reply.
+509|Photo {n}
+510|Remove photo {n}
+511|Editing your comment
+512|Edit your comment
+513|Post reply
+514|1 comment from someone you blocked
+@empty/FeedEnd
+515|You're all caught up
+@feedback/FeedbackCard
+516|Open {kind}: {title}
+517|Bug
+518|Suggestion
+@feedback/FeedbackComposeSheet
+519|Add feedback
+520|Feedback type
+521|Title
+522|Summarize the bug or suggestion
+523|Description
+524|Describe what happened, what you expected, or how the platform could improve.
+525|Cancel
+526|Submitting…
+527|Submit feedback
+@feedback/FeedbackVoteStrip
+528|{support} support · {oppose} oppose
+@governance/AddMenu
+529|Add
+@governance/DecisionHistoryCard
+530|{yes} yes, {no} no
+531|Passed
+532|Failed
+533|Review this plan
+534|Didn't pass
+@governance/HistoryTab
+535|Nothing to vote on right now.
+536|Decided
+537|Loading history…
+538|No decisions yet.
+@governance/PhaseMenu
+539|Phase
+540|Change phase
+541|Now in
+@governance/PhaseMoveSheet
+542|Add a reason before starting the vote.
+543|Where should this go next?
+544|Phase moves
+545|Reason, shown to members with the vote
+546|State why this phase change should happen now.
+547|Working...
+548|Start the vote
+@governance/PhaseStepper
+549|complete
+550|current
+551|future
+552|Phases
+@governance/VoteChoiceBar
+553|You voted Yes
+554|You voted No
+555|No
+556|Yes
+@governance/VoteDecisionBody
+557|A community review found this account is a bot, so it can’t vote.
+558|Anyone can vote on #platform projects
+559|Location
+560|Where it's shared
+561|Why
+562#Reopened: a challenge added {n} member the first count left out.||Reopened: a challenge added {n} members the first count left out.
+563#{n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab.||{n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab.
+@governance/VoteTally
+564|Votes
+565|{n} of {total} voted
+566|needs {percent}%
+@language/LanguagePicker
+567|Language
+568|The app’s own words. What people write stays as they wrote it.
+@links/LinkCard
+569|Open {title}
+@links/LinkComposer
+570|Could not search right now.
+571|Link a project
+572|Which project or event?
+573|Search by name
+574|Search projects and events
+575|Searching…
+576|No matching projects or events.
+577|Results
+578|Type at least two letters of its name.
+579|Why should they be linked?
+580|Linking with
+581|Why are these linked?
+582|Shared work, follow-on maintenance, related event, etc.
+583|Members of both vote on it.
+584|Propose link
+@links/LinkRequestsSection
+585|Votes open
+586|No votes open.
+@links/LinkVoteCard
+587|Approve
+588|End the link with {title}
+589|Link with {title}
+590|{n} of {total}
+591|Not received yet
+592|Proposed by {name}
+593|This project
+594|Each side needs {percent}% of its members.
+@links/LinksPast
+595|Past links
+@links/LinksSection
+596|Linked
+597|Not linked to anything yet.
+598|linked {date}
+599|A vote to end this link is open
+600|Remove link
+601|Keep link
+602|End this link
+@loading/ConnectionError
+603|Can't connect right now
+604|Check your internet connection. We'll keep trying in the background.
+605|Sign in again
+@loading/LoadingLine
+606|Loading
+@loading/OpeningScreen
+607|Social Production
+608|Still connecting. This can take a minute on a slow network.
+@location/LocationPicker
+609|To be decided
+610|Place
+611|Use “{name}” as the place name
+612|Location will be decided later.
+@location/PinOnMapButton
+613|Move the pin on the map
+614|Place it on the map
+615|Pinned spot
+@location/PinOnMapSheet
+616|Move the map until the pin sits on the spot.
+617|My location
+618|Couldn't find your location. Check location access, or move the map yourself.
+619|Finding this spot…
+620|The spot under the pin
+621|Use this spot
+@location/PlaceModeRow
+622|Physical
+623|Location type
+@location/PlaceQuickPicks
+624|Suggested locations
+@map/RadiusChips
+625|Distance
+626|Other distance
+627|Other distance in km
+628|km
+@map/RadiusCombobox
+629|Search radius
+630|Global
+631|Done
+@messages/ChatMarks
+632|Pinned
+633|Muted
+@messages/GroupAddPeople
+634|Type a username
+@messages/GroupFace
+635|Change photo
+@messages/GroupInfoSheet
+636|and
+637|{name} joined the group.
+638|Could not add them.
+639|Saving photo…
+640|Group photo updated.
+641|Could not save it.
+642|{name} manages the group too.
+643|{name} no longer manages it.
+644|Could not change that.
+645|Group name updated.
+646|Could not rename it.
+647|You left the group.
+648|Could not leave.
+649|Edit group
+650|Group info
+651|Group name
+652|managed by {name}
+653|Members
+654|managers
+655|{name} was removed from the group.
+656|Could not remove them.
+657|Tap again to leave
+658|Leave group
+@messages/GroupMemberRow
+659| (you)
+660|Manager
+661|More for {name}
+662|Stop managing
+663|Make manager
+664|Remove from group
+@messages/PinBar
+665|Pinned messages
+666|Pinned message
+667|Photo or file
+668|Unpin {title}
+669|Unpin message
+@moderation/ReportComposer
+670|Spam
+671|Adverts, scams, the same thing posted again and again, or an account run by a bot.
+672|Serious harm
+673|Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger.
+674|Report sent
+675|Report {item}
+676|Thanks, it's under review
+677|Members now review it. If they agree, it's hidden for everyone and the author is told why. Until then it carries an "Under review" label.
+678|Reason
+679|Why are you reporting it?
+680|What's wrong?
+681|Say what you saw...
+682|Send report
+@moderation/ReportControl
+683|Sign in to report this {item}.
+@moderation/ReportMenu
+684|Copy link
+685|View the report: {item}
+686|Options
+687|Could not copy the link
+688|No additional message was provided.
+@network/NetworkOverview
+689|No always-on computer heard this week
+690|Safe while the seed is on
+691|Kept up by {n} always-on computers
+692|Network data
+693|1 always-on computer keeps everything
+694|{n} always-on computers keep everything
+695|Always-on computers, different people
+696|the seed counts as one
+697|Bootstrap and relay servers
+698|help new devices find each other
+699|Browser accounts on the seed
+700|they move once they get the app
+701|seeds always on
+702|desktops always on, keeping everything
+703|desktops on now and then
+704|browser accounts kept by the seed
+705|More always-on computers
+706|“Always on” means it answered nearly every hour of the last 7 days. With {goal}, run by different people, the data stays up even when some go off.
+707|{n} of {need}
+708|always-on computers
+709|Later · no rush
+710|Running without the seed
+711|The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it.
+712|Copies
+713|Each computer that keeps everything now holds a slice, sized so every piece of data has 20+ copies. Private spaces and chats stay only on their members’ devices.
+714|For now every computer that keeps everything holds a whole copy. Once there are about {n}, each holds a slice instead. Private spaces and chats stay only on their members’ devices.
+715|Servers people can reach
+716|a desktop
+717|Only the built-in servers so far. A desktop can run one from the Help tab.
+@overlay/ConfirmDialog
+718|Confirm
+719|Keep
+@overlay/EditSheet
+720|Propose Edit
+721|Changed
+722|It applies as soon as you save.
+723|Members vote on it, and your proposal counts as your Yes. While few members are active, your Yes alone can be enough, and then it applies straight away.
+@overlay/ImageCropper
+724|Adjust image
+725|Adjust cover
+726|Adjust picture
+727|Drag to move · pinch to zoom
+728|Zoom
+729|Choose another
+@overlay/PeopleSheet
+730|No people yet.
+731|Search people
+732|No matches.
+@overlay/PhotoViewer
+733|Show photo details
+734|Hide photo details
+735|Close photo
+736|Previous photo
+737|Next photo
+@overlay/ScopeSheet
+738|Channels & communities
+739|Search channels and communities
+740|No tagged channels or communities.
+@overlay/ShareActions
+741|Share via…
+742|Quote in a post
+@overlay/ShareSheet
+743|Send
+744|They get it as a message and a notification.
+745|Send to
+746|People
+747|No one matches “{query}”.
+748|{label} to {n}
+@overlay/UpdateSheet
+749|What's new?
+750|Update
+751|Twelve bikes fixed on Saturday…
+752|Members vote before it appears.
+753|Send to vote
+@overlay/cropMath.ts
+754|This browser cannot crop images.
+755|Could not crop the image.
+@people/PausedBadge
+756|Paused: a community bot review found this account is a bot. It's read-only.
+757|Paused
+@people/ProfileHero
+758|View cover photo: {name}
+759|Change cover photo
+760|View profile photo: {name}
+761|Change profile photo
+762|Cover photo: {name}
+763|Profile photo: {name}
+@people/avatar.ts
+764|This browser cannot resize images.
+765|That image is too large even after shrinking. Try another one.
+@people/standing.ts
+766|Deactivated
+767|Full member
+768|New member
+769|This account was deactivated. Its earlier posts and votes stay.
+770|Can vouch for people and mark bots.
+771|Paused after a bot review.
+772|{n} of 2 vouches; then they can vouch and mark bots.
+@photos/PhotoField
+773|Photos
+774|(optional, up to {n})
+@photos/photoPicks.ts
+775|Add up to {n} photos.
+@plans/PlanCard
+776|Assess
+777|Avg {n}
+@plans/PlanDetails
+778|Licence
+779|Takes requests
+780|Recipients
+781|How it answers support
+782|Repository
+@plans/PlanPlace
+783|Same as the production plan
+784|Not on the map.
+@plans/PlanQuestion
+785|Plan
+786|Your answer
+787|Others' answers show once you've answered.
+788|Members {avg} · {n} answered
+@plans/PlanReview
+789|No requests for now
+790|How it’s shared
+791|Requests
+792|Support it answers
+793|Members rate it on the plan criteria and the project's values. Your proposal counts as your Yes.
+@plans/PlanReviewSummary
+794|Answer
+795|Tap an answer to change it.
+796|Does this plan meet the need? Your vote is final.
+@plans/PlanSheet
+797|Your review
+798|Question {n} of {total}
+799|Review and vote
+800|1 quick question
+801|{n} quick questions
+@plans/PlanStagesEditor
+802|New stage
+803|Tap to add what happens
+804|Drag to reorder
+805|Harvest Friday
+806|What happens
+807|What happens in this stage?
+808|Move up
+809|Move down
+810|Add stage
+@plans/PlanWizard
+811|meetup plan
+812|the required fields
+813|Propose plan
+814|Plan could not be submitted
+@plans/PlanWizardStep
+815|Made, grown or done in person.
+816|Code in a public repository, under AGPL v3.
+817|Saturday veg share
+818|Who it reaches, how often, and how it happens.
+819|Plan type
+820|Repository URL
+821|Who receives what this project makes?
+822|Members can turn them on later.
+823|Current support signals
+824|support
+825|against
+826|share
+827|Covers the 3 who asked, weekly.
+828|Approval needs {n} of {members} to vote, and at least 66% Yes.
+@plans/ShareRuleStep
+829|Distribution methods
+830|Rotation breaks ties
+831|Whoever missed out at the last hand-out is drawn first.
+832|Tick none if it’s simply published, or said in the description. Still to talk about: by need, and standing orders. Nothing is priced or weighted by hours worked.
+@rail/RailCleared
+833|Cleared
+834|Restore all
+835|Restore
+@rail/RailHistory
+836|History filter
+837|All
+838|Activities
+839|Help
+840|No history items match this filter.
+@rail/RailRow
+841|{n} of {m} votes
+@rail/SurfaceTypeLabel
+842|Meetup
+843|Proposal
+844|Service
+845|Personal Service
+@requests/ServiceRequestCard
+846|Not met
+847|Accepted
+848|Declined
+849|Cancelled
+850|Pending
+851|Planned for {when}
+852|Planned
+853|No time requested
+854|Requested by {name}
+855|Reason: {reason}
+@settings/DistanceChoice
+856|Show what's within
+857|Or type a distance
+858|Distance in km
+@settings/PlaceSearchField
+859|No places match yet.
+860|Use my location
+861|Ask this device once
+@settings/SettingSwitch
+862|On
+863|Off
+@shell/CreateFab
+864|Sign in to create
+865|Close create menu
+866|Create
+867|Content
+868|Surfaces
+@shell/LeftRail
+869|Find channels and communities
+870|Channels
+871|Join channels to see them here.
+872|Communities
+873|Invites
+874|Join communities to see them here.
+875|Discover
+876|Feedback
+@shell/MobileBottomNav
+877|Primary mobile
+878|Sign up
+879|More
+@shell/MobileMoreSheet
+880|System
+881|Light
+882|Dark
+883|Close menu
+884|More menu
+885|Settings
+886|Sign in / Sign up
+887|Network
+888|About
+889|Theme
+@shell/SignInToCreate
+890|Projects, events, posts and requests come from members. Making an account takes a minute and needs no email.
+891|Sign up or log in
+@shell/Topbar
+892|Social Production home
+893|Open networks
+894|Networks
+895|Open map
+896|Map
+897|Open activity
+898|Search
+899|Primary
+900|Home
+901|Notifications
+902|Messages
+903|Utilities
+@values/AddValueSheet
+904|Add value
+905|What should this achieve?
+906|Add a value, for example: should make use of unused space
+907|How much does it matter to you?
+908|Unnecessary
+909|Required
+@values/DiscreteScale
+910|{from} to {to}. Tap a number from 1 to 10.
+@values/ValueCard
+911|You: {n}
+912|Rate this
+913|About {title}
+914|Community average: {average}/10
+915|No community rating yet
+916|Everyone
+917|Added by
+@domain/activities.ts
+918|Leave
+919|Ended
+920|{n} more needed

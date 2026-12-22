@@ -1,0 +1,460 @@
+1843|Curtir
+1844|Ainda sem comentários.
+1845|Erros
+1846|Sugestões
+1847|Filtrar feedback
+1848|Ordenar feedback
+1849|O código está em
+1850|Este feedback não foi encontrado.
+1851|Não foi possível carregar este feedback.
+1852|Não foi possível publicar o comentário.
+1853|Não foi possível carregar o feedback agora.
+1854|Não foi possível enviar o feedback.
+1855|{n} à espera da sua resposta
+1856|Nenhum convite à espera
+1857|Quando alguém convida você para uma comunidade ou um evento privado, o convite aparece aqui.
+1858|Evento privado
+1859|Como chegar
+1860|Copiar endereço
+1861|Votados
+1862|Emprestados
+1863|Produção
+1864|Links no mapa
+1865|Visíveis
+1866|Uma linha aparece quando os dois marcadores dela estão na tela. Contínua: os membros votaram. Tracejada: houve transporte de coisas, com uma seta.
+1867|Quais links
+1868|Só os atuais
+1869|Incluir anteriores
+1870|Links de {title}
+1871|1 link direto
+1872|{n} links diretos
+1873|toque em um marcador vinculado para ver os links dele
+1874|Link votado
+1875|Transporte: bens comuns, produção →
+1876|Os links deles
+1877|Só links diretos
+1878|Mostrar toda a teia
+1879|Transporte →
+1880|Não foi possível carregar os links
+1881|Escolher um lugar
+1882|Qualquer período
+1883|Escolher datas
+1884|Tudo
+1885|De todos
+1886|Dos que participo
+1887|Filtros do mapa
+1888|Buscar lugar
+1889|Filtros
+1890|Eventos do mapa
+1891|Período do mapa
+1892|Intervalo de datas personalizado
+1893|Até
+1894|Filtro de tipos no mapa
+1895|De quem
+1896|Nada aqui ainda: mova o mapa
+1897|Mostrar 1 lugar
+1898|Mostrar {n} lugares
+1899|Ajustar o mapa ao raio
+1900|Só os próximos
+1901|Abrir como lista
+1902|Não foi possível carregar o mapa. Recarregue a página para tentar de novo.
+1903|1 lugar
+1904#{n} lugar||{n} lugares
+1905|Não foi possível encontrar {place} no mapa
+1906|Sair do mapa em tela cheia
+1907|Mapa em tela cheia
+1908|mais ou menos aqui
+1909|{n} de {min}
+1910|esta semana
+1911|este mês
+1912|nessas datas
+1913|em nenhum lugar
+1914|a até {n} km
+1915|uma distância maior
+1916|um período maior
+1917|ou
+1918|Nada no mapa {where} {when}.
+1919|Nada no mapa {where}.
+1920|Tente {things}.
+1921|Entre para apoiar este projeto.
+1922|Lista de resultados do mapa
+1923|Não foi possível carregar o mapa
+1924|Escolha um lugar
+1925|Busque um lugar ou use sua localização para ver o que há por perto.
+1926|Nada aqui ainda
+1927|{n} por perto
+1928|Lista
+1929#{n} coisa aqui||{n} coisas aqui
+1930|{n} coisas em {place}
+1931|Escolha uma para vê-la
+1932|Lugar e distância
+1933|Não foi possível carregar os marcadores do mapa
+1934|No mundo todo
+1935|Esta semana
+1936|Período personalizado
+1937|Mídia
+1938|Arquivos
+1939|Grupos
+1940|Voltar ao chat
+1941|· você administra
+1942|Página
+1943|Dados
+1944|Bio
+1945|Compartilhado neste chat
+1946|Ainda não há fotos neste chat.
+1947|Mostrar {name} no chat
+1948|Ainda não há arquivos neste chat.
+1949|Ainda não há links neste chat.
+1950|Ainda não há grupos com {name}.
+1951|Voltar aos chats
+1952|Ligar para {name}
+1953|Menu do chat
+1954|Não foi possível atualizar o chat
+1955|Dados do chat
+1956|Apagar chat
+1957|Não foi possível sair do grupo.
+1958|Sair deste grupo?
+1959|Você deixará de receber as mensagens dele. Como foi você quem o criou, o membro mais antigo assume a administração. Alguém do grupo pode adicionar você de volta.
+1960|Você deixará de receber as mensagens dele. Alguém do grupo pode adicionar você de volta.
+1961|Escreva uma mensagem...
+1962|Ainda sem mensagens.
+1963|Não foi possível enviar a mensagem.
+1964|Ainda não há mensagens aqui.
+1965|Ainda não enviada.
+1966|Mensagens diretas, chats em grupo e as mesmas salas de chat de projetos ou eventos que você já usa em outros lugares.
+1967|Abas de mensagens
+1968|Pessoais
+1969|Públicas
+1970|Não foi possível carregar seus chats
+1971|Ainda sem mensagens
+1972|Comece um chat com alguém com quem você trabalha.
+1973|Nova mensagem
+1974|{n} não lidas
+1975|Dê um nome ao grupo.
+1976|Não foi possível criar o grupo.
+1977|Novo grupo
+1978|Criando o grupo…
+1979|Criar grupo
+1980|{n} pessoas selecionadas
+1981|Pessoas selecionadas
+1982|Quem você quer adicionar?
+1983|Não foi possível carregar as pessoas.
+1984|Ainda não há mais ninguém aqui.
+1985|Ainda não há chats públicos
+1986|Participe de um projeto, evento ou pedido e o chat dele aparece aqui, com todas as pessoas que participam.
+1987|Chat do evento ·
+1988|Chat do encontro ·
+1989|Chat do pedido ·
+1990|Chat da proposta ·
+1991|Este projeto ainda está carregando. Tente de novo em instantes.
+1992|Chat do projeto ·
+1993|Mensagem para os membros...
+1994|Mensagem para o projeto...
+1995|Ainda não há chat do evento.
+1996|Ainda não há chat do projeto.
+1997|Mensagem direta
+1998|Chat em grupo
+1999|Uma parte
+2000|Leve: só seus próprios dados. Este computador pede o resto a outros nós.
+2001|Uma parte: seus próprios dados e uma parcela de cada espaço público, com tamanho automático.
+2002|Tudo: uma cópia inteira de cada espaço público e do índice do feed, para que celulares por perto possam usar este computador.
+2003|Este computador
+2004|Versão {v}
+2005|atualizado
+2006|Atualizando…
+2007|Atualizar para {v} e reiniciar
+2008|{used} do limite de {limit}
+2009|Quanto este computador guarda
+2010|Definido quando o app foi iniciado; não pode ser mudado aqui.
+2011|Usar no máximo
+2012|Seus próprios dados e os espaços em que você entrou são sempre guardados, qualquer que seja o limite.
+2013|Este computador guarda mais do que o seu limite. Enquanto a rede é pequena, cada nó sempre ligado mantém uma cópia completa; quando houver cerca de 30, cada um guardará uma parte dentro do seu limite.
+2014|Enquanto a rede é pequena, cada nó sempre ligado mantém uma cópia completa. Quando houver cerca de 30, cada um guardará uma parte dentro do seu limite, e o resto será dividido entre eles.
+2015|Reiniciando…
+2016|Salvar e reiniciar
+2017|Ajudar a rede
+2018|Não está funcionando
+2019|Opere um servidor de entrada neste computador, para que pessoas novas encontrem a rede mesmo se os servidores incluídos pararem. Os outros precisam conseguir acessá-lo: redirecione a porta no seu roteador (ou use um servidor com endereço próprio) e mantenha o app aberto.
+2020|Funcionando e anunciado em {url}
+2021|Porta neste computador
+2022|Endereço que as outras pessoas usam
+2023|Endereço que as outras pessoas usam, ex.: http://203.0.113.5:8787
+2024|Como está a rede e o que este dispositivo guarda.
+2025|Sua conta vive em um nó semente.
+2026|As chaves dela e seus chats são guardados por quem opera a semente. Mude para o app para mantê-los no seu próprio celular ou computador e ajudar a sustentar a rede.
+2027|Os números da rede não estão disponíveis agora.
+2028|Este app encontra outras pessoas por um servidor de entrada. Ele tenta primeiro o seu, depois a lista incluída, e usa o primeiro que responder.
+2029|Seu servidor
+2030|Nenhum
+2031|Uma cópia do servidor de entrada mantida pela comunidade. Salvar reinicia o app.
+2032|Endereço do servidor
+2033|Usar a lista incluída
+2034|Candidatura enviada. A rede está votando sobre este computador.
+2035|As chaves não são um JSON válido.
+2036|Salvo. Este computador fará a retransmissão a partir do próximo início.
+2037|Retransmissor push
+2038|Tem chaves
+2039|Acorde os celulares das pessoas quando o app delas estiver fechado. Primeiro, candidate-se; se a rede aprovar este computador, você receberá as chaves de retransmissão para colar aqui. Mantenha-o ligado e online.
+2040|Nome do retransmissor
+2041|Onde fica
+2042|Onde fica, ex.: Melbourne
+2043|Chaves de retransmissão
+2044|Chaves de retransmissão (após a aprovação)
+2045|Salvar chaves
+2046|Retransmissores push
+2047|Computadores sempre ligados que acordam seu celular quando algo chega com o app fechado. Eles repassam avisos selados que não conseguem ler; a rede vota em quais confiar.
+2048|Ainda não há retransmissores.
+2049|{area} · o primeiro retransmissor
+2050|Atividade dos projetos e convites para eventos da sua rede.
+2051|Marcar tudo como lido
+2052|Ainda sem notificações
+2053|Votos, respostas, funções e convites dos seus projetos aparecem aqui.
+2054|Bloquear
+2055|Bloquear {name}?
+2056|A pessoa não será avisada. Você pode desbloqueá-la quando quiser nas Configurações.
+2057|Você deixa de ver as publicações, os comentários e as mensagens dessa pessoa. Os espaços em que ela está ainda aparecem; a parte dela fica recolhida.
+2058|Ela não pode enviar mensagens a você nem adicionar você a um chat. Seu app recusa os convites dela.
+2059|Nenhuma notificação de nada que ela faça.
+2060|Os votos não mudam: os dela continuam contando, e os seus também.
+2061|Em uma rede aberta, qualquer pessoa pode ler o que é público, então ela ainda pode ver suas publicações e seus espaços públicos. Bloquear a mantém fora do seu feed e das suas mensagens.
+2062|Está assediando pessoas ou publicando spam? Marque-a ou denuncie o que ela publica também.
+2063|Nova análise aberta
+2064|Análise de bot aberta
+2065|As pessoas estão votando se esta conta pertence a uma pessoa real. Enquanto isso, você pode continuar usando o site.
+2066|As pessoas estão votando se esta conta pertence a uma pessoa real.
+2067|{bot} bot · {real} real
+2068|{n} de {total} votos
+2069|precisa de {percent}% bot
+2070|Termina em {date}
+2071|Pessoa real
+2072|Bot
+2073|Toque no outro para mudar seu voto.
+2074|Considerada um bot
+2075|Uma análise da comunidade decidiu que esta conta é um bot, então ela é somente leitura.
+2076|Pedir nova análise
+2077|Você pode pedir uma única nova análise a partir de {date}.
+2078|Editar perfil
+2079|Trocar capa
+2080|Adicionar capa
+2081|Foto de capa
+2082|Foto de perfil
+2083|Sobre você
+2084|Região
+2085|ex.: Pinheiros, São Paulo
+2086|Atualizando
+2087|Deixar de seguir {name}
+2088|Cancelar pedido para seguir {name}
+2089|Seguir {name}
+2090|Pedido enviado
+2091|Seguindo
+2092|Seguir
+2093|Pedidos para seguir
+2094|Aprove quem precisa da sua permissão para seguir você e ver conteúdo pessoal.
+2095|Enviar mensagem a {name}
+2096|Abra o perfil de alguém para dar seu aval.
+2097|Ninguém se chama “{query}”.
+2098|Ninguém criou um perfil ainda.
+2099|essa pessoa
+2100|Já é membro pleno.
+2101|Uma análise da comunidade concluiu que esta conta é um bot.
+2102|Só membros plenos podem dar aval.
+2103|Você deu aval a {name}
+2104|Dar aval a {name}
+2105|Disponível quando dois membros plenos derem aval a você.
+2106|Remover marca de bot
+2107|Marcar {name} como bot
+2108|Compartilhar perfil
+2109|Desbloquear {name}
+2110|Bloquear {name}
+2111|seguidor
+2112|seguidores
+2113|seguindo
+2114|Seguidores
+2115|Ainda sem seguidores.
+2116|Ainda não segue ninguém.
+2117|Torne-se membro pleno
+2118|{name} compartilha sua atividade com seguidores
+2119|Esta pessoa
+2120|Siga para ver os projetos, tópicos, eventos e publicações dela aqui.
+2121|Só membros plenos podem dar aval ou marcar bots. Três marcas de bot abrem uma análise pública em que qualquer pessoa pode votar; só as marcas nunca pausam ninguém.
+2122|Quem deu aval
+2123|Ainda sem avais.
+2124|Marcas de bot
+2125|Ainda sem marcas de bot.
+2126|Confiança
+2127|Marcar {name} como possível bot?
+2128|Uma marca só sinaliza a conta. Quando três membros plenos a marcam, abre-se uma análise pública e qualquer pessoa pode votar se é um bot. Você pode remover sua marca quando quiser.
+2129|Marcar como bot
+2130|Não foi possível atualizar o pedido para seguir. Recarregue e tente de novo.
+2131|Não foi possível atualizar se você segue esta pessoa. Recarregue e tente de novo.
+2132|Não foi possível atualizar essa posição.
+2133|Não foi possível registrar esse voto.
+2134|Não foi possível pedir uma nova análise.
+2135|Entrega: {what}
+2136|Pedidos à espera de votação · {n}
+2137|Nenhum pedido à espera de votação.
+2138|Emprestados · {n}
+2139|Inventário · {n}
+2140|Buscar no inventário
+2141|Ainda não há nada registrado. Uma doação é recebida por um membro e aprovada por votação; os fundos compram o resto.
+2142|Quem organiza pega emprestado dos bens comuns para este evento.
+2143|Pegar emprestado
+2144|Abrir um fundo
+2145|Procure primeiro o que a rede já tem. Os pedidos abrem em Participar.
+2146|Conosco · {n}
+2147|Nada emprestado ainda.
+2148|Pedidos · {n}
+2149|Fundos · {n}
+2150|Nenhum fundo em andamento. Cada fundo termina com um novo item dos bens comuns guardado aqui.
+2151|Nenhum fundo em andamento.
+2152|Uma doação: um membro a recebe, adiciona uma foto, e os membros votam que ela está aqui. Os custos correntes (aluguel, seguro, consertos) são fundos arrecadados com base em um orçamento.
+2153|Registrar uma doação
+2154|Ver tudo o que a rede mantém
+2155|um item dos bens comuns
+2156|Assinar: enviado
+2157|Assinar: recebido
+2158|Assinar: voltou
+2159|Dar baixa
+2160|Entrega: {name}
+2161|Para {space}
+2162|Para uma pessoa
+2163|devolver até {date}
+2164|Assine que você recebeu
+2165|Assine que saiu
+2166|Assine que voltou
+2167|Observação ou motivo da baixa
+2168|Observação: estado, quem levou (opcional)
+2169|Chegou no estado mostrado quando foi enviado.
+2170|Está {n} dias atrasado. Os membros podem votar para dar baixa: o aviso some e ninguém é penalizado.
+2171|O dano ou a perda fica registrado e os dois lados votam sobre o que aconteceu. Nada mais acontece com ninguém.
+2172|Enviar para votação
+2173|Recebeu algo? Adicione aqui com uma foto. Conta quando os membros votarem que está aqui.
+2174|Este projeto não está ligado a uma entidade titular aprovada, então não pode receber itens dos bens comuns.
+2175|O que é
+2176|Tipo
+2177|Contagem
+2178|Um a um
+2179|Por quantidade
+2180|Quantos
+2181|Unidade
+2182|kg, litros, caixas
+2183|Quem doou e em que estado está (opcional)
+2184|Registrar o pagamento
+2185|Registrar o reembolso
+2186|{title}: {raised} de {total}. Registre cada pagamento quando aparecer na sua conta.
+2187|O que aconteceu
+2188|Entrou um pagamento
+2189|Pagamos um reembolso
+2190|Valor ({currency})
+2191|Nome de usuário de quem doou (vazio se for doação privada)
+2192|Reembolso devido
+2193|Escolha um
+2194|Referência na sua conta
+2195|A referência evita que um pagamento seja contado duas vezes. O nome de quem faz uma doação privada fica na sua própria conta, não na rede.
+2196|Primeiro escolha do que você precisa.
+2197|A data de devolução precisa ser depois do início.
+2198|Marque o termo de responsabilidade para enviar.
+2199|um item
+2200|Pedir {n} itens
+2201|Pedir
+2202|Para {title}. Como você organiza, você aprova aqui; o grupo que guarda o item vota.
+2203|Para {title}. Os seus membros e o grupo que guarda o item votam.
+2204|Você ficará responsável pela guarda.
+2205|Seu nome vai no pedido e você responde pelo item até a devolução. O grupo que empresta vê só “Um evento privado”.
+2206|Ainda não há projeto de gestão dos bens comuns aberto: uma entidade titular aprovada abre um.
+2207|Como encontrar
+2208|Buscar em tudo
+2209|Ver um grupo
+2210|As coisas vão voltar?
+2211|Empréstimo · voltam
+2212|Devolver até
+2213|Devolução ao fim do evento.
+2214|Para que é (opcional)
+2215|Aceitamos o termo de responsabilidade do empréstimo: usamos os itens por nossa conta e risco, cuidamos deles e informamos qualquer dano.
+2216|Outra pessoa pediu isto para datas que coincidem. Os dois pedidos vão para votação; o primeiro a ser aprovado fica com o item.
+2217|o projeto de gestão dos bens comuns
+2218|a entidade titular dele
+2219|Não há nada parecido na rede? Arrecade o preço exato de um item para {title}.
+2220|O que comprar
+2221|Link do preço
+2222|Preço ({currency})
+2223|Depois do uso
+2224|Empréstimo · volta
+2225|Titularidade legal: {body}
+2226|Prazo
+2227|Por quê (opcional)
+2228|Os membros votam o fundo e o prazo dele.
+2229|Os seus membros e os membros do projeto que vai guardar o item ({keeper}) votam o fundo e o prazo dele.
+2230|As pessoas doam direto para {holder}, na conta bancária da entidade. A barra só conta dinheiro confirmado.
+2231|Ao chegar a {total}, fica à espera da compra: {holder} compra o item e publica o recibo.
+2232|o preço
+2233|Os membros aprovam o recibo e o item entra nos bens comuns guardados por {keeper}.
+2234|Se não cumprir o prazo: todos recebem reembolso. Se o preço subir: os membros votam para aumentar o fundo. Se o preço cair: os membros votam para reembolsar as últimas doações ou passar a diferença para outro fundo.
+2235|Está demorando demais para carregar.
+2236|Você mantém plena autoridade de organização. Quem você escolher para organizar pode convidar pessoas, criar atividades e gerir as decisões do evento; as outras pessoas convidadas só podem comparecer e se inscrever.
+2237|Você mantém plena autoridade de organização. Quem você escolher para organizar pode convidar pessoas; as outras pessoas convidadas podem criar atividades, planos e propostas, mas só quem organiza pode convidar.
+2238|Detalhes do plano
+2239|Um evento privado reúne as pessoas que você convida ou uma comunidade privada. Ele já pode ter datas agora. Para um evento público, comece uma proposta: um plano de evento a transforma em um.
+2240|Publicar evento
+2241|Título do evento
+2242|Eventos públicos precisam de pelo menos uma tag de canal ou comunidade.
+2243|Digite para escolher uma comunidade privada
+2244|Escolha exatamente uma comunidade privada. Os membros dela podem encontrar este evento.
+2245|{name} (Privada)
+2246|Escolha uma comunidade privada.
+2247|Quem organiza (opcional)
+2248|Pessoas com autoridade de organização
+2249|Sem comunidade
+2250#{n} pessoa organizando||{n} pessoas organizando
+2251#{n} convite||{n} convites
+2252|Plano sem título
+2253|Datas
+2254|Definidas quando os membros aprovarem o plano do evento
+2255|Nova proposta
+2256|Uma proposta é um trabalho em comum que as pessoas podem encontrar, integrar e moldar. O plano dela decide o que ela se torna.
+2257|Publicar proposta
+2258|Banco de sementes comunitário
+2259|O que você propõe? Descrição
+2260|A ideia e por que vale a pena.
+2261|Ainda sem tipo
+2262|Torna-se um projeto, um serviço ou um evento quando os membros aprovam um plano.
+2263|Membros novos podem criar 10 por semana (restam {n}). Membros plenos não têm limite.
+2264|O que você propõe?
+2265|Decidir depois
+2266|A definir
+2267|Tag de canal ou comunidade
+2268#{n} plano||{n} planos
+2269|Um projeto convertido
+2270|Continua o trabalho de
+2271|Fase: {phase}
+2272|Criado com a rede
+2273|Organizado por
+2274|Iniciado por
+2275|Última atualização
+2276|Capa
+2277|Imagem
+2278|Valor completo, em compra
+2279|Convidar para o evento
+2280|Compartilhar evento
+2281|Compartilhar projeto
+2282|Convidar
+2283|É um evento privado, então a pessoa recebe um convite para aceitar em Convites.
+2284|Mais ações
+2285|Publicar atualização
+2286|Configurações do serviço
+2287|Sair: {noun}
+2288|Criar conta para participar
+2289|Participar: {noun}
+2290|{what} → {to}
+2291|{what} de {from}
+2292|Mostrar links no mapa
+2293|A teia dele: links votados e o que foi transportado
+2294|Carregando votações abertas…
+2295|Automático
+2296|encerrado
+2297|Propor um link
+2298|Baixar cartão com QR
+2299|Para publicações, stories, adesivos e folhetos
+2300|Fase {n} de {total}
+2301|Onde é publicado?
+2302|Qualquer pessoa pode encontrar, participar e votar

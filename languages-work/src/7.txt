@@ -1,0 +1,543 @@
+@features/projects/scopes/ScopeHeader
+2763|Leave {name}
+2764|Join {name}
+2765|Joined
+2766|Invite people to {name}
+2767|Vote: {n} waiting for your vote
+@features/projects/scopes/ScopePage
+2768|No {noun} has the handle “{handle}” yet.
+2769|Nothing for the whole network yet
+2770|Projects and events tagged #platform show here.
+2771|Start a platform project
+2772|Nothing in {title} yet
+2773|Posts, events and projects tagged with this {noun} show up here.
+2774|No members yet.
+@features/projects/scopes/ScopeSettingsSheet
+2775|Organizers decide: saved at once
+2776|Organizers decide: read only for you
+2777|Everyone active votes: {percent}% yes
+2778|Members vote: {percent}% yes
+2779|Saved
+2780|Vote started
+2781|Settings sections
+2782|Members vote on these. Join to take part.
+2783|Tags use this name, so it stays as it is.
+2784|You're an organizer, so changes apply straight away.
+2785|Organizers ({names}) look after these settings.
+2786|The whole network decides: anyone active in the last 7 days may vote. Follow the channel to propose a change.
+2787|Collaborative: changes go to a member vote ({percent}% yes, with quorum based on members).
+2788|Propose change
+@features/projects/scopes/ScopeSheetArt
+2789|New
+2790|Adjust
+2791|Change picture
+2792|Cover image
+2793|Picture image
+@features/projects/scopes/ScopeTagsStep
+2794|Pick at least one channel. The first channel is its main one.
+2795|Pick at least one. The first is where it mainly lives.
+2796|Pick at least one. Requests are tagged like threads; the first is the main one.
+2797|Pick the channels people follow, and any communities.
+2798|Chosen
+2799|main
+2800|Channels and communities
+2801|Nothing called “{query}” yet.
+@features/projects/scopes/ScopeVoteSheet
+2802|Vote recorded
+2803|Vote recorded. That decision is now settled.
+2804|You voted {choice}.
+2805|No open votes
+2806|New proposals for this space show up here.
+@features/projects/scopes/ScopeWhoDecides
+2807|Organizer added
+2808|Member removed
+2809|Organizers: {names}
+2810|none
+2811|Collaborative: all members vote on changes.
+2812|Username to make organizer
+2813|No matching members.
+2814|Username to remove
+2815|Remove {name}?
+2816|this member
+2817|They stop being a member straight away, but anyone who still has the invite link can join again.
+@features/projects/scopes/scopeGovernance.ts
+2818|New cover
+2819|New picture
+2820|New settings
+2821|New picture and cover
+@features/projects/scopes/scopePins.ts
+2822|Join to pin items here.
+2823|Pin vote started.
+@features/projects/scopes/scopeState.ts
+2824|That invite link or code is invalid, or the community hasn't reached you yet.
+2825|Sign in to join {handle}.
+2826|That invite link or code is invalid or expired.
+2827|{name} is already in this community.
+2828|Invite sent to {name}. They join once they accept.
+2829|That user could not be invited. Check the username and try again.
+@features/projects/software/PullRequestSheet
+2830|Record the merge
+2831|Was {title} merged?
+2832|Recorded by {name}
+2833|Merge
+2834|step {n} of 3
+2835|Commit {id}
+2836|Check the commit, then confirm.
+2837|Send to confirm
+@features/projects/software/SoftwarePanel
+2838|Approval
+2839|Confirmation
+2840|Confirm merge
+2841|Mergers
+2842|Platform moderators
+2843|No one yet
+2844|Pull requests
+2845|{n} open
+2846|by {name}
+2847|No pull requests open
+2848|Propose a change to the code; members vote on it before a merger merges it.
+2849|Propose a change
+2850|Repository replacement history
+2851|Replaced
+2852|after {name}
+@features/projects/software/SoftwareWizard
+2853|Merge ID
+2854|Merge commit or release ID
+2855|Merge link
+2856|Merge commit or release URL
+2857|What should we call this pull request?
+2858|Use a short title that matches the change people will vote on.
+2859|Pull request title
+2860|Where is the pull request?
+2861|Link the external PR so voters can inspect the change.
+2862|PR number or ID
+2863|Pull request URL
+2864|What does this change?
+2865|Summarise the effect in plain language for non-specialist voters.
+2866|What does this pull request change?
+2867|Ready to submit?
+2868|Which member?
+2869|Select project member
+2870|Grant or revoke merge capability?
+2871|Submit this change for a vote
+2872|Selected member
+2873|Did a blocked pull request prompt this?
+2874|No, just move the repository
+2875|What is the replacement repository URL?
+2876|Replacement repository URL
+2877|Why does the repository need replacing?
+2878|Explain why the official repository must change
+2879|Submit repository replacement for a vote
+2880|Blocked PR: {id}
+@features/projects/software/softwareWizard.ts
+2881|Submit pull request
+2882|Pull request vote needed
+2883|Merge confirmation needed
+2884|Submit for approval
+2885|Submit merge details
+2886|Submit vote request
+2887|Submit replacement vote
+2888|Finish
+2889|Add a title to continue.
+2890|Add both the PR ID and the pull request URL to continue.
+2891|Add a short summary to continue.
+2892|Enter both the merge ID and the merge link to continue.
+2893|Choose a project member to continue.
+2894|Add the replacement repository URL to continue.
+2895|Explain why the repository must change.
+@features/search/SearchOverlay
+2896|Posts and projects
+2897|Person
+2898|Search Social Production
+2899|Recent
+2900|Clear all
+2901|Channels to explore
+2902|Search for
+2903|No quick matches. Press Search to look everywhere.
+@features/search/SearchPage
+2904|Channels, communities, projects, usernames...
+2905|Filter search
+2906|Search channels, communities, projects, events, and profiles.
+2907|Try a channel name, community name, project title or username.
+@features/settings/AccountSettings
+2908|Passkey saved on this device.
+2909|Type your name exactly as it shows on your profile.
+2910|Could not deactivate this account.
+2911|Your key
+2912|Others paste it to vouch for you or pair a device.
+2913|Passkey
+2914|Sign in on this device with fingerprint, face or screen lock. Your 24 words always work too.
+2915|Waiting…
+2916|Save a passkey
+2917|Sign out
+2918|Sign out on this device. Sign back in with your 24 words.
+2919|Delete account
+2920|Closes your account for good. Here is exactly what goes and what stays.
+2921|Type your name to confirm
+2922|Deleting…
+2923|Your account may not have reached the network yet
+2924|No other node lists it yet, and this computer may hold the only copy. If you sign out now, your profile and history could be lost: your words would bring back an empty account. Wait a few minutes and try again, or sign out anyway.
+2925|Sign out anyway
+@features/settings/AppearanceSettings
+2926|Roboto
+2927|Readable
+2928|Small
+2929|Medium
+2930|Large
+2931|Larger
+2932|Largest
+2933|Appearance
+2934|System follows your device's light or dark setting.
+2935|Type size
+2936|Changes the size of all text in the app, feed cards included.
+2937|Accent
+2938|Buttons, links and highlights. Each one stays readable in light and dark.
+2939|Font
+2940|Readable is Atkinson Hyperlegible, designed for low vision.
+2941|Show back buttons
+2942|On this device. Turn off if your phone has its own back gesture.
+@features/settings/BlockedSettings
+2943|Blocked people
+2944|They can’t message you, and you don’t see what they post. They aren’t told.
+2945|Blocked {date}
+2946|Unblock
+2947|You haven’t blocked anyone.
+2948|Unblocking shows their content again from then on. Invitations turned away while they were blocked don’t come back.
+@features/settings/DeviceSettings
+2949|Devices
+2950|Each app install has its own key. Pair it with your main account so people see one person.
+2951|Link a device
+2952|Scan its code or type its three words.
+2953|Show my code
+2954|Pair this device from another one.
+2955|Paired devices
+2956|No other devices paired yet.
+2957|Pairing request
+2958|From {name}
+2959|Device paired.
+2960|This device’s key
+2961|Paste it on your main account, or paste the main account’s key under “Pair with my main account”.
+2962|Copy this device's key
+2963|Pair with my main account
+2964|Paste the key from “Copy my key” on your main account.
+2965|Main account key
+2966|uhCAk…
+2967|Request sent. Confirm it on your main account.
+2968|Send pairing request
+@features/settings/FollowSettings
+2969|Privacy
+2970|Your profile and follows are public to everyone on the network. Approval decides whose follow counts; the hide switches decide what the app shows to whom. Everyone on the network can still reach it; the app just doesn't show it.
+2971|Require approval to follow you
+2972|New followers must be approved before they see follower-only content.
+@features/settings/NotificationSettings
+2973|Follows
+2974|Follow requests, new followers, and accepted requests.
+2975|Replies and mentions on your posts and activity.
+2976|Shares and invites
+2977|Shared projects or events, and invites to join.
+2978|Role sign-ups and suggested roles on your work.
+2979|Votes needed
+2980|Phase votes and approvals that need your input.
+2981|Phase finished
+2982|When a project or event phase is completed.
+2983|When a plan becomes the leading option. Off by default.
+2984|Choose which activity shows up in your notifications.
+@features/settings/ProfileSettings
+2985|Picture resized to 256×256 ({kb} KB).
+2986|Saved.
+2987|Remove photo
+2988|Home area
+2989|My QR code
+2990|Scan a QR code
+2991|Save profile
+@features/settings/PushSettings
+2992|Get the categories above on this device, even when the app is closed.
+2993|Get the categories above on this phone, even when the app is closed.
+2994|Your computer shows the categories above while the app runs in the background.
+2995|This browser can’t get notifications. On an iPhone or iPad, add Social Production to your Home Screen and open it from there.
+2996|On this device
+2997|Push notifications
+2998|Show what it’s about
+2999|Off: a notification only says something is new, so your lock screen stays private.
+3000|Use UnifiedPush
+3001|Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service.
+@features/settings/RegionalSettings
+3002|IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP.
+3003|Regional
+3004|Default location
+3005|Used for the Region feed and the map.
+3006|Use {place}
+3007|How far the Region feed looks from your place.
+3008|Device location (GPS)
+3009|For the map’s “Use my location” button. Never used in the background.
+3010|Network location
+3011|A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button.
+3012|Set from network
+3013|No default location yet.
+@features/settings/SettingsPage
+3014|Your profile, appearance, notifications, devices, privacy and sign-in.
+@features/settings/TimezoneSetting
+3015|Display timezone
+3016|Activity, event and request times show in it, and you type them in it.
+3017|Filter timezones
+3018|Timezones
+3019|This device's
+3020|No timezone matches “{query}”.
+@features/settings/link/LinkApprove
+3021|Scan
+3022|Enter a code
+3023|My code
+3024|Point at the code on the other device
+3025|It shows on its log-in screen under Link with a signed-in device.
+3026|The three words on the other device
+3027|fern otter lamp
+@features/settings/link/LinkCodeCard
+3028|QR code for linking a device
+3029|Expires in {time} · works once
+@features/settings/link/LinkConfirm
+3030|{device} is signed in.
+3031|Request sent. Confirm it on that device, under Settings › Devices.
+3032|Try another code
+3033|Checking the code…
+3034|Sign in on {device}?
+3035|It will use your account. Only confirm a device you are holding or can see.
+3036|That is this device’s own code.
+3037|Pair {name} with your account?
+3038|that device
+3039|People will see both devices as you once it is confirmed there.
+3040|The desktop app can’t sign a browser in. On that device, log in with your 24 words.
+3041|Link it
+3042|Pair
+@features/settings/link/LinkDevicePage
+3043|This code is for a device that is already signed in. Open it there, or sign in here with a code of your own:
+@features/settings/link/LinkWaiting
+3044|On your phone or computer that is signed in, open Settings › Devices.
+3045|Tap Link a device, then scan this code or type the three words.
+3046|Confirm there, and this device signs in.
+3047|Waiting for your other device…
+3048|That code expired.
+3049|Show a new code
+3050|Getting a code…
+@features/settings/link/MyLinkCode
+3051|On your main device, open Settings › Devices › Link a device and scan this, or type the words. Then confirm the request here.
+@features/settings/qr/MyCode
+3052|Your code could not be drawn.
+3053|The image could not be saved. Try again.
+3054|Link copied.
+3055|QR code for {name}'s profile
+3056|Drawing your code…
+3057|Anyone with a phone camera can scan it. Without the app, it opens your profile on the website.
+3058|Save image
+@features/settings/qr/QrPanel
+3059|QR code
+@features/settings/qr/QrScan
+3060|Camera access was refused. Allow it in your browser's settings, or read a code from a photo.
+3061|No camera here. Read a code from a photo instead.
+3062|The camera didn't start. Try again, or read a code from a photo.
+3063|No QR code was found in that photo.
+3064|Torch
+3065|Point at a Social Production code
+3066|A profile, project, event or channel opens when it's read.
+3067|From photo
+3068|Scanned
+3069|This code links outside Social Production.
+3070|Open link
+3071|Scan another
+@features/settings/qr/Scanned
+3072|This profile could not be found.
+3073|{n} followers
+3074|{n} following
+3075|That's you
+3076|Open profile
+@features/settings/qr/profileCode.ts
+3077|Scan to open my profile
+@features/shell/AppShell
+3079|Close side panels
+@features/shell/AuthActionNotice
+3080|Dismiss
+@features/shell/RailWeek
+3081|Open calendar
+@features/shell/RightRailPanel
+3082|Coming up
+3083|My activity
+3084|Dismiss activity card
+3085|No activity yet
+3086|Activities and events you join show up here.
+3087|Waiting for your vote
+3088|Dismiss vote card
+3089|No votes waiting
+3090|Decisions that need your vote show up here. Once you vote, they move to History.
+3091|Dismiss request card
+3092|No requests to answer
+3093|Requests in your projects and channels show up here.
+@features/shell/ScopeDiscoverSheet
+3094|Could not load channels and communities.
+3095|channels or communities
+3096|Search {things}
+3097|Filter channels and communities
+3098|No {things} yet.
+3099|Most members
+3100|· Private
+3101|Joined {name}
+3102|Joining…
+3103|Start "{name}" yourself
+3104|Create a channel or a community
+@features/shell/ShareHost
+3105|Comment
+3106|Sign in to send it to people here.
+@features/shell/createLinks.ts
+3107|Share to your personal feed
+3108|Start a discussion thread
+3109|Ask for help with roles and schedule
+3110|Propose a project, a service or a public event
+3111|Invite people to a gathering
+3112|Coordination space around shared activity
+3113|Topic-based discovery surface
+@holo/account.ts
+3114|No account with this recovery phrase on this network. Check the words.
+3115|Please sign in again first.
+3116|No node configured (VITE_SP_GATEWAYS).
+@holo/cells.ts
+3117|This account has no project cell.
+3118|This chat needs an invitation. Ask someone in it to invite you.
+@holo/connection.ts
+3119|this device
+3120|Not signed in.
+@holo/device.ts
+3121|Not running in the app.
+3122|The app did not open the account.
+@holo/gateway.ts
+3123|The server answered {status}.
+3124|The site is updating. Please try again in a minute.
+@holo/keys.ts
+3125|IndexedDB unavailable
+3126|IndexedDB request failed
+@holo/passkeys.ts
+3127|No passkey was created.
+3128|No passkey was chosen.
+@holo/phrase.ts
+3129|That recovery phrase is not valid.
+3130|Word {n} “{word}”
+@holo/servers.ts
+3131|The address must start with https://
+@holo/signals.ts
+3132|No inbox cell.
+@maps/load.ts
+3133|Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine.
+3134|Show who made this map
+3135|Map marker
+3136|Drag to turn the map, tap to face north
+3137|Zoom in
+3138|Zoom out
+3139|Map tiles could not be loaded.
+@maps/markerLook.ts
+3140|{n}/{total} committed
+@services/assetWrites.ts
+3141|Join this project first.
+3142|No one is called {name}.
+@services/attachments.ts
+3143|This file is still on its way. Try again in a moment.
+@services/calendar.ts
+3144|Near you
+3145|In your channels
+3146|In {name}
+@services/errors.ts
+3147|The passkey step was cancelled or timed out.
+3148|Not allowed
+3149|This account was deactivated, so it can no longer sign in.
+@services/links.ts
+3150|Another project
+3151|The other project's side of this link hasn't arrived yet.
+@services/locations.ts
+3152|Could not search places right now.
+3153|Too many searches. Wait a moment and try again.
+3154|Too many IP location requests. Wait a moment and try again.
+3155|IP location is unavailable on localhost. Use search or device location, or try again from a network address.
+3156|IP location is unavailable right now.
+@services/projects.ts
+3157|New members can start 10 projects per 7 days; full members have no limit.
+3158|That project isn't listed (yet). Try again in a moment.
+3159|That project has no charter yet.
+@services/scopes.ts
+3160|That handle is already used by a channel or community
+@services/stock.ts
+3161|Say how much, and how it’s shared.
+@stores/push.ts
+3162|Something new is waiting for you.
+3163|Turn notifications off for the app in your phone’s settings.
+3164|Notifications are off for the app in your system settings.
+3165|Notifications are blocked for this site in your browser settings.
+@routes/+error
+3166|This page isn't available
+3167|This page could not open
+3168|It may be private, or it may have been removed.
+3169|Check your connection, then reload the page.
+3170|Go home
+@~crates/sp_attachment/src/lib.rs
+3171|Files must be 10MB or smaller
+3172|Photos must be 1MB or smaller
+3173|The file is empty
+3174|Use a JPEG, PNG, or WebP photo
+3175|Videos are not supported yet
+@~crates/sp_call/src/lib.rs
+3177|A call lasts at most a day
+3178|A call needs a short id
+3179|Only a completed call has a length
+3180|Unknown call outcome
+@~crates/sp_core/src/handle.rs
+3181|Username can't start or end with a space
+3182|Username cannot contain spaces
+@~crates/sp_governance/src/links.rs
+3185|Propose severing this link.
+@~crates/sp_governance/src/phases.rs
+3186|Access Plan
+3187|Distribution Plan
+@~crates/sp_governance/src/rubric.rs
+3188|Does the plan clearly explain what will happen and why?
+3189|Does this plan seem realistically achievable?
+3190|Is the access and request approach appropriate?
+3191|Is the location appropriate and accessible?
+3192|Is the proposed production approach appropriate?
+3193|Is the repository/setup clear enough?
+3194|Is the timing and schedule realistic?
+@~crates/sp_scope/src/lib.rs
+3196|Maintain and upgrade the network's software: review pull requests, merge them and publish updates.
+3197|Network software
+@~crates/sp_service/src/lib.rs
+3199|A request names its service
+3202|Only a decline has a reason
+3205|The finish time must be after the start time
+3206|Unknown request status
+@~crates/sp_service/src/settings.rs
+3209|A reason is required for governed request settings changes
+3210|Only service projects support service requests
+3211|Unknown request mode
+@~crates/sp_software/src/lib.rs
+3212|A merge ID
+3213|A merge link
+3214|A pull request's ID
+3215|A pull request's link
+3216|A pull request's summary
+3217|A pull request's title
+3218|The replacement repository
+3219|Vote needed
+@~dnas/conversation/zomes/coordinator/messages/src/calls.rs
+3220|Calls are only in direct chats.
+@~dnas/conversation/zomes/coordinator/messages/src/files.rs
+3221|That is not part of a file.
+@~dnas/conversation/zomes/coordinator/messages/src/group.rs
+3223|A direct chat is between two people.
+3224|A group needs at least one manager.
+3225|Creator cannot remove self
+3226|Only group chats can be left. Delete a direct chat instead.
+3227|Only people in the group can manage it.
+3228|Only the person who started this chat can invite people.
+3229|That photo is too large. Try a smaller one.
+@~dnas/conversation/zomes/coordinator/messages/src/inbox.rs
+3230|Invitations go through the inbox cell.
+3231|That chat's name is too long to send.
+3232|That isn't a chat or a private event.
+@~dnas/conversation/zomes/coordinator/messages/src/lib.rs
+3233|Message body is required
+3234|The message you are replying to isn't here yet. Try again in a moment.
+3235|You can only delete your own message.

@@ -1,0 +1,460 @@
+2763|Keluar dari {name}
+2764|Gabung ke {name}
+2765|Sudah gabung
+2766|Undang orang ke {name}
+2767|Suara: {n} menunggu suaramu
+2768|Belum ada {noun} dengan alamat “{handle}”.
+2769|Belum ada apa-apa untuk seluruh jaringan
+2770|Proyek dan acara bertanda #platform tampil di sini.
+2771|Mulai proyek platform
+2772|Belum ada apa-apa di {title}
+2773|Postingan, acara, dan proyek yang ditandai dengan {noun} ini tampil di sini.
+2774|Belum ada anggota.
+2775|Penyelenggara memutuskan: langsung disimpan
+2776|Penyelenggara memutuskan: kamu hanya bisa membaca
+2777|Semua yang aktif memberi suara: {percent}% ya
+2778|Anggota memberi suara: {percent}% ya
+2779|Tersimpan
+2780|Pemungutan suara dimulai
+2781|Bagian pengaturan
+2782|Anggota memberi suara untuk ini. Gabung untuk ikut serta.
+2783|Tag memakai nama ini, jadi namanya tetap seperti ini.
+2784|Kamu penyelenggara, jadi perubahan langsung berlaku.
+2785|Penyelenggara ({names}) mengurus pengaturan ini.
+2786|Seluruh jaringan memutuskan: siapa pun yang aktif dalam 7 hari terakhir boleh memberi suara. Ikuti kanal ini untuk mengusulkan perubahan.
+2787|Kolaboratif: perubahan diputuskan lewat suara anggota ({percent}% ya, dengan kuorum berdasarkan jumlah anggota).
+2788|Usulkan perubahan
+2789|Baru
+2790|Sesuaikan
+2791|Ganti gambar
+2792|Gambar sampul
+2793|Gambar profil
+2794|Pilih minimal satu kanal. Kanal pertama adalah kanal utamanya.
+2795|Pilih minimal satu. Yang pertama adalah tempat utamanya.
+2796|Pilih minimal satu. Permintaan diberi tag seperti utas; yang pertama adalah yang utama.
+2797|Pilih kanal yang diikuti orang, dan komunitas mana pun.
+2798|Dipilih
+2799|utama
+2800|Kanal dan komunitas
+2801|Belum ada yang bernama “{query}”.
+2802|Suara dicatat
+2803|Suara dicatat. Keputusan itu sekarang sudah final.
+2804|Kamu memilih {choice}.
+2805|Belum ada pemungutan suara
+2806|Usulan baru untuk ruang ini tampil di sini.
+2807|Penyelenggara ditambahkan
+2808|Anggota dikeluarkan
+2809|Penyelenggara: {names}
+2810|tidak ada
+2811|Kolaboratif: semua anggota memberi suara untuk perubahan.
+2812|Nama pengguna yang dijadikan penyelenggara
+2813|Tidak ada anggota yang cocok.
+2814|Nama pengguna yang dikeluarkan
+2815|Keluarkan {name}?
+2816|anggota ini
+2817|Orang ini langsung berhenti jadi anggota, tapi siapa pun yang masih punya tautan undangan bisa bergabung lagi.
+2818|Sampul baru
+2819|Gambar baru
+2820|Pengaturan baru
+2821|Gambar dan sampul baru
+2822|Gabung untuk menyematkan item di sini.
+2823|Pemungutan suara untuk sematan dimulai.
+2824|Tautan atau kode undangan itu tidak valid, atau komunitasnya belum sampai kepadamu.
+2825|Masuk untuk bergabung ke {handle}.
+2826|Tautan atau kode undangan itu tidak valid atau sudah kedaluwarsa.
+2827|{name} sudah ada di komunitas ini.
+2828|Undangan dikirim ke {name}. Orang ini bergabung setelah menerimanya.
+2829|Pengguna itu tidak bisa diundang. Periksa nama penggunanya dan coba lagi.
+2830|Catat penggabungan
+2831|Apakah {title} sudah digabungkan?
+2832|Dicatat oleh {name}
+2833|Gabungkan
+2834|langkah {n} dari 3
+2835|Commit {id}
+2836|Periksa commit-nya, lalu konfirmasi.
+2837|Kirim untuk konfirmasi
+2838|Persetujuan
+2839|Konfirmasi
+2840|Konfirmasi penggabungan
+2841|Penggabung
+2842|Moderator platform
+2843|Belum ada
+2844|Pull request
+2845|{n} terbuka
+2846|oleh {name}
+2847|Tidak ada pull request yang terbuka
+2848|Usulkan perubahan kode; anggota memberi suara sebelum seorang penggabung menggabungkannya.
+2849|Usulkan perubahan
+2850|Riwayat penggantian repositori
+2851|Diganti
+2852|setelah {name}
+2853|ID penggabungan
+2854|ID commit penggabungan atau rilis
+2855|Tautan penggabungan
+2856|URL commit penggabungan atau rilis
+2857|Apa nama pull request ini?
+2858|Pakai judul singkat yang sesuai dengan perubahan yang akan diputuskan orang.
+2859|Judul pull request
+2860|Di mana pull request-nya?
+2861|Tautkan PR eksternalnya supaya pemilih bisa memeriksa perubahannya.
+2862|Nomor atau ID PR
+2863|URL pull request
+2864|Apa yang diubah?
+2865|Ringkas dampaknya dengan bahasa sederhana untuk pemilih yang bukan ahli.
+2866|Apa yang diubah pull request ini?
+2867|Siap dikirim?
+2868|Anggota yang mana?
+2869|Pilih anggota proyek
+2870|Berikan atau cabut hak penggabungan?
+2871|Kirim perubahan ini ke pemungutan suara
+2872|Anggota terpilih
+2873|Apakah ini karena pull request yang terhambat?
+2874|Tidak, pindahkan saja repositorinya
+2875|Apa URL repositori penggantinya?
+2876|URL repositori pengganti
+2877|Kenapa repositorinya perlu diganti?
+2878|Jelaskan kenapa repositori resmi harus berubah
+2879|Kirim penggantian repositori ke pemungutan suara
+2880|PR terhambat: {id}
+2881|Kirim pull request
+2882|Pull request perlu suara
+2883|Penggabungan perlu dikonfirmasi
+2884|Kirim untuk persetujuan
+2885|Kirim detail penggabungan
+2886|Kirim permintaan pemungutan suara
+2887|Kirim pemungutan suara penggantian
+2888|Selesai
+2889|Tambahkan judul untuk lanjut.
+2890|Isi ID PR dan URL pull request untuk lanjut.
+2891|Tambahkan ringkasan singkat untuk lanjut.
+2892|Isi ID penggabungan dan tautan penggabungan untuk lanjut.
+2893|Pilih anggota proyek untuk lanjut.
+2894|Tambahkan URL repositori pengganti untuk lanjut.
+2895|Jelaskan kenapa repositorinya harus berubah.
+2896|Postingan dan proyek
+2897|Orang
+2898|Cari di Social Production
+2899|Terakhir dicari
+2900|Hapus semua
+2901|Kanal untuk dijelajahi
+2902|Cari
+2903|Tidak ada hasil cepat. Tekan Cari untuk mencari di mana saja.
+2904|Kanal, komunitas, proyek, orang...
+2905|Filter pencarian
+2906|Cari kanal, komunitas, proyek, acara, dan profil.
+2907|Coba nama kanal, nama komunitas, judul proyek, atau nama pengguna.
+2908|Kunci sandi tersimpan di perangkat ini.
+2909|Ketik namamu persis seperti yang tampil di profilmu.
+2910|Tidak bisa menonaktifkan akun ini.
+2911|Kuncimu
+2912|Orang lain menempelkannya untuk menjaminmu atau memasangkan perangkat.
+2913|Kunci sandi
+2914|Masuk di perangkat ini dengan sidik jari, wajah, atau kunci layar. 24 katamu juga selalu berlaku.
+2915|Menunggu…
+2916|Simpan kunci sandi
+2917|Keluar
+2918|Keluar dari akun di perangkat ini. Masuk lagi dengan 24 katamu.
+2919|Hapus akun
+2920|Menutup akunmu selamanya. Inilah persisnya apa yang hilang dan apa yang tetap ada.
+2921|Ketik namamu untuk konfirmasi
+2922|Menghapus…
+2923|Akunmu mungkin belum sampai ke jaringan
+2924|Belum ada node lain yang mencantumkannya, dan komputer ini mungkin menyimpan satu-satunya salinan. Kalau kamu keluar sekarang, profil dan riwayatmu bisa hilang: kata-katamu hanya akan mengembalikan akun kosong. Tunggu beberapa menit dan coba lagi, atau tetap keluar.
+2925|Tetap keluar
+2926|Roboto
+2927|Mudah dibaca
+2928|Kecil
+2929|Sedang
+2930|Besar
+2931|Lebih besar
+2932|Terbesar
+2933|Tampilan
+2934|Sistem mengikuti pengaturan terang atau gelap di perangkatmu.
+2935|Ukuran huruf
+2936|Mengubah ukuran semua teks di aplikasi, termasuk kartu feed.
+2937|Warna aksen
+2938|Tombol, tautan, dan sorotan. Semuanya tetap terbaca dalam mode terang dan gelap.
+2939|Font
+2940|“Mudah dibaca” adalah Atkinson Hyperlegible, dirancang untuk penglihatan rendah.
+2941|Tampilkan tombol kembali
+2942|Di perangkat ini. Matikan kalau HP-mu punya gestur kembali sendiri.
+2943|Orang yang diblokir
+2944|Mereka tidak bisa mengirimimu pesan, dan kamu tidak melihat postingan mereka. Mereka tidak diberi tahu.
+2945|Diblokir {date}
+2946|Buka blokir
+2947|Kamu belum memblokir siapa pun.
+2948|Membuka blokir menampilkan konten mereka lagi mulai saat itu. Undangan yang ditolak selama mereka diblokir tidak muncul kembali.
+2949|Perangkat
+2950|Setiap pemasangan aplikasi punya kuncinya sendiri. Pasangkan dengan akun utamamu supaya orang melihatnya sebagai satu orang.
+2951|Tautkan perangkat
+2952|Pindai kodenya atau ketik tiga katanya.
+2953|Tampilkan kodeku
+2954|Pasangkan perangkat ini dari perangkat lain.
+2955|Perangkat yang dipasangkan
+2956|Belum ada perangkat lain yang dipasangkan.
+2957|Permintaan pemasangan
+2958|Dari {name}
+2959|Perangkat dipasangkan.
+2960|Kunci perangkat ini
+2961|Tempelkan di akun utamamu, atau tempelkan kunci akun utama di bagian “Pasangkan dengan akun utamaku”.
+2962|Salin kunci perangkat ini
+2963|Pasangkan dengan akun utamaku
+2964|Tempelkan kunci dari “Salin kunciku” di akun utamamu.
+2965|Kunci akun utama
+2966|uhCAk…
+2967|Permintaan dikirim. Konfirmasi di akun utamamu.
+2968|Kirim permintaan pemasangan
+2969|Privasi
+2970|Profilmu dan siapa yang kamu ikuti bersifat publik bagi semua orang di jaringan. Persetujuan menentukan siapa yang dihitung sebagai pengikut; tombol sembunyikan menentukan apa yang ditampilkan aplikasi kepada siapa. Semua orang di jaringan masih bisa mengaksesnya; aplikasi hanya tidak menampilkannya.
+2971|Wajibkan persetujuan untuk mengikutimu
+2972|Pengikut baru harus disetujui sebelum melihat konten khusus pengikut.
+2973|Mengikuti
+2974|Permintaan mengikuti, pengikut baru, dan permintaan yang diterima.
+2975|Balasan dan sebutan pada postingan dan aktivitasmu.
+2976|Berbagi dan undangan
+2977|Proyek atau acara yang dibagikan, dan undangan bergabung.
+2978|Pendaftaran peran dan saran peran di proyek dan kegiatanmu.
+2979|Suara dibutuhkan
+2980|Pemungutan suara tahap dan persetujuan yang butuh masukanmu.
+2981|Tahap selesai
+2982|Saat tahap proyek atau acara selesai.
+2983|Saat sebuah rencana jadi unggulan. Nonaktif secara bawaan.
+2984|Pilih aktivitas yang muncul di notifikasimu.
+2985|Gambar diubah ukurannya menjadi 256×256 ({kb} KB).
+2986|Tersimpan.
+2987|Hapus foto
+2988|Area rumah
+2989|Kode QR-ku
+2990|Pindai kode QR
+2991|Simpan profil
+2992|Dapatkan kategori di atas di perangkat ini, bahkan saat aplikasi tertutup.
+2993|Dapatkan kategori di atas di HP ini, bahkan saat aplikasi tertutup.
+2994|Komputermu menampilkan kategori di atas selama aplikasi berjalan di latar belakang.
+2995|Browser ini tidak bisa menerima notifikasi. Di iPhone atau iPad, tambahkan Social Production ke Layar Utama dan buka dari sana.
+2996|Di perangkat ini
+2997|Notifikasi push
+2998|Tampilkan isinya
+2999|Nonaktif: notifikasi hanya memberi tahu ada yang baru, jadi layar kuncimu tetap privat.
+3000|Pakai UnifiedPush
+3001|Bangunkan HP ini lewat aplikasi UnifiedPush-mu (misalnya ntfy), bukan layanan Google.
+3002|Lokasi IP tidak tersedia. Di localhost pakai pencarian atau lokasi perangkat; di situs yang sudah online ini memakai IP publikmu.
+3003|Regional
+3004|Lokasi bawaan
+3005|Dipakai untuk feed Wilayah dan peta.
+3006|Pakai {place}
+3007|Seberapa jauh jangkauan feed Wilayah dari tempatmu.
+3008|Lokasi perangkat (GPS)
+3009|Untuk tombol “Pakai lokasiku” di peta. Tidak pernah dipakai di latar belakang.
+3010|Lokasi jaringan
+3011|Mengatur tempat bawaanmu satu kali dari IP publikmu, untuk saat GPS tidak tersedia atau kamu tidak mau memakainya. Kurang akurat dibanding GPS, dan hanya berjalan saat kamu menekan tombolnya.
+3012|Atur dari jaringan
+3013|Belum ada lokasi bawaan.
+3014|Profil, tampilan, notifikasi, perangkat, privasi, dan cara masukmu.
+3015|Zona waktu tampilan
+3016|Waktu kegiatan, acara, dan permintaan ditampilkan dalam zona ini, dan kamu juga mengetiknya dalam zona ini.
+3017|Saring zona waktu
+3018|Zona waktu
+3019|Sesuai perangkat ini
+3020|Tidak ada zona waktu yang cocok dengan “{query}”.
+3021|Pindai
+3022|Masukkan kode
+3023|Kodeku
+3024|Arahkan ke kode di perangkat lain
+3025|Kode itu tampil di layar masuknya, di bagian Tautkan dengan perangkat yang sudah masuk.
+3026|Tiga kata di perangkat lain
+3027|fern otter lamp
+3028|Kode QR untuk menautkan perangkat
+3029|Kedaluwarsa dalam {time} · sekali pakai
+3030|{device} sudah masuk.
+3031|Permintaan dikirim. Konfirmasi di perangkat itu, di Pengaturan › Perangkat.
+3032|Coba kode lain
+3033|Memeriksa kode…
+3034|Masuk di {device}?
+3035|Perangkat itu akan memakai akunmu. Konfirmasi hanya untuk perangkat yang sedang kamu pegang atau bisa kamu lihat.
+3036|Itu kode milik perangkat ini sendiri.
+3037|Pasangkan {name} dengan akunmu?
+3038|perangkat itu
+3039|Orang akan melihat kedua perangkat sebagai kamu setelah dikonfirmasi di sana.
+3040|Aplikasi desktop tidak bisa membuat browser masuk ke akunmu. Di perangkat itu, masuk dengan 24 katamu.
+3041|Tautkan
+3042|Pasangkan
+3043|Kode ini untuk perangkat yang sudah masuk. Buka di sana, atau masuk di sini dengan kodemu sendiri:
+3044|Di HP atau komputermu yang sudah masuk, buka Pengaturan › Perangkat.
+3045|Ketuk Tautkan perangkat, lalu pindai kode ini atau ketik tiga katanya.
+3046|Konfirmasi di sana, dan perangkat ini akan masuk.
+3047|Menunggu perangkatmu yang lain…
+3048|Kode itu sudah kedaluwarsa.
+3049|Tampilkan kode baru
+3050|Mengambil kode…
+3051|Di perangkat utamamu, buka Pengaturan › Perangkat › Tautkan perangkat dan pindai ini, atau ketik kata-katanya. Setelah itu konfirmasi permintaannya di sini.
+3052|Kodemu tidak bisa digambar.
+3053|Gambar tidak bisa disimpan. Coba lagi.
+3054|Tautan disalin.
+3055|Kode QR untuk profil {name}
+3056|Menggambar kodemu…
+3057|Siapa pun dengan kamera HP bisa memindainya. Tanpa aplikasi, kode ini membuka profilmu di situs web.
+3058|Simpan gambar
+3059|Kode QR
+3060|Akses kamera ditolak. Izinkan di pengaturan browsermu, atau baca kode dari foto.
+3061|Tidak ada kamera di sini. Baca kode dari foto saja.
+3062|Kamera tidak menyala. Coba lagi, atau baca kode dari foto.
+3063|Tidak ada kode QR yang ditemukan di foto itu.
+3064|Senter
+3065|Arahkan ke kode Social Production
+3066|Profil, proyek, acara, atau kanal terbuka begitu kodenya terbaca.
+3067|Dari foto
+3068|Terpindai
+3069|Kode ini mengarah ke luar Social Production.
+3070|Buka tautan
+3071|Pindai yang lain
+3072|Profil ini tidak ditemukan.
+3073|{n} pengikut
+3074|{n} mengikuti
+3075|Itu kamu
+3076|Buka profil
+3077|Pindai untuk membuka profilku
+3079|Tutup panel samping
+3080|Tutup
+3081|Buka kalender
+3082|Segera
+3083|Aktivitasku
+3084|Tutup kartu kegiatan
+3085|Belum ada aktivitas
+3086|Kegiatan dan acara yang kamu ikuti tampil di sini.
+3087|Menunggu suaramu
+3088|Tutup kartu pemungutan suara
+3089|Tidak ada yang menunggu suaramu
+3090|Keputusan yang butuh suaramu tampil di sini. Setelah kamu memberi suara, keputusan itu pindah ke Riwayat.
+3091|Tutup kartu permintaan
+3092|Tidak ada permintaan untuk dijawab
+3093|Permintaan di proyek dan kanalmu tampil di sini.
+3094|Tidak bisa memuat kanal dan komunitas.
+3095|kanal atau komunitas
+3096|Cari {things}
+3097|Saring kanal dan komunitas
+3098|Belum ada {things}.
+3099|Anggota terbanyak
+3100|· Privat
+3101|Sudah gabung ke {name}
+3102|Bergabung…
+3103|Mulai “{name}” sendiri
+3104|Buat kanal atau komunitas
+3105|Komentar
+3106|Masuk untuk mengirimnya ke orang di sini.
+3107|Bagikan ke feed pribadimu
+3108|Mulai utas diskusi
+3109|Minta bantuan dengan peran dan jadwal
+3110|Usulkan proyek, layanan, atau acara publik
+3111|Undang orang ke sebuah pertemuan
+3112|Ruang untuk mengatur aktivitas bersama
+3113|Tempat menemukan hal-hal menurut topik
+3114|Tidak ada akun dengan frasa pemulihan ini di jaringan ini. Periksa kata-katanya.
+3115|Silakan masuk lagi dulu.
+3116|Tidak ada node yang dikonfigurasi (VITE_SP_GATEWAYS).
+3117|Akun ini tidak punya sel proyek.
+3118|Obrolan ini butuh undangan. Minta seseorang di dalamnya untuk mengundangmu.
+3119|perangkat ini
+3120|Belum masuk.
+3121|Tidak berjalan di aplikasi.
+3122|Aplikasi tidak membuka akunnya.
+3123|Server menjawab {status}.
+3124|Situs sedang diperbarui. Coba lagi dalam semenit.
+3125|IndexedDB tidak tersedia
+3126|Permintaan IndexedDB gagal
+3127|Tidak ada kunci sandi yang dibuat.
+3128|Tidak ada kunci sandi yang dipilih.
+3129|Frasa pemulihan itu tidak valid.
+3130|Kata ke-{n} “{word}”
+3131|Alamatnya harus diawali dengan https://
+3132|Tidak ada sel kotak masuk.
+3133|Potongan peta tidak bisa dimuat dari internet (peta dasar Carto). Akun lokal dan feed mungkin tetap berfungsi — periksa DNS, firewall, VPN, atau pemblokir iklan kalau bagian lain aplikasi baik-baik saja.
+3134|Tampilkan pembuat peta ini
+3135|Penanda peta
+3136|Geser untuk memutar peta, ketuk untuk menghadap utara
+3137|Perbesar
+3138|Perkecil
+3139|Potongan peta tidak bisa dimuat.
+3140|{n}/{total} sudah pasti
+3141|Gabung dulu ke proyek ini.
+3142|Tidak ada yang bernama {name}.
+3143|File ini masih dalam perjalanan. Coba lagi sebentar lagi.
+3144|Di dekatmu
+3145|Di kanalmu
+3146|Di {name}
+3147|Langkah kunci sandi dibatalkan atau waktunya habis.
+3148|Tidak diizinkan
+3149|Akun ini sudah dinonaktifkan, jadi tidak bisa lagi dipakai masuk.
+3150|Proyek lain
+3151|Bagian tautan ini dari proyek yang lain belum sampai.
+3152|Tidak bisa mencari tempat saat ini.
+3153|Terlalu banyak pencarian. Tunggu sebentar dan coba lagi.
+3154|Terlalu banyak permintaan lokasi IP. Tunggu sebentar dan coba lagi.
+3155|Lokasi IP tidak tersedia di localhost. Pakai pencarian atau lokasi perangkat, atau coba lagi dari alamat jaringan.
+3156|Lokasi IP sedang tidak tersedia.
+3157|Anggota baru bisa memulai 10 proyek per 7 hari; anggota penuh tidak dibatasi.
+3158|Proyek itu (belum) terdaftar. Coba lagi sebentar lagi.
+3159|Proyek itu belum punya piagam.
+3160|Alamat itu sudah dipakai oleh kanal atau komunitas lain
+3161|Tuliskan berapa banyak, dan bagaimana dibagikannya.
+3162|Ada yang baru menunggumu.
+3163|Nonaktifkan notifikasi aplikasi ini di pengaturan HP-mu.
+3164|Notifikasi untuk aplikasi ini dinonaktifkan di pengaturan sistemmu.
+3165|Notifikasi untuk situs ini diblokir di pengaturan browsermu.
+3166|Halaman ini tidak tersedia
+3167|Halaman ini tidak bisa dibuka
+3168|Mungkin halaman ini privat, atau sudah dihapus.
+3169|Periksa koneksimu, lalu muat ulang halaman.
+3170|Ke beranda
+3171|Ukuran file maksimal 10 MB
+3172|Ukuran foto maksimal 1 MB
+3173|File ini kosong
+3174|Pakai foto JPEG, PNG, atau WebP
+3175|Video belum didukung
+3177|Panggilan berlangsung paling lama sehari
+3178|Panggilan butuh ID pendek
+3179|Hanya panggilan yang selesai yang punya durasi
+3180|Hasil panggilan tidak dikenal
+3181|Nama pengguna tidak boleh diawali atau diakhiri spasi
+3182|Nama pengguna tidak boleh mengandung spasi
+3185|Usulkan memutuskan tautan ini.
+3186|Rencana Akses
+3187|Rencana Distribusi
+3188|Apakah rencana ini menjelaskan dengan jelas apa yang akan terjadi dan kenapa?
+3189|Apakah rencana ini terasa realistis untuk dicapai?
+3190|Apakah cara akses dan permintaannya cocok?
+3191|Apakah lokasinya cocok dan mudah diakses?
+3192|Apakah pendekatan produksi yang diusulkan cocok?
+3193|Apakah repositori/penyiapannya cukup jelas?
+3194|Apakah waktu dan jadwalnya realistis?
+3196|Merawat dan memperbarui perangkat lunak jaringan: meninjau pull request, menggabungkannya, dan menerbitkan pembaruan.
+3197|Perangkat lunak jaringan
+3199|Permintaan menyebutkan layanannya
+3202|Hanya penolakan yang punya alasan
+3205|Waktu selesai harus setelah waktu mulai
+3206|Status permintaan tidak dikenal
+3209|Perubahan pengaturan permintaan lewat pemungutan suara wajib punya alasan
+3210|Hanya proyek layanan yang mendukung permintaan layanan
+3211|Mode permintaan tidak dikenal
+3212|ID penggabungan
+3213|Tautan penggabungan
+3214|ID pull request
+3215|Tautan pull request
+3216|Ringkasan pull request
+3217|Judul pull request
+3218|Repositori pengganti
+3219|Suara dibutuhkan
+3220|Panggilan hanya ada di obrolan langsung.
+3221|Itu bukan bagian dari sebuah file.
+3223|Obrolan langsung hanya antara dua orang.
+3224|Grup butuh minimal satu pengelola.
+3225|Pembuat tidak bisa mengeluarkan dirinya sendiri
+3226|Hanya obrolan grup yang bisa ditinggalkan. Untuk obrolan langsung, hapus saja.
+3227|Hanya orang di grup yang bisa mengelolanya.
+3228|Hanya orang yang memulai obrolan ini yang bisa mengundang orang.
+3229|Foto itu terlalu besar. Coba yang lebih kecil.
+3230|Undangan dikirim lewat sel kotak masuk.
+3231|Nama obrolan itu terlalu panjang untuk dikirim.
+3232|Itu bukan obrolan atau acara privat.
+3233|Isi pesan wajib diisi
+3234|Pesan yang kamu balas belum sampai di sini. Coba lagi sebentar lagi.
+3235|Kamu hanya bisa menghapus pesanmu sendiri.

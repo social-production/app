@@ -671,7 +671,7 @@
 1560|Estás usando la app instalada.
 1561|Este dispositivo
 1562|Descargar
-1563|Las apps de escritorio son versiones previas sin firmar, así que tu ordenador puede avisarte antes de abrirlas.
+1563|Las apps de escritorio son versiones previas sin firmar, así que tu computadora puede avisarte antes de abrirlas.
 1564|Cómo
 1565|Decisiones
 1566|La red
@@ -753,7 +753,7 @@
 1642|Eliminar tu cuenta
 1643|Puedes eliminar tu cuenta cuando quieras, en la app o en la web. Nadie tiene que aprobarlo.
 1644|Abrir Ajustes
-1645|Los 30 días se aplican a las cuentas creadas en un navegador, cuyas claves guarda un nodo semilla. Una cuenta creada en la app del teléfono o del ordenador guarda sus claves solo en tus dispositivos, así que al eliminarla ahí desaparecen al momento.
+1645|Los 30 días se aplican a las cuentas creadas en un navegador, cuyas claves guarda un nodo semilla. Una cuenta creada en la app del teléfono o de la computadora guarda sus claves solo en tus dispositivos, así que al eliminarla ahí desaparecen al momento.
 1646|¿Has perdido tus 24 palabras y no puedes entrar? Sin ellas nadie puede actuar por tu cuenta, tampoco quienes mantienen la red. Tus publicaciones se quedan como están y tu cuenta pasa a contar como inactiva a los 7 días.
 1647|Entérate cuando alguien responda
 1648|Respuestas, votaciones en las que te piden opinión, roles y llamadas. Elige cuáles en Ajustes.
@@ -775,7 +775,7 @@
 1664|Entrar
 1665|Usarla aquí
 1666|Este dispositivo mantiene la sesión hasta que la cierres. Si vienes de otro sitio o app, tu cuenta viene contigo: es la misma identidad.
-1667|Tu cuenta vive ahora en este ordenador. Si la usabas en una web, esa web deja de alojarla en cuanto tu historial llegue aquí (puedes volver a llevarla allí con tus palabras). Entrar puede tardar unos minutos mientras llega tu historial desde la red.
+1667|Tu cuenta vive ahora en esta computadora. Si la usabas en una web, esa web deja de alojarla en cuanto tu historial llegue aquí (puedes volver a llevarla allí con tus palabras). Entrar puede tardar unos minutos mientras llega tu historial desde la red.
 1668|Comprobando que no eres un bot (unos segundos)…
 1669|Confirma con tu llave de acceso cuando te lo pida tu dispositivo…
 1670|Preparando tu nodo…
