@@ -70,7 +70,8 @@ pub struct LinksView {
 pub fn halves() -> ExternResult<Vec<HalfView>> {
     let me = agent_info()?.agent_initial_pubkey;
     let roll = Roll::load()?;
-    let passed: BTreeSet<ActionHash> = decide::passed(&mut Standing::default(), &roll)?
+    let mut standing = Standing::default();
+    let passed: BTreeSet<ActionHash> = decide::passed(&mut standing, &roll)?
         .into_iter()
         .map(|d| d.proposal.hash)
         .collect();
@@ -83,7 +84,7 @@ pub fn halves() -> ExternResult<Vec<HalfView>> {
         if request.source.is_some() && out.iter().any(|h| h.request.source == request.source) {
             continue;
         }
-        let tally = tally_view(&p, &me, &roll)?;
+        let tally = tally_view(&p, &me, &roll, &mut standing)?;
         let status = if passed.contains(&p.hash) {
             SideStatus::Approved
         } else if tally.status == Verdict::Open {

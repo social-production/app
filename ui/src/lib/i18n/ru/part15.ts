@@ -24,7 +24,6 @@ export const part15: Record<string, Entry> = {
   'You withdrew. You can volunteer again any time.':
     'Вы отозвали кандидатуру. Вызваться снова можно в любой момент.',
   'Your Home is quiet': 'На главной пока тихо',
-  'Your account may not have reached the network yet': 'Возможно, ваш аккаунт ещё не дошёл до сети',
   'Your account now lives on this computer. If you used it on a website, the website stops hosting it once your history arrives here (you can take it back there with your words). Logging in can take up to two minutes while your history arrives from the network.':
     'Теперь ваш аккаунт живёт на этом компьютере. Если вы пользовались им на сайте, сайт перестанет его хранить, как только ваша история окажется здесь (вернуть его туда можно своими словами). Вход может занять до двух минут, пока история приходит из сети.',
   'Your activity': 'Ваша активность',

@@ -38,19 +38,22 @@ pub struct TallyView {
     pub can_challenge: bool,
 }
 
-pub fn tally_view(p: &Found<Proposal>, me: &AgentPubKey, roll: &Roll) -> ExternResult<TallyView> {
+pub fn tally_view(
+    p: &Found<Proposal>,
+    me: &AgentPubKey,
+    roll: &Roll,
+    standing: &mut Standing,
+) -> ExternResult<TallyView> {
     let votes = reads::votes(&p.hash)?;
     let count = count(p, roll)?;
     let tally = count.tally(&votes);
     let tallied = |c: VoteChoice| {
         u32::try_from(votes.iter().filter(|v| v.entry.choice == c).count()).unwrap_or(0)
     };
-    let mut standing = Standing::default();
-    let missing =
-        u32::try_from(count.full_missing(p, roll, &mut standing)?.len()).unwrap_or(u32::MAX);
+    let missing = u32::try_from(count.full_missing(p, roll, standing)?.len()).unwrap_or(u32::MAX);
     let uncounted = match count.decided.as_ref() {
         Some(o) if o.entry.passed && !o.entry.votes.is_empty() => {
-            let eligible = eligible_votes(p, o.at, &mut standing)?;
+            let eligible = eligible_votes(p, o.at, standing)?;
             count.tally(&eligible).verdict() != Verdict::Passed
         }
         _ => false,
@@ -133,12 +136,14 @@ pub fn batch_decisions() -> ExternResult<Vec<ProposalView>> {
 fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView>> {
     let me = agent_info()?.agent_initial_pubkey;
     let roll = Roll::load()?;
+    // One for the whole list: each proposal used to ask about the same voters again.
+    let mut standing = Standing::default();
     let mut out = Vec::new();
     for p in reads::proposals()? {
         if !keep(&p.entry.kind) {
             continue;
         }
-        let t = tally_view(&p, &me, &roll)?;
+        let t = tally_view(&p, &me, &roll, &mut standing)?;
         out.push(ProposalView {
             id: p.hash,
             author: p.author,

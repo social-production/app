@@ -37,6 +37,18 @@ export function tagSpace(cell: CellId, space: ActionHash): void {
   spaces.set(cell, space);
 }
 
+/** The network seed each cell id was opened with, so a read can be matched to the open page
+ * (priority.ts). */
+const seeds = new WeakMap<CellId, string>();
+
+export function tagSeed(cell: CellId, networkSeed: string): void {
+  seeds.set(cell, networkSeed);
+}
+
+export function seedOf(cell: CellId): string | undefined {
+  return seeds.get(cell);
+}
+
 /** The space a call through `cell` is about, when it is a space in the commons. */
 export function spaceOf(cell: CellId): ActionHash | undefined {
   return spaces.get(cell);

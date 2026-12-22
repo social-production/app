@@ -97,6 +97,8 @@ struct Ctx<'a> {
     /// platform (ADR 0095).
     merger: bool,
     platform: bool,
+    /// What the directory said about each voter, shared by every tally on the page.
+    standing: std::cell::RefCell<crate::decide::Standing>,
 }
 
 pub fn view() -> ExternResult<SoftwareView> {
@@ -123,6 +125,7 @@ pub fn view() -> ExternResult<SoftwareView> {
         member,
         merger,
         platform: roll.platform(),
+        standing: std::cell::RefCell::default(),
     };
     let mut out = SoftwareView {
         repository_url: sw.repository.clone(),
@@ -153,7 +156,7 @@ fn add(out: &mut SoftwareView, ctx: &Ctx, r: &Request) -> ExternResult<()> {
                 created_at: f.at,
                 agent: agent.clone(),
                 grant: *grant,
-                tally: tally_view(f, &ctx.me, ctx.roll)?,
+                tally: tally_view(f, &ctx.me, ctx.roll, &mut ctx.standing.borrow_mut())?,
             });
         }
         SoftwareRequest::Repository {
@@ -172,7 +175,7 @@ fn add(out: &mut SoftwareView, ctx: &Ctx, r: &Request) -> ExternResult<()> {
                     .map_or_else(|| sw.repository.clone(), |(_, p)| p.clone()),
                 reason: reason.clone(),
                 pull_request: pull_request.clone(),
-                tally: tally_view(f, &ctx.me, ctx.roll)?,
+                tally: tally_view(f, &ctx.me, ctx.roll, &mut ctx.standing.borrow_mut())?,
             });
         }
     }
@@ -217,7 +220,7 @@ fn pull_request(ctx: &Ctx, r: &Request) -> ExternResult<Option<PullRequestView>>
             merge_url: m.url.clone(),
             by: m.by.clone(),
         }),
-        tally: tally_view(voted, &ctx.me, ctx.roll)?,
+        tally: tally_view(voted, &ctx.me, ctx.roll, &mut ctx.standing.borrow_mut())?,
         approved: approved(ctx, r)?,
         can_record_merge: (ctx.member || ctx.platform)
             && pr.stage == Stage::AwaitingMerge
