@@ -14,9 +14,9 @@ and continue from Next."
 - **Live check** (#589 merged 9:51 am, seed back about 10:07 am): signed out at phone width in all ten languages, on home, About, the map and the commons. Each loads its own words, nothing is wider than the screen, no page errors.
 - **Also translated ahead of time:** the new texts of the open PRs #586 and #587.
 - **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project; Arabic also at 1280 px (home, calendar, messages, settings). `chat.mjs` and `projects.mjs` pass on a fresh seed.
-- **`activities.mjs` settled: it was not #580.** The cause is on main and live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 is waiting for the owner.
+- **`activities.mjs` settled: it was not #580.** The cause was on main, live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 merged at 10:43 am.
 - **To add or change words:** `docs/HANDOFF_LANGUAGES.md`. The translation sources and tools are on branch `claude/languages-tools` (`languages-work/`).
-- **Finished afterwards (PR FINPR, no reset):**
+- **Finished afterwards (PR #591, no reset):**
   - **Russian is complete:** 1,120 texts added, by machine; the older ones were partly by hand. Its project tabs fit a phone again, and the light theme is no longer called "easy".
   - **Server messages with a value inside** ("You can pin at most 3 messages") are found by their pattern in `ui/src/lib/services/serverTexts.ts`. `strings.mjs --check` fails when a new one isn't listed there.
   - **A browser's own "Load failed"** is now said in the reader's language.
