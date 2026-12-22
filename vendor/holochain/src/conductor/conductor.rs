@@ -65,9 +65,7 @@ use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CHANNEL_BOUN
 use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CONCURRENT_LIMIT;
 use crate::core::ribosome::real_ribosome::module_cache::ModuleCache;
 use crate::core::ribosome::real_ribosome::WasmBackend;
-use crate::core::workflow::restore_workflow::{
-    restorable_head, restore_workflow, RestoreOutcome,
-};
+use crate::core::workflow::restore_workflow::{restorable_head, restore_workflow, RestoreOutcome};
 use crate::core::workflow::ZomeCallResult;
 use crate::{
     conductor::api::error::ConductorApiResult, core::ribosome::real_ribosome::RealRibosome,
@@ -1782,9 +1780,9 @@ mod restore_impls {
                         tracing::warn!(?err, %installed_app_id, "Restore attempt failed; retrying");
                         tokio::time::sleep(RESTORE_RETRY_DELAY).await;
                         let awaiting = match self.get_state().await {
-                            Ok(state) => state.get_app(&installed_app_id).is_ok_and(|app| {
-                                matches!(app.status, AppStatus::AwaitingRestore)
-                            }),
+                            Ok(state) => state
+                                .get_app(&installed_app_id)
+                                .is_ok_and(|app| matches!(app.status, AppStatus::AwaitingRestore)),
                             Err(_) => false,
                         };
                         if !awaiting {
@@ -1801,7 +1799,10 @@ mod restore_impls {
     /// account.
     impl Conductor {
         /// The last action on `cell_id`'s own chain here.
-        pub async fn own_chain_head(&self, cell_id: &CellId) -> ConductorResult<Option<ActionHash>> {
+        pub async fn own_chain_head(
+            &self,
+            cell_id: &CellId,
+        ) -> ConductorResult<Option<ActionHash>> {
             let head = self
                 .get_or_create_space(cell_id.dna_hash())?
                 .dht_store
