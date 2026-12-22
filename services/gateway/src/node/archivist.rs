@@ -49,7 +49,10 @@ impl Node {
             node: self,
             agent: app.agent_pub_key.clone(),
         };
-        archive::archive_round(&calls, &cells, &self.index, round).await
+        let count = archive::archive_round(&calls, &cells, &self.index, round).await?;
+        self.index_read
+            .store(true, std::sync::atomic::Ordering::Relaxed);
+        Ok(count)
     }
 
     /// Re-read every profile in the directory into the people index. Returns how many.

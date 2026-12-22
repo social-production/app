@@ -476,6 +476,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `OpeningScreen.svelte`: Owner's fix 3c (option A), without the status line (owner, 2026-12-15):
 - `SkeletonDetail.svelte`: A detail page while it loads (owner, 2026-11-18:
 - `SkeletonRows.svelte`: Owner's fix 3b: grey rows in the shape of what is coming, so the page doesn't jump when it arrives. `card` is a feed card (header, title, two lines);…
+- `StartingNote.svelte`: Above a skeleton: why it is taking minutes, when the server has just restarted (`on` is the `indexWait` store's).
 
 #### `ui/src/lib/components/location/`
 

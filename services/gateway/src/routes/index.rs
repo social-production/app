@@ -6,14 +6,27 @@ use archive::api::{self, FeedPage, FeedParams, SearchParams};
 use axum::extract::{Query, State};
 use axum::Json;
 
-use super::{ApiResult, AppState};
+use super::{ApiError, ApiResult, AppState};
 use crate::node::{PersonCard, ProjectCard};
+
+/// The feed index, or 503 `index_not_ready` until it has been read once after a start (about
+/// five minutes on the live seed): an empty answer would say the network has nothing in it. The
+/// desktop refuses the same way (`native/src/feed.rs`), and the UI waits.
+pub(super) fn read_index(state: &AppState) -> Result<&archive::ProjectIndex, ApiError> {
+    if state.node.index_ready() {
+        return Ok(&state.node.index);
+    }
+    Err(ApiError(
+        axum::http::StatusCode::SERVICE_UNAVAILABLE,
+        "index_not_ready".into(),
+    ))
+}
 
 pub async fn projects(
     State(state): State<AppState>,
     Query(p): Query<FeedParams>,
 ) -> ApiResult<FeedPage> {
-    Ok(Json(api::projects(&state.node.index, &p).await))
+    Ok(Json(api::projects(read_index(&state)?, &p).await))
 }
 
 /// `GET /index/people?q=`: people whose name or bio matches, for web's Search page.
@@ -34,7 +47,7 @@ pub async fn scopes(
     State(state): State<AppState>,
     Query(p): Query<SearchParams>,
 ) -> ApiResult<Vec<ProjectCard>> {
-    Ok(Json(api::scopes(&state.node.index, &p).await))
+    Ok(Json(api::scopes(read_index(&state)?, &p).await))
 }
 
 /// `GET /index/network`: the Network page's numbers (ADR 0132); 503 until the first round.
