@@ -161,3 +161,4 @@ One file per decision. To change a decision, write a new ADR that supersedes the
 - [0158](0158-donate-sheet.md) The Donate sheet as in the approved mockup; Show my username puts your key on the Stripe reference so the payment is recorded under your name; Share it as a post; no integrity change; accepted
 - [0159](0159-background-reads.md) Background loops (bell, unread chats, right rail) share identical reads and read 4 projects at a time; a slower bell and rail; opt-in call timing; UI only; accepted
 - [0160](0160-project-page-copies.md) Project pages show this device's last copy at once while the fresh read runs; opening a commons management project asks for a channel; UI only; accepted
+- [0162](0162-seed-database-writes.md) The seed queues every zome call's nonce write behind one mutex instead of 17 connections racing for SQLite's write lock; `gateway.sqlite` uses WAL; seed node only, no DNA change; accepted
