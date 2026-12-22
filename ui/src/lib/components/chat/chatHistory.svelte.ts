@@ -1,3 +1,5 @@
+import { tick } from 'svelte';
+
 import type { ChatAttachment, ChatMessage, ChatPlace, OlderMessages } from '#lib/domain/chat.ts';
 
 import { warmPhotos } from './chatWarm.svelte.ts';
@@ -32,6 +34,9 @@ export class ChatHistory {
   missing = $state(0);
   /** You have read back at least one page. */
   read = $state(false);
+  /** Set by the log on screen: called just before older messages are drawn, it notes what the
+   * reader is looking at and returns what puts it back in place afterwards. */
+  hold: (() => () => void) | null = null;
   private next: ChatPlace | null = null;
   /** Counts fresh starts, so a page asked for before one is dropped. */
   private round = 0;
@@ -92,7 +97,10 @@ export class ChatHistory {
       this.more = page.next !== null;
       this.missing += page.missing;
       this.read = true;
+      const settle = this.hold?.();
       this.chat.messages = [...page.messages.filter((m) => !ids.has(m.id)), ...this.chat.messages];
+      await tick();
+      settle?.();
       await this.chat.loadNames().catch(() => undefined);
     } catch (e) {
       if (round === this.round) this.error = this.chat.source.explain(e);

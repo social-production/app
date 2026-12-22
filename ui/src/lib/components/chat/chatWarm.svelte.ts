@@ -109,8 +109,10 @@ export function arrive(
   },
 ): void {
   let shown: string | null = null;
+  // The id, not the list: the list is new after every refresh and every older page.
+  const last = $derived(at.newest());
   $effect(() => {
-    const newest = at.newest();
+    const newest = last;
     const link = at.link();
     if (!first.warm && newest) return;
     void tick().then(async () => {
