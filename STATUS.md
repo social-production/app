@@ -8,6 +8,25 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (22 Dec 2026, evening, cloud session): project page lag
+
+- **Merged:**
+  - #566: saved page copies (ADR 0160), and commons projects need a channel.
+  - #568: page first; one standing read per voter; `active_among` reads only the asked agents (ADR 0161).
+  - #570: `my_loans` replays decisions once per project.
+- **Live:** as Ann at 390 px, a project title shows in 4.1–4.5 s, down from 14 s. The commons project took 12.6 s on its first open.
+- **The owner's PC session** ("Machine sync, nightly CI, and lag audit") is on the conductor side:
+  - **Nonce writes:** every zome call writes a nonce to the one conductor DB, and those writes queue up under load. Its #569 queues them in-process and clears expired ones on a timer (ADR 0162).
+  - **Its trace as Ann:** about 1,600 calls in 3.7 min for one signed-in person. The Melbourne↔sfo round trip adds about 290 ms to every call.
+- **Next (biggest lever):** one batched "glance" call per person, so the bell, rail and unread loops make a few calls instead of hundreds.
+  - All public spaces share the commons cell, so one coordinator fn can summarise many projects.
+  - It must not change integrity.
+- **Checks run:**
+  - Scenarios board, bot_reviews, governance, links and plans, all green locally.
+  - cargo fmt and clippy (identity, governance, assets).
+  - UI check, lint, sizes, boundaries.
+  - **Not run:** the full scenario suite (the nightly covers it).
+
 ## Update (2026-12-21, ~4 am Melbourne): the lag (PR #564, no reset)
 The owner asked to find and fix the lag. I timed every call with `localStorage['sp-trace']='1'` (holo/trace.ts). For a founder in 34 projects, the bell, unread chats and the rail each re-read every project, which came to 1,620 calls in 3 minutes, all queued on the seed (median 12.8 s). Fixed UI-side (ADR 0159):
 - Shared reads in `callCell` (holo/sharedReads.ts; 10 s for project reads, writes forget them).
