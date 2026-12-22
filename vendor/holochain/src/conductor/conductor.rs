@@ -985,29 +985,19 @@ mod network_impls {
             nonce: Nonce256Bits,
             expires: Timestamp,
         ) -> ConductorResult<WitnessNonceResult> {
-            // Social Production patch (ADR 0162): every zome call writes its nonce to the one
-            // conductor database. Upstream lets up to `db_max_readers + 1` pooled connections
-            // race for SQLite's write lock, and the losers sleep in its busy handler, so a
-            // burst of calls turned a one-row insert into seconds on the seed node. Queue the
-            // writes here instead (tokio's mutex is first come, first served).
-            static NONCE_WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
             let asked = std::time::Instant::now();
-            let _turn = NONCE_WRITES.lock().await;
-            let waited = asked.elapsed();
             let witnessed = self
                 .spaces
                 .conductor_store
                 .witness_nonce(agent, nonce, Timestamp::now(), expires)
                 .await
                 .map_err(ConductorError::other);
-            // Tells the queue apart from the disk when calls are slow (ADR 0162).
-            let took = asked.elapsed();
-            if took > std::time::Duration::from_millis(200) {
-                tracing::info!(
-                    waited_ms = waited.as_millis() as u64,
-                    wrote_ms = (took - waited).as_millis() as u64,
-                    "slow nonce write"
-                );
+            // Social Production patch (ADR 0162): every zome call writes its nonce to the one
+            // conductor database, so a slow write here is a slow call.
+            // A warning, because the seed runs with `RUST_LOG=info,holochain=warn`.
+            let wrote = asked.elapsed();
+            if wrote > std::time::Duration::from_millis(200) {
+                tracing::warn!(wrote_ms = wrote.as_millis() as u64, "slow nonce write");
             }
             witnessed
         }
