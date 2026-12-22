@@ -19,6 +19,11 @@ A benchmark of the nonce pattern on SQLite (WAL, synchronous NORMAL, busy timeou
   - A bigger Railway plan: CPU and memory are mostly idle.
   - Moving the seed nearer Melbourne (about 0.29 s per round trip to `sfo`): the owner decided against it, because this is a global platform, not an Australian one.
 
+## Measured on live, 22 Dec evening
+Nonce writes still take 1–5 s each at times, with no other nonce write competing, so the queue did not fix them. Whole-disk write freezes of up to 148 s also ran from 8:27 to 9:33 pm Melbourne; the cause isn't known. So the conductor now logs `slow nonce write` with `waited_ms` (in the queue) and `wrote_ms` (the write itself) when the two pass 200 ms.
+
+The same slow-statement warnings printed `PRAGMA key`, so the database key was in Railway's logs. The gateway drops any log line carrying the key or its salt (`services/gateway/src/log_filter.rs`). Keys logged before that must be treated as seen. A new key is only made when the data folder is cleared, so the launch reset must bump `GENERATION` in `services/gateway/src/wipe.rs` (it already reads `launch`).
+
 ## Still open
 - Fewer calls is the main lever, because every call is a write. The batched per-person "glance" read (cloud session, after ADR 0161) cuts them most.
 - Re-measure on live after the deploy: count the slow-statement warnings per hour and time the guest reads (`get_project`, `list_plans`) against today's 1.1–2.5 s server time.

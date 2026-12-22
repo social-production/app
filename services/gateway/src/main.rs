@@ -1,5 +1,7 @@
 //! Seed-node gateway binary. Everything lives in the library (`lib.rs`).
 
+use tracing_subscriber::layer::{Layer, SubscriberExt};
+use tracing_subscriber::util::SubscriberInitExt;
 use tracing_subscriber::EnvFilter;
 
 /// jemalloc instead of glibc malloc (ADR 0060): glibc's per-thread arenas kept freed memory,
@@ -32,7 +34,10 @@ async fn run() -> anyhow::Result<()> {
     // lines that matter. Kept quiet whatever RUST_LOG says; real failures still log as errors.
     let filter = EnvFilter::from_default_env()
         .add_directive("holochain::core::workflow::publish_dht_ops_workflow=error".parse()?);
-    tracing_subscriber::fmt().with_env_filter(filter).init();
+    tracing_subscriber::registry()
+        .with(filter)
+        .with(tracing_subscriber::fmt::layer().with_filter(gateway::log_filter::NoDatabaseKeys))
+        .init();
     let passphrase = gateway::keystore_passphrase()?;
     Box::pin(gateway::serve(
         gateway::Config::from_env(),

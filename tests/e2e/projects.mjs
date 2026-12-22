@@ -157,7 +157,8 @@ for (let i = 0; ; i++) {
   await bob.getByRole('heading', { name: channel }).waitFor({ timeout: 60_000 });
   const card = bob.locator('.project-card', { hasText: title });
   await bob.locator('.feed-page .skeleton-list').waitFor({ state: 'detached', timeout: 60_000 });
-  if (await card.count()) break;
+  // The list may not have started loading yet, so give the card a moment.
+  if (await card.first().waitFor({ timeout: 15_000 }).then(() => true, () => false)) break;
   if (i >= 20) throw new Error('the project never showed on its channel page');
   await bob.waitForTimeout(3000);
 }
@@ -182,8 +183,9 @@ await guest.waitForURL(/\/channels\/testing/);
 log('tags show their icons and open their channel; "+1" lists them all');
 
 await ann.goto(`${BASE}/create/project`);
-await ann.getByText('(0 left)').waitFor({ timeout: 60_000 });
-log('a New member sees 0 projects left after a channel and a project');
+await ann.getByText('No type yet').waitFor({ timeout: 60_000 });
+assert.equal(await ann.getByText('New members can start').count(), 0, 'the limit shows near its end');
+log('a New member with most of the week left sees no limit note');
 
 assert.deepEqual(errors, [], 'no page errors');
 log('all M2 project checks passed');

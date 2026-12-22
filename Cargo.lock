@@ -2880,6 +2880,7 @@ dependencies = [
  "holochain_keystore",
  "holochain_types",
  "lair_keystore_api",
+ "log",
  "mr_bundle",
  "nix",
  "push",
