@@ -42,3 +42,12 @@ Holding back only the next project left the ones under way running. Three backgr
 - **The open page's space never waits**, even for a read the bell asked for first.
 - **More pages go first:** threads, posts, help requests, channels, communities and a chat you open, not only projects. The home feed doesn't hold the others back, because it reads spaces the bell may be on and would wait for itself.
 - **Writes never wait.**
+
+Measured on a local seed with ADR 0167's change, a founder in 14 new projects, opening one a second after Home. The seed was held to one processor to stand in for the crowded live host. Two rounds of three opens for each version, in both orders:
+
+| | Title shown | Bell, chats and rail finished |
+|---|---|---|
+| Before | 1.3–3.4 s (medians 3.3 and 2.3) | 7.0–12.7 s |
+| After | 0.8–1.3 s (medians 0.85 and 0.87) | 8.8–11.2 s |
+
+With all four processors both versions took about 0.9 s: the change only shows when the server is busy.

@@ -17,7 +17,7 @@ use tauri_plugin_hc::{HolochainExt, Runtime};
 use crate::account::{bind, find, text};
 
 /// How long one chain's question to the network may take before it counts as not saved yet.
-const ASK: Duration = Duration::from_secs(30);
+const ASK: Duration = Duration::from_secs(90);
 
 /// The last head other nodes were seen to hold of each chain. Records aren't taken back, so a
 /// chain that hasn't grown since isn't asked about again (each question fetches it whole).
