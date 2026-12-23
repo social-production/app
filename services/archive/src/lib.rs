@@ -23,6 +23,7 @@ pub mod migrate;
 pub mod network;
 mod next;
 mod people;
+mod posts;
 mod region;
 pub mod relay;
 mod round;

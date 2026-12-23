@@ -106,8 +106,8 @@ export const part8: Record<string, Entry> = {
   'Write off an overdue loan': '注销超期借用',
   'Pass on its management': '转交管理',
   'Move it to another holding body': '移交给另一个持有机构',
-  'If this passes, and the other group agrees, the asset is set aside for you.':
-    '如果通过，并且另一方也同意，这件资产就会为你预留。',
+  'If every group asked agrees, it’s set aside for the borrower.':
+    '如果所有被询问的小组都同意，就会为借用者预留。',
   'If this passes, the fund opens for donations.': '如果通过，专项资金就开始接受捐款。',
   'If this passes, the fund’s target rises.': '如果通过，专项资金的目标会提高。',
   'If this passes, the rest of the fund moves on.': '如果通过，专项资金的余款会转作他用。',
@@ -123,7 +123,7 @@ export const part8: Record<string, Entry> = {
   'If this passes, another holding body holds it.': '如果通过，改由另一个持有机构持有。',
   'Asset decision': '资产决定',
   'If this passes, the asset records change.': '如果通过，资产记录会更改。',
-  'We collect': '我们自取',
+  'Pick it up': '自取',
   Delivery: '配送',
   'Fund it': '为它筹款',
   'Written off': '已注销',

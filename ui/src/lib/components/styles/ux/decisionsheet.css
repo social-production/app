@@ -229,6 +229,8 @@
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .vote-next {
   display: inline-flex;
   flex: none;
+  /* The ported sheet makes it 100% wide, which pushed No and Yes out of the capsule. */
+  width: auto;
   align-items: center;
   gap: 6px;
   min-height: 48px;

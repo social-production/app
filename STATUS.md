@@ -9,10 +9,11 @@ To start a cloud session, open claude.ai/code on `social-production/app` and say
 and continue from Next."
 
 ## In flight (23 Dec 2026, cloud session): one person on several devices at once
-- Approved by the owner, to ship before launch with its own reset of the test network. ADR 0175, `docs/plans/MANY_DEVICES.md` and
-  drawings in `docs/mockups/many-devices.html`, on `claude/many-devices-plan`. Nothing is built.
-- Now: the go/no-go test in the plan. Merging it wipes the test data, so ask the owner right before.
-- Checked: the drawings fit at 1240 and 390 px. The design is from reading the code, not yet tried.
+- Approved by the owner, to ship before launch with its own reset of the test network. ADR 0175,
+  `docs/plans/MANY_DEVICES.md` and
+  drawings in `docs/mockups/many-devices.html`, on `claude/many-devices-plan`. The trial is built there: one member, one vote from two devices (`devices` scenario).
+- Now: measuring what a pass costs (`what_a_pass_costs`), then the real build. Merging it wipes the test data, so ask the owner right before.
+- Passed locally: `devices`, `migrate`, `migrate_carry`, `migrate_project`, `links`, `chat_admission`. Drawings fit at 1240 and 390 px.
 
 ## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.

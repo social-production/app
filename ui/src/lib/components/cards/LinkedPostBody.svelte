@@ -3,6 +3,7 @@
   import { quoteOf } from '#lib/domain/quote.ts';
 
   import QuotedCard from './QuotedCard.svelte';
+  import QuotedFund from './QuotedFund.svelte';
 
   /** web's LinkedPostBody: a post's body with its URLs and app paths as links. A post ending
    * with a link to something in the app shows it as a quoted card (quote posts, §6). */
@@ -23,4 +24,8 @@
       {:else}{segment.value}{/if}
     {/each}
   </p>{/if}
-{#if quote}<QuotedCard id={quote.id} href={quote.href} />{/if}
+{#if quote?.fund}<QuotedFund
+    id={quote.id}
+    href={quote.href}
+    fund={quote.fund}
+  />{:else if quote}<QuotedCard id={quote.id} href={quote.href} />{/if}

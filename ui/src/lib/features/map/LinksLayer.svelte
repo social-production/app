@@ -83,6 +83,10 @@
 
   $effect(() => links.tapped(s.selectedId));
 
+  $effect(() => {
+    if (links.on && links.error) s.showToast(t('Links could not load'));
+  });
+
   const pictures = getContext<SpacePictureOf | undefined>(SPACE_PICTURES);
   const pictureOf = (id: string): string | null => {
     const hash = s.cards[pinOf(s.allItems, id)?.id ?? id]?.picture;
@@ -117,10 +121,4 @@
     onOpen={() => (links.close(), onClose())}
     onClose={() => links.close()}
   />
-{:else if links.on && !s.selectedId && !s.spotIds}
-  <div class="links-legend links-legend-floating" aria-label={t('Links')}>
-    <span><i class="solid"></i>{t('Voted')}</span>
-    <span><i class="dashed"></i>{t('Moved →')}</span>
-    {#if links.error}<span role="alert">{t('Links could not load')}</span>{/if}
-  </div>
 {/if}

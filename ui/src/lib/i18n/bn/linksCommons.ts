@@ -39,4 +39,20 @@ export const linksCommons: Record<string, Entry> = {
   'You’re using': 'আপনি ব্যবহার করছেন',
   'You buy for': 'আপনি যাদের জন্য কেনেন',
   'Your donations': 'আপনার অনুদান',
+  'Borrow {name}': '{name} ধার নিন',
+  'Asked for {name}': '{name} চাওয়া হয়েছে',
+  'Who is it for?': 'এটি কার জন্য?',
+  'Just me': 'শুধু আমার জন্য',
+  'My project': 'আমার প্রকল্প',
+  'Choose the project or event it’s for.': 'কোন প্রকল্প বা অনুষ্ঠানের জন্য তা বেছে নিন।',
+  'You’re not in a project or event that can borrow yet.':
+    'আপনি এখনও এমন কোনো প্রকল্প বা অনুষ্ঠানে নেই যা ধার নিতে পারে।',
+  'There are {n} in all.': 'মোট {n} আছে।',
+  'See it in Mine': '“আমার”-এ দেখুন',
+  'The group that keeps it votes now. You’ll find it under Mine.':
+    'যে দল এটি রাখে তারা এখন ভোট দেয়। এটি “আমার”-এ পাবেন।',
+  'Members of {title} and the group that keeps it vote now. You’ll find it under Mine.':
+    '{title}-এর সদস্যরা এবং যে দল এটি রাখে তারা এখন ভোট দেয়। এটি “আমার”-এ পাবেন।',
+  'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
+    'আমি ধারের শর্ত মানছি: নিজের ঝুঁকিতে ব্যবহার করব, যত্ন নেব এবং কোনো ক্ষতি হলে জানাব।',
 };

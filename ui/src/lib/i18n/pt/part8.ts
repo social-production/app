@@ -109,8 +109,8 @@ export const part8: Record<string, Entry> = {
   'Write off an overdue loan': 'Dar baixa em um empréstimo em atraso',
   'Pass on its management': 'Passar a gestão adiante',
   'Move it to another holding body': 'Transferir para outra entidade titular',
-  'If this passes, and the other group agrees, the asset is set aside for you.':
-    'Se for aprovado, e o outro grupo concordar, o item fica reservado para você.',
+  'If every group asked agrees, it’s set aside for the borrower.':
+    'Se todos os grupos consultados concordarem, fica reservado para quem pediu.',
   'If this passes, the fund opens for donations.': 'Se for aprovado, o fundo abre para doações.',
   'If this passes, the fund’s target rises.': 'Se for aprovado, a meta do fundo sobe.',
   'If this passes, the rest of the fund moves on.':
@@ -129,7 +129,7 @@ export const part8: Record<string, Entry> = {
     'Se for aprovado, outra entidade titular passa a ser a detentora.',
   'Asset decision': 'Decisão sobre um item',
   'If this passes, the asset records change.': 'Se for aprovado, os registros do item mudam.',
-  'We collect': 'Nós retiramos',
+  'Pick it up': 'Retirar no local',
   Delivery: 'Entrega',
   'Fund it': 'Abrir um fundo',
   'Written off': 'Baixado',

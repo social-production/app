@@ -364,7 +364,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `FeedCardTop.svelte`: web's FeedCardTop with TagList (plain): tags left (3 on desktop, 1 on phones; "+N" opens web's ScopeSheet with them all), the stage right, with web's…
 - `FeedSurface.svelte`: web's FeedSurface: one feed row; the whole row links to `href`.
 - `FoldedText.svelte`: A long text that folds after about six lines, with "Show more" (Plan, Phase and Feedback Screens, 1).
-- `FundLine.svelte`: A card's fund under way (approved mockup "Feed", 3 Dec, "Bar under the line"):
+- `FundLine.svelte`: A feed card's fund under way: the shared fund row in its own soft box.
+- `FundRow.svelte`: A fund, drawn the same everywhere (owner, 23 Dec 2026, mockup "Funds" option B):
 - `HelpRequestCard.svelte`: web's public-feed HelpRequestCard (styles/cards.css, `.help-request-card`):
 - `LinkedPostBody.svelte`: web's LinkedPostBody: a post's body with its URLs and app paths as links. A post ending with a link to something in the app shows it as a quoted card…
 - `NextSession.svelte`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
@@ -376,6 +377,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProjectActivityCard.svelte`: web's `ProjectActivityCard`: an upcoming project activity in the Region feed. The wrapper carries the ported styles' root class (web's were scoped to…
 - `ProjectCard.svelte`: web's public-feed ProjectCard (classes styled by styles/cards.css, `.project-card`).
 - `QuotedCard.svelte`: The quoted card under a quote post's words (Owner Notes Mockups §6), drawn like the card under a comment on a profile (`CommentActivityCard`).
+- `QuotedFund.svelte`: A fund shared in a post (owner, 23 Dec 2026:
 - `RepositoryRow.svelte`: A software space's site on its card (owner, 1 Dec, mockup option C):
 - `SignalStrip.svelte`: web's VoteStrip in signals mode: ▲ support · favorability % · ▼ oppose. Clicking your current stance withdraws it. Counts update at once and roll bac…
 - `SpaceCard.svelte`: web's PublicFeedCard: the card for a space's mode (project, event, help request, thread).
@@ -635,6 +637,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 - `OpenManager.svelte`: Opening a body's commons management project asks where its things are kept (owner, 2026-12-19):
+
+#### `ui/src/lib/features/borrow/`
+
+- `BorrowHost.svelte`: An item's Borrow button (`sp:borrow` from ThingSheet) opens here, over whatever page it is on:
+- `BorrowSheet.svelte`: Borrow the item you tapped (owner, 23 Dec 2026):
 
 #### `ui/src/lib/features/calendar/`
 
@@ -993,7 +1000,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `feedpills.css`: Feed rows' actions as the detail pages' soft pills (owner, 2026-11-24), under the row's text; the pills and their spread are item.css's.
 - `feedrow.css`: The feed row's header (ADR 0102) and the row's indent under it.
 - `filterbar.css`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
-- `fundline.css`: A feed card's fund under way (approved mockup "Feed", 3 Dec, "Bar under the line"); above the card's link layer like the next session.
+- `fundline.css`: A fund's row (owner, 23 Dec 2026, option B):
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
 - `help.css`: A request's page as drawn (Invites, Help Requests and Software Screens, 2):

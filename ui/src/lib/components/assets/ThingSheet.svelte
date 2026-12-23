@@ -10,14 +10,25 @@
    * first, not straight to the project that keeps it). */
   interface Props {
     thing: AssetItem & { managerTitle?: string; holder?: string; frozen?: boolean };
-    /** The page of the group that keeps it, where it can be asked for; absent when there. */
+    /** The project that keeps it. */
+    manager: string;
+    /** That project's page; absent when already there. */
     href?: string;
     onClose: () => void;
   }
-  let { thing, href, onClose }: Props = $props();
+  let { thing, manager, href, onClose }: Props = $props();
 
   const c = $derived(assetColumns(thing));
   const free = $derived(availability(thing));
+  /** It can be asked for, now or for later dates, unless it isn't usable or is changing hands. */
+  const lendable = $derived(thing.status === 'held' && !thing.damageReports && !thing.frozen);
+
+  /** BorrowHost hears it and opens the request over this page. Tell it first: once closed, the
+   * page has forgotten which item this was. */
+  function borrow(): void {
+    window.dispatchEvent(new CustomEvent('sp:borrow', { detail: { thing, manager } }));
+    onClose();
+  }
 </script>
 
 <OverlaySheet
@@ -67,6 +78,9 @@
         {/if}
       </dl>
     {/if}
-    {#if href}<a class="thing-go-there" {href}>{t('Go to where it’s kept')}</a>{/if}
+    {#if lendable}
+      <button class="thing-sheet-act primary" type="button" onclick={borrow}>{t('Borrow')}</button>
+    {/if}
+    {#if href}<a class="thing-sheet-act" {href}>{t('Go to where it’s kept')}</a>{/if}
   </div>
 </OverlaySheet>

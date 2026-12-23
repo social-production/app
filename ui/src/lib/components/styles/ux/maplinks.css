@@ -18,43 +18,14 @@
 .links-filters .links-swatch {
   width: 18px;
 }
-.links-swatch,
-.links-legend i {
+.links-swatch {
   display: inline-block;
   width: 26px;
   height: 0;
   border-top: 3px solid var(--brand-strong, #1f9a57);
 }
-.links-swatch.dashed,
-.links-legend i.dashed {
+.links-swatch.dashed {
   border-top-style: dashed;
-}
-.links-legend i.far {
-  border-top-width: 2px;
-  border-top-color: #8f9a94;
-}
-.links-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  font-size: 12px;
-  color: var(--text-soft, #56645c);
-}
-.links-legend span {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-.links-legend-floating {
-  position: absolute;
-  /* Clear of the map's attribution button in the top-left corner. */
-  left: 54px;
-  top: 12px;
-  z-index: 3;
-  padding: 6px 10px;
-  border-radius: 12px;
-  background: var(--panel, #fff);
-  box-shadow: 0 1px 6px rgb(0 0 0 / 0.18);
 }
 /* A place's links (drawing "Links and commons, tidied", 23 Dec 2026): a pin's card with rows. */
 .shell .map-panel .links-focus h3 {
@@ -147,23 +118,18 @@
   color: var(--text-main);
 }
 .shell .map-panel .links-back {
-  position: absolute;
-  top: 12px;
-  left: 54px;
-  z-index: 6;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 124px);
-  height: 44px;
-  padding: 0 16px 0 10px;
+  justify-self: start;
+  gap: 4px;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0 8px 0 0;
   border: 0;
-  border-radius: 999px;
-  background: var(--panel);
-  box-shadow: var(--float-shadow);
-  color: var(--text-main);
+  background: transparent;
+  color: var(--brand-strong);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }

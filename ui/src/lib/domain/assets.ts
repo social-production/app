@@ -52,7 +52,7 @@ export interface FundItem {
 export type Getting = 'Collect' | 'Delivery' | 'Fund';
 
 export const GETTING_LABELS: Record<Getting, string> = {
-  Collect: t('We collect'),
+  Collect: t('Pick it up'),
   Delivery: msg('Delivery'),
   Fund: t('Fund it'),
 };

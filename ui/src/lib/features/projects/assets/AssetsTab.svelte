@@ -19,7 +19,9 @@
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
+  import { nextFor } from '#lib/domain/handOver.ts';
   import { explain } from '#lib/services/errors.ts';
+  import { myAgent } from '#lib/services/people.ts';
   import { syncStripe } from '#lib/services/stripeSync.ts';
 
   import HandOverSheet from './HandOverSheet.svelte';
@@ -89,6 +91,8 @@
       ([a, f, r]) => {
         if (id !== project.id || round !== reload) return;
         [assets, funds, requests, loaded, error] = [a, f, r, true, undefined];
+        // An open hand-over moves on with what the page now knows.
+        if (loan) loan = r.find((x) => x.id === loan?.id) ?? loan;
         // A feed card's Donate opens here on that fund (`?donate=<fund>`).
         const want = page.url.searchParams.get('donate');
         if (want && !askedDonate) donating = f.find((x) => x.id === want) ?? null;
@@ -117,6 +121,16 @@
   );
   const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage) || f.owed.length > 0));
   const shown = $derived(assets.filter((a) => matches(a, filter)));
+  // Asked for from an item here (BorrowHost): show it among what waits for a vote.
+  $effect(() => {
+    const again = () => void reload++;
+    window.addEventListener('sp:borrowed', again);
+    return () => window.removeEventListener('sp:borrowed', again);
+  });
+  /** You borrowed it for yourself, so you sign for it, member here or not. */
+  let me = $state('');
+  $effect(() => void myAgent().then((a) => (me = a), console.warn));
+  const isMine = (r: AssetRequestItem): boolean => r.forUser && r.custodian === me;
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
   let fundFor = $state<{ title: string; keeper?: string; useUp?: boolean }>({ title: '' });
@@ -140,7 +154,8 @@
     {names}
     {kinds}
     {voteHref}
-    onLoan={project.amMember ? (r) => (loan = r) : undefined}
+    onLoan={(r) => (loan = r)}
+    canLoan={(r) => project.amMember || isMine(r)}
   />
 {/snippet}
 
@@ -270,8 +285,12 @@
   request={loan}
   name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('a commons item'))) : ''}
   space={project.id}
-  side={manager ? 'manager' : 'borrower'}
+  side={loan && isMine(loan) && (!project.amMember || nextFor(loan, 'borrower'))
+    ? 'me'
+    : manager
+      ? 'manager'
+      : 'borrower'}
   onClose={() => (loan = null)}
   onDone={done}
 />
-{#if thing}<ThingSheet {thing} onClose={() => (opened = null)} />{/if}
+{#if thing}<ThingSheet {thing} manager={project.id} onClose={() => (opened = null)} />{/if}
