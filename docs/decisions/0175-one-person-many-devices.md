@@ -34,12 +34,20 @@ today. Limits read from the author's chain (vouches, board links) can only bind 
 validation, so readers also apply them across the person's devices, earliest first. A standing
 grant may cite the heads of several of the person's chains.
 
-**Private things follow you.** A small encrypted network per person (a clone of the conversation
-DNA, a new kind) holds the list of devices, projects and chats, read marks, chat settings and
-blocks. Its seed and key come from the words, so a log-in with only the words finds it.
+**A letterbox for each person.** From the same words comes a second key, the *letterbox*, which
+every one of the person's devices holds. The person's key signs its name, and the devices make it
+known in each network (`Letterboxes` links in the health zome). What is sealed to it opens on all
+their devices, later ones included, and after a log-in with only the words. Removing a device starts
+a new letterbox (the next `turn`), so what is sealed from then on is closed to it.
 
-**Chats.** An invitation admits a person; each device joins with that admission plus its pass.
-Inbox messages are sealed to each of the person's current devices.
+**Private things follow you.** Read marks, chat settings, declined invitations and blocks are notes
+sealed to your own letterbox (`Notes` links; `acting::keep` and `kept`), one for each thing they are
+about. They replace the private entries, which never left the device that wrote them. The network sees
+that you keep notes and when, as it did with private entries, but not what about.
+
+**Chats.** An invitation is sealed to the person's letterbox and admits the person; each device joins
+with that one admission plus its own pass. The inviter's device signs, and names its pass so peers
+can check that it acts for the inviter.
 
 **Adding and removing.** Any signed-in device can add one (QR code or three words, ADR 0145), or
 the 24 words can. Removing a device needs the 24 words, so a thief can't push the owner out.
@@ -54,11 +62,14 @@ chooses to keep them, because a thief can add one before the removal.
   knew, as ADR 0045 accepts for removed members. The removal screen has to say so. Closing this
   needs chats that move to a fresh network, which is separate work.
 - Validators can't know about a removal that hasn't reached them, so removal is a reader rule.
-- About 100 bytes more per device chain, one hash more per record, and one more cell per person.
-  The cost on the seed is unmeasured: see the go/no-go test in the plan.
+- One hash more per record. The trial found no measurable slowdown (see the plan). Sign-up time and
+  load on the seed are still to be measured.
 - Nothing moves over: the launch network starts empty (LAUNCH.md section 3).
 
 ## Rejected
+- **A small private network for each person's settings** (the first draft here): one more cell per
+  person on the seed, for what sealed notes do in the networks people are already in.
+- **Sealing to each device:** a device added later couldn't open earlier invitations.
 - **One key on every device.** This is what forks today.
 - **The app using the account hosted on a seed.** Smaller, but relies on a server; the owner
   chose against it.

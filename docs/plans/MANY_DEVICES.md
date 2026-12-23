@@ -44,17 +44,21 @@ Ships before launch, with its own reset of the test network, so everything can b
 | 2 | 9.6 s / 9.4 s | 16.6 s / 16.0 s |
 | 3 | 11.5 s / 13.1 s | 18.1 s / 18.3 s |
 
-No difference beyond the noise. Not measured yet: sign-up time and seed memory with the extra
-personal network (step 6), and `acting::query` for someone with several devices.
+No difference beyond the noise. Not measured yet: sign-up time and seed memory with the letterbox and device links, and `acting::query` for someone with several devices.
 
 ## Where the build is
 - Done: citations on every link, delete and entry (`acting::{create_link, delete_link, delete_entry,
   create_entry, update_entry}`; plain `hdk` versions must not be used for a person's records), `me()` in
   the directory, project and chat coordinators, devices listing themselves (`health` `Devices` links)
   and `acting::query` over all of a person's devices.
-- Left in step 3: seeds and founders that name a key, `holding/keys.rs`, relays and push (per
-  device), limits per person in readers, removal, dropping `DeviceLink`.
-- Chats still join by device: admission by person and inbox per device are step 5.
+- Done: chats (step 5) and private things (step 6), with the letterbox in place of a personal
+  network. `chat_devices` covers one invitation letting in two devices, deleting across devices, a
+  group started from the phone, and read marks and settings following.
+- The UI must join chats and private events with what the inbox returns (`inbox` gives each proof
+  ready for this device; `joining` gives one for a chat of your own).
+- Left: limits per person in readers, removing a device (with a new letterbox), dropping
+  `DeviceLink`, push per device, private event invitations with a pass, then the gateway, the apps
+  and the screens (steps 7 and 8).
 
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two
@@ -65,9 +69,9 @@ personal network (step 6), and `acting::query` for someone with several devices.
 3. **Directory**: profile, vouches, standing, blocks, follows, board; removal records; readers'
    limits per person. `DeviceLink` goes.
 4. **Project**: membership, roles, votes, funds, assets, activities, discussion.
-5. **Chats**: admission by person, inbox sealed per device.
-6. **The personal network**: devices, projects, chats, read marks, settings, blocks. A new device
-   joins everything listed there.
+5. **Chats**: admission by person, inbox sealed to the person's letterbox.
+6. **Private things**: read marks, settings, declined invitations and blocks as sealed notes. The
+   inbox already lists every private chat and event, so a new device joins from there.
 7. **Gateway and apps**: hosted copies get their own device key; "Use it here instead" goes; the
    words are used once and not kept.
 8. **Screens** as drawn, in every language.
