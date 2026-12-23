@@ -631,7 +631,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
 - `ManagersTab.svelte`: The Groups tab of More › Assets: each project that keeps assets for the network, the holding body behind it, and how many assets and funds it has. A…
 - `MineGiving.svelte`: Mine's second column: the holding bodies you buy for and your named donations.
-- `MineTab.svelte`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec):
+- `MineTab.svelte`: Commons › Mine: only on your own screen (8 Dec; redrawn like the other tabs, owner 23 Dec). What you're using, overdue first, what waits for a vote,…
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 - `OpenManager.svelte`: Opening a body's commons management project asks where its things are kept (owner, 2026-12-19):
@@ -943,7 +943,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
-- `assetmine.css`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec).
+- `assetmine.css`: Commons › Mine: the lists are things.css's; this is only their columns.
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
 - `assettables.css`: More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec).

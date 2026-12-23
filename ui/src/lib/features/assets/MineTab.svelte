@@ -5,21 +5,30 @@
   import { LOAN_STATES, current, type LoanItem } from '#lib/domain/loans.ts';
   import type { Mine } from '#lib/services/myAssets.ts';
 
+  import CategoryIcon from '#lib/components/assets/CategoryIcon.svelte';
+  import EmptyState from '#lib/components/empty/EmptyState.svelte';
+
   import MineGiving from './MineGiving.svelte';
 
   /**
-   * Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec): only on your own screen.
-   * What's with you, what waits for a vote, the bodies you buy for and your named donations.
+   * Commons › Mine: only on your own screen (8 Dec; redrawn like the other tabs, owner 23 Dec).
+   * What you're using, overdue first, what waits for a vote, the bodies you buy for and your
+   * named donations.
    * Overdue loans flag your next requests; they never block them.
    */
-  let { mine }: { mine: Mine } = $props();
+  interface Props {
+    mine: Mine;
+    /** Go to what the network holds. */
+    onBrowse: () => void;
+  }
+  let { mine, onBrowse }: Props = $props();
   let past = $state(false);
 
   const withMe = $derived(mine.loans.filter((l) => l.status === 'passed' && current(l)));
   const waiting = $derived(mine.loans.filter((l) => l.status === 'open'));
   const done = $derived(mine.loans.filter((l) => !current(l)));
   const overdue = $derived(withMe.filter((l) => l.state === 'overdue'));
-  const first = $derived(overdue[0]);
+  const using = $derived(withMe.filter((l) => l.state !== 'overdue'));
   const empty = $derived(!mine.loans.length && !mine.buying.length && !mine.donations.length);
 
   const name = (l: LoanItem) => `${l.assetName}${l.count > 1 ? ` ×${l.count}` : ''}`;
@@ -29,12 +38,12 @@
   const dates = (l: LoanItem) => `${shortDate(l.from)}${l.until ? `–${shortDate(l.until)}` : ''}`;
   const tone = (l: LoanItem) =>
     l.state === 'overdue'
-      ? 'as-bad'
-      : l.state === 'out'
-        ? 'as-use'
-        : l.state === 'booked'
+      ? 'bad'
+      : l.state === 'out' || l.state === 'booked'
+        ? 'use'
+        : l.status === 'passed' && !l.state
           ? ''
-          : 'as-off';
+          : 'off';
   const label = (l: LoanItem) =>
     l.state === 'overdue'
       ? t('{n} days late', { n: l.daysOverdue })
@@ -45,80 +54,75 @@
           : t(LOAN_STATES[l.state ?? ''] ?? 'Agreed');
 </script>
 
-{#snippet rows(list: LoanItem[], action: boolean)}
-  <table class="as-table mine-table">
-    <tbody>
-      {#each list as l (l.request)}
-        <tr>
-          <td>
-            <a class="assets-link" href={href(l)}><b>{name(l)}</b></a>
-            <small>{forWho(l)} · {dates(l)}</small>
-            {#if action}
-              <a class="mine-act" href={href(l)}>{t('Hand-over')}</a>
-            {/if}
-          </td>
-          <td class="num">
-            {#if l.status === 'open'}
-              <span class="as-st as-req"><i aria-hidden="true"></i>{t('Waiting for a vote')}</span>
-            {:else}
-              <span class="as-st {tone(l)}"><i aria-hidden="true"></i>{label(l)}</span>
-            {/if}
-          </td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
+{#snippet head(title: string, n: number)}
+  <h2 class="thing-head">{title}<small>{n}</small></h2>
 {/snippet}
 
-<p class="assets-soft small mine-private">
-  <svg
-    width="13"
-    height="13"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    aria-hidden="true"
-    ><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"
-    ></path></svg
-  >{t('Only you see this tab. Groups see what they borrowed only on their own Commons tab.')}
-</p>
+{#snippet rows(list: LoanItem[], action: boolean)}
+  <ul class="thing-list">
+    {#each list as l (l.request)}
+      <li class="thing-row">
+        <CategoryIcon category={null} />
+        <a class="thing-copy" href={href(l)}>
+          <b>{name(l)}</b>
+          <small>{forWho(l)} · {dates(l)}</small>
+        </a>
+        <span class="thing-end">
+          {#if l.status === 'open'}
+            <span class="thing-tag use">{t('Waiting for a vote')}</span>
+          {:else}
+            <span class={`thing-tag ${tone(l)}`}>{label(l)}</span>
+          {/if}
+          {#if action}<a class="thing-act" href={href(l)}>{t('Hand-over')}</a>{/if}
+        </span>
+      </li>
+    {/each}
+  </ul>
+{/snippet}
 
 {#if empty}
-  <p class="assets-soft">
-    {t('Nothing borrowed, bought or given yet. Borrow from the network before buying.')}
-  </p>
+  <EmptyState
+    icon="tool"
+    title={t('You’re not using anything yet')}
+    text={t('Nothing borrowed, bought or given yet. Borrow from the network before buying.')}
+  >
+    <button class="empty-action primary" type="button" onclick={onBrowse}
+      >{t('See the commons')}</button
+    >
+  </EmptyState>
 {:else}
-  {#if first}
-    <div class="mine-overdue">
-      <b>{t('{n} overdue · {name}', { n: overdue.length, name: name(first) })}</b>
-      {t('Your next requests show this as a flag; nothing is blocked.')}
-      <a class="mine-act" href={href(first)}>{t('Open its hand-over')}</a>
-    </div>
-  {/if}
-
   <div class="mine-grid">
     <section>
-      <div class="assets-section-head">
-        <h2>{t('With me · {n}', { n: withMe.length })}</h2>
-        {#if done.length}
-          <button class="as-row-action" type="button" onclick={() => (past = !past)}
-            >{past ? t('Hide past') : t('Show past ({n})', { n: done.length })}</button
-          >
-        {/if}
-      </div>
-      {#if withMe.length}
-        {@render rows(withMe, true)}
+      {#if overdue.length}
+        {@render head(t('Needs attention'), overdue.length)}
+        {@render rows(overdue, true)}
+        <p class="assets-soft small">
+          {t('Your next requests show this as a flag; nothing is blocked.')}
+        </p>
+      {/if}
+
+      {@render head(t('You’re using'), using.length)}
+      {#if using.length}
+        {@render rows(using, true)}
       {:else}
         <p class="assets-soft">{t('Nothing borrowed right now.')}</p>
       {/if}
-      {#if past}{@render rows(done, false)}{/if}
 
       {#if waiting.length}
-        <h2>{t('Waiting for a vote · {n}', { n: waiting.length })}</h2>
+        {@render head(t('Waiting for a vote'), waiting.length)}
         {@render rows(waiting, false)}
       {/if}
+
+      {#if done.length}
+        <button class="thing-act mine-past" type="button" onclick={() => (past = !past)}
+          >{past ? t('Hide past') : t('Show past ({n})', { n: done.length })}</button
+        >
+      {/if}
+      {#if past}{@render rows(done, false)}{/if}
     </section>
     <MineGiving buying={mine.buying} donations={mine.donations} />
   </div>
 {/if}
+<p class="assets-soft small mine-private">
+  {t('Only you see this tab. Groups see what they borrowed only on their own Commons tab.')}
+</p>

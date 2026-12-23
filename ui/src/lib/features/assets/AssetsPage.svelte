@@ -150,21 +150,7 @@
         role="tab"
         aria-selected={shownTab === x.id}
         class:on={shownTab === x.id}
-        class:mine={x.id === 'mine'}
-        onclick={() => (tab = x.id)}
-        >{#if x.id === 'mine'}<svg
-            class="mine-lock"
-            width="13"
-            height="13"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            aria-hidden="true"
-            ><rect x="5" y="11" width="14" height="10" rx="2"></rect><path
-              d="M8 11V8a4 4 0 0 1 8 0v3"
-            ></path></svg
-          >{/if}{x.label}</button
+        onclick={() => (tab = x.id)}>{x.label}</button
       >
     {/each}
   </div>
@@ -173,7 +159,9 @@
     <p class="assets-error" role="alert">{error}</p>
   {/if}
   {#if shownTab === 'mine'}
-    {#if mine}<MineTab {mine} />{:else}<SkeletonRows count={3} />{/if}
+    {#if mine}<MineTab {mine} onBrowse={() => (tab = 'assets')} />{:else}<SkeletonRows
+        count={3}
+      />{/if}
   {:else if shownTab === 'bodies'}
     {#if bodies === null}
       {#if !error}<SkeletonRows count={3} />{/if}

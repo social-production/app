@@ -48,4 +48,9 @@ export const linksCommons: Record<string, Entry> = {
   'Given to us': 'أُعطي لنا',
   Given: 'مُعطى',
   'Where are its commons kept?': 'أين تُحفظ موارده المشتركة؟',
+  'You’re not using anything yet': 'لا تستخدم شيئًا بعد',
+  'See the commons': 'عرض الموارد المشتركة',
+  'You’re using': 'ما تستخدمه',
+  'You buy for': 'تشتري لصالح',
+  'Your donations': 'تبرعاتك',
 };

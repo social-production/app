@@ -33,4 +33,9 @@ export const linksCommons: Record<string, Entry> = {
   'Given to us': '送给我们',
   Given: '赠送',
   'Where are its commons kept?': '它的共有资源存放在哪里？',
+  'You’re not using anything yet': '你还没有使用任何东西',
+  'See the commons': '查看共有资源',
+  'You’re using': '你正在使用',
+  'You buy for': '你负责采购',
+  'Your donations': '你的捐款',
 };

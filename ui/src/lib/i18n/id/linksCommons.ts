@@ -34,4 +34,9 @@ export const linksCommons: Record<string, Entry> = {
   'Given to us': 'Diberikan kepada kami',
   Given: 'Diberikan',
   'Where are its commons kept?': 'Di mana milik bersamanya disimpan?',
+  'You’re not using anything yet': 'Kamu belum memakai apa pun',
+  'See the commons': 'Lihat milik bersama',
+  'You’re using': 'Yang kamu pakai',
+  'You buy for': 'Kamu membeli untuk',
+  'Your donations': 'Donasimu',
 };

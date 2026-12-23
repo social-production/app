@@ -34,4 +34,9 @@ export const linksCommons: Record<string, Entry> = {
   'Given to us': 'हमें दिया',
   Given: 'दिया गया',
   'Where are its commons kept?': 'इसकी साझा संपत्ति कहाँ रखी है?',
+  'You’re not using anything yet': 'आप अभी कुछ इस्तेमाल नहीं कर रहे',
+  'See the commons': 'साझा संपत्ति देखें',
+  'You’re using': 'आप इस्तेमाल कर रहे हैं',
+  'You buy for': 'आप इनके लिए खरीदते हैं',
+  'Your donations': 'आपके दान',
 };

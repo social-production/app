@@ -1296,7 +1296,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Nearest |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
 | Needed |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte |
 | Needs WebKitGTK 4.1. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
-| Needs attention |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| Needs attention |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte, features/projects/assets/AssetsTab.svelte |
 | Needs {n} more yes | `{n}` | ar bn es fr hi id pt ru zh | domain/history.ts |
 | Network |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/aboutContent.ts, features/network/NetworkPage.svelte, features/settings/SettingsPage.svelte |
 | Network data |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
@@ -1589,7 +1589,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Open commons |  | ar bn es fr hi id pt ru zh | domain/distribution.ts |
 | Open conversation |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |
 | Open item |  | ar bn es fr hi id pt ru zh | components/cards/FeedSurface.svelte |
-| Open its hand-over |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Open link |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | Open map |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
 | Open networks |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
@@ -2108,6 +2107,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Seats are checked every week. Once people vote, a seat needs their votes and 66% yes. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | See everything the network holds |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
 | See its links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
+| See the commons |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | See these links on the map |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksOnMap.svelte |
 | Select project member |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Selected audience |  | ar bn es fr hi id pt ru zh | components/create/PeoplePicker.svelte |
@@ -2706,7 +2706,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Vouch for {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/ProfileMenu.svelte |
 | Vouchers |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
 | Waiting for a vote |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
-| Waiting for a vote · {n} | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Waiting for more approvals. |  | ar bn es fr hi id pt ru zh | domain/links.ts |
 | Waiting for this project to receive the request. |  | ar bn es fr hi id pt ru zh | domain/links.ts |
 | Waiting for your other device… |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkWaiting.svelte |
@@ -2844,7 +2843,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Windows |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Windows 10 or later. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | With Corporations Canada or your provincial registry. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
-| With me · {n} | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | With us |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
 | With your state regulator (e.g. Consumer Affairs Victoria) or with ASIC, then get an ABN. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Withdraw |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte, components/board/PlatformBoardPanel.svelte |
@@ -2868,7 +2866,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | You |  | ar bn es fr hi id pt ru zh | components/board/BoardRow.svelte, features/messages/ChatAboutPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/members/MemberRow.svelte, services/chatCopy.ts |
 | You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| You buy for · {n} | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
+| You buy for |  | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
 | You can always sign in with your recovery phrase. |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
 | You can ask for one re-review from {date}. | `{date}` | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | You can attach up to {ATTACHMENTS\_MAX} files | `{ATTACHMENTS_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
@@ -2942,7 +2940,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your code could not be drawn. |  | ar bn es fr hi id pt ru zh | features/settings/qr/MyCode.svelte |
 | Your computer shows the categories above while the app runs in the background. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Your copy is ready: {name} | `{name}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
-| Your donations · {n} | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
+| Your donations |  | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
 | Your follow-up |  | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Your followers see the fund, so they can give too. |  | ar bn es fr hi id pt ru zh | components/assets/DonateExtras.svelte |
 | Your gift |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
@@ -2975,8 +2973,10 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You’ll lose your place. You can join again later, at the back of the list. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | You’ll need |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | You’re #{n} on the list | `{n}` | ar bn es fr hi id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
+| You’re not using anything yet |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | You’re number {n} on the list. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareYou.svelte |
 | You’re on the list |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte |
+| You’re using |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Zoom |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
 | Zoom in |  | ar bn es fr hi id pt ru zh | maps/load.ts |
 | Zoom out |  | ar bn es fr hi id pt ru zh | maps/load.ts |
@@ -3260,7 +3260,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} open | `{n}` | ar bn es fr hi id pt ru zh | features/projects/software/SoftwarePanel.svelte |
 | {n} organizer / {n} organizers | `{n}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | {n} overdue item(s) elsewhere: a flag, not a block | `{n}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte |
-| {n} overdue · {name} | `{name}` `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | {n} pending | `{n}` | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
 | {n} person has not voted / {n} people have not voted | `{n}` | ar bn es fr hi id pt ru zh | domain/history.ts |
 | {n} photo / {n} photos | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |

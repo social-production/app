@@ -34,4 +34,9 @@ export const linksCommons: Record<string, Entry> = {
   'Given to us': 'Отдано нам',
   Given: 'Отдано',
   'Where are its commons kept?': 'Где хранится его общее достояние?',
+  'You’re not using anything yet': 'Вы пока ничем не пользуетесь',
+  'See the commons': 'Посмотреть общее достояние',
+  'You’re using': 'Вы пользуетесь',
+  'You buy for': 'Вы покупаете для',
+  'Your donations': 'Ваши пожертвования',
 };
