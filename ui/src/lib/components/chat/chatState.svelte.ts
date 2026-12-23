@@ -167,7 +167,10 @@ export class ChatState {
     try {
       const viewer = await this.source.viewer();
       this.me = viewer.agent;
-      this.names = { ...this.names, [this.me]: viewer.name };
+      this.names = {
+        ...this.names,
+        [this.me]: viewer.name === 'Unnamed' ? t('Unnamed') : viewer.name,
+      };
       this.paused = viewer.paused;
     } catch {
       // Names and the paused notice fill in on the next refresh.

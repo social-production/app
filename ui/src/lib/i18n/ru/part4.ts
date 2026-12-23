@@ -9,7 +9,7 @@ export const part4: Record<string, Entry> = {
   'Dismiss help request card': 'Скрыть карточку запроса помощи',
   'Dismiss request card': 'Скрыть карточку запроса',
   'Dismiss vote card': 'Скрыть карточку голосования',
-  'Display timezone': 'Часовой пояс отображения',
+  'Display timezone': 'Часовой пояс',
   Distance: 'Расстояние',
   'Distance in km': 'Расстояние в км',
   Distribution: 'Распределение',

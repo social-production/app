@@ -1,6 +1,17 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    'Stripe की एक सीमित कुंजी पेस्ट करें: वह rk_live_ या rk_test_ से शुरू होती है।',
+  "Only the body's purchasers open its project.":
+    'संस्था का प्रोजेक्ट सिर्फ़ उसके खरीदार खोलते हैं।',
+  "That holding body isn't listed (yet).": 'वह धारक संस्था सूची में (अभी) नहीं है।',
+  "The body's project opens once the network approves it.":
+    'संस्था का प्रोजेक्ट नेटवर्क की मंज़ूरी के बाद खुलता है।',
+  "This body's project is already open.": 'इस संस्था का प्रोजेक्ट पहले से खुला है।',
+  'Board candidate/member not found': 'बोर्ड का उम्मीदवार/सदस्य नहीं मिला',
+  'Volunteering as a moderator': 'मॉडरेटर बनने के लिए आगे आना',
+  'Voting on moderators': 'मॉडरेटर पर वोट देना',
   "You can't vote on yourself.": 'खुद पर वोट नहीं दिया जा सकता।',
   'A community review found this account is a bot, so it is read-only.':
     'समुदाय की जाँच में यह अकाउंट बॉट पाया गया, इसलिए यह सिर्फ़ पढ़ सकता है।',
@@ -22,7 +33,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': 'सिर्फ़ पोस्ट और चर्चाएँ डिलीट की जा सकती हैं।',
   "That isn't listed.": 'वह सूची में नहीं है।',
   "That project isn't listed.": 'वह प्रोजेक्ट सूची में नहीं है।',
+  'There is no privacy switch called {}.': '{} नाम का कोई प्राइवेसी स्विच नहीं है।',
   'Founding seat': 'संस्थापक सीट',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    'अभी नहीं: {e}। या {VOUCHES_FOR_FULL} पूर्ण सदस्यों से भरोसा जताने को कहें।',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     'जिन पर आपने भरोसा जताया था, उनमें से एक अकाउंट बॉट पाया गया, इसलिए 30 दिनों तक आप भरोसा नहीं जता सकते।',
   'You already have full standing.': 'आप पहले से पूर्ण सदस्य हैं।',
@@ -85,6 +99,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': 'वह मैसेज डिलीट कर दिया गया था।',
   'Too many comments at once.': 'एक साथ बहुत ज़्यादा कमेंट।',
   'A title is 1–200 characters.': 'शीर्षक 1–200 अक्षरों का होता है।',
+  'Add up to {PHOTOS_MAX} photos.': '{PHOTOS_MAX} तक फ़ोटो जोड़ें।',
   'Only its author can change this.': 'इसे सिर्फ़ लिखने वाला बदल सकता है।',
   'This already has its photos.': 'इसमें फ़ोटो पहले से हैं।',
   'Only full members vote on reports.': 'रिपोर्ट पर सिर्फ़ पूर्ण सदस्य वोट देते हैं।',
@@ -102,6 +117,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': 'इसकी कोई सूची नहीं है: जितनी ज़रूरत हो, लें।',
   "You're already on the list.": 'आप पहले से सूची में हैं।',
   "Nothing's left at this hand-out.": 'इस वितरण सत्र में कुछ नहीं बचा।',
+  'Only {l} left for them.': 'इनके लिए सिर्फ़ {l} बचा है।',
   'People are ticked off while the hand-out is under way.':
     'लोगों के नाम पर टिक वितरण सत्र के दौरान लगाया जाता है।',
   "They said they didn't get one. Talk it through; they can tick themselves.":
@@ -128,6 +144,7 @@ export const part26: Record<string, Entry> = {
     'वापस लौटने का यह अनुरोध भेजने से पहले वजह लिखें।',
   'An approved plan is required before advancing this project phase.':
     'इस प्रोजेक्ट का चरण आगे बढ़ाने से पहले एक मंज़ूर योजना ज़रूरी है।',
+  'It has already moved: it is in {} now.': 'यह पहले ही आगे बढ़ चुका है: अब यह यहाँ है: {}।',
   "Organizer-controlled events can't return to Proposal.":
     'आयोजकों के चलाए कार्यक्रम प्रस्ताव चरण में नहीं लौट सकते।',
   'Planning opens once support is above 66% of all signals.':
@@ -165,23 +182,4 @@ export const part26: Record<string, Entry> = {
     'इस प्रोजेक्ट की योजना में दिए तरीकों में से एक चुनें।',
   "Only the receiver disputes someone else's tick.":
     'किसी और के लगाए टिक पर आपत्ति सिर्फ़ वही कर सकता है जिसके नाम पर वह लगा है।',
-  'Only whoever took a role at this hand-out disputes it.':
-    'इस पर आपत्ति सिर्फ़ वही कर सकता है जिसने इस वितरण सत्र में भूमिका ली हो।',
-  'Only whoever took a role at this hand-out takes things back.':
-    'चीज़ें वापस सिर्फ़ वही ले सकता है जिसने इस वितरण सत्र में भूमिका ली हो।',
-  'Only whoever took a role at this hand-out ticks people off.':
-    'लोगों के नाम पर टिक सिर्फ़ वही लगा सकता है जिसने इस वितरण सत्र में भूमिका ली हो।',
-  'That tick is gone.': 'वह टिक अब नहीं है।',
-  'Undo your own tick instead.': 'इसके बजाय अपना टिक वापस लें।',
-  'Importance is between 1 and 10.': 'महत्व 1 से 10 के बीच होता है।',
-  'Join the project to add values.': 'मूल्य जोड़ने के लिए प्रोजेक्ट से जुड़ें।',
-  'Join the project to rate its values.': 'इसके मूल्यों को रेट करने के लिए प्रोजेक्ट से जुड़ें।',
-  "Organizer-controlled events don't use proposal values.":
-    'आयोजकों के चलाए कार्यक्रमों में प्रस्ताव वाले मूल्य नहीं होते।',
-  'That value is already listed.': 'वह मूल्य पहले से सूची में है।',
-  "This value hasn't reached your node yet.": 'यह मूल्य अभी आपके नोड तक नहीं पहुँचा है।',
-  'Values can only be added during the proposal phase.':
-    'मूल्य सिर्फ़ प्रस्ताव चरण में जोड़े जा सकते हैं।',
-  'Values can only be voted on during the proposal phase.':
-    'मूल्यों पर वोट सिर्फ़ प्रस्ताव चरण में दिया जा सकता है।',
 };

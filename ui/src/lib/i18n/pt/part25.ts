@@ -69,6 +69,7 @@ export const part25: Record<string, Entry> = {
   'The file is empty': 'O arquivo está vazio',
   'Use a JPEG, PNG, or WebP photo': 'Use uma foto JPEG, PNG ou WebP',
   'Videos are not supported yet': 'Vídeos ainda não são aceitos',
+  'You can attach up to {ATTACHMENTS_MAX} files': 'Você pode anexar até {ATTACHMENTS_MAX} arquivos',
   'A call lasts at most a day': 'Uma chamada dura no máximo um dia',
   'A call needs a short id': 'Uma chamada precisa de um ID curto',
   'Only a completed call has a length': 'Só uma chamada concluída tem duração',
@@ -76,6 +77,10 @@ export const part25: Record<string, Entry> = {
   "Username can't start or end with a space":
     'O nome de usuário não pode começar nem terminar com espaço',
   'Username cannot contain spaces': 'O nome de usuário não pode conter espaços',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    'O nome de usuário deve ter de {HANDLE_MIN} a {HANDLE_MAX} caracteres',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    'O nome de usuário deve ter de {USERNAME_MIN} a {USERNAME_MAX} caracteres',
   'Propose severing this link.': 'Propor desfazer este link.',
   'Access Plan': 'Plano de acesso',
   'Distribution Plan': 'Plano de distribuição',
@@ -91,7 +96,12 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     'Manter e melhorar o software da rede: revisar pull requests, fazer o merge e publicar atualizações.',
   'Network software': 'Software da rede',
+  'A reason is at most {REASON_MAX} characters': 'Um motivo tem no máximo {REASON_MAX} caracteres',
   'A request names its service': 'Um pedido indica o serviço',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    'Um pedido precisa de um título de até {TITLE_MAX} caracteres',
+  'A request needs details of at most {BODY_MAX} characters':
+    'Um pedido precisa de detalhes de até {BODY_MAX} caracteres',
   'Only a decline has a reason': 'Só uma recusa tem motivo',
   'The finish time must be after the start time':
     'A hora de término precisa ser depois da hora de início',
@@ -111,6 +121,7 @@ export const part25: Record<string, Entry> = {
   'Vote needed': 'Falta votar',
   'Calls are only in direct chats.': 'Chamadas só existem em chats diretos.',
   'That is not part of a file.': 'Isso não faz parte de um arquivo.',
+  'A chat has at most {MEMBERS_MAX} people.': 'Um chat tem no máximo {MEMBERS_MAX} pessoas.',
   'A direct chat is between two people.': 'Um chat direto é entre duas pessoas.',
   'A group needs at least one manager.':
     'Um grupo precisa de pelo menos uma pessoa na administração.',
@@ -138,6 +149,7 @@ export const part25: Record<string, Entry> = {
     'Seu convite para este chat ainda não chegou. Tente de novo em instantes.',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     'Sua função de administração ainda não chegou. Tente de novo em instantes.',
+  'You can pin at most {PINS_MAX} messages': 'Você pode fixar no máximo {PINS_MAX} mensagens',
   'Not eligible to vote on this report': 'Você não pode votar nesta denúncia',
   'This is already being reviewed. Vote on that report instead.':
     'Isto já está em análise. Vote nessa denúncia.',
@@ -157,15 +169,4 @@ export const part25: Record<string, Entry> = {
   'A timed request has a start and a finish': 'Um pedido com horário tem início e término',
   "Only the body's purchasers hold its payment key.":
     'Só quem faz as compras da entidade tem a chave de pagamentos dela.',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'Cole uma chave restrita da Stripe: ela começa com rk_live_ ou rk_test_.',
-  "Only the body's purchasers open its project.":
-    'Só quem faz as compras da entidade abre o projeto dela.',
-  "That holding body isn't listed (yet).": 'Essa entidade titular não está na lista (ainda).',
-  "The body's project opens once the network approves it.":
-    'O projeto da entidade abre quando a rede a aprovar.',
-  "This body's project is already open.": 'O projeto desta entidade já está aberto.',
-  'Board candidate/member not found': 'Pessoa candidata ou da moderação não encontrada',
-  'Volunteering as a moderator': 'Candidatar-se à moderação',
-  'Voting on moderators': 'Votar na moderação',
 };

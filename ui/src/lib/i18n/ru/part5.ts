@@ -32,8 +32,8 @@ export const part5: Record<string, Entry> = {
   History: 'История',
   'History filter': 'Фильтр истории',
   Home: 'Главная',
-  'Home area': 'Родной район',
-  'Home area, e.g. Brisbane, QLD': 'Родной район, например Брисбен, Квинсленд',
+  'Home area': 'Ваш район',
+  'Home area, e.g. Brisbane, QLD': 'Ваш район, например Брисбен, Квинсленд',
   How: 'Как',
   'How does this plan respond to current support?': 'Как этот план отвечает на текущую поддержку?',
   'How far the Region feed looks from your place.':

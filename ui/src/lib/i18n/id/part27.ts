@@ -1,6 +1,26 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  'Only whoever took a role at this hand-out disputes it.':
+    'Hanya yang mengambil peran di pembagian ini yang menyanggahnya.',
+  'Only whoever took a role at this hand-out takes things back.':
+    'Hanya yang mengambil peran di pembagian ini yang menerima barang kembali.',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'Hanya yang mengambil peran di pembagian ini yang mencentang orang.',
+  'That tick is gone.': 'Centang itu sudah tidak ada.',
+  'Undo your own tick instead.': 'Urungkan centangmu sendiri saja.',
+  'A value is at most {LABEL_MAX} characters.': 'Satu nilai maksimal {LABEL_MAX} karakter.',
+  'Importance is between 1 and 10.': 'Tingkat penting antara 1 dan 10.',
+  'Join the project to add values.': 'Gabung ke proyek untuk menambahkan nilai.',
+  'Join the project to rate its values.': 'Gabung ke proyek untuk menilai nilai-nilainya.',
+  "Organizer-controlled events don't use proposal values.":
+    'Acara yang dikendalikan penyelenggara tidak memakai nilai usulan.',
+  'That value is already listed.': 'Nilai itu sudah ada di daftar.',
+  "This value hasn't reached your node yet.": 'Nilai ini belum sampai ke node-mu.',
+  'Values can only be added during the proposal phase.':
+    'Nilai hanya bisa ditambahkan selama tahap Usulan.',
+  'Values can only be voted on during the proposal phase.':
+    'Nilai hanya bisa diberi suara selama tahap Usulan.',
   'Write the value first.': 'Tulis dulu nilainya.',
   "A community review found this account is a bot, so it can't vote or propose.":
     'Tinjauan komunitas menyatakan akun ini bot, jadi tidak bisa memberi suara atau mengusulkan.',
@@ -19,12 +39,14 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'Pemungutan suara ini sudah ditutup.',
   "Threads and posts don't take proposals.": 'Utas dan postingan tidak menerima usulan.',
   "You've already voted on this.": 'Kamu sudah memberi suara untuk ini.',
+  'At most {MAX_SPACES} spaces at a time.': 'Maksimal {MAX_SPACES} ruang sekaligus.',
   'Only organizers can invite people to a private event.':
     'Hanya penyelenggara yang bisa mengundang orang ke acara privat.',
   "Organizer-controlled events don't use proposal signals.":
     'Acara yang dikendalikan penyelenggara tidak memakai sinyal usulan.',
   "Cannot revoke the event creator's organizer authority.":
     'Wewenang penyelenggara milik pembuat acara tidak bisa dicabut.',
+  'Only organizers can {what} organizers.': 'Hanya penyelenggara yang bisa {what} penyelenggara.',
   'Only private events have co-organizers.': 'Hanya acara privat yang punya penyelenggara bersama.',
   'The creator is already an organizer.': 'Pembuatnya sudah menjadi penyelenggara.',
   "That isn't a project.": 'Itu bukan proyek.',
@@ -42,6 +64,9 @@ export const part27: Record<string, Entry> = {
     'Alamatnya harus seperti http://203.0.113.5:8787 atau https://boot.example.org',
   "Use the address other people reach, not this computer's own.":
     'Pakai alamat yang bisa dijangkau orang lain, bukan alamat lokal komputer ini.',
+  "Stripe can't be reached: {e}": 'Stripe tidak bisa dihubungi: {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'Stripe menolak kunci ini ({}). Kunci perlu akses baca ke Checkout Sessions.',
   "This build doesn't update itself.": 'Versi ini tidak memperbarui dirinya sendiri.',
   "Update the app from your phone's app store.": 'Perbarui aplikasi dari toko aplikasi di HP-mu.',
   'Accepting requests': 'Menerima permintaan',
@@ -52,6 +77,7 @@ export const part27: Record<string, Entry> = {
     'Tidak ada akun dengan frasa ini di situs ini. Periksa kata-katanya, atau pakai Pulihkan.',
   'No account with this recovery phrase on this network.':
     'Tidak ada akun dengan frasa pemulihan ini di jaringan ini.',
+  'Sign-in failed: {e}': 'Gagal masuk: {e}',
   'The sign-up check expired. Please try again.':
     'Pemeriksaan pendaftaran sudah kedaluwarsa. Coba lagi.',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
@@ -71,11 +97,14 @@ export const part27: Record<string, Entry> = {
     'Akun ini tidak bisa dipulihkan: jaringan punya bukti bahwa akun ini dipakai di dua perangkat sekaligus.',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'Riwayat akunmu masih dalam perjalanan dari jaringan. Coba lagi dalam semenit.',
+  'Passkey not accepted: {e}': 'Kunci sandi tidak diterima: {e}',
   'Sign in to continue.': 'Masuk untuk lanjut.',
   "This project isn't on this node yet.": 'Proyek ini belum ada di node ini.',
   'Too many reads from this address today. Sign in to keep going.':
     'Terlalu banyak yang dibaca dari alamat ini hari ini. Masuk untuk lanjut.',
   "The signature doesn't match this account.": 'Tanda tangannya tidak cocok dengan akun ini.',
+  'This account moved to the desktop app. {how}':
+    'Akun ini sudah pindah ke aplikasi desktop. {how}',
   "This computer's clock is too far off. Check the date and time.":
     'Jam komputer ini terlalu melenceng. Periksa tanggal dan waktunya.',
   'Too many requests from this network today.':
@@ -161,36 +190,4 @@ export const part27: Record<string, Entry> = {
     'Memberi tahu HP bahwa ada yang baru masuk saat aplikasinya tertutup. Kamu tidak pernah melihat isinya. Anggota memberi suara siapa yang bisa melakukan ini.',
   'Paste your key': 'Tempel kuncimu',
   'Offer this computer': 'Tawarkan komputer ini',
-  'Where people can reach you': 'Tempat orang bisa menjangkaumu',
-  'This computer is a meeting point at {address}.': 'Komputer ini jadi titik temu di {address}.',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'Komputer ini seharusnya jadi titik temu di {address}, tapi tidak berfungsi.',
-  'To change the address, turn it off first, then set it up again.':
-    'Untuk mengubah alamatnya, matikan dulu, lalu atur lagi.',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'Saat orang baru memasang aplikasi, aplikasinya bertanya ke titik temu di mana semua orang berada. Makin banyak titik temu, makin sulit jaringan ini dimatikan.',
-  'You’ll need': 'Yang kamu butuhkan',
-  'A computer that stays on and online': 'Komputer yang tetap menyala dan online',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'Mengubah satu pengaturan di router internetmu, yang disebut “port forwarding”. Panduan router-mu menunjukkan caranya.',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'Orang yang terhubung bisa melihat alamat internet rumahmu. Kalau kamu ingin merahasiakannya, jangan aktifkan ini.',
-  'Your internet address': 'Alamat internetmu',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'Halaman router-mu menampilkannya, sering tertulis “WAN” atau “public IP”.',
-  'Port number': 'Nomor port',
-  'Use the same number on your router. Most people can leave this.':
-    'Pakai nomor yang sama di router-mu. Kebanyakan orang tidak perlu mengubahnya.',
-  'Others can reach this computer.': 'Orang lain bisa menjangkau komputer ini.',
-  'Others can’t reach this computer yet.': 'Orang lain belum bisa menjangkau komputer ini.',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'Pastikan port {port} di router-mu mengarah ke komputer ini, lalu coba lagi.',
-  'Another program on this computer uses port {port}.':
-    'Program lain di komputer ini memakai port {port}.',
-  'Choose another number here and on your router, then try again.':
-    'Pilih nomor lain di sini dan di router-mu, lalu coba lagi.',
-  'Nobody could test it right now.': 'Saat ini tidak ada yang bisa mengujinya.',
-  'Try again later, or turn it on without a test.':
-    'Coba lagi nanti, atau aktifkan tanpa uji coba.',
-  'Turn off and restart': 'Matikan dan mulai ulang',
 };

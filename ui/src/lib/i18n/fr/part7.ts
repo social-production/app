@@ -96,7 +96,7 @@ export const part7: Record<string, Entry> = {
   Create: 'Créer',
   Content: 'Contenu',
   Surfaces: 'Espaces',
-  'Find channels and communities': 'Trouver des canaux et communautés',
+  'Find channels and communities': 'Canaux et communautés',
   Channels: 'Canaux',
   'Join channels to see them here.': 'Rejoignez des canaux pour les voir ici.',
   Communities: 'Communautés',

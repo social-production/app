@@ -84,7 +84,7 @@ async function titleOf(listing: string): Promise<string> {
   if (known) return known;
   const found = await listingTitle(listing).catch(() => null);
   if (found) titles.set(listing, found);
-  return found ?? 'linked record';
+  return found ?? t('linked record');
 }
 
 async function railLinks(cell: CellId): Promise<RailLink[]> {

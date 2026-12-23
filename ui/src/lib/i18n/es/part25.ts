@@ -72,6 +72,8 @@ export const part25: Record<string, Entry> = {
   'The file is empty': 'El archivo está vacío',
   'Use a JPEG, PNG, or WebP photo': 'Usa una foto JPEG, PNG o WebP',
   'Videos are not supported yet': 'Todavía no se admiten vídeos',
+  'You can attach up to {ATTACHMENTS_MAX} files':
+    'Puedes adjuntar hasta {ATTACHMENTS_MAX} archivos',
   'A call lasts at most a day': 'Una llamada dura como máximo un día',
   'A call needs a short id': 'Una llamada necesita un ID corto',
   'Only a completed call has a length': 'Solo una llamada terminada tiene duración',
@@ -79,6 +81,10 @@ export const part25: Record<string, Entry> = {
   "Username can't start or end with a space":
     'El nombre de usuario no puede empezar ni terminar con un espacio',
   'Username cannot contain spaces': 'El nombre de usuario no puede llevar espacios',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    'El nombre de usuario debe tener entre {HANDLE_MIN} y {HANDLE_MAX} caracteres',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    'El nombre de usuario debe tener entre {USERNAME_MIN} y {USERNAME_MAX} caracteres',
   'Propose severing this link.': 'Propón romper este enlace.',
   'Access Plan': 'Plan de acceso',
   'Distribution Plan': 'Plan de distribución',
@@ -95,7 +101,13 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     'Mantener y mejorar el software de la red: revisar pull requests, fusionarlas y publicar actualizaciones.',
   'Network software': 'Software de la red',
+  'A reason is at most {REASON_MAX} characters':
+    'Un motivo tiene como máximo {REASON_MAX} caracteres',
   'A request names its service': 'Una solicitud indica su servicio',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    'Una solicitud necesita un título de {TITLE_MAX} caracteres como máximo',
+  'A request needs details of at most {BODY_MAX} characters':
+    'Una solicitud necesita detalles de {BODY_MAX} caracteres como máximo',
   'Only a decline has a reason': 'Solo un rechazo lleva motivo',
   'The finish time must be after the start time':
     'La hora de fin debe ser posterior a la de inicio',
@@ -115,6 +127,7 @@ export const part25: Record<string, Entry> = {
   'Vote needed': 'Falta votar',
   'Calls are only in direct chats.': 'Las llamadas solo están en los chats directos.',
   'That is not part of a file.': 'Eso no es parte de un archivo.',
+  'A chat has at most {MEMBERS_MAX} people.': 'Un chat tiene como máximo {MEMBERS_MAX} personas.',
   'A direct chat is between two people.': 'Un chat directo es entre dos personas.',
   'A group needs at least one manager.': 'Un grupo necesita al menos un gestor.',
   'Creator cannot remove self': 'Quien creó el grupo no puede quitarse',
@@ -143,6 +156,7 @@ export const part25: Record<string, Entry> = {
     'Tu invitación a este chat aún no ha llegado. Inténtalo de nuevo en un momento.',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     'Tu rol de gestor aún no ha llegado. Inténtalo de nuevo en un momento.',
+  'You can pin at most {PINS_MAX} messages': 'Puedes fijar como máximo {PINS_MAX} mensajes',
   'Not eligible to vote on this report': 'No puedes votar esta denuncia',
   'This is already being reviewed. Vote on that report instead.':
     'Esto ya se está revisando. Vota en esa denuncia.',
@@ -159,16 +173,4 @@ export const part25: Record<string, Entry> = {
   'Only the requester can cancel this request': 'Solo quien la hizo puede cancelar esta solicitud',
   'Service request not found': 'No se encontró la solicitud',
   'This request has already been settled.': 'Esta solicitud ya está resuelta.',
-  'A timed request has a start and a finish': 'Una solicitud con hora tiene inicio y fin',
-  "Only the body's purchasers hold its payment key.":
-    'Solo los responsables de compras de la entidad tienen su clave de pagos.',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'Pega una clave restringida de Stripe: empieza por rk_live_ o rk_test_.',
-  "Only the body's purchasers open its project.":
-    'Solo los responsables de compras de la entidad abren su proyecto.',
-  "That holding body isn't listed (yet).": 'Esa entidad titular no está en la lista (todavía).',
-  "The body's project opens once the network approves it.":
-    'El proyecto de la entidad se abre cuando la red la aprueba.',
-  "This body's project is already open.": 'El proyecto de esta entidad ya está abierto.',
-  'Board candidate/member not found': 'No se encontró esa candidatura o ese miembro',
 };

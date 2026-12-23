@@ -1,6 +1,27 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  'Only whoever took a role at this hand-out disputes it.':
+    'इस पर आपत्ति सिर्फ़ वही कर सकता है जिसने इस वितरण सत्र में भूमिका ली हो।',
+  'Only whoever took a role at this hand-out takes things back.':
+    'चीज़ें वापस सिर्फ़ वही ले सकता है जिसने इस वितरण सत्र में भूमिका ली हो।',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'लोगों के नाम पर टिक सिर्फ़ वही लगा सकता है जिसने इस वितरण सत्र में भूमिका ली हो।',
+  'That tick is gone.': 'वह टिक अब नहीं है।',
+  'Undo your own tick instead.': 'इसके बजाय अपना टिक वापस लें।',
+  'A value is at most {LABEL_MAX} characters.':
+    'एक मूल्य ज़्यादा से ज़्यादा {LABEL_MAX} अक्षरों का हो सकता है।',
+  'Importance is between 1 and 10.': 'महत्व 1 से 10 के बीच होता है।',
+  'Join the project to add values.': 'मूल्य जोड़ने के लिए प्रोजेक्ट से जुड़ें।',
+  'Join the project to rate its values.': 'इसके मूल्यों को रेट करने के लिए प्रोजेक्ट से जुड़ें।',
+  "Organizer-controlled events don't use proposal values.":
+    'आयोजकों के चलाए कार्यक्रमों में प्रस्ताव वाले मूल्य नहीं होते।',
+  'That value is already listed.': 'वह मूल्य पहले से सूची में है।',
+  "This value hasn't reached your node yet.": 'यह मूल्य अभी आपके नोड तक नहीं पहुँचा है।',
+  'Values can only be added during the proposal phase.':
+    'मूल्य सिर्फ़ प्रस्ताव चरण में जोड़े जा सकते हैं।',
+  'Values can only be voted on during the proposal phase.':
+    'मूल्यों पर वोट सिर्फ़ प्रस्ताव चरण में दिया जा सकता है।',
   'Write the value first.': 'पहले मूल्य लिखें।',
   "A community review found this account is a bot, so it can't vote or propose.":
     'समुदाय की जाँच में यह अकाउंट बॉट पाया गया, इसलिए यह वोट या प्रस्ताव नहीं दे सकता।',
@@ -19,12 +40,14 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'यह वोट बंद हो चुका है।',
   "Threads and posts don't take proposals.": 'चर्चाओं और पोस्ट में प्रस्ताव नहीं होते।',
   "You've already voted on this.": 'इस पर आपका वोट पहले ही दर्ज है।',
+  'At most {MAX_SPACES} spaces at a time.': 'एक बार में ज़्यादा से ज़्यादा {MAX_SPACES} स्पेस।',
   'Only organizers can invite people to a private event.':
     'निजी कार्यक्रम में लोगों को सिर्फ़ आयोजक आमंत्रित कर सकते हैं।',
   "Organizer-controlled events don't use proposal signals.":
     'आयोजकों के चलाए कार्यक्रमों में प्रस्ताव वाले संकेत नहीं होते।',
   "Cannot revoke the event creator's organizer authority.":
     'कार्यक्रम बनाने वाले से आयोजक का अधिकार वापस नहीं लिया जा सकता।',
+  'Only organizers can {what} organizers.': 'आयोजकों को {what} का काम सिर्फ़ आयोजक कर सकते हैं।',
   'Only private events have co-organizers.': 'सह-आयोजक सिर्फ़ निजी कार्यक्रमों में होते हैं।',
   'The creator is already an organizer.': 'बनाने वाला व्यक्ति पहले से आयोजक है।',
   "That isn't a project.": 'वह प्रोजेक्ट नहीं है।',
@@ -43,6 +66,9 @@ export const part27: Record<string, Entry> = {
     'पता http://203.0.113.5:8787 या https://boot.example.org जैसा होना चाहिए',
   "Use the address other people reach, not this computer's own.":
     'वह पता दें जिससे दूसरे लोग पहुँचते हैं, इस कंप्यूटर का अपना पता नहीं।',
+  "Stripe can't be reached: {e}": 'Stripe से संपर्क नहीं हो पा रहा: {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'Stripe ने कुंजी स्वीकार नहीं की ({})। इसे Checkout Sessions पढ़ने की अनुमति चाहिए।',
   "This build doesn't update itself.": 'यह बिल्ड खुद को अपडेट नहीं करता।',
   "Update the app from your phone's app store.": 'ऐप को अपने फ़ोन के ऐप स्टोर से अपडेट करें।',
   'Accepting requests': 'अनुरोध लिए जा रहे हैं',
@@ -53,6 +79,7 @@ export const part27: Record<string, Entry> = {
     'इस साइट पर इस वाक्यांश का कोई अकाउंट नहीं है। शब्द जाँचें, या “रीस्टोर” इस्तेमाल करें।',
   'No account with this recovery phrase on this network.':
     'इस नेटवर्क पर इस रिकवरी वाक्यांश का कोई अकाउंट नहीं है।',
+  'Sign-in failed: {e}': 'साइन इन नहीं हो पाया: {e}',
   'The sign-up check expired. Please try again.':
     'साइन अप की जाँच का समय खत्म हो गया। फिर से कोशिश करें।',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
@@ -71,11 +98,13 @@ export const part27: Record<string, Entry> = {
     'यह अकाउंट वापस नहीं लाया जा सकता: नेटवर्क के पास सबूत है कि इसे एक साथ दो डिवाइस पर इस्तेमाल किया गया।',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'आपके अकाउंट का इतिहास अभी नेटवर्क से आ रहा है। एक मिनट में फिर कोशिश करें।',
+  'Passkey not accepted: {e}': 'पासकी स्वीकार नहीं हुई: {e}',
   'Sign in to continue.': 'आगे बढ़ने के लिए साइन इन करें।',
   "This project isn't on this node yet.": 'यह प्रोजेक्ट अभी इस नोड पर नहीं है।',
   'Too many reads from this address today. Sign in to keep going.':
     'आज इस पते से बहुत ज़्यादा पढ़ा गया है। आगे पढ़ने के लिए साइन इन करें।',
   "The signature doesn't match this account.": 'हस्ताक्षर इस अकाउंट से मेल नहीं खाता।',
+  'This account moved to the desktop app. {how}': 'यह अकाउंट डेस्कटॉप ऐप पर चला गया है। {how}',
   "This computer's clock is too far off. Check the date and time.":
     'इस कंप्यूटर की घड़ी बहुत गलत है। तारीख और समय जाँचें।',
   'Too many requests from this network today.': 'आज इस नेटवर्क से बहुत ज़्यादा अनुरोध आए हैं।',
@@ -161,36 +190,4 @@ export const part27: Record<string, Entry> = {
     'जब किसी फ़ोन पर ऐप बंद हो, तब उसे बताता है कि कुछ नया आया है। वह क्या है, यह आपको कभी नहीं दिखता। यह काम कौन कर सकता है, इस पर सदस्य वोट देते हैं।',
   'Paste your key': 'अपनी कुंजी पेस्ट करें',
   'Offer this computer': 'यह कंप्यूटर देने की पेशकश करें',
-  'Where people can reach you': 'लोग आप तक कहाँ पहुँच सकते हैं',
-  'This computer is a meeting point at {address}.': 'यह कंप्यूटर {address} पर एक मीटिंग पॉइंट है।',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'इस कंप्यूटर को {address} पर मीटिंग पॉइंट होना चाहिए, पर यह काम नहीं कर रहा।',
-  'To change the address, turn it off first, then set it up again.':
-    'पता बदलने के लिए पहले इसे बंद करें, फिर दोबारा सेट अप करें।',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'जब कोई नया व्यक्ति ऐप इंस्टॉल करता है, तो ऐप किसी मीटिंग पॉइंट से पूछता है कि सब कहाँ हैं। ये जितने ज़्यादा होंगे, नेटवर्क को बंद करना उतना ही मुश्किल होगा।',
-  'You’ll need': 'आपको चाहिए',
-  'A computer that stays on and online': 'ऐसा कंप्यूटर जो चालू और ऑनलाइन रहे',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'अपने इंटरनेट राउटर की एक सेटिंग बदलना, जिसे “पोर्ट फ़ॉरवर्डिंग” कहते हैं। तरीका आपके राउटर की गाइड में मिलेगा।',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'जो लोग कनेक्ट करते हैं, वे आपके घर का इंटरनेट पता देख सकते हैं। अगर आप इसे निजी रखना चाहें, तो इसे चालू न करें।',
-  'Your internet address': 'आपका इंटरनेट पता',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'यह आपके राउटर के पेज पर दिखता है, अक्सर “WAN” या “public IP” के नाम से।',
-  'Port number': 'पोर्ट नंबर',
-  'Use the same number on your router. Most people can leave this.':
-    'अपने राउटर पर भी यही नंबर रखें। ज़्यादातर लोग इसे ऐसे ही छोड़ सकते हैं।',
-  'Others can reach this computer.': 'दूसरे इस कंप्यूटर तक पहुँच सकते हैं।',
-  'Others can’t reach this computer yet.': 'दूसरे अभी इस कंप्यूटर तक नहीं पहुँच सकते।',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'जाँचें कि आपके राउटर का पोर्ट {port} इसी कंप्यूटर की ओर जाता है, फिर दोबारा कोशिश करें।',
-  'Another program on this computer uses port {port}.':
-    'इस कंप्यूटर का कोई दूसरा प्रोग्राम पोर्ट {port} इस्तेमाल कर रहा है।',
-  'Choose another number here and on your router, then try again.':
-    'यहाँ और अपने राउटर पर कोई दूसरा नंबर चुनें, फिर दोबारा कोशिश करें।',
-  'Nobody could test it right now.': 'अभी कोई इसकी जाँच नहीं कर सका।',
-  'Try again later, or turn it on without a test.':
-    'बाद में फिर कोशिश करें, या बिना जाँच के चालू करें।',
-  'Turn off and restart': 'बंद करके रीस्टार्ट करें',
 };

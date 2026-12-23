@@ -1,6 +1,38 @@
 import type { Entry } from '../languages.ts';
 
 export const part28: Record<string, Entry> = {
+  'Paste your key': 'Pegar tu clave',
+  'Offer this computer': 'Ofrecer esta computadora',
+  'Where people can reach you': 'Dónde te pueden encontrar',
+  'This computer is a meeting point at {address}.':
+    'Esta computadora es un punto de encuentro en {address}.',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    'Esta computadora debería ser un punto de encuentro en {address}, pero no funciona.',
+  'To change the address, turn it off first, then set it up again.':
+    'Para cambiar la dirección, desactívalo primero y vuelve a configurarlo.',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    'Cuando alguien nuevo instala la app, esta pregunta a un punto de encuentro dónde están los demás. Cuantos más haya, más difícil es apagar la red.',
+  'You’ll need': 'Necesitarás',
+  'A computer that stays on and online': 'Una computadora siempre encendida y conectada',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    'Cambiar un ajuste de tu router de internet, llamado «redirección de puertos» (port forwarding). La guía de tu router explica cómo.',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    'Quienes se conecten pueden ver la dirección de internet de tu casa. Si prefieres mantenerla en privado, no actives esto.',
+  'Your internet address': 'Tu dirección de internet',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    'La página de tu router la muestra, a menudo como «WAN» o «IP pública».',
+  'Port number': 'Número de puerto',
+  'Use the same number on your router. Most people can leave this.':
+    'Usa el mismo número en tu router. La mayoría puede dejarlo como está.',
+  'Others can reach this computer.': 'Otros pueden conectarse a esta computadora.',
+  'Others can’t reach this computer yet.': 'Otros aún no pueden conectarse a esta computadora.',
+  'Check that port {port} on your router points to this computer, then try again.':
+    'Comprueba que el puerto {port} de tu router apunta a esta computadora y vuelve a intentarlo.',
+  'Another program on this computer uses port {port}.':
+    'Otro programa de esta computadora usa el puerto {port}.',
+  'Choose another number here and on your router, then try again.':
+    'Elige otro número aquí y en tu router, y vuelve a intentarlo.',
+  'Nobody could test it right now.': 'Nadie pudo probarlo ahora mismo.',
   'Try again later, or turn it on without a test.': 'Inténtalo más tarde o actívalo sin probarlo.',
   'Turn off and restart': 'Desactivar y reiniciar',
   'Testing…': 'Probando…',
@@ -124,4 +156,11 @@ export const part28: Record<string, Entry> = {
   Orange: 'Naranja',
   Pink: 'Rosa',
   Teal: 'Turquesa',
+  'steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}':
+    'la actividad constante necesita {STEADY_ACTIVE_DAYS} días activos, y llevas {days}',
+  'steady activity needs a chain at least 30 days old':
+    'la actividad constante necesita una cuenta de al menos 30 días',
+  add: 'añadir',
+  remove: 'quitar',
+  'linked record': 'registro vinculado',
 };

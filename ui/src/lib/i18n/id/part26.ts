@@ -1,6 +1,17 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    'Tempelkan kunci terbatas dari Stripe: diawali dengan rk_live_ atau rk_test_.',
+  "Only the body's purchasers open its project.":
+    'Hanya petugas pembelian lembaga ini yang membuka proyeknya.',
+  "That holding body isn't listed (yet).": 'Lembaga pemegang itu (belum) terdaftar.',
+  "The body's project opens once the network approves it.":
+    'Proyek lembaga ini terbuka setelah jaringan menyetujuinya.',
+  "This body's project is already open.": 'Proyek lembaga ini sudah dibuka.',
+  'Board candidate/member not found': 'Kandidat/anggota dewan tidak ditemukan',
+  'Volunteering as a moderator': 'Mencalonkan diri sebagai moderator',
+  'Voting on moderators': 'Memberi suara untuk moderator',
   "You can't vote on yourself.": 'Kamu tidak bisa memberi suara untuk dirimu sendiri.',
   'A community review found this account is a bot, so it is read-only.':
     'Tinjauan komunitas menyatakan akun ini bot, jadi akun ini hanya bisa membaca.',
@@ -21,7 +32,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': 'Hanya postingan dan utas yang bisa dihapus.',
   "That isn't listed.": 'Itu tidak terdaftar.',
   "That project isn't listed.": 'Proyek itu tidak terdaftar.',
+  'There is no privacy switch called {}.': 'Tidak ada tombol privasi bernama {}.',
   'Founding seat': 'Kursi pendiri',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    'Belum: {e}. Atau minta {VOUCHES_FOR_FULL} anggota penuh untuk menjaminmu.',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     'Orang yang kamu jamin dinyatakan bot, jadi kamu tidak bisa menjamin selama 30 hari.',
   'You already have full standing.': 'Kamu sudah menjadi anggota penuh.',
@@ -80,6 +94,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': 'Pesan itu sudah dihapus.',
   'Too many comments at once.': 'Terlalu banyak komentar sekaligus.',
   'A title is 1–200 characters.': 'Judul terdiri dari 1–200 karakter.',
+  'Add up to {PHOTOS_MAX} photos.': 'Tambahkan hingga {PHOTOS_MAX} foto.',
   'Only its author can change this.': 'Hanya pembuatnya yang bisa mengubah ini.',
   'This already has its photos.': 'Ini sudah punya fotonya.',
   'Only full members vote on reports.': 'Hanya anggota penuh yang memberi suara untuk laporan.',
@@ -98,6 +113,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': 'Yang ini tanpa daftar: ambil sesuai kebutuhanmu.',
   "You're already on the list.": 'Kamu sudah ada di daftar.',
   "Nothing's left at this hand-out.": 'Tidak ada yang tersisa di pembagian ini.',
+  'Only {l} left for them.': 'Hanya tersisa {l} untuk orang ini.',
   'People are ticked off while the hand-out is under way.':
     'Orang dicentang selama pembagian berlangsung.',
   "They said they didn't get one. Talk it through; they can tick themselves.":
@@ -126,6 +142,7 @@ export const part26: Record<string, Entry> = {
     'Tambahkan alasan sebelum mengirim permintaan kembali ini.',
   'An approved plan is required before advancing this project phase.':
     'Rencana yang disetujui dibutuhkan sebelum memajukan tahap proyek ini.',
+  'It has already moved: it is in {} now.': 'Ini sudah maju: sekarang ada di {}.',
   "Organizer-controlled events can't return to Proposal.":
     'Acara yang dikendalikan penyelenggara tidak bisa kembali ke tahap Usulan.',
   'Planning opens once support is above 66% of all signals.':
@@ -164,23 +181,4 @@ export const part26: Record<string, Entry> = {
     'Pilih salah satu cara yang diizinkan rencana proyek ini.',
   "Only the receiver disputes someone else's tick.":
     'Hanya penerima yang menyanggah centang dari orang lain.',
-  'Only whoever took a role at this hand-out disputes it.':
-    'Hanya yang mengambil peran di pembagian ini yang menyanggahnya.',
-  'Only whoever took a role at this hand-out takes things back.':
-    'Hanya yang mengambil peran di pembagian ini yang menerima barang kembali.',
-  'Only whoever took a role at this hand-out ticks people off.':
-    'Hanya yang mengambil peran di pembagian ini yang mencentang orang.',
-  'That tick is gone.': 'Centang itu sudah tidak ada.',
-  'Undo your own tick instead.': 'Urungkan centangmu sendiri saja.',
-  'Importance is between 1 and 10.': 'Tingkat penting antara 1 dan 10.',
-  'Join the project to add values.': 'Gabung ke proyek untuk menambahkan nilai.',
-  'Join the project to rate its values.': 'Gabung ke proyek untuk menilai nilai-nilainya.',
-  "Organizer-controlled events don't use proposal values.":
-    'Acara yang dikendalikan penyelenggara tidak memakai nilai usulan.',
-  'That value is already listed.': 'Nilai itu sudah ada di daftar.',
-  "This value hasn't reached your node yet.": 'Nilai ini belum sampai ke node-mu.',
-  'Values can only be added during the proposal phase.':
-    'Nilai hanya bisa ditambahkan selama tahap Usulan.',
-  'Values can only be voted on during the proposal phase.':
-    'Nilai hanya bisa diberi suara selama tahap Usulan.',
 };
