@@ -99,10 +99,41 @@
   font-size: 15px;
 }
 /* The week strip. */
-.cal-week {
+.cal-week,
+.cal-week-days {
   display: flex;
   align-items: stretch;
   gap: 4px;
+}
+.cal-week > .cal-pager {
+  flex: 1;
+  min-width: 0;
+}
+/* Months and weeks slide sideways (Pager.svelte). Clipped only while they move, 12px out: the
+   page's own margin, so they leave at the screen's edge on a phone. */
+.cal-pager {
+  touch-action: pan-y pinch-zoom;
+}
+.cal-pager.moving {
+  clip-path: inset(-2px -12px);
+}
+.cal-week > .cal-pager.moving {
+  clip-path: inset(-2px);
+}
+@media (hover: none) {
+  .cal-week > .cal-pager.moving {
+    clip-path: inset(-2px -12px);
+  }
+}
+.cal-pager-track {
+  position: relative;
+}
+.cal-pager.moving .cal-pager-track {
+  will-change: transform;
+}
+.cal-pager-beside {
+  position: absolute;
+  inset: 0;
 }
 .cal-weekday {
   flex: 1;
@@ -137,7 +168,7 @@
   gap: 4px;
 }
 .cal-grid-head {
-  padding-bottom: 2px;
+  padding-bottom: 6px;
   text-align: center;
   font-size: 11px;
   font-weight: 600;
@@ -428,6 +459,7 @@
   width: 100%;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 10px;
   padding: 6px 0;
   border: 0;
@@ -493,6 +525,7 @@
 .cal-item-main {
   width: 100%;
   display: flex;
+  justify-content: flex-start;
   gap: 10px;
   padding: 10px 12px;
   border: 0;
@@ -535,6 +568,14 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+/* The tag sits after the title, or lines up under it when there's no room. */
+.cal-item .cal-copy strong,
+.cal-dayrow strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
 }
 .cal-copy strong {
   font-size: 15px;
@@ -664,6 +705,7 @@
   display: flex;
   gap: 10px;
   align-items: stretch;
+  justify-content: flex-start;
   width: 100%;
   padding: 0;
   border: 0;
@@ -721,7 +763,6 @@
 }
 .cal-tag {
   display: inline-block;
-  margin-left: 6px;
   padding: 1px 7px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--text-soft) 16%, transparent);
