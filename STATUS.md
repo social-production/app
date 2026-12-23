@@ -8,7 +8,7 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (23 Dec 2026, ~6:35 pm Melbourne, cloud session): the approved screens
+## START HERE. Update (23 Dec 2026, ~8:20 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
 | Item | Where | State |
@@ -23,6 +23,7 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 | The calendar slides; its rows line up | #594, UI only | Green, merged 1:22 pm. Touch simulated in Chromium; not tried on a phone |
 | Links on the map and the commons pages, tidied (ADR 0172, 0154) | #596, UI only | Merged 3:40 pm; the drawing is `docs/mockups/links-and-commons.html` |
 | Borrow from an item, shared funds, one fund row, clear map top (ADR 0174) | #598, UI and gateway, no reset | Merged 6:18 pm, live ~6:34 pm. Checked signed out on live: feed, details, map, item sheet, Donate opens |
+| Share a fund without donating, with confirmations (ADR 0158 amended) | #600, UI only | Merged 7:58 pm, live ~8:15 pm. `borrow.mjs` passes its sharing part on a local seed; the live Donate popup checked signed out |
 | Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
 | What you just made shows at once | #588 | Live since ~10:57 am |
 
@@ -44,7 +45,7 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **Older bug fixed in #598:** with more than one open vote, a phone's vote sheet pushed No and Yes out of sight behind Next.
 - **Checked for #598:** `borrow.mjs` on a local seed, every step, over several runs (not one unbroken run of the final file). **Not checked:** whether fund posts shared before the update were repaired on live, a real phone.
 - **Slips:** one local test run was built against the live gateway, so it tried to log in there with two dev founders' words; it failed and made nothing. `vite preview` serves `.svelte-kit/output`, not `ui/build`: rebuild to switch gateways, and check which one the page names first.
-- **Two sessions merge to main:** "Continue the lag fix" made #597 and #599. Both sessions had taken ADR 0173; the next free number is 0175.
+- **Two sessions merge to main:** "Continue the lag fix" made #597 and #599; its notes for several devices per account are on `claude/many-devices-plan`. It hadn't answered messages by 8:15 pm. Both sessions had taken ADR 0173; the next free number is 0175.
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
 
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
