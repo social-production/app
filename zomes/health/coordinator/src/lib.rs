@@ -1,6 +1,11 @@
 //! Health coordinator zome. Zome API used by the UI (`ui/src/lib/services/health.ts`)
 //! and by the scenario tests (`tests/scenarios`).
 
+mod adding;
+mod devices;
+pub use adding::{AddInput, Parcel, TurnInput};
+pub use devices::{DeviceView, SignedRemoval};
+
 use std::collections::BTreeMap;
 
 use acting::{query, Opener};
@@ -82,16 +87,7 @@ pub fn reach_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
 /// The person a key acts for: the one its pass names, else itself.
 #[hdk_extern]
 pub fn person_of(device: AgentPubKey) -> ExternResult<AgentPubKey> {
-    let started = get_agent_activity(
-        device.clone(),
-        ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg),
-        ActivityRequest::Full,
-        GetOptions::default(),
-    )?;
-    let Some((_, hash)) = started.valid_activity.into_iter().next() else {
-        return Ok(device);
-    };
-    Ok(get(hash, GetOptions::default())?
+    Ok(acting::start_of(&device)?
         .and_then(|start| pass_proof::person_in(start.action(), &device))
         .unwrap_or(device))
 }
@@ -109,16 +105,9 @@ pub struct RemoveInput {
 /// this device sees it, still counts.
 #[hdk_extern]
 pub fn remove_device(input: RemoveInput) -> ExternResult<ActionHash> {
-    let seen = get_agent_activity(
-        input.device.clone(),
-        ChainQueryFilter::new(),
-        ActivityRequest::Full,
-        GetOptions::default(),
-    );
-    let last = seen
-        .ok()
-        .and_then(|a| a.valid_activity.into_iter().max_by_key(|(seq, _)| *seq))
-        .map(|(_, hash)| hash);
+    let last = acting::activity(&input.device, &ChainQueryFilter::new())
+        .into_values()
+        .next_back();
     let removal = Removal {
         at: input.at,
         keep: input.keep,

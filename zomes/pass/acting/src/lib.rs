@@ -2,6 +2,7 @@
 //! belongs to this device: its own chain, encryption, signals.
 
 use std::cell::RefCell;
+use std::collections::BTreeMap;
 
 use hdk::prelude::*;
 use pass_proof::{Cites, Joining, Letterbox, Pass};
@@ -147,6 +148,45 @@ fn other_devices() -> ExternResult<Vec<AgentPubKey>> {
     Ok(all)
 }
 
+/// What `device` wrote, by its place in that chain: as this node holds it and as the network does.
+/// The network's answer leaves out this node's own copy, which on a website's server with no
+/// other computers around is the only one.
+#[must_use]
+pub fn activity(device: &AgentPubKey, filter: &ChainQueryFilter) -> BTreeMap<u32, ActionHash> {
+    let mut out = held(device, filter);
+    out.extend(wrote(device, filter, GetOptions::network()));
+    out
+}
+
+/// The start of `device`'s chain, which holds its pass. It never changes, so this node's own copy
+/// is enough when there is one.
+pub fn start_of(device: &AgentPubKey) -> ExternResult<Option<Record>> {
+    let filter = ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg);
+    let mut found = held(device, &filter);
+    if found.is_empty() {
+        found = wrote(device, &filter, GetOptions::network());
+    }
+    match found.into_values().next() {
+        Some(hash) => get(hash, GetOptions::default()),
+        None => Ok(None),
+    }
+}
+
+fn held(device: &AgentPubKey, filter: &ChainQueryFilter) -> BTreeMap<u32, ActionHash> {
+    wrote(device, filter, GetOptions::local())
+}
+
+fn wrote(
+    device: &AgentPubKey,
+    filter: &ChainQueryFilter,
+    options: GetOptions,
+) -> BTreeMap<u32, ActionHash> {
+    let full = ActivityRequest::Full;
+    get_agent_activity(device.clone(), filter.clone(), full, options)
+        .map(|a| a.valid_activity.into_iter().collect())
+        .unwrap_or_default()
+}
+
 /// `hdk`'s `query` over everything the caller wrote here, on any of their devices, oldest
 /// first. This device's own writes are always there; another's show once they arrive, and
 /// private entries stay on the device that wrote them. For what belongs to this device's chain
@@ -160,15 +200,7 @@ pub fn query(filter: ChainQueryFilter) -> ExternResult<Vec<Record>> {
     let mut inputs = Vec::new();
     for device in others {
         // A device that can't be reached now leaves its part out, as any late write is.
-        let Ok(activity) = get_agent_activity(
-            device,
-            filter.clone(),
-            ActivityRequest::Full,
-            GetOptions::default(),
-        ) else {
-            continue;
-        };
-        inputs.extend(activity.valid_activity.into_iter().map(|(_, hash)| hash));
+        inputs.extend(activity(&device, &filter).into_values());
     }
     if !inputs.is_empty() {
         let found = migrate_origin::records(inputs)?;
@@ -241,11 +273,30 @@ fn letterboxes(person: &AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
     let mut keys: Vec<AgentPubKey> = health("letterboxes_of", person.clone())?
         .decode()
         .map_err(|e| wasm_error!(e))?;
+    // A cell says who it is when it is first used, which a new person's inbox may not have been;
+    // their directory was, for the profile.
+    if keys.is_empty() {
+        keys = directory_letterboxes(person).unwrap_or_default();
+    }
     // Someone without a letterbox is their own key.
     if keys.is_empty() {
         keys.push(person.clone());
     }
     Ok(keys)
+}
+
+fn directory_letterboxes(person: &AgentPubKey) -> Option<Vec<AgentPubKey>> {
+    let answer = call(
+        CallTargetCell::OtherRole("directory".into()),
+        ZomeName::from("health"),
+        "letterboxes_of".into(),
+        None,
+        person.clone(),
+    );
+    match answer {
+        Ok(ZomeCallResponse::Ok(out)) => out.decode().ok(),
+        _ => None,
+    }
 }
 
 /// Seal `plain` to `person`'s letterbox. The sender's name is sealed in, so nobody can pass it

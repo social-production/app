@@ -13,6 +13,7 @@ use webauthn_rs::prelude::{PublicKeyCredential, Uuid};
 
 use super::{client_ip, ws_url, ApiError, ApiResult, AppState};
 use crate::auth::pow::Challenge;
+use crate::node::Start;
 
 #[derive(Deserialize, Clone, Copy, PartialEq, Eq)]
 #[serde(rename_all = "camelCase")]
@@ -107,9 +108,15 @@ pub async fn open(
                 return Err(ApiError(StatusCode::NOT_FOUND, NO_ACCOUNT.into()));
             }
             let signup = req.mode == OpenMode::Signup;
-            let words = Some(&seed);
-            let opened =
-                Box::pin(session(&state, &headers, &agent, &req.signing_key, words)).await?;
+            let start = Start::Words(seed);
+            let opened = Box::pin(session(
+                &state,
+                &headers,
+                &agent,
+                &req.signing_key,
+                Some(&start),
+            ))
+            .await?;
             if signup {
                 founding_seat(&state, &agent).await;
             }
@@ -218,13 +225,23 @@ fn too_many(message: &str) -> ApiError {
     ApiError(StatusCode::TOO_MANY_REQUESTS, message.into())
 }
 
-/// Host the person's account (its copy here is installed on first use, which takes the words) and grant this device's key.
+/// What the browser calls itself, for the person's list of devices.
+fn browser(headers: &HeaderMap) -> String {
+    headers
+        .get(axum::http::header::USER_AGENT)
+        .and_then(|v| v.to_str().ok())
+        .map(|v| v.chars().take(300).collect())
+        .unwrap_or_default()
+}
+
+/// Host the person's account (its copy here is installed on first use, which takes a `Start`) and
+/// grant this device's key.
 pub(crate) async fn session(
     state: &AppState,
     headers: &HeaderMap,
     agent: &str,
     signing_key: &[u8],
-    words: Option<&account::Seed>,
+    start: Option<&Start>,
 ) -> ApiResult<SessionResponse> {
     let agent_key = AgentPubKeyB64::from_b64_str(agent)
         .map(AgentPubKey::from)
@@ -237,7 +254,7 @@ pub(crate) async fn session(
     let app = Box::pin(
         state
             .node
-            .ensure_hosted(&agent_key, &state.config.happ_path, words),
+            .ensure_hosted(&agent_key, &state.config.happ_path, start),
     )
     .await?;
     let opened = Box::pin(state.node.open_session(&app, signing_key.clone())).await?;
@@ -248,7 +265,7 @@ pub(crate) async fn session(
     let key = AgentPubKeyB64::from(signing_key).to_string();
     state
         .store
-        .save_signing_key(&key, agent, &device_secret)
+        .save_signing_key(&key, agent, &device_secret, &browser(headers))
         .await?;
     let cells = opened
         .cells

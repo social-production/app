@@ -26,7 +26,7 @@ pub async fn create(node: &Node, store: &Store, happ: &std::path::Path) -> anyho
         if store.person_exists(&key).await? {
             continue;
         }
-        Box::pin(node.ensure_hosted(&agent, happ, Some(&seed))).await?;
+        Box::pin(node.ensure_hosted(&agent, happ, Some(&crate::node::Start::Words(seed)))).await?;
         store.upsert_person(&key).await?;
         tracing::info!(agent = %key, "dev account created ({VAR})");
     }

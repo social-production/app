@@ -53,7 +53,7 @@ pub fn all_founders() -> ExternResult<Vec<AgentPubKey>> {
 
 /// The caller's own seat, if it holds one.
 pub fn own_seat() -> ExternResult<Option<ActionHash>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     Ok(seated()?
         .into_iter()
         .find(|(a, _)| a == &me)

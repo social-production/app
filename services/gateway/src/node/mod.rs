@@ -30,7 +30,7 @@ use holochain_types::prelude::CoordinatorBundle;
 use holochain_types::websocket::AllowedOrigins;
 
 pub use archive::{PeopleIndex, PersonCard, ProjectCard, ProjectIndex};
-pub use hosting::{app_id, NeedsWords};
+pub use hosting::{app_id, NeedsWords, Start};
 
 pub use public::{PublicRead, Refused};
 pub use relaying::{relay_keys, relay_loop};

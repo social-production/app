@@ -7,6 +7,7 @@ import { loadSession, saveSession, type DeviceSession, type KeyPair } from './ke
 import { allGateways, homeGateway, inNativeApp } from './nodes.ts';
 import { createPasskey, usePasskey } from './passkeys.ts';
 import { phraseToSeed } from './phrase.ts';
+import { letterboxFromWords } from './letterbox.ts';
 import { solvePow } from './pow.ts';
 
 /** Steps the UI can show while an account flow runs. */
@@ -54,6 +55,13 @@ async function logInOnDevice(words: string[], progress: Progress): Promise<void>
   progress('connecting');
   await openOnDevice(seed);
   await attachNative();
+  noteLetterbox(seed);
+}
+
+/** Behind the open app: only adding a device from here needs it, and a log-in with the words
+ * tries again. */
+function noteLetterbox(words: Uint8Array): void {
+  void letterboxFromWords(words).catch((e) => console.warn('letterbox not noted:', e));
 }
 
 /** Stop a log-in in the app that hasn't finished: the half-installed app goes. */
@@ -111,12 +119,14 @@ async function openWithPhrase(
   if (inNativeApp()) {
     // A new account on this device's own node: no gateway, no proof-of-work (ADR 0090).
     progress('connecting');
-    await openOnDevice(phraseToSeed(words));
+    const seed = phraseToSeed(words);
+    await openOnDevice(seed);
     await attachNative(beforeShow);
+    noteLetterbox(seed);
     return;
   }
   const gateway = requireGateway();
-  const seed = Array.from(phraseToSeed(words));
+  const seed = phraseToSeed(words);
   let proof: { challenge?: string; nonce?: string } = {};
   if (mode !== 'signin') {
     progress('checking');
@@ -128,10 +138,11 @@ async function openWithPhrase(
   const session = await gatewayApi.open(gateway, {
     mode,
     ...proof,
-    seed,
+    seed: Array.from(seed),
     signingKey: Array.from(signingKey),
   });
   await keep({ gateway, keyPair, signingKey, ...session }, beforeShow);
+  noteLetterbox(seed);
 }
 
 export interface NewSession extends GatewaySession {

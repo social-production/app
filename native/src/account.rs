@@ -6,7 +6,7 @@
 use std::time::Duration;
 
 use holochain::conductor::api::AppInfo;
-use holochain::prelude::{AgentPubKey, AppBundleSource, InstallAppPayload};
+use holochain::prelude::{AgentPubKey, AppBundleSource, InstallAppPayload, MembraneProof};
 use holochain_types::app::{AppStatus, RoleSettings};
 use tauri::{AppHandle, WebviewWindow};
 use tauri_plugin_hc::{HolochainExt, Runtime};
@@ -57,23 +57,46 @@ pub async fn open_account(
     window: WebviewWindow,
     seed: Vec<u8>,
 ) -> Result<Opened, String> {
-    let seed = seed_bytes(seed)?;
-    let plugin = app.holochain().map_err(text)?;
-    let runtime = plugin.try_runtime().map_err(text)?;
+    let words = seed_bytes(seed)?;
+    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
+    let person = account::key_of(&words).map_err(text)?;
+    let device = new_key(&runtime).await?;
+    let letterbox = account::letterbox_seed(&words, account::FIRST_TURN);
+    import(&runtime, letterbox).await?;
+    let proof = account::joining(&words, &device).map_err(text)?;
+    Box::pin(open(&app, &window, person, device, proof)).await
+}
+
+/// Open the account a signed-in device let this one into, without the words (ADR 0175): `device`
+/// is the key `link::device_key` made and `joining` what the other device signed for it.
+pub async fn open(
+    app: &AppHandle,
+    window: &WebviewWindow,
+    person: AgentPubKey,
+    device: AgentPubKey,
+    proof: MembraneProof,
+) -> Result<Opened, String> {
+    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
     if find(&runtime).await?.is_some() {
         return Err("This device already has an account. Sign out first.".into());
     }
     let _opening = Opening::start();
-    let person = account::key_of(&seed).map_err(text)?;
-    install(&runtime, &seed).await?;
+    install(&runtime, device, proof).await?;
     Box::pin(settle(&runtime)).await?;
     // A new cell can start with the coordinators the conductor stored for its DNA (ADR 0063).
     if let Some(info) = find(&runtime).await? {
         Box::pin(refresh(&runtime, &info)).await;
     }
-    Box::pin(bind(&app, &window)).await?;
+    Box::pin(bind(app, window)).await?;
     let agent = holo_hash::AgentPubKeyB64::from(person).to_string();
     Ok(Opened { agent })
+}
+
+/// A key of this device's own, made here and kept in its keystore.
+pub async fn new_key(runtime: &Runtime) -> Result<AgentPubKey, String> {
+    let mut own = [0_u8; 32];
+    rand::RngCore::fill_bytes(&mut rand::thread_rng(), &mut own);
+    import(runtime, own).await
 }
 
 /// Set while an account is being created or restored (ADR 0128): nothing else may write to its
@@ -98,7 +121,7 @@ impl Drop for Opening {
 
 /// Import the seed into the keystore, or reuse it: lair never deletes an entry, so logging in
 /// again after signing out finds the key already there (a UNIQUE constraint on its key).
-async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String> {
+pub async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String> {
     match runtime.import_key_seed(seed).await {
         Ok(agent) => Ok(agent),
         Err(e) if e.to_string().contains("UNIQUE") => account::key_of(&seed).map_err(text),
@@ -106,7 +129,7 @@ async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String
     }
 }
 
-fn seed_bytes(seed: Vec<u8>) -> Result<[u8; 32], String> {
+pub fn seed_bytes(seed: Vec<u8>) -> Result<[u8; 32], String> {
     seed.try_into()
         .map_err(|_| "A recovery phrase is 32 bytes.".to_string())
 }
@@ -124,12 +147,11 @@ pub async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
         .map_err(text)
 }
 
-async fn install(runtime: &Runtime, words: &account::Seed) -> Result<(), String> {
-    let mut own = [0_u8; 32];
-    rand::RngCore::fill_bytes(&mut rand::thread_rng(), &mut own);
-    let device = import(runtime, own).await?;
-    import(runtime, account::letterbox_seed(words, account::FIRST_TURN)).await?;
-    let proof = account::joining(words, &device).map_err(text)?;
+async fn install(
+    runtime: &Runtime,
+    device: AgentPubKey,
+    proof: MembraneProof,
+) -> Result<(), String> {
     let settings = ROLES
         .iter()
         .map(|role| {

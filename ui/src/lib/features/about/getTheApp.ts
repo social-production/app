@@ -1,11 +1,10 @@
+import type { Platform } from '#lib/domain/platform.ts';
 import { t } from '#lib/i18n/index.ts';
 
 /** The About page's "Get the app" rows (ADR 0115). The files come from two rolling prereleases
  * published from main: `desktop-latest` (desktop.yml) and `android-latest` (phones.yml). */
 const RELEASES = 'https://github.com/social-production/app/releases/download';
 const RELEASE = `${RELEASES}/desktop-latest`;
-
-export type Platform = 'windows' | 'macos' | 'linux' | 'android' | 'ios';
 
 export interface AppOption {
   id: Platform;
@@ -52,17 +51,6 @@ export function appOptions(): AppOption[] {
       note: t('In Safari, tap Share, then Add to Home Screen.'),
     },
   ];
-}
-
-/** The visitor's own device, from the browser's user agent, so it can be listed first. */
-export function detectPlatform(userAgent: string, touchPoints = 0): Platform | null {
-  if (/android/i.test(userAgent)) return 'android';
-  if (/iphone|ipad|ipod/i.test(userAgent)) return 'ios';
-  // iPadOS reports itself as a Mac; only the touch screen tells them apart.
-  if (/macintosh/i.test(userAgent)) return touchPoints > 1 ? 'ios' : 'macos';
-  if (/windows/i.test(userAgent)) return 'windows';
-  if (/linux|x11/i.test(userAgent)) return 'linux';
-  return null;
 }
 
 export function ownFirst(options: AppOption[], own: Platform | null): AppOption[] {

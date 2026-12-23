@@ -9,6 +9,7 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod coordinators;
+mod devices;
 mod downloads;
 mod feed;
 mod helping;
@@ -56,6 +57,10 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             account::account_state,
             account::account_key,
+            devices::sign_removal,
+            devices::new_device_key,
+            devices::open_with_pass,
+            devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
             downloads::save_to_downloads,

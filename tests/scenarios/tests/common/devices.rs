@@ -76,7 +76,7 @@ pub async fn import_key(conductor: &SweetConductor, seed: [u8; 32]) -> AgentPubK
     let mut secret = sodoken::SizedLockedArray::new().expect("memory");
     xsalsa_keypair(&mut public, &mut secret.lock()).expect("keypair");
     let to = client
-        .new_seed("import".into(), None, false)
+        .new_seed(format!("import {}", seed[0]).into(), None, false)
         .await
         .expect("recipient")
         .x25519_pub_key;
@@ -90,7 +90,7 @@ pub async fn import_key(conductor: &SweetConductor, seed: [u8; 32]) -> AgentPubK
             None,
             nonce,
             cipher.into(),
-            "imported".into(),
+            format!("imported {}", seed[0]).into(),
             false,
         )
         .await

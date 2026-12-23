@@ -116,6 +116,53 @@ export interface PushBody extends Device {
   details: boolean;
 }
 
+/** What waits under a code: a browser this server signs in, or an app with its own key. */
+export type LinkTarget =
+  { kind: 'browser'; device: string } | { kind: 'app'; device: string; key: string };
+
+/** What a signed-in device makes for a new one (the health zome's `Parcel`). */
+export interface Parcel {
+  joining: number[];
+  letterbox: number[];
+  signature: number[];
+}
+
+export type Collected =
+  | { pending: true }
+  | (GatewaySession & { letterbox: number[] })
+  | { joining: number[]; letterbox: number[] };
+
+export interface RemovalBody {
+  seed: number[];
+  device: string;
+  /** Microseconds. */
+  at: number;
+  keep: string[];
+  /** The next letterbox's turn. */
+  turn: number;
+}
+
+export interface SignedRemoval {
+  /** Whose words they were. */
+  person: string;
+  signature: number[];
+  letterbox: { key: number[]; turn: number; signature: number[]; seed: number[] };
+}
+
+/** A browser signed in to this account on the server. */
+export interface BrowserView {
+  key: string;
+  userAgent: string;
+  /** Unix seconds. */
+  seen: number;
+  this: boolean;
+}
+
+/** A route that answers with nothing. */
+async function done(gateway: string, path: string, body: unknown): Promise<void> {
+  await post<unknown>(gateway, path, body);
+}
+
 export const gatewayApi = {
   pow: (g: string) => post<{ challenge: string; bits: number }>(g, '/account/pow'),
   open: (g: string, body: OpenBody) => post<GatewaySession>(g, '/account/open', body),
@@ -130,19 +177,20 @@ export const gatewayApi = {
   known: (g: string, agent: string) =>
     get<{ known: boolean | null }>(g, '/account/known', { agent }),
   /** Linking a device by QR or three words (ADR 0145). */
-  linkWait: (g: string, body: { signingKey: number[]; device: string }) =>
+  linkWait: (g: string, body: { device: string; signingKey?: number[]; key?: string }) =>
     post<{ code: string; poll: string }>(g, '/account/link/wait', body),
-  linkKey: (g: string, agent: string) => post<{ code: string }>(g, '/account/link/key', { agent }),
-  linkPeek: (g: string, code: string) =>
-    post<{ kind: 'session'; device: string } | { kind: 'key'; agent: string }>(
-      g,
-      '/account/link/peek',
-      { code },
-    ),
-  linkApprove: (g: string, body: Device & { code: string }) =>
-    post<unknown>(g, '/account/link/approve', body),
-  linkCollect: (g: string, poll: string) =>
-    post<GatewaySession | { pending: true }>(g, '/account/link/collect', { poll }),
+  linkHost: (g: string, person: string) =>
+    post<{ key: string }>(g, '/account/link/host', { person }),
+  linkPeek: (g: string, code: string) => post<LinkTarget>(g, '/account/link/peek', { code }),
+  linkApprove: (g: string, body: { code: string; parcel: Parcel } | (Device & { code: string })) =>
+    done(g, '/account/link/approve', body),
+  linkCollect: (g: string, poll: string) => post<Collected>(g, '/account/link/collect', { poll }),
+  /** The person's devices (ADR 0175). */
+  signRemoval: (g: string, body: RemovalBody) => post<SignedRemoval>(g, '/account/removal', body),
+  browsers: (g: string, who: Device) => post<BrowserView[]>(g, '/account/browsers', who),
+  forgetBrowser: (g: string, body: Device & { browser: string; seed?: number[] }) =>
+    done(g, '/account/browsers/forget', body),
+  letterbox: (g: string, body: Device & { seed: number[] }) => done(g, '/account/letterbox', body),
   resume: async (g: string, signingKey: number[]) =>
     answerOf<Resumed>(await postPlain(g, '/session/resume', { signingKey })),
   alive: (g: string, signingKey: number[]) =>

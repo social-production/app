@@ -1,51 +1,24 @@
 <script lang="ts">
+  import { lastUsed, type DeviceRow } from '#lib/domain/devices.ts';
   import { t } from '#lib/i18n/index.ts';
-  import CopyKey from '#lib/components/CopyKey.svelte';
-  import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
-  import { taggedName, type Person } from '#lib/domain/people.ts';
+  import { myDevices } from '#lib/services/devices.ts';
   import { explain } from '#lib/services/errors.ts';
+
   import { resolve } from '$app/paths';
-  import {
-    deviceRequests,
-    devicesOf,
-    getPerson,
-    writeDeviceLink,
-    type DeviceLink,
-  } from '#lib/services/people.ts';
 
-  let { me }: { me: string } = $props();
+  import RemoveDevice from './RemoveDevice.svelte';
 
-  let paired = $state<Person[]>([]);
-  let requests = $state<{ link: DeviceLink; from: Person }[]>([]);
-  let mainKey = $state('');
-  let status = $state<string>();
-  let error = $state<string>();
-  let pairing = $state(false);
-
-  const canSend = $derived(mainKey.trim().startsWith('uhCAk') && mainKey.trim() !== me);
+  /** Your devices (approved screens, 23 Dec 2026; ADR 0175): all in use at once as one person.
+   * Adding one is the QR code or three words (ADR 0145); taking one away needs the 24 words. */
+  let rows = $state.raw<DeviceRow[] | null>(null);
+  let removing = $state.raw<DeviceRow | null>(null);
+  let status = $state('');
+  let error = $state('');
 
   async function load(): Promise<void> {
     try {
-      const [agents, links] = await Promise.all([devicesOf(me), deviceRequests()]);
-      paired = await Promise.all(agents.map(getPerson));
-      requests = await Promise.all(
-        links.map(async (link) => ({
-          link,
-          from: await getPerson(link.device === me ? link.primary : link.device),
-        })),
-      );
-    } catch (e) {
-      error = explain(e);
-    }
-  }
-
-  async function act(link: DeviceLink, done: string): Promise<void> {
-    error = undefined;
-    try {
-      await writeDeviceLink(link);
-      status = done;
-      mainKey = '';
-      await load();
+      rows = await myDevices();
+      error = '';
     } catch (e) {
       error = explain(e);
     }
@@ -59,101 +32,52 @@
 <section class="settings-section" id="settings-devices">
   <h2>{t('Devices')}</h2>
   <p class="section-intro">
-    {t(
-      'Each app install has its own key. Pair it with your main account so people see one person.',
-    )}
+    {t('You can use all of these at once. People see one of you, and you have one vote.')}
   </p>
   <div class="card stack flush">
-    <!-- ADR 0145: link by QR or three words instead of pasting keys. -->
+    {#each rows ?? [] as row (row.id)}
+      <div class="set-row set-action device-row">
+        <span class="set-row-label">
+          {row.name}
+          <small>{lastUsed(row)}</small>
+        </span>
+        {#if row.this}
+          <span class="device-this">{t('This one')}</span>
+        {:else}
+          <button
+            class="device-remove"
+            type="button"
+            aria-label={t('Remove {device}', { device: row.name })}
+            onclick={() => (removing = row)}>{t('Remove')}</button
+          >
+        {/if}
+      </div>
+    {:else}
+      {#if !error}<p class="device-wait" role="status">{t('Finding your devices…')}</p>{/if}
+    {/each}
+    <!-- ADR 0145: by QR or three words. -->
     <a class="set-row set-action link-row" href={resolve('/link-device')}>
       <span class="set-row-label">
-        {t('Link a device')}
+        {t('Add a device')}
         <small>{t('Scan its code or type its three words.')}</small>
       </span>
       <span class="set-pill">{t('Open')}</span>
     </a>
-    <a class="set-row set-action link-row" href={`${resolve('/link-device')}?mine=1`}>
-      <span class="set-row-label">
-        {t('Show my code')}
-        <small>{t('Pair this device from another one.')}</small>
-      </span>
-      <span class="set-pill">{t('Show')}</span>
-    </a>
-    <SettingPanel
-      label={t('Paired devices')}
-      value={paired.length
-        ? paired.map((d) => d.profile?.name ?? t('Unnamed')).join(', ')
-        : t('None')}
-    >
-      {#each paired as device (device.agent)}
-        <p class="setting-line">{taggedName(device)}</p>
-      {:else}
-        <p class="setting-hint">{t('No other devices paired yet.')}</p>
-      {/each}
-    </SettingPanel>
-
-    {#each requests as request (request.link.device + request.link.primary)}
-      <div class="set-row set-action">
-        <span class="set-row-label">
-          {t('Pairing request')}
-          <small>{t('From {name}', { name: taggedName(request.from) })}</small>
-        </span>
-        <button
-          class="set-pill"
-          type="button"
-          onclick={() => act(request.link, t('Device paired.'))}>{t('Confirm')}</button
-        >
-      </div>
-    {/each}
-
-    <SettingPanel
-      label={t('This device’s key')}
-      value={me}
-      key
-      hint={t(
-        'Paste it on your main account, or paste the main account’s key under “Pair with my main account”.',
-      )}
-    >
-      <CopyKey value={me} label={t("Copy this device's key")} />
-    </SettingPanel>
-
-    <SettingPanel
-      label={t('Pair with my main account')}
-      value=""
-      hint={t('Paste the key from “Copy my key” on your main account.')}
-      bind:open={pairing}
-    >
-      <input
-        bind:value={mainKey}
-        aria-label={t('Main account key')}
-        placeholder={t('uhCAk…')}
-        spellcheck="false"
-      />
-      {#snippet footer()}
-        <div class="sheet-actions">
-          <button
-            class="sheet-submit"
-            disabled={!canSend}
-            type="button"
-            onclick={() => {
-              pairing = false;
-              void act(
-                { primary: mainKey.trim(), device: me },
-                t('Request sent. Confirm it on your main account.'),
-              );
-            }}>{t('Send pairing request')}</button
-          >
-        </div>
-      {/snippet}
-    </SettingPanel>
   </div>
-  <p class:profile-image-error={!!error} class:bio-saved={!error} class="status-line">
-    {error ?? status ?? ''}
-  </p>
+  {#if error || status}
+    <p class:profile-image-error={!!error} class:bio-saved={!error}>{error || status}</p>
+  {/if}
 </section>
 
-<style>
-  .status-line {
-    min-height: 1.5em;
-  }
-</style>
+{#if removing}
+  <RemoveDevice
+    row={removing}
+    others={(rows ?? []).filter((r) => r.via.includes(removing?.id ?? ''))}
+    onClose={() => (removing = null)}
+    onDone={(name) => {
+      removing = null;
+      status = t('{device} was removed.', { device: name });
+      void load();
+    }}
+  />
+{/if}

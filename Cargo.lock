@@ -8653,6 +8653,7 @@ dependencies = [
 name = "scenarios"
 version = "0.0.1"
 dependencies = [
+ "account",
  "anyhow",
  "archive",
  "holo_hash",

@@ -75,6 +75,14 @@ pub fn signed_bytes(person: &AgentPubKey, device: &AgentPubKey) -> Vec<u8> {
     out
 }
 
+/// The bytes a device signs to let in whoever shows `code`.
+#[must_use]
+pub fn link_bytes(code: &str) -> Vec<u8> {
+    let mut out = b"sp-link/1".to_vec();
+    out.extend_from_slice(code.as_bytes());
+    out
+}
+
 /// The joining data in a membrane proof, if that's what it is.
 #[must_use]
 pub fn joining(proof: Option<&MembraneProof>) -> Option<Joining> {

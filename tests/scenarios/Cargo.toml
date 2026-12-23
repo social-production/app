@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 
 [dev-dependencies]
+account = { workspace = true }
 anyhow = "1"
 archive = { workspace = true }
 holo_hash = { version = "=0.7.1", features = ["encoding"] }

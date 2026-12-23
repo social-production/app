@@ -5,7 +5,7 @@
 use anyhow::anyhow;
 use holo_hash::AgentPubKey;
 use holochain_integrity_types::prelude::{MembraneProof, Signature};
-use holochain_serialized_bytes::SerializedBytes;
+use holochain_serialized_bytes::{SerializedBytes, UnsafeBytes};
 use pass_proof::{letterbox_bytes, signed_bytes, Joining, Letterbox, Pass, Step};
 use sha2::{Digest, Sha256};
 use sodoken::sign::{seed_keypair, sign_detached, PUBLICKEYBYTES, SECRETKEYBYTES, SIGNATUREBYTES};
@@ -76,14 +76,129 @@ pub fn joining(words: &Seed, device: &AgentPubKey) -> anyhow::Result<MembranePro
     Ok(std::sync::Arc::new(bytes))
 }
 
+/// The words' signature that `device` no longer acts for the person (`pass_proof::Removal`); `keep`
+/// names their other devices, which stay. `at` is in microseconds.
+pub fn sign_removal(
+    words: &Seed,
+    device: &AgentPubKey,
+    at: i64,
+    keep: &[AgentPubKey],
+) -> anyhow::Result<Signature> {
+    let at = holochain_integrity_types::prelude::Timestamp::from_micros(at);
+    sign(
+        words,
+        &pass_proof::removal_bytes(&key_of(words)?, device, at, keep),
+    )
+}
+
+fn signed_by(key: &AgentPubKey, bytes: &[u8], signature: &Signature) -> bool {
+    <[u8; PUBLICKEYBYTES]>::try_from(key.get_raw_32())
+        .is_ok_and(|public| sodoken::sign::verify_detached(&signature.0, bytes, &public))
+}
+
+/// Who a signed-in device lets in, and through which devices.
+#[derive(Debug, PartialEq, Eq)]
+pub struct LetIn {
+    pub person: AgentPubKey,
+    /// The devices before it, the one that signed `code` last.
+    pub via: Vec<AgentPubKey>,
+}
+
+/// Read what a signed-in device made for `device` to join with: every signature must hold, and
+/// the last device must have signed `code` too, as the pass itself is public. `None` otherwise.
+#[must_use]
+pub fn let_in(
+    joining: &[u8],
+    device: &AgentPubKey,
+    code: &str,
+    signature: &Signature,
+) -> Option<LetIn> {
+    let pass = pass_proof::joining(Some(&proof_from(joining)))?.pass?;
+    if pass.steps.len() > pass_proof::STEPS_MAX || &pass.steps.last()?.device != device {
+        return None;
+    }
+    let mut signer = &pass.person;
+    for step in &pass.steps {
+        if !signed_by(
+            signer,
+            &signed_bytes(&pass.person, &step.device),
+            &step.signature,
+        ) {
+            return None;
+        }
+        signer = &step.device;
+    }
+    let via: Vec<AgentPubKey> = pass.steps[..pass.steps.len() - 1]
+        .iter()
+        .map(|s| s.device.clone())
+        .collect();
+    signed_by(via.last()?, &pass_proof::link_bytes(code), signature).then_some(LetIn {
+        person: pass.person,
+        via,
+    })
+}
+
+/// The person a joining proof is for; nothing in it is checked.
+#[must_use]
+pub fn person_in(joining: &[u8]) -> Option<AgentPubKey> {
+    Some(
+        pass_proof::joining(Some(&proof_from(joining)))?
+            .pass?
+            .person,
+    )
+}
+
+/// The membrane proof in what a signed-in device made.
+#[must_use]
+pub fn proof_from(joining: &[u8]) -> MembraneProof {
+    std::sync::Arc::new(SerializedBytes::from(UnsafeBytes::from(joining.to_vec())))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
 
-    fn verified(key: &AgentPubKey, bytes: &[u8], signature: &Signature) -> bool {
-        let mut public = [0_u8; PUBLICKEYBYTES];
-        public.copy_from_slice(key.get_raw_32());
-        sodoken::sign::verify_detached(&signature.0, bytes, &public)
+    use super::signed_by as verified;
+
+    #[test]
+    fn a_device_lets_in_only_whoever_shows_the_code() -> anyhow::Result<()> {
+        let (words, phone, site) = ([7; 32], [8; 32], key_of(&[9; 32])?);
+        let (person, phone_key) = (key_of(&words)?, key_of(&phone)?);
+        let step = |device: &AgentPubKey, signer: &Seed| {
+            anyhow::Ok(Step {
+                device: device.clone(),
+                signature: sign(signer, &signed_bytes(&person, device))?,
+            })
+        };
+        let made = |steps| {
+            let joining = Joining {
+                sp_joining: 1,
+                pass: Some(Pass {
+                    person: person.clone(),
+                    steps,
+                }),
+                admission: None,
+                letterbox: None,
+            };
+            SerializedBytes::try_from(joining)
+                .map(|b| b.bytes().clone())
+                .map_err(|e| anyhow!("{e}"))
+        };
+        let good = made(vec![step(&phone_key, &words)?, step(&site, &phone)?])?;
+        let now = sign(&phone, &pass_proof::link_bytes("a-b-c"))?;
+        let found = let_in(&good, &site, "a-b-c", &now).ok_or_else(|| anyhow!("refused"))?;
+        assert_eq!(
+            (found.person, found.via),
+            (person.clone(), vec![phone_key.clone()])
+        );
+        // An old approval, another device, and a pass the words made (so no device signs the code).
+        assert_eq!(let_in(&good, &site, "d-e-f", &now), None);
+        assert_eq!(let_in(&good, &phone_key, "a-b-c", &now), None);
+        let by_words = made(vec![step(&site, &words)?])?;
+        assert_eq!(let_in(&by_words, &site, "a-b-c", &now), None);
+        let forged = made(vec![step(&phone_key, &phone)?, step(&site, &phone)?])?;
+        assert_eq!(let_in(&forged, &site, "a-b-c", &now), None);
+        Ok(())
     }
 
     #[test]

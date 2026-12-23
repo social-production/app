@@ -42,10 +42,24 @@ impl std::error::Error for NeedsWords {}
 
 /// The keystore tag of the key this node's copy of a person's account writes with (short, as the
 /// entry list is one message: ADR 0034).
-fn device_tag(person: &AgentPubKey) -> String {
+fn device_tag(person: &AgentPubKey, nth: usize) -> String {
     use sha2::Digest;
     let digest = sha2::Sha256::digest(person.get_raw_39());
-    format!("d-{}", crate::hex::encode(&digest[..12]))
+    let hash = crate::hex::encode(&digest[..12]);
+    if nth == 0 {
+        format!("d-{hash}")
+    } else {
+        format!("d-{hash}-{nth}")
+    }
+}
+
+/// How a person's copy of their account may start here (ADR 0175).
+#[derive(Debug)]
+pub enum Start {
+    /// Their words, which aren't kept.
+    Words(account::Seed),
+    /// What one of their devices signed for this server's key (`account::let_in` checked it).
+    Pass(Vec<u8>),
 }
 
 #[derive(Debug)]
@@ -58,26 +72,55 @@ pub struct Session {
 impl Node {
     /// The person's app here, enabled. The first time it is installed under a key of its own, with
     /// the pass the person's words sign for it (ADR 0175): this copy is one more of their devices,
-    /// with its own chain. `words` are needed only then, and aren't kept.
+    /// with its own chain. `start` is needed only then. A copy its person took away starts over
+    /// under another key.
     pub async fn ensure_hosted(
         &self,
         person: &AgentPubKey,
         happ: &Path,
-        words: Option<&account::Seed>,
+        start: Option<&Start>,
     ) -> anyhow::Result<AppInfo> {
         let id = app_id(person, &self.happ_version);
-        if self.find_app(&id).await?.is_none() {
-            let words = words.ok_or(NeedsWords)?;
-            let device = self.node_key(&device_tag(person)).await?;
-            self.import_seed(&account::letterbox_seed(words, account::FIRST_TURN))
-                .await?;
-            let proof = account::joining(words, &device)?;
+        let mut here = self.find_app(&id).await?;
+        if start.is_some() && here.is_some() {
+            let device = Box::pin(self.device_key(person, happ)).await?;
+            if here.as_ref().is_some_and(|app| app.agent_pub_key != device) {
+                self.retire_hosted(person).await?;
+                here = None;
+            }
+        }
+        if here.is_none() {
+            let device = Box::pin(self.device_key(person, happ)).await?;
+            let proof = match start.ok_or(NeedsWords)? {
+                Start::Words(words) => {
+                    self.import_seed(&account::letterbox_seed(words, account::FIRST_TURN))
+                        .await?;
+                    account::joining(words, &device)?
+                }
+                Start::Pass(joining) => account::proof_from(joining),
+            };
             self.install(&id, &device, happ, Some(proof)).await?;
         }
         let app = Box::pin(self.enable(&id)).await?;
         // A cell installed after startup may carry a stale coordinator (ADR 0063).
         Box::pin(self.refresh_coordinators(&app, None)).await?;
         Ok(app)
+    }
+
+    /// The key this node writes with for `person`: the first of theirs that wasn't taken away.
+    pub async fn device_key(
+        &self,
+        person: &AgentPubKey,
+        happ: &Path,
+    ) -> anyhow::Result<AgentPubKey> {
+        let gone = Box::pin(self.removed(person, happ)).await?;
+        for nth in 0..=gone.len() {
+            let key = self.node_key(&device_tag(person, nth)).await?;
+            if !gone.contains(&key) {
+                return Ok(key);
+            }
+        }
+        Err(anyhow!("no key left for a new copy"))
     }
 
     /// Grant `signing_key` every zome function on every cell of the person's app.
@@ -184,8 +227,7 @@ impl Node {
         }
     }
 
-    /// Remove the person's hosted app (ADR 0092: they moved to a desktop app, which holds the
-    /// chain now, as does the network). Returns whether there was one.
+    /// Remove the person's hosted app. Returns whether there was one.
     pub async fn retire_hosted(&self, agent: &AgentPubKey) -> anyhow::Result<bool> {
         let id = app_id(agent, &self.happ_version);
         if self.find_app(&id).await?.is_none() {

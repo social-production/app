@@ -6,8 +6,7 @@ import {
   type CellId,
 } from '@holochain/client';
 
-import { callZome, connect, connection, isGuest, personHere } from './connection.ts';
-import { gatewayApi } from './gateway.ts';
+import { callZome, connect, connection, grantCell, isGuest, personHere } from './connection.ts';
 import { guestCell } from './guest.ts';
 import { spaceInSeed, tagSeed, tagSpace } from './spaces.ts';
 
@@ -148,14 +147,7 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
       }),
     );
     cellId = created.cell_id;
-    if (session) {
-      await gatewayApi.cells(session.gateway, {
-        signingKey: Array.from(session.signingKey),
-        deviceSecret: Array.from(session.deviceSecret),
-        capSecret: Array.from(session.capSecret),
-        dnaHashes: [Array.from(cellId[0])],
-      });
-    }
+    if (session) await grantCell(session, cellId);
   }
   if (session) setSigningCredentials(cellId, session);
   tagSeed(cellId, networkSeed);

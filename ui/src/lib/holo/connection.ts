@@ -195,6 +195,14 @@ export async function attach(
   return client;
 }
 
+async function forgetThisBrowser(session: DeviceSession): Promise<void> {
+  await gatewayApi.forgetBrowser(session.gateway, {
+    signingKey: Array.from(session.signingKey),
+    deviceSecret: Array.from(session.deviceSecret),
+    browser: encodeHashToBase64(session.signingKey),
+  });
+}
+
 /** Forget this device's session and reload. In the app, answers `false` and stays signed in while
  * other computers don't hold all of the account, unless `anyway` (ADR 0092). */
 export async function signOut(anyway = false): Promise<boolean> {
@@ -204,6 +212,8 @@ export async function signOut(anyway = false): Promise<boolean> {
   } else if (gateway) {
     // No pushes for this account in this browser once signed out (ADR 0108).
     await turnPushOff().catch(() => undefined);
+    // It leaves the person's list of devices too.
+    if (deviceSession) await forgetThisBrowser(deviceSession).catch(() => undefined);
     await forgetSession(gateway);
     rememberAccount(null);
   }
@@ -212,6 +222,18 @@ export async function signOut(anyway = false): Promise<boolean> {
   window.location.reload();
   return true;
 }
+
+/** A directory call on the open socket, before the app is shown too (`connect` would wait). */
+export async function callWhileOpening<T>(zome: string, fn: string, payload: unknown): Promise<T> {
+  const ws = client;
+  if (!ws) throw new Error('Not signed in.');
+  return withHeadRetry(() =>
+    ws.callZome<T>({ role_name: 'directory', zome_name: zome, fn_name: fn, payload }),
+  );
+}
+
+/** This browser's session with its server; none in the app. */
+export const sessionHere = (): DeviceSession | undefined => deviceSession;
 
 /** The signed-in person's key, if any. */
 export const personHere = (): string => (state.status === 'connected' ? state.agent : '');
@@ -292,18 +314,40 @@ export async function callCell<T>(
   const space = spaceOf(cellId);
   const input = space && !UNSCOPED.has(fn) ? { space, input: payload ?? null } : payload;
   const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
-  const call = () =>
-    traced(fn, () =>
-      withHeadRetry(() =>
-        ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input }),
-      ),
-    );
+  const ask = () =>
+    ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input });
+  const call = () => traced(fn, () => withHeadRetry(() => withGrant(cellId, ask)));
   // Reads for the bell, chats and rail take turns behind the open page; a write never waits.
   const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
     isRead(fn) ? inTurn(seedOf(cellId), call) : call(),
   );
   noteCall(fn, recordActive);
   return out;
+}
+
+/**
+ * A chat or private event may be on the server without this browser being let into it: another of
+ * the person's browsers opened it, or this page closed between making the copy and asking. Then
+ * ask, and try once more.
+ */
+async function withGrant<T>(cellId: CellId, call: () => Promise<T>): Promise<T> {
+  try {
+    return await call();
+  } catch (error) {
+    if (!deviceSession || !/unauthori[sz]ed|BadCapGrant/i.test(String(error))) throw error;
+    await grantCell(deviceSession, cellId);
+    return call();
+  }
+}
+
+/** Let this browser use a cell made since it signed in. */
+export async function grantCell(session: DeviceSession, cellId: CellId): Promise<void> {
+  await gatewayApi.cells(session.gateway, {
+    signingKey: Array.from(session.signingKey),
+    deviceSecret: Array.from(session.deviceSecret),
+    capSecret: Array.from(session.capSecret),
+    dnaHashes: [Array.from(cellId[0])],
+  });
 }
 
 /** This week's `Active` link in the directory (ADR 0095). */

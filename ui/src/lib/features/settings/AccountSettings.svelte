@@ -75,7 +75,7 @@
       label={t('Your key')}
       value={me}
       key
-      hint={t('Others paste it to vouch for you or pair a device.')}
+      hint={t('Others paste it to vouch for you.')}
     >
       <CopyKey value={me} />
     </SettingPanel>

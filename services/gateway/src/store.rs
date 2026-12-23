@@ -46,6 +46,11 @@ impl Store {
         let _ = sqlx::query("alter table signing_keys add column secret_hash text")
             .execute(&pool)
             .await;
+        // ADR 0175: a person's browsers in their list of devices.
+        for column in ["user_agent text", "seen_at integer"] {
+            let add = format!("alter table signing_keys add column {column}");
+            let _ = sqlx::query(sqlx::AssertSqlSafe(add)).execute(&pool).await;
+        }
         // ADR 0092: an account that moved to a desktop app is retired here.
         let _ = sqlx::query("alter table persons add column retired_at integer")
             .execute(&pool)
@@ -150,17 +155,59 @@ impl Store {
         signing_key: &str,
         agent: &str,
         device_secret: &[u8],
+        user_agent: &str,
     ) -> anyhow::Result<()> {
         sqlx::query(
-            "insert or replace into signing_keys (signing_key, agent, created_at, secret_hash)
-             values (?, ?, ?, ?)",
+            "insert or replace into signing_keys (signing_key, agent, created_at, secret_hash, user_agent)
+             values (?, ?, ?, ?, ?)",
         )
         .bind(signing_key)
         .bind(agent)
         .bind(now())
         .bind(secret_hash(device_secret))
+        .bind(user_agent)
         .execute(&self.pool)
         .await?;
+        Ok(())
+    }
+
+    /// The browsers signed in to `agent`, the latest used first.
+    pub async fn browsers(&self, agent: &str) -> anyhow::Result<Vec<Browser>> {
+        let rows = sqlx::query(
+            "select signing_key, coalesce(user_agent, '') as user_agent,
+                    coalesce(seen_at, created_at) as seen
+             from signing_keys where agent = ? order by seen desc",
+        )
+        .bind(agent)
+        .fetch_all(&self.pool)
+        .await?;
+        Ok(rows
+            .iter()
+            .map(|r| Browser {
+                key: r.get("signing_key"),
+                user_agent: r.get("user_agent"),
+                seen: r.get("seen"),
+            })
+            .collect())
+    }
+
+    /// The browser is in use now.
+    pub async fn seen_browser(&self, signing_key: &str) -> anyhow::Result<()> {
+        sqlx::query("update signing_keys set seen_at = ? where signing_key = ?")
+            .bind(now())
+            .bind(signing_key)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
+    }
+
+    /// Sign one of `agent`'s browsers out.
+    pub async fn forget_browser(&self, agent: &str, signing_key: &str) -> anyhow::Result<()> {
+        sqlx::query("delete from signing_keys where agent = ? and signing_key = ?")
+            .bind(agent)
+            .bind(signing_key)
+            .execute(&self.pool)
+            .await?;
         Ok(())
     }
 
@@ -186,6 +233,15 @@ impl Store {
             .await?;
         Ok(row.map(|r| r.get("agent")))
     }
+}
+
+/// A browser signed in to a hosted account.
+#[derive(Debug)]
+pub struct Browser {
+    pub key: String,
+    pub user_agent: String,
+    /// Unix seconds.
+    pub seen: i64,
 }
 
 fn secret_hash(secret: &[u8]) -> String {
@@ -221,7 +277,7 @@ mod tests {
                 .await
                 .expect("passkey");
             store
-                .save_signing_key(&format!("key-{agent}"), agent, b"secret")
+                .save_signing_key(&format!("key-{agent}"), agent, b"secret", "Firefox")
                 .await
                 .expect("device key");
             sqlx::query("insert into push_subscriptions (endpoint, agent) values (?, ?)")

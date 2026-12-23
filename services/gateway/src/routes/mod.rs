@@ -3,6 +3,7 @@
 
 pub mod account;
 mod awake;
+mod devices;
 mod heap;
 pub mod index;
 pub mod link;
@@ -67,8 +68,12 @@ pub fn router(state: AppState) -> Router {
         .route("/account/login/start", post(account::login_start))
         .route("/account/login/finish", post(account::login_finish))
         .route("/account/known", get(account::known))
+        .route("/account/removal", post(devices::sign))
+        .route("/account/browsers", post(devices::browsers))
+        .route("/account/browsers/forget", post(devices::forget))
+        .route("/account/letterbox", post(devices::letterbox))
         .route("/account/link/wait", post(link::wait))
-        .route("/account/link/key", post(link::key))
+        .route("/account/link/host", post(link::host))
         .route("/account/link/peek", post(link::peek))
         .route("/account/link/approve", post(link::approve))
         .route("/account/link/collect", post(link::collect))

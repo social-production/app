@@ -37,6 +37,10 @@ impl Calls for AsArchivist<'_> {
     }
 }
 
+/// At a first start the warm-up and the first accounts all want it: one of them installs it, and
+/// the rest wait until it runs.
+static INSTALLING: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 impl Node {
     /// One pass over the listed public spaces into the feed index (`archive::archive_round`).
     pub async fn archive_round(&self, happ: &Path, round: u64) -> anyhow::Result<usize> {
@@ -68,6 +72,7 @@ impl Node {
 
     pub(super) async fn archivist_app(&self, happ: &Path) -> anyhow::Result<AppInfo> {
         let id = format!("archivist-{}", self.happ_version);
+        let _one = INSTALLING.lock().await;
         if let Some(app) = self.find_app(&id).await? {
             return Ok(app);
         }
@@ -139,6 +144,24 @@ impl Node {
             )
             .await?;
         Ok(given.is_some())
+    }
+
+    /// The devices `person` took away, with those that came through them (ADR 0175).
+    pub async fn removed(
+        &self,
+        person: &AgentPubKey,
+        happ: &Path,
+    ) -> anyhow::Result<Vec<AgentPubKey>> {
+        let app = self.archivist_app(happ).await?;
+        let cell = provisioned(&app, "directory")?;
+        self.call(
+            &app.agent_pub_key,
+            cell,
+            "health",
+            "gone_of",
+            person.clone(),
+        )
+        .await
     }
 
     /// A zome call as the cell's own agent (author grant; no capability secret needed).

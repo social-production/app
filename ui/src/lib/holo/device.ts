@@ -5,7 +5,7 @@
  * a gateway, so the same words are the same person everywhere (docs/IDENTITY.md).
  */
 
-import { GatewayError } from './gateway.ts';
+import { GatewayError, type RemovalBody, type SignedRemoval } from './gateway.ts';
 
 interface TauriWindow {
   __TAURI_INTERNALS__?: {
@@ -45,6 +45,23 @@ export async function openOnDevice(seed: Uint8Array): Promise<Opened> {
   await bound();
   return opened;
 }
+
+/** A key this device will write with, for its code (ADR 0175). */
+export const newDeviceKey = (): Promise<string> => invoke<string>('new_device_key');
+
+/** Open the account a signed-in device let this one (`device`) into. */
+export async function openWithPass(device: string, joining: number[]): Promise<void> {
+  await invoke<Opened>('open_with_pass', { device, joining });
+  await bound();
+}
+
+/** Keep the letterbox key `seed` makes. */
+export const importLetterboxHere = (seed: Uint8Array): Promise<void> =>
+  invoke('import_letterbox', { seed: Array.from(seed) });
+
+/** Sign with the words that a device no longer acts for the person. */
+export const signRemovalHere = (body: RemovalBody): Promise<SignedRemoval> =>
+  invoke<SignedRemoval>('sign_removal', { ...body });
 
 /** How many of the person's chains only this device is known to hold in full: the account's own,
  * and private chats and events (native/src/leaving.rs, ADR 0092). */
