@@ -141,7 +141,7 @@ fn other_devices() -> ExternResult<Vec<AgentPubKey>> {
         return Ok(known);
     }
     let device = agent_info()?.agent_initial_pubkey;
-    let mut all = migrate_origin::devices_of(me()?)?;
+    let mut all = migrate_origin::devices_known(&me()?)?;
     all.retain(|d| d != &device);
     all.sort();
     all.dedup();
@@ -155,7 +155,9 @@ fn other_devices() -> ExternResult<Vec<AgentPubKey>> {
 #[must_use]
 pub fn activity(device: &AgentPubKey, filter: &ChainQueryFilter) -> BTreeMap<u32, ActionHash> {
     let mut out = held(device, filter);
-    out.extend(wrote(device, filter, GetOptions::network()));
+    // A device that can't be asked now leaves its part out, as any late write is.
+    let soon = GetOptions::network().with_timeout_ms(3_000);
+    out.extend(wrote(device, filter, soon).unwrap_or_default());
     out
 }
 
@@ -165,7 +167,11 @@ pub fn start_of(device: &AgentPubKey) -> ExternResult<Option<Record>> {
     let filter = ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg);
     let mut found = held(device, &filter);
     if found.is_empty() {
-        found = wrote(device, &filter, GetOptions::network());
+        found = wrote(
+            device,
+            &filter,
+            GetOptions::network().with_timeout_ms(10_000),
+        )?;
     }
     match found.into_values().next() {
         Some(hash) => get(hash, GetOptions::default()),
@@ -174,18 +180,17 @@ pub fn start_of(device: &AgentPubKey) -> ExternResult<Option<Record>> {
 }
 
 fn held(device: &AgentPubKey, filter: &ChainQueryFilter) -> BTreeMap<u32, ActionHash> {
-    wrote(device, filter, GetOptions::local())
+    wrote(device, filter, GetOptions::local()).unwrap_or_default()
 }
 
 fn wrote(
     device: &AgentPubKey,
     filter: &ChainQueryFilter,
     options: GetOptions,
-) -> BTreeMap<u32, ActionHash> {
+) -> ExternResult<BTreeMap<u32, ActionHash>> {
     let full = ActivityRequest::Full;
     get_agent_activity(device.clone(), filter.clone(), full, options)
         .map(|a| a.valid_activity.into_iter().collect())
-        .unwrap_or_default()
 }
 
 /// `hdk`'s `query` over everything the caller wrote here, on any of their devices, oldest

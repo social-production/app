@@ -161,5 +161,14 @@ export async function settleDevice(name: string, removed: () => void): Promise<v
   }
   await letterboxDue();
   await callZome('directory', 'health', 'note_device', name);
+  await findDevices();
   await spreadRemovals();
+}
+
+/** Learn of devices added since last time, in each network: calls then use what is known. */
+async function findDevices(): Promise<void> {
+  const me = decodeHashFromBase64(personHere());
+  await callZome('directory', 'health', 'devices_of', me);
+  for (const cell of await otherCells())
+    await callCell(cell, 'health', 'devices_of', me).catch(() => undefined);
 }

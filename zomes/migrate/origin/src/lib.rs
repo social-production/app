@@ -24,7 +24,7 @@ use migrate_proof::{Before, Lookup, Origin};
 use pass_proof::Cut;
 
 mod own;
-pub use own::{cuts_of, devices_of, letterboxes_of, HealthLink};
+pub use own::{cuts_of, devices_known, devices_of, letterboxes_of, HealthLink};
 
 thread_local! {
     /// Whether an action, found once in this call, is a proof of migration.

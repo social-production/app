@@ -24,6 +24,8 @@
 </script>
 
 <script lang="ts">
+  import { untrack } from 'svelte';
+
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
 
@@ -52,9 +54,12 @@
 
   $effect(() => {
     if (!open) return;
-    chosen = moves.find((m) => !m.disabled)?.id ?? '';
-    reason = '';
-    local = '';
+    // Only as it opens: the page refreshes behind it, and that must not wipe what you typed.
+    untrack(() => {
+      chosen = moves.find((m) => !m.disabled)?.id ?? '';
+      reason = '';
+      local = '';
+    });
   });
 
   const move = $derived(moves.find((m) => m.id === chosen && !m.disabled));
