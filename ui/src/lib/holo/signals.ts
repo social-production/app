@@ -1,6 +1,7 @@
 import { CellType, decodeHashFromBase64, encodeHashToBase64, type CellId } from '@holochain/client';
 
-import { callZome, connection, onDirectSignal } from './connection.ts';
+import { callZome, connection } from './connection.ts';
+import { onDirectSignal } from './incoming.ts';
 
 /**
  * Direct signals through the inbox (the base conversation cell, ADR 0050): the conductor

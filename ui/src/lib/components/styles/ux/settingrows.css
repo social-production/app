@@ -296,6 +296,20 @@
   line-height: 1.45;
 }
 
+.setting-sheet.setting-sheet .keep-chats {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .setting-sheet.setting-sheet .device-words {
   display: grid;
   gap: 6px;

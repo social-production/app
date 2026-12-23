@@ -5,14 +5,14 @@ import {
   decodeHashFromBase64,
   encodeHashToBase64,
   setSigningCredentials,
-  SignalType,
   type CellId,
-  type Signal,
 } from '@holochain/client';
 
 import { noteCall } from './active.ts';
 import { keepAwake } from './awake.ts';
+import { forgetThisBrowser, withGrant } from './browserSession.ts';
 import { withHeadRetry } from './headRetry.ts';
+import { relaySignals } from './incoming.ts';
 import { inTurn } from './priority.ts';
 import { forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
@@ -40,45 +40,6 @@ let deviceSession: DeviceSession | undefined;
 let pending: Promise<AppWebsocket | undefined> | undefined;
 let state: ConnectionState = { status: 'connecting' };
 const listeners = new Set<(state: ConnectionState) => void>();
-const directListeners = new Set<(signal: DirectSignalIn) => void>();
-const noticeListeners = new Set<(notice: unknown) => void>();
-
-/** A direct signal another person's node sent to one of this person's cells (holo/signals.ts). */
-export interface DirectSignalIn {
-  dna: string;
-  from: string;
-  data: Uint8Array;
-}
-
-/** Listen for direct signals on every socket this page opens (a reconnect gets a new one). */
-export function onDirectSignal(listener: (signal: DirectSignalIn) => void): () => void {
-  directListeners.add(listener);
-  return () => directListeners.delete(listener);
-}
-
-/** Listen for the notices other people's apps send this person (ADR 0108, holo/notices.ts). */
-export function onNoticeSignal(listener: (notice: unknown) => void): () => void {
-  noticeListeners.add(listener);
-  return () => noticeListeners.delete(listener);
-}
-
-function relaySignals(ws: AppWebsocket): void {
-  ws.on('signal', (signal: Signal) => {
-    if (signal.type === SignalType.App && signal.value.zome_name === 'notices') {
-      const { payload } = signal.value;
-      for (const listener of noticeListeners) listener(payload);
-      return;
-    }
-    if (signal.type !== SignalType.AppDirect) return;
-    const { cell_id, from_agent, signal: data } = signal.value;
-    const message = {
-      dna: encodeHashToBase64(cell_id[0]),
-      from: encodeHashToBase64(from_agent),
-      data,
-    };
-    for (const listener of directListeners) listener(message);
-  });
-}
 
 export function onConnectionChange(listener: (state: ConnectionState) => void): () => void {
   listeners.add(listener);
@@ -195,14 +156,6 @@ export async function attach(
   return client;
 }
 
-async function forgetThisBrowser(session: DeviceSession): Promise<void> {
-  await gatewayApi.forgetBrowser(session.gateway, {
-    signingKey: Array.from(session.signingKey),
-    deviceSecret: Array.from(session.deviceSecret),
-    browser: encodeHashToBase64(session.signingKey),
-  });
-}
-
 /** Forget this device's session and reload. In the app, answers `false` and stays signed in while
  * other computers don't hold all of the account, unless `anyway` (ADR 0092). */
 export async function signOut(anyway = false): Promise<boolean> {
@@ -316,38 +269,13 @@ export async function callCell<T>(
   const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
   const ask = () =>
     ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input });
-  const call = () => traced(fn, () => withHeadRetry(() => withGrant(cellId, ask)));
+  const call = () => traced(fn, () => withHeadRetry(() => withGrant(deviceSession, cellId, ask)));
   // Reads for the bell, chats and rail take turns behind the open page; a write never waits.
   const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
     isRead(fn) ? inTurn(seedOf(cellId), call) : call(),
   );
   noteCall(fn, recordActive);
   return out;
-}
-
-/**
- * A chat or private event may be on the server without this browser being let into it: another of
- * the person's browsers opened it, or this page closed between making the copy and asking. Then
- * ask, and try once more.
- */
-async function withGrant<T>(cellId: CellId, call: () => Promise<T>): Promise<T> {
-  try {
-    return await call();
-  } catch (error) {
-    if (!deviceSession || !/unauthori[sz]ed|BadCapGrant/i.test(String(error))) throw error;
-    await grantCell(deviceSession, cellId);
-    return call();
-  }
-}
-
-/** Let this browser use a cell made since it signed in. */
-export async function grantCell(session: DeviceSession, cellId: CellId): Promise<void> {
-  await gatewayApi.cells(session.gateway, {
-    signingKey: Array.from(session.signingKey),
-    deviceSecret: Array.from(session.deviceSecret),
-    capSecret: Array.from(session.capSecret),
-    dnaHashes: [Array.from(cellId[0])],
-  });
 }
 
 /** This week's `Active` link in the directory (ADR 0095). */

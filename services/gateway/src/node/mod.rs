@@ -3,6 +3,7 @@
 
 mod archivist;
 mod bundle;
+mod granting;
 mod hosting;
 mod installing;
 mod leaving;

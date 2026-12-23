@@ -64,10 +64,10 @@ await ann.getByLabel("Plan description").fill("Everyone brings a plate.");
 await ann.getByLabel(/^Date/).fill(iso);
 await ann.getByLabel("Start time").fill("12:00");
 await ann.getByLabel("Finish time").fill("15:00");
-await ann.locator(".stage-card").getByLabel("Title").fill("Lunch");
+await ann.locator(".stage-fields").getByLabel("Title").fill("Lunch");
 await ann
-  .locator(".stage-card")
-  .getByLabel("Details")
+  .locator(".stage-fields")
+  .getByLabel("What happens")
   .fill("Plates on the long table.");
 await next(); // → Overview
 await ann.getByText("Organizer-controlled").waitFor();

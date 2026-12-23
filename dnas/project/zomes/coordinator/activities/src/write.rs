@@ -88,6 +88,17 @@ fn in_activity_phase() -> ExternResult<()> {
     }
 }
 
+/// web: only the creator or chosen organizers add activities to an organizer-controlled event.
+fn organizer_grant() -> ExternResult<Option<ActionHash>> {
+    if !project_integrity::organized()? {
+        return Ok(None);
+    }
+    let role = calls::my_organizer_role()?.ok_or_else(|| {
+        guest("Only the creator or chosen organizers can create activities for this event")
+    })?;
+    Ok(role.grant())
+}
+
 pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
     let membership = member()?;
     in_activity_phase()?;
@@ -99,16 +110,7 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
     if input.starts_at <= sys_time()? {
         return Err(guest("An activity has to start in the future."));
     }
-    // web: only the creator or chosen organizers add activities to an organizer-controlled event.
-    let organizer = if project_integrity::organized()? {
-        calls::my_organizer_role()?
-            .ok_or_else(|| {
-                guest("Only the creator or chosen organizers can create activities for this event")
-            })?
-            .grant()
-    } else {
-        None
-    };
+    let organizer = organizer_grant()?;
     let activity = Activity {
         pass: None,
         title: input.title.trim().to_string(),

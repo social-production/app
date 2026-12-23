@@ -145,7 +145,7 @@ pub async fn wait(
             agent_key(&key)?;
             Waiter::App(key)
         }
-        _ => return Err(ApiError::bad_request("Send signingKey or key.")),
+        _ => return Err(denied()),
     };
     let (code, poll) = state.links.wait(waiter, req.device.trim());
     Ok(Json(Waiting { code, poll }))
@@ -191,7 +191,7 @@ pub async fn approve(
             joining: parcel.joining,
             letterbox: parcel.letterbox,
         },
-        (Waiter::App(_), None) => return Err(ApiError::bad_request("Send the parcel.")),
+        (Waiter::App(_), None) => return Err(denied()),
         (Waiter::Browser(_), Some(parcel)) => by_parcel(&state, &req.code, parcel).await?,
         (Waiter::Browser(_), None) => {
             let key = req.signing_key.ok_or_else(denied)?;

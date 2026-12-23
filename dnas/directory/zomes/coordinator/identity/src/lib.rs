@@ -38,7 +38,7 @@ pub use profile::ProfileInput;
 
 #[hdk_extern]
 pub fn my_agent(_: ()) -> ExternResult<AgentPubKey> {
-    Ok(acting::me()?)
+    acting::me()
 }
 
 #[hdk_extern]

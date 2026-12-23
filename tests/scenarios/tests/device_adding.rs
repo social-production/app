@@ -49,6 +49,7 @@ struct DeviceView {
 type Seeds = Vec<(u32, Vec<u8>)>;
 
 #[tokio::test(flavor = "multi_thread")]
+#[allow(clippy::too_many_lines)] // one story, told in order
 async fn a_device_lets_another_in_and_one_is_taken_away() {
     let conductors = SweetConductorBatch::standard(3).await;
     // The words' key, on the first conductor only so the test can sign with it.

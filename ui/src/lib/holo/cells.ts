@@ -1,12 +1,7 @@
-import {
-  CellType,
-  encodeHashToBase64,
-  setSigningCredentials,
-  type ActionHash,
-  type CellId,
-} from '@holochain/client';
+import { CellType, setSigningCredentials, type ActionHash, type CellId } from '@holochain/client';
 
-import { callZome, connect, connection, grantCell, isGuest, personHere } from './connection.ts';
+import { callZome, connect, connection, isGuest, personHere } from './connection.ts';
+import { grantCell } from './browserSession.ts';
 import { guestCell } from './guest.ts';
 import { spaceInSeed, tagSeed, tagSpace } from './spaces.ts';
 

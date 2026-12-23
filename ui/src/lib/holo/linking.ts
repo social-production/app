@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import { decodeHashFromBase64, generateSigningKeyPair } from '@holochain/client';
 
 import { keep, requireGateway } from './account.ts';
@@ -40,11 +41,11 @@ export async function collectLink(wait: LinkWait): Promise<boolean> {
   if ('pending' in answer) return false;
   const handed = () => takeLetterbox(answer.letterbox);
   if ('joining' in answer) {
-    if (!('key' in wait.as)) throw new Error('That code is for an app.');
+    if (!('key' in wait.as)) throw new Error(t('That code didn’t work. Try again.'));
     await openWithPass(wait.as.key, answer.joining);
     await attachNative(handed);
   } else {
-    if ('key' in wait.as) throw new Error('That code is for a browser.');
+    if ('key' in wait.as) throw new Error(t('That code didn’t work. Try again.'));
     await keep({ gateway: wait.gateway, ...wait.as, ...answer }, handed);
   }
   return true;

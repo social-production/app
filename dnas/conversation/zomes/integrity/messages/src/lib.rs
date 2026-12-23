@@ -13,6 +13,7 @@ mod report;
 mod rights;
 mod service;
 
+pub(crate) use chat::invalid;
 pub use chat::is_type;
 pub use report::{Report, ReportVote};
 pub use service::{RequestStatus, ServiceRequest};
@@ -294,8 +295,4 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         }) => admission::validate_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
     }
-}
-
-pub(crate) fn invalid(reason: &str) -> ExternResult<ValidateCallbackResult> {
-    Ok(ValidateCallbackResult::Invalid(reason.to_string()))
 }

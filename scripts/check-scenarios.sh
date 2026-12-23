@@ -24,6 +24,7 @@ declare -A minutes=(
   [groups]=18 [software]=18 [values]=18 [convert]=17 [follows]=17 [reverts]=17 [proposals]=16
   [links]=15 [messages]=14 [bot_reviews]=13 [places]=13 [group_managers]=12 [index_relay]=12
   [notices]=10 [attachments]=7 [seedless]=7 [calls]=6 [collective_requests]=6 [feedback]=6 [restore]=6
+  [devices]=15 [chat_devices]=15 [device_adding]=6
   [feedback_comments]=6 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15

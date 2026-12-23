@@ -10,9 +10,7 @@ use crate::service::{validate_request, validate_status};
 use sp_core::conversation::{check_title, ChatKind, INBOX_TAG_MAX};
 
 use crate::rights::{manages, member, message_author};
-use crate::{
-    invalid, network, Edit, EntryTypes, Leave, LinkTypes, Message, Network, UnitEntryTypes,
-};
+use crate::{network, Edit, EntryTypes, Leave, LinkTypes, Message, Network, UnitEntryTypes};
 
 /// The chat's creator and kind, or why this write doesn't belong in the inbox.
 fn chat() -> ExternResult<Result<(AgentPubKey, ChatKind), String>> {
@@ -250,4 +248,8 @@ pub fn is_type(action: &Action, unit: UnitEntryTypes) -> ExternResult<bool> {
         (ActionType::Create, Some(EntryType::App(def)))
             if def.zome_index == scoped.zome_index && def.entry_index == scoped.zome_type
     ))
+}
+
+pub fn invalid(reason: &str) -> ExternResult<ValidateCallbackResult> {
+    Ok(ValidateCallbackResult::Invalid(reason.to_string()))
 }

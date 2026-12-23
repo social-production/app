@@ -11,9 +11,8 @@ const NOT_KNOWN: Unsaved = { account: 1, private: 0 };
  * account, so it first waits until other computers hold all of it; the person can stay, or leave
  * without waiting after a plain warning. A browser's copy lives on its server: it just leaves.
  *
- * AccountGate shows the dialogs. The steps run in order in `leave`. An offer to save a copy of private chats (approved
- * 2026-12-23, not built) belongs between `saving` and the sign-out: chats can't come back from
- * the 24 words even when the account can.
+ * AccountGate shows the dialogs. The offer to save a copy of private chats comes before any of
+ * this, on the sheet that asks (AccountSettings).
  */
 class Leaving {
   step = $state<'here' | 'saving' | 'warning'>('here');

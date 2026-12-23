@@ -148,7 +148,7 @@ impl Node {
         if self.find_app(&id).await?.is_none() {
             self.install(&id, agent, happ, None).await?;
         }
-        self.enable(&id).await
+        Box::pin(self.enable(&id)).await
     }
 
     /// One person: their app on this version, the same clones, then each cell's records.

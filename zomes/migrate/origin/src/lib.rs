@@ -165,6 +165,32 @@ fn cut_off(record: &Record) -> bool {
     })
 }
 
+/// Whether each of these actions still counts: `false` for what a device wrote after its person
+/// removed it (ADR 0175). For lists that come without their records (`get_links_details`).
+pub fn counting(hashes: Vec<ActionHash>) -> ExternResult<Vec<bool>> {
+    Ok(fetched(hashes)?
+        .into_iter()
+        .map(|r| r.is_none_or(|r| !cut_off(&r)))
+        .collect())
+}
+
+/// Whether a delete on something of `person`'s still counts. It has nowhere to cite a pass, so it
+/// is known by its device; ask [`counting`] about what it deletes first, which looks up the cuts.
+#[must_use]
+pub fn delete_counts(delete: &Action, person: &AgentPubKey) -> bool {
+    CUTS.with(|c| {
+        c.borrow()
+            .get(person)
+            .into_iter()
+            .flatten()
+            .filter(|cut| &cut.device == delete.author())
+            .all(|cut| match cut.last_seq {
+                Some(last) => delete.action_seq() <= last,
+                None => delete.timestamp() <= cut.at,
+            })
+    })
+}
+
 /// Look up which of `hashes` are proofs, all in one host read, for `proof` to answer from.
 fn look_for_proofs(hashes: Vec<ActionHash>) {
     let mut unknown: Vec<ActionHash> = PROOFS.with(|p| {

@@ -874,17 +874,17 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
 - `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
 
 #### `ui/src/lib/features/settings/link/`
 
-- `LinkApprove.svelte`: Link a device, on a signed-in one (approved mockup, 2026-12-09):
+- `LinkApprove.svelte`: Add a device, on a signed-in one (approved mockup, 2026-12-09):
 - `LinkCodeCard.svelte`: A linking code (approved mockup, 2026-12-09):
-- `LinkConfirm.svelte`: Confirming a scanned or typed code on the signed-in device (approved mockup, 2026-12-09).
+- `LinkConfirm.svelte`: Confirming a scanned or typed code on the signed-in device (approved mockups, 2026-12-09 and 23 Dec 2026; ADR 0175).
 - `LinkDevicePage.svelte`: `/link-device` (ADR 0145, approved mockup 2026-12-09).
-- `LinkWaiting.svelte`: A signed-out browser asks to be linked (approved mockup, 2026-12-09, flow A):
-- `MyLinkCode.svelte`: This device's own code (approved mockup, 2026-12-09, flow B):
+- `LinkWaiting.svelte`: A signed-out browser or app asks to be added (approved mockup, 2026-12-09, flow A):
 
 #### `ui/src/lib/features/settings/qr/`
 

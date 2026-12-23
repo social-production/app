@@ -142,8 +142,8 @@ if (!only || only === 'create') {
     await page.getByLabel(/^Date/).fill(iso);
     await page.getByLabel('Start time').fill('12:00');
     await page.getByLabel('Finish time').fill('15:00');
-    await page.locator('.stage-card').getByLabel('Title').fill('Lunch');
-    await page.locator('.stage-card').getByLabel('Details').fill('Plates on the long table.');
+    await page.locator('.stage-fields').getByLabel('Title').fill('Lunch');
+    await page.locator('.stage-fields').getByLabel('What happens').fill('Plates on the long table.');
     await page.screenshot({ path: `${out}/create-event-6-light.png`, fullPage: true });
     await shot('create-event-6');
     await next();

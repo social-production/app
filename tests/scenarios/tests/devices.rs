@@ -80,6 +80,7 @@ struct ProposalView {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[allow(clippy::too_many_lines)] // one story, told in order
 async fn two_devices_are_one_member_with_one_vote() {
     let t0 = std::time::Instant::now();
     let at = |what: &str| eprintln!("{:>6.1}s {what}", t0.elapsed().as_secs_f32());

@@ -28,6 +28,7 @@ import { part26 } from './pt/part26.ts';
 import { part27 } from './pt/part27.ts';
 import { part28 } from './pt/part28.ts';
 import { chats } from './pt/chats.ts';
+import { devices } from './pt/devices.ts';
 import { linksCommons } from './pt/linksCommons.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
@@ -61,5 +62,6 @@ export const pt: Record<string, Entry> = {
   ...part27,
   ...part28,
   ...chats,
+  ...devices,
   ...linksCommons,
 };
