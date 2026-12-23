@@ -8,7 +8,7 @@ Some activities need boots, a hard hat, training or a licence. An organiser coul
 ## Decision
 - **One optional switch** on "Who's needed?": off by default, so a basketball game never meets it. On, the organiser picks from seven needs (boots, gloves, hard hat, eye protection, licence or ticket, training first, adults only), names the licence, and can add their own words.
 - **Stored on the activity** as `safety: Option<Safety>` (`needs` as fixed names, so each reader sees them in their language; `ticket`; `other`). Rules are in `sp_activity::safety`. An activity without safety steps has the bytes it always had.
-- **You have to tick to join.** The drawing's default; the owner hasn't confirmed this one. The tick is one byte at the end of the `Assignments` link's tag. Integrity refuses a role without it when the activity has safety steps, and with it when it has none, so the record shows who ticked and an altered app can't skip it.
+- **You have to tick to join.** The owner confirmed this on 23 December 2026. The tick is one byte at the end of the `Assignments` link's tag. Integrity refuses a role without it when the activity has safety steps, and with it when it has none, so the record shows who ticked and an altered app can't skip it.
 - **Shown to everyone** on the activity, before they decide.
 
 ## Consequences
