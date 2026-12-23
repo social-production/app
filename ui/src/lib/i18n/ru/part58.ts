@@ -26,7 +26,7 @@ export const part58: Record<string, string> = {
     'Для вашей страны руководства пока нет, поэтому показаны США.',
   'Set up a holding body': 'Создать держателя',
   'A non-profit that legally holds things for the network. It never sells them, and members decide how they’re used.':
-    'Некоммерческая организация, которая юридически владеет вещами сети. Она никогда их не продаёт, а как ими пользоваться, решают участники.',
+    'Некоммерческая организация, за которой юридически закреплены вещи сети. Она никогда их не продаёт, а как ими пользоваться, решают участники.',
   Country: 'Страна',
   'Steps in {country}': 'Шаги: {country}',
   'General guidance, not legal advice. Have a lawyer check your constitution.':
@@ -80,11 +80,11 @@ export const part58: Record<string, string> = {
   'Send for a network vote': 'Отправить на голосование сети',
   'Holding bodies': 'Держатели',
   'Everything the network holds. Nothing here is ever sold.':
-    'Всё, чем владеет сеть. Здесь ничего никогда не продаётся.',
+    'Всё, что хранит сеть. Здесь ничего никогда не продаётся.',
   'No holding body covers {place} yet.': 'Для {place} пока нет держателя.',
   'No holding body covers your area yet.': 'Для вашего района пока нет держателя.',
   'The commons and its funds need a non-profit that holds them for the network, so nothing can be added here until one is approved. You can start one: the guide walks you through it.':
-    'Общему достоянию и фондам нужна некоммерческая организация, которая владеет ими для сети, поэтому добавить их можно только после её одобрения. Вы можете создать её: руководство проведёт по шагам.',
+    'Общему достоянию и фондам нужна некоммерческая организация, которая хранит их для сети, поэтому добавить их можно только после её одобрения. Вы можете создать её: руководство проведёт по шагам.',
   'Search the commons': 'Поиск в общем достоянии',
   'Search {n} items': 'Поиск среди предметов: {n}',
   'All types': 'Все типы',

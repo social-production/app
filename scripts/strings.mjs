@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { catalogues, hasText, languageProblems, slotProblems } from './strings/catalogue.mjs';
 import { outsideTexts } from './strings/outside.mjs';
 import { render } from './strings/render.mjs';
-import { WAITING } from './strings/rules.mjs';
+import { SENT_FILLED, WAITING } from './strings/rules.mjs';
 import { scanAll } from './strings/scan.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -88,6 +88,11 @@ function problems(found, page) {
             .filter(Boolean)
             .join(' and '),
       );
+  // Sentences that arrive with their value filled in are found by pattern, from a list.
+  const inApp = new Set(found.texts.map((e) => e.text));
+  for (const e of found.outside)
+    if (/\{\w*\}/.test(e.text) && !inApp.has(e.text) && !SENT_FILLED.includes(e.text))
+      out.push(`${[...e.files][0]}: add "${e.text}" to ui/src/lib/services/serverTexts.ts`);
   out.push(...languageProblems(root));
   if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== page)
     out.push('docs/STRINGS.md is out of date: run node scripts/strings.mjs');

@@ -1,6 +1,39 @@
 import type { Entry } from '../languages.ts';
 
 export const part28: Record<string, Entry> = {
+  'Where people can reach you': 'লোকজন আপনার কাছে যেখানে পৌঁছাতে পারেন',
+  'This computer is a meeting point at {address}.':
+    'এই কম্পিউটার {address} ঠিকানায় একটি মিলনস্থল।',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    'এই কম্পিউটারের {address} ঠিকানায় মিলনস্থল হওয়ার কথা, কিন্তু এটি কাজ করছে না।',
+  'To change the address, turn it off first, then set it up again.':
+    'ঠিকানা বদলাতে আগে এটি বন্ধ করুন, তারপর আবার সেটআপ করুন।',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    'নতুন কেউ অ্যাপ ইনস্টল করলে সেটি একটি মিলনস্থলকে জিজ্ঞাসা করে সবাই কোথায়। এগুলো যত বেশি, নেটওয়ার্ক বন্ধ করা তত কঠিন।',
+  'You’ll need': 'আপনার যা লাগবে',
+  'A computer that stays on and online': 'সব সময় চালু ও অনলাইনে থাকে এমন একটি কম্পিউটার',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    'আপনার ইন্টারনেট রাউটারে একটি সেটিং বদলানো, যার নাম “পোর্ট ফরওয়ার্ডিং”। কীভাবে করবেন তা রাউটারের নির্দেশিকায় আছে।',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    'যাঁরা সংযোগ করেন তাঁরা আপনার বাড়ির ইন্টারনেট ঠিকানা দেখতে পান। সেটি গোপন রাখতে চাইলে এটি চালু করবেন না।',
+  'Your internet address': 'আপনার ইন্টারনেট ঠিকানা',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    'আপনার রাউটারের পাতায় এটি দেখা যায়, প্রায়ই “WAN” বা “public IP” নামে।',
+  'Port number': 'পোর্ট নম্বর',
+  'Use the same number on your router. Most people can leave this.':
+    'রাউটারেও একই নম্বর ব্যবহার করুন। বেশির ভাগ মানুষ এটি যেমন আছে তেমনই রাখতে পারেন।',
+  'Others can reach this computer.': 'অন্যরা এই কম্পিউটারে পৌঁছাতে পারেন।',
+  'Others can’t reach this computer yet.': 'অন্যরা এখনো এই কম্পিউটারে পৌঁছাতে পারেন না।',
+  'Check that port {port} on your router points to this computer, then try again.':
+    'রাউটারের {port} পোর্ট এই কম্পিউটারের দিকে দেওয়া আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।',
+  'Another program on this computer uses port {port}.':
+    'এই কম্পিউটারের অন্য একটি প্রোগ্রাম {port} পোর্ট ব্যবহার করছে।',
+  'Choose another number here and on your router, then try again.':
+    'এখানে ও রাউটারে অন্য একটি নম্বর বাছুন, তারপর আবার চেষ্টা করুন।',
+  'Nobody could test it right now.': 'এই মুহূর্তে কেউ এটি পরীক্ষা করতে পারেনি।',
+  'Try again later, or turn it on without a test.':
+    'পরে আবার চেষ্টা করুন, অথবা পরীক্ষা ছাড়াই চালু করুন।',
+  'Turn off and restart': 'বন্ধ করে রিস্টার্ট করুন',
   'Testing…': 'পরীক্ষা হচ্ছে…',
   'Test again': 'আবার পরীক্ষা করুন',
   'Turn on and restart': 'চালু করে রিস্টার্ট করুন',
@@ -121,4 +154,11 @@ export const part28: Record<string, Entry> = {
   Orange: 'কমলা',
   Pink: 'গোলাপি',
   Teal: 'ফিরোজা',
+  'steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}':
+    'নিয়মিত সক্রিয়তার জন্য {STEADY_ACTIVE_DAYS}টি সক্রিয় দিন দরকার, এখন আছে {days}টি',
+  'steady activity needs a chain at least 30 days old':
+    'নিয়মিত সক্রিয়তার জন্য অ্যাকাউন্টের বয়স অন্তত 30 দিন হতে হবে',
+  add: 'যোগ করতে',
+  remove: 'সরাতে',
+  'linked record': 'যুক্ত রেকর্ড',
 };

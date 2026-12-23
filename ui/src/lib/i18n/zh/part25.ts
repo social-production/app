@@ -61,12 +61,17 @@ export const part25: Record<string, Entry> = {
   'The file is empty': '文件是空的',
   'Use a JPEG, PNG, or WebP photo': '请使用 JPEG、PNG 或 WebP 照片',
   'Videos are not supported yet': '暂不支持视频',
+  'You can attach up to {ATTACHMENTS_MAX} files': '最多可以附加 {ATTACHMENTS_MAX} 个文件',
   'A call lasts at most a day': '一次通话最长一天',
   'A call needs a short id': '通话需要一个简短的编号',
   'Only a completed call has a length': '只有已完成的通话才有时长',
   'Unknown call outcome': '未知的通话结果',
   "Username can't start or end with a space": '用户名首尾不能是空格',
   'Username cannot contain spaces': '用户名不能包含空格',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    '用户名必须为 {HANDLE_MIN}–{HANDLE_MAX} 个字符',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    '用户名必须为 {USERNAME_MIN}–{USERNAME_MAX} 个字符',
   'Propose severing this link.': '提议解除这项关联。',
   'Access Plan': '使用计划',
   'Distribution Plan': '分配计划',
@@ -80,7 +85,12 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     '维护和升级网络的软件：评审拉取请求、合并并发布更新。',
   'Network software': '网络软件',
+  'A reason is at most {REASON_MAX} characters': '理由最多 {REASON_MAX} 个字符',
   'A request names its service': '请求要写明是哪项服务',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    '请求需要标题，最多 {TITLE_MAX} 个字符',
+  'A request needs details of at most {BODY_MAX} characters':
+    '请求需要详细说明，最多 {BODY_MAX} 个字符',
   'Only a decline has a reason': '只有拒绝时才有理由',
   'The finish time must be after the start time': '结束时间必须晚于开始时间',
   'Unknown request status': '未知的请求状态',
@@ -98,6 +108,7 @@ export const part25: Record<string, Entry> = {
   'Vote needed': '需要投票',
   'Calls are only in direct chats.': '只有私信聊天才能通话。',
   'That is not part of a file.': '这不属于任何文件。',
+  'A chat has at most {MEMBERS_MAX} people.': '一个聊天最多 {MEMBERS_MAX} 人。',
   'A direct chat is between two people.': '私信聊天只在两个人之间进行。',
   'A group needs at least one manager.': '群组至少需要一位管理者。',
   'Creator cannot remove self': '创建者不能移除自己',
@@ -123,6 +134,7 @@ export const part25: Record<string, Entry> = {
     '你加入这个聊天的邀请还没有到达。请稍后再试。',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     '你的管理者身份还没有到达。请稍后再试。',
+  'You can pin at most {PINS_MAX} messages': '最多可以置顶 {PINS_MAX} 条消息',
   'Not eligible to vote on this report': '你没有资格对这个举报投票',
   'This is already being reviewed. Vote on that report instead.':
     '这已经在审查中。请改为对那个举报投票。',
@@ -136,13 +148,4 @@ export const part25: Record<string, Entry> = {
   'Only the requester can cancel this request': '只有请求者才能取消这个请求',
   'Service request not found': '找不到服务请求',
   'This request has already been settled.': '这个请求已经处理完毕。',
-  'A timed request has a start and a finish': '有时间的请求需要开始和结束时间',
-  "Only the body's purchasers hold its payment key.": '只有该机构的采购员持有它的支付密钥。',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    '请粘贴 Stripe 的受限密钥：以 rk_live_ 或 rk_test_ 开头。',
-  "Only the body's purchasers open its project.": '只有该机构的采购员才能开启它的项目。',
-  "That holding body isn't listed (yet).": '那个持有机构（还）没有列出。',
-  "The body's project opens once the network approves it.": '网络批准后，该机构的项目才会开启。',
-  "This body's project is already open.": '该机构的项目已经开启。',
-  'Board candidate/member not found': '找不到管理员或候选人',
 };

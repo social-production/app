@@ -1,6 +1,18 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'A timed request has a start and a finish': 'Una solicitud con hora tiene inicio y fin',
+  "Only the body's purchasers hold its payment key.":
+    'Solo los responsables de compras de la entidad tienen su clave de pagos.',
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    'Pega una clave restringida de Stripe: empieza por rk_live_ o rk_test_.',
+  "Only the body's purchasers open its project.":
+    'Solo los responsables de compras de la entidad abren su proyecto.',
+  "That holding body isn't listed (yet).": 'Esa entidad titular no está en la lista (todavía).',
+  "The body's project opens once the network approves it.":
+    'El proyecto de la entidad se abre cuando la red la aprueba.',
+  "This body's project is already open.": 'El proyecto de esta entidad ya está abierto.',
+  'Board candidate/member not found': 'No se encontró esa candidatura o ese miembro',
   'Volunteering as a moderator': 'Ofrecerse para moderar',
   'Voting on moderators': 'Votar sobre la moderación',
   "You can't vote on yourself.": 'No puedes votar sobre ti.',
@@ -24,7 +36,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': 'Solo se pueden eliminar publicaciones e hilos.',
   "That isn't listed.": 'Eso no está en la lista.',
   "That project isn't listed.": 'Ese proyecto no está en la lista.',
+  'There is no privacy switch called {}.': 'No existe ningún ajuste de privacidad llamado {}.',
   'Founding seat': 'Puesto fundador',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    'Todavía no: {e}. O pide a {VOUCHES_FOR_FULL} miembros plenos que te avalen.',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     'Se concluyó que alguien a quien avalaste es un bot, así que no puedes avalar durante 30 días.',
   'You already have full standing.': 'Ya eres miembro pleno.',
@@ -87,6 +102,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': 'Ese mensaje se eliminó.',
   'Too many comments at once.': 'Demasiados comentarios a la vez.',
   'A title is 1–200 characters.': 'Un título tiene de 1 a 200 caracteres.',
+  'Add up to {PHOTOS_MAX} photos.': 'Añade hasta {PHOTOS_MAX} fotos.',
   'Only its author can change this.': 'Solo puede cambiarlo quien lo creó.',
   'This already has its photos.': 'Esto ya tiene sus fotos.',
   'Only full members vote on reports.': 'Solo los miembros plenos votan las denuncias.',
@@ -104,6 +120,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': 'Este no tiene lista: coge lo que necesites.',
   "You're already on the list.": 'Ya estás en la lista.',
   "Nothing's left at this hand-out.": 'No queda nada en este reparto.',
+  'Only {l} left for them.': 'Solo quedan {l} para esta persona.',
   'People are ticked off while the hand-out is under way.':
     'Se marca a la gente mientras el reparto está en marcha.',
   "They said they didn't get one. Talk it through; they can tick themselves.":
@@ -133,6 +150,7 @@ export const part26: Record<string, Entry> = {
     'Añade un motivo antes de enviar esta vuelta atrás.',
   'An approved plan is required before advancing this project phase.':
     'Hace falta un plan aprobado antes de avanzar de fase.',
+  'It has already moved: it is in {} now.': 'Ya ha avanzado: ahora está en {}.',
   "Organizer-controlled events can't return to Proposal.":
     'Los eventos controlados por la organización no pueden volver a Propuesta.',
   'Planning opens once support is above 66% of all signals.':
@@ -165,23 +183,4 @@ export const part26: Record<string, Entry> = {
   'Only a delivery to this project arrives.': 'Solo llega una entrega a este proyecto.',
   'Pick one of the ways the distribution plan allows.':
     'Elige una de las formas que permite el plan de distribución.',
-  "Pick one of the ways this project's plan allows.":
-    'Elige una de las formas que permite el plan de este proyecto.',
-  "Only the receiver disputes someone else's tick.":
-    'Solo quien recibe puede impugnar la marca de otra persona.',
-  'Only whoever took a role at this hand-out disputes it.':
-    'Solo puede impugnarlo quien tomó un rol en este reparto.',
-  'Only whoever took a role at this hand-out takes things back.':
-    'Solo recoge cosas de vuelta quien tomó un rol en este reparto.',
-  'Only whoever took a role at this hand-out ticks people off.':
-    'Solo marca a la gente quien tomó un rol en este reparto.',
-  'That tick is gone.': 'Esa marca ya no está.',
-  'Undo your own tick instead.': 'Deshaz tu propia marca.',
-  'Importance is between 1 and 10.': 'La importancia va de 1 a 10.',
-  'Join the project to add values.': 'Únete al proyecto para añadir valores.',
-  'Join the project to rate its values.': 'Únete al proyecto para valorar sus valores.',
-  "Organizer-controlled events don't use proposal values.":
-    'Los eventos controlados por la organización no usan valores de propuesta.',
-  'That value is already listed.': 'Ese valor ya está en la lista.',
-  "This value hasn't reached your node yet.": 'Este valor aún no ha llegado a tu nodo.',
 };

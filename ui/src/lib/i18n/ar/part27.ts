@@ -1,6 +1,26 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  'Only whoever took a role at this hand-out disputes it.':
+    'لا يعترض عليه إلا من تولى دورًا في جلسة التوزيع هذه.',
+  'Only whoever took a role at this hand-out takes things back.':
+    'لا يسترد الأغراض إلا من تولى دورًا في جلسة التوزيع هذه.',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'لا يسجل استلام الأشخاص إلا من تولى دورًا في جلسة التوزيع هذه.',
+  'That tick is gone.': 'لم يعد تسجيل الاستلام هذا موجودًا.',
+  'Undo your own tick instead.': 'يمكنك التراجع عن تسجيلك بدلًا من ذلك.',
+  'A value is at most {LABEL_MAX} characters.': 'الحد الأقصى لأحرف القيمة: {LABEL_MAX}.',
+  'Importance is between 1 and 10.': 'تكون الأهمية بين 1 و10.',
+  'Join the project to add values.': 'يلزم الانضمام إلى المشروع لإضافة قيم.',
+  'Join the project to rate its values.': 'يلزم الانضمام إلى المشروع لتقييم قيمه.',
+  "Organizer-controlled events don't use proposal values.":
+    'لا تستخدم الفعاليات التي يديرها المنظمون قيم المقترح.',
+  'That value is already listed.': 'هذه القيمة مدرجة بالفعل.',
+  "This value hasn't reached your node yet.": 'لم تصل هذه القيمة إلى عقدتك بعد.',
+  'Values can only be added during the proposal phase.':
+    'لا يمكن إضافة القيم إلا في مرحلة المقترح.',
+  'Values can only be voted on during the proposal phase.':
+    'لا يمكن التصويت على القيم إلا في مرحلة المقترح.',
   'Write the value first.': 'يلزم كتابة القيمة أولًا.',
   "A community review found this account is a bot, so it can't vote or propose.":
     'وجدت مراجعة المجتمع أن هذا الحساب بوت، لذا لا يمكنه التصويت أو الاقتراح.',
@@ -19,12 +39,14 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'أُغلق هذا التصويت.',
   "Threads and posts don't take proposals.": 'لا تقبل النقاشات والمنشورات مقترحات.',
   "You've already voted on this.": 'سبق أن صوّتّ على هذا.',
+  'At most {MAX_SPACES} spaces at a time.': 'الحد الأقصى للمساحات في المرة الواحدة: {MAX_SPACES}.',
   'Only organizers can invite people to a private event.':
     'لا يستطيع دعوة الناس إلى فعالية خاصة إلا المنظمون.',
   "Organizer-controlled events don't use proposal signals.":
     'لا تستخدم الفعاليات التي يديرها المنظمون إشارات المقترح.',
   "Cannot revoke the event creator's organizer authority.":
     'لا يمكن سحب صلاحيات المنظم من منشئ الفعالية.',
+  'Only organizers can {what} organizers.': '{what} المنظِّمين متاحة للمنظِّمين فقط.',
   'Only private events have co-organizers.': 'لا منظمين مشاركين إلا في الفعاليات الخاصة.',
   'The creator is already an organizer.': 'المنشئ منظم بالفعل.',
   "That isn't a project.": 'هذا ليس مشروعًا.',
@@ -41,6 +63,9 @@ export const part27: Record<string, Entry> = {
     'يجب أن يكون العنوان على شكل ⁦http://203.0.113.5:8787⁩ أو ⁦https://boot.example.org⁩',
   "Use the address other people reach, not this computer's own.":
     'يلزم استخدام العنوان الذي يصل إليه الآخرون، لا عنوان هذا الحاسوب الداخلي.',
+  "Stripe can't be reached: {e}": 'تعذّر الاتصال بـ Stripe: {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'رفضت Stripe المفتاح ({}). يحتاج المفتاح إلى إذن قراءة Checkout Sessions.',
   "This build doesn't update itself.": 'هذه النسخة لا تحدّث نفسها.',
   "Update the app from your phone's app store.": 'يمكن تحديث التطبيق من متجر التطبيقات في هاتفك.',
   'Accepting requests': 'يستقبل الطلبات',
@@ -51,6 +76,7 @@ export const part27: Record<string, Entry> = {
     'لا يوجد حساب بهذه العبارة على هذا الموقع. يُرجى التحقق من الكلمات، أو استخدام «استعادة».',
   'No account with this recovery phrase on this network.':
     'لا يوجد حساب بعبارة الاسترداد هذه على هذه الشبكة.',
+  'Sign-in failed: {e}': 'تعذّر تسجيل الدخول: {e}',
   'The sign-up check expired. Please try again.':
     'انتهت صلاحية التحقق لإنشاء الحساب. يُرجى إعادة المحاولة.',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
@@ -69,11 +95,13 @@ export const part27: Record<string, Entry> = {
     'لا يمكن استعادة هذا الحساب: لدى الشبكة دليل على أنه استُخدم على جهازين في الوقت نفسه.',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'لا يزال سجل حسابك في طريقه من الشبكة. يُرجى إعادة المحاولة بعد دقيقة.',
+  'Passkey not accepted: {e}': 'لم يُقبل مفتاح المرور: {e}',
   'Sign in to continue.': 'للمتابعة، يلزم تسجيل الدخول.',
   "This project isn't on this node yet.": 'هذا المشروع ليس على هذه العقدة بعد.',
   'Too many reads from this address today. Sign in to keep going.':
     'عمليات قراءة كثيرة جدًا من هذا العنوان اليوم. يلزم تسجيل الدخول للمتابعة.',
   "The signature doesn't match this account.": 'التوقيع لا يطابق هذا الحساب.',
+  'This account moved to the desktop app. {how}': 'انتقل هذا الحساب إلى تطبيق الحاسوب. {how}',
   "This computer's clock is too far off. Check the date and time.":
     'ساعة هذا الحاسوب بعيدة جدًا عن الوقت الصحيح. يُرجى التحقق من التاريخ والوقت.',
   'Too many requests from this network today.': 'طلبات كثيرة جدًا من هذه الشبكة اليوم.',
@@ -163,37 +191,4 @@ export const part27: Record<string, Entry> = {
     'يخبر الهاتف بأن شيئًا جديدًا وصل بينما تطبيقه مغلق. ولا يظهر لك أبدًا ما هو. يصوّت الأعضاء على من يمكنه فعل ذلك.',
   'Paste your key': 'لصق مفتاحك',
   'Offer this computer': 'عرض هذا الحاسوب',
-  'Where people can reach you': 'حيث يمكن للناس الوصول إليك',
-  'This computer is a meeting point at {address}.':
-    'هذا الحاسوب نقطة التقاء على العنوان {address}.',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'يُفترض أن يكون هذا الحاسوب نقطة التقاء على العنوان {address}، لكنه لا يعمل كذلك.',
-  'To change the address, turn it off first, then set it up again.':
-    'لتغيير العنوان، يلزم إيقافها أولًا ثم إعدادها من جديد.',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'عندما يثبّت شخص جديد التطبيق، يسأل التطبيق نقطة التقاء عن مكان الجميع. وكلما زاد عددها، صعب إيقاف الشبكة.',
-  'You’ll need': 'ما يلزمك',
-  'A computer that stays on and online': 'حاسوب يبقى قيد التشغيل ومتصلًا بالإنترنت',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'تغيير إعداد واحد في جهاز الراوتر، يسمى «توجيه المنافذ» (port forwarding). ويوضح دليل الراوتر كيفية ذلك.',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'يستطيع من يتصلون رؤية عنوان الإنترنت الخاص بمنزلك. إذا كان إبقاؤه خاصًا أفضل لك، فيجب عدم تفعيل هذا.',
-  'Your internet address': 'عنوان الإنترنت الخاص بك',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'تعرضه صفحة جهاز الراوتر، وغالبًا باسم «WAN» أو «public IP».',
-  'Port number': 'رقم المنفذ',
-  'Use the same number on your router. Most people can leave this.':
-    'يجب استخدام الرقم نفسه في جهاز الراوتر. يمكن لمعظم الناس ترك هذا كما هو.',
-  'Others can reach this computer.': 'يستطيع الآخرون الوصول إلى هذا الحاسوب.',
-  'Others can’t reach this computer yet.': 'لا يستطيع الآخرون الوصول إلى هذا الحاسوب بعد.',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'يُرجى التحقق من أن المنفذ {port} في جهاز الراوتر موجَّه إلى هذا الحاسوب، ثم إعادة المحاولة.',
-  'Another program on this computer uses port {port}.':
-    'يستخدم برنامج آخر على هذا الحاسوب المنفذ {port}.',
-  'Choose another number here and on your router, then try again.':
-    'يُرجى اختيار رقم آخر هنا وفي جهاز الراوتر، ثم إعادة المحاولة.',
-  'Nobody could test it right now.': 'لم يتمكن أحد من اختباره الآن.',
-  'Try again later, or turn it on without a test.':
-    'يمكن إعادة المحاولة لاحقًا، أو التفعيل من دون اختبار.',
-  'Turn off and restart': 'إيقاف وإعادة التشغيل',
 };

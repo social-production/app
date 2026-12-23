@@ -1,6 +1,38 @@
 import type { Entry } from '../languages.ts';
 
 export const part28: Record<string, Entry> = {
+  'Where people can reach you': 'Tempat orang bisa menjangkaumu',
+  'This computer is a meeting point at {address}.': 'Komputer ini jadi titik temu di {address}.',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    'Komputer ini seharusnya jadi titik temu di {address}, tapi tidak berfungsi.',
+  'To change the address, turn it off first, then set it up again.':
+    'Untuk mengubah alamatnya, matikan dulu, lalu atur lagi.',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    'Saat orang baru memasang aplikasi, aplikasinya bertanya ke titik temu di mana semua orang berada. Makin banyak titik temu, makin sulit jaringan ini dimatikan.',
+  'You’ll need': 'Yang kamu butuhkan',
+  'A computer that stays on and online': 'Komputer yang tetap menyala dan online',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    'Mengubah satu pengaturan di router internetmu, yang disebut “port forwarding”. Panduan router-mu menunjukkan caranya.',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    'Orang yang terhubung bisa melihat alamat internet rumahmu. Kalau kamu ingin merahasiakannya, jangan aktifkan ini.',
+  'Your internet address': 'Alamat internetmu',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    'Halaman router-mu menampilkannya, sering tertulis “WAN” atau “public IP”.',
+  'Port number': 'Nomor port',
+  'Use the same number on your router. Most people can leave this.':
+    'Pakai nomor yang sama di router-mu. Kebanyakan orang tidak perlu mengubahnya.',
+  'Others can reach this computer.': 'Orang lain bisa menjangkau komputer ini.',
+  'Others can’t reach this computer yet.': 'Orang lain belum bisa menjangkau komputer ini.',
+  'Check that port {port} on your router points to this computer, then try again.':
+    'Pastikan port {port} di router-mu mengarah ke komputer ini, lalu coba lagi.',
+  'Another program on this computer uses port {port}.':
+    'Program lain di komputer ini memakai port {port}.',
+  'Choose another number here and on your router, then try again.':
+    'Pilih nomor lain di sini dan di router-mu, lalu coba lagi.',
+  'Nobody could test it right now.': 'Saat ini tidak ada yang bisa mengujinya.',
+  'Try again later, or turn it on without a test.':
+    'Coba lagi nanti, atau aktifkan tanpa uji coba.',
+  'Turn off and restart': 'Matikan dan mulai ulang',
   'Testing…': 'Menguji…',
   'Test again': 'Uji lagi',
   'Turn on and restart': 'Aktifkan dan mulai ulang',
@@ -122,4 +154,11 @@ export const part28: Record<string, Entry> = {
   Orange: 'Oranye',
   Pink: 'Merah muda',
   Teal: 'Toska',
+  'steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}':
+    'aktivitas rutin butuh {STEADY_ACTIVE_DAYS} hari aktif, baru ada {days}',
+  'steady activity needs a chain at least 30 days old':
+    'aktivitas rutin butuh akun yang berumur minimal 30 hari',
+  add: 'menambahkan',
+  remove: 'menghapus',
+  'linked record': 'catatan tertaut',
 };

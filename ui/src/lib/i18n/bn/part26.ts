@@ -1,6 +1,16 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    'Stripe থেকে একটি সীমিত চাবি পেস্ট করুন: এটি rk_live_ বা rk_test_ দিয়ে শুরু হয়।',
+  "Only the body's purchasers open its project.": 'সংস্থার প্রকল্প শুধু এর ক্রয়কারীরাই খোলেন।',
+  "That holding body isn't listed (yet).": 'ওই ধারক সংস্থা (এখনো) তালিকায় নেই।',
+  "The body's project opens once the network approves it.":
+    'নেটওয়ার্ক অনুমোদন করলে সংস্থার প্রকল্প খোলে।',
+  "This body's project is already open.": 'এই সংস্থার প্রকল্প আগে থেকেই খোলা আছে।',
+  'Board candidate/member not found': 'বোর্ডের প্রার্থী/সদস্য পাওয়া যায়নি',
+  'Volunteering as a moderator': 'মডারেটর হতে এগিয়ে আসা',
+  'Voting on moderators': 'মডারেটরদের নিয়ে ভোট দেওয়া',
   "You can't vote on yourself.": 'আপনি নিজেকে ভোট দিতে পারেন না।',
   'A community review found this account is a bot, so it is read-only.':
     'কমিউনিটির পর্যালোচনায় এই অ্যাকাউন্ট বট বলে জানা গেছে, তাই এটি শুধু পড়তে পারে।',
@@ -22,7 +32,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': 'শুধু পোস্ট ও আলোচনা মোছা যায়।',
   "That isn't listed.": 'এটি তালিকায় নেই।',
   "That project isn't listed.": 'প্রকল্পটি তালিকায় নেই।',
+  'There is no privacy switch called {}.': '{} নামে কোনো গোপনীয়তার সুইচ নেই।',
   'Founding seat': 'প্রতিষ্ঠাকালীন আসন',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    'এখনো নয়: {e}। অথবা {VOUCHES_FOR_FULL} জন পূর্ণ সদস্যকে আস্থা জানাতে বলুন।',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     'আপনি যাঁর প্রতি আস্থা জানিয়েছিলেন তাঁদের একজন বট বলে জানা গেছে, তাই আপনি 30 দিন আস্থা জানাতে পারবেন না।',
   'You already have full standing.': 'আপনি আগে থেকেই পূর্ণ সদস্য।',
@@ -82,6 +95,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': 'বার্তাটি মুছে ফেলা হয়েছে।',
   'Too many comments at once.': 'একসঙ্গে অনেক বেশি মন্তব্য।',
   'A title is 1–200 characters.': 'শিরোনাম 1–200 অক্ষরের হয়।',
+  'Add up to {PHOTOS_MAX} photos.': 'সর্বোচ্চ {PHOTOS_MAX}টি ছবি যোগ করুন।',
   'Only its author can change this.': 'শুধু এর লেখক এটি বদলাতে পারেন।',
   'This already has its photos.': 'এতে আগে থেকেই ছবি আছে।',
   'Only full members vote on reports.': 'রিপোর্টে শুধু পূর্ণ সদস্যরা ভোট দেন।',
@@ -99,6 +113,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': 'এটির কোনো তালিকা নেই: যা দরকার নিন।',
   "You're already on the list.": 'আপনি আগে থেকেই তালিকায় আছেন।',
   "Nothing's left at this hand-out.": 'এই বিলিতে আর কিছু বাকি নেই।',
+  'Only {l} left for them.': 'এই ব্যক্তির জন্য শুধু {l} বাকি আছে।',
   'People are ticked off while the hand-out is under way.':
     'বিলি চলার সময়েই লোকজনের নামে টিক দেওয়া হয়।',
   "They said they didn't get one. Talk it through; they can tick themselves.":
@@ -126,6 +141,7 @@ export const part26: Record<string, Entry> = {
     'ফেরার এই অনুরোধ জমা দেওয়ার আগে একটি কারণ যোগ করুন।',
   'An approved plan is required before advancing this project phase.':
     'প্রকল্পের এই ধাপ এগোনোর আগে একটি অনুমোদিত পরিকল্পনা দরকার।',
+  'It has already moved: it is in {} now.': 'এটি আগেই এগিয়ে গেছে: এখন আছে এখানে: {}।',
   "Organizer-controlled events can't return to Proposal.":
     'আয়োজক-পরিচালিত অনুষ্ঠান প্রস্তাব ধাপে ফিরতে পারে না।',
   'Planning opens once support is above 66% of all signals.':
@@ -163,23 +179,4 @@ export const part26: Record<string, Entry> = {
     'এই প্রকল্পের পরিকল্পনায় যে উপায়গুলো আছে তার একটি বাছুন।',
   "Only the receiver disputes someone else's tick.":
     'অন্যের দেওয়া টিক নিয়ে শুধু যাঁর নামে টিক তিনিই আপত্তি জানাতে পারেন।',
-  'Only whoever took a role at this hand-out disputes it.':
-    'শুধু যিনি এই বিলিতে ভূমিকা নিয়েছেন তিনিই এতে আপত্তি জানাতে পারেন।',
-  'Only whoever took a role at this hand-out takes things back.':
-    'শুধু যিনি এই বিলিতে ভূমিকা নিয়েছেন তিনিই জিনিস ফেরত নেন।',
-  'Only whoever took a role at this hand-out ticks people off.':
-    'শুধু যিনি এই বিলিতে ভূমিকা নিয়েছেন তিনিই লোকজনের নামে টিক দেন।',
-  'That tick is gone.': 'টিকটি আর নেই।',
-  'Undo your own tick instead.': 'তার বদলে নিজের টিক সরান।',
-  'Importance is between 1 and 10.': 'গুরুত্ব 1 থেকে 10-এর মধ্যে হয়।',
-  'Join the project to add values.': 'মূল্যবোধ যোগ করতে প্রকল্পে যোগ দিন।',
-  'Join the project to rate its values.': 'এর মূল্যবোধের রেটিং দিতে প্রকল্পে যোগ দিন।',
-  "Organizer-controlled events don't use proposal values.":
-    'আয়োজক-পরিচালিত অনুষ্ঠানে প্রস্তাবের মূল্যবোধ ব্যবহার হয় না।',
-  'That value is already listed.': 'মূল্যবোধটি আগে থেকেই তালিকায় আছে।',
-  "This value hasn't reached your node yet.": 'এই মূল্যবোধ এখনো আপনার নোডে পৌঁছায়নি।',
-  'Values can only be added during the proposal phase.':
-    'মূল্যবোধ শুধু প্রস্তাব ধাপে যোগ করা যায়।',
-  'Values can only be voted on during the proposal phase.':
-    'মূল্যবোধ নিয়ে শুধু প্রস্তাব ধাপে ভোট দেওয়া যায়।',
 };

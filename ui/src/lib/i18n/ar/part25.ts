@@ -67,12 +67,17 @@ export const part25: Record<string, Entry> = {
   'The file is empty': 'الملف فارغ',
   'Use a JPEG, PNG, or WebP photo': 'يجب أن تكون الصورة بصيغة JPEG أو PNG أو WebP',
   'Videos are not supported yet': 'الفيديو غير مدعوم بعد',
+  'You can attach up to {ATTACHMENTS_MAX} files': 'الحد الأقصى للملفات المرفقة: {ATTACHMENTS_MAX}',
   'A call lasts at most a day': 'لا تتجاوز مدة المكالمة يومًا واحدًا',
   'A call needs a short id': 'تحتاج المكالمة إلى معرّف قصير',
   'Only a completed call has a length': 'لا مدة إلا للمكالمة المكتملة',
   'Unknown call outcome': 'نتيجة مكالمة غير معروفة',
   "Username can't start or end with a space": 'لا يمكن أن يبدأ اسم المستخدم أو ينتهي بمسافة',
   'Username cannot contain spaces': 'لا يمكن أن يحتوي اسم المستخدم على مسافات',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    'يجب أن يكون عدد أحرف اسم المستخدم بين {HANDLE_MIN} و {HANDLE_MAX}',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    'يجب أن يكون عدد أحرف اسم المستخدم بين {USERNAME_MIN} و {USERNAME_MAX}',
   'Propose severing this link.': 'اقتراح قطع هذا الرابط.',
   'Access Plan': 'خطة الإتاحة',
   'Distribution Plan': 'خطة التوزيع',
@@ -86,7 +91,12 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     'صيانة برمجيات الشبكة وتطويرها: مراجعة طلبات السحب ودمجها ونشر التحديثات.',
   'Network software': 'برمجيات الشبكة',
+  'A reason is at most {REASON_MAX} characters': 'الحد الأقصى لأحرف السبب: {REASON_MAX}',
   'A request names its service': 'يجب أن يحدد الطلب خدمته',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    'يحتاج الطلب إلى عنوان، والحد الأقصى لأحرفه: {TITLE_MAX}',
+  'A request needs details of at most {BODY_MAX} characters':
+    'يحتاج الطلب إلى تفاصيل، والحد الأقصى لأحرفها: {BODY_MAX}',
   'Only a decline has a reason': 'لا سبب إلا للرفض',
   'The finish time must be after the start time': 'يجب أن يكون وقت النهاية بعد وقت البداية',
   'Unknown request status': 'حالة طلب غير معروفة',
@@ -104,6 +114,7 @@ export const part25: Record<string, Entry> = {
   'Vote needed': 'يلزم تصويت',
   'Calls are only in direct chats.': 'المكالمات في الدردشات المباشرة فقط.',
   'That is not part of a file.': 'هذا ليس جزءًا من ملف.',
+  'A chat has at most {MEMBERS_MAX} people.': 'الحد الأقصى للأشخاص في الدردشة: {MEMBERS_MAX}.',
   'A direct chat is between two people.': 'الدردشة المباشرة بين شخصين.',
   'A group needs at least one manager.': 'تحتاج المجموعة إلى مدير واحد على الأقل.',
   'Creator cannot remove self': 'لا يمكن للمنشئ إزالة نفسه',
@@ -130,6 +141,7 @@ export const part25: Record<string, Entry> = {
     'لم تصل دعوتك إلى هذه الدردشة بعد. يُرجى إعادة المحاولة بعد قليل.',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     'لم يصل دورك كمدير بعد. يُرجى إعادة المحاولة بعد قليل.',
+  'You can pin at most {PINS_MAX} messages': 'الحد الأقصى للرسائل المثبتة: {PINS_MAX}',
   'Not eligible to vote on this report': 'لا يحق لك التصويت على هذا البلاغ',
   'This is already being reviewed. Vote on that report instead.':
     'هذا قيد المراجعة بالفعل. يمكن التصويت على ذلك البلاغ بدلًا من ذلك.',
@@ -149,14 +161,4 @@ export const part25: Record<string, Entry> = {
   'A timed request has a start and a finish': 'للطلب المحدد بوقت بداية ونهاية',
   "Only the body's purchasers hold its payment key.":
     'لا يحمل مفتاح الدفع إلا مسؤولو الشراء في الجهة.',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'يُلصق هنا مفتاح مقيَّد من Stripe: يبدأ بـ ⁦rk_live_⁩ أو ⁦rk_test_⁩.',
-  "Only the body's purchasers open its project.": 'لا يفتح مشروع الجهة إلا مسؤولو الشراء فيها.',
-  "That holding body isn't listed (yet).": 'هذه الجهة الحائزة غير مدرجة (بعد).',
-  "The body's project opens once the network approves it.":
-    'يُفتح مشروع الجهة بعد موافقة الشبكة عليها.',
-  "This body's project is already open.": 'مشروع هذه الجهة مفتوح بالفعل.',
-  'Board candidate/member not found': 'لم يُعثر على المرشح أو المشرف',
-  'Volunteering as a moderator': 'التطوع للإشراف',
-  'Voting on moderators': 'التصويت على المشرفين',
 };

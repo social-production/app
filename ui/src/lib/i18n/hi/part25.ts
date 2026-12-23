@@ -68,12 +68,17 @@ export const part25: Record<string, Entry> = {
   'The file is empty': 'फ़ाइल खाली है',
   'Use a JPEG, PNG, or WebP photo': 'JPEG, PNG या WebP फ़ोटो चुनें',
   'Videos are not supported yet': 'वीडियो अभी नहीं भेजे जा सकते',
+  'You can attach up to {ATTACHMENTS_MAX} files': 'आप {ATTACHMENTS_MAX} तक फ़ाइलें जोड़ सकते हैं',
   'A call lasts at most a day': 'एक कॉल ज़्यादा से ज़्यादा एक दिन की हो सकती है',
   'A call needs a short id': 'कॉल के लिए एक छोटी ID चाहिए',
   'Only a completed call has a length': 'सिर्फ़ पूरी हुई कॉल की अवधि होती है',
   'Unknown call outcome': 'कॉल का अज्ञात नतीजा',
   "Username can't start or end with a space": 'यूज़रनेम स्पेस से शुरू या खत्म नहीं हो सकता',
   'Username cannot contain spaces': 'यूज़रनेम में स्पेस नहीं हो सकता',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    'यूज़रनेम {HANDLE_MIN}–{HANDLE_MAX} अक्षरों का होना चाहिए',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    'यूज़रनेम {USERNAME_MIN}–{USERNAME_MAX} अक्षरों का होना चाहिए',
   'Propose severing this link.': 'इस लिंक को हटाने का प्रस्ताव दें।',
   'Access Plan': 'पहुँच योजना',
   'Distribution Plan': 'वितरण योजना',
@@ -89,7 +94,13 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     'नेटवर्क के सॉफ़्टवेयर का रखरखाव और सुधार करें: पुल रिक्वेस्ट जाँचें, उन्हें मर्ज करें और अपडेट प्रकाशित करें।',
   'Network software': 'नेटवर्क सॉफ़्टवेयर',
+  'A reason is at most {REASON_MAX} characters':
+    'वजह ज़्यादा से ज़्यादा {REASON_MAX} अक्षरों की हो सकती है',
   'A request names its service': 'अनुरोध में उसकी सेवा का नाम होना चाहिए',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    'अनुरोध के लिए शीर्षक चाहिए, ज़्यादा से ज़्यादा {TITLE_MAX} अक्षर',
+  'A request needs details of at most {BODY_MAX} characters':
+    'अनुरोध के लिए विवरण चाहिए, ज़्यादा से ज़्यादा {BODY_MAX} अक्षर',
   'Only a decline has a reason': 'वजह सिर्फ़ अस्वीकार करने पर होती है',
   'The finish time must be after the start time': 'खत्म होने का समय शुरू के समय के बाद होना चाहिए',
   'Unknown request status': 'अनुरोध की अज्ञात स्थिति',
@@ -108,6 +119,8 @@ export const part25: Record<string, Entry> = {
   'Vote needed': 'वोट चाहिए',
   'Calls are only in direct chats.': 'कॉल सिर्फ़ सीधी चैट में होती है।',
   'That is not part of a file.': 'वह किसी फ़ाइल का हिस्सा नहीं है।',
+  'A chat has at most {MEMBERS_MAX} people.':
+    'एक चैट में ज़्यादा से ज़्यादा {MEMBERS_MAX} लोग हो सकते हैं।',
   'A direct chat is between two people.': 'सीधी चैट दो लोगों के बीच होती है।',
   'A group needs at least one manager.': 'ग्रुप में कम से कम एक मैनेजर होना चाहिए।',
   'Creator cannot remove self': 'ग्रुप बनाने वाला व्यक्ति खुद को नहीं हटा सकता',
@@ -134,6 +147,8 @@ export const part25: Record<string, Entry> = {
     'इस चैट का आपका आमंत्रण अभी नहीं पहुँचा है। थोड़ी देर में फिर कोशिश करें।',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     'आपकी मैनेजर की भूमिका अभी नहीं पहुँची है। थोड़ी देर में फिर कोशिश करें।',
+  'You can pin at most {PINS_MAX} messages':
+    'आप ज़्यादा से ज़्यादा {PINS_MAX} मैसेज पिन कर सकते हैं',
   'Not eligible to vote on this report': 'आपको इस रिपोर्ट पर वोट देने का अधिकार नहीं है',
   'This is already being reviewed. Vote on that report instead.':
     'इसकी जाँच पहले से चल रही है। इसके बजाय उसी रिपोर्ट पर वोट दें।',
@@ -155,15 +170,4 @@ export const part25: Record<string, Entry> = {
     'समय वाले अनुरोध में शुरू और खत्म होने का समय होता है',
   "Only the body's purchasers hold its payment key.":
     'संस्था की भुगतान कुंजी सिर्फ़ उसके खरीदारों के पास होती है।',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'Stripe की एक सीमित कुंजी पेस्ट करें: वह rk_live_ या rk_test_ से शुरू होती है।',
-  "Only the body's purchasers open its project.":
-    'संस्था का प्रोजेक्ट सिर्फ़ उसके खरीदार खोलते हैं।',
-  "That holding body isn't listed (yet).": 'वह धारक संस्था सूची में (अभी) नहीं है।',
-  "The body's project opens once the network approves it.":
-    'संस्था का प्रोजेक्ट नेटवर्क की मंज़ूरी के बाद खुलता है।',
-  "This body's project is already open.": 'इस संस्था का प्रोजेक्ट पहले से खुला है।',
-  'Board candidate/member not found': 'बोर्ड का उम्मीदवार/सदस्य नहीं मिला',
-  'Volunteering as a moderator': 'मॉडरेटर बनने के लिए आगे आना',
-  'Voting on moderators': 'मॉडरेटर पर वोट देना',
 };

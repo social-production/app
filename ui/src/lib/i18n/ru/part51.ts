@@ -23,7 +23,6 @@ export const part51: Record<string, string> = {
     'Как дела у сети и что хранит это устройство.',
   'Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network.':
     'Его ключи и ваши чаты хранит владелец seed-узла. Перейдите в приложение, чтобы хранить их на своём телефоне или компьютере и помогать держать сеть.',
-  Light: 'Лёгкий',
   'Light desktops': 'Лёгкие компьютеры',
   'Light: only your own data. This desktop asks other nodes for the rest.':
     'Лёгкий: только ваши данные. Остальное этот компьютер спрашивает у других узлов.',
