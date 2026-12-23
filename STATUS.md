@@ -8,17 +8,19 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (23 Dec 2026, ~11:30 am Melbourne, overnight cloud session): the approved screens
+## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
 | Item | Where | State |
 | --- | --- | --- |
 | Shorter donate line, rounded desktop icon | #581 | Live, checked signed out at 390 px, light and dark |
 | "Still loading" after a restart, pinch-zoom, holding body wording | #583 | Live; the note was seen during the real restart (4:06 am Melbourne) |
-| Helping the Network (ADR 0168) | #586 | Green, **not merged**: auto mode refused it at 5:45 am and the owner has been asked. Merge it first |
-| Every chat scrolls to its first message (ADR 0171) | #590, coordinator-only, no reset | Green, **not merged**: auto mode refused it at ~11:17 am and the owner has been asked. Merge second |
-| Save a copy of the whole chat, empty commons pages (ADR 0169) | #587, contains #586 and #590 | Green, **not merged**, same question. Merge third, straight after the others, so all share one seed restart; then check the live site |
-| Log-in fails if the sleep check runs at the same moment | #592 | Green, **not merged**: the owner has been asked. Logging in just before the sleep check, on a local seed: 3 of 3 failed (500) without the fix, 0 of 3 with it |
+| Helping the Network (ADR 0168) | #586 | Live since ~12:42 pm (merged with #587) |
+| Every chat scrolls to its first message (ADR 0171) | #590, coordinator-only, no reset | Live since ~12:42 pm (merged with #587); `older_messages` answers on live |
+| Save a copy of the whole chat, empty commons pages (ADR 0169) | #587, contains #586 and #590 | Live since ~12:42 pm. Network, commons and chat pages checked signed out; **Save a copy not tried on live** (needs an account) |
+| Log-in fails if the sleep check runs at the same moment | #592 | Green, owner approved, **not merged**: auto mode refused at 1:08 pm. Logging in just before the sleep check, on a local seed: 3 of 3 failed (500) without the fix, 0 of 3 with it |
+| A project's fund shows with its other details | #593, UI only | Green, **not merged**, same refusal. Signed out against live data: 0 ms after the rest, was about 300 ms |
+| The calendar slides; its rows line up | #594, UI only | Green, **not merged**, same refusal. Touch simulated in Chromium; not tried on a phone |
 | Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
 | What you just made shows at once | #588 | Live since ~10:57 am |
 
@@ -30,8 +32,8 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **Traps:** a cloud clone is shallow and Nix refuses it (`git fetch --unshallow origin main`). Cargo's downloads stalled until `CARGO_HTTP_MULTIPLEXING=false`. In Svelte, `{@const x = state}` is live: clearing the state inside a handler clears `x` too.
 - **Not looked into:** `desktop` failed on main after #581, #583 and #582. On #581 it was the Linux smoke: the seed never listed the new account, while the seed was restarting. `platforms` failed after #585. Tonight's nightly scenarios hadn't started by 5:50 am.
 - **Owner decided (23 Dec):** people must tick the safety steps to join (as built).
-- **To merge #586, #590 and #587, merge #587 only:** it contains the other two and is up to date with #591 (main). #586 and #590 alone conflict with main.
-- **Waiting for the owner:** merge #586, #590 and #587 together? Merge #592?
+- **Merge #592, #593 and #594 back to back** (one seed restart); they don't conflict with each other. Then check the live site.
+- **Waiting for the owner:** merge #592, #593 and #594?
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
 
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
