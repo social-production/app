@@ -24,7 +24,9 @@ fn caller() -> ExternResult<Caller> {
         return Ok(known);
     }
     let device = agent_info()?.agent_initial_pubkey;
-    let start = query(ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg))?;
+    // Not this crate's `query`, which asks who the caller is.
+    let start =
+        hdk::prelude::query(ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg))?;
     let passed = start.first().and_then(|r| {
         let person = pass_proof::person_in(r.action(), &device)?;
         Some((person, r.action_address().clone()))
