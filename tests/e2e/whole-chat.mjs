@@ -24,7 +24,8 @@ const key = bob.locator('#settings-account .key');
 await key.waitFor({ timeout: 60_000 });
 await ann.goto(`${BASE}/profile/${(await key.innerText()).trim()}`);
 await messageFromProfile(ann, `bob${stamp}`, text(0));
-const bubble = (n) => ann.locator('.chat-message', { hasText: new RegExp(`${text(n)}(?!\\d)`) });
+// Not the reply that quotes it.
+const bubble = (n) => ann.locator('.chat-message:not(:has(.reply-quote))', { hasText: new RegExp(`${text(n)}(?!\\d)`) });
 await bubble(0).first().waitFor({ timeout: 60_000 });
 const box = ann.getByRole('textbox', { name: 'Write a message...' });
 const send = ann.getByRole('button', { name: 'Send', exact: true });
@@ -43,7 +44,7 @@ await bubble(MANY - 1).first().waitFor({ timeout: 120_000 });
 await ann.waitForTimeout(3000);
 const shown = () =>
   ann.evaluate((s) => {
-    const found = [...document.querySelectorAll('.chat-message')].map((m) =>
+    const found = [...document.querySelectorAll('.chat-message:not(:has(.reply-quote))')].map((m) =>
       Number(new RegExp(`line (\\d+) of ${s}`).exec(m.textContent)?.[1]),
     );
     return found;
