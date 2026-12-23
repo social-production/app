@@ -27,6 +27,7 @@
    * opens its week with that thing outlined. */
   let me = $state<string | null>(null);
   let picking = $state(false);
+  let months = $state<MonthGrid>();
   let tuning = $state(false);
   const params = page.url.searchParams;
   const cal = new CalendarState(() => me, {
@@ -133,11 +134,10 @@
         >
       </button>
       <span class="cal-month-arrows">
-        <button type="button" aria-label={t('Previous month')} onclick={() => cal.moveMonth(-1)}
+        <button type="button" aria-label={t('Previous month')} onclick={() => months?.move(-1)}
           >‹</button
         >
-        <button type="button" aria-label={t('Next month')} onclick={() => cal.moveMonth(1)}
-          >›</button
+        <button type="button" aria-label={t('Next month')} onclick={() => months?.move(1)}>›</button
         >
       </span>
     {:else}
@@ -171,6 +171,7 @@
     />
   {:else}
     <MonthGrid
+      bind:this={months}
       month={cal.month}
       day={cal.day}
       today={cal.today}

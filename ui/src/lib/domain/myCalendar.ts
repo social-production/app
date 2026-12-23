@@ -143,6 +143,12 @@ export function shiftMonth(year: number, month: number, n: number): [number, num
   return [Math.floor(index / 12), (index % 12) + 1];
 }
 
+/** The day chosen on moving to a month: today if it's this month, else its 1st. */
+export function firstPick(year: number, month: number, today: string): string {
+  const first = `${year}-${String(month).padStart(2, '0')}-01`;
+  return today.slice(0, 7) === first.slice(0, 7) ? today : first;
+}
+
 /** Items by day, each day's soonest first. */
 export function byDay(items: CalItem[]): Map<string, CalItem[]> {
   const days = new Map<string, CalItem[]>();
