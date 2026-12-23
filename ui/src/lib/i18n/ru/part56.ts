@@ -1,5 +1,7 @@
+import type { Entry } from '../languages.ts';
+
 /** Russian for Assets › Mine, the private tab (approved mockup "Mine", 2026-12-08). */
-export const part56: Record<string, string> = {
+export const part56: Record<string, Entry> = {
   Mine: 'Моё',
   'Only you see this tab. Groups see what they borrowed only on their own Commons tab.':
     'Эту вкладку видите только вы. Группы видят взятое только на своей вкладке «Общее достояние».',
