@@ -5,9 +5,7 @@ use identity_integrity::{
 };
 
 use crate::seats::{all_founders, own_seat};
-use sp_governance::standing::{
-    check_steady_activity, check_vouch_cap, VOUCHES_FOR_FULL,
-};
+use sp_governance::standing::{check_steady_activity, check_vouch_cap, VOUCHES_FOR_FULL};
 
 use crate::guest_error;
 use crate::records::{action_targets, decode, links, live, own_latest};
