@@ -42,4 +42,10 @@ export const linksCommons: Record<string, Entry> = {
     many: '{n} شيئًا',
     other: '{n} شيء',
   },
+  Tools: 'أدوات',
+  Supplies: 'مستلزمات',
+  Spaces: 'أماكن',
+  'Lent to us': 'أُعير لنا',
+  'Given to us': 'أُعطي لنا',
+  Given: 'مُعطى',
 };

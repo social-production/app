@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { thingKindLabel } from '#lib/domain/assetTable.ts';
   import { availability, type AssetItem } from '#lib/domain/assets.ts';
 
   import CategoryIcon from './CategoryIcon.svelte';
@@ -23,7 +24,7 @@
         <CategoryIcon category={a.category} />
         <span class="thing-copy">
           <b>{a.name}</b>
-          <small>{a.managerTitle ?? (a.placeLabel || t(a.category))}</small>
+          <small>{a.managerTitle ?? (a.placeLabel || thingKindLabel(a.category))}</small>
         </span>
         <span class={`thing-tag ${free.tone}`}>{free.label}</span>
       </button>

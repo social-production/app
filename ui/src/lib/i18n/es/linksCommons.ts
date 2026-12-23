@@ -28,4 +28,10 @@ export const linksCommons: Record<string, Entry> = {
   '{n} left': 'Quedan {n}',
   '{n} of {m} free': '{n} de {m} libres',
   '{n} things': { one: '{n} cosa', other: '{n} cosas' },
+  Tools: 'Herramientas',
+  Supplies: 'Suministros',
+  Spaces: 'Espacios',
+  'Lent to us': 'Prestado a nosotros',
+  'Given to us': 'Dado a nosotros',
+  Given: 'Dado',
 };

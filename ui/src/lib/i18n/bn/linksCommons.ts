@@ -28,4 +28,10 @@ export const linksCommons: Record<string, Entry> = {
   '{n} left': '{n} বাকি আছে',
   '{n} of {m} free': '{m}টির মধ্যে {n}টি ফাঁকা',
   '{n} things': { one: '{n}টি জিনিস', other: '{n}টি জিনিস' },
+  Tools: 'যন্ত্রপাতি',
+  Supplies: 'সরঞ্জাম',
+  Spaces: 'জায়গা',
+  'Lent to us': 'আমাদের ধার দেওয়া',
+  'Given to us': 'আমাদের দেওয়া',
+  Given: 'দেওয়া হয়েছে',
 };

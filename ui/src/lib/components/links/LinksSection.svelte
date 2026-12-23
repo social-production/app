@@ -5,7 +5,7 @@
   import { kindOf } from '#lib/domain/kindGlyphs.ts';
   import type { LinkRow } from '#lib/domain/linkRows.ts';
   import type { LinkSide, ProjectLink } from '#lib/domain/links.ts';
-  import { howLinked, LINK_KIND_LABELS, type LinkEdge } from '#lib/domain/linkWeb.ts';
+  import { howLinked, linkLabel, type LinkEdge } from '#lib/domain/linkWeb.ts';
 
   import { focusLinkCard } from './focusLinkCard.ts';
   import LinkCard from './LinkCard.svelte';
@@ -42,11 +42,11 @@
     highlight = null,
   }: Props = $props();
 
-  /** "Commons lent", or "Commons lent from Hall garden" when it came here. */
-  const moved = (e: LinkEdge, other: string): string => {
-    const what = t(LINK_KIND_LABELS[e.kind]);
-    return e.a === space ? what : t('{what} from {from}', { what, from: other });
-  };
+  /** What moved, each kind once with its latest date: "Lent", or "Lent to us" when it came here. */
+  const movedIn = (row: LinkRow): { what: string; edge: LinkEdge }[] =>
+    row.moved
+      .map((edge) => ({ what: linkLabel(edge.kind, edge.b === space), edge }))
+      .filter((m, i, all) => all.findIndex((x) => x.what === m.what) === i);
 
   let expanded = $state<Record<string, boolean>>({});
   let shown: string | null = null;
@@ -91,10 +91,10 @@
           {/if}
           {#if row.moved.length}
             <ul class="link-moved">
-              {#each row.moved as e (`${e.a}-${e.kind}`)}
+              {#each movedIn(row) as { what, edge: e } (what)}
                 <li class:ended={!e.active}>
                   <i class="links-swatch dashed" aria-hidden="true"></i>
-                  <span>{moved(e, row.title)}</span>
+                  <span>{what}</span>
                   <small>{shortDate(e.at)}{e.active ? '' : ` · ${t('ended')}`}</small>
                 </li>
               {/each}

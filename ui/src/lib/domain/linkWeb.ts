@@ -12,12 +12,18 @@ export type LinkKind = 'voted' | 'lent' | 'used' | 'produce' | 'fund';
 
 export const LINK_KINDS: LinkKind[] = ['voted', 'lent', 'used', 'produce', 'fund'];
 
-export const LINK_KIND_LABELS: Record<LinkKind, string> = {
-  voted: t('Voted links'),
-  lent: t('Commons lent'),
-  used: t('Commons given or used up'),
-  produce: t('Produce delivered'),
-  fund: t('Bought by a fund'),
+/** The kinds as people see them (owner, 23 Dec 2026: "don't make too many divisions"): what was
+ * used up and what was produced are both simply given. */
+export const LINK_GROUPS: { label: string; kinds: LinkKind[]; toUs: string }[] = [
+  { label: msg('Voted'), kinds: ['voted'], toUs: msg('Voted') },
+  { label: msg('Lent'), kinds: ['lent'], toUs: msg('Lent to us') },
+  { label: msg('Given'), kinds: ['used', 'produce'], toUs: msg('Given to us') },
+  { label: msg('Bought by a fund'), kinds: ['fund'], toUs: msg('Bought by a fund') },
+];
+
+export const linkLabel = (kind: LinkKind, toUs = false): string => {
+  const group = LINK_GROUPS.find((g) => g.kinds.includes(kind));
+  return group ? t(toUs ? group.toUs : group.label) : '';
 };
 
 export interface LinkNode {
@@ -131,10 +137,12 @@ export function linkedPlaces(page: LinksPage, prefs: LinkPrefs, id: string): Lin
   return [...out.values()].sort((x, y) => voted(y) - voted(x) || y.at - x.at);
 }
 
-/** "Members voted to link · Commons lent". */
+/** "Members voted to link · Lent". */
 export const howLinked = (link: Pick<LinkedPlace, 'kinds'>): string =>
-  link.kinds.map((k) => (k === 'voted' ? t(VOTED) : t(LINK_KIND_LABELS[k]))).join(' · ');
-const VOTED = msg('Members voted to link');
+  link.kinds
+    .map((k) => (k === 'voted' ? t('Members voted to link') : linkLabel(k)))
+    .filter((word, i, all) => all.indexOf(word) === i)
+    .join(' · ');
 
 /** The listing id in a pin's page address (`/projects/<id>`, `/events/<id>`, …). */
 export function pinSpace(href: string | null | undefined): string | null {

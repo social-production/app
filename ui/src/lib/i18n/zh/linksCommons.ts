@@ -27,4 +27,10 @@ export const linksCommons: Record<string, Entry> = {
   '{n} left': '剩余 {n}',
   '{n} of {m} free': '{m} 件中 {n} 件可用',
   '{n} things': { other: '{n} 件物品' },
+  Tools: '工具',
+  Supplies: '物资',
+  Spaces: '场地',
+  'Lent to us': '借给我们',
+  'Given to us': '送给我们',
+  Given: '赠送',
 };

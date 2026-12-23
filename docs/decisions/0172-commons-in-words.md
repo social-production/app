@@ -8,7 +8,9 @@ The Commons page and a project's Commons tab were tables of three numbers (quant
 ## Decision
 - **Rows, not tables:** a picture for the kind of thing, its name, and in words whether it is free (`availability` in `domain/assets.ts`). The three numbers are in the item's details.
 - **Details first:** a tapped item opens a sheet; its button goes to the project that keeps it. It used to go there at once.
-- **Filters are chips,** and only those something in the list answers to.
+- **Three kinds, not six** (owner: "don't make too many divisions, like tools and equipment could be confusing"): Tools (with equipment and vehicles), Supplies (materials, food, anything else) and Spaces, in the lists, the filters and "Record a gift". Records keep the category they were made with (`kindOfThing` in `domain/assetTable.ts`).
+- **Filters are chips:** All, Free now and the kinds that are here.
+- **Links say Voted, Lent, Given or Bought by a fund,** on the Links tab, the map's card and its filters. "Given or used up" and "produce delivered" are both Given; the index still tells them apart.
 - **The page's tabs** are Things, Funds, Groups and Holders (Mine first, when signed in). They were Commons, Commons management, Holding bodies and Funds.
 - **What needs someone comes first** on a project's Commons tab: overdue loans, then requests waiting for a vote. An overdue loan now shows to its borrower too. The two main actions are at the top.
 - **The Links tab has one row a place** (`domain/linkRows.ts`), joining the voted link and what moved. Empty sections don't show.

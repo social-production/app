@@ -100,13 +100,13 @@ if (fresh) await part('Northside opens its asset management project', async () =
 });
 
 const gifts = [
-  { name: 'Ladder', kind: 'tools', count: 2, note: 'From Ruth on Albert St. Good condition.' },
-  { name: 'Cordless drill', kind: 'tools', note: 'Two batteries, one charger.' },
-  { name: 'Wheelbarrow', kind: 'equipment' },
-  { name: 'Compost', kind: 'materials', count: 200, unit: 'kg' },
-  { name: 'Back room at the hall', kind: 'space', note: 'Tuesdays and Saturdays.' },
-  { name: 'Pumpkins', kind: 'other', count: 40, unit: 'kg', note: 'From the kitchen garden.' },
-  { name: 'Seedlings', kind: 'other', count: 60, note: 'Tomato and basil, from the nursery swap.' },
+  { name: 'Ladder', kind: 'Tools', count: 2, note: 'From Ruth on Albert St. Good condition.' },
+  { name: 'Cordless drill', kind: 'Tools', note: 'Two batteries, one charger.' },
+  { name: 'Wheelbarrow', kind: 'Tools' },
+  { name: 'Compost', kind: 'Supplies', count: 200, unit: 'kg' },
+  { name: 'Back room at the hall', kind: 'Spaces', note: 'Tuesdays and Saturdays.' },
+  { name: 'Pumpkins', kind: 'Supplies', count: 40, unit: 'kg', note: 'From the kitchen garden.' },
+  { name: 'Seedlings', kind: 'Supplies', count: 60, note: 'Tomato and basil, from the nursery swap.' },
 ];
 const step = (done) => ((url[done] = true), writeFileSync(urlFile, JSON.stringify(url, null, 2)));
 

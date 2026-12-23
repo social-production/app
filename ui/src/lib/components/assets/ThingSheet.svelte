@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import { thingKindLabel } from '#lib/domain/assetTable.ts';
   import { assetColumns, availability, type AssetItem } from '#lib/domain/assets.ts';
 
   import CategoryIcon from './CategoryIcon.svelte';
@@ -30,7 +31,7 @@
     <div class="thing-sheet-head">
       <CategoryIcon category={thing.category} />
       <span class="thing-copy">
-        <small class="thing-type">{t(thing.category)}</small>
+        <small>{thingKindLabel(thing.category)}</small>
         {#if thing.placeLabel}<small>{thing.placeLabel}</small>{/if}
       </span>
       <span class={`thing-tag ${free.tone}`}>{free.label}</span>

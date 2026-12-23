@@ -68,10 +68,6 @@
   color: var(--text-soft);
   font-size: 13px;
 }
-.thing-copy small::first-letter,
-.thing-chips .type::first-letter {
-  text-transform: uppercase;
-}
 .thing-copy small.as-flag {
   color: var(--warning);
 }
