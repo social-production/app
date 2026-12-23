@@ -5,6 +5,7 @@
   import CallHost from '#lib/features/calls/CallHost.svelte';
   import MapHost from '#lib/features/map/MapHost.svelte';
   import DonateHost from '#lib/features/projects/assets/DonateHost.svelte';
+  import UpdateOffer from '#lib/features/network/UpdateOffer.svelte';
   import SearchOverlay from '#lib/features/search/SearchOverlay.svelte';
   import AppShell from '#lib/features/shell/AppShell.svelte';
   import PhotoCropHost from '#lib/features/shell/PhotoCropHost.svelte';
@@ -17,7 +18,8 @@
 
   let { children }: { children: Snippet } = $props();
 
-  // Back in the app after a minute away: the page you're on loads again (`round` remounts it).
+  // Back in the app after a while: the page checks for news and stays as it is (ADR 0176); `round`
+  // remounts one that can't.
   let round = $state(0);
   $effect(() => refreshOnReturn(() => round++));
   // iPhone: keeps a chat's top tabs in sight while the keyboard slides the page.
@@ -37,3 +39,4 @@
 <DonateHost />
 <BorrowHost />
 <SearchOverlay />
+<UpdateOffer />

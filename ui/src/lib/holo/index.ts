@@ -59,6 +59,7 @@ export {
   deviceStorage,
   helpNetworkState,
   installUpdate,
+  updatesByDownload,
   applyPushRelay,
   networkServers,
   pushRelayState,

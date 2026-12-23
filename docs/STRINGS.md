@@ -71,6 +71,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A member of the group that keeps it signs, with a photo |  | ar bn es fr hi id pt ru zh | domain/handOver.ts |
 | A mode of production is how a society organises its work: who holds the means of production, who decides, and how the results are shared. Ours rests on private ownership, wage labour and market exchange. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | A new application. The whole network votes, like a Platform decision. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodiesTab.svelte |
+| A new version is ready |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | A non-profit that legally holds things for everyone. The whole network votes on it. |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingGuidePage.svelte |
 | A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -1331,6 +1332,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | New picture |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New picture and cover |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New post |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| New posts |  | ar bn es fr hi id pt ru zh | features/projects/feed/NewPosts.svelte |
 | New proposal |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateProject.svelte |
 | New proposals for this space show up here. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
 | New request |  | ar bn es fr hi id pt ru zh | features/projects/help/CreateHelpRequest.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |
@@ -1480,6 +1482,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Not linked |  | ar bn es fr hi id pt ru zh | domain/linksPast.ts |
 | Not linked to anything yet. |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte |
 | Not met |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte |
+| Not now |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Not on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
 | Not on the map. |  | ar bn es fr hi id pt ru zh | components/plans/PlanPlace.svelte |
 | Not rated |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
@@ -2405,6 +2408,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The account is now read-only. You can ask for one re-review from {from}. | `{from}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The address must start with https:// |  | ar bn es fr hi id pt ru zh | holo/servers.ts |
 | The app did not open the account. |  | ar bn es fr hi id pt ru zh | holo/device.ts |
+| The app restarts to finish. |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | The app’s own words. What people write stays as they wrote it. |  | ar bn es fr hi id pt ru zh | components/language/LanguagePicker.svelte, features/settings/AppearanceSettings.svelte |
 | The bot review cleared your account |  | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The camera didn't start. Try again, or read a code from a photo. |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
@@ -2644,11 +2648,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Upcoming |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts, features/map/MapFilterCapsule.svelte |
 | Upcoming only |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte |
 | Update |  | ar bn es fr hi id pt ru zh | components/overlay/UpdateSheet.svelte, domain/voteSheet.ts |
+| Update [app] |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Update decision |  | ar bn es fr hi id pt ru zh | domain/history.ts |
 | Update request |  | ar bn es fr hi id pt ru zh | domain/activityRail.ts |
 | Update to {v} and restart | `{v}` | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Updating follow |  | ar bn es fr hi id pt ru zh | features/people/FollowButton.svelte |
-| Updating… |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Updating… |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/UpdateOffer.svelte |
 | Use 2–32 characters: letters in any alphabet, numbers, single spaces, and - \_ ' . between words. Start and end with a letter or number. |  | ar bn es fr hi id pt ru zh | domain/handle.ts |
 | Use 3–32 characters: letters, numbers, hyphens, or underscores. No spaces, and no leading, trailing, or repeated separators. |  | ar bn es fr hi id pt ru zh | domain/scopes.ts |
 | Use UnifiedPush |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
@@ -2971,6 +2976,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your own data and spaces you joined are always kept, whatever the limit. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Your own things, plus a share of what’s public. Private chats stay with the people in them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
+| Your phone downloads it and asks you to confirm. |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Your phone will ask next. Calls go straight between you and the other person. |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
 | Your post |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte, features/projects/discussions/EditSpace.svelte |
 | Your post is up |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |

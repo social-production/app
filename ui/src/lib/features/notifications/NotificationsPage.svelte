@@ -21,6 +21,7 @@
     notificationsOff,
     showNotifications,
   } from '#lib/stores/notifications.svelte.ts';
+  import { onReturn } from '#lib/stores/returns.ts';
 
   import '#lib/components/styles/messages.css';
   import '#lib/components/styles/notifications.css';
@@ -37,6 +38,7 @@
   $effect(() => {
     untrack(() => void refresh());
   });
+  $effect(() => onReturn(() => void refresh()));
 
   async function refresh(): Promise<void> {
     try {

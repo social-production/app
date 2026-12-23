@@ -23,7 +23,9 @@ import { findScope, foundPlatform, myScopes } from '#lib/services/scopes.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 import { showMyScopes } from '#lib/stores/myScopes.svelte.ts';
 
+import { CatchUp } from '../feed/catchUp.svelte.ts';
 import { FeedState } from '../feed/feedState.svelte.ts';
+import { lookAtCards } from '../feed/lookAtCards.ts';
 import { ScopeGovernance } from './scopeGovernance.svelte.ts';
 
 /** One channel's or community's page (web's ScopePageData): the scope, its members, its feed. */
@@ -45,6 +47,10 @@ export class ScopeState {
   inviteWarning = $state(false);
   me = $state('');
   readonly feed: FeedState;
+  /** Gets cards' photos ready before they come in; the page sets it. */
+  warm: (rows: unknown[]) => Promise<void> = () => Promise.resolve();
+  /** New posts while the page stays as it is (ADR 0176). */
+  readonly news: CatchUp;
   /** The fixed Platform channel (ADR 0095): no settings, a moderator board, and votes only on
    * its pins (ADR 0129). */
   readonly platform: boolean;
@@ -56,6 +62,10 @@ export class ScopeState {
     readonly invite: string | null = null,
   ) {
     this.feed = new FeedState(() => '', undefined, scopeTag(kind, slug));
+    this.news = new CatchUp(
+      () => lookAtCards(this.feed, this.me, this.warm),
+      () => this.feed.loadedAt,
+    );
     this.platform = isPlatform(kind, slug);
     if (invite) this.inviteDraft = invite;
   }
@@ -103,6 +113,13 @@ export class ScopeState {
       feed.loading = false;
     }
   }
+
+  /** Back in the app: look for news quietly. A closed community's events are read with it. */
+  check = (): void => {
+    if (!this.settled || !this.scope) return;
+    void this.load().catch(() => undefined);
+    if (!this.scope.isPrivate) void this.news.check();
+  };
 
   /** After joining, removing someone or adding an organizer. */
   async reload(): Promise<void> {

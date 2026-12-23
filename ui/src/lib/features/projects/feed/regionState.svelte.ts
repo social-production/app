@@ -58,6 +58,11 @@ export class RegionFeedState {
     this.placeQuery = label;
   }
 
+  /** Show these in place of what is loaded (ADR 0176). */
+  show(items: RegionItem[], total: number): void {
+    [this.items, this.total, this.loading, this.error] = [items, total, false, undefined];
+  }
+
   async reload(): Promise<void> {
     this.items = [];
     this.total = 0;

@@ -117,6 +117,9 @@ export class DetailState {
     }
   }
 
+  /** Back in the app: read it again quietly; a failure leaves the page as it is. */
+  check = (): void => void this.fetch().catch(() => undefined);
+
   private read = () => readDetail(this.id, (fund) => (this.fund = fund));
 
   private async fetch(): Promise<void> {
