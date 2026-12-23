@@ -1,8 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import FactRow from '#lib/components/detail/FactRow.svelte';
-  import { LIVE_STAGES, money, type FundItem } from '#lib/domain/assets.ts';
-  import { projectFunds } from '#lib/services/assets.ts';
+  import { money, type FundItem } from '#lib/domain/assets.ts';
 
   import FundDonate from '../assets/FundDonate.svelte';
 
@@ -11,27 +10,12 @@
   /**
    * A project's or event's fund on its Details tab (owner, 19 Dec): a fact row like the date's,
    * for the fund under way that ends first, with the feed card's bar under it. It opens the
-   * Donate sheet here.
+   * Donate sheet here. Read with the rest of the page (detailReads.ts), so they show together.
    */
-  let { project, title }: { project: string; title: string } = $props();
+  let { fund, project, title }: { fund: FundItem | null; project: string; title: string } =
+    $props();
 
-  let fund = $state<FundItem | null>(null);
   let donating = $state<FundItem | null>(null);
-
-  $effect(() => {
-    const id = project;
-    fund = null;
-    projectFunds(id).then(
-      (all) => {
-        if (id !== project) return;
-        const live = all
-          .filter((f) => LIVE_STAGES.includes(f.stage))
-          .sort((a, b) => a.deadline - b.deadline);
-        fund = live[0] ?? null;
-      },
-      () => undefined,
-    );
-  });
 
   const funded = $derived(fund?.stage === 'buying' || fund?.stage === 'check_receipt');
   const pct = $derived(
