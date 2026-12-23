@@ -24,6 +24,7 @@ class MainActivity : TauriActivity() {
   // Push (ADR 0150): the web app reads the notice key and token as window.SpPush.
   override fun onWebViewCreate(webView: WebView) {
     webView.addJavascriptInterface(PushBridge(this), "SpPush")
+    webView.addJavascriptInterface(UpdateBridge(this), "SpUpdate")
   }
 
   /** A tapped notification's link, for the web app to open. */

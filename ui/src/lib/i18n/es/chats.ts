@@ -15,4 +15,9 @@ export const chats: Record<string, Entry> = {
     other: 'Faltan {n} mensajes, porque nadie que los tenga está en línea. Inténtalo más tarde.',
   },
   'New posts': 'Publicaciones nuevas',
+  'A new version is ready': 'Hay una versión nueva',
+  'Your phone downloads it and asks you to confirm.':
+    'Tu teléfono la descarga y te pide confirmar la instalación.',
+  'The app restarts to finish.': 'La app se reinicia al terminar.',
+  'Update [the app]': 'Actualizar',
 };

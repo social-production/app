@@ -5,6 +5,7 @@ export {
   helpNetworkState,
   inNativeApp,
   installUpdate,
+  updatesByDownload,
   networkServers,
   resetNetworkServer,
   saveNetworkServer,

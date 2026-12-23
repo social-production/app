@@ -23,4 +23,8 @@ export const chats: Record<string, Entry> = {
     other: 'تنقص {n} رسالة، لأن من لديهم نسخة منها غير متصلين. حاول لاحقًا.',
   },
   'New posts': 'منشورات جديدة',
+  'A new version is ready': 'يتوفر إصدار جديد',
+  'Your phone downloads it and asks you to confirm.': 'ينزّله هاتفك ثم يطلب منك تأكيد التثبيت.',
+  'The app restarts to finish.': 'يُعاد تشغيل التطبيق عند الانتهاء.',
+  'Update [the app]': 'تحديث',
 };

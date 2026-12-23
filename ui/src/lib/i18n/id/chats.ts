@@ -14,4 +14,9 @@ export const chats: Record<string, Entry> = {
       '{n} pesan tidak ikut tersimpan karena tidak ada pemiliknya yang sedang online. Coba lagi nanti.',
   },
   'New posts': 'Postingan baru',
+  'A new version is ready': 'Versi baru tersedia',
+  'Your phone downloads it and asks you to confirm.':
+    'Ponsel Anda mengunduhnya lalu meminta Anda mengonfirmasi pemasangan.',
+  'The app restarts to finish.': 'Aplikasi dimulai ulang setelah selesai.',
+  'Update [the app]': 'Perbarui',
 };

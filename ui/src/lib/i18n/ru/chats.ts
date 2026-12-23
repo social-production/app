@@ -17,4 +17,9 @@ export const chats: Record<string, Entry> = {
     many: 'Не вошли {n} сообщений: никого из тех, у кого они есть, нет в сети. Попробуйте позже.',
   },
   'New posts': 'Новые публикации',
+  'A new version is ready': 'Вышла новая версия',
+  'Your phone downloads it and asks you to confirm.':
+    'Телефон скачает её и попросит подтвердить установку.',
+  'The app restarts to finish.': 'В конце приложение перезапустится.',
+  'Update [the app]': 'Обновить',
 };

@@ -701,6 +701,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
 - `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
 - `StartSwitch.svelte`: Network › This device, desktop only (ADR 0168):
+- `UpdateOffer.svelte`: The installed app says when a newer one is out (ADR 0177), as it opens and when you come back to it.
 - `WakePhonesSheet.svelte`: Offer this computer to wake people's phones (a push relay, ADR 0150).
 
 #### `ui/src/lib/features/notifications/`

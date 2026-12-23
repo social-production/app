@@ -16,4 +16,9 @@ export const chats: Record<string, Entry> = {
       '{n}টি বার্তা এতে নেই, কারণ যাঁদের কাছে এগুলো আছে তাঁদের কেউ অনলাইনে নেই। পরে আবার চেষ্টা করুন।',
   },
   'New posts': 'নতুন পোস্ট',
+  'A new version is ready': 'নতুন সংস্করণ এসেছে',
+  'Your phone downloads it and asks you to confirm.':
+    'আপনার ফোন এটি ডাউনলোড করে ইনস্টল করার অনুমতি চাইবে।',
+  'The app restarts to finish.': 'শেষ হলে অ্যাপটি আবার চালু হবে।',
+  'Update [the app]': 'আপডেট করুন',
 };

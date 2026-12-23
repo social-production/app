@@ -156,8 +156,21 @@ export function checkUpdate(): Promise<UpdateState | null> {
   return invoke<UpdateState>('check_update').catch(() => null);
 }
 
-/** Download the newer version, verify its signature, install it and restart. */
+/** Android's own way to the newer app (UpdateBridge.kt): the phone downloads it and asks. */
+interface UpdateBridge {
+  download: () => void;
+}
+const phoneUpdate = (): UpdateBridge | undefined =>
+  (window as { SpUpdate?: UpdateBridge }).SpUpdate;
+
+/** Whether updating means downloading the app again, as on Android, and not a restart. */
+export const updatesByDownload = (): boolean => !!phoneUpdate();
+
+/** Desktop: download the newer version, verify its signature, install it and restart. Android:
+ * start its download. */
 export async function installUpdate(): Promise<void> {
+  const phone = phoneUpdate();
+  if (phone) return phone.download();
   await invoke<null>('install_update');
 }
 
