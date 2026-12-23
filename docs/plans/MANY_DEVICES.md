@@ -2,7 +2,8 @@
 
 Decision: ADR 0175 (accepted). Drawings, approved 2026-12-23: `docs/mockups/many-devices.html`.
 Ships before launch, with its own reset of the test network, so everything can be tested (owner,
-2026-12-23). The reset wipes the test data: tell the owner and get a yes right before that merge.
+2026-12-23). **The owner said yes to the wipe in advance (23 Dec, ~8 pm Melbourne): once it is built
+and tested, merge it, let the network start fresh and refill it with demo data** (`tests/e2e/demo*.mjs`).
 
 ## What the code looks like today (read 2026-12-23)
 - About 40 integrity files use `migrate_proof`, and nearly all author checks read its
