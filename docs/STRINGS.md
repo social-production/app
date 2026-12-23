@@ -934,10 +934,10 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | IP location is unavailable on localhost. Use search or device location, or try again from a network address. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
 | IP location is unavailable right now. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
 | IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
+| If every group asked agrees, it’s set aside for the borrower. |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | If members agree, you’ll get a message here with a key to paste in. Nothing changes until then. |  | ar bn es fr hi id pt ru zh | features/network/WakePhonesSheet.svelte |
 | If support is withdrawn, all assets pass to another approved body in the same jurisdiction. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | If the fund misses its date, donors get it all back. |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
-| If this passes, and the other group agrees, the asset is set aside for you. |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | If this passes, another group manages it. |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | If this passes, another holding body holds it. |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | If this passes, the asset enters the records. |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
@@ -1741,6 +1741,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Pick at least one. The first is where it mainly lives. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
 | Pick dates |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Pick exactly one private community. Its members can discover this event. |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
+| Pick it up |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Pick one |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Pick one to see it |  | ar bn es fr hi id pt ru zh | features/map/MapSpot.svelte |
 | Pick the channels people follow, and any communities. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
@@ -2726,7 +2727,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Was {title} merged? | `{title}` | ar bn es fr hi id pt ru zh | features/projects/software/PullRequestSheet.svelte |
 | We accept the borrowing waiver: we use them at our own risk, look after them and report any damage. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
-| We collect |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | We couldn't find your location. Search for a place instead. |  | ar bn es fr hi id pt ru zh | domain/defaultLocation.ts |
 | We deliver it |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte, features/projects/distribution/BatchSheet.svelte |
 | We paid a refund |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |

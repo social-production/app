@@ -22,7 +22,7 @@ const LABELS: Record<string, string> = {
 };
 
 const OUTCOMES: Record<string, string> = {
-  Request: t('If this passes, and the other group agrees, the asset is set aside for you.'),
+  Request: t('If every group asked agrees, it’s set aside for the borrower.'),
   Fund: t('If this passes, the fund opens for donations.'),
   Resize: t('If this passes, the fund’s target rises.'),
   Surplus: t('If this passes, the rest of the fund moves on.'),

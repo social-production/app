@@ -36,9 +36,10 @@
   let project = $state<string | null>(null);
   let count = $state(1);
   // The sheet is made anew for each item, so reading it once is intended. Food and materials
-  // aren't usually brought back.
+  // aren't usually brought back; tools and spaces always are, so only supplies are asked about.
   // svelte-ignore state_referenced_locally
-  let kind = $state<'lend' | 'use'>(kindOfThing(thing.category) === 'materials' ? 'use' : 'lend');
+  const supplies = kindOfThing(thing.category) === 'materials';
+  let kind = $state<'lend' | 'use'>(supplies ? 'use' : 'lend');
   let from = $state(dayStart(1));
   let until = $state(dayStart(8));
   const COLLECT: Getting = 'Collect'; // i18n-ignore
@@ -219,7 +220,7 @@
         <input type="number" inputmode="numeric" min="1" max={most} bind:value={count} />
       </label>
     {/if}
-    {#if thing.counting !== 'booked'}
+    {#if supplies}
       <div class="as-field">
         <span>{t('Will they come back?')}</span>
         <SegmentedChoice

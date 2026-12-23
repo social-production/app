@@ -23,10 +23,11 @@
   /** It can be asked for, now or for later dates, unless it isn't usable or is changing hands. */
   const lendable = $derived(thing.status === 'held' && !thing.damageReports && !thing.frozen);
 
-  /** BorrowHost hears it and opens the request over this page. */
+  /** BorrowHost hears it and opens the request over this page. Tell it first: once closed, the
+   * page has forgotten which item this was. */
   function borrow(): void {
-    onClose();
     window.dispatchEvent(new CustomEvent('sp:borrow', { detail: { thing, manager } }));
+    onClose();
   }
 </script>
 

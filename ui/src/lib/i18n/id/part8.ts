@@ -108,8 +108,8 @@ export const part8: Record<string, Entry> = {
   'Write off an overdue loan': 'Hapuskan pinjaman yang terlambat',
   'Pass on its management': 'Serahkan pengelolaannya',
   'Move it to another holding body': 'Pindahkan ke lembaga pemegang lain',
-  'If this passes, and the other group agrees, the asset is set aside for you.':
-    'Kalau ini lolos, dan kelompok yang lain setuju, asetnya disisihkan untukmu.',
+  'If every group asked agrees, it’s set aside for the borrower.':
+    'Kalau semua kelompok yang ditanya setuju, barangnya disisihkan untuk peminjam.',
   'If this passes, the fund opens for donations.': 'Kalau ini lolos, dana dibuka untuk donasi.',
   'If this passes, the fund’s target rises.': 'Kalau ini lolos, target dana naik.',
   'If this passes, the rest of the fund moves on.': 'Kalau ini lolos, sisa dana dialihkan.',
@@ -127,7 +127,7 @@ export const part8: Record<string, Entry> = {
     'Kalau ini lolos, lembaga pemegang lain yang memegangnya.',
   'Asset decision': 'Keputusan aset',
   'If this passes, the asset records change.': 'Kalau ini lolos, catatan aset berubah.',
-  'We collect': 'Kami ambil',
+  'Pick it up': 'Ambil sendiri',
   Delivery: 'Pengantaran',
   'Fund it': 'Galang dana',
   'Written off': 'Dihapus dari catatan',
