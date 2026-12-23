@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { FundItem } from '#lib/domain/assets.ts';
   import { isNetworkSoftware } from '#lib/domain/software.ts';
   import { locale, msg, plural, t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
@@ -41,6 +42,7 @@
     project: Project;
     charter: Charter;
     plans: PlanBoard | undefined;
+    fund: FundItem | null;
     names: Record<string, string>;
     /** web's ReportControl in the header (ADR 0071). */
     moderation: Moderation;
@@ -51,8 +53,17 @@
     onPhase?: () => void;
   }
 
-  let { project, charter, plans, names, moderation, onModeration, onMembers, onPhase }: Props =
-    $props();
+  let {
+    project,
+    charter,
+    plans,
+    fund,
+    names,
+    moderation,
+    onModeration,
+    onMembers,
+    onPhase,
+  }: Props = $props();
 
   // The cover and picture open full screen, zoomable, and step between each other (owner,
   // 2026-11-24).
@@ -168,7 +179,7 @@
         onOpen={() => ((producedRequest.open = true), onPhase?.())}
       />
     {/if}
-    <DetailFund project={project.id} title={charter.title} />
+    <DetailFund {fund} project={project.id} title={charter.title} />
   </DetailFacts>
 {/snippet}
 

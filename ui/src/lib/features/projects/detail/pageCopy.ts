@@ -5,7 +5,7 @@ import type { DetailState } from './detailState.svelte.ts';
 
 type PageCopy = Pick<
   DetailState,
-  'project' | 'proposals' | 'plans' | 'values' | 'names' | 'members'
+  'project' | 'proposals' | 'plans' | 'values' | 'names' | 'members' | 'fund'
 >;
 
 /** Whose page each open page is, for its copy. */
@@ -23,6 +23,6 @@ export async function showPageCopy(state: DetailState): Promise<void> {
 export function keepPageCopy(state: DetailState): void {
   const viewer = viewers.get(state);
   if (!viewer) return;
-  const { project, proposals, plans, values, names, members } = state;
-  savePageCopy(viewer, state.id, { project, proposals, plans, values, names, members });
+  const { project, proposals, plans, values, names, members, fund } = state;
+  savePageCopy(viewer, state.id, { project, proposals, plans, values, names, members, fund });
 }
