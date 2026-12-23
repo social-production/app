@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-01 by the owner's PC session; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-24; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -8,7 +8,14 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (24 Dec 2026, cloud session): one account on several devices, with a reset
+## START HERE. Update (24 Dec 2026, ~5 am Melbourne, cloud session): app sign-up, icons, fake data (#605, #606, no reset)
+- **App sign-up hung on live** ("Request timed out in 60000 ms: call_zome", Linux smoke, 2 of 4 runs after the reset). Not load: the seed drops messages from a device it doesn't know, and asked the bootstrap server for new ones only every 5 minutes. Now every 10 s (ADR 0178, scenario `first_contact`: 50 s before, 25 s after). **The setting needs both values** (`backoffMinMs` and `backoffMaxMs`), or Holochain ignores it. Two apps without a seed can still wait up to 5 minutes for each other; the real fix is in `holochain_p2p` (one preflight cache per network, one preflight for all).
+- **Reads of a person's devices** wait 1.5 s for the network at most, then use what the device knows; `vendor/holochain`'s `get_links` passes a caller's timeout on.
+- **Icons:** `scripts/icons.py` draws every size (owner chose the pale green, bigger logo). **Windows build:** libsodium is fetched with retries.
+- **Fake data on live** (`tests/e2e/demo-*.mjs`): the accounts are in this session's scratchpad only and go when it ends. Several projects are there twice (kitchen, tool library, repair map, mural, pollinator strip, hospital lift), because two demo scripts share titles. Missing: the ladder loan, compost at the working bee, a project past Distribution Plan.
+- **Open:** `events.mjs`'s last step (09:00 isn't preselected in Add activity); long chats send slower as they grow (440 → 950 ms by 80 messages, debug build, not compared with main); `whole-chat.mjs` didn't finish in 10 minutes.
+
+## Update (24 Dec 2026, cloud session): one account on several devices, with a reset
 ADR 0175, `docs/plans/MANY_DEVICES.md` (what is left is listed there), `docs/IDENTITY.md` (how accounts work now).
 - **The reset:** `wipe.rs` `GENERATION = "devices"` clears the seed's volume once and **keeps the keystore**, because `dna.yaml` names the founding key in it. Check `/founding-key` still matches after any wipe. The first two sign-ups become founders. Everyone needs a new account and the new app versions; apps from before it remove their old account on start.
 - **What changed for people:** the same account on phone, PC and website at once; Settings › Devices lists them, adds one by QR or three words, and removes one with the 24 words; signing out offers a copy of your chats; activities can ask for safety steps (ADR 0170).
