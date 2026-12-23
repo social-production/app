@@ -52,9 +52,13 @@ e.rel=c?'preload':'modulepreload';if(c)e.as='style';e.href='/'+f[i];document.hea
 })(${JSON.stringify(files)},${JSON.stringify(pages)})`;
 
 const gateway = loadEnv('production', '.', 'VITE_').VITE_SP_GATEWAYS?.split(',')[0]?.trim();
+// A browser that was signed in opens its socket at once too (holo/earlySocket.ts).
+const socket = gateway
+  ? `try{if(localStorage.getItem('sp.account')&&!window.__TAURI_INTERNALS__)spSocket=new WebSocket('${new URL('/ws', gateway.replace(/^http/, 'ws')).href}')}catch(e){}`
+  : '';
 const connect = gateway
   ? `<link rel="preconnect" href="${new URL(gateway).origin}" crossorigin />`
   : '';
-html = html.replace('</title>', () => `</title>${connect}<script>${script}</script>`);
+html = html.replace('</title>', () => `</title>${connect}<script>${socket}${script}</script>`);
 if (!html.includes('modulepreload')) throw new Error('early.mjs: index.html has no title.');
 writeFileSync(HTML, html);

@@ -27,7 +27,7 @@ import {
 } from '#lib/holo/index.ts';
 
 import { listedAt, rememberListings, type ListedAt } from './listingSeeds.ts';
-import { withMine } from './myVotes.ts';
+import { myStances, withMine } from './myVotes.ts';
 import { myAgent } from './people.ts';
 import { charterIn, charterOut, type CharterWire } from './scopeImages.ts';
 
@@ -83,6 +83,7 @@ export interface FeedQuery {
 export async function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; total: number }> {
   const tzOffset = String(-new Date().getTimezoneOffset());
   const { creator, tag, personal, limit, ...rest } = query;
+  const mine = myStances(); // asked with the feed, not after it
   const page = await projectFeed<{ items: ProjectCard[]; total: number }>({
     ...rest,
     offset: String(query.offset),
@@ -93,7 +94,7 @@ export async function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; to
     ...(personal ? { me: personal.me, popular: String(personal.popular) } : {}),
   });
   rememberListings(page.items.map((p) => [p.id, { seed: p.networkSeed, title: p.title }]));
-  return { ...page, items: await withMine(page.items) };
+  return { ...page, items: withMine(page.items, await mine) };
 }
 
 /** How many more projects you may start this week; `null` means no limit (Full members). */

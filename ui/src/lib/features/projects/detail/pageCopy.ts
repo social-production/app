@@ -1,3 +1,4 @@
+import { rememberedAccount } from '#lib/services/account.ts';
 import { myAgent } from '#lib/services/people.ts';
 import { readPageCopy, savePageCopy } from '#lib/stores/pageCopies.ts';
 
@@ -11,9 +12,16 @@ type PageCopy = Pick<
 /** Whose page each open page is, for its copy. */
 const viewers = new WeakMap<DetailState, string>();
 
+/** Whether this device kept the page for whoever was signed in here last. */
+export function hasPageCopy(id: string): boolean {
+  const viewer = rememberedAccount();
+  return !!viewer && !!readPageCopy<PageCopy>(viewer, id)?.project;
+}
+
 /** Show this device's last copy of the page, if any, while the fresh read runs (ADR 0160). */
 export async function showPageCopy(state: DetailState): Promise<void> {
-  const viewer = await myAgent().catch(() => 'guest');
+  // Known before the connection is made, for whoever was signed in here (ADR 0172).
+  const viewer = rememberedAccount() ?? (await myAgent().catch(() => 'guest'));
   viewers.set(state, viewer);
   const copy = readPageCopy<PageCopy>(viewer, state.id);
   if (copy?.project && !state.project) Object.assign(state, copy);

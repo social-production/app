@@ -54,9 +54,8 @@ const commons = new WeakMap<object, Promise<CellId>>();
 
 async function findCommons(): Promise<CellId> {
   const { ws, session } = await connection();
-  const base = (await ws.appInfo())?.cell_info.project?.find(
-    (c) => c.type === CellType.Provisioned,
-  );
+  const info = ws.cachedAppInfo ?? (await ws.appInfo());
+  const base = info?.cell_info.project?.find((c) => c.type === CellType.Provisioned);
   if (base?.type !== CellType.Provisioned) throw new Error('This account has no project cell.');
   const cellId = base.value.cell_id;
   if (session) setSigningCredentials(cellId, session);

@@ -19,6 +19,7 @@ import { traced } from './trace.ts';
 import { deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
+import { rememberAccount } from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
 import { turnPushOff } from './push.ts';
@@ -148,7 +149,7 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
   forgetSharedReads();
   client = await AppWebsocket.connect();
   relaySignals(client);
-  const agent = (await client.appInfo())?.agent_pub_key;
+  const agent = client.cachedAppInfo?.agent_pub_key;
   await beforeShow?.();
   emit({ status: 'connected', node: 'this device', agent: agent ? encodeHashToBase64(agent) : '' });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
@@ -175,19 +176,19 @@ export async function attach(
   deviceSession = session;
   keepAwake(session.gateway, session.signingKey);
   // Project cells joined since sign-in were granted to this key too (/session/cells).
-  for (const cells of Object.values((await client.appInfo())?.cell_info ?? {})) {
+  for (const cells of Object.values(client.cachedAppInfo?.cell_info ?? {})) {
     for (const cell of cells) {
       if (cell.type === CellType.Cloned) setSigningCredentials(cell.value.cell_id, session);
     }
   }
   await beforeShow?.();
+  rememberAccount(session.agent);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });
   return client;
 }
 
-/** Forget this device's session. Reloading drops the open websocket with the page. In the app,
- * answers `false` and stays signed in while other computers don't hold all of the account,
- * unless `anyway` (ADR 0092). */
+/** Forget this device's session and reload. In the app, answers `false` and stays signed in while
+ * other computers don't hold all of the account, unless `anyway` (ADR 0092). */
 export async function signOut(anyway = false): Promise<boolean> {
   const gateway = homeGateway();
   if (inNativeApp()) {
@@ -196,6 +197,7 @@ export async function signOut(anyway = false): Promise<boolean> {
     // No pushes for this account in this browser once signed out (ADR 0108).
     await turnPushOff().catch(() => undefined);
     await forgetSession(gateway);
+    rememberAccount(null);
   }
   client = undefined;
   deviceSession = undefined;
@@ -204,12 +206,11 @@ export async function signOut(anyway = false): Promise<boolean> {
 }
 
 /** Signed out: reads go to the gateway as a guest (guest.ts). */
-export function isGuest(): boolean {
-  return state.status === 'signed-out';
-}
+export const isGuest = (): boolean => state.status === 'signed-out';
 
 function signedOut(): undefined {
   forgetSharedReads();
+  rememberAccount(null);
   emit({ status: 'signed-out' });
   return undefined;
 }

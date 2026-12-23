@@ -1,0 +1,59 @@
+/**
+ * A signed-in browser's socket to its server takes three round trips to open, and the app can
+ * only ask for one once its code is running and the server has answered a first call. So
+ * `index.html` opens it before any of that (ui/early.mjs, ADR 0172), for a browser that was
+ * signed in when it last closed, and the client takes it over here. It carries nothing until the
+ * client identifies itself with the token it gets in the meantime.
+ */
+import { WsClient } from '@holochain/client';
+
+/** Whose account this browser had open, by agent key. Also read by `ui/early.mjs`. */
+const KEY = 'sp.account';
+
+export function rememberAccount(agent: string | null): void {
+  try {
+    if (agent) localStorage.setItem(KEY, agent);
+    else localStorage.removeItem(KEY);
+  } catch {
+    // Private mode: the next start opens its socket a little later.
+  }
+}
+
+/** Whoever was signed in here last, before the connection says so. */
+export function rememberedAccount(): string | null {
+  try {
+    return localStorage.getItem(KEY);
+  } catch {
+    return null;
+  }
+}
+
+function take(url: URL): WebSocket | undefined {
+  const page = window as { spSocket?: WebSocket };
+  const socket = page.spSocket;
+  delete page.spSocket;
+  if (!socket) return undefined;
+  if (socket.url === url.href && socket.readyState <= WebSocket.OPEN) return socket;
+  socket.close();
+  return undefined;
+}
+
+const opened = (socket: WebSocket): Promise<void> =>
+  new Promise((resolve, reject) => {
+    if (socket.readyState === WebSocket.OPEN) return resolve();
+    socket.addEventListener('open', () => resolve(), { once: true });
+    for (const failed of ['error', 'close'] as const)
+      socket.addEventListener(failed, () => reject(new Error(failed)), { once: true });
+  });
+
+const connect = WsClient.connect.bind(WsClient);
+WsClient.connect = async (url, options) => {
+  const socket = take(url);
+  if (!socket) return connect(url, options);
+  try {
+    await opened(socket);
+  } catch {
+    return connect(url, options);
+  }
+  return new WsClient(socket, url, options);
+};
