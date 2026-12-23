@@ -3611,7 +3611,6 @@ Not listed, because nothing here can translate them:
 | That holding body isn't approved, so it can't hold new assets or funds. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
 | That holding body isn't listed (yet). |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
 | That is not part of a file. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/files.rs, dnas/project/zomes/coordinator/discussion/src/files.rs |
-| That is too many people at once. |  |  | zome | dnas/directory/zomes/coordinator/identity/src/people.rs |
 | That isn't a chat or a private event. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
 | That isn't a project. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/space_scope/src/lib.rs |
 | That isn't listed. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
@@ -3633,7 +3632,6 @@ Not listed, because nothing here can translate them:
 | The one re-review has been used |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/bot_review.rs |
 | The query is too long. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/index_relay/src/lib.rs |
 | The replacement repository |  | ar bn es fr hi id pt ru zh | zome | crates/sp_software/src/lib.rs |
-| The request could not be read. |  |  | seed node | services/gateway/src/routes/plain_json.rs |
 | The sign-up check expired. Please try again. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/account.rs |
 | The signature doesn't match this account. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/retire.rs |
 | The time to challenge this decision has passed. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs |

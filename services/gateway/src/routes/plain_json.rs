@@ -5,6 +5,7 @@
 
 use axum::body::Bytes;
 use axum::extract::{FromRequest, Request};
+use axum::http::StatusCode;
 use serde::de::DeserializeOwned;
 
 use super::ApiError;
@@ -20,9 +21,10 @@ impl<S: Send + Sync, T: DeserializeOwned> FromRequest<S> for PlainJson<T> {
         let bytes = Bytes::from_request(req, state)
             .await
             .map_err(|e| ApiError(e.status(), e.body_text()))?;
-        serde_json::from_slice(&bytes)
-            .map(Self)
-            .map_err(|_| ApiError::bad_request("The request could not be read."))
+        serde_json::from_slice(&bytes).map(Self).map_err(|_| {
+            let status = StatusCode::BAD_REQUEST;
+            ApiError(status, status.to_string())
+        })
     }
 }
 
@@ -30,7 +32,6 @@ impl<S: Send + Sync, T: DeserializeOwned> FromRequest<S> for PlainJson<T> {
 mod tests {
     use super::*;
     use axum::body::Body;
-    use axum::http::StatusCode;
 
     async fn read(content_type: &str, body: &'static str) -> Result<Vec<u8>, StatusCode> {
         let req = Request::builder()

@@ -4,9 +4,9 @@ use hdk::prelude::*;
 use identity_integrity::Profile;
 use sp_governance::standing::StandingLevel;
 
+use crate::profile;
 use crate::seats::all_founders;
 use crate::standing::{grant_of, read_many, vouches_for, Reads};
-use crate::{guest_error, profile};
 
 /// A person's `get_profile` and `get_standing` in one answer.
 #[derive(Serialize, Deserialize, Debug)]
@@ -20,16 +20,14 @@ pub fn get_standing(agent: AgentPubKey) -> ExternResult<StandingView> {
     view(&agent, &all_founders()?)
 }
 
-/// The most people one `get_people` answers about.
+/// The most people one `get_people` answers about: more are left out of the answer.
 const MOST: usize = 50;
 
 /// Many people in one call, in the order asked: a page of members used to take two calls each
 /// (ADR 0173).
 #[hdk_extern]
-pub fn get_people(agents: Vec<AgentPubKey>) -> ExternResult<Vec<PersonView>> {
-    if agents.len() > MOST {
-        return Err(guest_error("That is too many people at once."));
-    }
+pub fn get_people(mut agents: Vec<AgentPubKey>) -> ExternResult<Vec<PersonView>> {
+    agents.truncate(MOST);
     let founders = all_founders()?;
     // Everyone's deactivation and bot review in one read.
     agents

@@ -93,9 +93,9 @@ async fn people_read_together_are_the_same_as_one_by_one() {
     }
 
     let many = vec![keys[0].clone(); 51];
-    let refused: Result<Vec<Person>, _> = conductors[0]
-        .call_fallible(&cells[0].zome("identity"), "get_people", many)
+    let answered: Vec<Person> = conductors[0]
+        .call(&cells[0].zome("identity"), "get_people", many)
         .await;
-    assert!(refused.is_err(), "at most 50 at a time");
+    assert_eq!(answered.len(), 50, "at most 50 at a time");
     common::shut_down(conductors).await;
 }

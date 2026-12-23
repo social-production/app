@@ -1,4 +1,4 @@
-# 0172. A page asks for less, and signing up takes its turn
+# 0173. A page asks for less, and signing up takes its turn
 
 Status: accepted (23 Dec 2026). No DNA hash change, no reset.
 
