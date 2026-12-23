@@ -23,7 +23,7 @@ export const STATUS_FILTERS: { value: string; label: string }[] = [
   { value: 'off', label: t('Not available') },
 ];
 
-type Filterable = AssetItem & { manager: string };
+type Filterable = AssetItem & { manager?: string };
 
 export function matches(a: Filterable, f: AssetFilter): boolean {
   const q = f.query.trim().toLowerCase();

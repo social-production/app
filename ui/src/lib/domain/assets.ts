@@ -103,6 +103,21 @@ export function assetState(a: AssetItem): { label: string; tone: 'here' | 'use' 
   return { label: t('Here'), tone: 'here' };
 }
 
+/** Whether it can be used now, in words: "Free", "1 of 2 free", "200 kg left", "In use". */
+export function availability(a: AssetItem): { label: string; tone: string } {
+  const s = assetState(a);
+  if (s.tone === 'bad' || s.tone === 'off') return s;
+  const here = Math.max(0, a.count - a.lent);
+  if (a.counting === 'booked')
+    return a.lent ? { label: t('Booked'), tone: 'use' } : { label: t('Free'), tone: 'here' };
+  if (here === 0) return { label: t('In use'), tone: 'use' };
+  if (a.unit) return { label: t('{n} left', { n: `${here} ${a.unit}` }), tone: 'here' };
+  if (a.count === 1) return { label: t('Free'), tone: 'here' };
+  return here === a.count
+    ? { label: t('{n} free', { n: here }), tone: 'here' }
+    : { label: t('{n} of {m} free', { n: here, m: a.count }), tone: 'here' };
+}
+
 /** An inventory row's columns: how many in all, in storage, and out in use. A booked space
  * has no count: free or booked. A problem (broken, written off, not yet here) is a tag. */
 export function assetColumns(a: AssetItem): {

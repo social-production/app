@@ -187,44 +187,8 @@
 .shell .links-tab > .qr-card-row {
   margin: 0;
 }
-/* The two rows sit as a pair, 10px apart, not the tab's 18px section gap (owner, 21 Dec). */
-.shell .links-tab > .qr-card-row + .links-map-row {
-  margin-top: -8px;
-}
 .links-quick-note {
   margin: 0;
   color: var(--text-soft, #56645c);
   font-size: 12.5px;
-}
-.links-moved {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin: 14px 0;
-}
-.links-moved h3 {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-soft, #56645c);
-}
-.links-moved-row {
-  display: flex;
-  flex-direction: column;
-  padding: 12px;
-  border: 1px solid var(--panel-border, #e2e7e3);
-  border-radius: 16px;
-  background: var(--panel, #fff);
-  color: inherit;
-  text-decoration: none;
-}
-.links-moved-row small {
-  color: var(--text-soft, #56645c);
-}
-.links-moved-row.ended {
-  opacity: 0.6;
 }

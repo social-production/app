@@ -213,7 +213,7 @@ export async function recordPayment(
   { amount, donor, reference },
 ) {
   await assetsTab(page, url);
-  const row = page.locator(".assets-tab tr", { hasText: fund }).first();
+  const row = page.locator(".assets-tab .fund-cards li", { hasText: fund }).first();
   await row.getByRole("button", { name: /^Record a payment/ }).click();
   const sheet = page.getByRole("dialog", { name: "Record a payment" });
   await sheet.getByLabel(/^Amount/).fill(String(amount));

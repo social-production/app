@@ -11,13 +11,6 @@
   padding: 16px 0 24px;
 }
 
-.shell .links-tab .links-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
 .shell .links-tab .links-intro {
   margin: 0;
   color: var(--text-soft);
@@ -26,17 +19,34 @@
 
 .shell .links-tab .propose-link-button {
   display: inline-flex;
-  flex: none;
   align-items: center;
-  gap: 5px;
-  height: 34px;
-  padding: 0 14px;
+  justify-content: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 18px;
   border: 1px solid var(--panel-border);
   border-radius: 999px;
   background: transparent;
-  color: var(--brand-strong);
+  color: var(--text-main);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.shell .links-tab .links-map-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand, #fff);
+  font: inherit;
+  font-size: 15px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -93,6 +103,65 @@
   gap: 10px;
   max-height: none;
   overflow: visible;
+}
+
+/* The places it is linked to: one card of rows. */
+.shell .links-tab .network-stack .link-list {
+  gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+}
+
+.shell .links-tab .network-stack .link-card .toggle-button {
+  min-height: 60px;
+  padding: 10px 12px;
+}
+
+.shell .links-tab .network-stack .link-card .card-body {
+  padding: 0 12px 14px 62px;
+}
+
+.shell .links-tab .link-card .identity.kind {
+  background: var(--pin);
+  color: var(--kind-on);
+}
+
+.shell .links-tab .link-card .row-meta .links-swatch {
+  width: 18px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* What moved between two places. */
+.shell .links-tab .link-moved {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+
+.shell .links-tab .link-moved li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 0 8px;
+}
+
+.shell .links-tab .link-moved .links-swatch {
+  width: 18px;
+  margin-top: 9px;
+}
+
+.shell .links-tab .link-moved small {
+  grid-column: 2;
+  color: var(--text-soft);
+  font-size: 12.5px;
+}
+
+.shell .links-tab .link-moved li.ended {
+  opacity: 0.6;
 }
 
 /* A linked or past project: one row. */

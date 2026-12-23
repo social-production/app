@@ -1,0 +1,357 @@
+/* Commons items, loans and funds as rows and cards (drawing "Links and commons, tidied", owner
+   23 Dec 2026), in place of the number tables. */
+.shell .thing-list,
+.shell .fund-cards {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  background: var(--panel);
+  list-style: none;
+}
+.shell .thing-list > li + li,
+.shell .fund-cards > li + li {
+  border-top: 1px solid var(--panel-border);
+}
+.shell .thing-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.shell :is(button, a).thing-row {
+  cursor: pointer;
+}
+.thing-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--panel-hover);
+  color: var(--brand-strong);
+}
+.thing-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thing-copy {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+  line-height: 1.35;
+}
+.thing-copy b {
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.thing-copy small {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.thing-copy small::first-letter,
+.thing-chips .type::first-letter {
+  text-transform: uppercase;
+}
+.thing-copy small.as-flag {
+  color: var(--warning);
+}
+.thing-end {
+  display: grid;
+  flex: none;
+  gap: 6px;
+  justify-items: end;
+}
+.thing-go {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--text-soft);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.thing-tag,
+.shell .hb-row .hb-standing {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.thing-tag.use,
+.shell .hb-row .hb-standing:is(.hb-pending, .hb-grace) {
+  background: color-mix(in srgb, var(--warning) 14%, transparent);
+  color: color-mix(in srgb, var(--warning) 78%, var(--text-main));
+}
+.thing-tag.bad {
+  background: color-mix(in srgb, var(--danger) 13%, transparent);
+  color: var(--danger);
+}
+.thing-tag.off,
+.shell .hb-row .hb-standing.hb-frozen {
+  background: var(--panel-hover);
+  color: var(--text-soft);
+}
+.shell .thing-act {
+  display: inline-grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.shell .thing-act.primary {
+  border-color: transparent;
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.shell .thing-search {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 16px;
+}
+.shell .thing-chips {
+  display: flex;
+  gap: 8px;
+  margin-inline: -14px;
+  padding-inline: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.shell .thing-chips button {
+  display: block;
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.shell .thing-chips button.on {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+/* A section's heading with its count at the end. */
+.shell .thing-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shell .thing-head small {
+  color: var(--text-soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+/* Funds. */
+.shell .fund-cards > li {
+  display: grid;
+  gap: 9px;
+  padding: 14px;
+}
+.fund-card-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+.fund-card-line b {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fund-card-line small {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.shell .fund-cards .as-bar {
+  height: 7px;
+  margin: 0;
+  border-radius: 7px;
+}
+.fund-card-acts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* An item's details. */
+.thing-sheet-body {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 8px;
+}
+.thing-sheet-body p {
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.thing-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.thing-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.thing-facts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--panel-hover);
+}
+.thing-facts dt,
+.thing-keepers dt {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+.thing-facts dd {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+}
+.thing-keepers {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 14.5px;
+}
+.thing-keepers dd {
+  margin: 0;
+}
+.overlay-root.overlay-root.thing-sheet .overlay-body {
+  padding: 6px 18px 12px;
+}
+.thing-sheet .thing-go-there {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+  text-decoration: none;
+}
+/* The Commons page's tabs: one segmented control. */
+.shell .nat-tabs {
+  display: flex;
+  gap: 2px;
+  margin: 6px 0 4px;
+  padding: 3px;
+  overflow-x: auto;
+  border-radius: 999px;
+  background: var(--panel-hover);
+  scrollbar-width: none;
+}
+.shell .nat-tabs button {
+  display: inline-flex;
+  flex: 1 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 42px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.shell .nat-tabs button.on {
+  background: var(--panel);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
+  color: var(--text-main);
+}
+/* A holding body: its standing beside its name, how its vote stands, then your own. */
+.shell .hb-row .hb-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shell .hb-row .hb-standing i {
+  display: none;
+}
+.shell .hb-row .hb-meter {
+  width: 100%;
+  height: 7px;
+  border-radius: 7px;
+}
+.shell .hb-row .hb-share {
+  font-size: 13px;
+}
+.shell .hb-row .hb-vote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+}
+.shell .hb-row .hb-vote button {
+  min-height: 44px;
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+}
+.shell .hb-row .hb-vote button.on {
+  border-color: transparent;
+  background: var(--brand);
+}
+.shell .hb-row .hb-vote button:last-child.on {
+  background: var(--vote-down, var(--danger));
+}

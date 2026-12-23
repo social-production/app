@@ -3,21 +3,23 @@
   import { resolve } from '$app/paths';
   import CommonsHowSheet from '#lib/components/assets/CommonsHowSheet.svelte';
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
-  import NetworkAssetTable from '#lib/components/assets/NetworkAssetTable.svelte';
+  import ThingFilters from '#lib/components/assets/ThingFilters.svelte';
+  import ThingRows from '#lib/components/assets/ThingRows.svelte';
+  import ThingSheet from '#lib/components/assets/ThingSheet.svelte';
   import {
     EMPTY_FILTER,
-    STATUS_FILTERS,
     PAGE_SIZE,
     matches,
     pageOf,
+    type AssetFilter,
   } from '#lib/domain/assetTable.ts';
-  import { GIFT_CATEGORIES } from '#lib/domain/fundForm.ts';
   import type { ManagerRow, NetworkAsset } from '#lib/services/networkAssets.ts';
 
   /**
    * The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec): every
    * asset the network holds, searchable and filtered by type, status and managing project, ten
-   * to a page. A row opens its managing project's Assets tab, where it can be requested.
+   * to a page. A row opens its details, with the way to the project that keeps it, where it can
+   * be requested (owner, 23 Dec 2026).
    */
   interface Props {
     assets: NetworkAsset[];
@@ -34,7 +36,9 @@
   const shown = $derived(pageOf(found, page));
   const href = (a: { manager: string }) =>
     `${resolve('/projects/[id]', { id: a.manager })}?tab=assets`;
-  const set = (patch: Partial<typeof filter>) => ((filter = { ...filter, ...patch }), (page = 0));
+  const set = (next: AssetFilter) => ((filter = next), (page = 0));
+  let opened = $state<string | null>(null);
+  const thing = $derived(assets.find((a) => a.id === opened));
 </script>
 
 {#if !assets.length}
@@ -50,47 +54,25 @@
     >
   </EmptyState>
 {:else}
-  <div class="nat-filters">
-    <input
-      class="nat-search"
-      type="search"
-      aria-label={t('Search the commons')}
-      placeholder={t('Search {n} items', { n: assets.length })}
-      value={filter.query}
-      oninput={(e) => set({ query: e.currentTarget.value })}
-    />
-    <select
-      aria-label={t('Type')}
-      value={filter.type}
-      onchange={(e) => set({ type: e.currentTarget.value })}
-    >
-      <option value="">{t('All types')}</option>
-      {#each GIFT_CATEGORIES as c (c)}<option value={c}>{t(c)}</option>{/each}
-    </select>
-    <select
-      aria-label={t('Status')}
-      value={filter.status}
-      onchange={(e) => set({ status: e.currentTarget.value })}
-    >
-      {#each STATUS_FILTERS as s (s.value)}<option value={s.value}>{t(s.label)}</option>{/each}
-    </select>
-    {#if managers.length > 1}
+  <ThingFilters things={assets} {filter} onFilter={set} />
+  {#if managers.length > 1}
+    <div class="nat-filters">
       <select
         aria-label={t('Commons management project')}
         value={filter.manager}
-        onchange={(e) => set({ manager: e.currentTarget.value })}
+        onchange={(e) => set({ ...filter, manager: e.currentTarget.value })}
       >
         <option value="">{t('Any group')}</option>
         {#each managers as m (m.id)}<option value={m.id}>{m.title}</option>{/each}
       </select>
-    {/if}
-  </div>
+    </div>
+  {/if}
 {/if}
 
 {#if assets.length && !found.length}
   <p class="assets-soft">{t('Nothing matches. Try another word or filter.')}</p>
 {:else if assets.length}
-  <NetworkAssetTable rows={shown.rows} {href} />
+  <ThingRows things={shown.rows} onOpen={(id) => (opened = id)} />
   {#if found.length > PAGE_SIZE}
     <div class="nat-pager">
       <span>{t('{from}–{to} of {n}', { from: shown.from, to: shown.to, n: found.length })}</span>
@@ -107,3 +89,6 @@
 {/if}
 
 {#if how}<CommonsHowSheet about="sharing" onClose={() => (how = false)} />{/if}
+{#if thing}
+  <ThingSheet {thing} href={href(thing)} onClose={() => (opened = null)} />
+{/if}

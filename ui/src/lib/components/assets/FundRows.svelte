@@ -22,47 +22,43 @@
 
   const pct = (f: FundItem) =>
     f.total > 0 ? Math.min(100, Math.round((f.raised / f.total) * 100)) : 0;
+  import '#lib/components/styles/ux/things.css';
 </script>
 
-<table class="as-table">
-  <thead>
-    <tr><th>{t('Item')}</th><th>{t('Stage')}</th><th class="num">{t('Raised')}</th></tr>
-  </thead>
-  <tbody>
-    {#each funds as f (f.id)}
-      <tr>
-        <td>
-          <b>{f.title}</b>
-          <small
-            >{f.useUp ? t('Used up') : t('Lend')} · {t('ends {date}', {
-              date: shortDate(f.deadline),
-            })}</small
-          >
-          <span class="as-bar" aria-hidden="true"
-            ><i class={`as-band-${f.band}`} style={`width:${pct(f)}%`}></i></span
-          >
-          {#if onDonate && f.stage === 'raising'}
-            <button class="as-row-action" type="button" onclick={() => onDonate(f)}
-              >{t('Donate')}</button
-            >
-          {/if}
+<ul class="fund-cards">
+  {#each funds as f (f.id)}
+    <li>
+      <span class="fund-card-line">
+        <b>{f.title}</b>
+        {#if f.stage !== 'raising'}<span class="thing-tag"
+            >{t(STAGE_LABELS[f.stage] ?? f.stage)}</span
+          >{/if}
+      </span>
+      <span class="as-bar" aria-hidden="true"
+        ><i class={`as-band-${f.band}`} style={`width:${pct(f)}%`}></i></span
+      >
+      <span class="fund-card-line">
+        <small
+          >{t('{raised} of {total}', {
+            raised: money(f.raised, f.currency),
+            total: money(f.total, f.currency),
+          })} · {t('ends {date}', { date: shortDate(f.deadline) })}<br />{f.useUp
+            ? t('Used up')
+            : t('Lend')}</small
+        >
+        <span class="fund-card-acts">
           {#if onRecord && recordable?.has(f.holder) && open(f)}
-            <button class="as-row-action" type="button" onclick={() => onRecord(f)}
+            <button class="thing-act" type="button" onclick={() => onRecord(f)}
               >{f.owed.length ? t('Record a payment or refund') : t('Record a payment')}</button
             >
           {/if}
-        </td>
-        <td
-          ><span class="as-st as-here"
-            ><i aria-hidden="true"></i>{t(STAGE_LABELS[f.stage] ?? f.stage)}</span
-          ></td
-        >
-        <td class="num"
-          >{money(f.raised, f.currency)}<small
-            >{t('of {total}', { total: money(f.total, f.currency) })}</small
-          ></td
-        >
-      </tr>
-    {/each}
-  </tbody>
-</table>
+          {#if onDonate && f.stage === 'raising'}
+            <button class="thing-act primary" type="button" onclick={() => onDonate(f)}
+              >{t('Donate')}</button
+            >
+          {/if}
+        </span>
+      </span>
+    </li>
+  {/each}
+</ul>

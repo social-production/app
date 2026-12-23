@@ -3,7 +3,6 @@
   import { resolve } from '$app/paths';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { LIVE_STAGES } from '#lib/domain/assets.ts';
-  import { current } from '#lib/domain/loans.ts';
   import { byStanding, coveredIn, type HoldingBody } from '#lib/domain/holding.ts';
   import { countryCode, guideFor } from '#lib/domain/holdingGuides.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -27,6 +26,7 @@
 
   import '#lib/components/styles/ux/assets.css';
   import '#lib/components/styles/ux/assettables.css';
+  import '#lib/components/styles/ux/things.css';
   import '#lib/components/styles/ux/assetmine.css';
 
   /**
@@ -100,29 +100,14 @@
     tab ?? (mineCount && !guest ? 'mine' : net && !net.managers.length ? 'bodies' : 'assets'),
   );
   const openFunds = $derived(net?.funds.filter((f) => LIVE_STAGES.includes(f.stage)) ?? []);
-  // `short` is the phone label, so all four tabs fit at 390px.
-  const allTabs = $derived<{ id: Tab; label: string; short?: string; count: string }[]>([
-    {
-      id: 'mine',
-      label: t('Mine'),
-      count: mine
-        ? String(mine.loans.filter((l) => l.status === 'passed' && current(l)).length)
-        : '',
-    },
-    { id: 'assets', label: t('Commons'), count: String(net?.assets.length ?? '') },
-    {
-      id: 'managers',
-      label: t('Commons management'),
-      short: t('Managers'),
-      count: String(net?.managers.length ?? ''),
-    },
-    {
-      id: 'bodies',
-      label: t('Holding bodies'),
-      short: t('Holders'),
-      count: String(bodies?.length ?? ''),
-    },
-    { id: 'funds', label: t('Funds'), count: String(net ? openFunds.length : '') },
+  // Plain names in one control (owner, 23 Dec 2026): the things, the money, who looks after them
+  // and who legally holds them.
+  const allTabs = $derived<{ id: Tab; label: string }[]>([
+    { id: 'mine', label: t('Mine') },
+    { id: 'assets', label: t('Things') },
+    { id: 'funds', label: t('Funds') },
+    { id: 'managers', label: t('Groups') },
+    { id: 'bodies', label: t('Holders') },
   ]);
 
   const tabs = $derived(guest ? allTabs.filter((x) => x.id !== 'mine') : allTabs);
@@ -179,8 +164,7 @@
             ><rect x="5" y="11" width="14" height="10" rx="2"></rect><path
               d="M8 11V8a4 4 0 0 1 8 0v3"
             ></path></svg
-          >{/if}{#if x.short}<span class="long">{x.label}</span><span class="short">{x.short}</span
-          >{:else}{x.label}{/if}{#if x.count}<small>{x.count}</small>{/if}</button
+          >{/if}{x.label}</button
       >
     {/each}
   </div>
