@@ -1482,6 +1482,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Not linked |  | ar bn es fr hi id pt ru zh | domain/linksPast.ts |
 | Not linked to anything yet. |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte |
 | Not met |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte |
+| Not now |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Not on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
 | Not on the map. |  | ar bn es fr hi id pt ru zh | components/plans/PlanPlace.svelte |
 | Not rated |  | ar bn es fr hi id pt ru zh | domain/plans.ts |

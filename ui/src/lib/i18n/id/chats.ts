@@ -19,4 +19,5 @@ export const chats: Record<string, Entry> = {
     'Ponsel Anda mengunduhnya lalu meminta Anda mengonfirmasi pemasangan.',
   'The app restarts to finish.': 'Aplikasi dimulai ulang setelah selesai.',
   'Update [app]': 'Perbarui',
+  'Not now': 'Nanti saja',
 };

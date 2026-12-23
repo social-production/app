@@ -21,4 +21,5 @@ export const chats: Record<string, Entry> = {
     'আপনার ফোন এটি ডাউনলোড করে ইনস্টল করার অনুমতি চাইবে।',
   'The app restarts to finish.': 'শেষ হলে অ্যাপটি আবার চালু হবে।',
   'Update [app]': 'আপডেট করুন',
+  'Not now': 'এখন নয়',
 };

@@ -17,4 +17,5 @@ export const chats: Record<string, Entry> = {
   'Your phone downloads it and asks you to confirm.': '手机会下载新版本，并请你确认安装。',
   'The app restarts to finish.': '完成后应用会重新启动。',
   'Update [app]': '更新',
+  'Not now': '以后再说',
 };

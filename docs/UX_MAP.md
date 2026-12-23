@@ -1085,6 +1085,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `timezone.css`: Settings > Display timezone: a filter box and one row per zone with its offset.
 - `tokens.css`: UX pass tokens (docs/plans/UX.md). Loaded after app.css and the ported styles.
 - `topbar.css`: The top bar (ADR 0103): the logo, a search field you can type in straight away, and the Networks, Map and Activity buttons together in one soft capsu…
+- `updatecard.css`: The update notice on a computer (ADR 0177):
 - `updatesheet.css`: The Update sheet in the one vote sheet's style (owner, 2026-11-18):
 - `values.css`: Values in the Proposal phase (Plan, Phase and Feedback Screens, 2):
 - `votecards.css`: An open vote as one soft card with a bar (Polish Pass mockups, 2026-11-16):
