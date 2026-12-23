@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import {
   AppWebsocket,
   CellType,
@@ -18,6 +19,7 @@ import { traced } from './trace.ts';
 import { deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
+import { rememberAccount } from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
 import { turnPushOff } from './push.ts';
@@ -147,7 +149,7 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
   forgetSharedReads();
   client = await AppWebsocket.connect();
   relaySignals(client);
-  const agent = (await client.appInfo())?.agent_pub_key;
+  const agent = client.cachedAppInfo?.agent_pub_key;
   await beforeShow?.();
   emit({ status: 'connected', node: 'this device', agent: agent ? encodeHashToBase64(agent) : '' });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
@@ -174,19 +176,19 @@ export async function attach(
   deviceSession = session;
   keepAwake(session.gateway, session.signingKey);
   // Project cells joined since sign-in were granted to this key too (/session/cells).
-  for (const cells of Object.values((await client.appInfo())?.cell_info ?? {})) {
+  for (const cells of Object.values(client.cachedAppInfo?.cell_info ?? {})) {
     for (const cell of cells) {
       if (cell.type === CellType.Cloned) setSigningCredentials(cell.value.cell_id, session);
     }
   }
   await beforeShow?.();
+  rememberAccount(session.agent);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });
   return client;
 }
 
-/** Forget this device's session. Reloading drops the open websocket with the page. In the app,
- * answers `false` and stays signed in while other computers don't hold all of the account,
- * unless `anyway` (ADR 0092). */
+/** Forget this device's session and reload. In the app, answers `false` and stays signed in while
+ * other computers don't hold all of the account, unless `anyway` (ADR 0092). */
 export async function signOut(anyway = false): Promise<boolean> {
   const gateway = homeGateway();
   if (inNativeApp()) {
@@ -195,6 +197,7 @@ export async function signOut(anyway = false): Promise<boolean> {
     // No pushes for this account in this browser once signed out (ADR 0108).
     await turnPushOff().catch(() => undefined);
     await forgetSession(gateway);
+    rememberAccount(null);
   }
   client = undefined;
   deviceSession = undefined;
@@ -203,12 +206,11 @@ export async function signOut(anyway = false): Promise<boolean> {
 }
 
 /** Signed out: reads go to the gateway as a guest (guest.ts). */
-export function isGuest(): boolean {
-  return state.status === 'signed-out';
-}
+export const isGuest = (): boolean => state.status === 'signed-out';
 
 function signedOut(): undefined {
   forgetSharedReads();
+  rememberAccount(null);
   emit({ status: 'signed-out' });
   return undefined;
 }
@@ -221,6 +223,11 @@ export async function callZome<T>(
   payload?: unknown,
 ): Promise<T> {
   const ws = await connect();
+  if (fn === 'my_agent') {
+    // Known here: asking cost a round trip before a page could start (ADR 0173).
+    if (!ws && isGuest()) throw new GatewayError(t('Sign in to continue.'), 403);
+    if (state.status === 'connected' && state.agent) return decodeHashFromBase64(state.agent) as T;
+  }
   if (!ws && isGuest() && role === 'directory') return guestRead<T>(undefined, zome, fn, payload);
   if (!ws) throw new Error('Not signed in.');
   try {
@@ -230,10 +237,7 @@ export async function callZome<T>(
           ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
         ),
       );
-    // Who you are doesn't change while you're signed in; every part of a page asks.
-    const out = await (fn === 'my_agent'
-      ? sharedRead(`me ${role}`, `${zome}.${fn}`, payload, call)
-      : call());
+    const out = await call();
     noteCall(fn, recordActive);
     return out;
   } catch (error) {
@@ -269,7 +273,10 @@ export async function callCell<T>(
   payload?: unknown,
 ): Promise<T> {
   const seed = guestSeedOf(cellId);
-  if (seed !== undefined) return guestRead<T>(seed, zome, fn, payload);
+  if (seed !== undefined)
+    return sharedRead(`guest ${seed}`, `${zome}.${fn}`, payload, () =>
+      guestRead<T>(seed, zome, fn, payload),
+    );
   const { ws } = await connection();
   const space = spaceOf(cellId);
   const input = space && !UNSCOPED.has(fn) ? { space, input: payload ?? null } : payload;

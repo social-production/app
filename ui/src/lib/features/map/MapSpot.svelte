@@ -6,6 +6,7 @@
   import type { MapMarkerItem } from '#lib/domain/mapMarkers.ts';
   import { shortPlace } from '#lib/domain/shortPlace.ts';
   import { wall } from '#lib/domain/zone.ts';
+  import { mapCard } from './mapCard.ts';
   import { sessionsFor } from './mapSessions.ts';
 
   /**
@@ -36,7 +37,12 @@
   };
 </script>
 
-<div class="map-peek map-spot" role="dialog" aria-label={t('{n} things here', { n: items.length })}>
+<div
+  class="map-peek map-spot"
+  use:mapCard
+  role="dialog"
+  aria-label={t('{n} things here', { n: items.length })}
+>
   <div class="map-peek-head">
     <div>
       <b

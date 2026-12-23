@@ -18,6 +18,7 @@ export {
   newPhrase,
   NoAccountError,
   phraseIsValid,
+  rememberedAccount,
   signInWithPasskey,
   signInWithPhrase,
   signOut,

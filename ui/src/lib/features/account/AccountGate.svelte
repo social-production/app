@@ -10,6 +10,7 @@
   import { page } from '$app/state';
 
   import LeaveDialogs from '#lib/components/account/LeaveDialogs.svelte';
+  import { dropBootSplash } from '#lib/components/loading/dropBootSplash.ts';
   import ConnectionError from '#lib/components/loading/ConnectionError.svelte';
   import OpeningScreen from '#lib/components/loading/OpeningScreen.svelte';
 
@@ -17,7 +18,26 @@
 
   /** `guests`: signed-out people see the page too (web's public pages; reads go through the
    * gateway, holo/guest.ts). */
-  let { children, guests = false }: { children: Snippet; guests?: boolean } = $props();
+  let {
+    children,
+    guests = false,
+    early,
+  }: {
+    children: Snippet;
+    guests?: boolean;
+    /** Whether this page has something of yours to show before the connection is made (a copy
+     * kept on this device, ADR 0160). What it does meanwhile waits for the connection. */
+    early?: () => boolean;
+  } = $props();
+
+  const ready = $derived(
+    connection.current.status === 'connected' ||
+      (guests && connection.current.status === 'signed-out') ||
+      (connection.current.status === 'connecting' && !!early?.()),
+  );
+  $effect(() => {
+    if (ready) dropBootSplash();
+  });
 
   // Leaving the page is changing your mind: nothing signs you out behind another one.
   $effect(() => () => leaving.stay());
@@ -35,7 +55,7 @@
   });
 </script>
 
-{#if connection.current.status === 'connected' || (guests && connection.current.status === 'signed-out')}
+{#if ready}
   {@render children()}
 {:else if connection.current.status === 'offline'}
   <ConnectionError

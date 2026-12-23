@@ -115,8 +115,8 @@ export const part8: Record<string, Entry> = {
   'Write off an overdue loan': 'شطب إعارة متأخرة',
   'Pass on its management': 'نقل إدارته',
   'Move it to another holding body': 'نقله إلى جهة حائزة أخرى',
-  'If this passes, and the other group agrees, the asset is set aside for you.':
-    'إذا نجح التصويت ووافقت المجموعة الأخرى، يُحجز المورد لكم.',
+  'If every group asked agrees, it’s set aside for the borrower.':
+    'إذا وافقت كل المجموعات المعنية، يُحجز للمستعير.',
   'If this passes, the fund opens for donations.': 'إذا نجح التصويت، يُفتح الصندوق للتبرعات.',
   'If this passes, the fund’s target rises.': 'إذا نجح التصويت، يرتفع المبلغ المستهدف للصندوق.',
   'If this passes, the rest of the fund moves on.': 'إذا نجح التصويت، يُنقل ما تبقى من الصندوق.',
@@ -132,7 +132,7 @@ export const part8: Record<string, Entry> = {
   'If this passes, another holding body holds it.': 'إذا نجح التصويت، تصبح حيازته لجهة حائزة أخرى.',
   'Asset decision': 'قرار بشأن مورد',
   'If this passes, the asset records change.': 'إذا نجح التصويت، تتغير سجلات الموارد.',
-  'We collect': 'نستلمه بأنفسنا',
+  'Pick it up': 'الاستلام بأنفسكم',
   Delivery: 'توصيل',
   'Fund it': 'تمويله',
   'Written off': 'مشطوب',

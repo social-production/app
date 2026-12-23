@@ -9,6 +9,7 @@ use holo_hash::{AgentPubKeyB64, HoloHashB64};
 use holochain::prelude::{AgentPubKey, CapSecret, DnaHash, CAP_SECRET_BYTES};
 use serde::{Deserialize, Serialize};
 
+use super::plain_json::PlainJson;
 use super::{ws_url, ApiError, ApiResult, AppState};
 use crate::node::app_id;
 
@@ -29,7 +30,7 @@ pub struct Resumed {
 pub async fn resume(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(req): Json<ResumeRequest>,
+    PlainJson(req): PlainJson<ResumeRequest>,
 ) -> ApiResult<Resumed> {
     let gone = || ApiError(StatusCode::UNAUTHORIZED, "Please sign in again.".into());
     let signing_key = AgentPubKey::try_from_raw_39(req.signing_key).map_err(|_| gone())?;

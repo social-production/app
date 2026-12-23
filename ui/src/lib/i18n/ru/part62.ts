@@ -73,7 +73,7 @@ export const part62: Record<string, string> = {
   'Replace the key': 'Заменить ключ',
   'Seal the key': 'Зашифровать ключ',
   'Getting it there': 'Как доставить',
-  'We collect': 'Заберём сами',
+  'Pick it up': 'Самовывоз',
   Delivery: 'Доставка',
   'Fund it': 'Собрать на доставку',
   'Delivery of {what}': 'Доставка: {what}',

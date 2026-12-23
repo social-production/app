@@ -6,6 +6,7 @@ import { providePlaceOnMap } from '#lib/components/map/placeOnMap.ts';
 import { providePlaceNames } from '#lib/components/location/placeNames.ts';
 import { provideShareLink } from '#lib/components/overlay/shareLink.ts';
 import { messagePhotos, postPhotoUrl, postPhotos, voteComment } from '#lib/services/discussions.ts';
+import { sharedFund } from '#lib/services/donate.ts';
 import { quotedSpace, spacePictureHash } from '#lib/services/profileNotes.ts';
 import { repositoryOf } from '#lib/services/software.ts';
 import { reversePlace } from '#lib/services/locations.ts';
@@ -38,7 +39,7 @@ export function provideShellContexts(): void {
   });
   providePlaceNames({ reverse: reversePlace });
   providePostPhotoSource({ list: postPhotos, url: postPhotoUrl, message: messagePhotos });
-  provideQuoteSource({ summary: quotedSpace, picture: spacePictureHash });
+  provideQuoteSource({ summary: quotedSpace, picture: spacePictureHash, fund: sharedFund });
   provideCommentLike({ vote: voteComment });
   provideRepositorySource({ of: repositoryOf });
   provideShareLink({ open: (subject) => (shareHost.subject = subject) });

@@ -17,9 +17,11 @@
     /** Opens a passed request's hand-over: sent and back for the manager, received for the
      * borrower (ADR 0136, 0138). */
     onLoan?: ((r: AssetRequestItem) => void) | undefined;
+    /** Whose hand-over this viewer may open; all of them when absent. */
+    canLoan?: (r: AssetRequestItem) => boolean;
   }
 
-  let { requests, names, kinds, voteHref, onLoan }: Props = $props();
+  let { requests, names, kinds, voteHref, onLoan, canLoan }: Props = $props();
 
   const TONE: Record<string, string> = {
     booked: 'use',
@@ -67,7 +69,7 @@
         {:else}
           <span class="thing-tag">{t('Agreed')}</span>
         {/if}
-        {#if onLoan && r.status === 'passed' && r.won}
+        {#if onLoan && r.status === 'passed' && r.won && (canLoan?.(r) ?? true)}
           <button class="thing-act" type="button" onclick={() => onLoan(r)}>{t('Hand-over')}</button
           >
         {/if}

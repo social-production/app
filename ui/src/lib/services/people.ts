@@ -3,6 +3,7 @@ import type { Avatar, Person, Profile, Standing, StandingLevel } from '#lib/doma
 import { cleanUsername } from '#lib/domain/handle.ts';
 import {
   callZome,
+  GatewayError,
   hashToString,
   stringToHash,
   type ActionHash,
@@ -37,7 +38,50 @@ export function getPerson(agent: string): Promise<Person> {
   return read;
 }
 
-async function readPerson(agent: string): Promise<Person> {
+/** The people asked for in the same moment, read in one call (ADR 0173). */
+interface Asked {
+  agent: string;
+  give: (person: Person | Promise<Person>) => void;
+}
+let asked: Asked[] = [];
+/** As many as the directory answers about at once (`MOST_PEOPLE`). */
+const PER_CALL = 50;
+/** Set when the server is from before `get_people`: read each person as then. */
+let oneByOne = false;
+
+function readPerson(agent: string): Promise<Person> {
+  if (oneByOne) return readOne(agent);
+  return new Promise((give) => {
+    asked.push({ agent, give });
+    if (asked.length === 1) queueMicrotask(readAsked);
+  });
+}
+
+function readAsked(): void {
+  const all = asked;
+  asked = [];
+  for (let i = 0; i < all.length; i += PER_CALL) void readTogether(all.slice(i, i + PER_CALL));
+}
+
+async function readTogether(batch: Asked[]): Promise<void> {
+  try {
+    const found = await identity<{ profile: Profile | null; standing: StandingWire }[]>(
+      'get_people',
+      batch.map((a) => stringToHash(a.agent)),
+    );
+    batch.forEach(({ agent, give }, i) => {
+      const p = found[i];
+      give(p ? { agent, profile: p.profile, standing: toStanding(p.standing) } : readOne(agent));
+    });
+  } catch (e) {
+    // Not known there yet (a guest is refused what the gateway doesn't list).
+    if (/doesn't exist/.test(String(e)) || (e instanceof GatewayError && e.status === 403))
+      oneByOne = true;
+    for (const { agent, give } of batch) give(readOne(agent));
+  }
+}
+
+async function readOne(agent: string): Promise<Person> {
   const key = stringToHash(agent);
   const [profile, standing] = await Promise.all([
     identity<Profile | null>('get_profile', key),
@@ -63,10 +107,8 @@ export async function viewer(): Promise<{ agent: string; name: string; paused: b
 
 /** Display names by agent key. */
 export async function namesOf(agents: string[]): Promise<Record<string, string>> {
-  const profiles = await Promise.all(
-    agents.map((a) => identity<Profile | null>('get_profile', stringToHash(a))),
-  );
-  return Object.fromEntries(agents.map((a, i) => [a, profiles[i]?.name ?? t('Unnamed')]));
+  const people = await Promise.all(agents.map(getPerson));
+  return Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? t('Unnamed')]));
 }
 
 export async function listPeople(): Promise<string[]> {

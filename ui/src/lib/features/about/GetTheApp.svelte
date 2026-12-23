@@ -5,8 +5,8 @@
 
   import '#lib/components/styles/ux/getapp.css';
 
-  /** "Get the app" on the About page (ADR 0115): desktop downloads and how to install
-   * on a phone, the visitor's own device first. */
+  /** "Get the app" on the About page (ADR 0115): downloads, and how to install
+   * from the browser on a phone, the visitor's own device first. */
   const own =
     typeof navigator === 'undefined'
       ? null
@@ -28,6 +28,7 @@
           <strong>{option.name}</strong>
           {#if option.id === own}<span class="get-app-tag">{t('This device')}</span>{/if}
           <span class="get-app-note">{option.note}</span>
+          {#if option.other}<span class="get-app-note">{option.other}</span>{/if}
         </div>
         {#if option.href}
           <a class="get-app-download" href={option.href} rel="external noreferrer" download>

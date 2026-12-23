@@ -2,7 +2,7 @@ import { t } from '#lib/i18n/index.ts';
 import { decode, encode } from '@msgpack/msgpack';
 import type { CellId } from '@holochain/client';
 
-import { GatewayError } from './gateway.ts';
+import { GatewayError, postPlain } from './gateway.ts';
 import { homeGateway } from './nodes.ts';
 
 /**
@@ -18,10 +18,11 @@ export async function guestRead<T>(
 ): Promise<T> {
   const gateway = homeGateway();
   if (!gateway) throw new Error('No node configured (VITE_SP_GATEWAYS).');
-  const response = await fetch(new URL('/public/read', gateway), {
-    method: 'POST',
-    headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ seed, zome, fn, payload: Array.from(encode(payload ?? null)) }),
+  const response = await postPlain(gateway, '/public/read', {
+    seed,
+    zome,
+    fn,
+    payload: Array.from(encode(payload ?? null)),
   });
   if (!response.ok) {
     const json: unknown = await response.json().catch(() => ({}));

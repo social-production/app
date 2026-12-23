@@ -34,12 +34,32 @@ export class GatewayError extends Error {
   }
 }
 
+/**
+ * POST `body` as plain text, which a browser sends to another origin at once; labelled as JSON it
+ * asks permission first, one more round trip (ADR 0173). Only for the routes that take it
+ * (`routes/plain_json.rs`). A gateway from before that answers 415 and gets it labelled.
+ */
+export async function postPlain(gateway: string, path: string, body: unknown): Promise<Response> {
+  const text = JSON.stringify(body);
+  const response = await fetch(new URL(path, gateway), { method: 'POST', body: text });
+  if (response.status !== 415) return response;
+  return fetch(new URL(path, gateway), {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: text,
+  });
+}
+
 async function post<T>(gateway: string, path: string, body: unknown = {}): Promise<T> {
   const response = await fetch(new URL(path, gateway), {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(body),
   });
+  return answerOf<T>(response);
+}
+
+async function answerOf<T>(response: Response): Promise<T> {
   const json: unknown = await response.json().catch(() => ({}));
   if (!response.ok) {
     // A bare 404 means this page is newer than the node it talks to (mid-deploy).
@@ -130,7 +150,8 @@ export const gatewayApi = {
     post<unknown>(g, '/account/link/approve', body),
   linkCollect: (g: string, poll: string) =>
     post<GatewaySession | { pending: true }>(g, '/account/link/collect', { poll }),
-  resume: (g: string, signingKey: number[]) => post<Resumed>(g, '/session/resume', { signingKey }),
+  resume: async (g: string, signingKey: number[]) =>
+    answerOf<Resumed>(await postPlain(g, '/session/resume', { signingKey })),
   alive: (g: string, signingKey: number[]) =>
     post<{ woke: boolean }>(g, '/session/alive', { signingKey }),
   cells: (g: string, body: CellsBody) => post<{ granted: number }>(g, '/session/cells', body),

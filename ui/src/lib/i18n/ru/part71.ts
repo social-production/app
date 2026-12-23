@@ -83,8 +83,8 @@ export const part71: Record<string, Entry> = {
   'Write off an overdue loan': 'Списать просроченный заём',
   'Pass on its management': 'Передать управление',
   'Move it to another holding body': 'Передать другому держателю',
-  'If this passes, and the other group agrees, the asset is set aside for you.':
-    'Если это пройдёт и другая группа согласится, предмет отложат для вас.',
+  'If every group asked agrees, it’s set aside for the borrower.':
+    'Если все группы, которых спросили, согласятся, это отложат для того, кто берёт.',
   'If this passes, the fund opens for donations.':
     'Если это пройдёт, фонд начнёт принимать пожертвования.',
   'If this passes, the fund’s target rises.': 'Если это пройдёт, цель фонда вырастет.',

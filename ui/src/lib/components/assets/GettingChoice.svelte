@@ -8,9 +8,11 @@
   interface Props {
     value: Getting;
     onChange: (v: Getting) => void;
+    /** Whether a fund can pay for the delivery: only a project can start one. */
+    funds?: boolean;
   }
 
-  let { value, onChange }: Props = $props();
+  let { value, onChange, funds = true }: Props = $props();
 </script>
 
 <div class="as-field">
@@ -18,7 +20,10 @@
   <SegmentedChoice
     {value}
     ariaLabel={t('Getting it there')}
-    options={(['Collect', 'Delivery', 'Fund'] as const).map((v) => ({
+    options={(funds
+      ? (['Collect', 'Delivery', 'Fund'] as const)
+      : (['Collect', 'Delivery'] as const)
+    ).map((v) => ({
       value: v,
       label: GETTING_LABELS[v],
     }))}

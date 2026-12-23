@@ -11,6 +11,7 @@ mod locations;
 mod map;
 mod maps;
 pub mod passkey;
+pub mod plain_json;
 pub mod public;
 mod reach;
 mod region;
@@ -94,7 +95,9 @@ pub fn router(state: AppState) -> Router {
         .route("/locations/ip-hint", get(locations::ip_hint))
         .route("/ws", get(ws_proxy::upgrade))
         // The UI is served from another origin (ui service, dev server).
-        .layer(CorsLayer::permissive())
+        // A browser may remember that for a day (each caps it itself) instead of asking before
+        // every call after a few seconds (ADR 0173).
+        .layer(CorsLayer::permissive().max_age(std::time::Duration::from_hours(24)))
         .with_state(state)
 }
 

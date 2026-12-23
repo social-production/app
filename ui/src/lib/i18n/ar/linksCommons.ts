@@ -53,4 +53,20 @@ export const linksCommons: Record<string, Entry> = {
   'You’re using': 'ما تستخدمه',
   'You buy for': 'تشتري لصالح',
   'Your donations': 'تبرعاتك',
+  'Borrow {name}': 'استعارة {name}',
+  'Asked for {name}': 'تم طلب {name}',
+  'Who is it for?': 'لمن هذا؟',
+  'Just me': 'لي فقط',
+  'My project': 'مشروعي',
+  'Choose the project or event it’s for.': 'اختر المشروع أو الفعالية المعنية.',
+  'You’re not in a project or event that can borrow yet.':
+    'لست بعد في مشروع أو فعالية يمكنها الاستعارة.',
+  'There are {n} in all.': 'العدد الإجمالي: {n}.',
+  'See it in Mine': 'عرضه في «ما يخصني»',
+  'The group that keeps it votes now. You’ll find it under Mine.':
+    'تصوّت الآن المجموعة التي تحتفظ به. ستجده في «ما يخصني».',
+  'Members of {title} and the group that keeps it vote now. You’ll find it under Mine.':
+    'يصوّت الآن أعضاء {title} والمجموعة التي تحتفظ به. ستجده في «ما يخصني».',
+  'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
+    'أقبل إقرار الاستعارة: أستخدمه على مسؤوليتي وأعتني به وأبلّغ عن أي ضرر.',
 };
