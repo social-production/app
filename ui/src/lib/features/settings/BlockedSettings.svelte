@@ -59,13 +59,15 @@
         {/each}
       </ul>
     {:else}
-      <p class="setting-hint">{t('You haven’t blocked anyone.')}</p>
+      <p class="blocked-none">{t('You haven’t blocked anyone.')}</p>
     {/if}
-    <p class="setting-hint">
+  </div>
+  {#if rows.length}
+    <p class="blocked-note">
       {t(
         'Unblocking shows their content again from then on. Invitations turned away while they were blocked don’t come back.',
       )}
     </p>
-  </div>
+  {/if}
   {#if error}<p class="warning-card" role="alert">{error}</p>{/if}
 </section>
