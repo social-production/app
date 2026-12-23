@@ -8,27 +8,47 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (23 Dec 2026, ~5:50 am Melbourne, overnight cloud session): the approved screens
+<<<<<<< HEAD
+## START HERE. Update (23 Dec 2026, ~11:30 am Melbourne, overnight cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
 | Item | Where | State |
 | --- | --- | --- |
 | Shorter donate line, rounded desktop icon | #581 | Live, checked signed out at 390 px, light and dark |
 | "Still loading" after a restart, pinch-zoom, holding body wording | #583 | Live; the note was seen during the real restart (4:06 am Melbourne) |
-| Helping the Network (ADR 0168) | #586 | Green, **not merged**: the session's auto mode refused the merge at 5:45 am. Merge it first |
-| Save a copy, empty commons pages (ADR 0169) | #587, contains #586 | Green, **not merged**: the session's auto mode refused the merge at 5:45 am. Merge it straight after #586, so both share one seed restart; then check the live site |
+| Helping the Network (ADR 0168) | #586 | Green, **not merged**: auto mode refused it at 5:45 am and the owner has been asked. Merge it first |
+| Every chat scrolls to its first message (ADR 0171) | #590, coordinator-only, no reset | Green, **not merged**: auto mode refused it at ~11:17 am and the owner has been asked. Merge second |
+| Save a copy of the whole chat, empty commons pages (ADR 0169) | #587, contains #586 and #590 | Green, **not merged**, same question. Merge third, straight after the others, so all share one seed restart; then check the live site |
+| Log-in fails if the sleep check runs at the same moment | #592 | CI and a before/after test were still running at 11:30 am; the owner has been asked |
 | Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
-| What you just made shows at once | #588 | Green, **not merged**: it wasn't on the approved list |
+| What you just made shows at once | #588 | Live since ~10:57 am |
 
-- **#588 is a live bug since #564 (21 Dec):** a background read that overlaps a write is kept for 10 s, so the page's own refresh misses what you just made until a reload. Reproduced three times out of three on a local seed. It may be the `activities.mjs` failure noted on #580; not checked. `claude/safety-ticks` already contains the fix.
+- **#588:** since #564 (21 Dec) a background read that overlapped a write was kept for 10 s, so the page's own refresh missed what you just made until a reload. `activities.mjs` now passes the steps that failed on it, but **its last step ("Past sessions") is unverified**: once it wasn't found within 30 s while the machine was compiling, then a rerun stopped at log-in (the #592 bug).
 - **Desktop hidden start, run for real on Linux** (xvfb, D-Bus): `--hidden` opens no window, a second start shows the running one, closing hides it, opening again works. Without the indicator library it opens its window. **Not tried:** Windows, macOS, a real tray, the reach test through a real router.
 - **Slip:** one of those runs used the live meeting point for about a minute, because its test setting was misspelled (`bootstrap_url`; the file wants `bootstrapUrl`). It had no account and wrote no posts, but a "0.0.1" desktop may show in the Network page's count for a while. To run the app locally, set `SP_BOOTSTRAP_URL`.
-- **Save a copy takes only the newest 200 messages of a chat** (`PAGE_MAX`), and says so. Lifting it needs a coordinator function in the conversation DNA (no reset).
+- **The 200-message limit is gone (owner: "200 messages is dumb"):** #590 adds `older_messages` to the conversation and project coordinators, and #587 saves back to the first message. Checked with scenario `whole_chats` and `whole-chat.mjs` (215 messages, complete, in order, no jump). The browser test's last part passed in a rerun on the same chat, not in one full run of the final file.
 - **Checks:** svelte-check, lint, text list, boundaries, sizes, UX map; clippy and unit tests for `gateway` and `native`; `tests/e2e/save-copy.mjs` and `activity-safety.mjs`; scenario `activity_safety`. Scenarios `activities` and `bookings` passed on the safety branch too. **Not run:** the full scenario suite (nightly).
 - **Traps:** a cloud clone is shallow and Nix refuses it (`git fetch --unshallow origin main`). Cargo's downloads stalled until `CARGO_HTTP_MULTIPLEXING=false`. In Svelte, `{@const x = state}` is live: clearing the state inside a handler clears `x` too.
 - **Not looked into:** `desktop` failed on main after #581, #583 and #582. On #581 it was the Linux smoke: the seed never listed the new account, while the seed was restarting. `platforms` failed after #585. Tonight's nightly scenarios hadn't started by 5:50 am.
-- **Waiting for the owner:** merge #586 and #587? Merge #588? Must people tick the safety steps to join (built that way)? Lift the 200-message limit?
+- **Owner decided (23 Dec):** people must tick the safety steps to join (as built).
+- **Waiting for the owner:** merge #586, #590 and #587 together? Merge #592 once its checks pass?
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
+=======
+## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
+- **Live since #580** (merged 9:07 am): only the chosen language's words are downloaded, and the layout can read right to left (ADR 0166).
+- **Eight new languages:** Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic. All are machine translations. The owner decided on 23 Dec that they go live without a native speaker's check; the 30 strings that matter most are in `docs/TRANSLATION_REVIEW.md`.
+- **Also translated ahead of time:** the new texts of the open PRs #586 and #587.
+- **Checked:** each new language signed in on a local seed at 390 px, light and dark: the main screens and every tab of an event and a project; Arabic also at 1280 px (home, calendar, messages, settings). `chat.mjs` and `projects.mjs` pass on a fresh seed.
+- **`activities.mjs` settled: it was not #580.** The cause is on main and live since #564: something you just made can stay hidden until the kept answer runs out or the page reloads. Adding a session showed it within 9 s in 0 of 4 tries on main, 0 of 8 on #580, and 4 of 4 with **#588**, which fixes it. #588 is waiting for the owner.
+- **To add or change words:** `docs/HANDOFF_LANGUAGES.md`. The translation sources and tools are on branch `claude/languages-tools` (`languages-work/`).
+- **Left:**
+  - Russian lacks about 700 texts, which show in English (`node scripts/strings.mjs --missing ru`).
+  - 26 server error messages with values inside, and the 5 files in `WAITING` (`scripts/strings/rules.mjs`), stay English in every language.
+  - An account without a name shows as "Unnamed" in its own chat messages, in English.
+  - Not looked at: calls, project pages in Arabic on a wide screen, the desktop and phone apps in the new languages.
+- **Local testing:** a seed that has had an hour of tests hangs on publishing ("Creating…"). Restart it before trusting a failure.
+
+>>>>>>> origin/main
 ## Update (23 Dec 2026, ~5 am Melbourne, cloud session): the lag fix is live (PRs #582, #584, #585, no reset)
 
 - **#582 is live** (merged 4:21 am, seed up 4:36 am). Signed out, phone width, one request at a time, spread over 1.5 hours before and 17 minutes after:
@@ -66,7 +86,7 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **What it is:** `node scripts/strings.mjs` writes `docs/STRINGS.md`; `check-fast.sh` runs `--check` (ADR 0164). 3,171 texts, 696 without Russian (`--missing ru`), plus 295 of 314 texts from outside `ui/src`.
 - **Waiting:** 5 unwrapped texts in `lib/services/{activityRail,calls,groupAdmin,messages}.ts` (`WAITING` in `scripts/strings/rules.mjs`), left while another session worked there.
 - **Merge order (owner, 22 Dec):** merge nothing until the PC session or the "#569 rollback test" session gives a slot; #577 and #578 go first. Merge main in and rerun the script just before.
-- **Next:** Part 2, the app made ready (load only the chosen language, right-to-left, fonts, dates and plurals). Known: some `toLocaleDateString(undefined, …)` calls ignore the chosen language; `DetailPhaseContext` cuts summaries at `. ! ?` only, not `。` or `।`; place labels such as "Online" show untranslated on cards. Part 3, translating, follows Part 2; the owner agreed `docs/GLOSSARY.md` and its tone.
+- **Next:** done, see the update of 23 Dec above.
 
 ## Update (22 Dec 2026, late night, cloud and PC sessions): why live is slow
 

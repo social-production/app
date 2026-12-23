@@ -43,6 +43,7 @@
     <strong>{person.profile?.name ?? t('Unnamed')}</strong>
     <small>{facts.join(' · ')}</small>
   </span>
-  <svg class="people-chevron" aria-hidden="true" viewBox="0 0 24 24"><path d="m10 7 5 5-5 5" /></svg
+  <svg class="people-chevron flip" aria-hidden="true" viewBox="0 0 24 24"
+    ><path d="m10 7 5 5-5 5" /></svg
   >
 </a>

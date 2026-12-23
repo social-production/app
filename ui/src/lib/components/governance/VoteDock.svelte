@@ -112,7 +112,7 @@
           {voteHeadline(first.kind, phaseLabel)}</span
         >
         {#if proposals.length > 1}<span class="vote-dock-count">{proposals.length}</span>{/if}
-        <svg aria-hidden="true" viewBox="0 0 24 24" class="vote-dock-go"
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="vote-dock-go flip"
           ><path
             d="m9 6 6 6-6 6"
             fill="none"

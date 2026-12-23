@@ -66,6 +66,11 @@
   const monthGrid = $derived(monthDays(month, p.activities, Date.now(), p.toneOf));
   const days = $derived(strip ? weekOf(monthGrid, isoOf(cursor)) : monthGrid);
   const WEEKDAYS = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
+  // One letter a day where there's no room: its own word in each language, as the first letter
+  // of the short one is the same all week in Arabic and Chinese. 2024 began on a Monday.
+  const NARROW = WEEKDAYS.map((_, i) =>
+    new Date(2024, 0, i + 1).toLocaleDateString(locale(), { weekday: 'narrow' }),
+  );
   const label = $derived(month.toLocaleDateString(locale(), { month: 'long', year: 'numeric' }));
   const zone = zoneOf(new Date());
   const today = isoOf(wall(Date.now()));
@@ -116,7 +121,7 @@
       type="button"
       onclick={() => shift(-1)}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
         <path
           d="M14.5 6.5 9 12l5.5 5.5"
           fill="none"
@@ -163,7 +168,7 @@
       type="button"
       onclick={() => shift(1)}
     >
-      <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
+      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16">
         <path
           d="m9.5 6.5 5.5 5.5-5.5 5.5"
           fill="none"
@@ -177,10 +182,10 @@
   </div>
 
   <div class="calendar-grid calendar-header-row">
-    {#each WEEKDAYS as weekday (weekday)}
+    {#each WEEKDAYS as weekday, i (weekday)}
       <span>
         <span class="weekday-full">{weekday}</span>
-        <span class="weekday-short">{weekday.slice(0, 1)}</span>
+        <span class="weekday-short">{NARROW[i]}</span>
       </span>
     {/each}
   </div>
@@ -213,7 +218,7 @@
         }}
       >
         {#if strip}
-          <span class="cell-weekday" aria-hidden="true">{WEEKDAYS[index % 7]?.slice(0, 1)}</span>
+          <span class="cell-weekday" aria-hidden="true">{NARROW[index % 7]}</span>
         {/if}
         <span class="calendar-day-number">{day.day}</span>
         {#if planned.has(day.iso) && day.bars.length === 0}
@@ -230,7 +235,7 @@
               class={`timeline-item tone-${bar.tone}`}
               class:hovered-activity={hoveredActivity === bar.id}
               class:selected-activity={p.selectedActivity === bar.id}
-              style={`top:${bar.top}%;height:${bar.height}%;left:${bar.left}%;width:${bar.width}%;`}
+              style={`top:${bar.top}%;height:${bar.height}%;inset-inline-start:${bar.left}%;width:${bar.width}%;`}
               type="button"
               aria-label={`${bar.title}, ${bar.label}`}
               title={`${bar.title}, ${bar.label}`}

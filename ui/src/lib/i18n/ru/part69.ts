@@ -29,6 +29,12 @@ export const part69: Record<string, Entry> = {
   'It may be private, or it may have been removed.': 'Возможно, она закрытая или её удалили.',
   'Check your connection, then reload the page.': 'Проверьте подключение и обновите страницу.',
   'Go home': 'На главную',
+  // Words with two meanings (ADR 0166).
+  'Read [action]': 'Читать',
+  'Open [state]': 'Открыто',
+  'Open [access]': 'Открытый',
+  'Light [storage]': 'Облегчённый',
+  'Post [action]': 'Опубликовать',
   'Saving your account to the network…': 'Сохраняем ваш аккаунт в сети…',
   'Signing out removes your account from this device, so other computers need a full copy first. This can take a few minutes. Keep the app open.':
     'При выходе аккаунт удаляется с этого устройства, поэтому сначала полная копия должна появиться на других компьютерах. Это может занять несколько минут. Не закрывайте приложение.',
@@ -52,4 +58,11 @@ export const part69: Record<string, Entry> = {
   'Others may still see your account': 'Другие могут по-прежнему видеть ваш аккаунт',
   'The network may not know yet that your account is closed. If you sign out now, it may never find out.':
     'Сеть, возможно, ещё не знает, что ваш аккаунт закрыт. Если выйти сейчас, она может так и не узнать об этом.',
+  // Accent colours (Settings › Appearance).
+  Green: 'Зелёный',
+  Blue: 'Синий',
+  Purple: 'Фиолетовый',
+  Orange: 'Оранжевый',
+  Pink: 'Розовый',
+  Teal: 'Бирюзовый',
 };

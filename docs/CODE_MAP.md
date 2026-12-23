@@ -43,6 +43,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 
 | …this | Go to |
 |---|---|
+| A language, or right-to-left layout | ADR 0166: `ui/src/lib/i18n/languages.ts`, the script in `ui/src/app.html`, `ui/words.js`, `ui/right-to-left.js`. |
 | A word or sentence on screen | Find it in `docs/STRINGS.md`, which names the file. Change it inside `t('…')`, `plural()` or `msg()`, add the Russian in `ui/src/lib/i18n/ru/` (newest part file), then run `node scripts/strings.mjs` (CI checks the list; ADR 0164). |
 | How a feed card looks | `ui/src/lib/components/cards/` (`ProjectCard`, `EventCard`, `HelpRequestCard`, `ThreadCard`, `PersonalPostCard`, …) |
 | What the home feed shows | `features/projects/feed/` (`homeFeedState`, `FeedFilterBar`); the index it reads is `services/archive` |

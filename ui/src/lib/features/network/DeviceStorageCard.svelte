@@ -51,7 +51,7 @@
   });
 
   const modes: { value: Mode; label: string }[] = [
-    { value: 'light', label: t('Light') },
+    { value: 'light', label: t('Light [storage]') },
     { value: 'slice', label: t('A slice') },
     { value: 'everything', label: t('Everything') },
   ];

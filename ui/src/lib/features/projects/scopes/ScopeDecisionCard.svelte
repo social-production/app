@@ -53,7 +53,7 @@
   );
   const tag = $derived(
     open
-      ? t('Open')
+      ? t('Open [state]')
       : `${item.status === 'Passed' ? t('Passed') : t('Rejected')} · ${t('{percent}% yes', { percent: share })}`,
   );
   const text = $derived('Edit' in item.kind ? item.kind.Edit.description : null);

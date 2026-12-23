@@ -27,11 +27,19 @@
     { id: 'history', label: t('History'), icon: 'clock' },
   ];
   const tabs = $derived(all.filter((t) => available.includes(t.id)));
+  /** How many letters the row holds, so the words shrink to fit in every language: a Chinese
+   * character is two letters wide, and a mark on a letter takes no room. */
+  const letters = $derived(
+    tabs
+      .map((tab) => tab.label.replace(/\p{M}/gu, '').replace(/\p{Script=Han}/gu, 'xx').length)
+      .reduce((sum, n) => sum + n, 0),
+  );
 </script>
 
 <div
   class="top-tab-row"
   class:chat-immersive={active === 'chat'}
+  style:--tab-letters={letters}
   role="tablist"
   aria-label={ariaLabel}
 >

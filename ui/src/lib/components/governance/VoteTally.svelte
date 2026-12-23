@@ -21,7 +21,7 @@
 <section class="vote-tally" aria-label={t('Votes')}>
   <div class="vote-tally-bar" class:failed>
     <i style={`width: ${percent}%`}></i>
-    <span style={`left: ${APPROVAL_PERCENT}%`}></span>
+    <span style={`inset-inline-start: ${APPROVAL_PERCENT}%`}></span>
   </div>
   <div class="vote-tally-line">
     <span

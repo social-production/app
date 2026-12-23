@@ -13,7 +13,9 @@
 
   let { position = '', kicker = '', title, summary = '' }: Props = $props();
 
-  const sharpSummary = $derived(summary.match(/^.*?[.!?](?:\s|$)/)?.[0]?.trim() || summary.trim());
+  const sharpSummary = $derived(
+    summary.match(/^.*?(?:[.!?؟।](?:\s|$)|[。！？])/)?.[0]?.trim() || summary.trim(),
+  );
 </script>
 
 <header class="phase-context overview-phase-context">
