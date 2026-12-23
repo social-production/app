@@ -63,6 +63,16 @@ No difference beyond the noise. Not measured yet: sign-up time and seed memory w
   how many accounts fit in the server's memory, the apps tried on real devices, and dropping the
   unused `DeviceLink` code at the next reset.
 
+## Before the first reset that keeps people's data
+Found by the UI session on 23 Dec, rehearsing a migrated reset on a kept data folder (not checked here):
+- `migrating.rs` takes a disabled app as already moved, but sleeping accounts are disabled too, so they
+  are skipped. It needs its own "moved" mark, and to wake each old app.
+- `sleep_idle` puts new apps to sleep while they are being moved, and their records are refused.
+- A clone keeps its own network seed and properties, so if a DNA's integrity code didn't change, its
+  clones have the same hash on both versions and making one fails (`DuplicateCellId`). Private chats
+  didn't move. The integrity code has to change, not `network_seed` in `dna.yaml`.
+- Each device's pass has to come along (`migrating.rs::same_account` installs without one).
+
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two
    devices voting. Measure: validation time for 1,000 votes, sign-up time and seed memory with the
