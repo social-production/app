@@ -100,11 +100,11 @@
     tab ?? (mineCount && !guest ? 'mine' : net && !net.managers.length ? 'bodies' : 'assets'),
   );
   const openFunds = $derived(net?.funds.filter((f) => LIVE_STAGES.includes(f.stage)) ?? []);
-  // Plain names in one control (owner, 23 Dec 2026): the things, the money, who looks after them
+  // Plain names in one control (owner, 23 Dec 2026): the commons, the money, who looks after them
   // and who legally holds them.
   const allTabs = $derived<{ id: Tab; label: string }[]>([
     { id: 'mine', label: t('Mine') },
-    { id: 'assets', label: t('Things') },
+    { id: 'assets', label: t('Commons') },
     { id: 'funds', label: t('Funds') },
     { id: 'managers', label: t('Groups') },
     { id: 'bodies', label: t('Holders') },

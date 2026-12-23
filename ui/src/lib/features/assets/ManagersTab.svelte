@@ -21,7 +21,7 @@
           <span class="thing-copy">
             <b>{m.title}</b>
             <small
-              >{plural(m.assets, '{n} thing', '{n} things')} · {plural(
+              >{plural(m.assets, '{n} item', '{n} items')} · {plural(
                 m.funds,
                 '{n} fund',
                 '{n} funds',

@@ -27,7 +27,7 @@
 </script>
 
 <div class="hb-open-manager">
-  <span class="hb-open-label">{t('Where are its things kept?')}</span>
+  <span class="hb-open-label">{t('Where are its commons kept?')}</span>
   <LocationPicker
     {value}
     onChange={(v) => (value = v)}

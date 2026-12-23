@@ -2465,7 +2465,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | They get it as a message and a notification. |  | ar bn es fr hi id pt ru zh | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/projects/detail/DetailShare.svelte, features/shell/ShareHost.svelte |
 | They stop being a member straight away, but anyone who still has the invite link can join again. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
 | They won’t be told. You can unblock them any time in Settings. |  | ar bn es fr hi id pt ru zh | features/people/BlockSheet.svelte |
-| Things |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte |
 | Things come in |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | This account has no project cell. |  | ar bn es fr hi id pt ru zh | holo/cells.ts |
 | This account is read-only: a community review found it's a bot. |  | ar bn es fr hi id pt ru zh | components/chat/ChatComposer.svelte |
@@ -2789,7 +2788,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Whenever members set a session |  | ar bn es fr hi id pt ru zh | domain/meetupSchedule.ts |
 | Whenever members set one |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte |
 | Where |  | ar bn es fr hi id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhereStep.svelte, components/plans/PlanPlace.svelte, components/plans/PlanReview.svelte |
-| Where are its things kept? |  | ar bn es fr hi id pt ru zh | features/assets/OpenManager.svelte |
+| Where are its commons kept? |  | ar bn es fr hi id pt ru zh | features/assets/OpenManager.svelte |
 | Where do you meet? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | Where does it happen? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts |
 | Where is it posted? |  | ar bn es fr hi id pt ru zh | features/projects/detail/PostedWhere.svelte |
@@ -3231,6 +3230,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} going · needs {more} more | `{more}` `{n}` | ar bn es fr hi id pt ru zh | domain/mapMarkers.ts |
 | {n} here | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} invite / {n} invites | `{n}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
+| {n} item / {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/assets/ManagersTab.svelte |
 | {n} km | `{n}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte, components/map/RadiusCombobox.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
 | {n} left | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} member / {n} members | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
@@ -3277,7 +3277,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} signed up · {needed} needed | `{needed}` `{n}` | ar bn es fr hi id pt ru zh | domain/activityRail.ts, domain/helpRail.ts |
 | {n} spot left / {n} spots left | `{n}` | ar bn es fr hi id pt ru zh | domain/activities.ts |
 | {n} stage / {n} stages | `{n}` | ar bn es fr hi id pt ru zh | domain/planStages.ts, features/projects/create/CreateEvent.svelte |
-| {n} thing / {n} things | `{n}` | ar bn es fr hi id pt ru zh | features/assets/ManagersTab.svelte |
 | {n} things at {place} | `{n}` `{place}` | ar bn es fr hi id pt ru zh | features/map/MapSpot.svelte |
 | {n} thing here / {n} things here | `{n}` | ar bn es fr hi id pt ru zh | features/map/MapSpot.svelte, features/map/mapView.ts, maps/pins.ts |
 | {n} to buy | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |

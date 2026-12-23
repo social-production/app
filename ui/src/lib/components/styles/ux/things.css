@@ -312,6 +312,14 @@
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
   color: var(--text-main);
 }
+/* Signed in there are five, with Mine: they still fit a phone. */
+@media (max-width: 480px) {
+  .shell .nat-tabs button {
+    gap: 3px;
+    padding: 0 3px;
+    font-size: 13.5px;
+  }
+}
 /* A holding body: its standing beside its name, how its vote stands, then your own. */
 .shell .hb-row .hb-top {
   display: flex;
