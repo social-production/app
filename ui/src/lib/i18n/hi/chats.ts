@@ -15,4 +15,11 @@ export const chats: Record<string, Entry> = {
     other:
       '{n} संदेश इसमें नहीं हैं, क्योंकि जिनके पास वे हैं, उनमें से कोई ऑनलाइन नहीं है। बाद में फिर कोशिश करें।',
   },
+  'New posts': 'नई पोस्ट',
+  'A new version is ready': 'नया संस्करण आ गया है',
+  'Your phone downloads it and asks you to confirm.':
+    'आपका फ़ोन इसे डाउनलोड करेगा और इंस्टॉल करने की पुष्टि माँगेगा।',
+  'The app restarts to finish.': 'पूरा होने पर ऐप फिर से शुरू होगा।',
+  'Update [app]': 'अपडेट करें',
+  'Not now': 'अभी नहीं',
 };

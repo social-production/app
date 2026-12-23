@@ -141,9 +141,23 @@ export function photoPost(row: unknown): string | null {
     : null;
 }
 
+/** Gets the photos of `rows` ready, so they show whole when they come in ("New posts"). Call it
+ * while the component starts. */
+export function photoWarmer(): (rows: unknown[]) => Promise<void> {
+  const photos = postPhotoSource();
+  return async (rows) => {
+    const posts = rows.map(photoPost).filter((p): p is string => p !== null);
+    if (posts.length > 0) await warmPostPhotos(photos, posts);
+  };
+}
+
 /** Holds `rows` back from the first card whose photos are still loading. Call it while the
- * component starts. `warmPostPhotos` gives up after 20 s, so a lost photo can't hold it forever. */
-export function photoGate<T>(all: () => T[]): { readonly rows: T[] } {
+ * component starts. `warmPostPhotos` gives up after 20 s, so a lost photo can't hold it forever.
+ * `atOnce`: show them all without waiting. */
+export function photoGate<T>(
+  all: () => T[],
+  atOnce: () => boolean = () => false,
+): { readonly rows: T[] } {
   // Photos this page already loaded count as warm, so a feed you come back to shows at once.
   const warmed = new SvelteSet<string>(readyPosts);
   const photos = postPhotoSource();
@@ -152,9 +166,10 @@ export function photoGate<T>(all: () => T[]): { readonly rows: T[] } {
   let whole = $state(false);
   const rows = $derived.by(() => {
     const list = all();
+    if (atOnce()) return list;
     const waiting = list.findIndex((row) => {
       const post = photoPost(row);
-      return post !== null && !warmed.has(post);
+      return post !== null && !warmed.has(post) && !readyPosts.has(post);
     });
     if (waiting < 0) return list;
     return whole ? list.slice(0, waiting) : [];

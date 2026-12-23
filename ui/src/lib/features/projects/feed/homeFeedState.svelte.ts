@@ -18,41 +18,8 @@ import { wakeAccount } from '#lib/services/awake.ts';
 import { explain } from '#lib/services/errors.ts';
 
 import { FeedState } from './feedState.svelte.ts';
+import { keepChoice, KEYS, matching, readChoice, windowStart } from './homeFeedParts.ts';
 import { RegionFeedState } from './regionState.svelte.ts';
-
-const KEYS = { scope: 'sp_feed_scope', audience: 'sp_home_audience' };
-
-function read<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
-  try {
-    const value = localStorage.getItem(key);
-    return allowed.includes(value as T) ? (value as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function keep(key: string, value: string): void {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // Private windows may refuse storage; the choice then lasts for this page only.
-  }
-}
-
-const DAY_MICROS = 86_400_000_000;
-
-/** The oldest comment a feed window shows, in microseconds. */
-function windowStart(window: FeedWindow): number {
-  const days = { today: 1, week: 7, month: 31 }[window as string] ?? 0;
-  return days ? Date.now() * 1000 - days * DAY_MICROS : 0;
-}
-
-/** Your private communities' events matching the search (the index never sees them). */
-function matching(cards: ProjectCard[], q: string): ProjectCard[] {
-  const needle = q.trim().toLowerCase();
-  if (!needle) return cards;
-  return cards.filter((c) => `${c.title} ${c.summary}`.toLowerCase().includes(needle));
-}
 
 /**
  * web's PublicFeed with its default `combineFeeds` (the app has no setting for it): signed in,
@@ -64,8 +31,8 @@ function matching(cards: ProjectCard[], q: string): ProjectCard[] {
  * are kept per device (web keeps them in its settings).
  */
 export class HomeFeedState {
-  scope = $state<FeedScope>(read(KEYS.scope, ['home', 'global', 'region'], 'global'));
-  audience = $state<HomeAudience>(read(KEYS.audience, ['following', 'popular'], 'popular'));
+  scope = $state<FeedScope>(readChoice(KEYS.scope, ['home', 'global', 'region'], 'global'));
+  audience = $state<HomeAudience>(readChoice(KEYS.audience, ['following', 'popular'], 'popular'));
   readonly public = new FeedState(() => this.search());
   readonly personal = new FeedState(() => '');
   /** Global: items tagged with your channels and communities, mixed in with the people you
@@ -73,17 +40,17 @@ export class HomeFeedState {
   readonly joined = new FeedState(() => this.search());
   /** web's Region scope (ADR 0084): its own centre, radius and pages. */
   readonly region = new RegionFeedState(() => ({ sort: this.sort, window: this.window }));
-  private signedIn = $state(false);
+  signedIn = $state(false);
   /** Home: events listed on your private communities (ADR 0069), read from their networks. */
-  private communityEvents = $state<ProjectCard[]>([]);
+  communityEvents = $state<ProjectCard[]>([]);
   /** Comments by the people you follow (ADR 0107), within the feed's time window. */
-  private comments = $state<CommentActivity[]>([]);
+  comments = $state<CommentActivity[]>([]);
   /** Who you follow: their cards get a "Maya Kim proposed this" line. */
   following = $state<string[]>([]);
   /** What the authors' privacy switches leave out of Home (ADR 0112). */
-  private rules = $state<FeedRules>(feedRules([], []));
+  rules = $state<FeedRules>(feedRules([], []));
 
-  constructor(private readonly search: () => string) {}
+  constructor(readonly search: () => string) {}
 
   get sort(): FeedSort {
     return this.public.sort;
@@ -138,15 +105,20 @@ export class HomeFeedState {
    * your channels, comments, privacy checks) is in, so the first cards you see are the ones
    * that stay at the top (owner, 2026-12-15: a flash of cards, then different ones on top). */
   settled = $state(false);
+  /** When it was last loaded in full (ms). */
+  loadedAt = $state(0);
+  /** The page (search, link) its cards are for. */
+  shownFor = '';
   #reloads = 0;
 
   async reload(signedIn: boolean): Promise<void> {
     const round = ++this.#reloads;
     this.settled = false;
+    const started = Date.now();
     try {
       await this.load(signedIn);
     } finally {
-      if (round === this.#reloads) this.settled = true;
+      if (round === this.#reloads) [this.settled, this.loadedAt] = [true, started];
     }
   }
 
@@ -170,7 +142,7 @@ export class HomeFeedState {
 
   setScope(scope: FeedScope): Promise<void> {
     this.scope = scope;
-    keep(KEYS.scope, scope);
+    keepChoice(KEYS.scope, scope);
     return this.reload(this.signedIn);
   }
 
@@ -185,7 +157,7 @@ export class HomeFeedState {
 
   setAudience(audience: HomeAudience): Promise<void> {
     this.audience = audience;
-    keep(KEYS.audience, audience);
+    keepChoice(KEYS.audience, audience);
     return this.signedIn ? this.reloadPersonal() : Promise.resolve();
   }
 

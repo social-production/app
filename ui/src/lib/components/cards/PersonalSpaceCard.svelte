@@ -19,14 +19,16 @@
     onSignal: (next: Stance | null) => Promise<void>;
     context?: FeedContext | null;
     blocked?: ReadonlySet<string>;
+    /** From this device's copy (ADR 0176): its text shows now, its photos once connected. */
+    atOnce?: boolean;
   }
 
-  let { card, onSignal, context = null, blocked }: Props = $props();
+  let { card, onSignal, context = null, blocked, atOnce = false }: Props = $props();
 
   // A post paints once its photos are here, never its text first (owner, 2026-12-15).
   const source = postPhotoSource();
   // svelte-ignore state_referenced_locally
-  let ready = $state(!PHOTO_MODES.has(card.mode) || readyPosts.has(card.id));
+  let ready = $state(atOnce || !PHOTO_MODES.has(card.mode) || readyPosts.has(card.id));
   $effect(() => {
     if (ready) return;
     void warmPostPhotos(source, [card.id]).then(() => (ready = true));
