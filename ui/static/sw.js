@@ -52,7 +52,7 @@ function show(notice) {
   const title = notice.title || somethingNew();
   return self.registration.showNotification(title, {
     body: notice.body || '',
-    icon: '/icon-192.v4.png',
+    icon: '/icon-192.v5.png',
     badge: '/badge-96.v1.png',
     tag: `${notice.link || notice.kind || 'sp'}|${notice.title || ''}`,
     data: { link: notice.link || '/notifications' },

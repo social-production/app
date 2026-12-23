@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="ui/static/icon-512.v4.png" alt="Social Production logo" width="120" height="120">
+  <img src="ui/static/icon-512.v5.png" alt="Social Production logo" width="120" height="120">
 </p>
 
 <h1 align="center">Social Production</h1>
