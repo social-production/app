@@ -54,10 +54,3 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
-
-/* A shared fund: the rows of a project's Details tab, above the card's own link. */
-.shell .quoted-fund.detail-facts {
-  position: relative;
-  z-index: 1;
-  margin: 10px 0 4px;
-}

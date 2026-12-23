@@ -144,9 +144,7 @@ for (let i = 0; ; i++) {
 assert.match(await card().innerText(), /Box trailer[\s\S]*of A?\$1,450/);
 await card().scrollIntoViewIfNeeded();
 await sam.screenshot({ path: `${shots}/borrow-7-feed.png` });
-await card()
-  .getByRole('button', { name: /Box trailer.*Donate/ })
-  .click();
+await card().getByRole('button', { name: 'Donate: Box trailer' }).click();
 await sam
   .getByRole('dialog')
   .getByRole('switch', { name: /Share it/ })
@@ -155,7 +153,7 @@ await sam.keyboard.press('Escape');
 // Tapping the words opens the post; the card's middle is the fund.
 await card().getByText(text).click({ force: true });
 await sam.waitForURL(/\/posts\//, slow);
-await sam.getByRole('button', { name: /Box trailer.*Donate/ }).waitFor(slow);
+await sam.getByRole('button', { name: 'Donate: Box trailer' }).waitFor(slow);
 await sam.screenshot({ path: `${shots}/borrow-8-post.png` });
 log('the shared fund shows its bar and Donate, in the feed and on the post');
 

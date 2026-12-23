@@ -661,7 +661,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Distribution methods |  | ar bn es fr hi id pt ru zh | components/plans/ShareRuleStep.svelte |
 | Distribution plan |  | ar bn es fr hi id pt ru zh | domain/activityForm.ts, domain/history.ts |
 | Does this plan meet the need? Your vote is final. |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
-| Donate |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundLine.svelte, components/cards/QuotedFund.svelte, features/projects/detail/DetailFund.svelte |
+| Donate |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundRow.svelte |
 | Donate {amount} | `{amount}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Done |  | ar bn es fr hi id pt ru zh | components/map/RadiusCombobox.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
 | Donors see these once the network approves this body. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPay.svelte |
@@ -827,7 +827,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Fund it |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Fund money is spent only on its item, or returned to donors. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Fund · {space} | `{space}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
-| Funded, being bought |  | ar bn es fr hi id pt ru zh | features/projects/detail/DetailFund.svelte |
+| Funded, being bought |  | ar bn es fr hi id pt ru zh | components/cards/FundRow.svelte |
 | Funds |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte, features/projects/assets/AssetsTab.svelte |
 | Further reading |  | ar bn es fr hi id pt ru zh | features/about/AboutPage.svelte |
 | Gather interest and define the values this event should optimize for. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
@@ -1602,7 +1602,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Open profile |  | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
 | Open someone's profile to vouch for them. |  | ar bn es fr hi id pt ru zh | features/people/PeoplePage.svelte |
 | Open the commons management project |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodyPage.svelte, features/assets/OpenManager.svelte |
-| Open the project |  | ar bn es fr hi id pt ru zh | components/cards/QuotedFund.svelte, features/assets/HoldingMoney.svelte |
+| Open the project |  | ar bn es fr hi id pt ru zh | features/assets/HoldingMoney.svelte |
 | Open this file in a web browser, such as Chrome, Safari or Firefox, to type the password. |  | ar bn es fr hi id pt ru zh | domain/lockedPage.ts |
 | Open {kind}: {title} | `{kind}` `{title}` | ar bn es fr hi id pt ru zh | components/feedback/FeedbackCard.svelte |
 | Open {title} | `{title}` | ar bn es fr hi id pt ru zh | components/links/LinkCard.svelte |
@@ -3066,7 +3066,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | for {space} | `{space}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | founder |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
 | from {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/stock.ts, features/invites/InvitesPage.svelte, features/projects/distribution/StockCard.svelte |
-| funded, being bought |  | ar bn es fr hi id pt ru zh | components/cards/FundLine.svelte |
 | future |  | ar bn es fr hi id pt ru zh | components/governance/PhaseStepper.svelte |
 | gets one |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareQueue.svelte |
 | gets {n} | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareQueue.svelte |
@@ -3319,7 +3318,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {percent}% yes | `{percent}` | ar bn es fr hi id pt ru zh | domain/moderation.ts, features/projects/scopes/ScopeDecisionCard.svelte |
 | {percent}% yes · {n}/{total} voted · {needed}% needed | `{needed}` `{n}` `{percent}` `{total}` | ar bn es fr hi id pt ru zh | domain/software.ts |
 | {phase} phase | `{phase}` | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| {raised} of {total} | `{raised}` `{total}` | ar bn es fr hi id pt ru zh | components/assets/FundRows.svelte, components/cards/FundLine.svelte, components/cards/QuotedFund.svelte, features/assets/MineGiving.svelte, features/projects/detail/DetailFund.svelte |
+| {raised} of {total} | `{raised}` `{total}` | ar bn es fr hi id pt ru zh | components/assets/FundRows.svelte, components/cards/FundRow.svelte, features/assets/MineGiving.svelte |
 | {role} suggestion declined | `{role}` | ar bn es fr hi id pt ru zh | domain/activityNotifications.ts |
 | {support} support · {oppose} oppose | `{oppose}` `{support}` | ar bn es fr hi id pt ru zh | components/feedback/FeedbackVoteStrip.svelte |
 | {support} support · {oppose} oppose · no signals yet | `{oppose}` `{support}` | ar bn es fr hi id pt ru zh | components/cards/SignalStrip.svelte |
