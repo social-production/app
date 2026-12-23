@@ -2163,6 +2163,7 @@ dependencies = [
  "sp_core",
  "sp_discussion",
  "sp_moderation",
+ "sp_paging",
 ]
 
 [[package]]
@@ -5714,6 +5715,7 @@ dependencies = [
  "sp_event",
  "sp_group",
  "sp_moderation",
+ "sp_paging",
  "sp_service",
 ]
 

@@ -4,6 +4,7 @@
  * connection is still being made it stays, and after 8 s says a slow network can take a
  * minute; once the connection settles (connected, signed out or offline) it fades away.
  */
+import { dropBootSplash } from '#lib/components/loading/dropBootSplash.ts';
 import { t } from '#lib/i18n/index.ts';
 
 /** Pages that read nothing from the network, which the app stores link to: they show at once
@@ -21,7 +22,6 @@ export function settleBootSplash(status: string, path = ''): (() => void) | unde
     }, 8000);
     return () => clearTimeout(timer);
   }
-  splash.classList.add('gone');
-  setTimeout(() => splash.remove(), 300);
+  dropBootSplash();
   return undefined;
 }

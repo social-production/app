@@ -4,7 +4,7 @@ import { callCell, commonsCell, hashToString, type ActionHash } from '#lib/holo/
 /** The viewer's own Support or Oppose on each commons space, by space id, from their chain
  * (`project/my_signals`). Feed cards come from an index that knows only the counts. Empty for
  * guests, and on a node whose coordinators predate the call. */
-async function myStances(): Promise<Map<string, Stance>> {
+export async function myStances(): Promise<Map<string, Stance>> {
   try {
     const rows = await callCell<{ space: ActionHash; stance: Stance }[]>(
       await commonsCell(),
@@ -20,9 +20,7 @@ async function myStances(): Promise<Map<string, Stance>> {
 
 /** `cards` with `mine` set from the viewer's own signals (a card's seed is
  * `<creator>.space.<space id>`). */
-export async function withMine<T extends ProjectCard>(cards: T[]): Promise<T[]> {
-  if (cards.length === 0) return cards;
-  const mine = await myStances();
+export function withMine<T extends ProjectCard>(cards: T[], mine: Map<string, Stance>): T[] {
   if (mine.size === 0) return cards;
   return cards.map((card) => {
     const space = card.networkSeed.split('.space.')[1];
