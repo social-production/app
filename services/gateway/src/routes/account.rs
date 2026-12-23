@@ -241,6 +241,9 @@ pub(crate) async fn session(
         .map_err(|e| anyhow::anyhow!("stored agent key: {e}"))?;
     let signing_key = AgentPubKey::try_from_raw_39(signing_key.to_vec())
         .map_err(|_| ApiError::bad_request("signingKey must be 39 bytes"))?;
+    // Before waking them: the sleep check (ADR 0149) runs every minute, and would put an account
+    // idle until now back to sleep half-way through a slow log-in.
+    state.store.touch(agent).await?;
     let app = Box::pin(
         state
             .node
