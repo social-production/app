@@ -84,6 +84,7 @@ export async function advancePast(ann, bob, from) {
   if (process.env.DEMO_RESUME) {
     // An earlier run already moved it on: carry on from where it is.
     await bob.reload();
+    await bob.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
     await stage(bob).waitFor({ timeout: 60_000 });
     const now = (await stage(bob).innerText()).trim();
     if (now !== from) return now;

@@ -180,12 +180,16 @@ async function serviceRequest(page, url, title, text) {
   await e.openSpace(page, url);
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await page.getByRole('radio', { name: /^Requests/ }).click({ timeout: 10_000 }).catch(() => {});
+  // An earlier run made it (DEMO_URLS).
+  await page.waitForTimeout(3000);
+  if (await page.getByText(title).count()) return;
   await page.getByRole('button', { name: /^(New request|Request)$/ }).first().click({ timeout: 60_000 });
   const composer = page.getByRole('dialog');
   await composer.getByPlaceholder('Request title').fill(title);
   await composer.locator('textarea').first().fill(text);
   await composer.getByRole('button', { name: 'Request', exact: true }).click();
-  await page.getByRole('heading', { name: 'Your requests' }).waitFor({ timeout: 120_000 });
+  await composer.waitFor({ state: 'hidden', timeout: 120_000 });
+  await page.getByText(title).first().waitFor({ timeout: 120_000 });
 }
 
 await part('service requests', async () => {
