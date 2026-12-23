@@ -43,11 +43,7 @@ impl Version {
             card.title = title;
         }
         if let Some(text) = self.text {
-            card.summary = if card.mode == "post" {
-                super::posts::post_summary(&text)
-            } else {
-                sp_core::project::summary_of(&text)
-            };
+            card.summary = super::posts::card_summary(&card.mode, &text);
         }
     }
 }

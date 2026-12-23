@@ -176,14 +176,11 @@ pub fn card(view: ListingView, project: Option<ProjectView>) -> ProjectCard {
     if let Some(p) = &project {
         if let Some(c) = &p.charter {
             l.title.clone_from(&c.title);
-            l.summary = sp_core::project::summary_of(&c.description);
+            l.summary = super::posts::card_summary(&c.mode, &c.description);
             l.location_label.clone_from(&c.location_label);
             // A proposal takes its type from the plan that led it out of its Plan phase (ADR
             // 0059): the listing keeps the mode it was created with, the project's view has it.
             l.mode.clone_from(&c.mode);
-            if l.mode == "post" {
-                l.summary = super::posts::post_summary(&c.description);
-            }
             if !c.subtype.is_empty() {
                 l.subtype.clone_from(&c.subtype);
             }

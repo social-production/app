@@ -22,8 +22,7 @@ fn shared_link(text: &str) -> Option<&str> {
 
 /// The summary of a post: `summary_of` drops everything after the first paragraph, and with it
 /// what the post shares.
-#[must_use]
-pub fn post_summary(text: &str) -> String {
+fn post_summary(text: &str) -> String {
     let words = summary_of(text);
     let Some(link) = shared_link(text) else {
         return words;
@@ -37,6 +36,16 @@ pub fn post_summary(text: &str) -> String {
     };
     let cut: String = words.chars().take(kept).collect();
     format!("{cut}…\n\n{link}")
+}
+
+/// What a card says of its space: a post's words and what it shares, else the first paragraph.
+#[must_use]
+pub fn card_summary(mode: &str, text: &str) -> String {
+    if mode == "post" {
+        post_summary(text)
+    } else {
+        summary_of(text)
+    }
 }
 
 #[cfg(test)]
