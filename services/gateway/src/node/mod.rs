@@ -164,9 +164,18 @@ impl Node {
     }
 }
 
+/// How long the seed waits at most between asking the bootstrap server for new devices. By
+/// default this grows to five minutes, and until then their messages are dropped (ADR 0178;
+/// `tests/scenarios/tests/first_contact.rs`).
+const BOOTSTRAP_POLL_MAX_MS: u32 = 10_000;
+
 fn conductor_config(data_root: &Path, config: &Config) -> ConductorConfig {
     let mut advanced: serde_json::Value =
         serde_json::from_str(sp_core::network::GOSSIP_TUNING_JSON).unwrap_or_default();
+    // A new device is answered in all its networks once we ask who is there (ADR 0178).
+    // Both values: with one missing, Holochain falls back to its defaults for each network.
+    advanced["coreBootstrap"] =
+        serde_json::json!({ "backoffMinMs": 5_000, "backoffMaxMs": BOOTSTRAP_POLL_MAX_MS });
     // An http:// relay only happens in local dev (scripts/dev-seed.sh); production is https.
     if config.relay_url.starts_with("http://") {
         advanced["irohTransport"] = serde_json::json!({ "relayAllowPlainText": true });
