@@ -10,7 +10,7 @@ pub use announce::*;
 pub use devices::{DeviceView, SignedRemoval};
 
 use hdk::prelude::*;
-use health_integrity::{Acting, EntryTypes, Heartbeat, Letterbox, LinkTypes, Removal};
+use health_integrity::{Acting, EntryTypes, Heartbeat, LinkTypes, Removal};
 use pass_proof::Cut;
 
 const ANCHOR: &str = "all_heartbeats";
@@ -41,28 +41,14 @@ pub fn init(_: ()) -> ExternResult<InitCallbackResult> {
 /// Every device that listed itself for `person`, oldest first.
 #[hdk_extern]
 pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let mut links = migrate_origin::get_links(
-        LinkQuery::try_new(person, LinkTypes::Devices)?,
-        GetStrategy::default(),
-    )?;
-    links.sort_by_key(|l| l.timestamp);
-    Ok(links
-        .into_iter()
-        .filter_map(|l| l.target.into_agent_pub_key())
-        .collect())
+    migrate_origin::devices_of(person)
 }
 
 /// The keys `person`'s apps answer to, for signals: each device that listed itself and wasn't
 /// removed, or their own key when they have none.
 #[hdk_extern]
 pub fn reach_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let removed = cuts_of(vec![person.clone()])?.pop().unwrap_or_default();
-    let mut devices = devices_of(person.clone())?;
-    devices.retain(|d| !removed.iter().any(|cut| &cut.device == d));
-    if devices.is_empty() {
-        devices.push(person);
-    }
-    Ok(devices)
+    acting::reach(&[person])
 }
 
 /// The person a key acts for: the one its pass names, else itself.
@@ -108,61 +94,13 @@ pub fn remove_device(input: RemoveInput) -> ExternResult<ActionHash> {
 /// end counts when several devices wrote one down.
 #[hdk_extern]
 pub fn cuts_of(people: Vec<AgentPubKey>) -> ExternResult<Vec<Vec<Cut>>> {
-    let inputs = people
-        .into_iter()
-        .map(|p| {
-            LinkQuery::try_new(p, LinkTypes::Removals)
-                .map(|q| GetLinksInput::from_query(q, GetStrategy::default()))
-        })
-        .collect::<ExternResult<Vec<_>>>()?;
-    let found = HDK.with(|h| h.borrow().get_links(inputs))?;
-    found.into_iter().map(cuts).collect()
-}
-
-fn cuts(links: Vec<Link>) -> ExternResult<Vec<Cut>> {
-    let mut out: Vec<Cut> = Vec::new();
-    for link in links {
-        let removal = Removal::from_tag(acting::own_tag(&link.tag));
-        let (Some(device), Some(removal)) = (link.target.into_agent_pub_key(), removal) else {
-            continue;
-        };
-        let last_seq = match removal.last {
-            Some(hash) => get(hash, GetOptions::default())?.map(|r| r.action().action_seq()),
-            None => None,
-        };
-        match out.iter_mut().find(|c| c.device == device) {
-            Some(cut) => {
-                cut.at = cut.at.min(removal.at);
-                cut.last_seq = match (cut.last_seq, last_seq) {
-                    (Some(a), Some(b)) => Some(a.min(b)),
-                    (a, b) => a.or(b),
-                };
-            }
-            None => out.push(Cut {
-                device,
-                at: removal.at,
-                keep: removal.keep,
-                last_seq,
-            }),
-        }
-    }
-    Ok(out)
+    migrate_origin::cuts_of(people)
 }
 
 /// Every letterbox key `person` has named, the current one first.
 #[hdk_extern]
 pub fn letterboxes_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let links = migrate_origin::get_links(
-        LinkQuery::try_new(person, LinkTypes::Letterboxes)?,
-        GetStrategy::default(),
-    )?;
-    let mut found: Vec<Letterbox> = links
-        .iter()
-        .filter_map(|l| health_integrity::letterbox_in(&l.target, &l.tag.0))
-        .collect();
-    found.sort_by(|a, b| b.turn.cmp(&a.turn).then_with(|| a.key.cmp(&b.key)));
-    found.dedup_by(|a, b| a.key == b.key);
-    Ok(found.into_iter().map(|l| l.key).collect())
+    migrate_origin::letterboxes_of(person)
 }
 
 /// Written right before a delete of something another of the caller's devices made (ADR 0175);
@@ -201,4 +139,19 @@ pub fn list_heartbeats(_: ()) -> ExternResult<Vec<ActionHash>> {
 #[hdk_extern]
 pub fn get_heartbeat(hash: ActionHash) -> ExternResult<Option<Record>> {
     get(hash, GetOptions::default())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::LinkTypes;
+    use migrate_origin::HealthLink;
+
+    /// Other zomes read these links by number (`migrate_origin::HealthLink`).
+    #[test]
+    fn link_numbers_match() {
+        assert_eq!(LinkTypes::Devices as u8, HealthLink::Devices as u8);
+        assert_eq!(LinkTypes::Letterboxes as u8, HealthLink::Letterboxes as u8);
+        assert_eq!(LinkTypes::Notes as u8, HealthLink::Notes as u8);
+        assert_eq!(LinkTypes::Removals as u8, HealthLink::Removals as u8);
+    }
 }

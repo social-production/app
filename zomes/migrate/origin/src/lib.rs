@@ -23,6 +23,9 @@ use hdk::prelude::*;
 use migrate_proof::{Before, Lookup, Origin};
 use pass_proof::Cut;
 
+mod own;
+pub use own::{cuts_of, devices_of, letterboxes_of, HealthLink};
+
 thread_local! {
     /// Whether an action, found once in this call, is a proof of migration.
     static PROOFS: RefCell<BTreeMap<ActionHash, Option<Before>>> =
@@ -132,17 +135,8 @@ fn look_for_passes(records: &[Option<Record>]) {
     if people.is_empty() {
         return;
     }
-    // The health zome, which every DNA has, holds them. A failure hides nothing.
-    let Ok(ZomeCallResponse::Ok(out)) = call(
-        CallTargetCell::Local,
-        ZomeName::from("health"),
-        "cuts_of".into(),
-        None,
-        people.clone(),
-    ) else {
-        return;
-    };
-    let Ok(cuts) = out.decode::<Vec<Vec<Cut>>>() else {
+    // A failure hides nothing.
+    let Ok(cuts) = cuts_of(people.clone()) else {
         return;
     };
     CUTS.with(|c| c.borrow_mut().extend(people.into_iter().zip(cuts)));

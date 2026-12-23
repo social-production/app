@@ -1,9 +1,12 @@
 //! What only one person can read, on any of their devices (ADR 0175): sealed to the letterbox their
 //! devices share, and the private notes kept that way.
 
-use hdk::prelude::*;
+use std::collections::BTreeMap;
 
-use crate::{health, me};
+use hdk::prelude::*;
+use migrate_origin::HealthLink;
+
+use crate::{health, me, own_tag, query};
 
 /// Something only one person can read, on any of their devices.
 #[derive(Serialize, Deserialize, Debug)]
@@ -14,9 +17,7 @@ struct Sealed {
 }
 
 fn letterboxes(person: &AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let mut keys: Vec<AgentPubKey> = health("letterboxes_of", person.clone())?
-        .decode()
-        .map_err(|e| wasm_error!(e))?;
+    let mut keys = migrate_origin::letterboxes_of(person.clone())?;
     // A cell says who it is when it is first used, which a new person's inbox may not have been;
     // their directory was, for the profile.
     if keys.is_empty() {
@@ -89,12 +90,57 @@ impl Opener {
     }
 }
 
-/// As the health zome's `Note`.
+/// One of the caller's notes: `scope` is what it is about, and one is kept for each.
 #[derive(Serialize, Deserialize, Debug)]
-struct Note {
-    kind: String,
-    scope: Vec<u8>,
-    value: Vec<u8>,
+pub struct Note {
+    pub kind: String,
+    pub scope: Vec<u8>,
+    pub value: Vec<u8>,
+}
+
+/// Their live notes, from this device's chain and the network, still sealed.
+fn sealed_notes(me: &AgentPubKey) -> ExternResult<BTreeMap<ActionHash, (Timestamp, Vec<u8>)>> {
+    let mut out = BTreeMap::new();
+    for l in migrate_origin::get_links(
+        LinkQuery::new(me.clone(), HealthLink::Notes.filter()),
+        GetStrategy::default(),
+    )? {
+        if &l.author == me {
+            out.insert(l.create_link_hash, (l.timestamp, l.tag.0));
+        }
+    }
+    for r in query(ChainQueryFilter::new().action_type(ActionType::CreateLink))? {
+        if let ActionData::CreateLink(c) = &r.action().data {
+            if HealthLink::Notes.made(c) {
+                let tag = own_tag(&c.tag).to_vec();
+                out.insert(r.action_address().clone(), (migrate_origin::time(&r), tag));
+            }
+        }
+    }
+    for r in query(ChainQueryFilter::new().action_type(ActionType::DeleteLink))? {
+        if let ActionData::DeleteLink(d) = &r.action().data {
+            out.remove(&d.link_add_address);
+        }
+    }
+    Ok(out)
+}
+
+/// The caller's notes, oldest first, with the link each is on.
+pub fn opened(me: &AgentPubKey) -> ExternResult<Vec<(ActionHash, Timestamp, Note)>> {
+    let sealed = sealed_notes(me)?;
+    if sealed.is_empty() {
+        return Ok(Vec::new());
+    }
+    let opener = Opener::new()?;
+    let mut out: Vec<(ActionHash, Timestamp, Note)> = sealed
+        .into_iter()
+        .filter_map(|(hash, (at, tag))| {
+            let note = ExternIO(opener.open(me, &tag)?).decode::<Note>().ok()?;
+            Some((hash, at, note))
+        })
+        .collect();
+    out.sort_by(|a, b| (a.1, &a.0).cmp(&(b.1, &b.0)));
+    Ok(out)
 }
 
 #[derive(Serialize, Debug)]
@@ -130,8 +176,14 @@ where
     S: serde::de::DeserializeOwned + std::fmt::Debug,
     V: serde::de::DeserializeOwned + std::fmt::Debug,
 {
-    let found: Vec<(Timestamp, Note)> =
-        health("kept", kind)?.decode().map_err(|e| wasm_error!(e))?;
+    let mut found: Vec<(Timestamp, Note)> = Vec::new();
+    for (_, at, note) in opened(&me()?)? {
+        if note.kind == kind {
+            // Two devices may each have kept one before they met: the newest counts.
+            found.retain(|(_, n)| n.scope != note.scope);
+            found.push((at, note));
+        }
+    }
     Ok(found
         .into_iter()
         .filter_map(|(at, note)| {

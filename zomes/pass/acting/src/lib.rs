@@ -8,7 +8,7 @@ use hdk::prelude::*;
 use pass_proof::{Cites, Joining, Letterbox, Pass};
 
 mod sealed;
-pub use sealed::{keep, kept, seal, Opener};
+pub use sealed::{keep, kept, opened, seal, Note, Opener};
 
 #[derive(Clone)]
 struct Caller {
@@ -141,9 +141,7 @@ fn other_devices() -> ExternResult<Vec<AgentPubKey>> {
         return Ok(known);
     }
     let device = agent_info()?.agent_initial_pubkey;
-    let mut all: Vec<AgentPubKey> = health("devices_of", me()?)?
-        .decode()
-        .map_err(|e| wasm_error!(e))?;
+    let mut all = migrate_origin::devices_of(me()?)?;
     all.retain(|d| d != &device);
     all.sort();
     all.dedup();
@@ -264,13 +262,17 @@ pub fn joining(admission: Option<SerializedBytes>) -> ExternResult<Option<Serial
         .map_err(|e| wasm_error!(e))
 }
 
-/// The keys `people`'s apps answer to, for signals: all of each person's devices.
+/// The keys `people`'s apps answer to, for signals: each device that listed itself and wasn't
+/// removed, or their own key when they have none.
 pub fn reach(people: &[AgentPubKey]) -> ExternResult<Vec<AgentPubKey>> {
     let mut out: Vec<AgentPubKey> = Vec::new();
-    for person in people {
-        let devices: Vec<AgentPubKey> = health("reach_of", person.clone())?
-            .decode()
-            .map_err(|e| wasm_error!(e))?;
+    let cuts = migrate_origin::cuts_of(people.to_vec())?;
+    for (person, removed) in people.iter().zip(cuts) {
+        let mut devices = migrate_origin::devices_of(person.clone())?;
+        devices.retain(|d| !removed.iter().any(|cut| &cut.device == d));
+        if devices.is_empty() {
+            devices.push(person.clone());
+        }
         out.extend(devices);
     }
     Ok(out)
