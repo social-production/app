@@ -109,8 +109,8 @@ export const part8: Record<string, Entry> = {
   'Write off an overdue loan': 'न लौटे उधार को माफ़ करना',
   'Pass on its management': 'इसका प्रबंधन दूसरे को सौंपना',
   'Move it to another holding body': 'इसे दूसरी धारक संस्था के पास ले जाना',
-  'If this passes, and the other group agrees, the asset is set aside for you.':
-    'अगर यह पास हुआ और दूसरा समूह सहमत हुआ, तो यह चीज़ आपके लिए अलग रख दी जाएगी।',
+  'If every group asked agrees, it’s set aside for the borrower.':
+    'अगर पूछे गए सभी समूह सहमत हुए, तो यह उधार लेने वाले के लिए अलग रख दिया जाएगा।',
   'If this passes, the fund opens for donations.': 'अगर यह पास हुआ, तो कोष दान के लिए खुल जाएगा।',
   'If this passes, the fund’s target rises.': 'अगर यह पास हुआ, तो कोष का लक्ष्य बढ़ जाएगा।',
   'If this passes, the rest of the fund moves on.':
@@ -132,7 +132,7 @@ export const part8: Record<string, Entry> = {
   'Asset decision': 'साझा चीज़ पर फ़ैसला',
   'If this passes, the asset records change.':
     'अगर यह पास हुआ, तो साझा चीज़ों का रिकॉर्ड बदल जाएगा।',
-  'We collect': 'हम ले आएँगे',
+  'Pick it up': 'खुद ले आना',
   Delivery: 'डिलीवरी',
   'Fund it': 'कोष बनाएँ',
   'Written off': 'रिकॉर्ड से हटाई गई',

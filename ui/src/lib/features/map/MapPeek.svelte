@@ -12,6 +12,7 @@
   import { shortPlace } from '#lib/domain/shortPlace.ts';
   import { wall } from '#lib/domain/zone.ts';
   import DirectionsSheet from './DirectionsSheet.svelte';
+  import { mapCard } from './mapCard.ts';
 
   /**
    * A tapped pin's card (Map cards mockup v2, owner 2026-11-25): the meetup, event or project
@@ -110,7 +111,13 @@
   );
 </script>
 
-<div class="map-peek" role="dialog" aria-label={title} style={`--pin: ${kindColor(kind)}`}>
+<div
+  class="map-peek"
+  use:mapCard
+  role="dialog"
+  aria-label={title}
+  style={`--pin: ${kindColor(kind)}`}
+>
   <div class="map-peek-head">
     <span class="map-peek-icon" class:has-picture={!!picture}
       >{#if picture}<img src={picture} alt="" />{:else}<KindGlyph {kind} size={18} />{/if}</span

@@ -7,6 +7,8 @@
   import { howLinked, type LinkedPlace, type LinkNode } from '#lib/domain/linkWeb.ts';
   import type { CharterMode } from '#lib/domain/projects.ts';
 
+  import { mapCard } from './mapCard.ts';
+
   /**
    * The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
    * what it is linked to and how, one row a place. A row opens that place's own card, as its pin
@@ -78,16 +80,9 @@
   >
 {/snippet}
 
-{#if before}
-  <button class="links-back" type="button" onclick={onBack}
-    ><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg><span
-      >{t('Back to {title}', { title: before.title })}</span
-    ></button
-  >
-{/if}
-
 <div
   class="map-peek links-focus"
+  use:mapCard
   role="dialog"
   aria-label={t('Links of {title}', { title: place.title })}
 >
@@ -98,6 +93,12 @@
       aria-expanded={!folded}
       aria-label={folded ? t('Show the links') : t('Fold the links away')}
       onclick={() => (folded = !folded)}><i></i></button
+    >
+  {/if}
+  {#if before && !small}
+    <button class="links-back" type="button" onclick={onBack}
+      ><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg
+      ><span>{t('Back to {title}', { title: before.title })}</span></button
     >
   {/if}
   <div class="map-peek-head">

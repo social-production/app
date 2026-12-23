@@ -1,6 +1,6 @@
 /* Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with
    "Place · distance", Filters and the list; "My location" floats just above it on the right;
-   fullscreen sits alone at the top right; pinch zooms, so the zoom buttons go on phones. */
+   fullscreen sits above that; pinch zooms, so the zoom buttons go on phones. */
 .shell .map-panel .map-filter-top.filter-panel-overlay.filter-panel-overlay {
   flex-direction: column;
   align-items: stretch;
@@ -64,8 +64,20 @@
 }
 
 .shell .map-panel .map-stage:has(.map-filter-top) .fullscreen-button.fullscreen-button {
-  top: 12px;
+  top: auto;
   right: 12px;
+  /* Just above "My location" (owner, 23 Dec 2026: the top is where a phone's camera is). */
+  bottom: 120px;
+  width: 44px;
+  height: 44px;
+}
+
+/* …or above the card that is open in place of the bar. */
+.shell
+  .map-panel
+  .map-stage:has(.map-filter-top):has(.map-peek)
+  .fullscreen-button.fullscreen-button {
+  bottom: calc(var(--map-card, 120px) + 74px);
 }
 
 @media (max-width: 720px) {

@@ -164,6 +164,25 @@ export function summaryOf(description: string): string {
   return first.length > SUMMARY_MAX ? `${first.slice(0, SUMMARY_MAX - 1)}…` : first;
 }
 
+const SHARED = /\/(?:projects|events|help-requests|threads|posts)\//;
+
+/** A post's: its first paragraph and the link it ends with, which its card shows as what is
+ * shared (the archivist's `post_summary` does the same). */
+export function postSummaryOf(body: string): string {
+  const words = summaryOf(body);
+  const link =
+    body
+      .trim()
+      .split(/\n\s*\n/)
+      .slice(1)
+      .pop()
+      ?.trim() ?? '';
+  if (!link || /\s/.test(link) || !SHARED.test(link)) return words;
+  const room = SUMMARY_MAX - link.length - 2;
+  if (room < 1) return words;
+  return `${words.length > room ? `${words.slice(0, room - 1)}…` : words}\n\n${link}`;
+}
+
 /** A project proper (not an event, help request, channel or community): it has subtypes. */
 export function isProjectMode(mode: CharterMode): mode is ProjectMode {
   return mode === 'productive' || mode === 'collective-service' || mode === 'personal-service';

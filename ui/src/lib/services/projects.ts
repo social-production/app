@@ -2,6 +2,7 @@ import { t } from '#lib/i18n/index.ts';
 import {
   audienceOf,
   isPrivateSeed,
+  postSummaryOf,
   summaryOf,
   type EventGovernance,
   type Charter,
@@ -263,7 +264,7 @@ export function listingFor(seed: string, c: Charter) {
   return {
     network_seed: seed,
     title: c.title,
-    summary: summaryOf(c.description),
+    summary: c.mode === 'post' ? postSummaryOf(c.description) : summaryOf(c.description),
     mode: c.mode,
     subtype: c.subtype,
     location_label: c.location_label,

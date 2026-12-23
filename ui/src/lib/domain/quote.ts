@@ -10,6 +10,8 @@ export interface Quote {
   text: string;
   id: string;
   href: string;
+  /** The fund the link shares (a Donate sheet's "share it as a post"). */
+  fund: string | null;
 }
 
 /** The quoted space when the post ends with a link to one (on this site, or a bare path). */
@@ -30,5 +32,6 @@ export function quoteOf(body: string, origin: string): Quote | null {
   const match = SPACE.exec(path);
   if (!match?.[2]) return null;
   const text = trimmed.slice(0, trimmed.length - last.length).trimEnd();
-  return { text, id: decodeURIComponent(match[2]), href: path };
+  const fund = new URLSearchParams(path.split('?')[1]?.split('#')[0] ?? '').get('donate');
+  return { text, id: decodeURIComponent(match[2]), href: path, fund };
 }

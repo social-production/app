@@ -21,6 +21,8 @@ import { isAnother, nodeOf } from './tapped.ts';
 import type { MapView } from './mapView.ts';
 
 const REFRESH_MS = 60_000;
+/** After a failed read: soon again, and it is only said once the second one fails too. */
+const RETRY_MS = 6_000;
 const uniq = (ids: string[]): string[] => ids.filter((x, i) => ids.indexOf(x) === i);
 
 export class LinksState {
@@ -75,22 +77,25 @@ export class LinksState {
    * has links even with the lines off); returns the stop. */
   start(): () => void {
     let stopped = false;
+    let failed = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const load = async (): Promise<void> => {
       try {
         const page = await listMapLinks(mapLinks.prefs.past);
         if (stopped) return;
-        [this.page, this.error] = [page, ''];
+        [this.page, this.error, failed] = [page, '', 0];
         const live = page.edges.filter((e) => mapLinks.prefs.past || e.active);
         mapLinks.linked = uniq(live.flatMap((e) => [e.a, e.b]));
       } catch (e) {
-        if (!stopped) this.error = e instanceof Error ? e.message : String(e);
+        if (stopped) return;
+        if (++failed === 2) this.error = e instanceof Error ? e.message : String(e);
       }
+      if (!stopped) timer = setTimeout(() => void load(), failed ? RETRY_MS : REFRESH_MS);
     };
     void load();
-    const timer = setInterval(() => void load(), REFRESH_MS);
     return () => {
       stopped = true;
-      clearInterval(timer);
+      clearTimeout(timer);
     };
   }
 

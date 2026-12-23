@@ -65,10 +65,11 @@ export async function assetManagers(): Promise<Manager[]> {
 
 const micros = (ms: number) => ms * 1000;
 
-function motion(
-  r: RequestInput,
+/** `forSpace` null: for the person asking (ADR 0138 §7). */
+export function requestMotion(
+  r: Omit<RequestInput, 'space' | 'spaceSeed' | 'spaceName'>,
   source: ActionHash | null,
-  forSpace: { seed: string; name: string },
+  forSpace: { seed: string; name: string } | null,
 ) {
   return {
     Asset: {
@@ -79,7 +80,7 @@ function motion(
         use_up: r.useUp,
         from: micros(r.from),
         until: r.until === null ? null : micros(r.until),
-        for_user: false,
+        for_user: forSpace === null,
         for_space: forSpace,
         note: r.note.trim(),
         source,
@@ -103,17 +104,18 @@ export async function requestAsset(r: RequestInput): Promise<void> {
     await cellFor(r.space),
     'governance',
     'propose',
-    motion(r, null, inside),
+    requestMotion(r, null, inside),
   );
   await callCell<ActionHash>(
     await cellFor(r.manager),
     'governance',
     'propose',
-    motion(r, mine, forSpace),
+    requestMotion(r, mine, forSpace),
   );
 }
 
-/** Your and this space's overdue loans: a warning before you ask, never a block (ADR 0138). */
-export async function myFlags(space: string, seed: string): Promise<LoanItem[]> {
+/** Your and this space's overdue loans (`seed` null: only your own): a warning before you ask,
+ * never a block (ADR 0138). */
+export async function myFlags(space: string, seed: string | null): Promise<LoanItem[]> {
   return loanFlags(space, await myAgent(), seed);
 }
