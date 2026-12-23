@@ -312,8 +312,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/assets/`
 
 - `AssetPicker.svelte`: Choose assets and how many from one asset management project (mockup "Request").
-- `AssetRows.svelte`: An inventory as columns: the item and where it's kept, then quantity, in storage, in use.
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
+- `CategoryIcon.svelte`: One picture per kind of commons item, so a list is quick to scan (drawing "Links and commons, tidied", owner 23 Dec 2026).
 - `CommonsHowSheet.svelte`: What the empty commons pages open (approved drawing "First pages in the commons", 23 Dec 2026):
 - `DonateExtras.svelte`: The Donate sheet's two choices (approved mockup "Donate"):
 - `DonatePay.svelte`: The Donate sheet's second step (ADR 0158):
@@ -322,11 +322,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `GettingChoice.svelte`: "Getting it there" on a request (LAUNCH A3):
 - `HandOverTimeline.svelte`: A request's hand-over steps (approved mockup "Handover", 3 Dec):
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
-- `NetworkAssetTable.svelte`: The network's assets as a table (approved mockup "Main"):
 - `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
 - `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
+- `ThingFilters.svelte`: Search, and one tap a filter: only kinds that are here, and whether it is free now. The two can be on together; All clears both.
+- `ThingRows.svelte`: Commons items as rows: a picture for its kind, its name, who keeps it, and in words whether it is free. Tapping one opens its details.
+- `ThingSheet.svelte`: One commons item's details, over the list it was tapped in (owner, 23 Dec 2026:
 
 #### `ui/src/lib/components/board/`
 
@@ -467,10 +469,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `LinkCard.svelte`: A linked (or past) project as one row (Polish Pass mockups, 2026-11-16):
 - `LinkComposer.svelte`: web's link composer (in DetailLinkRequestsSection) in the create flows' look (Owner Notes Mockups §5):
-- `LinkRequestsSection.svelte`: web's DetailLinkRequestsSection: open link votes, each one card; both projects must approve. "Propose a link" sits at the top of the tab (Polish Pass…
+- `LinkRequestsSection.svelte`: web's DetailLinkRequestsSection: open link votes, each one card; both projects must approve. Nothing shows while none are open.
 - `LinkVoteCard.svelte`: One open link vote as a single card (Polish Pass mockups, 2026-11-16):
 - `LinksPast.svelte`: web's Past links and Past link votes as one fold (Polish Pass mockups §6):
-- `LinksSection.svelte`: web's DetailLinksSection for active links:
+- `LinksSection.svelte`: What a space is linked to, one row a place (drawing "Links and commons, tidied", 23 Dec 2026).
 
 #### `ui/src/lib/components/loading/`
 
@@ -627,9 +629,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingMoney.svelte`: A holding body's managers and money (approved mockup "Body", 3 Dec):
 - `HoldingPay.svelte`: How to pay a holding body (ADR 0139, owner 8 Dec):
 - `HoldingPurchasers.svelte`: A holding body's purchasers (approved mockup):
-- `ManagersTab.svelte`: The Commons management tab of More › Assets:
+- `ManagersTab.svelte`: The Groups tab of More › Assets: each project that keeps assets for the network, the holding body behind it, and how many assets and funds it has. A…
 - `MineGiving.svelte`: Mine's second column: the holding bodies you buy for and your named donations.
-- `MineTab.svelte`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec):
+- `MineTab.svelte`: Commons › Mine: only on your own screen (8 Dec; redrawn like the other tabs, owner 23 Dec). What you're using, overdue first, what waits for a vote,…
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 - `OpenManager.svelte`: Opening a body's commons management project asks where its things are kept (owner, 2026-12-19):
@@ -655,8 +657,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/map/`
 
 - `DirectionsSheet.svelte`: Directions: pick a map app (owner, 2026-11-18). One row per app, the phone's own first, and Copy address; each opens the app on its own and the sheet…
+- `LinksCard.svelte`: The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
-- `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out) when a Links tab asked f…
+- `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out; LinksCard says what they…
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
 - `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).
@@ -713,7 +716,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/projects/assets/`
 
-- `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec).
+- `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
 - `FundDonate.svelte`: The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post.
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
@@ -735,8 +738,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `DockMore.svelte`: The joined dock's ⋯ (Detail Pages Cleanup §4):
 - `GuestShare.svelte`: Share for someone browsing signed out: the device's share sheet, or the link copied.
 - `JoinActions.svelte`: The dock before you join (Detail Pages Cleanup §4):
-- `LinksOnMap.svelte`: The Links tab's map half (ADR 0154): "Show links on the map" opens the map on this space's web, and the automatic links (what moved between it and ot…
-- `LinksTab.svelte`: web's DetailLinksTab for projects (Polish Pass mockups, 2026-11-16):
+- `LinksOnMap.svelte`: The Links tab's "See these links on the map" (ADR 0154):
+- `LinksTab.svelte`: web's DetailLinksTab, as drawn in "Links and commons, tidied" (owner, 23 Dec 2026):
 - `ParticipationDock.svelte`: web's Take part dock (ProjectDetailPage's participation DetailActionDock):
 - `ParticipationPanel.svelte`: web's ProjectLifecyclePanel: the phase stepper, the selected phase's context (kicker, title, summary), then its work (values in Proposal, plans, M3b;…
 - `PostedWhere.svelte`: A new proposal's "Where is it posted?" (ADR 0126):
@@ -940,7 +943,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
-- `assetmine.css`: Assets › Mine (approved mockups "Mine" and "MineDesktop", 8 Dec).
+- `assetmine.css`: Commons › Mine: the lists are things.css's; this is only their columns.
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
 - `assettables.css`: More › Assets tabs and the network's tables (approved mockups "Main" and "MainPhone", 3 Dec).
@@ -1066,6 +1069,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
+- `things.css`: Commons items, loans and funds as rows and cards (drawing "Links and commons, tidied", owner 23 Dec 2026), in place of the number tables.
 - `timezone.css`: Settings > Display timezone: a filter box and one row per zone with its offset.
 - `tokens.css`: UX pass tokens (docs/plans/UX.md). Loaded after app.css and the ported styles.
 - `topbar.css`: The top bar (ADR 0103): the logo, a search field you can type in straight away, and the Networks, Map and Activity buttons together in one soft capsu…

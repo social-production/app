@@ -49,7 +49,7 @@ export async function commonsCell(): Promise<CellId> {
 }
 
 /** It stays the same for as long as the socket is open, and every project you open asks: looking
- * it up each time cost a round trip before the first read (ADR 0172). */
+ * it up each time cost a round trip before the first read (ADR 0173). */
 const commons = new WeakMap<object, Promise<CellId>>();
 
 async function findCommons(): Promise<CellId> {

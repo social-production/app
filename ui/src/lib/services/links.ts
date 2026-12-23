@@ -240,8 +240,10 @@ export async function linkVotesWaiting(projectId: string): Promise<number> {
   ).length;
 }
 
-/** What a link can join (ADR 0154): projects, services, events and requests. */
+/** What a link can join (ADR 0154): projects (a new one is still a `proposal`), services, events
+ * and requests. */
 const LINKABLE = new Set([
+  'proposal',
   'productive',
   'collective-service',
   'personal-service',

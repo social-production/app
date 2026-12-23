@@ -120,7 +120,7 @@ export const part14: Record<string, Entry> = {
   'Only the founder removes purchasers. You stay a purchaser.':
     'Hanya pendiri yang bisa menghapus petugas pembelian. Kamu tetap menjadi petugas pembelian.',
   'You buy for · {n}': 'Yang kamu belikan · {n}',
-  '{n} funds are full and waiting for you': '{n} dana sudah penuh dan menunggumu',
+  '{n} funds are full and waiting for you': { other: '{n} dana sudah penuh dan menunggumu' },
   'Nothing to buy right now': 'Tidak ada yang perlu dibeli sekarang',
   'Payment options': 'Opsi pembayaran',
   '{n} to buy': '{n} perlu dibeli',

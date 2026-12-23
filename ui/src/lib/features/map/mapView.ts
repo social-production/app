@@ -113,6 +113,11 @@ export class MapView {
     if (center && markerId) this.adapter?.centerOnMarker?.(markerId);
   }
 
+  /** Bring a pin into the part of the map its card leaves free. */
+  reveal(markerId: string): void {
+    this.adapter?.reveal?.(markerId);
+  }
+
   syncRadiusOverlay(at?: { lat: number; lon: number }): void {
     const lat = at?.lat ?? this.webArea?.lat ?? this.s.centerLat;
     const lon = at?.lon ?? this.webArea?.lon ?? this.s.centerLon;

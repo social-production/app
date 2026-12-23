@@ -24,12 +24,15 @@ function read(): LinkPrefs {
 export const mapLinks = $state<{
   prefs: LinkPrefs;
   focus: string | null;
+  /** The places whose links were shown on the way here, to go back through. */
+  trail: string[];
   token: number;
   /** Spaces with at least one link, so a pin's card can offer "Links". */
   linked: string[];
 }>({
   prefs: read(),
   focus: null,
+  trail: [],
   token: 0,
   linked: [],
 });
@@ -58,14 +61,28 @@ export function setPastLinks(on: boolean): void {
   save();
 }
 
-/** Turn links on and focus `id`'s web (the caller opens the map on its place). */
-export function showLinksOf(id: string): void {
+/** Turn links on and focus `id`'s web (the caller opens the map on its place). `onward`: from
+ * the links already shown, so "Back" returns to them. */
+export function showLinksOf(id: string, onward = false): void {
+  const from = mapLinks.focus;
+  mapLinks.trail = onward && from && from !== id ? [...mapLinks.trail, from] : [];
   mapLinks.prefs.on = true;
   mapLinks.focus = id;
   mapLinks.token = Date.now();
   save();
 }
 
+/** Back to the links shown before these; gives the place they are of. */
+export function backLinks(): string | null {
+  const id = mapLinks.trail.at(-1);
+  if (!id) return null;
+  mapLinks.trail = mapLinks.trail.slice(0, -1);
+  mapLinks.focus = id;
+  mapLinks.token = Date.now();
+  return id;
+}
+
 export function clearLinkFocus(): void {
   mapLinks.focus = null;
+  mapLinks.trail = [];
 }

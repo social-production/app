@@ -224,7 +224,7 @@ export async function callZome<T>(
 ): Promise<T> {
   const ws = await connect();
   if (fn === 'my_agent') {
-    // Known here: asking cost a round trip before a page could start (ADR 0172).
+    // Known here: asking cost a round trip before a page could start (ADR 0173).
     if (!ws && isGuest()) throw new GatewayError(t('Sign in to continue.'), 403);
     if (state.status === 'connected' && state.agent) return decodeHashFromBase64(state.agent) as T;
   }

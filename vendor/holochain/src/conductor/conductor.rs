@@ -1743,7 +1743,7 @@ mod app_impls {
 /// orchestrator needs to wait.
 const RESTORE_RETRY_DELAY: std::time::Duration = std::time::Duration::from_secs(5);
 
-/// Social Production patch (ADR 0162, 0172): writers of the conductor database take turns here.
+/// Social Production patch (ADR 0162, 0173): writers of the conductor database take turns here.
 /// Every zome call writes its nonce there. A state change (installing or enabling an app) first
 /// reads and then writes in one transaction, and SQLite refuses its write ("database is locked",
 /// 517) if a nonce landed in between: a sign-up failed that way on a busy node.

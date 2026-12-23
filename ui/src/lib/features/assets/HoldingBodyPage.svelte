@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import type { Snippet } from 'svelte';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
@@ -9,7 +10,13 @@
   import { supportShare, type HoldingBody } from '#lib/domain/holding.ts';
   import type { Place } from '#lib/domain/places.ts';
   import { explain } from '#lib/services/errors.ts';
-  import { getHoldingBody, markHoldingBody, openHoldingProject } from '#lib/services/holding.ts';
+  import {
+    getHoldingBody,
+    getMyHoldingBody,
+    markHoldingBody,
+    openHoldingProject,
+  } from '#lib/services/holding.ts';
+  import { connection } from '#lib/stores/connection.svelte.ts';
   import { myAgent } from '#lib/services/people.ts';
   import { shortDate as formatDate } from '#lib/domain/botReview.ts';
 
@@ -37,16 +44,22 @@
   let busy = $state(false);
   let purchases = $state<Record<string, number>>({});
 
-  async function load(): Promise<void> {
+  const signedIn = $derived(connection.current.status === 'connected');
+
+  /** The seed's quick copy first, then your own cell's: only that knows your vote and what you
+   * just changed (the buttons never lit up, 19–23 Dec). */
+  async function load(quick = true): Promise<void> {
     try {
-      body = await getHoldingBody(id);
+      if (quick || !signedIn) body = await getHoldingBody(id);
+      if (signedIn) body = (await getMyHoldingBody(id)) ?? body;
     } catch (e) {
       error = explain(e);
     }
   }
 
   $effect(() => {
-    void load();
+    void signedIn;
+    untrack(() => void load());
     myAgent().then(
       (a) => (me = a),
       () => undefined,
@@ -58,7 +71,7 @@
     error = undefined;
     try {
       await task();
-      await load();
+      await load(false);
     } catch (e) {
       error = explain(e);
     } finally {

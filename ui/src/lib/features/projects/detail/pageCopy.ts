@@ -20,7 +20,7 @@ export function hasPageCopy(id: string): boolean {
 
 /** Show this device's last copy of the page, if any, while the fresh read runs (ADR 0160). */
 export async function showPageCopy(state: DetailState): Promise<void> {
-  // Known before the connection is made, for whoever was signed in here (ADR 0172).
+  // Known before the connection is made, for whoever was signed in here (ADR 0173).
   const viewer = rememberedAccount() ?? (await myAgent().catch(() => 'guest'));
   viewers.set(state, viewer);
   const copy = readPageCopy<PageCopy>(viewer, state.id);

@@ -179,11 +179,13 @@
 }
 
 .shell .map-panel .map-peek-head b {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
   font-size: 15px;
   line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .shell .map-panel .map-peek-head small {
@@ -263,9 +265,25 @@
   z-index: 1;
 }
 
-/* A tapped pin's card covers the corner the locate button sits in: hide it until the card closes. */
-.shell .map-panel:has(.map-peek) .map-filter-top .map-locate-button {
-  visibility: hidden;
+/* One thing at a time over the map (owner, 23 Dec 2026: "a bit cramped"): while a card is open
+   it takes the place of the search bar and the locate button, and the pin's name, which the card
+   says too, is not repeated over the pin. */
+.shell .map-panel:has(.map-peek) .map-filter-top.filter-panel-overlay {
+  display: none;
+}
+.map-panel:has(.map-peek) .sp-pin__name {
+  display: none;
+}
+.shell .map-panel:has(.map-filter-top) .map-peek {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+/* The small map above the list: a lower card, so the pins still show over it. */
+@media (max-width: 760px) {
+  .shell .map-panel:not(.map-panel-fullscreen) .map-peek {
+    gap: 8px;
+    padding: 10px;
+    bottom: 10px;
+  }
 }
 
 /* A pin's card shows the item's picture when it has one, as its feed row does. */

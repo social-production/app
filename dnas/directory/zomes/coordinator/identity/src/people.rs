@@ -24,7 +24,7 @@ pub fn get_standing(agent: AgentPubKey) -> ExternResult<StandingView> {
 const MOST: usize = 50;
 
 /// Many people in one call, in the order asked: a page of members used to take two calls each
-/// (ADR 0172).
+/// (ADR 0173).
 #[hdk_extern]
 pub fn get_people(agents: Vec<AgentPubKey>) -> ExternResult<Vec<PersonView>> {
     if agents.len() > MOST {

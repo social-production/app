@@ -9,7 +9,7 @@
   import '#lib/components/styles/links.css';
 
   /** web's DetailLinkRequestsSection: open link votes, each one card; both projects must
-   * approve. "Propose a link" sits at the top of the tab (Polish Pass mockups). */
+   * approve. Nothing shows while none are open. */
   interface Props {
     requests: LinkRequest[];
     names: Record<string, string>;
@@ -30,14 +30,11 @@
   });
 </script>
 
-<section class="request-stack">
-  <h2 class="links-heading">
-    {t('Votes open')}{#if requests.length > 0}<span class="links-count">{requests.length}</span
-      >{/if}
-  </h2>
-  {#if requests.length === 0}
-    <p class="links-quiet">{t('No votes open.')}</p>
-  {:else}
+{#if requests.length > 0}
+  <section class="request-stack">
+    <h2 class="links-heading">
+      {t('Votes open')}<span class="links-count">{requests.length}</span>
+    </h2>
     <div class="request-list">
       {#each requests as request (request.id)}
         <LinkVoteCard
@@ -50,5 +47,5 @@
         />
       {/each}
     </div>
-  {/if}
-</section>
+  </section>
+{/if}

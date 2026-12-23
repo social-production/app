@@ -1,4 +1,4 @@
-//! ADR 0172: pages ask about everyone on them in one call. `get_people` must say what
+//! ADR 0173: pages ask about everyone on them in one call. `get_people` must say what
 //! `get_profile` and `get_standing` say about each, in the order asked.
 
 use holochain::prelude::*;

@@ -1,6 +1,6 @@
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment -- a Node build helper, not app code
 // @ts-nocheck: a Node build helper; the UI's tsconfig has no Node types.
-// After the build: let index.html start two things before the app's code runs (ADR 0172).
+// After the build: let index.html start two things before the app's code runs (ADR 0173).
 // - Connect to the seed node, which takes a few round trips, while the code downloads.
 // - Fetch the opened page's own files. Without this the browser learns of them only once the app
 //   has started and matched the address, a second trip after the first.

@@ -75,6 +75,8 @@ export interface MapAdapter {
   setCenterMarker?(center: { latitude: number; longitude: number } | null): void;
   /** Pan to a marker without changing zoom. */
   centerOnMarker?(markerId: string): void;
+  /** Pan, if needed, so a marker shows above the card open over the map. */
+  reveal?(markerId: string): void;
   onViewportChange?(handler: ((change: MapViewportChange) => void) | null): void;
   /** A tapped pin, or `null` for a tap on the map itself. */
   onMarkerSelect?(handler: ((markerId: string | null) => void) | null): void;

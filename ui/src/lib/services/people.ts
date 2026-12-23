@@ -38,7 +38,7 @@ export function getPerson(agent: string): Promise<Person> {
   return read;
 }
 
-/** The people asked for in the same moment, read in one call (ADR 0172). */
+/** The people asked for in the same moment, read in one call (ADR 0173). */
 interface Asked {
   agent: string;
   give: (person: Person | Promise<Person>) => void;

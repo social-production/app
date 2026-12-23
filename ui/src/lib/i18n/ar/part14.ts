@@ -119,7 +119,14 @@ export const part14: Record<string, Entry> = {
   'Only the founder removes purchasers. You stay a purchaser.':
     'لا يزيل مسؤولي الشراء إلا المؤسِّس. وتبقى لك صفة مسؤول الشراء.',
   'You buy for · {n}': 'الشراء نيابةً عن · {n}',
-  '{n} funds are full and waiting for you': 'صناديق مكتملة بانتظارك: {n}',
+  '{n} funds are full and waiting for you': {
+    zero: 'لا صناديق بانتظارك',
+    one: 'صندوق واحد مكتمل بانتظارك',
+    two: 'صندوقان مكتملان بانتظارك',
+    few: '{n} صناديق مكتملة بانتظارك',
+    many: '{n} صندوقًا مكتملًا بانتظارك',
+    other: '{n} صندوق مكتمل بانتظارك',
+  },
   'Nothing to buy right now': 'لا شيء للشراء الآن',
   'Payment options': 'خيارات الدفع',
   '{n} to buy': 'للشراء: {n}',

@@ -85,6 +85,11 @@ export class MapPanelState {
     return this.isCompactMap || this.mapFullscreen;
   }
 
+  /** The phone's map above the list, not full screen: little room for cards. */
+  get smallMap(): boolean {
+    return this.isMobile && !this.mapFullscreen;
+  }
+
   persistFilters(): void {
     writeMapPreferences(this.me, {
       radiusKm: this.radiusKm,

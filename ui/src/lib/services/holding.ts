@@ -75,7 +75,14 @@ export async function listHoldingBodies(): Promise<HoldingBody[]> {
   return (await holding<BodyWire[]>('list_holding', null)).map(fromWire);
 }
 
-/** One body, from the seed's short cache when it answers (ADR 0157), else your own cell. */
+/** One body from your own cell: with your own mark, and what you just changed. */
+export async function getMyHoldingBody(id: string): Promise<HoldingBody | null> {
+  const w = await holding<BodyWire | null>('get_holding', stringToHash(id));
+  return w ? fromWire(w) : null;
+}
+
+/** One body, from the seed's short cache when it answers (ADR 0157), else your own cell. The
+ * cache can't know your own mark (`getMyHoldingBody`). */
 export async function getHoldingBody(id: string): Promise<HoldingBody | null> {
   const w = await publicRead<BodyWire | null>(
     undefined,

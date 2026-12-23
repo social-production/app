@@ -4,8 +4,8 @@
  *
  *   node scripts/strings.mjs               rewrite docs/STRINGS.md and say what was found
  *   node scripts/strings.mjs --check       fail if the list is out of date, if visible text
- *                                          isn't wrapped, or if a translation's {slots} differ
- *                                          (scripts/check-fast.sh)
+ *                                          isn't wrapped, if a language lacks a text, or if a
+ *                                          translation's {slots} differ (scripts/check-fast.sh)
  *   node scripts/strings.mjs --missing ru  print the texts a language doesn't have yet
  *
  * What counts as text people see is decided in scripts/strings/rules.mjs.
@@ -93,6 +93,19 @@ function problems(found, page) {
   for (const e of found.outside)
     if (/\{\w*\}/.test(e.text) && !inApp.has(e.text) && !SENT_FILLED.includes(e.text))
       out.push(`${[...e.files][0]}: add "${e.text}" to ui/src/lib/services/serverTexts.ts`);
+  // Nothing goes live half translated (owner, 23 Dec 2026): every language needs every text.
+  const everything = [
+    ...found.texts,
+    ...found.outside.filter((e) => !SENT_FILLED.includes(e.text)),
+  ];
+  for (const l of found.languages) {
+    const missing = everything.filter((e) => !e.languages.includes(l.code));
+    if (missing.length)
+      out.push(
+        `${l.code}: ${missing.length} not translated, e.g. ${JSON.stringify(missing[0].text)}. ` +
+          `See them with node scripts/strings.mjs --missing ${l.code}, add them in ui/src/lib/i18n/${l.code}/`,
+      );
+  }
   out.push(...languageProblems(root));
   if (!fs.existsSync(target) || fs.readFileSync(target, 'utf8') !== page)
     out.push('docs/STRINGS.md is out of date: run node scripts/strings.mjs');

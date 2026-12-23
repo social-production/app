@@ -27,5 +27,3 @@ export function currencyFor(jurisdictions: string[]): string {
 
 /** A fund runs for at most 180 days (`sp_asset::fund`). */
 export const FUND_DAYS_MAX = 180;
-
-export const GIFT_CATEGORIES = ['tools', 'materials', 'equipment', 'space', 'vehicle', 'other'];

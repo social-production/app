@@ -124,7 +124,10 @@ export const part14: Record<string, Entry> = {
   'None yet. An approved holding body opens one from its page, and its members look after what it holds.':
     'Todavía no hay. Una entidad titular aprobada abre uno desde su página, y sus miembros cuidan de lo que tiene.',
   'You buy for · {n}': 'Compras para · {n}',
-  '{n} funds are full and waiting for you': '{n} fondos están completos y te esperan',
+  '{n} funds are full and waiting for you': {
+    one: '{n} fondo está completo y te espera',
+    other: '{n} fondos están completos y te esperan',
+  },
   'Nothing to buy right now': 'Nada que comprar ahora mismo',
   'Payment options': 'Formas de pago',
   '{n} to buy': '{n} por comprar',

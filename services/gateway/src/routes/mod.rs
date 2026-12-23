@@ -96,7 +96,7 @@ pub fn router(state: AppState) -> Router {
         .route("/ws", get(ws_proxy::upgrade))
         // The UI is served from another origin (ui service, dev server).
         // A browser may remember that for a day (each caps it itself) instead of asking before
-        // every call after a few seconds (ADR 0172).
+        // every call after a few seconds (ADR 0173).
         .layer(CorsLayer::permissive().max_age(std::time::Duration::from_hours(24)))
         .with_state(state)
 }

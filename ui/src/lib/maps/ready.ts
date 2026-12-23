@@ -22,6 +22,25 @@ export function onStyleReady(map: MapLibreMap, task: () => void): void {
   map.once('idle', run);
 }
 
+/** How much of the map's bottom the open card covers. */
+function covered(map: MapLibreMap): number {
+  const box = map.getContainer().getBoundingClientRect();
+  const card = map.getContainer().parentElement?.querySelector('.map-peek');
+  return card ? Math.max(0, box.bottom - card.getBoundingClientRect().top) : 0;
+}
+
+/** Pan so a pin sits in the middle of what the open card leaves free; false when it is already
+ * well inside it. The pin's head stands about 50px above its point. */
+export function reveal(map: MapLibreMap, at: { latitude: number; longitude: number }): boolean {
+  const { clientWidth: width, clientHeight: height } = map.getContainer();
+  const free = height - covered(map);
+  const p = map.project([at.longitude, at.latitude]);
+  if (p.x > 40 && p.x < width - 40 && p.y > 70 && p.y < free - 14) return false;
+  const y = Math.min(free - 14, free / 2 + 28);
+  map.panTo([at.longitude, at.latitude], { offset: [0, y - height / 2], duration: 280 });
+  return true;
+}
+
 /** Fit `[lng, lat]` points with room for the card at the bottom; `done` runs once the camera
  * stops, or straight away when it was already there (no move, so no `moveend`). */
 export function fitPoints(map: MapLibreMap, points: [number, number][], done?: () => void): void {
@@ -34,7 +53,7 @@ export function fitPoints(map: MapLibreMap, points: [number, number][], done?: (
   map.once('moveend', finish);
   window.setTimeout(finish, 800);
   map.fitBounds(pointsBounds(points), {
-    padding: { top: 70, left: 40, right: 40, bottom: 260 },
+    padding: { top: 70, left: 40, right: 40, bottom: (covered(map) || 236) + 24 },
     maxZoom: 14,
     duration: 450,
   });

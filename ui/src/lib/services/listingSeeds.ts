@@ -1,7 +1,7 @@
 /**
  * Which network each listed project is on. A listing's id is the hash of what it says, so its
  * seed never changes: a project seen once, in the feed or opened, needs no question about it
- * again (ADR 0172). Kept on this device, the newest few hundred.
+ * again (ADR 0173). Kept on this device, the newest few hundred.
  */
 const KEY = 'sp.listings';
 const MOST = 400;

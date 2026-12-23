@@ -1,4 +1,4 @@
-//! JSON in a body that isn't labelled as JSON (ADR 0172). A page on another origin may post plain
+//! JSON in a body that isn't labelled as JSON (ADR 0173). A page on another origin may post plain
 //! text without asking first; `application/json` makes the browser send a permission request
 //! ahead of it, one more round trip on the two calls every page opens with. Nothing here relies
 //! on the label: these routes use no cookies, and every caller is allowed anyway.

@@ -33,7 +33,7 @@ concurrency:
 env:
   VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
   CARGO_PROFILE_RELEASE_DEBUG: "0"
-  # The names of every function inside, 43 MB a phone never reads (ADR 0172).
+  # The names of every function inside, 43 MB a phone never reads (ADR 0173).
   CARGO_PROFILE_RELEASE_STRIP: symbols
 
 jobs:
@@ -120,7 +120,7 @@ jobs:
           for try in 1 2 3; do
             # The bundle for Google Play holds every kind of chip and Play sends each phone its
             # own. The download has to choose: 64-bit ARM, what phones have used since about
-            # 2017, packed small (ADR 0172).
+            # 2017, packed small (ADR 0173).
             npm run tauri -- android build --ci --aab --target aarch64 armv7 x86_64 &&
               SP_PACK_LIBS=1 npm run tauri -- android build --ci --apk --split-per-abi --target aarch64 && break
             [ "$try" = 3 ] && exit 1

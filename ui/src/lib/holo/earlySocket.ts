@@ -1,7 +1,7 @@
 /**
  * A signed-in browser's socket to its server takes three round trips to open, and the app can
  * only ask for one once its code is running and the server has answered a first call. So
- * `index.html` opens it before any of that (ui/early.mjs, ADR 0172), for a browser that was
+ * `index.html` opens it before any of that (ui/early.mjs, ADR 0173), for a browser that was
  * signed in when it last closed, and the client takes it over here. It carries nothing until the
  * client identifies itself with the token it gets in the meantime.
  */

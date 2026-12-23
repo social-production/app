@@ -36,7 +36,7 @@ export class GatewayError extends Error {
 
 /**
  * POST `body` as plain text, which a browser sends to another origin at once; labelled as JSON it
- * asks permission first, one more round trip (ADR 0172). Only for the routes that take it
+ * asks permission first, one more round trip (ADR 0173). Only for the routes that take it
  * (`routes/plain_json.rs`). A gateway from before that answers 415 and gets it labelled.
  */
 export async function postPlain(gateway: string, path: string, body: unknown): Promise<Response> {

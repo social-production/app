@@ -3,7 +3,7 @@
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { toCover } from '#lib/components/people/avatar.ts';
-  import { GIFT_CATEGORIES } from '#lib/domain/fundForm.ts';
+  import { THING_KINDS } from '#lib/domain/assetTable.ts';
   import { assetManagers } from '#lib/services/assetRequests.ts';
   import { recordGift } from '#lib/services/assetWrites.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -105,7 +105,7 @@
     <label class="as-field">
       <span>{t('Kind')}</span>
       <select bind:value={category}>
-        {#each GIFT_CATEGORIES as c (c)}<option value={c}>{t(c)}</option>{/each}
+        {#each THING_KINDS as k (k.value)}<option value={k.value}>{t(k.label)}</option>{/each}
       </select>
     </label>
     <div class="as-field">

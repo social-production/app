@@ -1,12 +1,33 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 import { assetState, type AssetItem } from './assets.ts';
 
 /** Filtering and paging the network's asset table (approved mockup "Main", 3 Dec). */
 
+/**
+ * The three kinds people see (owner, 23 Dec 2026: "don't make too many divisions, like tools and
+ * equipment could be confusing"). Records keep the finer category they were made with.
+ */
+export type ThingKind = 'tools' | 'materials' | 'space';
+
+export const THING_KINDS: { value: ThingKind; label: string }[] = [
+  { value: 'tools', label: msg('Tools') },
+  { value: 'materials', label: msg('Supplies') },
+  { value: 'space', label: msg('Spaces') },
+];
+
+/** Equipment and vehicles are tools; food, seedlings and anything else are supplies. */
+export function kindOfThing(category: string): ThingKind {
+  if (category === 'space') return 'space';
+  return ['tools', 'equipment', 'vehicle'].includes(category) ? 'tools' : 'materials';
+}
+
+export const thingKindLabel = (category: string): string =>
+  t(THING_KINDS.find((k) => k.value === kindOfThing(category))?.label ?? '');
+
 export interface AssetFilter {
   query: string;
-  /** A category, or '' for all. */
-  type: string;
+  /** A kind, or '' for all. */
+  type: ThingKind | '';
   /** An `assetState` tone (`here`, `use`, `bad`, `off`), or '' for any. */
   status: string;
   /** A manager's listing id, or '' for any. */
@@ -15,20 +36,12 @@ export interface AssetFilter {
 
 export const EMPTY_FILTER: AssetFilter = { query: '', type: '', status: '', manager: '' };
 
-export const STATUS_FILTERS: { value: string; label: string }[] = [
-  { value: '', label: t('Any status') },
-  { value: 'here', label: t('Free now') },
-  { value: 'use', label: t('In use') },
-  { value: 'bad', label: t('Broken?') },
-  { value: 'off', label: t('Not available') },
-];
-
-type Filterable = AssetItem & { manager: string };
+type Filterable = AssetItem & { manager?: string };
 
 export function matches(a: Filterable, f: AssetFilter): boolean {
   const q = f.query.trim().toLowerCase();
   if (q && !a.name.toLowerCase().includes(q)) return false;
-  if (f.type && a.category !== f.type) return false;
+  if (f.type && kindOfThing(a.category) !== f.type) return false;
   if (f.manager && a.manager !== f.manager) return false;
   return !f.status || assetState(a).tone === f.status;
 }

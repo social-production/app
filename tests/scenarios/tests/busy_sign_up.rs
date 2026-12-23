@@ -1,4 +1,4 @@
-//! ADR 0172: people sign up while everyone else keeps using the node. Every zome call writes to
+//! ADR 0173: people sign up while everyone else keeps using the node. Every zome call writes to
 //! the conductor's one database. A sign-up changes the conductor's state, which reads there and
 //! then writes; when a call's write landed in between, `SQLite` refused it ("database is
 //! locked", 517) and the sign-up failed. Switching an account's app on and off makes the same

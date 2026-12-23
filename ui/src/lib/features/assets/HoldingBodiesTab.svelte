@@ -29,6 +29,9 @@
     <a class="empty-action primary" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
   </EmptyState>
 {:else}
+  <p class="assets-soft">
+    {t('Non-profits that legally hold the commons. Members of the network vote on each one.')}
+  </p>
   <ul class="hb-list">
     {#each bodies as body (body.id)}
       <HoldingBodyRow

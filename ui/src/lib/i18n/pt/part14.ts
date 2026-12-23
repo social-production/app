@@ -120,7 +120,10 @@ export const part14: Record<string, Entry> = {
   'Only the founder removes purchasers. You stay a purchaser.':
     'Só quem é fundador(a) remove responsáveis pelas compras. Você continua responsável pelas compras.',
   'You buy for · {n}': 'Você compra para · {n}',
-  '{n} funds are full and waiting for you': '{n} fundos estão completos e esperam por você',
+  '{n} funds are full and waiting for you': {
+    one: '{n} fundo está completo e espera por você',
+    other: '{n} fundos estão completos e esperam por você',
+  },
   'Nothing to buy right now': 'Nada para comprar agora',
   'Payment options': 'Formas de pagamento',
   '{n} to buy': '{n} para comprar',
