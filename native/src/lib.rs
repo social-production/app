@@ -6,7 +6,10 @@ mod account;
 mod announced;
 mod archivist;
 mod ask;
+#[cfg(desktop)]
+mod background;
 mod coordinators;
+mod downloads;
 mod feed;
 mod helping;
 mod keystore;
@@ -19,9 +22,11 @@ mod places;
 mod push_relay;
 #[cfg(desktop)]
 mod push_relay_host;
+mod reach;
 mod relay;
 mod retire;
 mod servers;
+mod startup;
 mod storage;
 mod stripe;
 mod update;
@@ -54,6 +59,7 @@ pub fn run() {
             account::account_state,
             account::open_account,
             announced::remember_servers,
+            downloads::save_to_downloads,
             feed::feed_index,
             helping::help_network_state,
             helping::set_help_network,
@@ -66,8 +72,11 @@ pub fn run() {
             push_relay::apply_push_relay,
             push_relay::push_relay_state,
             push_relay::set_push_relay_keys,
+            reach::test_reach,
             servers::network_servers,
             servers::reset_network_servers,
+            startup::set_start_with_computer,
+            startup::start_with_computer,
             stripe::stripe_paid,
             update::check_update,
             update::install_update,
@@ -76,46 +85,66 @@ pub fn run() {
             app.handle().listen(EVENT_SETUP_FAILED, |event| {
                 log::error!("holochain setup failed: {}", event.payload());
             });
-            let data_dir = app.path().app_data_dir()?.join("holochain");
-            std::fs::create_dir_all(&data_dir)?;
-            let index = storage::mode(&data_dir).runs_index();
-            let handle = app.handle().clone();
-            app.handle().listen(EVENT_READY, move |_| {
-                network::log_stats(handle.clone());
-                if index {
-                    feed::start(handle.clone());
-                } else {
-                    nodes::start_light(handle.clone());
-                }
-                let handle = handle.clone();
-                tauri::async_runtime::spawn(async move {
-                    if let Err(e) = Box::pin(open_main_window(handle)).await {
-                        log::error!("failed to open main window: {e}");
-                    }
-                });
-            });
-
-            let passphrase = keystore::passphrase(&data_dir)?;
-            let own = helping::start(&data_dir);
-            let server = servers::choose(&data_dir, own);
-            app.manage(servers::managed_path(&data_dir));
-            let config = HolochainPluginConfig::new(data_dir, network::config(&server));
-            app.handle()
-                .plugin(tauri_plugin_hc::init(passphrase, config))?;
-            Ok(())
+            start(app.handle())
         })
-        .run(tauri::generate_context!())
-        .expect("failed to run the Social Production app");
+        .build(tauri::generate_context!())
+        .expect("failed to run the Social Production app")
+        .run(|app, event| {
+            #[cfg(desktop)]
+            background::on_event(app, &event);
+            #[cfg(mobile)]
+            let _ = (app, event);
+        });
+}
+
+/// Start the device's node, and open the window once it runs.
+fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
+    let data_dir = app.path().app_data_dir()?.join("holochain");
+    std::fs::create_dir_all(&data_dir)?;
+    #[cfg(desktop)]
+    background::setup(app, &data_dir);
+    let index = storage::mode(&data_dir).runs_index();
+    let handle = app.clone();
+    app.listen(EVENT_READY, move |_| {
+        network::log_stats(handle.clone());
+        if index {
+            feed::start(handle.clone());
+        } else {
+            nodes::start_light(handle.clone());
+        }
+        let handle = handle.clone();
+        #[cfg(desktop)]
+        if !background::ready() {
+            return;
+        }
+        open_window(handle);
+    });
+
+    let passphrase = keystore::passphrase(&data_dir)?;
+    let own = helping::start(&data_dir);
+    let server = servers::choose(&data_dir, own);
+    app.manage(servers::managed_path(&data_dir));
+    let config = HolochainPluginConfig::new(data_dir, network::config(&server));
+    app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    Ok(())
 }
 
 /// The plugins every build has, plus the self-updater on desktops only: phones get updates
 /// from their store (ADR 0143).
 fn plugins(builder: tauri::Builder<tauri::Wry>) -> tauri::Builder<tauri::Wry> {
     #[cfg(desktop)]
-    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    let builder = background::plugins(builder.plugin(tauri_plugin_updater::Builder::new().build()));
     builder
         .plugin(logging())
         .plugin(tauri_plugin_notification::init())
+}
+
+fn open_window(handle: AppHandle) {
+    tauri::async_runtime::spawn(async move {
+        if let Err(e) = Box::pin(open_main_window(handle)).await {
+            log::error!("failed to open main window: {e}");
+        }
+    });
 }
 
 /// Open the UI. The window starts unbound: the UI asks `account_state`, which binds it to

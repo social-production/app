@@ -40,7 +40,7 @@ rand = "0.8"
 reqwest = { version = "0.12", default-features = false, features = ["blocking", "rustls-tls"] }
 serde = { version = "1", features = ["derive"] }
 # custom-protocol: serve the bundled ui/build (without it Tauri loads devUrl, a dev server).
-tauri = { version = "2.12", features = ["custom-protocol"] }
+tauri = { version = "2.12", features = ["custom-protocol", "tray-icon"] }
 tauri-plugin-hc = "=0.1.0"
 tauri-plugin-log = "2"
 # The OS's own notifications for notices that arrive while the app is in the background (ADR 0108).
@@ -56,6 +56,10 @@ url2 = "0.0.6"
 # "Help the network" (ADR 0094): the same bootstrap server (and iroh relay) Railway runs.
 kitsune2_bootstrap_srv = "=0.5.2"
 tauri-plugin-updater = "2"
+# "Start when I turn on this computer" (ADR 0168), and one running app: a second start while the
+# first is hidden would open the same data twice.
+tauri-plugin-autostart = "=2.7.0"
+tauri-plugin-single-instance = "=2.5.5"
 # A push relay, when the group approved this desktop and gave it the keys (ADR 0150).
 push = { workspace = true }
 sqlx = { version = "0.9", default-features = false, features = ["runtime-tokio", "sqlite"] }

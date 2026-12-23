@@ -5,9 +5,9 @@ use std::collections::{BTreeMap, BTreeSet};
 use discussion_integrity::{is_message, ChatMessage, LinkTypes};
 use hdk::prelude::*;
 use sp_attachment::preview_text;
-use sp_core::chat::{preview, PAGE_MAX};
+use sp_core::chat::preview;
 
-use crate::{anchor, edits, media, own, MessageView, ReplyRef};
+use crate::{anchor, edits, media, own, Before, MessageView, OlderInput, OlderPage, ReplyRef};
 
 /// One record: the local copy first (messages never change once written), then the network.
 pub fn record(hash: &ActionHash) -> ExternResult<Option<Record>> {
@@ -52,51 +52,25 @@ pub(crate) fn decode(record: &Record) -> ExternResult<Option<ChatMessage>> {
         .map_err(|e| wasm_error!(e))
 }
 
-/// The newest `PAGE_MAX` messages, oldest first, each with its newest edit (ADR 0151). Deleted
-/// ones are gone with their link. A space's photos and edits (`media`, `title`, `edit…`) are
-/// not among them.
-pub fn list() -> ExternResult<Vec<MessageView>> {
-    let deleted = own::deleted()?;
-    let photos = own::not_comments()?;
-    let mut found: BTreeMap<ActionHash, Record> = own::messages()?
-        .into_iter()
-        .filter(|r| !deleted.contains(r.action_address()) && !photos.contains(r.action_address()))
-        .map(|r| (r.action_address().clone(), r))
-        .collect();
+type Place = sp_paging::Place<ActionHash>;
+type Stretch = sp_paging::Page<ActionHash, (Record, ChatMessage)>;
 
-    let mut links = migrate_origin::get_links(
+/// One page, oldest first, each message with its newest edit (ADR 0151). Deleted ones are gone
+/// with their link. A space's photos and edits (`media`, `title`, `edit…`) are not among them.
+pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
+    let count = sp_paging::size(input.limit);
+    let before = input
+        .before
+        .as_ref()
+        .map(|b| (b.at.as_micros(), b.id.clone()));
+    let deleted = own::deleted()?;
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(anchor()?, LinkTypes::ChatMessages)?,
         GetStrategy::default(),
     )?;
-    links.sort_by_key(|l| std::cmp::Reverse(l.timestamp));
     let (edit_links, links): (Vec<Link>, Vec<Link>) = links.into_iter().partition(edits::is_edit);
-    let mut wanted = Vec::new();
-    let mut seen = BTreeSet::new();
-    for hash in links
-        .into_iter()
-        .filter(|l| !media::is_media(l))
-        .filter_map(|l| l.target.into_action_hash())
-    {
-        if wanted.len() >= PAGE_MAX {
-            break;
-        }
-        if !deleted.contains(&hash) && !found.contains_key(&hash) && seen.insert(hash.clone()) {
-            wanted.push(hash);
-        }
-    }
-    for r in records(&wanted)?.into_iter().flatten() {
-        found.insert(r.action_address().clone(), r);
-    }
-
-    let mut messages = Vec::new();
-    for r in found.into_values() {
-        if let Some(m) = decode(&r)? {
-            messages.push((r, m));
-        }
-    }
-    messages.sort_by_key(|(r, _)| migrate_origin::time(r));
-    let excess = messages.len().saturating_sub(PAGE_MAX);
-    messages.drain(..excess);
+    let (page, missing) = stretch(links, before.as_ref(), &deleted, count)?;
+    let messages: Vec<(Record, ChatMessage)> = page.items.into_iter().map(|(_, rm)| rm).collect();
     let authors = messages
         .iter()
         .map(|(r, _)| (r.action_address().clone(), migrate_origin::author(r)))
@@ -110,7 +84,63 @@ pub fn list() -> ExternResult<Vec<MessageView>> {
             view.edited_at = Some(*at);
         }
     }
-    Ok(views)
+    Ok(OlderPage {
+        messages: views,
+        next: page.next.map(|(at, id)| Before {
+            at: Timestamp::from_micros(at),
+            id,
+        }),
+        missing,
+    })
+}
+
+/// The newest page.
+pub fn list() -> ExternResult<Vec<MessageView>> {
+    Ok(page(&OlderInput::default())?.messages)
+}
+
+/// The `count` newest messages before `before`, the caller's own among them even before the
+/// network lists them, and how many nobody could be found for.
+fn stretch(
+    links: Vec<Link>,
+    before: Option<&Place>,
+    deleted: &BTreeSet<ActionHash>,
+    count: usize,
+) -> ExternResult<(Stretch, u32)> {
+    let photos = own::not_comments()?;
+    let own: BTreeMap<ActionHash, Record> = own::messages()?
+        .into_iter()
+        .filter(|r| !deleted.contains(r.action_address()) && !photos.contains(r.action_address()))
+        .map(|r| (r.action_address().clone(), r))
+        .collect();
+    let links: Vec<Place> = links
+        .into_iter()
+        .filter(|l| !media::is_media(l))
+        .filter_map(|l| Some((l.timestamp.as_micros(), l.target.into_action_hash()?)))
+        .filter(|(_, h)| !deleted.contains(h) && !own.contains_key(h))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    let mut fetch = count;
+    loop {
+        let pick = sp_paging::pick(&links, before.map(|b| b.0), fetch);
+        let read = records(&pick.wanted)?;
+        let missing = read.iter().filter(|r| r.is_none()).count();
+        let mut found = Vec::new();
+        for r in read.into_iter().flatten().chain(own.values().cloned()) {
+            if let Some(m) = decode(&r)? {
+                let place = (
+                    migrate_origin::time(&r).as_micros(),
+                    r.action_address().clone(),
+                );
+                found.push((place, (r, m)));
+            }
+        }
+        if let Some(page) = sp_paging::cut(found, before, pick.rest, count) {
+            return Ok((page, u32::try_from(missing).unwrap_or(u32::MAX)));
+        }
+        fetch = fetch.saturating_mul(2);
+    }
 }
 
 fn with_quotes(

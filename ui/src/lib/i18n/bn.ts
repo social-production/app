@@ -27,6 +27,7 @@ import { part25 } from './bn/part25.ts';
 import { part26 } from './bn/part26.ts';
 import { part27 } from './bn/part27.ts';
 import { part28 } from './bn/part28.ts';
+import { chats } from './bn/chats.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const bn: Record<string, Entry> = {
@@ -58,4 +59,5 @@ export const bn: Record<string, Entry> = {
   ...part26,
   ...part27,
   ...part28,
+  ...chats,
 };

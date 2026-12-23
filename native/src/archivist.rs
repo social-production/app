@@ -76,13 +76,26 @@ pub async fn open(runtime: &Runtime) -> anyhow::Result<(OnDevice, Cells)> {
     Box::pin(crate::coordinators::refresh(runtime, &app)).await?;
     // A previous version's archivist stays 30 days to carry public records across (ADR 0146).
     tauri::async_runtime::spawn(crate::migrating::carry_public(runtime.clone(), app.clone()));
+    handles(runtime, &app)
+}
+
+/// The archivist if this desktop already has one: for looking something up, with none of
+/// `open`'s installing and updating.
+pub async fn existing(runtime: &Runtime) -> anyhow::Result<Option<(OnDevice, Cells)>> {
+    let id = format!("{PREFIX}{}", integrity_version().await?);
+    let apps = runtime.list_apps().await?;
+    let app = apps.iter().find(|a| a.installed_app_id == id);
+    app.map(|a| handles(runtime, a)).transpose()
+}
+
+fn handles(runtime: &Runtime, app: &AppInfo) -> anyhow::Result<(OnDevice, Cells)> {
     let cells = Cells {
-        directory: provisioned(&app, "directory")?,
-        commons: provisioned(&app, "project")?,
+        directory: provisioned(app, "directory")?,
+        commons: provisioned(app, "project")?,
     };
     let calls = OnDevice {
         runtime: runtime.clone(),
-        app_id: id,
+        app_id: app.installed_app_id.clone(),
         agent: app.agent_pub_key.clone(),
     };
     Ok((calls, cells))

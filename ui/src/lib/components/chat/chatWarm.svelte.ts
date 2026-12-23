@@ -44,7 +44,13 @@ function decoded(url: string): Promise<void> {
   return img.decode().catch(() => undefined);
 }
 
-async function warm(fileUrl: FileUrl, photos: ChatAttachment[]): Promise<void> {
+/** Photos of older messages about to show; a slow one holds them up only briefly. */
+export function warmPhotos(fileUrl: FileUrl, files: ChatAttachment[]): Promise<void> {
+  const photos = files.filter((a) => a.kind === 'image');
+  return photos.length ? warm(fileUrl, photos, 4_000) : Promise.resolve();
+}
+
+async function warm(fileUrl: FileUrl, photos: ChatAttachment[], most = WAIT_MS): Promise<void> {
   const ready = readyOf(fileUrl);
   const all = Promise.all(
     photos.map(async (a) => {
@@ -55,7 +61,7 @@ async function warm(fileUrl: FileUrl, photos: ChatAttachment[]): Promise<void> {
       ready.set(keyOf(a), url);
     }),
   );
-  await Promise.race([all, new Promise((done) => setTimeout(done, WAIT_MS))]);
+  await Promise.race([all, new Promise((done) => setTimeout(done, most))]);
 }
 
 /** Call while the panel starts. `warm` turns true once the first messages' photos are in (at
@@ -89,27 +95,30 @@ export function warmFirst(
 }
 
 /** Once the log is warm: a new message (anyone's) goes to the bottom, as on web, and a linked
- * message is centred and held there instead. A link not loaded yet is tried again as more
- * messages arrive. Call while the panel starts. */
+ * message is centred and held there instead, reading back to it if it is an old one. Older
+ * messages arriving at the top move nothing. Call while the panel starts. */
 export function arrive(
   first: { readonly warm: boolean },
   at: {
-    count: () => number;
+    /** The newest message's id; undefined in an empty chat. */
+    newest: () => string | undefined;
     link: () => string | null | undefined;
     log: () => HTMLElement | undefined;
-    element: (id: string) => HTMLElement | undefined;
+    reach: (id: string) => Promise<HTMLElement | undefined>;
     bottom: () => void;
   },
 ): void {
   let shown: string | null = null;
+  // The id, not the list: the list is new after every refresh and every older page.
+  const last = $derived(at.newest());
   $effect(() => {
-    const count = at.count();
+    const newest = last;
     const link = at.link();
-    if (!first.warm && count > 0) return;
-    void tick().then(() => {
+    if (!first.warm && newest) return;
+    void tick().then(async () => {
       if (!link) return at.bottom();
       if (shown === link) return;
-      const target = at.element(link);
+      const target = await untrack(() => at.reach(link));
       const log = at.log();
       if (!target || !log) return at.bottom();
       shown = link;

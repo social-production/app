@@ -9,7 +9,11 @@ import { GatewayError } from './gateway.ts';
 
 interface TauriWindow {
   __TAURI_INTERNALS__?: {
-    invoke<T>(command: string, args?: Record<string, unknown>): Promise<T>;
+    invoke<T>(
+      command: string,
+      args?: Record<string, unknown> | Uint8Array,
+      options?: { headers: Record<string, string> },
+    ): Promise<T>;
   };
   __HC_TAURI_HOLOCHAIN__?: { INSTALLED_APP_ID?: string };
 }
@@ -118,4 +122,13 @@ export async function deviceLocations<T>(
   } catch (e) {
     throw refusalOf(e);
   }
+}
+
+/** Put a file in this device's Downloads folder; returns where it went. The name travels in a
+ * header, because the file itself is the whole message. */
+export function saveToDownloads(name: string, bytes: Uint8Array): Promise<string> {
+  const internals = (window as TauriWindow).__TAURI_INTERNALS__;
+  if (!internals) return Promise.reject(new Error('Not running in the app.'));
+  const headers = { name: encodeURIComponent(name) };
+  return internals.invoke<string>('save_to_downloads', bytes, { headers });
 }

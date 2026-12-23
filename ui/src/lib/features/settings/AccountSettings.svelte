@@ -2,13 +2,16 @@
   import { t } from '#lib/i18n/index.ts';
   import LeaveSummary from '#lib/components/account/LeaveSummary.svelte';
   import CopyKey from '#lib/components/CopyKey.svelte';
+  import SaveCopySheet from '#lib/components/messages/SaveCopySheet.svelte';
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
+  import SettingRow from '#lib/components/settings/SettingRow.svelte';
   import {
     addPasskey,
     deactivateAccount,
     devicePasskeysAvailable,
     inNativeApp,
   } from '#lib/services/account.ts';
+  import { keepOnDevice, makeCopy, readForCopy } from '#lib/services/chatCopy.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson } from '#lib/services/people.ts';
   import { leaving } from '#lib/stores/leaving.svelte.ts';
@@ -16,6 +19,7 @@
 
   let { me }: { me: string } = $props();
 
+  let copying = $state(false);
   let passkeys = $state(false);
   let busy = $state(false);
   let message = $state<string>();
@@ -99,6 +103,8 @@
       </SettingPanel>
     {/if}
 
+    <SettingRow label={t('Save a copy of your chats')} value="" onOpen={() => (copying = true)} />
+
     <SettingPanel
       label={t('Sign out')}
       value=""
@@ -141,3 +147,14 @@
     </SettingPanel>
   </div>
 </section>
+
+{#if copying}
+  <SaveCopySheet
+    title={t('Save a copy of your chats')}
+    read={() => readForCopy()}
+    make={makeCopy}
+    keep={keepOnDevice}
+    {explain}
+    onClose={() => (copying = false)}
+  />
+{/if}

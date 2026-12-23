@@ -10,11 +10,15 @@ export {
   saveNetworkServer,
   setDeviceStorage,
   setHelpNetwork,
+  setStartsWithComputer,
+  startsWithComputer,
+  testReach,
   type DeviceStorage,
   type HelpSettings,
   type HelpState,
   type NetworkServer,
   type NetworkServers,
+  type Reach,
   type UpdateState,
 } from '#lib/holo/index.ts';
 

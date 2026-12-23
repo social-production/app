@@ -50,8 +50,11 @@ export function toAttachment(a: AttachmentWire): ChatAttachment {
 
 export type { ProjectRef };
 
-const discussion = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
-  callCell<T>(await cellFor(project), 'discussion', fn, payload);
+export const discussion = async <T>(
+  project: ProjectRef,
+  fn: string,
+  payload?: unknown,
+): Promise<T> => callCell<T>(await cellFor(project), 'discussion', fn, payload);
 
 /** A project's chain takes one write at a time: chat writes (and read marks) wait their turn. */
 let tail: Promise<unknown> = Promise.resolve();

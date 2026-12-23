@@ -56,6 +56,8 @@ pub struct Servers {
     pub shipped: Vec<Server>,
     /// True when `SP_BOOTSTRAP_URL` set the list (Settings can't change it then).
     pub fixed: bool,
+    /// The one in use answered when the app started.
+    pub answered: bool,
 }
 
 static CHOSEN: OnceLock<Servers> = OnceLock::new();
@@ -74,7 +76,9 @@ pub fn managed_path(data_dir: &Path) -> UserNetworkConfigPath {
 /// desktop's bootstrap when it helps the network (`helping::start`).
 pub fn choose(data_dir: &Path, own: Option<Server>) -> Server {
     let (candidates, saved, fixed) = candidates(data_dir, own);
-    let current = first_healthy(&candidates).unwrap_or_else(|| candidates[0].clone());
+    let healthy = first_healthy(&candidates);
+    let answered = healthy.is_some();
+    let current = healthy.unwrap_or_else(|| candidates[0].clone());
     log::info!(
         "network: using {} (of {})",
         current.bootstrap,
@@ -85,6 +89,7 @@ pub fn choose(data_dir: &Path, own: Option<Server>) -> Server {
         saved,
         shipped: shipped(),
         fixed,
+        answered,
     });
     current
 }
