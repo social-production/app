@@ -30,22 +30,53 @@ impl HealthLink {
     }
 }
 
-fn links(people: Vec<AgentPubKey>, link: HealthLink) -> ExternResult<Vec<Vec<Link>>> {
+/// These are asked on nearly every call, a person's own writes included, so a server that doesn't
+/// answer must cost a moment and not the minute Holochain waits by default: that made sign-up in
+/// the apps fail (24 Dec 2026). A node keeps what it fetched, for the next time.
+const WAIT_MS: u64 = 1_500;
+
+fn links(
+    people: Vec<AgentPubKey>,
+    link: HealthLink,
+    options: &GetOptions,
+) -> ExternResult<Vec<Vec<Link>>> {
     let inputs = people
         .into_iter()
         .map(|p| {
             let query = LinkQuery::new(p, link.filter());
-            GetLinksInput::from_query(query, GetStrategy::default())
+            GetLinksInput::from_query(query, options.clone())
         })
         .collect();
     HDK.with(|h| h.borrow().get_links(inputs))
 }
 
+fn briefly() -> GetOptions {
+    GetOptions::network().with_timeout_ms(WAIT_MS)
+}
+
+/// From the network if it answers soon, else as this node has them.
+fn links_soon(people: Vec<AgentPubKey>, link: HealthLink) -> ExternResult<Vec<Vec<Link>>> {
+    links(people.clone(), link, &briefly()).or_else(|_| links(people, link, &GetOptions::local()))
+}
+
 /// Every device that listed itself for `person`, oldest first, removed ones included.
 pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let mut found = links(vec![person], HealthLink::Devices)?
-        .pop()
-        .unwrap_or_default();
+    listed(links_soon(vec![person], HealthLink::Devices)?)
+}
+
+/// [`devices_of`] as this node has them, without asking the network when it knows of several: every
+/// start asks (`holo/devices.ts`), and one added since shows from then on.
+pub fn devices_known(person: &AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
+    let here = vec![person.clone()];
+    let known = listed(links(here, HealthLink::Devices, &GetOptions::local())?)?;
+    if known.len() > 1 {
+        return Ok(known);
+    }
+    devices_of(person.clone())
+}
+
+fn listed(found: Vec<Vec<Link>>) -> ExternResult<Vec<AgentPubKey>> {
+    let mut found = found.into_iter().flatten().collect::<Vec<_>>();
     found.sort_by_key(|l| l.timestamp);
     Ok(found
         .into_iter()
@@ -54,8 +85,19 @@ pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
 }
 
 /// Every letterbox key `person` has named, the current one first. The tag starts with its turn.
+/// Fails when the network doesn't answer and nothing is known here: "none" would seal to the wrong key.
 pub fn letterboxes_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let mut found: Vec<(u32, AgentPubKey)> = links(vec![person], HealthLink::Letterboxes)?
+    let here = links(
+        vec![person.clone()],
+        HealthLink::Letterboxes,
+        &GetOptions::local(),
+    )?;
+    let found = match links(vec![person], HealthLink::Letterboxes, &briefly()) {
+        Ok(found) => found,
+        Err(e) if here.iter().all(Vec::is_empty) => return Err(e),
+        Err(_) => here,
+    };
+    let mut found: Vec<(u32, AgentPubKey)> = found
         .into_iter()
         .flatten()
         .filter_map(|l| {
@@ -71,7 +113,7 @@ pub fn letterboxes_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
 /// The devices each of `people` removed, as readers apply it. The earliest end counts when several
 /// devices wrote one down.
 pub fn cuts_of(people: Vec<AgentPubKey>) -> ExternResult<Vec<Vec<Cut>>> {
-    links(people, HealthLink::Removals)?
+    links_soon(people, HealthLink::Removals)?
         .into_iter()
         .map(cuts)
         .collect()

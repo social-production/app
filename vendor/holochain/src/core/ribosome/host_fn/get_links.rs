@@ -3,6 +3,7 @@ use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostFnAccess;
 use crate::core::ribosome::RibosomeError;
 use futures::StreamExt;
+use holochain_cascade::get_options_ext::GetOptionsExt;
 use holochain_p2p::actor::GetLinksRequestOptions;
 use holochain_types::prelude::*;
 use holochain_wasmer_host::prelude::*;
@@ -49,7 +50,11 @@ pub fn get_links(
                                 Ok(cascade_from_call_context(&call_context)
                                     .dht_get_links(
                                         key,
+                                        // SP patch (ADR 0175): the caller's timeout was
+                                        // dropped here, though the other gets keep theirs.
                                         GetLinksRequestOptions {
+                                            network_req_options: get_options
+                                                .to_network_options(),
                                             get_options,
                                             ..Default::default()
                                         },
