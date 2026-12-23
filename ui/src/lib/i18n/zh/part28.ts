@@ -1,6 +1,34 @@
 import type { Entry } from '../languages.ts';
 
 export const part28: Record<string, Entry> = {
+  'Paste your key': '粘贴你的密钥',
+  'Offer this computer': '提供这台电脑',
+  'Where people can reach you': '别人可以在哪里找到你',
+  'This computer is a meeting point at {address}.': '这台电脑是汇合点，地址为 {address}。',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    '这台电脑本应是汇合点（地址 {address}），但没有正常工作。',
+  'To change the address, turn it off first, then set it up again.':
+    '要更改地址，请先关闭，再重新设置。',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    '有新用户安装应用时，应用会向汇合点询问大家在哪里。汇合点越多，网络就越难被关闭。',
+  'You’ll need': '你需要',
+  'A computer that stays on and online': '一台一直开机并联网的电脑',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    '更改路由器上的一项设置，叫作“端口转发”。路由器的说明书里有方法。',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    '连接的人可以看到你家的网络地址。如果你想保密，请不要开启。',
+  'Your internet address': '你的网络地址',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    '路由器的页面会显示，通常标为“WAN”或“公网 IP”。',
+  'Port number': '端口号',
+  'Use the same number on your router. Most people can leave this.':
+    '在路由器上使用相同的号码。大多数人不用改。',
+  'Others can reach this computer.': '其他人可以连接到这台电脑。',
+  'Others can’t reach this computer yet.': '其他人还无法连接到这台电脑。',
+  'Check that port {port} on your router points to this computer, then try again.':
+    '检查路由器上的端口 {port} 是否指向这台电脑，然后重试。',
+  'Another program on this computer uses port {port}.':
+    '这台电脑上的另一个程序正在使用端口 {port}。',
   'Choose another number here and on your router, then try again.':
     '在这里和路由器上换一个号码，然后重试。',
   'Nobody could test it right now.': '现在没有人能进行测试。',
@@ -117,4 +145,10 @@ export const part28: Record<string, Entry> = {
   Orange: '橙色',
   Pink: '粉色',
   Teal: '青色',
+  'steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}':
+    '持续活跃需要 {STEADY_ACTIVE_DAYS} 个活跃日，目前有 {days} 个',
+  'steady activity needs a chain at least 30 days old': '持续活跃需要账户至少已有 30 天',
+  add: '添加',
+  remove: '移除',
+  'linked record': '关联的记录',
 };

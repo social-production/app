@@ -28,11 +28,18 @@
   ];
   const tabs = $derived(all.filter((t) => available.includes(t.id)));
   /** How many letters the row holds, so the words shrink to fit in every language: a Chinese
-   * character is two letters wide, and a mark on a letter takes no room. */
+   * character is two letters wide, a Russian one a little over one, and a mark on a letter takes
+   * no room. */
+  const width = (letter: string): number =>
+    /\p{M}/u.test(letter)
+      ? 0
+      : /\p{Script=Han}/u.test(letter)
+        ? 2
+        : /\p{Script=Cyrillic}/u.test(letter)
+          ? 1.2
+          : 1;
   const letters = $derived(
-    tabs
-      .map((tab) => tab.label.replace(/\p{M}/gu, '').replace(/\p{Script=Han}/gu, 'xx').length)
-      .reduce((sum, n) => sum + n, 0),
+    tabs.flatMap((tab) => [...tab.label]).reduce((sum, letter) => sum + width(letter), 0),
   );
 </script>
 

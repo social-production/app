@@ -32,7 +32,9 @@ object Notifier {
     private fun show(ctx: Context, id: String, notice: JSONObject, call: Boolean) {
         channels(ctx)
         val title = notice.optString("title").ifEmpty { "Social Production" }
-        val body = notice.optString("body").ifEmpty { if (call) "Incoming call" else "Something new" }
+        val body = notice.optString("body").ifEmpty {
+            ctx.getString(if (call) R.string.push_call else R.string.push_new)
+        }
         val link = notice.optString("link").ifEmpty { "/notifications" }
         val open = PendingIntent.getActivity(
             ctx,
@@ -67,10 +69,10 @@ object Notifier {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
         val manager = ctx.getSystemService(NotificationManager::class.java) ?: return
         manager.createNotificationChannel(
-            NotificationChannel(NOTICES, "Notifications", NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(NOTICES, ctx.getString(R.string.channel_notices), NotificationManager.IMPORTANCE_HIGH),
         )
         manager.createNotificationChannel(
-            NotificationChannel(CALLS, "Calls", NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(CALLS, ctx.getString(R.string.channel_calls), NotificationManager.IMPORTANCE_HIGH),
         )
     }
 }

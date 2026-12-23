@@ -68,6 +68,8 @@ export const part25: Record<string, Entry> = {
   'The file is empty': 'ফাইলটি খালি',
   'Use a JPEG, PNG, or WebP photo': 'JPEG, PNG বা WebP ছবি ব্যবহার করুন',
   'Videos are not supported yet': 'এখনো ভিডিও দেওয়া যায় না',
+  'You can attach up to {ATTACHMENTS_MAX} files':
+    'আপনি সর্বোচ্চ {ATTACHMENTS_MAX}টি ফাইল যুক্ত করতে পারেন',
   'A call lasts at most a day': 'একটি কল সর্বোচ্চ এক দিন চলতে পারে',
   'A call needs a short id': 'কলের একটি ছোট আইডি দরকার',
   'Only a completed call has a length': 'শুধু সম্পন্ন কলেরই সময়কাল থাকে',
@@ -75,6 +77,10 @@ export const part25: Record<string, Entry> = {
   "Username can't start or end with a space":
     'ইউজারনেমের শুরুতে বা শেষে ফাঁকা জায়গা থাকতে পারে না',
   'Username cannot contain spaces': 'ইউজারনেমে ফাঁকা জায়গা থাকতে পারে না',
+  'Username must be {HANDLE_MIN}–{HANDLE_MAX} characters':
+    'ইউজারনেম {HANDLE_MIN}–{HANDLE_MAX} অক্ষরের হতে হবে',
+  'Username must be {USERNAME_MIN}–{USERNAME_MAX} characters':
+    'ইউজারনেম {USERNAME_MIN}–{USERNAME_MAX} অক্ষরের হতে হবে',
   'Propose severing this link.': 'এই লিংক ছিন্ন করার প্রস্তাব দিন।',
   'Access Plan': 'সুযোগের পরিকল্পনা',
   'Distribution Plan': 'বিতরণ পরিকল্পনা',
@@ -90,7 +96,12 @@ export const part25: Record<string, Entry> = {
   "Maintain and upgrade the network's software: review pull requests, merge them and publish updates.":
     'নেটওয়ার্কের সফটওয়্যার রক্ষণাবেক্ষণ ও উন্নত করা: পুল রিকোয়েস্ট পর্যালোচনা, মার্জ ও আপডেট প্রকাশ।',
   'Network software': 'নেটওয়ার্ক সফটওয়্যার',
+  'A reason is at most {REASON_MAX} characters': 'কারণ সর্বোচ্চ {REASON_MAX} অক্ষরের হতে পারে',
   'A request names its service': 'অনুরোধে সেবার নাম থাকতে হবে',
+  'A request needs a title of at most {TITLE_MAX} characters':
+    'অনুরোধের একটি শিরোনাম দরকার, সর্বোচ্চ {TITLE_MAX} অক্ষর',
+  'A request needs details of at most {BODY_MAX} characters':
+    'অনুরোধের বিবরণ দরকার, সর্বোচ্চ {BODY_MAX} অক্ষর',
   'Only a decline has a reason': 'শুধু ফিরিয়ে দেওয়ার ক্ষেত্রেই কারণ থাকে',
   'The finish time must be after the start time': 'শেষের সময় শুরুর সময়ের পরে হতে হবে',
   'Unknown request status': 'অনুরোধের অবস্থা অজানা',
@@ -108,6 +119,7 @@ export const part25: Record<string, Entry> = {
   'Vote needed': 'ভোট দরকার',
   'Calls are only in direct chats.': 'কল শুধু সরাসরি চ্যাটেই করা যায়।',
   'That is not part of a file.': 'এটি কোনো ফাইলের অংশ নয়।',
+  'A chat has at most {MEMBERS_MAX} people.': 'একটি চ্যাটে সর্বোচ্চ {MEMBERS_MAX} জন থাকতে পারেন।',
   'A direct chat is between two people.': 'সরাসরি চ্যাট হয় দুজনের মধ্যে।',
   'A group needs at least one manager.': 'গ্রুপে অন্তত একজন পরিচালক লাগে।',
   'Creator cannot remove self': 'নির্মাতা নিজেকে সরাতে পারেন না',
@@ -134,6 +146,7 @@ export const part25: Record<string, Entry> = {
     'এই চ্যাটে আপনার আমন্ত্রণ এখনো পৌঁছায়নি। একটু পরে আবার চেষ্টা করুন।',
   "Your manager role hasn't arrived yet. Try again in a moment.":
     'আপনার পরিচালকের দায়িত্ব এখনো পৌঁছায়নি। একটু পরে আবার চেষ্টা করুন।',
+  'You can pin at most {PINS_MAX} messages': 'আপনি সর্বোচ্চ {PINS_MAX}টি বার্তা পিন করতে পারেন',
   'Not eligible to vote on this report': 'এই রিপোর্টে ভোট দেওয়ার যোগ্য নন',
   'This is already being reviewed. Vote on that report instead.':
     'এটি আগে থেকেই পর্যালোচনায় আছে। বরং সেই রিপোর্টে ভোট দিন।',
@@ -153,14 +166,4 @@ export const part25: Record<string, Entry> = {
   'A timed request has a start and a finish': 'সময় দেওয়া অনুরোধে শুরু ও শেষ থাকে',
   "Only the body's purchasers hold its payment key.":
     'সংস্থার পেমেন্ট চাবি শুধু এর ক্রয়কারীদের কাছে থাকে।',
-  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
-    'Stripe থেকে একটি সীমিত চাবি পেস্ট করুন: এটি rk_live_ বা rk_test_ দিয়ে শুরু হয়।',
-  "Only the body's purchasers open its project.": 'সংস্থার প্রকল্প শুধু এর ক্রয়কারীরাই খোলেন।',
-  "That holding body isn't listed (yet).": 'ওই ধারক সংস্থা (এখনো) তালিকায় নেই।',
-  "The body's project opens once the network approves it.":
-    'নেটওয়ার্ক অনুমোদন করলে সংস্থার প্রকল্প খোলে।',
-  "This body's project is already open.": 'এই সংস্থার প্রকল্প আগে থেকেই খোলা আছে।',
-  'Board candidate/member not found': 'বোর্ডের প্রার্থী/সদস্য পাওয়া যায়নি',
-  'Volunteering as a moderator': 'মডারেটর হতে এগিয়ে আসা',
-  'Voting on moderators': 'মডারেটরদের নিয়ে ভোট দেওয়া',
 };

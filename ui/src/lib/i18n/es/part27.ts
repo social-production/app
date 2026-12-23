@@ -1,6 +1,27 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  "Pick one of the ways this project's plan allows.":
+    'Elige una de las formas que permite el plan de este proyecto.',
+  "Only the receiver disputes someone else's tick.":
+    'Solo quien recibe puede impugnar la marca de otra persona.',
+  'Only whoever took a role at this hand-out disputes it.':
+    'Solo puede impugnarlo quien tomó un rol en este reparto.',
+  'Only whoever took a role at this hand-out takes things back.':
+    'Solo recoge cosas de vuelta quien tomó un rol en este reparto.',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'Solo marca a la gente quien tomó un rol en este reparto.',
+  'That tick is gone.': 'Esa marca ya no está.',
+  'Undo your own tick instead.': 'Deshaz tu propia marca.',
+  'A value is at most {LABEL_MAX} characters.':
+    'Un valor tiene como máximo {LABEL_MAX} caracteres.',
+  'Importance is between 1 and 10.': 'La importancia va de 1 a 10.',
+  'Join the project to add values.': 'Únete al proyecto para añadir valores.',
+  'Join the project to rate its values.': 'Únete al proyecto para valorar sus valores.',
+  "Organizer-controlled events don't use proposal values.":
+    'Los eventos controlados por la organización no usan valores de propuesta.',
+  'That value is already listed.': 'Ese valor ya está en la lista.',
+  "This value hasn't reached your node yet.": 'Este valor aún no ha llegado a tu nodo.',
   'Values can only be added during the proposal phase.':
     'Los valores solo se pueden añadir durante la fase de propuesta.',
   'Values can only be voted on during the proposal phase.':
@@ -23,12 +44,14 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'Esta votación ha terminado.',
   "Threads and posts don't take proposals.": 'Los hilos y las publicaciones no admiten propuestas.',
   "You've already voted on this.": 'Ya has votado esto.',
+  'At most {MAX_SPACES} spaces at a time.': 'Como máximo {MAX_SPACES} espacios a la vez.',
   'Only organizers can invite people to a private event.':
     'Solo quienes organizan pueden invitar a gente a un evento privado.',
   "Organizer-controlled events don't use proposal signals.":
     'Los eventos controlados por la organización no usan señales de propuesta.',
   "Cannot revoke the event creator's organizer authority.":
     'No se puede retirar la autoridad de quien creó el evento.',
+  'Only organizers can {what} organizers.': 'Solo quienes organizan pueden {what} organizadores.',
   'Only private events have co-organizers.': 'Solo los eventos privados tienen coorganizadores.',
   'The creator is already an organizer.': 'Quien lo creó ya organiza.',
   "That isn't a project.": 'Eso no es un proyecto.',
@@ -46,6 +69,9 @@ export const part27: Record<string, Entry> = {
     'La dirección debe parecerse a http://203.0.113.5:8787 o https://boot.example.org',
   "Use the address other people reach, not this computer's own.":
     'Usa la dirección a la que llegan los demás, no la propia de esta computadora.',
+  "Stripe can't be reached: {e}": 'No se puede conectar con Stripe: {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'Stripe rechazó la clave ({}). Necesita acceso de lectura a Checkout Sessions.',
   "This build doesn't update itself.": 'Esta versión no se actualiza sola.',
   "Update the app from your phone's app store.": 'Actualiza la app desde la tienda de tu teléfono.',
   'Accepting requests': 'Acepta solicitudes',
@@ -56,6 +82,7 @@ export const part27: Record<string, Entry> = {
     'No hay ninguna cuenta con esta frase en este sitio. Revisa las palabras o usa Restaurar.',
   'No account with this recovery phrase on this network.':
     'No hay ninguna cuenta con esta frase de recuperación en esta red.',
+  'Sign-in failed: {e}': 'No se pudo iniciar sesión: {e}',
   'The sign-up check expired. Please try again.':
     'La comprobación de registro caducó. Inténtalo de nuevo.',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
@@ -74,11 +101,14 @@ export const part27: Record<string, Entry> = {
     'Esta cuenta no se puede restaurar: la red tiene pruebas de que se usó en dos dispositivos a la vez.',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'El historial de tu cuenta aún está llegando desde la red. Inténtalo de nuevo en un minuto.',
+  'Passkey not accepted: {e}': 'Llave de acceso no aceptada: {e}',
   'Sign in to continue.': 'Inicia sesión para continuar.',
   "This project isn't on this node yet.": 'Este proyecto aún no está en este nodo.',
   'Too many reads from this address today. Sign in to keep going.':
     'Demasiadas lecturas desde esta dirección hoy. Inicia sesión para seguir.',
   "The signature doesn't match this account.": 'La firma no corresponde a esta cuenta.',
+  'This account moved to the desktop app. {how}':
+    'Esta cuenta se trasladó a la app de escritorio. {how}',
   "This computer's clock is too far off. Check the date and time.":
     'El reloj de esta computadora está muy desajustado. Revisa la fecha y la hora.',
   'Too many requests from this network today.': 'Demasiadas solicitudes desde esta red hoy.',
@@ -162,36 +192,4 @@ export const part27: Record<string, Entry> = {
   'Wake people’s phones': 'Despierta los teléfonos',
   'Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.':
     'Avisa a un teléfono de que ha llegado algo nuevo mientras su app está cerrada. Tú nunca ves qué es. Los miembros votan quién puede hacerlo.',
-  'Paste your key': 'Pegar tu clave',
-  'Offer this computer': 'Ofrecer esta computadora',
-  'Where people can reach you': 'Dónde te pueden encontrar',
-  'This computer is a meeting point at {address}.':
-    'Esta computadora es un punto de encuentro en {address}.',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'Esta computadora debería ser un punto de encuentro en {address}, pero no funciona.',
-  'To change the address, turn it off first, then set it up again.':
-    'Para cambiar la dirección, desactívalo primero y vuelve a configurarlo.',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'Cuando alguien nuevo instala la app, esta pregunta a un punto de encuentro dónde están los demás. Cuantos más haya, más difícil es apagar la red.',
-  'You’ll need': 'Necesitarás',
-  'A computer that stays on and online': 'Una computadora siempre encendida y conectada',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'Cambiar un ajuste de tu router de internet, llamado «redirección de puertos» (port forwarding). La guía de tu router explica cómo.',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'Quienes se conecten pueden ver la dirección de internet de tu casa. Si prefieres mantenerla en privado, no actives esto.',
-  'Your internet address': 'Tu dirección de internet',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'La página de tu router la muestra, a menudo como «WAN» o «IP pública».',
-  'Port number': 'Número de puerto',
-  'Use the same number on your router. Most people can leave this.':
-    'Usa el mismo número en tu router. La mayoría puede dejarlo como está.',
-  'Others can reach this computer.': 'Otros pueden conectarse a esta computadora.',
-  'Others can’t reach this computer yet.': 'Otros aún no pueden conectarse a esta computadora.',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'Comprueba que el puerto {port} de tu router apunta a esta computadora y vuelve a intentarlo.',
-  'Another program on this computer uses port {port}.':
-    'Otro programa de esta computadora usa el puerto {port}.',
-  'Choose another number here and on your router, then try again.':
-    'Elige otro número aquí y en tu router, y vuelve a intentarlo.',
-  'Nobody could test it right now.': 'Nadie pudo probarlo ahora mismo.',
 };

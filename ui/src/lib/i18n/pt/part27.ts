@@ -1,6 +1,26 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  'Only whoever took a role at this hand-out disputes it.':
+    'Só quem assumiu uma função nesta distribuição contesta isto.',
+  'Only whoever took a role at this hand-out takes things back.':
+    'Só quem assumiu uma função nesta distribuição recebe coisas de volta.',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'Só quem assumiu uma função nesta distribuição marca as pessoas.',
+  'That tick is gone.': 'Essa marcação não existe mais.',
+  'Undo your own tick instead.': 'Em vez disso, desfaça sua própria marcação.',
+  'A value is at most {LABEL_MAX} characters.': 'Um valor tem no máximo {LABEL_MAX} caracteres.',
+  'Importance is between 1 and 10.': 'A importância vai de 1 a 10.',
+  'Join the project to add values.': 'Participe do projeto para adicionar valores.',
+  'Join the project to rate its values.': 'Participe do projeto para avaliar os valores dele.',
+  "Organizer-controlled events don't use proposal values.":
+    'Eventos controlados por quem organiza não usam valores de proposta.',
+  'That value is already listed.': 'Esse valor já está na lista.',
+  "This value hasn't reached your node yet.": 'Este valor ainda não chegou ao seu nó.',
+  'Values can only be added during the proposal phase.':
+    'Valores só podem ser adicionados na fase de proposta.',
+  'Values can only be voted on during the proposal phase.':
+    'Valores só podem ser votados na fase de proposta.',
   'Write the value first.': 'Primeiro, escreva o valor.',
   "A community review found this account is a bot, so it can't vote or propose.":
     'Uma análise da comunidade concluiu que esta conta é um bot, então ela não pode votar nem propor.',
@@ -19,12 +39,14 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'Esta votação foi encerrada.',
   "Threads and posts don't take proposals.": 'Tópicos e publicações não aceitam propostas.',
   "You've already voted on this.": 'Você já votou nisto.',
+  'At most {MAX_SPACES} spaces at a time.': 'No máximo {MAX_SPACES} espaços por vez.',
   'Only organizers can invite people to a private event.':
     'Só quem organiza pode convidar pessoas para um evento privado.',
   "Organizer-controlled events don't use proposal signals.":
     'Eventos controlados por quem organiza não usam sinais de proposta.',
   "Cannot revoke the event creator's organizer authority.":
     'Não é possível retirar a autoridade de organização de quem criou o evento.',
+  'Only organizers can {what} organizers.': 'Só quem organiza pode {what} organizadores.',
   'Only private events have co-organizers.': 'Só eventos privados têm coorganização.',
   'The creator is already an organizer.': 'Quem criou o evento já está entre quem o organiza.',
   "That isn't a project.": 'Isso não é um projeto.',
@@ -42,6 +64,9 @@ export const part27: Record<string, Entry> = {
     'O endereço deve ser parecido com http://203.0.113.5:8787 ou https://boot.example.org',
   "Use the address other people reach, not this computer's own.":
     'Use o endereço que as outras pessoas acessam, não o deste computador.',
+  "Stripe can't be reached: {e}": 'Não foi possível conectar à Stripe: {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'A Stripe recusou a chave ({}). Ela precisa de acesso de leitura a Checkout Sessions.',
   "This build doesn't update itself.": 'Esta versão não se atualiza sozinha.',
   "Update the app from your phone's app store.": 'Atualize o app pela loja de apps do seu celular.',
   'Accepting requests': 'Aceita pedidos',
@@ -52,6 +77,7 @@ export const part27: Record<string, Entry> = {
     'Nenhuma conta com esta frase neste site. Confira as palavras ou use Restaurar.',
   'No account with this recovery phrase on this network.':
     'Nenhuma conta com esta frase de recuperação nesta rede.',
+  'Sign-in failed: {e}': 'Não foi possível entrar: {e}',
   'The sign-up check expired. Please try again.':
     'A verificação de cadastro expirou. Tente de novo.',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
@@ -70,11 +96,13 @@ export const part27: Record<string, Entry> = {
     'Esta conta não pode ser restaurada: a rede tem provas de que ela foi usada em dois dispositivos ao mesmo tempo.',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'O histórico da sua conta ainda está vindo da rede. Tente de novo em um minuto.',
+  'Passkey not accepted: {e}': 'Chave de acesso não aceita: {e}',
   'Sign in to continue.': 'Entre para continuar.',
   "This project isn't on this node yet.": 'Este projeto ainda não está neste nó.',
   'Too many reads from this address today. Sign in to keep going.':
     'Leituras demais deste endereço hoje. Entre para continuar.',
   "The signature doesn't match this account.": 'A assinatura não corresponde a esta conta.',
+  'This account moved to the desktop app. {how}': 'Esta conta foi para o app de computador. {how}',
   "This computer's clock is too far off. Check the date and time.":
     'O relógio deste computador está muito errado. Confira a data e a hora.',
   'Too many requests from this network today.': 'Solicitações demais desta rede hoje.',
@@ -160,37 +188,4 @@ export const part27: Record<string, Entry> = {
     'Avisa um celular de que algo novo chegou enquanto o app dele está fechado. Você nunca vê o que é. Os membros votam em quem pode fazer isso.',
   'Paste your key': 'Colar sua chave',
   'Offer this computer': 'Oferecer este computador',
-  'Where people can reach you': 'Onde as pessoas podem encontrar você',
-  'This computer is a meeting point at {address}.':
-    'Este computador é um ponto de encontro em {address}.',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'Este computador deveria ser um ponto de encontro em {address}, mas não está funcionando.',
-  'To change the address, turn it off first, then set it up again.':
-    'Para mudar o endereço, primeiro desative e depois configure de novo.',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'Quando alguém novo instala o app, ele pergunta a um ponto de encontro onde estão todos. Quanto mais houver, mais difícil é desligar a rede.',
-  'You’ll need': 'Você vai precisar de',
-  'A computer that stays on and online': 'Um computador que fique ligado e online',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'Mudar uma configuração no seu roteador de internet, chamada “redirecionamento de portas”. O guia do roteador mostra como.',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'Quem se conecta pode ver o endereço de internet da sua casa. Se você prefere mantê-lo privado, não ative isto.',
-  'Your internet address': 'Seu endereço de internet',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'A página do seu roteador mostra isto, muitas vezes como “WAN” ou “IP público”.',
-  'Port number': 'Número da porta',
-  'Use the same number on your router. Most people can leave this.':
-    'Use o mesmo número no seu roteador. A maioria das pessoas pode deixar como está.',
-  'Others can reach this computer.': 'As outras pessoas conseguem acessar este computador.',
-  'Others can’t reach this computer yet.':
-    'As outras pessoas ainda não conseguem acessar este computador.',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'Confira se a porta {port} do seu roteador aponta para este computador e tente de novo.',
-  'Another program on this computer uses port {port}.':
-    'Outro programa neste computador usa a porta {port}.',
-  'Choose another number here and on your router, then try again.':
-    'Escolha outro número aqui e no seu roteador e tente de novo.',
-  'Nobody could test it right now.': 'Ninguém pôde testar agora.',
-  'Try again later, or turn it on without a test.': 'Tente de novo mais tarde ou ative sem testar.',
-  'Turn off and restart': 'Desativar e reiniciar',
 };

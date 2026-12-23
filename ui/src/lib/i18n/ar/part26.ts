@@ -1,6 +1,16 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    'يُلصق هنا مفتاح مقيَّد من Stripe: يبدأ بـ ⁦rk_live_⁩ أو ⁦rk_test_⁩.',
+  "Only the body's purchasers open its project.": 'لا يفتح مشروع الجهة إلا مسؤولو الشراء فيها.',
+  "That holding body isn't listed (yet).": 'هذه الجهة الحائزة غير مدرجة (بعد).',
+  "The body's project opens once the network approves it.":
+    'يُفتح مشروع الجهة بعد موافقة الشبكة عليها.',
+  "This body's project is already open.": 'مشروع هذه الجهة مفتوح بالفعل.',
+  'Board candidate/member not found': 'لم يُعثر على المرشح أو المشرف',
+  'Volunteering as a moderator': 'التطوع للإشراف',
+  'Voting on moderators': 'التصويت على المشرفين',
   "You can't vote on yourself.": 'لا يمكنك التصويت على نفسك.',
   'A community review found this account is a bot, so it is read-only.':
     'وجدت مراجعة المجتمع أن هذا الحساب بوت، لذا فهو للقراءة فقط.',
@@ -21,7 +31,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': 'لا يمكن حذف إلا المنشورات والنقاشات.',
   "That isn't listed.": 'هذا غير مدرج.',
   "That project isn't listed.": 'هذا المشروع غير مدرج.',
+  'There is no privacy switch called {}.': 'لا يوجد خيار خصوصية بالاسم {}.',
   'Founding seat': 'مقعد تأسيسي',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    'ليس بعد: {e}. أو يمكن طلب التزكية من {VOUCHES_FOR_FULL} من الأعضاء الكاملين.',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     'تبيّن أن حسابًا زكّيته بوت، لذا لا يمكنك التزكية لمدة 30 يومًا.',
   'You already have full standing.': 'لديك العضوية الكاملة بالفعل.',
@@ -78,6 +91,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': 'حُذفت هذه الرسالة.',
   'Too many comments at once.': 'تعليقات كثيرة جدًا دفعة واحدة.',
   'A title is 1–200 characters.': 'يكون العنوان من 1 إلى 200 حرف.',
+  'Add up to {PHOTOS_MAX} photos.': 'الحد الأقصى للصور: {PHOTOS_MAX}.',
   'Only its author can change this.': 'لا يستطيع تغيير هذا إلا كاتبه.',
   'This already has its photos.': 'لهذا صوره بالفعل.',
   'Only full members vote on reports.': 'لا يصوّت على البلاغات إلا الأعضاء الكاملون.',
@@ -94,6 +108,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': 'لا قائمة لهذا: يأخذ كل شخص حاجته.',
   "You're already on the list.": 'اسمك في القائمة بالفعل.',
   "Nothing's left at this hand-out.": 'لم يتبقَّ شيء في جلسة التوزيع هذه.',
+  'Only {l} left for them.': 'المتبقي لهذا الشخص: {l} فقط.',
   'People are ticked off while the hand-out is under way.':
     'يُسجَّل استلام الأشخاص أثناء جلسة التوزيع.',
   "They said they didn't get one. Talk it through; they can tick themselves.":
@@ -121,6 +136,7 @@ export const part26: Record<string, Entry> = {
   'Add a reason before submitting this return request.': 'يلزم إضافة سبب قبل إرسال طلب العودة هذا.',
   'An approved plan is required before advancing this project phase.':
     'تلزم خطة تمت الموافقة عليها قبل تقدم مرحلة هذا المشروع.',
+  'It has already moved: it is in {} now.': 'حدث الانتقال بالفعل. المرحلة الحالية: {}.',
   "Organizer-controlled events can't return to Proposal.":
     'لا يمكن للفعاليات التي يديرها المنظمون العودة إلى مرحلة المقترح.',
   'Planning opens once support is above 66% of all signals.':
@@ -155,23 +171,4 @@ export const part26: Record<string, Entry> = {
     'يلزم اختيار إحدى الطرق التي تسمح بها خطة هذا المشروع.',
   "Only the receiver disputes someone else's tick.":
     'لا يعترض على تسجيل استلام قام به شخص آخر إلا المستلم نفسه.',
-  'Only whoever took a role at this hand-out disputes it.':
-    'لا يعترض عليه إلا من تولى دورًا في جلسة التوزيع هذه.',
-  'Only whoever took a role at this hand-out takes things back.':
-    'لا يسترد الأغراض إلا من تولى دورًا في جلسة التوزيع هذه.',
-  'Only whoever took a role at this hand-out ticks people off.':
-    'لا يسجل استلام الأشخاص إلا من تولى دورًا في جلسة التوزيع هذه.',
-  'That tick is gone.': 'لم يعد تسجيل الاستلام هذا موجودًا.',
-  'Undo your own tick instead.': 'يمكنك التراجع عن تسجيلك بدلًا من ذلك.',
-  'Importance is between 1 and 10.': 'تكون الأهمية بين 1 و10.',
-  'Join the project to add values.': 'يلزم الانضمام إلى المشروع لإضافة قيم.',
-  'Join the project to rate its values.': 'يلزم الانضمام إلى المشروع لتقييم قيمه.',
-  "Organizer-controlled events don't use proposal values.":
-    'لا تستخدم الفعاليات التي يديرها المنظمون قيم المقترح.',
-  'That value is already listed.': 'هذه القيمة مدرجة بالفعل.',
-  "This value hasn't reached your node yet.": 'لم تصل هذه القيمة إلى عقدتك بعد.',
-  'Values can only be added during the proposal phase.':
-    'لا يمكن إضافة القيم إلا في مرحلة المقترح.',
-  'Values can only be voted on during the proposal phase.':
-    'لا يمكن التصويت على القيم إلا في مرحلة المقترح.',
 };

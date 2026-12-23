@@ -5,9 +5,8 @@ Updated 23 Dec 2026. Read [GLOSSARY.md](GLOSSARY.md), then ADR 0164 (the text li
 The app has ten languages. English is the source and Russian was translated with the app; Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic are machine translations. The owner decided on 23 Dec 2026 that they may be live without a native speaker's check.
 
 ## Left to do
-1. Texts added since: `node scripts/strings.mjs --missing <code>`. Russian lacks about 700.
-2. Server errors with values inside (26 texts) can't be translated yet: the app looks words up by the finished sentence.
-3. Never looked at: project pages in Arabic on a wide screen, calls, and the desktop and phone apps in the new languages.
+1. Texts added since: `node scripts/strings.mjs --missing <code>` (five server texts show for every language; they are chat messages, see `SENT_FILLED` in `scripts/strings/rules.mjs`).
+2. Nobody has tried a real phone, Windows or a Mac in the new languages. The iPhone app's permission questions are English.
 
 ## Tools
 Branch `claude/languages-tools` holds `languages-work/`: the translation sources (`tr/`), the English (`src/`, `keys-all.json`) and the scripts. It is not for merging. Get a copy outside the repo:
@@ -24,6 +23,8 @@ mkdir -p $W && git archive origin/claude/languages-tools languages-work | tar -x
 | `node review.mjs <repo> es zh fr hi pt id bn ar` | rewrites `docs/TRANSLATION_REVIEW.md` |
 | `node shoot2.mjs <url> <out> <codes…>` | signed in on a local seed, photographs every main screen at 390 px (`DARK=1` too, `WHO=1` for the second founder) and prints cut-off or English text |
 | `python3 sheets.py <out>/<code> light\|dark <name>` | joins the photographs, seven to a sheet |
+| `node ru/check.mjs`, `node ru/conv.mjs` | the same for Russian, whose older parts are kept: writes `ru/part70.ts` onwards |
+| `t2/callshots.mjs`, `desk/run.sh` | a call in every language; the real Linux app in every language, on a local network |
 | `node live.mjs <out> <codes…>` | the live site, signed out |
 
 `BRIEF.md` is what each translator was given. A line is `number|text`; plurals are `number#form||form` (`other` for zh and id; `one, other` for es, fr, pt, hi, bn; `zero, one, two, few, many, other` for ar).

@@ -4,6 +4,7 @@ import {
   type CallChannel,
   type CallEnvelope,
 } from '#lib/domain/calls.ts';
+import { t } from '#lib/i18n/index.ts';
 import { acceptSignals, onSignal, sendSignal } from '#lib/holo/index.ts';
 
 import { chatSummary, myChats } from './messages.ts';
@@ -65,8 +66,8 @@ function nameOf(agent: string): Promise<string> {
   let found = names.get(agent);
   if (!found) {
     found = namesOf([agent]).then(
-      (all) => all[agent] ?? 'Someone',
-      () => 'Someone',
+      (all) => all[agent] ?? t('Someone'),
+      () => t('Someone'),
     );
     names.set(agent, found);
   }

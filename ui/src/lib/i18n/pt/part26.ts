@@ -1,6 +1,17 @@
 import type { Entry } from '../languages.ts';
 
 export const part26: Record<string, Entry> = {
+  'Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.':
+    'Cole uma chave restrita da Stripe: ela começa com rk_live_ ou rk_test_.',
+  "Only the body's purchasers open its project.":
+    'Só quem faz as compras da entidade abre o projeto dela.',
+  "That holding body isn't listed (yet).": 'Essa entidade titular não está na lista (ainda).',
+  "The body's project opens once the network approves it.":
+    'O projeto da entidade abre quando a rede a aprovar.',
+  "This body's project is already open.": 'O projeto desta entidade já está aberto.',
+  'Board candidate/member not found': 'Pessoa candidata ou da moderação não encontrada',
+  'Volunteering as a moderator': 'Candidatar-se à moderação',
+  'Voting on moderators': 'Votar na moderação',
   "You can't vote on yourself.": 'Você não pode votar em sua própria candidatura.',
   'A community review found this account is a bot, so it is read-only.':
     'Uma análise da comunidade concluiu que esta conta é um bot, então ela é somente leitura.',
@@ -22,7 +33,10 @@ export const part26: Record<string, Entry> = {
   'Only posts and threads can be deleted.': 'Só publicações e tópicos podem ser apagados.',
   "That isn't listed.": 'Isso não está na lista.',
   "That project isn't listed.": 'Esse projeto não está na lista.',
+  'There is no privacy switch called {}.': 'Não existe uma opção de privacidade chamada {}.',
   'Founding seat': 'Vaga fundadora',
+  'Not yet: {e}. Or ask {VOUCHES_FOR_FULL} full members to vouch.':
+    'Ainda não: {e}. Ou peça o aval de {VOUCHES_FOR_FULL} membros plenos.',
   "Someone you vouched for was found to be a bot, so you can't vouch for 30 days.":
     'Alguém a quem você deu aval foi considerado um bot, então você não pode dar aval por 30 dias.',
   'You already have full standing.': 'Você já é membro pleno.',
@@ -85,6 +99,7 @@ export const part26: Record<string, Entry> = {
   'That message was deleted.': 'Essa mensagem foi apagada.',
   'Too many comments at once.': 'Comentários demais de uma vez.',
   'A title is 1–200 characters.': 'Um título tem de 1 a 200 caracteres.',
+  'Add up to {PHOTOS_MAX} photos.': 'Adicione até {PHOTOS_MAX} fotos.',
   'Only its author can change this.': 'Só quem criou pode mudar isto.',
   'This already has its photos.': 'Isto já tem suas fotos.',
   'Only full members vote on reports.': 'Só membros plenos votam em denúncias.',
@@ -102,6 +117,7 @@ export const part26: Record<string, Entry> = {
   'This one has no list: take what you need.': 'Este não tem lista: pegue o que precisar.',
   "You're already on the list.": 'Você já está na lista.',
   "Nothing's left at this hand-out.": 'Não resta nada nesta distribuição.',
+  'Only {l} left for them.': 'Restam só {l} para essa pessoa.',
   'People are ticked off while the hand-out is under way.':
     'As pessoas são marcadas durante a distribuição.',
   "They said they didn't get one. Talk it through; they can tick themselves.":
@@ -129,6 +145,7 @@ export const part26: Record<string, Entry> = {
     'Adicione um motivo antes de enviar este pedido de volta.',
   'An approved plan is required before advancing this project phase.':
     'É preciso um plano aprovado para avançar esta fase do projeto.',
+  'It has already moved: it is in {} now.': 'Já avançou: agora está em {}.',
   "Organizer-controlled events can't return to Proposal.":
     'Eventos controlados por quem organiza não podem voltar à fase Proposta.',
   'Planning opens once support is above 66% of all signals.':
@@ -165,23 +182,4 @@ export const part26: Record<string, Entry> = {
     'Escolha uma das formas que o plano deste projeto permite.',
   "Only the receiver disputes someone else's tick.":
     'Só quem recebe contesta a marcação feita por outra pessoa.',
-  'Only whoever took a role at this hand-out disputes it.':
-    'Só quem assumiu uma função nesta distribuição contesta isto.',
-  'Only whoever took a role at this hand-out takes things back.':
-    'Só quem assumiu uma função nesta distribuição recebe coisas de volta.',
-  'Only whoever took a role at this hand-out ticks people off.':
-    'Só quem assumiu uma função nesta distribuição marca as pessoas.',
-  'That tick is gone.': 'Essa marcação não existe mais.',
-  'Undo your own tick instead.': 'Em vez disso, desfaça sua própria marcação.',
-  'Importance is between 1 and 10.': 'A importância vai de 1 a 10.',
-  'Join the project to add values.': 'Participe do projeto para adicionar valores.',
-  'Join the project to rate its values.': 'Participe do projeto para avaliar os valores dele.',
-  "Organizer-controlled events don't use proposal values.":
-    'Eventos controlados por quem organiza não usam valores de proposta.',
-  'That value is already listed.': 'Esse valor já está na lista.',
-  "This value hasn't reached your node yet.": 'Este valor ainda não chegou ao seu nó.',
-  'Values can only be added during the proposal phase.':
-    'Valores só podem ser adicionados na fase de proposta.',
-  'Values can only be voted on during the proposal phase.':
-    'Valores só podem ser votados na fase de proposta.',
 };

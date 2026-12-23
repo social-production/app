@@ -121,15 +121,17 @@ export const DATA = {
 /** Files that hold no words for people: fonts, PDF operators. */
 export const WORDLESS = ['lib/components/qr/canvasKit.ts', 'lib/features/projects/qrcard/pdf.ts'];
 
-/**
- * Listed, but not failing yet: another session is rewriting these services (Dec 2026). Wrap
- * their text and drop them from here when it's done.
- */
-export const WAITING = [
-  'lib/services/activityRail.ts',
-  'lib/services/calls.ts',
-  'lib/services/groupAdmin.ts',
-  'lib/services/messages.ts',
+/** Files whose loose text is listed without failing, while another change has them open. */
+export const WAITING = [];
+
+/** Rust's sentences with a value inside that no reader's app translates: chat messages one
+ * person's node writes to another, and a question the UI words itself. */
+export const SENT_FILLED = [
+  'How well does this plan satisfy "{label}"?',
+  'Reason: {}',
+  'Request "{}" · {}',
+  'View request: {href}',
+  'When: {start} – {end}',
 ];
 
 /** Lower-case words that stand in for a name the app doesn't have. */

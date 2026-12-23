@@ -63,12 +63,12 @@ export const part62: Record<string, string> = {
   'gets one': 'получает',
   waiting: 'ждёт',
   'and {n} more': 'и ещё {n}',
-  'Sealed to {n} purchasers.': 'Зашифровано для покупателей: {n}.',
+  'Sealed to {n} purchasers.': 'Зашифровано для закупщиков: {n}.',
   'Payment key': 'Платёжный ключ',
   'A read-only key is sealed to you, so this app can confirm Stripe payments.':
     'Для вас зашифрован ключ только для чтения, поэтому приложение может подтверждать платежи Stripe.',
   'Paste a restricted key from the body’s Stripe account with one permission, Checkout Sessions: Read. It is sealed to each purchaser; nobody else can read it. Opening a project’s Assets tab on this app then records the paid Stripe donations to its funds.':
-    'Вставьте ограниченный ключ из аккаунта Stripe организации с одним разрешением: Checkout Sessions — чтение. Он шифруется для каждого покупателя; никто другой его не прочтёт. Тогда при открытии вкладки «Активы» проекта в этом приложении оплаченные пожертвования Stripe в его сборы записываются сами.',
+    'Вставьте ограниченный ключ из аккаунта Stripe организации с одним разрешением: Checkout Sessions — чтение. Он шифруется для каждого закупщика; никто другой его не прочтёт. Тогда при открытии вкладки «Активы» проекта в этом приложении оплаченные пожертвования Stripe в его сборы записываются сами.',
   'Restricted key': 'Ограниченный ключ',
   'Replace the key': 'Заменить ключ',
   'Seal the key': 'Зашифровать ключ',

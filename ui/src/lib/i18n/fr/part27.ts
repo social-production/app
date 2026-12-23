@@ -1,6 +1,27 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  'Only whoever took a role at this hand-out disputes it.':
+    'Seule une personne ayant pris un rôle à cette distribution peut le contester.',
+  'Only whoever took a role at this hand-out takes things back.':
+    'Seule une personne ayant pris un rôle à cette distribution récupère les choses rendues.',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'Seule une personne ayant pris un rôle à cette distribution coche les autres.',
+  'That tick is gone.': 'Ce pointage n’existe plus.',
+  'Undo your own tick instead.': 'Annulez plutôt votre propre pointage.',
+  'A value is at most {LABEL_MAX} characters.': 'Une valeur compte au plus {LABEL_MAX} caractères.',
+  'Importance is between 1 and 10.': 'L’importance va de 1 à 10.',
+  'Join the project to add values.': 'Rejoignez le projet pour ajouter des valeurs.',
+  'Join the project to rate its values.': 'Rejoignez le projet pour noter ses valeurs.',
+  "Organizer-controlled events don't use proposal values.":
+    'Les événements gérés par l’organisation n’utilisent pas de valeurs de proposition.',
+  'That value is already listed.': 'Cette valeur est déjà dans la liste.',
+  "This value hasn't reached your node yet.":
+    'Cette valeur n’est pas encore arrivée sur votre nœud.',
+  'Values can only be added during the proposal phase.':
+    'Les valeurs peuvent être ajoutées seulement pendant la phase Proposition.',
+  'Values can only be voted on during the proposal phase.':
+    'On peut voter sur les valeurs seulement pendant la phase Proposition.',
   'Write the value first.': 'Écrivez d’abord la valeur.',
   "A community review found this account is a bot, so it can't vote or propose.":
     'Un examen de la communauté a conclu que ce compte est un bot, il ne peut donc ni voter ni proposer.',
@@ -21,12 +42,15 @@ export const part27: Record<string, Entry> = {
   "Threads and posts don't take proposals.":
     'Les discussions et les publications n’acceptent pas de propositions.',
   "You've already voted on this.": 'Vous avez déjà voté.',
+  'At most {MAX_SPACES} spaces at a time.': 'Au plus {MAX_SPACES} espaces à la fois.',
   'Only organizers can invite people to a private event.':
     'Seule l’organisation peut inviter des personnes à un événement privé.',
   "Organizer-controlled events don't use proposal signals.":
     'Les événements gérés par l’organisation n’utilisent pas de signaux de proposition.',
   "Cannot revoke the event creator's organizer authority.":
     'Impossible de retirer les droits d’organisation à la personne qui a créé l’événement.',
+  'Only organizers can {what} organizers.':
+    'Seule l’organisation peut {what} des organisateur·rices.',
   'Only private events have co-organizers.':
     'Seuls les événements privés ont des coorganisateur·rices.',
   'The creator is already an organizer.':
@@ -47,6 +71,9 @@ export const part27: Record<string, Entry> = {
     'L’adresse doit ressembler à http://203.0.113.5:8787 ou https://boot.example.org',
   "Use the address other people reach, not this computer's own.":
     'Utilisez l’adresse par laquelle les autres vous joignent, pas celle de cet ordinateur lui-même.',
+  "Stripe can't be reached: {e}": 'Impossible de joindre Stripe : {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'Stripe a refusé la clé ({}). Elle a besoin d’un accès en lecture à Checkout Sessions.',
   "This build doesn't update itself.": 'Cette version ne se met pas à jour toute seule.',
   "Update the app from your phone's app store.":
     'Mettez l’application à jour depuis la boutique d’applications de votre téléphone.',
@@ -58,6 +85,7 @@ export const part27: Record<string, Entry> = {
     'Aucun compte avec cette phrase sur ce site. Vérifiez les mots ou utilisez Restaurer.',
   'No account with this recovery phrase on this network.':
     'Aucun compte avec cette phrase de récupération sur ce réseau.',
+  'Sign-in failed: {e}': 'Échec de la connexion : {e}',
   'The sign-up check expired. Please try again.':
     'La vérification d’inscription a expiré. Réessayez.',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
@@ -76,11 +104,14 @@ export const part27: Record<string, Entry> = {
     'Ce compte ne peut pas être restauré : le réseau détient la preuve qu’il a été utilisé sur deux appareils à la fois.',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'L’historique de votre compte est encore en route depuis le réseau. Réessayez dans une minute.',
+  'Passkey not accepted: {e}': 'Clé d’accès refusée : {e}',
   'Sign in to continue.': 'Connectez-vous pour continuer.',
   "This project isn't on this node yet.": 'Ce projet n’est pas encore sur ce nœud.',
   'Too many reads from this address today. Sign in to keep going.':
     'Trop de lectures depuis cette adresse aujourd’hui. Connectez-vous pour continuer.',
   "The signature doesn't match this account.": 'La signature ne correspond pas à ce compte.',
+  'This account moved to the desktop app. {how}':
+    'Ce compte est passé à l’application pour ordinateur. {how}',
   "This computer's clock is too far off. Check the date and time.":
     'L’horloge de cet ordinateur est trop décalée. Vérifiez la date et l’heure.',
   'Too many requests from this network today.': 'Trop de requêtes depuis ce réseau aujourd’hui.',
@@ -168,37 +199,4 @@ export const part27: Record<string, Entry> = {
     'Prévient un téléphone que quelque chose de nouveau est arrivé pendant que son application est fermée. Vous ne voyez jamais ce que c’est. Les membres votent pour choisir qui peut le faire.',
   'Paste your key': 'Coller votre clé',
   'Offer this computer': 'Proposer cet ordinateur',
-  'Where people can reach you': 'Où les gens peuvent vous joindre',
-  'This computer is a meeting point at {address}.':
-    'Cet ordinateur est un point de rencontre à l’adresse {address}.',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'Cet ordinateur devrait être un point de rencontre à l’adresse {address}, mais cela ne fonctionne pas.',
-  'To change the address, turn it off first, then set it up again.':
-    'Pour changer l’adresse, désactivez-le d’abord, puis configurez-le à nouveau.',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'Quand une nouvelle personne installe l’application, celle-ci demande à un point de rencontre où se trouvent les autres. Plus il y en a, plus il est difficile d’éteindre le réseau.',
-  'You’ll need': 'Il vous faudra',
-  'A computer that stays on and online': 'Un ordinateur qui reste allumé et en ligne',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'Changer un réglage de votre box ou routeur internet, appelé « redirection de port ». Son guide explique comment faire.',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'Les personnes qui se connectent peuvent voir l’adresse internet de votre domicile. Si vous préférez la garder privée, n’activez pas ceci.',
-  'Your internet address': 'Votre adresse internet',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'La page de votre routeur l’affiche, souvent sous « WAN » ou « IP publique ».',
-  'Port number': 'Numéro de port',
-  'Use the same number on your router. Most people can leave this.':
-    'Utilisez le même numéro sur votre routeur. La plupart des gens peuvent le laisser tel quel.',
-  'Others can reach this computer.': 'Les autres peuvent joindre cet ordinateur.',
-  'Others can’t reach this computer yet.':
-    'Les autres ne peuvent pas encore joindre cet ordinateur.',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'Vérifiez que le port {port} de votre routeur pointe vers cet ordinateur, puis réessayez.',
-  'Another program on this computer uses port {port}.':
-    'Un autre programme de cet ordinateur utilise le port {port}.',
-  'Choose another number here and on your router, then try again.':
-    'Choisissez un autre numéro ici et sur votre routeur, puis réessayez.',
-  'Nobody could test it right now.': 'Personne n’a pu faire le test pour le moment.',
-  'Try again later, or turn it on without a test.': 'Réessayez plus tard, ou activez-le sans test.',
-  'Turn off and restart': 'Désactiver et redémarrer',
 };

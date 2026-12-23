@@ -1,6 +1,38 @@
 import type { Entry } from '../languages.ts';
 
 export const part28: Record<string, Entry> = {
+  'Where people can reach you': 'लोग आप तक कहाँ पहुँच सकते हैं',
+  'This computer is a meeting point at {address}.': 'यह कंप्यूटर {address} पर एक मीटिंग पॉइंट है।',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    'इस कंप्यूटर को {address} पर मीटिंग पॉइंट होना चाहिए, पर यह काम नहीं कर रहा।',
+  'To change the address, turn it off first, then set it up again.':
+    'पता बदलने के लिए पहले इसे बंद करें, फिर दोबारा सेट अप करें।',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    'जब कोई नया व्यक्ति ऐप इंस्टॉल करता है, तो ऐप किसी मीटिंग पॉइंट से पूछता है कि सब कहाँ हैं। ये जितने ज़्यादा होंगे, नेटवर्क को बंद करना उतना ही मुश्किल होगा।',
+  'You’ll need': 'आपको चाहिए',
+  'A computer that stays on and online': 'ऐसा कंप्यूटर जो चालू और ऑनलाइन रहे',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    'अपने इंटरनेट राउटर की एक सेटिंग बदलना, जिसे “पोर्ट फ़ॉरवर्डिंग” कहते हैं। तरीका आपके राउटर की गाइड में मिलेगा।',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    'जो लोग कनेक्ट करते हैं, वे आपके घर का इंटरनेट पता देख सकते हैं। अगर आप इसे निजी रखना चाहें, तो इसे चालू न करें।',
+  'Your internet address': 'आपका इंटरनेट पता',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    'यह आपके राउटर के पेज पर दिखता है, अक्सर “WAN” या “public IP” के नाम से।',
+  'Port number': 'पोर्ट नंबर',
+  'Use the same number on your router. Most people can leave this.':
+    'अपने राउटर पर भी यही नंबर रखें। ज़्यादातर लोग इसे ऐसे ही छोड़ सकते हैं।',
+  'Others can reach this computer.': 'दूसरे इस कंप्यूटर तक पहुँच सकते हैं।',
+  'Others can’t reach this computer yet.': 'दूसरे अभी इस कंप्यूटर तक नहीं पहुँच सकते।',
+  'Check that port {port} on your router points to this computer, then try again.':
+    'जाँचें कि आपके राउटर का पोर्ट {port} इसी कंप्यूटर की ओर जाता है, फिर दोबारा कोशिश करें।',
+  'Another program on this computer uses port {port}.':
+    'इस कंप्यूटर का कोई दूसरा प्रोग्राम पोर्ट {port} इस्तेमाल कर रहा है।',
+  'Choose another number here and on your router, then try again.':
+    'यहाँ और अपने राउटर पर कोई दूसरा नंबर चुनें, फिर दोबारा कोशिश करें।',
+  'Nobody could test it right now.': 'अभी कोई इसकी जाँच नहीं कर सका।',
+  'Try again later, or turn it on without a test.':
+    'बाद में फिर कोशिश करें, या बिना जाँच के चालू करें।',
+  'Turn off and restart': 'बंद करके रीस्टार्ट करें',
   'Testing…': 'जाँच हो रही है…',
   'Test again': 'फिर जाँचें',
   'Turn on and restart': 'चालू करके रीस्टार्ट करें',
@@ -122,4 +154,11 @@ export const part28: Record<string, Entry> = {
   Orange: 'नारंगी',
   Pink: 'गुलाबी',
   Teal: 'फ़िरोज़ी',
+  'steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}':
+    'लगातार सक्रियता के लिए {STEADY_ACTIVE_DAYS} सक्रिय दिन चाहिए, अभी {days} हैं',
+  'steady activity needs a chain at least 30 days old':
+    'लगातार सक्रियता के लिए अकाउंट कम से कम 30 दिन पुराना होना चाहिए',
+  add: 'जोड़ने',
+  remove: 'हटाने',
+  'linked record': 'जुड़ा हुआ रिकॉर्ड',
 };
