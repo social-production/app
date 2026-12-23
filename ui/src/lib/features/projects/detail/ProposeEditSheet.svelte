@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { t } from '#lib/i18n/index.ts';
   import EditSheet from '#lib/components/overlay/EditSheet.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
@@ -51,9 +52,12 @@
 
   $effect(() => {
     if (!open) return;
-    art.clearStaged();
-    void art.show(charter.picture, charter.cover);
-    tags = [...charter.tags];
+    // Only as it opens: the page refreshes behind it, and that must not undo your changes.
+    untrack(() => {
+      art.clearStaged();
+      void art.show(charter.picture, charter.cover);
+      tags = [...charter.tags];
+    });
     void myClosedCommunities()
       .then((all) => (privateSlugs = new Set(all.map((c) => c.slug))))
       .catch(() => undefined);

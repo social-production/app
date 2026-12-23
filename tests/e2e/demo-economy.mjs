@@ -53,7 +53,8 @@ for (const name of names) {
 }
 const { maya_k: maya, tomas_b: tomas, priya_r: priya, sam_w: sam, ngaio_t: ngaio, jun_l: jun, dee_m: dee } = people;
 const or = (p) => p ?? bob;
-const urls = {};
+// DEMO_URLS (JSON `{key: url}`): spaces an earlier run made, for the parts that need them.
+const urls = JSON.parse(process.env.DEMO_URLS ?? '{}');
 
 await part('the Network software', async () => {
   await ann.goto(`${BASE}/platform`);
@@ -173,15 +174,13 @@ await part('service: Brunswick tool library bookings', async () => {
   );
 });
 
-/** `page` books the service at `url` (Take part's Request button). */
+/** `page`, whose person isn't a member (members get the inbox), books the service at `url`: New
+ * request, in the + of its Requests. */
 async function serviceRequest(page, url, title, text) {
-  const ask = page.getByRole('button', { name: 'Request', exact: true });
-  for (let i = 0; i < 20; i++) {
-    await e.openSpace(page, url);
-    await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
-    if (await ask.waitFor({ timeout: 10_000 }).then(() => true, () => false)) break;
-  }
-  await ask.click();
+  await e.openSpace(page, url);
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+  await page.getByRole('radio', { name: /^Requests/ }).click({ timeout: 10_000 }).catch(() => {});
+  await page.getByRole('button', { name: /^(New request|Request)$/ }).first().click({ timeout: 60_000 });
   const composer = page.getByRole('dialog');
   await composer.getByPlaceholder('Request title').fill(title);
   await composer.locator('textarea').first().fill(text);
@@ -190,9 +189,9 @@ async function serviceRequest(page, url, title, text) {
 }
 
 await part('service requests', async () => {
-  await serviceRequest(or(priya), urls.rubbish, 'Hard rubbish: old mattress and a broken chair', 'On the nature strip at 41 Albert Street, Brunswick East, any day this week.');
-  await serviceRequest(or(dee), urls.rubbish, 'Blocked drain on Nicholson Street', 'Leaves and a shopping trolley in the drain by the tram stop.');
-  await serviceRequest(or(ngaio), urls.couriers, 'Twenty meals from the kitchen to Coburg', 'Wednesday at 6 pm from Footscray to the Coburg seniors’ flats.');
+  await serviceRequest(or(jun), urls.rubbish, 'Hard rubbish: old mattress and a broken chair', 'On the nature strip at 41 Albert Street, Brunswick East, any day this week.');
+  await serviceRequest(or(jun), urls.rubbish, 'Blocked drain on Nicholson Street', 'Leaves and a shopping trolley in the drain by the tram stop.');
+  if (urls.couriers) await serviceRequest(or(ngaio), urls.couriers, 'Twenty meals from the kitchen to Coburg', 'Wednesday at 6 pm from Footscray to the Coburg seniors’ flats.');
 });
 
 await part('links between spaces', async () => {
