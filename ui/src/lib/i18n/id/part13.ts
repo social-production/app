@@ -119,8 +119,10 @@ export const part13: Record<string, Entry> = {
   Linux: 'Linux',
   'Needs WebKitGTK 4.1.': 'Butuh WebKitGTK 4.1.',
   Android: 'Android',
-  'In Chrome, open the ⋮ menu and tap Install app.':
-    'Di Chrome, buka menu ⋮ lalu ketuk Instal aplikasi.',
+  'Android 7 or later, on a 64-bit phone (most since 2017). Your phone will ask you to allow the install.':
+    'Android 7 atau lebih baru, di ponsel 64-bit (kebanyakan sejak 2017). Ponsel akan meminta Anda mengizinkan pemasangan.',
+  'Or without a download: in Chrome, open the ⋮ menu and tap Install app.':
+    'Atau tanpa mengunduh: di Chrome, buka menu ⋮ lalu ketuk Instal aplikasi.',
   'iPhone and iPad': 'iPhone dan iPad',
   'In Safari, tap Share, then Add to Home Screen.':
     'Di Safari, ketuk Bagikan, lalu Tambah ke Layar Utama.',

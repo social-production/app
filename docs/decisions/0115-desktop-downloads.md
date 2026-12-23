@@ -25,3 +25,9 @@ from the browser on Android and iPhone.
 
 Links are stable and need no login. Each build replaces the last, so there is no version
 history until real releases start.
+
+## Update, 23 Dec 2026: Android too
+- The About page links to the signed APK that `phones.yml` publishes to `android-latest`, next to the way to install from Chrome. The file is 53 MB (ADR 0173). `phones.yml` refuses to publish one over 80 MB or with more than one kind of chip.
+- A phone build under way is no longer cancelled by the next merge, so the download keeps up on busy days.
+- **An installed APK doesn't update itself:** people download it again and install over the old one, which keeps their account. Google Play will do this once the app is there.
+- **When the app is in Google Play and the App Store,** their links join these rows, and the direct APK stays (owner).
