@@ -15,6 +15,7 @@ mod follow_links;
 mod follows;
 mod listings;
 mod notes;
+mod people;
 mod privacy;
 mod profile;
 mod records;
@@ -52,11 +53,6 @@ pub fn get_profile(agent: AgentPubKey) -> ExternResult<Option<identity_integrity
 #[hdk_extern]
 pub fn list_people(_: ()) -> ExternResult<Vec<AgentPubKey>> {
     profile::list_people()
-}
-
-#[hdk_extern]
-pub fn get_standing(agent: AgentPubKey) -> ExternResult<StandingView> {
-    standing::view(&agent, &seats::all_founders()?)
 }
 
 #[derive(Serialize, Deserialize, Debug)]

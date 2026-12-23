@@ -33,6 +33,8 @@ concurrency:
 env:
   VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
   CARGO_PROFILE_RELEASE_DEBUG: "0"
+  # The names of every function inside, 43 MB a phone never reads (ADR 0172).
+  CARGO_PROFILE_RELEASE_STRIP: symbols
 
 jobs:
   bundle:
@@ -116,7 +118,11 @@ jobs:
           export PATH="$RUNNER_TEMP/ndk-shims:$PATH"
           # Maven Central sometimes answers "429 too many requests": try again after a pause.
           for try in 1 2 3; do
-            npm run tauri -- android build --ci --apk --aab --target aarch64 armv7 x86_64 && break
+            # The bundle for Google Play holds every kind of chip and Play sends each phone its
+            # own. The download has to choose: 64-bit ARM, what phones have used since about
+            # 2017, packed small (ADR 0172).
+            npm run tauri -- android build --ci --aab --target aarch64 armv7 x86_64 &&
+              SP_PACK_LIBS=1 npm run tauri -- android build --ci --apk --split-per-abi --target aarch64 && break
             [ "$try" = 3 ] && exit 1
             echo "Android build failed (try $try), retrying in $((try * 120)) s"; sleep $((try * 120))
           done
@@ -125,6 +131,7 @@ jobs:
           mkdir -p out
           apk=$(find native/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
           aab=$(find native/gen/android/app/build/outputs/bundle -name '*.aab' | head -1)
+          unzip -l "$apk" 'lib/*'
           cp "$apk" out/social-production-android.apk
           cp "$aab" out/social-production-android.aab
           ls -l out

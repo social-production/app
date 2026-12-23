@@ -38,6 +38,21 @@ export async function projectCell(networkSeed: string, title: string): Promise<C
 
 /** The commons cell itself (the project role's base cell): where public spaces are founded. */
 export async function commonsCell(): Promise<CellId> {
+  const { ws } = await connection();
+  let cell = commons.get(ws);
+  if (!cell) {
+    cell = findCommons();
+    commons.set(ws, cell);
+    cell.catch(() => commons.delete(ws));
+  }
+  return cell;
+}
+
+/** It stays the same for as long as the socket is open, and every project you open asks: looking
+ * it up each time cost a round trip before the first read (ADR 0172). */
+const commons = new WeakMap<object, Promise<CellId>>();
+
+async function findCommons(): Promise<CellId> {
   const { ws, session } = await connection();
   const base = (await ws.appInfo())?.cell_info.project?.find(
     (c) => c.type === CellType.Provisioned,

@@ -1,3 +1,4 @@
+import { t } from '#lib/i18n/index.ts';
 import {
   AppWebsocket,
   CellType,
@@ -221,6 +222,11 @@ export async function callZome<T>(
   payload?: unknown,
 ): Promise<T> {
   const ws = await connect();
+  if (fn === 'my_agent') {
+    // Known here: asking cost a round trip before a page could start (ADR 0172).
+    if (!ws && isGuest()) throw new GatewayError(t('Sign in to continue.'), 403);
+    if (state.status === 'connected' && state.agent) return decodeHashFromBase64(state.agent) as T;
+  }
   if (!ws && isGuest() && role === 'directory') return guestRead<T>(undefined, zome, fn, payload);
   if (!ws) throw new Error('Not signed in.');
   try {
@@ -230,10 +236,7 @@ export async function callZome<T>(
           ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
         ),
       );
-    // Who you are doesn't change while you're signed in; every part of a page asks.
-    const out = await (fn === 'my_agent'
-      ? sharedRead(`me ${role}`, `${zome}.${fn}`, payload, call)
-      : call());
+    const out = await call();
     noteCall(fn, recordActive);
     return out;
   } catch (error) {
@@ -269,7 +272,10 @@ export async function callCell<T>(
   payload?: unknown,
 ): Promise<T> {
   const seed = guestSeedOf(cellId);
-  if (seed !== undefined) return guestRead<T>(seed, zome, fn, payload);
+  if (seed !== undefined)
+    return sharedRead(`guest ${seed}`, `${zome}.${fn}`, payload, () =>
+      guestRead<T>(seed, zome, fn, payload),
+    );
   const { ws } = await connection();
   const space = spaceOf(cellId);
   const input = space && !UNSCOPED.has(fn) ? { space, input: payload ?? null } : payload;

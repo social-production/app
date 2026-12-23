@@ -39,6 +39,11 @@ android {
             buildConfigField("String", name, "\"${System.getenv("SP_$name") ?: ""}\"")
         }
     }
+    // The app is one large library. The downloaded APK carries it compressed and unpacks it on
+    // install (ADR 0172); Google Play compresses its own downloads, so the bundle doesn't.
+    packaging {
+        jniLibs.useLegacyPackaging = System.getenv("SP_PACK_LIBS") == "1"
+    }
     signingConfigs {
         if (keystoreProperties.containsKey("storeFile")) {
             create("release") {

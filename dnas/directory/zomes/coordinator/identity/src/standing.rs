@@ -6,51 +6,13 @@ use identity_integrity::{
 
 use crate::seats::{all_founders, own_seat};
 use sp_governance::standing::{
-    check_steady_activity, check_vouch_cap, StandingLevel, VOUCHES_FOR_FULL,
+    check_steady_activity, check_vouch_cap, VOUCHES_FOR_FULL,
 };
 
 use crate::guest_error;
 use crate::records::{action_targets, decode, links, live, own_latest};
 
-#[derive(Serialize, Deserialize, Debug)]
-pub struct StandingView {
-    /// Full (vouched, or a founder) or New is a label only; Paused means found to be a bot.
-    pub level: StandingLevel,
-    /// Whether this agent's votes count now: everyone's do unless paused (ADR 0118) or
-    /// deactivated (ADR 0088).
-    pub votes: bool,
-    /// When the account was deactivated, if it was (ADR 0088).
-    pub deactivated: Option<Timestamp>,
-    pub founder: bool,
-    pub grant: Option<ActionHash>,
-    /// Distinct agents with a live vouch for this agent.
-    pub vouchers: Vec<AgentPubKey>,
-}
-
-pub fn view(agent: &AgentPubKey, founders: &[AgentPubKey]) -> ExternResult<StandingView> {
-    let founder = founders.contains(agent);
-    let grant = grant_of(agent)?;
-    let level = if crate::bot_review::paused_at(agent, sys_time()?.as_micros())? {
-        StandingLevel::Paused
-    } else if founder || grant.is_some() {
-        StandingLevel::Full
-    } else {
-        StandingLevel::New
-    };
-    let vouchers = vouches_for(agent)?
-        .into_iter()
-        .map(|(_, voucher)| voucher)
-        .collect();
-    let deactivated = crate::deactivation::since(agent)?;
-    Ok(StandingView {
-        level,
-        votes: level != StandingLevel::Paused && deactivated.is_none(),
-        deactivated,
-        founder,
-        grant,
-        vouchers,
-    })
-}
+pub use crate::people::{view, StandingView};
 
 /// Whether `agent`'s votes count at `at` (ADR 0118): everyone's do, from their first day,
 /// unless a bot review had found the account to be a bot then (ADR 0074). Full and New are
@@ -226,7 +188,7 @@ pub(crate) fn own_proof() -> ExternResult<Option<StandingProof>> {
     Ok(grant_of(&me)?.map(StandingProof::Grant))
 }
 
-fn grant_of(agent: &AgentPubKey) -> ExternResult<Option<ActionHash>> {
+pub(crate) fn grant_of(agent: &AgentPubKey) -> ExternResult<Option<ActionHash>> {
     if agent == &agent_info()?.agent_initial_pubkey {
         if let Some(record) = own_latest(UnitEntryTypes::StandingGrant)? {
             return Ok(Some(record.action_address().clone()));
@@ -243,7 +205,7 @@ fn grant_of(agent: &AgentPubKey) -> ExternResult<Option<ActionHash>> {
 }
 
 /// (vouch action, voucher) for each live vouch, one per distinct voucher, oldest first.
-fn vouches_for(agent: &AgentPubKey) -> ExternResult<Vec<(ActionHash, AgentPubKey)>> {
+pub(crate) fn vouches_for(agent: &AgentPubKey) -> ExternResult<Vec<(ActionHash, AgentPubKey)>> {
     let mut found = links(agent.clone(), LinkTypes::VoucheeToVouches)?;
     found.sort_by_key(|l| l.timestamp);
     let mut out: Vec<(ActionHash, AgentPubKey)> = Vec::new();

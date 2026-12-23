@@ -26,6 +26,7 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
+import { listedAt, rememberListings, type ListedAt } from './listingSeeds.ts';
 import { withMine } from './myVotes.ts';
 import { myAgent } from './people.ts';
 import { charterIn, charterOut, type CharterWire } from './scopeImages.ts';
@@ -91,6 +92,7 @@ export async function feed(query: FeedQuery): Promise<{ items: ProjectCard[]; to
     ...(tag ? { tag } : {}),
     ...(personal ? { me: personal.me, popular: String(personal.popular) } : {}),
   });
+  rememberListings(page.items.map((p) => [p.id, { seed: p.networkSeed, title: p.title }]));
   return { ...page, items: await withMine(page.items) };
 }
 
@@ -153,7 +155,7 @@ export async function publicSeedOf(project: ProjectRef): Promise<string | null> 
     typeof project === 'string'
       ? isPrivateSeed(project)
         ? project
-        : (await listing(project)).listing.network_seed
+        : (listedAt(project) ?? (await whereListed(project))).seed
       : project.seed;
   return isPrivateSeed(seed) ? null : seed;
 }
@@ -168,11 +170,14 @@ export async function listingTitle(id: string): Promise<string | null> {
  * clone is created on first use). A private event isn't listed: its id is its seed. */
 export async function cellOf(id: string) {
   if (isPrivateSeed(id)) return { cell: await projectCell(id, 'Event'), seed: id };
-  const l = await listing(id);
-  return {
-    cell: await projectCell(l.listing.network_seed, l.listing.title),
-    seed: l.listing.network_seed,
-  };
+  const { seed, title } = listedAt(id) ?? (await whereListed(id));
+  return { cell: await projectCell(seed, title), seed };
+}
+
+async function whereListed(id: string): Promise<ListedAt> {
+  const { network_seed: seed, title } = (await listing(id)).listing;
+  rememberListings([[id, { seed, title }]]);
+  return { seed, title };
 }
 
 /** A project by its listing id (project pages), or by its network seed (lists built from the

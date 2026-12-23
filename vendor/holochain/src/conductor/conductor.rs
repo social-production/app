@@ -990,9 +990,8 @@ mod network_impls {
             // race for SQLite's write lock, and the losers sleep in its busy handler, so a
             // burst of calls turned a one-row insert into seconds on the seed node. Queue the
             // writes here instead (tokio's mutex is first come, first served).
-            static NONCE_WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
             let asked = std::time::Instant::now();
-            let _turn = NONCE_WRITES.lock().await;
+            let _turn = CONDUCTOR_WRITES.lock().await;
             let waited = asked.elapsed();
             let witnessed = self
                 .spaces
@@ -1743,6 +1742,12 @@ mod app_impls {
 /// (peer disagreement, incomplete chain, pending warrants) and between cells if the per-app
 /// orchestrator needs to wait.
 const RESTORE_RETRY_DELAY: std::time::Duration = std::time::Duration::from_secs(5);
+
+/// Social Production patch (ADR 0162, 0172): writers of the conductor database take turns here.
+/// Every zome call writes its nonce there. A state change (installing or enabling an app) first
+/// reads and then writes in one transaction, and SQLite refuses its write ("database is locked",
+/// 517) if a nonce landed in between: a sign-up failed that way on a busy node.
+static CONDUCTOR_WRITES: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 /// Methods related to the per-app source-chain-restore orchestrator. The per-cell workflow itself
 /// lives in [`crate::core::workflow::restore_workflow`]. This module drives that workflow for each
@@ -2731,6 +2736,7 @@ mod state_impls {
         where
             F: Send + FnOnce(ConductorState) -> ConductorResult<ConductorState> + 'static,
         {
+            let _turn = CONDUCTOR_WRITES.lock().await;
             self.spaces.update_state(f).await
         }
 
@@ -2752,6 +2758,7 @@ mod state_impls {
             O: Send + 'static,
         {
             self.check_running()?;
+            let _turn = CONDUCTOR_WRITES.lock().await;
             self.spaces
                 .update_state_prime(f, app_id, init_properties)
                 .await
