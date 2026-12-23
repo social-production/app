@@ -3271,7 +3271,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} d | `{n}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte |
 | {n} day / {n} days | `{n}` | ar bn es fr hi id pt ru zh | domain/board.ts |
 | {n} days late | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
-| {n} device / {n} devices | `{n}` | ar bn es fr hi id pt ru zh | components/PersonChip.svelte |
 | {n} each | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | {n} file / {n} files | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} followers | `{n}` | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |

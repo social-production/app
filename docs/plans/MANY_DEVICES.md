@@ -57,9 +57,11 @@ No difference beyond the noise. Not measured yet: sign-up time and seed memory w
   group started from the phone, and read marks and settings following.
 - The UI must join chats and private events with what the inbox returns (`inbox` gives each proof
   ready for this device; `joining` gives one for a chat of your own).
-- Left: limits per person in readers, removing a device (with a new letterbox), dropping
-  `DeviceLink`, push per device, private event invitations with a pass, then the gateway, the apps
-  and the screens (steps 7 and 8).
+- Done: adding by code, removing with the words, a new letterbox after a removal
+  (`device_adding`), the website's and the apps' own keys, the screens, all languages.
+- Left: limits per person in readers (coordinator-only), passes through a later reset that keeps data,
+  how many accounts fit in the server's memory, the apps tried on real devices, and dropping the
+  unused `DeviceLink` code at the next reset.
 
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two

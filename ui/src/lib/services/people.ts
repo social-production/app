@@ -151,47 +151,6 @@ function toStanding(wire: StandingWire): Standing {
   };
 }
 
-export interface DeviceLink {
-  primary: string;
-  device: string;
-}
-
-/** Devices paired with `agent` (both halves written). */
-export async function devicesOf(agent: string): Promise<string[]> {
-  return (await identity<AgentPubKey[]>('get_devices', stringToHash(agent))).map(hashToString);
-}
-
-/** Pairings another device started with me, waiting for my confirmation. */
-export async function deviceRequests(): Promise<DeviceLink[]> {
-  const links = await identity<{ primary: AgentPubKey; device: AgentPubKey }[]>('device_requests');
-  return links.map((l) => ({ primary: hashToString(l.primary), device: hashToString(l.device) }));
-}
-
-/** Write my half of a pairing (to start it, or to confirm one sent to me). */
-export async function writeDeviceLink(link: DeviceLink): Promise<void> {
-  await identity<ActionHash>('link_device', {
-    primary: stringToHash(link.primary),
-    device: stringToHash(link.device),
-  });
-}
-
-export interface Pairing {
-  /** Set when `agent` is a paired device of another person's main account. */
-  primary: string | null;
-  devices: string[];
-}
-
-export async function pairingOf(agent: string): Promise<Pairing> {
-  const wire = await identity<{ primary: AgentPubKey | null; devices: AgentPubKey[] }>(
-    'get_pairing',
-    stringToHash(agent),
-  );
-  return {
-    primary: wire.primary ? hashToString(wire.primary) : null,
-    devices: wire.devices.map(hashToString),
-  };
-}
-
 // One read per person while the app is open, for pickers that re-render as you type.
 const picked = new Map<string, Promise<Person>>();
 

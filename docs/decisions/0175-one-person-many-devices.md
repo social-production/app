@@ -2,9 +2,9 @@
 
 Status: accepted (2026-12-23, owner approved the screens, needing the 24 words to remove a device,
 and any signed-in device adding another). It changes all three DNAs, so it needs a network reset.
-The owner wants it before launch, so it can be tested: a reset of the test network, ahead of the
-launch reset. The go/no-go test in the plan comes first.
-Replaces ADR 0024's folding of devices, and most of ADR 0128's "Use it here instead", once built.
+It ships before launch with its own reset of the test network, so it can be tested. Built.
+Replaces ADR 0024's pairing and ADR 0092/0128's "Use it here instead". ADR 0145's codes stay and
+now add a device.
 
 ## Context
 An account is one agent key made from the 24 words, with one source chain. The same key on two
@@ -75,3 +75,13 @@ chooses to keep them, because a thief can add one before the removal.
   chose against it.
 - **Moving the chain between devices.** Only one device works at a time, and one offline device
   is enough to fork.
+
+## As built
+- **Codes and passes.** A pass is public, so a server asked to let a browser in also needs the
+  approving device's signature over the code that browser shows (`account::let_in`).
+- **The website is one device per person,** shared by every browser signed in there. The list shows
+  the browsers one by one; signing one out takes the words too.
+- **Limits.** Validators bind each device to the vouch and listing limits and the stock app counts all
+  of a person's devices, but a changed app could still get a limit per device. Readers don't yet
+  apply them per person.
+- **A later reset** must carry each device's pass (`migrating.rs::same_account` installs without).

@@ -143,6 +143,7 @@ fn seed(creator: &AgentPubKey, kind: &str) -> String {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[allow(clippy::too_many_lines)] // one story, told in order
 async fn one_invitation_lets_in_every_device() {
     let conductors = SweetConductorBatch::standard(3).await;
     let bob = SweetAgents::one(conductors[0].keystore()).await;
@@ -185,6 +186,7 @@ async fn one_invitation_lets_in_every_device() {
     conductors.exchange_peer_info().await;
     let net = Chats { conductors, who };
     // Each device makes itself and the letterbox known on its first call.
+    #[allow(clippy::needless_range_loop)] // the conductor and its chat, by number
     for i in 0..3 {
         assert!(net.inbox(i).await.is_empty());
     }
@@ -213,6 +215,7 @@ async fn one_invitation_lets_in_every_device() {
         (ann.clone(), "from the phone".to_string()),
         (ann.clone(), "from the computer".to_string()),
     ];
+    #[allow(clippy::needless_range_loop)] // the conductor and its chat, by number
     for i in 0..3 {
         assert_eq!(net.read(i, &chats[i]).await, both, "as {i} sees it");
     }

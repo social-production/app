@@ -719,7 +719,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Accept / Decline).
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
-- `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile, one row per person.
+- `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
 - `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133).
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
 - `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.

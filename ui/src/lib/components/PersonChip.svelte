@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { plural, t } from '#lib/i18n/index.ts';
+  import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import { standingLabel } from '#lib/components/people/standing.ts';
@@ -10,11 +10,9 @@
    * part-way there; a chevron instead of a "View" box. The key suffix stays on the profile. */
   interface Props {
     person: Person;
-    /** Devices this person uses; shown when more than one. */
-    devices?: number;
   }
 
-  let { person, devices = 1 }: Props = $props();
+  let { person }: Props = $props();
 
   const facts = $derived(
     [
@@ -23,7 +21,6 @@
       person.standing.level === 'New' && person.standing.vouchers.length > 0
         ? t('{n} of {total} vouches', { n: person.standing.vouchers.length, total: 2 })
         : '',
-      devices > 1 ? plural(devices, '{n} device', '{n} devices') : '',
     ].filter(Boolean),
   );
 </script>
