@@ -133,7 +133,7 @@ await voteOn(ann, '.network-stack', titles[1], 'Remove link');
 await linksUntil(bob, urlB, () => bob.locator('.network-stack .link-card .side-vote-line'), 'the sever vote in B');
 // Founder two votes on B's half from History (web's DecisionHistoryCard opens the vote sheet).
 await (await historyCard(bob, 'End the link with', 'open')).locator('.history-toggle').click();
-const sheet = bob.getByRole('dialog', { name: 'Sever' });
+const sheet = bob.getByRole('dialog', { name: titles[0] });
 await sheet.getByText(titles[0]).first().waitFor({ timeout: 60_000 });
 await sheet.getByRole('button', { name: 'Yes', exact: true }).click();
 await sheet.waitFor({ state: 'hidden', timeout: 60_000 });

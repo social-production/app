@@ -238,11 +238,11 @@ export async function requestAsset(
   await assetsTab(page, url);
   await page
     .locator(".assets-tab")
-    .getByRole("button", { name: "Borrow from the commons" })
+    .getByRole("button", { name: "Borrow", exact: true })
     .first()
     .click();
   const sheet = page.getByRole("dialog", { name: "Borrow from the commons" });
-  await sheet.getByPlaceholder("What do you need?").fill(asset);
+  await sheet.getByLabel("What do you need?").fill(asset);
   await sheet.locator(".as-pick-row", { hasText: asset }).first().click(slow);
   if (usedUp) await sheet.getByRole("radio", { name: "Used up" }).click();
   const day = (n) =>
