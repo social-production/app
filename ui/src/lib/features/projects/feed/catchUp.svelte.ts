@@ -40,6 +40,12 @@ export class CatchUp {
     this.waiting = false;
   }
 
+  /** Look, and put what is new on screen without asking: the person reloaded to see it. */
+  async renew(): Promise<void> {
+    await this.check(true);
+    this.show();
+  }
+
   /** Look for news quietly. A look that fails leaves everything as it is. */
   async check(always = false): Promise<void> {
     if (!always && Date.now() - Math.max(this.#checkedAt, this.since()) < RECENT_MS) return;

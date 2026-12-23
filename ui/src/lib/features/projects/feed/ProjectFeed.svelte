@@ -90,6 +90,8 @@
   $effect(() => onReturn(() => void news.check()));
 
   // A fresh start opens on the last feed this device showed, before the connection is made.
+  const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  const reloaded = nav?.type === 'reload';
   const keeper = (): string => rememberedAccount() ?? 'guest';
   const plain = $derived(!search && !regionLink(page.url.searchParams));
   untrack(() => {
@@ -122,7 +124,9 @@
       if ((kept || (fromCopy && feed.signedIn === viewer)) && feed.rows.length > 0) {
         // After SvelteKit puts back the old scroll position, which would undo this.
         if (back) void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
-        void news.check(fromCopy);
+        // Reloading the page asks for the newest posts; opening the app doesn't.
+        if (fromCopy && reloaded) void news.renew();
+        else void news.check(fromCopy);
         return;
       }
       fromCopy = false;

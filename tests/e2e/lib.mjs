@@ -17,7 +17,7 @@ export const log = (...a) => console.log(...a);
 export const errors = [];
 
 /** A fresh browser profile; `passkeys` adds a device passkey store (virtual authenticator). */
-export async function device({ passkeys = false, viewport } = {}) {
+export async function device({ passkeys = false, viewport, lastFeed = false } = {}) {
   // UX_SCHEME=dark: every device in the dark theme, for reviewing screenshots.
   const context = await browser.newContext({
     ...(viewport ? { viewport } : {}),
@@ -27,6 +27,12 @@ export async function device({ passkeys = false, viewport } = {}) {
     // UX_TZ=Australia/Melbourne: times as a Melbourne reader sees them.
     ...(process.env.UX_TZ ? { timezoneId: process.env.UX_TZ } : {}),
   });
+  // A test that opens the feed to look for something new wants it loaded, not the last feed with
+  // a "New posts" button (ADR 0176; `lastFeed` keeps that, for coming-back.mjs).
+  if (!lastFeed)
+    await context.addInitScript(() => {
+      for (const key of Object.keys(localStorage)) if (key.startsWith('feed-copy:')) localStorage.removeItem(key);
+    });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send('WebAuthn.enable');

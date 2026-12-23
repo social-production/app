@@ -56,7 +56,7 @@ await signUp(ann, `ann_${stamp}`);
 for (let i = 1; i <= 6; i++) await post(ann, `Post ${i} ${stamp}. ${'Seeds and soil. '.repeat(12)}`);
 log('Ann wrote six posts');
 
-const bob = await device({ viewport: { width: 390, height: 844 } });
+const bob = await device({ viewport: { width: 390, height: 844 }, lastFeed: true });
 await signUp(bob, `bob_${stamp}`);
 // A new account's feed fills in as the index catches up: each start opens on the last feed, and
 // what came since waits behind the button.
@@ -103,6 +103,16 @@ await bob.waitForURL('**/notifications');
 await bob.goBack();
 await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 1500 });
 log('Home again: its cards at once');
+
+// Reloading asks for the newest posts: no button.
+await post(ann, `Even fresher ${stamp}`);
+for (let i = 0; ; i++) {
+  await bob.reload();
+  if (await bob.getByText(`Even fresher ${stamp}`).first().waitFor({ timeout: 8000 }).then(() => true, () => false)) break;
+  assert.equal(await button(bob).count(), 0, 'a reload shows no button');
+  assert.ok(i < 20, 'a reload brings the newest posts');
+}
+log('a reload brings the newest posts');
 
 // A fresh start whose server never answers still opens on the last feed.
 await bob.route('**/localhost:8080/**', (route) => route.abort());

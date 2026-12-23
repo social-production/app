@@ -18,7 +18,8 @@ minutes, and a phone that had closed the app started from nothing.
   place. A post of your own shows at once.
 - **The app opens on the last feed.** The Home feed's first cards are kept on the device
   (`stores/feedCopies.ts`, a week at most) and show before the connection is made. Signing out
-  removes them, as it does project pages (ADR 0160).
+  removes them, as it does project pages (ADR 0160). Reloading the page yourself asks for the
+  newest posts, so there they come in without the button.
 
 ## Consequences
 - "New" means made since the feed was loaded. A trending feed whose order changed with nothing new
