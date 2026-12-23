@@ -42,8 +42,10 @@ export const part17: Record<string, Entry> = {
   Mac: 'Mac',
   'Apple silicon (M1 or later).': 'Apple silicon (M1 или новее).',
   'Needs WebKitGTK 4.1.': 'Нужен WebKitGTK 4.1.',
-  'In Chrome, open the ⋮ menu and tap Install app.':
-    'В Chrome откройте меню ⋮ и нажмите «Установить приложение».',
+  'Android 7 or later, on a 64-bit phone (most since 2017). Your phone will ask you to allow the install.':
+    'Android 7 или новее, 64-битный телефон (большинство с 2017 года). Телефон попросит разрешить установку.',
+  'Or without a download: in Chrome, open the ⋮ menu and tap Install app.':
+    'Или без загрузки: в Chrome откройте меню ⋮ и нажмите «Установить приложение».',
   'iPhone and iPad': 'iPhone и iPad',
   'In Safari, tap Share, then Add to Home Screen.':
     'В Safari нажмите «Поделиться», затем «На экран „Домой“».',

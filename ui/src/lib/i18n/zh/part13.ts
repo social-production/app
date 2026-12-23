@@ -119,7 +119,10 @@ export const part13: Record<string, Entry> = {
   Linux: 'Linux',
   'Needs WebKitGTK 4.1.': '需要 WebKitGTK 4.1。',
   Android: 'Android',
-  'In Chrome, open the ⋮ menu and tap Install app.': '在 Chrome 中打开 ⋮ 菜单，点按“安装应用”。',
+  'Android 7 or later, on a 64-bit phone (most since 2017). Your phone will ask you to allow the install.':
+    '需要 Android 7 或更高版本的 64 位手机（2017 年以后的大多数手机）。手机会请你允许安装。',
+  'Or without a download: in Chrome, open the ⋮ menu and tap Install app.':
+    '也可以不下载：在 Chrome 中打开 ⋮ 菜单，点按“安装应用”。',
   'iPhone and iPad': 'iPhone 和 iPad',
   'In Safari, tap Share, then Add to Home Screen.':
     '在 Safari 中点按“共享”，然后点按“添加到主屏幕”。',

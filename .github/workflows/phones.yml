@@ -18,6 +18,8 @@ on:
       - Cargo.toml
       - Cargo.lock
       - native/**
+      - services/archive/**
+      - services/geo/**
       - ui/**
       - crates/**
       - zomes/**
@@ -26,9 +28,11 @@ on:
       - vendor/**
       - .github/workflows/phones.yml
 
+# A build under way finishes and the newest merge waits for it. Cancelling it instead left the
+# download out of date on busy days: a build takes about 45 minutes and merges came every 30.
 concurrency:
   group: phones-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
@@ -131,7 +135,15 @@ jobs:
           mkdir -p out
           apk=$(find native/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
           aab=$(find native/gen/android/app/build/outputs/bundle -name '*.aab' | head -1)
+          # The About page's download stays small (ADR 0173): one kind of chip, packed.
           unzip -l "$apk" 'lib/*'
+          if unzip -Z1 "$apk" 'lib/*' | grep -qv '^lib/arm64-v8a/'; then
+            echo "::error::The APK holds more than 64-bit ARM."; exit 1
+          fi
+          size=$(stat -c %s "$apk")
+          if [ "$size" -gt $((80 * 1024 * 1024)) ]; then
+            echo "::error::The APK is $((size / 1024 / 1024)) MB; it was 53 MB on 23 Dec 2026."; exit 1
+          fi
           cp "$apk" out/social-production-android.apk
           cp "$aab" out/social-production-android.aab
           ls -l out
