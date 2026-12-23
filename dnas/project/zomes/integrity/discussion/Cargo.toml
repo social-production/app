@@ -9,6 +9,7 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+pass_proof = { workspace = true }
 hdi = { workspace = true }
 migrate_proof = { workspace = true }
 holochain_serialized_bytes = { workspace = true }

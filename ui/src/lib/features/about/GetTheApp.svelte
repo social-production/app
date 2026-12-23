@@ -1,7 +1,9 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
 
-  import { appOptions, detectPlatform, ownFirst } from './getTheApp.ts';
+  import { detectPlatform } from '#lib/domain/platform.ts';
+
+  import { appOptions, ownFirst } from './getTheApp.ts';
 
   import '#lib/components/styles/ux/getapp.css';
 

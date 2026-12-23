@@ -1,6 +1,7 @@
 //! Founding seats (ADR 0135): the seed gives one to each of the first `founding_seats`
 //! accounts it signs up, and a seated agent is a founder from then on.
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use identity_integrity::{
     founder_agents, founding_key, AgentPubKeyB64, DirectoryProperties, EntryTypes, Founder,
@@ -52,7 +53,7 @@ pub fn all_founders() -> ExternResult<Vec<AgentPubKey>> {
 
 /// The caller's own seat, if it holds one.
 pub fn own_seat() -> ExternResult<Option<ActionHash>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     Ok(seated()?
         .into_iter()
         .find(|(a, _)| a == &me)

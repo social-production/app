@@ -124,6 +124,7 @@ pub async fn before(conductors: &SweetConductorBatch, old: &[SweetCell]) -> Acti
             &old[0].zome("identity"),
             "create_feedback",
             Feedback {
+                pass: None,
                 kind: FeedbackKind::Bug,
                 title: "Links".into(),
                 description: "Long links run off the chat bubble.".into(),

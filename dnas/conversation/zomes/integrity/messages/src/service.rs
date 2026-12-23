@@ -25,6 +25,9 @@ pub struct ServiceRequest {
     pub ends_at: Option<Timestamp>,
     /// The writer's invitation; `None` for the chat's creator.
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[hdk_entry_helper]
@@ -36,6 +39,9 @@ pub struct RequestStatus {
     /// A decline's optional reason.
     pub reason: String,
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 fn window(r: &ServiceRequest) -> Result<Option<(i64, i64)>, String> {

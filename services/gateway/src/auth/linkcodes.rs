@@ -1,9 +1,7 @@
-//! Short-lived codes for linking a device (ADR 0145): three words, also shown as a QR code.
-//! A signed-out browser asks for a session code and waits; a signed-in device of the account
-//! approves it, and the waiting browser collects a session for that account. Any device can
-//! also publish its public key under a code, so another device can pair with it (ADR 0024)
-//! without typing the key. Codes last five minutes and work once. In memory: a restart drops
-//! the codes in flight, and the person asks for a new one.
+//! Short-lived codes for adding a device (ADR 0145, 0175): three words, also shown as a QR code.
+//! A signed-out browser or app asks for one and waits; a signed-in device of the account approves
+//! it, and the waiting one collects what it needs to act for that account. Codes last five minutes
+//! and work once. In memory: a restart drops the codes in flight, and the person asks for a new one.
 
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -14,32 +12,40 @@ use rand::Rng;
 /// How long a code stays usable.
 pub const LIFETIME: Duration = Duration::from_mins(5);
 
+/// Who waits under a code.
 #[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Entry {
-    /// A signed-out device waiting to be signed in as whoever approves it.
-    Session {
-        signing_key: Vec<u8>,
-        /// "Firefox on Windows": shown to the approving device before it confirms.
-        device: String,
-        /// Secret the waiting device collects its session with.
-        poll: String,
-        approved: Option<String>,
-    },
-    /// A device's public agent key, for pairing.
-    Key { agent: String },
+pub enum Waiting {
+    /// A browser, by its signing key: this server opens a session for it.
+    Browser(Vec<u8>),
+    /// An app, by the key it will write with: it joins the network itself.
+    App(String),
 }
 
-/// What the approving device sees before confirming.
-#[derive(Clone, Debug, PartialEq, Eq)]
-pub enum Peek {
-    Session { device: String },
-    Key { agent: String },
+/// What the signed-in device sent for it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Approval {
+    /// Set for a browser: whose session it gets.
+    pub person: String,
+    /// The proof the new device joins with; empty when this server already hosts the account.
+    pub joining: Vec<u8>,
+    /// The letterbox's key, sealed to the new device.
+    pub letterbox: Vec<u8>,
+}
+
+#[derive(Debug)]
+struct Entry {
+    waiting: Waiting,
+    /// "Firefox on Windows": shown to the approving device before it confirms.
+    device: String,
+    /// Secret the waiting device collects with.
+    poll: String,
+    approved: Option<Approval>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
 pub enum Collect {
     Pending,
-    Ready { signing_key: Vec<u8>, agent: String },
+    Ready(Waiting, Approval),
     Gone,
 }
 
@@ -81,25 +87,14 @@ impl LinkCodes {
     }
 
     /// A fresh code for a waiting device; returns (code, poll secret).
-    pub fn wait(&self, signing_key: Vec<u8>, device: &str) -> (String, String) {
+    pub fn wait(&self, waiting: Waiting, device: &str) -> (String, String) {
         let poll = hex_secret();
-        let entry = Entry::Session {
-            signing_key,
+        let entry = Entry {
+            waiting,
             device: device.chars().take(60).collect(),
             poll: poll.clone(),
             approved: None,
         };
-        (self.issue(entry), poll)
-    }
-
-    /// A fresh code for a device's public key.
-    pub fn publish(&self, agent: &str) -> String {
-        self.issue(Entry::Key {
-            agent: agent.to_string(),
-        })
-    }
-
-    fn issue(&self, entry: Entry) -> String {
         let mut slots = self.slots();
         let code = loop {
             let code = random_code();
@@ -114,58 +109,50 @@ impl LinkCodes {
                 born: Instant::now(),
             },
         );
-        code
+        (code, poll)
     }
 
-    /// What a typed or scanned code stands for, if it is live and unused.
-    pub fn peek(&self, code: &str) -> Option<Peek> {
+    /// Who waits under a typed or scanned code, and its name, if it is live and unused.
+    pub fn peek(&self, code: &str) -> Option<(Waiting, String)> {
         let slots = self.slots();
-        match &slots.get(&normalize(code))?.entry {
-            Entry::Session {
-                device,
-                approved: None,
-                ..
-            } => Some(Peek::Session {
-                device: device.clone(),
-            }),
-            Entry::Session { .. } => None,
-            Entry::Key { agent } => Some(Peek::Key {
-                agent: agent.clone(),
-            }),
-        }
+        let entry = &slots.get(&normalize(code))?.entry;
+        entry
+            .approved
+            .is_none()
+            .then(|| (entry.waiting.clone(), entry.device.clone()))
     }
 
-    /// Sign the waiting device in as `agent`; false if the code is gone, used, or a key.
-    pub fn approve(&self, code: &str, agent: &str) -> bool {
+    /// Let the waiting device in; false if the code is gone or used.
+    pub fn approve(&self, code: &str, approval: Approval) -> bool {
         let mut slots = self.slots();
         match slots.get_mut(&normalize(code)).map(|s| &mut s.entry) {
-            Some(Entry::Session { approved, .. }) if approved.is_none() => {
-                *approved = Some(agent.to_string());
+            Some(entry) if entry.approved.is_none() => {
+                entry.approved = Some(approval);
                 true
             }
             _ => false,
         }
     }
 
-    /// The waiting device's turn: its session once approved (the code is then spent).
+    /// The waiting device's turn: what it was sent, once approved (the code is then spent).
     pub fn collect(&self, poll: &str) -> Collect {
         let mut slots = self.slots();
-        let found = slots.iter().find_map(|(code, s)| match &s.entry {
-            Entry::Session {
-                poll: p,
-                approved,
-                signing_key,
+        let Some(code) = slots
+            .iter()
+            .find_map(|(code, s)| (s.entry.poll == poll).then(|| code.clone()))
+        else {
+            return Collect::Gone;
+        };
+        if slots.get(&code).is_some_and(|s| s.entry.approved.is_none()) {
+            return Collect::Pending;
+        }
+        match slots.remove(&code).map(|s| s.entry) {
+            Some(Entry {
+                waiting,
+                approved: Some(approval),
                 ..
-            } if p == poll => Some((code.clone(), approved.clone(), signing_key.clone())),
-            _ => None,
-        });
-        match found {
-            None => Collect::Gone,
-            Some((_, None, _)) => Collect::Pending,
-            Some((code, Some(agent), signing_key)) => {
-                slots.remove(&code);
-                Collect::Ready { signing_key, agent }
-            }
+            }) => Collect::Ready(waiting, approval),
+            _ => Collect::Gone,
         }
     }
 }
@@ -239,54 +226,40 @@ mod tests {
         }
     }
 
+    fn approval(person: &str) -> Approval {
+        Approval {
+            person: person.into(),
+            ..Approval::default()
+        }
+    }
+
     #[test]
-    fn a_session_code_signs_in_once_after_approval() {
+    fn a_code_lets_one_device_in_once_after_approval() {
         let codes = LinkCodes::default();
-        let (code, poll) = codes.wait(vec![7; 39], "Firefox on Windows");
+        let waiting = Waiting::Browser(vec![7; 39]);
+        let (code, poll) = codes.wait(waiting.clone(), "Firefox on Windows");
         assert_eq!(codes.collect(&poll), Collect::Pending);
         let typed = code.replace('-', " · ").to_uppercase();
         assert_eq!(
             codes.peek(&typed),
-            Some(Peek::Session {
-                device: "Firefox on Windows".into()
-            })
+            Some((waiting.clone(), "Firefox on Windows".into()))
         );
-        assert!(codes.approve(&typed, "uhCAkMe"));
-        assert!(!codes.approve(&code, "uhCAkSomeoneElse"), "one use");
-        assert_eq!(
-            codes.peek(&code),
-            None,
-            "approved codes can't be peeked again"
-        );
+        assert!(codes.approve(&typed, approval("me")));
+        assert!(!codes.approve(&code, approval("someone else")), "one use");
+        assert_eq!(codes.peek(&code), None, "approved codes can't be peeked");
         assert_eq!(
             codes.collect(&poll),
-            Collect::Ready {
-                signing_key: vec![7; 39],
-                agent: "uhCAkMe".into()
-            }
+            Collect::Ready(waiting, approval("me"))
         );
         assert_eq!(codes.collect(&poll), Collect::Gone, "spent");
     }
 
     #[test]
-    fn a_key_code_points_at_the_key_and_cannot_be_approved() {
-        let codes = LinkCodes::default();
-        let code = codes.publish("uhCAkDesk");
-        assert_eq!(
-            codes.peek(&code),
-            Some(Peek::Key {
-                agent: "uhCAkDesk".into()
-            })
-        );
-        assert!(!codes.approve(&code, "uhCAkMe"));
-    }
-
-    #[test]
     fn codes_expire() {
         let codes = LinkCodes::new(Duration::ZERO);
-        let (code, poll) = codes.wait(vec![1; 39], "Phone");
+        let (code, poll) = codes.wait(Waiting::App("uhCAkPhone".into()), "Phone");
         assert_eq!(codes.peek(&code), None);
-        assert!(!codes.approve(&code, "uhCAkMe"));
+        assert!(!codes.approve(&code, approval("me")));
         assert_eq!(codes.collect(&poll), Collect::Gone);
     }
 

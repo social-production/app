@@ -17,6 +17,7 @@ struct NoteView {
 
 fn cover(byte: u8) -> Cover {
     Cover {
+        pass: None,
         mime: "image/jpeg".into(),
         bytes: vec![byte; 2048],
     }
@@ -24,6 +25,7 @@ fn cover(byte: u8) -> Cover {
 
 fn note(space: &ActionHash, message: u8, excerpt: &str) -> CommentNote {
     CommentNote {
+        pass: None,
         space: space.clone(),
         message: ActionHash::from_raw_36(vec![message; 36]),
         reply_to: None,
@@ -44,6 +46,7 @@ async fn covers_and_comment_notes() {
     let mine: Option<Cover> = conductors[0].call(&ann, "get_cover", ann_key.clone()).await;
     assert_eq!(mine.map(|c| c.bytes[0]), Some(2), "the newest cover counts");
     let big = Cover {
+        pass: None,
         mime: "image/jpeg".into(),
         bytes: vec![0; identity_integrity::COVER_MAX_BYTES + 1],
     };

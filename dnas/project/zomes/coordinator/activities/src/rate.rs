@@ -1,5 +1,6 @@
 //! Ratings, ported from web-backend `upsert_/delete_project_activity_rating` (ADR 0056).
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{ActivityRating, EntryTypes, LinkTypes};
 use sp_activity::check_rating;
@@ -18,7 +19,7 @@ pub struct RateInput {
 /// Rate an activity you took part in once it has ended; the latest counts.
 pub fn rate(input: RateInput) -> ExternResult<ActionHash> {
     let found = activity(&input.activity)?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let requester = found
         .entry
         .booking
@@ -36,6 +37,7 @@ pub fn rate(input: RateInput) -> ExternResult<ActionHash> {
         check_rating(stars, &comment, found.entry.ends_at.as_micros(), now).map_err(guest)?;
     }
     let hash = create_entry(EntryTypes::ActivityRating(ActivityRating {
+        pass: None,
         activity: input.activity.clone(),
         stars: input.stars,
         comment,

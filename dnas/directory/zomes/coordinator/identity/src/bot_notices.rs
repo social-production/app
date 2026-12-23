@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::query;
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 use sp_bot_review::{Logged, APPEAL_AFTER_US};
@@ -77,7 +78,7 @@ fn notices_of(account: &AgentPubKey, since: i64, own: bool) -> ExternResult<Vec<
 }
 
 pub fn mine() -> ExternResult<Vec<BotNotice>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut out = notices_of(&me, i64::MIN, true)?;
     for (account, since) in my_reviewed_accounts()? {
         if account != me {
@@ -91,7 +92,7 @@ pub fn mine() -> ExternResult<Vec<BotNotice>> {
 /// people the caller shares a project or chat with. Everyone is asked (ADR 0118), but never
 /// about an account whose bot mark of theirs is live (they know already).
 pub fn asked_to_vote(accounts: Vec<AgentPubKey>) -> ExternResult<Vec<BotNotice>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut out = Vec::new();
     let mut seen = std::collections::BTreeSet::new();
     for account in accounts {

@@ -1,5 +1,6 @@
 //! Challenging a count that left members out (docs/GOVERNANCE.md, ADR 0040).
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{Challenge, EntryTypes, LinkTypes};
 
@@ -29,6 +30,7 @@ pub fn challenge(proposal: ActionHash) -> ExternResult<ActionHash> {
         ));
     }
     let hash = create_entry(EntryTypes::Challenge(Challenge {
+        pass: None,
         proposal: proposal.clone(),
         membership,
         omitted,

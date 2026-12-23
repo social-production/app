@@ -133,6 +133,7 @@ Every change below needs a reset anyway, so they ship together, once:
 - Blocking's private `Block` entry (ADR 0133), if the owner approves it.
 - The `wipe` marker in the three dna.yaml files goes.
 - Distribution rules (section 6), if their records are integrity data.
+- One person on several devices at once (ADR 0175, `MANY_DEVICES.md`): built; ships with its own reset of the test network (24 Dec), so it can be tested before launch.
 - **Decided (owner, 2 Dec, restated):** the first two accounts made on the launch network are its
   founders; the owner and the owner's wife make them before anyone else is told. If someone else
   gets there first, the owner resets again. No founder key is written into the launch code.

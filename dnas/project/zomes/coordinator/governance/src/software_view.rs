@@ -110,7 +110,7 @@ pub fn view() -> ExternResult<SoftwareView> {
         .into_keys()
         .filter(|a| !sw.can_merge(a))
         .collect();
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     // #platform: platform moderators merge, members or not (ADR 0095; the app joins them first).
     let merger = if roll.platform() {
         calls::moderator_at(&me, sys_time()?)?

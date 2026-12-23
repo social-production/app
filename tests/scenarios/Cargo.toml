@@ -9,6 +9,7 @@ publish = false
 [dependencies]
 
 [dev-dependencies]
+account = { workspace = true }
 anyhow = "1"
 archive = { workspace = true }
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
@@ -16,6 +17,8 @@ identity_integrity = { workspace = true }
 kitsune2_bootstrap_srv = "=0.5.2"
 lair_keystore_api = "=0.7.1"
 url2 = "0.0.6"
+pass_proof = { workspace = true }
+sodoken = "0.1"
 sp_governance = { workspace = true }
 holochain = { workspace = true, features = ["wasmer-sys-cranelift", "test_utils"] }
 serde = { workspace = true }

@@ -35,19 +35,25 @@ impl Roll {
             LinkQuery::try_new(base, LinkTypes::Members)?,
             GetStrategy::default(),
         )?;
+        let details = details.into_inner();
+        let made = details.iter().map(|(c, _)| c.as_hash().clone()).collect();
+        // Joins and leaves by a device its person had taken away are left out (ADR 0175).
+        let counts = migrate_origin::counting(made)?;
         let spans = details
-            .into_inner()
             .into_iter()
+            .zip(counts)
+            .filter_map(|(link, counts)| counts.then_some(link))
             .map(|(create, deletes)| {
                 let origin = migrate_origin::action(create.action());
                 Span {
                     hash: create.as_hash().clone(),
-                    agent: origin.author,
                     at: origin.time,
                     left: deletes
                         .iter()
+                        .filter(|d| migrate_origin::delete_counts(d.action(), &origin.author))
                         .map(|d| migrate_origin::action(d.action()).time)
                         .min(),
+                    agent: origin.author,
                 }
             })
             .collect();

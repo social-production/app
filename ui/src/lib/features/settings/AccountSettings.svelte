@@ -20,6 +20,7 @@
   let { me }: { me: string } = $props();
 
   let copying = $state(false);
+  let leavingNow = $state(false);
   let passkeys = $state(false);
   let busy = $state(false);
   let message = $state<string>();
@@ -75,7 +76,7 @@
       label={t('Your key')}
       value={me}
       key
-      hint={t('Others paste it to vouch for you or pair a device.')}
+      hint={t('Others paste it to vouch for you.')}
     >
       <CopyKey value={me} />
     </SettingPanel>
@@ -108,8 +109,20 @@
     <SettingPanel
       label={t('Sign out')}
       value=""
-      hint={t('Sign out on this device. Sign back in with your 24 words.')}
+      hint={t('Sign out on this device. Sign back in with your 24 words, or from another device.')}
+      bind:open={leavingNow}
     >
+      <p class="setting-line">
+        {t('Some private chats may not come back when you sign in again.')}
+      </p>
+      <button
+        class="keep-chats"
+        type="button"
+        onclick={() => {
+          leavingNow = false;
+          copying = true;
+        }}>{t('Save a copy of your chats first')}</button
+      >
       {#snippet footer()}
         <div class="sheet-actions">
           <button class="sheet-submit" type="button" onclick={() => void leaving.leave()}

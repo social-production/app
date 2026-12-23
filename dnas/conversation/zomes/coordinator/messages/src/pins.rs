@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use messages_integrity::{EntryTypes, LinkTypes, Pin, UnitEntryTypes};
 use sp_core::conversation::ChatKind;
@@ -61,6 +62,7 @@ pub fn pin_message(input: PinInput) -> ExternResult<()> {
         return Err(guest(&format!("You can pin at most {PINS_MAX} messages")));
     }
     let pin = Pin {
+        pass: None,
         message: input.id,
         pinned: input.pinned,
         by,

@@ -3,9 +3,33 @@
 version = 4
 
 [[package]]
+name = "account"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "holo_hash",
+ "holochain_integrity_types",
+ "holochain_serialized_bytes",
+ "pass_proof",
+ "sha2 0.10.9",
+ "sodoken",
+]
+
+[[package]]
+name = "acting"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "migrate_origin",
+ "pass_proof",
+ "serde",
+]
+
+[[package]]
 name = "activities"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -344,6 +368,7 @@ dependencies = [
 name = "assets"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -2154,6 +2179,7 @@ dependencies = [
 name = "discussion"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "discussion_integrity",
  "hdk",
  "migrate_origin",
@@ -2173,6 +2199,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -2884,6 +2911,7 @@ dependencies = [
 name = "gateway"
 version = "0.0.1"
 dependencies = [
+ "account",
  "anyhow",
  "archive",
  "axum",
@@ -3242,6 +3270,7 @@ dependencies = [
 name = "governance"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -3473,9 +3502,11 @@ dependencies = [
 name = "health"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "health_integrity",
  "migrate_origin",
+ "pass_proof",
  "serde",
 ]
 
@@ -3486,6 +3517,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "sp_core",
 ]
@@ -3542,10 +3574,12 @@ dependencies = [
 name = "holding"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "holding_integrity",
  "migrate_origin",
  "serde",
+ "serde_bytes",
  "sp_asset",
  "sp_governance",
 ]
@@ -3557,6 +3591,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "sp_asset",
 ]
@@ -4512,6 +4547,7 @@ checksum = "b9e0384b61958566e926dc50660321d12159025e767c18e043daf26b70104c39"
 name = "identity"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "identity_integrity",
  "migrate_origin",
@@ -4537,6 +4573,7 @@ dependencies = [
  "holo_hash",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_active",
@@ -5704,6 +5741,7 @@ dependencies = [
 name = "messages"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "messages_integrity",
  "migrate_origin",
@@ -5726,6 +5764,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -5752,6 +5791,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "migrate_proof",
+ "pass_proof",
 ]
 
 [[package]]
@@ -5760,6 +5800,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "pass_proof",
  "serde",
  "sp_migrate",
 ]
@@ -6049,6 +6090,7 @@ dependencies = [
 name = "native"
 version = "0.0.1"
 dependencies = [
+ "account",
  "anyhow",
  "archive",
  "futures",
@@ -6382,6 +6424,7 @@ dependencies = [
 name = "notices"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "serde",
  "serde_bytes",
@@ -7123,6 +7166,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pass_proof"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "serde",
+]
+
+[[package]]
 name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7617,6 +7669,7 @@ dependencies = [
 name = "project"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -7636,6 +7689,7 @@ dependencies = [
  "holo_hash",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_activity",
@@ -8134,6 +8188,7 @@ dependencies = [
 name = "relays"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "relays_integrity",
@@ -8149,6 +8204,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
 ]
 
@@ -8597,6 +8653,7 @@ dependencies = [
 name = "scenarios"
 version = "0.0.1"
 dependencies = [
+ "account",
  "anyhow",
  "archive",
  "holo_hash",
@@ -8604,9 +8661,11 @@ dependencies = [
  "identity_integrity",
  "kitsune2_bootstrap_srv",
  "lair_keystore_api",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "serde_json",
+ "sodoken",
  "sp_governance",
  "tokio",
  "url2",
@@ -9401,6 +9460,7 @@ dependencies = [
 name = "space_scope"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "holo_hash",
  "migrate_origin",

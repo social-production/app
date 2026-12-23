@@ -71,28 +71,6 @@ await signedIn(b);
 assert.equal(await keyOf(b), annKey);
 log('saved a passkey and signed in with it');
 
-// 3. Pairing: another person's device asks to pair with Ann; Ann confirms.
-const c = await device({ passkeys: false });
-await signUp(c, 'AnnLaptop');
-await open(c, 'Settings');
-await c.getByRole('button', { name: 'Pair with my main account' }).click();
-await c.getByPlaceholder('uhCAk…').fill(annKey);
-await c.getByRole('button', { name: 'Send pairing request' }).click();
-await c.getByText('Request sent').waitFor({ timeout: 60_000 });
-await open(a, 'Settings');
-for (let i = 0; i < 20 && !(await a.getByRole('button', { name: 'Confirm' }).count()); i++) {
-  await a.reload();
-  await signedIn(a);
-  await open(a, 'Settings');
-  await a.waitForTimeout(3000);
-}
-await a.getByRole('button', { name: 'Confirm' }).click();
-await a.locator('#settings-devices', { hasText: 'AnnLaptop' }).waitFor({ timeout: 60_000 });
-await a.goto(`${BASE}/people`);
-await a.getByText('2 devices').first().waitFor({ timeout: 60_000 });
-assert.equal(await a.locator('.person-row', { hasText: 'AnnLaptop' }).count(), 0, 'paired device folded into its person');
-log('devices paired and shown as one person');
-
 assert.deepEqual(errors, [], 'no page errors');
 log('all M1 account checks passed');
 await browser.close();

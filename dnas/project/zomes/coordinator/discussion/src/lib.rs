@@ -15,7 +15,8 @@ mod scope;
 mod standing;
 mod votes;
 
-use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes, ReadMark};
+use acting::{create_entry, create_link, delete_entry, delete_link};
+use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 use sp_attachment::check_body;
 use sp_core::chat::PAGE_MAX;
@@ -107,6 +108,7 @@ pub fn post_message(call: In<PostInput>) -> ExternResult<ActionHash> {
         }
     }
     let message = ChatMessage {
+        pass: None,
         space: anchor()?,
         body,
         reply_to: input.reply_to,
@@ -200,13 +202,12 @@ pub fn get_chunk(hash: ActionHash) -> ExternResult<Option<Bytes>> {
 pub fn mark_read(call: In<Timestamp>) -> ExternResult<()> {
     let at = enter(call)?;
     if own::read_at()?.is_none_or(|old| at > old) {
-        let space = anchor()?;
-        create_entry(EntryTypes::ReadMark(ReadMark { space, at }))?;
+        acting::keep(own::READ, anchor()?, Some(at))?;
     }
     Ok(())
 }
 
-/// How far you've read this chat, from your own chain.
+/// How far you've read this chat, on any of your devices.
 #[hdk_extern]
 pub fn read_at(call: In<()>) -> ExternResult<Option<Timestamp>> {
     enter(call)?;

@@ -18,6 +18,9 @@ pub struct Cover {
     pub mime: String,
     #[serde(with = "serde_bytes")]
     pub bytes: Vec<u8>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A channel's or community's picture or cover (ADR 0109), named by its charter and listing.
@@ -39,6 +42,9 @@ pub struct CommentNote {
     pub message: ActionHash,
     pub reply_to: Option<AgentPubKey>,
     pub excerpt: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate_cover(c: &Cover) -> ExternResult<ValidateCallbackResult> {
@@ -79,16 +85,19 @@ mod tests {
     #[test]
     fn covers_are_small_images() {
         let ok = Cover {
+            pass: None,
             mime: "image/jpeg".into(),
             bytes: vec![1; 1000],
         };
         assert!(valid(validate_cover(&ok)));
         let big = Cover {
+            pass: None,
             mime: "image/jpeg".into(),
             bytes: vec![1; COVER_MAX_BYTES + 1],
         };
         assert!(!valid(validate_cover(&big)));
         let gif = Cover {
+            pass: None,
             mime: "image/gif".into(),
             bytes: vec![1; 10],
         };
@@ -118,6 +127,7 @@ mod tests {
     fn notes_carry_short_text() {
         let hash = ActionHash::from_raw_36(vec![0; 36]);
         let note = |excerpt: &str| CommentNote {
+            pass: None,
             space: hash.clone(),
             message: hash.clone(),
             reply_to: None,

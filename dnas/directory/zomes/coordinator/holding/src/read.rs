@@ -87,7 +87,7 @@ pub fn one(id: &ActionHash) -> ExternResult<Option<BodyView>> {
         .first()
         .copied()
         .map_or(0, required_votes);
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let (label, grace_ends) = match standing {
         Standing::Pending => ("pending", None),
         Standing::Approved => ("approved", None),

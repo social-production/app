@@ -36,6 +36,9 @@ pub struct Purchasers {
     /// The body's insurance line after this change (LAUNCH A4).
     #[serde(default)]
     pub insurance: Option<String>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate(p: &Purchasers, author: &AgentPubKey) -> ExternResult<ValidateCallbackResult> {

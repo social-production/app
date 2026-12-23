@@ -3,6 +3,7 @@
 //! the key outlasts any one device or the seed. A purchaser who joins later gets a copy the next
 //! time any purchaser holding one opens the app (`reshare`).
 
+use acting::{create_link, Opener};
 use hdk::prelude::*;
 use holding_integrity::LinkTypes;
 
@@ -14,7 +15,8 @@ use crate::read::purchasers;
 #[derive(Serialize, Deserialize, Debug)]
 struct Sealed {
     set_at: Timestamp,
-    sealed: XSalsa20Poly1305EncryptedData,
+    #[serde(with = "serde_bytes")]
+    sealed: Vec<u8>,
 }
 
 /// Stripe's restricted keys: `rk_live_…` or `rk_test_…`.
@@ -61,9 +63,7 @@ fn seal_to(
     key: &str,
     set_at: Timestamp,
 ) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
-    let sealed =
-        ed_25519_x_salsa20_poly1305_encrypt(me, to.clone(), key.as_bytes().to_vec().into())?;
+    let sealed = acting::seal(to, key.as_bytes().to_vec())?;
     let tag = ExternIO::encode(Sealed { set_at, sealed }).map_err(|e| wasm_error!(e))?;
     create_link(
         base.clone(),
@@ -82,7 +82,7 @@ pub fn set(body: ActionHash, key: String) -> ExternResult<u32> {
             "Paste a restricted key from Stripe: it starts with rk_live_ or rk_test_.",
         ));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let tip = purchasers(&body)?;
     if !tip.purchasers.contains(&me) {
         return Err(guest_error(
@@ -102,17 +102,18 @@ pub fn set(body: ActionHash, key: String) -> ExternResult<u32> {
 
 /// The newest key sealed to the caller, and when it was set.
 fn newest(body: &ActionHash) -> ExternResult<Option<(String, Timestamp)>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut mine: Vec<(AgentPubKey, Sealed)> = copies(body)?
         .into_iter()
         .filter(|(to, _, _)| *to == me)
         .map(|(_, from, s)| (from, s))
         .collect();
     mine.sort_by_key(|(_, s)| std::cmp::Reverse(s.set_at));
+    let opener = Opener::new()?;
     for (from, s) in mine {
         let set_at = s.set_at;
-        if let Ok(plain) = ed_25519_x_salsa20_poly1305_decrypt(me.clone(), from, s.sealed) {
-            if let Ok(key) = String::from_utf8(plain.as_ref().to_vec()) {
+        if let Some(plain) = opener.open(&from, &s.sealed) {
+            if let Ok(key) = String::from_utf8(plain) {
                 return Ok(Some((key, set_at)));
             }
         }
@@ -122,10 +123,7 @@ fn newest(body: &ActionHash) -> ExternResult<Option<(String, Timestamp)>> {
 
 /// The caller's copy of the key, for the desktop's payment checks; `None` without one.
 pub fn open(body: ActionHash) -> ExternResult<Option<String>> {
-    if !purchasers(&body)?
-        .purchasers
-        .contains(&agent_info()?.agent_initial_pubkey)
-    {
+    if !purchasers(&body)?.purchasers.contains(&acting::me()?) {
         return Ok(None);
     }
     Ok(newest(&body)?.map(|(key, _)| key))
@@ -133,7 +131,7 @@ pub fn open(body: ActionHash) -> ExternResult<Option<String>> {
 
 /// Seal the caller's newest key to current purchasers who lack it. Returns how many.
 pub fn reshare(body: ActionHash) -> ExternResult<u32> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let tip = purchasers(&body)?;
     if !tip.purchasers.contains(&me) {
         return Ok(0);

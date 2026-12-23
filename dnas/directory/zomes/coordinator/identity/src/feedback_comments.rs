@@ -4,6 +4,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::{create_entry, create_link, delete_link, query};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, FeedbackComment, LinkTypes};
 
@@ -35,11 +36,12 @@ pub struct FeedbackCommentLike {
 
 pub fn add(input: NewFeedbackComment) -> ExternResult<FeedbackCommentView> {
     let comment = FeedbackComment {
+        pass: None,
         feedback: input.feedback.clone(),
         body: input.body.trim().to_string(),
         reply_to: input.reply_to,
     };
-    let hash = create_entry(&EntryTypes::FeedbackComment(comment))?;
+    let hash = create_entry(EntryTypes::FeedbackComment(comment))?;
     create_link(
         input.feedback,
         hash.clone(),
@@ -77,7 +79,7 @@ fn view(id: ActionHash) -> ExternResult<Option<FeedbackCommentView>> {
     let Some(comment) = decode::<FeedbackComment>(&record)? else {
         return Ok(None);
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut likers: BTreeSet<AgentPubKey> = links(id.clone(), LinkTypes::FeedbackCommentLikes)?
         .into_iter()
         .filter_map(|l| l.target.into_agent_pub_key())
@@ -103,7 +105,7 @@ fn view(id: ActionHash) -> ExternResult<Option<FeedbackCommentView>> {
 pub fn like(input: FeedbackCommentLike) -> ExternResult<Option<FeedbackCommentView>> {
     let mine = own_links(&input.id, LinkTypes::FeedbackCommentLikes)?;
     if input.like && mine.is_empty() {
-        let me = agent_info()?.agent_initial_pubkey;
+        let me = acting::me()?;
         create_link(input.id.clone(), me, LinkTypes::FeedbackCommentLikes, ())?;
     }
     if !input.like {

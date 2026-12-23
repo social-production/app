@@ -5,7 +5,6 @@ import { callZome, signUp, stringToHash, type AccountStep } from '#lib/holo/inde
 import { saveProfile } from './people.ts';
 
 export {
-  ACCOUNT_MOVED,
   accountUnsaved,
   addPasskey,
   cancelLogIn,

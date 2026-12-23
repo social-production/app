@@ -3,6 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use acting::{create_entry, create_link, delete_link, query};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, Feedback, FeedbackKind, LinkTypes, VOTE_DOWN, VOTE_UP};
 
@@ -42,11 +43,12 @@ pub struct FeedbackVote {
 
 pub fn create(input: Feedback) -> ExternResult<FeedbackView> {
     let item = Feedback {
+        pass: None,
         kind: input.kind,
         title: input.title.trim().to_string(),
         description: input.description.trim().to_string(),
     };
-    let hash = create_entry(&EntryTypes::Feedback(item))?;
+    let hash = create_entry(EntryTypes::Feedback(item))?;
     let anchor = Path::from(ALL_FEEDBACK).path_entry_hash()?;
     create_link(anchor, hash.clone(), LinkTypes::AllFeedback, ())?;
     get(hash)?.ok_or_else(|| crate::guest_error("feedback not found after writing it"))
@@ -69,7 +71,7 @@ pub fn get(id: ActionHash) -> ExternResult<Option<FeedbackView>> {
     let Some(item) = decode::<Feedback>(&record)? else {
         return Ok(None);
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let votes = newest_votes(&id)?;
     let count =
         |dir| u32::try_from(votes.values().filter(|(d, _)| *d == dir).count()).unwrap_or(u32::MAX);
@@ -106,7 +108,7 @@ fn newest_votes(
             votes.insert(voter, (direction, link.timestamp));
         }
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     match own_vote(id)? {
         Some(vote) => votes.insert(me, vote),
         None => votes.remove(&me),
@@ -146,7 +148,7 @@ fn own_vote_links(id: &ActionHash) -> ExternResult<Vec<(ActionHash, LinkTag, Tim
                 {
                     Some((
                         r.action_address().clone(),
-                        c.tag.clone(),
+                        LinkTag::from(acting::own_tag(&c.tag).to_vec()),
                         migrate_origin::time(r),
                     ))
                 }
@@ -165,7 +167,7 @@ fn own_vote(id: &ActionHash) -> ExternResult<Option<(VoteDirection, Timestamp)>>
 
 /// Replace the caller's vote on an item (or clear it).
 pub fn vote(input: FeedbackVote) -> ExternResult<Option<FeedbackView>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for (hash, _, _) in own_vote_links(&input.id)? {
         delete_link(hash, GetOptions::default())?;
     }

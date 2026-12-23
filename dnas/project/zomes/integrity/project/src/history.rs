@@ -19,6 +19,9 @@ pub struct ActivityRating {
     /// The author's `Assignments` link on this activity: only participants rate, and a
     /// booking's requester, who cites none (ADR 0077).
     pub assignment: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate_rating(
@@ -57,6 +60,9 @@ pub struct ActivityCompletion {
     /// The author's `Assignments` link on this activity: only participants check in, and a
     /// booking's requester, who cites none (ADR 0077).
     pub assignment: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate_completion(

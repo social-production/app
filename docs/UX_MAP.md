@@ -307,6 +307,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HistoryRating.svelte`: web's HistoryRatingComposer (flat): your saved stars and comment, or the 1–5 editor.
 - `MiniCalendar.svelte`: A small month calendar (Activity creation mockup v2):
 - `RolesEditor.svelte`: web's ProjectActivityRolesEditor: one row per role, with an optional suggested person.
+- `SafetyEditor.svelte`: The organiser's one optional switch on "Who's needed?" (approved drawing, 23 Dec 2026; ADR 0170):
+- `SafetyJoinSheet.svelte`: Before joining an activity with safety steps (approved drawing, 23 Dec 2026; ADR 0170):
 - `TimeWheel.svelte`: A scroll wheel for a time (Activity creation mockup v2):
 
 #### `ui/src/lib/components/assets/`
@@ -717,7 +719,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Accept / Decline).
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
-- `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile, one row per person.
+- `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
 - `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133).
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
 - `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.
@@ -872,17 +874,17 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
 - `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
 
 #### `ui/src/lib/features/settings/link/`
 
-- `LinkApprove.svelte`: Link a device, on a signed-in one (approved mockup, 2026-12-09):
+- `LinkApprove.svelte`: Add a device, on a signed-in one (approved mockup, 2026-12-09):
 - `LinkCodeCard.svelte`: A linking code (approved mockup, 2026-12-09):
-- `LinkConfirm.svelte`: Confirming a scanned or typed code on the signed-in device (approved mockup, 2026-12-09).
+- `LinkConfirm.svelte`: Confirming a scanned or typed code on the signed-in device (approved mockups, 2026-12-09 and 23 Dec 2026; ADR 0175).
 - `LinkDevicePage.svelte`: `/link-device` (ADR 0145, approved mockup 2026-12-09).
-- `LinkWaiting.svelte`: A signed-out browser asks to be linked (approved mockup, 2026-12-09, flow A):
-- `MyLinkCode.svelte`: This device's own code (approved mockup, 2026-12-09, flow B):
+- `LinkWaiting.svelte`: A signed-out browser or app asks to be added (approved mockup, 2026-12-09, flow A):
 
 #### `ui/src/lib/features/settings/qr/`
 
@@ -1063,6 +1065,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `requestdecline.css`: A request whose time has passed fades on the Requests tab (approved mockup, 2026-12-09).
 - `requestroles.css`: A request's "Who do you need?" step (owner, 2026-12-15:
 - `requestsheet.css`: The Request service sheet: fields sit straight on the sheet, as soft borderless fields like the other modern sheets, not inside a bordered card.
+- `safety.css`: Safety steps on an activity (approved drawing, 23 Dec 2026; ADR 0170).
 - `savecopy.css`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026).
 - `scopeart.css`: ADR 0109: the cover and picture themselves, and the controls that change them.
 - `scopes.css`: A channel's, community's or the Platform's header (Remaining Screens, 3):

@@ -14,7 +14,8 @@ export function soon(minutes) {
  * Fill and create an activity on an open wizard. `title` is typed unless it's prefilled
  * (`undefined`); `start`/`end` are `HH:MM` on the wheels (the day stays the default);
  * `place` picks "Somewhere else" and types it; `stage` taps the first plan stage; `role`
- * names the first role; `maximum` sets its most; `note` fills the optional note.
+ * names the first role; `maximum` sets its most; `note` fills the optional note;
+ * `onWho` runs on the "who's needed" step.
  */
 export async function createActivity(page, o = {}) {
   const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
@@ -39,6 +40,7 @@ export async function createActivity(page, o = {}) {
     for (let i = 0; i < 20 && Number(await value.innerText()) < o.maximum; i++) await raise.click();
     for (let i = 0; i < 20 && Number(await value.innerText()) > o.maximum; i++) await lower.click();
   }
+  if (o.onWho) await o.onWho();
   await next(); // → check and create
   if (o.note) await page.getByPlaceholder('What should happen in this activity?').fill(o.note);
   if (o.beforeCreate) await o.beforeCreate();

@@ -1,0 +1,15 @@
+[package]
+name = "acting"
+description = "ADR 0175: who the caller is (the person, not the device), and the pass their records cite."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+hdk = { workspace = true }
+serde = { workspace = true }
+pass_proof = { workspace = true }
+migrate_origin = { workspace = true }
+
+[lints]
+workspace = true

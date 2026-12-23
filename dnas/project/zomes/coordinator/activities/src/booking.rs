@@ -2,6 +2,7 @@
 //! `projects_service_availability.py` and the booking in `update_service_request_status`;
 //! ADR 0077). Only the service's creator writes either.
 
+use acting::{create_entry, create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{
     Activity, ActivityRole, AvailabilityRule, Booking, EntryTypes, LinkTypes, UnitEntryTypes,
@@ -42,7 +43,7 @@ fn ensure_creator() -> ExternResult<calls::Glance> {
             "Only personal-service projects support availability rules",
         ));
     }
-    if project.creator != agent_info()?.agent_initial_pubkey {
+    if project.creator != acting::me()? {
         return Err(guest("Only the service creator can edit availability"));
     }
     Ok(project)
@@ -56,6 +57,7 @@ pub fn add_rule(input: RuleInput) -> ExternResult<ActionHash> {
     check_rule(input.weekday, input.start, input.end, zone, note).map_err(guest)?;
     let space = space_scope::current()?;
     let hash = create_entry(EntryTypes::AvailabilityRule(AvailabilityRule {
+        pass: None,
         space: space.clone(),
         weekday: input.weekday,
         start: input.start,
@@ -71,7 +73,7 @@ pub fn add_rule(input: RuleInput) -> ExternResult<ActionHash> {
 pub fn remove_rule(rule: ActionHash) -> ExternResult<()> {
     ensure_creator()?;
     let query = LinkQuery::try_new(reads::anchor()?, LinkTypes::Availability)?;
-    let mine = agent_info()?.agent_initial_pubkey;
+    let mine = acting::me()?;
     let links = migrate_origin::get_links(query, GetStrategy::Local)?;
     let mut found = false;
     for link in links {
@@ -124,7 +126,7 @@ pub fn planned(booking: &Booking) -> ExternResult<Option<ActionHash>> {
             "Only collective services plan requests into activities.",
         ));
     }
-    if booking.requester == agent_info()?.agent_initial_pubkey {
+    if booking.requester == acting::me()? {
         return Err(guest("Someone else plans your request."));
     }
     let all = reads::linked::<Activity>(
@@ -184,7 +186,7 @@ pub fn book(input: BookInput) -> ExternResult<ActionHash> {
         tag.extend_from_slice(membership.get_raw_39());
         create_link(
             hash.clone(),
-            agent_info()?.agent_initial_pubkey,
+            acting::me()?,
             LinkTypes::Assignments,
             LinkTag::new(tag),
         )?;
@@ -208,6 +210,7 @@ fn booking_of(input: BookInput, project: &calls::Glance, membership: ActionHash)
         .and_then(|c| c.place.clone())
         .filter(|p| !p.online && p.label == place);
     Activity {
+        pass: None,
         title: if title.is_empty() {
             "Booking".into()
         } else {
@@ -233,5 +236,6 @@ fn booking_of(input: BookInput, project: &calls::Glance, membership: ActionHash)
             request: input.request,
             requester: input.requester,
         }),
+        safety: None,
     }
 }

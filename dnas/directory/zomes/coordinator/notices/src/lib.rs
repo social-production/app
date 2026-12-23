@@ -102,7 +102,7 @@ pub fn send_notice(input: SendInput) -> ExternResult<usize> {
     if let Some(reason) = problem(&input.notice) {
         return Err(guest(reason));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut to: Vec<AgentPubKey> = Vec::new();
     for agent in input.to {
         if agent != me && !to.contains(&agent) {
@@ -118,10 +118,10 @@ pub fn send_notice(input: SendInput) -> ExternResult<usize> {
         Envelope {
             notice: input.notice.clone(),
         },
-        to.clone(),
+        acting::reach(&to)?,
     )?;
     // Relays wake whoever's app is closed (ADR 0150); a failure there loses only the push.
-    let _ = relay::forward(&me, &to, &input.notice);
+    let _ = relay::forward(&agent_info()?.agent_initial_pubkey, &to, &input.notice);
     Ok(count)
 }
 

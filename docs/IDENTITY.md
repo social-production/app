@@ -1,18 +1,29 @@
 # Identity
 
-## Agents and the recovery phrase (ADR 0022)
+## The person and their devices (ADR 0022, 0175)
 
-Every person is a Holochain **agent**, an Ed25519 key that signs everything they write.
-The agent key is derived from a 32-byte seed, and **the 24-word recovery phrase is that seed**
-(BIP-39 words encoding the raw 32 bytes, with no password stretching). The same phrase therefore
-gives the same agent on any node or app. Anyone holding the words can act as the person.
+**The 24-word recovery phrase is a 32-byte seed** (BIP-39 words encoding the raw bytes, with no
+password stretching). It makes the **person key**, an Ed25519 key that is who someone is everywhere:
+memberships, votes, chats and invitations name it. The same words are the same person on any node or
+app, and anyone holding the words can act as them. The person key is used to sign and is then
+forgotten: no device or server keeps it, and it has no chain.
+
+**Each device writes with a key of its own**, on its own chain, so any number work at once and none
+can fork another. Its chain starts with a **pass** (the membrane proof in every network): "this key
+acts for this person", signed by the person key or by a device that has one, at most 8 in a row.
+Records cite their writer's pass, and the rules read the person from it (`pass_proof`,
+`migrate_proof::Origin`; coordinators use the `acting` crate, never `agent_info` for who someone
+is). A key without a pass is its own person (tests, the seed's own agent).
+
+The words also make the **letterbox key** (a new one per `turn`), which all of a person's devices
+hold: invitations and private notes (read marks, settings, blocks) are sealed to it.
 
 Names are not unique. People are shown as `Name · tag`, where the tag is 4 characters of the
 agent key (`ui/src/lib/domain/people.ts`).
 
 ## Hosted agents (browser / PWA users), ADR 0010 and 0023
 
-The seed node hosts an agent for each person who signs up in a browser. Everything happens in
+The seed node hosts one device for each person who signs up in a browser. Everything happens in
 `services/gateway` (one process with the conductor embedded and no admin port):
 
 The **recovery phrase is always enough** to sign in (ADR 0027). Passkeys are an optional shortcut,
@@ -20,8 +31,8 @@ offered only on devices with their own passkey store, and never as a USB securit
 
 | Step | Browser | Gateway (`/account/*`) |
 |---|---|---|
-| Sign up | makes 24 words, shows them, asks for 3 back; solves a proof-of-work; sends the 32-byte seed with its own new signing key | `open` (signup): checks proof-of-work + per-IP limit, imports the seed, installs the person's app (`person-<agent>`), grants the device key, returns a session + **device secret** |
-| Sign in (phrase) | 24 words → seed | `open` (signin): person must exist on this node; if not, the browser retries as **restore** (same agent, rebuilt from the DHT) |
+| Sign up | makes 24 words, shows them, asks for 3 back; solves a proof-of-work; sends the 32-byte seed with its own new signing key | `open` (signup): checks proof-of-work + per-IP limit, makes a key for its copy, signs that key's pass with the seed, installs the person's app (`person-<person key>`), grants the browser's key, returns a session + **device secret** |
+| Sign in (phrase) | 24 words → seed | `open` (signin): person must exist on this node; if not, the browser retries as **restore** (the same person, on one more device) |
 | Save a passkey (optional) | after sign-in, only if the device can store one | `passkey/start` needs the device secret; the passkey is then bound to the agent |
 | Sign in (passkey) | device passkey or phone (QR); never a USB key | `login/*`: credential id → agent, grants a new device key |
 | Reload | sends its signing public key | `/session/resume` issues a new token (no prompt) |
@@ -29,9 +40,10 @@ offered only on devices with their own passkey store, and never as a USB securit
 The gateway database holds only agent keys, passkey public data and device signing keys.
 There are no names, emails or passwords.
 
-**Custodial while hosted:** the seed node holds hosted keys in its keystore (unlocked by
-`LAIR_PASSPHRASE`). The recovery phrase is the way out, because the person can take their identity
-to any node or app.
+**Custodial while hosted:** the seed node holds its own device key for each hosted person and their
+letterbox key (unlocked by `LAIR_PASSPHRASE`), so it can act for them, but it never keeps the words. The
+person can take their identity to any node or app, and can remove the website as a device. All browsers
+signed in here share that one device; the gateway lists them and signs each out.
 
 ## Usernames
 A profile's name is a username with web's rules: 3–32 letters, numbers, hyphens or underscores,
@@ -47,32 +59,29 @@ person's agent; it can only call that person's zomes. Knowing the public half is
 without the private half. Revoking a device means deleting its grant. Clone cells
 (projects in M2, chats in M4) need a grant when they are created.
 
-## Native apps and devices (ADR 0021, 0024, 0090, 0092)
+## Several devices (ADR 0145, 0175)
 
-The desktop (later phone) app runs its own conductor. Its account is the **recovery phrase**,
-exactly as on a gateway (ADR 0090): Sign up makes 24 words on the device, Log in imports them and
-restores the chain from the network. No proof-of-work or passkeys: those protect hosted accounts.
+The desktop and phone apps run their own conductor and are devices like the website's copy. Sign up
+makes 24 words on the device; Log in signs a pass for this device with them. No proof-of-work or
+passkeys: those protect hosted accounts.
 
-One agent must never run on two conductors at once, because its chain would fork. So:
-
-- Moving a hosted account to the desktop means using it only there from then on. When the
-  desktop's log-in brings the chain over, it signs a retirement with the phrase's key and the
-  gateways stop hosting the account (ADR 0092); the website then says the account moved and
-  offers **Use it here instead**, which restores it there from the network.
-- **Pair, don't share** for a second device that keeps its own key: on that device, Profile →
-  Devices → paste the main account's key, which sends a pairing request; confirm it on the main
-  account. Each side writes half of a `DeviceLink`, and a pairing counts only when both halves
-  exist.
+- **Add one** without the words: the new device shows a QR code and three words
+  (`/link-device`), and a signed-in one confirms under Settings › Devices. `health/add_device` signs
+  the pass, seals the letterbox key to the new device, and signs the code too, because passes are
+  public and a server must not let a browser in on an old one (`account::let_in`).
+- **Remove one** with the 24 words. The words sign a removal (`/account/removal`, or in the app
+  itself), which is written down in each of the person's networks (`holo/devices.ts`). Readers ignore
+  what that device writes afterwards, and what came through it, unless kept. The rest share a new
+  letterbox, whose key waits for each, sealed to it.
+- **On every start** a device checks whether it was removed (it then signs itself out), takes any
+  letterbox key left for it, and says when it was last used (a sealed note).
+- **Not covered:** a changed app on a removed device can still receive what private chats it was
+  already in send, and see that a person's validators accept its writes; readers drop those.
 
 ## Founders (test network)
 
 `dnas/directory/dna.yaml` lists the founders who start Full: **thebestdamn** and **BigBird** (keys in the
 file). Changing the list is a new network (ADR 0028). The real launch uses fresh keys and a fresh network.
-
-## How pairing looks
-
-People shows one row per person: a paired device whose main account is listed is folded into that
-row, which says "N devices" (`ui/src/lib/features/people/rows.ts`, coordinator `get_pairing`).
 
 ## Signup protection (ADR 0026)
 

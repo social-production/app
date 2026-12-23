@@ -2,6 +2,7 @@
 //! deliveries members here voted in, each with the method it is shared by. A batch past its
 //! use-by date is flagged until a member checks it; one marked gone off leaves the stock.
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{
     Arrival, Batch, Distribution, EntryTypes, LinkTypes, Proposal, ProposalKind,
@@ -50,7 +51,7 @@ pub fn use_by_check(batch: &ActionHash) -> ExternResult<Option<(bool, AgentPubKe
 /// A delivery's arrival here, once members voted it in: the method it is shared by, who
 /// proposed it, and when the vote closed (owner, 9 Dec: arrival is a vote).
 pub fn arrival(batch: &ActionHash) -> ExternResult<Option<(Rule, AgentPubKey, Timestamp)>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let roll = Roll::load()?;
     let mut standing = Standing::default();
     let mut passed = Vec::new();
@@ -115,7 +116,7 @@ pub fn shared(hash: &ActionHash) -> ExternResult<Option<Shared>> {
             None => return Ok(None),
         }
     } else {
-        let me = agent_info()?.agent_initial_pubkey;
+        let me = acting::me()?;
         let t = tally_view(&p, &me, &Roll::load()?, &mut Standing::default())?;
         match (t.status, t.closed_at, batch.rule()) {
             (Verdict::Passed, Some(at), Some(rule)) => (rule, at),
@@ -164,6 +165,7 @@ pub fn file(batch: Batch) -> ExternResult<Option<ActionHash>> {
         true,
     )?;
     let hash = create_entry(EntryTypes::Proposal(Proposal {
+        pass: None,
         space: space_scope::current()?,
         kind: ProposalKind::Batch(batch),
         membership,
@@ -177,7 +179,7 @@ pub fn file(batch: Batch) -> ExternResult<Option<ActionHash>> {
 /// A member checks a batch past its use-by date.
 pub fn check_use_by(batch: ActionHash, gone_off: bool) -> ExternResult<ActionHash> {
     crate::calls::my_membership()?.ok_or_else(|| guest("Members check what's in stock."))?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(
         batch,
         me,
@@ -197,7 +199,7 @@ pub fn check_arrival(a: &Arrival) -> ExternResult<()> {
     if !methods.contains(&a.method) || a.method == Rule::Deliver.id() {
         return Err(guest("Pick one of the ways this project's plan allows."));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let roll = Roll::load()?;
     let mut standing = Standing::default();
     for p in reads::proposals()? {

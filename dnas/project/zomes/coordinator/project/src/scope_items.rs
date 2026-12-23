@@ -1,6 +1,7 @@
 //! A private community's events (ADR 0069): each is a private clone of its own, listed here by
 //! its seed so every member of the community finds it.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::LinkTypes;
 
@@ -20,7 +21,7 @@ pub fn add(seed: String) -> ExternResult<()> {
     // The tag carries the seed; the target is just who listed it.
     create_link(
         space_scope::base()?,
-        agent_info()?.agent_initial_pubkey,
+        acting::me()?,
         LinkTypes::ScopeItems,
         LinkTag::new(seed.into_bytes()),
     )?;

@@ -5,14 +5,14 @@ import {
   decodeHashFromBase64,
   encodeHashToBase64,
   setSigningCredentials,
-  SignalType,
   type CellId,
-  type Signal,
 } from '@holochain/client';
 
 import { noteCall } from './active.ts';
 import { keepAwake } from './awake.ts';
+import { forgetThisBrowser, withGrant } from './browserSession.ts';
 import { withHeadRetry } from './headRetry.ts';
+import { relaySignals } from './incoming.ts';
 import { inTurn } from './priority.ts';
 import { forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
@@ -40,45 +40,6 @@ let deviceSession: DeviceSession | undefined;
 let pending: Promise<AppWebsocket | undefined> | undefined;
 let state: ConnectionState = { status: 'connecting' };
 const listeners = new Set<(state: ConnectionState) => void>();
-const directListeners = new Set<(signal: DirectSignalIn) => void>();
-const noticeListeners = new Set<(notice: unknown) => void>();
-
-/** A direct signal another person's node sent to one of this person's cells (holo/signals.ts). */
-export interface DirectSignalIn {
-  dna: string;
-  from: string;
-  data: Uint8Array;
-}
-
-/** Listen for direct signals on every socket this page opens (a reconnect gets a new one). */
-export function onDirectSignal(listener: (signal: DirectSignalIn) => void): () => void {
-  directListeners.add(listener);
-  return () => directListeners.delete(listener);
-}
-
-/** Listen for the notices other people's apps send this person (ADR 0108, holo/notices.ts). */
-export function onNoticeSignal(listener: (notice: unknown) => void): () => void {
-  noticeListeners.add(listener);
-  return () => noticeListeners.delete(listener);
-}
-
-function relaySignals(ws: AppWebsocket): void {
-  ws.on('signal', (signal: Signal) => {
-    if (signal.type === SignalType.App && signal.value.zome_name === 'notices') {
-      const { payload } = signal.value;
-      for (const listener of noticeListeners) listener(payload);
-      return;
-    }
-    if (signal.type !== SignalType.AppDirect) return;
-    const { cell_id, from_agent, signal: data } = signal.value;
-    const message = {
-      dna: encodeHashToBase64(cell_id[0]),
-      from: encodeHashToBase64(from_agent),
-      data,
-    };
-    for (const listener of directListeners) listener(message);
-  });
-}
 
 export function onConnectionChange(listener: (state: ConnectionState) => void): () => void {
   listeners.add(listener);
@@ -149,9 +110,17 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
   forgetSharedReads();
   client = await AppWebsocket.connect();
   relaySignals(client);
-  const agent = client.cachedAppInfo?.agent_pub_key;
+  // The person, not this device's own key (ADR 0175).
+  const agent = encodeHashToBase64(
+    await client.callZome<Uint8Array>({
+      role_name: 'directory',
+      zome_name: 'identity',
+      fn_name: 'my_agent',
+      payload: null,
+    }),
+  );
   await beforeShow?.();
-  emit({ status: 'connected', node: 'this device', agent: agent ? encodeHashToBase64(agent) : '' });
+  emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
   return client;
 }
@@ -196,6 +165,8 @@ export async function signOut(anyway = false): Promise<boolean> {
   } else if (gateway) {
     // No pushes for this account in this browser once signed out (ADR 0108).
     await turnPushOff().catch(() => undefined);
+    // It leaves the person's list of devices too.
+    if (deviceSession) await forgetThisBrowser(deviceSession).catch(() => undefined);
     await forgetSession(gateway);
     rememberAccount(null);
   }
@@ -204,6 +175,21 @@ export async function signOut(anyway = false): Promise<boolean> {
   window.location.reload();
   return true;
 }
+
+/** A directory call on the open socket, before the app is shown too (`connect` would wait). */
+export async function callWhileOpening<T>(zome: string, fn: string, payload: unknown): Promise<T> {
+  const ws = client;
+  if (!ws) throw new Error('Not signed in.');
+  return withHeadRetry(() =>
+    ws.callZome<T>({ role_name: 'directory', zome_name: zome, fn_name: fn, payload }),
+  );
+}
+
+/** This browser's session with its server; none in the app. */
+export const sessionHere = (): DeviceSession | undefined => deviceSession;
+
+/** The signed-in person's key, if any. */
+export const personHere = (): string => (state.status === 'connected' ? state.agent : '');
 
 /** Signed out: reads go to the gateway as a guest (guest.ts). */
 export const isGuest = (): boolean => state.status === 'signed-out';
@@ -281,12 +267,9 @@ export async function callCell<T>(
   const space = spaceOf(cellId);
   const input = space && !UNSCOPED.has(fn) ? { space, input: payload ?? null } : payload;
   const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
-  const call = () =>
-    traced(fn, () =>
-      withHeadRetry(() =>
-        ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input }),
-      ),
-    );
+  const ask = () =>
+    ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input });
+  const call = () => traced(fn, () => withHeadRetry(() => withGrant(deviceSession, cellId, ask)));
   // Reads for the bell, chats and rail take turns behind the open page; a write never waits.
   const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
     isRead(fn) ? inTurn(seedOf(cellId), call) : call(),

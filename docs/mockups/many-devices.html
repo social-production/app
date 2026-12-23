@@ -1,0 +1,113 @@
+<title>One account, many devices</title>
+<meta name="claude:search" content="A design proposal with before and after pictures and four phone screens: adding a device by code, confirming it, the list of devices, and removing a lost phone. It ends with decisions to approve. Mockups, screen designs, wireframes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: before/after picture, then phone frames that wrap, then questions. */
+:root{--bg:#f3f6f4;--fg:#18201b;--soft:#59655e;--line:#d5ddd8;--card:#fff;--accent:#2f8a57;--accent-ink:#1f6b42;--ui:Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--ui);padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:32px 24px;margin-top:24px;align-items:start}
+figure{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+figcaption{width:100%;max-width:330px;font-size:14px;color:var(--soft)}
+figcaption b{display:block;color:var(--fg);font-size:15px}
+/* The app's own colours, fixed per frame */
+.ph{--page:#fff;--panel:#fff;--hover:#f4f4f5;--bd:#e4e4e7;--tx:#18181b;--sf:#63636b;--br:#2f8a57;--on:#fff;--bs:#1f6b42;--bg2:#e8f5ee;--warn:#8a5200;--warnbg:#fdf3dc;--dg:#c0392b;--scrim:rgba(24,24,27,.42);
+ position:relative;width:100%;max-width:330px;height:640px;background:var(--page);color:var(--tx);border:1px solid var(--bd);border-radius:34px;overflow:hidden;font:15px/1.4 var(--ui);box-shadow:0 12px 32px rgba(10,30,20,.10);display:flex;flex-direction:column}
+.ph.dk{--page:#181a1b;--panel:#1e1f22;--hover:#2d3035;--bd:#33363c;--tx:#f3f4f6;--sf:#bbc0c9;--br:#5dd691;--on:#102017;--bs:#8fd4a9;--bg2:#21372b;--warn:#f0b44c;--warnbg:#3a2f18;--dg:#ff9a8d;--scrim:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 16px 10px;font-weight:700}
+.bar .r{margin-left:auto}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;flex:none}
+.body{padding:8px 16px 96px;display:grid;gap:12px;align-content:start;flex:1;min-height:0}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--hover)}
+.msg.me{justify-self:end;background:var(--bg2)}
+.msg small{color:var(--sf);font-size:12px;margin-left:6px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheet h3{margin:0;font-size:19px;font-weight:800;line-height:1.25;text-wrap:balance}
+.sheet p{margin:0;color:var(--sf)}
+.menu{position:absolute;right:14px;top:66px;width:226px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu div{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:13px}
+.menu .on{background:var(--bg2);color:var(--bs);font-weight:700}
+.menu .dg{color:var(--dg)}
+.row{display:flex;gap:12px;align-items:center;min-height:48px}
+.row>div{min-width:0;flex:1}
+.row small,.fact small{display:block;color:var(--sf);font-size:13px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.on{background:var(--br)}.sw.on::after{left:21px}
+.in{border:1px solid var(--bd);border-radius:13px;min-height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fld{display:grid;gap:6px}.fld b{font-size:14px}.fld b span{font-weight:400;color:var(--sf)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:10px 13px;font-size:14px}
+.ok{display:flex;gap:10px;align-items:center;color:var(--bs);font-weight:500}
+.btn{min-height:48px;border-radius:99px;display:grid;place-items:center;font-weight:700;background:var(--br);color:var(--on);padding:0 18px;text-align:center}
+.btn.q{background:var(--hover);color:var(--tx)}
+.btn.off{background:var(--hover);color:var(--sf)}
+.cap{display:flex;border-radius:99px;border:1px solid var(--bd);overflow:hidden;background:var(--panel)}
+.cap .x{width:52px;display:grid;place-items:center;border-right:1px solid var(--bd)}
+.cap .btn{flex:1;border-radius:0}
+.dock{position:absolute;left:16px;right:16px;bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--bg2);border-color:var(--br);color:var(--bs);font-weight:700}
+.chip svg{width:16px;height:16px;stroke-width:2.6}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--sf);display:grid;place-items:center;flex:none}
+.box.on{background:var(--br);border-color:var(--br);color:var(--on)}
+.box svg{width:15px;height:15px;stroke-width:3}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:11px;align-items:flex-start}.list svg{color:var(--bs);margin-top:1px;flex:none}
+.fact{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px;color:var(--bs)}
+.big{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--bd);font-weight:500;color:var(--sf);font-size:14px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:9px 0}.tabs .on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--br)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:46px 26px}
+.tile{width:56px;height:56px;border-radius:18px;background:var(--bg2);color:var(--bs);display:grid;place-items:center;margin-bottom:4px}
+.tile svg{width:27px;height:27px}
+.empty b{font-size:18px;text-wrap:balance}.empty p{margin:0;color:var(--sf);max-width:32ch;text-wrap:pretty}
+.empty .btn{margin-top:8px}
+.link{color:var(--bs);font-weight:700;min-height:44px;display:grid;place-items:center}
+.file{font-family:Georgia,"Times New Roman",serif}.file .big{font-size:21px}
+.file .m{border-top:1px solid var(--bd);padding-top:10px}.file .m small{font:12px var(--ui);color:var(--sf);display:block}
+.pic{height:104px;border-radius:10px;background:linear-gradient(160deg,#8fb8a2,#3d6d86 60%,#294b57)}
+.ask{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.ask li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:72ch}
+.ask b{display:block;font-size:17px}.ask span{color:var(--soft)}.ask em{font-style:normal;color:var(--accent-ink);font-weight:700}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-top:24px}
+.half{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.half h2{font-size:19px}.half p{margin:0;color:var(--soft)}
+.half svg.pic2{width:100%;height:auto;margin:14px 0;stroke-width:2}
+.pic2 text{fill:var(--fg);stroke:none;font:600 15px var(--ui);text-anchor:middle}.pic2 .s{fill:var(--soft);font-weight:400;font-size:13px}
+.pic2 .ok{stroke:var(--accent)}.pic2 .bad{stroke:#c0392b}.pic2 .dev{fill:var(--bg);stroke:var(--fg)}.pic2 .me{fill:var(--accent);stroke:none}
+.qr{width:150px;height:150px;margin:auto;background:#fff;color:#18181b;border-radius:14px;padding:11px}.qr svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.words{text-align:center;font-weight:800;font-size:21px}.mid{text-align:center;color:var(--sf);font-size:14px}
+.tag{font-size:12px;font-weight:700;color:var(--bs);background:var(--bg2);border-radius:99px;padding:3px 9px;flex:none}
+.rm{color:var(--dg);font-weight:700;flex:none}
+.btn.d{background:var(--dg);color:#fff}.ph.dk .btn.d{color:#2a0f0b}
+</style>
+<svg hidden width="0" height="0" style="position:absolute"><defs><symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2"/></symbol><symbol id="lap" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2.500 19h19"/></symbol><symbol id="globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol></defs></svg>
+<div class="page">
+<header><h1>Use your account on all your devices at once</h1><p class="lead">Approved 23 December 2026. Not built yet. It changes the network’s basic rules, so the test network starts fresh when it arrives, before launch. Names are made up.</p>
+<div class="pair"><div class="half"><h2>Today: one diary, two writers</h2><svg class="pic2" viewBox="0 0 360 190" role="img" aria-label="Phone and computer both write entry 51 in one diary, and the network rejects it"><rect class="dev" x="42" y="20" width="44" height="76" rx="8"/><rect class="dev" x="262" y="30" width="84" height="54" rx="6"/><path class="dev" d="M250 94h108"/><text x="64" y="118">Phone</text><text x="304" y="118">Computer</text><rect class="dev" x="140" y="40" width="80" height="60" rx="6"/><path class="dev" d="M152 40v60"/><text x="184" y="66">Diary</text><text class="s" x="186" y="86">one copy</text><path class="bad" d="M92 58h42M256 58h-30"/><text x="180" y="150">Two different entries 51</text><path class="bad" d="M170 162l20 20M190 162l-20 20"/></svg><p>Your account is a numbered diary. If two apps write in it separately, the network can’t tell that from cheating, and the account breaks.</p></div>
+<div class="half"><h2>Proposed: a diary for each device</h2><svg class="pic2" viewBox="0 0 360 190" role="img" aria-label="One person joined to three diaries: phone, computer and browser"><rect class="dev" x="26" y="112" width="68" height="46" rx="6"/><path class="dev" d="M36 112v46"/><text class="s" x="65" y="140">Diary</text><text x="60" y="180">Phone</text><path class="ok" d="M180 58L60 108"/><rect class="dev" x="146" y="112" width="68" height="46" rx="6"/><path class="dev" d="M156 112v46"/><text class="s" x="185" y="140">Diary</text><text x="180" y="180">Computer</text><path class="ok" d="M180 58L180 108"/><rect class="dev" x="266" y="112" width="68" height="46" rx="6"/><path class="dev" d="M276 112v46"/><text class="s" x="305" y="140">Diary</text><text x="300" y="180">Browser</text><path class="ok" d="M180 58L300 108"/><circle class="me" cx="180" cy="34" r="27"/><text x="180" y="39" style="fill:var(--card)">You</text></svg><p>Each device keeps its own diary, with a signed note saying it belongs to you. The network reads them all as one person, with one vote.</p></div></div></header>
+<section><h2>What you would see</h2><p class="lead">The last screen shows dark mode.</p><div class="frames"><figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Log in</div><div class="body"><div class="big">Add this computer to your account</div><div style="color:var(--sf)">On a phone or computer where you’re signed in, open Settings, then Devices, and scan this.</div><div class="qr"><svg viewBox="0 0 21 21"><path d="M0 0h7v7h-7zM1 1v5h5v-5z" fill-rule="evenodd"/><path d="M2 2h3v3h-3z"/><path d="M14 0h7v7h-7zM15 1v5h5v-5z" fill-rule="evenodd"/><path d="M16 2h3v3h-3z"/><path d="M0 14h7v7h-7zM1 15v5h5v-5z" fill-rule="evenodd"/><path d="M2 16h3v3h-3z"/><path d="M8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM8 1h1v1h-1zM12 1h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM12 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM12 5h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM6 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM2 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM0 11h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM7 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM14 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM0 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM15 12h1v1h-1zM8 13h1v1h-1zM9 13h1v1h-1zM13 13h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM8 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM11 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM18 18h1v1h-1zM8 19h1v1h-1zM10 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1z"/></svg></div><div class="mid">or type these three words there</div><div class="words">fern otter lamp</div><div class="mid">Works once, for five minutes</div></div><div class="dock"><span class="btn q">Use my 24 words</span></div></div><figcaption><b>On the new device</b>You don’t need your 24 words if another device is with you.</figcaption></figure><figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Devices</div><div class="scrim"></div><div class="sheet"><h3>Add “Home computer” to your account?</h3><p>It will act as you: post, vote and read your private chats. Only add a device that’s yours.</p><div class="ok"><svg aria-hidden="true"><use href="#tick"/></svg>Your phone stays signed in</div><div class="cap"><span class="x"><svg aria-hidden="true"><use href="#x"/></svg></span><span class="btn">Add device</span></div></div></div><figcaption><b>On the phone you already use</b>One tap. Both work from then on, at the same time.</figcaption></figure><figure><div class="ph "><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Devices</div><div class="body"><div style="color:var(--sf)">You can use all of these at once. People see one of you, and you have one vote.</div><div class="row"><span class="av"><svg aria-hidden="true"><use href="#phone"/></svg></span><div>Tom’s phone<small>In use now</small></div><span class="tag">This one</span></div><div class="row"><span class="av"><svg aria-hidden="true"><use href="#lap"/></svg></span><div>Home computer<small>Used today</small></div><span class=rm>Remove</span></div><div class="row"><span class="av"><svg aria-hidden="true"><use href="#globe"/></svg></span><div>Firefox on Windows<small>Used yesterday</small></div><span class=rm>Remove</span></div></div><div class="dock"><span class="btn">Add a device</span></div></div><figcaption><b>Your devices</b>Browsers are in the same list as the apps.</figcaption></figure><figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Devices</div><div class="scrim"></div><div class="sheet"><h3>Remove “Tom’s phone”?</h3><p>It can’t post, vote or act as you any more.</p><div class="note">It keeps what it already downloaded, and may still get new messages in private chats it was in. If it was stolen, tell the people in those chats.</div><div class="fld"><b>Your 24 words</b><div class="in"><span>Type or paste them</span></div></div><span class="btn d">Remove phone</span><span class="link">Keep it</span></div></div><figcaption><b>If a phone is lost or stolen</b>It asks for the 24 words so a thief can’t remove you instead.</figcaption></figure></div></section>
+<section><h2>What changes for people</h2><ul class="ask">
+<li><b>Everything follows you</b><span>Projects, roles, votes, private chats, read marks and blocked people appear on every device.</span></li>
+<li><b>Losing a phone doesn’t lose the account</b><span>Your 24 words open it on a new device. Anything the lost phone hadn’t sent yet is gone. Old private messages come back if another of your devices, or someone else in the chat, still has them.</span></li>
+<li><b>A removed phone isn’t wiped</b><span>It keeps what it had, and may still receive new messages in private chats it knew. Fixing that second part is separate work.</span></li>
+</ul></section>
+<section><h2>To decide</h2><ul class="ask">
+<li><b>Are these screens right?</b><span>Wording and layout can still change.</span></li>
+<li><b>Should removing a device need the 24 words?</b><span><em>Suggested: yes.</em> Otherwise someone holding your unlocked phone could remove your other devices. The catch is that you need the words to hand when a phone goes missing.</span></li>
+<li><b>Can any signed-in device add another?</b><span><em>Suggested: yes.</em> It’s easy, and removing a stolen phone also removes the devices it added, unless you choose to keep them.</span></li>
+</ul></section>
+</div>

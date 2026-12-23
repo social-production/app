@@ -99,18 +99,77 @@ impl<'a> Header<'a> {
 pub struct Origin {
     pub author: AgentPubKey,
     pub time: Timestamp,
+    /// A copy someone else carried here (ADR 0146), held to chain limits where it was written.
+    /// Another key alone doesn't mean that: a device with a pass writes as its person.
+    pub carried: bool,
 }
 
 /// The original's author and time if the record carries a fitting proof, else its own.
 pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin> {
-    origin_by(header, content, &proof_at)
+    origin_by(header, content, MUST)
 }
 
-/// What a proof lookup returns: the `MigratedFrom` at an action hash, if that's what is there.
-pub type Lookup<'f> = &'f dyn Fn(&ActionHash) -> ExternResult<Option<MigratedFrom>>;
+/// What the action before a record can say about it.
+#[allow(clippy::large_enum_variant)]
+#[derive(Clone, Debug)]
+pub enum Before {
+    /// The record is a migrated one: here is its original.
+    Migrated(MigratedFrom),
+    /// The record (a delete) is by the person of this pass (ADR 0175).
+    Acting(ActionHash),
+}
 
-/// [`origin`], finding the proof with `find`: validators must get it (`proof_at`); readers
-/// may not find it yet and then show the record as it is (`migrate_origin`).
+/// How to look things up. Validators must get them ([`MUST`]); readers may not find them yet and
+/// then show the record as it is (`migrate_origin`).
+#[allow(missing_debug_implementations)]
+#[derive(Clone, Copy)]
+pub struct Lookup<'f> {
+    pub before: &'f dyn Fn(&ActionHash) -> ExternResult<Option<Before>>,
+    pub pass: &'f dyn Fn(&ActionHash) -> ExternResult<Option<Action>>,
+}
+
+pub const MUST: Lookup<'static> = Lookup {
+    before: &before_at,
+    pass: &pass_at,
+};
+
+fn before_at(hash: &ActionHash) -> ExternResult<Option<Before>> {
+    Ok(before_in(&must_get_valid_record(hash.clone())?))
+}
+
+fn pass_at(hash: &ActionHash) -> ExternResult<Option<Action>> {
+    Ok(Some(must_get_valid_record(hash.clone())?.action().clone()))
+}
+
+/// What `record` says about the action after it.
+#[must_use]
+pub fn before_in(record: &Record) -> Option<Before> {
+    proof_in(record)
+        .map(Before::Migrated)
+        .or_else(|| pass_proof::acting_in(record).map(Before::Acting))
+}
+
+/// The person behind a record: its author's, when it cites their pass (ADR 0175).
+fn person(
+    header: &Header<'_>,
+    content: &Content<'_>,
+    acting: Option<ActionHash>,
+    find: Lookup<'_>,
+) -> ExternResult<AgentPubKey> {
+    let cited = match content {
+        Content::Entry(bytes) => pass_proof::cited_in_entry(bytes),
+        Content::Tag(tag) => pass_proof::split_tag(tag).1,
+        Content::Nothing => acting,
+    };
+    let Some(cited) = cited else {
+        return Ok(header.author.clone());
+    };
+    Ok((find.pass)(&cited)?
+        .and_then(|start| pass_proof::person_in(&start, header.author))
+        .unwrap_or_else(|| header.author.clone()))
+}
+
+/// [`origin`], looking things up with `find`.
 pub fn origin_by(
     header: &Header<'_>,
     content: &Content<'_>,
@@ -119,20 +178,25 @@ pub fn origin_by(
     let own = Origin {
         author: header.author.clone(),
         time: header.timestamp,
+        carried: false,
     };
     let Some(prev) = header.prev_action else {
         return Ok(own);
     };
-    let Some(proof) = find(prev)? else {
-        return Ok(own);
-    };
-    Ok(if fits(&proof, header, content)? {
-        Origin {
-            author: proof.action.author().clone(),
-            time: proof.action.timestamp(),
+    let acting = match (find.before)(prev)? {
+        Some(Before::Migrated(proof)) if fits(&proof, header, content)? => {
+            return Ok(Origin {
+                author: proof.action.author().clone(),
+                time: proof.action.timestamp(),
+                carried: proof.action.author() != header.author,
+            });
         }
-    } else {
-        own
+        Some(Before::Acting(pass)) => Some(pass),
+        _ => None,
+    };
+    Ok(Origin {
+        author: person(header, content, acting, find)?,
+        ..own
     })
 }
 
@@ -144,97 +208,6 @@ pub fn time(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Timestam
 /// The author to judge a record as: the original's (a carried copy, ADR 0146) or its own.
 pub fn author(header: &Header<'_>, content: &Content<'_>) -> ExternResult<AgentPubKey> {
     Ok(origin(header, content)?.author)
-}
-
-/// The time of a fetched record (its entry or tag is in it).
-pub fn record_time(record: &Record) -> ExternResult<Timestamp> {
-    Ok(record_origin(record)?.time)
-}
-
-/// The author of a fetched record, as the rules judge it.
-pub fn record_author(record: &Record) -> ExternResult<AgentPubKey> {
-    Ok(record_origin(record)?.author)
-}
-
-/// The author and time of a fetched record (its entry or tag is in it).
-pub fn record_origin(record: &Record) -> ExternResult<Origin> {
-    record_origin_by(record, &proof_at)
-}
-
-/// [`record_origin`], finding the proof with `find` (see [`origin_by`]).
-pub fn record_origin_by(record: &Record, find: Lookup<'_>) -> ExternResult<Origin> {
-    let action = record.action();
-    let Some(header) = Header::of(action) else {
-        return Ok(Origin {
-            author: action.author().clone(),
-            time: action.timestamp(),
-        });
-    };
-    let bytes = match record.entry().as_option() {
-        Some(Entry::App(bytes)) => Some(bytes.bytes().clone()),
-        _ => None,
-    };
-    let content = match (&action.data, &bytes) {
-        (ActionData::CreateLink(link), _) => Content::Tag(&link.tag.0),
-        (_, Some(bytes)) => Content::Entry(bytes),
-        _ => Content::Nothing,
-    };
-    origin_by(&header, &content, find)
-}
-
-/// The time of a record a validator holds as a typed action and its typed entry.
-pub fn entry_time<D, T: Serialize + std::fmt::Debug>(
-    action: &TypedAction<D>,
-    kind: Kind,
-    entry: &T,
-) -> ExternResult<Timestamp> {
-    let bytes = encode(entry).map_err(|e| wasm_error!(e))?;
-    time(&Header::typed(action, kind), &Content::Entry(&bytes))
-}
-
-/// The author and time of a record a validator holds as a typed action and its typed entry.
-pub fn entry_origin<D, T: Serialize + std::fmt::Debug>(
-    action: &TypedAction<D>,
-    kind: Kind,
-    entry: &T,
-) -> ExternResult<Origin> {
-    let bytes = encode(entry).map_err(|e| wasm_error!(e))?;
-    origin(&Header::typed(action, kind), &Content::Entry(&bytes))
-}
-
-/// The author and time of a create a validator holds as a whole entry-types enum (the bytes
-/// compared are the entry's own, as it is stored).
-pub fn app_origin<D, E>(action: &TypedAction<D>, kind: Kind, entry: &E) -> ExternResult<Origin>
-where
-    for<'e> Entry: TryFrom<&'e E, Error = WasmError>,
-{
-    match Entry::try_from(entry)? {
-        Entry::App(bytes) => origin(&Header::typed(action, kind), &Content::Entry(bytes.bytes())),
-        _ => origin(&Header::typed(action, kind), &Content::Nothing),
-    }
-}
-
-/// The time of a link a validator holds.
-pub fn link_time(action: &TypedAction<CreateLinkData>) -> ExternResult<Timestamp> {
-    Ok(link_origin(action)?.time)
-}
-
-/// The author and time of a link a validator holds.
-pub fn link_origin(action: &TypedAction<CreateLinkData>) -> ExternResult<Origin> {
-    origin(
-        &Header::typed(action, Kind::CreateLink),
-        &Content::Tag(&action.tag.0),
-    )
-}
-
-/// The author and time of a delete or delete-link a validator holds.
-pub fn removal_origin<D>(action: &TypedAction<D>, kind: Kind) -> ExternResult<Origin> {
-    origin(&Header::typed(action, kind), &Content::Nothing)
-}
-
-/// A `MigratedFrom` at `hash`, if that's what the record there is.
-pub fn proof_at(hash: &ActionHash) -> ExternResult<Option<MigratedFrom>> {
-    Ok(proof_in(&must_get_valid_record(hash.clone())?))
 }
 
 /// The `MigratedFrom` in `record`, if that's what it is.
@@ -272,8 +245,14 @@ fn fits(proof: &MigratedFrom, header: &Header<'_>, content: &Content<'_>) -> Ext
 pub const ENTRY_INDEX: u8 = 1;
 
 mod chain;
+mod held;
 mod sound;
 pub use chain::{
     action_author, action_origin, action_origin_by, action_time, activity_times, author_of,
+    removes_own_entry, removes_own_link,
+};
+pub use held::{
+    app_origin, entry_origin, entry_time, link_origin, link_time, record_author, record_origin,
+    record_origin_by, record_time, removal_origin,
 };
 pub use sound::sound;

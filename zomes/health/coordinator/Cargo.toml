@@ -9,6 +9,8 @@ version.workspace = true
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+acting = { workspace = true }
+pass_proof = { workspace = true }
 migrate_origin = { workspace = true }
 hdk = { workspace = true }
 serde = { workspace = true }

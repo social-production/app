@@ -11,6 +11,7 @@ mod loans;
 mod read;
 mod requests;
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{Asset, Donation, EntryTypes, Fund, HandOver, LinkTypes, Receipt};
 use space_scope::{enter, guest, touch, In};

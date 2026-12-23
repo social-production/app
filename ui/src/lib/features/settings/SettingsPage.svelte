@@ -49,7 +49,7 @@
         <AppearanceSettings />
         <RegionalSettings {me} />
         <NotificationSettings />
-        <DeviceSettings {me} />
+        <DeviceSettings />
         <FollowSettings {me} onRequests={(n) => (requestCount = n)} />
         <BlockedSettings />
         <AccountSettings {me} />

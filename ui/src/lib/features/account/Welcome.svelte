@@ -1,10 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import {
-    devicePasskeysAvailable,
-    inNativeApp,
-    signInWithPasskey,
-  } from '#lib/services/account.ts';
+  import { devicePasskeysAvailable, signInWithPasskey } from '#lib/services/account.ts';
+  import { wasRemoved } from '#lib/services/devices.ts';
   import { explain } from '#lib/services/errors.ts';
 
   import { resolve } from '$app/paths';
@@ -23,6 +20,7 @@
   let busy = $state(false);
   let error = $state<string>();
   let passkeys = $state(false);
+  const removed = wasRemoved();
 
   const modes = [
     {
@@ -63,6 +61,11 @@
       <p>{t('Organise useful work with the people around you.')}</p>
     </header>
 
+    {#if removed}
+      <p class="status-note" role="alert">
+        {t('This device was removed from your account, so it was signed out.')}
+      </p>
+    {/if}
     <section class="panel">
       <div class="choice-row" role="tablist" aria-label={t('Account mode')}>
         {#each modes as option (option.value)}
@@ -89,14 +92,12 @@
           </div>
         {/if}
         {#if error}<p class="status-note">{error}</p>{/if}
-        {#if !inNativeApp()}
-          <!-- ADR 0145: sign in by scanning from a device that is already signed in. -->
-          <div class="button-row">
-            <a class="button-secondary" href={resolve('/link-device')}>
-              {t('Link with a signed-in device')}
-            </a>
-          </div>
-        {/if}
+        <!-- ADR 0145: sign in by scanning from a device that is already signed in. -->
+        <div class="button-row">
+          <a class="button-secondary" href={resolve('/link-device')}>
+            {t('Use a device that is signed in')}
+          </a>
+        </div>
         <PhraseSignIn />
       {/if}
     </section>

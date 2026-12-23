@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::query;
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 use sp_follow::Facts;
@@ -22,7 +23,7 @@ pub struct Edge {
 /// Live links of `link_type` from `base`. `Followers` links are written by the follower, so
 /// they always come from the network; the other kinds are written by `base` itself.
 pub fn edges(base: &AgentPubKey, link_type: LinkTypes) -> ExternResult<Vec<Edge>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if base == &me && !matches!(link_type, LinkTypes::Followers) {
         return own_edges(link_type);
     }
@@ -69,7 +70,7 @@ pub fn own_edges(link_type: LinkTypes) -> ExternResult<Vec<Edge>> {
                     other: other.clone().into_agent_pub_key()?,
                     at: migrate_origin::time(r).as_micros(),
                     hash: r.action_address().clone(),
-                    tag: c.tag.0.clone(),
+                    tag: acting::own_tag(&c.tag).to_vec(),
                 })
             }
             _ => None,

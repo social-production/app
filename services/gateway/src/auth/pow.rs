@@ -38,21 +38,27 @@ impl Pow {
 
     pub fn issue(&self) -> Challenge {
         let issued = now();
+        // Two people asking in the same second must not get one single-use challenge.
+        let mut salt = [0_u8; 8];
+        rand::thread_rng().fill_bytes(&mut salt);
+        let salt = crate::hex::encode(&salt);
         Challenge {
-            challenge: format!("{issued}.{}", self.mac(issued)),
+            challenge: format!("{issued}.{salt}.{}", self.mac(issued, &salt)),
             bits: self.bits,
         }
     }
 
     /// True once per valid, fresh, solved challenge.
     pub fn verify(&self, challenge: &str, nonce: &str) -> bool {
-        let Some((issued, mac)) = challenge.split_once('.') else {
+        let mut parts = challenge.splitn(3, '.');
+        let (Some(issued), Some(salt), Some(mac)) = (parts.next(), parts.next(), parts.next())
+        else {
             return false;
         };
         let Ok(issued) = issued.parse::<u64>() else {
             return false;
         };
-        if mac != self.mac(issued) || now().saturating_sub(issued) > MAX_AGE_SECS {
+        if mac != self.mac(issued, salt) || now().saturating_sub(issued) > MAX_AGE_SECS {
             return false;
         }
         if leading_zero_bits(&Sha256::digest(format!("{challenge}:{nonce}"))) < self.bits {
@@ -70,10 +76,11 @@ impl Pow {
         used.insert(challenge.to_string())
     }
 
-    fn mac(&self, issued: u64) -> String {
+    fn mac(&self, issued: u64, salt: &str) -> String {
         let digest = Sha256::new()
             .chain_update(self.key)
             .chain_update(issued.to_be_bytes())
+            .chain_update(salt)
             .finalize();
         crate::hex::encode(&digest[..16])
     }
@@ -116,5 +123,11 @@ mod tests {
             "challenges are single-use"
         );
         assert!(!pow.verify("1.forged", &nonce));
+        assert!(!pow.verify("1.salt.forged", &nonce));
+        assert_ne!(
+            pow.issue().challenge,
+            pow.issue().challenge,
+            "two people at once"
+        );
     }
 }

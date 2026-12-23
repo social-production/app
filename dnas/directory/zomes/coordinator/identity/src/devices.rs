@@ -1,6 +1,7 @@
 //! Device pairing: each of the two agents writes its own `DeviceLink`; a pairing is
 //! confirmed once both halves exist.
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use identity_integrity::{DeviceLink, EntryTypes, LinkTypes};
 
@@ -16,7 +17,7 @@ pub fn link(link: DeviceLink) -> ExternResult<ActionHash> {
     } else {
         return Err(guest_error("You can only pair your own device."));
     };
-    let hash = create_entry(&EntryTypes::DeviceLink(link))?;
+    let hash = create_entry(EntryTypes::DeviceLink(link))?;
     create_link(me, hash.clone(), LinkTypes::AgentToDeviceLinks, ())?;
     create_link(other, hash.clone(), LinkTypes::AgentToDeviceLinks, ())?;
     Ok(hash)

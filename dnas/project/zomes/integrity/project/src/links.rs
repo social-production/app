@@ -21,7 +21,7 @@ pub fn validate_create(
         LinkTypes::Signals if crate::organized()? => {
             invalid("organizer-controlled events don't use signals")
         }
-        LinkTypes::Signals if target_is_author => match action.tag.0.as_slice() {
+        LinkTypes::Signals if target_is_author => match pass_proof::own_tag(&action.tag) {
             [DEMAND | OPPOSE] => Ok(ValidateCallbackResult::Valid),
             _ => invalid("a signal is demand or opposition"),
         },
@@ -99,7 +99,7 @@ fn validate_lineage(action: &TypedAction<CreateLinkData>) -> ExternResult<Valida
     if !is_space(&action.base_address)? || action.base_address != action.target_address {
         return invalid("a lineage link sits on its own space");
     }
-    match action.tag.0.as_slice() {
+    match pass_proof::own_tag(&action.tag) {
         [0 | 1, id @ ..] if !id.is_empty() && id.len() <= 200 => Ok(ValidateCallbackResult::Valid),
         _ => invalid("a lineage link says which way and names the other project"),
     }

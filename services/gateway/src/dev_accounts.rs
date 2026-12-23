@@ -1,6 +1,6 @@
 //! Local seeds only: accounts made at start from known seeds, so browser tests can log the dev
-//! founders in on a fresh seed. Since ADR 0128 a log-in only restores, and a phrase nobody
-//! has used has no history to restore, so `signInFounders` had nothing to log in to.
+//! founders in on a fresh seed: a log-in never makes an account (ADR 0128), so `signInFounders`
+//! would have nothing to log in to.
 //!
 //! Off unless `SP_DEV_ACCOUNTS` lists the seeds (comma-separated hex, 32 bytes each);
 //! `scripts/dev-seed.sh` sets it from `tests/e2e/fixtures/dev-founders.json`. The Railway seed
@@ -21,12 +21,12 @@ pub async fn create(node: &Node, store: &Store, happ: &std::path::Path) -> anyho
     };
     for hex in list.split(',').map(str::trim).filter(|s| !s.is_empty()) {
         let seed = decode(hex)?;
-        let agent = node.import_seed(&seed).await?;
+        let agent = account::key_of(&seed)?;
         let key = AgentPubKeyB64::from(agent.clone()).to_string();
         if store.person_exists(&key).await? {
             continue;
         }
-        Box::pin(node.ensure_hosted(&agent, happ, false)).await?;
+        Box::pin(node.ensure_hosted(&agent, happ, Some(&crate::node::Start::Words(seed)))).await?;
         store.upsert_person(&key).await?;
         tracing::info!(agent = %key, "dev account created ({VAR})");
     }

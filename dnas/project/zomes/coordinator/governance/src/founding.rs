@@ -10,7 +10,7 @@ use crate::calls;
 
 /// Whether `kind`, filed now by this agent, is the Network software's founding plan.
 pub fn filing(kind: &ProposalKind) -> ExternResult<bool> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     is_founding_plan(kind, &me, sys_time()?)
 }
 

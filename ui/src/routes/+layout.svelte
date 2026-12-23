@@ -11,6 +11,7 @@
   import PhotoCropHost from '#lib/features/shell/PhotoCropHost.svelte';
   import ShareHost from '#lib/features/shell/ShareHost.svelte';
   import { refreshOnReturn } from '#lib/features/shell/refreshOnReturn.ts';
+  import { settleOnce } from '#lib/features/shell/settleDevice.ts';
   import { followViewportTop } from '#lib/features/shell/viewportTop.ts';
   import { warmRoutes } from '#lib/features/shell/warmRoutes.ts';
 
@@ -24,6 +25,8 @@
   $effect(() => refreshOnReturn(() => round++));
   // iPhone: keeps a chat's top tabs in sight while the keyboard slides the page.
   $effect(() => followViewportTop());
+  // This device among your others: its name in the list, or signing out if it was removed.
+  $effect(() => settleOnce());
   // A tap on a feed card waits only for data: the common pages' code loads while idle.
   $effect(() => warmRoutes());
 </script>

@@ -2,6 +2,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::query;
 use hdk::prelude::*;
 use project_integrity::{Challenge, LinkTypes, Outcome, Proposal, Rating, UnitEntryTypes, Vote};
 

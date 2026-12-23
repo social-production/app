@@ -37,7 +37,7 @@ mod value;
 
 use hdi::prelude::*;
 
-pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
+pub use activity::{Activity, ActivityRole, RoleSuggestion, Safety, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
 pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
@@ -87,6 +87,9 @@ pub struct Charter {
     /// passed edits, so `None` when founded; on the Platform `None` pins the Network software.
     #[serde(default)]
     pub pins: Option<Vec<ActionHash>>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The tag byte of a `Signals` link.
@@ -120,6 +123,8 @@ pub enum EntryTypes {
     Receipt(Receipt),
     HandOver(HandOver),
 }
+
+pass_proof::cites!(EntryTypes: Charter, Proposal, Vote, Outcome, Rating, Challenge, Value, Importance, Activity, RoleSuggestion, SuggestionDecline, ActivityRating, ActivityCompletion, Organizer, AvailabilityRule, Invite, Asset, Fund, Donation, Receipt, HandOver);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -241,9 +246,8 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type,
             ..
         }) => {
-            let added = must_get_action(action.link_add_address.clone())?;
             let removal = migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?;
-            if migrate_proof::action_author(added.action())? != removal.author {
+            if !migrate_proof::removes_own_link(&action)? {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
                 activity::validate_leave(&original_action.base_address, removal.time)

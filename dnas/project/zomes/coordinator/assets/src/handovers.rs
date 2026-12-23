@@ -2,6 +2,7 @@
 //! mirrored half's signatures are linked from the requesting half too, so both sides read the
 //! whole story: sent, received, returned, by whom and when, with notes and photos.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{AssetMotion, HandOver, HandOverSide, LinkTypes, Proposal, ProposalKind};
 

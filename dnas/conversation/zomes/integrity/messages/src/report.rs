@@ -3,10 +3,6 @@
 //! reader replays what the votes decide (`sp_moderation::replay` with web's 1:1 path), so
 //! nothing here counts votes. Both entries cite the writer's invitation, so validators
 //! check membership without lookups beyond the cited records.
-//!
-//! Also here: `Declined`, a private note in the inbox that you declined an invitation to a
-//! private event or community (ADR 0061), so the invite stays hidden on every device that
-//! runs your inbox cell.
 
 use hdi::prelude::*;
 use sp_moderation::check_report;
@@ -23,6 +19,9 @@ pub struct Report {
     pub description: String,
     /// The reporter's invitation; `None` for the chat's creator.
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[hdk_entry_helper]
@@ -32,13 +31,9 @@ pub struct ReportVote {
     pub yes: bool,
     /// The voter's invitation; `None` for the chat's creator.
     pub invite: Option<ActionHash>,
-}
-
-/// Private, inbox only: the seed of an invitation you declined.
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Declined {
-    pub seed: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A known reason and some text, by a member, about someone else's message.

@@ -13,7 +13,7 @@
   /**
    * `/link-device` (ADR 0145, approved mockup 2026-12-09). Signed out, this device shows a
    * code to be linked; signed in, it scans or takes a code (a QR opened by the phone's own
-   * camera lands here with `?code=`) and confirms, or shows its own code (`?mine=1`).
+   * camera lands here with `?code=`) and confirms.
    */
   const status = $derived(connection.current.status);
   const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
@@ -23,7 +23,7 @@
 <div class="link-device">
   {#if status === 'connected'}
     {#key code}
-      <LinkApprove {me} initial={code} showMine={page.url.searchParams.has('mine')} />
+      <LinkApprove {me} initial={code} />
     {/key}
   {:else if status === 'signed-out'}
     {#if code}

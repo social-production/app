@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { deviceName } from '#lib/domain/linkCode.ts';
+  import { ownName } from '#lib/domain/devices.ts';
   import { t } from '#lib/i18n/index.ts';
+  import { thisKind } from '#lib/services/devices.ts';
   import { explain } from '#lib/services/errors.ts';
   import { collectLink, waitForLink, type LinkWait } from '#lib/services/linking.ts';
 
@@ -10,7 +11,7 @@
   import LinkCodeCard from './LinkCodeCard.svelte';
 
   /**
-   * A signed-out browser asks to be linked (approved mockup, 2026-12-09, flow A): it shows a
+   * A signed-out browser or app asks to be added (approved mockup, 2026-12-09, flow A): it shows a
    * QR code and three words, and signs in once a signed-in device scans or types them and
    * confirms.
    */
@@ -24,7 +25,7 @@
     error = '';
     wait = null;
     try {
-      wait = await waitForLink(deviceName(navigator.userAgent));
+      wait = await waitForLink(ownName(thisKind(), navigator.userAgent));
       since = Date.now();
     } catch (e) {
       error = explain(e);
@@ -66,10 +67,10 @@
 </script>
 
 <section class="link-panel">
-  <h2>{t('Link with a signed-in device')}</h2>
+  <h2>{t('Add this device to your account')}</h2>
   <ol class="link-steps">
     <li>{t('On your phone or computer that is signed in, open Settings › Devices.')}</li>
-    <li>{t('Tap Link a device, then scan this code or type the three words.')}</li>
+    <li>{t('Tap Add a device, then scan this code or type the three words.')}</li>
     <li>{t('Confirm there, and this device signs in.')}</li>
   </ol>
   {#if wait && !expired}

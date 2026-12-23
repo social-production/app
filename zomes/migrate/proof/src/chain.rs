@@ -2,7 +2,10 @@
 
 use hdi::prelude::*;
 
-use crate::{origin_by, proof_at, record_origin, Content, Header, Lookup, Origin, ENTRY_INDEX};
+use crate::{
+    origin_by, record_origin, removal_origin, Content, Header, Kind, Lookup, Origin, ENTRY_INDEX,
+    MUST,
+};
 
 /// Each action of an agent-activity list (oldest first) with the time to judge it at, leaving
 /// out the migration proofs themselves. Only an action right after a proof is fetched again.
@@ -30,7 +33,7 @@ pub fn activity_times(activity: &[AgentActivity]) -> ExternResult<Vec<(Action, T
         let at = if after_proof {
             let origin = record_origin(&must_get_valid_record(signed.as_hash().clone())?)?;
             // A carried copy is someone else's record (ADR 0146): not this chain's own.
-            if origin.author != *action.author() {
+            if origin.carried {
                 after_proof = false;
                 continue;
             }
@@ -50,7 +53,8 @@ pub fn action_time(action: &Action) -> ExternResult<Timestamp> {
     Ok(action_origin(action)?.time)
 }
 
-/// The author of a fetched action without its entry (see [`action_time`]).
+/// The author of a fetched link or delete (see [`action_time`]). For an entry use [`author_of`]:
+/// without the entry this is only the key that wrote it, not the person (ADR 0175).
 pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
     Ok(action_origin(action)?.author)
 }
@@ -58,7 +62,7 @@ pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
 /// The author and time of a fetched action without its entry: a link or a delete. Creates and
 /// updates need their entry, so they keep their own here.
 pub fn action_origin(action: &Action) -> ExternResult<Origin> {
-    action_origin_by(action, &proof_at)
+    action_origin_by(action, MUST)
 }
 
 /// [`action_origin`], finding the proof with `find` (see [`origin_by`]).
@@ -66,6 +70,7 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
     let own = Origin {
         author: action.author().clone(),
         time: action.timestamp(),
+        carried: false,
     };
     let Some(header) = Header::of(action) else {
         return Ok(own);
@@ -83,4 +88,34 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
 /// original author's, ADR 0146).
 pub fn author_of(hash: &ActionHash) -> ExternResult<AgentPubKey> {
     Ok(record_origin(&must_get_valid_record(hash.clone())?)?.author)
+}
+
+/// Whether a delete is of the deleter's own entry: made by this same key, or by another of
+/// their devices (ADR 0175). Carrying someone's copy here doesn't make it the carrier's.
+pub fn removes_own_entry(action: &TypedAction<DeleteData>) -> ExternResult<bool> {
+    let record = must_get_valid_record(action.deletes_address.clone())?;
+    let writer = record.action().author() == action.author();
+    removes_own(action, Kind::Delete, writer, &record_origin(&record)?)
+}
+
+/// [`removes_own_entry`], for a link.
+pub fn removes_own_link(action: &TypedAction<DeleteLinkData>) -> ExternResult<bool> {
+    let added = must_get_action(action.link_add_address.clone())?;
+    let writer = added.action().author() == action.author();
+    removes_own(
+        action,
+        Kind::DeleteLink,
+        writer,
+        &action_origin(added.action())?,
+    )
+}
+
+fn removes_own<D>(
+    action: &TypedAction<D>,
+    kind: Kind,
+    writer: bool,
+    removed: &Origin,
+) -> ExternResult<bool> {
+    let by = removal_origin(action, kind)?;
+    Ok(by.author == removed.author || (writer && !by.carried && !removed.carried))
 }

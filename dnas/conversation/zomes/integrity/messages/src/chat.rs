@@ -10,9 +10,7 @@ use crate::service::{validate_request, validate_status};
 use sp_core::conversation::{check_title, ChatKind, INBOX_TAG_MAX};
 
 use crate::rights::{manages, member, message_author};
-use crate::{
-    invalid, network, Edit, EntryTypes, Leave, LinkTypes, Message, Network, UnitEntryTypes,
-};
+use crate::{network, Edit, EntryTypes, Leave, LinkTypes, Message, Network, UnitEntryTypes};
 
 /// The chat's creator and kind, or why this write doesn't belong in the inbox.
 fn chat() -> ExternResult<Result<(AgentPubKey, ChatKind), String>> {
@@ -26,10 +24,6 @@ pub fn validate_entry(
     entry: &EntryTypes,
     author: &AgentPubKey,
 ) -> ExternResult<ValidateCallbackResult> {
-    // The author's own commit of a private entry is validated with the entry in hand.
-    if let EntryTypes::Declined(d) = entry {
-        return validate_declined(&d.seed);
-    }
     let (creator, kind) = match chat()? {
         Ok(chat) => chat,
         Err(reason) => return invalid(&reason),
@@ -83,8 +77,6 @@ pub fn validate_entry(
         | EntryTypes::ReportVote(_)
         | EntryTypes::ServiceRequest(_)
         | EntryTypes::RequestStatus(_) => validate_cited(entry, author, &creator),
-        EntryTypes::ReadMark(_) | EntryTypes::Prefs(_) => validate_private(),
-        EntryTypes::Declined(_) => invalid("declines are checked above"),
     }
 }
 
@@ -118,13 +110,6 @@ fn validate_admin(
     }
 }
 
-fn validate_declined(seed: &str) -> ExternResult<ValidateCallbackResult> {
-    if seed.len() > INBOX_TAG_MAX {
-        return invalid("an invitation's seed is too long");
-    }
-    validate_private_of(UnitEntryTypes::Declined)
-}
-
 /// Reports (ADR 0075) and service requests (ADR 0076): each checks what it cites.
 fn validate_cited(
     entry: &EntryTypes,
@@ -145,23 +130,6 @@ fn allow(ok: bool, reason: &str) -> ExternResult<ValidateCallbackResult> {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid(reason)
-    }
-}
-
-/// Read marks and list settings stay on their author's chain; they only have to be in a chat.
-pub fn validate_private() -> ExternResult<ValidateCallbackResult> {
-    match chat()? {
-        Ok(_) => Ok(ValidateCallbackResult::Valid),
-        Err(reason) => invalid(&reason),
-    }
-}
-
-/// A private entry: declines live in the inbox (ADR 0061), the rest in a chat.
-pub fn validate_private_of(unit: UnitEntryTypes) -> ExternResult<ValidateCallbackResult> {
-    match (unit, network()?) {
-        (UnitEntryTypes::Declined, Network::Inbox) => Ok(ValidateCallbackResult::Valid),
-        (UnitEntryTypes::Declined, Network::Chat(..)) => invalid("declines live in the inbox"),
-        _ => validate_private(),
     }
 }
 
@@ -266,7 +234,7 @@ fn validate_inbox(action: &TypedAction<CreateLinkData>) -> ExternResult<Validate
     if from != Some(migrate_proof::link_origin(action)?.author) {
         return invalid("an invitation points at its sender");
     }
-    if action.tag.0.len() > INBOX_TAG_MAX {
+    if pass_proof::own_tag(&action.tag).len() > INBOX_TAG_MAX {
         return invalid("an invitation is too large");
     }
     Ok(ValidateCallbackResult::Valid)
@@ -280,4 +248,8 @@ pub fn is_type(action: &Action, unit: UnitEntryTypes) -> ExternResult<bool> {
         (ActionType::Create, Some(EntryType::App(def)))
             if def.zome_index == scoped.zome_index && def.entry_index == scoped.zome_type
     ))
+}
+
+pub fn invalid(reason: &str) -> ExternResult<ValidateCallbackResult> {
+    Ok(ValidateCallbackResult::Invalid(reason.to_string()))
 }

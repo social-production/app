@@ -7,6 +7,7 @@
 
 use std::cell::RefCell;
 
+use acting::{create_link, query};
 use hdk::prelude::*;
 use holo_hash::{ActionHashB64, AgentPubKeyB64};
 use project_integrity::{creator, space_creator, LinkTypes, UnitEntryTypes, SPACE_SEED_WORD};

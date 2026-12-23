@@ -7,6 +7,8 @@
     type ActivityStepType,
   } from '#lib/domain/activityForm.ts';
 
+  import { safetyLine } from '#lib/domain/safety.ts';
+
   /** Step 4 (Activity creation mockup §4): each answer with Edit, like plans, and the
    * optional note for people coming. */
   interface Props {
@@ -52,6 +54,7 @@
   {@render row(t('Where'), placeSummary(form) || '—', 'where')}
   {#if stageLabel}{@render row(t('Part of'), stageLabel, 'where')}{/if}
   {@render row(t('Who'), who, 'who')}
+  {#if form.safety}{@render row(t('Safety steps'), safetyLine(form.safety), 'who')}{/if}
 </div>
 <label class="activity-field">
   <span>{t('Note for people coming (optional)')}</span>

@@ -4,6 +4,7 @@
 //! each wins. No integrity change: the messages, their parts and the links are the chat's own
 //! (ADR 0056).
 
+use acting::{create_entry, create_link, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 
@@ -42,7 +43,7 @@ fn founder(space: &ActionHash) -> ExternResult<Option<AgentPubKey>> {
 }
 
 fn check_founder(space: &ActionHash) -> ExternResult<()> {
-    if founder(space)? != Some(agent_info()?.agent_initial_pubkey) {
+    if founder(space)? != Some(acting::me()?) {
         return Err(guest("Only its author can change this."));
     }
     Ok(())
@@ -64,6 +65,7 @@ fn write(
 ) -> ExternResult<ActionHash> {
     let earlier = own::tagged(|t| t == tag)?;
     let message = ChatMessage {
+        pass: None,
         space: space.clone(),
         body,
         reply_to: None,
@@ -125,7 +127,7 @@ fn newest(
     founder: &AgentPubKey,
     tag: &[u8],
 ) -> ExternResult<Option<(ChatMessage, Timestamp)>> {
-    let ids: Vec<ActionHash> = if *founder == agent_info()?.agent_initial_pubkey {
+    let ids: Vec<ActionHash> = if *founder == acting::me()? {
         own::tagged(|t| t == tag)?
             .into_iter()
             .rev()

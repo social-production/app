@@ -2,6 +2,7 @@
 //! purchasers opens a project of type "asset-management" and links its directory listing from
 //! the body. Two purchasers may race; every reader takes the earliest link by someone who was a purchaser.
 
+use acting::create_link;
 use hdk::prelude::*;
 use holding_integrity::LinkTypes;
 
@@ -32,7 +33,7 @@ pub fn open(input: OpenProjectInput) -> ExternResult<ActionHash> {
     let Some(view) = read::one(&input.body)? else {
         return Err(guest_error("That holding body isn't listed (yet)."));
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if !view.purchasers.contains(&me) {
         return Err(guest_error("Only the body's purchasers open its project."));
     }

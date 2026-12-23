@@ -2,7 +2,8 @@
 
 use std::collections::BTreeSet;
 
-use discussion_integrity::{ChatMessage, LinkTypes, ReadMark, UnitEntryTypes};
+use acting::query;
+use discussion_integrity::{ChatMessage, LinkTypes, UnitEntryTypes};
 use hdk::prelude::*;
 
 use crate::anchor;
@@ -50,20 +51,17 @@ pub fn spaces() -> ExternResult<Vec<ActionHash>> {
     Ok(out)
 }
 
+/// The kind of note that says how far a space's chat is read (`acting::keep`).
+pub const READ: &str = "read";
+
 /// How far the caller has read this space's chat.
 pub fn read_at() -> ExternResult<Option<Timestamp>> {
     let space = anchor()?;
-    let marks = query(
-        ChainQueryFilter::new()
-            .entry_type(EntryType::App(UnitEntryTypes::ReadMark.try_into()?))
-            .include_entries(true),
-    )?;
+    let marks: Vec<(Timestamp, ActionHash, Timestamp)> = acting::kept(READ)?;
     Ok(marks
-        .iter()
-        .filter_map(|r| r.entry().to_app_option::<ReadMark>().ok().flatten())
-        .filter(|m| m.space == space)
-        .map(|m| m.at)
-        .max())
+        .into_iter()
+        .find(|(_, s, _)| *s == space)
+        .map(|(_, _, at)| at))
 }
 
 /// The caller's messages it has deleted.
@@ -119,13 +117,13 @@ pub fn tagged(wanted: impl Fn(&[u8]) -> bool) -> ExternResult<Vec<OwnLink>> {
                 if c.zome_index == scoped.zome_index
                     && c.link_type == scoped.zome_type
                     && c.base_address == space
-                    && wanted(&c.tag.0)
+                    && wanted(acting::own_tag(&c.tag))
                     && !removed.contains(r.action_address()) =>
             {
                 Some(OwnLink {
                     link: r.action_address().clone(),
                     target: c.target_address.clone().into_action_hash()?,
-                    tag: c.tag.0.clone(),
+                    tag: acting::own_tag(&c.tag).to_vec(),
                 })
             }
             _ => None,
@@ -158,7 +156,7 @@ pub fn not_comments() -> ExternResult<BTreeSet<ActionHash>> {
                 if c.zome_index == scoped.zome_index
                     && c.link_type == scoped.zome_type
                     && c.base_address == space
-                    && !c.tag.0.is_empty() =>
+                    && !acting::own_tag(&c.tag).is_empty() =>
             {
                 c.target_address.clone().into_action_hash()
             }

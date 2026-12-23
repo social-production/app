@@ -37,7 +37,7 @@ pub fn validate_create_link(
     if target.as_ref() != me {
         return invalid("moderator, active and deactivation links are written as yourself");
     }
-    let tag = action.tag.0.as_slice();
+    let tag = pass_proof::own_tag(&action.tag);
     match link_type {
         LinkTypes::BoardCandidacy if action.base_address != board_path()? => {
             invalid("candidacies hang from the board path")
@@ -62,11 +62,11 @@ fn validate_active(action: &TypedAction<CreateLinkData>) -> ExternResult<Validat
     let origin = migrate_proof::link_origin(action)?;
     let at = origin.time.as_micros();
     let path = AnyLinkableHash::from(active_path(sp_active::day_of(at)).path_entry_hash()?);
-    if action.base_address != path || !action.tag.0.is_empty() {
+    if action.base_address != path || !pass_proof::own_tag(&action.tag).is_empty() {
         return invalid("an active link is from its own day's path, with no tag");
     }
     // A carried link was held to the hourly limit on its author's old chain (ADR 0146).
-    if &origin.author != action.author() {
+    if origin.carried {
         return valid();
     }
     let since = Timestamp::from_micros(at - sp_active::RECORD_GAP_US);

@@ -11,13 +11,7 @@
   import { profileHidden } from '#lib/domain/privacy.ts';
   import { VOUCHES_FOR_FULL, type Person, type Standing } from '#lib/domain/people.ts';
   import { explain } from '#lib/services/errors.ts';
-  import {
-    claimFullStanding,
-    getPerson,
-    getProfileOnly,
-    pairingOf,
-    vouchFor,
-  } from '#lib/services/people.ts';
+  import { claimFullStanding, getPerson, getProfileOnly, vouchFor } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import ProfileBlockSheet from './ProfileBlockSheet.svelte';
@@ -41,7 +35,6 @@
   let person = $state<Person>();
   const PENDING: Standing = { level: 'Full', founder: false, vouchers: [], deactivated: false };
   let me = $state<Person>();
-  let devices = $state(1);
   let busy = $state(false);
   let error = $state<string>();
 
@@ -75,15 +68,12 @@
       })
       .catch(() => undefined);
     try {
-      const [p, pairing, mine] = await Promise.all([
+      const [p, mine] = await Promise.all([
         getPerson(agent),
-        // Guests can't read devices (holo/guest.ts allowlist); the hero then shows one.
-        pairingOf(agent).catch(() => ({ primary: null, devices: [] })),
         myAgent ? getPerson(myAgent) : Promise.resolve(undefined),
       ]);
       person = p;
       me = mine;
-      devices = 1 + pairing.devices.length;
       await trust.load(p);
     } catch (e) {
       error = explain(e);
@@ -131,7 +121,6 @@
       {@const shown = person}
       <ProfileHero
         person={shown}
-        {devices}
         cover={editor.cover}
         onCoverFile={own
           ? (file) => void placed(file, 'wide', (f) => editor.pickCover(f))

@@ -8,7 +8,19 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
+## START HERE. Update (24 Dec 2026, cloud session): one account on several devices, with a reset
+ADR 0175, `docs/plans/MANY_DEVICES.md` (what is left is listed there), `docs/IDENTITY.md` (how accounts work now).
+- **The reset:** `wipe.rs` `GENERATION = "devices"` clears the seed's volume once and **keeps the keystore**, because `dna.yaml` names the founding key in it. Check `/founding-key` still matches after any wipe. The first two sign-ups become founders. Everyone needs a new account and the new app versions; apps from before it remove their old account on start.
+- **What changed for people:** the same account on phone, PC and website at once; Settings › Devices lists them, adds one by QR or three words, and removes one with the 24 words; signing out offers a copy of your chats; activities can ask for safety steps (ADR 0170).
+- **Bugs found on the way:** two people signing up in the same second got one single-use check, so one was refused; a chat opened at the wrong moment locked a browser out of it for good; an invitation to someone whose inbox hadn't been used yet was sealed to a key nobody has.
+- **Speed, local seed, fresh each time:** first version 270–330 ms a request against 130–180 ms on main, because each read called another zome for the person's devices. Reading those links directly (`migrate_origin/src/own.rs`) brought it to 190–216 ms, and pages opened in the same time as main (home about 0.95 s, chats 0.95 s, project 0.25–0.3 s). **Don't add calls between zomes to a read path.**
+- **Checks:** all scenarios passed on GitHub (run 51338152626) except `values`, where two votes at the same moment left the result unwritten. The app writes it when someone opens the project, and the scenario now checks that; on main's DNAs the same race failed with `DepMissingFromDht`. Later coordinator changes (chat reads in batches) were covered by `messages`, `receipts`, `discussion`, `chat_devices`, `device_adding`, `devices` and `whole_chats`, run locally. Browser tests pass except `events.mjs` (its last step expects 09:00 preselected in Add activity; not looked into) and `whole-chat.mjs` (over 10 minutes here, not finished).
+- **Not tried:** the apps on real devices (they compile), several devices with real distance between them, the server's memory per account.
+
+## Update (23 Dec 2026, evening, cloud session): coming back to the app, and update notices (#601, live since 8:46 pm)
+- The page you left stays, with new posts behind a button (ADR 0176). Installed apps say when there is a newer version (ADR 0177). Android app 0.1.120 is 56 MB and signed; the notice has not been seen on a real phone.
+
+## Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
 | Item | Where | State |

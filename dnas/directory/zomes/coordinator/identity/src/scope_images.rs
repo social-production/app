@@ -1,6 +1,7 @@
 //! Pictures and covers for channels and communities (ADR 0109). An image is its own record,
 //! content-addressed: the scope's charter, its passed edits and its listing name it by hash.
 
+use acting::create_entry;
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, ScopeImage};
 
@@ -9,7 +10,7 @@ use identity_integrity::{EntryTypes, ScopeImage};
 pub fn put_scope_image(image: ScopeImage) -> ExternResult<EntryHash> {
     let hash = hash_entry(&image)?;
     if get(hash.clone(), GetOptions::local())?.is_none() {
-        create_entry(&EntryTypes::ScopeImage(image))?;
+        create_entry(EntryTypes::ScopeImage(image))?;
     }
     Ok(hash)
 }

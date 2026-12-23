@@ -24,6 +24,9 @@ pub struct ChatMessage {
     /// Photos and files (web's `message_attachments`); the body may then be empty.
     #[serde(default)]
     pub attachments: Vec<Attachment>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// One photo or file: its description and the chunks holding its bytes, in order.
@@ -43,14 +46,9 @@ pub struct Attachment {
 pub struct Chunk {
     #[serde(with = "serde_bytes")]
     pub bytes: Vec<u8>,
-}
-
-/// How far the author has read this project's chat (private: only they see it).
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct ReadMark {
-    pub space: ActionHash,
-    pub at: Timestamp,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -60,10 +58,10 @@ pub struct ReadMark {
 pub enum EntryTypes {
     ChatMessage(ChatMessage),
     Chunk(Chunk),
-    #[entry_type(visibility = "private")]
-    ReadMark(ReadMark),
     Report(Report),
 }
+
+pass_proof::cites!(EntryTypes: ChatMessage, Chunk, Report);
 
 pub use report::Report;
 
@@ -101,7 +99,6 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 Ok(()) => Ok(ValidateCallbackResult::Valid),
                 Err(reason) => invalid(&reason),
             },
-            EntryTypes::ReadMark(_) => Ok(ValidateCallbackResult::Valid),
             EntryTypes::Report(r) => {
                 let author =
                     migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?.author;
@@ -116,9 +113,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             let original = must_get_action(action.deletes_address.clone())?;
             if is_type(original.action(), UnitEntryTypes::Report)? {
                 invalid("reports are never taken back")
-            } else if migrate_proof::author_of(&action.deletes_address)?
-                == migrate_proof::removal_origin(&action, migrate_proof::Kind::Delete)?.author
-            {
+            } else if migrate_proof::removes_own_entry(&action)? {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only a message's author can delete it")
@@ -129,19 +124,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             validate_create_link(link_type, &action)
         }
         FlatOp::Link(OpLink::DeleteLink {
-            original_action,
-            action,
-            link_type,
-            ..
+            action, link_type, ..
         }) => {
             if matches!(link_type, LinkTypes::Reports | LinkTypes::ReportVotes) {
                 invalid("reports and their votes are never taken back")
-            } else if migrate_proof::action_author(
-                must_get_action(action.link_add_address.clone())?.action(),
-            )? == migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?
-                .author
-            {
-                let _ = original_action;
+            } else if migrate_proof::removes_own_link(&action)? {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only the link's author can remove it")
@@ -201,7 +188,7 @@ fn validate_vote(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateC
     if action.target_address.clone().into_agent_pub_key().as_ref() != Some(&author) {
         return invalid("people vote as themselves");
     }
-    if !sp_discussion::is_vote_tag(&action.tag.0) {
+    if !sp_discussion::is_vote_tag(pass_proof::own_tag(&action.tag)) {
         return invalid("a vote is up or down");
     }
     let Some(base) = action.base_address.clone().into_action_hash() else {

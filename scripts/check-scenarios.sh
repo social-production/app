@@ -18,12 +18,13 @@ shards=${2:-1}
 # way every night from 26 Nov, when `invites`, 78 minutes, was still counted as a new file).
 declare -A minutes=(
   [invites]=89 [private_events]=86 [governance]=60 [scope_pictures]=46 [bookings]=43
-  [service_requests]=43 [activities]=37 [whole_chats]=30 [reports]=37 [health]=35 [plans]=34 [scopes]=33
+  [service_requests]=43 [activities]=37 [activity_safety]=20 [whole_chats]=30 [reports]=37 [health]=35 [plans]=34 [scopes]=33
   [discussion]=28 [collective_bookings]=27 [challenges]=26 [identity]=25 [projects]=25
   [software_platform]=25 [events]=23 [threads]=22 [board]=20 [help_requests]=20 [chat_reports]=19
   [groups]=18 [software]=18 [values]=18 [convert]=17 [follows]=17 [reverts]=17 [proposals]=16
   [links]=15 [messages]=14 [bot_reviews]=13 [places]=13 [group_managers]=12 [index_relay]=12
   [notices]=10 [attachments]=7 [seedless]=7 [calls]=6 [collective_requests]=6 [feedback]=6 [restore]=6
+  [devices]=15 [chat_devices]=15 [device_adding]=6
   [feedback_comments]=6 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15

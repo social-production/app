@@ -49,6 +49,9 @@ pub struct Asset {
     /// Directory `ScopeImage` hashes.
     pub photos: Vec<EntryHash>,
     pub source: Source,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate(

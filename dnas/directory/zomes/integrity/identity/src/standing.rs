@@ -17,7 +17,7 @@ pub fn validate_create(
             check_vouch_evidence(&origin.author, &facts, at)
         }
         // A carried grant's activity is on its author's old chain, judged there (ADR 0146).
-        Evidence::SteadyActivity if &origin.author != action.author() => Ok(()),
+        Evidence::SteadyActivity if origin.carried => Ok(()),
         Evidence::SteadyActivity => {
             let (start, times) = own_chain_times(action, at)?;
             check_steady_activity(start, &times, at)

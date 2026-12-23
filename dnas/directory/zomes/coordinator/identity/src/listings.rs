@@ -1,5 +1,6 @@
 //! Project listings: the directory's index of projects (each project lives in its own clone).
 
+use acting::{create_entry, create_link, delete_link, update_entry};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, LinkTypes, ProjectListing, UnitEntryTypes};
 use sp_governance::projects::{
@@ -51,11 +52,11 @@ pub fn create(input: ListingInput) -> ExternResult<ActionHash> {
         let earlier = own_entry_times(UnitEntryTypes::ProjectListing)?;
         check_new_member_project_cap(&earlier, sys_time()?.as_micros()).map_err(guest_error)?;
     }
-    let hash = create_entry(&EntryTypes::ProjectListing(to_listing(
+    let hash = create_entry(EntryTypes::ProjectListing(to_listing(
         input,
         creator_standing,
     )))?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(
         Path::from(ALL_PROJECTS).path_entry_hash()?,
         hash.clone(),
@@ -71,7 +72,7 @@ pub fn update(id: ActionHash, input: ListingInput) -> ExternResult<ActionHash> {
         return Err(guest_error("That project isn't listed."));
     };
     let standing = decode::<ProjectListing>(&record)?.and_then(|l| l.creator_standing);
-    update_entry(id, &EntryTypes::ProjectListing(to_listing(input, standing)))
+    update_entry(id, EntryTypes::ProjectListing(to_listing(input, standing)))
 }
 
 /// The phase a deleted post's or thread's listing carries (ADR 0151).
@@ -85,11 +86,11 @@ pub fn delete_listing(id: ActionHash) -> ExternResult<()> {
     let Some(record) = latest(id.clone())? else {
         return Err(guest_error("That isn't listed."));
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let Some(original) = get_original(&id)? else {
         return Err(guest_error("That isn't listed."));
     };
-    if original.action().author() != &me {
+    if migrate_origin::author(&original) != me {
         return Err(guest_error("Only its author can delete it."));
     }
     if let Some(mut listing) = decode::<ProjectListing>(&record)? {
@@ -97,7 +98,7 @@ pub fn delete_listing(id: ActionHash) -> ExternResult<()> {
             return Err(guest_error("Only posts and threads can be deleted."));
         }
         listing.phase = DELETED.into();
-        update_entry(id.clone(), &EntryTypes::ProjectListing(listing))?;
+        update_entry(id.clone(), EntryTypes::ProjectListing(listing))?;
     }
     let target = AnyLinkableHash::from(id);
     let all = links(
@@ -197,6 +198,7 @@ fn to_listing(
     creator_standing: Option<identity_integrity::StandingProof>,
 ) -> ProjectListing {
     ProjectListing {
+        pass: None,
         network_seed: input.network_seed,
         title: input.title,
         summary: input.summary,

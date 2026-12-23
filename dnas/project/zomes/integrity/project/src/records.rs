@@ -19,6 +19,9 @@ pub struct Proposal {
     /// The proposer's `Organizer` record in an organizer-controlled event (ADR 0061).
     #[serde(default)]
     pub organizer: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
@@ -38,6 +41,9 @@ pub struct Vote {
     /// may vote and the recount keeps only Full standing (ADR 0109).
     pub membership: Option<ActionHash>,
     pub choice: VoteChoice,
+    /// The voter's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Closes a proposal. Validators recompute the result from the cited votes, against the
@@ -50,6 +56,9 @@ pub struct Outcome {
     pub passed: bool,
     #[serde(default)]
     pub challenges: Vec<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Memberships from before a proposal that its snapshot left out (ADR 0040).
@@ -60,4 +69,7 @@ pub struct Challenge {
     /// The challenger's own `Members` link.
     pub membership: ActionHash,
     pub omitted: Vec<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }

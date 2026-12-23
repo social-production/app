@@ -4,6 +4,7 @@
 //! serves every batch in stock by its method, and every member's app works out the same queue
 //! or draw (`handout`).
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{Activity, LinkTypes, UnitEntryTypes, HAND_OUT_STAGE};
 use sp_distribution::keeps_list;
@@ -69,7 +70,7 @@ pub fn batch_ticks(batch: &ActionHash, hand_outs: &[Found<Activity>]) -> ExternR
 }
 
 fn my_waiting(batch: &ActionHash) -> ExternResult<Vec<Link>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let all = claims(batch)?;
     let ticks = batch_ticks(batch, &hand_outs()?)?;
     Ok(waiting(&all, &ticks, None)
@@ -91,7 +92,7 @@ pub fn claim(batch: ActionHash) -> ExternResult<ActionHash> {
     if !my_waiting(&batch)?.is_empty() {
         return Err(guest("You're already on the list."));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(batch, me, LinkTypes::Claims, ())
 }
 

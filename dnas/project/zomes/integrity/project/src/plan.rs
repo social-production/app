@@ -77,6 +77,9 @@ pub struct Rating {
     pub membership: ActionHash,
     pub criterion: String,
     pub rating: Option<u8>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn check(plan: &Plan) -> Result<(), String> {

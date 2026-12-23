@@ -58,7 +58,7 @@ pub fn validate_tick(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     if at < activity.starts_at {
         return invalid("people are ticked off once the hand-out starts");
     }
-    let Some(tag) = parse_tick(&action.tag.0) else {
+    let Some(tag) = parse_tick(pass_proof::own_tag(&action.tag)) else {
         return invalid("a tick says how much was taken, of which batch");
     };
     let batch = ActionHash::try_from_raw_39(tag.batch.to_vec())
@@ -106,7 +106,7 @@ pub fn validate_return(
     let Some((_, tick)) = tick_at(&action.target_address)? else {
         return invalid("a return names a tick");
     };
-    let Some(tag) = parse_tick(&tick.tag.0) else {
+    let Some(tag) = parse_tick(pass_proof::own_tag(&tick.tag)) else {
         return invalid("a return names a tick");
     };
     let batch = ActionHash::try_from_raw_39(tag.batch.to_vec())
@@ -115,7 +115,12 @@ pub fn validate_return(
     if !crate::distribution::batch_at(&batch)?.is_some_and(|b| b.durable) {
         return invalid("only durable things are lent and come back");
     }
-    if holds_role(&action.tag.0, &origin.author, &action.base_address, at)? {
+    if holds_role(
+        pass_proof::own_tag(&action.tag),
+        &origin.author,
+        &action.base_address,
+        at,
+    )? {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("whoever took a role at the hand-out takes things back")
@@ -145,7 +150,7 @@ pub fn validate_dispute(
     let receiver = link.target_address.clone().into_agent_pub_key();
     let ticker = migrate_proof::action_author(tick)?;
     let self_tick = receiver.as_ref() == Some(&ticker);
-    match action.tag.0.as_slice() {
+    match pass_proof::own_tag(&action.tag) {
         [] if !self_tick && receiver.as_ref() == Some(&origin.author) => {
             Ok(ValidateCallbackResult::Valid)
         }

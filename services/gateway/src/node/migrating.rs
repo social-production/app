@@ -141,6 +141,16 @@ impl Node {
             .collect())
     }
 
+    /// The same account's app on this hApp version. A device's pass has to come along (ADR 0175:
+    /// `docs/plans/MANY_DEVICES.md`, before the first reset that keeps people's data).
+    async fn same_account(&self, agent: &AgentPubKey, happ: &Path) -> anyhow::Result<AppInfo> {
+        let id = super::app_id(agent, &self.happ_version);
+        if self.find_app(&id).await?.is_none() {
+            self.install(&id, agent, happ, None).await?;
+        }
+        Box::pin(self.enable(&id)).await
+    }
+
     /// One person: their app on this version, the same clones, then each cell's records.
     /// Each network is also walked once for everyone else's records (`carried` names those done).
     async fn migrate_account(
@@ -151,7 +161,7 @@ impl Node {
         others: &mut CellReport,
     ) -> anyhow::Result<CellReport> {
         let agent = old.agent_pub_key.clone();
-        let mut new = Box::pin(self.ensure_hosted(&agent, happ, false)).await?;
+        let mut new = Box::pin(self.same_account(&agent, happ)).await?;
         let calls = AsArchivist {
             node: self,
             agent: agent.clone(),

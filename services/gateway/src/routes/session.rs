@@ -55,6 +55,7 @@ pub async fn resume(
     Box::pin(state.node.wake(&id)).await?;
     let token = state.node.app_token(&id).await.map_err(|_| gone())?;
     state.store.upsert_person(&agent).await?;
+    state.store.seen_browser(&key_b64).await?;
     Ok(Json(Resumed {
         agent,
         app_ws_url: ws_url(&headers),

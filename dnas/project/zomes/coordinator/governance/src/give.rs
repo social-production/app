@@ -89,7 +89,7 @@ pub struct GiveInput {
 
 /// Tick someone off at the hand-out under way, within what's left for them.
 pub fn give(input: GiveInput) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let v = view(input.batch.clone())?.ok_or_else(|| guest("This isn't in stock."))?;
     let now = sys_time()?;
     let under_way = v

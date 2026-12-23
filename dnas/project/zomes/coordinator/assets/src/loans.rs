@@ -185,7 +185,7 @@ fn view(
 /// Your loans, for the private My assets page.
 #[hdk_extern]
 pub fn my_loans(_: ()) -> ExternResult<Vec<LoanView>> {
-    of_agent(agent_info()?.agent_initial_pubkey)
+    of_agent(acting::me()?)
 }
 
 /// The loans made for a space (by its seed).

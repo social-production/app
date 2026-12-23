@@ -235,7 +235,7 @@ pub fn view(batch: ActionHash) -> ExternResult<Option<DistributionView>> {
     let Some(d) = stock::shared(&batch)? else {
         return Ok(None);
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let now = sys_time()?;
     let hand_outs = since(d.since)?;
     let (pool, all) = Pool::load(&batch, &d)?;

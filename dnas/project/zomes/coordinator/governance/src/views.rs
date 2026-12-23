@@ -134,7 +134,7 @@ pub fn batch_decisions() -> ExternResult<Vec<ProposalView>> {
 }
 
 fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let roll = Roll::load()?;
     // One for the whole list: each proposal used to ask about the same voters again.
     let mut standing = Standing::default();

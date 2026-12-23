@@ -136,7 +136,7 @@ fn to_self(action: &TypedAction<CreateLinkData>) -> ExternResult<bool> {
 pub fn validate_claim(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if !to_self(action)? || !action.tag.0.is_empty() {
+    if !to_self(action)? || !pass_proof::own_tag(&action.tag).is_empty() {
         return invalid("people ask for a share for themselves, with no tag");
     }
     match batch_at(&action.base_address)? {
@@ -151,7 +151,7 @@ pub fn validate_claim(
 pub fn validate_use_by(
     action: &TypedAction<CreateLinkData>,
 ) -> ExternResult<ValidateCallbackResult> {
-    if !to_self(action)? || !matches!(action.tag.0.as_slice(), [0 | 1]) {
+    if !to_self(action)? || !matches!(pass_proof::own_tag(&action.tag), [0 | 1]) {
         return invalid("a check is gone off or still good, signed by its author");
     }
     match batch_at(&action.base_address)? {

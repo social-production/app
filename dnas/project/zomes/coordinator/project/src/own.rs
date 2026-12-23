@@ -1,6 +1,7 @@
 //! The caller's own live links of one type in the current space, read from its source chain
 //! (visible at once). In the commons a person has links in many spaces (ADR 0065).
 
+use acting::query;
 use hdk::prelude::*;
 use project_integrity::LinkTypes;
 
@@ -10,7 +11,12 @@ pub fn live_links(link_type: LinkTypes) -> ExternResult<Vec<(ActionHash, u8)>> {
     Ok(live_anywhere(link_type)?
         .into_iter()
         .filter(|(_, link)| link.base_address == base)
-        .map(|(hash, link)| (hash, link.tag.0.first().copied().unwrap_or(0)))
+        .map(|(hash, link)| {
+            (
+                hash,
+                acting::own_tag(&link.tag).first().copied().unwrap_or(0),
+            )
+        })
         .collect())
 }
 

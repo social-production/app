@@ -136,7 +136,7 @@ pub fn submit(input: &MessageReportInput) -> ExternResult<ModerationView> {
     let Some((record, _)) = message_at(&input.message)? else {
         return Err(guest("This message isn't here yet. Try again in a moment."));
     };
-    if migrate_origin::author(&record) == agent_info()?.agent_initial_pubkey {
+    if migrate_origin::author(&record) == acting::me()? {
         return Err(guest("You can't report yourself"));
     }
     if status(&input.message)?.report.is_some() {

@@ -5,7 +5,7 @@
  * asleep (the phone was locked a long time) wakes it and is tried once more.
  */
 
-import { gatewayApi } from './gateway.ts';
+import { gatewayApi, GatewayError } from './gateway.ts';
 
 const EVERY_MS = 3 * 60_000;
 
@@ -20,7 +20,11 @@ export function pingAlive(): Promise<boolean> {
   waking ??= gatewayApi
     .alive(gateway, signingKey)
     .then((r) => r.woke)
-    .catch(() => false)
+    .catch((e: unknown) => {
+      // Signed out from another device (ADR 0175): starting again shows the log-in page.
+      if (e instanceof GatewayError && e.status === 401) location.reload();
+      return false;
+    })
     .finally(() => (waking = undefined));
   return waking;
 }

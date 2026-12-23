@@ -57,6 +57,9 @@ pub struct HoldingBody {
     /// What it is insured for and how it's paid (LAUNCH A4); carried and replaced like `pay`.
     #[serde(default)]
     pub insurance: Option<String>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -67,6 +70,8 @@ pub enum EntryTypes {
     HoldingBody(HoldingBody),
     Purchasers(Purchasers),
 }
+
+pass_proof::cites!(EntryTypes: HoldingBody, Purchasers);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -151,7 +156,7 @@ fn validate_link(
 ) -> ExternResult<ValidateCallbackResult> {
     // A carried link is judged as its original author's (ADR 0146).
     let author = &migrate_proof::link_origin(action)?.author;
-    let tag = action.tag.0.as_slice();
+    let tag = pass_proof::own_tag(&action.tag);
     match link_type {
         LinkTypes::Bodies => {
             let path = AnyLinkableHash::from(Path::from(BODIES_PATH).path_entry_hash()?);

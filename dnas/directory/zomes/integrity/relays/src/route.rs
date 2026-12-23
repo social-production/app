@@ -59,7 +59,7 @@ pub(crate) fn validate(
     if !mine(&action.base_address) || !mine(&action.target_address) {
         return invalid("a route is from yourself to yourself");
     }
-    match Route::from_tag(&action.tag.0) {
+    match Route::from_tag(pass_proof::own_tag(&action.tag)) {
         Some(route) => match route.problem() {
             Some(reason) => invalid(reason),
             None => valid(),

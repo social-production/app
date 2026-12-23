@@ -1404,8 +1404,10 @@ mod app_impls {
             } = payload;
 
             if let Some(ref key) = agent_key {
-                let keys_in_lair = self.keystore.list_public_keys().await?;
-                if !keys_in_lair.contains(key) {
+                // Social Production patch (ADR 0175): upstream lists every key in one message,
+                // which capped how many people a node can host. Signing with this one asks the same.
+                let probe: Arc<[u8]> = b"is this key here?".to_vec().into();
+                if self.keystore.sign(key.clone(), probe).await.is_err() {
                     return Err(ConductorError::AgentKeyNotInKeystore(key.clone()));
                 }
             }

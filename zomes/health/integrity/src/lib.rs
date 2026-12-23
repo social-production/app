@@ -5,6 +5,8 @@
 
 use hdi::prelude::*;
 pub use migrate_proof::MigratedFrom;
+use pass_proof::KEEP_MAX;
+pub use pass_proof::{Acting, Letterbox, Removal};
 use sp_core::limits::{text_ok, NOTE_MAX};
 
 #[hdk_entry_helper]
@@ -22,17 +24,27 @@ pub struct Heartbeat {
 pub enum EntryTypes {
     Heartbeat(Heartbeat),
     MigratedFrom(MigratedFrom),
+    Acting(Acting),
 }
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
 pub enum LinkTypes {
     AllHeartbeats,
+    /// A person -> one of their devices, written by that device as it joins (ADR 0175).
+    Devices,
+    /// A person -> their letterbox key; the tag is its turn and their signature (ADR 0175).
+    Letterboxes,
+    /// A person -> themselves; the tag is something only they can read, sealed to their own
+    /// letterbox (read marks, chat settings, blocks), so it follows them to every device.
+    Notes,
+    /// A person -> a device they removed; the tag is a `Removal` (ADR 0175).
+    Removals,
 }
 
 #[hdk_extern]
-pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
-    Ok(ValidateCallbackResult::Valid)
+pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
+    pass_proof::check_joining(&data.agent_key, data.membrane_proof.as_ref())
 }
 
 #[hdk_extern]
@@ -46,12 +58,135 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::Update(OpUpdate::Entry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. } | OpRecord::DeleteEntry { .. })
         | FlatOp::Delete(_) => invalid("heartbeats and migration proofs are immutable"),
-        FlatOp::Link(OpLink::DeleteLink { .. })
-        | FlatOp::CreateRecord(OpRecord::DeleteLink { .. }) => {
-            invalid("heartbeat links are permanent")
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Devices,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Devices,
+            action,
+        }) => validate_device(&action),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Letterboxes,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Letterboxes,
+            action,
+        }) => validate_letterbox(&action),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Removals,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Removals,
+            action,
+        }) => validate_removal(&action),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Notes,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Notes,
+            action,
+        }) => validate_note(&action),
+        FlatOp::Link(OpLink::DeleteLink {
+            link_type: LinkTypes::Notes,
+            action,
+            ..
+        }) => {
+            if migrate_proof::removes_own_link(&action)? {
+                Ok(ValidateCallbackResult::Valid)
+            } else {
+                invalid("only its writer takes a note back")
+            }
         }
+        // Judged here, by the link's type, and not again as a record.
+        FlatOp::Link(OpLink::DeleteLink { .. }) => invalid("heartbeat links are permanent"),
+        FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
+            membrane_proof,
+            action,
+        }) => pass_proof::check_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
     }
+}
+
+/// A device lists itself, under the person its pass names. A carried copy lists nobody: the
+/// device it names isn't its writer.
+fn validate_device(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let device = action.target_address.clone().into_agent_pub_key();
+    let person = action.base_address.clone().into_agent_pub_key();
+    let origin = migrate_proof::link_origin(action)?;
+    if device.as_ref() == Some(action.author())
+        && person.as_ref() == Some(&origin.author)
+        && !origin.carried
+    {
+        Ok(ValidateCallbackResult::Valid)
+    } else {
+        invalid("a device lists itself, under its own person")
+    }
+}
+
+/// The letterbox a `Letterboxes` link names. The person's signature makes it theirs, so any of
+/// their devices may write it.
+#[must_use]
+pub fn letterbox_in(target: &AnyLinkableHash, tag: &[u8]) -> Option<Letterbox> {
+    let (turn, signature) = tag.split_first_chunk::<4>()?;
+    Some(Letterbox {
+        key: target.clone().into_agent_pub_key()?,
+        turn: u32::from_be_bytes(*turn),
+        signature: Signature(signature.try_into().ok()?),
+    })
+}
+
+fn validate_letterbox(
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
+    let person = action.base_address.clone().into_agent_pub_key();
+    let named = letterbox_in(&action.target_address, pass_proof::own_tag(&action.tag));
+    match (person, named) {
+        (Some(person), Some(l)) if pass_proof::letterbox_signed(&person, &l)? => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        _ => invalid("a letterbox is signed by its person"),
+    }
+}
+
+/// A removal is the person's, by their signature, whichever device writes it down.
+fn validate_removal(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let person = action.base_address.clone().into_agent_pub_key();
+    let device = action.target_address.clone().into_agent_pub_key();
+    let removal = Removal::from_tag(pass_proof::own_tag(&action.tag));
+    let (Some(person), Some(device), Some(removal)) = (person, device, removal) else {
+        return invalid("a removal names a person's device");
+    };
+    if removal.keep.len() > KEEP_MAX {
+        return invalid("a removal keeps at most 12 other devices");
+    }
+    let data = pass_proof::removal_bytes(&person, &device, removal.at, &removal.keep);
+    if !verify_signature_raw(person, removal.signature, data)? {
+        return invalid("a removal is signed with the person's words");
+    }
+    if let Some(last) = removal.last {
+        if must_get_action(last)?.action().author() != &device {
+            return invalid("the last action that counts is the removed device's own");
+        }
+    }
+    Ok(ValidateCallbackResult::Valid)
+}
+
+/// Bytes of a sealed note, within Holochain's 1 KB for a tag.
+pub const SEALED_NOTE_MAX: usize = 900;
+
+fn validate_note(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let me = AnyLinkableHash::from(migrate_proof::link_origin(action)?.author);
+    if action.base_address != me || action.target_address != me {
+        return invalid("a note is a person's own");
+    }
+    if pass_proof::own_tag(&action.tag).len() > SEALED_NOTE_MAX {
+        return invalid("a note is too long");
+    }
+    Ok(ValidateCallbackResult::Valid)
 }
 
 fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {
@@ -62,6 +197,10 @@ fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {
             Ok(ValidateCallbackResult::Valid)
         }
         EntryTypes::MigratedFrom(_) => invalid("a migration proof must be a signed, whole record"),
+        EntryTypes::Acting(a) if a.magic == pass_proof::ACTING_MAGIC => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        EntryTypes::Acting(_) => invalid("not an acting record"),
         EntryTypes::Heartbeat(beat) if text_ok(&beat.note, NOTE_MAX) => {
             Ok(ValidateCallbackResult::Valid)
         }

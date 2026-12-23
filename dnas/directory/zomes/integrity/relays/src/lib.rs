@@ -92,7 +92,7 @@ fn validate_link(
 ) -> ExternResult<ValidateCallbackResult> {
     // A carried link is judged as its original author's (ADR 0146).
     let author = &migrate_proof::link_origin(action)?.author;
-    let tag = action.tag.0.as_slice();
+    let tag = pass_proof::own_tag(&action.tag);
     match link_type {
         LinkTypes::Relays => {
             let path = AnyLinkableHash::from(Path::from(RELAYS_PATH).path_entry_hash()?);

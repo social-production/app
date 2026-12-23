@@ -3,6 +3,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{LinkTypes, DEMAND, OPPOSE};
 
@@ -12,7 +13,7 @@ use crate::{links, Stance};
 /// Join once; after a passed removal of you (ADR 0068), a membership made before it no longer
 /// counts, so joining again replaces it with a new one.
 pub fn join(removed: &[(AgentPubKey, Timestamp)]) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let removed_at = removed
         .iter()
         .filter(|(agent, _)| agent == &me)
@@ -43,7 +44,7 @@ pub fn set_signal(stance: Option<Stance>) -> ExternResult<()> {
         delete_link(hash, GetOptions::default())?;
     }
     if let Some(stance) = stance {
-        let me = agent_info()?.agent_initial_pubkey;
+        let me = acting::me()?;
         let tag = match stance {
             Stance::Demand => DEMAND,
             Stance::Oppose => OPPOSE,
@@ -58,7 +59,7 @@ pub fn set_signal(stance: Option<Stance>) -> ExternResult<()> {
     Ok(())
 }
 
-/// The caller's own live membership link.
+/// The caller's own live membership link, made on any of their devices.
 pub fn my_membership() -> ExternResult<Option<ActionHash>> {
     Ok(live_links(LinkTypes::Members)?
         .into_iter()
@@ -68,7 +69,7 @@ pub fn my_membership() -> ExternResult<Option<ActionHash>> {
 
 /// Each member's earliest live membership link: a proposal's population (ADR 0033).
 pub fn snapshot() -> ExternResult<Vec<ActionHash>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut earliest: BTreeMap<AgentPubKey, (Timestamp, ActionHash)> = BTreeMap::new();
     for l in links(LinkTypes::Members)? {
         let entry = earliest
@@ -99,7 +100,7 @@ pub fn read() -> ExternResult<People> {
 /// As `read`, leaving out memberships made before a passed removal of their member (a
 /// channel's or community's `RemoveMember`, ADR 0068); joining again afterwards counts.
 pub fn read_without(removed: &[(AgentPubKey, Timestamp)]) -> ExternResult<People> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let gone = |l: &Link| {
         removed
             .iter()

@@ -1,6 +1,7 @@
 //! Convert (ADR 0106): a converted project and the proposal continuing its work name each
 //! other with a `Lineage` link on their own space; the tag says which way.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::LinkTypes;
 use space_scope::{enter, In};

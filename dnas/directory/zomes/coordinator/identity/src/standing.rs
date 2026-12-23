@@ -1,3 +1,4 @@
+use acting::{create_entry, create_link, delete_entry, query};
 use hdk::prelude::*;
 use identity_integrity::{
     founder_agents, EntryTypes, Evidence, LinkTypes, StandingGrant, StandingProof, UnitEntryTypes,
@@ -46,7 +47,7 @@ pub type Reads = (Option<Timestamp>, Option<sp_bot_review::State<AgentPubKey>>);
 /// Each agent's deactivation and bot review. Nearly everyone has neither, and one host read
 /// for all of them shows that; only the others are read one by one (ADR 0167).
 pub fn read_many(agents: &[AgentPubKey]) -> ExternResult<Vec<Reads>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut queries = Vec::with_capacity(agents.len() * 2);
     for agent in agents {
         queries.push(LinkQuery::try_new(agent.clone(), LinkTypes::Deactivated)?);
@@ -98,7 +99,7 @@ pub fn full_since(agent: &AgentPubKey) -> ExternResult<Option<i64>> {
 
 /// Delete the caller's vouches for `vouchee` (a bot mark replaces a vouch, as on web).
 pub fn withdraw_my_vouch(vouchee: &AgentPubKey) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for (hash, voucher) in vouches_for(vouchee)? {
         if voucher == me {
             delete_entry(hash)?;
@@ -109,7 +110,7 @@ pub fn withdraw_my_vouch(vouchee: &AgentPubKey) -> ExternResult<()> {
 
 /// Vouch for `vouchee`. Fails early with a readable reason when validation would reject it.
 pub fn vouch(vouchee: AgentPubKey) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if vouchee == me {
         return Err(guest_error("You can't vouch for yourself."));
     }
@@ -134,7 +135,8 @@ pub fn vouch(vouchee: AgentPubKey) -> ExternResult<ActionHash> {
     let earlier = own_entry_times(UnitEntryTypes::Vouch)?;
     check_vouch_cap(&earlier, sys_time()?.as_micros()).map_err(|e| guest_error(e.to_string()))?;
 
-    let hash = create_entry(&EntryTypes::Vouch(Vouch {
+    let hash = create_entry(EntryTypes::Vouch(Vouch {
+        pass: None,
         vouchee: vouchee.clone(),
         voucher_standing,
     }))?;
@@ -144,7 +146,7 @@ pub fn vouch(vouchee: AgentPubKey) -> ExternResult<ActionHash> {
 
 /// Claim Full standing from vouches received, else from steady activity.
 pub fn claim() -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if grant_of(&me)?.is_some() {
         return Err(guest_error("You already have full standing."));
     }
@@ -167,14 +169,17 @@ pub fn claim() -> ExternResult<ActionHash> {
         })?;
         Evidence::SteadyActivity
     };
-    let hash = create_entry(&EntryTypes::StandingGrant(StandingGrant { evidence }))?;
+    let hash = create_entry(EntryTypes::StandingGrant(StandingGrant {
+        pass: None,
+        evidence,
+    }))?;
     create_link(me, hash.clone(), LinkTypes::AgentToGrants, ())?;
     Ok(hash)
 }
 
 /// How the caller proves Full standing, or `None` while it is New.
 pub(crate) fn own_proof() -> ExternResult<Option<StandingProof>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if founder_agents()?.contains(&me) {
         return Ok(Some(StandingProof::Founder));
     }
@@ -185,7 +190,7 @@ pub(crate) fn own_proof() -> ExternResult<Option<StandingProof>> {
 }
 
 pub(crate) fn grant_of(agent: &AgentPubKey) -> ExternResult<Option<ActionHash>> {
-    if agent == &agent_info()?.agent_initial_pubkey {
+    if agent == &acting::me()? {
         if let Some(record) = own_latest(UnitEntryTypes::StandingGrant)? {
             return Ok(Some(record.action_address().clone()));
         }
@@ -246,8 +251,9 @@ pub(crate) fn own_entry_times(unit: UnitEntryTypes) -> ExternResult<Vec<i64>> {
         .collect())
 }
 
+/// This device's own chain only: that is what the grant's evidence is checked against.
 fn own_action_times() -> ExternResult<Vec<i64>> {
-    Ok(query(ChainQueryFilter::new())?
+    Ok(hdk::prelude::query(ChainQueryFilter::new())?
         .iter()
         .map(|r| migrate_origin::time(r).as_micros())
         .collect())

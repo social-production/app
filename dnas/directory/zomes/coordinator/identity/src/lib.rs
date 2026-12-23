@@ -23,6 +23,7 @@ mod scope_images;
 mod seats;
 mod standing;
 
+use acting::{create_entry, create_link, delete_entry};
 use hdk::prelude::*;
 
 pub use active::WeeklyActive;
@@ -37,7 +38,7 @@ pub use profile::ProfileInput;
 
 #[hdk_extern]
 pub fn my_agent(_: ()) -> ExternResult<AgentPubKey> {
-    Ok(agent_info()?.agent_initial_pubkey)
+    acting::me()
 }
 
 #[hdk_extern]
@@ -188,14 +189,17 @@ pub fn device_requests(_: ()) -> ExternResult<Vec<identity_integrity::DeviceLink
 /// enforced by integrity validation, not here; tests use this to prove forged vouches fail.
 #[hdk_extern]
 pub fn submit_vouch(v: identity_integrity::Vouch) -> ExternResult<ActionHash> {
-    create_entry(&identity_integrity::EntryTypes::Vouch(v))
+    create_entry(identity_integrity::EntryTypes::Vouch(v))
 }
 
 /// Write a standing grant with the given evidence (see `submit_vouch`).
 #[hdk_extern]
 pub fn submit_grant(evidence: identity_integrity::Evidence) -> ExternResult<ActionHash> {
-    create_entry(&identity_integrity::EntryTypes::StandingGrant(
-        identity_integrity::StandingGrant { evidence },
+    create_entry(identity_integrity::EntryTypes::StandingGrant(
+        identity_integrity::StandingGrant {
+            pass: None,
+            evidence,
+        },
     ))
 }
 

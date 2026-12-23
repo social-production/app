@@ -1,6 +1,7 @@
 import { decodeHashFromBase64, encodeHashToBase64 } from '@holochain/client';
 
-import { callZome, connection, onNoticeSignal } from './connection.ts';
+import { callZome, connection } from './connection.ts';
+import { onNoticeSignal } from './incoming.ts';
 
 /**
  * Notices (ADR 0108): a write that makes a card for someone also tells them at once, through

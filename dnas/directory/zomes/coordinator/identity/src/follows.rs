@@ -1,6 +1,7 @@
 //! Follows (ADR 0054). A follow is accepted at once, or pending while the person followed
 //! requires approval, until they accept or reject it. The status rule is `sp_follow::status`.
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 
@@ -69,7 +70,7 @@ fn my_follow_of(target: &AgentPubKey) -> ExternResult<Vec<Edge>> {
 
 /// The caller's status towards `target`, if they follow them and weren't rejected.
 fn my_status(target: &AgentPubKey) -> ExternResult<Option<FollowStatus>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let Some(at) = my_follow_of(target)?.iter().map(|e| e.at).max() else {
         return Ok(None);
     };
@@ -77,7 +78,7 @@ fn my_status(target: &AgentPubKey) -> ExternResult<Option<FollowStatus>> {
 }
 
 pub fn follow(target: AgentPubKey) -> ExternResult<Option<FollowStatus>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if target == me {
         return Err(guest_error("You cannot follow yourself"));
     }
@@ -104,7 +105,7 @@ pub fn unfollow(target: AgentPubKey) -> ExternResult<()> {
 }
 
 pub fn decide(follower: AgentPubKey, accept: bool) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let kind = if accept {
         LinkTypes::FollowAccepts
     } else {
@@ -114,7 +115,7 @@ pub fn decide(follower: AgentPubKey, accept: bool) -> ExternResult<ActionHash> {
 }
 
 pub fn set_approval(on: bool) -> ExternResult<bool> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let current: Vec<Edge> = own_edges(LinkTypes::RequiresFollowApproval)?
         .into_iter()
         .filter(|e| e.tag.is_empty())
@@ -172,7 +173,7 @@ pub fn view(person: AgentPubKey) -> ExternResult<FollowView> {
 
 /// Follows of the caller waiting for their decision, oldest first.
 pub fn requests() -> ExternResult<Vec<FollowRow>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut rows: Vec<FollowRow> = followers(&me, &Policy::of(&me)?)?
         .into_iter()
         .filter(|r| r.status == FollowStatus::Pending)

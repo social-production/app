@@ -1,24 +1,23 @@
 <script lang="ts">
+  import type { Person } from '#lib/domain/people.ts';
   import { t } from '#lib/i18n/index.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import PersonChip from '#lib/components/PersonChip.svelte';
   import { explain } from '#lib/services/errors.ts';
-  import { getPerson, listPeople, pairingOf } from '#lib/services/people.ts';
-
-  import { personRows, type PersonRow } from './rows.ts';
+  import { getPerson, listPeople } from '#lib/services/people.ts';
 
   import '#lib/components/styles/profile.css';
 
-  /** Home until projects land (M2c): everyone with a profile, one row per person. */
-  let rows = $state<PersonRow[]>([]);
+  /** Home until projects land (M2c): everyone with a profile. */
+  let rows = $state<Person[]>([]);
   let loaded = $state(false);
   let error = $state<string>();
   let query = $state('');
   const shown = $derived(
     query.trim()
       ? rows.filter((r) =>
-          (r.person.profile?.name ?? '').toLowerCase().includes(query.trim().toLowerCase()),
+          (r.profile?.name ?? '').toLowerCase().includes(query.trim().toLowerCase()),
         )
       : rows,
   );
@@ -26,13 +25,8 @@
   async function load(): Promise<void> {
     try {
       const agents = await listPeople();
-      const entries = await Promise.all(
-        agents.map(async (agent) => ({
-          person: await getPerson(agent),
-          pairing: await pairingOf(agent),
-        })),
-      );
-      rows = personRows(entries); // all at once, so the page doesn't jump while it fills in
+      // All at once, so the page doesn't jump while it fills in.
+      rows = await Promise.all(agents.map(getPerson));
     } catch (e) {
       error = explain(e);
     } finally {
@@ -64,8 +58,8 @@
       <LoadingLine /><SkeletonRows kind="row" count={6} />
     {:else}
       <div class="people-list people">
-        {#each shown as row (row.person.agent)}
-          <PersonChip person={row.person} devices={row.devices} />
+        {#each shown as person (person.agent)}
+          <PersonChip {person} />
         {:else}
           <p class="end-copy">
             {query.trim()

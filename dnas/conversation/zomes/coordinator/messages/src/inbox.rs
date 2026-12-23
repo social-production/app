@@ -5,11 +5,11 @@
 
 use std::collections::BTreeSet;
 
+use acting::{create_link, query, Opener};
 use hdk::prelude::*;
-use messages_integrity::{network, Declined, EntryTypes, LinkTypes, Network, UnitEntryTypes};
+use messages_integrity::{network, LinkTypes, Network};
 use sp_core::conversation::{chat_seed, INBOX_TAG_MAX};
 
-use crate::entries::private;
 use crate::guest;
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -32,6 +32,9 @@ pub struct Invitation {
     pub proof: Option<SerializedBytes>,
 }
 
+/// The kind of note that says an invitation was declined (`acting::keep`).
+const DECLINED: &str = "declined";
+
 /// What an invitation seals: the seed and, for a chat, the admission.
 type Sealed = (String, Option<SerializedBytes>);
 
@@ -50,22 +53,18 @@ pub fn send_invite(input: InviteInput) -> ExternResult<()> {
     if !invitable(&input.seed) {
         return Err(guest("That isn't a chat or a private event."));
     }
-    let me = agent_info()?.agent_initial_pubkey;
     let plain =
         ExternIO::encode::<Sealed>((input.seed, input.proof)).map_err(|e| wasm_error!(e))?;
-    let sealed = ed_25519_x_salsa20_poly1305_encrypt(me.clone(), input.to.clone(), plain.0.into())?;
-    let tag = ExternIO::encode(sealed).map_err(|e| wasm_error!(e))?.0;
+    let tag = acting::seal(&input.to, plain.0)?;
     if tag.len() > INBOX_TAG_MAX {
         return Err(guest("That chat's name is too long to send."));
     }
-    create_link(input.to, me, LinkTypes::Inbox, LinkTag(tag))?;
+    create_link(input.to, acting::me()?, LinkTypes::Inbox, LinkTag(tag))?;
     Ok(())
 }
 
-fn open(me: &AgentPubKey, from: &AgentPubKey, tag: &[u8]) -> Option<Sealed> {
-    let sealed: XSalsa20Poly1305EncryptedData = ExternIO(tag.to_vec()).decode().ok()?;
-    let data = ed_25519_x_salsa20_poly1305_decrypt(me.clone(), from.clone(), sealed).ok()?;
-    let (seed, proof): Sealed = ExternIO(data.as_ref().to_vec()).decode().ok()?;
+fn open(opener: &Opener, from: &AgentPubKey, tag: &[u8]) -> Option<Sealed> {
+    let (seed, proof): Sealed = ExternIO(opener.open(from, tag)?).decode().ok()?;
     invitable(&seed).then_some((seed, proof))
 }
 
@@ -79,7 +78,8 @@ fn invitable(seed: &str) -> bool {
 #[hdk_extern]
 pub fn inbox() -> ExternResult<Vec<Invitation>> {
     inbox_only()?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
+    let opener = Opener::new()?;
     let mut found: Vec<(AgentPubKey, Vec<u8>, Timestamp)> = own_links_to(&me)?;
     let links = migrate_origin::get_links(
         LinkQuery::try_new(me.clone(), LinkTypes::Inbox)?,
@@ -89,7 +89,7 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
     found.sort_by_key(|(_, _, at)| *at);
     let mut out: Vec<Invitation> = Vec::new();
     for (from, tag, at) in found {
-        let Some((seed, proof)) = open(&me, &from, &tag) else {
+        let Some((seed, proof)) = open(&opener, &from, &tag) else {
             continue;
         };
         match out.iter_mut().find(|i| i.seed == seed) {
@@ -103,7 +103,18 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
             }),
         }
     }
+    for i in &mut out {
+        // As this device joins with it: the admission, with its own pass.
+        i.proof = acting::joining(i.proof.take())?;
+    }
     Ok(out)
+}
+
+/// The membrane proof this device starts a chat or a private event of its own with: its pass,
+/// or nothing when its key is the person.
+#[hdk_extern]
+pub fn joining(_: ()) -> ExternResult<Option<SerializedBytes>> {
+    acting::joining(None)
 }
 
 /// Invitations you sent yourself, from your own chain (shown before gossip).
@@ -119,7 +130,11 @@ fn own_links_to(me: &AgentPubKey) -> ExternResult<Vec<(AgentPubKey, Vec<u8>, Tim
                     && c.link_type == scoped.zome_type
                     && c.base_address == base =>
             {
-                Some((me.clone(), c.tag.0.clone(), migrate_origin::time(r)))
+                Some((
+                    me.clone(),
+                    acting::own_tag(&c.tag).to_vec(),
+                    migrate_origin::time(r),
+                ))
             }
             _ => None,
         })
@@ -127,7 +142,7 @@ fn own_links_to(me: &AgentPubKey) -> ExternResult<Vec<(AgentPubKey, Vec<u8>, Tim
 }
 
 /// Decline an invitation to a private event or community (web's `answerInvite`, ADR 0061):
-/// a private note on your chain, so the invite stays hidden wherever your inbox cell runs.
+/// a note only your devices read, so the invite stays hidden on all of them.
 #[hdk_extern]
 pub fn decline_invite(seed: String) -> ExternResult<()> {
     inbox_only()?;
@@ -137,15 +152,14 @@ pub fn decline_invite(seed: String) -> ExternResult<()> {
     if declined_invites(())?.contains(&seed) {
         return Ok(());
     }
-    create_entry(EntryTypes::Declined(Declined { seed }))?;
-    Ok(())
+    acting::keep(DECLINED, seed, Some(true))
 }
 
 /// The seeds of the invitations you declined.
 #[hdk_extern]
 pub fn declined_invites() -> ExternResult<Vec<String>> {
     inbox_only()?;
-    let found = private::<Declined>(UnitEntryTypes::Declined)?;
-    let seeds: BTreeSet<String> = found.into_iter().map(|f| f.entry.seed).collect();
+    let kept: Vec<(Timestamp, String, bool)> = acting::kept(DECLINED)?;
+    let seeds: BTreeSet<String> = kept.into_iter().map(|(_, seed, _)| seed).collect();
     Ok(seeds.into_iter().collect())
 }

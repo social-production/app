@@ -9,6 +9,7 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod coordinators;
+mod devices;
 mod downloads;
 mod feed;
 mod helping;
@@ -24,7 +25,6 @@ mod push_relay;
 mod push_relay_host;
 mod reach;
 mod relay;
-mod retire;
 mod servers;
 mod startup;
 mod storage;
@@ -55,8 +55,12 @@ fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
 pub fn run() {
     plugins(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
-            account::account_retirement,
             account::account_state,
+            account::account_key,
+            devices::sign_removal,
+            devices::new_device_key,
+            devices::open_with_pass,
+            devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
             downloads::save_to_downloads,

@@ -3,7 +3,7 @@
 //! first start of a new version the app is installed again for the same agent, and every start
 //! moves the records still on older versions (`archive::migrate_cell`), creating the same
 //! clones. An old app is disabled once nothing of it waits, and removed 30 days after the new
-//! one was installed. The unversioned app of the test network before launch is not carried.
+//! one was installed. Apps from before ADR 0175 are not carried.
 
 use anyhow::anyhow;
 use archive::{carry_cell, everyone, members_only, migrate_cell, CellReport};
@@ -16,8 +16,8 @@ use tauri_plugin_hc::Runtime;
 use crate::archivist::{provisioned, OnDevice};
 use crate::HAPP;
 
-const PREFIX: &str = "social-production-";
-/// The pre-launch test network's app; its data stays behind (owner: launch starts clean).
+const PREFIX: &str = "social-production-d-";
+/// Apps from before each device had a key of its own (ADR 0175): test data, which stays behind.
 const LEGACY: &str = "social-production";
 const KEEP_OLD_MICROS: i64 = 30 * 24 * 60 * 60 * 1_000_000;
 
@@ -40,11 +40,14 @@ fn older<'a>(apps: &'a [AppInfo], current: &str) -> Vec<&'a AppInfo> {
 }
 
 /// No app of this version yet: install it for the agent of the newest older one (no restore:
-/// a new network has no history to wait for). The pre-launch app is removed.
+/// a new network has no history to wait for). Apps from before ADR 0175 are removed.
 pub async fn carry_over(runtime: &Runtime, apps: &[AppInfo]) -> anyhow::Result<Option<AppInfo>> {
     let id = app_id().await?;
-    if apps.iter().any(|a| a.installed_app_id == LEGACY) {
-        runtime.uninstall_app(LEGACY.into()).await?;
+    let legacy = |app: &&AppInfo| {
+        app.installed_app_id.starts_with(LEGACY) && !app.installed_app_id.starts_with(PREFIX)
+    };
+    for app in apps.iter().filter(legacy) {
+        runtime.uninstall_app(app.installed_app_id.clone()).await?;
     }
     let Some(from) = older(apps, &id).into_iter().next() else {
         return Ok(None);
@@ -114,6 +117,11 @@ pub async fn carry_public(runtime: Runtime, current: AppInfo) {
         for old in runtime.list_apps().await? {
             let id = &old.installed_app_id;
             if !id.starts_with("archivist-") || id == &current.installed_app_id {
+                continue;
+            }
+            // From before ADR 0175: test data, which stays behind.
+            if !id.starts_with(crate::archivist::PREFIX) {
+                runtime.uninstall_app(id.clone()).await?;
                 continue;
             }
             if now - current.installed_at.as_micros() >= KEEP_OLD_MICROS {

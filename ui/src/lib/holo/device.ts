@@ -5,7 +5,7 @@
  * a gateway, so the same words are the same person everywhere (docs/IDENTITY.md).
  */
 
-import { GatewayError } from './gateway.ts';
+import { GatewayError, type RemovalBody, type SignedRemoval } from './gateway.ts';
 
 interface TauriWindow {
   __TAURI_INTERNALS__?: {
@@ -31,31 +31,37 @@ export async function deviceHasAccount(): Promise<boolean> {
   return has;
 }
 
-/** Signed by the phrase's key on the device: retires a gateway's hosted copy (ADR 0092). */
-export interface Retirement {
-  agent: string;
-  at: number;
-  signature: number[];
-}
-
 interface Opened {
   agent: string;
 }
 
-/** The statement retiring hosted copies of the account of `seed`, signed on the device; it
- * also names the agent. A log-in sends it before restoring (ADR 0128). */
-export function retirementOnDevice(seed: Uint8Array): Promise<Retirement> {
-  return invoke<Retirement>('account_retirement', { seed: Array.from(seed) });
-}
+/** The person's key for `seed` (base64), to ask the network whether it knows the account. */
+export const keyOnDevice = (seed: Uint8Array): Promise<string> =>
+  invoke<string>('account_key', { seed: Array.from(seed) });
 
-/** Create (`restore` false) or log in to (`restore` true) the account of `seed`. A log-in
- * waits for as long as the person's history takes to arrive and never starts a second chain
- * in its place (ADR 0128); `signOutOnDevice` cancels it. */
-export async function openOnDevice(seed: Uint8Array, restore: boolean): Promise<Opened> {
-  const opened = await invoke<Opened>('open_account', { seed: Array.from(seed), restore });
+/** Open the account of `seed`, new or not, as one of the person's devices (ADR 0175). */
+export async function openOnDevice(seed: Uint8Array): Promise<Opened> {
+  const opened = await invoke<Opened>('open_account', { seed: Array.from(seed) });
   await bound();
   return opened;
 }
+
+/** A key this device will write with, for its code (ADR 0175). */
+export const newDeviceKey = (): Promise<string> => invoke<string>('new_device_key');
+
+/** Open the account a signed-in device let this one (`device`) into. */
+export async function openWithPass(device: string, joining: number[]): Promise<void> {
+  await invoke<Opened>('open_with_pass', { device, joining });
+  await bound();
+}
+
+/** Keep the letterbox key `seed` makes. */
+export const importLetterboxHere = (seed: Uint8Array): Promise<void> =>
+  invoke('import_letterbox', { seed: Array.from(seed) });
+
+/** Sign with the words that a device no longer acts for the person. */
+export const signRemovalHere = (body: RemovalBody): Promise<SignedRemoval> =>
+  invoke<SignedRemoval>('sign_removal', { ...body });
 
 /** How many of the person's chains only this device is known to hold in full: the account's own,
  * and private chats and events (native/src/leaving.rs, ADR 0092). */

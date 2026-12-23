@@ -14,7 +14,7 @@
     state.joinFirst = null;
     if (!yes || !wanted) return;
     await detail.toggleJoin();
-    if (detail.project?.amMember) await state.commit(wanted.activity, wanted.role);
+    if (detail.project?.amMember) await state.commit(wanted.activity, wanted.role, wanted.ticked);
   }
 </script>
 

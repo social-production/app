@@ -1,7 +1,6 @@
 //! Identity rules for the directory DNA (docs/GOVERNANCE.md#standing, docs/plans/M1-identity.md).
 //! Every rule here is re-checked by every validator. Pure maths lives in `sp_governance`.
 
-mod block;
 mod board;
 mod bot_review;
 mod chain;
@@ -10,6 +9,7 @@ mod feedback;
 mod feedback_comment;
 mod follow;
 mod founders;
+mod links;
 mod listing;
 mod notes;
 mod profile;
@@ -18,10 +18,8 @@ mod vouch;
 
 use hdi::prelude::*;
 
-pub use block::Block;
 pub use board::{active_path, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW};
 pub use bot_review::{MARK_BOT, MARK_CLEAR, VOTE_BOT, VOTE_REAL};
-use chain::same_author;
 pub(crate) use chain::{
     create_origin, earlier_creates, invalid, prev_action, prev_action_of, typed_entry,
 };
@@ -39,6 +37,9 @@ pub struct Profile {
     pub bio: String,
     pub home_area: String,
     pub avatar: Option<Avatar>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -62,6 +63,9 @@ pub enum StandingProof {
 pub struct Vouch {
     pub vouchee: AgentPubKey,
     pub voucher_standing: StandingProof,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -77,6 +81,9 @@ pub enum Evidence {
 #[derive(Clone, PartialEq)]
 pub struct StandingGrant {
     pub evidence: Evidence,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// One side of a device pairing. A link is complete when both agents wrote one.
@@ -101,6 +108,9 @@ pub struct Feedback {
     pub kind: FeedbackKind,
     pub title: String,
     pub description: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -119,9 +129,9 @@ pub enum EntryTypes {
     CommentNote(CommentNote),
     ScopeImage(ScopeImage),
     FoundingSeat(FoundingSeat),
-    #[entry_type(visibility = "private")]
-    Block(Block),
 }
+
+pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -187,7 +197,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::CreateRecord(OpRecord::DeleteEntry { action, .. }) => validate_delete(&action),
         FlatOp::Link(OpLink::CreateLink { link_type, action })
         | FlatOp::CreateRecord(OpRecord::CreateLink { link_type, action }) => {
-            validate_create_link(link_type, &action)
+            links::validate_create_link(link_type, &action)
         }
         FlatOp::Link(OpLink::DeleteLink {
             link_type: LinkTypes::BotMarks | LinkTypes::BotReviewVotes | LinkTypes::ReReviews,
@@ -204,13 +214,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::AgentActivity(OpActivity::CloseChain { action, .. }) => {
             board::validate_close_chain(&prev_action_of(action.prev_action())?)
         }
-        FlatOp::Link(OpLink::DeleteLink { action, .. }) => same_author(
-            &migrate_proof::action_author(
-                must_get_action(action.link_add_address.clone())?.action(),
-            )?,
-            &migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?.author,
-            "only the link author can remove it",
-        ),
+        FlatOp::Link(OpLink::DeleteLink { action, .. })
+            if !migrate_proof::removes_own_link(&action)? =>
+        {
+            invalid("only the link author can remove it")
+        }
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }
@@ -231,11 +239,10 @@ fn validate_create(
         EntryTypes::CommentNote(n) => notes::validate_note(n),
         EntryTypes::ScopeImage(i) => notes::validate_scope_image(i),
         EntryTypes::FoundingSeat(seat) => founders::validate_seat(seat, action),
-        EntryTypes::Block(b) => block::validate_create(b, action),
     }
 }
 
-/// Vouches, device links, covers, comment notes and blocks can be withdrawn by their author.
+/// Vouches, device links, covers and comment notes can be withdrawn by their author.
 fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCallbackResult> {
     let original = must_get_valid_record(action.deletes_address.clone())?;
     let deletable = matches!(
@@ -245,56 +252,13 @@ fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCal
                 | EntryTypes::DeviceLink(_)
                 | EntryTypes::Cover(_)
                 | EntryTypes::CommentNote(_)
-                | EntryTypes::Block(_)
         )
     );
     if !deletable {
-        return invalid("only vouches, device links, covers, notes and blocks can be withdrawn");
+        return invalid("only vouches, device links, covers and notes can be withdrawn");
     }
-    same_author(
-        &migrate_proof::record_author(&original)?,
-        &migrate_proof::removal_origin(action, migrate_proof::Kind::Delete)?.author,
-        "only the author can withdraw this",
-    )
-}
-
-/// Links that describe an agent must be written by that agent.
-fn validate_create_link(
-    link_type: LinkTypes,
-    action: &TypedAction<CreateLinkData>,
-) -> ExternResult<ValidateCallbackResult> {
-    match link_type {
-        LinkTypes::AgentToProfile
-        | LinkTypes::AgentToGrants
-        | LinkTypes::AgentToListings
-        | LinkTypes::AgentToCover
-        | LinkTypes::AgentToComments => {
-            let base = action.base_address.clone().into_agent_pub_key();
-            if base == Some(migrate_proof::link_origin(action)?.author) {
-                Ok(ValidateCallbackResult::Valid)
-            } else {
-                invalid(
-                    "agents can only link their own profile, grants, listings, cover and comments",
-                )
-            }
-        }
-        LinkTypes::Follows
-        | LinkTypes::Followers
-        | LinkTypes::FollowAccepts
-        | LinkTypes::FollowRejects
-        | LinkTypes::RequiresFollowApproval => follow::validate_create_link(link_type, action),
-        LinkTypes::AllFeedback => feedback::validate_listing_link(action),
-        LinkTypes::FeedbackVotes => feedback::validate_vote_link(action),
-        LinkTypes::FeedbackComments => feedback_comment::validate_comment_link(action),
-        LinkTypes::FeedbackCommentLikes => feedback_comment::validate_like_link(action),
-        LinkTypes::BotMarks | LinkTypes::BotReviewVotes | LinkTypes::ReReviews => {
-            bot_review::validate_create_link(link_type, action)
-        }
-        LinkTypes::BoardCandidacy
-        | LinkTypes::BoardVotes
-        | LinkTypes::Active
-        | LinkTypes::Deactivated => board::validate_create_link(link_type, action),
-        LinkTypes::FoundingSeats => founders::validate_seat_link(action),
-        _ => Ok(ValidateCallbackResult::Valid),
+    if !migrate_proof::removes_own_entry(action)? {
+        return invalid("only the author can withdraw this");
     }
+    Ok(ValidateCallbackResult::Valid)
 }

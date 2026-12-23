@@ -124,6 +124,12 @@ async fn criteria_on_a_plan(net: &Net, space: &ActionHash) {
     vote_yes(net, 1, &id).await;
     vote_yes(net, 2, &id).await;
     net.settle().await;
+    // The last two voted at the same moment, so neither may have seen the other's vote and closed
+    // it. Whoever opens the project next does (`services/governance.ts`).
+    let _: Option<ActionHash> = net
+        .call(1, "governance", "close_proposal", id.clone())
+        .await;
+    net.settle().await;
     wait_for_phase(net, 0, "phase-2").await;
     assert!(add(net, 0, "Late").await.is_err(), "Proposal phase only");
     assert!(rate(net, 0, space, 9).await.is_err(), "Proposal phase only");

@@ -6,6 +6,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{audience, creator, EntryTypes, LinkTypes, Organizer, OrganizerRole};
 use space_scope::{enter, In};
@@ -96,7 +97,7 @@ fn require_organizer(what: &str) -> ExternResult<OrganizerRole> {
     if !audience()?.is_private() {
         return Err(guest("Only private events have co-organizers."));
     }
-    role_of(&agent_info()?.agent_initial_pubkey)?
+    role_of(&acting::me()?)?
         .ok_or_else(|| guest(&format!("Only organizers can {what} organizers.")))
 }
 
@@ -110,6 +111,7 @@ pub fn add(agent: AgentPubKey) -> ExternResult<ActionHash> {
         return Err(guest("The creator is already an organizer."));
     }
     let hash = create_entry(EntryTypes::Organizer(Organizer {
+        pass: None,
         agent,
         grant: mine.grant(),
     }))?;

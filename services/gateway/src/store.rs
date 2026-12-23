@@ -7,6 +7,8 @@ use std::path::Path;
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqliteSynchronous};
 use sqlx::Row;
 
+mod browsers;
+
 const SCHEMA: &str = "
 create table if not exists persons (
   agent text primary key,
@@ -46,6 +48,11 @@ impl Store {
         let _ = sqlx::query("alter table signing_keys add column secret_hash text")
             .execute(&pool)
             .await;
+        // ADR 0175: a person's browsers in their list of devices.
+        for column in ["user_agent text", "seen_at integer"] {
+            let add = format!("alter table signing_keys add column {column}");
+            let _ = sqlx::query(sqlx::AssertSqlSafe(add)).execute(&pool).await;
+        }
         // ADR 0092: an account that moved to a desktop app is retired here.
         let _ = sqlx::query("alter table persons add column retired_at integer")
             .execute(&pool)
@@ -65,25 +72,6 @@ impl Store {
             .fetch_optional(&self.pool)
             .await?;
         Ok(row.is_some())
-    }
-
-    /// When the person moved their account to a desktop app (ADR 0092), if they did.
-    pub async fn retired_at(&self, agent: &str) -> anyhow::Result<Option<i64>> {
-        let row = sqlx::query("select retired_at from persons where agent = ?")
-            .bind(agent)
-            .fetch_optional(&self.pool)
-            .await?;
-        Ok(row.and_then(|r| r.get::<Option<i64>, _>("retired_at")))
-    }
-
-    /// Mark the person retired (`true`: their account lives on a desktop now) or hosted again.
-    pub async fn set_retired(&self, agent: &str, retired: bool) -> anyhow::Result<()> {
-        sqlx::query("update persons set retired_at = ? where agent = ?")
-            .bind(retired.then(now))
-            .bind(agent)
-            .execute(&self.pool)
-            .await?;
-        Ok(())
     }
 
     /// Forget a person entirely (ADR 0133: a deactivated browser account past its grace
@@ -169,15 +157,17 @@ impl Store {
         signing_key: &str,
         agent: &str,
         device_secret: &[u8],
+        user_agent: &str,
     ) -> anyhow::Result<()> {
         sqlx::query(
-            "insert or replace into signing_keys (signing_key, agent, created_at, secret_hash)
-             values (?, ?, ?, ?)",
+            "insert or replace into signing_keys (signing_key, agent, created_at, secret_hash, user_agent)
+             values (?, ?, ?, ?, ?)",
         )
         .bind(signing_key)
         .bind(agent)
         .bind(now())
         .bind(secret_hash(device_secret))
+        .bind(user_agent)
         .execute(&self.pool)
         .await?;
         Ok(())
@@ -240,7 +230,7 @@ mod tests {
                 .await
                 .expect("passkey");
             store
-                .save_signing_key(&format!("key-{agent}"), agent, b"secret")
+                .save_signing_key(&format!("key-{agent}"), agent, b"secret", "Firefox")
                 .await
                 .expect("device key");
             sqlx::query("insert into push_subscriptions (endpoint, agent) values (?, ?)")

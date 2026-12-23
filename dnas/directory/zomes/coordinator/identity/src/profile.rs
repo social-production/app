@@ -1,3 +1,4 @@
+use acting::{create_entry, create_link, query, update_entry};
 use hdk::prelude::*;
 use identity_integrity::{Avatar, EntryTypes, LinkTypes, Profile, UnitEntryTypes};
 
@@ -15,8 +16,9 @@ pub struct ProfileInput {
 
 /// Create the caller's profile, or update it if one exists.
 pub fn set(input: ProfileInput) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let profile = Profile {
+        pass: None,
         name: input.name.trim().to_string(),
         bio: input.bio,
         home_area: input.home_area.trim().to_string(),
@@ -31,9 +33,9 @@ pub fn set(input: ProfileInput) -> ExternResult<ActionHash> {
         None => original_of(&me).unwrap_or(None),
     };
     if let Some(original) = original {
-        return update_entry(original, &EntryTypes::Profile(profile));
+        return update_entry(original, EntryTypes::Profile(profile));
     }
-    let hash = create_entry(&EntryTypes::Profile(profile))?;
+    let hash = create_entry(EntryTypes::Profile(profile))?;
     create_link(me.clone(), hash.clone(), LinkTypes::AgentToProfile, ())?;
     let anchor = Path::from(ALL_PEOPLE).path_entry_hash()?;
     create_link(anchor, me, LinkTypes::AllPeople, ())?;
@@ -41,7 +43,7 @@ pub fn set(input: ProfileInput) -> ExternResult<ActionHash> {
 }
 
 pub fn get(agent: &AgentPubKey) -> ExternResult<Option<Profile>> {
-    if agent == &agent_info()?.agent_initial_pubkey {
+    if agent == &acting::me()? {
         if let Some(record) = own_latest(UnitEntryTypes::Profile)? {
             return decode::<Profile>(&record);
         }

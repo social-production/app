@@ -16,6 +16,9 @@ pub struct Report {
     /// web's reason id: `spam` or `serious-harm`.
     pub reason: String,
     pub description: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A known reason and some text, about something that exists and isn't the reporter's own
@@ -52,7 +55,7 @@ pub fn validate_vote(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     if action.target_address.clone().into_agent_pub_key().as_ref() != Some(&author) {
         return invalid("people vote as themselves");
     }
-    if !is_vote_tag(&action.tag.0) {
+    if !is_vote_tag(pass_proof::own_tag(&action.tag)) {
         return invalid("a report vote is yes or no");
     }
     let Some((_, report)) = report_at(&action.base_address)? else {

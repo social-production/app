@@ -13,8 +13,9 @@ mod report;
 mod rights;
 mod service;
 
+pub(crate) use chat::invalid;
 pub use chat::is_type;
-pub use report::{Declined, Report, ReportVote};
+pub use report::{Report, ReportVote};
 pub use service::{RequestStatus, ServiceRequest};
 
 use hdi::prelude::*;
@@ -30,6 +31,9 @@ pub struct Invite {
     /// How the author manages the chat: `None` for its creator, else the `Leave` that handed
     /// the group to them (ADR 0045). The same on every manager's write.
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[hdk_entry_helper]
@@ -42,6 +46,9 @@ pub struct Message {
     pub invite: Option<ActionHash>,
     /// Photos and files (web's `message_attachments`, ADR 0049); the body may then be empty.
     pub attachments: Vec<Attachment>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 impl Message {
@@ -75,6 +82,9 @@ pub struct Chunk {
     #[serde(with = "serde_bytes")]
     pub bytes: Vec<u8>,
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A group's name; the newest one by its manager at the time counts (web's rename).
@@ -83,6 +93,9 @@ pub struct Chunk {
 pub struct Title {
     pub title: String,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The manager takes `agent` out of a group (web's `remove_group_member`).
@@ -91,6 +104,9 @@ pub struct Title {
 pub struct Removal {
     pub agent: AgentPubKey,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The author leaves a group (web's `leave_group`). `invite` is theirs (`None` for the
@@ -101,6 +117,9 @@ pub struct Leave {
     pub invite: Option<ActionHash>,
     pub successor: Option<AgentPubKey>,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A new text for the author's own message (web's `edit_message`); the newest one shows.
@@ -109,6 +128,9 @@ pub struct Leave {
 pub struct Edit {
     pub message: ActionHash,
     pub body: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Pin or unpin a message for everyone (web's `conversation_pins`). In a direct chat either
@@ -120,23 +142,22 @@ pub struct Pin {
     pub message: ActionHash,
     pub pinned: bool,
     pub by: Option<ActionHash>,
-}
-
-/// How far the author has read (web's `last_read_at`). Private: never leaves their chain.
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct ReadMark {
-    pub at: Timestamp,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// How far the author has read, for the other person in a direct chat (web's `peer_read_at`,
-/// shown as ✓✓ on their messages). Public, unlike `ReadMark`; web shows receipts only in
+/// shown as ✓✓ on their messages). Public, unlike how far you read; web shows receipts only in
 /// direct chats, so groups have none. `invite` is the author's (`None` for the creator).
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
 pub struct Seen {
     pub at: Timestamp,
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A finished voice call in a direct chat (web's `log_call`, ADR 0051): "Voice call · 4:12",
@@ -150,17 +171,9 @@ pub struct Call {
     pub outcome: String,
     pub seconds: u32,
     pub invite: Option<ActionHash>,
-}
-
-/// The author's own list settings for this chat (web's `list_pinned_at`, `muted_at`,
-/// `hidden_at`); the newest counts. Private, like `ReadMark`.
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Prefs {
-    pub pinned: bool,
-    pub muted: bool,
-    /// Hidden until something newer than this arrives.
-    pub hidden_at: Option<Timestamp>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -171,26 +184,22 @@ pub enum EntryTypes {
     Invite(Invite),
     Message(Message),
     Title(Title),
-    #[entry_type(visibility = "private")]
-    ReadMark(ReadMark),
     Removal(Removal),
     Leave(Leave),
     Edit(Edit),
     Pin(Pin),
-    #[entry_type(visibility = "private")]
-    Prefs(Prefs),
     Seen(Seen),
     Chunk(Chunk),
     Call(Call),
     Report(Report),
     ReportVote(ReportVote),
-    #[entry_type(visibility = "private")]
-    Declined(Declined),
     ServiceRequest(ServiceRequest),
     RequestStatus(RequestStatus),
     Manager(Manager),
     Picture(Picture),
 }
+
+pass_proof::cites!(EntryTypes: Invite, Message, Title, Removal, Leave, Edit, Pin, Seen, Chunk, Call, Report, ReportVote, ServiceRequest, RequestStatus, Manager, Picture);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -255,17 +264,13 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 migrate_proof::app_origin(&action, migrate_proof::Kind::Create, &app_entry)?;
             chat::validate_entry(&app_entry, &origin.author)
         }
-        FlatOp::CreateRecord(OpRecord::CreatePrivateEntry { app_entry_type, .. }) => {
-            chat::validate_private_of(app_entry_type)
-        }
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. })
         | FlatOp::Update(_) => invalid("chat entries are never edited"),
         FlatOp::CreateRecord(OpRecord::DeleteEntry { action })
         | FlatOp::Delete(OpDelete { action }) => {
             let original = must_get_action(action.deletes_address.clone())?;
-            let own = migrate_proof::author_of(&action.deletes_address)?
-                == migrate_proof::removal_origin(&action, migrate_proof::Kind::Delete)?.author;
+            let own = migrate_proof::removes_own_entry(&action)?;
             let message = chat::is_type(original.action(), UnitEntryTypes::Message)?;
             if own && (message || chat::is_type(original.action(), UnitEntryTypes::Chunk)?) {
                 Ok(ValidateCallbackResult::Valid)
@@ -278,10 +283,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             chat::validate_link(link_type, &action)
         }
         FlatOp::Link(OpLink::DeleteLink { action, .. }) => {
-            let added = must_get_action(action.link_add_address.clone())?;
-            if migrate_proof::action_author(added.action())?
-                == migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?.author
-            {
+            if migrate_proof::removes_own_link(&action)? {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only the link's author can remove it")
@@ -293,8 +295,4 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         }) => admission::validate_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
     }
-}
-
-pub(crate) fn invalid(reason: &str) -> ExternResult<ValidateCallbackResult> {
-    Ok(ValidateCallbackResult::Invalid(reason.to_string()))
 }

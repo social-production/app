@@ -6,8 +6,11 @@ members = [
   "zomes/*/coordinator",
   "zomes/migrate/proof",
   "zomes/migrate/origin",
+  "zomes/pass/proof",
+  "zomes/pass/acting",
   "dnas/*/zomes/integrity/*",
   "dnas/*/zomes/coordinator/*",
+  "services/account",
   "services/archive",
   "services/gateway",
   "services/geo",
@@ -60,8 +63,11 @@ sp_scope = { path = "crates/sp_scope" }
 sp_index = { path = "crates/sp_index" }
 sp_migrate = { path = "crates/sp_migrate" }
 migrate_proof = { path = "zomes/migrate/proof" }
+pass_proof = { path = "zomes/pass/proof" }
+acting = { path = "zomes/pass/acting" }
 migrate_origin = { path = "zomes/migrate/origin" }
 sp_asset = { path = "crates/sp_asset" }
+account = { path = "services/account" }
 archive = { path = "services/archive" }
 geo = { path = "services/geo" }
 push = { path = "services/push" }
@@ -116,6 +122,26 @@ opt-level = 3
 [profile.dev.package.wasmer-compiler-cranelift]
 opt-level = 3
 [profile.dev.package.wasmparser]
+opt-level = 3
+
+# The same for unpacking the DNAs, which every scenario does before it starts.
+[profile.dev.package.adler2]
+opt-level = 3
+[profile.dev.package.crc32fast]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.rmp]
+opt-level = 3
+[profile.dev.package.rmp-serde]
+opt-level = 3
+[profile.dev.package.serde_bytes]
+opt-level = 3
+[profile.dev.package.blake2b_simd]
+opt-level = 3
+[profile.dev.package.mr_bundle]
 opt-level = 3
 
 # Workspace-wide patches of upstream crates; each has a row in vendor/README.md and an ADR.

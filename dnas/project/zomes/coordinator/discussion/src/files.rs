@@ -1,6 +1,7 @@
 //! Photos and files in the project chat (ADR 0056, as ADR 0049 for direct chats):
 //! `upload_chunk` writes one part before the message that lists it, `get_chunk` reads one back.
 
+use acting::create_entry;
 use discussion_integrity::{is_type, Attachment, ChatMessage, Chunk, EntryTypes, UnitEntryTypes};
 use hdk::prelude::*;
 use sp_attachment::{check_attachment, check_chunk};
@@ -13,7 +14,10 @@ pub struct Bytes(#[serde(with = "serde_bytes")] pub Vec<u8>);
 
 pub fn upload(bytes: Bytes) -> ExternResult<ActionHash> {
     check_chunk(bytes.0.len()).map_err(|reason| guest(&reason))?;
-    create_entry(EntryTypes::Chunk(Chunk { bytes: bytes.0 }))
+    create_entry(EntryTypes::Chunk(Chunk {
+        pass: None,
+        bytes: bytes.0,
+    }))
 }
 
 pub fn chunk(hash: ActionHash) -> ExternResult<Option<Bytes>> {

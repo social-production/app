@@ -39,6 +39,7 @@ struct Like {
 
 fn item(title: &str) -> Feedback {
     Feedback {
+        pass: None,
         kind: FeedbackKind::Bug,
         title: title.into(),
         description: "Long links run off the chat bubble.".into(),

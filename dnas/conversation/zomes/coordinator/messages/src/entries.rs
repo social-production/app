@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::query;
 use hdk::prelude::*;
 use messages_integrity::{is_type, LinkTypes, UnitEntryTypes};
 
@@ -53,19 +54,6 @@ where
         .into_iter()
         .collect();
     decoded(reads::records(&unique)?.into_iter().flatten(), unit)
-}
-
-/// The caller's own private `unit` entries, oldest first.
-pub fn private<T>(unit: UnitEntryTypes) -> ExternResult<Vec<Found<T>>>
-where
-    T: TryFrom<SerializedBytes, Error = SerializedBytesError>,
-{
-    let records = query(
-        ChainQueryFilter::new()
-            .entry_type(EntryType::App(unit.try_into()?))
-            .include_entries(true),
-    )?;
-    decoded(records.into_iter(), unit)
 }
 
 fn decoded<T>(

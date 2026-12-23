@@ -1,9 +1,7 @@
-/** Linking a device with a QR code or three words (ADR 0145). */
+/** Adding a device with a QR code or three words (ADR 0145, 0175). */
 export {
   approveLink,
-  canSignInOthers,
   collectLink,
-  myLinkCode,
   peekLink,
   waitForLink,
   type LinkTarget,

@@ -5,18 +5,6 @@ use hdi::prelude::*;
 
 use crate::{EntryTypes, UnitEntryTypes};
 
-pub(crate) fn same_author(
-    a: &AgentPubKey,
-    b: &AgentPubKey,
-    reason: &str,
-) -> ExternResult<ValidateCallbackResult> {
-    if a == b {
-        Ok(ValidateCallbackResult::Valid)
-    } else {
-        invalid(reason)
-    }
-}
-
 pub(crate) fn invalid(reason: &str) -> ExternResult<ValidateCallbackResult> {
     Ok(ValidateCallbackResult::Invalid(reason.to_string()))
 }
@@ -61,7 +49,7 @@ pub(crate) fn earlier_creates(
     window_us: i64,
     origin: &migrate_proof::Origin,
 ) -> ExternResult<Vec<i64>> {
-    if &origin.author != action.author() {
+    if origin.carried {
         return Ok(Vec::new());
     }
     let at = origin.time;

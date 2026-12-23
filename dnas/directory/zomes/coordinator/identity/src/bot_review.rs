@@ -2,6 +2,7 @@
 //! the one re-review, as links on the account (identity integrity `bot_review`). The state is
 //! replayed from them by every reader (`sp_bot_review::replay`).
 
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::{LinkTypes, MARK_BOT, VOTE_BOT};
 use sp_bot_review::{replay, Act, Kind, State, COOLDOWN_US};
@@ -94,7 +95,7 @@ pub fn paused_at(agent: &AgentPubKey, at: i64) -> ExternResult<bool> {
 }
 
 pub fn view(account: &AgentPubKey) -> ExternResult<BotReviewView> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let s = state(account)?;
     let tally = s
         .as_ref()
@@ -152,7 +153,7 @@ pub fn view(account: &AgentPubKey) -> ExternResult<BotReviewView> {
 
 /// Anyone not found to be a bot (web's `ensure_not_paused`; ADR 0118 drops the FULL check).
 fn ensure_not_bot() -> ExternResult<AgentPubKey> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if paused_at(&me, now()?)? {
         return Err(guest_error(
             "A community review found this account is a bot, so it is read-only.",
@@ -164,7 +165,7 @@ fn ensure_not_bot() -> ExternResult<AgentPubKey> {
 /// Mark `account` as a possible bot, or clear your mark. Marking replaces your vouch, as
 /// web keeps one stance per pair.
 pub fn set_mark(choice: BotChoice) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if choice.account == me {
         return Err(guest_error("You can't mark yourself."));
     }
@@ -193,7 +194,7 @@ pub fn set_mark(choice: BotChoice) -> ExternResult<ActionHash> {
 
 /// Whether the caller's live bot mark is on `account` (vouching clears it).
 pub fn my_mark_is_live(account: &AgentPubKey) -> ExternResult<bool> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     Ok(state(account)?.is_some_and(|s| s.markers.contains(&me)))
 }
 
@@ -219,7 +220,7 @@ pub fn vote(choice: BotChoice) -> ExternResult<ActionHash> {
 }
 
 pub fn request_re_review() -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let Some(s) = state(&me)? else {
         return Err(guest_error("This account isn't paused"));
     };

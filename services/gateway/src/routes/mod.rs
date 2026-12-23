@@ -3,6 +3,7 @@
 
 pub mod account;
 mod awake;
+mod devices;
 mod heap;
 pub mod index;
 pub mod link;
@@ -15,7 +16,6 @@ pub mod plain_json;
 pub mod public;
 mod reach;
 mod region;
-pub mod retire;
 pub mod session;
 mod web_push;
 pub mod ws_proxy;
@@ -67,10 +67,13 @@ pub fn router(state: AppState) -> Router {
         .route("/account/passkey/finish", post(passkey::add_finish))
         .route("/account/login/start", post(account::login_start))
         .route("/account/login/finish", post(account::login_finish))
-        .route("/account/retire", post(retire::retire))
         .route("/account/known", get(account::known))
+        .route("/account/removal", post(devices::sign))
+        .route("/account/browsers", post(devices::browsers))
+        .route("/account/browsers/forget", post(devices::forget))
+        .route("/account/letterbox", post(devices::letterbox))
         .route("/account/link/wait", post(link::wait))
-        .route("/account/link/key", post(link::key))
+        .route("/account/link/host", post(link::host))
         .route("/account/link/peek", post(link::peek))
         .route("/account/link/approve", post(link::approve))
         .route("/account/link/collect", post(link::collect))
@@ -179,21 +182,12 @@ impl ApiError {
 
 impl From<anyhow::Error> for ApiError {
     fn from(e: anyhow::Error) -> Self {
-        // A log-in's restore that hasn't finished (ADR 0128): the UI says so, never a fork.
-        match e.downcast_ref::<crate::node::RestoreHold>() {
-            Some(crate::node::RestoreHold::Waiting) => {
-                return Self(
-                    StatusCode::SERVICE_UNAVAILABLE,
-                    "Your account's history is still on its way from the network. Try again in a minute.".into(),
-                )
-            }
-            Some(crate::node::RestoreHold::Unrecoverable(_)) => {
-                return Self(
-                    StatusCode::CONFLICT,
-                    "This account can't be restored: the network holds proof that it was used on two devices at once.".into(),
-                )
-            }
-            None => {}
+        if e.is::<crate::node::NeedsWords>() {
+            return Self(
+                StatusCode::CONFLICT,
+                "This server doesn't have your account yet. Log in with your recovery phrase."
+                    .into(),
+            );
         }
         if crate::watchdog::is_stuck_init(&e.to_string()) {
             crate::watchdog::stuck_failure();

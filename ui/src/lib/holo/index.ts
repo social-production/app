@@ -37,19 +37,26 @@ export {
   type ConnectionState,
   type Role,
 } from './connection.ts';
-export { ACCOUNT_MOVED, GatewayError } from './gateway.ts';
+export { GatewayError } from './gateway.ts';
 export { unsavedOnDevice as accountUnsaved, type Unsaved } from './device.ts';
 export { pingAlive } from './awake.ts';
 export {
   approveLink,
-  canSignInOthers,
   collectLink,
-  myLinkCode,
   peekLink,
   waitForLink,
   type LinkTarget,
   type LinkWait,
 } from './linking.ts';
+export {
+  browsers,
+  networkDevices,
+  removeBrowser,
+  removeDevice,
+  settleDevice,
+  WrongWordsError,
+  type NetworkDevice,
+} from './devices.ts';
 export { inNativeApp } from './nodes.ts';
 export { guestRead as publicRead } from './guest.ts';
 export { openPaymentWindow } from './payWindow.ts';

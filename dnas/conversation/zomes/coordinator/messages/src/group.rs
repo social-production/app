@@ -2,6 +2,7 @@
 //! invites, renames, removes, sets the photo and makes or stops other managers (ADR 0122);
 //! anyone leaves, and the last manager to leave hands over (ADR 0045).
 
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use messages_integrity::{
     admitted, Admission, EntryTypes, Invite, Leave, LinkTypes, Manager, Picture, Removal, Title,
@@ -30,7 +31,14 @@ fn list(entry: EntryTypes, link: LinkTypes) -> ExternResult<ActionHash> {
 fn name(title: String, by: Option<ActionHash>) -> ExternResult<()> {
     let title = title.trim().to_string();
     check_title(&title).map_err(|_| guest("title is required"))?;
-    list(EntryTypes::Title(Title { title, by }), LinkTypes::Titles)?;
+    list(
+        EntryTypes::Title(Title {
+            pass: None,
+            title,
+            by,
+        }),
+        LinkTypes::Titles,
+    )?;
     Ok(())
 }
 
@@ -50,6 +58,7 @@ fn invite(chat: &Chat, agents: Vec<AgentPubKey>, by: Option<ActionHash>) -> Exte
     }
     for agent in wanted {
         let entry = EntryTypes::Invite(Invite {
+            pass: None,
             agent,
             by: by.clone(),
         });
@@ -87,11 +96,13 @@ pub fn admit(agent: AgentPubKey) -> ExternResult<SerializedBytes> {
         chat.my_authority()?
     };
     let seed = dna_info()?.modifiers.network_seed;
-    let signature = sign(chat.me.clone(), admitted(&seed, &agent))?;
+    let device = agent_info()?.agent_initial_pubkey;
+    let signature = sign(device.clone(), admitted(&seed, &agent))?;
     let admission = Admission {
         inviter: chat.me,
         by,
         signature,
+        device: acting::pass()?.map(|pass| (device, pass)),
     };
     SerializedBytes::try_from(admission).map_err(|e| wasm_error!(e))
 }
@@ -126,7 +137,11 @@ pub fn remove_member(agent: AgentPubKey) -> ExternResult<()> {
         return Ok(());
     }
     list(
-        EntryTypes::Removal(Removal { agent, by }),
+        EntryTypes::Removal(Removal {
+            pass: None,
+            agent,
+            by,
+        }),
         LinkTypes::Removals,
     )?;
     Ok(())
@@ -155,6 +170,7 @@ pub fn set_manager(input: ManagerInput) -> ExternResult<()> {
         return Err(guest("A group needs at least one manager."));
     }
     let entry = Manager {
+        pass: None,
         agent: input.agent,
         on: input.on,
         by,
@@ -172,7 +188,11 @@ pub fn set_picture(bytes: crate::files::Bytes) -> ExternResult<()> {
     if bytes.0.is_empty() || bytes.0.len() > PICTURE_MAX {
         return Err(guest("That photo is too large. Try a smaller one."));
     }
-    let entry = Picture { bytes: bytes.0, by };
+    let entry = Picture {
+        pass: None,
+        bytes: bytes.0,
+        by,
+    };
     list(EntryTypes::Picture(entry), LinkTypes::Pictures)?;
     Ok(())
 }
@@ -204,6 +224,7 @@ pub fn leave() -> ExternResult<()> {
         (None, None)
     };
     let entry = Leave {
+        pass: None,
         invite: chat.my_invite()?,
         successor,
         by,

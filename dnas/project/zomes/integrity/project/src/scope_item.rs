@@ -21,7 +21,7 @@ pub fn validate(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCa
     if community.is_none_or(|(c, _)| c.mode != sp_scope::COMMUNITY) {
         return invalid("events are listed on a community");
     }
-    let tag = action.tag.0.as_slice();
+    let tag = pass_proof::own_tag(&action.tag);
     let Ok(seed) = std::str::from_utf8(tag) else {
         return invalid("a listed event's tag is its seed");
     };

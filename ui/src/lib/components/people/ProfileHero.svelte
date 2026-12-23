@@ -10,8 +10,6 @@
   /** The header of web's ProfilePage (classes styled by styles/profile.css). */
   interface Props {
     person: Person;
-    /** Unused since the count row shows followers only (Profiles mockups §2). */
-    devices?: number;
     actions?: Snippet;
     /** Beside the photo, at the right (your own profile's Edit profile, Profiles mockup §2). */
     aside?: Snippet;
