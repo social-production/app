@@ -27,6 +27,13 @@ function rowTime(row: HomeFeedRow): number {
     : row.card.createdAt;
 }
 
+/** When a row's item was made (micros) and by whom (nobody, for an activity). */
+export function rowMaker(row: HomeFeedRow): { madeAt: number; by: string } {
+  if ('activity' in row) return { madeAt: row.activity.createdAt, by: '' };
+  if ('comment' in row) return { madeAt: row.comment.createdAt, by: row.comment.author };
+  return { madeAt: row.card.createdAt, by: row.card.creator };
+}
+
 /** Public rows from feed cards, or from the Region feed's items. */
 export function publicRows(items: (ProjectCard | RegionItem)[]): HomeFeedRow[] {
   return items.map((item) =>

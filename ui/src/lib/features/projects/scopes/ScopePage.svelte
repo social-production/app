@@ -12,11 +12,13 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import FeedEnd from '#lib/components/empty/FeedEnd.svelte';
   import { keepCard, type FeedTypes } from '#lib/domain/feedTypes.ts';
+  import { onReturn } from '#lib/stores/returns.ts';
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
   import { parseInvite, scopeTag, type ScopeKind } from '#lib/domain/scopes.ts';
 
   import FeedFilterBar from '../feed/FeedFilterBar.svelte';
-  import { FeedPlace, keptFeed, photoGate } from '../feed/feedPlace.svelte.ts';
+  import { FeedPlace, keptFeed, photoGate, photoWarmer } from '../feed/feedPlace.svelte.ts';
+  import NewPosts from '../feed/NewPosts.svelte';
 
   import { BoardState } from './boardState.svelte.ts';
   import { ScopeArt } from './scopeArt.svelte.ts';
@@ -74,6 +76,7 @@
     return { s: state, pin: new ScopePins(state) };
   });
   const s = kept.value.s;
+  s.warm = photoWarmer();
   let membersOpen = $state(false);
   let inviteOpen = $state(!!s.invite);
   let settingsOpen = $state(false);
@@ -130,6 +133,7 @@
         void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
       else void s.open();
     });
+    return onReturn(s.check);
   });
 
   $effect(() => {
@@ -188,6 +192,7 @@
 
     {#if !s.scope?.isPrivate}<FeedFilterBar feed={s.feed} name={title} bind:type />{/if}
 
+    <NewPosts news={s.news} />
     <div class="stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
       {#each ready ? pin.cards : [] as card (card.id)}
         <SpaceCard {card} pinned onSignal={(next) => s.feed.signal(card, next)} {blocked} />

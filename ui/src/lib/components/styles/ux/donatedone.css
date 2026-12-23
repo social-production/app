@@ -1,0 +1,37 @@
+/* You paid, or your post is up. */
+.overlay-root.donate-sheet .donate-done {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 18px 12px 22px;
+  text-align: center;
+}
+.overlay-root.donate-sheet .donate-done svg {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  padding: 13px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  fill: none;
+  stroke: var(--brand-strong);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.overlay-root.donate-sheet .donate-done b {
+  font-size: 18px;
+}
+.overlay-root.donate-sheet .donate-done span {
+  max-width: 300px;
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.overlay-root.donate-sheet .donate-done a {
+  margin-top: 8px;
+  color: var(--brand-strong);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+}

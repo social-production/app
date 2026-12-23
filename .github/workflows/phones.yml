@@ -124,9 +124,10 @@ jobs:
           for try in 1 2 3; do
             # The bundle for Google Play holds every kind of chip and Play sends each phone its
             # own. The download has to choose: 64-bit ARM, what phones have used since about
-            # 2017, packed small (ADR 0173).
+            # 2017, packed small (ADR 0173). Only that one looks for updates itself (ADR 0177):
+            # Google Play updates its own.
             npm run tauri -- android build --ci --aab --target aarch64 armv7 x86_64 &&
-              SP_PACK_LIBS=1 npm run tauri -- android build --ci --apk --split-per-abi --target aarch64 && break
+              SP_PACK_LIBS=1 SP_DIRECT_UPDATES=1 npm run tauri -- android build --ci --apk --split-per-abi --target aarch64 && break
             [ "$try" = 3 ] && exit 1
             echo "Android build failed (try $try), retrying in $((try * 120)) s"; sleep $((try * 120))
           done
@@ -146,6 +147,8 @@ jobs:
           fi
           cp "$apk" out/social-production-android.apk
           cp "$aab" out/social-production-android.aab
+          # What the installed app compares itself with (ADR 0177).
+          printf '{"version":"0.1.%s"}\n' "${{ github.run_number }}" > out/android.json
           ls -l out
       - uses: actions/upload-artifact@v4
         with:
@@ -231,4 +234,6 @@ jobs:
             gh release create "$TAG" -R "$GITHUB_REPOSITORY" --prerelease --target "$GITHUB_SHA" \
               --title "Android app" --notes "The Android app, rebuilt from main. Install the .apk; Google Play takes the .aab."
           gh release upload "$TAG" social-production-android.apk social-production-android.aab --clobber -R "$GITHUB_REPOSITORY"
+          # Last, so nobody is told of a version that isn't there yet.
+          gh release upload "$TAG" android.json --clobber -R "$GITHUB_REPOSITORY"
           gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA"

@@ -124,14 +124,37 @@ await sam
   .getByRole('button', { name: 'Donate' })
   .click(slow);
 const donate = sam.getByRole('dialog').last();
-await donate.getByRole('switch', { name: /Share it as a post/ }).check(slow);
+// Sharing needs no donation, and nothing is posted before Post.
 const text = `Chip in for the trailer ${Date.now().toString(36)}`;
+await donate.getByRole('button', { name: 'Share', exact: true }).click(slow);
 await donate.getByLabel('Your post').fill(text);
-// Northside takes bank transfers too, so this shows how to pay and opens no payment page.
+await sam.screenshot({ path: `${shots}/share-1-write.png` });
+await donate.getByRole('button', { name: 'Post', exact: true }).click();
+await donate.getByText('Your post is up').waitFor(slow);
+assert.match(
+  await donate.getByRole('link', { name: 'See your post' }).getAttribute('href'),
+  /posts/,
+);
+await sam.screenshot({ path: `${shots}/share-2-posted.png` });
+await donate.getByRole('button', { name: 'Done' }).click();
+// Paying ends on a thank-you, which offers to say you gave.
+await sam
+  .locator('.fund-cards li', { hasText: 'Box trailer' })
+  .getByRole('button', { name: 'Donate' })
+  .click(slow);
+await sam.screenshot({ path: `${shots}/share-3-give.png` });
 await donate.getByRole('button', { name: /^Donate / }).click(slow);
-await donate.getByRole('button', { name: 'Back' }).waitFor(slow);
-// The post is sent behind the payment step, so stay a moment, as a person paying would.
-await sam.waitForTimeout(5000);
+await sam.screenshot({ path: `${shots}/share-4-pay.png` });
+await donate.getByRole('button', { name: 'I’ve paid' }).click(slow);
+await donate.getByText('Thank you!').waitFor(slow);
+await sam.screenshot({ path: `${shots}/share-5-thanks.png` });
+await donate.getByRole('button', { name: 'Share', exact: true }).click();
+assert.match(await donate.getByLabel('Your post').inputValue(), /^I gave A?\$\d+ to Box trailer/);
+await sam.screenshot({ path: `${shots}/share-6-gave.png` });
+await donate.getByRole('button', { name: 'Back' }).click();
+await donate.getByText('Thank you!').waitFor(slow);
+await sam.keyboard.press('Escape');
+log('a fund is shared with or without a donation, and says when it is done');
 // People's posts show under Home.
 const card = () => sam.locator('.personal-post-card', { hasText: text });
 for (let i = 0; ; i++) {
@@ -154,10 +177,7 @@ assert.match(await card().innerText(), /Box trailer[\s\S]*of A?\$1,450/);
 await card().scrollIntoViewIfNeeded();
 await sam.screenshot({ path: `${shots}/borrow-7-feed.png` });
 await card().getByRole('button', { name: 'Donate: Box trailer' }).click();
-await sam
-  .getByRole('dialog')
-  .getByRole('switch', { name: /Share it/ })
-  .waitFor(slow);
+await sam.getByRole('dialog').getByRole('button', { name: 'Share', exact: true }).waitFor(slow);
 await sam.keyboard.press('Escape');
 // Tapping the words opens the post; the card's middle is the fund.
 await card().getByText(text).click({ force: true });

@@ -24,6 +24,10 @@
 -keepclassmembers class org.socialproduction.app.push.PushBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
+# The update notice (ADR 0177) calls UpdateBridge through window.SpUpdate.
+-keepclassmembers class org.socialproduction.app.UpdateBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}
 -keep class com.sun.jna.** { *; }
 -keep class com.goterl.lazysodium.** { *; }
 -dontwarn java.awt.**

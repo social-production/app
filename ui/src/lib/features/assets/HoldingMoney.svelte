@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { donorMe, shareDonation } from '#lib/services/donate.ts';
+  import { donorMe, shareFund } from '#lib/services/donate.ts';
   import { openPayment } from '#lib/services/holding.ts';
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
@@ -85,6 +85,6 @@
   space={title}
   {me}
   onOpen={openPayment}
-  onShare={(text, f) => shareDonation(text, f, body.project ?? '')}
+  onShare={(text, f) => shareFund(text, f, body.project ?? '')}
   onClose={() => (donating = null)}
 />

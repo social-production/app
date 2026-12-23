@@ -16,6 +16,7 @@
   import { deleteSpace } from '#lib/services/spaceEdits.ts';
   import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
+  import { onReturn } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -47,6 +48,7 @@
   $effect(() => {
     void state.open();
   });
+  $effect(() => onReturn(() => void state.fetch().catch(() => undefined)));
 
   /** Delete your post or thread (ADR 0151), then go to your profile. */
   async function settleSpaceDelete(ok: boolean): Promise<void> {

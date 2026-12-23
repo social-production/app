@@ -317,8 +317,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AssetSearchList.svelte`: Search every asset on the network (approved mockup "Request", "Search the whole commons"):
 - `CategoryIcon.svelte`: One picture per kind of commons item, so a list is quick to scan (drawing "Links and commons, tidied", owner 23 Dec 2026).
 - `CommonsHowSheet.svelte`: What the empty commons pages open (approved drawing "First pages in the commons", 23 Dec 2026):
-- `DonateExtras.svelte`: The Donate sheet's two choices (approved mockup "Donate"):
+- `DonateExtras.svelte`: The Donate sheet's choice (approved mockup "Donate"):
 - `DonatePay.svelte`: The Donate sheet's second step (ADR 0158):
+- `DonateShare.svelte`: The Donate sheet's last steps (owner, 23 Dec 2026):
 - `DonateSheet.svelte`: Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec):
 - `FundRows.svelte`: Funds as rows: title, use, deadline and a bar coloured by how full it is. `recordable` names the holding bodies you buy for: their funds get "Record…
 - `GettingChoice.svelte`: "Getting it there" on a request (LAUNCH A3):
@@ -702,6 +703,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
 - `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
 - `StartSwitch.svelte`: Network › This device, desktop only (ADR 0168):
+- `UpdateOffer.svelte`: The installed app says when a newer one is out (ADR 0177), as it opens and when you come back to it.
 - `WakePhonesSheet.svelte`: Offer this computer to wake people's phones (a push relay, ADR 0150).
 
 #### `ui/src/lib/features/notifications/`
@@ -796,6 +798,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `FeedFilterSheet.svelte`: The feed's filter sheet (Polish Pass §2, Scope Filters §1):
 - `FeedHeader.svelte`: The top of the public feed (ADR 0102): Home, Global and Region as word tabs, and one button opening a sheet with web's other four menus (audience, fi…
 - `HomeFeedEmpty.svelte`: What Home, Global and Region say when they have nothing to show (Scope Filters mockups §2), most specific first:
+- `NewPosts.svelte`: Over a feed while newer posts wait: they come in when you ask, never while you read.
 - `ProfileFeed.svelte`: A person's profile feed (Profiles and Comments mockups §2):
 - `ProjectFeed.svelte`: web's PublicFeed (projects only until threads/events land):
 - `RegionControls.svelte`: web's PublicFeed Region controls (place search, device location, radius, online list), as the top of the feed's filter sheet (Polish Pass mockups, 20…
@@ -994,6 +997,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `dockjoin.css`: The dock's buttons as joined segments (owner, 2026-11-18, mockup approved:
 - `dockmore.css`: The joined dock's ⋯ menu (Detail Pages Cleanup §4), in the chat menus' card style.
 - `donate.css`: The Donate sheet (approved mockup "Donate", 3 Dec 2026).
+- `donatedone.css`: You paid, or your post is up.
 - `editsheet.css`: Propose edit in the create flow's look (Edit, Plan and Meetup mockups §A, owner 2026-11-24):
 - `empty.css`: Empty feeds and lists, and the end of a feed (Scope Filters mockups §2):
 - `feed.css`: Feed rows (ADR 0097): overrides of the ported cards.css, never edits to it. Twitter's phone rows: no type stripe, larger type, a spread row of bare i…
@@ -1030,6 +1034,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `messages.css`: Messages (owner approved 2026-11-13): a soft Personal / Public switch, larger rows with unread in bold and a count, and a conversation header of roun…
 - `network.css`: The Network page (mockup B, owner 2026-12-02; ADR 0132):
 - `newmessage.css`: New message and New group, as Telegram's (owner, 2026-11-14):
+- `newposts.css`: The "New posts" button (ADR 0176): floats over the feed under the top bar and takes no room, so nothing moves when it comes.
 - `nextsession.css`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
 - `notifications.css`: Notifications (owner approved 2026-11-13):
 - `onboarding.css`: Sign-up and log-in (owner approved 2026-11-13):
@@ -1083,6 +1088,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `timezone.css`: Settings > Display timezone: a filter box and one row per zone with its offset.
 - `tokens.css`: UX pass tokens (docs/plans/UX.md). Loaded after app.css and the ported styles.
 - `topbar.css`: The top bar (ADR 0103): the logo, a search field you can type in straight away, and the Networks, Map and Activity buttons together in one soft capsu…
+- `updatecard.css`: The update notice on a computer (ADR 0177):
 - `updatesheet.css`: The Update sheet in the one vote sheet's style (owner, 2026-11-18):
 - `values.css`: Values in the Proposal phase (Plan, Phase and Feedback Screens, 2):
 - `votecards.css`: An open vote as one soft card with a bar (Polish Pass mockups, 2026-11-16):

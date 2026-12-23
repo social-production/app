@@ -13,6 +13,7 @@
   import { eventInvites, type EventInvite } from '#lib/services/eventInvites.ts';
   import { placeSearch } from '#lib/services/locations.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
+  import { onReturn } from '#lib/stores/returns.ts';
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
@@ -74,6 +75,7 @@
 
   $effect(() => {
     void detail.open();
+    return onReturn(detail.check);
   });
 
   // A channel or community is a space too, but it has its own page (owner, 17 Dec: the
