@@ -32,8 +32,8 @@ pub use feedback::{FeedbackView, FeedbackVote, VoteDirection};
 pub use feedback_comments::{FeedbackCommentLike, FeedbackCommentView, NewFeedbackComment};
 pub use follows::{FollowRow, FollowStatus, FollowView};
 pub use listings::{Allowance, ListingInput, ListingView};
+pub use people::StandingView;
 pub use profile::ProfileInput;
-pub use standing::StandingView;
 
 #[hdk_extern]
 pub fn my_agent(_: ()) -> ExternResult<AgentPubKey> {

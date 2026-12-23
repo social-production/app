@@ -8,7 +8,6 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 
 use holochain::conductor::api::{AdminInterfaceApi, AdminRequest, AdminResponse};
-use holochain::prelude::*;
 use holochain::sweettest::SweetConductor;
 
 mod common;

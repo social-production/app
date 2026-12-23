@@ -10,8 +10,6 @@ use sp_governance::standing::{check_steady_activity, check_vouch_cap, VOUCHES_FO
 use crate::guest_error;
 use crate::records::{action_targets, decode, links, live, own_latest};
 
-pub use crate::people::{view, StandingView};
-
 /// Whether `agent`'s votes count at `at` (ADR 0118): everyone's do, from their first day,
 /// unless a bot review had found the account to be a bot then (ADR 0074). Full and New are
 /// only labels now (vouches), with no weight. Projects use this to filter voters when applying

@@ -5,7 +5,6 @@
 
 use axum::body::Bytes;
 use axum::extract::{FromRequest, Request};
-use axum::http::StatusCode;
 use serde::de::DeserializeOwned;
 
 use super::ApiError;
@@ -31,6 +30,7 @@ impl<S: Send + Sync, T: DeserializeOwned> FromRequest<S> for PlainJson<T> {
 mod tests {
     use super::*;
     use axum::body::Body;
+    use axum::http::StatusCode;
 
     async fn read(content_type: &str, body: &'static str) -> Result<Vec<u8>, StatusCode> {
         let req = Request::builder()
