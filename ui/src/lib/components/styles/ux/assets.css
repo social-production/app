@@ -426,11 +426,12 @@
   accent-color: var(--brand);
 }
 
-/* A project's Assets tab (mockups "Group" and "ProjectAssets"): sections of compact tables. */
+/* A project's Commons tab, flush with the page's own margin like the Links tab. */
 .shell .assets-tab {
   display: grid;
   gap: 10px;
-  padding: 4px 14px 120px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 12px 0 120px;
 }
 
 .shell .assets-tab h2 {

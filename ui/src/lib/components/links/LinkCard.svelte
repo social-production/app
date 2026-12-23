@@ -4,9 +4,10 @@
 
   import { resolve } from '$app/paths';
 
-  import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
-  import type { SurfaceIconId } from '#lib/components/icons/surface.ts';
+  import KindGlyph from '#lib/components/icons/KindGlyph.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+
+  import { kindColor, type Kind } from '#lib/domain/kindGlyphs.ts';
 
   import '#lib/components/styles/links.css';
 
@@ -24,8 +25,10 @@
     outcomeTone?: 'approved' | 'blocked' | 'pending' | null;
     /** The counterpart's project page. */
     projectId: string;
-    /** The row's glyph: the project's kind, or a round link for a past one (Polish Pass §6). */
-    icon?: SurfaceIconId | 'link';
+    /** The place's kind, for its glyph; none is a round link, for a past one (Polish Pass §6). */
+    kind?: Kind | null;
+    /** Whether only things that moved link them: its line is dashed on the map. */
+    dashed?: boolean | undefined;
     expanded: boolean;
     domId: string;
     onToggle: () => void;
@@ -39,7 +42,8 @@
     outcomeLabel = null,
     outcomeTone = null,
     projectId,
-    icon = 'cube',
+    kind = null,
+    dashed,
     expanded,
     domId,
     onToggle,
@@ -57,12 +61,21 @@
     aria-controls={detailsId}
     onclick={onToggle}
   >
-    <span class="identity" class:round={icon === 'link'} aria-hidden="true">
-      {#if icon === 'link'}<ToolbarIcon name="link" />{:else}<SurfaceIcon {icon} size="sm" />{/if}
+    <span
+      class="identity"
+      class:round={!kind}
+      class:kind={!!kind}
+      style={kind ? `--pin: ${kindColor(kind)}` : undefined}
+      aria-hidden="true"
+    >
+      {#if kind}<KindGlyph {kind} size={18} />{:else}<ToolbarIcon name="link" />{/if}
     </span>
     <span class="link-row-copy">
       <strong class="card-title">{title}</strong>
-      <span class="row-meta">{metaLine}</span>
+      <span class="row-meta"
+        >{#if dashed !== undefined}<i class="links-swatch" class:dashed aria-hidden="true"
+          ></i>{/if}{metaLine}</span
+      >
       {#if voteLine}<span class="side-vote-line">{voteLine}</span>{/if}
     </span>
     {#if outcomeLabel}

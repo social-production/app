@@ -1,41 +1,42 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
+  import CategoryIcon from '#lib/components/assets/CategoryIcon.svelte';
   import type { ManagerRow } from '#lib/services/networkAssets.ts';
 
   /**
-   * The Commons management tab of More › Assets: each project that keeps assets for the network,
+   * The Groups tab of More › Assets: each project that keeps assets for the network,
    * the holding body behind it, and how many assets and funds it has. A row opens its Assets tab.
    */
   let { managers }: { managers: ManagerRow[] } = $props();
 </script>
 
 {#if managers.length}
-  <table class="as-table nat-table">
-    <thead>
-      <tr>
-        <th>{t('Project')}</th>
-        <th class="wide">{t('Legal holder')}</th>
-        <th class="num">{t('Commons')}</th>
-        <th class="num">{t('Funds')}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {#each managers as m (m.id)}
-        <tr>
-          <td>
-            <a class="assets-link" href={`${resolve('/projects/[id]', { id: m.id })}?tab=assets`}
-              >{m.title}</a
+  <p class="assets-soft">{t('Projects that look after commons for the network.')}</p>
+  <ul class="thing-list">
+    {#each managers as m (m.id)}
+      <li>
+        <a class="thing-row" href={`${resolve('/projects/[id]', { id: m.id })}?tab=assets`}>
+          <CategoryIcon category="space" />
+          <span class="thing-copy">
+            <b>{m.title}</b>
+            <small
+              >{plural(m.assets, '{n} item', '{n} items')} · {plural(
+                m.funds,
+                '{n} fund',
+                '{n} funds',
+              )}</small
             >
-            <small class="narrow">{m.body.legalName}</small>
-          </td>
-          <td class="wide soft">{m.body.legalName}</td>
-          <td class="num">{m.assets}</td>
-          <td class="num">{m.funds}</td>
-        </tr>
-      {/each}
-    </tbody>
-  </table>
+            {#if m.body.legalName !== m.title}<small>{t('Legal holder')}: {m.body.legalName}</small
+              >{/if}
+          </span>
+          <svg class="thing-go flip" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="m9 6 6 6-6 6" /></svg
+          >
+        </a>
+      </li>
+    {/each}
+  </ul>
 {:else}
   <p class="assets-soft">
     {t(

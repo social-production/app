@@ -1,4 +1,4 @@
-import { t } from '#lib/i18n/index.ts';
+import { msg, t } from '#lib/i18n/index.ts';
 
 /**
  * The map's links overlay (ADR 0154): which links to draw and how, from `/index/links`.
@@ -12,12 +12,18 @@ export type LinkKind = 'voted' | 'lent' | 'used' | 'produce' | 'fund';
 
 export const LINK_KINDS: LinkKind[] = ['voted', 'lent', 'used', 'produce', 'fund'];
 
-export const LINK_KIND_LABELS: Record<LinkKind, string> = {
-  voted: t('Voted links'),
-  lent: t('Commons lent'),
-  used: t('Commons given or used up'),
-  produce: t('Produce delivered'),
-  fund: t('Bought by a fund'),
+/** The kinds as people see them (owner, 23 Dec 2026: "don't make too many divisions"): what was
+ * used up and what was produced are both simply given. */
+export const LINK_GROUPS: { label: string; kinds: LinkKind[]; toUs: string }[] = [
+  { label: msg('Voted'), kinds: ['voted'], toUs: msg('Voted') },
+  { label: msg('Lent'), kinds: ['lent'], toUs: msg('Lent to us') },
+  { label: msg('Given'), kinds: ['used', 'produce'], toUs: msg('Given to us') },
+  { label: msg('Bought by a fund'), kinds: ['fund'], toUs: msg('Bought by a fund') },
+];
+
+export const linkLabel = (kind: LinkKind, toUs = false): string => {
+  const group = LINK_GROUPS.find((g) => g.kinds.includes(kind));
+  return group ? t(toUs ? group.toUs : group.label) : '';
 };
 
 export interface LinkNode {
@@ -101,11 +107,42 @@ export function linkLines(page: LinksPage, prefs: LinkPrefs, focus: WebFocus | n
   });
 }
 
-/** A space's direct links, for its card on the map ("5 direct links"). */
-export function directCount(page: LinksPage, prefs: LinkPrefs, id: string): number {
-  return linkLines(page, prefs, { id, grown: [], whole: false }).filter((l) => l.tone === 'direct')
-    .length;
+/** A place `id` is linked to, once, with every way it is. */
+export interface LinkedPlace {
+  node: LinkNode;
+  kinds: LinkKind[];
+  /** Whether any of those links still stands. */
+  active: boolean;
+  /** The latest of them, in milliseconds. */
+  at: number;
 }
+
+/** What `id` is linked to, one entry a place, voted links first, then the latest. */
+export function linkedPlaces(page: LinksPage, prefs: LinkPrefs, id: string): LinkedPlace[] {
+  const out = new Map<string, LinkedPlace>();
+  for (const { edge, tone } of linkLines(page, prefs, { id, grown: [], whole: false })) {
+    if (tone !== 'direct') continue;
+    const other = edge.a === id ? edge.b : edge.a;
+    const node = page.nodes.find((n) => n.id === other);
+    if (!node || other === id) continue;
+    const had = out.get(other);
+    out.set(other, {
+      node,
+      kinds: LINK_KINDS.filter((k) => k === edge.kind || had?.kinds.includes(k)),
+      active: edge.active || !!had?.active,
+      at: Math.max(edge.at, had?.at ?? 0),
+    });
+  }
+  const voted = (p: LinkedPlace): number => Number(p.kinds.includes('voted'));
+  return [...out.values()].sort((x, y) => voted(y) - voted(x) || y.at - x.at);
+}
+
+/** "Members voted to link · Lent". */
+export const howLinked = (link: Pick<LinkedPlace, 'kinds'>): string =>
+  link.kinds
+    .map((k) => (k === 'voted' ? t('Members voted to link') : linkLabel(k)))
+    .filter((word, i, all) => all.indexOf(word) === i)
+    .join(' · ');
 
 /** The listing id in a pin's page address (`/projects/<id>`, `/events/<id>`, …). */
 export function pinSpace(href: string | null | undefined): string | null {

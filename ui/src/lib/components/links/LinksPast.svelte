@@ -47,7 +47,6 @@
             metaLine={row.meta}
             outcomeLabel={row.tag}
             outcomeTone="blocked"
-            icon="link"
             projectId={row.targetId}
             expanded={!!expanded[row.key]}
             domId={`link-${row.key}`}

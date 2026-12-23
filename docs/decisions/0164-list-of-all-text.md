@@ -21,3 +21,7 @@ Date: 2026-12-22. Status: accepted. UI, scripts and docs only: no zome change, s
 - The scanner judges by place (markup, labels, messages, known property names). A label under an unusual name, or a bare `{value}` that holds a `msg()` label without `t()`, can still slip through. Building with a `t()` that brackets its result and browsing the app shows those; doing that found the last few here.
 - Two branches that both add text may need to re-run the script after merging main.
 - Five texts in the messages, calls, rail and group services are listed as waiting, not failing, because another session was working in those files. Remove them from `WAITING` in `rules.mjs` once wrapped.
+
+## Amended 23 Dec (owner: "make sure translations are done as well, should be a system for this")
+
+`strings.mjs --check`, and so CI, now fails when any language lacks a text, and names the language and the first one missing. New text is translated in the PR that adds it, with the glossary's words.

@@ -2,10 +2,13 @@
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
-  import AssetRows from '#lib/components/assets/AssetRows.svelte';
   import FundRows from '#lib/components/assets/FundRows.svelte';
   import RequestRows from '#lib/components/assets/RequestRows.svelte';
+  import ThingFilters from '#lib/components/assets/ThingFilters.svelte';
+  import ThingRows from '#lib/components/assets/ThingRows.svelte';
+  import ThingSheet from '#lib/components/assets/ThingSheet.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import { EMPTY_FILTER, matches, type AssetFilter } from '#lib/domain/assetTable.ts';
   import {
     LIVE_STAGES,
     type AssetItem,
@@ -28,11 +31,12 @@
   import { loadAssets } from './assetsLoad.ts';
 
   import '#lib/components/styles/ux/assets.css';
+  import '#lib/components/styles/ux/things.css';
 
   /**
-   * A project's Assets tab (ADR 0136, approved mockups "Group" and "ProjectAssets", 3 Dec). An
-   * asset management project shows what waits for a vote, its inventory and its funds; any other
-   * project or event what it has borrowed, its requests and its funds.
+   * A project's Assets tab (ADR 0136, approved drawing "Links and commons,
+   * tidied", owner 23 Dec 2026): what to do, what needs someone, then a commons project's things
+   * or what any other project has borrowed, and the funds.
    */
   interface Props {
     project: Project;
@@ -46,7 +50,9 @@
   let requests = $state<AssetRequestItem[]>([]);
   let loaded = $state(false);
   let error = $state<string>();
-  let query = $state('');
+  let filter = $state<AssetFilter>({ ...EMPTY_FILTER });
+  /** The item whose details are open. */
+  let opened = $state<string | null>(null);
   let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
   let paying = $state<FundItem | null>(null);
   let donating = $state<FundItem | null>(null);
@@ -93,23 +99,24 @@
   });
 
   const names = $derived(new Map(assets.map((a) => [a.id, a.name])));
-  const waiting = $derived(requests.filter((r) => r.status === 'open'));
+  const kinds = $derived(new Map(assets.map((a) => [a.id, a.category])));
+  const thing = $derived(assets.find((a) => a.id === opened));
+  const organizersOnly = $derived(
+    !manager && project.governance === 'organizer_controlled' && !project.amOrganizer,
+  );
   const now = Date.now();
+  const passed = $derived(requests.filter((r) => r.status === 'passed'));
+  // What waits on someone comes first: what is overdue, then what waits for a vote.
+  const overdue = $derived(passed.filter((r) => !r.useUp && r.state === 'overdue'));
+  const urgent = $derived([...overdue, ...requests.filter((r) => r.status === 'open')]);
   const withUs = $derived(
-    requests.filter((r) => r.status === 'passed' && r.won && (r.useUp || (r.until ?? 0) > now)),
+    passed.filter((r) => r.won && (r.useUp || (r.until ?? 0) > now) && !overdue.includes(r)),
   );
   const lent = $derived(
-    requests.filter(
-      (r) =>
-        r.status === 'passed' && !r.useUp && ['booked', 'out', 'overdue'].includes(r.state ?? ''),
-    ),
+    passed.filter((r) => !r.useUp && ['booked', 'out'].includes(r.state ?? '')),
   );
   const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage) || f.owed.length > 0));
-  const shown = $derived(
-    query.trim()
-      ? assets.filter((a) => a.name.toLowerCase().includes(query.trim().toLowerCase()))
-      : assets,
-  );
+  const shown = $derived(assets.filter((a) => matches(a, filter)));
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
   let fundFor = $state<{ title: string; keeper?: string; useUp?: boolean }>({ title: '' });
@@ -124,6 +131,19 @@
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
 
+{#snippet head(title: string, n: number)}
+  <h2 class="thing-head">{title}<small>{n}</small></h2>
+{/snippet}
+{#snippet loans(list: AssetRequestItem[])}
+  <RequestRows
+    requests={list}
+    {names}
+    {kinds}
+    {voteHref}
+    onLoan={project.amMember ? (r) => (loan = r) : undefined}
+  />
+{/snippet}
+
 <section class="assets-tab">
   {#if !loaded}
     <SkeletonRows count={3} />
@@ -135,80 +155,56 @@
       >
     </p>
   {:else}
-    {#if manager}
-      <h2>{t('Requests waiting for a vote · {n}', { n: waiting.length })}</h2>
-      {#if waiting.length}
-        <RequestRows requests={waiting} {names} {voteHref} />
-      {:else}
-        <p class="assets-soft">{t('No requests are waiting for a vote.')}</p>
-      {/if}
-      {#if lent.length}
-        <h2>{t('Lent out · {n}', { n: lent.length })}</h2>
-        <RequestRows
-          requests={lent}
-          {names}
-          {voteHref}
-          onLoan={project.amMember ? (r) => (loan = r) : undefined}
-        />
-      {/if}
+    {#if project.amMember && !organizersOnly}
+      <div class="as-actions">
+        <button
+          class="assets-cta"
+          type="button"
+          onclick={() => (sheet = manager ? 'gift' : 'request')}
+          >{manager ? t('Record a gift') : t('Borrow')}</button
+        >
+        <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
+          >{t('Start a fund')}</button
+        >
+      </div>
+    {:else if organizersOnly}
+      <p class="assets-soft small">{t('The organizers borrow from the commons for this event.')}</p>
+    {/if}
 
-      <h2>{t('Inventory · {n}', { n: assets.length })}</h2>
+    {#if urgent.length}
+      {@render head(t('Needs attention'), urgent.length)}
+      {@render loans(urgent)}
+    {/if}
+    {#if manager}
+      {#if lent.length}
+        {@render head(t('Lent out'), lent.length)}
+        {@render loans(lent)}
+      {/if}
+      {@render head(t('What’s here'), assets.length)}
       {#if assets.length > 6}
-        <input
-          class="hb-select"
-          type="search"
-          aria-label={t('Search the inventory')}
-          placeholder={t('Search {n} items', { n: assets.length })}
-          bind:value={query}
-        />
+        <ThingFilters things={assets} {filter} onFilter={(f) => (filter = f)} />
       {/if}
       {#if shown.length}
-        <AssetRows assets={shown} />
+        <ThingRows things={shown} onOpen={(id) => (opened = id)} />
       {:else}
         <p class="assets-soft">
-          {t(
-            'Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest.',
-          )}
+          {assets.length
+            ? t('Nothing matches. Try another word or filter.')
+            : t(
+                'Nothing recorded yet. A gift is received by a member and voted in; funds buy the rest.',
+              )}
         </p>
       {/if}
     {:else}
-      {#if project.governance === 'organizer_controlled' && !project.amOrganizer}
-        <p class="assets-soft small">
-          {t('The organizers borrow from the commons for this event.')}
-        </p>
-      {:else if project.amMember}
-        <div class="as-actions">
-          <button class="assets-cta" type="button" onclick={() => (sheet = 'request')}
-            >{t('Borrow')}</button
-          >
-          <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
-            >{t('Start a fund')}</button
-          >
-        </div>
-        <p class="assets-soft small">
-          {t('Look for what the network already has first. Requests open in Take part.')}
-        </p>
-      {/if}
-      <h2>{t('With us · {n}', { n: withUs.length })}</h2>
+      {@render head(t('With us'), withUs.length)}
       {#if withUs.length}
-        <RequestRows
-          requests={withUs}
-          {names}
-          {voteHref}
-          onLoan={project.amMember ? (r) => (loan = r) : undefined}
-        />
+        {@render loans(withUs)}
       {:else}
-        <p class="assets-soft">
-          {t('Nothing borrowed yet.')}
-        </p>
-      {/if}
-      {#if waiting.length}
-        <h2>{t('Requests · {n}', { n: waiting.length })}</h2>
-        <RequestRows requests={waiting} {names} {voteHref} />
+        <p class="assets-soft">{t('Nothing borrowed yet.')}</p>
       {/if}
     {/if}
 
-    <h2>{t('Funds · {n}', { n: live.length })}</h2>
+    {@render head(t('Funds'), live.length)}
     {#if live.length}
       <FundRows
         funds={live}
@@ -223,23 +219,13 @@
           : t('No funds under way.')}
       </p>
     {/if}
-    {#if manager && project.amMember}
-      <h2>{t('Add')}</h2>
-      <p class="assets-soft">
-        {t(
-          'A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.',
-        )}
-      </p>
-      <div class="as-actions">
-        <button class="assets-cta" type="button" onclick={() => (sheet = 'gift')}
-          >{t('Record a gift')}</button
-        >
-        <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
-          >{t('Start a fund')}</button
-        >
-      </div>
-    {/if}
     <p class="assets-soft small">
+      {#if project.amMember}{manager
+          ? t(
+              'A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.',
+            )
+          : t('Look for what the network already has first. Requests open in Take part.')}<br
+        />{/if}
       <a class="assets-link" href={resolve('/assets')}>{t('See everything the network holds')} ›</a>
     </p>
   {/if}
@@ -288,3 +274,4 @@
   onClose={() => (loan = null)}
   onDone={done}
 />
+{#if thing}<ThingSheet {thing} onClose={() => (opened = null)} />{/if}

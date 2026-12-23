@@ -213,7 +213,7 @@ export async function recordPayment(
   { amount, donor, reference },
 ) {
   await assetsTab(page, url);
-  const row = page.locator(".assets-tab tr", { hasText: fund }).first();
+  const row = page.locator(".assets-tab .fund-cards li", { hasText: fund }).first();
   await row.getByRole("button", { name: /^Record a payment/ }).click();
   const sheet = page.getByRole("dialog", { name: "Record a payment" });
   await sheet.getByLabel(/^Amount/).fill(String(amount));
@@ -238,11 +238,11 @@ export async function requestAsset(
   await assetsTab(page, url);
   await page
     .locator(".assets-tab")
-    .getByRole("button", { name: "Borrow from the commons" })
+    .getByRole("button", { name: "Borrow", exact: true })
     .first()
     .click();
   const sheet = page.getByRole("dialog", { name: "Borrow from the commons" });
-  await sheet.getByPlaceholder("What do you need?").fill(asset);
+  await sheet.getByLabel("What do you need?").fill(asset);
   await sheet.locator(".as-pick-row", { hasText: asset }).first().click(slow);
   if (usedUp) await sheet.getByRole("radio", { name: "Used up" }).click();
   const day = (n) =>

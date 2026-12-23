@@ -101,6 +101,10 @@
     view.adapter?.resize?.();
   }
 
+  const expand = async (): Promise<void> => {
+    if (!s.mapFullscreen) await toggleFullscreen();
+  };
+
   async function openDates(button: HTMLButtonElement): Promise<void> {
     customDateOpen = !customDateOpen;
     if (!customDateOpen) return;
@@ -226,8 +230,8 @@
         {#if s.overlayFilters}
           {@render filters(true)}
         {/if}
-        <MapTapped {s} {view} {onClose} />
-        <LinksLayer {s} {view} />
+        <MapTapped {s} {view} {onClose} onExpand={expand} />
+        <LinksLayer {s} {view} {onClose} onExpand={expand} />
       </div>
       {#if !s.mapFullscreen && !s.isCompactMap}
         {@render filters(false)}

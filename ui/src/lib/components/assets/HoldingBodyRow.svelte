@@ -19,24 +19,22 @@
 </script>
 
 <li class="hb-row">
-  <a class="hb-main" {href}>
-    <b>{body.legalName}</b>
-    <span>{body.form} · {body.jurisdictions.join(', ')}</span>
-  </a>
-  <div class="hb-facts">
+  <div class="hb-top">
+    <a class="hb-main" {href}>
+      <b>{body.legalName}</b>
+      <span>{body.form} · {body.jurisdictions.join(', ')}</span>
+    </a>
     <StandingDot standing={body.standing} />
-    <span class="hb-meter" aria-hidden="true"><i style={`width:${share}%`}></i></span>
-    <span class="hb-share"
-      >{t('{n}% support', { n: share })}<small
-        >{body.quorum === null
-          ? t('{n} votes', { n: body.support + body.oppose })
-          : t('{n} of {q} votes · needs 66%', {
-              n: body.support + body.oppose,
-              q: body.quorum,
-            })}</small
-      ></span
-    >
   </div>
+  <span class="hb-meter" aria-hidden="true"><i style={`width:${share}%`}></i></span>
+  <span class="hb-share"
+    >{t('{n}% support', { n: share })} · {body.quorum === null
+      ? t('{n} votes', { n: body.support + body.oppose })
+      : t('{n} of {q} votes · needs 66%', {
+          n: body.support + body.oppose,
+          q: body.quorum,
+        })}</span
+  >
   <div class="hb-vote" role="group" aria-label={t('Your vote on {name}', { name: body.legalName })}>
     <button
       type="button"

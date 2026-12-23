@@ -4,9 +4,10 @@
  * the map (its links are on its Links tab, owner 19 Dec).
  */
 import {
-  directCount,
+  linkedPlaces,
   linkLines,
   pinSpace,
+  type LinkedPlace,
   type LinkLine,
   type LinkNode,
   type LinksPage,
@@ -16,6 +17,7 @@ import { listMapLinks } from '#lib/services/mapLinks.ts';
 import { clearLinkFocus, mapLinks } from '#lib/stores/mapLinks.svelte.ts';
 
 import type { MapPanelState } from './panelState.svelte.ts';
+import { isAnother, nodeOf } from './tapped.ts';
 import type { MapView } from './mapView.ts';
 
 const REFRESH_MS = 60_000;
@@ -39,8 +41,7 @@ export class LinksState {
   }
 
   get focus(): LinkNode | null {
-    const id = mapLinks.focus;
-    return (id && this.page?.nodes.find((n) => n.id === id)) || null;
+    return nodeOf(this.page, mapLinks.focus);
   }
 
   get lines(): LinkLine[] {
@@ -59,9 +60,15 @@ export class LinksState {
     );
   }
 
-  get direct(): number {
+  get linked(): LinkedPlace[] {
     const id = mapLinks.focus;
-    return this.page && id ? directCount(this.page, mapLinks.prefs, id) : 0;
+    return this.page && id ? linkedPlaces(this.page, mapLinks.prefs, id) : [];
+  }
+
+  /** Another pin (or a stack of them) is tapped: its own card shows in place of the links'. */
+  get covered(): boolean {
+    const item = this.s.allItems.find((i) => i.id === this.s.selectedId);
+    return isAnother(item, mapLinks.focus) || (this.s.spotIds?.length ?? 0) > 1;
   }
 
   /** Load now and every minute while the map is open (a pin's card asks whether its space
@@ -87,13 +94,12 @@ export class LinksState {
     };
   }
 
-  /** A pin tapped while a web is shown grows the web by that space's links. */
+  /** The links of a pin tapped while a web is shown are drawn too, in grey, while its card is
+   * open. */
   tapped(markerId: string | null): void {
-    if (!markerId || !mapLinks.focus || !this.page) return;
     const item = this.s.allItems.find((i) => i.id === markerId);
     const id = pinSpace(item?.href) ?? markerId;
-    if (id === mapLinks.focus || this.grown.includes(id)) return;
-    if (this.page.nodes.some((n) => n.id === id)) this.grown = [...this.grown, id];
+    this.grown = id && isAnother(item, mapLinks.focus) ? [id] : [];
   }
 
   close(): void {
