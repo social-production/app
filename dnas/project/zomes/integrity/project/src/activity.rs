@@ -46,6 +46,9 @@ pub struct Activity {
     /// The service request this books (ADR 0077); `None` for every other activity.
     #[serde(default)]
     pub booking: Option<crate::availability::Booking>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A member suggests someone else for a role (web's role suggestion); the latest per role
@@ -57,6 +60,9 @@ pub struct RoleSuggestion {
     pub role: u8,
     pub person: AgentPubKey,
     pub membership: ActionHash,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The suggested person turns a suggestion down.
@@ -64,6 +70,9 @@ pub struct RoleSuggestion {
 #[derive(Clone, PartialEq)]
 pub struct SuggestionDecline {
     pub suggestion: ActionHash,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 fn spec(a: &Activity) -> ActivitySpec<'_> {

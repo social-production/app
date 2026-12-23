@@ -1,7 +1,7 @@
 //! The charter founds a space; its create hash is the space's id (ADR 0065). Passed edits
 //! apply on top (ADR 0033).
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{creator, Charter, EntryTypes, LinkTypes};
 

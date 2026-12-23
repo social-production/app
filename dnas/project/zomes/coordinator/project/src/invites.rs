@@ -2,7 +2,7 @@
 //! also writes an `Invite` record here, so every organizer sees the whole Invited list with
 //! who invited each person and when; the seed itself still reaches only the invitee.
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{audience, EntryTypes, Invite, LinkTypes};
 use space_scope::{enter, In};
@@ -21,7 +21,7 @@ pub struct InviteView {
 #[hdk_extern]
 pub fn record_invite(call: In<AgentPubKey>) -> ExternResult<()> {
     let agent = enter(call)?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if agent == me || list()?.iter().any(|i| i.agent == agent && i.by == me) {
         return Ok(());
     }
@@ -35,7 +35,11 @@ pub fn record_invite(call: In<AgentPubKey>) -> ExternResult<()> {
     } else {
         None
     };
-    let hash = create_entry(EntryTypes::Invite(Invite { agent, grant }))?;
+    let hash = create_entry(EntryTypes::Invite(Invite {
+        pass: None,
+        agent,
+        grant,
+    }))?;
     create_link(space_scope::base()?, hash, LinkTypes::Invites, ())?;
     space_scope::touch()
 }

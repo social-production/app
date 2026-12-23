@@ -9,6 +9,9 @@ pub struct Manager {
     pub agent: AgentPubKey,
     pub on: bool,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A group's photo, already cropped and shrunk by the app; the newest by a manager at the
@@ -19,6 +22,9 @@ pub struct Picture {
     #[serde(with = "serde_bytes")]
     pub bytes: Vec<u8>,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The largest group photo (a 512 px JPEG is well under it).

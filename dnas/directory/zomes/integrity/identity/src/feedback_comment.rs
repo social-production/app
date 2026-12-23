@@ -17,6 +17,9 @@ pub struct FeedbackComment {
     pub body: String,
     /// The comment this one answers, on the same item.
     pub reply_to: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 fn comment_of(hash: Option<ActionHash>) -> ExternResult<Option<(FeedbackComment, AgentPubKey)>> {

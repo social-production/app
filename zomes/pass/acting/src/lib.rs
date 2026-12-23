@@ -4,6 +4,7 @@
 use std::cell::RefCell;
 
 use hdk::prelude::*;
+use pass_proof::Cites;
 
 #[derive(Clone)]
 struct Caller {
@@ -108,4 +109,28 @@ fn say_who(removed: &ActionHash) -> ExternResult<()> {
             "health/acting: {other:?}"
         )))),
     }
+}
+
+/// `hdk`'s `create_entry`, citing the caller's pass whatever the entry said before.
+pub fn create_entry<I, E, E2>(mut entry: I) -> ExternResult<ActionHash>
+where
+    I: Cites,
+    ScopedEntryDefIndex: for<'a> TryFrom<&'a I, Error = E2>,
+    EntryVisibility: for<'a> From<&'a I>,
+    Entry: TryFrom<I, Error = E>,
+    WasmError: From<E> + From<E2>,
+{
+    entry.cite(pass()?);
+    hdk::prelude::create_entry(entry)
+}
+
+/// `hdk`'s `update_entry`, citing the caller's pass.
+pub fn update_entry<I, E>(original: ActionHash, mut entry: I) -> ExternResult<ActionHash>
+where
+    I: Cites,
+    Entry: TryFrom<I, Error = E>,
+    WasmError: From<E>,
+{
+    entry.cite(pass()?);
+    hdk::prelude::update_entry(original, entry)
 }

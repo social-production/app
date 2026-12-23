@@ -34,7 +34,7 @@ pub fn set(input: &VoteInput) -> ExternResult<()> {
     if reads::record(&input.message)?.is_none() {
         return Err(guest("This comment isn't here yet. Try again in a moment."));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for link in links_on(&input.message)? {
         if link.author == me {
             delete_link(link.create_link_hash, GetOptions::default())?;
@@ -53,7 +53,7 @@ pub fn set(input: &VoteInput) -> ExternResult<()> {
 
 /// One vote per person counts (their newest), as web's `content_votes` keeps one row each.
 pub fn of(messages: &[ActionHash]) -> ExternResult<Vec<VoteView>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut out = Vec::with_capacity(messages.len());
     for id in messages {
         let mut links = links_on(id)?;

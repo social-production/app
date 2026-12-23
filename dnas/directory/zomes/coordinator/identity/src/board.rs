@@ -152,7 +152,7 @@ pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>
 }
 
 pub fn view() -> ExternResult<BoardView> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let at = now()?;
     let (states, weekly_active) = states(at)?;
     let mut rows: Vec<BoardRow> = states
@@ -195,7 +195,7 @@ pub fn moderator_at(agent: &AgentPubKey, at: Timestamp) -> ExternResult<bool> {
 }
 
 fn ensure_full(what: &str) -> ExternResult<AgentPubKey> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if !votes_at(&me, sys_time()?)? {
         return Err(guest_error(format!(
             "{what} is closed: a community review found this account is a bot."

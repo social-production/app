@@ -20,6 +20,9 @@ pub struct AvailabilityRule {
     pub end: u16,
     pub zone: String,
     pub note: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The request an activity books (web's `linked_request_id`) and who asked.

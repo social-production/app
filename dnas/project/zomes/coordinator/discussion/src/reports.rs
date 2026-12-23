@@ -5,7 +5,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use discussion_integrity::{EntryTypes, LinkTypes, Report};
 use hdk::prelude::*;
 use sp_moderation::{
@@ -130,7 +130,7 @@ pub(crate) fn reports_on(base: &ActionHash) -> ExternResult<Vec<(Record, Report)
 
 fn view(record: &Record, report: &Report, e: &Engagement) -> ExternResult<ReportView> {
     let reason = Reason::parse(&report.reason).unwrap_or(Reason::Spam);
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let votes: Vec<Seen> = report_links::on(record.action_address(), LinkTypes::ReportVotes)?;
     let mut full: BTreeMap<(AgentPubKey, Timestamp), bool> = BTreeMap::new();
     let mut ballots = Vec::new();
@@ -231,9 +231,7 @@ pub(crate) fn status_of(
 pub fn submit(input: &ReportInput) -> ExternResult<ModerationView> {
     check_report(&input.reason, &input.description).map_err(|r| guest(&r))?;
     let space = anchor()?;
-    if migrate_origin::author(&must_get_valid_record(space.clone())?)
-        == agent_info()?.agent_initial_pubkey
-    {
+    if migrate_origin::author(&must_get_valid_record(space.clone())?) == acting::me()? {
         return Err(guest("You can't report yourself"));
     }
     if status()?.report.is_some() {
@@ -248,8 +246,9 @@ pub(crate) const ALREADY_OPEN: &str =
 
 /// Write the report on `target`, list it there, and add the reporter's yes (web's).
 pub(crate) fn open(target: ActionHash, input: &ReportInput) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let report = Report {
+        pass: None,
         target: target.clone(),
         reason: input.reason.clone(),
         description: input.description.trim().to_string(),
@@ -278,7 +277,7 @@ pub fn vote(input: &ReportVoteInput) -> ExternResult<ModerationView> {
     if open.resolution == Resolution::Removed.id() {
         return Err(guest("This report is already resolved."));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if !full_before(&me, sys_time()?)? {
         return Err(guest("Only full members vote on reports."));
     }

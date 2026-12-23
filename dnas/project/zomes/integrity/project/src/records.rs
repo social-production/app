@@ -19,6 +19,9 @@ pub struct Proposal {
     /// The proposer's `Organizer` record in an organizer-controlled event (ADR 0061).
     #[serde(default)]
     pub organizer: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
@@ -53,6 +56,9 @@ pub struct Outcome {
     pub passed: bool,
     #[serde(default)]
     pub challenges: Vec<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Memberships from before a proposal that its snapshot left out (ADR 0040).
@@ -63,4 +69,7 @@ pub struct Challenge {
     /// The challenger's own `Members` link.
     pub membership: ActionHash,
     pub omitted: Vec<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }

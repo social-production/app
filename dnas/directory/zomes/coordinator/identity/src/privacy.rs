@@ -40,7 +40,7 @@ pub fn set_privacy(input: SetPrivacy) -> ExternResult<Vec<String>> {
             input.name
         ))));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let tag = format!("{PREFIX}{}", input.name).into_bytes();
     let current: Vec<Edge> = own_edges(LinkTypes::RequiresFollowApproval)?
         .into_iter()

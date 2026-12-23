@@ -94,7 +94,7 @@ pub fn list() -> ExternResult<Vec<ActivityView>> {
     }
     let all = here;
     let members = calls::glance()?.members;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let now = sys_time()?.as_micros();
     let mut out = all
         .into_iter()

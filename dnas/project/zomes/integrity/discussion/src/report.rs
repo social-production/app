@@ -16,6 +16,9 @@ pub struct Report {
     /// web's reason id: `spam` or `serious-harm`.
     pub reason: String,
     pub description: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A known reason and some text, about something that exists and isn't the reporter's own

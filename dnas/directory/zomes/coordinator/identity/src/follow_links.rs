@@ -22,7 +22,7 @@ pub struct Edge {
 /// Live links of `link_type` from `base`. `Followers` links are written by the follower, so
 /// they always come from the network; the other kinds are written by `base` itself.
 pub fn edges(base: &AgentPubKey, link_type: LinkTypes) -> ExternResult<Vec<Edge>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if base == &me && !matches!(link_type, LinkTypes::Followers) {
         return own_edges(link_type);
     }

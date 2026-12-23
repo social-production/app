@@ -211,7 +211,7 @@ pub fn check(request: &SoftwareRequest) -> ExternResult<()> {
     {
         return Err(guest("Software governance requires a software project"));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let stage = |pr: &ActionHash| ledger.software.pull_request(pr).map(|p| p.stage);
     match request {
         SoftwareRequest::PullRequest { .. }

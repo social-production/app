@@ -5,7 +5,7 @@
 
 use std::collections::BTreeMap;
 
-use acting::{create_link, delete_link};
+use acting::{create_entry, create_link, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 use sp_attachment::check_body;
@@ -56,6 +56,7 @@ pub fn edit(input: EditMessageInput) -> ExternResult<ActionHash> {
     let tag = tag_of(&input.message);
     let earlier = own::tagged(|t| t == tag.as_slice())?;
     let message = ChatMessage {
+        pass: None,
         space: space.clone(),
         body,
         reply_to: original.reply_to,
@@ -91,7 +92,7 @@ pub fn newest(
 ) -> ExternResult<BTreeMap<ActionHash, (ChatMessage, Timestamp)>> {
     // The caller's own edits first: they are on its chain before the network has them.
     let mut chosen: BTreeMap<ActionHash, (ActionHash, Timestamp)> = BTreeMap::new();
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     // Only the original's author's edits count, so the time of your own never races another's.
     let now = sys_time()?;
     for own_link in own::tagged(|t| original_of(t).is_some())? {

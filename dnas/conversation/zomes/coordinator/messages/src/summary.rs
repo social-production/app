@@ -1,6 +1,7 @@
 //! One row of web's chat list, how far you've read, and your own list settings (pin, mute,
 //! hide), all private to you except the chat's name and members.
 
+use acting::create_entry;
 use hdk::prelude::*;
 use messages_integrity::{EntryTypes, LinkTypes, Picture, Prefs, ReadMark, Title, UnitEntryTypes};
 use sp_core::conversation::ChatKind;

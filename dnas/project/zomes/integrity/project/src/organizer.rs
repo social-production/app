@@ -14,6 +14,9 @@ use crate::{creator, invalid, EntryTypes};
 pub struct Organizer {
     pub agent: AgentPubKey,
     pub grant: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Why someone is an organizer; coordinators cite `grant()` in what they write.
@@ -97,6 +100,9 @@ pub struct Invite {
     pub agent: AgentPubKey,
     /// The inviter's `Organizer` record in a private event (`None` for its creator).
     pub grant: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// In a private event only organizers invite; anyone may record inviting someone to a public one.

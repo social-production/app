@@ -21,7 +21,7 @@ pub fn add(seed: String) -> ExternResult<()> {
     // The tag carries the seed; the target is just who listed it.
     create_link(
         space_scope::base()?,
-        agent_info()?.agent_initial_pubkey,
+        acting::me()?,
         LinkTypes::ScopeItems,
         LinkTag::new(seed.into_bytes()),
     )?;

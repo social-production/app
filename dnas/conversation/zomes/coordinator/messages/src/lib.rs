@@ -22,7 +22,7 @@ mod reports;
 mod service;
 mod summary;
 
-use acting::{create_link, delete_entry, delete_link};
+use acting::{create_entry, create_link, delete_entry, delete_link};
 use hdk::prelude::*;
 use messages_integrity::{Attachment, Edit, EntryTypes, LinkTypes, Message};
 use sp_attachment::{check_body, preview_text};
@@ -135,6 +135,7 @@ pub fn post_message(input: PostInput) -> ExternResult<ActionHash> {
         }
     }
     let message = Message {
+        pass: None,
         body,
         reply_to: input.reply_to,
         invite,
@@ -179,6 +180,7 @@ pub fn edit_message(input: EditInput) -> ExternResult<()> {
         return Err(guest("You can only edit your own message."));
     }
     let hash = create_entry(EntryTypes::Edit(Edit {
+        pass: None,
         message: input.id,
         body,
     }))?;

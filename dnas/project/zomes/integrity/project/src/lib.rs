@@ -87,6 +87,9 @@ pub struct Charter {
     /// passed edits, so `None` when founded; on the Platform `None` pins the Network software.
     #[serde(default)]
     pub pins: Option<Vec<ActionHash>>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The tag byte of a `Signals` link.
@@ -120,6 +123,8 @@ pub enum EntryTypes {
     Receipt(Receipt),
     HandOver(HandOver),
 }
+
+pass_proof::cites!(EntryTypes: Charter, Proposal, Vote, Outcome, Rating, Challenge, Value, Importance, Activity, RoleSuggestion, SuggestionDecline, ActivityRating, ActivityCompletion, Organizer, AvailabilityRule, Invite, Asset, Fund, Donation, Receipt, HandOver);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

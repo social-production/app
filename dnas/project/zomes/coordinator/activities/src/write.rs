@@ -2,7 +2,7 @@
 //! activity_role`, `suggest_/decline_project_activity_role_suggestion` and
 //! `upsert_/delete_project_activity_rating` (ADR 0056).
 
-use acting::{create_link, delete_link};
+use acting::{create_entry, create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{
     Activity, ActivityRole, Booking, EntryTypes, LinkTypes, Place, RoleSuggestion,
@@ -62,7 +62,7 @@ fn in_activity_phase() -> ExternResult<()> {
         return Err(guest("Threads and posts don't have activities."));
     }
     if mode == Some(sp_help::MODE) {
-        return if project.creator == agent_info()?.agent_initial_pubkey {
+        return if project.creator == acting::me()? {
             Ok(())
         } else {
             Err(guest(
@@ -72,7 +72,7 @@ fn in_activity_phase() -> ExternResult<()> {
     }
     let personal = mode == Some("personal-service");
     let phase = if personal { "phase-1" } else { "phase-5" };
-    if personal && project.creator != agent_info()?.agent_initial_pubkey {
+    if personal && project.creator != acting::me()? {
         return Err(guest(
             "Only the person offering this service adds its activities.",
         ));
@@ -108,6 +108,7 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
         None
     };
     let activity = Activity {
+        pass: None,
         title: input.title.trim().to_string(),
         starts_at: input.starts_at,
         ends_at: input.ends_at,
@@ -140,7 +141,7 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
     check_activity(&spec(&activity)).map_err(guest)?;
     let hash = create_entry(EntryTypes::Activity(activity))?;
     create_link(reads::anchor()?, hash.clone(), LinkTypes::Activities, ())?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for (role, r) in input.roles.into_iter().enumerate() {
         if let Some(person) = r.suggest.filter(|p| *p != me) {
             suggest_as(&hash, role_index(role)?, person, membership.clone())?;
@@ -204,7 +205,7 @@ pub fn take(input: RoleInput) -> ExternResult<ActionHash> {
         return Err(guest("Role not found"));
     };
     let holders = view::holders(&input.activity, &found.entry)?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if holders.iter().flatten().any(|a| *a == me) {
         return Err(guest("You already have a role in this activity."));
     }
@@ -225,7 +226,7 @@ pub fn take(input: RoleInput) -> ExternResult<ActionHash> {
 /// Leave whatever role you hold in `activity` (web's uncommit), before it ends.
 pub fn leave(activity_hash: ActionHash) -> ExternResult<()> {
     open(&activity(&activity_hash)?.entry)?;
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for take in reads::takes(&activity_hash)? {
         if take.agent == me {
             delete_link(take.link, GetOptions::default())?;
@@ -244,7 +245,7 @@ pub struct SuggestInput {
 pub fn suggest(input: SuggestInput) -> ExternResult<ActionHash> {
     let membership =
         calls::my_membership()?.ok_or_else(|| guest("Only project members can suggest a role"))?;
-    if input.person == agent_info()?.agent_initial_pubkey {
+    if input.person == acting::me()? {
         return Err(guest("Suggest someone else for this role"));
     }
     let found = activity(&input.activity)?;
@@ -261,6 +262,7 @@ fn suggest_as(
     membership: ActionHash,
 ) -> ExternResult<ActionHash> {
     let hash = create_entry(EntryTypes::RoleSuggestion(RoleSuggestion {
+        pass: None,
         activity: activity.clone(),
         role,
         person,
@@ -279,10 +281,11 @@ fn suggest_as(
 pub fn decline(suggestion: ActionHash) -> ExternResult<ActionHash> {
     let found = reads::found::<RoleSuggestion>(suggestion.clone())?
         .ok_or_else(|| guest("This suggestion hasn't reached your node yet."))?;
-    if found.entry.person != agent_info()?.agent_initial_pubkey {
+    if found.entry.person != acting::me()? {
         return Err(guest("Only the suggested user can decline"));
     }
     let hash = create_entry(EntryTypes::SuggestionDecline(SuggestionDecline {
+        pass: None,
         suggestion,
     }))?;
     create_link(

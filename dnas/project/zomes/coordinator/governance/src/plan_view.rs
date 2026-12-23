@@ -71,7 +71,7 @@ pub struct PlanBoard {
 }
 
 pub fn board() -> ExternResult<PlanBoard> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut standing = Standing::default();
     let roll = Roll::load()?;
     let state = apply::state(&mut standing, &roll)?;

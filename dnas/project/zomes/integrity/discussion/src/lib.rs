@@ -24,6 +24,9 @@ pub struct ChatMessage {
     /// Photos and files (web's `message_attachments`); the body may then be empty.
     #[serde(default)]
     pub attachments: Vec<Attachment>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// One photo or file: its description and the chunks holding its bytes, in order.
@@ -43,6 +46,9 @@ pub struct Attachment {
 pub struct Chunk {
     #[serde(with = "serde_bytes")]
     pub bytes: Vec<u8>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// How far the author has read this project's chat (private: only they see it).
@@ -64,6 +70,8 @@ pub enum EntryTypes {
     ReadMark(ReadMark),
     Report(Report),
 }
+
+pass_proof::cites!(EntryTypes: ChatMessage, Chunk, Report);
 
 pub use report::Report;
 

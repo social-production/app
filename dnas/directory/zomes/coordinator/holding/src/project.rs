@@ -33,7 +33,7 @@ pub fn open(input: OpenProjectInput) -> ExternResult<ActionHash> {
     let Some(view) = read::one(&input.body)? else {
         return Err(guest_error("That holding body isn't listed (yet)."));
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     if !view.purchasers.contains(&me) {
         return Err(guest_error("Only the body's purchasers open its project."));
     }

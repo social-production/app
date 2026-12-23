@@ -3,7 +3,7 @@
 
 use std::collections::BTreeMap;
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{ActivityCompletion, EntryTypes, LinkTypes, UnitEntryTypes};
 use sp_activity::roles_open;
@@ -39,7 +39,7 @@ pub fn check_in(input: CheckInInput) -> ExternResult<ActionHash> {
     if roles_open(found.entry.ends_at.as_micros(), sys_time()?.as_micros()) {
         return Err(guest("Activity has not ended yet"));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let requester = found
         .entry
         .booking
@@ -52,6 +52,7 @@ pub fn check_in(input: CheckInInput) -> ExternResult<ActionHash> {
         ));
     }
     let hash = create_entry(EntryTypes::ActivityCompletion(ActivityCompletion {
+        pass: None,
         activity: input.activity.clone(),
         done: input.done,
         assignment,

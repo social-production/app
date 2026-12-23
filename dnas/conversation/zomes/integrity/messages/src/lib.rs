@@ -30,6 +30,9 @@ pub struct Invite {
     /// How the author manages the chat: `None` for its creator, else the `Leave` that handed
     /// the group to them (ADR 0045). The same on every manager's write.
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[hdk_entry_helper]
@@ -42,6 +45,9 @@ pub struct Message {
     pub invite: Option<ActionHash>,
     /// Photos and files (web's `message_attachments`, ADR 0049); the body may then be empty.
     pub attachments: Vec<Attachment>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 impl Message {
@@ -75,6 +81,9 @@ pub struct Chunk {
     #[serde(with = "serde_bytes")]
     pub bytes: Vec<u8>,
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A group's name; the newest one by its manager at the time counts (web's rename).
@@ -83,6 +92,9 @@ pub struct Chunk {
 pub struct Title {
     pub title: String,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The manager takes `agent` out of a group (web's `remove_group_member`).
@@ -91,6 +103,9 @@ pub struct Title {
 pub struct Removal {
     pub agent: AgentPubKey,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The author leaves a group (web's `leave_group`). `invite` is theirs (`None` for the
@@ -101,6 +116,9 @@ pub struct Leave {
     pub invite: Option<ActionHash>,
     pub successor: Option<AgentPubKey>,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A new text for the author's own message (web's `edit_message`); the newest one shows.
@@ -109,6 +127,9 @@ pub struct Leave {
 pub struct Edit {
     pub message: ActionHash,
     pub body: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Pin or unpin a message for everyone (web's `conversation_pins`). In a direct chat either
@@ -120,6 +141,9 @@ pub struct Pin {
     pub message: ActionHash,
     pub pinned: bool,
     pub by: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// How far the author has read (web's `last_read_at`). Private: never leaves their chain.
@@ -137,6 +161,9 @@ pub struct ReadMark {
 pub struct Seen {
     pub at: Timestamp,
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// A finished voice call in a direct chat (web's `log_call`, ADR 0051): "Voice call · 4:12",
@@ -150,6 +177,9 @@ pub struct Call {
     pub outcome: String,
     pub seconds: u32,
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// The author's own list settings for this chat (web's `list_pinned_at`, `muted_at`,
@@ -191,6 +221,8 @@ pub enum EntryTypes {
     Manager(Manager),
     Picture(Picture),
 }
+
+pass_proof::cites!(EntryTypes: Invite, Message, Title, Removal, Leave, Edit, Pin, Seen, Chunk, Call, Report, ReportVote, ServiceRequest, RequestStatus, Manager, Picture);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

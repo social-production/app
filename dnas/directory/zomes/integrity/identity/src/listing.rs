@@ -30,6 +30,9 @@ pub struct ProjectListing {
     pub picture: Option<EntryHash>,
     #[serde(default)]
     pub cover: Option<EntryHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Valid fields, and either a Full-standing proof or room under the New-member limit.

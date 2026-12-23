@@ -57,6 +57,9 @@ pub struct HoldingBody {
     /// What it is insured for and how it's paid (LAUNCH A4); carried and replaced like `pay`.
     #[serde(default)]
     pub insurance: Option<String>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -67,6 +70,8 @@ pub enum EntryTypes {
     HoldingBody(HoldingBody),
     Purchasers(Purchasers),
 }
+
+pass_proof::cites!(EntryTypes: HoldingBody, Purchasers);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

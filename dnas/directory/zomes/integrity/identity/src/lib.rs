@@ -38,6 +38,9 @@ pub struct Profile {
     pub bio: String,
     pub home_area: String,
     pub avatar: Option<Avatar>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -61,6 +64,9 @@ pub enum StandingProof {
 pub struct Vouch {
     pub vouchee: AgentPubKey,
     pub voucher_standing: StandingProof,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -76,6 +82,9 @@ pub enum Evidence {
 #[derive(Clone, PartialEq)]
 pub struct StandingGrant {
     pub evidence: Evidence,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// One side of a device pairing. A link is complete when both agents wrote one.
@@ -100,6 +109,9 @@ pub struct Feedback {
     pub kind: FeedbackKind,
     pub title: String,
     pub description: String,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -121,6 +133,8 @@ pub enum EntryTypes {
     #[entry_type(visibility = "private")]
     Block(Block),
 }
+
+pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote);
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

@@ -35,6 +35,9 @@ pub struct Fund {
     /// Used up, or lent and returned.
     pub use_up: bool,
     pub deadline: Timestamp,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
@@ -54,6 +57,9 @@ pub struct Donation {
     /// The payment provider's id, so one payment is recorded once.
     pub reference: String,
     pub refund_of: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// What the body paid, written by the purchaser who bought it.
@@ -65,6 +71,9 @@ pub struct Receipt {
     pub note: String,
     /// Directory `ScopeImage` hashes: the receipt itself, photos of the item.
     pub files: Vec<EntryHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate_fund(

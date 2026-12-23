@@ -70,7 +70,7 @@ pub fn batch_ticks(batch: &ActionHash, hand_outs: &[Found<Activity>]) -> ExternR
 }
 
 fn my_waiting(batch: &ActionHash) -> ExternResult<Vec<Link>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let all = claims(batch)?;
     let ticks = batch_ticks(batch, &hand_outs()?)?;
     Ok(waiting(&all, &ticks, None)
@@ -92,7 +92,7 @@ pub fn claim(batch: ActionHash) -> ExternResult<ActionHash> {
     if !my_waiting(&batch)?.is_empty() {
         return Err(guest("You're already on the list."));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(batch, me, LinkTypes::Claims, ())
 }
 

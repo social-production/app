@@ -74,7 +74,7 @@ pub fn load() -> ExternResult<Chat> {
         roster: Roster::replay(creator.clone(), &timeline),
         creator,
         kind,
-        me: agent_info()?.agent_initial_pubkey,
+        me: acting::me()?,
         invites,
         leaves,
         grants,

@@ -106,7 +106,7 @@ pub fn ticks(hand_outs: &[Found<Activity>]) -> ExternResult<Vec<Tick>> {
 
 /// The caller's live `Assignments` link at `activity`: they took a role at that hand-out.
 pub fn my_role(activity: &ActionHash) -> ExternResult<Option<ActionHash>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     Ok(links(activity, LinkTypes::Assignments)?
         .into_iter()
         .find(|l| l.author == me)
@@ -115,7 +115,7 @@ pub fn my_role(activity: &ActionHash) -> ExternResult<Option<ActionHash>> {
 
 /// Write a tick: the receiver for themselves, or a role holder citing their role.
 pub fn write_tick(input: &TickInput, amount: u32) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let role =
         if input.agent == me {
             None
@@ -139,7 +139,7 @@ pub fn write_tick(input: &TickInput, amount: u32) -> ExternResult<ActionHash> {
 
 /// Undo your own tick (a mistake): they go back on the list where they were.
 pub fn undo(input: &TickInput) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for l in links(&input.activity, LinkTypes::HandedOver)? {
         let of_batch = parse_tick(&l.tag.0).is_some_and(|t| t.batch == input.batch.get_raw_39());
         if l.author == me
@@ -161,7 +161,7 @@ pub struct DisputeInput {
 /// "That didn't happen": the receiver disputes a role holder's tick, or a role holder a
 /// receiver's own. Integrity checks who may.
 pub fn dispute(input: DisputeInput) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let tick = links(&input.activity, LinkTypes::HandedOver)?
         .into_iter()
         .find(|l| l.create_link_hash == input.tick)
@@ -189,7 +189,7 @@ pub fn dispute(input: DisputeInput) -> ExternResult<ActionHash> {
 
 /// Withdraw your own dispute.
 pub fn undo_dispute(input: DisputeInput) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     for l in links(&input.activity, LinkTypes::Disputed)? {
         if l.author == me && l.target.into_action_hash().as_ref() == Some(&input.tick) {
             delete_link(l.create_link_hash, GetOptions::default())?;

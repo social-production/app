@@ -15,7 +15,7 @@ mod scope;
 mod standing;
 mod votes;
 
-use acting::{create_link, delete_entry, delete_link};
+use acting::{create_entry, create_link, delete_entry, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes, ReadMark};
 use hdk::prelude::*;
 use sp_attachment::check_body;
@@ -108,6 +108,7 @@ pub fn post_message(call: In<PostInput>) -> ExternResult<ActionHash> {
         }
     }
     let message = ChatMessage {
+        pass: None,
         space: anchor()?,
         body,
         reply_to: input.reply_to,

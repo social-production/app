@@ -4,7 +4,7 @@
 //! the audience is the chat's members other than the author, popularity is 0, and in a 1:1
 //! chat the report's own yes removes the message at once.
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use messages_integrity::{EntryTypes, LinkTypes, Report, ReportVote, UnitEntryTypes};
 use sp_core::chat::PAGE_MAX;
@@ -205,6 +205,7 @@ pub fn report_message(input: MessageReportInput) -> ExternResult<ModerationView>
         ));
     }
     let report = Report {
+        pass: None,
         message: input.message.clone(),
         reason: input.reason,
         description: input.description.trim().to_string(),
@@ -241,6 +242,7 @@ pub fn vote_report(input: ReportVoteInput) -> ExternResult<ModerationView> {
 
 fn cast(report: ActionHash, yes: bool, invite: Option<ActionHash>) -> ExternResult<()> {
     let vote = ReportVote {
+        pass: None,
         report,
         yes,
         invite,

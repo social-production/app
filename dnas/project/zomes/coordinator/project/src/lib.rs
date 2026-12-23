@@ -94,7 +94,7 @@ pub fn scope_items(call: In<()>) -> ExternResult<Vec<scope_items::ScopeItem>> {
 #[hdk_extern]
 pub fn my_organizer_role(call: In<()>) -> ExternResult<Option<OrganizerRole>> {
     enter(call)?;
-    organizers::role_of(&agent_info()?.agent_initial_pubkey)
+    organizers::role_of(&acting::me()?)
 }
 
 #[hdk_extern]
@@ -194,7 +194,7 @@ pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
         last_activity_at,
         audience: seen.audience_id().into(),
         governance: seen.governance_id().into(),
-        am_organizer: organizers.contains(&agent_info()?.agent_initial_pubkey),
+        am_organizer: organizers.contains(&acting::me()?),
         organizers,
         requests,
         lineage: lineage::read(applied.converted)?,

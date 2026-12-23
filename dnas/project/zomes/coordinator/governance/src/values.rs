@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use holo_hash::ActionHashB64;
 use project_integrity::{EntryTypes, Importance, LinkTypes, UnitEntryTypes, Value};
@@ -66,7 +66,11 @@ pub fn add(label: String) -> ExternResult<ActionHash> {
     if listed()?.iter().any(|v| label_key(&v.entry.label) == key) {
         return Err(guest("That value is already listed."));
     }
-    let hash = create_entry(EntryTypes::Value(Value { label, membership }))?;
+    let hash = create_entry(EntryTypes::Value(Value {
+        pass: None,
+        label,
+        membership,
+    }))?;
     create_link(space_scope::base()?, hash.clone(), LinkTypes::Values, ())?;
     Ok(hash)
 }
@@ -83,6 +87,7 @@ pub fn rate(input: ImportanceInput) -> ExternResult<ActionHash> {
         return Err(guest("This value hasn't reached your node yet."));
     }
     let hash = create_entry(EntryTypes::Importance(Importance {
+        pass: None,
         value: input.value.clone(),
         membership,
         importance: input.importance,
@@ -125,7 +130,7 @@ pub fn listed() -> ExternResult<Vec<Found<Value>>> {
 
 /// Every value with its importance, oldest first.
 pub fn views(standing: &mut Standing) -> ExternResult<Vec<ValueView>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut out = Vec::new();
     for v in listed()? {
         let mut counted = Vec::new();

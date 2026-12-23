@@ -17,6 +17,9 @@ pub struct Value {
     pub label: String,
     /// The author's own `Members` link.
     pub membership: ActionHash,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// One member's importance vote on a value; the latest counts (web lets members change it).
@@ -26,6 +29,9 @@ pub struct Importance {
     pub value: ActionHash,
     pub membership: ActionHash,
     pub importance: u8,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate_value(

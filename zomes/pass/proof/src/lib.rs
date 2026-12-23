@@ -163,3 +163,25 @@ pub fn acting_in(record: &Record) -> Option<ActionHash> {
 pub fn own_tag(tag: &LinkTag) -> &[u8] {
     split_tag(&tag.0).0
 }
+
+/// Entry types that carry their writer's pass (`cites!` implements it).
+pub trait Cites {
+    fn cite(&mut self, pass: Option<ActionHash>);
+}
+
+/// Implements [`Cites`] for an entry-types enum: the variants named have a `pass` field; the
+/// rest (private entries, content anyone may write) don't need one.
+#[macro_export]
+macro_rules! cites {
+    ($entries:ident: $($variant:ident),+ $(,)?) => {
+        impl $crate::Cites for $entries {
+            fn cite(&mut self, pass: Option<ActionHash>) {
+                #[allow(unreachable_patterns)]
+                match self {
+                    $(Self::$variant(entry) => entry.pass = pass,)+
+                    _ => {}
+                }
+            }
+        }
+    };
+}

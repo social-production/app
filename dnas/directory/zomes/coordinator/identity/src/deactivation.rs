@@ -10,7 +10,7 @@ use crate::records::links;
 
 /// Deactivate the caller, for good. Its earlier posts, vouches and votes stay as they were.
 pub fn deactivate() -> ExternResult<Timestamp> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(me.clone(), me, LinkTypes::Deactivated, ())?;
     close_chain(None)?;
     sys_time()
@@ -18,7 +18,7 @@ pub fn deactivate() -> ExternResult<Timestamp> {
 
 /// When `agent` deactivated its account, if it did (the caller's own from its chain).
 pub fn since(agent: &AgentPubKey) -> ExternResult<Option<Timestamp>> {
-    if *agent == agent_info()?.agent_initial_pubkey {
+    if *agent == acting::me()? {
         let deactivated: ScopedLinkType = LinkTypes::Deactivated.try_into()?;
         let filter = ChainQueryFilter::new().action_type(ActionType::CreateLink);
         return Ok(query(filter)?.iter().find_map(|r| match &r.action().data {

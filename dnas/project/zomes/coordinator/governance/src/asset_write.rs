@@ -2,7 +2,7 @@
 //! mirrored from the requesting space, or a person's own request to the manager. Like a link's
 //! mirror (`link_write.rs`), the proposer need not be a member and casts no vote here.
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{AssetMotion, EntryTypes, LinkTypes, Proposal, ProposalKind};
 
@@ -33,6 +33,7 @@ pub fn propose(motion: AssetMotion) -> ExternResult<ActionHash> {
         true,
     )?;
     let hash = create_entry(EntryTypes::Proposal(Proposal {
+        pass: None,
         space: space_scope::current()?,
         kind: ProposalKind::Asset(motion),
         membership,
@@ -48,7 +49,7 @@ pub fn propose(motion: AssetMotion) -> ExternResult<ActionHash> {
 
 /// The custodian's and the space's `Loans` links (ADR 0138), so their loans are found anywhere.
 fn index_loan(hash: &ActionHash, r: &project_integrity::AssetRequest) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(me, hash.clone(), LinkTypes::Loans, ())?;
     if let Some(space) = &r.for_space {
         let path = Path::from(sp_asset::loan::space_key(&space.seed)).path_entry_hash()?;

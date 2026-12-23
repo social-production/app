@@ -28,6 +28,9 @@ pub struct HandOver {
     pub membership: Option<ActionHash>,
     pub note: String,
     pub photos: Vec<EntryHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 pub fn validate(

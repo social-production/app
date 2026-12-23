@@ -1,6 +1,6 @@
 //! Submitting and rating plans, with web's readable refusals (web-backend `projects_plans.py`).
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{check_plan, EntryTypes, LinkTypes, Plan, ProposalKind, Rating};
 use sp_governance::plans::{criteria, rating_ok};
@@ -67,6 +67,7 @@ pub fn rate(input: RateInput) -> ExternResult<ActionHash> {
         return Err(guest("A rating is between 1 and 5."));
     }
     let hash = create_entry(EntryTypes::Rating(Rating {
+        pass: None,
         proposal: input.proposal.clone(),
         membership,
         criterion: input.criterion,

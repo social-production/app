@@ -23,6 +23,9 @@ pub struct Report {
     pub description: String,
     /// The reporter's invitation; `None` for the chat's creator.
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 #[hdk_entry_helper]
@@ -32,6 +35,9 @@ pub struct ReportVote {
     pub yes: bool,
     /// The voter's invitation; `None` for the chat's creator.
     pub invite: Option<ActionHash>,
+    /// The writer's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Private, inbox only: the seed of an invitation you declined.

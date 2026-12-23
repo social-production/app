@@ -1,7 +1,7 @@
 //! Proposing, voting, closing and challenging. Each fails early with a readable reason where
 //! integrity (or the apply-time rules, ADR 0033) would not accept the result.
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use project_integrity::{EntryTypes, LinkTypes, Outcome, Proposal, ProposalKind, Vote, VoteChoice};
 use sp_governance::Verdict;
@@ -83,7 +83,7 @@ fn propose_member(kind: ProposalKind) -> ExternResult<ActionHash> {
     let now = sys_time()?;
     let votes = !(organized || saved);
     let mut standing = Standing::default();
-    if votes && !standing.full(&agent_info()?.agent_initial_pubkey, now)? {
+    if votes && !standing.full(&acting::me()?, now)? {
         return Err(guest(NOT_FULL));
     }
     // The Network software's founding plan passes at once (ADR 0130).
@@ -98,6 +98,7 @@ fn propose_member(kind: ProposalKind) -> ExternResult<ActionHash> {
     );
     let members = voters::snapshot(&roll, Some(&membership), now, &mut standing, votes)?;
     let hash = create_entry(EntryTypes::Proposal(Proposal {
+        pass: None,
         space: space_scope::current()?,
         kind,
         membership: Some(membership),
@@ -151,7 +152,7 @@ fn prepare(kind: ProposalKind, roll: &Roll, founding: bool) -> ExternResult<Prop
 /// changes them (`accepts` lets only those through).
 fn saves_at_once(mode: &str) -> ExternResult<bool> {
     let saved = mode == "personal-service";
-    if saved && calls::base_creator()? != Some(agent_info()?.agent_initial_pubkey) {
+    if saved && calls::base_creator()? != Some(acting::me()?) {
         return Err(guest(
             "Only the service creator can update personal service request settings",
         ));
@@ -209,7 +210,7 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
         proposal: proposal.clone(),
         membership,
         choice,
-        pass: acting::pass()?,
+        pass: None,
     }))?;
     create_link(
         proposal.clone(),
@@ -224,6 +225,7 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
 /// An organizer's proposal passes without votes (ADR 0061).
 pub(crate) fn decide_now(proposal: &ActionHash) -> ExternResult<ActionHash> {
     let outcome = Outcome {
+        pass: None,
         proposal: proposal.clone(),
         votes: Vec::new(),
         passed: true,
@@ -277,6 +279,7 @@ pub fn close(
         Verdict::Rejected => false,
     };
     let outcome = Outcome {
+        pass: None,
         proposal: proposal_hash.clone(),
         votes: votes.iter().map(|v| v.hash.clone()).collect(),
         passed,

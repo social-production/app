@@ -6,7 +6,7 @@ mod keys;
 mod project;
 mod read;
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use holding_integrity::{
     Change, HoldingBody, LinkTypes, Purchasers, BODIES_PATH, NEUTRAL, OPPOSE, SUPPORT,
@@ -65,7 +65,7 @@ pub fn mark_holding(input: MarkInput) -> ExternResult<ActionHash> {
         "neutral" => NEUTRAL,
         _ => return Err(guest_error("a mark is support, oppose or neutral")),
     };
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     create_link(input.body, me, LinkTypes::BodyMarks, LinkTag::new([tag]))
 }
 
@@ -88,6 +88,7 @@ pub fn change_purchasers(input: PurchaserInput) -> ExternResult<ActionHash> {
         Change::Pay => {}
     }
     let entry = Purchasers {
+        pass: None,
         body: input.body.clone(),
         prev: tip.at,
         change,
@@ -105,10 +106,11 @@ pub fn change_purchasers(input: PurchaserInput) -> ExternResult<ActionHash> {
 pub fn set_holding_pay(input: PayInput) -> ExternResult<ActionHash> {
     let tip = read::purchasers(&input.body)?;
     let entry = Purchasers {
+        pass: None,
         body: input.body,
         prev: tip.at,
         change: Change::Pay,
-        target: agent_info()?.agent_initial_pubkey,
+        target: acting::me()?,
         founder: tip.founder,
         purchasers: tip.purchasers,
         pay: trimmed(input.pay),
@@ -122,10 +124,11 @@ pub fn set_holding_pay(input: PayInput) -> ExternResult<ActionHash> {
 pub fn set_holding_insurance(input: InsuranceInput) -> ExternResult<ActionHash> {
     let tip = read::purchasers(&input.body)?;
     let entry = Purchasers {
+        pass: None,
         body: input.body,
         prev: tip.at,
         change: Change::Pay,
-        target: agent_info()?.agent_initial_pubkey,
+        target: acting::me()?,
         founder: tip.founder,
         purchasers: tip.purchasers,
         pay: tip.pay,

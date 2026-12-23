@@ -5,7 +5,7 @@
 
 use std::collections::BTreeSet;
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use messages_integrity::{network, Declined, EntryTypes, LinkTypes, Network, UnitEntryTypes};
 use sp_core::conversation::{chat_seed, INBOX_TAG_MAX};

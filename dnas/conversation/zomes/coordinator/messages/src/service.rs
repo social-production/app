@@ -4,7 +4,7 @@
 //! (`decide_service_request`), each posting web's status line. `service_requests` replays
 //! every request here with `sp_service::replay`.
 
-use acting::create_link;
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
 use messages_integrity::{
     EntryTypes, LinkTypes, Message, RequestStatus, ServiceRequest, UnitEntryTypes,
@@ -67,6 +67,7 @@ fn href(project: &str, request: &ActionHash) -> String {
 
 fn post_line(body: String, invite: Option<ActionHash>) -> ExternResult<()> {
     let message = Message {
+        pass: None,
         body,
         reply_to: None,
         invite,
@@ -93,6 +94,7 @@ pub fn send_service_request(input: RequestInput) -> ExternResult<ActionHash> {
     check_request(&input.project, &service, &title, &body, micros).map_err(|r| guest(&r))?;
     let invite = chat.my_invite()?;
     let request = ServiceRequest {
+        pass: None,
         project: input.project.clone(),
         service,
         title: title.clone(),
@@ -143,6 +145,7 @@ pub fn decide_service_request(input: DecideInput) -> ExternResult<RequestView> {
     }
     let invite = chat.my_invite()?;
     let status = RequestStatus {
+        pass: None,
         request: input.request.clone(),
         status: input.status.clone(),
         reason: reason.clone(),

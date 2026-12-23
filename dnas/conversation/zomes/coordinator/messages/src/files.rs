@@ -1,6 +1,7 @@
 //! Photos and files on messages (ADR 0049): `upload_chunk` writes one part of a file before
 //! the message that lists it, and `get_chunk` reads a part back for the UI to assemble.
 
+use acting::create_entry;
 use hdk::prelude::*;
 use messages_integrity::{is_type, Attachment, Chunk, EntryTypes, UnitEntryTypes};
 use sp_attachment::{check_attachment, check_chunk};
@@ -19,6 +20,7 @@ pub fn upload_chunk(bytes: Bytes) -> ExternResult<ActionHash> {
     chat.require_member()?;
     let invite = chat.my_invite()?;
     create_entry(EntryTypes::Chunk(Chunk {
+        pass: None,
         bytes: bytes.0,
         invite,
     }))

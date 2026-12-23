@@ -68,7 +68,7 @@ pub struct LinksView {
 /// This cell's halves, oldest first. A half passes when the full recount does (ADR 0033);
 /// one whose outcome stands but whose recount fails can't pass any more.
 pub fn halves() -> ExternResult<Vec<HalfView>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let roll = Roll::load()?;
     let mut standing = Standing::default();
     let passed: BTreeSet<ActionHash> = decide::passed(&mut standing, &roll)?
