@@ -16,7 +16,7 @@ use tauri_plugin_hc::Runtime;
 
 use crate::HAPP;
 
-const PREFIX: &str = "archivist-";
+pub const PREFIX: &str = "archivist-d-";
 
 /// Zome calls as the archivist, through the plugin's in-process App API: signed with its
 /// key, then handled as `CallZome` (no websocket, no port). Also used as the person's own
