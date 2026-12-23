@@ -15,6 +15,7 @@
 
   import DonateExtras from './DonateExtras.svelte';
   import DonatePay from './DonatePay.svelte';
+  import DonateShare from './DonateShare.svelte';
 
   import '#lib/components/styles/ux/assetsheet.css';
   import '#lib/components/styles/ux/payoptions.css';
@@ -22,8 +23,8 @@
 
   /**
    * Donate to a fund (ADR 0139, approved mockup "Donate", 3 Dec): the fund and its bar with
-   * your gift shown on it, amounts, your name or "a private donor", sharing it as a post, where
-   * the money goes, and Donate. The network holds no money: Donate opens the holding body's own
+   * your gift shown on it, amounts, your name or "a private donor", where the money goes,
+   * and Donate. Share is its own button: it needs no donation (owner, 23 Dec 2026). The network holds no money: Donate opens the holding body's own
    * payment page, or a next step with its payment pages, bank details and the reference.
    */
   interface Props {
@@ -37,8 +38,8 @@
     error?: string | undefined;
     /** Opens a payment page in the app window (or a pop-up); false lets the link open it. */
     onOpen?: (url: string, title: string) => Promise<boolean>;
-    /** Shares the gift as a post. */
-    onShare?: (text: string, fund: FundItem) => Promise<void>;
+    /** Shares the fund as a post; answers with the post's id. */
+    onShare?: (text: string, fund: FundItem) => Promise<string>;
     onClose: () => void;
   }
 
@@ -49,17 +50,19 @@
   let picked = $state(0);
   let other = $state('');
   let named = $state(true);
-  let share = $state(false);
   let post = $state('');
-  let step = $state<'give' | 'pay'>('give');
+  let step = $state<'give' | 'pay' | 'thanks' | 'share' | 'shared'>('give');
+  /** Where Back goes from writing the post. */
+  let from = $state<'give' | 'thanks'>('give');
+  let made = $state('');
+  let posting = $state(false);
   let shareError = $state('');
 
   $effect(() => {
     const f = fund;
-    [opened, other, shareError, code, step] = [false, '', '', donationCode(), 'give'];
+    [opened, other, shareError, code, step, made] = [false, '', '', donationCode(), 'give', ''];
     const choices = f ? donateChoices(f) : [];
     picked = choices[Math.min(1, choices.length - 1)] ?? 0;
-    post = f ? t('Chip in for {title}!', { title: f.title }) : '';
   });
 
   const choices = $derived(fund ? donateChoices(fund) : []);
@@ -115,20 +118,37 @@
   /** Only one payment page and no bank details: Donate opens it straight away. */
   const direct = $derived(links.length === 1 && !options.bank ? links[0] : undefined);
 
-  function shareOnce(): void {
-    if (share && onShare && fund && !opened && step === 'give') {
-      onShare(post.trim(), fund).catch(() => (shareError = t('Couldn’t share it as a post.')));
+  /** Write a post about the fund: that you gave, if you did and show your username. */
+  function write(): void {
+    if (!fund) return;
+    from = step === 'thanks' ? 'thanks' : 'give';
+    const title = fund.title;
+    post =
+      from === 'thanks' && named
+        ? t('I gave {amount} to {title}. Can you chip in too?', { amount, title })
+        : t('Chip in for {title}!', { title });
+    [shareError, step] = ['', 'share'];
+  }
+
+  async function send(): Promise<void> {
+    if (!fund || !onShare || posting) return;
+    [posting, shareError] = [true, ''];
+    try {
+      made = await onShare(post.trim(), fund);
+      step = 'shared';
+    } catch {
+      shareError = t('Couldn’t share it as a post.');
+    } finally {
+      posting = false;
     }
   }
 
   function next(e: MouseEvent): void {
     if (direct) return void donate(e, direct);
-    shareOnce();
     step = 'pay';
   }
 
   async function donate(e: MouseEvent, k: PayKind): Promise<void> {
-    shareOnce();
     step = 'pay';
     if (!onOpen) return void (opened = true);
     e.preventDefault();
@@ -158,6 +178,8 @@
       {opened}
       onPay={(e, k) => void donate(e, k)}
     />
+  {:else if fund && (step === 'thanks' || step === 'share' || step === 'shared')}
+    <DonateShare {step} {amount} body={bodyName} bind:post {made} />
   {:else if fund}
     <div class="donate-bar" aria-hidden="true">
       <i class={`fund-${fund.band}`} style={`width:${bar.now}%`}></i>
@@ -205,14 +227,7 @@
       </p>
     {/if}
 
-    <DonateExtras
-      bind:named
-      bind:share
-      bind:post
-      canName={!!me}
-      canShare={!!onShare}
-      body={body?.legalName ?? t('The holding body')}
-    />
+    {#if me}<DonateExtras bind:named body={body?.legalName ?? t('The holding body')} />{/if}
 
     <div class="donate-where">
       <b>{t('Where your money goes')}</b>
@@ -234,17 +249,32 @@
   {#if error}<p class="as-sheet-error" role="alert">{error}</p>{/if}
   {#if shareError}<p class="as-sheet-error" role="alert">{shareError}</p>{/if}
   {#snippet footer()}
-    {#if fund && step === 'pay'}
+    {#if fund}
       <div class="sheet-actions">
-        <button class="sheet-back" type="button" onclick={() => (step = 'give')}>{t('Back')}</button
-        >
-      </div>
-    {:else if fund}
-      <div class="sheet-actions">
-        <button class="sheet-submit" type="button" disabled={!gift || !body} onclick={next}
-          >{t('Donate {amount}', { amount })}</button
-        >
+        {#if step === 'pay'}
+          {@render plain(t('Back'), () => (step = 'give'))}
+          {@render main(t('I’ve paid'), () => (step = 'thanks'))}
+        {:else if step === 'share'}
+          {@render plain(t('Back'), () => (step = from))}
+          {@render main(posting ? t('Posting...') : t('Post [action]'), send, posting)}
+        {:else if step === 'shared'}
+          {@render main(t('Done'), onClose)}
+        {:else}
+          {#if me && onShare}{@render plain(t('Share'), write)}{/if}
+          {#if step === 'thanks'}
+            {@render main(t('Done'), onClose)}
+          {:else}
+            {@render main(t('Donate {amount}', { amount }), next, !gift || !body)}
+          {/if}
+        {/if}
       </div>
     {/if}
   {/snippet}
 </OverlaySheet>
+
+{#snippet plain(label: string, act: () => void)}
+  <button class="sheet-back" type="button" onclick={act}>{label}</button>
+{/snippet}
+{#snippet main(label: string, act: (e: MouseEvent) => void, off = false)}
+  <button class="sheet-submit" type="button" disabled={off} onclick={act}>{label}</button>
+{/snippet}
