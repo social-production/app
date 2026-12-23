@@ -179,7 +179,7 @@ fn accepts(mode: &str, kind: &ProposalKind) -> ExternResult<()> {
 }
 
 pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let membership = calls::my_membership()?;
     if membership.is_none() {
         // A #platform project takes anyone's vote (ADR 0109, 0118).
@@ -208,6 +208,7 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
         proposal: proposal.clone(),
         membership,
         choice,
+        pass: acting::pass()?,
     }))?;
     create_link(
         proposal.clone(),

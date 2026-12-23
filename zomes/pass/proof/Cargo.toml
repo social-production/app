@@ -1,0 +1,14 @@
+[package]
+name = "pass_proof"
+description = "ADR 0175: the pass that says a device's key acts for a person, and how a record cites it."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+hdi = { workspace = true }
+serde = { workspace = true }
+holochain_serialized_bytes = { workspace = true }
+
+[lints]
+workspace = true

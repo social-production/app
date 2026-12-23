@@ -20,12 +20,14 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 
 use hdk::prelude::*;
-use migrate_proof::{MigratedFrom, Origin};
+use migrate_proof::{Before, Lookup, Origin};
 
 thread_local! {
     /// Whether an action, found once in this call, is a proof of migration.
-    static PROOFS: RefCell<BTreeMap<ActionHash, Option<MigratedFrom>>> =
+    static PROOFS: RefCell<BTreeMap<ActionHash, Option<Before>>> =
         const { RefCell::new(BTreeMap::new()) };
+    /// Passes found once in this call: a person's records all cite the same few (ADR 0175).
+    static PASSES: RefCell<BTreeMap<ActionHash, Action>> = const { RefCell::new(BTreeMap::new()) };
 }
 
 /// `get_links`, with each link's author and time its original's.
@@ -92,7 +94,7 @@ fn look_for_proofs(hashes: Vec<ActionHash>) {
         for (hash, record) in unknown.into_iter().zip(found) {
             // One not found may still arrive: only what was seen is remembered.
             if let Some(record) = record {
-                known.insert(hash, migrate_proof::proof_in(&record));
+                known.insert(hash, migrate_proof::before_in(&record));
             }
         }
     });
@@ -124,7 +126,7 @@ pub fn time(record: &Record) -> Timestamp {
 /// Who first wrote `record`, and when.
 #[must_use]
 pub fn origin(record: &Record) -> Origin {
-    migrate_proof::record_origin_by(record, &proof).unwrap_or_else(|_| Origin {
+    migrate_proof::record_origin_by(record, FIND).unwrap_or_else(|_| Origin {
         author: record.action().author().clone(),
         time: record.action().timestamp(),
     })
@@ -134,14 +136,31 @@ pub fn origin(record: &Record) -> Origin {
 /// like hand these back without their records).
 #[must_use]
 pub fn action(action: &Action) -> Origin {
-    migrate_proof::action_origin_by(action, &proof).unwrap_or_else(|_| Origin {
+    migrate_proof::action_origin_by(action, FIND).unwrap_or_else(|_| Origin {
         author: action.author().clone(),
         time: action.timestamp(),
     })
 }
 
-/// The proof at `hash`, if it can be found now; a lookup that fails reads as "no proof".
-fn proof(hash: &ActionHash) -> ExternResult<Option<MigratedFrom>> {
+const FIND: Lookup<'static> = Lookup {
+    before: &before,
+    pass: &pass,
+};
+
+fn pass(hash: &ActionHash) -> ExternResult<Option<Action>> {
+    if let Some(known) = PASSES.with(|p| p.borrow().get(hash).cloned()) {
+        return Ok(Some(known));
+    }
+    let Some(record) = get(hash.clone(), GetOptions::default())? else {
+        return Ok(None);
+    };
+    let action = record.action().clone();
+    PASSES.with(|p| p.borrow_mut().insert(hash.clone(), action.clone()));
+    Ok(Some(action))
+}
+
+/// What the action at `hash` says, if it can be found now; a failed lookup reads as nothing.
+fn before(hash: &ActionHash) -> ExternResult<Option<Before>> {
     look_for_proofs(vec![hash.clone()]);
     Ok(PROOFS.with(|p| p.borrow().get(hash).cloned().flatten()))
 }

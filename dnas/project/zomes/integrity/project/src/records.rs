@@ -38,6 +38,9 @@ pub struct Vote {
     /// may vote and the recount keeps only Full standing (ADR 0109).
     pub membership: Option<ActionHash>,
     pub choice: VoteChoice,
+    /// The voter's device's pass (ADR 0175).
+    #[serde(default)]
+    pub pass: Option<ActionHash>,
 }
 
 /// Closes a proposal. Validators recompute the result from the cited votes, against the

@@ -5,6 +5,7 @@
 
 use hdi::prelude::*;
 pub use migrate_proof::MigratedFrom;
+pub use pass_proof::Acting;
 use sp_core::limits::{text_ok, NOTE_MAX};
 
 #[hdk_entry_helper]
@@ -22,6 +23,7 @@ pub struct Heartbeat {
 pub enum EntryTypes {
     Heartbeat(Heartbeat),
     MigratedFrom(MigratedFrom),
+    Acting(Acting),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -31,8 +33,8 @@ pub enum LinkTypes {
 }
 
 #[hdk_extern]
-pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
-    Ok(ValidateCallbackResult::Valid)
+pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
+    pass_proof::check_joining(&data.agent_key, data.membrane_proof.as_ref())
 }
 
 #[hdk_extern]
@@ -50,6 +52,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::CreateRecord(OpRecord::DeleteLink { .. }) => {
             invalid("heartbeat links are permanent")
         }
+        FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
+            membrane_proof,
+            action,
+        }) => pass_proof::check_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }
@@ -62,6 +68,10 @@ fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {
             Ok(ValidateCallbackResult::Valid)
         }
         EntryTypes::MigratedFrom(_) => invalid("a migration proof must be a signed, whole record"),
+        EntryTypes::Acting(a) if a.magic == pass_proof::ACTING_MAGIC => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        EntryTypes::Acting(_) => invalid("not an acting record"),
         EntryTypes::Heartbeat(beat) if text_ok(&beat.note, NOTE_MAX) => {
             Ok(ValidateCallbackResult::Valid)
         }

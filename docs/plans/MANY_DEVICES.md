@@ -14,6 +14,21 @@ Ships before launch, with its own reset of the test network, so everything can b
 - Chats already check a membrane proof (`messages/src/admission.rs`). The other DNAs install with
   none (`native/src/account.rs`, `services/gateway/src/node/`).
 
+- To change: about 50 entry structs (a `pass` field each), 105 `create_link` calls (`acting::tag`),
+  75 tag reads (strip the citation with `pass_proof::split_tag`), and the 25 coordinator files that
+  `query` the caller's own chain (another device's writes are on another chain).
+
+## Found while building the trial (2026-12-23)
+- **A key without a pass is its own person.** Existing tests, the seed's own agent and the archivists
+  keep working unchanged, so the build can go file by file.
+- The device-to-person step sits in `migrate_proof::origin_by`, which nearly every rule and (through
+  `migrate_origin`) nearly every read already calls.
+- `zomes/pass/proof` (`pass_proof`) has the pass, its check and the citations; `zomes/pass/acting`
+  has `me()`, `pass()` and `tag()` for coordinators. `health_integrity` checks the pass on joining,
+  since every DNA includes it.
+- Votes are final and the first one counts, so two devices voting at once keep the earlier vote.
+- Passes sign raw bytes (`pass_proof::signed_bytes`), so an app can sign without a conductor.
+
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two
    devices voting. Measure: validation time for 1,000 votes, sign-up time and seed memory with the
@@ -32,7 +47,7 @@ Ships before launch, with its own reset of the test network, so everything can b
 
 ## Scenarios that must pass
 - Phone and desktop write at the same moment, both offline, then meet: nothing is rejected.
-- The two vote differently: one vote, the newest.
+- The two vote differently at the same moment: one vote, the earlier (votes are final).
 - A project made on the phone is managed from the desktop; a post from one is deleted from the other.
 - A new device sees every project and private chat, with read marks.
 - Two devices can't get twice the vouches.

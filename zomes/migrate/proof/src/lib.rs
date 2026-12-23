@@ -103,14 +103,72 @@ pub struct Origin {
 
 /// The original's author and time if the record carries a fitting proof, else its own.
 pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin> {
-    origin_by(header, content, &proof_at)
+    origin_by(header, content, MUST)
 }
 
-/// What a proof lookup returns: the `MigratedFrom` at an action hash, if that's what is there.
-pub type Lookup<'f> = &'f dyn Fn(&ActionHash) -> ExternResult<Option<MigratedFrom>>;
+/// What the action before a record can say about it.
+#[allow(clippy::large_enum_variant)]
+#[derive(Clone, Debug)]
+pub enum Before {
+    /// The record is a migrated one: here is its original.
+    Migrated(MigratedFrom),
+    /// The record (a delete) is by the person of this pass (ADR 0175).
+    Acting(ActionHash),
+}
 
-/// [`origin`], finding the proof with `find`: validators must get it (`proof_at`); readers
-/// may not find it yet and then show the record as it is (`migrate_origin`).
+/// How to look things up. Validators must get them ([`MUST`]); readers may not find them yet and
+/// then show the record as it is (`migrate_origin`).
+#[allow(missing_debug_implementations)]
+#[derive(Clone, Copy)]
+pub struct Lookup<'f> {
+    pub before: &'f dyn Fn(&ActionHash) -> ExternResult<Option<Before>>,
+    pub pass: &'f dyn Fn(&ActionHash) -> ExternResult<Option<Action>>,
+}
+
+pub const MUST: Lookup<'static> = Lookup {
+    before: &before_at,
+    pass: &pass_at,
+};
+
+fn before_at(hash: &ActionHash) -> ExternResult<Option<Before>> {
+    Ok(before_in(&must_get_valid_record(hash.clone())?))
+}
+
+fn pass_at(hash: &ActionHash) -> ExternResult<Option<Action>> {
+    Ok(Some(
+        must_get_valid_record(hash.clone())?.action().clone(),
+    ))
+}
+
+/// What `record` says about the action after it.
+#[must_use]
+pub fn before_in(record: &Record) -> Option<Before> {
+    proof_in(record)
+        .map(Before::Migrated)
+        .or_else(|| pass_proof::acting_in(record).map(Before::Acting))
+}
+
+/// The person behind a record: its author's, when it cites their pass (ADR 0175).
+fn person(
+    header: &Header<'_>,
+    content: &Content<'_>,
+    acting: Option<ActionHash>,
+    find: Lookup<'_>,
+) -> ExternResult<AgentPubKey> {
+    let cited = match content {
+        Content::Entry(bytes) => pass_proof::cited_in_entry(bytes),
+        Content::Tag(tag) => pass_proof::split_tag(tag).1,
+        Content::Nothing => acting,
+    };
+    let Some(cited) = cited else {
+        return Ok(header.author.clone());
+    };
+    Ok((find.pass)(&cited)?
+        .and_then(|start| pass_proof::person_in(&start, header.author))
+        .unwrap_or_else(|| header.author.clone()))
+}
+
+/// [`origin`], looking things up with `find`.
 pub fn origin_by(
     header: &Header<'_>,
     content: &Content<'_>,
@@ -123,16 +181,19 @@ pub fn origin_by(
     let Some(prev) = header.prev_action else {
         return Ok(own);
     };
-    let Some(proof) = find(prev)? else {
-        return Ok(own);
-    };
-    Ok(if fits(&proof, header, content)? {
-        Origin {
-            author: proof.action.author().clone(),
-            time: proof.action.timestamp(),
+    let acting = match (find.before)(prev)? {
+        Some(Before::Migrated(proof)) if fits(&proof, header, content)? => {
+            return Ok(Origin {
+                author: proof.action.author().clone(),
+                time: proof.action.timestamp(),
+            });
         }
-    } else {
-        own
+        Some(Before::Acting(pass)) => Some(pass),
+        _ => None,
+    };
+    Ok(Origin {
+        author: person(header, content, acting, find)?,
+        ..own
     })
 }
 
@@ -158,7 +219,7 @@ pub fn record_author(record: &Record) -> ExternResult<AgentPubKey> {
 
 /// The author and time of a fetched record (its entry or tag is in it).
 pub fn record_origin(record: &Record) -> ExternResult<Origin> {
-    record_origin_by(record, &proof_at)
+    record_origin_by(record, MUST)
 }
 
 /// [`record_origin`], finding the proof with `find` (see [`origin_by`]).
@@ -230,11 +291,6 @@ pub fn link_origin(action: &TypedAction<CreateLinkData>) -> ExternResult<Origin>
 /// The author and time of a delete or delete-link a validator holds.
 pub fn removal_origin<D>(action: &TypedAction<D>, kind: Kind) -> ExternResult<Origin> {
     origin(&Header::typed(action, kind), &Content::Nothing)
-}
-
-/// A `MigratedFrom` at `hash`, if that's what the record there is.
-pub fn proof_at(hash: &ActionHash) -> ExternResult<Option<MigratedFrom>> {
-    Ok(proof_in(&must_get_valid_record(hash.clone())?))
 }
 
 /// The `MigratedFrom` in `record`, if that's what it is.

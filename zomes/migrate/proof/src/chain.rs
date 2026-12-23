@@ -2,7 +2,7 @@
 
 use hdi::prelude::*;
 
-use crate::{origin_by, proof_at, record_origin, Content, Header, Lookup, Origin, ENTRY_INDEX};
+use crate::{origin_by, MUST, record_origin, Content, Header, Lookup, Origin, ENTRY_INDEX};
 
 /// Each action of an agent-activity list (oldest first) with the time to judge it at, leaving
 /// out the migration proofs themselves. Only an action right after a proof is fetched again.
@@ -58,7 +58,7 @@ pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
 /// The author and time of a fetched action without its entry: a link or a delete. Creates and
 /// updates need their entry, so they keep their own here.
 pub fn action_origin(action: &Action) -> ExternResult<Origin> {
-    action_origin_by(action, &proof_at)
+    action_origin_by(action, MUST)
 }
 
 /// [`action_origin`], finding the proof with `find` (see [`origin_by`]).

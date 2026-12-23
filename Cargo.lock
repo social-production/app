@@ -3,6 +3,14 @@
 version = 4
 
 [[package]]
+name = "acting"
+version = "0.0.1"
+dependencies = [
+ "hdk",
+ "pass_proof",
+]
+
+[[package]]
 name = "activities"
 version = "0.0.1"
 dependencies = [
@@ -3242,6 +3250,7 @@ dependencies = [
 name = "governance"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -3486,6 +3495,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "sp_core",
 ]
@@ -5760,6 +5770,7 @@ version = "0.0.1"
 dependencies = [
  "hdi",
  "holochain_serialized_bytes",
+ "pass_proof",
  "serde",
  "sp_migrate",
 ]
@@ -7123,6 +7134,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "pass_proof"
+version = "0.0.1"
+dependencies = [
+ "hdi",
+ "holochain_serialized_bytes",
+ "serde",
+]
+
+[[package]]
 name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7617,6 +7637,7 @@ dependencies = [
 name = "project"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -8604,6 +8625,7 @@ dependencies = [
  "identity_integrity",
  "kitsune2_bootstrap_srv",
  "lair_keystore_api",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "serde_json",

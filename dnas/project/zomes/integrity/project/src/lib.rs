@@ -243,7 +243,9 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         }) => {
             let added = must_get_action(action.link_add_address.clone())?;
             let removal = migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?;
-            if migrate_proof::action_author(added.action())? != removal.author {
+            if added.action().author() != action.author()
+                && migrate_proof::action_author(added.action())? != removal.author
+            {
                 invalid("only the link's author can remove it")
             } else if matches!(link_type, LinkTypes::Assignments) {
                 activity::validate_leave(&original_action.base_address, removal.time)

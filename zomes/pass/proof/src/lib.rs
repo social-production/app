@@ -1,0 +1,159 @@
+//! One person, several devices (ADR 0175). A person's key signs a pass for a device's key; that
+//! device may sign one for the next. The pass is the membrane proof, so it sits at the start of
+//! the device's chain in every DNA and is checked once, when the device joins. Records cite that
+//! action, and the rules then read the person instead of the device. A key without a pass is its
+//! own person.
+
+use hdi::prelude::*;
+use holochain_serialized_bytes::decode;
+
+/// Passes in a row: a device added by a device added by a device.
+pub const STEPS_MAX: usize = 8;
+
+/// One signature: whoever comes before (the person, then each device) lets `device` in.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct Step {
+    pub device: AgentPubKey,
+    pub signature: Signature,
+}
+
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct Pass {
+    pub person: AgentPubKey,
+    pub steps: Vec<Step>,
+}
+
+/// The membrane proof: a pass, and in a chat the person's admission. `sp_joining` tells it from
+/// anything else.
+#[derive(Serialize, Deserialize, SerializedBytes, Clone, Debug)]
+pub struct Joining {
+    pub sp_joining: u8,
+    #[serde(default)]
+    pub pass: Option<Pass>,
+    #[serde(default)]
+    pub admission: Option<Vec<u8>>,
+}
+
+/// The bytes a step signs. Raw, so an app can sign them without a conductor.
+#[must_use]
+pub fn signed_bytes(person: &AgentPubKey, device: &AgentPubKey) -> Vec<u8> {
+    let mut out = b"sp-pass/1".to_vec();
+    out.extend_from_slice(person.get_raw_39());
+    out.extend_from_slice(device.get_raw_39());
+    out
+}
+
+/// The joining data in a membrane proof, if that's what it is.
+#[must_use]
+pub fn joining(proof: Option<&MembraneProof>) -> Option<Joining> {
+    Joining::try_from(SerializedBytes::clone(proof?)).ok()
+}
+
+/// Whether `pass` lets `device` act for its person: every signature in turn.
+pub fn check(pass: &Pass, device: &AgentPubKey) -> ExternResult<Result<(), &'static str>> {
+    if pass.steps.is_empty() || pass.steps.len() > STEPS_MAX {
+        return Ok(Err("a pass has 1 to 8 steps"));
+    }
+    if pass.steps.last().map(|s| &s.device) != Some(device) {
+        return Ok(Err("that pass is for another device"));
+    }
+    let mut signer = &pass.person;
+    for step in &pass.steps {
+        let data = signed_bytes(&pass.person, &step.device);
+        if !verify_signature_raw(signer.clone(), step.signature.clone(), data)? {
+            return Ok(Err("that pass isn't signed by its person"));
+        }
+        signer = &step.device;
+    }
+    Ok(Ok(()))
+}
+
+/// The join check for a membrane proof; one without a pass is not this rule's business.
+pub fn check_joining(
+    device: &AgentPubKey,
+    proof: Option<&MembraneProof>,
+) -> ExternResult<ValidateCallbackResult> {
+    let Some(pass) = joining(proof).and_then(|j| j.pass) else {
+        return Ok(ValidateCallbackResult::Valid);
+    };
+    Ok(match check(&pass, device)? {
+        Ok(()) => ValidateCallbackResult::Valid,
+        Err(reason) => ValidateCallbackResult::Invalid(reason.into()),
+    })
+}
+
+/// The person `author` acts for, when `action` is the start of that author's own chain with a
+/// pass. Someone else's pass gives `None`: citing it changes nothing.
+#[must_use]
+pub fn person_in(action: &Action, author: &AgentPubKey) -> Option<AgentPubKey> {
+    let ActionData::AgentValidationPkg(start) = &action.data else {
+        return None;
+    };
+    if action.author() != author {
+        return None;
+    }
+    joining(start.membrane_proof.as_ref())?
+        .pass
+        .map(|p| p.person)
+}
+
+/// The pass an entry cites in its `pass` field.
+#[must_use]
+pub fn cited_in_entry(bytes: &[u8]) -> Option<ActionHash> {
+    #[derive(Deserialize, Debug)]
+    struct Cites {
+        #[serde(default)]
+        pass: Option<ActionHash>,
+    }
+    decode::<_, Cites>(bytes).ok()?.pass
+}
+
+/// Ends a link tag that cites a pass: the pass's 39 bytes come right before it.
+const TAG_END: &[u8] = b"\xffsp-pass";
+
+/// `tag` with a citation at its end.
+#[must_use]
+pub fn tag_citing(mut tag: Vec<u8>, pass: Option<&ActionHash>) -> LinkTag {
+    if let Some(pass) = pass {
+        tag.extend_from_slice(pass.get_raw_39());
+        tag.extend_from_slice(TAG_END);
+    }
+    LinkTag(tag)
+}
+
+/// A tag's own bytes, and the pass it cites.
+#[must_use]
+pub fn split_tag(tag: &[u8]) -> (&[u8], Option<ActionHash>) {
+    let Some(rest) = tag.strip_suffix(TAG_END) else {
+        return (tag, None);
+    };
+    let Some(at) = rest.len().checked_sub(39) else {
+        return (tag, None);
+    };
+    let (own, hash) = rest.split_at(at);
+    match ActionHash::try_from_raw_39(hash.to_vec()) {
+        Ok(hash) => (own, Some(hash)),
+        Err(_) => (tag, None),
+    }
+}
+
+/// Marks an `Acting` entry.
+pub const ACTING_MAGIC: &str = "sp-acting/1";
+
+/// Written right before a delete, which has nowhere to cite a pass itself.
+#[hdk_entry_helper]
+#[derive(Clone, PartialEq, Eq)]
+pub struct Acting {
+    pub magic: String,
+    pub pass: ActionHash,
+}
+
+/// The pass cited by an `Acting` record.
+#[must_use]
+pub fn acting_in(record: &Record) -> Option<ActionHash> {
+    let Some(Entry::App(bytes)) = record.entry().as_option() else {
+        return None;
+    };
+    let acting = decode::<_, Acting>(bytes.bytes()).ok()?;
+    (acting.magic == ACTING_MAGIC).then_some(acting.pass)
+}

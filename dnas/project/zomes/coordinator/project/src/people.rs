@@ -12,7 +12,7 @@ use crate::{links, Stance};
 /// Join once; after a passed removal of you (ADR 0068), a membership made before it no longer
 /// counts, so joining again replaces it with a new one.
 pub fn join(removed: &[(AgentPubKey, Timestamp)]) -> ExternResult<()> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let removed_at = removed
         .iter()
         .filter(|(agent, _)| agent == &me)
@@ -26,7 +26,11 @@ pub fn join(removed: &[(AgentPubKey, Timestamp)]) -> ExternResult<()> {
     for (hash, _) in mine {
         delete_link(hash, GetOptions::default())?;
     }
-    create_link(space_scope::base()?, me, LinkTypes::Members, ())?;
+    // Already joined on another device (ADR 0175).
+    if removed_at.is_none() && my_membership()?.is_some() {
+        return Ok(());
+    }
+    create_link(space_scope::base()?, me, LinkTypes::Members, acting::tag([])?)?;
     Ok(())
 }
 
@@ -43,7 +47,7 @@ pub fn set_signal(stance: Option<Stance>) -> ExternResult<()> {
         delete_link(hash, GetOptions::default())?;
     }
     if let Some(stance) = stance {
-        let me = agent_info()?.agent_initial_pubkey;
+        let me = acting::me()?;
         let tag = match stance {
             Stance::Demand => DEMAND,
             Stance::Oppose => OPPOSE,
@@ -58,17 +62,25 @@ pub fn set_signal(stance: Option<Stance>) -> ExternResult<()> {
     Ok(())
 }
 
-/// The caller's own live membership link.
+/// The caller's own live membership link: from this device's chain, or made on another of
+/// their devices (ADR 0175).
 pub fn my_membership() -> ExternResult<Option<ActionHash>> {
-    Ok(live_links(LinkTypes::Members)?
+    if let Some((hash, _)) = live_links(LinkTypes::Members)?.into_iter().next() {
+        return Ok(Some(hash));
+    }
+    if acting::pass()?.is_none() {
+        return Ok(None);
+    }
+    let me = acting::me()?;
+    Ok(links(LinkTypes::Members)?
         .into_iter()
-        .next()
-        .map(|(hash, _)| hash))
+        .find(|l| l.author == me)
+        .map(|l| l.create_link_hash))
 }
 
 /// Each member's earliest live membership link: a proposal's population (ADR 0033).
 pub fn snapshot() -> ExternResult<Vec<ActionHash>> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let mut earliest: BTreeMap<AgentPubKey, (Timestamp, ActionHash)> = BTreeMap::new();
     for l in links(LinkTypes::Members)? {
         let entry = earliest
@@ -99,7 +111,7 @@ pub fn read() -> ExternResult<People> {
 /// As `read`, leaving out memberships made before a passed removal of their member (a
 /// channel's or community's `RemoveMember`, ADR 0068); joining again afterwards counts.
 pub fn read_without(removed: &[(AgentPubKey, Timestamp)]) -> ExternResult<People> {
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let gone = |l: &Link| {
         removed
             .iter()
