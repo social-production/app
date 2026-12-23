@@ -8,7 +8,6 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-<<<<<<< HEAD
 ## START HERE. Update (23 Dec 2026, ~11:30 am Melbourne, overnight cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
@@ -33,7 +32,7 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **Owner decided (23 Dec):** people must tick the safety steps to join (as built).
 - **Waiting for the owner:** merge #586, #590 and #587 together? Merge #592 once its checks pass?
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
-=======
+
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
 - **Live since #580** (merged 9:07 am): only the chosen language's words are downloaded, and the layout can read right to left (ADR 0166).
 - **Eight new languages:** Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic. All are machine translations. The owner decided on 23 Dec that they go live without a native speaker's check; the 30 strings that matter most are in `docs/TRANSLATION_REVIEW.md`.
@@ -48,7 +47,6 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
   - Not looked at: calls, project pages in Arabic on a wide screen, the desktop and phone apps in the new languages.
 - **Local testing:** a seed that has had an hour of tests hangs on publishing ("Creating…"). Restart it before trusting a failure.
 
->>>>>>> origin/main
 ## Update (23 Dec 2026, ~5 am Melbourne, cloud session): the lag fix is live (PRs #582, #584, #585, no reset)
 
 - **#582 is live** (merged 4:21 am, seed up 4:36 am). Signed out, phone width, one request at a time, spread over 1.5 hours before and 17 minutes after:
