@@ -1,7 +1,9 @@
 # 0175. One person, several devices at once
 
-Status: proposed (2026-12-23). The owner chose this direction; the design and screens wait for
-their approval. It changes all three DNAs, so it ships only with the launch reset.
+Status: accepted (2026-12-23, owner approved the screens, needing the 24 words to remove a device,
+and any signed-in device adding another). It changes all three DNAs, so it needs a network reset.
+The owner wants it before launch, so it can be tested: a reset of the test network, ahead of the
+launch reset. The go/no-go test in the plan comes first.
 Replaces ADR 0024's folding of devices, and most of ADR 0128's "Use it here instead", once built.
 
 ## Context

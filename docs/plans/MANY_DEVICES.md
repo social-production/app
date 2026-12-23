@@ -1,8 +1,8 @@
 # Plan: one person, several devices
 
-Decision: ADR 0175 (proposed). Drawings: `docs/mockups/many-devices.html`. Not built.
-Ships with the launch reset; nothing here merges to main before the owner says "launch",
-except coordinator-only or UI preparation that leaves every DNA hash unchanged.
+Decision: ADR 0175 (accepted). Drawings, approved 2026-12-23: `docs/mockups/many-devices.html`.
+Ships before launch, with its own reset of the test network, so everything can be tested (owner,
+2026-12-23). The reset wipes the test data: tell the owner and get a yes right before that merge.
 
 ## What the code looks like today (read 2026-12-23)
 - About 40 integrity files use `migrate_proof`, and nearly all author checks read its

@@ -9,9 +9,9 @@ To start a cloud session, open claude.ai/code on `social-production/app` and say
 and continue from Next."
 
 ## In flight (23 Dec 2026, cloud session): one person on several devices at once
-- The owner chose this for the launch reset. ADR 0175 (proposed), `docs/plans/MANY_DEVICES.md` and
+- Approved by the owner, to ship before launch with its own reset of the test network. ADR 0175, `docs/plans/MANY_DEVICES.md` and
   drawings in `docs/mockups/many-devices.html`, on `claude/many-devices-plan`. Nothing is built.
-- Waiting for the owner's answers on the drawings. First step after that is the go/no-go test in the plan.
+- Now: the go/no-go test in the plan. Merging it wipes the test data, so ask the owner right before.
 - Checked: the drawings fit at 1240 and 390 px. The design is from reading the code, not yet tried.
 
 ## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
