@@ -1,6 +1,39 @@
 import type { Entry } from '../languages.ts';
 
 export const part28: Record<string, Entry> = {
+  'Where people can reach you': 'حيث يمكن للناس الوصول إليك',
+  'This computer is a meeting point at {address}.':
+    'هذا الحاسوب نقطة التقاء على العنوان {address}.',
+  'This computer should be a meeting point at {address}, but it isn’t working.':
+    'يُفترض أن يكون هذا الحاسوب نقطة التقاء على العنوان {address}، لكنه لا يعمل كذلك.',
+  'To change the address, turn it off first, then set it up again.':
+    'لتغيير العنوان، يلزم إيقافها أولًا ثم إعدادها من جديد.',
+  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
+    'عندما يثبّت شخص جديد التطبيق، يسأل التطبيق نقطة التقاء عن مكان الجميع. وكلما زاد عددها، صعب إيقاف الشبكة.',
+  'You’ll need': 'ما يلزمك',
+  'A computer that stays on and online': 'حاسوب يبقى قيد التشغيل ومتصلًا بالإنترنت',
+  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
+    'تغيير إعداد واحد في جهاز الراوتر، يسمى «توجيه المنافذ» (port forwarding). ويوضح دليل الراوتر كيفية ذلك.',
+  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
+    'يستطيع من يتصلون رؤية عنوان الإنترنت الخاص بمنزلك. إذا كان إبقاؤه خاصًا أفضل لك، فيجب عدم تفعيل هذا.',
+  'Your internet address': 'عنوان الإنترنت الخاص بك',
+  'Your router’s page shows this, often as “WAN” or “public IP”.':
+    'تعرضه صفحة جهاز الراوتر، وغالبًا باسم «WAN» أو «public IP».',
+  'Port number': 'رقم المنفذ',
+  'Use the same number on your router. Most people can leave this.':
+    'يجب استخدام الرقم نفسه في جهاز الراوتر. يمكن لمعظم الناس ترك هذا كما هو.',
+  'Others can reach this computer.': 'يستطيع الآخرون الوصول إلى هذا الحاسوب.',
+  'Others can’t reach this computer yet.': 'لا يستطيع الآخرون الوصول إلى هذا الحاسوب بعد.',
+  'Check that port {port} on your router points to this computer, then try again.':
+    'يُرجى التحقق من أن المنفذ {port} في جهاز الراوتر موجَّه إلى هذا الحاسوب، ثم إعادة المحاولة.',
+  'Another program on this computer uses port {port}.':
+    'يستخدم برنامج آخر على هذا الحاسوب المنفذ {port}.',
+  'Choose another number here and on your router, then try again.':
+    'يُرجى اختيار رقم آخر هنا وفي جهاز الراوتر، ثم إعادة المحاولة.',
+  'Nobody could test it right now.': 'لم يتمكن أحد من اختباره الآن.',
+  'Try again later, or turn it on without a test.':
+    'يمكن إعادة المحاولة لاحقًا، أو التفعيل من دون اختبار.',
+  'Turn off and restart': 'إيقاف وإعادة التشغيل',
   'Testing…': 'جارٍ الاختبار…',
   'Test again': 'إعادة الاختبار',
   'Turn on and restart': 'تفعيل وإعادة التشغيل',
@@ -144,4 +177,11 @@ export const part28: Record<string, Entry> = {
   Orange: 'برتقالي',
   Pink: 'وردي',
   Teal: 'فيروزي',
+  'steady activity needs {STEADY_ACTIVE_DAYS} active days, got {days}':
+    'يتطلب النشاط المنتظم عدد أيام نشطة قدره {STEADY_ACTIVE_DAYS}، والعدد الحالي {days}',
+  'steady activity needs a chain at least 30 days old':
+    'يتطلب النشاط المنتظم حسابًا عمره 30 يومًا على الأقل',
+  add: 'إضافة',
+  remove: 'إزالة',
+  'linked record': 'سجل مرتبط',
 };

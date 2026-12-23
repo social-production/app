@@ -1,4 +1,10 @@
 <resources>
     <string name="app_name">"Social Production"</string>
     <string name="main_activity_title">"Social Production"</string>
+    <!-- What a push says when it can't be opened, and the channels' names in the phone's
+         settings: in the phone's language (ADR 0166). -->
+    <string name="push_call">"Incoming call"</string>
+    <string name="push_new">"Something new"</string>
+    <string name="channel_notices">"Notifications"</string>
+    <string name="channel_calls">"Calls"</string>
 </resources>

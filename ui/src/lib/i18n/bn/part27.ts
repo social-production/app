@@ -1,6 +1,27 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  'Only whoever took a role at this hand-out disputes it.':
+    'শুধু যিনি এই বিলিতে ভূমিকা নিয়েছেন তিনিই এতে আপত্তি জানাতে পারেন।',
+  'Only whoever took a role at this hand-out takes things back.':
+    'শুধু যিনি এই বিলিতে ভূমিকা নিয়েছেন তিনিই জিনিস ফেরত নেন।',
+  'Only whoever took a role at this hand-out ticks people off.':
+    'শুধু যিনি এই বিলিতে ভূমিকা নিয়েছেন তিনিই লোকজনের নামে টিক দেন।',
+  'That tick is gone.': 'টিকটি আর নেই।',
+  'Undo your own tick instead.': 'তার বদলে নিজের টিক সরান।',
+  'A value is at most {LABEL_MAX} characters.':
+    'একটি মূল্যবোধ সর্বোচ্চ {LABEL_MAX} অক্ষরের হতে পারে।',
+  'Importance is between 1 and 10.': 'গুরুত্ব 1 থেকে 10-এর মধ্যে হয়।',
+  'Join the project to add values.': 'মূল্যবোধ যোগ করতে প্রকল্পে যোগ দিন।',
+  'Join the project to rate its values.': 'এর মূল্যবোধের রেটিং দিতে প্রকল্পে যোগ দিন।',
+  "Organizer-controlled events don't use proposal values.":
+    'আয়োজক-পরিচালিত অনুষ্ঠানে প্রস্তাবের মূল্যবোধ ব্যবহার হয় না।',
+  'That value is already listed.': 'মূল্যবোধটি আগে থেকেই তালিকায় আছে।',
+  "This value hasn't reached your node yet.": 'এই মূল্যবোধ এখনো আপনার নোডে পৌঁছায়নি।',
+  'Values can only be added during the proposal phase.':
+    'মূল্যবোধ শুধু প্রস্তাব ধাপে যোগ করা যায়।',
+  'Values can only be voted on during the proposal phase.':
+    'মূল্যবোধ নিয়ে শুধু প্রস্তাব ধাপে ভোট দেওয়া যায়।',
   'Write the value first.': 'আগে মূল্যবোধটি লিখুন।',
   "A community review found this account is a bot, so it can't vote or propose.":
     'কমিউনিটির পর্যালোচনায় এই অ্যাকাউন্ট বট বলে জানা গেছে, তাই এটি ভোট বা প্রস্তাব দিতে পারে না।',
@@ -19,12 +40,14 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'এই ভোট শেষ হয়ে গেছে।',
   "Threads and posts don't take proposals.": 'আলোচনা ও পোস্টে প্রস্তাব দেওয়া যায় না।',
   "You've already voted on this.": 'আপনি এতে আগেই ভোট দিয়েছেন।',
+  'At most {MAX_SPACES} spaces at a time.': 'একসঙ্গে সর্বোচ্চ {MAX_SPACES}টি স্পেস।',
   'Only organizers can invite people to a private event.':
     'ব্যক্তিগত অনুষ্ঠানে শুধু আয়োজকরা লোকজনকে আমন্ত্রণ জানাতে পারেন।',
   "Organizer-controlled events don't use proposal signals.":
     'আয়োজক-পরিচালিত অনুষ্ঠানে প্রস্তাবের সাড়া ব্যবহার হয় না।',
   "Cannot revoke the event creator's organizer authority.":
     'অনুষ্ঠানের নির্মাতার আয়োজকের ক্ষমতা প্রত্যাহার করা যায় না।',
+  'Only organizers can {what} organizers.': 'শুধু আয়োজকেরাই আয়োজকদের {what} পারেন।',
   'Only private events have co-organizers.': 'শুধু ব্যক্তিগত অনুষ্ঠানেই সহ-আয়োজক থাকেন।',
   'The creator is already an organizer.': 'নির্মাতা আগে থেকেই একজন আয়োজক।',
   "That isn't a project.": 'এটি কোনো প্রকল্প নয়।',
@@ -43,6 +66,9 @@ export const part27: Record<string, Entry> = {
     'ঠিকানাটি http://203.0.113.5:8787 বা https://boot.example.org-এর মতো হতে হবে',
   "Use the address other people reach, not this computer's own.":
     'এই কম্পিউটারের নিজের ঠিকানা নয়, অন্যরা যে ঠিকানায় পৌঁছান সেটি দিন।',
+  "Stripe can't be reached: {e}": 'Stripe-এর সঙ্গে যোগাযোগ করা যাচ্ছে না: {e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'Stripe চাবিটি গ্রহণ করেনি ({})। এর Checkout Sessions পড়ার অনুমতি দরকার।',
   "This build doesn't update itself.": 'এই সংস্করণ নিজে থেকে আপডেট হয় না।',
   "Update the app from your phone's app store.": 'ফোনের অ্যাপ স্টোর থেকে অ্যাপটি আপডেট করুন।',
   'Accepting requests': 'অনুরোধ নেওয়া হচ্ছে',
@@ -53,6 +79,7 @@ export const part27: Record<string, Entry> = {
     'এই সাইটে এই বাক্যাংশের কোনো অ্যাকাউন্ট নেই। শব্দগুলো দেখুন, অথবা “পুনরুদ্ধার” ব্যবহার করুন।',
   'No account with this recovery phrase on this network.':
     'এই নেটওয়ার্কে এই পুনরুদ্ধার বাক্যাংশের কোনো অ্যাকাউন্ট নেই।',
+  'Sign-in failed: {e}': 'সাইন ইন হয়নি: {e}',
   'The sign-up check expired. Please try again.': 'সাইন আপ যাচাইয়ের মেয়াদ শেষ। আবার চেষ্টা করুন।',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
     'এই পাসকি এখানে নিবন্ধিত নয়। আপনার পুনরুদ্ধার বাক্যাংশ দিয়ে সাইন ইন করুন।',
@@ -70,11 +97,13 @@ export const part27: Record<string, Entry> = {
     'এই অ্যাকাউন্ট ফিরিয়ে আনা যাবে না: এটি যে একই সঙ্গে দুটি ডিভাইসে ব্যবহার হয়েছে তার প্রমাণ নেটওয়ার্কের কাছে আছে।',
   "Your account's history is still on its way from the network. Try again in a minute.":
     'আপনার অ্যাকাউন্টের ইতিহাস এখনো নেটওয়ার্ক থেকে আসছে। এক মিনিট পরে আবার চেষ্টা করুন।',
+  'Passkey not accepted: {e}': 'পাসকি গ্রহণ করা হয়নি: {e}',
   'Sign in to continue.': 'এগোতে সাইন ইন করুন।',
   "This project isn't on this node yet.": 'এই প্রকল্প এখনো এই নোডে নেই।',
   'Too many reads from this address today. Sign in to keep going.':
     'আজ এই ঠিকানা থেকে অনেক বেশি পড়া হয়েছে। চালিয়ে যেতে সাইন ইন করুন।',
   "The signature doesn't match this account.": 'স্বাক্ষরটি এই অ্যাকাউন্টের সঙ্গে মেলে না।',
+  'This account moved to the desktop app. {how}': 'এই অ্যাকাউন্ট ডেস্কটপ অ্যাপে চলে গেছে। {how}',
   "This computer's clock is too far off. Check the date and time.":
     'এই কম্পিউটারের ঘড়ি অনেকটা ভুল। তারিখ ও সময় দেখুন।',
   'Too many requests from this network today.': 'আজ এই নেটওয়ার্ক থেকে অনেক বেশি অনুরোধ এসেছে।',
@@ -160,37 +189,4 @@ export const part27: Record<string, Entry> = {
     'অ্যাপ বন্ধ থাকতে নতুন কিছু এলে ফোনকে তা জানায়। সেটি কী তা আপনি কখনোই দেখেন না। কে এটি করতে পারবেন তা নিয়ে সদস্যরা ভোট দেন।',
   'Paste your key': 'আপনার চাবি পেস্ট করুন',
   'Offer this computer': 'এই কম্পিউটার দিতে চাই',
-  'Where people can reach you': 'লোকজন আপনার কাছে যেখানে পৌঁছাতে পারেন',
-  'This computer is a meeting point at {address}.':
-    'এই কম্পিউটার {address} ঠিকানায় একটি মিলনস্থল।',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    'এই কম্পিউটারের {address} ঠিকানায় মিলনস্থল হওয়ার কথা, কিন্তু এটি কাজ করছে না।',
-  'To change the address, turn it off first, then set it up again.':
-    'ঠিকানা বদলাতে আগে এটি বন্ধ করুন, তারপর আবার সেটআপ করুন।',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    'নতুন কেউ অ্যাপ ইনস্টল করলে সেটি একটি মিলনস্থলকে জিজ্ঞাসা করে সবাই কোথায়। এগুলো যত বেশি, নেটওয়ার্ক বন্ধ করা তত কঠিন।',
-  'You’ll need': 'আপনার যা লাগবে',
-  'A computer that stays on and online': 'সব সময় চালু ও অনলাইনে থাকে এমন একটি কম্পিউটার',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    'আপনার ইন্টারনেট রাউটারে একটি সেটিং বদলানো, যার নাম “পোর্ট ফরওয়ার্ডিং”। কীভাবে করবেন তা রাউটারের নির্দেশিকায় আছে।',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    'যাঁরা সংযোগ করেন তাঁরা আপনার বাড়ির ইন্টারনেট ঠিকানা দেখতে পান। সেটি গোপন রাখতে চাইলে এটি চালু করবেন না।',
-  'Your internet address': 'আপনার ইন্টারনেট ঠিকানা',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    'আপনার রাউটারের পাতায় এটি দেখা যায়, প্রায়ই “WAN” বা “public IP” নামে।',
-  'Port number': 'পোর্ট নম্বর',
-  'Use the same number on your router. Most people can leave this.':
-    'রাউটারেও একই নম্বর ব্যবহার করুন। বেশির ভাগ মানুষ এটি যেমন আছে তেমনই রাখতে পারেন।',
-  'Others can reach this computer.': 'অন্যরা এই কম্পিউটারে পৌঁছাতে পারেন।',
-  'Others can’t reach this computer yet.': 'অন্যরা এখনো এই কম্পিউটারে পৌঁছাতে পারেন না।',
-  'Check that port {port} on your router points to this computer, then try again.':
-    'রাউটারের {port} পোর্ট এই কম্পিউটারের দিকে দেওয়া আছে কি না দেখুন, তারপর আবার চেষ্টা করুন।',
-  'Another program on this computer uses port {port}.':
-    'এই কম্পিউটারের অন্য একটি প্রোগ্রাম {port} পোর্ট ব্যবহার করছে।',
-  'Choose another number here and on your router, then try again.':
-    'এখানে ও রাউটারে অন্য একটি নম্বর বাছুন, তারপর আবার চেষ্টা করুন।',
-  'Nobody could test it right now.': 'এই মুহূর্তে কেউ এটি পরীক্ষা করতে পারেনি।',
-  'Try again later, or turn it on without a test.':
-    'পরে আবার চেষ্টা করুন, অথবা পরীক্ষা ছাড়াই চালু করুন।',
-  'Turn off and restart': 'বন্ধ করে রিস্টার্ট করুন',
 };

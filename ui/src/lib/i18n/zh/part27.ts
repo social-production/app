@@ -1,6 +1,23 @@
 import type { Entry } from '../languages.ts';
 
 export const part27: Record<string, Entry> = {
+  "Pick one of the ways this project's plan allows.": '请从这个项目的计划允许的方式中选择一种。',
+  "Only the receiver disputes someone else's tick.": '只有领取者本人可以对别人的勾选提出异议。',
+  'Only whoever took a role at this hand-out disputes it.':
+    '只有在这次分发中担任角色的人可以提出异议。',
+  'Only whoever took a role at this hand-out takes things back.':
+    '只有在这次分发中担任角色的人可以收回东西。',
+  'Only whoever took a role at this hand-out ticks people off.':
+    '只有在这次分发中担任角色的人可以勾选领取者。',
+  'That tick is gone.': '那次勾选已经不存在了。',
+  'Undo your own tick instead.': '请改为撤销你自己的勾选。',
+  'A value is at most {LABEL_MAX} characters.': '一项价值最多 {LABEL_MAX} 个字符。',
+  'Importance is between 1 and 10.': '重要程度在 1 到 10 之间。',
+  'Join the project to add values.': '加入项目后才能添加价值。',
+  'Join the project to rate its values.': '加入项目后才能评价它的价值。',
+  "Organizer-controlled events don't use proposal values.": '由组织者管理的活动不使用提案价值。',
+  'That value is already listed.': '这项价值已经列出了。',
+  "This value hasn't reached your node yet.": '这项价值还没有到达你的节点。',
   'Values can only be added during the proposal phase.': '只能在“提案”阶段添加价值。',
   'Values can only be voted on during the proposal phase.': '只能在“提案”阶段对价值投票。',
   'Write the value first.': '请先写下价值。',
@@ -20,6 +37,7 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': '这项投票已经结束。',
   "Threads and posts don't take proposals.": '讨论帖和帖子不接受提案。',
   "You've already voted on this.": '你已经对此投过票了。',
+  'At most {MAX_SPACES} spaces at a time.': '一次最多 {MAX_SPACES} 个空间。',
   'Only organizers can invite people to a private event.': '只有组织者可以邀请人参加私密活动。',
   "Organizer-controlled events don't use proposal signals.": '由组织者管理的活动不使用提案信号。',
   "Cannot revoke the event creator's organizer authority.": '不能撤销活动创建者的组织者权限。',
@@ -38,6 +56,9 @@ export const part27: Record<string, Entry> = {
     '地址格式应为 http://203.0.113.5:8787 或 https://boot.example.org',
   "Use the address other people reach, not this computer's own.":
     '请使用其他人能访问的地址，而不是这台电脑自己的地址。',
+  "Stripe can't be reached: {e}": '无法连接 Stripe：{e}',
+  'Stripe refused the key ({}). It needs read access to Checkout Sessions.':
+    'Stripe 拒绝了这个密钥（{}）。它需要 Checkout Sessions 的读取权限。',
   "This build doesn't update itself.": '这个版本不会自行更新。',
   "Update the app from your phone's app store.": '请从手机的应用商店更新。',
   'Accepting requests': '接受请求',
@@ -47,6 +68,7 @@ export const part27: Record<string, Entry> = {
   'No account with this phrase on this site. Check the words, or use Restore.':
     '这个网站上没有使用此短语的账户。请检查单词，或使用“恢复”。',
   'No account with this recovery phrase on this network.': '这个网络上没有使用此恢复短语的账户。',
+  'Sign-in failed: {e}': '登录失败：{e}',
   'The sign-up check expired. Please try again.': '注册验证已过期。请重试。',
   "This passkey isn't registered here. Sign in with your recovery phrase.":
     '这个通行密钥没有在这里注册。请用你的恢复短语登录。',
@@ -63,6 +85,7 @@ export const part27: Record<string, Entry> = {
     '无法恢复这个账户：网络上有证据表明它曾同时在两台设备上使用。',
   "Your account's history is still on its way from the network. Try again in a minute.":
     '你账户的历史仍在从网络传来。请一分钟后再试。',
+  'Passkey not accepted: {e}': '通行密钥未被接受：{e}',
   'Sign in to continue.': '登录后继续。',
   "This project isn't on this node yet.": '这个项目还没有到达这个节点。',
   'Too many reads from this address today. Sign in to keep going.':
@@ -148,32 +171,4 @@ export const part27: Record<string, Entry> = {
   'Wake people’s phones': '唤醒大家的手机',
   'Tells a phone that something new arrived while its app is closed. You never see what it is. Members vote on who can do this.':
     '在手机应用关闭时，告诉它有新内容到达。你永远看不到内容是什么。谁可以这样做由成员投票决定。',
-  'Paste your key': '粘贴你的密钥',
-  'Offer this computer': '提供这台电脑',
-  'Where people can reach you': '别人可以在哪里找到你',
-  'This computer is a meeting point at {address}.': '这台电脑是汇合点，地址为 {address}。',
-  'This computer should be a meeting point at {address}, but it isn’t working.':
-    '这台电脑本应是汇合点（地址 {address}），但没有正常工作。',
-  'To change the address, turn it off first, then set it up again.':
-    '要更改地址，请先关闭，再重新设置。',
-  'When someone new installs the app, it asks a meeting point where everyone is. The more there are, the harder the network is to switch off.':
-    '有新用户安装应用时，应用会向汇合点询问大家在哪里。汇合点越多，网络就越难被关闭。',
-  'You’ll need': '你需要',
-  'A computer that stays on and online': '一台一直开机并联网的电脑',
-  'To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how.':
-    '更改路由器上的一项设置，叫作“端口转发”。路由器的说明书里有方法。',
-  'People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on.':
-    '连接的人可以看到你家的网络地址。如果你想保密，请不要开启。',
-  'Your internet address': '你的网络地址',
-  'Your router’s page shows this, often as “WAN” or “public IP”.':
-    '路由器的页面会显示，通常标为“WAN”或“公网 IP”。',
-  'Port number': '端口号',
-  'Use the same number on your router. Most people can leave this.':
-    '在路由器上使用相同的号码。大多数人不用改。',
-  'Others can reach this computer.': '其他人可以连接到这台电脑。',
-  'Others can’t reach this computer yet.': '其他人还无法连接到这台电脑。',
-  'Check that port {port} on your router points to this computer, then try again.':
-    '检查路由器上的端口 {port} 是否指向这台电脑，然后重试。',
-  'Another program on this computer uses port {port}.':
-    '这台电脑上的另一个程序正在使用端口 {port}。',
 };

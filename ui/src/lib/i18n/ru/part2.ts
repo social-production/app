@@ -55,8 +55,7 @@ export const part2: Record<string, Entry> = {
   Channels: 'Каналы',
   'Channels and communities': 'Каналы и сообщества',
   'Channels to explore': 'Каналы для знакомства',
-  'Channels, communities, projects, usernames...':
-    'Каналы, сообщества, проекты, имена пользователей...',
+  'Channels, communities, projects, usernames...': 'Каналы, сообщества, проекты, люди…',
   Chat: 'Чат',
   'Chat info': 'О чате',
   'Chat menu': 'Меню чата',

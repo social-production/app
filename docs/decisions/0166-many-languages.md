@@ -18,6 +18,9 @@ Date: 2026-12-22. Status: accepted. UI, build helpers and docs only: no zome cha
 - **A word with two meanings** carries a hint in square brackets, `t('Open [state]')` beside `t('Open')`: its own entry for translators, and the hint is dropped where it shows.
 - **The app's own place words** ("Online", "To be decided", "A private event") are saved in English and translated where they show (`placeWords`).
 
+- **Server sentences with a value inside** arrive filled in, so `serverTexts.ts` finds them by pattern and says them again; `strings.mjs --check` keeps its list complete.
+- **Outside the page** (Android's notifications, the service worker) there is no way to read the chosen language, so the device's is used.
+
 ## To add a language
 1. Its words in `ui/src/lib/i18n/<code>/`, joined in `<code>.ts` and exported under the code.
 2. A line in `languages.ts`, with its own name for itself and `rtl: true` if it needs it.
