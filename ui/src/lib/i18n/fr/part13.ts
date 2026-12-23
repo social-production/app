@@ -119,8 +119,10 @@ export const part13: Record<string, Entry> = {
   Linux: 'Linux',
   'Needs WebKitGTK 4.1.': 'Nécessite WebKitGTK 4.1.',
   Android: 'Android',
-  'In Chrome, open the ⋮ menu and tap Install app.':
-    'Dans Chrome, ouvrez le menu ⋮ et touchez Installer l’application.',
+  'Android 7 or later, on a 64-bit phone (most since 2017). Your phone will ask you to allow the install.':
+    'Android 7 ou plus récent, sur un téléphone 64 bits (la plupart depuis 2017). Votre téléphone vous demandera d’autoriser l’installation.',
+  'Or without a download: in Chrome, open the ⋮ menu and tap Install app.':
+    'Ou sans téléchargement : dans Chrome, ouvrez le menu ⋮ et touchez Installer l’application.',
   'iPhone and iPad': 'iPhone et iPad',
   'In Safari, tap Share, then Add to Home Screen.':
     'Dans Safari, touchez Partager, puis Sur l’écran d’accueil.',

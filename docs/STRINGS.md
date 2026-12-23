@@ -226,6 +226,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | An event was shared with you. |  | ar bn es fr hi id pt ru zh | domain/share.ts |
 | An incorporated association in your state, or a company limited by guarantee for all of Australia. ACNC charity registration is optional. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Android |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
+| Android 7 or later, on a 64-bit phone (most since 2017). Your phone will ask you to allow the install. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Another payment page |  | ar bn es fr hi id pt ru zh | components/assets/PayOptionsFields.svelte |
 | Another program on this computer uses port {port}. | `{port}` | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Another project |  | ar bn es fr hi id pt ru zh | services/links.ts |
@@ -962,7 +963,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | If votes fall short but stay mostly yes, a seat lasts a week before it is lost. |  | ar bn es fr hi id pt ru zh | components/board/BoardHowSheet.svelte |
 | If you forget this password, nobody can open the copy, including us. |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | Importance {n} of 10 | `{n}` | ar bn es fr hi id pt ru zh | domain/values.ts |
-| In Chrome, open the ⋮ menu and tap Install app. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | In Safari, tap Share, then Add to Home Screen. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | In Stripe: Payment Links › New › “Let customers choose what to pay”. |  | ar bn es fr hi id pt ru zh | components/assets/PayOptionsFields.svelte |
 | In its name, using the EIN. Link a payment provider so the app confirms each donation. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -1617,6 +1617,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Options |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte |
 | Or everyone is paid back |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | Or type a distance |  | ar bn es fr hi id pt ru zh | components/settings/DistanceChoice.svelte |
+| Or without a download: in Chrome, open the ⋮ menu and tap Install app. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Orange |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Order |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/RegionControls.svelte |
 | Organise useful work with the people around you. |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |

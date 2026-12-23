@@ -1,8 +1,9 @@
 import { t } from '#lib/i18n/index.ts';
 
-/** The About page's "Get the app" rows (ADR 0115). Desktop files come from the rolling
- * `desktop-latest` prerelease that `desktop.yml` publishes from main. */
-const RELEASE = 'https://github.com/social-production/app/releases/download/desktop-latest';
+/** The About page's "Get the app" rows (ADR 0115). The files come from two rolling prereleases
+ * published from main: `desktop-latest` (desktop.yml) and `android-latest` (phones.yml). */
+const RELEASES = 'https://github.com/social-production/app/releases/download';
+const RELEASE = `${RELEASES}/desktop-latest`;
 
 export type Platform = 'windows' | 'macos' | 'linux' | 'android' | 'ios';
 
@@ -10,6 +11,8 @@ export interface AppOption {
   id: Platform;
   name: string;
   note: string;
+  /** Another way to get it, for a device that has two. */
+  other?: string;
   /** A download link, or none when the app installs from the browser. */
   href?: string;
 }
@@ -37,7 +40,11 @@ export function appOptions(): AppOption[] {
     {
       id: 'android',
       name: t('Android'),
-      note: t('In Chrome, open the ⋮ menu and tap Install app.'),
+      note: t(
+        'Android 7 or later, on a 64-bit phone (most since 2017). Your phone will ask you to allow the install.',
+      ),
+      other: t('Or without a download: in Chrome, open the ⋮ menu and tap Install app.'),
+      href: `${RELEASES}/android-latest/social-production-android.apk`,
     },
     {
       id: 'ios',
