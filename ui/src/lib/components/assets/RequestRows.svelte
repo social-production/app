@@ -36,7 +36,7 @@
 <ul class="thing-list">
   {#each requests as r (r.id)}
     <li class="thing-row">
-      <CategoryIcon category={kinds?.get(r.asset) ?? 'other'} />
+      <CategoryIcon category={kinds?.get(r.asset)} />
       <span class="thing-copy">
         <b
           >{names.get(r.asset) ?? (r.assetName || t('A commons item'))}{r.count > 1
