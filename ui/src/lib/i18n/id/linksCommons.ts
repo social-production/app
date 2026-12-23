@@ -55,4 +55,16 @@ export const linksCommons: Record<string, Entry> = {
     'Anggota {title} dan kelompok yang menyimpannya memberi suara sekarang. Kamu bisa menemukannya di Punyaku.',
   'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
     'Aku menerima pernyataan peminjaman: aku memakainya dengan risiko sendiri, merawatnya, dan melaporkan kerusakan.',
+  'Share this fund': 'Bagikan dana ini',
+  'The fund goes under your words, with its bar and a Donate button.':
+    'Dana muncul di bawah kata-katamu, dengan bilah dan tombol donasinya.',
+  'Thank you!': 'Terima kasih!',
+  'Your {amount} shows on the bar once {body} confirms it.':
+    '{amount} darimu muncul di bilah setelah {body} mengonfirmasinya.',
+  'Your post is up': 'Postinganmu sudah tayang',
+  'People can donate straight from it.': 'Orang bisa langsung berdonasi dari sana.',
+  'See your post': 'Lihat postinganmu',
+  'I gave {amount} to {title}. Can you chip in too?':
+    'Aku menyumbang {amount} untuk {title}. Mau ikut membantu?',
+  'I’ve paid': 'Sudah bayar',
 };

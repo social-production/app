@@ -19,9 +19,9 @@ export async function sharedFund(space: string, fund: string): Promise<FundLine 
   return (await projectFunds(space)).find((f) => f.id === fund) ?? null;
 }
 
-/** Share a gift as a post (approved mockup "Donate"): your words and a link to the fund. */
-export async function shareDonation(text: string, fund: FundItem, space: string): Promise<void> {
+/** Share a fund as a post: your words and a link to it. Answers with the post's id. */
+export async function shareFund(text: string, fund: FundItem, space: string): Promise<string> {
   const path = `/projects/${encodeURIComponent(space)}?tab=assets&donate=${encodeURIComponent(fund.id)}`;
   const link = typeof location === 'undefined' ? path : `${location.origin}${path}`;
-  await createPost(`${text || fund.title}\n\n${link}`);
+  return createPost(`${text || fund.title}\n\n${link}`);
 }

@@ -55,4 +55,16 @@ export const linksCommons: Record<string, Entry> = {
     'Участники «{title}» и группа, которая это хранит, сейчас голосуют. Вы найдёте это в «Моё».',
   'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
     'Я принимаю условия займа: пользуюсь на свой риск, берегу и сообщаю о любых повреждениях.',
+  'Share this fund': 'Поделиться сбором',
+  'The fund goes under your words, with its bar and a Donate button.':
+    'Сбор появится под вашими словами: с полосой и кнопкой для пожертвования.',
+  'Thank you!': 'Спасибо!',
+  'Your {amount} shows on the bar once {body} confirms it.':
+    'Ваши {amount} появятся на полосе, когда {body} подтвердит платёж.',
+  'Your post is up': 'Ваш пост опубликован',
+  'People can donate straight from it.': 'Пожертвовать можно прямо из него.',
+  'See your post': 'Посмотреть пост',
+  'I gave {amount} to {title}. Can you chip in too?':
+    'Моё пожертвование на «{title}»: {amount}. Поможете тоже?',
+  'I’ve paid': 'Оплачено',
 };

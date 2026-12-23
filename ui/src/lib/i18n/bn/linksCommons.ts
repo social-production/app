@@ -55,4 +55,16 @@ export const linksCommons: Record<string, Entry> = {
     '{title}-এর সদস্যরা এবং যে দল এটি রাখে তারা এখন ভোট দেয়। এটি “আমার”-এ পাবেন।',
   'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
     'আমি ধারের শর্ত মানছি: নিজের ঝুঁকিতে ব্যবহার করব, যত্ন নেব এবং কোনো ক্ষতি হলে জানাব।',
+  'Share this fund': 'এই তহবিলটি শেয়ার করুন',
+  'The fund goes under your words, with its bar and a Donate button.':
+    'তহবিলটি আপনার লেখার নিচে দেখাবে, তার বার ও দানের বোতামসহ।',
+  'Thank you!': 'ধন্যবাদ!',
+  'Your {amount} shows on the bar once {body} confirms it.':
+    '{body} নিশ্চিত করলে আপনার {amount} বারে দেখা যাবে।',
+  'Your post is up': 'আপনার পোস্ট প্রকাশিত হয়েছে',
+  'People can donate straight from it.': 'মানুষ সরাসরি সেখান থেকেই দান করতে পারবে।',
+  'See your post': 'আপনার পোস্ট দেখুন',
+  'I gave {amount} to {title}. Can you chip in too?':
+    'আমি {title}-এ {amount} দিয়েছি। আপনিও কি সাহায্য করবেন?',
+  'I’ve paid': 'আমি টাকা দিয়েছি',
 };
