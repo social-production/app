@@ -655,8 +655,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/map/`
 
 - `DirectionsSheet.svelte`: Directions: pick a map app (owner, 2026-11-18). One row per app, the phone's own first, and Copy address; each opens the app on its own and the sheet…
+- `LinksCard.svelte`: The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
-- `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out) when a Links tab asked f…
+- `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out; LinksCard says what they…
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
 - `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).

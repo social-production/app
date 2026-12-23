@@ -31,9 +31,21 @@
     onOpen: () => void;
     /** Shows this space's links on the map, when it has any. */
     onLinks?: (() => void) | undefined;
+    /** The small map: only the next session fits. */
+    small?: boolean;
   }
 
-  let { item, card = null, sessions, href, hrefOf, onClose, onOpen, onLinks }: Props = $props();
+  let {
+    item,
+    card = null,
+    sessions,
+    href,
+    hrefOf,
+    onClose,
+    onOpen,
+    onLinks,
+    small = false,
+  }: Props = $props();
 
   // A meetup's session is a meetup's, not an event's (owner, 2026-11-25).
   const kind = $derived(card?.subtype === 'meetup' ? 'meetup' : kindOfMarker(item));
@@ -56,7 +68,7 @@
       .filter(Boolean)
       .join(' · '),
   );
-  const shown = $derived(sessions.slice(0, 3));
+  const shown = $derived(sessions.slice(0, small ? 1 : 3));
   const openHref = $derived(sessions[0] ? hrefOf(sessions[0]) : href);
   let directionsOpen = $state(false);
   const to = $derived({

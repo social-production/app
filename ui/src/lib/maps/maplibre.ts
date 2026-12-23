@@ -2,7 +2,7 @@
  * radius circle, centre pin and viewport events; pins live in `Pins`, the start in `load.ts`. */
 import { Marker, type GeoJSONSource, type Map as MapLibreMap } from 'maplibre-gl';
 import { circlePolygon, radiusBounds, viewportRadiusKm } from './geo.ts';
-import { fitPoints, onStyleReady } from './ready.ts';
+import { fitPoints, onStyleReady, reveal } from './ready.ts';
 import { addRadiusLayers } from './radiusLayers.ts';
 import { setLinkLines } from './linkLayers.ts';
 import { loadMap } from './load.ts';
@@ -252,6 +252,11 @@ export class MapLibreAdapter implements MapAdapter {
     this.suppress = true;
     this.map.panTo([at.longitude, at.latitude], { duration: 280 });
     this.map.once('moveend', () => this.quietly(200));
+  }
+
+  reveal(markerId: string): void {
+    const at = this.pins.position(markerId);
+    if (this.map && at && reveal(this.map, at)) this.quietly(500);
   }
 
   onViewportChange(handler: ((change: MapViewportChange) => void) | null): void {
