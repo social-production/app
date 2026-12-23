@@ -1,4 +1,4 @@
-# 0173. Borrow from the item, for yourself or a project
+# 0174. Borrow from the item, for yourself or a project
 
 Status: **accepted** (2026-12-23, the owner: "should be able to do it clicking on assets, either from the page details and commons tab, or from commons section itself"). No integrity change.
 
