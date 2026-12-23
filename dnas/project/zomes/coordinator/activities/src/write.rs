@@ -124,16 +124,7 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
             .filter(|u| !u.is_empty()),
         note: input.note.trim().to_string(),
         plan_stage: input.plan_stage.filter(|s| !s.is_empty()),
-        roles: input
-            .roles
-            .iter()
-            .map(|r| ActivityRole {
-                label: r.label.trim().to_string(),
-                required: r.required,
-                maximum: r.maximum,
-                description: r.description.trim().to_string(),
-            })
-            .collect(),
+        roles: tidy_roles(&input.roles),
         membership: membership.clone(),
         organizer,
         booking: input.booking,
@@ -152,6 +143,18 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
         }
     }
     Ok(hash)
+}
+
+fn tidy_roles(roles: &[NewRole]) -> Vec<ActivityRole> {
+    roles
+        .iter()
+        .map(|r| ActivityRole {
+            label: r.label.trim().to_string(),
+            required: r.required,
+            maximum: r.maximum,
+            description: r.description.trim().to_string(),
+        })
+        .collect()
 }
 
 fn tidy(s: Safety) -> Safety {
