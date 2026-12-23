@@ -146,7 +146,7 @@
 }
 .shell .thing-chips {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   margin-inline: -14px;
   padding-inline: 14px;
   overflow-x: auto;
@@ -156,7 +156,7 @@
   display: block;
   flex: none;
   min-height: 40px;
-  padding: 0 14px;
+  padding: 0 11px;
   border: 1px solid var(--panel-border);
   border-radius: 999px;
   background: var(--panel);
