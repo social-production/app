@@ -1,4 +1,7 @@
 import { msg, plural, t } from '#lib/i18n/index.ts';
+
+import type { Safety } from './safety.ts';
+
 /**
  * Activities and roles (ADR 0056), shaped like web's `ProjectActivityItem` as far as the card
  * needs. Times are Holochain microseconds; agents are base64 keys.
@@ -68,6 +71,7 @@ export interface Activity {
   ratings: ActivityRating[];
   canRate: boolean;
   completion: ActivityCompletion;
+  safety: Safety | null;
   booking: Booking | null;
 }
 

@@ -4,7 +4,7 @@
 use std::collections::BTreeMap;
 
 use hdk::prelude::*;
-use project_integrity::{Activity, ActivityRating, LinkTypes, Place, UnitEntryTypes};
+use project_integrity::{Activity, ActivityRating, LinkTypes, Place, Safety, UnitEntryTypes};
 use sp_activity::{fill, roles_open, Taken};
 
 use crate::calls;
@@ -68,6 +68,7 @@ pub struct ActivityView {
     /// Participants' check-ins (meaningful once it has ended).
     pub completion: CompletionView,
     pub booking: Option<BookingView>,
+    pub safety: Option<Safety>,
 }
 
 /// Every activity, soonest first.
@@ -148,6 +149,7 @@ fn one(
         roles,
         my_role,
         roles_open: open,
+        safety: a.entry.safety,
     })
 }
 

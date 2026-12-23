@@ -4,14 +4,13 @@
 
 use acting::{create_entry, create_link, delete_link};
 use hdk::prelude::*;
-use project_integrity::{
-    Activity, ActivityRole, Booking, EntryTypes, LinkTypes, Place, RoleSuggestion,
-    SuggestionDecline,
-};
+use project_integrity::{Activity, ActivityRole, Booking, EntryTypes, LinkTypes, Place, Safety};
+use sp_activity::safety::{check_safety, TICKED};
 use sp_activity::{check_activity, roles_open, ActivitySpec, RoleSpec};
 
 use crate::calls;
 use crate::reads::{self, Found};
+use crate::suggestions;
 use crate::view;
 
 pub fn guest(message: impl Into<String>) -> WasmError {
@@ -47,6 +46,9 @@ pub struct NewActivity {
     /// The request a collective service's member plans into this activity (ADR 0089).
     #[serde(default)]
     pub booking: Option<Booking>,
+    /// Safety steps people tick before they take a role (ADR 0170).
+    #[serde(default)]
+    pub safety: Option<Safety>,
 }
 
 fn member() -> ExternResult<ActionHash> {
@@ -137,17 +139,29 @@ pub fn create(input: NewActivity) -> ExternResult<ActionHash> {
         membership: membership.clone(),
         organizer,
         booking: input.booking,
+        safety: input.safety.map(tidy),
     };
+    if let Some(s) = &activity.safety {
+        check_safety(&s.needs, &s.ticket, &s.other).map_err(guest)?;
+    }
     check_activity(&spec(&activity)).map_err(guest)?;
     let hash = create_entry(EntryTypes::Activity(activity))?;
     create_link(reads::anchor()?, hash.clone(), LinkTypes::Activities, ())?;
     let me = acting::me()?;
     for (role, r) in input.roles.into_iter().enumerate() {
         if let Some(person) = r.suggest.filter(|p| *p != me) {
-            suggest_as(&hash, role_index(role)?, person, membership.clone())?;
+            suggestions::suggest_as(&hash, role_index(role)?, person, membership.clone())?;
         }
     }
     Ok(hash)
+}
+
+fn tidy(s: Safety) -> Safety {
+    Safety {
+        needs: s.needs,
+        ticket: s.ticket.trim().to_string(),
+        other: s.other.trim().to_string(),
+    }
 }
 
 pub fn spec(a: &Activity) -> ActivitySpec<'_> {
@@ -194,6 +208,9 @@ fn open(a: &Activity) -> ExternResult<()> {
 pub struct RoleInput {
     pub activity: ActionHash,
     pub role: u8,
+    /// You ticked the activity's safety steps.
+    #[serde(default)]
+    pub ticked: bool,
 }
 
 /// Take a role: one per person per activity, while it hasn't ended and isn't full.
@@ -204,6 +221,10 @@ pub fn take(input: RoleInput) -> ExternResult<ActionHash> {
     let Some(role) = found.entry.roles.get(usize::from(input.role)) else {
         return Err(guest("Role not found"));
     };
+    let safety = found.entry.safety.is_some();
+    if safety && !input.ticked {
+        return Err(guest("Tick the safety steps before you join."));
+    }
     let holders = view::holders(&input.activity, &found.entry)?;
     let me = acting::me()?;
     if holders.iter().flatten().any(|a| *a == me) {
@@ -215,6 +236,9 @@ pub fn take(input: RoleInput) -> ExternResult<ActionHash> {
     }
     let mut tag = vec![input.role];
     tag.extend_from_slice(membership.get_raw_39());
+    if safety {
+        tag.push(TICKED);
+    }
     create_link(
         input.activity,
         me,
@@ -233,66 +257,4 @@ pub fn leave(activity_hash: ActionHash) -> ExternResult<()> {
         }
     }
     Ok(())
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct SuggestInput {
-    pub activity: ActionHash,
-    pub role: u8,
-    pub person: AgentPubKey,
-}
-
-pub fn suggest(input: SuggestInput) -> ExternResult<ActionHash> {
-    let membership =
-        calls::my_membership()?.ok_or_else(|| guest("Only project members can suggest a role"))?;
-    if input.person == acting::me()? {
-        return Err(guest("Suggest someone else for this role"));
-    }
-    let found = activity(&input.activity)?;
-    if usize::from(input.role) >= found.entry.roles.len() {
-        return Err(guest("Role not found"));
-    }
-    suggest_as(&input.activity, input.role, input.person, membership)
-}
-
-fn suggest_as(
-    activity: &ActionHash,
-    role: u8,
-    person: AgentPubKey,
-    membership: ActionHash,
-) -> ExternResult<ActionHash> {
-    let hash = create_entry(EntryTypes::RoleSuggestion(RoleSuggestion {
-        pass: None,
-        activity: activity.clone(),
-        role,
-        person,
-        membership,
-    }))?;
-    create_link(
-        activity.clone(),
-        hash.clone(),
-        LinkTypes::ActivityToSuggestions,
-        (),
-    )?;
-    Ok(hash)
-}
-
-/// The suggested person turns the suggestion down.
-pub fn decline(suggestion: ActionHash) -> ExternResult<ActionHash> {
-    let found = reads::found::<RoleSuggestion>(suggestion.clone())?
-        .ok_or_else(|| guest("This suggestion hasn't reached your node yet."))?;
-    if found.entry.person != acting::me()? {
-        return Err(guest("Only the suggested user can decline"));
-    }
-    let hash = create_entry(EntryTypes::SuggestionDecline(SuggestionDecline {
-        pass: None,
-        suggestion,
-    }))?;
-    create_link(
-        found.entry.activity,
-        hash.clone(),
-        LinkTypes::ActivityToSuggestions,
-        (),
-    )?;
-    Ok(hash)
 }

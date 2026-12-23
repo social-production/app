@@ -307,6 +307,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HistoryRating.svelte`: web's HistoryRatingComposer (flat): your saved stars and comment, or the 1–5 editor.
 - `MiniCalendar.svelte`: A small month calendar (Activity creation mockup v2):
 - `RolesEditor.svelte`: web's ProjectActivityRolesEditor: one row per role, with an optional suggested person.
+- `SafetyEditor.svelte`: The organiser's one optional switch on "Who's needed?" (approved drawing, 23 Dec 2026; ADR 0170):
+- `SafetyJoinSheet.svelte`: Before joining an activity with safety steps (approved drawing, 23 Dec 2026; ADR 0170):
 - `TimeWheel.svelte`: A scroll wheel for a time (Activity creation mockup v2):
 
 #### `ui/src/lib/components/assets/`
@@ -1058,6 +1060,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `requestdecline.css`: A request whose time has passed fades on the Requests tab (approved mockup, 2026-12-09).
 - `requestroles.css`: A request's "Who do you need?" step (owner, 2026-12-15:
 - `requestsheet.css`: The Request service sheet: fields sit straight on the sheet, as soft borderless fields like the other modern sheets, not inside a bordered card.
+- `safety.css`: Safety steps on an activity (approved drawing, 23 Dec 2026; ADR 0170).
 - `savecopy.css`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026).
 - `scopeart.css`: ADR 0109: the cover and picture themselves, and the controls that change them.
 - `scopes.css`: A channel's, community's or the Platform's header (Remaining Screens, 3):

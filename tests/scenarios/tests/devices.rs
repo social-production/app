@@ -9,6 +9,7 @@ mod common;
 
 use common::devices::{self, proof, step};
 use common::net::{charter, Net};
+use pass_proof::removal_bytes;
 
 /// The project (a commons cell) and directory DNAs, `founders` Full.
 async fn dnas(founders: &[AgentPubKey], seed: &str) -> [(String, DnaFile); 2] {
@@ -45,6 +46,19 @@ struct VoteInput {
 #[derive(Serialize, Debug)]
 enum ProposalKind {
     Update { body: String },
+}
+
+#[derive(Serialize, Debug)]
+struct RemoveInput {
+    device: AgentPubKey,
+    at: Timestamp,
+    keep: Vec<AgentPubKey>,
+    signature: Signature,
+}
+
+#[derive(Deserialize, Debug)]
+struct SignalCounts {
+    demand: u32,
 }
 
 #[derive(Deserialize, Debug)]
@@ -138,10 +152,55 @@ async fn two_devices_are_one_member_with_one_vote() {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
         assert_eq!((open[0].yes, open[0].population), (2, 2), "agent {i}");
     }
+    // The phone is lost. Ann's words sign it off; the desktop, which it had added, stays.
+    let when = Timestamp::now();
+    let keep = vec![desk.clone()];
+    let signature = net.conductors[0]
+        .keystore()
+        .sign(ann.clone(), removal_bytes(&ann, &phone, when, &keep).into())
+        .await
+        .expect("sign");
+    let forged = RemoveInput {
+        device: desk.clone(),
+        at: when,
+        keep: Vec::new(),
+        signature: signature.clone(),
+    };
+    let health = |i: usize| net.cells[i].1.zome("health");
+    let refused: Result<ActionHash, _> = net.conductors[1]
+        .call_fallible(&health(1), "remove_device", forged)
+        .await;
+    assert!(refused.is_err(), "the thief can't remove the desktop");
+    let removal = RemoveInput {
+        device: phone.clone(),
+        at: when,
+        keep,
+        signature,
+    };
+    let _: ActionHash = net.conductors[2]
+        .call(&health(2), "remove_device", removal)
+        .await;
+    net.settle().await;
+    let _: () = net.call(1, "project", "set_signal", Some("Demand")).await;
+    net.settle().await;
+    for i in [0, 2] {
+        let counts: SignalCounts = net.call(i, "project", "signal_counts", ()).await;
+        assert_eq!(
+            counts.demand, 0,
+            "the lost phone's signal, as agent {i} sees it"
+        );
+        let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
+        assert_eq!(open[0].yes, 2, "what Ann did before still counts");
+    }
+    let _: () = net.call(2, "project", "set_signal", Some("Demand")).await;
+    net.settle().await;
+    let counts: SignalCounts = net.call(0, "project", "signal_counts", ()).await;
+    assert_eq!(counts.demand, 1, "the desktop still acts for Ann");
+    at("removed");
     // What one device made, the other takes back.
     let _: () = net.call(2, "project", "leave", ()).await;
     net.settle().await;
-    for i in 0..3 {
+    for i in [0, 2] {
         let members: Vec<ActionHash> = net.call(i, "project", "member_snapshot", ()).await;
         assert_eq!(members.len(), 1, "only Bea is left, as agent {i} sees it");
     }

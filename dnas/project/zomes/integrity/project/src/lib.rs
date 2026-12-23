@@ -37,7 +37,7 @@ mod value;
 
 use hdi::prelude::*;
 
-pub use activity::{Activity, ActivityRole, RoleSuggestion, SuggestionDecline};
+pub use activity::{Activity, ActivityRole, RoleSuggestion, Safety, SuggestionDecline};
 pub use applied::{Applied, AppliedRequests, AppliedUpdate};
 pub use asset::{Asset, Source as AssetSource};
 pub use asset_motion::{AssetMotion, AssetRequest, BorrowFor, Getting};
