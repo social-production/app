@@ -187,7 +187,7 @@ jobs:
         run: |
           # Generated each build: it needs a Mac, and the owner has none (ADR 0143).
           npm run tauri -- ios init --ci
-          npm run tauri -- icon native/icons/icon.png --ios-color "#ffffff"
+          npm run tauri -- icon native/icons/icon.png --ios-color "#5DD691"
           bash scripts/ios-privacy.sh
       - name: Build for the simulator (no signing)
         if: env.SIGNED != 'true'

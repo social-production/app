@@ -82,7 +82,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 0;
+  min-height: 56px;
+  padding: 8px 14px 8px 16px;
   border-top: 1px solid var(--panel-border);
 }
 .blocked-rows li:first-child {
@@ -95,4 +96,21 @@
 .blocked-rows small {
   display: block;
   color: var(--text-soft);
+}
+
+/* Nobody blocked: one quiet row, as tall as the settings around it. */
+.shell .settings-scope .blocked-none {
+  margin: 0;
+  padding: 15px 16px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.shell .settings-scope .blocked-note {
+  margin: 0;
+  padding-inline: 4px;
+  color: var(--text-soft);
+  font-size: 13px;
+  line-height: 1.45;
 }
