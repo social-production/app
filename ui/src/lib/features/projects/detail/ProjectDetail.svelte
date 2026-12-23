@@ -195,6 +195,7 @@
             {project}
             {charter}
             plans={detail.plans}
+            fund={detail.fund}
             names={detail.names}
             moderation={moderation.value}
             onModeration={(next) => moderation.set(next, (m) => tellRemoved(detail, m))}

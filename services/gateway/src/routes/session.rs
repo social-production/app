@@ -48,7 +48,9 @@ pub async fn resume(
     if state.node.find_app(&id).await?.is_none() {
         return Err(gone());
     }
-    // An account unused for a while sleeps (ADR 0149): coming back wakes it.
+    // An account unused for a while sleeps (ADR 0149): coming back wakes it. Noted first, or the
+    // sleep check could put it back to sleep before this is done.
+    state.store.touch(&agent).await?;
     Box::pin(state.node.wake(&id)).await?;
     let token = state.node.app_token(&id).await.map_err(|_| gone())?;
     state.store.upsert_person(&agent).await?;

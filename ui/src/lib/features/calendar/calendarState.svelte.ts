@@ -2,7 +2,15 @@
  * My calendar's state (ADR 0155): the chosen day, week or month view, "near me", and a
  * thing tapped elsewhere (a card's date) shown outlined among your own plans.
  */
-import { addDays, byDay, dayOf, shiftMonth, weekOf, type CalItem } from '#lib/domain/myCalendar.ts';
+import {
+  addDays,
+  byDay,
+  dayOf,
+  firstPick,
+  shiftMonth,
+  weekOf,
+  type CalItem,
+} from '#lib/domain/myCalendar.ts';
 import { NEAR_DEFAULTS, readNear, type NearSettings } from '#lib/domain/nearSettings.ts';
 import { fromMyScopes, nearMe } from '#lib/services/calendar.ts';
 import { activityRail } from '#lib/stores/activityRail.svelte.ts';
@@ -87,9 +95,8 @@ export class CalendarState {
 
   /** Another month, its chosen day today if it's this month, else its 1st. */
   setMonth(year: number, month: number): void {
-    const first = `${year}-${String(month).padStart(2, '0')}-01`;
     this.month = [year, month];
-    this.day = this.today.slice(0, 7) === first.slice(0, 7) ? this.today : first;
+    this.day = firstPick(year, month, this.today);
   }
 
   async setNear(change: Partial<NearSettings>): Promise<void> {

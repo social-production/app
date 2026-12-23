@@ -1,4 +1,5 @@
 import { t } from '#lib/i18n/index.ts';
+import type { FundItem } from '#lib/domain/assets.ts';
 import {
   isPhaseChange,
   type Proposal,
@@ -12,20 +13,15 @@ import { charterEdit, type CharterDraft, type Project, type Stance } from '#lib/
 import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
 import { explain } from '#lib/services/errors.ts';
-import {
-  castVote,
-  challengeCount,
-  closeProposal,
-  listProposals,
-  propose,
-} from '#lib/services/governance.ts';
+import { castVote, challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
-import { listPlans, ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
-import { getProject, joinProject, setSignal } from '#lib/services/projects.ts';
-import { addValue, listValues, rateValue } from '#lib/services/values.ts';
+import { ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
+import { joinProject, setSignal } from '#lib/services/projects.ts';
+import { addValue, rateValue } from '#lib/services/values.ts';
 import { pageFirst } from '#lib/services/priority.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
+import { readDetail } from './detailReads.ts';
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
 import { tellDecisions } from './outcomeNotices.ts';
 import { keepPageCopy, showPageCopy } from './pageCopy.ts';
@@ -40,6 +36,8 @@ export class DetailState {
   proposals = $state<Proposal[]>([]);
   plans = $state<PlanBoard>();
   values = $state<ProjectValue[]>([]);
+  /** The fund under way that ends first, for the Details tab. */
+  fund = $state<FundItem | null>(null);
   /** Display names by agent key (creator, members, proposers, update authors). */
   names = $state<Record<string, string>>({});
   /** Whether the viewer's votes count: everyone's do unless found to be a bot (ADR 0118). */
@@ -119,10 +117,7 @@ export class DetailState {
     }
   }
 
-  private read() {
-    const id = this.id;
-    return Promise.all([getProject(id), listProposals(id), listPlans(id), listValues(id)]);
-  }
+  private read = () => readDetail(this.id, (fund) => (this.fund = fund));
 
   private async fetch(): Promise<void> {
     let [project, proposals, plans, values] = await pageFirst(this.id, () => this.read());

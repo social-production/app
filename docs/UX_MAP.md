@@ -344,7 +344,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MonthPicker.svelte`: Any month of any year: the year with arrows, then its twelve months.
 - `NearSettingsSheet.svelte`: What "near me" adds to your calendar (ADR 0155):
 - `NearToggle.svelte`: "Show what's on near me" as the mockup draws it:
-- `WeekStrip.svelte`: Seven days with dots under the busy ones; swipe or the arrows move a week.
+- `Pager.svelte`: Pages that slide sideways (owner, 23 Dec 2026):
+- `WeekStrip.svelte`: Seven days with dots under the busy ones; swipe or the arrows slide to another week.
 
 #### `ui/src/lib/components/calls/`
 
