@@ -1,7 +1,7 @@
 //! What only one person can read, on any of their devices (ADR 0175): sealed to the letterbox their
 //! devices share, and the private notes kept that way.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use hdk::prelude::*;
 use migrate_origin::HealthLink;
@@ -109,17 +109,25 @@ fn sealed_notes(me: &AgentPubKey) -> ExternResult<BTreeMap<ActionHash, (Timestam
             out.insert(l.create_link_hash, (l.timestamp, l.tag.0));
         }
     }
+    // Taken back first: a read mark is replaced with every message read, so most notes are gone,
+    // and what a gone one says needn't be looked up.
+    let mut gone: BTreeSet<ActionHash> = BTreeSet::new();
+    for r in query(ChainQueryFilter::new().action_type(ActionType::DeleteLink))? {
+        if let ActionData::DeleteLink(d) = &r.action().data {
+            gone.insert(d.link_add_address.clone());
+        }
+    }
+    out.retain(|hash, _| !gone.contains(hash));
     for r in query(ChainQueryFilter::new().action_type(ActionType::CreateLink))? {
+        let hash = r.action_address();
+        if gone.contains(hash) || out.contains_key(hash) {
+            continue;
+        }
         if let ActionData::CreateLink(c) = &r.action().data {
             if HealthLink::Notes.made(c) {
                 let tag = own_tag(&c.tag).to_vec();
-                out.insert(r.action_address().clone(), (migrate_origin::time(&r), tag));
+                out.insert(hash.clone(), (migrate_origin::time(&r), tag));
             }
-        }
-    }
-    for r in query(ChainQueryFilter::new().action_type(ActionType::DeleteLink))? {
-        if let ActionData::DeleteLink(d) = &r.action().data {
-            out.remove(&d.link_add_address);
         }
     }
     Ok(out)

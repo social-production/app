@@ -30,6 +30,7 @@ fn records(hashes: &[ActionHash]) -> ExternResult<Vec<Option<Record>>> {
     let mut out = batch(hashes, &GetOptions::local())?;
     let missing: Vec<usize> = (0..out.len()).filter(|&i| out[i].is_none()).collect();
     if missing.is_empty() {
+        migrate_origin::prepare(&out);
         return Ok(out);
     }
     let wanted: Vec<ActionHash> = missing.iter().map(|&i| hashes[i].clone()).collect();
@@ -39,6 +40,7 @@ fn records(hashes: &[ActionHash]) -> ExternResult<Vec<Option<Record>>> {
     {
         out[i] = found;
     }
+    migrate_origin::prepare(&out);
     Ok(out)
 }
 
@@ -121,6 +123,7 @@ fn stretch(
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect();
+    migrate_origin::prepare(&own.values().cloned().map(Some).collect::<Vec<_>>());
     let mut fetch = count;
     loop {
         let pick = sp_paging::pick(&links, before.map(|b| b.0), fetch);

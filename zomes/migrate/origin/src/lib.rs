@@ -90,14 +90,20 @@ pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
 
 fn fetched(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
     let records = get_many(hashes)?;
+    prepare(&records);
+    Ok(records)
+}
+
+/// Do the lookups [`origin`] needs for `records` in one go. For records read some other way (the
+/// caller's own chain, a local copy): asking `origin` about each alone costs a host read each.
+pub fn prepare(records: &[Option<Record>]) {
     let before = records
         .iter()
         .flatten()
         .filter_map(|r| r.action().prev_action().cloned())
         .collect();
     look_for_proofs(before);
-    look_for_passes(&records);
-    Ok(records)
+    look_for_passes(records);
 }
 
 /// Get the passes `records` cite, and what their people removed, in one read each.
