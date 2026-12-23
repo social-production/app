@@ -47,6 +47,8 @@ export class ScopeState {
   inviteWarning = $state(false);
   me = $state('');
   readonly feed: FeedState;
+  /** Gets cards' photos ready before they come in; the page sets it. */
+  warm: (rows: unknown[]) => Promise<void> = () => Promise.resolve();
   /** New posts while the page stays as it is (ADR 0176). */
   readonly news: CatchUp;
   /** The fixed Platform channel (ADR 0095): no settings, a moderator board, and votes only on
@@ -61,7 +63,7 @@ export class ScopeState {
   ) {
     this.feed = new FeedState(() => '', undefined, scopeTag(kind, slug));
     this.news = new CatchUp(
-      () => lookAtCards(this.feed, this.me),
+      () => lookAtCards(this.feed, this.me, this.warm),
       () => this.feed.loadedAt,
     );
     this.platform = isPlatform(kind, slug);

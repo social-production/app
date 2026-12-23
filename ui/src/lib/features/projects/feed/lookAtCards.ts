@@ -18,12 +18,17 @@ export function freshen(shown: FeedState, now: FeedState): void {
 
 /** Loads one list of cards again beside the one on screen (a profile's, a channel's) and says
  * what's new in it (ADR 0176). */
-export async function lookAtCards(feed: FeedState, me: string): Promise<Found | null> {
+export async function lookAtCards(
+  feed: FeedState,
+  me: string,
+  warm: (rows: unknown[]) => Promise<void>,
+): Promise<Found | null> {
   const now = new FeedState(feed.search, feed.creator, feed.tag, feed.personal);
   now.sort = feed.sort;
   now.window = feed.window;
   await now.reload();
   if (now.error) return null;
+  await warm(now.items);
   const row = (c: ProjectCard) => ({ key: c.id, madeAt: c.createdAt, by: c.creator });
   return {
     ...news(feed.items.map(row), now.items.map(row), feed.loadedAt, me),

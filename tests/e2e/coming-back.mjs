@@ -58,9 +58,14 @@ log('Ann wrote six posts');
 
 const bob = await device({ viewport: { width: 390, height: 844 } });
 await signUp(bob, `bob_${stamp}`);
+// A new account's feed fills in as the index catches up: each start opens on the last feed, and
+// what came since waits behind the button.
 for (let i = 0; ; i++) {
   await bob.goto(BASE);
-  if (await bob.getByText(`Post 6 ${stamp}`).first().waitFor({ timeout: 20_000 }).then(() => true, () => false)) break;
+  const last = bob.getByText(`Post 6 ${stamp}`).first();
+  await last.or(button(bob)).first().waitFor({ timeout: 20_000 }).catch(() => undefined);
+  if (await button(bob).count()) await button(bob).click();
+  if (await last.waitFor({ timeout: 5000 }).then(() => true, () => false)) break;
   assert.ok(i < 12, 'the posts reach the feed');
 }
 await mark(bob);
@@ -106,6 +111,11 @@ await bob.goto(BASE);
 await bob.getByText(`Fresh news ${stamp}`).first().waitFor({ timeout: 5000 });
 assert.equal(await bob.locator('.shell[data-signed-in="true"]').count(), 0, 'before the connection');
 log('a fresh start opens on the last feed');
+// The app gives up on the server after about 7 s: the feed stays.
+await bob.waitForTimeout(9000);
+assert.ok(await bob.getByText(`Fresh news ${stamp}`).count(), 'offline: the last feed stays');
+assert.equal(await bob.getByText("The feed didn't load").count(), 0);
+log('offline: it stays');
 await bob.unrouteAll();
 
 assert.deepEqual(errors, []);

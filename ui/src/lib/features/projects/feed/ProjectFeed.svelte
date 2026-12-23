@@ -29,7 +29,7 @@
   import FeedHeader from './FeedHeader.svelte';
   import HomeFeedEmpty from './HomeFeedEmpty.svelte';
   import { homeFeed } from './feedKeep.svelte.ts';
-  import { FeedPlace, photoGate } from './feedPlace.svelte.ts';
+  import { FeedPlace, photoGate, photoWarmer } from './feedPlace.svelte.ts';
   import { copyOf, lookAtHome, showCopy, type HomeFeedCopy } from './homeFeedCopy.svelte.ts';
   import NewPosts from './NewPosts.svelte';
 
@@ -82,8 +82,9 @@
   let first = true;
   const place = new FeedPlace(feedKey, () => rows.map((row) => row.key));
   const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
+  const warm = photoWarmer();
   const news = new CatchUp(
-    () => lookAtHome(feed, (row) => keepRow(row, filter), me),
+    () => lookAtHome(feed, (row) => keepRow(row, filter), me, warm),
     () => feed.loadedAt,
   );
   $effect(() => onReturn(() => void news.check()));
@@ -110,7 +111,9 @@
     const viewer = signedIn;
     const link = regionLink(page.url.searchParams);
     const key = link ? page.url.search : '';
-    if (!hydrated) return;
+    // No connection (yet): what this device kept stays on screen.
+    const { status } = connection.current;
+    if (!hydrated || status === 'connecting' || (status === 'offline' && fromCopy)) return;
     untrack(() => {
       const back = first ? place.take() : null;
       const kept = first && feed.settled && feed.signedIn === viewer && feed.shownFor === feedKey();
@@ -176,6 +179,7 @@
             card={row.card}
             onSignal={(next) => feed.signal(row.card, next)}
             {blocked}
+            atOnce={fromCopy}
           />
         {:else}
           <SpaceCard card={row.card} onSignal={(next) => feed.signal(row.card, next)} {blocked} />

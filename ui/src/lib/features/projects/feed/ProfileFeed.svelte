@@ -27,7 +27,7 @@
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
   import { onReturn } from '#lib/stores/returns.ts';
   import { CatchUp } from './catchUp.svelte.ts';
-  import { FeedPlace, keptFeed, photoGate } from './feedPlace.svelte.ts';
+  import { FeedPlace, keptFeed, photoGate, photoWarmer } from './feedPlace.svelte.ts';
   import { lookAtCards } from './lookAtCards.ts';
   import NewPosts from './NewPosts.svelte';
   import { ProfileFeedState } from './profileFeedState.svelte.ts';
@@ -133,8 +133,9 @@
     });
   });
 
+  const warm = photoWarmer();
   const news = new CatchUp(
-    () => lookAtCards(feed, me),
+    () => lookAtCards(feed, me, warm),
     () => feed.loadedAt,
   );
   $effect(() => onReturn(() => void news.check()));

@@ -17,7 +17,7 @@
   import { parseInvite, scopeTag, type ScopeKind } from '#lib/domain/scopes.ts';
 
   import FeedFilterBar from '../feed/FeedFilterBar.svelte';
-  import { FeedPlace, keptFeed, photoGate } from '../feed/feedPlace.svelte.ts';
+  import { FeedPlace, keptFeed, photoGate, photoWarmer } from '../feed/feedPlace.svelte.ts';
   import NewPosts from '../feed/NewPosts.svelte';
 
   import { BoardState } from './boardState.svelte.ts';
@@ -76,6 +76,7 @@
     return { s: state, pin: new ScopePins(state) };
   });
   const s = kept.value.s;
+  s.warm = photoWarmer();
   let membersOpen = $state(false);
   let inviteOpen = $state(!!s.invite);
   let settingsOpen = $state(false);

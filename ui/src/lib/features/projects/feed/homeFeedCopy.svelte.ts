@@ -95,11 +95,14 @@ export async function lookAtHome(
   feed: HomeFeedState,
   keep: (row: HomeFeedRow) => boolean,
   me: string,
+  warm: (rows: unknown[]) => Promise<void>,
 ): Promise<Found | null> {
   const now = twin(feed);
   await now.reload(feed.signedIn);
   if (now.error) return null;
-  const rows = now.rows.filter(keep).map((row) => ({ key: row.key, ...rowMaker(row) }));
+  const kept = now.rows.filter(keep);
+  await warm(kept);
+  const rows = kept.map((row) => ({ key: row.key, ...rowMaker(row) }));
   return {
     ...news(feed.rows, rows, feed.loadedAt, me),
     show: () => showCopy(feed, copyOf(now)),
