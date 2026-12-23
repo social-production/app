@@ -32,6 +32,7 @@ struct FeedbackVote {
 
 fn input(kind: FeedbackKind, title: &str, description: &str) -> Feedback {
     Feedback {
+        pass: None,
         kind,
         title: title.into(),
         description: description.into(),
