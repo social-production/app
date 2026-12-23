@@ -35,6 +35,27 @@ Ships before launch, with its own reset of the test network, so everything can b
 - The weekly active count decides who a vote counts against, so `Active` links cite the pass from
   the first version on; otherwise a person's votes close without them.
 
+## Trial result (2026-12-23): go
+`what_a_pass_costs`, one network, 25 joins and leaves a turn, debug build, 3 devices on 4 cores:
+
+| Turn | Writing, pass / none | Until everyone has it, pass / none |
+| --- | --- | --- |
+| 1 (includes compiling) | 40.3 s / 41.7 s | 45.9 s / 45.8 s |
+| 2 | 9.6 s / 9.4 s | 16.6 s / 16.0 s |
+| 3 | 11.5 s / 13.1 s | 18.1 s / 18.3 s |
+
+No difference beyond the noise. Not measured yet: sign-up time and seed memory with the extra
+personal network (step 6), and `acting::query` for someone with several devices.
+
+## Where the build is
+- Done: citations on every link, delete and entry (`acting::{create_link, delete_link, delete_entry,
+  create_entry, update_entry}`; plain `hdk` versions must not be used for a person's records), `me()` in
+  the directory, project and chat coordinators, devices listing themselves (`health` `Devices` links)
+  and `acting::query` over all of a person's devices.
+- Left in step 3: seeds and founders that name a key, `holding/keys.rs`, relays and push (per
+  device), limits per person in readers, removal, dropping `DeviceLink`.
+- Chats still join by device: admission by person and inbox per device are step 5.
+
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two
    devices voting. Measure: validation time for 1,000 votes, sign-up time and seed memory with the
