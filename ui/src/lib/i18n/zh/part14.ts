@@ -123,7 +123,7 @@ export const part14: Record<string, Entry> = {
   'None yet. An approved holding body opens one from its page, and its members look after what it holds.':
     '还没有。获批的持有机构会从自己的页面开启一个，由其成员照管所持有的东西。',
   'You buy for · {n}': '由你采购 · {n}',
-  '{n} funds are full and waiting for you': '{n} 笔专项资金已筹满，等你采购',
+  '{n} funds are full and waiting for you': { other: '{n} 笔专项资金已筹满，等你采购' },
   'Nothing to buy right now': '目前没有要买的东西',
   'Payment options': '付款方式',
   '{n} to buy': '{n} 件待购买',

@@ -23,7 +23,11 @@ export const part56: Record<string, string> = {
   'Used up': 'Израсходовано',
   Agreed: 'Согласовано',
   'You buy for · {n}': 'Вы покупаете для · {n}',
-  '{n} funds are full and waiting for you': 'Собранных фондов, ждущих вас: {n}',
+  '{n} funds are full and waiting for you': {
+    one: '{n} собранный фонд ждёт вас',
+    few: '{n} собранных фонда ждут вас',
+    many: '{n} собранных фондов ждут вас',
+  },
   'Nothing to buy right now': 'Сейчас покупать нечего',
   'Record a payment': 'Записать платёж',
   '{n} to buy': 'Купить: {n}',

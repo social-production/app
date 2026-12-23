@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { shortDate } from '#lib/domain/botReview.ts';
-  import { GETTING_LABELS, type AssetRequestItem } from '#lib/domain/assets.ts';
+  import { dateSpan, GETTING_LABELS, type AssetRequestItem } from '#lib/domain/assets.ts';
   import { LOAN_STATES } from '#lib/domain/loans.ts';
 
   import CategoryIcon from './CategoryIcon.svelte';
@@ -29,8 +28,7 @@
     written_off: 'off',
   };
 
-  const when = (r: AssetRequestItem) =>
-    r.until ? `${shortDate(r.from)}–${shortDate(r.until)}` : shortDate(r.from);
+  const when = (r: AssetRequestItem) => dateSpan(r.from, r.until);
 </script>
 
 <ul class="thing-list">

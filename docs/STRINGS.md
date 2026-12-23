@@ -3225,7 +3225,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} following | `{n}` | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
 | {n} free | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} fund / {n} funds | `{n}` | ar bn es fr hi id pt ru zh | features/assets/ManagersTab.svelte |
-| {n} funds are full and waiting for you | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
+| {n} fund is full and waiting for you / {n} funds are full and waiting for you | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
 | {n} going | `{n}` | ar bn es fr hi id pt ru zh | domain/activities.ts, domain/mapMarkers.ts, domain/nextSession.ts, features/map/MapPeek.svelte, features/projects/detail/ContextPanel.svelte |
 | {n} going · needs {more} more | `{more}` `{n}` | ar bn es fr hi id pt ru zh | domain/mapMarkers.ts |
 | {n} here | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |

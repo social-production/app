@@ -1,7 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
-  import { shortDate } from '#lib/domain/botReview.ts';
+  import { dateSpan } from '#lib/domain/assets.ts';
   import { LOAN_STATES, current, type LoanItem } from '#lib/domain/loans.ts';
   import type { Mine } from '#lib/services/myAssets.ts';
 
@@ -35,7 +35,7 @@
   const forWho = (l: LoanItem) =>
     l.forSpace ? t('for {space}', { space: t(l.forSpace) }) : t('for me');
   const href = (l: LoanItem) => resolve('/projects/[id]', { id: l.manager }) + '?tab=assets';
-  const dates = (l: LoanItem) => `${shortDate(l.from)}${l.until ? `–${shortDate(l.until)}` : ''}`;
+  const dates = (l: LoanItem) => dateSpan(l.from, l.until);
   const tone = (l: LoanItem) =>
     l.state === 'overdue'
       ? 'bad'

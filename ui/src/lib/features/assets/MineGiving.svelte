@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { plural, t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import { shortDate } from '#lib/domain/botReview.ts';
   import { STAGE_LABELS, money } from '#lib/domain/assets.ts';
@@ -34,7 +34,11 @@
             <span class="fund-card-line">
               <small
                 >{b.waiting
-                  ? t('{n} funds are full and waiting for you', { n: b.waiting })
+                  ? plural(
+                      b.waiting,
+                      '{n} fund is full and waiting for you',
+                      '{n} funds are full and waiting for you',
+                    )
                   : t('Nothing to buy right now')}</small
               >
             </span>

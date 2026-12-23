@@ -1,4 +1,5 @@
 import { locale, msg, t } from '#lib/i18n/index.ts';
+import { shortDate } from './botReview.ts';
 import type { HandOverStep } from './handOver.ts';
 
 /**
@@ -188,4 +189,10 @@ export function purchasesBy(funds: FundItem[]): Record<string, number> {
   const out: Record<string, number> = {};
   for (const f of funds) if (f.stage === 'done' && f.buyer) out[f.buyer] = (out[f.buyer] ?? 0) + 1;
   return out;
+}
+
+/** "Dec 26–Dec 28", or one date when it starts and ends the same day. */
+export function dateSpan(from: number, until: number | null): string {
+  const [first, last] = [shortDate(from), until ? shortDate(until) : ''];
+  return last && last !== first ? `${first}–${last}` : first;
 }
