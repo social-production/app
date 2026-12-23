@@ -50,7 +50,7 @@
   .map-panel.map-panel-fullscreen
   .map-stage:has(.map-filter-top):has(.map-peek)
   .fullscreen-button.fullscreen-button {
-  bottom: calc(var(--map-card, 120px) + 22px + env(safe-area-inset-bottom));
+  bottom: calc(var(--map-card, 120px) + 74px + env(safe-area-inset-bottom));
 }
 .shell
   .map-panel.map-panel-fullscreen:has(.map-peek)

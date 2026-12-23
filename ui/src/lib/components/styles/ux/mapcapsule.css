@@ -77,7 +77,7 @@
   .map-panel
   .map-stage:has(.map-filter-top):has(.map-peek)
   .fullscreen-button.fullscreen-button {
-  bottom: calc(var(--map-card, 120px) + 22px);
+  bottom: calc(var(--map-card, 120px) + 74px);
 }
 
 @media (max-width: 720px) {
