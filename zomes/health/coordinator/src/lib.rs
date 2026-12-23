@@ -5,7 +5,8 @@ use std::collections::BTreeMap;
 
 use acting::{query, Opener};
 use hdk::prelude::*;
-use health_integrity::{Acting, EntryTypes, Heartbeat, Letterbox, LinkTypes};
+use health_integrity::{Acting, EntryTypes, Heartbeat, Letterbox, LinkTypes, Removal};
+use pass_proof::Cut;
 
 const ANCHOR: &str = "all_heartbeats";
 /// Desktops in "Help the network" mode announce their bootstrap server here (ADR 0094).
@@ -63,6 +64,89 @@ pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
         .into_iter()
         .filter_map(|l| l.target.into_agent_pub_key())
         .collect())
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct RemoveInput {
+    pub device: AgentPubKey,
+    pub at: Timestamp,
+    pub keep: Vec<AgentPubKey>,
+    /// By the caller's person key, over `pass_proof::removal_bytes`.
+    pub signature: Signature,
+}
+
+/// Record in this network that the caller removed one of their devices. What it wrote so far, as
+/// this device sees it, still counts.
+#[hdk_extern]
+pub fn remove_device(input: RemoveInput) -> ExternResult<ActionHash> {
+    let seen = get_agent_activity(
+        input.device.clone(),
+        ChainQueryFilter::new(),
+        ActivityRequest::Full,
+        GetOptions::default(),
+    );
+    let last = seen
+        .ok()
+        .and_then(|a| a.valid_activity.into_iter().max_by_key(|(seq, _)| *seq))
+        .map(|(_, hash)| hash);
+    let removal = Removal {
+        at: input.at,
+        keep: input.keep,
+        signature: input.signature,
+        last,
+    };
+    let tag = SerializedBytes::try_from(removal).map_err(|e| wasm_error!(e))?;
+    acting::create_link(
+        acting::me()?,
+        input.device,
+        LinkTypes::Removals,
+        tag.bytes().clone(),
+    )
+}
+
+/// The devices each of `people` removed, as readers apply it (`migrate_origin`). The earliest
+/// end counts when several devices wrote one down.
+#[hdk_extern]
+pub fn cuts_of(people: Vec<AgentPubKey>) -> ExternResult<Vec<Vec<Cut>>> {
+    let inputs = people
+        .into_iter()
+        .map(|p| {
+            LinkQuery::try_new(p, LinkTypes::Removals)
+                .map(|q| GetLinksInput::from_query(q, GetStrategy::default()))
+        })
+        .collect::<ExternResult<Vec<_>>>()?;
+    let found = HDK.with(|h| h.borrow().get_links(inputs))?;
+    found.into_iter().map(cuts).collect()
+}
+
+fn cuts(links: Vec<Link>) -> ExternResult<Vec<Cut>> {
+    let mut out: Vec<Cut> = Vec::new();
+    for link in links {
+        let removal = Removal::from_tag(acting::own_tag(&link.tag));
+        let (Some(device), Some(removal)) = (link.target.into_agent_pub_key(), removal) else {
+            continue;
+        };
+        let last_seq = match removal.last {
+            Some(hash) => get(hash, GetOptions::default())?.map(|r| r.action().action_seq()),
+            None => None,
+        };
+        match out.iter_mut().find(|c| c.device == device) {
+            Some(cut) => {
+                cut.at = cut.at.min(removal.at);
+                cut.last_seq = match (cut.last_seq, last_seq) {
+                    (Some(a), Some(b)) => Some(a.min(b)),
+                    (a, b) => a.or(b),
+                };
+            }
+            None => out.push(Cut {
+                device,
+                at: removal.at,
+                keep: removal.keep,
+                last_seq,
+            }),
+        }
+    }
+    Ok(out)
 }
 
 /// Every letterbox key `person` has named, the current one first.

@@ -7,6 +7,9 @@
 use hdi::prelude::*;
 use holochain_serialized_bytes::decode;
 
+mod removal;
+pub use removal::{cut_off, removal_bytes, Cut, Removal, KEEP_MAX};
+
 /// Passes in a row: a device added by a device added by a device.
 pub const STEPS_MAX: usize = 8;
 
@@ -213,4 +216,16 @@ macro_rules! cites {
             }
         }
     };
+}
+
+/// The pass a fetched record cites itself (a delete's is on the action before it).
+#[must_use]
+pub fn cited_by(record: &Record) -> Option<ActionHash> {
+    if let ActionData::CreateLink(link) = &record.action().data {
+        return split_tag(&link.tag.0).1;
+    }
+    match record.entry().as_option() {
+        Some(Entry::App(bytes)) => cited_in_entry(bytes.bytes()),
+        _ => None,
+    }
 }

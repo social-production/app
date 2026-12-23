@@ -21,6 +21,7 @@ use std::collections::BTreeMap;
 
 use hdk::prelude::*;
 use migrate_proof::{Before, Lookup, Origin};
+use pass_proof::Cut;
 
 thread_local! {
     /// Whether an action, found once in this call, is a proof of migration.
@@ -28,6 +29,8 @@ thread_local! {
         const { RefCell::new(BTreeMap::new()) };
     /// Passes found once in this call: a person's records all cite the same few (ADR 0175).
     static PASSES: RefCell<BTreeMap<ActionHash, Action>> = const { RefCell::new(BTreeMap::new()) };
+    /// The devices each person removed, once asked for.
+    static CUTS: RefCell<BTreeMap<AgentPubKey, Vec<Cut>>> = const { RefCell::new(BTreeMap::new()) };
 }
 
 /// `get_links`, with each link's author and time its original's, the author a person rather than
@@ -49,11 +52,14 @@ pub fn get_links_many(
         .collect();
     let mut found = HDK.with(|h| h.borrow().get_links(inputs))?;
     let mut links: Vec<&mut Link> = found.iter_mut().flatten().collect();
-    let made = links.iter().map(|l| l.create_link_hash.clone()).collect();
-    // A lookup that fails shows the links as they are.
-    let records = records(made).unwrap_or_default();
-    for (link, record) in links.iter_mut().zip(records) {
+    let made: Vec<ActionHash> = links.iter().map(|l| l.create_link_hash.clone()).collect();
+    // A lookup that fails shows the links as they are; a removed device's are left out.
+    let mut gone = Vec::new();
+    for (link, record) in links.iter_mut().zip(fetched(made).unwrap_or_default()) {
         let Some(record) = record else { continue };
+        if cut_off(&record) {
+            gone.push(link.create_link_hash.clone());
+        }
         let origin = action(record.action());
         link.author = origin.author;
         link.timestamp = origin.time;
@@ -62,12 +68,24 @@ pub fn get_links_many(
         let own = pass_proof::own_tag(&link.tag).len();
         link.tag.0.truncate(own);
     }
+    if !gone.is_empty() {
+        for list in &mut found {
+            list.retain(|l| !gone.contains(&l.create_link_hash));
+        }
+    }
     Ok(found)
 }
 
 /// `get` for many records at once, in the order asked, with the lookups `origin` needs for
-/// them done too.
+/// them done too. What a device wrote after its person removed it reads as not found (ADR 0175).
 pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
+    Ok(fetched(hashes)?
+        .into_iter()
+        .map(|r| r.filter(|r| !cut_off(r)))
+        .collect())
+}
+
+fn fetched(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
     let records = get_many(hashes)?;
     let before = records
         .iter()
@@ -75,7 +93,76 @@ pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
         .filter_map(|r| r.action().prev_action().cloned())
         .collect();
     look_for_proofs(before);
+    look_for_passes(&records);
     Ok(records)
+}
+
+/// Get the passes `records` cite, and what their people removed, in one read each.
+fn look_for_passes(records: &[Option<Record>]) {
+    let mut wanted: Vec<ActionHash> = records
+        .iter()
+        .flatten()
+        .filter_map(pass_proof::cited_by)
+        .collect();
+    wanted.sort();
+    wanted.dedup();
+    PASSES.with(|p| wanted.retain(|h| !p.borrow().contains_key(h)));
+    if !wanted.is_empty() {
+        if let Ok(found) = get_many(wanted.clone()) {
+            PASSES.with(|p| {
+                let mut known = p.borrow_mut();
+                for (hash, record) in wanted.into_iter().zip(found) {
+                    if let Some(record) = record {
+                        known.insert(hash, record.action().clone());
+                    }
+                }
+            });
+        }
+    }
+    let mut people: Vec<AgentPubKey> = PASSES.with(|p| {
+        let passes = p.borrow();
+        passes
+            .values()
+            .filter_map(|start| pass_proof::person_in(start, start.author()))
+            .collect()
+    });
+    people.sort();
+    people.dedup();
+    CUTS.with(|c| people.retain(|p| !c.borrow().contains_key(p)));
+    if people.is_empty() {
+        return;
+    }
+    // The health zome, which every DNA has, holds them. A failure hides nothing.
+    let Ok(ZomeCallResponse::Ok(out)) = call(
+        CallTargetCell::Local,
+        ZomeName::from("health"),
+        "cuts_of".into(),
+        None,
+        people.clone(),
+    ) else {
+        return;
+    };
+    let Ok(cuts) = out.decode::<Vec<Vec<Cut>>>() else {
+        return;
+    };
+    CUTS.with(|c| c.borrow_mut().extend(people.into_iter().zip(cuts)));
+}
+
+/// Whether a device wrote `record` after its person removed it.
+fn cut_off(record: &Record) -> bool {
+    let Some(start) = pass_proof::cited_by(record)
+        .and_then(|hash| PASSES.with(|p| p.borrow().get(&hash).cloned()))
+    else {
+        return false;
+    };
+    let Some(person) = pass_proof::person_in(&start, record.action().author()) else {
+        return false;
+    };
+    CUTS.with(|c| {
+        c.borrow()
+            .get(&person)
+            .is_some_and(|cuts| pass_proof::cut_off(record.action(), &start, cuts))
+    })
 }
 
 /// Look up which of `hashes` are proofs, all in one host read, for `proof` to answer from.

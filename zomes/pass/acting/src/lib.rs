@@ -168,15 +168,10 @@ pub fn query(filter: ChainQueryFilter) -> ExternResult<Vec<Record>> {
         ) else {
             continue;
         };
-        inputs.extend(
-            activity
-                .valid_activity
-                .into_iter()
-                .map(|(_, hash)| GetInput::new(hash.into(), GetOptions::default())),
-        );
+        inputs.extend(activity.valid_activity.into_iter().map(|(_, hash)| hash));
     }
     if !inputs.is_empty() {
-        let found = HDK.with(|h| h.borrow().get(inputs))?;
+        let found = migrate_origin::records(inputs)?;
         records.extend(found.into_iter().flatten());
         records.sort_by_key(|r| r.action().timestamp());
     }

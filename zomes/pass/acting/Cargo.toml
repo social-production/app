@@ -9,6 +9,7 @@ version.workspace = true
 hdk = { workspace = true }
 serde = { workspace = true }
 pass_proof = { workspace = true }
+migrate_origin = { workspace = true }
 
 [lints]
 workspace = true

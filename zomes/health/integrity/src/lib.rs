@@ -5,7 +5,8 @@
 
 use hdi::prelude::*;
 pub use migrate_proof::MigratedFrom;
-pub use pass_proof::{Acting, Letterbox};
+use pass_proof::KEEP_MAX;
+pub use pass_proof::{Acting, Letterbox, Removal};
 use sp_core::limits::{text_ok, NOTE_MAX};
 
 #[hdk_entry_helper]
@@ -37,6 +38,8 @@ pub enum LinkTypes {
     /// A person -> themselves; the tag is something only they can read, sealed to their own
     /// letterbox (read marks, chat settings, blocks), so it follows them to every device.
     Notes,
+    /// A person -> a device they removed; the tag is a `Removal` (ADR 0175).
+    Removals,
 }
 
 #[hdk_extern]
@@ -71,6 +74,14 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type: LinkTypes::Letterboxes,
             action,
         }) => validate_letterbox(&action),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Removals,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Removals,
+            action,
+        }) => validate_removal(&action),
         FlatOp::Link(OpLink::CreateLink {
             link_type: LinkTypes::Notes,
             action,
@@ -139,6 +150,29 @@ fn validate_letterbox(
         }
         _ => invalid("a letterbox is signed by its person"),
     }
+}
+
+/// A removal is the person's, by their signature, whichever device writes it down.
+fn validate_removal(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let person = action.base_address.clone().into_agent_pub_key();
+    let device = action.target_address.clone().into_agent_pub_key();
+    let removal = Removal::from_tag(pass_proof::own_tag(&action.tag));
+    let (Some(person), Some(device), Some(removal)) = (person, device, removal) else {
+        return invalid("a removal names a person's device");
+    };
+    if removal.keep.len() > KEEP_MAX {
+        return invalid("a removal keeps at most 12 other devices");
+    }
+    let data = pass_proof::removal_bytes(&person, &device, removal.at, &removal.keep);
+    if !verify_signature_raw(person, removal.signature, data)? {
+        return invalid("a removal is signed with the person's words");
+    }
+    if let Some(last) = removal.last {
+        if must_get_action(last)?.action().author() != &device {
+            return invalid("the last action that counts is the removed device's own");
+        }
+    }
+    Ok(ValidateCallbackResult::Valid)
 }
 
 /// Bytes of a sealed note, within Holochain's 1 KB for a tag.
