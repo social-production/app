@@ -26,10 +26,6 @@ pub fn validate_entry(
     entry: &EntryTypes,
     author: &AgentPubKey,
 ) -> ExternResult<ValidateCallbackResult> {
-    // The author's own commit of a private entry is validated with the entry in hand.
-    if let EntryTypes::Declined(d) = entry {
-        return validate_declined(&d.seed);
-    }
     let (creator, kind) = match chat()? {
         Ok(chat) => chat,
         Err(reason) => return invalid(&reason),
@@ -83,8 +79,6 @@ pub fn validate_entry(
         | EntryTypes::ReportVote(_)
         | EntryTypes::ServiceRequest(_)
         | EntryTypes::RequestStatus(_) => validate_cited(entry, author, &creator),
-        EntryTypes::ReadMark(_) | EntryTypes::Prefs(_) => validate_private(),
-        EntryTypes::Declined(_) => invalid("declines are checked above"),
     }
 }
 
@@ -118,13 +112,6 @@ fn validate_admin(
     }
 }
 
-fn validate_declined(seed: &str) -> ExternResult<ValidateCallbackResult> {
-    if seed.len() > INBOX_TAG_MAX {
-        return invalid("an invitation's seed is too long");
-    }
-    validate_private_of(UnitEntryTypes::Declined)
-}
-
 /// Reports (ADR 0075) and service requests (ADR 0076): each checks what it cites.
 fn validate_cited(
     entry: &EntryTypes,
@@ -145,23 +132,6 @@ fn allow(ok: bool, reason: &str) -> ExternResult<ValidateCallbackResult> {
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid(reason)
-    }
-}
-
-/// Read marks and list settings stay on their author's chain; they only have to be in a chat.
-pub fn validate_private() -> ExternResult<ValidateCallbackResult> {
-    match chat()? {
-        Ok(_) => Ok(ValidateCallbackResult::Valid),
-        Err(reason) => invalid(&reason),
-    }
-}
-
-/// A private entry: declines live in the inbox (ADR 0061), the rest in a chat.
-pub fn validate_private_of(unit: UnitEntryTypes) -> ExternResult<ValidateCallbackResult> {
-    match (unit, network()?) {
-        (UnitEntryTypes::Declined, Network::Inbox) => Ok(ValidateCallbackResult::Valid),
-        (UnitEntryTypes::Declined, Network::Chat(..)) => invalid("declines live in the inbox"),
-        _ => validate_private(),
     }
 }
 

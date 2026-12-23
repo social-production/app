@@ -56,19 +56,6 @@ where
     decoded(reads::records(&unique)?.into_iter().flatten(), unit)
 }
 
-/// The caller's own private `unit` entries, oldest first.
-pub fn private<T>(unit: UnitEntryTypes) -> ExternResult<Vec<Found<T>>>
-where
-    T: TryFrom<SerializedBytes, Error = SerializedBytesError>,
-{
-    let records = query(
-        ChainQueryFilter::new()
-            .entry_type(EntryType::App(unit.try_into()?))
-            .include_entries(true),
-    )?;
-    decoded(records.into_iter(), unit)
-}
-
 fn decoded<T>(
     records: impl Iterator<Item = Record>,
     unit: UnitEntryTypes,

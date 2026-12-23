@@ -5,12 +5,11 @@
 
 use std::collections::BTreeSet;
 
-use acting::{create_entry, create_link, query, Opener};
+use acting::{create_link, query, Opener};
 use hdk::prelude::*;
-use messages_integrity::{network, Declined, EntryTypes, LinkTypes, Network, UnitEntryTypes};
+use messages_integrity::{network, LinkTypes, Network};
 use sp_core::conversation::{chat_seed, INBOX_TAG_MAX};
 
-use crate::entries::private;
 use crate::guest;
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -32,6 +31,9 @@ pub struct Invitation {
     /// The membrane proof to join the chat with, from any invitation that carried one.
     pub proof: Option<SerializedBytes>,
 }
+
+/// The kind of note that says an invitation was declined (`acting::keep`).
+const DECLINED: &str = "declined";
 
 /// What an invitation seals: the seed and, for a chat, the admission.
 type Sealed = (String, Option<SerializedBytes>);
@@ -140,7 +142,7 @@ fn own_links_to(me: &AgentPubKey) -> ExternResult<Vec<(AgentPubKey, Vec<u8>, Tim
 }
 
 /// Decline an invitation to a private event or community (web's `answerInvite`, ADR 0061):
-/// a private note on your chain, so the invite stays hidden wherever your inbox cell runs.
+/// a note only your devices read, so the invite stays hidden on all of them.
 #[hdk_extern]
 pub fn decline_invite(seed: String) -> ExternResult<()> {
     inbox_only()?;
@@ -150,15 +152,14 @@ pub fn decline_invite(seed: String) -> ExternResult<()> {
     if declined_invites(())?.contains(&seed) {
         return Ok(());
     }
-    create_entry(EntryTypes::Declined(Declined { seed }))?;
-    Ok(())
+    acting::keep(DECLINED, seed, Some(true))
 }
 
 /// The seeds of the invitations you declined.
 #[hdk_extern]
 pub fn declined_invites() -> ExternResult<Vec<String>> {
     inbox_only()?;
-    let found = private::<Declined>(UnitEntryTypes::Declined)?;
-    let seeds: BTreeSet<String> = found.into_iter().map(|f| f.entry.seed).collect();
+    let kept: Vec<(Timestamp, String, bool)> = acting::kept(DECLINED)?;
+    let seeds: BTreeSet<String> = kept.into_iter().map(|(_, seed, _)| seed).collect();
     Ok(seeds.into_iter().collect())
 }

@@ -42,6 +42,20 @@ struct MessageView {
     body: String,
 }
 
+#[derive(Serialize, Debug)]
+struct PrefsInput {
+    pinned: Option<bool>,
+    muted: Option<bool>,
+    hidden: Option<bool>,
+}
+
+#[derive(Deserialize, Debug)]
+struct ChatSummary {
+    unread: u32,
+    pinned: bool,
+    muted: bool,
+}
+
 struct Chats {
     conductors: SweetConductorBatch,
     /// Bob, Ann's phone, Ann's computer: their agent and inbox.
@@ -188,22 +202,43 @@ async fn one_invitation_lets_in_every_device() {
         chats.push(net.join(i, &one.seed, one.proof).await);
     }
     net.conductors.exchange_peer_info().await;
+    await_consistency(&chats).await.expect("who is in the chat");
+    net.post(0, &chats[0], "hello").await;
+    await_consistency(&chats).await.expect("chat");
     net.post(1, &chats[1], "from the phone").await;
     let second = net.post(2, &chats[2], "from the computer").await;
     await_consistency(&chats).await.expect("chat");
     let both = vec![
+        (bob.clone(), "hello".to_string()),
         (ann.clone(), "from the phone".to_string()),
         (ann.clone(), "from the computer".to_string()),
     ];
     for i in 0..3 {
         assert_eq!(net.read(i, &chats[i]).await, both, "as {i} sees it");
     }
+    // What is read, pinned and muted on the phone is so on the computer, and nobody else's.
+    let phone = chats[1].zome("messages");
+    let _: () = net.conductors[1].call(&phone, "mark_read", ()).await;
+    let prefs = PrefsInput {
+        pinned: Some(true),
+        muted: Some(true),
+        hidden: None,
+    };
+    let _: () = net.conductors[1].call(&phone, "set_prefs", prefs).await;
+    await_consistency(&chats).await.expect("chat");
+    for (i, own) in [(1, true), (2, true), (0, false)] {
+        let s: ChatSummary = net.conductors[i]
+            .call(&chats[i].zome("messages"), "summary", ())
+            .await;
+        assert_eq!((s.pinned, s.muted), (own, own), "settings as {i} sees them");
+        assert_eq!(s.unread, if own { 0 } else { 2 }, "unread for {i}");
+    }
     // The phone deletes what the computer wrote.
     let _: () = net.conductors[1]
         .call(&chats[1].zome("messages"), "delete_message", second)
         .await;
     await_consistency(&chats).await.expect("chat");
-    assert_eq!(net.read(0, &chats[0]).await, both[..1]);
+    assert_eq!(net.read(0, &chats[0]).await, both[..2]);
 
     // Ann's phone starts a group: Bob gets in on the phone's word, her computer on its pass.
     let group = seed(&ann, "group");
@@ -221,8 +256,11 @@ async fn one_invitation_lets_in_every_device() {
     let own = find(net.inbox(2).await);
     let on_desk = net.join(2, &group, own.proof).await;
     net.conductors.exchange_peer_info().await;
-    net.post(0, &bobs, "hello Ann").await;
     let cells = [bobs, on_phone, on_desk];
+    await_consistency(&cells)
+        .await
+        .expect("who is in the group");
+    net.post(0, &cells[0], "hello Ann").await;
     await_consistency(&cells).await.expect("group");
     for (i, cell) in cells.iter().enumerate() {
         assert_eq!(

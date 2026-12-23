@@ -34,6 +34,9 @@ pub enum LinkTypes {
     Devices,
     /// A person -> their letterbox key; the tag is its turn and their signature (ADR 0175).
     Letterboxes,
+    /// A person -> themselves; the tag is something only they can read, sealed to their own
+    /// letterbox (read marks, chat settings, blocks), so it follows them to every device.
+    Notes,
 }
 
 #[hdk_extern]
@@ -68,10 +71,27 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type: LinkTypes::Letterboxes,
             action,
         }) => validate_letterbox(&action),
-        FlatOp::Link(OpLink::DeleteLink { .. })
-        | FlatOp::CreateRecord(OpRecord::DeleteLink { .. }) => {
-            invalid("heartbeat links are permanent")
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Notes,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Notes,
+            action,
+        }) => validate_note(&action),
+        FlatOp::Link(OpLink::DeleteLink {
+            link_type: LinkTypes::Notes,
+            action,
+            ..
+        }) => {
+            if migrate_proof::removes_own_link(&action)? {
+                Ok(ValidateCallbackResult::Valid)
+            } else {
+                invalid("only its writer takes a note back")
+            }
         }
+        // Judged here, by the link's type, and not again as a record.
+        FlatOp::Link(OpLink::DeleteLink { .. }) => invalid("heartbeat links are permanent"),
         FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
             membrane_proof,
             action,
@@ -119,6 +139,20 @@ fn validate_letterbox(
         }
         _ => invalid("a letterbox is signed by its person"),
     }
+}
+
+/// Bytes of a sealed note, within Holochain's 1 KB for a tag.
+pub const SEALED_NOTE_MAX: usize = 900;
+
+fn validate_note(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let me = AnyLinkableHash::from(migrate_proof::link_origin(action)?.author);
+    if action.base_address != me || action.target_address != me {
+        return invalid("a note is a person's own");
+    }
+    if pass_proof::own_tag(&action.tag).len() > SEALED_NOTE_MAX {
+        return invalid("a note is too long");
+    }
+    Ok(ValidateCallbackResult::Valid)
 }
 
 fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {

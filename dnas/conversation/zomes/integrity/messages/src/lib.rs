@@ -14,7 +14,7 @@ mod rights;
 mod service;
 
 pub use chat::is_type;
-pub use report::{Declined, Report, ReportVote};
+pub use report::{Report, ReportVote};
 pub use service::{RequestStatus, ServiceRequest};
 
 use hdi::prelude::*;
@@ -146,15 +146,8 @@ pub struct Pin {
     pub pass: Option<ActionHash>,
 }
 
-/// How far the author has read (web's `last_read_at`). Private: never leaves their chain.
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct ReadMark {
-    pub at: Timestamp,
-}
-
 /// How far the author has read, for the other person in a direct chat (web's `peer_read_at`,
-/// shown as ✓✓ on their messages). Public, unlike `ReadMark`; web shows receipts only in
+/// shown as ✓✓ on their messages). Public, unlike how far you read; web shows receipts only in
 /// direct chats, so groups have none. `invite` is the author's (`None` for the creator).
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
@@ -182,17 +175,6 @@ pub struct Call {
     pub pass: Option<ActionHash>,
 }
 
-/// The author's own list settings for this chat (web's `list_pinned_at`, `muted_at`,
-/// `hidden_at`); the newest counts. Private, like `ReadMark`.
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct Prefs {
-    pub pinned: bool,
-    pub muted: bool,
-    /// Hidden until something newer than this arrives.
-    pub hidden_at: Option<Timestamp>,
-}
-
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "type")]
 #[hdk_entry_types]
@@ -201,21 +183,15 @@ pub enum EntryTypes {
     Invite(Invite),
     Message(Message),
     Title(Title),
-    #[entry_type(visibility = "private")]
-    ReadMark(ReadMark),
     Removal(Removal),
     Leave(Leave),
     Edit(Edit),
     Pin(Pin),
-    #[entry_type(visibility = "private")]
-    Prefs(Prefs),
     Seen(Seen),
     Chunk(Chunk),
     Call(Call),
     Report(Report),
     ReportVote(ReportVote),
-    #[entry_type(visibility = "private")]
-    Declined(Declined),
     ServiceRequest(ServiceRequest),
     RequestStatus(RequestStatus),
     Manager(Manager),
@@ -286,9 +262,6 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             let origin =
                 migrate_proof::app_origin(&action, migrate_proof::Kind::Create, &app_entry)?;
             chat::validate_entry(&app_entry, &origin.author)
-        }
-        FlatOp::CreateRecord(OpRecord::CreatePrivateEntry { app_entry_type, .. }) => {
-            chat::validate_private_of(app_entry_type)
         }
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. })

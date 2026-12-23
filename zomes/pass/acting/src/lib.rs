@@ -227,7 +227,7 @@ pub fn joining(admission: Option<SerializedBytes>) -> ExternResult<Option<Serial
         sp_joining: 1,
         pass: Some(pass),
         admission: admission.map(|a| a.bytes().clone()),
-        letterbox: None,
+        letterbox: letterbox()?,
     };
     SerializedBytes::try_from(joining)
         .map(Some)
@@ -297,4 +297,56 @@ impl Opener {
         }
         None
     }
+}
+
+/// As the health zome's `Note`.
+#[derive(Serialize, Deserialize, Debug)]
+struct Note {
+    kind: String,
+    scope: Vec<u8>,
+    value: Vec<u8>,
+}
+
+#[derive(Serialize, Debug)]
+struct KeepInput {
+    kind: String,
+    scope: Vec<u8>,
+    value: Option<Vec<u8>>,
+}
+
+fn encode<T: Serialize + std::fmt::Debug>(value: T) -> ExternResult<Vec<u8>> {
+    Ok(ExternIO::encode(value).map_err(|e| wasm_error!(e))?.0)
+}
+
+/// Keep something private that every device of the caller's sees and nobody else can read: one
+/// value for each `kind` and `scope`; `None` takes it back.
+pub fn keep<S, V>(kind: &str, scope: S, value: Option<V>) -> ExternResult<()>
+where
+    S: Serialize + std::fmt::Debug,
+    V: Serialize + std::fmt::Debug,
+{
+    let input = KeepInput {
+        kind: kind.into(),
+        scope: encode(scope)?,
+        value: value.map(encode).transpose()?,
+    };
+    health("keep", input)?;
+    Ok(())
+}
+
+/// Everything of `kind` the caller keeps, oldest first: when, its scope and its value.
+pub fn kept<S, V>(kind: &str) -> ExternResult<Vec<(Timestamp, S, V)>>
+where
+    S: serde::de::DeserializeOwned + std::fmt::Debug,
+    V: serde::de::DeserializeOwned + std::fmt::Debug,
+{
+    let found: Vec<(Timestamp, Note)> =
+        health("kept", kind)?.decode().map_err(|e| wasm_error!(e))?;
+    Ok(found
+        .into_iter()
+        .filter_map(|(at, note)| {
+            let scope = ExternIO(note.scope).decode().ok()?;
+            Some((at, scope, ExternIO(note.value).decode().ok()?))
+        })
+        .collect())
 }

@@ -51,14 +51,6 @@ pub struct Chunk {
     pub pass: Option<ActionHash>,
 }
 
-/// How far the author has read this project's chat (private: only they see it).
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct ReadMark {
-    pub space: ActionHash,
-    pub at: Timestamp,
-}
-
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "type")]
 #[hdk_entry_types]
@@ -66,8 +58,6 @@ pub struct ReadMark {
 pub enum EntryTypes {
     ChatMessage(ChatMessage),
     Chunk(Chunk),
-    #[entry_type(visibility = "private")]
-    ReadMark(ReadMark),
     Report(Report),
 }
 
@@ -109,7 +99,6 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 Ok(()) => Ok(ValidateCallbackResult::Valid),
                 Err(reason) => invalid(&reason),
             },
-            EntryTypes::ReadMark(_) => Ok(ValidateCallbackResult::Valid),
             EntryTypes::Report(r) => {
                 let author =
                     migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?.author;

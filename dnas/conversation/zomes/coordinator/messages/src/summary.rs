@@ -1,12 +1,11 @@
 //! One row of web's chat list, how far you've read, and your own list settings (pin, mute,
 //! hide), all private to you except the chat's name and members.
 
-use acting::create_entry;
 use hdk::prelude::*;
-use messages_integrity::{EntryTypes, LinkTypes, Picture, Prefs, ReadMark, Title, UnitEntryTypes};
+use messages_integrity::{LinkTypes, Picture, Title, UnitEntryTypes};
 use sp_core::conversation::ChatKind;
 
-use crate::entries::{all, private};
+use crate::entries::all;
 use crate::files::Bytes;
 use crate::people::{load, Chat, MEMBERS};
 use crate::{reads, receipts, MessageView};
@@ -77,22 +76,33 @@ fn picture(chat: &Chat) -> ExternResult<Option<Bytes>> {
     )
 }
 
+/// The kinds of note this zome keeps (`acting::keep`): how far a chat is read, and its settings.
+/// A chat is its own network, so there is one of each here.
+const READ: &str = "read";
+const PREFS: &str = "prefs";
+
+/// The caller's own list settings for this chat (web's `list_pinned_at`, `muted_at`,
+/// `hidden_at`).
+#[derive(Serialize, Deserialize, Debug, Default)]
+struct Prefs {
+    pinned: bool,
+    muted: bool,
+    /// Hidden until something newer than this arrives.
+    hidden_at: Option<Timestamp>,
+}
+
 fn read_at() -> ExternResult<Option<Timestamp>> {
-    Ok(private::<ReadMark>(UnitEntryTypes::ReadMark)?
-        .into_iter()
-        .map(|f| f.entry.at)
-        .max())
+    let kept: Vec<(Timestamp, (), Timestamp)> = acting::kept(READ)?;
+    Ok(kept.into_iter().map(|(_, (), at)| at).max())
 }
 
 fn prefs() -> ExternResult<Prefs> {
-    Ok(private::<Prefs>(UnitEntryTypes::Prefs)?.pop().map_or(
-        Prefs {
-            pinned: false,
-            muted: false,
-            hidden_at: None,
-        },
-        |f| f.entry,
-    ))
+    let kept: Vec<(Timestamp, (), Prefs)> = acting::kept(PREFS)?;
+    Ok(kept
+        .into_iter()
+        .next_back()
+        .map(|(_, (), p)| p)
+        .unwrap_or_default())
 }
 
 fn unread(messages: &[MessageView], me: &AgentPubKey, since: Option<Timestamp>) -> usize {
@@ -153,7 +163,7 @@ pub fn mark_read() -> ExternResult<()> {
         // A sender's clock may run ahead of ours: the mark covers the newest message.
         let newest = messages.iter().map(|m| m.created_at).max();
         let at = newest.max(Some(sys_time()?)).unwrap_or(sys_time()?);
-        create_entry(EntryTypes::ReadMark(ReadMark { at }))?;
+        acting::keep(READ, (), Some(at))?;
         receipts::mark(&chat, at)?;
     }
     Ok(())
@@ -173,6 +183,5 @@ pub fn set_prefs(input: PrefsInput) -> ExternResult<()> {
         let newest = reads::list(&load()?)?.last().map(|m| m.created_at);
         prefs.hidden_at = hidden.then(|| newest.max(sys_time().ok())).flatten();
     }
-    create_entry(EntryTypes::Prefs(prefs))?;
-    Ok(())
+    acting::keep(PREFS, (), Some(prefs))
 }

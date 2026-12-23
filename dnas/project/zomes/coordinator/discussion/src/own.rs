@@ -3,7 +3,7 @@
 use std::collections::BTreeSet;
 
 use acting::query;
-use discussion_integrity::{ChatMessage, LinkTypes, ReadMark, UnitEntryTypes};
+use discussion_integrity::{ChatMessage, LinkTypes, UnitEntryTypes};
 use hdk::prelude::*;
 
 use crate::anchor;
@@ -51,20 +51,17 @@ pub fn spaces() -> ExternResult<Vec<ActionHash>> {
     Ok(out)
 }
 
+/// The kind of note that says how far a space's chat is read (`acting::keep`).
+pub const READ: &str = "read";
+
 /// How far the caller has read this space's chat.
 pub fn read_at() -> ExternResult<Option<Timestamp>> {
     let space = anchor()?;
-    let marks = query(
-        ChainQueryFilter::new()
-            .entry_type(EntryType::App(UnitEntryTypes::ReadMark.try_into()?))
-            .include_entries(true),
-    )?;
+    let marks: Vec<(Timestamp, ActionHash, Timestamp)> = acting::kept(READ)?;
     Ok(marks
-        .iter()
-        .filter_map(|r| r.entry().to_app_option::<ReadMark>().ok().flatten())
-        .filter(|m| m.space == space)
-        .map(|m| m.at)
-        .max())
+        .into_iter()
+        .find(|(_, s, _)| *s == space)
+        .map(|(_, _, at)| at))
 }
 
 /// The caller's messages it has deleted.

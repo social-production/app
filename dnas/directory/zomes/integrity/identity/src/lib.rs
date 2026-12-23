@@ -1,7 +1,6 @@
 //! Identity rules for the directory DNA (docs/GOVERNANCE.md#standing, docs/plans/M1-identity.md).
 //! Every rule here is re-checked by every validator. Pure maths lives in `sp_governance`.
 
-mod block;
 mod board;
 mod bot_review;
 mod chain;
@@ -18,7 +17,6 @@ mod vouch;
 
 use hdi::prelude::*;
 
-pub use block::Block;
 pub use board::{active_path, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW};
 pub use bot_review::{MARK_BOT, MARK_CLEAR, VOTE_BOT, VOTE_REAL};
 pub(crate) use chain::{
@@ -130,8 +128,6 @@ pub enum EntryTypes {
     CommentNote(CommentNote),
     ScopeImage(ScopeImage),
     FoundingSeat(FoundingSeat),
-    #[entry_type(visibility = "private")]
-    Block(Block),
 }
 
 pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote);
@@ -242,11 +238,10 @@ fn validate_create(
         EntryTypes::CommentNote(n) => notes::validate_note(n),
         EntryTypes::ScopeImage(i) => notes::validate_scope_image(i),
         EntryTypes::FoundingSeat(seat) => founders::validate_seat(seat, action),
-        EntryTypes::Block(b) => block::validate_create(b, action),
     }
 }
 
-/// Vouches, device links, covers, comment notes and blocks can be withdrawn by their author.
+/// Vouches, device links, covers and comment notes can be withdrawn by their author.
 fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCallbackResult> {
     let original = must_get_valid_record(action.deletes_address.clone())?;
     let deletable = matches!(
@@ -256,11 +251,10 @@ fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCal
                 | EntryTypes::DeviceLink(_)
                 | EntryTypes::Cover(_)
                 | EntryTypes::CommentNote(_)
-                | EntryTypes::Block(_)
         )
     );
     if !deletable {
-        return invalid("only vouches, device links, covers, notes and blocks can be withdrawn");
+        return invalid("only vouches, device links, covers and notes can be withdrawn");
     }
     if !migrate_proof::removes_own_entry(action)? {
         return invalid("only the author can withdraw this");
