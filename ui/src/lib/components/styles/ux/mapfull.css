@@ -52,3 +52,8 @@
   .fullscreen-button.fullscreen-button {
   bottom: calc(var(--map-card, 120px) + 22px + env(safe-area-inset-bottom));
 }
+.shell
+  .map-panel.map-panel-fullscreen:has(.map-peek)
+  .map-filter-top.filter-panel-overlay.filter-panel-overlay {
+  bottom: calc(var(--map-card, 120px) + 22px + env(safe-area-inset-bottom));
+}

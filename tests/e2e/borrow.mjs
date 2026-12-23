@@ -1,0 +1,139 @@
+// Borrowing an item from where you see it, and a fund shared as a post (owner, 23 Dec 2026).
+// Run after demo-assets.mjs has made its commons, with the same accounts file:
+//   node tests/e2e/borrow.mjs http://localhost:4174 <accounts file>
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+import { BASE, browser, device, errors, log, phraseSignIn } from './lib.mjs';
+import * as a from './demo/assets.mjs';
+
+const file = process.argv[3];
+const saved = JSON.parse(readFileSync(file, 'utf8'));
+const url = JSON.parse(readFileSync(`${file}.assets.json`, 'utf8'));
+const founders = JSON.parse(
+  readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url), 'utf8'),
+);
+const shots = process.env.E2E_OUT ?? 'screens';
+const slow = { timeout: 60_000 };
+const phone = { viewport: { width: 390, height: 844 } };
+const words = (name) => saved.find((s) => s.name === name).phrase.split(' ');
+const signedIn = async (phrase) => {
+  const page = await device(phone);
+  await phraseSignIn(page, phrase);
+  return page;
+};
+const [priya, maya, tomas, sam, ann] = await Promise.all([
+  signedIn(words('priya_r')),
+  signedIn(words('maya_k')),
+  signedIn(words('tomas_b')),
+  signedIn(words('sam_w')),
+  signedIn(founders[0].phrase.split(' ')),
+]);
+
+/** Tap an item, then Borrow; the page may be the Commons page or a project's Commons tab. */
+async function open(page, item) {
+  await page.locator('.thing-row', { hasText: item }).first().click(slow);
+  const details = page.getByRole('dialog', { name: item });
+  await details.getByRole('button', { name: 'Borrow', exact: true }).click(slow);
+  return page.getByRole('dialog', { name: `Borrow ${item}` });
+}
+
+// 1. For herself, from the Commons page: she isn't a member of the group that keeps it.
+await priya.goto(`${BASE}/assets`);
+await priya.locator('.nat-tabs button', { hasText: 'Commons' }).click(slow);
+const sheet = await open(priya, 'Cordless drill');
+await priya.screenshot({ path: `${shots}/borrow-1-sheet.png` });
+await sheet.getByLabel('What it’s for (optional)').fill('Putting up a shelf.');
+await sheet.getByRole('checkbox').check();
+await sheet.getByRole('button', { name: 'Request it' }).click();
+await priya.getByRole('dialog', { name: 'Asked for Cordless drill' }).waitFor(slow);
+await priya.screenshot({ path: `${shots}/borrow-2-asked.png` });
+await priya.getByRole('button', { name: 'See it in Mine' }).click();
+const mine = () => priya.locator('.mine-grid .thing-row', { hasText: 'Cordless drill' });
+await mine().getByText('Waiting for a vote').waitFor(slow);
+await priya.screenshot({ path: `${shots}/borrow-3-mine.png` });
+log('asked for herself; it waits under Mine');
+
+// 2. The group that keeps it votes, alone.
+for (const page of [tomas, sam]) await a.voteAllYes(page, url.manager);
+for (let i = 0; ; i++) {
+  await priya.goto(`${BASE}/assets?tab=mine`);
+  await mine().first().waitFor(slow);
+  if (await mine().getByText('Booked').count()) break;
+  assert.ok(i < 30, 'the loan was never booked');
+  await priya.waitForTimeout(3000);
+}
+await priya.screenshot({ path: `${shots}/borrow-4-booked.png` });
+log('the group voted: it is booked');
+
+// 3. The group signs it out, and she signs that she has it, without being a member.
+const handOver = async (page, button) => {
+  await a.assetsTab(page, url.manager);
+  const row = page.locator('.assets-tab .thing-row', { hasText: 'Putting up a shelf.' }).first();
+  await row.getByRole('button', { name: 'Hand-over' }).click(slow);
+  const paper = page.getByRole('dialog', { name: 'Hand-over: Cordless drill' });
+  await paper.getByRole('button', { name: button }).waitFor(slow);
+  if (await paper.getByRole('checkbox').count()) await paper.getByRole('checkbox').check();
+  await page.screenshot({ path: `${shots}/borrow-5-${button.replace(/\W+/g, '-')}.png` });
+  await paper.getByRole('button', { name: button }).click();
+  await paper.waitFor({ state: 'hidden', ...slow });
+};
+await handOver(maya, 'Sign: sent');
+await handOver(priya, 'Sign: received');
+log('sent and received are signed');
+
+// 4. For a project, from the keeper's own Commons tab.
+await a.assetsTab(ann, url.manager);
+const forProject = await open(ann, 'Seedlings');
+await forProject.getByRole('radio', { name: 'My project' }).click();
+const which = forProject.getByLabel('Which project or event?');
+await which.locator('option', { hasText: 'Saturday working bee' }).first().waitFor({ state: 'attached', ...slow });
+const value = await which
+  .locator('option', { hasText: 'Saturday working bee' })
+  .first()
+  .getAttribute('value');
+await which.selectOption(value);
+await forProject.getByLabel(/^How many/).fill('3');
+await forProject.getByRole('checkbox').check();
+await ann.screenshot({ path: `${shots}/borrow-6-project.png` });
+await forProject.getByRole('button', { name: 'Request it' }).click();
+await ann.getByRole('dialog', { name: 'Asked for Seedlings' }).waitFor(slow);
+log('asked for a project, from the project that keeps it');
+
+// 5. A fund shared as a post shows the fund: its bar and Donate, in the feed and on the post.
+await a.assetsTab(sam, url.manager);
+await sam
+  .locator('.fund-cards li', { hasText: 'Box trailer' })
+  .getByRole('button', { name: 'Donate' })
+  .click(slow);
+const donate = sam.getByRole('dialog').last();
+await donate.getByRole('switch', { name: /Share it as a post/ }).check(slow);
+const text = `Chip in for the trailer ${Date.now().toString(36)}`;
+await donate.getByLabel('Your post').fill(text);
+// Northside takes bank transfers too, so this shows how to pay and opens no payment page.
+await donate.getByRole('button', { name: /^Donate / }).click(slow);
+await donate.getByRole('button', { name: 'Back' }).waitFor(slow);
+const card = () => sam.locator('.personal-post-card', { hasText: text });
+for (let i = 0; ; i++) {
+  await sam.goto(BASE);
+  await sam.getByText('Global', { exact: true }).first().click(slow);
+  await card().first().waitFor({ timeout: 6000 }).catch(() => undefined);
+  if (await card().locator('.quoted-fund-give').count()) break;
+  assert.ok(i < 30, 'the shared fund never showed in the feed');
+  await sam.waitForTimeout(3000);
+}
+assert.match(await card().innerText(), /Box trailer[\s\S]*of A?\$1,450/);
+await card().scrollIntoViewIfNeeded();
+await sam.screenshot({ path: `${shots}/borrow-7-feed.png` });
+await card().getByRole('button', { name: 'Donate' }).click();
+await sam.getByRole('dialog').getByRole('switch', { name: /Share it/ }).waitFor(slow);
+await sam.keyboard.press('Escape');
+await card().getByText(text).click();
+await sam.waitForURL(/\/posts\//, slow);
+await sam.locator('.quoted-fund-give').waitFor(slow);
+await sam.screenshot({ path: `${shots}/borrow-8-post.png` });
+log('the shared fund shows its bar and Donate, in the feed and on the post');
+
+assert.deepEqual(errors, [], 'no page errors');
+log('borrow ok');
+await browser.close();

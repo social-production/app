@@ -266,10 +266,15 @@
 }
 
 /* One thing at a time over the map (owner, 23 Dec 2026: "a bit cramped"): while a card is open
-   it takes the place of the search bar and the locate button, and the pin's name, which the card
+   it takes the place of the search bar, and the pin's name, which the card
    says too, is not repeated over the pin. */
-.shell .map-panel:has(.map-peek) .map-filter-top.filter-panel-overlay {
+/* "My location" stays, above the card and beside the size button. */
+.shell .map-panel:has(.map-peek) .map-filter-top .map-filter-capsule {
   display: none;
+}
+.shell .map-panel:has(.map-peek) .map-filter-top.filter-panel-overlay.filter-panel-overlay {
+  right: 64px;
+  bottom: calc(var(--map-card, 120px) + 22px);
 }
 .map-panel:has(.map-peek) .sp-pin__name {
   display: none;

@@ -68,6 +68,8 @@
   right: 12px;
   /* Just above "My location" (owner, 23 Dec 2026: the top is where a phone's camera is). */
   bottom: 120px;
+  width: 44px;
+  height: 44px;
 }
 
 /* …or above the card that is open in place of the bar. */
