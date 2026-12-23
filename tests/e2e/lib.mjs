@@ -31,7 +31,11 @@ export async function device({ passkeys = false, viewport, lastFeed = false } = 
   // a "New posts" button (ADR 0176; `lastFeed` keeps that, for coming-back.mjs).
   if (!lastFeed)
     await context.addInitScript(() => {
-      for (const key of Object.keys(localStorage)) if (key.startsWith('feed-copy:')) localStorage.removeItem(key);
+      try {
+        for (const key of Object.keys(localStorage)) if (key.startsWith('feed-copy:')) localStorage.removeItem(key);
+      } catch {
+        // A sandboxed frame has no storage.
+      }
     });
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);

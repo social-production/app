@@ -26,5 +26,5 @@ export const chats: Record<string, Entry> = {
   'A new version is ready': 'يتوفر إصدار جديد',
   'Your phone downloads it and asks you to confirm.': 'ينزّله هاتفك ثم يطلب منك تأكيد التثبيت.',
   'The app restarts to finish.': 'يُعاد تشغيل التطبيق عند الانتهاء.',
-  'Update [the app]': 'تحديث',
+  'Update [app]': 'تحديث',
 };

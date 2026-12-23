@@ -20,5 +20,5 @@ export const chats: Record<string, Entry> = {
   'Your phone downloads it and asks you to confirm.':
     'आपका फ़ोन इसे डाउनलोड करेगा और इंस्टॉल करने की पुष्टि माँगेगा।',
   'The app restarts to finish.': 'पूरा होने पर ऐप फिर से शुरू होगा।',
-  'Update [the app]': 'अपडेट करें',
+  'Update [app]': 'अपडेट करें',
 };

@@ -2647,7 +2647,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Upcoming |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts, features/map/MapFilterCapsule.svelte |
 | Upcoming only |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte |
 | Update |  | ar bn es fr hi id pt ru zh | components/overlay/UpdateSheet.svelte, domain/voteSheet.ts |
-| Update [the app] |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
+| Update [app] |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Update decision |  | ar bn es fr hi id pt ru zh | domain/history.ts |
 | Update request |  | ar bn es fr hi id pt ru zh | domain/activityRail.ts |
 | Update to {v} and restart | `{v}` | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |

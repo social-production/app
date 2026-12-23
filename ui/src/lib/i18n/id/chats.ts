@@ -18,5 +18,5 @@ export const chats: Record<string, Entry> = {
   'Your phone downloads it and asks you to confirm.':
     'Ponsel Anda mengunduhnya lalu meminta Anda mengonfirmasi pemasangan.',
   'The app restarts to finish.': 'Aplikasi dimulai ulang setelah selesai.',
-  'Update [the app]': 'Perbarui',
+  'Update [app]': 'Perbarui',
 };

@@ -91,7 +91,7 @@
   {#snippet footer()}
     <div class="sheet-actions">
       <button class="sheet-submit" type="button" onclick={() => void update()} disabled={busy}
-        >{busy ? t('Updating…') : t('Update [the app]')}</button
+        >{busy ? t('Updating…') : t('Update [app]')}</button
       >
     </div>
   {/snippet}
