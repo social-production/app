@@ -129,12 +129,7 @@
   });
   /** You borrowed it for yourself, so you sign for it, member here or not. */
   let me = $state('');
-  $effect(
-    () =>
-      void myAgent()
-        .then((a) => (me = a))
-        .catch(() => undefined),
-  );
+  $effect(() => void myAgent().then((a) => (me = a), console.warn));
   const isMine = (r: AssetRequestItem): boolean => r.forUser && r.custodian === me;
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
