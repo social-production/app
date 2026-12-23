@@ -8,6 +8,34 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
+Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
+
+| Item | Where | State |
+| --- | --- | --- |
+| Shorter donate line, rounded desktop icon | #581 | Live, checked signed out at 390 px, light and dark |
+| "Still loading" after a restart, pinch-zoom, holding body wording | #583 | Live; the note was seen during the real restart (4:06 am Melbourne) |
+| Helping the Network (ADR 0168) | #586 | Live since ~12:42 pm (merged with #587) |
+| Every chat scrolls to its first message (ADR 0171) | #590, coordinator-only, no reset | Live since ~12:42 pm (merged with #587); `older_messages` answers on live |
+| Save a copy of the whole chat, empty commons pages (ADR 0169) | #587, contains #586 and #590 | Live since ~12:42 pm. Network, commons and chat pages checked signed out; **Save a copy not tried on live** (needs an account) |
+| Log-in fails if the sleep check runs at the same moment | #592 | Green, owner approved, merged 1:21 pm. Logging in just before the sleep check, on a local seed: 3 of 3 failed (500) without the fix, 0 of 3 with it |
+| A project's fund shows with its other details | #593, UI only | Green, merged 1:22 pm. Signed out against live data: 0 ms after the rest, was about 300 ms |
+| The calendar slides; its rows line up | #594, UI only | Green, merged 1:22 pm. Touch simulated in Chromium; not tried on a phone |
+| Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
+| What you just made shows at once | #588 | Live since ~10:57 am |
+
+- **#588:** since #564 (21 Dec) a background read that overlapped a write was kept for 10 s, so the page's own refresh missed what you just made until a reload. `activities.mjs` now passes the steps that failed on it, but **its last step ("Past sessions") is unverified**: once it wasn't found within 30 s while the machine was compiling, then a rerun stopped at log-in (the #592 bug).
+- **Desktop hidden start, run for real on Linux** (xvfb, D-Bus): `--hidden` opens no window, a second start shows the running one, closing hides it, opening again works. Without the indicator library it opens its window. **Not tried:** Windows, macOS, a real tray, the reach test through a real router.
+- **Slip:** one of those runs used the live meeting point for about a minute, because its test setting was misspelled (`bootstrap_url`; the file wants `bootstrapUrl`). It had no account and wrote no posts, but a "0.0.1" desktop may show in the Network page's count for a while. To run the app locally, set `SP_BOOTSTRAP_URL`.
+- **The 200-message limit is gone (owner: "200 messages is dumb"):** #590 adds `older_messages` to the conversation and project coordinators, and #587 saves back to the first message. Checked with scenario `whole_chats` and `whole-chat.mjs` (215 messages, complete, in order, no jump). The browser test's last part passed in a rerun on the same chat, not in one full run of the final file.
+- **Checks:** svelte-check, lint, text list, boundaries, sizes, UX map; clippy and unit tests for `gateway` and `native`; `tests/e2e/save-copy.mjs` and `activity-safety.mjs`; scenario `activity_safety`. Scenarios `activities` and `bookings` passed on the safety branch too. **Not run:** the full scenario suite (nightly).
+- **Traps:** a cloud clone is shallow and Nix refuses it (`git fetch --unshallow origin main`). Cargo's downloads stalled until `CARGO_HTTP_MULTIPLEXING=false`. In Svelte, `{@const x = state}` is live: clearing the state inside a handler clears `x` too.
+- **Not looked into:** `desktop` failed on main after #581, #583 and #582. On #581 it was the Linux smoke: the seed never listed the new account, while the seed was restarting. `platforms` failed after #585. Tonight's nightly scenarios hadn't started by 5:50 am.
+- **Owner decided (23 Dec):** people must tick the safety steps to join (as built).
+- **Railway skipped a deploy (23 Dec):** #592, #593 and #594 merged at 1:21–1:22 pm and passed CI, but no deployment had started by 1:46 pm. This notes merge should make it build the latest main. If a deploy is missing again: Railway, Cmd/Ctrl+K, "Deploy latest commit" (owner only).
+- **Next, asked by the owner (23 Dec):** tidy how people use the links on the map and the commons pages. Drawings first.
+- **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
+
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
 - **Live since #580** (merged 9:07 am): only the chosen language's words are downloaded, and the layout can read right to left (ADR 0166).
 - **Eight new languages:** Spanish, Mandarin, French, Hindi, Portuguese (Brazil), Indonesian, Bengali and Arabic. All are machine translations. The owner decided on 23 Dec that they go live without a native speaker's check; the 30 strings that matter most are in `docs/TRANSLATION_REVIEW.md`.
