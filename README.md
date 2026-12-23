@@ -62,20 +62,9 @@ sideways.
 - **Govern the network.** Channels and communities (public or private), elected moderators,
   bot reviews decided by members, and the network's own software changed by vote.
 - **Find things nearby.** A map of projects, events and requests, in your own time zone.
-- **Your account, your keys.** A 24-word recovery phrase is your account. Link more devices by
-  QR code or three words.
-
-It works in any browser and installs on phones, with a desktop app for Windows, macOS and Linux
-and Android and iPhone apps on the way. In ten languages: English, Russian,
-Spanish, Mandarin, French, Hindi, Portuguese, Indonesian, Bengali and Arabic (all but English and
-Russian translated by machine).
-
-<p align="center">
-  <img src="docs/screenshots/desktop.png" width="820" alt="The desktop layout: channels on the left, the feed in the middle">
-</p>
-
-## Under the hood
-
+- **Your account, your keys.** A 24-word recovery phrase is your account. Use it on your phone, PC
+  and the website at once: add a device by QR code or three words, and remove a lost one with your
+  24 words.
 - **Your device is your account.** Your key comes from your recovery phrase; nothing can post as
   you without it. Browsers sign in through a gateway that hosts their key; the desktop and phone
   apps keep it on the device.

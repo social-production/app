@@ -75,7 +75,7 @@ await bubble(bob, hello).waitFor({ timeout: 30_000 });
 await sent(bob);
 log('bob joined and wrote in the chat');
 
-const toAnn = await notified(ann, 'Replied to your project');
+const toAnn = await notified(ann, 'Replied to your proposal');
 assert.match(await toAnn.innerText(), new RegExp(hello));
 await bell(ann).waitFor({ timeout: 60_000 });
 await shots(ann, `${out}/phone390-notifications`);
@@ -89,8 +89,8 @@ await ann.getByRole('button', { name: 'Send', exact: true }).click();
 await bubble(ann, answer).waitFor({ timeout: 30_000 });
 await sent(ann);
 await ann.goto(`${BASE}/notifications`);
-await card(ann, 'Replied to your project').waitFor({ timeout: 60_000 });
-assert.equal(await card(ann, 'Replied to your project').locator('.unread-dot').count(), 0);
+await card(ann, 'Replied to your proposal').waitFor({ timeout: 60_000 });
+assert.equal(await card(ann, 'Replied to your proposal').locator('.unread-dot').count(), 0);
 log("ann's card opened the chat, where she replied; the card is read");
 
 const toBob = await notified(bob, 'Replied to your comment');
