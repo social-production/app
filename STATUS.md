@@ -30,6 +30,7 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **Traps:** a cloud clone is shallow and Nix refuses it (`git fetch --unshallow origin main`). Cargo's downloads stalled until `CARGO_HTTP_MULTIPLEXING=false`. In Svelte, `{@const x = state}` is live: clearing the state inside a handler clears `x` too.
 - **Not looked into:** `desktop` failed on main after #581, #583 and #582. On #581 it was the Linux smoke: the seed never listed the new account, while the seed was restarting. `platforms` failed after #585. Tonight's nightly scenarios hadn't started by 5:50 am.
 - **Owner decided (23 Dec):** people must tick the safety steps to join (as built).
+- **To merge #586, #590 and #587, merge #587 only:** it contains the other two and is up to date with #591 (main). #586 and #590 alone conflict with main.
 - **Waiting for the owner:** merge #586, #590 and #587 together? Merge #592?
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
 
