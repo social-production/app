@@ -2,7 +2,7 @@
 //! and by the scenario tests (`tests/scenarios`).
 
 use hdk::prelude::*;
-use health_integrity::{Acting, EntryTypes, Heartbeat, LinkTypes};
+use health_integrity::{Acting, EntryTypes, Heartbeat, Letterbox, LinkTypes};
 
 const ANCHOR: &str = "all_heartbeats";
 /// Desktops in "Help the network" mode announce their bootstrap server here (ADR 0094).
@@ -37,7 +37,13 @@ pub fn ping(_: ()) -> ExternResult<String> {
 pub fn init(_: ()) -> ExternResult<InitCallbackResult> {
     if acting::pass()?.is_some() {
         let device = agent_info()?.agent_initial_pubkey;
-        acting::create_link(acting::me()?, device, LinkTypes::Devices, ())?;
+        let me = acting::me()?;
+        acting::create_link(me.clone(), device, LinkTypes::Devices, ())?;
+        if let Some(l) = acting::letterbox()? {
+            let mut tag = l.turn.to_be_bytes().to_vec();
+            tag.extend_from_slice(&l.signature.0);
+            acting::create_link(me, l.key, LinkTypes::Letterboxes, tag)?;
+        }
     }
     Ok(InitCallbackResult::Pass)
 }
@@ -54,6 +60,22 @@ pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
         .into_iter()
         .filter_map(|l| l.target.into_agent_pub_key())
         .collect())
+}
+
+/// Every letterbox key `person` has named, the current one first.
+#[hdk_extern]
+pub fn letterboxes_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
+    let links = migrate_origin::get_links(
+        LinkQuery::try_new(person, LinkTypes::Letterboxes)?,
+        GetStrategy::default(),
+    )?;
+    let mut found: Vec<Letterbox> = links
+        .iter()
+        .filter_map(|l| health_integrity::letterbox_in(&l.target, &l.tag.0))
+        .collect();
+    found.sort_by(|a, b| b.turn.cmp(&a.turn).then_with(|| a.key.cmp(&b.key)));
+    found.dedup_by(|a, b| a.key == b.key);
+    Ok(found.into_iter().map(|l| l.key).collect())
 }
 
 /// Written right before a delete of something another of the caller's devices made (ADR 0175);

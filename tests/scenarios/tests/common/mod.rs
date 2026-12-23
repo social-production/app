@@ -7,6 +7,7 @@ use holochain::prelude::*;
 
 pub mod assets;
 pub mod chats;
+pub mod devices;
 pub mod distribution;
 pub mod lending;
 pub mod links;

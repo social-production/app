@@ -4,12 +4,13 @@
 use std::cell::RefCell;
 
 use hdk::prelude::*;
-use pass_proof::Cites;
+use pass_proof::{Cites, Joining, Letterbox, Pass};
 
 #[derive(Clone)]
 struct Caller {
     person: AgentPubKey,
     pass: Option<ActionHash>,
+    joined_with: Option<Joining>,
 }
 
 thread_local! {
@@ -29,16 +30,22 @@ fn caller() -> ExternResult<Caller> {
         hdk::prelude::query(ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg))?;
     let passed = start.first().and_then(|r| {
         let person = pass_proof::person_in(r.action(), &device)?;
-        Some((person, r.action_address().clone()))
+        let ActionData::AgentValidationPkg(start) = &r.action().data else {
+            return None;
+        };
+        let joining = pass_proof::joining(start.membrane_proof.as_ref());
+        Some((person, r.action_address().clone(), joining))
     });
     let caller = match passed {
-        Some((person, pass)) => Caller {
+        Some((person, pass, joined_with)) => Caller {
             person,
             pass: Some(pass),
+            joined_with,
         },
         None => Caller {
             person: device,
             pass: None,
+            joined_with: None,
         },
     };
     CALLER.with(|c| *c.borrow_mut() = Some(caller.clone()));
@@ -198,4 +205,96 @@ where
 {
     entry.cite(pass()?);
     hdk::prelude::update_entry(original, entry)
+}
+
+/// The letterbox this device was given when it joined, if any.
+pub fn letterbox() -> ExternResult<Option<Letterbox>> {
+    Ok(caller()?.joined_with.and_then(|j| j.letterbox))
+}
+
+/// This device's pass itself, to join another network with.
+fn own_pass() -> ExternResult<Option<Pass>> {
+    Ok(caller()?.joined_with.and_then(|j| j.pass))
+}
+
+/// The membrane proof this device joins another network with: `admission` (a chat's) as it is
+/// when its key is the person, else wrapped with its pass.
+pub fn joining(admission: Option<SerializedBytes>) -> ExternResult<Option<SerializedBytes>> {
+    let Some(pass) = own_pass()? else {
+        return Ok(admission);
+    };
+    let joining = Joining {
+        sp_joining: 1,
+        pass: Some(pass),
+        admission: admission.map(|a| a.bytes().clone()),
+        letterbox: None,
+    };
+    SerializedBytes::try_from(joining)
+        .map(Some)
+        .map_err(|e| wasm_error!(e))
+}
+
+/// Something only one person can read, on any of their devices.
+#[derive(Serialize, Deserialize, Debug)]
+struct Sealed {
+    /// The device that sealed it, which opening needs.
+    by: AgentPubKey,
+    data: XSalsa20Poly1305EncryptedData,
+}
+
+fn letterboxes(person: &AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
+    let mut keys: Vec<AgentPubKey> = health("letterboxes_of", person.clone())?
+        .decode()
+        .map_err(|e| wasm_error!(e))?;
+    // Someone without a letterbox is their own key.
+    if keys.is_empty() {
+        keys.push(person.clone());
+    }
+    Ok(keys)
+}
+
+/// Seal `plain` to `person`'s letterbox. The sender's name is sealed in, so nobody can pass it
+/// on as their own.
+pub fn seal(person: &AgentPubKey, plain: Vec<u8>) -> ExternResult<Vec<u8>> {
+    let by = agent_info()?.agent_initial_pubkey;
+    let to = letterboxes(person)?.swap_remove(0);
+    let named = ExternIO::encode((me()?, ExternIO(plain))).map_err(|e| wasm_error!(e))?;
+    let data = ed_25519_x_salsa20_poly1305_encrypt(by.clone(), to, named.0.into())?;
+    Ok(ExternIO::encode(Sealed { by, data })
+        .map_err(|e| wasm_error!(e))?
+        .0)
+}
+
+/// Opens what [`seal`] made for the caller. Keep one for many: the keys are looked up once.
+#[derive(Debug)]
+pub struct Opener {
+    keys: Vec<AgentPubKey>,
+}
+
+impl Opener {
+    pub fn new() -> ExternResult<Self> {
+        Ok(Self {
+            keys: letterboxes(&me()?)?,
+        })
+    }
+
+    /// What `from` sealed for the caller; `None` when it isn't for them, isn't from `from`, or is
+    /// damaged.
+    #[must_use]
+    pub fn open(&self, from: &AgentPubKey, sealed: &[u8]) -> Option<Vec<u8>> {
+        let sealed: Sealed = ExternIO(sealed.to_vec()).decode().ok()?;
+        for key in &self.keys {
+            let Ok(data) = ed_25519_x_salsa20_poly1305_decrypt(
+                key.clone(),
+                sealed.by.clone(),
+                sealed.data.clone(),
+            ) else {
+                continue;
+            };
+            let (sender, plain): (AgentPubKey, ExternIO) =
+                ExternIO(data.as_ref().to_vec()).decode().ok()?;
+            return (&sender == from).then_some(plain.0);
+        }
+        None
+    }
 }

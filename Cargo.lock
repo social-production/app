@@ -8,6 +8,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "pass_proof",
+ "serde",
 ]
 
 [[package]]
@@ -3563,6 +3564,7 @@ dependencies = [
  "holding_integrity",
  "migrate_origin",
  "serde",
+ "serde_bytes",
  "sp_asset",
  "sp_governance",
 ]
@@ -8644,6 +8646,7 @@ dependencies = [
  "serde",
  "serde_bytes",
  "serde_json",
+ "sodoken",
  "sp_governance",
  "tokio",
  "url2",

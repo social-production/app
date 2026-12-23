@@ -12,6 +12,7 @@ pub struct Admission {
     pub inviter: AgentPubKey,
     pub by: Option<ActionHash>,
     pub signature: Signature,
+    pub device: Option<(AgentPubKey, ActionHash)>,
 }
 
 /// `inviter`'s admission of `agent` to the chat seeded `seed`, as a membrane proof.
@@ -32,6 +33,7 @@ pub async fn admission(
         inviter: inviter.clone(),
         by: None,
         signature,
+        device: None,
     };
     let bytes = ExternIO::encode(admission).expect("admission").0;
     std::sync::Arc::new(SerializedBytes::from(UnsafeBytes::from(bytes)))

@@ -5,7 +5,7 @@
 
 use hdi::prelude::*;
 pub use migrate_proof::MigratedFrom;
-pub use pass_proof::Acting;
+pub use pass_proof::{Acting, Letterbox};
 use sp_core::limits::{text_ok, NOTE_MAX};
 
 #[hdk_entry_helper]
@@ -32,6 +32,8 @@ pub enum LinkTypes {
     AllHeartbeats,
     /// A person -> one of their devices, written by that device as it joins (ADR 0175).
     Devices,
+    /// A person -> their letterbox key; the tag is its turn and their signature (ADR 0175).
+    Letterboxes,
 }
 
 #[hdk_extern]
@@ -58,6 +60,14 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type: LinkTypes::Devices,
             action,
         }) => validate_device(&action),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Letterboxes,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Letterboxes,
+            action,
+        }) => validate_letterbox(&action),
         FlatOp::Link(OpLink::DeleteLink { .. })
         | FlatOp::CreateRecord(OpRecord::DeleteLink { .. }) => {
             invalid("heartbeat links are permanent")
@@ -83,6 +93,31 @@ fn validate_device(action: &TypedAction<CreateLinkData>) -> ExternResult<Validat
         Ok(ValidateCallbackResult::Valid)
     } else {
         invalid("a device lists itself, under its own person")
+    }
+}
+
+/// The letterbox a `Letterboxes` link names. The person's signature makes it theirs, so any of
+/// their devices may write it.
+#[must_use]
+pub fn letterbox_in(target: &AnyLinkableHash, tag: &[u8]) -> Option<Letterbox> {
+    let (turn, signature) = tag.split_first_chunk::<4>()?;
+    Some(Letterbox {
+        key: target.clone().into_agent_pub_key()?,
+        turn: u32::from_be_bytes(*turn),
+        signature: Signature(signature.try_into().ok()?),
+    })
+}
+
+fn validate_letterbox(
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
+    let person = action.base_address.clone().into_agent_pub_key();
+    let named = letterbox_in(&action.target_address, pass_proof::own_tag(&action.tag));
+    match (person, named) {
+        (Some(person), Some(l)) if pass_proof::letterbox_signed(&person, &l)? => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        _ => invalid("a letterbox is signed by its person"),
     }
 }
 

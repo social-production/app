@@ -7,6 +7,7 @@ version.workspace = true
 
 [dependencies]
 hdk = { workspace = true }
+serde = { workspace = true }
 pass_proof = { workspace = true }
 
 [lints]

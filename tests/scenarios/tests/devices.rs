@@ -1,49 +1,14 @@
 //! One person on two devices at once (ADR 0175): each has its own key and chain, and the network
 //! reads them as one person with one membership and one vote.
 
-use std::sync::Arc;
-
 use holochain::prelude::*;
-use holochain::sweettest::{
-    app_bundle_from_dnas, SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile,
-};
+use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};
 use serde::{Deserialize, Serialize};
 
 mod common;
 
+use common::devices::{self, proof, step};
 use common::net::{charter, Net};
-use pass_proof::{signed_bytes, Joining, Pass, Step};
-
-/// `signer` (on conductor `c`) lets `device` act for `person`.
-async fn step(
-    conductors: &SweetConductorBatch,
-    c: usize,
-    signer: &AgentPubKey,
-    person: &AgentPubKey,
-    device: &AgentPubKey,
-) -> Step {
-    let signature = conductors[c]
-        .keystore()
-        .sign(signer.clone(), signed_bytes(person, device).into())
-        .await
-        .expect("sign");
-    Step {
-        device: device.clone(),
-        signature,
-    }
-}
-
-fn proof(person: &AgentPubKey, steps: Vec<Step>) -> MembraneProof {
-    let joining = Joining {
-        sp_joining: 1,
-        pass: Some(Pass {
-            person: person.clone(),
-            steps,
-        }),
-        admission: None,
-    };
-    Arc::new(joining.try_into().expect("encode"))
-}
 
 /// The project (a commons cell) and directory DNAs, `founders` Full.
 async fn dnas(founders: &[AgentPubKey], seed: &str) -> [(String, DnaFile); 2] {
@@ -66,43 +31,9 @@ async fn install(
     dnas: &[(String, DnaFile); 2],
     proof: Option<MembraneProof>,
 ) -> Result<(SweetCell, SweetCell), String> {
-    let app = format!("sp-{agent}");
-    let bundle = app_bundle_from_dnas(dnas, false, None).await;
-    let settings = dnas
-        .iter()
-        .map(|(role, _)| {
-            let settings = RoleSettings::Provisioned {
-                membrane_proof: proof.clone(),
-                modifiers: None,
-                init_properties: None,
-            };
-            (role.clone(), settings)
-        })
-        .collect();
-    let payload = InstallAppPayload {
-        source: AppBundleSource::Bytes(bundle.pack().expect("pack")),
-        agent_key: Some(agent.clone()),
-        installed_app_id: Some(app.clone()),
-        network_seed: None,
-        roles_settings: Some(settings),
-        ignore_genesis_failure: false,
-        restore_from_dht: false,
-    };
-    Box::pin(conductors[c].raw_handle().install_app_bundle(payload))
-        .await
-        .map_err(|e| format!("{e:?}"))?;
-    conductors[c]
-        .raw_handle()
-        .enable_app(app)
-        .await
-        .map_err(|e| format!("{e:?}"))?;
-    let cell = |i: usize| CellId::new(dnas[i].1.dna_hash().clone(), agent.clone());
-    let get = |id| {
-        conductors[c]
-            .get_sweet_cell(id)
-            .map_err(|e| format!("{e:?}"))
-    };
-    Ok((get(cell(0))?, get(cell(1))?))
+    let mut cells = devices::install(conductors, c, agent, dnas, proof).await?;
+    let project = cells.pop().expect("project");
+    Ok((cells.pop().expect("directory"), project))
 }
 
 #[derive(Serialize, Debug)]

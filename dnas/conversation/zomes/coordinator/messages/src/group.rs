@@ -96,11 +96,13 @@ pub fn admit(agent: AgentPubKey) -> ExternResult<SerializedBytes> {
         chat.my_authority()?
     };
     let seed = dna_info()?.modifiers.network_seed;
-    let signature = sign(chat.me.clone(), admitted(&seed, &agent))?;
+    let device = agent_info()?.agent_initial_pubkey;
+    let signature = sign(device.clone(), admitted(&seed, &agent))?;
     let admission = Admission {
         inviter: chat.me,
         by,
         signature,
+        device: acting::pass()?.map(|pass| (device, pass)),
     };
     SerializedBytes::try_from(admission).map_err(|e| wasm_error!(e))
 }

@@ -23,6 +23,32 @@ pub struct Pass {
     pub steps: Vec<Step>,
 }
 
+/// A person's letterbox key, made from their words and kept by each of their devices: what is
+/// sealed to it opens on all of them, later ones included. A new one (the next `turn`) shuts out
+/// a removed device. An ed25519 key like any other, so the keystore and `hdk` can use it.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct Letterbox {
+    pub key: AgentPubKey,
+    pub turn: u32,
+    /// By the person's key, which only the words make.
+    pub signature: Signature,
+}
+
+/// The bytes a person signs to name their letterbox.
+#[must_use]
+pub fn letterbox_bytes(person: &AgentPubKey, key: &AgentPubKey, turn: u32) -> Vec<u8> {
+    let mut out = b"sp-letterbox/1".to_vec();
+    out.extend_from_slice(person.get_raw_39());
+    out.extend_from_slice(key.get_raw_39());
+    out.extend_from_slice(&turn.to_be_bytes());
+    out
+}
+
+pub fn letterbox_signed(person: &AgentPubKey, l: &Letterbox) -> ExternResult<bool> {
+    let data = letterbox_bytes(person, &l.key, l.turn);
+    verify_signature_raw(person.clone(), l.signature.clone(), data)
+}
+
 /// The membrane proof: a pass, and in a chat the person's admission. `sp_joining` tells it from
 /// anything else.
 #[derive(Serialize, Deserialize, SerializedBytes, Clone, Debug)]
@@ -32,6 +58,9 @@ pub struct Joining {
     pub pass: Option<Pass>,
     #[serde(default)]
     pub admission: Option<Vec<u8>>,
+    /// The person's letterbox, for the device to make known where it joins.
+    #[serde(default)]
+    pub letterbox: Option<Letterbox>,
 }
 
 /// The bytes a step signs. Raw, so an app can sign them without a conductor.
