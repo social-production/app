@@ -69,4 +69,16 @@ export const linksCommons: Record<string, Entry> = {
     'يصوّت الآن أعضاء {title} والمجموعة التي تحتفظ به. ستجده في «ما يخصني».',
   'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
     'أقبل إقرار الاستعارة: أستخدمه على مسؤوليتي وأعتني به وأبلّغ عن أي ضرر.',
+  'Share this fund': 'مشاركة هذا الصندوق',
+  'The fund goes under your words, with its bar and a Donate button.':
+    'يظهر الصندوق أسفل كلماتك، مع شريطه وزر للتبرع.',
+  'Thank you!': 'شكرًا لك!',
+  'Your {amount} shows on the bar once {body} confirms it.':
+    'ستظهر مساهمتك {amount} على الشريط بعد أن تؤكدها {body}.',
+  'Your post is up': 'نُشر منشورك',
+  'People can donate straight from it.': 'يمكن للناس التبرع منه مباشرة.',
+  'See your post': 'عرض منشورك',
+  'I gave {amount} to {title}. Can you chip in too?':
+    'تبرعتُ بمبلغ {amount} لـ{title}. هل تساهم أيضًا؟',
+  'I’ve paid': 'لقد دفعت',
 };

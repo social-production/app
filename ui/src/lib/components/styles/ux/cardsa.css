@@ -101,11 +101,12 @@
 /* The card a post quotes, or a comment was written on, sits close to the actions under it:
    the action buttons' own padding already gives the gap (owner, 1 Dec). */
 .shell .comment-activity-card .comment-quote,
-.shell .personal-post-card .quoted-card .quoted-link {
+.shell .personal-post-card .quoted-card .quoted-link,
+.shell .personal-post-card .detail-facts.fund-box {
   margin-bottom: 0;
 }
 
 .shell .comment-activity-card .comment-quote + .comment-activity-acts,
-.shell .personal-post-card .post-main:has(.quoted-card) > .feed-actions {
+.shell .personal-post-card .post-main:has(.quoted-card, .fund-box) > .feed-actions {
   margin-top: -4px;
 }

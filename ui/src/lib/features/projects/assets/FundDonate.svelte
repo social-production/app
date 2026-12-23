@@ -2,7 +2,7 @@
   import DonateSheet from '#lib/components/assets/DonateSheet.svelte';
   import type { FundItem } from '#lib/domain/assets.ts';
   import type { HoldingBody } from '#lib/domain/holding.ts';
-  import { donorMe, shareDonation } from '#lib/services/donate.ts';
+  import { donorMe, shareFund } from '#lib/services/donate.ts';
   import { getHoldingBody, openPayment } from '#lib/services/holding.ts';
 
   /** The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post. */
@@ -39,6 +39,6 @@
   space={title}
   {me}
   onOpen={openPayment}
-  onShare={(text, f) => shareDonation(text, f, space)}
+  onShare={(text, f) => shareFund(text, f, space)}
   {onClose}
 />

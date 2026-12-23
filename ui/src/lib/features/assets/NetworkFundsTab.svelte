@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { donorMe, shareDonation } from '#lib/services/donate.ts';
+  import { donorMe, shareFund } from '#lib/services/donate.ts';
   import { openPayment } from '#lib/services/holding.ts';
   import { t } from '#lib/i18n/index.ts';
   import CommonsHowSheet from '#lib/components/assets/CommonsHowSheet.svelte';
@@ -48,7 +48,7 @@
   space={donating?.managerTitle ?? ''}
   {me}
   onOpen={openPayment}
-  onShare={(text, f) => shareDonation(text, f, donating?.manager ?? '')}
+  onShare={(text, f) => shareFund(text, f, donating?.manager ?? '')}
   onClose={() => (donating = null)}
 />
 {#if how}<CommonsHowSheet about="funds" onClose={() => (how = false)} />{/if}
