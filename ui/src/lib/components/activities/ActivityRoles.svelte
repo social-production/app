@@ -2,6 +2,8 @@
   import { t } from '#lib/i18n/index.ts';
   import { roleButton, roleLine, type Activity } from '#lib/domain/activities.ts';
 
+  import SafetyJoinSheet from './SafetyJoinSheet.svelte';
+
   /** An opened activity's roles (Feed Headers and Activity Phase §3): one row each with who is
    * in, a Join or Leave pill (or Full), and Suggest to put someone forward. */
   interface Props {
@@ -12,7 +14,7 @@
     /** web's historyMode: who held each role, without suggestions. */
     past?: boolean;
     canSuggest: boolean;
-    onCommit: (role: number | null) => void;
+    onCommit: (role: number | null, ticked?: boolean) => void;
     onSuggest: (role: number, agent: string) => void;
     onDecline: (suggestion: string) => void;
     searchPeople: (q: string) => Promise<{ agent: string; name: string }[]>;
@@ -26,6 +28,20 @@
   let timer: ReturnType<typeof setTimeout> | undefined;
 
   const nameOf = (agent: string): string => p.names[agent] ?? t('Unnamed');
+
+  /** The role waiting for the safety steps' tick (ADR 0170). */
+  let asking = $state<number | null>(null);
+
+  function join(role: number | null): void {
+    if (role !== null && p.activity.safety) asking = role;
+    else p.onCommit(role);
+  }
+
+  function ticked(): void {
+    const role = asking;
+    asking = null;
+    if (role !== null) p.onCommit(role, true);
+  }
 
   function search(value: string): void {
     query = value;
@@ -107,10 +123,14 @@
             class:selected={mine}
             aria-pressed={mine}
             type="button"
-            onclick={() => p.onCommit(mine ? null : role.index)}>{t(label)}</button
+            onclick={() => join(mine ? null : role.index)}>{t(label)}</button
           >
         {/if}
       </div>
     {/each}
   </div>
 </section>
+
+{#if asking !== null && p.activity.safety}
+  <SafetyJoinSheet safety={p.activity.safety} onJoin={ticked} onClose={() => (asking = null)} />
+{/if}

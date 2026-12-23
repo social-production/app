@@ -3,7 +3,7 @@
 manifest_version: "0"
 name: sp_directory
 integrity:
-  network_seed: ~
+  network_seed: launch-3
   # Part of the DNA hash: changing anything here starts a new network.
   properties:
     kind: directory

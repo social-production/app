@@ -3,9 +3,11 @@
 use std::collections::BTreeMap;
 
 use hdk::prelude::*;
-use project_integrity::{LinkTypes, RoleSuggestion, SuggestionDecline, UnitEntryTypes};
+use project_integrity::{EntryTypes, LinkTypes, RoleSuggestion, SuggestionDecline, UnitEntryTypes};
 
+use crate::calls;
 use crate::reads::{self, Found};
+use crate::write::guest;
 
 #[derive(Serialize, Deserialize, Debug)]
 pub struct SuggestionView {
@@ -76,4 +78,64 @@ pub fn suggestions(
         })
         .collect();
     Ok((standing, declined))
+}
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct SuggestInput {
+    pub activity: ActionHash,
+    pub role: u8,
+    pub person: AgentPubKey,
+}
+
+pub fn suggest(input: SuggestInput) -> ExternResult<ActionHash> {
+    let membership =
+        calls::my_membership()?.ok_or_else(|| guest("Only project members can suggest a role"))?;
+    if input.person == agent_info()?.agent_initial_pubkey {
+        return Err(guest("Suggest someone else for this role"));
+    }
+    let found = crate::write::activity(&input.activity)?;
+    if usize::from(input.role) >= found.entry.roles.len() {
+        return Err(guest("Role not found"));
+    }
+    suggest_as(&input.activity, input.role, input.person, membership)
+}
+
+pub fn suggest_as(
+    activity: &ActionHash,
+    role: u8,
+    person: AgentPubKey,
+    membership: ActionHash,
+) -> ExternResult<ActionHash> {
+    let hash = create_entry(EntryTypes::RoleSuggestion(RoleSuggestion {
+        activity: activity.clone(),
+        role,
+        person,
+        membership,
+    }))?;
+    create_link(
+        activity.clone(),
+        hash.clone(),
+        LinkTypes::ActivityToSuggestions,
+        (),
+    )?;
+    Ok(hash)
+}
+
+/// The suggested person turns the suggestion down.
+pub fn decline(suggestion: ActionHash) -> ExternResult<ActionHash> {
+    let found = reads::found::<RoleSuggestion>(suggestion.clone())?
+        .ok_or_else(|| guest("This suggestion hasn't reached your node yet."))?;
+    if found.entry.person != agent_info()?.agent_initial_pubkey {
+        return Err(guest("Only the suggested user can decline"));
+    }
+    let hash = create_entry(EntryTypes::SuggestionDecline(SuggestionDecline {
+        suggestion,
+    }))?;
+    create_link(
+        found.entry.activity,
+        hash.clone(),
+        LinkTypes::ActivityToSuggestions,
+        (),
+    )?;
+    Ok(hash)
 }

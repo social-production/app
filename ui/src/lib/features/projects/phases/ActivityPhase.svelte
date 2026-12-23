@@ -145,9 +145,10 @@
   }
 
   // A non-member who taps Join on a role is asked to join the project first (JoinFirst).
-  function commit(activity: string, role: number | null): Promise<void> {
-    if (role === null || !me || !project || project.amMember) return state.commit(activity, role);
-    state.joinFirst = { activity, role };
+  function commit(activity: string, role: number | null, ticked = false): Promise<void> {
+    if (role === null || !me || !project || project.amMember)
+      return state.commit(activity, role, ticked);
+    state.joinFirst = { activity, role, ticked };
     return Promise.resolve();
   }
 </script>

@@ -11,6 +11,7 @@ import {
   type PlaceQuickPick,
   type PlaceValue,
 } from './places.ts';
+import { safetyReady, type Safety } from './safety.ts';
 import { wall, wallMicros } from './zone.ts';
 import type { PlanView } from './plans.ts';
 
@@ -35,6 +36,8 @@ export interface ActivityForm {
   roles: RoleDraft[];
   planStage: string | null;
   note: string;
+  /** What people must have to join (ADR 0170); null when nothing. */
+  safety: Safety | null;
 }
 
 /** The four steps (Activity creation mockup, owner 2026-11-25): what and when, where (and
@@ -66,6 +69,7 @@ export function newActivityForm(place = ''): ActivityForm {
     roles: [{ ...emptyRole(), label: t('Players') }],
     planStage: null,
     note: '',
+    safety: null,
   };
 }
 
@@ -157,7 +161,7 @@ export function stepReady(type: ActivityStepType, form: ActivityForm, hasStages 
     case 'where':
       return (form.online || !!form.place.trim()) && (!hasStages || !!form.planStage);
     case 'who':
-      return namedRoles(form.roles).length > 0;
+      return namedRoles(form.roles).length > 0 && (!form.safety || safetyReady(form.safety));
     case 'review':
       return true;
   }

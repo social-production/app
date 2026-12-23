@@ -5,6 +5,7 @@
 
 pub mod availability;
 mod fill;
+pub mod safety;
 
 pub use fill::{fill, Taken};
 

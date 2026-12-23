@@ -1,4 +1,5 @@
 import type { Activity } from '#lib/domain/activities.ts';
+import type { Safety } from '#lib/domain/safety.ts';
 import type { Place } from '#lib/domain/places.ts';
 import {
   callCell,
@@ -61,6 +62,7 @@ interface ActivityWire {
     requester_can_set?: boolean;
   };
   booking?: { request: ActionHash; requester: AgentPubKey } | null;
+  safety?: Safety | null;
 }
 
 export interface NewActivityRole {
@@ -88,6 +90,7 @@ export interface NewActivity {
   roles: NewActivityRole[];
   /** The collective service request this activity plans (ADR 0089). */
   booking?: { request: string; requester: string } | null;
+  safety?: Safety | null;
 }
 
 const activities = async <T>(project: ProjectRef, fn: string, payload?: unknown): Promise<T> =>
@@ -134,6 +137,7 @@ function toActivity(w: ActivityWire): Activity {
     booking: w.booking
       ? { request: hashToString(w.booking.request), requester: hashToString(w.booking.requester) }
       : null,
+    safety: w.safety ?? null,
   };
 }
 
@@ -168,6 +172,7 @@ export async function createActivity(project: ProjectRef, a: NewActivity): Promi
     booking: a.booking
       ? { request: stringToHash(a.booking.request), requester: stringToHash(a.booking.requester) }
       : null,
+    safety: a.safety ?? null,
   });
   return hashToString(id);
 }
@@ -177,11 +182,17 @@ export async function setCommitment(
   project: ProjectRef,
   activity: string,
   role: number | null,
+  /** You ticked its safety steps (ADR 0170). */
+  ticked = false,
 ): Promise<void> {
   if (role === null) {
     await activities<null>(project, 'leave_role', stringToHash(activity));
   } else {
-    await activities<ActionHash>(project, 'take_role', { activity: stringToHash(activity), role });
+    await activities<ActionHash>(project, 'take_role', {
+      activity: stringToHash(activity),
+      role,
+      ticked,
+    });
   }
 }
 
