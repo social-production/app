@@ -182,7 +182,10 @@ try {
   log('other nodes hold the whole account; signed out');
   // Log-in asks the seed whether it knows the account (ADR 0128): its people index fills later.
   if (!(await waitForSeed(name, 300_000))) throw new Error(`the seed node never listed ${name}`);
-  await goto('/onboarding');
+  // Signing out reloads the page, which then goes to the log-in page itself: going there too
+  // could reload it again after the tab below was chosen (seen locally, 23 Dec 2026).
+  await until('the log-in page', `return location.pathname === '/onboarding'
+    && [...document.querySelectorAll('[role=tab]')].some((t) => t.innerText.trim() === 'Log in')`);
   await click('Log in');
   await fill('Recovery phrase', words.join(' '));
   await click('Log in', 'button[type=submit]');
