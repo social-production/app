@@ -19,6 +19,7 @@ const DIRECTORY: &[(&str, &[&str])] = &[
         &[
             "get_profile",
             "get_standing",
+            "get_people",
             "get_bot_review",
             "get_listing",
             "find_listing",
@@ -225,6 +226,7 @@ mod tests {
         assert!(allowed(PROJECT, "activities", "list_activities"));
         assert!(!allowed(PROJECT, "activities", "take_role"));
         assert!(allowed(DIRECTORY, "identity", "get_profile"));
+        assert!(allowed(DIRECTORY, "identity", "get_people"));
         assert!(allowed(DIRECTORY, "identity", "comments_of"));
         assert!(allowed(DIRECTORY, "identity", "get_board"));
         assert!(allowed(DIRECTORY, "identity", "privacy_of"));

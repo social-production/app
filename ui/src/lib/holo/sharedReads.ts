@@ -20,9 +20,8 @@ const KEEP_MS: Record<string, number> = {
   read_at: 0,
   // Read with the project page: as a stranger here it would forget the page's other reads.
   funds: 0,
-  // Asked by every part of the shell as a page loads: five and nine times at once.
+  // Asked by every part of the shell as a page loads: five times at once.
   my_spaces: 0,
-  my_agent: 600_000,
 };
 
 /** Reads that change nothing, so they leave the kept answers alone. */

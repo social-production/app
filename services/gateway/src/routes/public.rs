@@ -4,15 +4,15 @@
 use axum::extract::State;
 use axum::http::{header, HeaderMap, StatusCode};
 use axum::response::{IntoResponse, Response};
-use axum::Json;
 
+use super::plain_json::PlainJson;
 use super::{client_ip, ApiError, AppState};
 use crate::node::{PublicRead, Refused};
 
 pub async fn read(
     State(state): State<AppState>,
     headers: HeaderMap,
-    Json(read): Json<PublicRead>,
+    PlainJson(read): PlainJson<PublicRead>,
 ) -> Result<Response, ApiError> {
     if !state.read_limit.allow(&client_ip(&headers)) {
         return Err(ApiError(

@@ -2214,6 +2214,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Sign in on this device with fingerprint, face or screen lock. Your 24 words always work too. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
 | Sign in on {device}? | `{device}` | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
 | Sign in to comment. |  | ar bn es fr hi id pt ru zh | components/discussion/CommentComposer.svelte |
+| Sign in to continue. |  | ar bn es fr hi id pt ru zh | holo/connection.ts |
 | Sign in to create |  | ar bn es fr hi id pt ru zh | components/shell/CreateFab.svelte, components/shell/SignInToCreate.svelte |
 | Sign in to join {handle}. | `{handle}` | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeState.svelte.ts, features/shell/ScopeDiscoverSheet.svelte |
 | Sign in to reply. |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionPanel.svelte |

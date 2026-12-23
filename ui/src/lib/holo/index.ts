@@ -114,3 +114,4 @@ export {
   type AgentPubKey,
   type CellId,
 } from '@holochain/client';
+export { rememberedAccount } from './earlySocket.ts';
