@@ -8,7 +8,7 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (23 Dec 2026, ~8:20 pm Melbourne, cloud session): the approved screens
+## START HERE. Update (23 Dec 2026, ~10:30 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
 | Item | Where | State |
@@ -24,7 +24,7 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 | Links on the map and the commons pages, tidied (ADR 0172, 0154) | #596, UI only | Merged 3:40 pm; the drawing is `docs/mockups/links-and-commons.html` |
 | Borrow from an item, shared funds, one fund row, clear map top (ADR 0174) | #598, UI and gateway, no reset | Merged 6:18 pm, live ~6:34 pm. Checked signed out on live: feed, details, map, item sheet, Donate opens |
 | Share a fund without donating, with confirmations (ADR 0158 amended) | #600, UI only | Merged 7:58 pm, live ~8:15 pm. `borrow.mjs` passes its sharing part on a local seed; the live Donate popup checked signed out |
-| Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
+| Safety ticks (ADR 0170) | in `claude/many-devices-plan`; translations on `claude/safety-now` | The owner wants them live now, not at launch (23 Dec). They ship with that branch's reset (ADR 0175), a fresh start the owner agreed to. Draft #602 was closed so there is only one reset |
 | What you just made shows at once | #588 | Live since ~10:57 am |
 
 - **#588:** since #564 (21 Dec) a background read that overlapped a write was kept for 10 s, so the page's own refresh missed what you just made until a reload. `activities.mjs` now passes the steps that failed on it, but **its last step ("Past sessions") is unverified**: once it wasn't found within 30 s while the machine was compiling, then a rerun stopped at log-in (the #592 bug).
@@ -46,6 +46,11 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **Checked for #598:** `borrow.mjs` on a local seed, every step, over several runs (not one unbroken run of the final file). **Not checked:** whether fund posts shared before the update were repaired on live, a real phone.
 - **Slips:** one local test run was built against the live gateway, so it tried to log in there with two dev founders' words; it failed and made nothing. `vite preview` serves `.svelte-kit/output`, not `ui/build`: rebuild to switch gateways, and check which one the page names first.
 - **Two sessions merge to main:** "Continue the lag fix" made #597 and #599; its notes for several devices per account are on `claude/many-devices-plan`. It hadn't answered messages by 8:15 pm. Both sessions had taken ADR 0173; the next free number is 0175.
+- **Must fix before the first reset that keeps people's data** (rehearsed 23 Dec: main's build on a kept data dir, then `claude/safety-now` on the same data). Accounts and projects moved only in part, private chats not at all:
+  1. `migrating.rs` `unfinished_old_apps` takes a disabled old app as finished, but sleeping accounts are disabled too, so they would be skipped (live: 24 apps, 2 enabled). Mark moved apps separately and wake each one.
+  2. `sleep_idle` puts new apps to sleep while they are being moved (`CellNotRunning`, records refused). Pause it during the move.
+  3. A clone keeps its own `network_seed`, so when a DNA's integrity code hasn't changed its clones have the same hash in both versions: `DuplicateCellId`. Changing the seed in `dna.yaml` isn't enough; the integrity wasm must change.
+- **Failed builds looked into (23 Dec):** the cancelled `ios` and `macos` jobs got no machine from GitHub within 15 minutes; not our code. The nightly's `scope_pictures` voted before the proposal had arrived; it now waits for it. The nightly of 21 Dec lost shard 7 without a log.
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
 
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)
