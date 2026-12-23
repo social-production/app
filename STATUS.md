@@ -8,7 +8,7 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
+## START HERE. Update (23 Dec 2026, ~10:30 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
 | Item | Where | State |
@@ -21,7 +21,10 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 | Log-in fails if the sleep check runs at the same moment | #592 | Green, owner approved, merged 1:21 pm. Logging in just before the sleep check, on a local seed: 3 of 3 failed (500) without the fix, 0 of 3 with it |
 | A project's fund shows with its other details | #593, UI only | Green, merged 1:22 pm. Signed out against live data: 0 ms after the rest, was about 300 ms |
 | The calendar slides; its rows line up | #594, UI only | Green, merged 1:22 pm. Touch simulated in Chromium; not tried on a phone |
-| Safety ticks (ADR 0170) | branch `claude/safety-ticks`, **no PR on purpose** | Built. **Never merge before the launch reset:** it changes the project DNA's hash (`happ/dna-hashes.txt` on the branch) |
+| Links on the map and the commons pages, tidied (ADR 0172, 0154) | #596, UI only | Merged 3:40 pm; the drawing is `docs/mockups/links-and-commons.html` |
+| Borrow from an item, shared funds, one fund row, clear map top (ADR 0174) | #598, UI and gateway, no reset | Merged 6:18 pm, live ~6:34 pm. Checked signed out on live: feed, details, map, item sheet, Donate opens |
+| Share a fund without donating, with confirmations (ADR 0158 amended) | #600, UI only | Merged 7:58 pm, live ~8:15 pm. `borrow.mjs` passes its sharing part on a local seed; the live Donate popup checked signed out |
+| Safety ticks (ADR 0170) | in `claude/many-devices-plan`; translations on `claude/safety-now` | The owner wants them live now, not at launch (23 Dec). They ship with that branch's reset (ADR 0175), a fresh start the owner agreed to. Draft #602 was closed so there is only one reset |
 | What you just made shows at once | #588 | Live since ~10:57 am |
 
 - **#588:** since #564 (21 Dec) a background read that overlapped a write was kept for 10 s, so the page's own refresh missed what you just made until a reload. `activities.mjs` now passes the steps that failed on it, but **its last step ("Past sessions") is unverified**: once it wasn't found within 30 s while the machine was compiling, then a rerun stopped at log-in (the #592 bug).
@@ -32,8 +35,22 @@ Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 - **Traps:** a cloud clone is shallow and Nix refuses it (`git fetch --unshallow origin main`). Cargo's downloads stalled until `CARGO_HTTP_MULTIPLEXING=false`. In Svelte, `{@const x = state}` is live: clearing the state inside a handler clears `x` too.
 - **Not looked into:** `desktop` failed on main after #581, #583 and #582. On #581 it was the Linux smoke: the seed never listed the new account, while the seed was restarting. `platforms` failed after #585. Tonight's nightly scenarios hadn't started by 5:50 am.
 - **Owner decided (23 Dec):** people must tick the safety steps to join (as built).
-- **Railway skipped a deploy (23 Dec):** #592, #593 and #594 merged at 1:21–1:22 pm and passed CI, but no deployment had started by 1:46 pm. This notes merge should make it build the latest main. If a deploy is missing again: Railway, Cmd/Ctrl+K, "Deploy latest commit" (owner only).
-- **Next, asked by the owner (23 Dec):** tidy how people use the links on the map and the commons pages. Drawings first.
+- **Railway skipped a deploy (23 Dec):** none started for #592, #593 and #594, merged within 20 s of each other. The next merge (#595, notes only) made it build them. After a merge, check that a new row shows in `gh api repos/social-production/app/deployments`.
+- **#596, asked by the owner:** any tapped pin opens its own card, also over another place's links; the small map's card takes the search bar's place; lists in words instead of number tables; three kinds (Tools, Supplies, Spaces); Mine redrawn, without its lock. **Commons are never called "things"** on labels (owner).
+- **New rule (owner):** `strings.mjs --check`, so CI, fails when any language lacks a text. Translate in the same PR.
+- **Two older bugs fixed in #596:** Propose a link couldn't find a project in its proposal phase (since 18 Dec); your own vote never showed on a holding body's page (since 19 Dec).
+- **Checked for #596:** `links.mjs` and `demo-assets.mjs` pass to their ends on a local seed; both had stale names, now corrected. **Not checked:** a full hand-over in the new design, a real phone. `demo-assets.mjs` needs the outside place search, which timed out once.
+- **Trap:** the UI's `entry/start.*.js` name doesn't change between builds; to see a new deploy use the page's `last-modified`.
+- **#598, asked by the owner:** tap an item to Borrow, for yourself or a project; `FundRow` draws a fund the same in feed cards, posts and Details (owner picked option B); the map's two round buttons are one size and stacked, My location at the bottom.
+- **Older bug fixed in #598:** with more than one open vote, a phone's vote sheet pushed No and Yes out of sight behind Next.
+- **Checked for #598:** `borrow.mjs` on a local seed, every step, over several runs (not one unbroken run of the final file). **Not checked:** whether fund posts shared before the update were repaired on live, a real phone.
+- **Slips:** one local test run was built against the live gateway, so it tried to log in there with two dev founders' words; it failed and made nothing. `vite preview` serves `.svelte-kit/output`, not `ui/build`: rebuild to switch gateways, and check which one the page names first.
+- **Two sessions merge to main:** "Continue the lag fix" made #597 and #599; its notes for several devices per account are on `claude/many-devices-plan`. It hadn't answered messages by 8:15 pm. Both sessions had taken ADR 0173; the next free number is 0175.
+- **Must fix before the first reset that keeps people's data** (rehearsed 23 Dec: main's build on a kept data dir, then `claude/safety-now` on the same data). Accounts and projects moved only in part, private chats not at all:
+  1. `migrating.rs` `unfinished_old_apps` takes a disabled old app as finished, but sleeping accounts are disabled too, so they would be skipped (live: 24 apps, 2 enabled). Mark moved apps separately and wake each one.
+  2. `sleep_idle` puts new apps to sleep while they are being moved (`CellNotRunning`, records refused). Pause it during the move.
+  3. A clone keeps its own `network_seed`, so when a DNA's integrity code hasn't changed its clones have the same hash in both versions: `DuplicateCellId`. Changing the seed in `dna.yaml` isn't enough; the integrity wasm must change.
+- **Failed builds looked into (23 Dec):** the cancelled `ios` and `macos` jobs got no machine from GitHub within 15 minutes; not our code. The nightly's `scope_pictures` voted before the proposal had arrived; it now waits for it. The nightly of 21 Dec lost shard 7 without a log.
 - **Next:** the save-a-copy offer at sign-out has a marked place in `stores/leaving.svelte.ts` (#585).
 
 ## Update (23 Dec 2026, ~10 am Melbourne, cloud session): the app in ten languages (PRs #580 and #589, no reset)

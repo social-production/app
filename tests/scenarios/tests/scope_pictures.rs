@@ -144,7 +144,10 @@ async fn vote(net: &Net, i: usize, proposal: &ActionHash) -> Result<ActionHash, 
 async fn vote_once_seen(net: &Net, i: usize, proposal: &ActionHash) -> Result<ActionHash, String> {
     for _ in 0..10 {
         match vote(net, i, proposal).await {
-            Err(e) if e.contains("hasn't reached your node") => net.settle().await,
+            // Either the coordinator says so, or validation can't fetch the proposal yet.
+            Err(e) if e.contains("hasn't reached your node") || e.contains("DepMissingFromDht") => {
+                net.settle().await;
+            }
             done => return done,
         }
     }
