@@ -28,6 +28,12 @@ Ships before launch, with its own reset of the test network, so everything can b
   since every DNA includes it.
 - Votes are final and the first one counts, so two devices voting at once keep the earlier vote.
 - Passes sign raw bytes (`pass_proof::signed_bytes`), so an app can sign without a conductor.
+- **Careful:** three chain limits (steady activity, vouches, the hourly activity link) skipped
+  their check when a record's author wasn't the writing key, meaning "carried over" (ADR 0146). A pass
+  makes those differ too, so `Origin.carried` now says it outright. Never compare an origin's
+  author with `action.author()` to detect a carried record.
+- The weekly active count decides who a vote counts against, so `Active` links cite the pass from
+  the first version on; otherwise a person's votes close without them.
 
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two

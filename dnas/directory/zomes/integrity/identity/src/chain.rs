@@ -61,7 +61,7 @@ pub(crate) fn earlier_creates(
     window_us: i64,
     origin: &migrate_proof::Origin,
 ) -> ExternResult<Vec<i64>> {
-    if &origin.author != action.author() {
+    if origin.carried {
         return Ok(Vec::new());
     }
     let at = origin.time;

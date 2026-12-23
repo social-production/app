@@ -24,9 +24,9 @@ pub fn record() -> ExternResult<bool> {
     if wrote_since(now - RECORD_GAP_US)? {
         return Ok(false);
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let path = active_path(day_of(now)).path_entry_hash()?;
-    create_link(path, me, LinkTypes::Active, ())?;
+    create_link(path, me, LinkTypes::Active, acting::tag([])?)?;
     Ok(true)
 }
 

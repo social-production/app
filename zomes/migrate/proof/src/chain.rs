@@ -30,7 +30,7 @@ pub fn activity_times(activity: &[AgentActivity]) -> ExternResult<Vec<(Action, T
         let at = if after_proof {
             let origin = record_origin(&must_get_valid_record(signed.as_hash().clone())?)?;
             // A carried copy is someone else's record (ADR 0146): not this chain's own.
-            if origin.author != *action.author() {
+            if origin.carried {
                 after_proof = false;
                 continue;
             }
@@ -66,6 +66,7 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
     let own = Origin {
         author: action.author().clone(),
         time: action.timestamp(),
+        carried: false,
     };
     let Some(header) = Header::of(action) else {
         return Ok(own);

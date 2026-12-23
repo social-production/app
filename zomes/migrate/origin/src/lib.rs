@@ -129,6 +129,7 @@ pub fn origin(record: &Record) -> Origin {
     migrate_proof::record_origin_by(record, FIND).unwrap_or_else(|_| Origin {
         author: record.action().author().clone(),
         time: record.action().timestamp(),
+        carried: false,
     })
 }
 
@@ -139,6 +140,7 @@ pub fn action(action: &Action) -> Origin {
     migrate_proof::action_origin_by(action, FIND).unwrap_or_else(|_| Origin {
         author: action.author().clone(),
         time: action.timestamp(),
+        carried: false,
     })
 }
 

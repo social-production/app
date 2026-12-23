@@ -99,6 +99,9 @@ impl<'a> Header<'a> {
 pub struct Origin {
     pub author: AgentPubKey,
     pub time: Timestamp,
+    /// A copy someone else carried here (ADR 0146), held to chain limits where it was written.
+    /// Another key alone doesn't mean that: a device with a pass writes as its person.
+    pub carried: bool,
 }
 
 /// The original's author and time if the record carries a fitting proof, else its own.
@@ -177,6 +180,7 @@ pub fn origin_by(
     let own = Origin {
         author: header.author.clone(),
         time: header.timestamp,
+        carried: false,
     };
     let Some(prev) = header.prev_action else {
         return Ok(own);
@@ -186,6 +190,7 @@ pub fn origin_by(
             return Ok(Origin {
                 author: proof.action.author().clone(),
                 time: proof.action.timestamp(),
+                carried: proof.action.author() != header.author,
             });
         }
         Some(Before::Acting(pass)) => Some(pass),
@@ -229,6 +234,7 @@ pub fn record_origin_by(record: &Record, find: Lookup<'_>) -> ExternResult<Origi
         return Ok(Origin {
             author: action.author().clone(),
             time: action.timestamp(),
+            carried: false,
         });
     };
     let bytes = match record.entry().as_option() {
