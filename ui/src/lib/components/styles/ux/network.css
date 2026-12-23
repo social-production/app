@@ -236,17 +236,3 @@
   background: color-mix(in srgb, var(--warning, #b7791f) 14%, transparent);
   color: var(--ink, inherit);
 }
-
-/* This device's version line and, when a newer version is published, its update button
-   (LAUNCH.md §4). */
-.shell .net-update {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.shell .net-update .net-save {
-  margin-top: 0;
-}

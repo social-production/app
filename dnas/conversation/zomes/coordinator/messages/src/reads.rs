@@ -4,11 +4,12 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use hdk::prelude::*;
 use messages_integrity::{is_type, Edit, LinkTypes, Message, UnitEntryTypes};
-use sp_core::chat::PAGE_MAX;
 
 use crate::entries::all;
 use crate::people::Chat;
-use crate::{anchor, calls, own, pins, MessageView, ReplyRef, MESSAGES};
+use crate::{
+    anchor, calls, own, pins, Before, MessageView, OlderInput, OlderPage, ReplyRef, MESSAGES,
+};
 
 /// One record: the local copy first (messages never change once written), then the network.
 pub fn record(hash: &ActionHash) -> ExternResult<Option<Record>> {
@@ -53,11 +54,26 @@ pub fn decode(record: &Record) -> ExternResult<Option<Message>> {
         .map_err(|e| wasm_error!(e))
 }
 
-/// The newest `PAGE_MAX` messages, oldest first, with edits applied, pins marked, a system
-/// row for each leave (web's "… left the group.") and a row for each call (ADR 0051). Deleted
-/// ones are gone with their link; messages written while their author was out of the chat
-/// don't count (ADR 0045).
-pub fn list(chat: &Chat) -> ExternResult<Vec<MessageView>> {
+type Place = sp_paging::Place<ActionHash>;
+
+/// A stretch of messages, and the rows that belong between them.
+struct Stretch {
+    found: Vec<(Place, (Record, Message))>,
+    next: Option<Place>,
+    missing: u32,
+}
+
+/// One page, oldest first, with edits applied, pins marked, a system row for each leave (web's
+/// "… left the group.") and a row for each call (ADR 0051). Deleted messages are gone with
+/// their link; those written while their author was out of the chat don't count (ADR 0045).
+pub fn page(chat: &Chat, input: &OlderInput) -> ExternResult<OlderPage> {
+    let count = sp_paging::size(input.limit);
+    let before = input
+        .before
+        .as_ref()
+        .map(|b| (b.at.as_micros(), b.id.clone()));
+    let deleted = own::deleted()?;
+    let stretch = stretch(before.as_ref(), &deleted, count)?;
     let edits: BTreeMap<ActionHash, String> =
         all::<Edit>(UnitEntryTypes::Edit, LinkTypes::Edits, MESSAGES)?
             .into_iter()
@@ -65,24 +81,57 @@ pub fn list(chat: &Chat) -> ExternResult<Vec<MessageView>> {
             .collect();
     let pinned = pins::pinned(chat)?;
     let mut messages = Vec::new();
-    for (r, mut m) in page()? {
+    for ((_, id), (r, mut m)) in stretch.found {
         if !chat
             .roster
             .in_at(&migrate_origin::author(&r), migrate_origin::time(&r))
         {
             continue;
         }
-        if let Some(body) = edits.get(r.action_address()) {
+        if let Some(body) = edits.get(&id) {
             m.body.clone_from(body);
         }
         messages.push((r, m));
     }
-    let mut views = with_quotes(messages, &own::deleted()?)?;
+    let mut views = with_quotes(messages, &deleted)?;
     for v in &mut views {
         v.edited = edits.contains_key(&v.id);
         v.pinned = pinned.contains_key(&v.id);
     }
-    views.extend(chat.leaves.iter().map(|f| MessageView {
+    // Leaves and calls go in the page whose stretch of time they fall in.
+    let rows = leaves(chat).chain(calls::rows(chat)?).filter(|v| {
+        let place = (v.created_at.as_micros(), v.id.clone());
+        before.as_ref().is_none_or(|b| place < *b)
+            && stretch.next.as_ref().is_none_or(|n| place >= *n)
+    });
+    views.extend(rows);
+    views.sort_by(|a, b| (a.created_at, &a.id).cmp(&(b.created_at, &b.id)));
+    let mut next = stretch.next;
+    // The rows count too; what no longer fits opens the next page.
+    let extra = views.len().saturating_sub(count);
+    if extra > 0 {
+        views.drain(..extra);
+        next = views
+            .first()
+            .map(|v| (v.created_at.as_micros(), v.id.clone()));
+    }
+    Ok(OlderPage {
+        messages: views,
+        next: next.map(|(at, id)| Before {
+            at: Timestamp::from_micros(at),
+            id,
+        }),
+        missing: stretch.missing,
+    })
+}
+
+/// The newest page.
+pub fn list(chat: &Chat) -> ExternResult<Vec<MessageView>> {
+    Ok(page(chat, &OlderInput::default())?.messages)
+}
+
+fn leaves(chat: &Chat) -> impl Iterator<Item = MessageView> + '_ {
+    chat.leaves.iter().map(|f| MessageView {
         id: f.hash.clone(),
         author: f.author.clone(),
         body: String::new(),
@@ -93,55 +142,56 @@ pub fn list(chat: &Chat) -> ExternResult<Vec<MessageView>> {
         pinned: false,
         attachments: Vec::new(),
         call: None,
-    }));
-    views.extend(calls::rows(chat)?);
-    views.sort_by_key(|v| v.created_at);
-    let excess = views.len().saturating_sub(PAGE_MAX);
-    views.drain(..excess);
-    Ok(views)
+    })
 }
 
-/// The newest `PAGE_MAX` message records, oldest first.
-fn page() -> ExternResult<Vec<(Record, Message)>> {
-    let deleted = own::deleted()?;
-    let mut found: BTreeMap<ActionHash, Record> = own::messages()?
+/// The `count` newest messages before `before`, the caller's own among them even before the
+/// network lists them.
+fn stretch(
+    before: Option<&Place>,
+    deleted: &BTreeSet<ActionHash>,
+    count: usize,
+) -> ExternResult<Stretch> {
+    let own: BTreeMap<ActionHash, Record> = own::messages()?
         .into_iter()
         .filter(|r| !deleted.contains(r.action_address()))
         .map(|r| (r.action_address().clone(), r))
         .collect();
-
-    let mut links = migrate_origin::get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(anchor()?, LinkTypes::Messages)?,
         GetStrategy::default(),
     )?;
-    links.sort_by_key(|l| std::cmp::Reverse(l.timestamp));
-    let mut wanted = Vec::new();
-    let mut seen = BTreeSet::new();
-    for hash in links
+    let links: Vec<Place> = links
         .into_iter()
-        .filter_map(|l| l.target.into_action_hash())
-    {
-        if wanted.len() >= PAGE_MAX {
-            break;
+        .filter_map(|l| Some((l.timestamp.as_micros(), l.target.into_action_hash()?)))
+        .filter(|(_, h)| !deleted.contains(h) && !own.contains_key(h))
+        .collect::<BTreeSet<_>>()
+        .into_iter()
+        .collect();
+    let mut fetch = count;
+    loop {
+        let pick = sp_paging::pick(&links, before.map(|b| b.0), fetch);
+        let read = records(&pick.wanted)?;
+        let missing = read.iter().filter(|r| r.is_none()).count();
+        let mut found = Vec::new();
+        for r in read.into_iter().flatten().chain(own.values().cloned()) {
+            if let Some(m) = decode(&r)? {
+                let place = (
+                    migrate_origin::time(&r).as_micros(),
+                    r.action_address().clone(),
+                );
+                found.push((place, (r, m)));
+            }
         }
-        if !deleted.contains(&hash) && !found.contains_key(&hash) && seen.insert(hash.clone()) {
-            wanted.push(hash);
+        if let Some(page) = sp_paging::cut(found, before, pick.rest, count) {
+            return Ok(Stretch {
+                found: page.items,
+                next: page.next,
+                missing: u32::try_from(missing).unwrap_or(u32::MAX),
+            });
         }
+        fetch = fetch.saturating_mul(2);
     }
-    for r in records(&wanted)?.into_iter().flatten() {
-        found.insert(r.action_address().clone(), r);
-    }
-
-    let mut messages = Vec::new();
-    for r in found.into_values() {
-        if let Some(m) = decode(&r)? {
-            messages.push((r, m));
-        }
-    }
-    messages.sort_by_key(|(r, _)| migrate_origin::time(r));
-    let excess = messages.len().saturating_sub(PAGE_MAX);
-    messages.drain(..excess);
-    Ok(messages)
 }
 
 fn with_quotes(

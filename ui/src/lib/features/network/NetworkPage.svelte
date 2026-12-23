@@ -10,14 +10,16 @@
   import { connection } from '#lib/stores/connection.svelte.ts';
 
   import DeviceStorageCard from './DeviceStorageCard.svelte';
-  import NetworkServers from './NetworkServers.svelte';
+  import HelpTab from './HelpTab.svelte';
   import PushRelays from './PushRelays.svelte';
+  import StartSwitch from './StartSwitch.svelte';
 
   import '#lib/components/styles/settings.css';
+  import '#lib/components/styles/ux/helping.css';
 
   /**
    * More › Network (mockup B, owner 2026-12-02; ADR 0132): the network's health for everyone,
-   * and on a desktop two more tabs, This device (Storage) and Help (bootstrap and relay).
+   * and on a desktop two more tabs, This device and Help (ADR 0168).
    */
   type Tab = 'network' | 'device' | 'help';
   const native = inNativeApp();
@@ -76,8 +78,9 @@
       <SkeletonRows count={3} />
     {/if}
   {:else if tab === 'device'}
+    <StartSwitch />
     <DeviceStorageCard />
   {:else}
-    <NetworkServers />
+    <HelpTab onStorage={() => (tab = 'device')} />
   {/if}
 </section>

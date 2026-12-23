@@ -41,6 +41,22 @@ export interface ChatMessage {
   call?: CallLine | null;
 }
 
+/** A message's place in its chat, for asking what came before it (ADR 0171). */
+export interface ChatPlace {
+  /** Holochain micros. */
+  at: number;
+  id: string;
+}
+
+/** Older messages, oldest first. */
+export interface OlderMessages {
+  messages: ChatMessage[];
+  /** Ask for what comes before this next; null once the chat's first message is reached. */
+  next: ChatPlace | null;
+  /** Messages in this stretch that nobody online has right now. */
+  missing: number;
+}
+
 export type ChatKindOfLine = 'text' | 'system' | 'call';
 
 /** web's `callOutcome` and `callDurationSeconds`. */

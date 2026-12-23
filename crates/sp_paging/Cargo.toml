@@ -1,0 +1,11 @@
+[package]
+name = "sp_paging"
+description = "Pages of a chat, newest first, with nothing skipped or repeated between them (ADR 0171)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

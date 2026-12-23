@@ -34,7 +34,7 @@ function sentences(source, labels) {
     }
     if (
       !/^[A-Z{][\w'’]* ?[\w{'’,]+.* /.test(text) ||
-      /SELECT|INSERT|CREATE|UPDATE|DELETE|PRAGMA|\\0|^\{\w*[:.}]|answered \{|github\.com| key$/.test(
+      /SELECT|INSERT|CREATE|UPDATE|DELETE|PRAGMA|^HTTP\/|\\0|^\{\w*[:.}]|answered \{|github\.com| key$/.test(
         text,
       )
     )

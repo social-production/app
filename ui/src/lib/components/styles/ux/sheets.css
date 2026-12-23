@@ -240,6 +240,8 @@
   .overlay-root.setting-sheet.setting-sheet.setting-sheet,
   .overlay-root.feed-filter-sheet.feed-filter-sheet.feed-filter-sheet,
   .overlay-root.platform-board.platform-board.platform-board,
+  .overlay-root.save-copy.save-copy.save-copy,
+  .overlay-root.help-sheet.help-sheet.help-sheet,
   .overlay-root.donate-sheet.donate-sheet.donate-sheet {
     align-items: end;
     justify-items: stretch;
@@ -248,6 +250,8 @@
   .overlay-root.setting-sheet.setting-sheet .overlay-sheet.overlay-sheet,
   .overlay-root.feed-filter-sheet.feed-filter-sheet .overlay-sheet.overlay-sheet,
   .overlay-root.platform-board.platform-board .overlay-sheet.overlay-sheet,
+  .overlay-root.save-copy.save-copy .overlay-sheet.overlay-sheet,
+  .overlay-root.help-sheet.help-sheet .overlay-sheet.overlay-sheet,
   .overlay-root.donate-sheet.donate-sheet .overlay-sheet.overlay-sheet {
     align-self: end;
     height: auto;
@@ -259,6 +263,8 @@
   .overlay-root.setting-sheet.setting-sheet .overlay-header-copy,
   .overlay-root.feed-filter-sheet.feed-filter-sheet .overlay-header-copy,
   .overlay-root.platform-board.platform-board .overlay-header-copy,
+  .overlay-root.save-copy.save-copy .overlay-header-copy,
+  .overlay-root.help-sheet.help-sheet .overlay-header-copy,
   .overlay-root.donate-sheet.donate-sheet .overlay-header-copy {
     padding-top: 18px;
   }
@@ -266,6 +272,8 @@
   /* The Moderators sheets' dock floats clear of the screen's edge (owner, 2026-11-19: "that
      close button is still attached to bottom of screen"). */
   .overlay-root.platform-board.platform-board .overlay-footer.overlay-footer,
+  .overlay-root.save-copy.save-copy .overlay-footer.overlay-footer,
+  .overlay-root.help-sheet.help-sheet .overlay-footer.overlay-footer,
   .overlay-root.donate-sheet.donate-sheet .overlay-footer.overlay-footer {
     padding-bottom: calc(22px + var(--shell-safe-bottom, 0px));
   }

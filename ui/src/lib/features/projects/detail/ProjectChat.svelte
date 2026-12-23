@@ -7,6 +7,7 @@
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import { projectAttachmentBlob } from '#lib/services/attachments.ts';
   import { deleteMessage, listMessages, postMessage } from '#lib/services/chat.ts';
+  import { olderProjectMessages } from '#lib/services/olderMessages.ts';
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { getMessageModeration, reportMessage, voteOnReport } from '#lib/services/moderation.ts';
@@ -57,6 +58,7 @@
   const chat = new ChatState(
     {
       list: () => listMessages(projectId),
+      older: (before) => olderProjectMessages(projectId, before),
       post: async (body, replyTo, files) => {
         const id = await postMessage(projectId, body, replyTo, files);
         const answered = replyTo ? chat.messages.find((m) => m.id === replyTo)?.author : null;
@@ -156,6 +158,7 @@
     error={chat.error}
     onSend={(body, replyTo, files) => chat.send(body, replyTo, files)}
     fileUrl={chat.fileUrl}
+    history={chat.history}
     onDelete={(id) => chat.remove(id)}
     reports={{
       report: reports.report,

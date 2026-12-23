@@ -43,11 +43,8 @@ pub async fn serve(
     let relay =
         push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?;
     tracing::info!(platforms = ?relay.platforms(), "push relay");
-    tokio::spawn(node::relay_loop(
-        node.clone(),
-        config.happ_path.clone(),
-        Arc::new(relay),
-    ));
+    let relaying = node::relay_loop(node.clone(), config.happ_path.clone(), Arc::new(relay));
+    tokio::spawn(relaying);
     let state = routes::AppState {
         store,
         pusher,
@@ -64,6 +61,7 @@ pub async fn serve(
         signin_limit: Arc::new(auth::ratelimit::SignupLimit::new(200)),
         // A guest's project page polls its chat every few seconds: an hour is ~1,500 reads.
         read_limit: Arc::new(auth::ratelimit::SignupLimit::new(20_000)),
+        reach_limit: Arc::new(auth::ratelimit::SignupLimit::new(50)),
         links: Arc::new(auth::linkcodes::LinkCodes::default()),
         started: std::time::Instant::now(),
         geo: Arc::new(geo::Geo::new(geo::Settings::from_env())?),

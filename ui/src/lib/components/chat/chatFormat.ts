@@ -38,24 +38,6 @@ export function withReceipts(lines: ChatLine[], peerReadAt: number | null): Chat
   );
 }
 
-/** web's `callLineText`: "Voice call · 4:12", "Call declined", or "Missed call" to the one
- * called and "No answer" to the caller. */
-export function callLineText(line: ChatLine): string {
-  if (line.call?.outcome === 'completed') {
-    const total = Math.max(0, Math.round(line.call.seconds));
-    const hours = Math.floor(total / 3600);
-    const minutes = Math.floor((total % 3600) / 60);
-    const seconds = String(total % 60).padStart(2, '0');
-    const length =
-      hours > 0
-        ? `${hours}:${String(minutes).padStart(2, '0')}:${seconds}`
-        : `${minutes}:${seconds}`;
-    return `${t('Voice call')} · ${length}`;
-  }
-  if (line.call?.outcome === 'declined') return t('Call declined');
-  return line.own ? t('No answer') : t('Missed call');
-}
-
 /** Name once per run of messages from the same person, like a group chat elsewhere. */
 export function showsAuthor(message: ChatLine, previous: ChatLine | undefined): boolean {
   // A photo stands apart from the bubble above it, so it always says whose it is (owner,
@@ -169,3 +151,5 @@ export async function copyText(text: string): Promise<string> {
     return t('Could not copy that message');
   }
 }
+
+export { callLineText } from '#lib/domain/callText.ts';

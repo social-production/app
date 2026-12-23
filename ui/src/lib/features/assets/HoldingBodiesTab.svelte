@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
+  import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import HoldingBodyRow from '#lib/components/assets/HoldingBodyRow.svelte';
   import type { HoldingBody } from '#lib/domain/holding.ts';
 
@@ -18,7 +19,15 @@
 </script>
 
 {#if bodies.length === 0}
-  <p class="assets-empty">{t('No holding bodies have applied yet.')}</p>
+  <EmptyState
+    icon="house"
+    title={t('Be the first to look after things for everyone')}
+    text={t(
+      'A holding body is a non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in.',
+    )}
+  >
+    <a class="empty-action primary" href={resolve('/assets/guide')}>{t('Set up a holding body')}</a>
+  </EmptyState>
 {:else}
   <ul class="hb-list">
     {#each bodies as body (body.id)}
@@ -30,25 +39,25 @@
       />
     {/each}
   </ul>
-{/if}
 
-<dl class="assets-key">
-  <div>
-    <dt>{t('Approved')}</dt>
-    <dd>
-      {t('At least 66% of the network supports it. Funds and commons items can be tied to it.')}
-    </dd>
-  </div>
-  <div>
-    <dt>{t('Network vote')}</dt>
-    <dd>{t('A new application. The whole network votes, like a Platform decision.')}</dd>
-  </div>
-  <div>
-    <dt>{t('Frozen')}</dt>
-    <dd>
-      {t(
-        'Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction.',
-      )}
-    </dd>
-  </div>
-</dl>
+  <dl class="assets-key">
+    <div>
+      <dt>{t('Approved')}</dt>
+      <dd>
+        {t('At least 66% of the network supports it. Funds and commons items can be tied to it.')}
+      </dd>
+    </div>
+    <div>
+      <dt>{t('Network vote')}</dt>
+      <dd>{t('A new application. The whole network votes, like a Platform decision.')}</dd>
+    </div>
+    <div>
+      <dt>{t('Frozen')}</dt>
+      <dd>
+        {t(
+          'Support fell below 66% for too long. Its commons items stay listed and must move to another approved body in the same jurisdiction.',
+        )}
+      </dd>
+    </div>
+  </dl>
+{/if}

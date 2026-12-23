@@ -56,10 +56,12 @@
     { value: 'everything', label: t('Everything') },
   ];
   const about: Record<Mode, string> = {
-    light: t('Light: only your own data. This desktop asks other nodes for the rest.'),
-    slice: t('A slice: your own data and a share of every public space, sized automatically.'),
+    light: t('Only your own things. This computer asks others for the rest.'),
+    slice: t(
+      'Your own things, plus a share of what’s public. Private chats stay with the people in them.',
+    ),
     everything: t(
-      'Everything: a whole copy of every public space and the feed index, so phones nearby can use this desktop.',
+      'Your own things and all of what’s public, so phones nearby can use this computer. Private chats stay with the people in them.',
     ),
   };
   const limitBytes = $derived(limit * 1024 ** 3);
@@ -80,27 +82,18 @@
 
 {#if device}
   <section class="net-card">
-    <h2>{t('This desktop')}</h2>
-    <div class="net-update">
-      <p>
-        {t('Version {v}', { v: update?.current ?? device.version })}
-        {#if update?.enabled && !update.available}· {t('up to date')}{/if}
-      </p>
-      {#if update?.available}
-        <button class="net-save" type="button" disabled={updating} onclick={() => void runUpdate()}>
-          {updating ? t('Updating…') : t('Update to {v} and restart', { v: update.available })}
-        </button>
-      {/if}
-    </div>
-    <div class="net-meter" aria-hidden="true"><i style={`width: ${used}%`}></i></div>
-    <p>
-      {t('{used} of {limit} limit', {
-        used: bytesLabel(device.heldBytes),
-        limit: t('{n} GB', { n: limit }),
-      })}
-    </p>
+    <h2>{t('Version {v}', { v: update?.current ?? device.version })}</h2>
+    {#if update?.available}
+      <button class="net-save" type="button" disabled={updating} onclick={() => void runUpdate()}>
+        {updating ? t('Updating…') : t('Update to {v} and restart', { v: update.available })}
+      </button>
+    {:else if update?.enabled}
+      <p>{t('You have the newest version.')}</p>
+    {/if}
+  </section>
 
-    <h3>{t('How much this desktop holds')}</h3>
+  <section class="net-card">
+    <h2>{t('How much this computer keeps')}</h2>
     {#if device.fixed}
       <p>{t('Set when the app was started; it can’t be changed here.')}</p>
     {:else}
@@ -112,6 +105,13 @@
       />
     {/if}
     <p>{t(about[mode])}</p>
+    <div class="net-meter" aria-hidden="true"><i style={`width: ${used}%`}></i></div>
+    <p>
+      {t('{used} of {limit} limit', {
+        used: bytesLabel(device.heldBytes),
+        limit: t('{n} GB', { n: limit }),
+      })}
+    </p>
 
     <label class="net-limit">
       <span>{t('Use at most')} <b>{t('{n} GB', { n: limit })}</b></span>
