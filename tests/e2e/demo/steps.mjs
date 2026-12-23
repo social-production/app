@@ -168,6 +168,6 @@ export async function projectChat(page, url, text) {
   await page.getByRole('tab', { name: 'Chat' }).click();
   const box = page.getByRole('textbox', { name: 'Message the project...' });
   await box.fill(text);
-  await box.press('Enter');
+  await page.getByRole('button', { name: 'Send', exact: true }).click();
   await page.locator('.chat-log').getByText(text).first().waitFor({ timeout: 60_000 });
 }
