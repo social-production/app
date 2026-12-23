@@ -39,3 +39,10 @@ bright, the links of the pins tapped since in grey, and the whole web on request
 ## Amended 21 Dec (owner)
 
 - The floating key sits right of the map's attribution button, not over it.
+
+## Amended 23 Dec (owner; drawing `docs/mockups/links-and-commons.html`)
+
+- **Any other pin tapped opens its own card**, with its picture, sessions and Links, also while a web is shown. Closing it returns to the web. This replaces "one card at a time": tapping used to grow the web and leave the card on the first place. The tapped pin's links are drawn in grey while its card is open.
+- **The web's card lists the places** it is linked to, one row each, with how; it replaces the key. "Its links" and "Whole web" stay. Links from another pin's card remembers the way, for "Back to …".
+- **On a phone's small map** the links' card is one line that opens the full screen, where the list fits, and Links on a pin's card goes there directly.
+- **While any card is open** it takes the place of the search bar and the locate button, the pin's name is not repeated over it, and the map moves the pin into the part left free.

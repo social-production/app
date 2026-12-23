@@ -1,0 +1,31 @@
+import type { Entry } from '../languages.ts';
+
+/** The links on the map and the commons pages, redrawn on 23 December 2026. */
+export const linksCommons: Record<string, Entry> = {
+  'Back to {title}': '{title}-এ ফিরুন',
+  'Fold the links away': 'লিংকগুলো গুটিয়ে রাখুন',
+  'Go to where it’s kept': 'যেখানে রাখা আছে সেখানে যান',
+  'Its links': 'এর লিংক',
+  'Lent out': 'ধার দেওয়া আছে',
+  'Linked to 1 place': '১টি জায়গার সঙ্গে যুক্ত',
+  'Linked to {n} places': '{n}টি জায়গার সঙ্গে যুক্ত',
+  'Members voted to link': 'সদস্যরা যুক্ত করতে ভোট দিয়েছেন',
+  'Needs attention': 'মনোযোগ দরকার',
+  'Non-profits that legally hold the commons. Members of the network vote on each one.':
+    'অলাভজনক সংস্থা যারা আইনত যৌথ সম্পদ ধারণ করে। নেটওয়ার্কের সদস্যরা প্রতিটির জন্য ভোট দেন।',
+  'Not on the map': 'মানচিত্রে নেই',
+  'Projects that look after commons for the network.':
+    'নেটওয়ার্কের জন্য যৌথ সম্পদ দেখাশোনা করে এমন প্রকল্প।',
+  'See its links': 'এর লিংক দেখুন',
+  'See these links on the map': 'মানচিত্রে এই লিংকগুলো দেখুন',
+  'Show the links': 'লিংকগুলো দেখান',
+  Things: 'জিনিস',
+  'What’s here': 'এখানে কী আছে',
+  'Whole web': 'পুরো জাল',
+  'With us': 'আমাদের কাছে',
+  '{n} free': '{n}টি ফাঁকা',
+  '{n} funds': { one: '{n}টি তহবিল', other: '{n}টি তহবিল' },
+  '{n} left': '{n} বাকি আছে',
+  '{n} of {m} free': '{m}টির মধ্যে {n}টি ফাঁকা',
+  '{n} things': { one: '{n}টি জিনিস', other: '{n}টি জিনিস' },
+};
