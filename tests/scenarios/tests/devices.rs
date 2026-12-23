@@ -56,6 +56,18 @@ struct RemoveInput {
     signature: Signature,
 }
 
+#[derive(Serialize, Debug)]
+struct ProfileInput {
+    name: String,
+    bio: String,
+    home_area: String,
+}
+
+#[derive(Deserialize, Debug)]
+struct Profile {
+    bio: String,
+}
+
 #[derive(Deserialize, Debug)]
 struct SignalCounts {
     demand: u32,
@@ -152,6 +164,33 @@ async fn two_devices_are_one_member_with_one_vote() {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
         assert_eq!((open[0].yes, open[0].population), (2, 2), "agent {i}");
     }
+    // Her profile: made on one device, changed on the other.
+    let (phone_dir, desk_dir) = (&net.cells[1].0, &net.cells[2].0);
+    let name = |bio: &str| ProfileInput {
+        name: "Ann".into(),
+        bio: bio.into(),
+        home_area: String::new(),
+    };
+    let _: ActionHash = net.conductors[1]
+        .call(&phone_dir.zome("identity"), "set_profile", name("first"))
+        .await;
+    net.settle().await;
+    let _: ActionHash = net.conductors[2]
+        .call(&desk_dir.zome("identity"), "set_profile", name("second"))
+        .await;
+    net.settle().await;
+    for (i, dir) in [(0, &net.cells[0].0), (1, phone_dir)] {
+        let seen: Option<Profile> = net.conductors[i]
+            .call(&dir.zome("identity"), "get_profile", ann.clone())
+            .await;
+        let bio = seen.map(|p| p.bio);
+        assert_eq!(
+            bio.as_deref(),
+            Some("second"),
+            "Ann's profile, as agent {i} sees it"
+        );
+    }
+    at("profile");
     // The phone is lost. Ann's words sign it off; the desktop, which it had added, stays.
     let when = Timestamp::now();
     let keep = vec![desk.clone()];

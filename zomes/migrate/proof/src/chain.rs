@@ -53,7 +53,8 @@ pub fn action_time(action: &Action) -> ExternResult<Timestamp> {
     Ok(action_origin(action)?.time)
 }
 
-/// The author of a fetched action without its entry (see [`action_time`]).
+/// The author of a fetched link or delete (see [`action_time`]). For an entry use [`author_of`]:
+/// without the entry this is only the key that wrote it, not the person (ADR 0175).
 pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
     Ok(action_origin(action)?.author)
 }
