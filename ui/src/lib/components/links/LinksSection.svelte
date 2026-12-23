@@ -62,7 +62,9 @@
 
 <section class="network-stack">
   <h2 class="links-heading">
-    {rows.length === 1 ? t('Linked to 1 place') : t('Linked to {n} places', { n: rows.length })}
+    {#if rows.length === 0}{t('Links')}{:else if rows.length === 1}{t(
+        'Linked to 1 place',
+      )}{:else}{t('Linked to {n} places', { n: rows.length })}{/if}
   </h2>
   {#if rows.length === 0}
     <p class="links-quiet">{t('Not linked to anything yet.')}</p>

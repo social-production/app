@@ -1117,7 +1117,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Linked to 1 place |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linked to {n} places | `{n}` | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linking with |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
-| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, features/map/LinksFilters.svelte, features/map/LinksLayer.svelte, features/map/MapFilters.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
+| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/LinksLayer.svelte, features/map/MapFilters.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
 | Links could not load |  | ar bn es fr hi id pt ru zh | features/map/LinksLayer.svelte |
 | Links of {title} | `{title}` | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
 | Links on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilters.svelte |
