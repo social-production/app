@@ -13,6 +13,7 @@ and continue from Next."
 - **Reads of a person's devices** wait 1.5 s for the network at most, then use what the device knows; `vendor/holochain`'s `get_links` passes a caller's timeout on.
 - **Icons:** `scripts/icons.py` draws every size (owner chose the pale green, bigger logo). **Windows build:** libsodium is fetched with retries.
 - **Fake data on live** (`tests/e2e/demo-*.mjs`): the accounts are in this session's scratchpad only and go when it ends. Several projects are there twice (kitchen, tool library, repair map, mural, pollinator strip, hospital lift), because two demo scripts share titles. Missing: the ladder loan, compost at the working bee, a project past Distribution Plan.
+- **Apps with all this:** desktop 0.1.420 (Windows, Linux, Mac) and Android 0.1.123, published ~5:13 am Melbourne on 24 Dec. The Linux smoke (sign up, sign out, log in with the words) passed against live after the fix. **Not tried on a real phone, Windows PC or Mac.** The iPhone build is cancelled each time: GitHub has no Mac runner free.
 - **Open:** `events.mjs`'s last step (09:00 isn't preselected in Add activity); long chats send slower as they grow (440 → 950 ms by 80 messages, debug build, not compared with main); `whole-chat.mjs` didn't finish in 10 minutes.
 
 ## Update (24 Dec 2026, cloud session): one account on several devices, with a reset
