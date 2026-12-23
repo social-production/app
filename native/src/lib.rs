@@ -55,6 +55,7 @@ pub fn run() {
     plugins(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
             account::account_state,
+            account::account_key,
             account::open_account,
             announced::remember_servers,
             downloads::save_to_downloads,

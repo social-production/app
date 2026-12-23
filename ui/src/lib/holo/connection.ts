@@ -149,9 +149,17 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
   forgetSharedReads();
   client = await AppWebsocket.connect();
   relaySignals(client);
-  const agent = client.cachedAppInfo?.agent_pub_key;
+  // The person, not this device's own key (ADR 0175).
+  const agent = encodeHashToBase64(
+    await client.callZome<Uint8Array>({
+      role_name: 'directory',
+      zome_name: 'identity',
+      fn_name: 'my_agent',
+      payload: null,
+    }),
+  );
   await beforeShow?.();
-  emit({ status: 'connected', node: 'this device', agent: agent ? encodeHashToBase64(agent) : '' });
+  emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
   return client;
 }
@@ -204,6 +212,9 @@ export async function signOut(anyway = false): Promise<boolean> {
   window.location.reload();
   return true;
 }
+
+/** The signed-in person's key, if any. */
+export const personHere = (): string => (state.status === 'connected' ? state.agent : '');
 
 /** Signed out: reads go to the gateway as a guest (guest.ts). */
 export const isGuest = (): boolean => state.status === 'signed-out';

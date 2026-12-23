@@ -1,6 +1,6 @@
 import { CellType, decodeHashFromBase64, encodeHashToBase64, type CellId } from '@holochain/client';
 
-import { connection, onDirectSignal } from './connection.ts';
+import { callZome, connection, onDirectSignal } from './connection.ts';
 
 /**
  * Direct signals through the inbox (the base conversation cell, ADR 0050): the conductor
@@ -49,14 +49,40 @@ function stored(key: string): boolean {
   }
 }
 
-/** Send `data` to one person's inbox. Best effort: nothing says whether it arrived. */
+/** Send `data` to the inbox on each of one person's devices. Best effort: nothing says whether it arrived. */
 export async function sendSignal(to: string, data: Uint8Array): Promise<void> {
   const [dna] = await inboxCell();
   const { ws } = await connection();
-  await ws.sendDirectSignal({ dna_hash: dna, agents: [decodeHashFromBase64(to)], signal: data });
+  const agents = await callZome<Uint8Array[]>(
+    'conversation',
+    'health',
+    'reach_of',
+    decodeHashFromBase64(to),
+  );
+  await ws.sendDirectSignal({ dna_hash: dna, agents, signal: data });
 }
 
-/** Signals that reach this person's inbox, with the sender's key (vouched for by Holochain). */
+/** Whose device this is (ADR 0175); asked once for each. */
+const people = new Map<string, Promise<string>>();
+function personBehind(device: string): Promise<string> {
+  let person = people.get(device);
+  if (!person) {
+    person = callZome<Uint8Array>(
+      'conversation',
+      'health',
+      'person_of',
+      decodeHashFromBase64(device),
+    ).then(encodeHashToBase64, () => {
+      people.delete(device);
+      return device;
+    });
+    people.set(device, person);
+  }
+  return person;
+}
+
+/** Signals that reach this person's inbox, with the person who sent them (their device's key is
+ * vouched for by Holochain). */
 export function onSignal(listener: (from: string, data: Uint8Array) => void): () => void {
   let inboxDna: string | null = null;
   void inboxCell().then(
@@ -64,6 +90,7 @@ export function onSignal(listener: (from: string, data: Uint8Array) => void): ()
     () => undefined,
   );
   return onDirectSignal((signal) => {
-    if (signal.dna === inboxDna) listener(signal.from, signal.data);
+    if (signal.dna !== inboxDna) return;
+    void personBehind(signal.from).then((from) => listener(from, signal.data));
   });
 }

@@ -66,6 +66,36 @@ pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
         .collect())
 }
 
+/// The keys `person`'s apps answer to, for signals: each device that listed itself and wasn't
+/// removed, or their own key when they have none.
+#[hdk_extern]
+pub fn reach_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
+    let removed = cuts_of(vec![person.clone()])?.pop().unwrap_or_default();
+    let mut devices = devices_of(person.clone())?;
+    devices.retain(|d| !removed.iter().any(|cut| &cut.device == d));
+    if devices.is_empty() {
+        devices.push(person);
+    }
+    Ok(devices)
+}
+
+/// The person a key acts for: the one its pass names, else itself.
+#[hdk_extern]
+pub fn person_of(device: AgentPubKey) -> ExternResult<AgentPubKey> {
+    let started = get_agent_activity(
+        device.clone(),
+        ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg),
+        ActivityRequest::Full,
+        GetOptions::default(),
+    )?;
+    let Some((_, hash)) = started.valid_activity.into_iter().next() else {
+        return Ok(device);
+    };
+    Ok(get(hash, GetOptions::default())?
+        .and_then(|start| pass_proof::person_in(start.action(), &device))
+        .unwrap_or(device))
+}
+
 #[derive(Serialize, Deserialize, Debug)]
 pub struct RemoveInput {
     pub device: AgentPubKey,

@@ -47,8 +47,8 @@ pub fn mark_relay(input: MarkInput) -> ExternResult<ActionHash> {
         "neutral" => NEUTRAL,
         _ => return Err(guest_error("a mark is support, oppose or neutral")),
     };
-    let me = agent_info()?.agent_initial_pubkey;
-    create_link(input.relay, me, LinkTypes::RelayMarks, LinkTag::new([tag]))
+    let me = acting::me()?;
+    acting::create_link(input.relay, me, LinkTypes::RelayMarks, LinkTag::new([tag]))
 }
 
 /// Every relay with its standing, newest first.
@@ -63,9 +63,9 @@ pub fn set_route(route: Route) -> ExternResult<ActionHash> {
     if let Some(reason) = route.problem() {
         return Err(guest_error(reason));
     }
-    let me = agent_info()?.agent_initial_pubkey;
+    let me = acting::me()?;
     let bytes = SerializedBytes::try_from(route).map_err(|e| guest_error(e.to_string()))?;
-    create_link(
+    acting::create_link(
         me.clone(),
         me,
         LinkTypes::Routes,
@@ -76,7 +76,7 @@ pub fn set_route(route: Route) -> ExternResult<ActionHash> {
 /// A person's route now: their newest route link (none if they never set one).
 #[hdk_extern]
 pub fn route_of(agent: AgentPubKey) -> ExternResult<Option<Route>> {
-    let links = get_links(
+    let links = migrate_origin::get_links(
         LinkQuery::try_new(agent.clone(), LinkTypes::Routes)?,
         GetStrategy::Network,
     )?;

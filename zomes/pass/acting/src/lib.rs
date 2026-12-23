@@ -345,3 +345,15 @@ where
         })
         .collect())
 }
+
+/// The keys `people`'s apps answer to, for signals: all of each person's devices.
+pub fn reach(people: &[AgentPubKey]) -> ExternResult<Vec<AgentPubKey>> {
+    let mut out: Vec<AgentPubKey> = Vec::new();
+    for person in people {
+        let devices: Vec<AgentPubKey> = health("reach_of", person.clone())?
+            .decode()
+            .map_err(|e| wasm_error!(e))?;
+        out.extend(devices);
+    }
+    Ok(out)
+}

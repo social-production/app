@@ -21,9 +21,6 @@ export interface Resumed {
   token: number[];
 }
 
-/** The gateway's answer for an account that moved to the desktop app (ADR 0092). */
-export const ACCOUNT_MOVED = 410;
-
 /** An error the gateway explained in a sentence meant for people. */
 export class GatewayError extends Error {
   constructor(
@@ -81,8 +78,6 @@ export interface OpenBody {
   nonce?: string;
   seed: number[];
   signingKey: number[];
-  /** Host again an account that moved to the desktop app (ADR 0092). */
-  reclaim?: boolean;
 }
 
 async function get<T>(gateway: string, path: string, query: Record<string, string>): Promise<T> {
@@ -131,8 +126,6 @@ export const gatewayApi = {
     post<Ceremony>(g, '/account/passkey/start', body),
   passkeyFinish: (g: string, body: { ceremony: string; credential: unknown }) =>
     post<{ saved: boolean }>(g, '/account/passkey/finish', body),
-  retire: (g: string, body: { agent: string; at: number; signature: number[] }) =>
-    post<{ retired: boolean }>(g, '/account/retire', body),
   /** Whether the network has an account for `agent`; null while the node can't tell yet. */
   known: (g: string, agent: string) =>
     get<{ known: boolean | null }>(g, '/account/known', { agent }),

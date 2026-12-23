@@ -6424,6 +6424,7 @@ dependencies = [
 name = "notices"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "serde",
  "serde_bytes",
@@ -8187,6 +8188,7 @@ dependencies = [
 name = "relays"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "relays_integrity",

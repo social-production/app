@@ -31,28 +31,17 @@ export async function deviceHasAccount(): Promise<boolean> {
   return has;
 }
 
-/** Signed by the phrase's key on the device: retires a gateway's hosted copy (ADR 0092). */
-export interface Retirement {
-  agent: string;
-  at: number;
-  signature: number[];
-}
-
 interface Opened {
   agent: string;
 }
 
-/** The statement retiring hosted copies of the account of `seed`, signed on the device; it
- * also names the agent. A log-in sends it before restoring (ADR 0128). */
-export function retirementOnDevice(seed: Uint8Array): Promise<Retirement> {
-  return invoke<Retirement>('account_retirement', { seed: Array.from(seed) });
-}
+/** The person's key for `seed` (base64), to ask the network whether it knows the account. */
+export const keyOnDevice = (seed: Uint8Array): Promise<string> =>
+  invoke<string>('account_key', { seed: Array.from(seed) });
 
-/** Create (`restore` false) or log in to (`restore` true) the account of `seed`. A log-in
- * waits for as long as the person's history takes to arrive and never starts a second chain
- * in its place (ADR 0128); `signOutOnDevice` cancels it. */
-export async function openOnDevice(seed: Uint8Array, restore: boolean): Promise<Opened> {
-  const opened = await invoke<Opened>('open_account', { seed: Array.from(seed), restore });
+/** Open the account of `seed`, new or not, as one of the person's devices (ADR 0175). */
+export async function openOnDevice(seed: Uint8Array): Promise<Opened> {
+  const opened = await invoke<Opened>('open_account', { seed: Array.from(seed) });
   await bound();
   return opened;
 }

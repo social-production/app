@@ -6,7 +6,7 @@ import {
   type CellId,
 } from '@holochain/client';
 
-import { callZome, connect, connection, isGuest } from './connection.ts';
+import { callZome, connect, connection, isGuest, personHere } from './connection.ts';
 import { gatewayApi } from './gateway.ts';
 import { guestCell } from './guest.ts';
 import { spaceInSeed, tagSeed, tagSpace } from './spaces.ts';
@@ -127,10 +127,13 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
     (c) => c.type === CellType.Cloned && c.value.dna_modifiers.network_seed === networkSeed,
   );
   let proof = admissions.get(networkSeed);
-  const mine = info ? networkSeed.startsWith(`${encodeHashToBase64(info.agent_pub_key)}.`) : false;
-  if (!existing && role === 'conversation' && !proof && !mine) {
-    proof = await invitationProof(networkSeed);
-    if (!proof) throw new Error(NEEDS_INVITATION);
+  if (!existing && !proof) {
+    // Your own: this device's pass. Someone else's: their invitation, with the pass in it.
+    const mine = networkSeed.startsWith(`${personHere()}.`);
+    proof = (mine ? undefined : await invitationProof(networkSeed)) ?? undefined;
+    if (!proof && !mine && role === 'conversation') throw new Error(NEEDS_INVITATION);
+    proof ??=
+      (await callZome<Uint8Array | null>('conversation', 'messages', 'joining')) ?? undefined;
   }
   let cellId: CellId;
   if (existing?.type === CellType.Cloned) {

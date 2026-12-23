@@ -40,6 +40,13 @@ pub struct Opened {
     agent: String,
 }
 
+/// The person's key for `seed` (base64), for the UI to ask whether the network has the account.
+#[tauri::command]
+pub fn account_key(seed: Vec<u8>) -> Result<String, String> {
+    let person = account::key_of(&seed_bytes(seed)?).map_err(text)?;
+    Ok(holo_hash::AgentPubKeyB64::from(person).to_string())
+}
+
 /// Open the account whose 32-byte seed is `seed` on this device, new or not, and bind `window` to
 /// it. The device writes with a key of its own and the pass the seed signs for it (ADR 0175), so it
 /// works beside the person's other devices; the seed is used once and never stored. Whether the
