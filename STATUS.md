@@ -8,6 +8,17 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
+## Update (23 Dec 2026, ~5 pm Melbourne, cloud session): fewer round trips, sign-up, Android (PRs #597 and #599, no reset)
+- **#597 live** (merged 4:28 pm, seed up 4:43 pm), ADR 0173. A signed-out project page asks 12 to 16 questions, was 24 to 33. No page errors on six pages.
+- **Timed exactly on live, signed out, old and new UI side by side, Melbourne's distance added (6 opens each):** a project already seen in the feed 0.72 s (0.64–0.88), was 0.96 s (0.93–1.02). A first visit is unchanged (about 0.95 s) once the app's code is in the browser.
+- **Signed in, measured on a local seed only:** opening the site on a project 2.2–2.8 s, was 3.7 s; one seen before 0.5 s. **Still to time signed in on live** (needs an account).
+- **Measuring:** Playwright's `waitFor` looks only about twice a second, so earlier title times are rounded up by as much as 0.5 s. Use a `MutationObserver` in the page.
+- **Sign-up on a busy server:** fixed at the cause, account changes and nonce writes take turns. Scenario `busy_sign_up`: 23 of 60 refused without the fix, 0 with it.
+- **#599:** the About page links to the signed APK (53 MB, was 409). `phones.yml` finishes the build under way instead of cancelling it, and refuses an APK over 80 MB. **Not tried on a real phone.** An installed APK doesn't update itself.
+- **Checked:** scenarios `people_together`, `busy_sign_up`, `identity`; browser tests accounts, chat, messages, projects, closed-communities; the real Linux app (sign up, sign out, log in). **Not finished:** `activities.mjs` ran past its time limit. The other scenarios are left to the nightly.
+- **Stale test:** `private-events.mjs` fails the same way on the UI before #597 (`.stage-card` "Title").
+- **Next:** Home still waits for the connection before showing anything; time the signed-in pages on live; tell people with an installed APK that a newer one is out (not in a Google Play build, which may not send people elsewhere for updates).
+
 ## START HERE. Update (23 Dec 2026, ~1:10 pm Melbourne, cloud session): the approved screens
 Worked from `docs/HANDOFF_2026-12-23.md` on `claude/handoff-2026-12-23`.
 
