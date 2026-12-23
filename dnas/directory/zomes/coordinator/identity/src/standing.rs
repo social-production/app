@@ -1,4 +1,4 @@
-use acting::{create_entry, create_link, delete_entry};
+use acting::{create_entry, create_link, delete_entry, query};
 use hdk::prelude::*;
 use identity_integrity::{
     founder_agents, EntryTypes, Evidence, LinkTypes, StandingGrant, StandingProof, UnitEntryTypes,
@@ -251,8 +251,9 @@ pub(crate) fn own_entry_times(unit: UnitEntryTypes) -> ExternResult<Vec<i64>> {
         .collect())
 }
 
+/// This device's own chain only: that is what the grant's evidence is checked against.
 fn own_action_times() -> ExternResult<Vec<i64>> {
-    Ok(query(ChainQueryFilter::new())?
+    Ok(hdk::prelude::query(ChainQueryFilter::new())?
         .iter()
         .map(|r| migrate_origin::time(r).as_micros())
         .collect())

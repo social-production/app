@@ -1,5 +1,6 @@
 //! Small read helpers shared by the identity modules.
 
+use acting::query;
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 
@@ -58,5 +59,5 @@ pub fn own_latest(unit: identity_integrity::UnitEntryTypes) -> ExternResult<Opti
         .include_entries(true);
     Ok(query(filter)?
         .into_iter()
-        .max_by_key(|r| r.action().action_seq()))
+        .max_by_key(|r| r.action().timestamp()))
 }

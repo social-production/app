@@ -30,6 +30,8 @@ pub enum EntryTypes {
 #[hdk_link_types]
 pub enum LinkTypes {
     AllHeartbeats,
+    /// A person -> one of their devices, written by that device as it joins (ADR 0175).
+    Devices,
 }
 
 #[hdk_extern]
@@ -48,6 +50,14 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::Update(OpUpdate::Entry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. } | OpRecord::DeleteEntry { .. })
         | FlatOp::Delete(_) => invalid("heartbeats and migration proofs are immutable"),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Devices,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Devices,
+            action,
+        }) => validate_device(&action),
         FlatOp::Link(OpLink::DeleteLink { .. })
         | FlatOp::CreateRecord(OpRecord::DeleteLink { .. }) => {
             invalid("heartbeat links are permanent")
@@ -57,6 +67,22 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             action,
         }) => pass_proof::check_joining(action.author(), membrane_proof.as_ref()),
         _ => Ok(ValidateCallbackResult::Valid),
+    }
+}
+
+/// A device lists itself, under the person its pass names. A carried copy lists nobody: the
+/// device it names isn't its writer.
+fn validate_device(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
+    let device = action.target_address.clone().into_agent_pub_key();
+    let person = action.base_address.clone().into_agent_pub_key();
+    let origin = migrate_proof::link_origin(action)?;
+    if device.as_ref() == Some(action.author())
+        && person.as_ref() == Some(&origin.author)
+        && !origin.carried
+    {
+        Ok(ValidateCallbackResult::Valid)
+    } else {
+        invalid("a device lists itself, under its own person")
     }
 }
 

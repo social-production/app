@@ -3,6 +3,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::query;
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 use sp_follow::Facts;

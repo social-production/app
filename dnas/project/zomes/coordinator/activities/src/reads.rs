@@ -1,6 +1,7 @@
 //! Reading activity records off the DHT, plus the caller's own fresh writes (network reads lag
 //! right after a write).
 
+use acting::query;
 use hdk::prelude::*;
 use project_integrity::{LinkTypes, UnitEntryTypes};
 

@@ -1,4 +1,4 @@
-use acting::{create_entry, create_link, update_entry};
+use acting::{create_entry, create_link, query, update_entry};
 use hdk::prelude::*;
 use identity_integrity::{Avatar, EntryTypes, LinkTypes, Profile, UnitEntryTypes};
 

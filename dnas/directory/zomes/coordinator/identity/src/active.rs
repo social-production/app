@@ -4,7 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use acting::create_link;
+use acting::{create_link, query};
 use hdk::prelude::*;
 use identity_integrity::{active_path, LinkTypes};
 use sp_active::{active_at, day_of, window_days, RECORD_GAP_US};

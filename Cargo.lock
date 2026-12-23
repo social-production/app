@@ -3486,6 +3486,7 @@ dependencies = [
 name = "health"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "health_integrity",
  "migrate_origin",

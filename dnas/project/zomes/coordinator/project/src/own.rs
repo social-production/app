@@ -1,6 +1,7 @@
 //! The caller's own live links of one type in the current space, read from its source chain
 //! (visible at once). In the commons a person has links in many spaces (ADR 0065).
 
+use acting::query;
 use hdk::prelude::*;
 use project_integrity::LinkTypes;
 

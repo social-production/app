@@ -3,6 +3,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::query;
 use discussion_integrity::LinkTypes;
 use hdk::prelude::*;
 

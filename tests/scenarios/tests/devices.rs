@@ -207,6 +207,14 @@ async fn two_devices_are_one_member_with_one_vote() {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
         assert_eq!((open[0].yes, open[0].population), (2, 2), "agent {i}");
     }
+    // What one device made, the other takes back.
+    let _: () = net.call(2, "project", "leave", ()).await;
+    net.settle().await;
+    for i in 0..3 {
+        let members: Vec<ActionHash> = net.call(i, "project", "member_snapshot", ()).await;
+        assert_eq!(members.len(), 1, "only Bea is left, as agent {i} sees it");
+    }
+    at("left");
     at("read");
     net.shut_down().await;
 }

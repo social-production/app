@@ -31,10 +31,35 @@ pub fn ping(_: ()) -> ExternResult<String> {
     Ok("pong".to_string())
 }
 
+/// A device with a pass lists itself under its person, so their other devices find it
+/// (ADR 0175). Runs once, before this cell's first call.
+#[hdk_extern]
+pub fn init(_: ()) -> ExternResult<InitCallbackResult> {
+    if acting::pass()?.is_some() {
+        let device = agent_info()?.agent_initial_pubkey;
+        acting::create_link(acting::me()?, device, LinkTypes::Devices, ())?;
+    }
+    Ok(InitCallbackResult::Pass)
+}
+
+/// Every device that listed itself for `person`, oldest first.
+#[hdk_extern]
+pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
+    let mut links = migrate_origin::get_links(
+        LinkQuery::try_new(person, LinkTypes::Devices)?,
+        GetStrategy::default(),
+    )?;
+    links.sort_by_key(|l| l.timestamp);
+    Ok(links
+        .into_iter()
+        .filter_map(|l| l.target.into_agent_pub_key())
+        .collect())
+}
+
 /// Written right before a delete of something another of the caller's devices made (ADR 0175);
 /// `acting::delete_link` and `delete_entry` call it.
 #[hdk_extern]
-pub fn acting(pass: ActionHash) -> ExternResult<ActionHash> {
+pub fn say_who(pass: ActionHash) -> ExternResult<ActionHash> {
     create_entry(&EntryTypes::Acting(Acting {
         magic: pass_proof::ACTING_MAGIC.into(),
         pass,

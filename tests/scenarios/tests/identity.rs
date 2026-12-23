@@ -81,6 +81,7 @@ async fn validation_rejects_forged_standing() {
     let stranger = SweetAgents::one(conductors[1].keystore()).await;
 
     let fake_founder = identity_integrity::Vouch {
+        pass: None,
         vouchee: stranger,
         voucher_standing: identity_integrity::StandingProof::Founder,
     };

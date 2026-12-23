@@ -15,6 +15,8 @@ struct Caller {
 thread_local! {
     /// Read once per zome call (each call has its own instance).
     static CALLER: RefCell<Option<Caller>> = const { RefCell::new(None) };
+    /// The caller's other devices, once asked for.
+    static OTHERS: RefCell<Option<Vec<AgentPubKey>>> = const { RefCell::new(None) };
 }
 
 fn caller() -> ExternResult<Caller> {
@@ -96,19 +98,80 @@ fn say_who(removed: &ActionHash) -> ExternResult<()> {
     if same {
         return Ok(());
     }
-    let said = call(
+    health("say_who", pass)?;
+    Ok(())
+}
+
+/// Call this cell's health zome, which every DNA has.
+fn health<I: Serialize + std::fmt::Debug>(func: &str, input: I) -> ExternResult<ExternIO> {
+    let response = call(
         CallTargetCell::Local,
         ZomeName::from("health"),
-        "acting".into(),
+        func.into(),
         None,
-        pass,
+        input,
     )?;
-    match said {
-        ZomeCallResponse::Ok(_) => Ok(()),
+    match response {
+        ZomeCallResponse::Ok(out) => Ok(out),
         other => Err(wasm_error!(WasmErrorInner::Guest(format!(
-            "health/acting: {other:?}"
+            "health/{func}: {other:?}"
         )))),
     }
+}
+
+/// The caller's other devices in this network; none when their key is the person.
+fn other_devices() -> ExternResult<Vec<AgentPubKey>> {
+    if pass()?.is_none() {
+        return Ok(Vec::new());
+    }
+    if let Some(known) = OTHERS.with(|o| o.borrow().clone()) {
+        return Ok(known);
+    }
+    let device = agent_info()?.agent_initial_pubkey;
+    let mut all: Vec<AgentPubKey> = health("devices_of", me()?)?
+        .decode()
+        .map_err(|e| wasm_error!(e))?;
+    all.retain(|d| d != &device);
+    all.sort();
+    all.dedup();
+    OTHERS.with(|o| *o.borrow_mut() = Some(all.clone()));
+    Ok(all)
+}
+
+/// `hdk`'s `query` over everything the caller wrote here, on any of their devices, oldest
+/// first. This device's own writes are always there; another's show once they arrive, and
+/// private entries stay on the device that wrote them. For what belongs to this device's chain
+/// alone, use `hdk::prelude::query`.
+pub fn query(filter: ChainQueryFilter) -> ExternResult<Vec<Record>> {
+    let mut records = hdk::prelude::query(filter.clone())?;
+    let others = other_devices()?;
+    if others.is_empty() {
+        return Ok(records);
+    }
+    let mut inputs = Vec::new();
+    for device in others {
+        // A device that can't be reached now leaves its part out, as any late write is.
+        let Ok(activity) = get_agent_activity(
+            device,
+            filter.clone(),
+            ActivityRequest::Full,
+            GetOptions::default(),
+        ) else {
+            continue;
+        };
+        inputs.extend(
+            activity
+                .valid_activity
+                .into_iter()
+                .map(|(_, hash)| GetInput::new(hash.into(), GetOptions::default())),
+        );
+    }
+    if !inputs.is_empty() {
+        let found = HDK.with(|h| h.borrow().get(inputs))?;
+        records.extend(found.into_iter().flatten());
+        records.sort_by_key(|r| r.action().timestamp());
+    }
+    Ok(records)
 }
 
 /// `hdk`'s `create_entry`, citing the caller's pass whatever the entry said before.

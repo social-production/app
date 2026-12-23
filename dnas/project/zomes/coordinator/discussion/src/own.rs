@@ -2,6 +2,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::query;
 use discussion_integrity::{ChatMessage, LinkTypes, ReadMark, UnitEntryTypes};
 use hdk::prelude::*;
 

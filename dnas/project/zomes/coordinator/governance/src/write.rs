@@ -1,7 +1,7 @@
 //! Proposing, voting, closing and challenging. Each fails early with a readable reason where
 //! integrity (or the apply-time rules, ADR 0033) would not accept the result.
 
-use acting::{create_entry, create_link};
+use acting::{create_entry, create_link, query};
 use hdk::prelude::*;
 use project_integrity::{EntryTypes, LinkTypes, Outcome, Proposal, ProposalKind, Vote, VoteChoice};
 use sp_governance::Verdict;

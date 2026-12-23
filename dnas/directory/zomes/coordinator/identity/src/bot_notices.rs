@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::query;
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 use sp_bot_review::{Logged, APPEAL_AFTER_US};
