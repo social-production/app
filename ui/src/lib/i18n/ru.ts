@@ -69,6 +69,7 @@ import { part24 } from './ru/part24.ts';
 import { part69 } from './ru/part69.ts';
 import { chats } from './ru/chats.ts';
 import { linksCommons } from './ru/linksCommons.ts';
+import { safety } from './ru/safety.ts';
 import { part70 } from './ru/part70.ts';
 import { part71 } from './ru/part71.ts';
 import { part72 } from './ru/part72.ts';
@@ -158,6 +159,7 @@ export const ru: Record<string, Entry> = {
   ...part69,
   ...chats,
   ...linksCommons,
+  ...safety,
   ...part70,
   ...part71,
   ...part72,

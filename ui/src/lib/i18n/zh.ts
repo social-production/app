@@ -29,6 +29,7 @@ import { part27 } from './zh/part27.ts';
 import { part28 } from './zh/part28.ts';
 import { chats } from './zh/chats.ts';
 import { linksCommons } from './zh/linksCommons.ts';
+import { safety } from './zh/safety.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const zh: Record<string, Entry> = {
@@ -62,4 +63,5 @@ export const zh: Record<string, Entry> = {
   ...part28,
   ...chats,
   ...linksCommons,
+  ...safety,
 };

@@ -16,7 +16,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | --- | --- | --- | --- |
 | ␣(you) |  | ar bn es fr hi id pt ru zh | components/messages/GroupMemberRow.svelte |
 | # project-chat |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectChat.svelte |
-| (optional) |  |  | components/activities/SafetyEditor.svelte |
+| (optional) |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | (optional, up to {n}) | `{n}` | ar bn es fr hi id pt ru zh | components/photos/PhotoField.svelte |
 | (required) |  | ar bn es fr hi id pt ru zh | components/create/RequiredLabel.svelte |
 | + Add a preferred time (optional) |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestComposer.svelte |
@@ -61,7 +61,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A different mode of production |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | A file you can open and read on any phone or computer, without this app. |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote. |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
-| A hard hat |  |  | domain/safety.ts |
+| A hard hat |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | A holding body is a non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodiesTab.svelte |
 | A ladder, a trailer, a hall… |  | ar bn es fr hi id pt ru zh | components/assets/AssetSearchList.svelte |
 | A line shows when both its pins are on screen. Solid: members voted. Dashed: things moved, with an arrow. |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte |
@@ -196,7 +196,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Adjust cover |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
 | Adjust image |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
 | Adjust picture |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte, features/projects/scopes/ScopeSheetArt.svelte |
-| Adults only |  |  | domain/safety.ts |
+| Adults only |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Advance to {phase} | `{phase}` | ar bn es fr hi id pt ru zh | domain/activityRailHistory.ts, domain/history.ts, features/projects/phases/PhaseChangeSection.svelte |
 | Advance to {phase}? | `{phase}` | ar bn es fr hi id pt ru zh | domain/activityRail.ts |
 | Advance unlocks after this project gets a Support signal. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
@@ -252,7 +252,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Anyone still waiting for {item} when it runs out moves onto this one’s list. | `{item}` | ar bn es fr hi id pt ru zh | features/projects/distribution/FollowPick.svelte |
 | Anyone will be able to find, read and join it: its details, plans, updates, history and chat. It can then use the network's public means of production and the commons. Members vote on it like any edit (66%). A public proposal can never become private again. |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProposeEditSheet.svelte |
 | Anyone with a phone camera can scan it. Without the app, it opens your profile on the website. |  | ar bn es fr hi id pt ru zh | features/settings/qr/MyCode.svelte |
-| Anything else? |  |  | components/activities/SafetyEditor.svelte |
+| Anything else? |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | Appearance |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte, features/settings/SettingsPage.svelte |
 | Apple silicon (M1 or later). |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Apply |  | ar bn es fr hi id pt ru zh | features/assets/HoldingGuidePage.svelte |
@@ -308,7 +308,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Be the first to look after things for everyone |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodiesTab.svelte |
 | Become a full member |  | ar bn es fr hi id pt ru zh | features/people/ProfileView.svelte |
 | Before you join |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
-| Before you join, you’ll need |  |  | components/activities/SafetyJoinSheet.svelte |
+| Before you join, you’ll need |  | ar bn es fr hi id pt ru zh | components/activities/SafetyJoinSheet.svelte |
 | Behind exchange-value Marx found value: the share of society’s labour time a commodity counts for once it meets others in exchange. Value is not in the bread. It is a social relation between producers who are connected only by buying and selling. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Benkler’s account of production by many contributors, outside firms and markets. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Bio |  | ar bn es fr hi id pt ru zh | features/messages/ChatAboutPage.svelte |
@@ -759,7 +759,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Explain why the official repository must change |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Explain why the repository must change. |  | ar bn es fr hi id pt ru zh | features/projects/software/softwareWizard.ts |
 | Explain why the request flow should change right now. |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
-| Eye protection |  |  | domain/safety.ts |
+| Eye protection |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Failed |  | ar bn es fr hi id pt ru zh | components/governance/DecisionHistoryCard.svelte |
 | Feed filters |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
 | Feedback |  | ar bn es fr hi id pt ru zh | components/shell/LeftRail.svelte, features/feedback/FeedbackPage.svelte |
@@ -839,7 +839,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Further reading |  | ar bn es fr hi id pt ru zh | features/about/AboutPage.svelte |
 | Gather interest and define the values this event should optimize for. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Gather interest and name the values this should serve. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
-| Gear, training or a licence people must have |  |  | components/activities/SafetyEditor.svelte |
+| Gear, training or a licence people must have |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | Gemeingut Werkzeug e.V. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | General guidance, not legal advice. Have a lawyer check your constitution. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingGuidePage.svelte |
 | Germany |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -855,7 +855,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Given |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Given to us |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Global |  | ar bn es fr hi id pt ru zh | components/map/RadiusCombobox.svelte, domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
-| Gloves |  |  | domain/safety.ts |
+| Gloves |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Go back and rework the plan. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Go home |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
 | Go to Settings › Account. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
@@ -883,7 +883,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Handed over |  | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte |
 | Happens on a set date or dates. Makes this a public event. |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Harassing people or posting spam? Mark them or report what they post as well. |  | ar bn es fr hi id pt ru zh | features/people/BlockSheet.svelte |
-| Hard hat |  |  | domain/safety.ts |
+| Hard hat |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Harvest Friday |  | ar bn es fr hi id pt ru zh | components/plans/PlanStagesEditor.svelte |
 | Has the votes |  | ar bn es fr hi id pt ru zh | domain/board.ts |
 | Help |  | ar bn es fr hi id pt ru zh | components/rail/RailHistory.svelte, features/network/NetworkPage.svelte |
@@ -941,7 +941,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | I accept the borrowing waiver: I use it at my own risk, look after it and report any damage. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | I agree to the community agreement |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte, features/account/SignupFlow.svelte |
 | I gave {amount} to {title}. Can you chip in too? | `{amount}` `{title}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
-| I have these, and I’ll follow the organiser’s safety instructions. |  |  | components/activities/SafetyJoinSheet.svelte |
+| I have these, and I’ll follow the organiser’s safety instructions. |  | ar bn es fr hi id pt ru zh | components/activities/SafetyJoinSheet.svelte |
 | I received one |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareYou.svelte |
 | I've written them down |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | IP location is unavailable on localhost. Use search or device location, or try again from a network address. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
@@ -1116,7 +1116,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Let people send written requests without calendar booking. |  | ar bn es fr hi id pt ru zh | domain/projectTypes.ts |
 | Let {name} merge? | `{name}` | ar bn es fr hi id pt ru zh | domain/softwareVotes.ts |
 | Licence |  | ar bn es fr hi id pt ru zh | components/plans/PlanDetails.svelte |
-| Licence or ticket |  |  | domain/safety.ts |
+| Licence or ticket |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Light |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/network/HelpTab.svelte, features/settings/AppearanceSettings.svelte |
 | Light [storage] |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Like |  | ar bn es fr hi id pt ru zh | features/feedback/FeedbackItemPage.svelte |
@@ -1271,7 +1271,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Mine |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte |
 | Missed call |  | ar bn es fr hi id pt ru zh | domain/callText.ts |
 | Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund. |  | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Missing something? Ask in the chat before you come. |  |  | components/activities/SafetyJoinSheet.svelte |
+| Missing something? Ask in the chat before you come. |  | ar bn es fr hi id pt ru zh | components/activities/SafetyJoinSheet.svelte |
 | Mixed completion |  | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
 | Mode of production |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Moderation |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
@@ -1728,7 +1728,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | People needed |  | ar bn es fr hi id pt ru zh | features/projects/help/HelpRolesStep.svelte |
 | People outside the service can ask it for something. Members can change this later by a vote. |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | People propose what’s needed, decide together, share the work and share what’s made. Nothing is bought or sold. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
-| People tick these before they join |  |  | components/activities/SafetyEditor.svelte |
+| People tick these before they join |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | People who don’t follow you don’t see your posts. |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
 | People will see both devices as you once it is confirmed there. |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
@@ -2058,8 +2058,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Run the service: anyone can ask for help in Requests, and members plan each request into a session. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Running without the seed |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | Safe while the seed is on |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
-| Safety boots |  |  | domain/safety.ts |
-| Safety steps |  |  | components/activities/ActivityCard.svelte, components/activities/ActivityReview.svelte |
+| Safety boots |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
+| Safety steps |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCard.svelte, components/activities/ActivityReview.svelte |
 | Same as the production plan |  | ar bn es fr hi id pt ru zh | components/plans/PlanPlace.svelte |
 | Same flow as public events: signals → values → plans → activity, just inside this private audience. Members can propose, vote, and sign up for roles. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | Sat |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
@@ -2548,7 +2548,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This month |  | ar bn es fr hi id pt ru zh | components/calendar/MonthPicker.svelte, features/map/panelState.svelte.ts |
 | This moved back from {from} to {to}. | `{from}` `{to}` | ar bn es fr hi id pt ru zh | domain/decided.ts |
 | This moved from {from} to {to}. | `{from}` `{to}` | ar bn es fr hi id pt ru zh | domain/decided.ts |
-| This needs safety steps |  |  | components/activities/SafetyEditor.svelte |
+| This needs safety steps |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | This page could not open |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
 | This page isn't available |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
 | This person |  | ar bn es fr hi id pt ru zh | features/people/ProfileView.svelte |
@@ -2589,12 +2589,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Timing realistic? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Title |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, components/plans/PlanReview.svelte, components/plans/PlanStagesEditor.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/help/CreateHelpRequest.svelte |
 | To |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte |
-| To be an adult |  |  | domain/safety.ts |
+| To be an adult |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | To be decided |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/shortPlace.ts |
 | To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | To change the address, turn it off first, then set it up again. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | To continue, add: {what}. | `{what}` | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte |
-| To do the training before you start |  |  | domain/safety.ts |
+| To do the training before you start |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | To use them later, make it public from Edit. A public proposal can't become private again. |  | ar bn es fr hi id pt ru zh | features/projects/detail/PostedWhere.svelte |
 | Today |  | ar bn es fr hi id pt ru zh | components/chat/chatFormat.ts, domain/activityTime.ts, domain/feedTypes.ts, domain/nextSession.ts, domain/railDays.ts, features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |
 | Today things get made when they sell at a profit, not because people need them. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
@@ -2607,7 +2607,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Top voted |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
 | Topic-based discovery surface |  | ar bn es fr hi id pt ru zh | features/shell/createLinks.ts |
 | Torch |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
-| Training first |  |  | domain/safety.ts |
+| Training first |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Treat people decently |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
 | Trending |  | ar bn es fr hi id pt ru zh | domain/feedTypes.ts, features/feedback/FeedbackPage.svelte |
 | Trust |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
@@ -2790,7 +2790,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | What it’s for (optional) |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
 | What kind of thing should this become? |  | ar bn es fr hi id pt ru zh | features/projects/phases/PlanPhase.svelte |
 | What moderators do |  | ar bn es fr hi id pt ru zh | components/board/BoardHowSheet.svelte |
-| What must people have? |  |  | components/activities/SafetyEditor.svelte |
+| What must people have? |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | What should happen in this activity? |  | ar bn es fr hi id pt ru zh | components/activities/ActivityReview.svelte |
 | What should the password be? |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | What should this achieve? |  | ar bn es fr hi id pt ru zh | components/values/AddValueSheet.svelte |
@@ -2849,7 +2849,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Where your money goes |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Where? |  | ar bn es fr hi id pt ru zh | domain/activityForm.ts |
 | Which date should the event use? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
-| Which licence or ticket? |  |  | components/activities/SafetyEditor.svelte |
+| Which licence or ticket? |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | Which links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte, features/map/LinksFilters.svelte |
 | Which member? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Which project or event? |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte, features/borrow/BorrowSheet.svelte |
@@ -2908,7 +2908,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Yesterday |  | ar bn es fr hi id pt ru zh | components/chat/chatFormat.ts |
 | Yochai Benkler named the way Wikipedia, Linux and OpenStreetMap get made: commons-based peer production. Many people contribute, each choosing what to work on; the result belongs to everyone; and coordination comes from the shared work itself rather than from managers or prices. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | You |  | ar bn es fr hi id pt ru zh | components/board/BoardRow.svelte, features/messages/ChatAboutPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/members/MemberRow.svelte, services/chatCopy.ts |
-| You are responsible for following the safety laws where you are. |  |  | components/activities/SafetyEditor.svelte |
+| You are responsible for following the safety laws where you are. |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | You become its founder and first purchaser: shown publicly on its page, and told when a fund is full and the item needs buying. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingApplyForm.svelte |
 | You buy for |  | ar bn es fr hi id pt ru zh | features/assets/MineGiving.svelte |
 | You can always sign in with your recovery phrase. |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
@@ -3230,7 +3230,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {label} is required | `{label}` | ar bn es fr hi id pt ru zh | domain/scopes.ts |
 | {label} must be 3–32 characters | `{label}` | ar bn es fr hi id pt ru zh | domain/scopes.ts |
 | {label} to {n} | `{label}` `{n}` | ar bn es fr hi id pt ru zh | components/overlay/ShareSheet.svelte |
-| {licence}. Bring it with you. | `{licence}` |  | domain/safety.ts |
+| {licence}. Bring it with you. | `{licence}` | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | {names} and {more} more | `{more}` `{names}` | ar bn es fr hi id pt ru zh | domain/people.ts |
 | {name} (Private) | `{name}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte, features/projects/create/eventCreateState.svelte.ts |
 | {name} confirmed it arrived. | `{name}` | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
@@ -3717,7 +3717,7 @@ Not listed, because nothing here can translate them:
 | This vote has closed. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
 | Threads and posts don't have activities. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
 | Threads and posts don't take proposals. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
-| Tick the safety steps before you join. |  |  | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
+| Tick the safety steps before you join. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
 | Too many comments at once. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/discussion/src/lib.rs |
 | Too many messages at once. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/message_reports.rs |
 | Too many reads from this address today. Sign in to keep going. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/public.rs |
