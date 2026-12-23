@@ -129,6 +129,8 @@ jobs:
           script=$(ls "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/libsodium-sys-stable-*/build.rs | tail -1)
           name=$(grep -oE 'libsodium-[0-9.]+-stable-msvc' "$script" | head -1)
           mkdir -p sodium
+          # The source it also asks for comes with the package.
+          cp "$(dirname "$script")"/LATEST.tar.gz* sodium/
           for file in "$name.zip" "$name.zip.minisig"; do
             curl -fsSL --retry 8 --retry-all-errors --connect-timeout 20 --max-time 120 \
               -o "sodium/$file" "https://download.libsodium.org/libsodium/releases/$file"
