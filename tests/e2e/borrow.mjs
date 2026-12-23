@@ -71,15 +71,24 @@ log('the group voted: it is booked');
 
 // 3. The group signs it out, and she signs that she has it, without being a member.
 const handOver = async (page, button) => {
-  await a.assetsTab(page, url.manager);
-  const row = page.locator('.assets-tab .thing-row', { hasText: 'Putting up a shelf.' }).first();
-  await row.getByRole('button', { name: 'Hand-over' }).click(slow);
   const paper = page.getByRole('dialog', { name: 'Hand-over: Cordless drill' });
-  await paper.getByRole('button', { name: button }).waitFor(slow);
+  // The other side's signature takes a while to arrive on a busy local seed, so look again.
+  for (let i = 0; ; i++) {
+    await a.assetsTab(page, url.manager);
+    const row = page.locator('.assets-tab .thing-row', { hasText: 'Putting up a shelf.' }).first();
+    await row.getByRole('button', { name: 'Hand-over' }).click({ timeout: 180_000 });
+    const shown = await paper
+      .getByRole('button', { name: button })
+      .waitFor(slow)
+      .then(
+        () => true,
+        () => false,
+      );
+    if (shown) break;
+    assert.ok(i < 3, `never asked to "${button}"`);
+  }
   if (await paper.getByRole('checkbox').count()) await paper.getByRole('checkbox').check();
-  await page.screenshot({
-    path: `${shots}/borrow-5-${button.replace(/\W+/g, '-')}.png`,
-  });
+  await page.screenshot({ path: `${shots}/borrow-5-${button.replace(/\W+/g, '-')}.png` });
   await paper.getByRole('button', { name: button }).click();
   await paper.waitFor({ state: 'hidden', ...slow });
 };

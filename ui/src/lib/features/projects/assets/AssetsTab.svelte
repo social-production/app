@@ -91,6 +91,8 @@
       ([a, f, r]) => {
         if (id !== project.id || round !== reload) return;
         [assets, funds, requests, loaded, error] = [a, f, r, true, undefined];
+        // An open hand-over moves on with what the page now knows.
+        if (loan) loan = r.find((x) => x.id === loan?.id) ?? loan;
         // A feed card's Donate opens here on that fund (`?donate=<fund>`).
         const want = page.url.searchParams.get('donate');
         if (want && !askedDonate) donating = f.find((x) => x.id === want) ?? null;
@@ -127,12 +129,12 @@
   });
   /** You borrowed it for yourself, so you sign for it, member here or not. */
   let me = $state('');
-  $effect(() => {
-    myAgent().then(
-      (a) => (me = a),
-      () => undefined,
-    );
-  });
+  $effect(
+    () =>
+      void myAgent()
+        .then((a) => (me = a))
+        .catch(() => undefined),
+  );
   const isMine = (r: AssetRequestItem): boolean => r.forUser && r.custodian === me;
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
