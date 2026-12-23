@@ -376,7 +376,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProjectActivityCard.svelte`: web's `ProjectActivityCard`: an upcoming project activity in the Region feed. The wrapper carries the ported styles' root class (web's were scoped to…
 - `ProjectCard.svelte`: web's public-feed ProjectCard (classes styled by styles/cards.css, `.project-card`).
 - `QuotedCard.svelte`: The quoted card under a quote post's words (Owner Notes Mockups §6), drawn like the card under a comment on a profile (`CommentActivityCard`).
-- `QuotedFund.svelte`: A fund shared in a post (owner, 23 Dec 2026:
+- `QuotedFund.svelte`: A fund shared in a post (owner, 23 Dec 2026), drawn with the same rows as a fund on a project's Details tab:
 - `RepositoryRow.svelte`: A software space's site on its card (owner, 1 Dec, mockup option C):
 - `SignalStrip.svelte`: web's VoteStrip in signals mode: ▲ support · favorability % · ▼ oppose. Clicking your current stance withdraws it. Counts update at once and roll bac…
 - `SpaceCard.svelte`: web's PublicFeedCard: the card for a space's mode (project, event, help request, thread).

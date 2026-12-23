@@ -823,7 +823,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Full |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte, domain/activities.ts, features/projects/help/HelpRolesDock.svelte |
 | Full member |  | ar bn es fr hi id pt ru zh | components/people/standing.ts, domain/personLine.ts |
 | Fullscreen map |  | ar bn es fr hi id pt ru zh | features/map/MapPanel.svelte |
-| Fund |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/cards/QuotedFund.svelte |
+| Fund |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Fund it |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Fund money is spent only on its item, or returned to donors. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Fund · {space} | `{space}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
@@ -1602,7 +1602,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Open profile |  | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
 | Open someone's profile to vouch for them. |  | ar bn es fr hi id pt ru zh | features/people/PeoplePage.svelte |
 | Open the commons management project |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodyPage.svelte, features/assets/OpenManager.svelte |
-| Open the project |  | ar bn es fr hi id pt ru zh | features/assets/HoldingMoney.svelte |
+| Open the project |  | ar bn es fr hi id pt ru zh | components/cards/QuotedFund.svelte, features/assets/HoldingMoney.svelte |
 | Open this file in a web browser, such as Chrome, Safari or Firefox, to type the password. |  | ar bn es fr hi id pt ru zh | domain/lockedPage.ts |
 | Open {kind}: {title} | `{kind}` `{title}` | ar bn es fr hi id pt ru zh | components/feedback/FeedbackCard.svelte |
 | Open {title} | `{title}` | ar bn es fr hi id pt ru zh | components/links/LinkCard.svelte |

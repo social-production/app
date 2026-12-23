@@ -3,16 +3,19 @@
   import { LIVE_STAGES, money, STAGE_LABELS } from '#lib/domain/assets.ts';
   import type { FundLine } from '#lib/domain/funds.ts';
 
+  import FactRow from '#lib/components/detail/FactRow.svelte';
+
   import QuotedCard from './QuotedCard.svelte';
   import { quoteSource, type QuotedSpace } from './quoteSource.ts';
 
+  import '#lib/components/styles/ux/detailfacts.css';
   import '#lib/components/styles/ux/fundline.css';
   import '#lib/components/styles/ux/quotecard.css';
 
   /**
-   * A fund shared in a post (owner, 23 Dec 2026: it showed the project that holds it, "not the
-   * donation progress bar"): what it is for, how much is raised now, its bar and Donate, on the
-   * feed and on the post's page. Donate opens right here (DonateHost).
+   * A fund shared in a post (owner, 23 Dec 2026), drawn with the same rows as a fund on a
+   * project's Details tab: the fund with its bar, which opens Donate right here (DonateHost),
+   * then the project it is for.
    */
   let { id, href, fund: fundId }: { id: string; href: string; fund: string } = $props();
 
@@ -33,9 +36,18 @@
   });
 
   const raising = $derived(fund?.stage === 'raising');
+  const done = $derived(!!fund && !raising && LIVE_STAGES.includes(fund.stage));
   const pct = $derived(
     fund && fund.total > 0 ? Math.min(100, Math.round((fund.raised / fund.total) * 100)) : 0,
   );
+  const sub = $derived.by(() => {
+    if (!fund) return '…';
+    const raised = t('{raised} of {total}', {
+      raised: money(fund.raised, fund.currency),
+      total: money(fund.total, fund.currency),
+    });
+    return `${raised} · ${raising ? t('Donate') : t(STAGE_LABELS[fund.stage] ?? fund.stage)}`;
+  });
 
   function donate(e: MouseEvent): void {
     e.stopPropagation();
@@ -51,30 +63,30 @@
 {#if fund === null}
   <QuotedCard {id} {href} />
 {:else}
-  <span class="quoted-card quoted-fund">
-    <a class="quoted-link" {href} onclick={(e) => e.stopPropagation()}>
-      <span class="quoted-copy">
-        <small>{t('Fund')}{space ? ` · ${space.title}` : ''}</small>
-        <strong>{fund?.title ?? '…'}</strong>
-      </span>
-      <span class="fact-fund-rail" aria-hidden="true"
-        ><i
-          class={`fund-${raising ? (fund?.band ?? 'low') : 'full'}`}
-          style={`width:${fund && !raising && LIVE_STAGES.includes(fund.stage) ? 100 : pct}%`}
-        ></i></span
-      >
-      <span class="quoted-fund-line">
-        <span
-          >{#if fund}{t('{raised} of {total}', {
-              raised: money(fund.raised, fund.currency),
-              total: money(fund.total, fund.currency),
-            })}{:else}…{/if}</span
+  <div class="detail-facts quoted-fund">
+    <FactRow
+      icon="fund"
+      title={fund?.title ?? '…'}
+      {sub}
+      {...raising ? { onclick: donate } : { href, onclick: (e) => e.stopPropagation() }}
+    >
+      {#snippet below()}
+        <span class="fact-fund-rail" aria-hidden="true"
+          ><i
+            class={`fund-${done ? 'full' : (fund?.band ?? 'low')}`}
+            style={`width:${done ? 100 : pct}%`}
+          ></i></span
         >
-        {#if fund && !raising}<em>{t(STAGE_LABELS[fund.stage] ?? fund.stage)}</em>{/if}
-      </span>
-    </a>
-    {#if raising}
-      <button class="quoted-fund-give" type="button" onclick={donate}>{t('Donate')}</button>
+      {/snippet}
+    </FactRow>
+    {#if space}
+      <FactRow
+        icon="people"
+        title={space.title}
+        sub={t('Open the project')}
+        href={href.replace(/\?.*$/, '')}
+        onclick={(e) => e.stopPropagation()}
+      />
     {/if}
-  </span>
+  </div>
 {/if}
