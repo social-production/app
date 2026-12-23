@@ -67,25 +67,6 @@ impl Store {
         Ok(row.is_some())
     }
 
-    /// When the person moved their account to a desktop app (ADR 0092), if they did.
-    pub async fn retired_at(&self, agent: &str) -> anyhow::Result<Option<i64>> {
-        let row = sqlx::query("select retired_at from persons where agent = ?")
-            .bind(agent)
-            .fetch_optional(&self.pool)
-            .await?;
-        Ok(row.and_then(|r| r.get::<Option<i64>, _>("retired_at")))
-    }
-
-    /// Mark the person retired (`true`: their account lives on a desktop now) or hosted again.
-    pub async fn set_retired(&self, agent: &str, retired: bool) -> anyhow::Result<()> {
-        sqlx::query("update persons set retired_at = ? where agent = ?")
-            .bind(retired.then(now))
-            .bind(agent)
-            .execute(&self.pool)
-            .await?;
-        Ok(())
-    }
-
     /// Forget a person entirely (ADR 0133: a deactivated browser account past its grace
     /// period): passkeys, device keys, push subscriptions and the person row, in one go.
     pub async fn forget_person(&self, agent: &str) -> anyhow::Result<()> {

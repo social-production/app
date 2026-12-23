@@ -25,6 +25,8 @@ tauri-build = { version = "2.7", features = [] }
 geo = { workspace = true }
 # The feed index on the device, as the gateway runs it (ADR 0123).
 archive = { workspace = true }
+# The keys the 24 words make, as the gateway makes them (ADR 0175).
+account = { workspace = true }
 anyhow = "1"
 futures = "0.3"
 mr_bundle = "=0.7.1"

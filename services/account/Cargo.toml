@@ -1,0 +1,19 @@
+[package]
+name = "account"
+description = "ADR 0175: a person's keys from their 24 words, and the pass each device joins with. Shared by the gateway and the native apps."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+[dependencies]
+anyhow = "1"
+holochain_integrity_types = "=0.7.1"
+holo_hash = { version = "=0.7.1", features = ["encoding"] }
+holochain_serialized_bytes = { workspace = true }
+pass_proof = { workspace = true }
+sha2 = "0.10"
+sodoken = "0.1"
+
+[lints]
+workspace = true

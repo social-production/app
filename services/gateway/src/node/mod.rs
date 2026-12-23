@@ -4,6 +4,7 @@
 mod archivist;
 mod bundle;
 mod hosting;
+mod installing;
 mod leaving;
 mod migrating;
 mod network;
@@ -11,7 +12,6 @@ mod public;
 mod read_cache;
 mod relaying;
 mod release;
-mod restore;
 mod seeds;
 mod signals;
 mod sleeping;
@@ -30,8 +30,7 @@ use holochain_types::prelude::CoordinatorBundle;
 use holochain_types::websocket::AllowedOrigins;
 
 pub use archive::{PeopleIndex, PersonCard, ProjectCard, ProjectIndex};
-pub use hosting::app_id;
-pub use restore::RestoreHold;
+pub use hosting::{app_id, NeedsWords};
 
 pub use public::{PublicRead, Refused};
 pub use relaying::{relay_keys, relay_loop};

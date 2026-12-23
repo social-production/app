@@ -19,7 +19,7 @@ use crate::auth::pow::Challenge;
 pub enum OpenMode {
     /// New account: the phrase must not have one on this node yet.
     Signup,
-    /// Existing identity on this node or another: host it here.
+    /// An account made on another node or app: a copy of it starts here too.
     Restore,
     /// Existing account on this node.
     Signin,
@@ -34,9 +34,6 @@ pub struct OpenRequest {
     nonce: Option<String>,
     seed: Vec<u8>,
     signing_key: Vec<u8>,
-    /// Host again an account that moved to a desktop app (ADR 0092).
-    #[serde(default)]
-    reclaim: bool,
 }
 
 #[derive(Serialize)]
@@ -88,7 +85,8 @@ pub async fn open(
         .as_slice()
         .try_into()
         .map_err(|_| ApiError::bad_request("A recovery seed is exactly 32 bytes."))?;
-    let agent = AgentPubKeyB64::from(state.node.import_seed(&seed).await?).to_string();
+    // The person's key names the account; it is never stored here (ADR 0175).
+    let agent = AgentPubKeyB64::from(account::key_of(&seed)?).to_string();
     let exists = state.store.person_exists(&agent).await?;
     match (req.mode, exists) {
         (OpenMode::Signup, true) => Err(ApiError(
@@ -100,23 +98,18 @@ pub async fn open(
             "No account with this phrase on this site. Check the words, or use Restore.".into(),
         )),
         _ => {
-            // A moved account (ADR 0092) comes back only when asked, from the network.
-            let moved = exists && state.store.retired_at(&agent).await?.is_some();
-            if moved && !req.reclaim {
-                return Err(super::retire::moved(true));
-            }
-            if moved {
-                state.store.set_retired(&agent, false).await?;
-            }
-            let restore = (req.mode == OpenMode::Restore && !exists) || moved;
-            // A phrase with no account on this network gets asked, not a quiet new chain
+            // A phrase with no account on this network gets asked, not a quiet new account
             // (ADR 0128); the UI then offers "Create a new account with these words".
-            if restore && !moved && state.node.people.knows(&agent).await == Some(false) {
+            if req.mode == OpenMode::Restore
+                && !exists
+                && state.node.people.knows(&agent).await == Some(false)
+            {
                 return Err(ApiError(StatusCode::NOT_FOUND, NO_ACCOUNT.into()));
             }
             let signup = req.mode == OpenMode::Signup;
+            let words = Some(&seed);
             let opened =
-                Box::pin(session(&state, &headers, &agent, &req.signing_key, restore)).await?;
+                Box::pin(session(&state, &headers, &agent, &req.signing_key, words)).await?;
             if signup {
                 founding_seat(&state, &agent).await;
             }
@@ -213,28 +206,25 @@ pub async fn login_finish(
         .login_credential_id(&req.credential)
         .map_err(|_| unknown())?;
     let (agent, stored) = state.store.passkey(&cred_id).await?.ok_or_else(unknown)?;
-    if state.store.retired_at(&agent).await?.is_some() {
-        return Err(super::retire::moved(false));
-    }
     let updated = state
         .passkeys
         .finish_login(req.ceremony, &req.credential, &stored)
         .map_err(|e| ApiError(StatusCode::UNAUTHORIZED, format!("Sign-in failed: {e}")))?;
     state.store.save_passkey(&cred_id, &agent, &updated).await?;
-    Box::pin(session(&state, &headers, &agent, &req.signing_key, false)).await
+    Box::pin(session(&state, &headers, &agent, &req.signing_key, None)).await
 }
 
 fn too_many(message: &str) -> ApiError {
     ApiError(StatusCode::TOO_MANY_REQUESTS, message.into())
 }
 
-/// Host the person's agent (installing it on first use) and grant this device's key.
+/// Host the person's account (its copy here is installed on first use, which takes the words) and grant this device's key.
 pub(crate) async fn session(
     state: &AppState,
     headers: &HeaderMap,
     agent: &str,
     signing_key: &[u8],
-    restore: bool,
+    words: Option<&account::Seed>,
 ) -> ApiResult<SessionResponse> {
     let agent_key = AgentPubKeyB64::from_b64_str(agent)
         .map(AgentPubKey::from)
@@ -247,7 +237,7 @@ pub(crate) async fn session(
     let app = Box::pin(
         state
             .node
-            .ensure_hosted(&agent_key, &state.config.happ_path, restore),
+            .ensure_hosted(&agent_key, &state.config.happ_path, words),
     )
     .await?;
     let opened = Box::pin(state.node.open_session(&app, signing_key.clone())).await?;

@@ -3,6 +3,19 @@
 version = 4
 
 [[package]]
+name = "account"
+version = "0.0.1"
+dependencies = [
+ "anyhow",
+ "holo_hash",
+ "holochain_integrity_types",
+ "holochain_serialized_bytes",
+ "pass_proof",
+ "sha2 0.10.9",
+ "sodoken",
+]
+
+[[package]]
 name = "acting"
 version = "0.0.1"
 dependencies = [
@@ -2898,6 +2911,7 @@ dependencies = [
 name = "gateway"
 version = "0.0.1"
 dependencies = [
+ "account",
  "anyhow",
  "archive",
  "axum",
@@ -6076,6 +6090,7 @@ dependencies = [
 name = "native"
 version = "0.0.1"
 dependencies = [
+ "account",
  "anyhow",
  "archive",
  "futures",

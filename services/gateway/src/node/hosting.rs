@@ -28,6 +28,26 @@ pub fn happ_version(bytes: &[u8]) -> String {
     crate::hex::encode(&sha2::Sha256::digest(bytes)[..4])
 }
 
+/// This node has no copy of the account, and only the words can start one.
+#[derive(Debug)]
+pub struct NeedsWords;
+
+impl std::fmt::Display for NeedsWords {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("this account isn't on this node; its recovery phrase starts it")
+    }
+}
+
+impl std::error::Error for NeedsWords {}
+
+/// The keystore tag of the key this node's copy of a person's account writes with (short, as the
+/// entry list is one message: ADR 0034).
+fn device_tag(person: &AgentPubKey) -> String {
+    use sha2::Digest;
+    let digest = sha2::Sha256::digest(person.get_raw_39());
+    format!("d-{}", crate::hex::encode(&digest[..12]))
+}
+
 #[derive(Debug)]
 pub struct Session {
     pub token: Vec<u8>,
@@ -36,16 +56,25 @@ pub struct Session {
 }
 
 impl Node {
-    /// Install and enable the person's app on first use. `restore` rebuilds an existing
-    /// person's chain from the network (recovery-phrase restore on a new node).
+    /// The person's app here, enabled. The first time it is installed under a key of its own, with
+    /// the pass the person's words sign for it (ADR 0175): this copy is one more of their devices,
+    /// with its own chain. `words` are needed only then, and aren't kept.
     pub async fn ensure_hosted(
         &self,
-        agent: &AgentPubKey,
+        person: &AgentPubKey,
         happ: &Path,
-        restore: bool,
+        words: Option<&account::Seed>,
     ) -> anyhow::Result<AppInfo> {
-        let id = app_id(agent, &self.happ_version);
-        let app = Box::pin(self.install_and_enable(&id, agent, happ, restore)).await?;
+        let id = app_id(person, &self.happ_version);
+        if self.find_app(&id).await?.is_none() {
+            let words = words.ok_or(NeedsWords)?;
+            let device = self.node_key(&device_tag(person)).await?;
+            self.import_seed(&account::letterbox_seed(words, account::FIRST_TURN))
+                .await?;
+            let proof = account::joining(words, &device)?;
+            self.install(&id, &device, happ, Some(proof)).await?;
+        }
+        let app = Box::pin(self.enable(&id)).await?;
         // A cell installed after startup may carry a stale coordinator (ADR 0063).
         Box::pin(self.refresh_coordinators(&app, None)).await?;
         Ok(app)

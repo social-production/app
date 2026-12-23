@@ -1,18 +1,17 @@
-//! The person's account on this device (ADR 0090). The agent key is the recovery phrase's
-//! seed, exactly as on a gateway (docs/IDENTITY.md), so the same 24 words give the same
-//! person here, on a gateway and on any other device. The main window opens unbound; the UI
+//! The person's account on this device (ADR 0090). The 24 words name the person, exactly as on a
+//! gateway (docs/IDENTITY.md), so the same words are the same person here, on a gateway and on any
+//! other device; each writes with its own key (ADR 0175). The main window opens unbound; the UI
 //! shows sign-up / log-in, and these commands install the hApp for that agent and bind it.
 
 use std::time::Duration;
 
 use holochain::conductor::api::AppInfo;
 use holochain::prelude::{AgentPubKey, AppBundleSource, InstallAppPayload};
-use holochain_types::app::AppStatus;
+use holochain_types::app::{AppStatus, RoleSettings};
 use tauri::{AppHandle, WebviewWindow};
 use tauri_plugin_hc::{HolochainExt, Runtime};
 
 use crate::migrating::app_id;
-use crate::retire::Retirement;
 use crate::HAPP;
 
 const POLL: Duration = Duration::from_millis(500);
@@ -37,29 +36,19 @@ pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool
 #[derive(serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Opened {
-    /// The agent key (base64).
+    /// The person's key (base64).
     agent: String,
 }
 
-/// The signed statement that retires gateways' hosted copies of the account of `seed`
-/// (ADR 0092). A log-in sends it *before* restoring (ADR 0128), so no other node writes to
-/// the chain while it comes here; it also names the agent, for the UI's "is there an account?"
-#[tauri::command]
-pub fn account_retirement(seed: Vec<u8>) -> Result<Retirement, String> {
-    let seed = seed_bytes(seed)?;
-    let agent = agent_of(&seed)?;
-    crate::retire::sign(&seed, &holo_hash::AgentPubKeyB64::from(agent).to_string())
-}
-
-/// Create (`restore: false`) or log in to (`restore: true`) the account whose 32-byte seed
-/// is `seed`, then bind `window` to it. A log-in waits as long as the history takes to
-/// arrive and never starts a second chain in its place (ADR 0128): `leaving::sign_out` cancels it.
+/// Open the account whose 32-byte seed is `seed` on this device, new or not, and bind `window` to
+/// it. The device writes with a key of its own and the pass the seed signs for it (ADR 0175), so it
+/// works beside the person's other devices; the seed is used once and never stored. Whether the
+/// network has such an account is the UI's question, before a log-in.
 #[tauri::command]
 pub async fn open_account(
     app: AppHandle,
     window: WebviewWindow,
     seed: Vec<u8>,
-    restore: bool,
 ) -> Result<Opened, String> {
     let seed = seed_bytes(seed)?;
     let plugin = app.holochain().map_err(text)?;
@@ -68,15 +57,15 @@ pub async fn open_account(
         return Err("This device already has an account. Sign out first.".into());
     }
     let _opening = Opening::start();
-    let agent = import(&runtime, seed).await?;
-    install(&runtime, &agent, restore).await?;
+    let person = account::key_of(&seed).map_err(text)?;
+    install(&runtime, &seed).await?;
     Box::pin(settle(&runtime)).await?;
     // A new cell can start with the coordinators the conductor stored for its DNA (ADR 0063).
     if let Some(info) = find(&runtime).await? {
         Box::pin(refresh(&runtime, &info)).await;
     }
     Box::pin(bind(&app, &window)).await?;
-    let agent = holo_hash::AgentPubKeyB64::from(agent).to_string();
+    let agent = holo_hash::AgentPubKeyB64::from(person).to_string();
     Ok(Opened { agent })
 }
 
@@ -105,7 +94,7 @@ impl Drop for Opening {
 async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String> {
     match runtime.import_key_seed(seed).await {
         Ok(agent) => Ok(agent),
-        Err(e) if e.to_string().contains("UNIQUE") => agent_of(&seed),
+        Err(e) if e.to_string().contains("UNIQUE") => account::key_of(&seed).map_err(text),
         Err(e) => Err(e.to_string()),
     }
 }
@@ -113,15 +102,6 @@ async fn import(runtime: &Runtime, seed: [u8; 32]) -> Result<AgentPubKey, String
 fn seed_bytes(seed: Vec<u8>) -> Result<[u8; 32], String> {
     seed.try_into()
         .map_err(|_| "A recovery phrase is 32 bytes.".to_string())
-}
-
-/// The agent key of `seed`, without touching the keystore.
-fn agent_of(seed: &[u8; 32]) -> Result<AgentPubKey, String> {
-    let mut public = [0_u8; sodoken::sign::PUBLICKEYBYTES];
-    let mut secret =
-        sodoken::SizedLockedArray::<{ sodoken::sign::SECRETKEYBYTES }>::new().map_err(text)?;
-    sodoken::sign::seed_keypair(&mut public, &mut secret.lock(), seed).map_err(text)?;
-    Ok(AgentPubKey::from_raw_32(public.to_vec()))
 }
 
 /// The person's app for this version; on the first start after an update that changed the
@@ -137,23 +117,40 @@ pub async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
         .map_err(text)
 }
 
-async fn install(runtime: &Runtime, agent: &AgentPubKey, restore: bool) -> Result<(), String> {
+async fn install(runtime: &Runtime, words: &account::Seed) -> Result<(), String> {
+    let mut own = [0_u8; 32];
+    rand::RngCore::fill_bytes(&mut rand::thread_rng(), &mut own);
+    let device = import(runtime, own).await?;
+    import(runtime, account::letterbox_seed(words, account::FIRST_TURN)).await?;
+    let proof = account::joining(words, &device).map_err(text)?;
+    let settings = ROLES
+        .iter()
+        .map(|role| {
+            let settings = RoleSettings::Provisioned {
+                membrane_proof: Some(proof.clone()),
+                modifiers: None,
+                init_properties: None,
+            };
+            ((*role).to_string(), settings)
+        })
+        .collect();
     let payload = InstallAppPayload {
         source: AppBundleSource::Bytes(HAPP.to_vec().into()),
-        agent_key: Some(agent.clone()),
+        agent_key: Some(device),
         installed_app_id: Some(app_id().await.map_err(text)?),
         network_seed: None,
-        roles_settings: None,
+        roles_settings: Some(settings),
         ignore_genesis_failure: false,
-        restore_from_dht: restore,
+        restore_from_dht: false,
     };
     Box::pin(runtime.install_app(payload)).await.map_err(text)?;
     Ok(())
 }
 
-/// Bring the app to Enabled. A restore runs in the background until the chain arrives, for
-/// as long as that takes: starting a fresh chain instead would fork the account (ADR 0128).
-/// `leaving::sign_out` uninstalls the app, which ends the wait.
+/// The hApp's roles (`happ/happ.yaml`).
+const ROLES: [&str; 3] = ["directory", "project", "conversation"];
+
+/// Bring the app to Enabled. `leaving::sign_out` uninstalls the app, which ends the wait.
 async fn settle(runtime: &Runtime) -> Result<(), String> {
     loop {
         let app = find(runtime)

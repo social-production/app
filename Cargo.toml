@@ -10,6 +10,7 @@ members = [
   "zomes/pass/acting",
   "dnas/*/zomes/integrity/*",
   "dnas/*/zomes/coordinator/*",
+  "services/account",
   "services/archive",
   "services/gateway",
   "services/geo",
@@ -66,6 +67,7 @@ pass_proof = { path = "zomes/pass/proof" }
 acting = { path = "zomes/pass/acting" }
 migrate_origin = { path = "zomes/migrate/origin" }
 sp_asset = { path = "crates/sp_asset" }
+account = { path = "services/account" }
 archive = { path = "services/archive" }
 geo = { path = "services/geo" }
 push = { path = "services/push" }

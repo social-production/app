@@ -24,7 +24,6 @@ mod push_relay;
 mod push_relay_host;
 mod reach;
 mod relay;
-mod retire;
 mod servers;
 mod startup;
 mod storage;
@@ -55,7 +54,6 @@ fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
 pub fn run() {
     plugins(tauri::Builder::default())
         .invoke_handler(tauri::generate_handler![
-            account::account_retirement,
             account::account_state,
             account::open_account,
             announced::remember_servers,

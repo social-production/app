@@ -168,7 +168,7 @@ pub async fn collect(
         Collect::Gone => Err(expired()),
         Collect::Ready { signing_key, agent } => {
             let Json(opened) =
-                Box::pin(session(&state, &headers, &agent, &signing_key, false)).await?;
+                Box::pin(session(&state, &headers, &agent, &signing_key, None)).await?;
             Ok(Json(Collected::Session(opened)))
         }
     }
