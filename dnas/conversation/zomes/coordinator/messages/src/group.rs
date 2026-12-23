@@ -2,6 +2,7 @@
 //! invites, renames, removes, sets the photo and makes or stops other managers (ADR 0122);
 //! anyone leaves, and the last manager to leave hands over (ADR 0045).
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{
     admitted, Admission, EntryTypes, Invite, Leave, LinkTypes, Manager, Picture, Removal, Title,

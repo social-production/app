@@ -22,6 +22,7 @@ mod reports;
 mod service;
 mod summary;
 
+use acting::{create_link, delete_entry, delete_link};
 use hdk::prelude::*;
 use messages_integrity::{Attachment, Edit, EntryTypes, LinkTypes, Message};
 use sp_attachment::{check_body, preview_text};

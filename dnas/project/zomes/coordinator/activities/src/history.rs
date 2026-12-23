@@ -3,6 +3,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{ActivityCompletion, EntryTypes, LinkTypes, UnitEntryTypes};
 use sp_activity::roles_open;

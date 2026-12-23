@@ -4,6 +4,7 @@
 //! each wins. No integrity change: the messages, their parts and the links are the chat's own
 //! (ADR 0056).
 
+use acting::{create_link, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 

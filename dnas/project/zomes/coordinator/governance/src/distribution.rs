@@ -4,6 +4,7 @@
 //! serves every batch in stock by its method, and every member's app works out the same queue
 //! or draw (`handout`).
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{Activity, LinkTypes, UnitEntryTypes, HAND_OUT_STAGE};
 use sp_distribution::keeps_list;

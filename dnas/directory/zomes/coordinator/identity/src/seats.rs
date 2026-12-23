@@ -1,6 +1,7 @@
 //! Founding seats (ADR 0135): the seed gives one to each of the first `founding_seats`
 //! accounts it signs up, and a seated agent is a founder from then on.
 
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::{
     founder_agents, founding_key, AgentPubKeyB64, DirectoryProperties, EntryTypes, Founder,

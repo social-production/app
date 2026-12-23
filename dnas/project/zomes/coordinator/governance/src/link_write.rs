@@ -2,6 +2,7 @@
 //! `create_detail_link_request` and `create_detail_link_sever_request`. The UI files the
 //! source half here, then mirrors it into the other project.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{EntryTypes, LinkRequest, LinkTypes, Proposal, ProposalKind};
 use sp_governance::links::{DEFAULT_RELATIONSHIP, RELATIONSHIP_MAX, SEVER_SUMMARY};

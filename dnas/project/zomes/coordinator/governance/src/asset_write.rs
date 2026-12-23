@@ -2,6 +2,7 @@
 //! mirrored from the requesting space, or a person's own request to the manager. Like a link's
 //! mirror (`link_write.rs`), the proposer need not be a member and casts no vote here.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{AssetMotion, EntryTypes, LinkTypes, Proposal, ProposalKind};
 

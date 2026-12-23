@@ -2,6 +2,7 @@
 //! activity_role`, `suggest_/decline_project_activity_role_suggestion` and
 //! `upsert_/delete_project_activity_rating` (ADR 0056).
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{
     Activity, ActivityRole, Booking, EntryTypes, LinkTypes, Place, RoleSuggestion,

@@ -5,6 +5,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use acting::create_link;
 use discussion_integrity::{EntryTypes, LinkTypes, Report};
 use hdk::prelude::*;
 use sp_moderation::{

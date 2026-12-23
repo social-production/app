@@ -1,5 +1,6 @@
 //! Project listings: the directory's index of projects (each project lives in its own clone).
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, LinkTypes, ProjectListing, UnitEntryTypes};
 use sp_governance::projects::{

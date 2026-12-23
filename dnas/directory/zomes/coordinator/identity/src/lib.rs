@@ -23,6 +23,7 @@ mod scope_images;
 mod seats;
 mod standing;
 
+use acting::{create_link, delete_entry};
 use hdk::prelude::*;
 
 pub use active::WeeklyActive;

@@ -1,5 +1,6 @@
 //! Challenging a count that left members out (docs/GOVERNANCE.md, ADR 0040).
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{Challenge, EntryTypes, LinkTypes};
 

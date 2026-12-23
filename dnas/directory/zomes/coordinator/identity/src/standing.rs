@@ -1,3 +1,4 @@
+use acting::{create_link, delete_entry};
 use hdk::prelude::*;
 use identity_integrity::{
     founder_agents, EntryTypes, Evidence, LinkTypes, StandingGrant, StandingProof, UnitEntryTypes,

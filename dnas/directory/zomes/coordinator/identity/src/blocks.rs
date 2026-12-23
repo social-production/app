@@ -1,6 +1,7 @@
 //! Blocking a person (ADR 0133): private `Block` entries on your own chain. Only your devices
 //! read them; the UI folds the blocked person's content away. Unblocking deletes the entry.
 
+use acting::delete_entry;
 use hdk::prelude::*;
 use identity_integrity::{Block, EntryTypes, UnitEntryTypes};
 

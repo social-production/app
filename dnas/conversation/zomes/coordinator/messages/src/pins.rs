@@ -4,6 +4,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{EntryTypes, LinkTypes, Pin, UnitEntryTypes};
 use sp_core::conversation::ChatKind;

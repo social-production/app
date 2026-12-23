@@ -3,6 +3,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, Feedback, FeedbackKind, LinkTypes, VOTE_DOWN, VOTE_UP};
 
@@ -146,7 +147,7 @@ fn own_vote_links(id: &ActionHash) -> ExternResult<Vec<(ActionHash, LinkTag, Tim
                 {
                     Some((
                         r.action_address().clone(),
-                        c.tag.clone(),
+                        LinkTag::from(acting::own_tag(&c.tag).to_vec()),
                         migrate_origin::time(r),
                     ))
                 }

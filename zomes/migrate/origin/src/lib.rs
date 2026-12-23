@@ -30,7 +30,8 @@ thread_local! {
     static PASSES: RefCell<BTreeMap<ActionHash, Action>> = const { RefCell::new(BTreeMap::new()) };
 }
 
-/// `get_links`, with each link's author and time its original's.
+/// `get_links`, with each link's author and time its original's, the author a person rather than
+/// a device, and the tag without its citation (ADR 0175).
 pub fn get_links(query: LinkQuery, strategy: GetStrategy) -> ExternResult<Vec<Link>> {
     Ok(get_links_many(vec![query], strategy)?
         .pop()
@@ -50,14 +51,16 @@ pub fn get_links_many(
     let mut links: Vec<&mut Link> = found.iter_mut().flatten().collect();
     let made = links.iter().map(|l| l.create_link_hash.clone()).collect();
     // A lookup that fails shows the links as they are.
-    let Ok(records) = records(made) else {
-        return Ok(found);
-    };
+    let records = records(made).unwrap_or_default();
     for (link, record) in links.iter_mut().zip(records) {
         let Some(record) = record else { continue };
         let origin = action(record.action());
         link.author = origin.author;
         link.timestamp = origin.time;
+    }
+    for link in links {
+        let own = pass_proof::own_tag(&link.tag).len();
+        link.tag.0.truncate(own);
     }
     Ok(found)
 }

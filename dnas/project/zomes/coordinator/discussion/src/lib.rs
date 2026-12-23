@@ -15,6 +15,7 @@ mod scope;
 mod standing;
 mod votes;
 
+use acting::{create_link, delete_entry, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes, ReadMark};
 use hdk::prelude::*;
 use sp_attachment::check_body;

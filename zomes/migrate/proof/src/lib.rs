@@ -138,9 +138,7 @@ fn before_at(hash: &ActionHash) -> ExternResult<Option<Before>> {
 }
 
 fn pass_at(hash: &ActionHash) -> ExternResult<Option<Action>> {
-    Ok(Some(
-        must_get_valid_record(hash.clone())?.action().clone(),
-    ))
+    Ok(Some(must_get_valid_record(hash.clone())?.action().clone()))
 }
 
 /// What `record` says about the action after it.
@@ -337,5 +335,6 @@ mod chain;
 mod sound;
 pub use chain::{
     action_author, action_origin, action_origin_by, action_time, activity_times, author_of,
+    removes_own_entry, removes_own_link,
 };
 pub use sound::sound;

@@ -50,7 +50,7 @@ pub fn on(base: &ActionHash, link_type: LinkTypes) -> ExternResult<Vec<Seen>> {
                 author: migrate_origin::author(&record),
                 at: migrate_origin::time(&record),
                 target: c.target_address.clone(),
-                tag: c.tag.0.clone(),
+                tag: acting::own_tag(&c.tag).to_vec(),
             });
     }
     let mut out: Vec<Seen> = found.into_values().collect();

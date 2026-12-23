@@ -4,6 +4,7 @@
 //! the audience is the chat's members other than the author, popularity is 0, and in a 1:1
 //! chat the report's own yes removes the message at once.
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{EntryTypes, LinkTypes, Report, ReportVote, UnitEntryTypes};
 use sp_core::chat::PAGE_MAX;

@@ -2,6 +2,7 @@
 //! purchasers opens a project of type "asset-management" and links its directory listing from
 //! the body. Two purchasers may race; every reader takes the earliest link by someone who was a purchaser.
 
+use acting::create_link;
 use hdk::prelude::*;
 use holding_integrity::LinkTypes;
 

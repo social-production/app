@@ -21,7 +21,6 @@ use hdi::prelude::*;
 pub use block::Block;
 pub use board::{active_path, BOARD_NEUTRAL, BOARD_NO, BOARD_PATH, BOARD_YES, VOLUNTEER, WITHDRAW};
 pub use bot_review::{MARK_BOT, MARK_CLEAR, VOTE_BOT, VOTE_REAL};
-use chain::same_author;
 pub(crate) use chain::{
     create_origin, earlier_creates, invalid, prev_action, prev_action_of, typed_entry,
 };
@@ -204,13 +203,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::AgentActivity(OpActivity::CloseChain { action, .. }) => {
             board::validate_close_chain(&prev_action_of(action.prev_action())?)
         }
-        FlatOp::Link(OpLink::DeleteLink { action, .. }) => same_author(
-            &migrate_proof::action_author(
-                must_get_action(action.link_add_address.clone())?.action(),
-            )?,
-            &migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?.author,
-            "only the link author can remove it",
-        ),
+        FlatOp::Link(OpLink::DeleteLink { action, .. })
+            if !migrate_proof::removes_own_link(&action)? =>
+        {
+            invalid("only the link author can remove it")
+        }
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }
@@ -251,11 +248,10 @@ fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCal
     if !deletable {
         return invalid("only vouches, device links, covers, notes and blocks can be withdrawn");
     }
-    same_author(
-        &migrate_proof::record_author(&original)?,
-        &migrate_proof::removal_origin(action, migrate_proof::Kind::Delete)?.author,
-        "only the author can withdraw this",
-    )
+    if !migrate_proof::removes_own_entry(action)? {
+        return invalid("only the author can withdraw this");
+    }
+    Ok(ValidateCallbackResult::Valid)
 }
 
 /// Links that describe an agent must be written by that agent.

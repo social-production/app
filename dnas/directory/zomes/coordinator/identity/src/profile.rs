@@ -1,3 +1,4 @@
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::{Avatar, EntryTypes, LinkTypes, Profile, UnitEntryTypes};
 

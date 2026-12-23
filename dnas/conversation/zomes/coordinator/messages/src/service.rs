@@ -4,6 +4,7 @@
 //! (`decide_service_request`), each posting web's status line. `service_requests` replays
 //! every request here with `sp_service::replay`.
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{
     EntryTypes, LinkTypes, Message, RequestStatus, ServiceRequest, UnitEntryTypes,

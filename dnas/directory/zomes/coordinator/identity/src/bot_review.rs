@@ -2,6 +2,7 @@
 //! the one re-review, as links on the account (identity integrity `bot_review`). The state is
 //! replayed from them by every reader (`sp_bot_review::replay`).
 
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::{LinkTypes, MARK_BOT, VOTE_BOT};
 use sp_bot_review::{replay, Act, Kind, State, COOLDOWN_US};

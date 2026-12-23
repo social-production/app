@@ -266,7 +266,7 @@ fn validate_inbox(action: &TypedAction<CreateLinkData>) -> ExternResult<Validate
     if from != Some(migrate_proof::link_origin(action)?.author) {
         return invalid("an invitation points at its sender");
     }
-    if action.tag.0.len() > INBOX_TAG_MAX {
+    if pass_proof::own_tag(&action.tag).len() > INBOX_TAG_MAX {
         return invalid("an invitation is too large");
     }
     Ok(ValidateCallbackResult::Valid)

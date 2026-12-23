@@ -4,6 +4,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::{active_path, LinkTypes};
 use sp_active::{active_at, day_of, window_days, RECORD_GAP_US};
@@ -26,7 +27,7 @@ pub fn record() -> ExternResult<bool> {
     }
     let me = acting::me()?;
     let path = active_path(day_of(now)).path_entry_hash()?;
-    create_link(path, me, LinkTypes::Active, acting::tag([])?)?;
+    create_link(path, me, LinkTypes::Active, ())?;
     Ok(true)
 }
 

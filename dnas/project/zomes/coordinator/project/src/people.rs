@@ -3,6 +3,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{LinkTypes, DEMAND, OPPOSE};
 
@@ -30,7 +31,7 @@ pub fn join(removed: &[(AgentPubKey, Timestamp)]) -> ExternResult<()> {
     if removed_at.is_none() && my_membership()?.is_some() {
         return Ok(());
     }
-    create_link(space_scope::base()?, me, LinkTypes::Members, acting::tag([])?)?;
+    create_link(space_scope::base()?, me, LinkTypes::Members, ())?;
     Ok(())
 }
 

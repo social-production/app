@@ -1,6 +1,7 @@
 //! Comment votes (ADR 0070): web's up/down `VoteStrip` on a thread's or post's comments. A vote
 //! is a `MessageVotes` link from the comment to the voter; changing it removes the old one.
 
+use acting::{create_link, delete_link};
 use discussion_integrity::LinkTypes;
 use hdk::prelude::*;
 use sp_discussion::{direction_of, tag_of};

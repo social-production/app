@@ -1,6 +1,7 @@
 //! Device pairing: each of the two agents writes its own `DeviceLink`; a pairing is
 //! confirmed once both halves exist.
 
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::{DeviceLink, EntryTypes, LinkTypes};
 

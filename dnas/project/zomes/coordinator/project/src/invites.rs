@@ -2,6 +2,7 @@
 //! also writes an `Invite` record here, so every organizer sees the whole Invited list with
 //! who invited each person and when; the seed itself still reaches only the invitee.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{audience, EntryTypes, Invite, LinkTypes};
 use space_scope::{enter, In};

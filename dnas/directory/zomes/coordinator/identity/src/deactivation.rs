@@ -2,6 +2,7 @@
 //! the chain is closed, so system validation refuses anything the account writes afterwards.
 //! Readers show it as deactivated; clients refuse to sign it in.
 
+use acting::create_link;
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 

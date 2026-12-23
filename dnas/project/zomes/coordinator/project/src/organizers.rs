@@ -6,6 +6,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{audience, creator, EntryTypes, LinkTypes, Organizer, OrganizerRole};
 use space_scope::{enter, In};

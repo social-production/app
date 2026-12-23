@@ -4,7 +4,9 @@
 use std::sync::Arc;
 
 use holochain::prelude::*;
-use holochain::sweettest::{app_bundle_from_dnas, SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};
+use holochain::sweettest::{
+    app_bundle_from_dnas, SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile,
+};
 use serde::{Deserialize, Serialize};
 
 mod common;
@@ -95,7 +97,11 @@ async fn install(
         .await
         .map_err(|e| format!("{e:?}"))?;
     let cell = |i: usize| CellId::new(dnas[i].1.dna_hash().clone(), agent.clone());
-    let get = |id| conductors[c].get_sweet_cell(id).map_err(|e| format!("{e:?}"));
+    let get = |id| {
+        conductors[c]
+            .get_sweet_cell(id)
+            .map_err(|e| format!("{e:?}"))
+    };
     Ok((get(cell(0))?, get(cell(1))?))
 }
 
@@ -141,7 +147,13 @@ async fn two_devices_are_one_member_with_one_vote() {
     let (copied, a, b, c) = tokio::join!(
         install(&conductors, 2, &mal, &dnas, Some(proof(&ann, vec![theirs]))),
         install(&conductors, 0, &bea, &dnas, None),
-        install(&conductors, 1, &phone, &dnas, Some(proof(&ann, vec![on_phone]))),
+        install(
+            &conductors,
+            1,
+            &phone,
+            &dnas,
+            Some(proof(&ann, vec![on_phone]))
+        ),
         install(&conductors, 2, &desk, &dnas, Some(proof(&ann, on_desk))),
     );
     assert!(copied.expect_err("copied").contains("another device"));
@@ -168,7 +180,14 @@ async fn two_devices_are_one_member_with_one_vote() {
     assert_eq!(members.len(), 2, "Bea, and Ann once");
 
     let id: ActionHash = net
-        .call(0, "governance", "propose", ProposalKind::Update { body: "Seeds".into() })
+        .call(
+            0,
+            "governance",
+            "propose",
+            ProposalKind::Update {
+                body: "Seeds".into(),
+            },
+        )
         .await;
     net.settle().await;
     at("proposed");
@@ -180,7 +199,9 @@ async fn two_devices_are_one_member_with_one_vote() {
     let _: ActionHash = net.call(2, "governance", "vote", yes()).await;
     net.settle().await;
     at("voted");
-    let again = net.try_call::<_, ActionHash>(1, "governance", "vote", yes()).await;
+    let again = net
+        .try_call::<_, ActionHash>(1, "governance", "vote", yes())
+        .await;
     assert!(again.expect_err("one vote").contains("already voted"));
     for i in 0..3 {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;

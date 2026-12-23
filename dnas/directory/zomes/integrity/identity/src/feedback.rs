@@ -49,7 +49,7 @@ pub fn validate_vote_link(
     if voter != Some(migrate_proof::link_origin(action)?.author) {
         return invalid("agents can only vote as themselves");
     }
-    if !matches!(action.tag.0.as_slice(), [VOTE_UP | VOTE_DOWN]) {
+    if !matches!(pass_proof::own_tag(&action.tag), [VOTE_UP | VOTE_DOWN]) {
         return invalid("a feedback vote is up or down");
     }
     if is_feedback(action.base_address.clone().into_action_hash())?.is_none() {

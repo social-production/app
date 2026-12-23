@@ -5,6 +5,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{network, Declined, EntryTypes, LinkTypes, Network, UnitEntryTypes};
 use sp_core::conversation::{chat_seed, INBOX_TAG_MAX};
@@ -119,7 +120,11 @@ fn own_links_to(me: &AgentPubKey) -> ExternResult<Vec<(AgentPubKey, Vec<u8>, Tim
                     && c.link_type == scoped.zome_type
                     && c.base_address == base =>
             {
-                Some((me.clone(), c.tag.0.clone(), migrate_origin::time(r)))
+                Some((
+                    me.clone(),
+                    acting::own_tag(&c.tag).to_vec(),
+                    migrate_origin::time(r),
+                ))
             }
             _ => None,
         })

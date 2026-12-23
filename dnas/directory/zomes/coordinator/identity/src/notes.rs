@@ -2,6 +2,7 @@
 //! mockups §2–3). Each is linked from its author's key; the caller's own come from their chain
 //! too, since network reads lag a write.
 
+use acting::{create_link, delete_entry, delete_link};
 use hdk::prelude::*;
 use identity_integrity::{CommentNote, Cover, EntryTypes, LinkTypes};
 

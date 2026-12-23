@@ -14,6 +14,7 @@ dependencies = [
 name = "activities"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -352,6 +353,7 @@ dependencies = [
 name = "assets"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "migrate_origin",
  "project_integrity",
@@ -2162,6 +2164,7 @@ dependencies = [
 name = "discussion"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "discussion_integrity",
  "hdk",
  "migrate_origin",
@@ -2181,6 +2184,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -3485,6 +3489,7 @@ dependencies = [
  "hdk",
  "health_integrity",
  "migrate_origin",
+ "pass_proof",
  "serde",
 ]
 
@@ -3552,6 +3557,7 @@ dependencies = [
 name = "holding"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "holding_integrity",
  "migrate_origin",
@@ -3567,6 +3573,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "sp_asset",
 ]
@@ -5716,6 +5723,7 @@ dependencies = [
 name = "messages"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "messages_integrity",
  "migrate_origin",
@@ -5738,6 +5746,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -5764,6 +5773,7 @@ version = "0.0.1"
 dependencies = [
  "hdk",
  "migrate_proof",
+ "pass_proof",
 ]
 
 [[package]]
@@ -7659,6 +7669,7 @@ dependencies = [
  "holo_hash",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_activity",
@@ -8172,6 +8183,7 @@ dependencies = [
  "hdi",
  "holochain_serialized_bytes",
  "migrate_proof",
+ "pass_proof",
  "serde",
 ]
 
@@ -9425,6 +9437,7 @@ dependencies = [
 name = "space_scope"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "holo_hash",
  "migrate_origin",

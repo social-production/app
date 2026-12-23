@@ -182,7 +182,7 @@ pub fn validate_assignment(
     let Some(activity) = activity_at(&activity_hash)? else {
         return invalid("a role belongs to an activity");
     };
-    let Some((&role, membership)) = action.tag.0.split_first() else {
+    let Some((&role, membership)) = pass_proof::own_tag(&action.tag).split_first() else {
         return invalid("an assignment names its role");
     };
     if usize::from(role) >= activity.roles.len() {

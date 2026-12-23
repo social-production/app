@@ -46,7 +46,7 @@ pub fn validate_link(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
     let Some(hash) = action.target_address.clone().into_action_hash() else {
         return invalid("a loan link points at a request");
     };
-    if !action.tag.0.is_empty() {
+    if !pass_proof::own_tag(&action.tag).is_empty() {
         return invalid("a loan link has no tag");
     }
     match request_at(&hash)? {

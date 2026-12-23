@@ -2,6 +2,7 @@
 //! `projects_service_availability.py` and the booking in `update_service_request_status`;
 //! ADR 0077). Only the service's creator writes either.
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{
     Activity, ActivityRole, AvailabilityRule, Booking, EntryTypes, LinkTypes, UnitEntryTypes,

@@ -26,10 +26,12 @@ pub fn validate_create_link(
     }
     let own = account.as_ref() == Some(&author);
     match link_type {
-        LinkTypes::ReReviews if own && action.tag.0.is_empty() => Ok(ValidateCallbackResult::Valid),
+        LinkTypes::ReReviews if own && pass_proof::own_tag(&action.tag).is_empty() => {
+            Ok(ValidateCallbackResult::Valid)
+        }
         LinkTypes::ReReviews => invalid("only the account itself asks for a re-review"),
         _ if account.is_none() || own => invalid("bot marks and votes are on someone else"),
-        _ if matches!(action.tag.0.as_slice(), [MARK_CLEAR | MARK_BOT]) => {
+        _ if matches!(pass_proof::own_tag(&action.tag), [MARK_CLEAR | MARK_BOT]) => {
             Ok(ValidateCallbackResult::Valid)
         }
         _ => invalid("a bot mark is bot or clear; a review vote is bot or real"),

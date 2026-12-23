@@ -1,6 +1,7 @@
 //! The line a finished voice call leaves in a direct chat (web's `log_call`, ADR 0051). Either
 //! phone may write it; the first per call shows, as web's server keeps the first.
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{Call, EntryTypes, LinkTypes, UnitEntryTypes};
 use sp_call::{check_call, first_per_call};

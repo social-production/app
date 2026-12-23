@@ -2,6 +2,7 @@
 //! public `Seen` next to the private read mark; the other person's newest one is how far they
 //! have read. Groups have none, as on web.
 
+use acting::create_link;
 use hdk::prelude::*;
 use messages_integrity::{is_type, EntryTypes, LinkTypes, Seen, UnitEntryTypes};
 use sp_core::conversation::ChatKind;

@@ -3,6 +3,7 @@
 //! the key outlasts any one device or the seed. A purchaser who joins later gets a copy the next
 //! time any purchaser holding one opens the app (`reshare`).
 
+use acting::create_link;
 use hdk::prelude::*;
 use holding_integrity::LinkTypes;
 

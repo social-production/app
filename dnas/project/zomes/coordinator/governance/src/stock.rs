@@ -2,6 +2,7 @@
 //! deliveries members here voted in, each with the method it is shared by. A batch past its
 //! use-by date is flagged until a member checks it; one marked gone off leaves the stock.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{
     Arrival, Batch, Distribution, EntryTypes, LinkTypes, Proposal, ProposalKind,

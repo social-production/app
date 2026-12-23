@@ -26,7 +26,7 @@ fn list_at(hash: &AnyLinkableHash) -> ExternResult<Option<Vec<AgentPubKey>>> {
 }
 
 pub fn validate(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
-    let tag = action.tag.0.as_slice();
+    let tag = pass_proof::own_tag(&action.tag);
     if tag.is_empty() || tag.len() > SEALED_MAX {
         return invalid("a sealed key is the link's tag");
     }

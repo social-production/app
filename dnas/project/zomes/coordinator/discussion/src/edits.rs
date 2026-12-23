@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 
+use acting::{create_link, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 use sp_attachment::check_body;

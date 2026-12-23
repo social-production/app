@@ -2,7 +2,7 @@
 //! and by the scenario tests (`tests/scenarios`).
 
 use hdk::prelude::*;
-use health_integrity::{EntryTypes, Heartbeat, LinkTypes};
+use health_integrity::{Acting, EntryTypes, Heartbeat, LinkTypes};
 
 const ANCHOR: &str = "all_heartbeats";
 /// Desktops in "Help the network" mode announce their bootstrap server here (ADR 0094).
@@ -29,6 +29,16 @@ const SERVER_NOTE_MAX: usize = 280;
 #[hdk_extern]
 pub fn ping(_: ()) -> ExternResult<String> {
     Ok("pong".to_string())
+}
+
+/// Written right before a delete of something another of the caller's devices made (ADR 0175);
+/// `acting::delete_link` and `delete_entry` call it.
+#[hdk_extern]
+pub fn acting(pass: ActionHash) -> ExternResult<ActionHash> {
+    create_entry(&EntryTypes::Acting(Acting {
+        magic: pass_proof::ACTING_MAGIC.into(),
+        pass,
+    }))
 }
 
 #[hdk_extern]

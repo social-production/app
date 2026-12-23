@@ -119,13 +119,13 @@ pub fn tagged(wanted: impl Fn(&[u8]) -> bool) -> ExternResult<Vec<OwnLink>> {
                 if c.zome_index == scoped.zome_index
                     && c.link_type == scoped.zome_type
                     && c.base_address == space
-                    && wanted(&c.tag.0)
+                    && wanted(acting::own_tag(&c.tag))
                     && !removed.contains(r.action_address()) =>
             {
                 Some(OwnLink {
                     link: r.action_address().clone(),
                     target: c.target_address.clone().into_action_hash()?,
-                    tag: c.tag.0.clone(),
+                    tag: acting::own_tag(&c.tag).to_vec(),
                 })
             }
             _ => None,
@@ -158,7 +158,7 @@ pub fn not_comments() -> ExternResult<BTreeSet<ActionHash>> {
                 if c.zome_index == scoped.zome_index
                     && c.link_type == scoped.zome_type
                     && c.base_address == space
-                    && !c.tag.0.is_empty() =>
+                    && !acting::own_tag(&c.tag).is_empty() =>
             {
                 c.target_address.clone().into_action_hash()
             }

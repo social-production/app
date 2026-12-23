@@ -1,5 +1,6 @@
 //! Ratings, ported from web-backend `upsert_/delete_project_activity_rating` (ADR 0056).
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::{ActivityRating, EntryTypes, LinkTypes};
 use sp_activity::check_rating;

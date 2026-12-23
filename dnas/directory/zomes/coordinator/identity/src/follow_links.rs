@@ -69,7 +69,7 @@ pub fn own_edges(link_type: LinkTypes) -> ExternResult<Vec<Edge>> {
                     other: other.clone().into_agent_pub_key()?,
                     at: migrate_origin::time(r).as_micros(),
                     hash: r.action_address().clone(),
-                    tag: c.tag.0.clone(),
+                    tag: acting::own_tag(&c.tag).to_vec(),
                 })
             }
             _ => None,

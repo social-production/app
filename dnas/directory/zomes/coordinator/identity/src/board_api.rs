@@ -1,5 +1,6 @@
 //! The API for moderators, the weekly active count and deactivation (ADRs 0095, 0088).
 
+use acting::create_link;
 use hdk::prelude::*;
 
 use crate::{active, board, deactivation, BoardView, BoardVote, WeeklyActive};

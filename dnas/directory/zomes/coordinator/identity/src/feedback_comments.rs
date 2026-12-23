@@ -4,6 +4,7 @@
 
 use std::collections::BTreeSet;
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, FeedbackComment, LinkTypes};
 

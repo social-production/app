@@ -157,3 +157,9 @@ pub fn acting_in(record: &Record) -> Option<ActionHash> {
     let acting = decode::<_, Acting>(bytes.bytes()).ok()?;
     (acting.magic == ACTING_MAGIC).then_some(acting.pass)
 }
+
+/// A link tag without its citation: what the link itself says.
+#[must_use]
+pub fn own_tag(tag: &LinkTag) -> &[u8] {
+    split_tag(&tag.0).0
+}

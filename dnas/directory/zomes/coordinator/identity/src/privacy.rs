@@ -2,6 +2,7 @@
 //! `RequiresFollowApproval` self-links tagged with the switch's name (the untagged one is
 //! follow approval). Everything stays public to the network; the app just doesn't show it.
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 

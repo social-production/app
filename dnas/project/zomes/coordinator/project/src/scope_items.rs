@@ -1,6 +1,7 @@
 //! A private community's events (ADR 0069): each is a private clone of its own, listed here by
 //! its seed so every member of the community finds it.
 
+use acting::create_link;
 use hdk::prelude::*;
 use project_integrity::LinkTypes;
 

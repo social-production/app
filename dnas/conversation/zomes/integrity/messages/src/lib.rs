@@ -264,8 +264,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::CreateRecord(OpRecord::DeleteEntry { action })
         | FlatOp::Delete(OpDelete { action }) => {
             let original = must_get_action(action.deletes_address.clone())?;
-            let own = migrate_proof::author_of(&action.deletes_address)?
-                == migrate_proof::removal_origin(&action, migrate_proof::Kind::Delete)?.author;
+            let own = migrate_proof::removes_own_entry(&action)?;
             let message = chat::is_type(original.action(), UnitEntryTypes::Message)?;
             if own && (message || chat::is_type(original.action(), UnitEntryTypes::Chunk)?) {
                 Ok(ValidateCallbackResult::Valid)
@@ -278,10 +277,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             chat::validate_link(link_type, &action)
         }
         FlatOp::Link(OpLink::DeleteLink { action, .. }) => {
-            let added = must_get_action(action.link_add_address.clone())?;
-            if migrate_proof::action_author(added.action())?
-                == migrate_proof::removal_origin(&action, migrate_proof::Kind::DeleteLink)?.author
-            {
+            if migrate_proof::removes_own_link(&action)? {
                 Ok(ValidateCallbackResult::Valid)
             } else {
                 invalid("only the link's author can remove it")

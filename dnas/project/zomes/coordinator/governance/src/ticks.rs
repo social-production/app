@@ -2,6 +2,7 @@
 //! themselves, or someone who took a role at the hand-out ticks them; either names the batch and
 //! says how much they took. A disputed tick doesn't count, so its receiver stays on the list.
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use project_integrity::{Activity, LinkTypes};
 use sp_distribution::{parse_tick, tick_tag};

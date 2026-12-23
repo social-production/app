@@ -2,7 +2,10 @@
 
 use hdi::prelude::*;
 
-use crate::{origin_by, MUST, record_origin, Content, Header, Lookup, Origin, ENTRY_INDEX};
+use crate::{
+    origin_by, record_origin, removal_origin, Content, Header, Kind, Lookup, Origin, ENTRY_INDEX,
+    MUST,
+};
 
 /// Each action of an agent-activity list (oldest first) with the time to judge it at, leaving
 /// out the migration proofs themselves. Only an action right after a proof is fetched again.
@@ -84,4 +87,34 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
 /// original author's, ADR 0146).
 pub fn author_of(hash: &ActionHash) -> ExternResult<AgentPubKey> {
     Ok(record_origin(&must_get_valid_record(hash.clone())?)?.author)
+}
+
+/// Whether a delete is of the deleter's own entry: made by this same key, or by another of
+/// their devices (ADR 0175). Carrying someone's copy here doesn't make it the carrier's.
+pub fn removes_own_entry(action: &TypedAction<DeleteData>) -> ExternResult<bool> {
+    let record = must_get_valid_record(action.deletes_address.clone())?;
+    let writer = record.action().author() == action.author();
+    removes_own(action, Kind::Delete, writer, &record_origin(&record)?)
+}
+
+/// [`removes_own_entry`], for a link.
+pub fn removes_own_link(action: &TypedAction<DeleteLinkData>) -> ExternResult<bool> {
+    let added = must_get_action(action.link_add_address.clone())?;
+    let writer = added.action().author() == action.author();
+    removes_own(
+        action,
+        Kind::DeleteLink,
+        writer,
+        &action_origin(added.action())?,
+    )
+}
+
+fn removes_own<D>(
+    action: &TypedAction<D>,
+    kind: Kind,
+    writer: bool,
+    removed: &Origin,
+) -> ExternResult<bool> {
+    let by = removal_origin(action, kind)?;
+    Ok(by.author == removed.author || (writer && !by.carried && !removed.carried))
 }

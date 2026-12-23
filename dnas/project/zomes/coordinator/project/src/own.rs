@@ -10,7 +10,12 @@ pub fn live_links(link_type: LinkTypes) -> ExternResult<Vec<(ActionHash, u8)>> {
     Ok(live_anywhere(link_type)?
         .into_iter()
         .filter(|(_, link)| link.base_address == base)
-        .map(|(hash, link)| (hash, link.tag.0.first().copied().unwrap_or(0)))
+        .map(|(hash, link)| {
+            (
+                hash,
+                acting::own_tag(&link.tag).first().copied().unwrap_or(0),
+            )
+        })
         .collect())
 }
 

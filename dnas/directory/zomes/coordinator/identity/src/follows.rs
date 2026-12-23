@@ -1,6 +1,7 @@
 //! Follows (ADR 0054). A follow is accepted at once, or pending while the person followed
 //! requires approval, until they accept or reject it. The status rule is `sp_follow::status`.
 
+use acting::{create_link, delete_link};
 use hdk::prelude::*;
 use identity_integrity::LinkTypes;
 
