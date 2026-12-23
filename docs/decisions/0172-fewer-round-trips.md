@@ -17,6 +17,11 @@ Separately, creating an account on a busy node could fail with "database is lock
 **Questions asked together**
 - `get_people` (directory, coordinator only) answers profile and standing for up to 50 people at once. `getPerson` gathers everyone asked for in the same moment. An older server is asked one by one, as before.
 
+**Things done at the same time**
+- A browser that was signed in opens its socket from `index.html`, before any code runs, and the client takes it over (`holo/earlySocket.ts`). It used to wait for the code and for the server's first answer. The socket carries nothing until the client identifies itself.
+- Your own support marks are read with the feed, not after it.
+- A project or event page this device has a copy of (ADR 0160) shows before the connection is made. What you do on it before then waits.
+
 **Round trips a browser adds**
 - `index.html` connects to the seed, and fetches the opened page's own code, before the app starts (`ui/early.mjs`, run after the build). The browser used to learn of that code only once the app had started.
 - The two calls every page opens with (`/session/resume`, `/public/read`) are sent as plain text. Labelled as JSON, a browser first asks the other site for permission. The gateway reads the body whatever its label (`routes/plain_json.rs`); these routes use no cookies and already allow every site. For the other calls that permission is now remembered for as long as the browser allows.
@@ -27,3 +32,17 @@ Separately, creating an account on a busy node could fail with "database is lock
 **The Android download**
 - It held the app three times, for three kinds of chip, uncompressed, with the names of all its functions: 409 MB. The APK now has 64-bit ARM only, stripped and compressed. The bundle for Google Play keeps all three, and Play sends each phone its own.
 - A phone with a 32-bit chip can't install the APK. It can use the website, and later Play.
+
+## Measured
+Signed in on a local seed (debug build) with 290 ms added to every round trip and more to open a connection, code already in the browser, 2 or 3 tries each:
+
+| | Before | After |
+|---|---|---|
+| Open the site on a project not seen before | 3.7 s | 2.2–2.8 s |
+| Open the site on a project seen before | not timed | 0.5 s |
+| Tap a project in the feed | 0.8–1.3 s | 0.8 s |
+
+Sign-up: with 16 callers busy, 23 of 60 state changes were refused before and none after (`tests/scenarios/tests/busy_sign_up.rs`).
+
+## Not done
+- Home still waits for the connection, because it must not show cards that then change places (owner, 15 Dec).

@@ -28,9 +28,7 @@ const MOST: usize = 50;
 #[hdk_extern]
 pub fn get_people(agents: Vec<AgentPubKey>) -> ExternResult<Vec<PersonView>> {
     if agents.len() > MOST {
-        return Err(guest_error(format!(
-            "Ask for at most {MOST} people at a time."
-        )));
+        return Err(guest_error("That is too many people at once."));
     }
     let founders = all_founders()?;
     // Everyone's deactivation and bot review in one read.

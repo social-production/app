@@ -21,12 +21,9 @@ impl<S: Send + Sync, T: DeserializeOwned> FromRequest<S> for PlainJson<T> {
         let bytes = Bytes::from_request(req, state)
             .await
             .map_err(|e| ApiError(e.status(), e.body_text()))?;
-        serde_json::from_slice(&bytes).map(Self).map_err(|e| {
-            ApiError(
-                StatusCode::BAD_REQUEST,
-                format!("The request isn't JSON: {e}"),
-            )
-        })
+        serde_json::from_slice(&bytes)
+            .map(Self)
+            .map_err(|_| ApiError::bad_request("The request could not be read."))
     }
 }
 
