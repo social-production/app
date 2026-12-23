@@ -33,3 +33,12 @@ No integrity change.
   transfer on the next step"), never ones it doesn't.
 - A feed card's Donate opens the sheet over the feed (`sp:donate`, heard by the root layout's
   DonateHost), not the project page.
+
+## Amended 23 Dec (owner: "you can share separately without a donation", "it should have a confirmation")
+
+- Share was a switch on the first screen, and posted as soon as you tapped Donate, before paying.
+  It is now its own button beside Donate: write your words, Post, then "Your post is up" with a
+  link to it. Nothing is posted before Post, and no donation is needed.
+- The payment step has "I've paid", which ends on a thank-you and offers to share that you gave
+  (your words start with the amount only when Show my username is on). The app can't see a
+  payment, so it says the gift shows once the holding body confirms it.

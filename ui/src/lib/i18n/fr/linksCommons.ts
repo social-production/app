@@ -55,4 +55,16 @@ export const linksCommons: Record<string, Entry> = {
     'Les membres de {title} et le groupe qui le garde votent maintenant. Vous le retrouverez dans À moi.',
   'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
     'J’accepte la décharge d’emprunt : je l’utilise à mes risques, j’en prends soin et je signale tout dommage.',
+  'Share this fund': 'Partager cette cagnotte',
+  'The fund goes under your words, with its bar and a Donate button.':
+    'La cagnotte s’affiche sous vos mots, avec sa barre et un bouton pour donner.',
+  'Thank you!': 'Merci !',
+  'Your {amount} shows on the bar once {body} confirms it.':
+    'Vos {amount} apparaîtront sur la barre quand {body} les aura confirmés.',
+  'Your post is up': 'Votre publication est en ligne',
+  'People can donate straight from it.': 'On peut donner directement depuis celle-ci.',
+  'See your post': 'Voir votre publication',
+  'I gave {amount} to {title}. Can you chip in too?':
+    'J’ai donné {amount} pour {title}. Vous participez aussi ?',
+  'I’ve paid': 'J’ai payé',
 };

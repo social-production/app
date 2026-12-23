@@ -53,4 +53,16 @@ export const linksCommons: Record<string, Entry> = {
     '{title} 的成员和保管它的小组现在投票。你可以在“我的”中找到它。',
   'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
     '我接受借用免责声明：我自担风险使用，妥善保管，并报告任何损坏。',
+  'Share this fund': '分享这个专项资金',
+  'The fund goes under your words, with its bar and a Donate button.':
+    '专项资金会显示在你的文字下方，带进度条和捐款按钮。',
+  'Thank you!': '谢谢你！',
+  'Your {amount} shows on the bar once {body} confirms it.':
+    '{body}确认后，你的 {amount} 会显示在进度条上。',
+  'Your post is up': '你的帖子已发布',
+  'People can donate straight from it.': '大家可以直接从帖子里捐款。',
+  'See your post': '查看你的帖子',
+  'I gave {amount} to {title}. Can you chip in too?':
+    '我给“{title}”捐了 {amount}。你也来帮一把吧？',
+  'I’ve paid': '我已付款',
 };
