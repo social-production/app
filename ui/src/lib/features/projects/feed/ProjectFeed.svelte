@@ -15,17 +15,23 @@
   import InfiniteSentinel from '#lib/components/InfiniteSentinel.svelte';
   import { regionLink, type RegionActivity } from '#lib/domain/regionFeed.ts';
 
+  import { rememberedAccount } from '#lib/services/account.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
+  import { readFeedCopy, saveFeedCopy } from '#lib/stores/feedCopies.ts';
+  import { onReturn } from '#lib/stores/returns.ts';
 
   import EmptyFeedEnd from '#lib/components/empty/FeedEnd.svelte';
   import { keepRow, type FeedTypes } from '#lib/domain/feedTypes.ts';
   import { keepFeedFilters, readFeedFilters } from '#lib/stores/feedFilters.ts';
   import { blockedSet } from '#lib/services/blocks.ts';
 
+  import { CatchUp } from './catchUp.svelte.ts';
   import FeedHeader from './FeedHeader.svelte';
   import HomeFeedEmpty from './HomeFeedEmpty.svelte';
   import { homeFeed } from './feedKeep.svelte.ts';
   import { FeedPlace, photoGate } from './feedPlace.svelte.ts';
+  import { copyOf, lookAtHome, showCopy, type HomeFeedCopy } from './homeFeedCopy.svelte.ts';
+  import NewPosts from './NewPosts.svelte';
 
   import '#lib/components/styles/feed.css';
 
@@ -49,7 +55,12 @@
   let sheetOpen = $state(false);
   const allRows = $derived(feed.rows.filter((row) => keepRow(row, filter)));
   // Cards show once the whole feed and their photos are in (feedPlace.svelte.ts).
-  const gate = photoGate(() => (feed.settled ? allRows : []));
+  // One opened from this device's copy doesn't wait: its photos come once it is connected.
+  let fromCopy = $state(false);
+  const gate = photoGate(
+    () => (feed.settled ? allRows : []),
+    () => fromCopy,
+  );
   const rows = $derived(gate.rows);
   const narrowed = $derived(filter.length > 0 || feed.window !== 'all');
 
@@ -66,10 +77,33 @@
     });
   });
 
-  // Coming back to the same feed: keep its cards and your place instead of reloading.
-  const feedKey = (): string => `home|${search}|${signedIn}|${page.url.search}`;
+  // Coming back to the same feed: its cards and your place, then a quiet look for news (ADR 0176).
+  const feedKey = (): string => `home|${search}|${page.url.search}`;
   let first = true;
   const place = new FeedPlace(feedKey, () => rows.map((row) => row.key));
+  const me = $derived(connection.current.status === 'connected' ? connection.current.agent : '');
+  const news = new CatchUp(
+    () => lookAtHome(feed, (row) => keepRow(row, filter), me),
+    () => feed.loadedAt,
+  );
+  $effect(() => onReturn(() => void news.check()));
+
+  // A fresh start opens on the last feed this device showed, before the connection is made.
+  const keeper = (): string => rememberedAccount() ?? 'guest';
+  const plain = $derived(!search && !regionLink(page.url.searchParams));
+  untrack(() => {
+    if (!plain || feed.rows.length > 0) return;
+    const copy = readFeedCopy<HomeFeedCopy>(keeper());
+    const same = copy?.scope === feed.scope && copy.audience === feed.audience;
+    if (copy && same && copy.sort === feed.sort && copy.window === feed.window) {
+      showCopy(feed, copy);
+      fromCopy = true;
+    }
+  });
+  $effect(() => {
+    if (!plain || !hydrated || !feed.settled || feed.error || feed.rows.length === 0) return;
+    saveFeedCopy(keeper(), copyOf(feed));
+  });
 
   $effect(() => {
     void search;
@@ -79,12 +113,16 @@
     if (!hydrated) return;
     untrack(() => {
       const back = first ? place.take() : null;
+      const kept = first && feed.settled && feed.signedIn === viewer && feed.shownFor === feedKey();
       first = false;
-      if (back !== null && feed.rows.length > 0) {
+      feed.shownFor = feedKey();
+      if ((kept || (fromCopy && feed.signedIn === viewer)) && feed.rows.length > 0) {
         // After SvelteKit puts back the old scroll position, which would undo this.
-        void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
+        if (back) void tick().then(() => requestAnimationFrame(() => place.returnTo(back)));
+        void news.check(fromCopy);
         return;
       }
+      fromCopy = false;
       if (link && key !== followed) {
         followed = key;
         void feed.openRegion(link, viewer);
@@ -113,6 +151,7 @@
     bind:open={sheetOpen}
   />
 
+  <NewPosts {news} />
   <div class="stack" bind:this={place.stack} onclickcapture={place.noteOpened}>
     {#if (!feed.settled || feed.loading || allRows.length > 0) && rows.length === 0 && !feed.error}
       <LoadingLine /><StartingNote on={indexWait.on} /><SkeletonRows count={4} />
@@ -144,7 +183,7 @@
       {/each}
       {#if rows.length < allRows.length}<SkeletonRows count={1} />{/if}
       <InfiniteSentinel
-        disabled={!feed.hasMore || feed.loading || rows.length < allRows.length}
+        disabled={!hydrated || !feed.hasMore || feed.loading || rows.length < allRows.length}
         onMore={() => void feed.more()}
       />
       {#if !feed.hasMore}<EmptyFeedEnd />{/if}

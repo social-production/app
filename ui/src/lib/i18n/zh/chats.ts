@@ -12,4 +12,5 @@ export const chats: Record<string, Entry> = {
   '{n} messages aren’t in it, because nobody who has them is online. Try again later.': {
     other: '有 {n} 条消息未包含在内，因为拥有它们的人都不在线。请稍后再试。',
   },
+  'New posts': '新帖子',
 };

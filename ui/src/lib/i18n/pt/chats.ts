@@ -15,4 +15,5 @@ export const chats: Record<string, Entry> = {
     other:
       'Faltam {n} mensagens, porque ninguém que as tem está on-line. Tente de novo mais tarde.',
   },
+  'New posts': 'Novas publicações',
 };

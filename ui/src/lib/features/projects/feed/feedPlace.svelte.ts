@@ -142,8 +142,12 @@ export function photoPost(row: unknown): string | null {
 }
 
 /** Holds `rows` back from the first card whose photos are still loading. Call it while the
- * component starts. `warmPostPhotos` gives up after 20 s, so a lost photo can't hold it forever. */
-export function photoGate<T>(all: () => T[]): { readonly rows: T[] } {
+ * component starts. `warmPostPhotos` gives up after 20 s, so a lost photo can't hold it forever.
+ * `atOnce`: show them all without waiting. */
+export function photoGate<T>(
+  all: () => T[],
+  atOnce: () => boolean = () => false,
+): { readonly rows: T[] } {
   // Photos this page already loaded count as warm, so a feed you come back to shows at once.
   const warmed = new SvelteSet<string>(readyPosts);
   const photos = postPhotoSource();
@@ -152,6 +156,7 @@ export function photoGate<T>(all: () => T[]): { readonly rows: T[] } {
   let whole = $state(false);
   const rows = $derived.by(() => {
     const list = all();
+    if (atOnce()) return list;
     const waiting = list.findIndex((row) => {
       const post = photoPost(row);
       return post !== null && !warmed.has(post);

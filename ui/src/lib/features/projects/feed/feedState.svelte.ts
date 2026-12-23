@@ -6,6 +6,15 @@ import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
 const PAGE = 20;
 
+/** What a feed has loaded, as plain data (`page` and `show`, ADR 0176). */
+export interface FeedPage {
+  items: ProjectCard[];
+  total: number;
+  creator?: string | undefined;
+  tag?: string | undefined;
+  personal?: FeedQuery['personal'] | undefined;
+}
+
 /** The project feed: query and loaded pages (cards carry their creator's username). */
 export class FeedState {
   sort = $state<FeedSort>('trending');
@@ -14,6 +23,8 @@ export class FeedState {
   total = $state(0);
   loading = $state(true);
   error = $state<string>();
+  /** When it was last loaded from the start (ms). */
+  loadedAt = $state(0);
 
   readonly hasMore = $derived(this.items.length < this.total);
 
@@ -22,9 +33,9 @@ export class FeedState {
    * personal feed (see `FeedQuery`). */
   constructor(
     readonly search: () => string,
-    public creator?: string,
-    public tag?: string,
-    public personal?: FeedQuery['personal'],
+    public creator?: string | undefined,
+    public tag?: string | undefined,
+    public personal?: FeedQuery['personal'] | undefined,
   ) {}
 
   /** Counts reloads, so an answer to an earlier request is dropped. Two overlapping loads
@@ -32,11 +43,28 @@ export class FeedState {
    * feed's keyed list then crashed the page. */
   #round = 0;
 
+  /** Its first cards, to keep or to show in another feed. */
+  page(): FeedPage {
+    const { items, total, creator, tag, personal } = this;
+    return $state.snapshot({ items: items.slice(0, PAGE), total, creator, tag, personal });
+  }
+
+  /** Show `page` in place of what is loaded. */
+  show(page: FeedPage): void {
+    this.#round++;
+    ({ items: this.items, total: this.total } = page);
+    ({ creator: this.creator, tag: this.tag, personal: this.personal } = page);
+    this.loading = false;
+    this.error = undefined;
+  }
+
   async reload(): Promise<void> {
     this.#round++;
     this.loading = true;
     this.items = [];
+    const [round, started] = [this.#round, Date.now()];
     await this.more();
+    if (round === this.#round) this.loadedAt = started;
   }
 
   async more(): Promise<void> {

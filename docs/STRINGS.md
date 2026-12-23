@@ -1329,6 +1329,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | New picture |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New picture and cover |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New post |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreatePost.svelte |
+| New posts |  | ar bn es fr hi id pt ru zh | features/projects/feed/NewPosts.svelte |
 | New proposal |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateProject.svelte |
 | New proposals for this space show up here. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
 | New request |  | ar bn es fr hi id pt ru zh | features/projects/help/CreateHelpRequest.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |

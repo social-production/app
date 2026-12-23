@@ -14,4 +14,5 @@ export const chats: Record<string, Entry> = {
     one: 'Il manque {n} message, car personne qui l’a n’est en ligne. Réessayez plus tard.',
     other: 'Il manque {n} messages, car personne qui les a n’est en ligne. Réessayez plus tard.',
   },
+  'New posts': 'Nouvelles publications',
 };

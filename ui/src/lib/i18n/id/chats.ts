@@ -13,4 +13,5 @@ export const chats: Record<string, Entry> = {
     other:
       '{n} pesan tidak ikut tersimpan karena tidak ada pemiliknya yang sedang online. Coba lagi nanti.',
   },
+  'New posts': 'Postingan baru',
 };

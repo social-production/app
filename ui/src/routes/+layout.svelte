@@ -17,7 +17,8 @@
 
   let { children }: { children: Snippet } = $props();
 
-  // Back in the app after a minute away: the page you're on loads again (`round` remounts it).
+  // Back in the app after a while: the page checks for news and stays as it is (ADR 0176); `round`
+  // remounts one that can't.
   let round = $state(0);
   $effect(() => refreshOnReturn(() => round++));
   // iPhone: keeps a chat's top tabs in sight while the keyboard slides the page.
