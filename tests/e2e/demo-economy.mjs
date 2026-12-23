@@ -79,6 +79,7 @@ await part('channels and communities', async () => {
 async function grow(key, proposal, plan, joiners) {
   const url = await placedProposal(ann, proposal);
   urls[key] = url;
+  await ann.goto(url); // a resumed proposal (DEMO_RESUME) isn't open yet
   await s.joinAndSupport(bob, url, proposal.title);
   const now = await s.advancePast(ann, bob, 'Proposal');
   await plan.kind(ann, plan);
