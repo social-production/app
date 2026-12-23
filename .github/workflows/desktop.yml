@@ -118,6 +118,22 @@ jobs:
           node -e "const f='native/tauri.conf.json',c=require('./'+f);c.version='$version';c.plugins.updater.pubkey=process.env.PUBKEY.trim();require('fs').writeFileSync(f,JSON.stringify(c,null,2)+'\n')"
           echo "SP_UPDATER_PUBKEY=${{ vars.SP_UPDATER_PUBKEY }}" >> "$GITHUB_ENV"
           echo "built as $version"
+      - name: libsodium for Windows
+        if: runner.os == 'Windows'
+        timeout-minutes: 20
+        shell: bash
+        run: |
+          # Its build script downloads this once with no retry, and a slow server cost a whole
+          # Windows build (24 Dec 2026). It still checks the signature.
+          cargo fetch --locked --target x86_64-pc-windows-msvc || cargo fetch
+          script=$(ls "${CARGO_HOME:-$HOME/.cargo}"/registry/src/*/libsodium-sys-stable-*/build.rs | tail -1)
+          name=$(grep -oE 'libsodium-[0-9.]+-stable-msvc' "$script" | head -1)
+          mkdir -p sodium
+          for file in "$name.zip" "$name.zip.minisig"; do
+            curl -fsSL --retry 8 --retry-all-errors --connect-timeout 20 --max-time 120 \
+              -o "sodium/$file" "https://download.libsodium.org/libsodium/releases/$file"
+          done
+          echo "SODIUM_DIST_DIR=$(cygpath -w "$PWD/sodium")" >> "$GITHUB_ENV"
       - name: Build the app
         shell: bash
         env:
