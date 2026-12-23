@@ -31,3 +31,24 @@
 .shell.shell-map-open .detail-action-dock {
   display: none;
 }
+
+/* Full screen reaches under a phone's camera: what is said at the top moves below it, and the
+   bottom controls stand clear of the home bar. */
+.shell .map-panel.map-panel-fullscreen :is(.location-toast, .map-count-pill) {
+  top: calc(52px + env(safe-area-inset-top));
+}
+.shell .map-panel.map-panel-fullscreen :is(.maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right) {
+  top: env(safe-area-inset-top);
+}
+.shell
+  .map-panel.map-panel-fullscreen
+  .map-stage:has(.map-filter-top)
+  .fullscreen-button.fullscreen-button {
+  bottom: calc(120px + env(safe-area-inset-bottom));
+}
+.shell
+  .map-panel.map-panel-fullscreen
+  .map-stage:has(.map-filter-top):has(.map-peek)
+  .fullscreen-button.fullscreen-button {
+  bottom: calc(var(--map-card, 120px) + 22px + env(safe-area-inset-bottom));
+}

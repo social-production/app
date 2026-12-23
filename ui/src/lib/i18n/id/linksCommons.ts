@@ -39,4 +39,20 @@ export const linksCommons: Record<string, Entry> = {
   'You’re using': 'Yang kamu pakai',
   'You buy for': 'Kamu membeli untuk',
   'Your donations': 'Donasimu',
+  'Borrow {name}': 'Pinjam {name}',
+  'Asked for {name}': 'Sudah diminta: {name}',
+  'Who is it for?': 'Untuk siapa?',
+  'Just me': 'Hanya untukku',
+  'My project': 'Proyekku',
+  'Choose the project or event it’s for.': 'Pilih proyek atau acara yang membutuhkannya.',
+  'You’re not in a project or event that can borrow yet.':
+    'Kamu belum ada di proyek atau acara yang bisa meminjam.',
+  'There are {n} in all.': 'Semuanya ada {n}.',
+  'See it in Mine': 'Lihat di Punyaku',
+  'The group that keeps it votes now. You’ll find it under Mine.':
+    'Kelompok yang menyimpannya memberi suara sekarang. Kamu bisa menemukannya di Punyaku.',
+  'Members of {title} and the group that keeps it vote now. You’ll find it under Mine.':
+    'Anggota {title} dan kelompok yang menyimpannya memberi suara sekarang. Kamu bisa menemukannya di Punyaku.',
+  'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
+    'Aku menerima pernyataan peminjaman: aku memakainya dengan risiko sendiri, merawatnya, dan melaporkan kerusakan.',
 };

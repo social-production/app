@@ -54,3 +54,62 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+/* A shared fund: its name, its bar and what is raised, with Donate beside the sum. */
+.quoted-card.quoted-fund {
+  position: relative;
+}
+
+.quoted-fund .quoted-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  padding: 13px 14px;
+  border-radius: 18px;
+}
+
+.quoted-fund .quoted-copy strong {
+  font-size: 15.5px;
+}
+
+.quoted-fund .fact-fund-rail {
+  height: 7px;
+  margin: 0;
+  border-radius: 7px;
+}
+
+.quoted-fund .quoted-fund-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.quoted-fund .quoted-fund-line em {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 12.5px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.quoted-fund .quoted-fund-give {
+  position: absolute;
+  right: 14px;
+  bottom: 13px;
+  z-index: 2;
+  min-height: 36px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--on-brand);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}

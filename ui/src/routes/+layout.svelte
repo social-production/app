@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
+  import BorrowHost from '#lib/features/borrow/BorrowHost.svelte';
   import CallHost from '#lib/features/calls/CallHost.svelte';
   import MapHost from '#lib/features/map/MapHost.svelte';
   import DonateHost from '#lib/features/projects/assets/DonateHost.svelte';
@@ -34,4 +35,5 @@
 <PhotoCropHost />
 <ShareHost />
 <DonateHost />
+<BorrowHost />
 <SearchOverlay />

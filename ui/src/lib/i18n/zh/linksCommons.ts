@@ -38,4 +38,19 @@ export const linksCommons: Record<string, Entry> = {
   'You’re using': '你正在使用',
   'You buy for': '你负责采购',
   'Your donations': '你的捐款',
+  'Borrow {name}': '借用{name}',
+  'Asked for {name}': '已申请{name}',
+  'Who is it for?': '给谁用？',
+  'Just me': '只给我自己',
+  'My project': '我的项目',
+  'Choose the project or event it’s for.': '请选择用于哪个项目或活动。',
+  'You’re not in a project or event that can borrow yet.': '你还没有加入可以借用的项目或活动。',
+  'There are {n} in all.': '一共有 {n}。',
+  'See it in Mine': '在“我的”中查看',
+  'The group that keeps it votes now. You’ll find it under Mine.':
+    '保管它的小组现在投票。你可以在“我的”中找到它。',
+  'Members of {title} and the group that keeps it vote now. You’ll find it under Mine.':
+    '{title} 的成员和保管它的小组现在投票。你可以在“我的”中找到它。',
+  'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
+    '我接受借用免责声明：我自担风险使用，妥善保管，并报告任何损坏。',
 };

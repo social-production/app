@@ -90,5 +90,5 @@
 
 {#if how}<CommonsHowSheet about="sharing" onClose={() => (how = false)} />{/if}
 {#if thing}
-  <ThingSheet {thing} href={href(thing)} onClose={() => (opened = null)} />
+  <ThingSheet {thing} manager={thing.manager} href={href(thing)} onClose={() => (opened = null)} />
 {/if}

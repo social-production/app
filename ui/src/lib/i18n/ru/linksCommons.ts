@@ -39,4 +39,20 @@ export const linksCommons: Record<string, Entry> = {
   'You’re using': 'Вы пользуетесь',
   'You buy for': 'Вы покупаете для',
   'Your donations': 'Ваши пожертвования',
+  'Borrow {name}': 'Взять: {name}',
+  'Asked for {name}': 'Запрошено: {name}',
+  'Who is it for?': 'Для кого это?',
+  'Just me': 'Только для меня',
+  'My project': 'Мой проект',
+  'Choose the project or event it’s for.': 'Выберите проект или событие, для которого это нужно.',
+  'You’re not in a project or event that can borrow yet.':
+    'Вы пока не состоите в проекте или событии, которое может брать вещи.',
+  'There are {n} in all.': 'Всего: {n}.',
+  'See it in Mine': 'Посмотреть в «Моё»',
+  'The group that keeps it votes now. You’ll find it under Mine.':
+    'Группа, которая это хранит, сейчас голосует. Вы найдёте это в «Моё».',
+  'Members of {title} and the group that keeps it vote now. You’ll find it under Mine.':
+    'Участники «{title}» и группа, которая это хранит, сейчас голосуют. Вы найдёте это в «Моё».',
+  'I accept the borrowing waiver: I use it at my own risk, look after it and report any damage.':
+    'Я принимаю условия займа: пользуюсь на свой риск, берегу и сообщаю о любых повреждениях.',
 };

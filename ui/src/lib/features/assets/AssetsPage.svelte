@@ -17,6 +17,7 @@
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
   import { goto } from '$app/navigation';
+  import { page } from '$app/state';
 
   import HoldingBodiesTab from './HoldingBodiesTab.svelte';
   import ManagersTab from './ManagersTab.svelte';
@@ -77,6 +78,21 @@
         (me) => (country = countryCode(readDefaultLocation(me)?.place.country)),
         () => undefined,
       );
+  });
+
+  // "See it in Mine" from a request (BorrowSheet), here or from a project.
+  $effect(() => {
+    if (page.url.searchParams.get('tab') === 'mine') tab = 'mine';
+  });
+  $effect(() => {
+    const again = (): void => {
+      readMine(net?.funds ?? []).then(
+        (m) => (mine = m),
+        () => undefined,
+      );
+    };
+    window.addEventListener('sp:borrowed', again);
+    return () => window.removeEventListener('sp:borrowed', again);
   });
 
   async function mark(body: HoldingBody, m: 'support' | 'oppose' | 'neutral'): Promise<void> {

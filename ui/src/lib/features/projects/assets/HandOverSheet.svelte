@@ -8,6 +8,7 @@
   import { nextFor, timeline, type HandOverSide } from '#lib/domain/handOver.ts';
   import { WRITE_OFF_AFTER_DAYS } from '#lib/domain/loans.ts';
   import { signHandOver, writeOffLoan } from '#lib/services/assetWrites.ts';
+  import { signReceivedForMe } from '#lib/services/borrow.ts';
   import { explain } from '#lib/services/errors.ts';
   import { namesOf } from '#lib/services/people.ts';
   import { putScopeImage, scopeImageUrl } from '#lib/services/scopeImages.ts';
@@ -25,7 +26,8 @@
     name: string;
     /** The viewer's space: the manager, or the borrowing project. */
     space: string;
-    side: 'manager' | 'borrower';
+    /** `me`: borrowed for yourself, so you sign it in the manager, with no vote. */
+    side: 'manager' | 'borrower' | 'me';
     onClose: () => void;
     onDone: () => void;
   }
@@ -51,7 +53,9 @@
   });
 
   const rows = $derived(request ? timeline(request) : []);
-  const next = $derived<HandOverSide | null>(request ? nextFor(request, side) : null);
+  const next = $derived<HandOverSide | null>(
+    request ? nextFor(request, side === 'me' ? 'borrower' : side) : null,
+  );
   const late = $derived(
     side === 'manager' && !!request && request.daysOverdue >= WRITE_OFF_AFTER_DAYS && !!next,
   );
@@ -70,7 +74,8 @@
       if (what === 'write-off') await writeOffLoan(space, request.id, note);
       else {
         const shots = photo ? [await putScopeImage(await toCover(photo))] : [];
-        await signHandOver(space, request.id, what, note, shots);
+        if (side === 'me') await signReceivedForMe(space, request.id, note, shots);
+        else await signHandOver(space, request.id, what, note, shots);
       }
       note = '';
       photo = null;

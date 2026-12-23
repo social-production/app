@@ -376,6 +376,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ProjectActivityCard.svelte`: web's `ProjectActivityCard`: an upcoming project activity in the Region feed. The wrapper carries the ported styles' root class (web's were scoped to…
 - `ProjectCard.svelte`: web's public-feed ProjectCard (classes styled by styles/cards.css, `.project-card`).
 - `QuotedCard.svelte`: The quoted card under a quote post's words (Owner Notes Mockups §6), drawn like the card under a comment on a profile (`CommentActivityCard`).
+- `QuotedFund.svelte`: A fund shared in a post (owner, 23 Dec 2026:
 - `RepositoryRow.svelte`: A software space's site on its card (owner, 1 Dec, mockup option C):
 - `SignalStrip.svelte`: web's VoteStrip in signals mode: ▲ support · favorability % · ▼ oppose. Clicking your current stance withdraws it. Counts update at once and roll bac…
 - `SpaceCard.svelte`: web's PublicFeedCard: the card for a space's mode (project, event, help request, thread).
@@ -635,6 +636,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NetworkAssetsTab.svelte`: The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec):
 - `NetworkFundsTab.svelte`: The Funds tab of More › Assets: every fund under way across the network, soonest deadline first, each with Donate (ADR 0139: the holding body's own p…
 - `OpenManager.svelte`: Opening a body's commons management project asks where its things are kept (owner, 2026-12-19):
+
+#### `ui/src/lib/features/borrow/`
+
+- `BorrowHost.svelte`: An item's Borrow button (`sp:borrow` from ThingSheet) opens here, over whatever page it is on:
+- `BorrowSheet.svelte`: Borrow the item you tapped (owner, 23 Dec 2026):
 
 #### `ui/src/lib/features/calendar/`
 
