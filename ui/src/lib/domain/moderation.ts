@@ -88,7 +88,7 @@ export const reportText = (reason: ReportReason, words: string): string =>
   words.trim() || (reason === 'child-abuse' ? NO_WORDS : '');
 
 /** What a child abuse report without words says on the network (the zome requires some). */
-export const NO_WORDS = 'Child abuse';
+export const NO_WORDS = msg('Child abuse');
 
 /** What the reveal button of a hidden comment or message says. */
 export function hiddenLabel(reason: ReportReason | undefined): string {

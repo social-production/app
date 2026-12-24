@@ -15,6 +15,6 @@
     role="tab"
     type="button"
     aria-selected={tab === 'activity'}
-    onclick={() => (tab = 'activity')}>{t('Activity')}</button
+    onclick={() => (tab = 'activity')}>{t('Activity [log]')}</button
   >
 </div>

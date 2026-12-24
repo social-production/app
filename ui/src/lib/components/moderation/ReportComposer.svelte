@@ -98,7 +98,7 @@
         {:else}{t(
             'Members now review it. If they agree, it\'s hidden for everyone and the author is told why. Until then it carries an "Under review" label.',
           )}{/if}
-        {#if urgent}{t('If a child is in danger now, call the police.')}{/if}
+        {#if urgent}{t('If a child is in danger now, call the police first.')}{/if}
       </p>
     </div>
   {:else}

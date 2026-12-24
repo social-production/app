@@ -23,7 +23,7 @@
   {:else}<p class="tab-loading">{removedLabel(moderation?.report?.reason)}</p>{/if}
 {:else if small}
   <span class="removed-plain">
-    {t('Removed by a moderator')}. {t('Reason: child abuse.')}
+    {t('Removed by a moderator')} · {t('Reason: child abuse')} ·
     <a href={activity}>{t('See who and when')}</a>
   </span>
 {:else}
@@ -32,7 +32,7 @@
     <div>
       <b>{t('Removed by a moderator')}</b>
       <span>
-        {t('Reason: child abuse.')}
+        {t('Reason: child abuse')}.
         <a href={activity}
           >{t('Members can see who removed it and when under Platform › Moderators › Activity.')}</a
         >

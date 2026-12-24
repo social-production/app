@@ -271,6 +271,7 @@ async fn a_private_space_keeps_its_reports_inside() {
     net.settle().await;
     let sent = net.report(2, &item, "child-abuse").await;
     assert_eq!((sent.state.as_str(), sent.told.len()), ("hidden", 0));
+    net.settle().await;
     let refused = net.remove(0, &sent.report_id()).await.expect_err("private");
     assert!(refused.contains("private spaces"), "{refused}");
     // The space's own report works the same way.

@@ -86,6 +86,7 @@ import { part78 } from './ru/part78.ts';
  * reviewed. Add new text to the last part.
  */
 import type { Entry } from './languages.ts';
+import { moderators } from './ru/moderators.ts';
 
 export const ru: Record<string, Entry> = {
   ...part1,
@@ -169,4 +170,5 @@ export const ru: Record<string, Entry> = {
   ...part76,
   ...part77,
   ...part78,
+  ...moderators,
 };
