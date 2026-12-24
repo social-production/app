@@ -18,7 +18,8 @@ use std::collections::{BTreeSet, VecDeque};
 use holochain_types::prelude::*;
 use serde::Serialize;
 
-use crate::migrate::{import_export, Export};
+use crate::importing::{import_export, Export, Moving};
+use crate::migrate::learn;
 use crate::{Calls, CellReport};
 
 const PAGE: u32 = 100;
@@ -52,6 +53,7 @@ pub async fn carry_cell(
     to: &impl Calls,
     new: &CellId,
     start: &[AgentPubKey],
+    moving: &mut Moving,
 ) -> anyhow::Result<CellReport> {
     let mut seen: BTreeSet<AgentPubKey> = BTreeSet::new();
     let mut queue: VecDeque<AgentPubKey> = VecDeque::from([old.agent_pubkey().clone()]);
@@ -82,9 +84,10 @@ pub async fn carry_cell(
     for pass in 0..PASSES {
         let mut still = Vec::new();
         for chain in chains {
-            let done = import_export(to, new, &chain).await?;
-            let retry = done.waiting > 0 && pass + 1 < PASSES;
-            add(&mut report, &done, pass == 0, !retry);
+            let done = import_export(to, new, &chain, moving).await?;
+            let retry = done.report.waiting > 0 && pass + 1 < PASSES;
+            add(&mut report, &done.report, pass == 0, !retry);
+            learn(moving, done);
             if retry {
                 still.push(chain);
             }
@@ -118,13 +121,21 @@ async fn around(from: &impl Calls, old: &CellId, chain: &Export) -> Vec<AgentPub
 }
 
 /// The devices a person writes with: their own key has no chain (ADR 0175).
-async fn devices_of(from: &impl Calls, old: &CellId, person: &AgentPubKey) -> Vec<AgentPubKey> {
+pub(crate) async fn devices_of(
+    from: &impl Calls,
+    old: &CellId,
+    person: &AgentPubKey,
+) -> Vec<AgentPubKey> {
     from.call(old, "health", "devices_of", person.clone())
         .await
         .unwrap_or_default()
 }
 
-async fn chain_of(from: &impl Calls, old: &CellId, author: &AgentPubKey) -> anyhow::Result<Export> {
+pub(crate) async fn chain_of(
+    from: &impl Calls,
+    old: &CellId,
+    author: &AgentPubKey,
+) -> anyhow::Result<Export> {
     let page = |from_seq| ChainPage {
         author: author.clone(),
         from: from_seq,
@@ -184,6 +195,7 @@ fn add(total: &mut CellReport, done: &CellReport, first: bool, last: bool) {
     total.moved += done.moved;
     total.dropped += done.dropped;
     total.refused += done.refused;
+    total.why = total.why.take().or_else(|| done.why.clone());
     if first {
         total.already += done.already;
     }

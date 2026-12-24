@@ -56,11 +56,7 @@ fn raw(hash: ActionHash) -> Vec<u8> {
 }
 
 /// Every hash that is another one in the new record; `None` when anything else differs.
-fn differences(
-    proof: &MigratedFrom,
-    action: &Action,
-    entry: Option<&[u8]>,
-) -> Option<Vec<Swap>> {
+fn differences(proof: &MigratedFrom, action: &Action, entry: Option<&[u8]>) -> Option<Vec<Swap>> {
     let mut out = match (&proof.entry, entry) {
         (Some(was), Some(is)) => sp_migrate::swaps(was, is)?,
         (None, None) => Vec::new(),

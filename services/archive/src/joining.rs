@@ -1,10 +1,11 @@
-//! What a device joined a network with (ADR 0175): its pass and, in a chat, its person's
-//! admission. The device joins the network after a reset with the same, or it would be somebody
-//! else there: a key without a pass is its own person.
+//! What a device joins a network with after a reset (ADR 0175): the pass it has and, in a chat, its
+//! person's admission. Without them it would be somebody else there: a key without a pass is its own
+//! person.
 
 use holochain_types::prelude::*;
+use serde::{Deserialize, Serialize};
 
-use crate::migrate::{Export, ExportPage};
+use crate::importing::{Export, ExportPage, Moving};
 use crate::Calls;
 
 /// Every chain starts with its DNA, this proof and its key.
@@ -30,73 +31,43 @@ pub async fn joined_with(
         .ok_or_else(|| anyhow::anyhow!("a chain without a start"))
 }
 
-/// Whether `proof` only counts in the network it was made for. A chat's admission names the pass
-/// of the device that signed it and, from a manager, their grant (`messages_integrity::Admission`).
-/// Those are other records after a reset, and members who can't find them can't let anyone in.
-#[must_use]
-pub fn names_old_records(proof: &MembraneProof) -> bool {
-    let admission = match pass_proof::joining(Some(proof)) {
-        Some(joining) => joining.admission,
-        None => Some(proof.bytes().clone()),
-    };
-    admission.is_some_and(|a| !sp_migrate::references(&a).is_empty())
+/// The proof to join `cell`'s network with after a reset, `cell` being a clone of `role`. An
+/// admission to a chat names records of the old one, so the chat puts those into it (ADR 0188).
+pub async fn rejoins_with(
+    calls: &impl Calls,
+    role: &str,
+    cell: &CellId,
+) -> anyhow::Result<Option<MembraneProof>> {
+    if role != "conversation" {
+        return joined_with(calls, cell).await;
+    }
+    let proof: Option<SerializedBytes> = calls.call(cell, "messages", "rejoining", ()).await?;
+    Ok(proof.map(std::sync::Arc::new))
 }
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use pass_proof::{Joining, Pass, Step};
+/// Somebody to send a note to (the messages zome's `Again` and `InviteInput`).
+#[derive(Serialize, Deserialize, Debug)]
+struct Again {
+    to: AgentPubKey,
+    seed: String,
+    proof: Option<SerializedBytes>,
+}
 
-    /// The messages zome's `Admission`, as it is encoded.
-    #[derive(serde::Serialize, Debug)]
-    struct Admission {
-        inviter: AgentPubKey,
-        by: Option<ActionHash>,
-        signature: Signature,
-        device: Option<(AgentPubKey, ActionHash)>,
+/// Right after a chat moved, tell those a co-manager invited what lets their devices in now
+/// (`messages::invited_again`); whoever moves their invitation does it, once.
+pub async fn invite_again(
+    to: &impl Calls,
+    inbox: &CellId,
+    chat: &CellId,
+    moving: &Moving,
+) -> anyhow::Result<()> {
+    for some in moving.fresh.chunks(100) {
+        let again: Vec<Again> = to
+            .call(chat, "messages", "invited_again", some.to_vec())
+            .await?;
+        for note in again {
+            let () = to.call(inbox, "messages", "send_invite", note).await?;
+        }
     }
-
-    fn key(n: u8) -> AgentPubKey {
-        AgentPubKey::from_raw_32(vec![n; 32])
-    }
-
-    fn admission(by: Option<ActionHash>, device: Option<(AgentPubKey, ActionHash)>) -> Vec<u8> {
-        let admission = Admission {
-            inviter: key(1),
-            by,
-            signature: Signature([7; 64]),
-            device,
-        };
-        ExternIO::encode(admission).expect("encode").0
-    }
-
-    fn joining(admission: Option<Vec<u8>>) -> MembraneProof {
-        let joining = Joining {
-            sp_joining: 1,
-            pass: Some(Pass {
-                person: key(2),
-                steps: vec![Step {
-                    device: key(3),
-                    signature: Signature([8; 64]),
-                }],
-            }),
-            admission,
-            letterbox: None,
-        };
-        std::sync::Arc::new(joining.try_into().expect("encode"))
-    }
-
-    #[test]
-    fn an_admission_a_device_signed_only_counts_in_its_own_chat() {
-        let there = ActionHash::from_raw_32(vec![9; 32]);
-        assert!(!names_old_records(&joining(None)));
-        assert!(!names_old_records(&joining(Some(admission(None, None)))));
-        let by_device = admission(None, Some((key(4), there.clone())));
-        assert!(names_old_records(&joining(Some(by_device.clone()))));
-        let by_manager = admission(Some(there), None);
-        assert!(names_old_records(&joining(Some(by_manager))));
-        // From before devices had passes: the admission is the whole proof.
-        let bare = std::sync::Arc::new(SerializedBytes::from(UnsafeBytes::from(by_device)));
-        assert!(names_old_records(&bare));
-    }
+    Ok(())
 }

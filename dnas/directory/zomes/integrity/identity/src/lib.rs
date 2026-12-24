@@ -244,11 +244,7 @@ fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCal
     let original = must_get_valid_record(action.deletes_address.clone())?;
     let deletable = matches!(
         typed_entry(&original)?,
-        Some(
-            EntryTypes::Vouch(_)
-                | EntryTypes::Cover(_)
-                | EntryTypes::CommentNote(_)
-        )
+        Some(EntryTypes::Vouch(_) | EntryTypes::Cover(_) | EntryTypes::CommentNote(_))
     );
     if !deletable {
         return invalid("only vouches, covers and notes can be withdrawn");

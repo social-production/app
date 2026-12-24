@@ -42,8 +42,15 @@ pub struct Listed {
     pub listed: ActionHash,
 }
 
+/// The same, after another reset: that `Invite` as it was signed, then what made its author a
+/// manager, back to the creator, as in [`Admission::grants`].
+#[derive(Serialize, Deserialize, SerializedBytes, Debug, Clone)]
+pub struct Papers {
+    pub papers: Vec<MigratedFrom>,
+}
+
 /// Most managers between an inviter and the creator.
-const GRANTS_MAX: usize = 32;
+pub const GRANTS_MAX: usize = 32;
 
 /// Who a membrane proof lets in (the person of its pass, which the health zome checks, or the
 /// key itself) and the admission in it.
@@ -69,7 +76,7 @@ pub fn admitted(seed: &str, agent: &AgentPubKey) -> (String, AgentPubKey) {
 
 /// What a proof shows, checked as far as the joiner's own device can.
 enum Shown {
-    /// No proof is needed.
+    /// No proof is needed, or what is shown is whole by itself.
     Open,
     Admitted(Box<Admission>, AgentPubKey),
     Listed(ActionHash, AgentPubKey),
@@ -93,6 +100,18 @@ fn shown(
     if let Ok(Listed { listed }) = Listed::try_from(admission.clone()) {
         return Ok(Ok(Shown::Listed(listed, person)));
     }
+    if let Ok(Papers { papers }) = Papers::try_from(admission.clone()) {
+        let manager = match papers.first() {
+            Some(first) if rights::invited(first).as_ref() == Some(&person) => {
+                migrate_proof::sound(first)?.then(|| first.person())
+            }
+            _ => None,
+        };
+        return Ok(match manager {
+            Some(manager) if granted(manager.clone(), &papers[1..], &creator)? => Ok(Shown::Open),
+            _ => Err("that invitation isn't for this person and this chat"),
+        });
+    }
     let Ok(admission) = Admission::try_from(admission) else {
         return Ok(Err("that invitation can't be read"));
     };
@@ -113,21 +132,25 @@ fn shown(
             return Ok(Err("that device doesn't act for the inviter"));
         }
     }
-    if !admission.grants.is_empty() && !granted(&admission, &creator)? {
+    let manager = admission.inviter.clone();
+    if !admission.grants.is_empty() && !granted(manager, &admission.grants, &creator)? {
         return Ok(Err("only the chat's managers invite"));
     }
     Ok(Ok(Shown::Admitted(Box::new(admission), creator)))
 }
 
-/// Whether `grants` make the inviter a manager: each is by the person the next one names, and the
+/// Whether `grants` make `manager` one: each is by the person the next one names, and the
 /// last by the creator. Each was signed in this chat as it was before the reset, or its proof
 /// isn't sound (`migrate_proof::begins_here`).
-fn granted(admission: &Admission, creator: &AgentPubKey) -> ExternResult<bool> {
-    if admission.grants.len() > GRANTS_MAX {
+fn granted(
+    mut manager: AgentPubKey,
+    grants: &[MigratedFrom],
+    creator: &AgentPubKey,
+) -> ExternResult<bool> {
+    if grants.len() > GRANTS_MAX {
         return Ok(false);
     }
-    let mut manager = admission.inviter.clone();
-    for grant in &admission.grants {
+    for grant in grants {
         if rights::made_manager(grant).as_ref() != Some(&manager) || !migrate_proof::sound(grant)? {
             return Ok(false);
         }

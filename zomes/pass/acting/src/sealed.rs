@@ -169,10 +169,16 @@ where
     S: Serialize + std::fmt::Debug,
     V: Serialize + std::fmt::Debug,
 {
+    let value = value.map(encode).transpose()?;
+    keep_raw(kind, encode(scope)?, value)
+}
+
+/// [`keep`] with a scope and a value that are encoded already.
+pub fn keep_raw(kind: &str, scope: Vec<u8>, value: Option<Vec<u8>>) -> ExternResult<()> {
     let input = KeepInput {
         kind: kind.into(),
-        scope: encode(scope)?,
-        value: value.map(encode).transpose()?,
+        scope,
+        value,
     };
     health("keep", input)?;
     Ok(())

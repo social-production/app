@@ -127,7 +127,8 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
     proof = (mine ? undefined : await invitationProof(networkSeed)) ?? undefined;
     if (!proof && !mine && role === 'conversation') throw new Error(NEEDS_INVITATION);
     proof ??=
-      (await callZome<Uint8Array | null>('conversation', 'messages', 'joining')) ?? undefined;
+      (await callZome<Uint8Array | null>('conversation', 'messages', 'joining', networkSeed)) ??
+      undefined;
   }
   let cellId: CellId;
   if (existing?.type === CellType.Cloned) {

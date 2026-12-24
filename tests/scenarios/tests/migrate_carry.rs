@@ -1,7 +1,7 @@
 //! ADR 0146: someone who never comes back. Bob updates and carries Ann's records across for
 //! her; her bug, its comment and her heartbeat are all on the new network without her.
 
-use archive::{carry_cell, migrate_cell};
+use archive::{carry_cell, migrate_cell, Moving};
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetConductorBatch};
 
@@ -21,20 +21,31 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
         agent: old[1].agent_pubkey().clone(),
     };
     let (from, to) = (old[1].cell_id(), new[1].cell_id());
-    let own = migrate_cell(&bob, from, &bob, to).await.expect("Bob's own");
+    let own = migrate_cell(&bob, from, &bob, to, &mut Moving::default())
+        .await
+        .expect("Bob's own");
     assert!(
         own.waiting > 0,
         "Bob's comment waits for Ann's bug: {own:?}"
     );
-    let carried = Box::pin(carry_cell(&bob, from, &bob, to, &[]))
-        .await
-        .expect("carrying");
+    let carried = Box::pin(carry_cell(
+        &bob,
+        from,
+        &bob,
+        to,
+        &[],
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("carrying");
     assert!(
         carried.moved > 0 && carried.refused == 0,
         "Bob carries Ann's records: {carried:?}"
     );
     await_consistency(&new).await.expect("consistency");
-    let own = migrate_cell(&bob, from, &bob, to).await.expect("Bob again");
+    let own = migrate_cell(&bob, from, &bob, to, &mut Moving::default())
+        .await
+        .expect("Bob again");
     assert_eq!((own.waiting, own.refused), (0, 0), "{own:?}");
     await_consistency(&new).await.expect("consistency");
 
@@ -49,9 +60,15 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
         handle: conductors[0].raw_handle(),
         agent: old[0].agent_pubkey().clone(),
     };
-    let back = migrate_cell(&ann, old[0].cell_id(), &ann, new[0].cell_id())
-        .await
-        .expect("Ann's own");
+    let back = migrate_cell(
+        &ann,
+        old[0].cell_id(),
+        &ann,
+        new[0].cell_id(),
+        &mut Moving::default(),
+    )
+    .await
+    .expect("Ann's own");
     assert_eq!(
         (back.moved, back.waiting, back.refused),
         (0, 0, 0),

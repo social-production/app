@@ -2,7 +2,7 @@
 //! archivist, which writes nothing of its own, starts from everyone in the old directory and
 //! brings Ann's bug, Bob's comment on it and Ann's heartbeat across for them.
 
-use archive::{carry_cell, everyone};
+use archive::{carry_cell, everyone, Moving};
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetAgents, SweetCell, SweetConductorBatch};
 use serde::Serialize;
@@ -75,9 +75,16 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
         people.contains(old[0].agent_pubkey()),
         "Ann is in the directory: {people:?}"
     );
-    let carried = Box::pin(carry_cell(&archivist, from, &archivist, to, &people))
-        .await
-        .expect("carrying");
+    let carried = Box::pin(carry_cell(
+        &archivist,
+        from,
+        &archivist,
+        to,
+        &people,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("carrying");
     assert!(
         carried.moved > 0 && carried.refused == 0,
         "the archivist carries Ann's and Bob's records: {carried:?}"
@@ -91,9 +98,16 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
     after(&conductors, &new, &new_bug).await;
 
     // A second run (the next start) finds everything there and carries nothing new.
-    let again = Box::pin(carry_cell(&archivist, from, &archivist, to, &people))
-        .await
-        .expect("carrying again");
+    let again = Box::pin(carry_cell(
+        &archivist,
+        from,
+        &archivist,
+        to,
+        &people,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("carrying again");
     assert_eq!((again.moved, again.refused), (0, 0), "{again:?}");
     common::shut_down(conductors).await;
 }

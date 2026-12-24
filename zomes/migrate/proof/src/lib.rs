@@ -14,6 +14,8 @@
 //! record that isn't what the proof before it says ([`refused`]). So [`origin`] compares nothing,
 //! and reading a moved record costs what reading any other does (ADR 0188).
 
+use std::rc::Rc;
+
 use hdi::prelude::*;
 use holochain_serialized_bytes::decode;
 
@@ -135,11 +137,11 @@ pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin
 }
 
 /// What the action before a record can say about it.
-#[allow(clippy::large_enum_variant)]
 #[derive(Clone, Debug)]
 pub enum Before {
-    /// The record is a migrated one: here is its original.
-    Migrated(MigratedFrom),
+    /// The record is a migrated one: here is its original. Shared, as readers ask more than once
+    /// and it holds a whole entry.
+    Migrated(Rc<MigratedFrom>),
     /// The record (a delete) is by the person of this pass (ADR 0175).
     Acting(ActionHash),
 }
@@ -170,7 +172,7 @@ fn pass_at(hash: &ActionHash) -> ExternResult<Option<Action>> {
 #[must_use]
 pub fn before_in(record: &Record) -> Option<Before> {
     proof_in(record)
-        .map(Before::Migrated)
+        .map(|proof| Before::Migrated(Rc::new(proof)))
         .or_else(|| pass_proof::acting_in(record).map(Before::Acting))
 }
 

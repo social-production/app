@@ -9,6 +9,8 @@ mod hosting;
 mod installing;
 mod leaving;
 mod migrating;
+#[cfg(test)]
+mod moving_tests;
 mod network;
 mod public;
 mod read_cache;

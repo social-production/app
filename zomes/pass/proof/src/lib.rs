@@ -7,7 +7,9 @@
 use hdi::prelude::*;
 use holochain_serialized_bytes::decode;
 
+mod carried;
 mod removal;
+pub use carried::{Carried, CarriedRecord, CARRIED_MAX};
 pub use removal::{cut_off, removal_bytes, Cut, Place, Removal, KEEP_MAX};
 
 /// Passes in a row: a device added by a device added by a device.

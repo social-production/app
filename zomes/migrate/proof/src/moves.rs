@@ -65,8 +65,10 @@ pub fn moved_copy(new: &ActionHash, old: &ActionHash, find: Find<'_>) -> ExternR
         if hash_action(stop.record.clone())? == *old {
             // `old` is a hash, so nobody can make up what it was made from: the action before it
             // there, and through that the proof.
-            return Ok(stop.proof.entry_hash() == proof_record.action().entry_hash()
-                && stop.record.prev_action() == Some(&hash_action(stop.proof)?));
+            return Ok(
+                stop.proof.entry_hash() == proof_record.action().entry_hash()
+                    && stop.record.prev_action() == Some(&hash_action(stop.proof)?),
+            );
         }
     }
     Ok(false)

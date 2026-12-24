@@ -7,8 +7,10 @@ use std::collections::BTreeMap;
 use hdk::prelude::*;
 use pass_proof::{Cites, Joining, Letterbox, Pass};
 
+mod chains;
 mod sealed;
-pub use sealed::{keep, kept, opened, seal, Note, Opener};
+pub use chains::{carried, query};
+pub use sealed::{keep, keep_raw, kept, opened, seal, Note, Opener};
 
 #[derive(Clone)]
 struct Caller {
@@ -20,8 +22,6 @@ struct Caller {
 thread_local! {
     /// Read once per zome call (each call has its own instance).
     static CALLER: RefCell<Option<Caller>> = const { RefCell::new(None) };
-    /// The caller's other devices, once asked for.
-    static OTHERS: RefCell<Option<Vec<AgentPubKey>>> = const { RefCell::new(None) };
 }
 
 fn caller() -> ExternResult<Caller> {
@@ -132,23 +132,6 @@ fn health<I: Serialize + std::fmt::Debug>(func: &str, input: I) -> ExternResult<
     }
 }
 
-/// The caller's other devices in this network; none when their key is the person.
-fn other_devices() -> ExternResult<Vec<AgentPubKey>> {
-    if pass()?.is_none() {
-        return Ok(Vec::new());
-    }
-    if let Some(known) = OTHERS.with(|o| o.borrow().clone()) {
-        return Ok(known);
-    }
-    let device = agent_info()?.agent_initial_pubkey;
-    let mut all = migrate_origin::devices_known(&me()?)?;
-    all.retain(|d| d != &device);
-    all.sort();
-    all.dedup();
-    OTHERS.with(|o| *o.borrow_mut() = Some(all.clone()));
-    Ok(all)
-}
-
 /// What `device` wrote, by its place in that chain: as this node holds it and as the network does.
 /// The network's answer leaves out this node's own copy, which on a website's server with no
 /// other computers around is the only one.
@@ -193,29 +176,6 @@ fn wrote(
         .map(|a| a.valid_activity.into_iter().collect())
 }
 
-/// `hdk`'s `query` over everything the caller wrote here, on any of their devices, oldest
-/// first. This device's own writes are always there; another's show once they arrive, and
-/// private entries stay on the device that wrote them. For what belongs to this device's chain
-/// alone, use `hdk::prelude::query`.
-pub fn query(filter: ChainQueryFilter) -> ExternResult<Vec<Record>> {
-    let mut records = hdk::prelude::query(filter.clone())?;
-    let others = other_devices()?;
-    if others.is_empty() {
-        return Ok(records);
-    }
-    let mut inputs = Vec::new();
-    for device in others {
-        // A device that can't be reached now leaves its part out, as any late write is.
-        inputs.extend(activity(&device, &filter).into_values());
-    }
-    if !inputs.is_empty() {
-        let found = migrate_origin::records(inputs)?;
-        records.extend(found.into_iter().flatten());
-        records.sort_by_key(|r| r.action().timestamp());
-    }
-    Ok(records)
-}
-
 /// `hdk`'s `create_entry`, citing the caller's pass whatever the entry said before.
 pub fn create_entry<I, E, E2>(mut entry: I) -> ExternResult<ActionHash>
 where
@@ -251,8 +211,11 @@ fn own_pass() -> ExternResult<Option<Pass>> {
 }
 
 /// The membrane proof this device joins another network with: `admission` (a chat's) as it is
-/// when its key is the person, else wrapped with its pass.
-pub fn joining(admission: Option<SerializedBytes>) -> ExternResult<Option<SerializedBytes>> {
+/// when its key is the person, else wrapped with its pass. `seed` is that network's.
+pub fn joining(
+    admission: Option<SerializedBytes>,
+    seed: &str,
+) -> ExternResult<Option<SerializedBytes>> {
     let Some(pass) = own_pass()? else {
         return Ok(admission);
     };
@@ -261,6 +224,7 @@ pub fn joining(admission: Option<SerializedBytes>) -> ExternResult<Option<Serial
         pass: Some(pass),
         admission: admission.map(|a| a.bytes().clone()),
         letterbox: letterbox()?,
+        network: pass_proof::own_network(seed).map(Into::into),
     };
     SerializedBytes::try_from(joining)
         .map(Some)

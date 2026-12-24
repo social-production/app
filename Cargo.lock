@@ -278,7 +278,7 @@ dependencies = [
  "anyhow",
  "holo_hash",
  "holochain_types",
- "pass_proof",
+ "migrate_proof",
  "serde",
  "serde_json",
  "serde_urlencoded",
@@ -3508,6 +3508,7 @@ dependencies = [
  "hdk",
  "health_integrity",
  "migrate_origin",
+ "migrate_proof",
  "pass_proof",
  "serde",
 ]
@@ -5747,6 +5748,8 @@ dependencies = [
  "hdk",
  "messages_integrity",
  "migrate_origin",
+ "migrate_proof",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "sp_attachment",
@@ -5780,9 +5783,12 @@ dependencies = [
 name = "migrate"
 version = "0.0.1"
 dependencies = [
+ "acting",
  "hdk",
  "health_integrity",
+ "migrate_origin",
  "migrate_proof",
+ "pass_proof",
  "serde",
  "sp_migrate",
 ]
@@ -8663,6 +8669,7 @@ dependencies = [
  "identity_integrity",
  "kitsune2_bootstrap_srv",
  "lair_keystore_api",
+ "migrate_proof",
  "pass_proof",
  "serde",
  "serde_bytes",

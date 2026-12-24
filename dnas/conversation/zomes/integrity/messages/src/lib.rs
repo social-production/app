@@ -4,7 +4,7 @@
 //! on a person's key carries an invitation (the chat's seed), encrypted to them.
 
 mod admission;
-pub use admission::{admitted, Admission, Listed};
+pub use admission::{admitted, Admission, Listed, Papers, GRANTS_MAX};
 mod group;
 pub use group::{Manager, Picture, PICTURE_MAX};
 mod attachments;

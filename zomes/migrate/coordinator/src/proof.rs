@@ -4,14 +4,16 @@
 //! link counts only when the new record is a carried copy of that very action (ADR 0146), so
 //! nobody can point someone else's old record at a record of their own.
 //!
-//! Until the launch reset adds a proper link type, the health zome's generic link carries it,
-//! tagged `MIGRATED` first, from the old hash (a base that needs no entry) to the new one.
+//! The health zome's generic link carries it, tagged `MIGRATED` first, from the old hash (a base
+//! that needs no entry) to the new one. An old action too big for a tag (an invitation, a sealed
+//! note) is left out of it, and the new record then has to show what it was, as a carried one does.
 
 use hdk::prelude::*;
 use health_integrity::LinkTypes;
+use migrate_proof::moved_copy;
 
 pub const MIGRATED: &[u8] = b"migrated:";
-/// Holochain refuses tags over 1 000 bytes; a record too big to prove can't be followed.
+/// Holochain refuses tags over 1 000 bytes.
 const TAG_MAX: usize = 1_000;
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -20,8 +22,8 @@ struct Proof {
     signature: Signature,
 }
 
-/// Link `old` to `new` with proof. Returns `false` if the old action is too big to carry.
-pub fn link(old: &SignedActionHashed, new: &ActionHash) -> ExternResult<bool> {
+/// Link `old` to `new` with proof.
+pub fn link(old: &SignedActionHashed, new: &ActionHash) -> ExternResult<()> {
     let proof = Proof {
         action: old.action().clone(),
         signature: old.signature().clone(),
@@ -29,7 +31,7 @@ pub fn link(old: &SignedActionHashed, new: &ActionHash) -> ExternResult<bool> {
     let mut tag = MIGRATED.to_vec();
     tag.extend(encode(&proof).map_err(|e| wasm_error!(e))?);
     if tag.len() > TAG_MAX {
-        return Ok(false);
+        tag.truncate(MIGRATED.len());
     }
     let base = AnyLinkableHash::from(old.as_hash().clone());
     create_link(
@@ -38,69 +40,64 @@ pub fn link(old: &SignedActionHashed, new: &ActionHash) -> ExternResult<bool> {
         LinkTypes::AllHeartbeats,
         LinkTag::new(tag),
     )?;
-    Ok(true)
+    Ok(())
 }
 
-/// The new hash `old` moved to. Its author's own link wins; otherwise the earliest carried
-/// copy (ADR 0146), so everyone following `old` lands on the same record.
-pub fn moved_to(old: &ActionHash) -> ExternResult<Option<ActionHash>> {
-    let base = AnyLinkableHash::from(old.clone());
-    let query = LinkQuery::try_new(base, LinkTypes::AllHeartbeats)?
-        .tag_prefix(LinkTag::new(MIGRATED.to_vec()));
-    let mut carried: Vec<(Timestamp, ActionHash)> = Vec::new();
-    for link in get_links(query, GetStrategy::default())? {
+/// The new hash each of `old` moved to. Its author's own link wins; otherwise the earliest
+/// carried copy (ADR 0146), so everyone following it lands on the same record.
+pub fn moved_to(old: &[ActionHash]) -> ExternResult<Vec<Option<ActionHash>>> {
+    if old.is_empty() {
+        return Ok(Vec::new());
+    }
+    let filter = LinkQuery::try_new(old[0].clone(), LinkTypes::AllHeartbeats)?.link_type;
+    let inputs = old
+        .iter()
+        .map(|hash| {
+            let query = LinkQuery::new(hash.clone(), filter.clone())
+                .tag_prefix(LinkTag::new(MIGRATED.to_vec()));
+            GetLinksInput::from_query(query, GetOptions::default())
+        })
+        .collect();
+    let found = HDK.with(|h| h.borrow().get_links(inputs))?;
+    old.iter()
+        .zip(found)
+        .map(|(old, links)| pick(old, links))
+        .collect()
+}
+
+fn pick(old: &ActionHash, mut links: Vec<Link>) -> ExternResult<Option<ActionHash>> {
+    links.sort_by(|a, b| {
+        (a.timestamp, &a.create_link_hash).cmp(&(b.timestamp, &b.create_link_hash))
+    });
+    let mut carried = None;
+    for link in links {
         let Some(new) = link.target.clone().into_action_hash() else {
             continue;
         };
-        match proven(old, &link)? {
-            Some(true) => return Ok(Some(new)),
-            Some(false) if carried_copy(old, &new, &link.author)? => {
-                carried.push((link.timestamp, new));
-            }
-            _ => {}
+        if by_its_author(old, &link)? {
+            return Ok(Some(new));
+        }
+        if carried.is_none() && carried_copy(old, &new, &link.author)? {
+            carried = Some(new);
         }
     }
-    carried.sort();
-    Ok(carried.into_iter().next().map(|(_, new)| new))
+    Ok(carried)
 }
 
-/// `Some(true)`: the old action's author made the link; `Some(false)`: someone else did, and
-/// the new record must show it is a carried copy; `None`: the proof doesn't hold.
-fn proven(old: &ActionHash, link: &Link) -> ExternResult<Option<bool>> {
-    let Some(bytes) = link.tag.0.strip_prefix(MIGRATED) else {
-        return Ok(None);
+/// The link holds `old` itself, signed by whoever made the link.
+fn by_its_author(old: &ActionHash, link: &Link) -> ExternResult<bool> {
+    let proof = link.tag.0.strip_prefix(MIGRATED).unwrap_or_default();
+    let Ok(proof) = decode::<_, Proof>(proof) else {
+        return Ok(false);
     };
-    let Ok(proof) = decode::<_, Proof>(bytes) else {
-        return Ok(None);
-    };
-    let author = proof.action.author().clone();
-    if hash_action(proof.action.clone())? != *old
-        || !verify_signature(author.clone(), proof.signature, proof.action)?
-    {
-        return Ok(None);
-    }
-    Ok(Some(author == link.author))
+    Ok(proof.action.author() == &link.author
+        && hash_action(proof.action.clone())? == *old
+        && verify_signature(link.author.clone(), proof.signature, proof.action)?)
 }
 
 /// The record at `new` was written by `carrier` right after a `MigratedFrom` proof of `old`.
 fn carried_copy(old: &ActionHash, new: &ActionHash, carrier: &AgentPubKey) -> ExternResult<bool> {
-    let Some(record) = get(new.clone(), GetOptions::default())? else {
-        return Ok(false);
-    };
-    let Some(prev) = record.action().prev_action() else {
-        return Ok(false);
-    };
-    if record.action().author() != carrier {
-        return Ok(false);
-    }
-    let Some(before) = get(prev.clone(), GetOptions::default())? else {
-        return Ok(false);
-    };
-    let Some(Entry::App(bytes)) = before.entry().as_option() else {
-        return Ok(false);
-    };
-    let Ok(proof) = decode::<_, migrate_proof::MigratedFrom>(bytes.bytes()) else {
-        return Ok(false);
-    };
-    Ok(proof.magic == migrate_proof::MAGIC && hash_action(proof.action)? == *old)
+    let find = |hash: &ActionHash| get(hash.clone(), GetOptions::default());
+    let by_carrier = find(new)?.is_some_and(|r| r.action().author() == carrier);
+    Ok(by_carrier && moved_copy(new, old, &find)?)
 }

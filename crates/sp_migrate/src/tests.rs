@@ -61,7 +61,11 @@ fn a_hash_like_start_is_not_a_hash() {
     assert!(HashMapping::new().swap(&photo).waiting.is_empty());
     let mut other = photo.clone();
     other[40] = 8;
-    assert_eq!(swaps(&photo, &other), None, "its bytes must stay as they are");
+    assert_eq!(
+        swaps(&photo, &other),
+        None,
+        "its bytes must stay as they are"
+    );
 }
 
 #[test]
@@ -103,7 +107,10 @@ fn same_but_hashes_allows_only_swapped_hashes() {
     assert_eq!(swaps(&old, &old), Some(vec![]));
     let swapped = swaps(&old, &vote(&new_action, &agent, b"yes")).expect("only a hash");
     assert_eq!(swapped.len(), 1);
-    assert_eq!((&swapped[0].old, &swapped[0].new), (&old_action, &new_action));
+    assert_eq!(
+        (&swapped[0].old, &swapped[0].new),
+        (&old_action, &new_action)
+    );
     let same = |new: &[u8]| super::same_but_hashes(&old, new);
     assert!(!same(&vote(&new_action, &agent, b"no!")), "changed text");
     assert!(!same(&vote(&new_action, &other_agent, b"yes")), "agents");

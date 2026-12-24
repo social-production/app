@@ -65,7 +65,6 @@ async fn a_moved_project_opens_for_its_members() {
         after.push(app.into_cells().remove(0));
     }
     conductors.exchange_peer_info().await;
-    let dnas = (old.dna_hash().clone(), new.dna_hash().clone());
 
     let _: ActionHash = conductors[0]
         .call(&before[0].zome("project"), "create_charter", charter())
@@ -79,7 +78,7 @@ async fn a_moved_project_opens_for_its_members() {
     for i in 0..2 {
         let mine = export(&conductors, i, &before[i]).await;
         let records = mine.records.clone();
-        let report = Box::pin(import(&conductors, i, &after[i], &mine, records, &dnas)).await;
+        let report = Box::pin(import(&conductors, i, &after[i], &mine, records)).await;
         assert!(
             report.waiting.is_empty(),
             "agent {i} waits on {:?}",

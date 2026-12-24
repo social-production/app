@@ -2,7 +2,7 @@
 //! everyone's messages. Ann never comes back; Bob's node brings her messages across, with her
 //! as their author, and his reply to her still points at her message.
 
-use archive::{carry_cell, migrate_cell};
+use archive::{carry_cell, migrate_cell, Moving};
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetCell, SweetConductorBatch};
 use serde::{Deserialize, Serialize};
@@ -85,18 +85,25 @@ async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
         agent: bob.clone(),
     };
     let (from, to) = (old[1].cell_id(), new[1].cell_id());
-    let own = migrate_cell(&calls, from, &calls, to)
+    let own = migrate_cell(&calls, from, &calls, to, &mut Moving::default())
         .await
         .expect("Bob's own");
-    let carried = Box::pin(carry_cell(&calls, from, &calls, to, &[]))
-        .await
-        .expect("carrying");
+    let carried = Box::pin(carry_cell(
+        &calls,
+        from,
+        &calls,
+        to,
+        &[],
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("carrying");
     assert!(
         carried.moved > 0 && carried.refused == 0,
         "Bob carries Ann's records: own {own:?}, carried {carried:?}"
     );
     await_consistency(&new[1..]).await.expect("consistency");
-    let again = migrate_cell(&calls, from, &calls, to)
+    let again = migrate_cell(&calls, from, &calls, to, &mut Moving::default())
         .await
         .expect("Bob again");
     assert_eq!((again.waiting, again.refused), (0, 0), "{again:?}");

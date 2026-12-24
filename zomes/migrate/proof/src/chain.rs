@@ -42,8 +42,7 @@ pub fn activity_times(activity: &[AgentActivity]) -> ExternResult<Vec<(Action, T
     Ok(out)
 }
 
-/// The time of a fetched action without its entry: a link (its tag is in the action) or a
-/// delete. Creates and updates need their entry, so they keep their own time here.
+/// The time of a fetched action without its entry.
 pub fn action_time(action: &Action) -> ExternResult<Timestamp> {
     Ok(action_origin(action)?.time)
 }
@@ -54,8 +53,8 @@ pub fn action_author(action: &Action) -> ExternResult<AgentPubKey> {
     Ok(action_origin(action)?.author)
 }
 
-/// The author and time of a fetched action without its entry: a link or a delete. Creates and
-/// updates need their entry, so they keep their own here.
+/// The author and time of a fetched action without its entry: a link, a delete, or anything moved.
+/// A create or update written here cites its pass in its entry, so it keeps its key here.
 pub fn action_origin(action: &Action) -> ExternResult<Origin> {
     action_origin_by(action, MUST)
 }
@@ -75,7 +74,7 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
         ActionData::Delete(_) | ActionData::DeleteLink(_) => {
             origin_by(&header, &Content::Nothing, find)
         }
-        _ => Ok(own),
+        _ => origin_by(&header, &Content::Tag(&[]), find),
     }
 }
 

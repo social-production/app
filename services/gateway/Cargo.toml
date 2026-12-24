@@ -56,6 +56,7 @@ webauthn-rs = { version = "0.5", features = ["conditional-ui"] }
 [dev-dependencies]
 kitsune2_bootstrap_srv = "=0.5.2"
 log = "0.4"
+rmpv = { version = "1", features = ["with-serde"] }
 
 [features]
 # On for the seed node's release build (deploy/seed-node/Dockerfile, `RELEASE=1` dev seed).
