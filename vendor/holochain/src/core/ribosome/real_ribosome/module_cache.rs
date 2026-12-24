@@ -1,9 +1,11 @@
 use crate::core::ribosome::real_ribosome::WasmBackend;
 use holo_hash::WasmHash;
 use holochain_state::wasm::WasmStore;
+use holochain_types::prelude::DnaWasm;
 use holochain_wasmer_host::module::ModuleBuilder;
 use std::fmt::Debug;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex};
+use std::time::{Duration, Instant};
 use wasmer::Engine;
 
 pub(crate) fn make_module_cache(backend: WasmBackend, wasm_store: WasmStore) -> ModuleCache {
@@ -25,58 +27,29 @@ pub(crate) fn make_module_cache(backend: WasmBackend, wasm_store: WasmStore) -> 
     }
 }
 
-/// Social Production patch (ADR 0193): how hard a compile may work.
-#[derive(Clone, Copy, Debug)]
-pub(crate) enum Pace {
-    /// Somebody waits for it: every core.
-    Full,
-    /// Nobody does yet: half the cores, behind everything else. At full pace the home screen of a
-    /// virtual phone stopped answering.
-    Behind,
-}
-
-impl Pace {
-    fn run<T: Send>(self, work: impl FnOnce() -> T + Send) -> T {
-        match self {
-            Self::Full => work(),
-            // On a thread of its own, since a thread can't raise its priority again. The
-            // compiler's threads start from it and take on its cores and priority.
-            Self::Behind => std::thread::scope(|scope| {
-                let working = scope.spawn(|| {
-                    step_back();
-                    work()
-                });
-                match working.join() {
-                    Ok(done) => done,
-                    Err(panic) => std::panic::resume_unwind(panic),
-                }
-            }),
+/// Social Production patch (ADR 0193): run `work` behind everything else. On a thread of its own,
+/// since a thread can't raise its priority again; the compiler's threads start from it and take
+/// that on.
+fn behind<T: Send>(work: impl FnOnce() -> T + Send) -> T {
+    std::thread::scope(|scope| {
+        let working = scope.spawn(|| {
+            step_back();
+            work()
+        });
+        match working.join() {
+            Ok(done) => done,
+            Err(panic) => std::panic::resume_unwind(panic),
         }
-    }
+    })
 }
 
-/// Give this thread every second core it may use, and a low priority.
+/// Give this thread a low priority.
 #[cfg(any(target_os = "linux", target_os = "android"))]
 #[allow(unsafe_code)]
 fn step_back() {
     const NICE: i32 = 10;
-    // SAFETY: both sets are plain data that live through the calls, 0 names this thread, and a
-    // call that is refused changes nothing.
+    // SAFETY: it takes no pointers, 0 names this thread, and being refused changes nothing.
     unsafe {
-        let mut all: libc::cpu_set_t = std::mem::zeroed();
-        let mut some: libc::cpu_set_t = std::mem::zeroed();
-        let size = std::mem::size_of::<libc::cpu_set_t>();
-        if libc::sched_getaffinity(0, size, &mut all) == 0 {
-            let cores = (0..libc::CPU_SETSIZE as usize).filter(|core| libc::CPU_ISSET(*core, &all));
-            let mut taken = 0;
-            for core in cores.skip(1).step_by(2) {
-                libc::CPU_SET(core, &mut some);
-                taken += 1;
-            }
-            if taken > 0 {
-                libc::sched_setaffinity(0, size, &some);
-            }
-        }
         libc::setpriority(libc::PRIO_PROCESS, 0, NICE);
     }
 }
@@ -99,6 +72,31 @@ pub struct ModuleCache {
     /// It includes the runtime engine that must live as long as the module,
     /// so we keep it in the cache and use for all modules.
     builder: Option<Arc<ModuleBuilder>>,
+
+    /// Social Production patch (ADR 0193): compiles somebody waits for, and when the last ended.
+    needed: Mutex<(usize, Option<Instant>)>,
+}
+
+/// Social Production patch (ADR 0193): how long nobody must have waited for a compile before one is
+/// made ahead. A network's first call compiles all its zomes in a row.
+const QUIET: Duration = Duration::from_secs(2);
+
+/// Social Production patch (ADR 0193): a compile somebody waits for, counted while it lasts.
+struct Needed<'a>(&'a ModuleCache);
+
+impl<'a> Needed<'a> {
+    fn start(cache: &'a ModuleCache) -> Self {
+        cache.needed.lock().expect("poisoned").0 += 1;
+        Self(cache)
+    }
+}
+
+impl Drop for Needed<'_> {
+    fn drop(&mut self) {
+        let mut needed = self.0.needed.lock().expect("poisoned");
+        needed.0 -= 1;
+        needed.1 = Some(Instant::now());
+    }
 }
 
 impl ModuleCache {
@@ -126,6 +124,7 @@ impl ModuleCache {
             cache,
             wasm_store,
             builder,
+            needed: Mutex::default(),
         }
     }
 
@@ -135,18 +134,9 @@ impl ModuleCache {
     /// it tries to load a serialized module that has been compiled previously and construct a
     /// module from that and add it to the in-memory cache. Otherwise, it attempts to load WASM
     /// source code and compile it, adding to both the database and in-memory cache.
-    pub(crate) async fn get(
+    pub(super) async fn get(
         &self,
         wasm_hash: &WasmHash,
-    ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
-        self.get_at(wasm_hash, Pace::Full).await
-    }
-
-    /// Social Production patch (ADR 0193): [`Self::get`], compiling at `pace` if it has to.
-    pub(crate) async fn get_at(
-        &self,
-        wasm_hash: &WasmHash,
-        pace: Pace,
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
         self.cache.try_get_with(wasm_hash.clone(), async {
             if let Some(builder) = self.builder.clone() {
@@ -176,7 +166,7 @@ impl ModuleCache {
                 }
 
                 // Attempt to load the WASM source code and populate the cache that way
-                self.get_from_source(wasm_hash, pace).await
+                self.get_from_source(wasm_hash).await
             } else {
                 #[cfg(not(feature = "wasmer-wasmi"))]
                 panic!("Missing builder");
@@ -185,6 +175,48 @@ impl ModuleCache {
                 self.get_interpreted(wasm_hash).await
             }
         }).await.map_err(|e| (*e).clone())
+    }
+
+    /// Social Production patch (ADR 0193): wait until nobody waits for a compile, which would take
+    /// longer with another one beside it.
+    pub(crate) async fn quiet(&self) {
+        loop {
+            {
+                let (running, ended) = *self.needed.lock().expect("poisoned");
+                if running == 0 && ended.is_none_or(|at| at.elapsed() >= QUIET) {
+                    return;
+                }
+            }
+            tokio::time::sleep(QUIET / 4).await;
+        }
+    }
+
+    /// Social Production patch (ADR 0193): compile `source` in the background and store the result
+    /// for the first call to load. Not through [`Self::get`]: a call that needs it now would wait
+    /// for this slow compile, where it makes its own at full speed. Whether there was a need.
+    pub(crate) async fn compile_behind(
+        &self,
+        wasm_hash: &WasmHash,
+        source: DnaWasm,
+    ) -> Result<bool, wasmer::RuntimeError> {
+        let Some(builder) = self.builder.clone() else {
+            return Ok(false); // interpreted: there is nothing to compile
+        };
+        let compiling = tokio::task::spawn_blocking(move || {
+            behind(|| {
+                let module = builder.from_binary(&source.code)?;
+                let serialized = module.serialize();
+                serialized.map_err(|e| wasmer::RuntimeError::new(e.to_string()))
+            })
+        });
+        let serialized = compiling
+            .await
+            .map_err(|e| wasmer::RuntimeError::new(e.to_string()))??;
+        self.wasm_store
+            .put_compiled(wasm_hash.clone(), serialized)
+            .await
+            .map_err(|e| wasmer::RuntimeError::new(e.to_string()))?;
+        Ok(true)
     }
 
     #[allow(dead_code)] // Social Production patch (ADR 0053): genesis no longer evicts.
@@ -249,9 +281,9 @@ impl ModuleCache {
     async fn get_from_source(
         &self,
         wasm_hash: &WasmHash,
-        pace: Pace,
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
         // Read the original source code for this WASM from the database.
+        let _needed = Needed::start(self);
         let maybe_code = self
             .wasm_store
             .as_read()
@@ -277,7 +309,7 @@ impl ModuleCache {
             let builder = self.builder.clone().expect("Missing builder");
             move || {
                 // Compile the module
-                pace.run(|| builder.from_binary(&source.code))
+                builder.from_binary(&source.code)
             }
         })
         .await
@@ -352,12 +384,14 @@ mod tests {
     /// Social Production patch (ADR 0193).
     #[test]
     #[cfg(target_os = "linux")]
-    fn work_behind_leaves_cores_free_and_the_caller_as_it_was() {
-        let cores = || std::thread::available_parallelism().unwrap().get();
-        let all = cores();
-        let behind = Pace::Behind.run(|| std::thread::spawn(cores).join().unwrap());
-        assert_eq!(behind, (all / 2).max(1), "its own threads inherit it");
-        assert_eq!(cores(), all);
+    #[allow(unsafe_code)]
+    fn work_behind_has_a_low_priority_and_leaves_the_caller_as_it_was() {
+        // SAFETY: it takes no pointers and only reads this thread's own priority.
+        let nice = || unsafe { libc::getpriority(libc::PRIO_PROCESS, 0) };
+        let before = nice();
+        let inherited = behind(|| std::thread::spawn(nice).join().unwrap());
+        assert_eq!(inherited, before.max(10), "its own threads take it on");
+        assert_eq!(nice(), before);
     }
 
     use holo_hash::HasHash;

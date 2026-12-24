@@ -63,7 +63,7 @@ use crate::core::queue_consumer::TriggerSender;
 use crate::core::ribosome::guest_callback::post_commit::PostCommitArgs;
 use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CHANNEL_BOUND;
 use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CONCURRENT_LIMIT;
-use crate::core::ribosome::real_ribosome::module_cache::{ModuleCache, Pace};
+use crate::core::ribosome::real_ribosome::module_cache::ModuleCache;
 use crate::core::ribosome::real_ribosome::WasmBackend;
 use crate::core::workflow::restore_workflow::{restorable_head, restore_workflow, RestoreOutcome};
 use crate::core::workflow::ZomeCallResult;
@@ -1804,27 +1804,24 @@ mod restore_impls {
 
     /// Social Production patch (ADR 0193): the wait of a zome's first use, taken beforehand.
     impl Conductor {
-        /// Compile `code` and keep the result, as its first call would, unless this device did
-        /// before. Whether it had to. A call that needs it meanwhile waits for this one.
+        /// Compile `code` in the background and keep the result for its first call, unless this
+        /// device did before. Whether it had to.
         pub async fn compile_ahead(&self, code: DnaWasm) -> ConductorResult<bool> {
-            #[cfg(feature = "wasmer-wasmi")]
-            if matches!(self.wasm_backend, WasmBackend::Wasmi) {
-                return Ok(false); // interpreted: there is nothing to compile
-            }
-            let wasm = DnaWasmHashed::from_content(code).await;
+            let wasm = DnaWasmHashed::from_content(code.clone()).await;
             let hash = wasm.hash.clone();
             let store = &self.spaces.wasm_store;
+            self.wasmer_module_cache.quiet().await;
             if store.as_read().contains_compiled(&hash).await? {
                 return Ok(false);
             }
+            // The compiled code is stored beside its source.
             if !store.as_read().contains(&hash).await? {
                 store.put(wasm).await?;
             }
             self.wasmer_module_cache
-                .get_at(&hash, Pace::Behind)
+                .compile_behind(&hash, code)
                 .await
-                .map_err(ConductorError::other)?;
-            Ok(true)
+                .map_err(ConductorError::other)
         }
     }
 
