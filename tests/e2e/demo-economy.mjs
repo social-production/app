@@ -79,6 +79,7 @@ await part('channels and communities', async () => {
 async function grow(key, proposal, plan, joiners) {
   const url = await placedProposal(ann, proposal);
   urls[key] = url;
+  await ann.goto(url); // a resumed proposal (DEMO_RESUME) isn't open yet
   await s.joinAndSupport(bob, url, proposal.title);
   const now = await s.advancePast(ann, bob, 'Proposal');
   await plan.kind(ann, plan);
@@ -180,12 +181,16 @@ async function serviceRequest(page, url, title, text) {
   await e.openSpace(page, url);
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await page.getByRole('radio', { name: /^Requests/ }).click({ timeout: 10_000 }).catch(() => {});
+  // An earlier run made it (DEMO_URLS).
+  await page.waitForTimeout(3000);
+  if (await page.getByText(title).count()) return;
   await page.getByRole('button', { name: /^(New request|Request)$/ }).first().click({ timeout: 60_000 });
   const composer = page.getByRole('dialog');
   await composer.getByPlaceholder('Request title').fill(title);
   await composer.locator('textarea').first().fill(text);
   await composer.getByRole('button', { name: 'Request', exact: true }).click();
-  await page.getByRole('heading', { name: 'Your requests' }).waitFor({ timeout: 120_000 });
+  await composer.waitFor({ state: 'hidden', timeout: 120_000 });
+  await page.getByText(title).first().waitFor({ timeout: 120_000 });
 }
 
 await part('service requests', async () => {
