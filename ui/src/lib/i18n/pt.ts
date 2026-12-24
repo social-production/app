@@ -31,6 +31,7 @@ import { chats } from './pt/chats.ts';
 import { devices } from './pt/devices.ts';
 import { linksCommons } from './pt/linksCommons.ts';
 import { store } from './pt/store.ts';
+import { storeScreens } from './pt/storeScreens.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const pt: Record<string, Entry> = {
@@ -66,4 +67,5 @@ export const pt: Record<string, Entry> = {
   ...devices,
   ...linksCommons,
   ...store,
+  ...storeScreens,
 };

@@ -10,6 +10,7 @@
   } from '#lib/services/account.ts';
   import { explain } from '#lib/services/errors.ts';
   import CommunityAgreement from '#lib/components/account/CommunityAgreement.svelte';
+  import JoinTicks from '#lib/components/account/JoinTicks.svelte';
 
   import { rememberAgreement } from './agreement.ts';
   import ProgressSteps from './ProgressSteps.svelte';
@@ -137,10 +138,7 @@
       )}
     </p>
     <CommunityAgreement />
-    <label class="agree-box">
-      <input type="checkbox" bind:checked={agreed} />
-      <span>{t('I agree to the community agreement')}</span>
-    </label>
+    <JoinTicks onReady={(ready) => (agreed = ready)} />
     {#if error}<p class="status-note">{error}</p>{/if}
     <div class="button-row">
       <button class="button-primary" disabled={!agreed} type="submit">{t('Create account')}</button>

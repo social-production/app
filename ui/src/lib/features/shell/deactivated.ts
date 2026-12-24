@@ -7,8 +7,8 @@ const KEY = 'sp.deactivated';
 const MESSAGE = DEACTIVATED;
 
 /** ADR 0088: every client refuses a deactivated account, not a server. */
-export async function refuseIfDeactivated(agent: string): Promise<void> {
-  if (!(await isDeactivated(agent).catch(() => false))) return;
+async function refuseIfDeactivated(agent: string): Promise<boolean> {
+  if (!(await isDeactivated(agent).catch(() => false))) return false;
   try {
     sessionStorage.setItem(KEY, '1');
   } catch {
@@ -16,6 +16,28 @@ export async function refuseIfDeactivated(agent: string): Promise<void> {
   }
   await closedElsewhere();
   await signOut(true);
+  return true;
+}
+
+const LOOK_MS = 5 * 60_000;
+
+/** At the start, every few minutes and on coming back: another of the person's devices may have
+ * closed the account while this one is open (ADR 0175). Returns the stop function. */
+export function watchDeactivated(agent: string): () => void {
+  let looking = false;
+  const look = async (): Promise<void> => {
+    if (looking || document.hidden) return;
+    looking = true;
+    looking = await refuseIfDeactivated(agent).catch(() => false);
+  };
+  void look();
+  const timer = setInterval(() => void look(), LOOK_MS);
+  const back = (): void => void look();
+  document.addEventListener('visibilitychange', back);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', back);
+  };
 }
 
 /** In the app this device may be the only one that knows the account is closed: wait until others

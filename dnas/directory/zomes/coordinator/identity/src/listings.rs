@@ -1,6 +1,6 @@
 //! Project listings: the directory's index of projects (each project lives in its own clone).
 
-use acting::{create_entry, create_link, delete_link, update_entry};
+use acting::{create_entry, create_link, delete_link, query, update_entry};
 use hdk::prelude::*;
 use identity_integrity::{EntryTypes, LinkTypes, ProjectListing, UnitEntryTypes};
 use sp_governance::projects::{
@@ -112,6 +112,32 @@ pub fn delete_listing(id: ActionHash) -> ExternResult<()> {
         }
     }
     Ok(())
+}
+
+/// The caller's own posts and threads that aren't deleted, from any of their devices, for taking
+/// them all down before the account closes (ADR 0088).
+#[hdk_extern]
+pub fn my_posts(_: ()) -> ExternResult<Vec<ActionHash>> {
+    let filter = ChainQueryFilter::new()
+        .entry_type(EntryType::App(UnitEntryTypes::ProjectListing.try_into()?))
+        .action_type(ActionType::Create)
+        .include_entries(true);
+    let mut out = Vec::new();
+    for record in query(filter)? {
+        let post = decode::<ProjectListing>(&record)?
+            .is_some_and(|l| l.mode == "post" || l.mode == "thread");
+        if !post {
+            continue;
+        }
+        let id = record.action_address().clone();
+        let now = latest(id.clone())?.map(|r| decode::<ProjectListing>(&r));
+        if let Some(listing) = now.transpose()?.flatten() {
+            if listing.phase != DELETED {
+                out.push(id);
+            }
+        }
+    }
+    Ok(out)
 }
 
 /// Every listed project, newest first, each at its latest version.

@@ -14,7 +14,7 @@
    * The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu: Share (the
    * app's one share sheet), the person's standing (it opens the Trust sheet; the page shows no
    * tag), and on someone else's profile Vouch for them, Mark as bot (the old buttons' shield and
-   * robot) and Block (ADR 0133). A row you can't use yet stays, greyed, with the reason under it.
+   * robot), Report and Block (ADR 0133). A row you can't use yet stays, greyed, with the reason under it.
    */
   interface Props {
     person: Person;
@@ -31,6 +31,7 @@
     /** You blocked them (ADR 0133). */
     blocked: boolean;
     onBlock: () => void;
+    onReport: () => void;
   }
 
   let p: Props = $props();
@@ -91,12 +92,15 @@
     if (!p.own && viewer && viewer.standing.level !== 'Paused')
       list.push(vouchRow(viewer), markRow());
     if (!p.own && viewer)
-      list.push({
-        label: p.blocked ? t('Unblock {name}', { name }) : t('Block {name}', { name }),
-        icon: 'block',
-        danger: !p.blocked,
-        onSelect: p.onBlock,
-      });
+      list.push(
+        { label: t('Report {name}', { name }), icon: 'flag', danger: true, onSelect: p.onReport },
+        {
+          label: p.blocked ? t('Unblock {name}', { name }) : t('Block {name}', { name }),
+          icon: 'block',
+          danger: !p.blocked,
+          onSelect: p.onBlock,
+        },
+      );
     return list;
   });
 </script>

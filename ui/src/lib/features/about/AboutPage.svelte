@@ -16,6 +16,7 @@
     type Block,
   } from './aboutContent.ts';
 
+  import RulesLinks from '#lib/components/settings/RulesLinks.svelte';
   import GetTheApp from './GetTheApp.svelte';
 
   import '#lib/components/styles/about.css';
@@ -126,6 +127,7 @@
         {/if}
 
         <GetTheApp />
+        <RulesLinks />
 
         <a class="discover" href={resolve('/')}>{t('Get involved!')}</a>
       </article>
