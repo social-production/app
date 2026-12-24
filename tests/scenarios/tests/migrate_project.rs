@@ -102,6 +102,31 @@ async fn half_decided(conductors: &SweetConductorBatch, before: &[SweetCell]) {
     await_consistency(before).await.expect("consistency");
 }
 
+/// Everybody moves their own records. A decision names its members, so what waits for somebody else's
+/// records goes in the next round, as the app does it on a later start.
+async fn moved(conductors: &SweetConductorBatch, before: &[SweetCell], after: &[SweetCell]) {
+    let mut exports = Vec::new();
+    for (i, cell) in before.iter().enumerate() {
+        exports.push(export(conductors, i, cell).await);
+    }
+    let mut left: Vec<Vec<Record>> = exports.iter().map(|e| e.records.clone()).collect();
+    for _ in 0..4 {
+        for (i, mine) in exports.iter().enumerate() {
+            let records = std::mem::take(&mut left[i]);
+            if records.is_empty() {
+                continue;
+            }
+            let report = Box::pin(import(conductors, i, &after[i], mine, records.clone())).await;
+            left[i] = records
+                .into_iter()
+                .filter(|r| report.waiting.contains(r.action_address()))
+                .collect();
+            await_consistency(after).await.expect("consistency");
+        }
+    }
+    assert!(left.iter().all(Vec::is_empty), "still waiting: {left:?}");
+}
+
 /// In the new network the same votes count, and Bob can still change his.
 async fn decided(conductors: &SweetConductorBatch, after: &[SweetCell]) {
     let mut listed: Vec<Seen> = Vec::new();
@@ -151,18 +176,7 @@ async fn a_moved_project_opens_for_its_members() {
     await_consistency(&before).await.expect("consistency");
     half_decided(&conductors, &before).await;
 
-    for i in 0..2 {
-        let mine = export(&conductors, i, &before[i]).await;
-        let records = mine.records.clone();
-        let report = Box::pin(import(&conductors, i, &after[i], &mine, records)).await;
-        assert!(
-            report.waiting.is_empty(),
-            "agent {i} waits on {:?}",
-            report.waiting
-        );
-        assert!(!report.moved.is_empty(), "agent {i} moved nothing");
-        await_consistency(&after).await.expect("consistency");
-    }
+    Box::pin(moved(&conductors, &before, &after)).await;
     await_consistency(&after).await.expect("consistency");
 
     for i in 0..2 {
