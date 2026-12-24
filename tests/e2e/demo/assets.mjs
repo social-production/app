@@ -27,15 +27,15 @@ export async function applyBody(
 /** Support or Oppose a body (a standing vote anyone in the network casts). */
 export async function markBody(page, url, mark) {
   await page.goto(url);
-  const button = page.getByRole("button", { name: mark, exact: true });
+  const button = page.getByRole("button", { name: new RegExp(`^(✓ )?${mark}$`) });
   await button.waitFor(slow);
   if ((await button.getAttribute("aria-pressed")) === "true") return;
   await button.click();
   await page.waitForFunction(
     (label) =>
-      [...document.querySelectorAll(".hb-vote button")].some(
+      [...document.querySelectorAll(".answers button")].some(
         (b) =>
-          b.textContent?.trim() === label &&
+          b.textContent?.trim() === `✓ ${label}` &&
           b.getAttribute("aria-pressed") === "true",
       ),
     mark,

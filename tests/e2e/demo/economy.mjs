@@ -93,9 +93,9 @@ async function vote(page, url, title) {
     const card = page.locator('.request-stack .link-card', { hasText: title }).first();
     if (await card.waitFor({ timeout: 8_000 }).then(() => true, () => false)) {
       if (!(await card.getAttribute('class'))?.includes('expanded')) await card.locator('.toggle-button').click();
-      const yes = card.locator('.vote-button:not([disabled])', { hasText: 'Approve' }).first();
+      const yes = card.getByRole('button', { name: 'Yes', exact: true, disabled: false }).first();
       if (await yes.count()) await yes.click();
-      await page.waitForTimeout(4000);
+      await page.waitForTimeout(7000);
       return;
     }
     await page.waitForTimeout(3000);

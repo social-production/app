@@ -157,7 +157,7 @@
               {art}
               busy={gov.busy}
               onVote={(isMember || everyone) && item.myVote === null
-                ? (choice) => void gov.vote(item.id, choice)
+                ? (choice) => gov.vote(item.id, choice)
                 : undefined}
             />
           {/each}
