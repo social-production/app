@@ -8,7 +8,13 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (24 Dec 2026, ~5 am Melbourne, cloud session): app sign-up, icons, fake data (#605, #606, no reset)
+## START HERE. Update (24 Dec 2026, ~1 pm Melbourne, cloud session): the Android app opens (no reset)
+- **Every published Android app until now closed as soon as it was opened.** Two crates set up `ndk_context`, and the second one panicked (ADR 0179, `vendor/tauri-plugin-hc`). CI had only ever built the app. `phones.yml` now opens it on a virtual phone and signs up before publishing; its pictures and log are in the run's `android-opens-*` artifacts.
+- The page keeps clear of the clock, the buttons and the keyboard on Android (`ScreenEdges.kt`).
+- **The white ring round the downloaded file's icon isn't in our icon**; the phone's file list most likely draws it.
+- **Still only a real phone can tell:** speed, calls, camera, push, the update notice.
+
+## Update (24 Dec 2026, ~5 am Melbourne, cloud session): app sign-up, icons, fake data (#605, #606, no reset)
 - **App sign-up hung on live** ("Request timed out in 60000 ms: call_zome", Linux smoke, 2 of 4 runs after the reset). Not load: the seed drops messages from a device it doesn't know, and asked the bootstrap server for new ones only every 5 minutes. Now every 10 s (ADR 0178, scenario `first_contact`: 50 s before, 25 s after). **The setting needs both values** (`backoffMinMs` and `backoffMaxMs`), or Holochain ignores it. Two apps without a seed can still wait up to 5 minutes for each other; the real fix is in `holochain_p2p` (one preflight cache per network, one preflight for all).
 - **Reads of a person's devices** wait 1.5 s for the network at most, then use what the device knows; `vendor/holochain`'s `get_links` passes a caller's timeout on.
 - **Icons:** `scripts/icons.py` draws every size (owner chose the pale green, bigger logo). **Windows build:** libsodium is fetched with retries.
