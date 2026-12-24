@@ -24,8 +24,7 @@ export function explain(error: unknown): string {
   if (!guest && !invalid && /Failed to get (Record|Action|Entry)/.test(text))
     return t('Check your connection, then reload the page.');
   // Every device it asked was closed or out of reach (ADR 0187, 0193).
-  if (!guest && !invalid && notReached(error))
-    return t('Check your connection, then try again.');
+  if (!guest && !invalid && notReached(error)) return t('Check your connection, then try again.');
   // This page thought the device had no account, but it has one in use (native/src/account.rs).
   if (text.includes('This device already has an account'))
     return t('This device already has an account. Close the app and open it again.');
