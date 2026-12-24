@@ -45,7 +45,7 @@ pub async fn left_behind(
         from.call(directory, "identity", "takedowns", ()).await;
     let removed = match removed {
         Ok(removed) => removed,
-        Err(e) if format!("{e:#}").contains("FnNotExists") => return Ok(BTreeSet::new()),
+        Err(e) if no_such_function(&format!("{e:#}")) => return Ok(BTreeSet::new()),
         Err(e) => return Err(e),
     };
     let mut out = BTreeSet::new();
@@ -69,4 +69,23 @@ pub async fn left_behind(
         out.extend(copies);
     }
     Ok(out)
+}
+
+/// As a conductor says it to this process, and to an app over its connection.
+fn no_such_function(error: &str) -> bool {
+    error.contains("FnNotExists") || error.contains("zome function that doesn't exist")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::no_such_function;
+
+    #[test]
+    fn only_a_missing_function_means_that_nothing_was_removed() {
+        assert!(no_such_function(
+            "identity/takedowns: Error(InternalError(\"Attempted to call a zome function that \
+             doesn't exist: Zome: identity Fn takedowns\"))"
+        ));
+        assert!(!no_such_function("identity/takedowns: database is locked"));
+    }
 }

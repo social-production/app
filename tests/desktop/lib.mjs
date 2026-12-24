@@ -42,7 +42,7 @@ export async function start(app) {
       `the "${label}" button`,
       `const [label, selector] = arguments;
        const b = [...document.querySelectorAll(selector)].find(
-         (b) => b.innerText.trim() === label && b.offsetParent !== null && !b.disabled);
+         (b) => b.innerText.trim() === label && b.getClientRects().length > 0 && !b.disabled);
        if (b) b.click();
        return !!b;`,
       60_000,
