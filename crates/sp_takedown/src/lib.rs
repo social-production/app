@@ -6,7 +6,7 @@ mod judge;
 
 pub use judge::{judge, settled, Removal, Settled, Verdict, Vote};
 
-/// What can be removed, for the public list: "mara_k removed a post".
+/// What can be removed, for the public list: "mara removed a post".
 pub const KINDS: &[&str] = &[
     "project", "event", "request", "thread", "post", "comment", "message",
 ];

@@ -89,7 +89,7 @@ fn engagement_of(
 pub fn status(message: &ActionHash) -> ExternResult<ModerationView> {
     let found = reports::reports_on(message)?;
     let ended = match takedown::decided(message, &found)? {
-        Decided::Removed(view) => return Ok(view),
+        Decided::Removed(view) => return Ok(*view),
         Decided::Ended(ended) => ended,
     };
     let Some((record, _)) = message_at(message)? else {
@@ -118,7 +118,7 @@ pub fn of(ids: &[ActionHash]) -> ExternResult<Vec<MessageModeration>> {
         match takedown::decided(id, &found)? {
             Decided::Removed(moderation) => out.push(MessageModeration {
                 id: id.clone(),
-                moderation,
+                moderation: *moderation,
             }),
             Decided::Ended(ended) => reported.push((id, found, ended)),
         }

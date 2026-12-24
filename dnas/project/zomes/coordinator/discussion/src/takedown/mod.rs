@@ -119,7 +119,7 @@ pub fn any_gone(items: &[ActionHash]) -> ExternResult<bool> {
 /// What moderators decided about an item with these reports.
 pub enum Decided {
     /// Removed: this is all there is to say about it.
-    Removed(ModerationView),
+    Removed(Box<ModerationView>),
     /// Reports that ended because moderators put the item back.
     Ended(BTreeSet<ActionHash>),
 }
@@ -137,7 +137,7 @@ pub fn decided(item: &ActionHash, found: &[(Record, Report)]) -> ExternResult<De
         {
             let mut view = bare_view(record, report)?;
             view.resolution = "removed".into();
-            return Ok(Decided::Removed(ModerationView {
+            return Ok(Decided::Removed(Box::new(ModerationView {
                 state: "removed".into(),
                 report: Some(view),
                 removal: Some(RemovalView {
@@ -146,7 +146,7 @@ pub fn decided(item: &ActionHash, found: &[(Record, Report)]) -> ExternResult<De
                     at: t.at,
                 }),
                 ..visible()
-            }));
+            })));
         }
     }
     Ok(Decided::Ended(

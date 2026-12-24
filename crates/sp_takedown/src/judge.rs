@@ -185,7 +185,7 @@ mod tests {
     fn with_one_moderator_they_undo_their_own_and_with_two_both_must_agree() {
         let own = removal(1, 1, 10, 50, &[(1, 11, true)]);
         assert_eq!(
-            judge(&[own.clone()], |_| of(&[1])),
+            judge(std::slice::from_ref(&own), |_| of(&[1])),
             [Verdict::PutBack {
                 at: 11,
                 yes: 1,

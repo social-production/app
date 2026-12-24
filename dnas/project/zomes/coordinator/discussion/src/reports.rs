@@ -60,7 +60,7 @@ pub fn status() -> ExternResult<ModerationView> {
         return Ok(visible());
     }
     match takedown::decided(&space, &found)? {
-        Decided::Removed(view) => Ok(view),
+        Decided::Removed(view) => Ok(*view),
         Decided::Ended(ended) => status_of(&found, &engagement()?, &ended),
     }
 }
