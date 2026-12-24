@@ -9,11 +9,13 @@
 
   import { calls, isLive } from './callSession.svelte.ts';
   import MicPrimer from './MicPrimer.svelte';
+  import { followPhoneRing, leaveLockScreen, phoneRing, tellPhone } from './phoneRing.svelte.ts';
 
   import '#lib/components/styles/calls.css';
 
   /** web/src/lib/calls/CallHost.svelte: the full-screen call (ring, ringback, timer) and its
-   * "Tap to return" pill. Mounted once by the root layout; takes calls while signed in. */
+   * "Tap to return" pill. Mounted once by the root layout; takes calls while signed in, and
+   * opens on the call a closed Android app was woken for (ADR 0181). */
 
   const speakerSupported = canSelectAudioOutput();
   const ENDED_DISMISS_MS = 2500;
@@ -33,6 +35,17 @@
       .slice(0, 2)
       .toUpperCase() || '?',
   );
+
+  const unfollow = followPhoneRing(calls);
+  $effect(() => unfollow);
+  $effect(() => {
+    const ringing = view.phase === 'ringing' && !view.connecting;
+    tellPhone(ringing ? view.callId : null, live);
+  });
+  // Over a locked phone only the call shows; the rest of the app waits for the unlock.
+  $effect(() => {
+    if (!visible || minimized) leaveLockScreen(!visible);
+  });
 
   const signedIn = $derived(connection.current.status === 'connected');
   $effect(() => {
@@ -69,7 +82,8 @@
           : null,
   );
   $effect(() => {
-    if (!wanted) return;
+    // The phone itself rings with its own ringtone when a push told it first.
+    if (!wanted || (wanted === 'ring' && phoneRing.on)) return;
     const tone: CallTone = startCallTone(wanted);
     return () => tone.stop();
   });

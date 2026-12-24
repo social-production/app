@@ -54,9 +54,7 @@ pub fn reach_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
 /// The person a key acts for: the one its pass names, else itself.
 #[hdk_extern]
 pub fn person_of(device: AgentPubKey) -> ExternResult<AgentPubKey> {
-    Ok(acting::start_of(&device)?
-        .and_then(|start| pass_proof::person_in(start.action(), &device))
-        .unwrap_or(device))
+    Ok(acting::person_of(&device)?.unwrap_or(device))
 }
 
 #[derive(Serialize, Deserialize, Debug)]

@@ -10,7 +10,12 @@ import {
   updatePushChoices,
   type Notice,
 } from '#lib/holo/index.ts';
-import { askPhoneNotifications, phonePush, usePhonePush } from '#lib/holo/index.ts';
+import {
+  askFullScreenCalls,
+  askPhoneNotifications,
+  phonePush,
+  usePhonePush,
+} from '#lib/holo/index.ts';
 
 import { notificationsOff } from './notifications.svelte.ts';
 
@@ -24,6 +29,8 @@ export const push = $state<{
   /** The Android app: a UnifiedPush distributor is installed, and whether it's in use. */
   unifiedPush: boolean;
   useUnifiedPush: boolean;
+  /** The Android app: calls can't cover the lock screen until the person allows it (ADR 0181). */
+  callsHidden: boolean;
   on: boolean;
   details: boolean;
   busy: boolean;
@@ -36,6 +43,7 @@ export const push = $state<{
   problem: '',
   unifiedPush: false,
   useUnifiedPush: false,
+  callsHidden: false,
 });
 
 const DETAILS_KEY = 'sp_push_details';
@@ -79,6 +87,7 @@ export async function loadPush(): Promise<void> {
       on: phone.allowed,
       useUnifiedPush: phone.mode === 'unifiedpush',
       unifiedPush: phone.unifiedPush || phone.mode === 'unifiedpush',
+      callsHidden: phone.fullScreen === false,
     });
     return;
   }
@@ -154,6 +163,11 @@ export function pushChoicesChanged(): Promise<void> {
   // The desktop app reads the categories as each notice arrives.
   if (!push.on || push.where === 'desktop') return Promise.resolve();
   return busy(() => updatePushChoices(choices()));
+}
+
+/** The Android app: open the system's page that lets calls cover the lock screen. */
+export function allowFullScreenCalls(): void {
+  askFullScreenCalls();
 }
 
 /** The Android app: wake through a UnifiedPush distributor instead of Google's push. */

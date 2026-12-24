@@ -88,11 +88,22 @@ export {
   type UpdateState,
 } from './servers.ts';
 export { saveToDownloads } from './device.ts';
-export { acceptSignals, onSignal, sendSignal } from './signals.ts';
+export { acceptSignals, devicesOf, onSignal, sendSignal } from './signals.ts';
+export {
+  askFullScreenCalls,
+  onPhoneCall,
+  phoneCall,
+  phoneCallGone,
+  phoneRingOver,
+  setPhoneCallers,
+  type PhoneCall,
+} from './phoneCalls.ts';
+export { saveCallers } from './relays.ts';
 export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';
 export { osNotificationsAllowed, osNotify } from './osNotify.ts';
 export {
   askPhoneNotifications,
+  onPhoneLink,
   phonePush,
   registerPhone,
   takePhoneLink,
@@ -102,6 +113,7 @@ export {
 export {
   pushIsOn,
   pushSupported,
+  rejoinRelays,
   turnPushOff,
   turnPushOn,
   updatePushChoices,

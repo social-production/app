@@ -2,7 +2,7 @@
 // keeps the notice key and the token Google or a UnifiedPush distributor gave it, and shows it
 // here as `window.SpPush`; this registers them with the person's relays, once per token.
 import { fromBase64Url } from './push.ts';
-import { joinRelays } from './relays.ts';
+import { joinOnce } from './relays.ts';
 
 interface Bridge {
   state(): string;
@@ -23,9 +23,9 @@ export interface PhonePush {
   unifiedPush: boolean;
   /** Notifications are allowed for the app. */
   allowed: boolean;
+  /** Calls may cover the lock screen (Android 14 and later can refuse it). Older apps don't say. */
+  fullScreen?: boolean;
 }
-
-const REGISTERED = 'sp_phone_push_registered';
 
 function bridge(): Bridge | null {
   return (window as unknown as { SpPush?: Bridge }).SpPush ?? null;
@@ -46,26 +46,10 @@ export function phonePush(): PhonePush | null {
 export async function registerPhone(): Promise<boolean> {
   const state = phonePush();
   if (!state?.token || !state.platform) return false;
-  const mark = `${state.platform}:${state.token}`;
-  let last: string | null = null;
-  try {
-    last = localStorage.getItem(REGISTERED);
-  } catch {
-    // Storage refused: register again; the relays keep the newest.
-  }
-  if (last === mark) return true;
-  const took = await joinRelays(state.platform, state.token, {
+  return joinOnce(state.platform, state.token, {
     id: state.device,
     publicKey: fromBase64Url(state.publicKey),
   });
-  if (took > 0) {
-    try {
-      localStorage.setItem(REGISTERED, mark);
-    } catch {
-      // As above.
-    }
-  }
-  return took > 0;
 }
 
 export function usePhonePush(mode: 'fcm' | 'unifiedpush'): void {
@@ -74,6 +58,12 @@ export function usePhonePush(mode: 'fcm' | 'unifiedpush'): void {
 
 export function askPhoneNotifications(): void {
   bridge()?.ask();
+}
+
+/** Hear when a tapped notification asks for a link (`takePhoneLink`). */
+export function onPhoneLink(listener: () => void): () => void {
+  window.addEventListener('sp-link', listener);
+  return () => window.removeEventListener('sp-link', listener);
 }
 
 /** The link a tapped notification asked for, once. */

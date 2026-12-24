@@ -7,151 +7,14 @@ use std::time::Duration;
 
 use holochain::prelude::*;
 use holochain::sweettest::{SweetAgents, SweetConductorBatch};
-use lair_keystore_api::prelude::Ed25519PubKey;
-use serde::{Deserialize, Serialize};
 
 mod common;
 
-#[derive(Serialize, Deserialize, Debug, Clone)]
-struct DeviceKey {
-    id: String,
-    key: AgentPubKey,
-}
-
-#[derive(Serialize, Deserialize, Debug, Clone)]
-struct Route {
-    relays: Vec<AgentPubKey>,
-    devices: Vec<DeviceKey>,
-}
-
-#[derive(Serialize, Deserialize, Debug, Clone)]
-struct Registration {
-    device: String,
-    platform: String,
-    token: String,
-}
-
-#[derive(Serialize, Debug)]
-struct RegisterAt {
-    relay: AgentPubKey,
-    registration: Registration,
-}
-
-#[derive(Serialize, Deserialize, Debug, Clone)]
-struct Notice {
-    kind: String,
-    category: String,
-    title: String,
-    body: String,
-    link: String,
-}
-
-#[derive(Serialize, Debug)]
-struct SendInput {
-    to: Vec<AgentPubKey>,
-    notice: Notice,
-}
-
-#[derive(Deserialize, Debug)]
-struct Sealed {
-    device: String,
-    #[serde(with = "serde_bytes")]
-    nonce: Vec<u8>,
-    #[serde(with = "serde_bytes")]
-    data: Vec<u8>,
-}
-
-#[derive(Deserialize, Debug)]
-struct Drop {
-    to: AgentPubKey,
-    id: String,
-    call: bool,
-    items: Vec<Sealed>,
-}
-
-#[derive(Deserialize, Debug)]
-struct DropSignal {
-    relay_drop: Drop,
-}
-
-#[derive(Deserialize, Debug)]
-struct Registered {
-    person: AgentPubKey,
-    device: String,
-    registration: Option<Registration>,
-}
-
-#[derive(Deserialize, Debug)]
-struct RegisterSignal {
-    relay_register: Registered,
-}
-
-/// The first app signal on `signals` within `wait` that decodes as `T`.
-async fn next<T: serde::de::DeserializeOwned + std::fmt::Debug>(
-    signals: &mut tokio::sync::broadcast::Receiver<Signal>,
-    wait: Duration,
-) -> Option<T> {
-    let deadline = tokio::time::Instant::now() + wait;
-    loop {
-        let left = deadline.checked_duration_since(tokio::time::Instant::now())?;
-        let Ok(Ok(signal)) = tokio::time::timeout(left, signals.recv()).await else {
-            return None;
-        };
-        if let Signal::App { signal, .. } = signal {
-            if let Ok(found) = signal.into_inner().decode::<T>() {
-                return Some(found);
-            }
-        }
-    }
-}
-
-/// Open a sealed copy as the device holding `device`'s key would (libsodium's crypto box with
-/// both ed25519 keys converted, as lair does).
-async fn open_sealed(
-    conductors: &SweetConductorBatch,
-    sender: &AgentPubKey,
-    device: &AgentPubKey,
-    sealed: &Sealed,
-) -> serde_json::Value {
-    let ed = |k: &AgentPubKey| {
-        let raw: [u8; 32] = k.get_raw_32().try_into().expect("32 bytes");
-        Ed25519PubKey::from(raw)
-    };
-    let nonce: [u8; 24] = sealed.nonce.clone().try_into().expect("a 24-byte nonce");
-    let plain = conductors[1]
-        .keystore()
-        .lair_client()
-        .crypto_box_xsalsa_open_by_sign_pub_key(
-            ed(sender),
-            ed(device),
-            None,
-            nonce,
-            sealed.data.clone().into(),
-        )
-        .await
-        .expect("the device opens it");
-    serde_json::from_slice(&plain).expect("a JSON notice")
-}
-
-/// A relay node with its grants made, and a receiver for what its host hears.
-async fn relay_ready(
-    conductors: &SweetConductorBatch,
-    relay: &holochain::sweettest::SweetCell,
-) -> tokio::sync::broadcast::Receiver<Signal> {
-    for (zome, enable) in [("relays", "enable_relay"), ("notices", "enable_notices")] {
-        let fresh: bool = conductors[0].call(&relay.zome(zome), enable, ()).await;
-        assert!(fresh, "{zome}: the relay's grant is made once");
-    }
-    conductors[0].raw_handle().app_signals("sp".into())
-}
-
-fn registration(device: &str, platform: &str, token: &str) -> Registration {
-    Registration {
-        device: device.into(),
-        platform: platform.into(),
-        token: token.into(),
-    }
-}
+use common::devices::{install, proof, step};
+use common::relays::{
+    next, open_sealed, register, registration, relay_ready, DeviceKey, DropSignal, Notice,
+    RegisterAt, RegisterSignal, Route, SendInput,
+};
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_device_registers_with_a_relay_as_its_person() {
@@ -165,9 +28,7 @@ async fn a_device_registers_with_a_relay_as_its_person() {
     };
 
     let good = registration("phone-1", "android", "fcm-token-for-the-test");
-    let () = conductors[1]
-        .call(&ann.zome("relays"), "register_with", at(good))
-        .await;
+    register(&conductors[1], ann, relay.agent_pubkey(), good).await;
     let got: RegisterSignal = next(&mut relay_hears, Duration::from_mins(1))
         .await
         .expect("the relay's host hears the registration");
@@ -251,9 +112,106 @@ async fn a_notice_reaches_the_relays_of_whoever_it_is_for() {
     assert!(!text.contains("Incoming call"), "the relay can't read it");
 
     // The phone opens it with its own key and the sender's public key.
-    let opened = open_sealed(&conductors, ben.agent_pubkey(), &phone_key, &drop.items[0]).await;
+    let opened = open_sealed(
+        &conductors[1],
+        ben.agent_pubkey(),
+        &phone_key,
+        &drop.items[0],
+    )
+    .await;
     assert_eq!(opened["id"], drop.id.as_str());
     assert_eq!(opened["notice"]["body"], "Incoming call");
     assert_eq!(opened["notice"]["title"], "Ben");
+    common::shut_down(conductors).await;
+}
+
+/// Since ADR 0175 a person's devices have keys of their own. Notices are for the person, so that is
+/// who a relay must know the phone by; and a call shows whose phone is calling (ADR 0181).
+#[tokio::test(flavor = "multi_thread")]
+#[allow(clippy::too_many_lines)] // one story, told in order
+async fn a_phone_with_a_pass_registers_and_calls_as_its_person() {
+    let conductors = SweetConductorBatch::standard(2).await;
+    let relay_agent = SweetAgents::one(conductors[0].keystore()).await;
+    let ann = SweetAgents::one(conductors[1].keystore()).await;
+    let phone = SweetAgents::one(conductors[1].keystore()).await;
+    let directory = common::directory_with_founders(std::slice::from_ref(&relay_agent)).await;
+    let dnas = [("directory".to_string(), directory)];
+    let passed = proof(&ann, vec![step(&conductors, 1, &ann, &ann, &phone).await]);
+    let relay = install(&conductors, 0, &relay_agent, &dnas, None)
+        .await
+        .expect("relay")
+        .remove(0);
+    let phone_cell = install(&conductors, 1, &phone, &dnas, Some(passed))
+        .await
+        .expect("phone")
+        .remove(0);
+    conductors.exchange_peer_info().await;
+    for (zome, enable) in [("relays", "enable_relay"), ("notices", "enable_notices")] {
+        let _: bool = conductors[0].call(&relay.zome(zome), enable, ()).await;
+    }
+    let mut relay_hears = conductors[0]
+        .raw_handle()
+        .app_signals(format!("sp-{relay_agent}"));
+
+    let token = registration("phone-1", "android", "token");
+    register(&conductors[1], &phone_cell, &relay_agent, token).await;
+    let got: RegisterSignal = next(&mut relay_hears, Duration::from_mins(1))
+        .await
+        .expect("the relay's host hears it");
+    assert_eq!(got.relay_register.person, ann, "Ann, not her phone's key");
+
+    // Ann's phone calls the relay's own person, who also has a phone.
+    let bens_phone = SweetAgents::one(conductors[0].keystore()).await;
+    let route = Route {
+        relays: vec![relay_agent.clone()],
+        devices: vec![DeviceKey {
+            id: "phone-2".into(),
+            key: bens_phone.clone(),
+        }],
+    };
+    let _: ActionHash = conductors[0]
+        .call(&relay.zome("relays"), "set_route", route)
+        .await;
+    let mut seen: Option<Route> = None;
+    for _ in 0..60 {
+        seen = conductors[1]
+            .call(&phone_cell.zome("relays"), "route_of", relay_agent.clone())
+            .await;
+        if seen.is_some() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+    assert!(seen.is_some(), "Ann's phone sees the route");
+    let notice = Notice {
+        kind: "call".into(),
+        category: "calls".into(),
+        title: "Ann is calling you".into(),
+        body: String::new(),
+        link: "/messages?conversation=x&call=y".into(),
+    };
+    let to = vec![relay_agent.clone()];
+    let _: usize = conductors[1]
+        .call(
+            &phone_cell.zome("notices"),
+            "send_notice",
+            SendInput { to, notice },
+        )
+        .await;
+    let drop = next::<DropSignal>(&mut relay_hears, Duration::from_mins(1))
+        .await
+        .expect("the relay hears the call")
+        .relay_drop;
+    assert!(drop.call);
+    let opened = open_sealed(&conductors[0], &phone, &bens_phone, &drop.items[0]).await;
+    let hex = |key: &AgentPubKey| -> String {
+        use std::fmt::Write;
+        key.get_raw_39().iter().fold(String::new(), |mut out, b| {
+            let _ = write!(out, "{b:02x}");
+            out
+        })
+    };
+    assert_eq!(opened["pass"]["person"], hex(&ann).as_str());
+    assert_eq!(opened["pass"]["steps"][0]["device"], hex(&phone).as_str());
     common::shut_down(conductors).await;
 }

@@ -3,7 +3,7 @@
 // notifications instead, so none of this runs there.
 import { gatewayApi } from './gateway.ts';
 import { loadSession } from './keys.ts';
-import { joinRelays } from './relays.ts';
+import { joinOnce, joinRelays } from './relays.ts';
 import { homeGateway, inNativeApp } from './nodes.ts';
 
 export interface PushChoices {
@@ -54,6 +54,14 @@ export async function turnPushOn(choices: PushChoices): Promise<boolean> {
   // The relays wake this browser even while its account sleeps on the seed (ADR 0150).
   await joinRelays('web', JSON.stringify(json)).catch(() => 0);
   return true;
+}
+
+/** Tell the relays about this browser's subscription, if they don't have it for this account. */
+export async function rejoinRelays(): Promise<void> {
+  if (!(await pushIsOn())) return;
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  const subscription = await registration?.pushManager.getSubscription();
+  if (subscription) await joinOnce('web', JSON.stringify(subscription.toJSON()));
 }
 
 /** Save new choices for the subscription this browser already has. */
