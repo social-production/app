@@ -2,6 +2,7 @@
 // node with the dev founders. On the Network software (ADR 0126) founder one submits a pull
 // request, both approve it, founder one records the merge, and a guest reads "… merged …" with
 // the vote's numbers under Moderators › Activity, and opens the vote from there.
+// Run it first on a fresh seed: other people active this week raise the votes a merge needs.
 //   node tests/e2e/moderator-merges.mjs http://localhost:4174 [screens dir]
 import assert from 'node:assert/strict';
 

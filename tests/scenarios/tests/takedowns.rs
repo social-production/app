@@ -49,6 +49,7 @@ async fn one_moderator_removes_and_more_than_half_put_back() {
     );
     assert!(!listed[0].may_vote, "only moderators put it back");
 
+    the_seed_finds_what_to_erase(&net, &item, &answer).await;
     put_back_needs_more_than_half(&net, &item, &listed[0].id).await;
     a_former_moderator(&net, &item).await;
     net.shut_down().await;
@@ -155,6 +156,23 @@ async fn nothing_goes_without_its_report(net: &Net) {
         assert_eq!(shown.body, "a normal message", "agent {i}");
         assert!(net.takedowns(i).await.is_empty(), "agent {i}");
     }
+}
+
+/// The seed asks which records hold a removed item's content, and gets them for nothing else.
+async fn the_seed_finds_what_to_erase(net: &Net, item: &ActionHash, answer: &ActionHash) {
+    #[derive(serde::Deserialize, Debug)]
+    struct Behind {
+        entries: Vec<EntryHash>,
+        author: AgentPubKey,
+    }
+    let behind: Behind = net
+        .call(4, "discussion", "behind_removed", item.clone())
+        .await;
+    assert_eq!((behind.entries.len(), behind.author), (1, net.agent(3)));
+    let other: Result<Behind, String> = net
+        .try_call(4, "discussion", "behind_removed", answer.clone())
+        .await;
+    assert!(other.is_err(), "nothing that wasn't removed: {other:?}");
 }
 
 async fn put_back_needs_more_than_half(net: &Net, item: &ActionHash, takedown: &ActionHash) {

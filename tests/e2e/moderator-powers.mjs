@@ -17,6 +17,11 @@ const stamp = Date.now().toString(36).slice(-4);
 const body = `Test item ${stamp}`;
 const out = process.argv[3];
 const phone = { viewport: { width: 390, height: 844 } };
+// A 1×1 PNG: one plain pixel.
+const PNG = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==',
+  'base64',
+);
 const GATEWAY = process.env.SP_GATEWAY ?? 'http://localhost:8080';
 
 /** Light and dark, on a 360 px and a 390 px phone and on a desktop. */
@@ -63,9 +68,14 @@ await poster.goto(BASE);
 await poster.getByRole('button', { name: 'Create', exact: true }).click();
 await poster.getByRole('menuitem', { name: /Post/ }).click();
 await poster.getByLabel(/What's on your mind/).fill(body);
+await poster
+  .locator('.create-sheet input[type=file]')
+  .setInputFiles({ name: 'test.png', mimeType: 'image/png', buffer: PNG });
+await poster.locator('.post-photo-pick img').first().waitFor({ timeout: 30_000 });
 await poster.getByRole('button', { name: 'Publish post' }).last().click();
 await poster.locator('.linked-body.detail', { hasText: body }).waitFor({ timeout: 120_000 });
 const url = poster.url();
+await poster.locator('.post-photos img').first().waitFor({ timeout: 60_000 });
 const profile = await poster.locator('.discussion-page .header-name').getAttribute('href');
 log('a new person published a post');
 
@@ -96,9 +106,11 @@ const urgent = ann.getByText(`Post by Poster${stamp}`);
 await shows(ann, `${BASE}/urgent`, urgent, 'the urgent report');
 await ann.getByText('Reported by 1 person').waitFor();
 assert.equal(await ann.getByText(body).count(), 0, 'covered until the moderator uncovers it');
+assert.equal(await ann.locator('.urgent-page img').count(), 0, 'no picture either');
 await shoot(ann, '2-urgent');
 await ann.getByRole('button', { name: 'Uncover the post' }).click();
 await ann.getByText(body).waitFor({ timeout: 60_000 });
+await ann.locator('.urgent-item img').waitFor({ timeout: 60_000 });
 await ann.getByRole('button', { name: 'Cover it again' }).click();
 assert.equal(await ann.getByText(body).count(), 0, 'covered again');
 await ann.goto(`${BASE}/notifications`);
@@ -114,6 +126,7 @@ log('founder one was told, decided with the post covered, and removed it alone')
 const guest = await device(phone);
 await shows(guest, url, guest.getByText('Removed by a moderator'), 'the note, signed out');
 assert.equal(await guest.getByText(body).count(), 0);
+assert.equal(await guest.locator('.post-photos img').count(), 0);
 await shoot(guest, '3-note');
 await shows(poster, url, poster.getByText('Removed by a moderator'), "the note for its author");
 for (let i = 0; ; i++) {
@@ -156,6 +169,8 @@ await shows(
   reporter.locator('.linked-body.detail', { hasText: body }),
   'the post again',
 );
+// The seed gives its records back at its next look (15 s); a page opened before that needs a reload.
+await shows(reporter, url, reporter.locator('.post-photos img'), 'its picture again');
 await guest.goto(`${BASE}/platform?board=activity`);
 await sheet.getByText('Moderators put a post back').first().waitFor({ timeout: 60_000 });
 await shoot(guest, '5-put-back');
