@@ -4,7 +4,7 @@ import { msg, t } from '#lib/i18n/index.ts';
  * `utils/moderation.ts` labels and threshold lines.
  */
 
-export type ReportReason = 'spam' | 'serious-harm';
+export type ReportReason = 'spam' | 'serious-harm' | 'child-abuse';
 export type ReportResolution = 'open' | 'under_review' | 'hidden' | 'removed' | 'dismissed';
 export type ModerationState = 'visible' | 'under_review' | 'hidden' | 'removed';
 
@@ -29,9 +29,18 @@ export interface ContentReport {
 export interface Moderation {
   state: ModerationState;
   report: ContentReport | null;
+  /** Who removed it, when a moderator did alone (child abuse only, ADR 0184). */
+  removal?: { id: string; by: string; at: number } | null;
 }
 
 export const VISIBLE: Moderation = { state: 'visible', report: null };
+
+/** What a chat's own list says of a message a moderator removed, until its report is read. */
+export const REMOVED: Moderation = {
+  state: 'removed',
+  report: null,
+  removal: { id: '', by: '', at: 0 },
+};
 
 /** web's ModerationRestrictionNotice test: the item is hidden, or its report resolved so. */
 export function isHidden(m: Moderation): boolean {
@@ -70,7 +79,29 @@ export function resolutionLabel(resolution: ReportResolution): string {
 }
 
 export function reasonLabel(reason: ReportReason): string {
+  if (reason === 'child-abuse') return t('Child abuse');
   return reason === 'serious-harm' ? t('Serious harm') : t('Spam');
+}
+
+/** The report's words. Child abuse can be reported without any: every second counts. */
+export const reportText = (reason: ReportReason, words: string): string =>
+  words.trim() || (reason === 'child-abuse' ? NO_WORDS : '');
+
+/** What a child abuse report without words says on the network (the zome requires some). */
+export const NO_WORDS = 'Child abuse';
+
+/** What the reveal button of a hidden comment or message says. */
+export function hiddenLabel(reason: ReportReason | undefined): string {
+  return reason === 'child-abuse'
+    ? t('Hidden: reported for child abuse')
+    : t('Hidden for serious harm report — reveal to read');
+}
+
+/** A comment or message whose words stay folded until the reader opens them (web's
+ * supportsHiddenToggle): reported for more than spam, or hidden by votes. */
+export function foldsBody(m: Moderation | undefined): boolean {
+  if (!m || m.state === 'removed') return false;
+  return m.state === 'hidden' || (!!m.report && m.report.reason !== 'spam');
 }
 
 /** web's `formatReportThresholdLines`. */
@@ -81,7 +112,7 @@ export function thresholdLines(report: ContentReport): string[] {
   const lines = [
     `${t('Delete at {n} votes cast', { n: report.deleteQuorum })} · ${t('{percent}% yes', { percent: Math.round(report.deleteYesShare * 100) })}${note(report.deleteQuorum)}`,
   ];
-  if (report.reason === 'serious-harm' && report.resolution !== 'removed') {
+  if (report.reason !== 'spam' && report.resolution !== 'removed') {
     const n = report.hideQuorum;
     const at =
       report.resolution === 'hidden'
@@ -106,6 +137,7 @@ export function voteCountLine(report: ContentReport): string {
 
 /** web's `removed_placeholder`: what stands in for an item a report took down. */
 export function removedLabel(reason: ReportReason | undefined): string {
+  if (reason === 'child-abuse') return t('Removed for child abuse');
   return reason === 'serious-harm' ? t('Removed for serious harm') : t('Removed for spam');
 }
 

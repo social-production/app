@@ -115,8 +115,10 @@ fn without_removed(notes: Vec<CommentNoteView>) -> ExternResult<Vec<CommentNoteV
         .flat_map(|n| [n.note.message.clone(), n.note.space.clone()])
         .collect();
     let gone = crate::takedown::gone(about.into_iter().collect())?;
-    let is_gone =
-        |h: &ActionHash| gone.iter().any(|t| &t.item == h || t.listing.as_ref() == Some(h));
+    let is_gone = |h: &ActionHash| {
+        gone.iter()
+            .any(|t| &t.item == h || t.listing.as_ref() == Some(h))
+    };
     Ok(notes
         .into_iter()
         .filter(|n| !is_gone(&n.note.message) && !is_gone(&n.note.space))

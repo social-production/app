@@ -31,11 +31,6 @@ struct Urgent {
     item: ActionHash,
     kind: String,
     report: ActionHash,
-}
-
-#[derive(Serialize, Debug)]
-struct Tell {
-    urgent: Urgent,
     author: AgentPubKey,
 }
 
@@ -56,8 +51,9 @@ pub fn tell(
         seed: facts.seed,
         item,
         report,
+        author,
     };
-    directory("tell_moderators", Tell { urgent, author })
+    directory("tell_moderators", urgent)
 }
 
 #[derive(Serialize, Debug)]

@@ -71,10 +71,8 @@ pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
     // What moderators removed comes with the same read (ADR 0184), so a chat with nothing
     // removed costs no more than before.
     let kinds = [LinkTypes::ChatMessages, LinkTypes::Takedowns].try_into_filter()?;
-    let links = migrate_origin::get_links(
-        LinkQuery::new(anchor()?, kinds),
-        GetStrategy::default(),
-    )?;
+    let links =
+        migrate_origin::get_links(LinkQuery::new(anchor()?, kinds), GetStrategy::default())?;
     let (links, gone) = without_removed(links)?;
     if gone.space {
         return Ok(OlderPage {
@@ -130,8 +128,9 @@ struct Gone {
 /// The chat's links without the removed messages', and what was removed.
 fn without_removed(links: Vec<Link>) -> ExternResult<(Vec<Link>, Gone)> {
     let kind: ScopedLinkType = LinkTypes::Takedowns.try_into()?;
-    let (pointers, links): (Vec<Link>, Vec<Link>) =
-        links.into_iter().partition(|l| l.link_type == kind.zome_type);
+    let (pointers, links): (Vec<Link>, Vec<Link>) = links
+        .into_iter()
+        .partition(|l| l.link_type == kind.zome_type);
     let pointers: Vec<Seen> = pointers.into_iter().map(Seen::from).collect();
     let items = takedown::standing(&pointers)?;
     let mut notes = Vec::new();
@@ -154,7 +153,14 @@ fn without_removed(links: Vec<Link>) -> ExternResult<(Vec<Link>, Gone)> {
         }
     }
     let space = items.contains(&anchor()?);
-    Ok((links, Gone { space, items, notes }))
+    Ok((
+        links,
+        Gone {
+            space,
+            items,
+            notes,
+        },
+    ))
 }
 
 /// The newest page.

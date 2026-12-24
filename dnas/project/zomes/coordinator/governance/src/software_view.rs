@@ -19,6 +19,8 @@ pub struct MergeView {
     pub merge_id: String,
     pub merge_url: String,
     pub by: AgentPubKey,
+    /// When it was recorded, for the moderators' Activity list (ADR 0184).
+    pub at: Option<Timestamp>,
 }
 
 /// When a vote passed and whose Outcome closed it.
@@ -43,6 +45,8 @@ pub struct PullRequestView {
     /// The vote now open or last held: the merge's while it is confirmed, else the pull
     /// request's own.
     pub tally: TallyView,
+    /// The vote that directed the merge, once one is recorded (`tally` is then the merge's).
+    pub approval: Option<TallyView>,
     /// The pull request's own vote passed (web's `pr-approved` notification to its author).
     pub approved: Option<ClosedView>,
     pub can_record_merge: bool,
@@ -219,13 +223,22 @@ fn pull_request(ctx: &Ctx, r: &Request) -> ExternResult<Option<PullRequestView>>
             merge_id: m.id.clone(),
             merge_url: m.url.clone(),
             by: m.by.clone(),
+            at: confirming.map(|q| q.found.at),
         }),
-        tally: tally_view(voted, &ctx.me, ctx.roll, &mut ctx.standing.borrow_mut())?,
+        tally: tally(ctx, voted)?,
+        approval: confirming.map(|_| tally(ctx, f)).transpose()?,
         approved: approved(ctx, r)?,
         can_record_merge: (ctx.member || ctx.platform)
             && pr.stage == Stage::AwaitingMerge
             && ctx.merger,
     }))
+}
+
+fn tally(
+    ctx: &Ctx,
+    voted: &crate::reads::Found<project_integrity::Proposal>,
+) -> ExternResult<TallyView> {
+    tally_view(voted, &ctx.me, ctx.roll, &mut ctx.standing.borrow_mut())
 }
 
 /// The pull request's approval: when its vote passed and who closed it.

@@ -104,6 +104,10 @@
         await goto(resolve('/profile/[agent]', { agent: t.profile }));
         return;
       }
+      if (t && 'urgent' in t) {
+        await goto(resolve('/urgent'));
+        return;
+      }
       if (t && 'home' in t) {
         await goto(resolve('/'));
         return;

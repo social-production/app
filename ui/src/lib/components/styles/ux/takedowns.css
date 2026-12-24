@@ -1,0 +1,278 @@
+/* Moderators removing child abuse material (Moderator powers drawings, 24 Dec 2026, ADR 0184):
+   the note in a removed item's place, the urgent report screen, and the Moderators sheet's
+   Activity tab. The sheet is portaled outside `.shell`: rules double a class. */
+.removed-note {
+  display: flex;
+  gap: 12px;
+  padding: 18px 16px;
+  border: 1px dashed var(--panel-border);
+  border-radius: 16px;
+  color: var(--text-soft);
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.removed-note .toolbar-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+}
+
+.removed-note b {
+  display: block;
+  color: var(--text-main);
+}
+
+.removed-note a,
+.removed-plain a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hero-card > .removed-note,
+.discussion-page .page > .removed-note {
+  margin: 16px;
+}
+
+/* The urgent report. */
+.urgent-page {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  width: min(100%, 560px);
+  margin: 0 auto;
+  padding: 12px 16px calc(32px + env(safe-area-inset-bottom, 0px));
+}
+
+.urgent-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.urgent-head h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.urgent-head span {
+  margin-left: auto;
+  color: var(--text-soft);
+  font-size: 14px;
+}
+
+.urgent-fact,
+.urgent-item {
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+.urgent-fact small {
+  color: var(--text-soft);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.urgent-item {
+  gap: 10px;
+}
+
+.urgent-item p {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.urgent-cover {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--warning) 16%, var(--panel));
+  color: color-mix(in srgb, var(--warning) 55%, var(--text-main));
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.urgent-notice,
+.urgent-error {
+  margin: 0;
+  padding: 10px 13px;
+  border-radius: 13px;
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.urgent-error {
+  background: color-mix(in srgb, var(--danger) 12%, var(--panel));
+  color: color-mix(in srgb, var(--danger) 75%, var(--text-main));
+}
+
+.urgent-page .urgent-uncover {
+  min-height: 44px;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.urgent-dock {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.urgent-page .urgent-dock button {
+  min-height: 48px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.urgent-page .urgent-dock .urgent-remove {
+  background: #c0392b;
+  color: #fff;
+}
+
+.urgent-page .urgent-dock .urgent-clear {
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+
+.urgent-page button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* The Moderators sheet: People | Activity. */
+.overlay-root.platform-board .board-tabs {
+  display: flex;
+  gap: 18px;
+  margin: 0 18px 12px;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.overlay-root.platform-board .board-tabs button {
+  min-height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--text-soft);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.overlay-root.platform-board .board-tabs button[aria-selected='true'] {
+  color: var(--text-main);
+  font-weight: 700;
+  box-shadow: inset 0 -3px var(--brand);
+}
+
+.overlay-root.platform-board .board-body[hidden] {
+  display: none;
+}
+
+.overlay-root.platform-board .board-acts {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.overlay-root.platform-board .board-acts li {
+  display: flex;
+  gap: 12px;
+  padding: 13px 0;
+}
+
+.overlay-root.platform-board .board-acts li + li {
+  border-top: 1px solid var(--panel-border);
+}
+
+.overlay-root.platform-board .act-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+
+.overlay-root.platform-board .act-icon.removed {
+  color: color-mix(in srgb, var(--danger) 75%, var(--text-main));
+}
+
+.overlay-root.platform-board .act-icon.merged {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.overlay-root.platform-board .act-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.overlay-root.platform-board .board-acts div {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  justify-items: start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.overlay-root.platform-board .board-acts small {
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.overlay-root.platform-board .board-acts :is(button, a) {
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--brand-strong);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 32px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.overlay-root.platform-board .takedown-body {
+  display: grid;
+  gap: 10px;
+  padding: 0 18px 12px;
+}
+
+.overlay-root.platform-board .takedown-body p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+
+.overlay-root.platform-board .takedown-body .takedown-tally {
+  color: var(--text-soft);
+}

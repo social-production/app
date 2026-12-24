@@ -66,10 +66,7 @@ pub fn judge<A: Ord + Clone, K: Ord + Clone>(
     verdicts
 }
 
-fn undone<A: Ord + Clone, K>(
-    r: &Removal<A, K>,
-    eligible: &impl Fn(i64) -> BTreeSet<A>,
-) -> Verdict {
+fn undone<A: Ord + Clone, K>(r: &Removal<A, K>, eligible: &impl Fn(i64) -> BTreeSet<A>) -> Verdict {
     match settled(r.at, &r.votes, eligible) {
         Some(Settled { at, yes, of }) => Verdict::PutBack { at, yes, of },
         None => Verdict::Stands,
@@ -151,7 +148,10 @@ mod tests {
         // 1 moderates until 20; the removal at 10 stays, one at 30 never counts.
         let who = |at: i64| if at < 20 { of(&[1, 2]) } else { of(&[2]) };
         assert_eq!(judge(&[removal(1, 1, 10, 50, &[])], who), [Verdict::Stands]);
-        assert_eq!(judge(&[removal(1, 1, 30, 50, &[])], who), [Verdict::Ignored]);
+        assert_eq!(
+            judge(&[removal(1, 1, 30, 50, &[])], who),
+            [Verdict::Ignored]
+        );
     }
 
     #[test]
@@ -161,13 +161,23 @@ mod tests {
         let more = removal(1, 1, 10, 50, &[(2, 11, true), (3, 12, true)]);
         assert_eq!(
             judge(&[more], |_| of(&[1, 2, 3])),
-            [Verdict::PutBack { at: 12, yes: 2, of: 3 }]
+            [Verdict::PutBack {
+                at: 12,
+                yes: 2,
+                of: 3
+            }]
         );
     }
 
     #[test]
     fn a_changed_mind_and_an_outsider_don_t_count() {
-        let r = removal(1, 1, 10, 50, &[(2, 11, true), (2, 12, false), (3, 13, true), (9, 14, true)]);
+        let r = removal(
+            1,
+            1,
+            10,
+            50,
+            &[(2, 11, true), (2, 12, false), (3, 13, true), (9, 14, true)],
+        );
         assert_eq!(judge(&[r], |_| of(&[1, 2, 3])), [Verdict::Stands]);
     }
 
@@ -176,7 +186,11 @@ mod tests {
         let own = removal(1, 1, 10, 50, &[(1, 11, true)]);
         assert_eq!(
             judge(&[own.clone()], |_| of(&[1])),
-            [Verdict::PutBack { at: 11, yes: 1, of: 1 }]
+            [Verdict::PutBack {
+                at: 11,
+                yes: 1,
+                of: 1
+            }]
         );
         assert_eq!(judge(&[own], |_| of(&[1, 2])), [Verdict::Stands]);
     }
@@ -189,7 +203,11 @@ mod tests {
         let again = removal(1, 1, 10, 50, &[(2, 11, true), (2, 21, true)]);
         assert_eq!(
             judge(&[again], who),
-            [Verdict::PutBack { at: 21, yes: 1, of: 1 }]
+            [Verdict::PutBack {
+                at: 21,
+                yes: 1,
+                of: 1
+            }]
         );
     }
 
@@ -208,7 +226,11 @@ mod tests {
         assert_eq!(
             judge(&all, mods),
             [
-                Verdict::PutBack { at: 12, yes: 2, of: 3 },
+                Verdict::PutBack {
+                    at: 12,
+                    yes: 2,
+                    of: 3
+                },
                 Verdict::Ignored,
                 Verdict::Ignored,
                 Verdict::Stands,

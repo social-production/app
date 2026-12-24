@@ -2919,6 +2919,7 @@ dependencies = [
  "geo",
  "holo_hash",
  "holochain",
+ "holochain_data",
  "holochain_keystore",
  "holochain_types",
  "lair_keystore_api",

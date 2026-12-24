@@ -204,11 +204,7 @@ fn a_founder_may_remove_until_voted_out() {
     let out = replay(&ME, &[founding(0), vote(1, 5, Some(false))], 10, |_| 3);
     assert!(!out.may_remove());
     // Back as a volunteer without votes: no longer a founder's seat.
-    let acts = [
-        founding(0),
-        volunteer(4, false),
-        volunteer(5, true),
-    ];
+    let acts = [founding(0), volunteer(4, false), volunteer(5, true)];
     let back = replay(&ME, &acts, 10, |_| 0);
     assert_eq!(back.standing, Standing::Moderator);
     assert!(!back.may_remove());

@@ -11,7 +11,8 @@
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import ReportControl from '#lib/components/moderation/ReportControl.svelte';
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
-  import { isHidden, removedLabel } from '#lib/domain/moderation.ts';
+  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
+  import { isHidden } from '#lib/domain/moderation.ts';
   import DetailTopTabs from '#lib/components/DetailTopTabs.svelte';
   import { localDateTime } from '#lib/domain/helpRequests.ts';
   import type { DetailTabId } from '#lib/domain/projects.ts';
@@ -95,7 +96,7 @@
       <section class="hero-card"><p class="tab-loading">{help.error}</p></section>
     {:else if help.moderation.value.state === 'removed'}
       <section class="hero-card">
-        <p class="tab-loading">{t(removedLabel(help.moderation.value.report?.reason))}</p>
+        <RemovedNote moderation={help.moderation.value} />
       </section>
     {:else if !help.project?.charter}
       <LoadingLine /><SkeletonDetail />

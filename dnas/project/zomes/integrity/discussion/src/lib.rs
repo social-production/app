@@ -66,7 +66,7 @@ pub enum EntryTypes {
 pass_proof::cites!(EntryTypes: ChatMessage, Chunk, Report);
 
 pub use report::Report;
-pub use takedown::{pointer_tag, pointer_in, Pointer};
+pub use takedown::{pointer_in, pointer_tag, Pointer};
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

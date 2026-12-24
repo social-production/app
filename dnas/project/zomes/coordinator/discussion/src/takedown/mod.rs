@@ -79,7 +79,8 @@ pub fn standing(pointers: &[Seen]) -> ExternResult<BTreeSet<ActionHash>> {
 fn judged(pointers: &[Seen]) -> ExternResult<Vec<Takedown>> {
     let mut named: BTreeMap<ActionHash, Vec<Pointer>> = BTreeMap::new();
     for p in pointers {
-        if let (Some(item), Some(pointer)) = (p.target.clone().into_action_hash(), pointer_in(&p.tag))
+        if let (Some(item), Some(pointer)) =
+            (p.target.clone().into_action_hash(), pointer_in(&p.tag))
         {
             named.entry(item).or_default().push(pointer);
         }
@@ -90,9 +91,10 @@ fn judged(pointers: &[Seen]) -> ExternResult<Vec<Takedown>> {
     let items: Vec<ActionHash> = named.keys().cloned().collect();
     let mut found: Vec<Takedown> = directory("takedowns_of", items)?;
     found.retain(|t| {
-        named
-            .get(&t.item)
-            .is_some_and(|ps| ps.iter().any(|p| p.takedown == t.id && p.report == t.report))
+        named.get(&t.item).is_some_and(|ps| {
+            ps.iter()
+                .any(|p| p.takedown == t.id && p.report == t.report)
+        })
     });
     Ok(found)
 }

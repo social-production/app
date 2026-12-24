@@ -8,7 +8,7 @@
   import { provideCommentActions } from '#lib/components/discussion/commentActions.ts';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import { commentPath, type DiscussionComment as Comment } from '#lib/domain/discussions.ts';
-  import { removedLabel } from '#lib/domain/moderation.ts';
+  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
   import { modeAccent } from '#lib/domain/projects.ts';
   import { mentionPool } from '#lib/services/messages.ts';
   import { myAgent } from '#lib/services/people.ts';
@@ -107,7 +107,7 @@
     {#if state.error && !state.project}
       <p class="tab-loading">{state.error}</p>
     {:else if state.moderation.value.state === 'removed'}
-      <p class="tab-loading">{t(removedLabel(state.moderation.value.report?.reason))}</p>
+      <RemovedNote moderation={state.moderation.value} />
     {:else if state.deleted}
       <p class="tab-loading space-deleted">
         {kind === 'post' ? t('This post was deleted.') : t('This thread was deleted.')}

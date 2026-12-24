@@ -20,12 +20,7 @@ pub struct Urgent {
     pub item: ActionHash,
     pub kind: String,
     pub report: ActionHash,
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct TellInput {
-    pub urgent: Urgent,
-    /// The item's author, who isn't told that it was reported.
+    /// Who wrote it. They aren't told that it was reported.
     pub author: AgentPubKey,
 }
 
@@ -40,13 +35,13 @@ pub struct UrgentView {
 const READ_MAX: usize = 100;
 
 /// Seal the report to every moderator who may act on it. Returns whom, for the notice.
-pub fn tell(input: TellInput) -> ExternResult<Vec<AgentPubKey>> {
+pub fn tell(urgent: &Urgent) -> ExternResult<Vec<AgentPubKey>> {
     let me = acting::me()?;
     let now = sys_time()?.as_micros();
-    let plain = ExternIO::encode(&input.urgent).map_err(|e| wasm_error!(e))?.0;
+    let plain = ExternIO::encode(urgent).map_err(|e| wasm_error!(e))?.0;
     let mut told = Vec::new();
     for moderator in Ledger::load(now)?.removers(now) {
-        if moderator == input.author {
+        if moderator == urgent.author {
             continue;
         }
         let sealed = acting::seal(&moderator, plain.clone())?;

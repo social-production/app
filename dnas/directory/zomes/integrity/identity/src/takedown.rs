@@ -115,7 +115,9 @@ pub fn validate_listing(
     let path = AnyLinkableHash::from(Path::from(TAKEDOWN_PATH).path_entry_hash()?);
     let bases = [Some(t.item), t.listing].into_iter().flatten();
     if action.base_address == path
-        || bases.map(AnyLinkableHash::from).any(|b| b == action.base_address)
+        || bases
+            .map(AnyLinkableHash::from)
+            .any(|b| b == action.base_address)
     {
         Ok(ValidateCallbackResult::Valid)
     } else {

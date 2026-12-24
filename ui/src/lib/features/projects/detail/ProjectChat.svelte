@@ -7,6 +7,7 @@
   import { MentionSource } from '#lib/components/chat/mentionSource.svelte.ts';
   import { projectAttachmentBlob } from '#lib/services/attachments.ts';
   import { deleteMessage, listMessages, postMessage } from '#lib/services/chat.ts';
+  import { isPrivateSeed } from '#lib/domain/projects.ts';
   import { olderProjectMessages } from '#lib/services/olderMessages.ts';
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
@@ -163,6 +164,7 @@
     reports={{
       report: reports.report,
       vote: reports.vote,
+      hidden: isPrivateSeed(seed),
       explain,
       signedIn: () => requireViewer('Sign in to report this comment.'),
     }}

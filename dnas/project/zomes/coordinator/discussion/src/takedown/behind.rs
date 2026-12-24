@@ -20,7 +20,10 @@ pub fn of(item: &ActionHash) -> ExternResult<Vec<EntryHash>> {
     add(item, &mut out)?;
     let links = if *item == space {
         let mut found = migrate_origin::get_links(
-            LinkQuery::new(space, LinkTypeFilter::Dependencies(vec![PROJECT, DISCUSSION])),
+            LinkQuery::new(
+                space,
+                LinkTypeFilter::Dependencies(vec![PROJECT, DISCUSSION]),
+            ),
             GetStrategy::default(),
         )?;
         let kept: Vec<ScopedLinkType> = [LinkTypes::Reports, LinkTypes::Takedowns]

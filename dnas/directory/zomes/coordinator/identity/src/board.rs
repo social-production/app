@@ -139,7 +139,11 @@ impl Ledger {
                 });
             }
         }
-        let first = acts.values().flatten().map(|a| a.at).filter(|at| *at != START);
+        let first = acts
+            .values()
+            .flatten()
+            .map(|a| a.at)
+            .filter(|at| *at != START);
         let first = first.min().unwrap_or(until).min(until);
         Ok(Self {
             window: Window::load(first, until)?,

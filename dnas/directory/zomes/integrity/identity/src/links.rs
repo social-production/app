@@ -2,7 +2,9 @@
 
 use hdi::prelude::*;
 
-use crate::{board, bot_review, feedback, feedback_comment, follow, founders, invalid, takedown, LinkTypes};
+use crate::{
+    board, bot_review, feedback, feedback_comment, follow, founders, invalid, takedown, LinkTypes,
+};
 
 /// Links that describe an agent must be written by that agent.
 pub fn validate_create_link(

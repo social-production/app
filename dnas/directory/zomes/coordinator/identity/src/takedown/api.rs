@@ -2,14 +2,15 @@
 
 use hdk::prelude::*;
 
-use super::urgent::{self, TellInput, UrgentView};
-use super::{copies, PutBackInput, Said, TakeDownInput, TakedownView};
+use super::act::{self, PutBackInput, Said, TakeDownInput};
+use super::urgent::{self, Urgent, UrgentView};
+use super::{copies, TakedownView};
 
 /// Remove a reported item, alone: founders and moderators people voted for. Called by the
 /// project network's `discussion.remove_item`, which checks the report first.
 #[hdk_extern]
 pub fn take_down(input: TakeDownInput) -> ExternResult<ActionHash> {
-    super::take_down(input)
+    act::take_down(input)
 }
 
 /// Every removal that counts, newest first, for anyone.
@@ -28,7 +29,7 @@ pub fn takedowns_of(items: Vec<ActionHash>) -> ExternResult<Vec<TakedownView>> {
 /// may remove things put it back.
 #[hdk_extern]
 pub fn vote_put_back(input: PutBackInput) -> ExternResult<Vec<TakedownView>> {
-    super::vote(input)
+    act::vote(input)
 }
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -41,13 +42,13 @@ pub struct AgreedInput {
 /// they say isn't child abuse ends.
 #[hdk_extern]
 pub fn moderators_agreed(input: AgreedInput) -> ExternResult<bool> {
-    super::agreed(input.since, input.said)
+    act::agreed(input.since, input.said)
 }
 
 /// Seal a child abuse report to every moderator who may act on it; returns whom.
 #[hdk_extern]
-pub fn tell_moderators(input: TellInput) -> ExternResult<Vec<AgentPubKey>> {
-    urgent::tell(input)
+pub fn tell_moderators(input: Urgent) -> ExternResult<Vec<AgentPubKey>> {
+    urgent::tell(&input)
 }
 
 /// The child abuse reports sealed to the caller, newest first.
@@ -60,7 +61,7 @@ pub fn urgent_reports(_: ()) -> ExternResult<Vec<UrgentView>> {
 /// prove that validators refuse a volunteer's and readers ignore a former moderator's.
 #[hdk_extern]
 pub fn submit_takedown(t: identity_integrity::Takedown) -> ExternResult<ActionHash> {
-    super::submit(t)
+    act::submit(t)
 }
 
 /// The directory's own copies of a removed item's words: its listing's title and summary, in

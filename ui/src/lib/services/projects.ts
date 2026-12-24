@@ -60,6 +60,8 @@ interface ProjectWire {
   am_organizer: boolean;
   requests?: { enabled: boolean; mode: RequestMode; off_schedule: boolean };
   lineage?: { converted: boolean; continues: string | null; continued_by: string | null };
+  /** A moderator removed it (ADR 0184): there is no charter to wait for. */
+  removed?: boolean;
 }
 
 const directory = <T>(fn: string, payload?: unknown) =>
@@ -205,6 +207,7 @@ export async function getProject(id: string): Promise<Project> {
   if (!p) throw new Error(t('That project has no charter yet.'));
   return {
     id,
+    removed: p.removed ?? false,
     networkSeed: seed,
     creator: hashToString(p.creator),
     charter: charterIn(p.charter),
