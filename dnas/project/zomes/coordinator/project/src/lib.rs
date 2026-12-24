@@ -123,6 +123,13 @@ pub fn member_snapshot(call: In<()>) -> ExternResult<Vec<ActionHash>> {
     people::snapshot()
 }
 
+/// What the discussion zome needs to know of a space to handle a child abuse report (ADR 0184).
+#[hdk_extern]
+pub fn space_facts(call: In<()>) -> ExternResult<spaces::SpaceFacts> {
+    enter(call)?;
+    spaces::facts()
+}
+
 #[hdk_extern]
 pub fn signal_counts(call: In<()>) -> ExternResult<SignalCounts> {
     enter(call)?;
@@ -142,7 +149,11 @@ pub fn link_lineage(call: In<LineageInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
     enter(call)?;
-    let Some(creator) = space_creator(&space_scope::current()?)? else {
+    let space = space_scope::current()?;
+    if space_scope::removed(std::slice::from_ref(&space))?.contains(&space) {
+        return view::removed(&space).map(Some);
+    }
+    let Some(creator) = space_creator(&space)? else {
         return Ok(None);
     };
     let base = charter::base()?;
@@ -198,6 +209,7 @@ pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
         organizers,
         requests,
         lineage: lineage::read(applied.converted)?,
+        removed: false,
     }))
 }
 

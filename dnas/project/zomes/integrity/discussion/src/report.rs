@@ -13,7 +13,7 @@ use crate::{invalid, is_type, UnitEntryTypes};
 pub struct Report {
     /// What is reported: a space's charter create hash (a chat message, later).
     pub target: ActionHash,
-    /// web's reason id: `spam` or `serious-harm`.
+    /// web's reason id: `spam` or `serious-harm`; or `child-abuse` (ADR 0184).
     pub reason: String,
     pub description: String,
     /// The writer's device's pass (ADR 0175).
@@ -68,7 +68,7 @@ pub fn validate_vote(action: &TypedAction<CreateLinkData>) -> ExternResult<Valid
 }
 
 /// The report at `address`, if it is one.
-fn report_at(address: &AnyLinkableHash) -> ExternResult<Option<(Record, Report)>> {
+pub(crate) fn report_at(address: &AnyLinkableHash) -> ExternResult<Option<(Record, Report)>> {
     let Some(hash) = address.clone().into_action_hash() else {
         return Ok(None);
     };

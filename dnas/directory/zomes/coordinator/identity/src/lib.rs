@@ -22,8 +22,9 @@ mod records;
 mod scope_images;
 mod seats;
 mod standing;
+mod takedown;
 
-use acting::{create_entry, create_link, delete_entry};
+use acting::{create_entry, delete_entry};
 use hdk::prelude::*;
 
 pub use active::WeeklyActive;
@@ -276,23 +277,6 @@ pub fn like_feedback_comment(
     input: FeedbackCommentLike,
 ) -> ExternResult<Option<FeedbackCommentView>> {
     feedback_comments::like(input)
-}
-
-#[derive(Serialize, Deserialize, Debug)]
-pub struct RawFollowLink {
-    pub base: AgentPubKey,
-    pub target: AgentPubKey,
-}
-
-/// Write a `Follows` link exactly as given (see `submit_vouch`): tests prove forged ones fail.
-#[hdk_extern]
-pub fn submit_follow_link(link: RawFollowLink) -> ExternResult<ActionHash> {
-    create_link(
-        link.base,
-        link.target,
-        identity_integrity::LinkTypes::Follows,
-        (),
-    )
 }
 
 pub(crate) fn guest_error(message: impl Into<String>) -> WasmError {

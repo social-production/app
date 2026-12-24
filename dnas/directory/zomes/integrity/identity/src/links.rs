@@ -2,7 +2,7 @@
 
 use hdi::prelude::*;
 
-use crate::{board, bot_review, feedback, feedback_comment, follow, founders, invalid, LinkTypes};
+use crate::{board, bot_review, feedback, feedback_comment, follow, founders, invalid, takedown, LinkTypes};
 
 /// Links that describe an agent must be written by that agent.
 pub fn validate_create_link(
@@ -41,6 +41,9 @@ pub fn validate_create_link(
         | LinkTypes::Active
         | LinkTypes::Deactivated => board::validate_create_link(link_type, action),
         LinkTypes::FoundingSeats => founders::validate_seat_link(action),
+        LinkTypes::Takedowns => takedown::validate_listing(action),
+        LinkTypes::PutBacks => takedown::validate_vote(action),
+        LinkTypes::UrgentReports => takedown::validate_urgent(action),
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }

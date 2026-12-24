@@ -180,3 +180,36 @@ fn a_founder_who_withdraws_leaves() {
     let s = replay(&ME, &[founding(0), volunteer(4, false)], 10, |_| 3);
     assert_eq!((s.standing, s.founding), (Standing::None, false));
 }
+
+/// ADR 0184: a seat gives the power to remove child abuse material only when people voted for
+/// it, or its holder is a founder.
+#[test]
+fn a_volunteer_nobody_voted_for_may_not_remove_anything() {
+    let alone = replay(&ME, &[volunteer(1, true)], 10, |_| 0);
+    assert_eq!(alone.standing, Standing::Moderator);
+    assert!(!alone.may_remove());
+    // A friend or two aren't enough; three people are.
+    for (votes, may) in [(1, false), (2, false), (3, true)] {
+        let mut acts = vec![volunteer(1, true)];
+        acts.extend(yes_votes(1, votes, 2));
+        assert_eq!(replay(&ME, &acts, 10, |_| 0).may_remove(), may, "{votes}");
+    }
+    // Enough votes and no seat isn't one either.
+    assert!(!replay(&ME, &yes_votes(1, 5, 2), 10, |_| 0).may_remove());
+}
+
+#[test]
+fn a_founder_may_remove_until_voted_out() {
+    assert!(replay(&ME, &[founding(0)], 10, |_| 3).may_remove());
+    let out = replay(&ME, &[founding(0), vote(1, 5, Some(false))], 10, |_| 3);
+    assert!(!out.may_remove());
+    // Back as a volunteer without votes: no longer a founder's seat.
+    let acts = [
+        founding(0),
+        volunteer(4, false),
+        volunteer(5, true),
+    ];
+    let back = replay(&ME, &acts, 10, |_| 0);
+    assert_eq!(back.standing, Standing::Moderator);
+    assert!(!back.may_remove());
+}

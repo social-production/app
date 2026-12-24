@@ -5,9 +5,11 @@
 //! a private read mark keeps "unread" per person rather than per device (ADR 0044).
 //! A thread's or post's chat is its comments (ADR 0070): replies nest under `reply_to`, and
 //! anyone signed in votes a comment up or down with a `MessageVotes` link.
-//! Reports (web's ⋮ Report, ADR 0071) live here too: rules in `report.rs`.
+//! Reports (web's ⋮ Report, ADR 0071) live here too: rules in `report.rs`; `takedown.rs` points
+//! at what a moderator removed (ADR 0184).
 
 mod report;
+mod takedown;
 
 use hdi::prelude::*;
 use sp_attachment::{check_attachment, check_body, check_chunk};
@@ -64,6 +66,7 @@ pub enum EntryTypes {
 pass_proof::cites!(EntryTypes: ChatMessage, Chunk, Report);
 
 pub use report::Report;
+pub use takedown::{pointer_tag, pointer_in, Pointer};
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -77,6 +80,10 @@ pub enum LinkTypes {
     /// A report → the agent voting on it; tag `[sp_moderation::YES]` or `[NO]`. Never deleted:
     /// a changed vote is a newer link, so every reader replays the same history.
     ReportVotes,
+    /// A space → an item in it (or itself) that a moderator removed for a child abuse report;
+    /// the tag names the report and the removal in the directory (`takedown.rs`, ADR 0184).
+    /// Never deleted; it counts only while the directory says that the removal stands.
+    Takedowns,
 }
 
 #[hdk_extern]
@@ -126,8 +133,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::Link(OpLink::DeleteLink {
             action, link_type, ..
         }) => {
-            if matches!(link_type, LinkTypes::Reports | LinkTypes::ReportVotes) {
-                invalid("reports and their votes are never taken back")
+            if matches!(
+                link_type,
+                LinkTypes::Reports | LinkTypes::ReportVotes | LinkTypes::Takedowns
+            ) {
+                invalid("reports, their votes and removals are never taken back")
             } else if migrate_proof::removes_own_link(&action)? {
                 Ok(ValidateCallbackResult::Valid)
             } else {
@@ -179,6 +189,7 @@ fn validate_create_link(
         LinkTypes::MessageVotes => validate_vote(action),
         LinkTypes::Reports => report::validate_listing(action),
         LinkTypes::ReportVotes => report::validate_vote(action),
+        LinkTypes::Takedowns => takedown::validate_pointer(action),
     }
 }
 

@@ -4557,6 +4557,7 @@ dependencies = [
  "sp_bot_review",
  "sp_follow",
  "sp_governance",
+ "sp_takedown",
 ]
 
 [[package]]
@@ -4579,6 +4580,7 @@ dependencies = [
  "sp_active",
  "sp_core",
  "sp_governance",
+ "sp_takedown",
 ]
 
 [[package]]
@@ -9360,6 +9362,7 @@ name = "sp_board"
 version = "0.0.1"
 dependencies = [
  "sp_active",
+ "sp_takedown",
 ]
 
 [[package]]
@@ -9455,6 +9458,10 @@ version = "0.0.1"
 dependencies = [
  "serde",
 ]
+
+[[package]]
+name = "sp_takedown"
+version = "0.0.1"
 
 [[package]]
 name = "space_scope"

@@ -7,7 +7,10 @@ use hdk::prelude::*;
 use sp_attachment::preview_text;
 use sp_core::chat::preview;
 
-use crate::{anchor, edits, media, own, Before, MessageView, OlderInput, OlderPage, ReplyRef};
+use crate::report_links::Seen;
+use crate::{
+    anchor, edits, media, own, takedown, Before, MessageView, OlderInput, OlderPage, ReplyRef,
+};
 
 /// One record: the local copy first (messages never change once written), then the network.
 pub fn record(hash: &ActionHash) -> ExternResult<Option<Record>> {
@@ -65,11 +68,24 @@ pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
         .before
         .as_ref()
         .map(|b| (b.at.as_micros(), b.id.clone()));
-    let deleted = own::deleted()?;
+    // What moderators removed comes with the same read (ADR 0184), so a chat with nothing
+    // removed costs no more than before.
+    let kinds = [LinkTypes::ChatMessages, LinkTypes::Takedowns].try_into_filter()?;
     let links = migrate_origin::get_links(
-        LinkQuery::try_new(anchor()?, LinkTypes::ChatMessages)?,
+        LinkQuery::new(anchor()?, kinds),
         GetStrategy::default(),
     )?;
+    let (links, gone) = without_removed(links)?;
+    if gone.space {
+        return Ok(OlderPage {
+            messages: Vec::new(),
+            next: None,
+            missing: 0,
+        });
+    }
+    // Never looked up: the seed has erased them, and asking others would fetch them back.
+    let mut deleted = own::deleted()?;
+    deleted.extend(gone.items.iter().cloned());
     let (edit_links, links): (Vec<Link>, Vec<Link>) = links.into_iter().partition(edits::is_edit);
     let (page, missing) = stretch(links, before.as_ref(), &deleted, count)?;
     let messages: Vec<(Record, ChatMessage)> = page.items.into_iter().map(|(_, rm)| rm).collect();
@@ -78,7 +94,7 @@ pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
         .map(|(r, _)| (r.action_address().clone(), migrate_origin::author(r)))
         .collect();
     let edited = edits::newest(&edit_links, &authors)?;
-    let mut views = with_quotes(messages, &deleted)?;
+    let mut views = with_quotes(messages, &deleted, &gone.items)?;
     for view in &mut views {
         if let Some((m, at)) = edited.get(&view.id) {
             view.body.clone_from(&m.body);
@@ -86,6 +102,13 @@ pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
             view.edited_at = Some(*at);
         }
     }
+    let from = page.next.as_ref();
+    let here = gone.notes.into_iter().filter(|v| {
+        let place = (v.created_at.as_micros(), v.id.clone());
+        before.as_ref().is_none_or(|b| place < *b) && from.is_none_or(|n| place >= *n)
+    });
+    views.extend(here);
+    views.sort_by(|a, b| (a.created_at, &a.id).cmp(&(b.created_at, &b.id)));
     Ok(OlderPage {
         messages: views,
         next: page.next.map(|(at, id)| Before {
@@ -94,6 +117,44 @@ pub fn page(input: &OlderInput) -> ExternResult<OlderPage> {
         }),
         missing,
     })
+}
+
+/// What a moderator removed from this chat: the messages, and what stands in their place.
+struct Gone {
+    /// The whole space is.
+    space: bool,
+    items: BTreeSet<ActionHash>,
+    notes: Vec<MessageView>,
+}
+
+/// The chat's links without the removed messages', and what was removed.
+fn without_removed(links: Vec<Link>) -> ExternResult<(Vec<Link>, Gone)> {
+    let kind: ScopedLinkType = LinkTypes::Takedowns.try_into()?;
+    let (pointers, links): (Vec<Link>, Vec<Link>) =
+        links.into_iter().partition(|l| l.link_type == kind.zome_type);
+    let pointers: Vec<Seen> = pointers.into_iter().map(Seen::from).collect();
+    let items = takedown::standing(&pointers)?;
+    let mut notes = Vec::new();
+    for l in &links {
+        // Edits have a tag; the message itself has none.
+        let Some(id) = l.target.clone().into_action_hash() else {
+            continue;
+        };
+        if l.tag.0.is_empty() && items.contains(&id) {
+            notes.push(MessageView {
+                id,
+                author: l.author.clone(),
+                body: String::new(),
+                created_at: l.timestamp,
+                reply_to: None,
+                attachments: Vec::new(),
+                edited_at: None,
+                removed: true,
+            });
+        }
+    }
+    let space = items.contains(&anchor()?);
+    Ok((links, Gone { space, items, notes }))
 }
 
 /// The newest page.
@@ -149,6 +210,7 @@ fn stretch(
 fn with_quotes(
     messages: Vec<(Record, ChatMessage)>,
     deleted: &BTreeSet<ActionHash>,
+    removed: &BTreeSet<ActionHash>,
 ) -> ExternResult<Vec<MessageView>> {
     let mut quotes: BTreeMap<ActionHash, ReplyRef> = messages
         .iter()
@@ -169,7 +231,16 @@ fn with_quotes(
         .filter(|parent| !quotes.contains_key(parent))
         .collect();
     for parent in outside {
-        let quote = quote_of(&parent, deleted)?;
+        let quote = if removed.contains(&parent) {
+            ReplyRef {
+                id: parent.clone(),
+                author: None,
+                preview: String::new(),
+                deleted: true,
+            }
+        } else {
+            quote_of(&parent, deleted)?
+        };
         quotes.insert(parent, quote);
     }
     Ok(messages
@@ -182,6 +253,7 @@ fn with_quotes(
             body: m.body,
             attachments: m.attachments,
             edited_at: None,
+            removed: false,
         })
         .collect())
 }

@@ -42,6 +42,20 @@ pub fn replay<K: Ord + Clone>(
     })
 }
 
+/// `replay` for an item of a private space (`Thresholds::in_private`).
+#[must_use]
+pub fn replay_private<K: Ord + Clone>(
+    reason: Reason,
+    audience: u32,
+    score: u32,
+    created_at: i64,
+    ballots: &[Ballot<K>],
+) -> Outcome {
+    run(reason, created_at, ballots, |age| {
+        Thresholds::at(reason, audience, age, score).in_private(reason)
+    })
+}
+
 /// `replay` for a direct or group chat message (`Thresholds::chat`, web's 1:1 path).
 #[must_use]
 pub fn replay_chat<K: Ord + Clone>(
@@ -123,7 +137,9 @@ fn advance(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Threshold
 /// web's `next_resolution`.
 fn step(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Thresholds) -> Resolution {
     let reviewing = matches!(current, Resolution::UnderReview | Resolution::Hidden);
-    if reviewing && !t.can_still_delete(yes, no) {
+    // In public, votes never end a child abuse report: whoever posted it could bring friends.
+    let ends = reason != Reason::ChildAbuse || t.private;
+    if ends && reviewing && !t.can_still_delete(yes, no) {
         return Resolution::Dismissed;
     }
     if current == Resolution::Open && yes >= 1 {
@@ -261,6 +277,40 @@ mod tests {
         assert_eq!(
             replay(Reason::Spam, 3, 0, 0, &fresh).resolution,
             Resolution::Removed
+        );
+    }
+
+    #[test]
+    fn votes_never_end_a_public_child_abuse_report() {
+        let no: Vec<_> = (2..9).map(|v| b(i64::from(v), v, false)).collect();
+        let mut votes = vec![b(1, 1, true)];
+        votes.extend(no);
+        let out = replay(Reason::ChildAbuse, 8, 0, 0, &votes);
+        assert_eq!(out.resolution, Resolution::UnderReview);
+        // A second yes in a small audience keeps it open too, and the third removes it.
+        let yes = [b(1, 1, true), b(2, 2, true), b(3, 3, true)];
+        let two = replay(Reason::ChildAbuse, 3, 0, 0, &yes[..2]);
+        assert_eq!(two.resolution, Resolution::UnderReview);
+        assert_eq!(
+            replay(Reason::ChildAbuse, 3, 0, 0, &yes).resolution,
+            Resolution::Removed,
+        );
+    }
+
+    #[test]
+    fn a_private_child_abuse_report_hides_at_once_and_members_decide() {
+        let one = [b(1, 1, true)];
+        let chat = |votes: &[Ballot<u8>]| replay_chat(Reason::ChildAbuse, 3, 0, votes).resolution;
+        assert_eq!(chat(&one), Resolution::Hidden);
+        assert_eq!(chat(&[b(1, 1, true), b(2, 2, true), b(3, 3, true)]), Resolution::Removed);
+        assert_eq!(chat(&[b(1, 1, true), b(2, 2, false), b(3, 3, false)]), Resolution::Dismissed);
+        assert_eq!(
+            replay_private(Reason::ChildAbuse, 3, 0, 0, &one).resolution,
+            Resolution::Hidden
+        );
+        assert_eq!(
+            replay_private(Reason::SeriousHarm, 8, 0, 0, &one).resolution,
+            Resolution::UnderReview
         );
     }
 }

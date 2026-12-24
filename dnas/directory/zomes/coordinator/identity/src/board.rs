@@ -27,6 +27,8 @@ pub struct BoardRow {
     pub no: u32,
     /// The caller's counted vote (true = yes).
     pub my_vote: Option<bool>,
+    /// Founders and moderators people voted for may remove child abuse material (ADR 0184).
+    pub may_remove: bool,
 }
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -93,44 +95,43 @@ fn vote_kind(tag: u8) -> Option<Kind> {
     }
 }
 
-/// Each account that ever volunteered, replayed to `at`, and the rolling active count at `at`.
-pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>>, u32)> {
-    let candidacies = counted(links(board_path()?, LinkTypes::BoardCandidacy)?, candidacy)?;
-    let accounts: BTreeSet<AgentPubKey> = candidacies.iter().map(|a| a.who.clone()).collect();
-    let mut acts: BTreeMap<AgentPubKey, Vec<Act<AgentPubKey>>> = BTreeMap::new();
-    for c in candidacies {
-        acts.entry(c.who.clone()).or_default().push(c);
-    }
-    for account in &accounts {
-        let votes = counted(links(account.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
-        acts.entry(account.clone()).or_default().extend(votes);
-    }
-    // A network's founders are its first moderators (ADR 0126): seated before any other act,
-    // so votes and withdrawals after it still count.
-    let founders = crate::seats::all_founders()?;
-    for founder in founders.iter().filter(|f| !accounts.contains(*f)) {
-        let votes = counted(links(founder.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
-        acts.entry(founder.clone()).or_default().extend(votes);
-    }
-    let start = acts
-        .values()
-        .flatten()
-        .map(|a| a.at)
-        .min()
-        .unwrap_or(at)
-        .min(at)
-        - 1;
-    for founder in founders {
-        acts.entry(founder.clone()).or_default().push(Act {
-            who: founder,
-            at: start,
-            kind: Kind::Founding,
-        });
-    }
-    // A deactivated account leaves the board when it deactivates (ADR 0088).
-    for (who, list) in &mut acts {
-        if let Some(d) = crate::deactivation::since(who)?.map(|d| d.as_micros()) {
-            if d <= at {
+/// Everything the board is replayed from, read once: a removal (ADR 0184) asks about several
+/// moments, and each is a replay without more reads.
+pub struct Ledger {
+    acts: BTreeMap<AgentPubKey, Vec<Act<AgentPubKey>>>,
+    window: Window,
+}
+
+impl Ledger {
+    /// The board's acts and the weekly active counts up to `until`.
+    pub fn load(until: i64) -> ExternResult<Self> {
+        let candidacies = counted(links(board_path()?, LinkTypes::BoardCandidacy)?, candidacy)?;
+        let accounts: BTreeSet<AgentPubKey> = candidacies.iter().map(|a| a.who.clone()).collect();
+        let mut acts: BTreeMap<AgentPubKey, Vec<Act<AgentPubKey>>> = BTreeMap::new();
+        for c in candidacies {
+            acts.entry(c.who.clone()).or_default().push(c);
+        }
+        for account in &accounts {
+            let votes = counted(links(account.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
+            acts.entry(account.clone()).or_default().extend(votes);
+        }
+        // A network's founders are its first moderators (ADR 0126): seated before any other act,
+        // so votes and withdrawals after it still count.
+        let founders = crate::seats::all_founders()?;
+        for founder in founders.iter().filter(|f| !accounts.contains(*f)) {
+            let votes = counted(links(founder.clone(), LinkTypes::BoardVotes)?, vote_kind)?;
+            acts.entry(founder.clone()).or_default().extend(votes);
+        }
+        for founder in founders {
+            acts.entry(founder.clone()).or_default().push(Act {
+                who: founder,
+                at: START,
+                kind: Kind::Founding,
+            });
+        }
+        // A deactivated account leaves the board when it deactivates (ADR 0088).
+        for (who, list) in &mut acts {
+            if let Some(d) = crate::deactivation::since(who)?.map(|d| d.as_micros()) {
                 list.push(Act {
                     who: who.clone(),
                     at: d,
@@ -138,17 +139,54 @@ pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>
                 });
             }
         }
+        let first = acts.values().flatten().map(|a| a.at).filter(|at| *at != START);
+        let first = first.min().unwrap_or(until).min(until);
+        Ok(Self {
+            window: Window::load(first, until)?,
+            acts,
+        })
     }
-    // The quorum at any moment: `required_votes` of the rolling count then (ADR 0121).
-    let first = acts.values().flatten().map(|a| a.at).min().unwrap_or(at);
-    let window = Window::load(first.min(at), at)?;
-    let quorum = |t: i64| required_votes(window.count(t));
-    let out = acts
-        .iter()
-        .map(|(who, acts)| (who.clone(), replay(who, acts, at, quorum)))
-        .collect();
-    let weekly = window.count(at);
-    Ok((out, weekly))
+
+    /// Each account that ever volunteered, and the founders, replayed to `at`.
+    pub fn states(&self, at: i64) -> BTreeMap<AgentPubKey, State<AgentPubKey>> {
+        // The quorum at any moment: `required_votes` of the rolling count then (ADR 0121).
+        let quorum = |t: i64| required_votes(self.window.count(t));
+        let first = self.acts.values().flatten().map(|a| a.at);
+        let first = first.filter(|t| *t != START && *t <= at).min();
+        // Founders sit from just before anyone's first act.
+        let start = first.unwrap_or(at) - 1;
+        self.acts
+            .iter()
+            .map(|(who, acts)| {
+                let acts: Vec<Act<AgentPubKey>> = acts
+                    .iter()
+                    .map(|a| Act {
+                        at: if a.at == START { start } else { a.at },
+                        ..a.clone()
+                    })
+                    .collect();
+                (who.clone(), replay(who, &acts, at, quorum))
+            })
+            .collect()
+    }
+
+    /// Everyone who may remove child abuse material at `at` (ADR 0184).
+    pub fn removers(&self, at: i64) -> BTreeSet<AgentPubKey> {
+        self.states(at)
+            .into_iter()
+            .filter(|(_, s)| s.may_remove())
+            .map(|(who, _)| who)
+            .collect()
+    }
+}
+
+/// A founder's seat in `Ledger::acts`, before any real time (`Ledger::states` places it).
+const START: i64 = i64::MIN;
+
+/// Each account's standing at `at`, and the rolling active count then.
+pub fn states(at: i64) -> ExternResult<(BTreeMap<AgentPubKey, State<AgentPubKey>>, u32)> {
+    let ledger = Ledger::load(at)?;
+    Ok((ledger.states(at), ledger.window.count(at)))
 }
 
 pub fn view() -> ExternResult<BoardView> {
@@ -166,6 +204,7 @@ pub fn view() -> ExternResult<BoardView> {
             };
             Some(BoardRow {
                 my_vote: s.votes.get(&me).copied(),
+                may_remove: s.may_remove(),
                 agent,
                 standing: standing.into(),
                 grace_ends,
