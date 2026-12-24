@@ -1010,7 +1010,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `feedpills.css`: Feed rows' actions as the detail pages' soft pills (owner, 2026-11-24), under the row's text; the pills and their spread are item.css's.
 - `feedrow.css`: The feed row's header (ADR 0102) and the row's indent under it.
 - `filterbar.css`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
-- `filterdock.css`: A filter sheet's buttons (feed, channels, profile, region, distance, map; owner, 24 Dec 2026):
 - `fundline.css`: A fund's row (owner, 23 Dec 2026, option B):
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
@@ -1082,8 +1081,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
 - `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
-- `sheetdock.css`: Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should both be on the dock". A sheet's footer is now the detail…
-- `sheetjoin.css`: Sheet docks as joined segments (owner, 2026-11-18:
+- `sheetdock.css`: A sheet's buttons float at its bottom: a round × and its actions as separate pills with a gap, as every yes and no (ADR 0190; owner, 24 Dec 2026: "an…
 - `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):

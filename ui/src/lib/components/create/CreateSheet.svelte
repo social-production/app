@@ -187,8 +187,10 @@
       <button class="sheet-cancel" type="button" onclick={() => (confirming = false)}
         >{t('Keep editing')}</button
       >
-      <button class="sheet-submit" type="button" onclick={() => ((confirming = false), p.onClose())}
-        >{t('Discard')}</button
+      <button
+        class="sheet-submit danger"
+        type="button"
+        onclick={() => ((confirming = false), p.onClose())}>{t('Discard')}</button
       >
     </div>
   {/snippet}

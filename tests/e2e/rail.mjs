@@ -121,7 +121,7 @@ const vote = () => rail(bob).locator('.vote-row', { hasText: coop });
 await railShows(bob, vote, 'the edit vote');
 assert.match(await vote().innerText(), /Vote · edit/i);
 assert.match(await vote().innerText(), /Edit request/);
-assert.match(await vote().innerText(), /\d+ yes \/ \d+ no/);
+assert.match(await vote().innerText(), /\d+ of \d+ votes/);
 await bob.waitForTimeout(1000);
 await bob.screenshot({ path: `${out}/phone390-rail-vote.png` });
 await vote().getByRole('button', { name: 'Assess' }).click();

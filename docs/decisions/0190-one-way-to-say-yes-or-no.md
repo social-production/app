@@ -14,9 +14,10 @@ like a mistake. And a project vote can't be taken back, so a wrong tap stayed.
   language's reading order, two pills of at least 46 px with a 10 px gap; as wide as their words on a
   computer. A `vote` looks the same on both sides, and your answer has a tick, words and the soft
   brand fill. An answer to a `person` fills the yes side.
-- **The vote sheets' joined dock stays** (× | No | Yes, 18 Nov), with both answers alike.
-- **Filter sheets** (feed, channels, profile, distance, place and map; owner, 24 Dec) drop the joined capsule
-  too: a round × and a filled "Show results", apart (`ux/filterdock.css`).
+- **No joined capsules on sheets** (owner, 24 Dec: "anything with the joined capsule needs to be replaced";
+  this ends the joined docks of 18 Nov). Every sheet has a round × and its buttons as separate pills:
+  votes, filters, create and plan steps. Toolbars of icons (a page's dock, the map's bottom bar) and the
+  Support and Oppose arrows are not a sheet's buttons and stay as they are.
 - **Red only for what destroys or ends something.** "Mark as bot" and "Dispute" are no longer red.
 - **Words:** No and Yes for decisions, ending a link too, since the title says what is asked; Decline and
   Accept for people; Oppose and Support for marks.

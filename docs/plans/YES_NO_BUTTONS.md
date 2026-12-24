@@ -16,11 +16,11 @@ Approved by the owner on 24 December 2026, option A. Drawings: `docs/mockups/yes
 | # | Place | File under `ui/src/lib` | Today | Done |
 | --- | --- | --- | --- | --- |
 | 1 | History card | `components/governance/VoteChoiceBar.svelte` in `DecisionHistoryCard` | square, red and green | ✓ pills |
-| 2 | Decision sheet's dock | same, `docked` | capsule × No Yes, Yes filled | ✓ joined, both alike |
+| 2 | Decision sheet's dock | same, `docked` | capsule × No Yes, Yes filled | ✓ separate pills, both alike |
 | 3 | Votes one after another | same, in `VoteDock` | capsule with Next | ✓ same; follows the decision by id |
-| 4 | Plan sheet | same, in `components/plans/PlanSheet.svelte` | capsule with back | ✓ joined, both alike |
-| 5 | Batch vote | same, in `BatchInfoSheet` | capsule | ✓ joined, both alike |
-| 6 | Pull request vote | same, in `PullRequestSheet` | capsule | ✓ joined, both alike |
+| 4 | Plan sheet | same, in `components/plans/PlanSheet.svelte` | capsule with back | ✓ separate pills, both alike |
+| 5 | Batch vote | same, in `BatchInfoSheet` | capsule | ✓ separate pills, both alike |
+| 6 | Pull request vote | same, in `PullRequestSheet` | capsule | ✓ separate pills, both alike |
 | 7 | Channel and community votes | `features/projects/scopes/ScopeDecisionCard.svelte` | own style | ✓ pills; your answer now shows in Settings › Decisions |
 | 8 | Links between projects | `components/links/LinkVoteCard.svelte` | Approve first, then Oppose | ✓ pills, No and Yes, ending a link too |
 | 9 | Report votes | `components/moderation/ReportMenu.svelte` | chips | ✓ pills beside the × |
@@ -37,11 +37,12 @@ Approved by the owner on 24 December 2026, option A. Drawings: `docs/mockups/yes
 | 20 | Being asked to do a role | `components/activities/ActivityRoles.svelte` | "Decline" as plain text | ✓ pills; Accept is Join, safety steps included |
 | 21 | Are you sure? | `components/overlay/ConfirmDialog.svelte`, `TakeDialog.svelte` | check the order and the red | ✓ pills; "Mark as bot" and "Dispute" no longer red |
 | + | Is this batch still good? (missed by the list) | `features/projects/distribution/StockCard.svelte` | Still good first, red | ✓ "Mark as gone off" first, neither side red |
-| + | Filter sheets: feed, channels, profile, distance, place, map (owner, 24 Dec) | `components/styles/ux/filterdock.css` | joined capsule × Show results | ✓ round × and a filled pill, apart |
+| + | Filter sheets: feed, channels, profile, distance, place, map (owner, 24 Dec) | `components/styles/ux/sheetdock.css` | joined capsule × Show results | ✓ round × and a filled pill, apart |
+| + | Every other sheet, the create steps and the plan steps (owner, 24 Dec) | `ux/sheetdock.css`, `createflow.css`, `wizarddock.css` | joined capsule | ✓ separate pills; 2 to 6 too |
 
 Left alone: Support and Oppose arrows on posts, comments and feedback (a signal, not a question), and the call
-screen. In the docks (2 to 6) the × | No | Yes capsule was approved on 18 November: keep it joined, but make both
-answers neutral. Look for places this list misses.
+screen. In the docks (2 to 6) the × | No | Yes capsule was approved on 18 November; on 24 December the owner asked
+for every joined capsule to go, so they are separate pills too. Both answers stay neutral. Look for places this list misses.
 
 Words: No and Yes for decisions, Decline and Accept for people, Oppose and Support for marks. Links use No and
 Yes too, unless ending a link needs clearer words.

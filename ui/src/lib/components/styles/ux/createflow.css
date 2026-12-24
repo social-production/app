@@ -91,27 +91,9 @@
   font-size: 13.5px;
 }
 
-/* The dock in the detail dock's joined style (Owner Notes Mockups §1): one capsule, flat
-   segments with a hairline between, Continue tinted. */
-.overlay-root.create-main.create-main .overlay-footer .sheet-actions {
-  gap: 0;
-  padding: 0;
-  overflow: hidden;
-  border-radius: 999px;
-}
-
-.overlay-root.create-main.create-main .overlay-footer .sheet-actions > .sheet-cancel,
-.overlay-root.create-main.create-main .overlay-footer .sheet-actions > .sheet-submit {
-  min-height: 48px;
-  border-radius: 0;
-}
-
-.overlay-root.create-main.create-main
-  .overlay-footer
-  .sheet-actions
-  > .sheet-cancel
-  + .sheet-submit {
-  box-shadow: inset 1px 0 0 var(--float-border);
+/* The dock: Back and Continue as two pills (sheetdock.css), clear of the screen's edge. */
+.overlay-root.overlay-root.create-main .overlay-footer.overlay-footer:not(:has(.composer-dock)) {
+  margin-bottom: calc(12px + var(--shell-safe-bottom, 0px));
 }
 
 .overlay-root.create-main .overlay-footer .sheet-actions > .create-back {
