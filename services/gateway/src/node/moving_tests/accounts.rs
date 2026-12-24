@@ -31,17 +31,13 @@ async fn a_sleeping_account_moves_and_stays_the_same_person() {
     let notes: Vec<ActionHash> = seed.health(&seed.after, &new, "list_heartbeats", ()).await;
     assert_eq!(notes.len(), 2, "her notes moved");
 
-    // What waits keeps the old app on the list, asleep as it was; the mark takes it off.
-    let left = seed.after.unfinished_old_apps(&seed.store).await;
-    let left = left.expect("apps");
-    assert_eq!(left.len(), 1);
-    assert!(matches!(left[0].status, AppStatus::Disabled(_)));
-    seed.store
-        .mark_moved(&old.installed_app_id)
-        .await
-        .expect("mark");
+    // Nothing waits, so the old app is off the list, and stopped as it was before.
+    assert_eq!((done.finished, done.cells.waiting), (1, 0), "{done:?}");
     let left = seed.after.unfinished_old_apps(&seed.store).await;
     assert!(left.expect("apps").is_empty());
+    let kept = seed.after.find_app(&old.installed_app_id).await;
+    let kept = kept.expect("apps").expect("its data stays for a while");
+    assert!(matches!(kept.status, AppStatus::Disabled(_)));
     seed.close().await;
 }
 

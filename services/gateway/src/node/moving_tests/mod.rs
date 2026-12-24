@@ -5,7 +5,6 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
-use archive::joined_with;
 use holo_hash::AgentPubKeyB64;
 use holochain::conductor::api::{AppInfo, CellInfo};
 use holochain::prelude::*;
@@ -26,7 +25,7 @@ mod stranger;
 mod talk;
 mod whole;
 
-use super::archivist::{provisioned, AsArchivist};
+use super::archivist::provisioned;
 use super::hosting::app_id;
 use super::*;
 use crate::config::Config;
@@ -197,15 +196,17 @@ impl Seed {
             "{}.group.abcdefghijklmnopqrstuv",
             AgentPubKeyB64::from(person.clone())
         );
-        let calls = AsArchivist {
-            node: &self.before,
-            agent: app.agent_pub_key.clone(),
-        };
         let inbox = provisioned(app, "conversation").expect("inbox");
+        let proof: rmpv::Value = self
+            .before
+            .call(&app.agent_pub_key, inbox, "messages", "joining", &seed)
+            .await
+            .expect("its pass, for this chat");
+        let proof = UnsafeBytes::from(proof.as_slice().expect("bytes").to_vec());
         let payload = CreateCloneCellPayload {
             role_name: "conversation".into(),
             modifiers: DnaModifiersOpt::none().with_network_seed(seed.clone()),
-            membrane_proof: joined_with(&calls, &inbox).await.expect("its pass"),
+            membrane_proof: Some(std::sync::Arc::new(SerializedBytes::from(proof))),
             name: Some("chat".into()),
         };
         self.before
