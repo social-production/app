@@ -13,6 +13,7 @@ pub mod lending;
 pub mod links;
 pub mod migrate;
 pub mod net;
+pub mod phones;
 pub mod plans;
 pub mod steps;
 use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};

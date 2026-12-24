@@ -177,4 +177,5 @@ export const part78: Record<string, Entry> = {
   add: 'добавлять',
   remove: 'убирать',
   'linked record': 'связанная запись',
+  'Check your connection, then try again.': 'Проверьте подключение и попробуйте ещё раз.',
 };

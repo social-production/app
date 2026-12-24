@@ -161,4 +161,5 @@ export const part28: Record<string, Entry> = {
   add: 'যোগ করতে',
   remove: 'সরাতে',
   'linked record': 'যুক্ত রেকর্ড',
+  'Check your connection, then try again.': 'আপনার সংযোগ দেখুন, তারপর আবার চেষ্টা করুন।',
 };

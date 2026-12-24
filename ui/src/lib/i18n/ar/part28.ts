@@ -184,4 +184,5 @@ export const part28: Record<string, Entry> = {
   add: 'إضافة',
   remove: 'إزالة',
   'linked record': 'سجل مرتبط',
+  'Check your connection, then try again.': 'يُرجى التحقق من الاتصال ثم إعادة المحاولة.',
 };

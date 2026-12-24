@@ -161,4 +161,5 @@ export const part28: Record<string, Entry> = {
   add: 'menambahkan',
   remove: 'menghapus',
   'linked record': 'catatan tertaut',
+  'Check your connection, then try again.': 'Periksa koneksimu, lalu coba lagi.',
 };

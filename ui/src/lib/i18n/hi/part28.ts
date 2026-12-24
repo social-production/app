@@ -161,4 +161,5 @@ export const part28: Record<string, Entry> = {
   add: 'जोड़ने',
   remove: 'हटाने',
   'linked record': 'जुड़ा हुआ रिकॉर्ड',
+  'Check your connection, then try again.': 'अपना कनेक्शन जाँचें, फिर दोबारा कोशिश करें।',
 };

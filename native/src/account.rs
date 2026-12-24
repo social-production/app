@@ -60,6 +60,9 @@ pub async fn open_account(
     let words = seed_bytes(seed)?;
     let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
     let person = account::key_of(&words).map_err(text)?;
+    if find(&runtime).await?.is_some() {
+        return Box::pin(resume(&app, &window, person)).await;
+    }
     let device = new_key(&runtime).await?;
     let letterbox = account::letterbox_seed(&words, account::FIRST_TURN);
     import(&runtime, letterbox).await?;
@@ -78,7 +81,7 @@ pub async fn open(
 ) -> Result<Opened, String> {
     let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
     if find(&runtime).await?.is_some() {
-        return Err("This device already has an account. Sign out first.".into());
+        return Err(TAKEN.into());
     }
     let _opening = Opening::start();
     install(&runtime, device, proof).await?;
@@ -91,6 +94,32 @@ pub async fn open(
     let agent = holo_hash::AgentPubKeyB64::from(person).to_string();
     Ok(Opened { agent })
 }
+
+/// Carry on with an account this device already has: opening it began and then failed, or the
+/// page was closed, and the person asks for the same one again (ADR 0182).
+async fn resume(
+    app: &AppHandle,
+    window: &WebviewWindow,
+    person: AgentPubKey,
+) -> Result<Opened, String> {
+    let _opening = Opening::start();
+    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
+    Box::pin(settle(&runtime)).await?;
+    let (own, directory) = Box::pin(crate::ask::person(app)).await.map_err(text)?;
+    let here: AgentPubKey = own
+        .call(&directory, "identity", "my_agent", ())
+        .await
+        .map_err(text)?;
+    if here != person {
+        return Err(TAKEN.into());
+    }
+    Box::pin(bind(app, window)).await?;
+    let agent = holo_hash::AgentPubKeyB64::from(person).to_string();
+    Ok(Opened { agent })
+}
+
+/// Another account is open here. The UI looks for this text (`holo/account.ts`).
+const TAKEN: &str = "This device already has an account. Sign out first.";
 
 /// A key of this device's own, made here and kept in its keystore.
 pub async fn new_key(runtime: &Runtime) -> Result<AgentPubKey, String> {

@@ -22,6 +22,9 @@ export function explain(error: unknown): string {
   // A read that found nobody to answer it: Holochain's own words mean nothing to a person.
   if (!guest && !invalid && /Failed to get (Record|Action|Entry)/.test(text))
     return t('Check your connection, then reload the page.');
+  // Every device it asked was closed or out of reach (ADR 0182).
+  if (!guest && !invalid && /iroh connect|response timeout|Request timed out/.test(text))
+    return t('Check your connection, then try again.');
   return guest ? said(guest) : invalid ? `${t('Not allowed')}: ${said(invalid)}` : said(text);
 }
 

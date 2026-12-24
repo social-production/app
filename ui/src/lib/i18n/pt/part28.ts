@@ -163,4 +163,5 @@ export const part28: Record<string, Entry> = {
   add: 'adicionar',
   remove: 'remover',
   'linked record': 'registro vinculado',
+  'Check your connection, then try again.': 'Verifique sua conexão e tente de novo.',
 };

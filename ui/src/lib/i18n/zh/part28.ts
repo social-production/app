@@ -151,4 +151,5 @@ export const part28: Record<string, Entry> = {
   add: '添加',
   remove: '移除',
   'linked record': '关联的记录',
+  'Check your connection, then try again.': '请检查网络连接，然后重试。',
 };
