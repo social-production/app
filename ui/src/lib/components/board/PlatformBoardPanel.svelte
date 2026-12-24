@@ -6,7 +6,7 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { boardOrder, type Board, type BoardMember } from '#lib/domain/board.ts';
-  import { displayName, type Person } from '#lib/domain/people.ts';
+  import { displayName, NAME_COMING, type Person } from '#lib/domain/people.ts';
 
   import BoardConfirmSheet, { type BoardAsk } from './BoardConfirmSheet.svelte';
   import BoardHowSheet from './BoardHowSheet.svelte';
@@ -63,7 +63,7 @@
 
   const name = (m: BoardMember) => {
     const p = people[m.agent];
-    return p ? displayName(p) : t('Unnamed');
+    return p ? displayName(p) : NAME_COMING;
   };
   const quorum = $derived(board?.quorum ?? 0);
   const seated = $derived(boardOrder(board?.moderators ?? [], me, name));

@@ -30,6 +30,8 @@ export function scopeImageUrl(hash: string): Promise<string | null> {
       () => null,
     );
     urls.set(hash, found);
+    // Not here (yet), or nobody could be asked: whoever shows it next asks again.
+    void found.then((url) => url ?? urls.delete(hash));
   }
   return found;
 }

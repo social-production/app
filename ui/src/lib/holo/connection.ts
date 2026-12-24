@@ -9,12 +9,13 @@ import {
 } from '@holochain/client';
 
 import { noteCall } from './active.ts';
+import { askAgain } from './askAgain.ts';
 import { keepAwake } from './awake.ts';
 import { forgetThisBrowser, withGrant } from './browserSession.ts';
 import { withHeadRetry } from './headRetry.ts';
 import { relaySignals } from './incoming.ts';
 import { inTurn } from './priority.ts';
-import { forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
+import { changesNothing, forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
 import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
@@ -224,7 +225,7 @@ export async function callZome<T>(
           ws.callZome<T>({ role_name: role, zome_name: zome, fn_name: fn, payload }),
         ),
       );
-    const out = await call();
+    const out = await (changesNothing(fn) ? askAgain(call) : call());
     noteCall(fn, recordActive);
     return out;
   } catch (error) {
@@ -270,7 +271,8 @@ export async function callCell<T>(
   const cellKey = `${cellId[0].join('.')}/${cellId[1].join('.')}`;
   const ask = () =>
     ws.callZome<T>({ cell_id: cellId, zome_name: zome, fn_name: fn, payload: input });
-  const call = () => traced(fn, () => withHeadRetry(() => withGrant(deviceSession, cellId, ask)));
+  const once = () => traced(fn, () => withHeadRetry(() => withGrant(deviceSession, cellId, ask)));
+  const call = () => (changesNothing(fn) ? askAgain(once) : once());
   // Reads for the bell, chats and rail take turns behind the open page; a write never waits.
   const out = await sharedRead(cellKey, `${zome}.${fn}`, input, () =>
     isRead(fn) ? inTurn(seedOf(cellId), call) : call(),

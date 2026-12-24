@@ -14,6 +14,7 @@ import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
 import { explain } from '#lib/services/errors.ts';
 import { castVote, challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
+import { namesAsTheyCome, whoTheyAre } from '#lib/services/names.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
 import { ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
 import { joinProject, setSignal } from '#lib/services/projects.ts';
@@ -146,15 +147,16 @@ export class DetailState {
     this.error = undefined;
     tellDecisions(this, settled, settled.length > 0);
     if (isSoftwareProject(project.charter)) void this.software.load();
-    const members = (this.members = await Promise.all(project.members.map(getPerson)));
-    const keys = [
+    const named = this.loadNames([
+      ...project.members,
       project.creator,
       ...proposals.map((p) => p.author),
       ...plans.plans.map((p) => p.author),
       ...values.map((v) => v.author),
       ...project.updates.map((u) => u.author),
-    ];
-    await this.loadNames([...members.map((m) => m.agent), ...keys], members);
+    ]);
+    this.members = await whoTheyAre(project.members, this.members);
+    await named;
     keepPageCopy(this);
   }
 
@@ -166,14 +168,10 @@ export class DetailState {
     }
   }
 
-  private async loadNames(agents: string[], known: Person[]): Promise<void> {
-    const names: Record<string, string> = { ...this.names };
-    for (const p of known) names[p.agent] = p.profile?.name ?? t('Unnamed');
-    const missing = agents.filter((a, i) => agents.indexOf(a) === i && !(a in names));
-    for (const p of await Promise.all(missing.map(getPerson)))
-      names[p.agent] = p.profile?.name ?? t('Unnamed');
-    this.names = names;
-  }
+  private loadNames = (agents: string[]): Promise<void> =>
+    namesAsTheyCome(agents, (agent, name) => {
+      if (this.names[agent] !== name) this.names[agent] = name;
+    });
 
   async toggleJoin(): Promise<void> {
     if (!this.project || !requireViewer('Sign in to join this project.')) return;
