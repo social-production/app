@@ -71,11 +71,10 @@ await card.first().waitFor({ timeout: 60_000 });
 log('Open as list shows Region on the map’s place');
 
 // The project's place on Details opens the app's map there (not OpenStreetMap), with its
-// own pin's card open.
+// own pin's card open. It opens full screen, so there is no list beside it.
 await page.goto(projectUrl);
 await page.getByText('Show on the map').first().click();
 await page.locator('.map-overlay .map-panel').waitFor({ timeout: 30_000 });
-await page.locator('.map-overlay :is(.map-discovery-card, .map-feed-card)', { hasText: title }).waitFor({ timeout: 60_000 });
 await page.locator('.map-overlay .map-peek', { hasText: title }).waitFor({ timeout: 30_000 });
 assert.ok(page.url().startsWith(projectUrl.split('?')[0]), 'the page stays');
 await page.screenshot({ path: `${out}/region-venue-map-390.png` });
