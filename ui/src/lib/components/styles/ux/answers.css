@@ -71,6 +71,19 @@
   min-height: 0;
 }
 
+/* An open report's votes: the ×, then the pair every vote uses (ADR 0190). */
+.report-ui .menu-actions.votes {
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px calc(10px + var(--shell-safe-bottom, 0px)) 6px;
+}
+
+.report-ui .menu-actions.votes > .menu-dismiss {
+  min-height: 46px;
+  padding: 0;
+  border: none;
+}
+
 /* On a computer a button is as wide as its words. */
 @media (min-width: 1081px) {
   .answers.answers {
