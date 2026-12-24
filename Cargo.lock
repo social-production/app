@@ -3669,6 +3669,7 @@ dependencies = [
  "kitsune2_core",
  "lair_keystore",
  "lair_keystore_api",
+ "libc",
  "matches",
  "mockall",
  "moka",

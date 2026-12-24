@@ -63,7 +63,7 @@ use crate::core::queue_consumer::TriggerSender;
 use crate::core::ribosome::guest_callback::post_commit::PostCommitArgs;
 use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CHANNEL_BOUND;
 use crate::core::ribosome::guest_callback::post_commit::POST_COMMIT_CONCURRENT_LIMIT;
-use crate::core::ribosome::real_ribosome::module_cache::ModuleCache;
+use crate::core::ribosome::real_ribosome::module_cache::{ModuleCache, Pace};
 use crate::core::ribosome::real_ribosome::WasmBackend;
 use crate::core::workflow::restore_workflow::{restorable_head, restore_workflow, RestoreOutcome};
 use crate::core::workflow::ZomeCallResult;
@@ -1821,7 +1821,7 @@ mod restore_impls {
                 store.put(wasm).await?;
             }
             self.wasmer_module_cache
-                .get(&hash)
+                .get_at(&hash, Pace::Behind)
                 .await
                 .map_err(ConductorError::other)?;
             Ok(true)

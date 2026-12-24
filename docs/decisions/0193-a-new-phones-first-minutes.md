@@ -45,7 +45,8 @@ its votes, then outcomes, then challenges.
   answer without a profile is asked twice more before it is believed.
 - **Zomes are compiled ahead** (`native/src/compiling.rs`, `Conductor::compile_ahead`), from the app's
   start and one at a time. On a new phone that is while the person writes their words down. A call
-  that needs one meanwhile waits for that same compile.
+  that needs one meanwhile waits for that same compile. It takes half the cores at low priority: at
+  full pace the home screen of a virtual phone stopped answering, and nobody could sign up there.
 - **Lists are read together.** `migrate_origin::look_ahead` asks for all the lists a call will need at once.
   Only calls that write nothing use it. `get_people` reads everyone's at once, and `active_among`
   leaves other people's links out before looking up who made them. No new calls between zomes.
@@ -65,10 +66,20 @@ turns, on a 4-core computer:
 
 Without the pause, one run each: signed in after 25.8 and 6.1 s, text after 20.9 and 5.8 s.
 
-These were taken before the two changes to questions and introductions. With those too, on another
-start of the seed, seven more runs: signed in after 1.2-5.0 s, text after 2.1-3.5 s in six and 13.8 s in one,
-names about 1-2 s later, never "Unnamed". The slow one opened the project 5 s after signing up and asked
-its questions twice or more: most likely the wait ADR 0187 left (below).
+These were taken before the changes to questions and introductions, and with compiling at full pace.
+On the final version (another start of the seed, other closed phones still listed):
+
+| Pause at the words | Runs | Signed in after | Text after | Names after |
+|---|---|---|---|---|
+| 75 s | 4 | 2.3-3.1 s | 2.1-2.4 s | 3.3-3.5 s |
+| 30 s | 3 | 2.8-6.8 s | 2.1, 2.1 and 14.4 s | 3.2, 3.6 and 15.7 s |
+| 20 s | 5 | 4.5-6.6 s | 8.7-16.2 s | 10.4-17.6 s |
+| none | 1 | 9.0 s | 15.7 s | 17.7 s |
+
+With a short pause the page waits for the compiling to finish (about 62 s in all). The 14.4 s after a
+30 s pause isn't explained; a run before compiling was slowed down had the same (13.8 s, 1 of 7). Two
+things tried against it showed no gain and were left out: compiling a page's zomes first (signing up
+then took 13-16 s), and treating an answered question like an answered ping.
 
 Reads right after a start: 5 log lines about failed dials in each of 5 starts before, none in 5 starts after.
 
@@ -79,14 +90,15 @@ Reads right after a start: 5 log lines about failed dials in each of 5 starts be
 | `closed_devices`: writing the name beside 2 closed devices | not run | 0.2-1.7 s |
 
 ## Consequences
-- The first start after an install or an update uses the processor for a while (20 zomes, 42 s here).
+- The first start after an install or an update uses the processor for a while (20 zomes, 62 s here on
+  2 of 4 cores).
   How that feels on a phone wasn't measured. Peak memory was no higher (2.2 against 2.4 GB here, one run each).
 - iPhones interpret zomes, so there is nothing to compile there.
 - The first opening may show the plan count and a fund a moment after the text.
 - Someone who really has no name shows as "…" for about 4 s first, once per start.
 - A network that announced itself after the connection was made is still only known once the seed next asks
   the bootstrap server (10 s, ADR 0178). Someone who opens a project within seconds of signing up can
-  wait for that. Introducing a device again on an open connection would end it, but apps
+  wait for that too. Introducing a device again on an open connection would end it, but apps
   installed today would close the connection on such a message.
 - The seed and other people's apps drop questions until they are updated too.
 - `first_contact` and `closed_devices` now compile the zomes before the clock starts.

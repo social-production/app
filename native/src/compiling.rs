@@ -13,7 +13,8 @@ use tauri_plugin_hc::HolochainExt;
 
 use crate::HAPP;
 
-/// What signing up needs first, then what a project page needs.
+/// The networks in the order a new person needs them. Within each, the bundle's own order: signing up
+/// calls every zome's `init`, so putting a project page's zomes first made signing up wait 13 s, not 5.
 const ROLES: [&str; 3] = ["directory", "project", "conversation"];
 
 pub fn start(app: AppHandle) {
@@ -25,8 +26,8 @@ pub fn start(app: AppHandle) {
     });
 }
 
-/// One at a time: each already uses every core, and a page that needs one now shouldn't wait for
-/// several.
+/// One at a time, each on half the cores and behind everything else, so the phone stays usable. A
+/// zome that a page needs before its turn is compiled right then, on all of them.
 async fn all(app: &AppHandle) -> anyhow::Result<()> {
     let started = Instant::now();
     let runtime = app.holochain()?.try_runtime()?;
@@ -69,4 +70,14 @@ async fn bundled() -> anyhow::Result<Vec<DnaWasm>> {
         }
     }
     Ok(zomes)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn every_zome_of_the_app_is_found() {
+        assert!(bundled().await.expect("the app's zomes").len() >= 20);
+    }
 }

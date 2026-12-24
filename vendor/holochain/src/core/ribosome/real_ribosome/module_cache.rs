@@ -25,6 +25,66 @@ pub(crate) fn make_module_cache(backend: WasmBackend, wasm_store: WasmStore) -> 
     }
 }
 
+/// Social Production patch (ADR 0193): how hard a compile may work.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Pace {
+    /// Somebody waits for it: every core.
+    Full,
+    /// Nobody does yet: half the cores, behind everything else. At full pace the home screen of a
+    /// virtual phone stopped answering.
+    Behind,
+}
+
+impl Pace {
+    fn run<T: Send>(self, work: impl FnOnce() -> T + Send) -> T {
+        match self {
+            Self::Full => work(),
+            // On a thread of its own, since a thread can't raise its priority again. The
+            // compiler's threads start from it and take on its cores and priority.
+            Self::Behind => std::thread::scope(|scope| {
+                let working = scope.spawn(|| {
+                    step_back();
+                    work()
+                });
+                match working.join() {
+                    Ok(done) => done,
+                    Err(panic) => std::panic::resume_unwind(panic),
+                }
+            }),
+        }
+    }
+}
+
+/// Give this thread every second core it may use, and a low priority.
+#[cfg(any(target_os = "linux", target_os = "android"))]
+#[allow(unsafe_code)]
+fn step_back() {
+    const NICE: i32 = 10;
+    // SAFETY: both sets are plain data that live through the calls, 0 names this thread, and a
+    // call that is refused changes nothing.
+    unsafe {
+        let mut all: libc::cpu_set_t = std::mem::zeroed();
+        let mut some: libc::cpu_set_t = std::mem::zeroed();
+        let size = std::mem::size_of::<libc::cpu_set_t>();
+        if libc::sched_getaffinity(0, size, &mut all) == 0 {
+            let cores = (0..libc::CPU_SETSIZE as usize).filter(|core| libc::CPU_ISSET(*core, &all));
+            let mut taken = 0;
+            for core in cores.skip(1).step_by(2) {
+                libc::CPU_SET(core, &mut some);
+                taken += 1;
+            }
+            if taken > 0 {
+                libc::sched_setaffinity(0, size, &some);
+            }
+        }
+        libc::setpriority(libc::PRIO_PROCESS, 0, NICE);
+    }
+}
+
+/// Elsewhere the system decides.
+#[cfg(not(any(target_os = "linux", target_os = "android")))]
+fn step_back() {}
+
 /// A module cache for working with WASM modules more efficiently.
 #[derive(Debug)]
 pub struct ModuleCache {
@@ -79,6 +139,15 @@ impl ModuleCache {
         &self,
         wasm_hash: &WasmHash,
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
+        self.get_at(wasm_hash, Pace::Full).await
+    }
+
+    /// Social Production patch (ADR 0193): [`Self::get`], compiling at `pace` if it has to.
+    pub(crate) async fn get_at(
+        &self,
+        wasm_hash: &WasmHash,
+        pace: Pace,
+    ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
         self.cache.try_get_with(wasm_hash.clone(), async {
             if let Some(builder) = self.builder.clone() {
                 // Wasm is not cached in memory, so try to load an already built module from the database
@@ -107,7 +176,7 @@ impl ModuleCache {
                 }
 
                 // Attempt to load the WASM source code and populate the cache that way
-                self.get_from_source(wasm_hash).await
+                self.get_from_source(wasm_hash, pace).await
             } else {
                 #[cfg(not(feature = "wasmer-wasmi"))]
                 panic!("Missing builder");
@@ -180,6 +249,7 @@ impl ModuleCache {
     async fn get_from_source(
         &self,
         wasm_hash: &WasmHash,
+        pace: Pace,
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
         // Read the original source code for this WASM from the database.
         let maybe_code = self
@@ -207,7 +277,7 @@ impl ModuleCache {
             let builder = self.builder.clone().expect("Missing builder");
             move || {
                 // Compile the module
-                builder.from_binary(&source.code)
+                pace.run(|| builder.from_binary(&source.code))
             }
         })
         .await
@@ -278,6 +348,18 @@ impl ModuleCache {
 #[cfg(all(test, feature = "test_utils"))]
 mod tests {
     use super::*;
+
+    /// Social Production patch (ADR 0193).
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn work_behind_leaves_cores_free_and_the_caller_as_it_was() {
+        let cores = || std::thread::available_parallelism().unwrap().get();
+        let all = cores();
+        let behind = Pace::Behind.run(|| std::thread::spawn(cores).join().unwrap());
+        assert_eq!(behind, (all / 2).max(1), "its own threads inherit it");
+        assert_eq!(cores(), all);
+    }
+
     use holo_hash::HasHash;
     use holochain_types::prelude::{DnaWasm, DnaWasmHashed};
     use holochain_wasm_test_utils::TestWasm;
