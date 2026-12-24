@@ -108,10 +108,9 @@ async fn an_edit_passes_with_enough_yes_votes_and_applies() {
         (1, 2, &Verdict::Open),
         "proposer's Yes counts"
     );
-    assert!(
-        vote(&net, 0, &id, VoteChoice::Yes).await.is_err(),
-        "one vote per agent"
-    );
+    vote(&net, 0, &id, VoteChoice::Yes).await.expect("vote");
+    let open: Vec<ProposalView> = net.call(0, "governance", "list_proposals", ()).await;
+    assert_eq!(open[0].yes, 1, "one vote per person");
 
     vote(&net, 1, &id, VoteChoice::Yes).await.expect("vote");
     net.settle().await;

@@ -1,10 +1,11 @@
 //! Reading proposals, votes, outcomes and values off the DHT, plus the caller's own fresh writes.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use acting::query;
 use hdk::prelude::*;
 use project_integrity::{Challenge, LinkTypes, Outcome, Proposal, Rating, UnitEntryTypes, Vote};
+use sp_governance::votes::READ_MAX;
 
 /// Whether the `Members` link at `membership` belongs to the current space (a person's own
 /// records span every space they are in, ADR 0065).
@@ -44,7 +45,7 @@ pub struct Found<T> {
     pub entry: T,
 }
 
-fn read<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
+fn read_as<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hash: ActionHash,
     record: &Record,
 ) -> ExternResult<Option<Found<T>>> {
@@ -62,7 +63,7 @@ pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hash: ActionHash,
 ) -> ExternResult<Option<Found<T>>> {
     match get(hash.clone(), GetOptions::default())? {
-        Some(record) => read(hash, &record),
+        Some(record) => read_as(hash, &record),
         None => Ok(None),
     }
 }
@@ -75,7 +76,7 @@ fn all_found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hashes
         .into_iter()
         .zip(records)
-        .filter_map(|(hash, record)| read(hash, &record?).transpose())
+        .filter_map(|(hash, record)| read_as(hash, &record?).transpose())
         .collect()
 }
 
@@ -91,20 +92,56 @@ pub fn proposal(hash: &ActionHash) -> ExternResult<Option<Found<Proposal>>> {
     found::<Proposal>(hash.clone())
 }
 
-/// Each voter's first vote on `proposal` (votes are final; a second one never counts).
+/// Every vote on `proposal`, replaced ones too (`Ballots` says which count, ADR 0191). A vote
+/// is from when its voter made it known: its link comes after it on the same chain, so nobody
+/// can keep a vote back, show it once the decision is made and say it was there before.
 pub fn votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
-    let mut first: BTreeMap<AgentPubKey, Found<Vote>> = BTreeMap::new();
-    let hashes = targets(proposal.clone(), LinkTypes::ProposalToVotes)?;
-    for vote in all_found::<Vote>(hashes.into_iter().map(|(_, h)| h).collect())? {
-        if vote.entry.proposal != *proposal {
+    let query = LinkQuery::try_new(proposal.clone(), LinkTypes::ProposalToVotes)?;
+    let mut links = migrate_origin::get_links(query, GetStrategy::default())?;
+    links.sort_by(|a, b| {
+        (a.timestamp, &a.create_link_hash).cmp(&(b.timestamp, &b.create_link_hash))
+    });
+    let mut read: BTreeMap<AgentPubKey, BTreeSet<ActionHash>> = BTreeMap::new();
+    let mut known = Vec::new();
+    for link in links {
+        let Some(hash) = link.target.into_action_hash() else {
             continue;
-        }
-        let keep = first.get(&vote.author).is_none_or(|v| vote.at < v.at);
-        if keep {
-            first.insert(vote.author.clone(), vote);
+        };
+        let theirs = read.entry(link.author.clone()).or_default();
+        if theirs.len() < READ_MAX && theirs.insert(hash.clone()) {
+            known.push((hash, link.author, link.timestamp));
         }
     }
-    Ok(first.into_values().collect())
+    let records = migrate_origin::records(known.iter().map(|(h, ..)| h.clone()).collect())?;
+    let mut out = Vec::new();
+    for ((hash, by, since), record) in known.into_iter().zip(records) {
+        let Some(record) = record else { continue };
+        let Some(mut vote) = read_as::<Vote>(hash, &record)? else {
+            continue;
+        };
+        if vote.entry.proposal == *proposal && vote.author == by {
+            vote.at = vote.at.max(since);
+            out.push(vote);
+        }
+    }
+    Ok(out)
+}
+
+/// The caller's own votes on `proposal` from their own chains: the network may not show one just
+/// cast.
+pub fn my_votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
+    let votes = EntryType::App(UnitEntryTypes::Vote.try_into()?);
+    let mine = query(
+        ChainQueryFilter::new()
+            .entry_type(votes)
+            .include_entries(true),
+    )?;
+    let mut out = Vec::new();
+    for record in mine {
+        let hash = record.action_address().clone();
+        out.extend(read_as::<Vote>(hash, &record)?.filter(|v| &v.entry.proposal == proposal));
+    }
+    Ok(out)
 }
 
 /// Every outcome written for `proposal`, earliest first. Which one decides it depends on its

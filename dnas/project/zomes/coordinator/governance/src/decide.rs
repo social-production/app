@@ -1,16 +1,16 @@
 //! Which proposals passed (ADR 0033, 0040). For each proposal with a deciding Outcome (the
-//! earliest citing every counted challenge), every visible vote cast before it is recounted
-//! against the challenged population, leaving out voters found to be bots when the proposal
-//! was made (ADR 0118); it passed only if that recount passes.
+//! earliest citing every counted challenge that the votes bear out, `count`), everyone's latest
+//! vote from before it is recounted against the challenged population, leaving out voters found to
+//! be bots when the proposal was made (ADR 0118); it passed only if that recount passes.
 
 use std::collections::BTreeMap;
 
 use hdk::prelude::*;
-use project_integrity::{Proposal, ProposalKind, Vote, VoteChoice};
+use project_integrity::{Proposal, Vote, VoteChoice};
 use sp_governance::Verdict;
 
 use crate::calls;
-use crate::count::count;
+use crate::count::{count, unvoted};
 use crate::reads::{self, Found};
 use crate::roll::Roll;
 
@@ -95,18 +95,15 @@ impl Standing {
     }
 }
 
-/// The votes cast before `until` by people not found to be bots when the proposal was made:
-/// the only ones a decision is applied on (ADR 0033, 0118).
-pub fn eligible_votes(
+/// Those of `votes` by people not found to be bots when the proposal was made: the only ones a
+/// decision is applied on (ADR 0033, 0118).
+pub fn eligible<'v>(
     proposal: &Found<Proposal>,
-    until: Timestamp,
+    votes: Vec<&'v Found<Vote>>,
     standing: &mut Standing,
-) -> ExternResult<Vec<Found<Vote>>> {
+) -> ExternResult<Vec<&'v Found<Vote>>> {
     let mut eligible = Vec::new();
-    for vote in reads::votes(&proposal.hash)?
-        .into_iter()
-        .filter(|v| v.at <= until)
-    {
+    for vote in votes {
         if standing.full(&vote.author, proposal.at)?
             && standing.before_leaving(&vote.author, vote.at)?
         {
@@ -128,45 +125,38 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
     // Everyone on the roll in one directory call; anyone else (a voter who left) on first use.
     standing.know(roll.agents())?;
     for proposal in reads::proposals()? {
-        let count = count(&proposal, roll)?;
-        let Some(outcome) = count.decided.as_ref().filter(|o| o.entry.passed) else {
+        let mut count = count(&proposal, roll)?;
+        let decided = count.decided.as_ref().filter(|o| o.entry.passed);
+        let Some((at, closed_by)) = decided.map(|o| (o.at, o.author.clone())) else {
             continue;
         };
-        // Integrity accepts a vote-less pass only for an organizer's proposal (ADR 0061).
-        // What a removed organizer decided afterwards doesn't count (ADR 0073).
-        // Integrity accepts one for a personal service creator's request settings too
-        // (ADR 0076).
-        let saved = matches!(proposal.entry.kind, ProposalKind::RequestSettings { .. });
-        // The Network software's founding plan passes without votes too (ADR 0130).
-        let vote_less = outcome.entry.votes.is_empty()
-            && (organized
-                || saved
-                || crate::founding::is_founding_plan(
-                    &proposal.entry.kind,
-                    &proposal.author,
-                    proposal.at,
-                )?);
+        let vote_less = match &count.decided {
+            Some(o) => unvoted(&proposal, &o.entry)?,
+            None => false,
+        };
         if vote_less {
+            // What a removed organizer decided afterwards doesn't count (ADR 0073).
             if organized && calls::lapsed(&ends, proposal.entry.organizer.as_ref(), proposal.at) {
                 continue;
             }
             passed.push(Decision {
-                at: outcome.at,
-                closed_by: outcome.author.clone(),
+                at,
+                closed_by,
                 yes: 0,
                 no: 0,
                 proposal,
             });
             continue;
         }
-        let eligible = eligible_votes(&proposal, outcome.at, standing)?;
+        let votes = std::mem::take(count.votes(&proposal.hash)?);
+        let eligible = eligible(&proposal, votes.at(Some(at)), standing)?;
         if count.tally(&eligible).verdict() == Verdict::Passed {
             let tally = |c: VoteChoice| {
                 u32::try_from(eligible.iter().filter(|v| v.entry.choice == c).count()).unwrap_or(0)
             };
             passed.push(Decision {
-                at: outcome.at,
-                closed_by: outcome.author.clone(),
+                at,
+                closed_by,
                 yes: tally(VoteChoice::Yes),
                 no: tally(VoteChoice::No),
                 proposal,

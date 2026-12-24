@@ -157,10 +157,11 @@ async fn two_devices_are_one_member_with_one_vote() {
     let _: ActionHash = net.call(2, "governance", "vote", yes()).await;
     net.settle().await;
     at("voted");
+    // Both had to say yes, so that decided it.
     let again = net
         .try_call::<_, ActionHash>(1, "governance", "vote", yes())
         .await;
-    assert!(again.expect_err("one vote").contains("already voted"));
+    assert!(again.expect_err("one vote").contains("vote has closed"));
     for i in 0..3 {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
         assert_eq!((open[0].yes, open[0].population), (2, 2), "agent {i}");

@@ -34,6 +34,7 @@ mod software;
 mod space;
 mod util;
 mod value;
+mod vote;
 
 use hdi::prelude::*;
 
@@ -224,7 +225,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 charter::validate_create(&c, &create_origin(&action, &c)?.author)
             }
             EntryTypes::Proposal(p) => governance::validate_proposal(&p, &action),
-            EntryTypes::Vote(v) => governance::validate_vote(&v, &action),
+            EntryTypes::Vote(v) => vote::validate(&v, &action),
             EntryTypes::Outcome(o) => governance::validate_outcome(&o, &action),
             EntryTypes::Rating(r) => plan::validate_rating(&r, &action),
             EntryTypes::Challenge(c) => challenge::validate(&c, &action),
@@ -244,7 +245,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             EntryTypes::Receipt(r) => fund::validate_receipt(&r),
             EntryTypes::HandOver(h) => handover::validate(&h, &action),
         },
-        // Charters change through proposals; votes are final; outcomes are history.
+        // Charters change through proposals; a changed vote is a new one; outcomes are history.
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. }) => {
             invalid("project records are never updated")
