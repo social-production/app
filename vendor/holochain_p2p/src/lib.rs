@@ -23,6 +23,8 @@ pub use peer_meta_store::*;
 
 mod peer_latency_store;
 
+mod keeping;
+
 mod local_agent;
 pub use local_agent::*;
 

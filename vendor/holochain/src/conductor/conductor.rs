@@ -2484,6 +2484,7 @@ mod app_status_impls {
                 .map(|c| (c.id().clone(), Arc::new(c)))
                 .collect();
             let new_cell_ids: HashSet<_> = new_cells_map.keys().cloned().collect();
+            self.keep_private_networks(&new_cell_ids).await?;
 
             // Add agents to local agent store in kitsune with bounded parallelism (max 10 concurrent)
             let join_futures = new_cells_map
@@ -2521,6 +2522,26 @@ mod app_status_impls {
                 trigger.initialize_workflows();
             }
 
+            Ok(())
+        }
+
+        /// Social Production patch (ADR 0182): private chats and events, which are clones, are kept
+        /// in full by all their members, also on a node that keeps nothing of others elsewhere
+        /// (`target_arc_factor` 0). Public networks are never clones (ADR 0065).
+        async fn keep_private_networks(&self, cells: &HashSet<CellId>) -> ConductorResult<()> {
+            if self.config.network.target_arc_factor > 0 {
+                return Ok(());
+            }
+            let state = self.get_state().await?;
+            for app in state.installed_apps().values() {
+                for (_, clone) in app.clone_cells() {
+                    if cells.contains(&clone) {
+                        self.holochain_p2p
+                            .keep_everything(clone.dna_hash().clone(), true)
+                            .await?;
+                    }
+                }
+            }
             Ok(())
         }
 

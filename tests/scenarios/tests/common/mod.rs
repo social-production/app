@@ -6,6 +6,7 @@ use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
 
 pub mod assets;
+pub mod chat;
 pub mod chats;
 pub mod devices;
 pub mod distribution;

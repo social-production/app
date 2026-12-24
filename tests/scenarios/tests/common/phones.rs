@@ -34,6 +34,8 @@ pub struct Device {
     pub agent: AgentPubKey,
     pub directory: SweetCell,
     pub commons: SweetCell,
+    /// The base conversation cell: chat invitations arrive here.
+    pub inbox: SweetCell,
 }
 
 /// The apps' own settings (`native/src/network.rs`, `sp_core::network`) on a local server.
@@ -107,13 +109,15 @@ impl World {
             .await
             .expect("open the account")
             .into_iter();
-        let (directory, commons) = (cells.next().expect("role"), cells.next().expect("role"));
+        let mut role = || cells.next().expect("role");
+        let (directory, commons, inbox) = (role(), role(), role());
         Device {
             conductors,
             person,
             agent,
             directory,
             commons,
+            inbox,
         }
     }
 
@@ -151,19 +155,22 @@ impl World {
         }
     }
 
-    /// How many devices the bootstrap server lists in the network of `role`.
-    pub async fn listed(&self, role: &str) -> usize {
+    /// The devices the bootstrap server lists in the network of `role`: how many, and how many of
+    /// them keep everything.
+    pub async fn listed(&self, role: &str) -> (usize, usize) {
         let dna = &self.dnas.iter().find(|(r, _)| r == role).expect("role").1;
         let space = dna.dna_hash().to_k2_space();
         let server = self.rendezvous.bootstrap_addr().parse().expect("server");
         let verifier = std::sync::Arc::new(kitsune2_core::Ed25519Verifier);
-        tokio::task::spawn_blocking(move || {
+        let list = tokio::task::spawn_blocking(move || {
             kitsune2_bootstrap_client::blocking_get(server, space, verifier)
         })
         .await
         .expect("task")
-        .expect("the list")
-        .len()
+        .expect("the list");
+        let here = list.iter().filter(|info| !info.is_tombstone);
+        let full = here.clone().filter(|i| i.storage_arc == DhtArc::FULL);
+        (here.count(), full.count())
     }
 }
 
@@ -224,10 +231,19 @@ impl Device {
         Ok(found.is_some())
     }
 
+    /// Opened again after [`Device::switch_off`].
+    pub async fn switch_on(&mut self) {
+        self.conductors[0].startup().await;
+    }
+
+    pub async fn switch_off(&mut self) {
+        self.conductors[0].shutdown().await;
+    }
+
     /// Switched off, as a person closes the app. Its databases may take a while longer to close;
     /// waiting for that is for the end of a test (`common::shut_down`), when no other is open.
     pub async fn close(mut self) {
-        self.conductors[0].shutdown().await;
+        self.switch_off().await;
     }
 
     /// The last device of a test.
