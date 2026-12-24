@@ -1,6 +1,6 @@
 /* The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green
    kind line over a plain headline, the proposal unboxed, one thin bar and one line, and No /
-   Yes joined in the dock. Used by every project, plan and software vote. */
+   Yes at the bottom. Used by every project, plan and software vote. */
 .overlay-root.overlay-root .vote-kicker {
   display: flex;
   flex-wrap: wrap;
@@ -196,19 +196,11 @@
   font-size: 13px;
 }
 
-/* The dock: ×, No and Yes as separate pills (sheetdock.css); both answers look the same (ADR
-   0190), and a cast vote is one pill, "✓ You voted Yes". */
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions {
-  display: flex;
-  width: min(290px, calc(100vw - 88px));
-}
-
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice {
-  flex: 1 1 0;
-  padding: 4px 12px;
-  color: var(--text-main);
-  font-size: 15px;
-  font-weight: 750;
+/* No and Yes at the bottom (stepbuttons.css); both answers look the same (ADR 0190), and a cast
+   vote is one pill, "✓ You voted Yes". */
+.overlay-root.overlay-root .overlay-footer.overlay-footer .choice-bar.sheet-actions > .choice {
+  min-width: 0;
+  padding-inline: 12px;
 }
 
 .overlay-root.overlay-root
@@ -221,20 +213,39 @@
   opacity: 1;
 }
 
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .vote-next {
-  display: inline-flex;
-  flex: none;
-  /* The ported sheet makes it 100% wide, which pushed No and Yes out of the dock. */
-  width: auto;
-  align-items: center;
-  gap: 6px;
-  padding: 0 16px;
-  color: var(--text-soft);
-  font-size: 15px;
-  font-weight: 650;
+.overlay-root.overlay-root
+  .overlay-footer.overlay-footer
+  .choice-bar.sheet-actions
+  > .choice:disabled:not(.voted) {
+  opacity: 0.45;
 }
 
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .vote-next .vote-progress {
+/* A plan's Back: smaller and on the left, also when it is alone. */
+.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions > .vote-back {
+  flex: 0 1 auto;
+  min-width: 84px;
+  margin-inline-end: auto;
+}
+
+/* Several votes: go on to the next without answering, at the top beside the headline. */
+.overlay-root.overlay-root .vote-next {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.overlay-root.overlay-root .vote-next .vote-progress {
   display: grid;
   place-items: center;
   min-width: 20px;
@@ -242,6 +253,7 @@
   padding: 0 5px;
   border-radius: 999px;
   background: var(--panel-hover);
+  color: var(--text-main);
   font-size: 12px;
 }
 
@@ -265,20 +277,6 @@
 .overlay-root.overlay-root .vote-fields input:focus {
   border-color: var(--brand);
   outline: none;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .vote-back {
-  flex: 0 0 48px;
-  padding: 0;
-  color: var(--text-soft);
-  font-size: 24px;
-}
-
-.overlay-root.overlay-root
-  .overlay-footer
-  .choice-bar.sheet-actions
-  > .choice:disabled:not(.voted) {
-  opacity: 0.45;
 }
 
 /* A plan review's question: the five ratings as one joined row. */

@@ -91,7 +91,7 @@
 </script>
 
 {#snippet backButton()}
-  <button class="vote-back" type="button" aria-label={t('Back')} onclick={back}>‹</button>
+  <button class="vote-back" type="button" onclick={back}>{t('Back')}</button>
 {/snippet}
 
 <OverlaySheet

@@ -3,15 +3,15 @@
   import type { Snippet } from 'svelte';
 
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
 
   import '#lib/components/styles/create.css';
 
   /**
-   * web's CreateFlowLayout + CreateWizard (Polish Pass mockups, 2026-11-16): the close button at
-   * the top left, the title with "Step 1 of 4" under it over one progress line, each step's
-   * question as its heading, and Back / Continue at the bottom. Continue stays faded until the
-   * step is complete; tapping it then says what is missing and goes to that field. Closing
-   * with typed text asks first.
+   * web's CreateFlowLayout + CreateWizard (Polish Pass mockups, 2026-11-16): the × at the top, the
+   * title with "Step 1 of 4" under it over one progress line, each step's question as its
+   * heading, and Back / Next at the bottom (ADR 0192). Next stays faded until the step is
+   * complete; tapping it then says what is missing and goes to that field.
    */
   interface Props {
     title: string;
@@ -19,7 +19,7 @@
     /** `question` heads the step ("Where does it happen?"). */
     steps: { id: string; title: string; question?: string }[];
     stepIndex: number;
-    /** Empty required fields on this step; Continue waits and a line names them. */
+    /** Empty required fields on this step; Next waits and a line names them. */
     missing: string[];
     submitLabel: string;
     /** web's `submittingLabel` ("Posting..." for posts). */
@@ -32,16 +32,13 @@
     onStep: (index: number) => void;
     onSubmit: () => void;
     onClose: () => void;
-    /** A form that starts filled (Propose edit) closes without asking. */
-    askBeforeClose?: boolean;
     children: Snippet;
   }
 
   let p: Props = $props();
 
   let fields = $state<HTMLDivElement>();
-  let confirming = $state(false);
-  // Set when someone taps a faded Continue: the hint shows until the step changes.
+  // Set when someone taps a faded Next: the hint shows until the step changes.
   let tried = $state(false);
 
   const last = $derived(p.stepIndex === p.steps.length - 1);
@@ -71,19 +68,6 @@
     else go(p.stepIndex + 1);
   }
 
-  function hasTypedText(): boolean {
-    const inputs = fields?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
-      'textarea, input:not([type]), input[type="text"], input[type="search"]',
-    );
-    return [...(inputs ?? [])].some((field) => field.value.trim().length > 0);
-  }
-
-  function close(): void {
-    // Don't throw away what someone typed without asking.
-    if (p.askBeforeClose !== false && hasTypedText()) confirming = true;
-    else p.onClose();
-  }
-
   function go(index: number): void {
     tried = false;
     p.onStep(Math.max(0, Math.min(index, p.steps.length - 1)));
@@ -91,35 +75,29 @@
   }
 </script>
 
+{#snippet post()}
+  <button
+    class="composer-submit"
+    class:faded={blocked}
+    type="button"
+    aria-label={p.submitLabel}
+    aria-disabled={blocked}
+    disabled={p.submitting}
+    onclick={advance}
+    >{p.submitting ? (p.submittingLabel ?? t('Posting...')) : t('Post [action]')}</button
+  >
+{/snippet}
+
 <OverlaySheet
   open
   title={p.title}
   labelledById="create-sheet-title"
   wide
-  rootClass="create-sheet create-main"
-  onClose={close}
+  rootClass={p.composer ? 'create-sheet create-main composer' : 'create-sheet create-main'}
+  steps
+  headerActions={p.composer ? post : undefined}
+  onClose={p.onClose}
 >
-  {#snippet headerActions()}
-    <button
-      class="create-close"
-      type="button"
-      aria-label={t('Close')}
-      title={t('Close')}
-      onclick={close}>×</button
-    >
-    {#if p.composer}
-      <button
-        class="composer-submit"
-        class:faded={blocked}
-        type="button"
-        aria-label={p.submitLabel}
-        aria-disabled={blocked}
-        disabled={p.submitting}
-        onclick={advance}
-        >{p.submitting ? (p.submittingLabel ?? t('Posting...')) : t('Post [action]')}</button
-      >
-    {/if}
-  {/snippet}
   {#snippet subtitle()}
     {#if stepped}<p class="sheet-description step-count">
         {t('Step {n} of {total}', { n: p.stepIndex + 1, total: p.steps.length })}
@@ -151,47 +129,16 @@
     </div>
   </div>
   {#snippet footer()}
-    <div class="sheet-actions" class:composer-dock={p.composer}>
-      {#if p.stepIndex > 0}
-        <button class="sheet-cancel create-back" type="button" onclick={() => go(p.stepIndex - 1)}
-          >{t('Back')}</button
-        >
-      {/if}
-      <button
-        class="sheet-submit"
-        class:faded={blocked}
-        type="button"
-        aria-disabled={blocked}
-        disabled={p.submitting}
-        onclick={advance}
-        >{last
-          ? p.submitting
-            ? (p.submittingLabel ?? t('Creating...'))
-            : p.submitLabel
-          : t('Continue')}</button
-      >
-    </div>
-  {/snippet}
-</OverlaySheet>
-
-<OverlaySheet
-  open={confirming}
-  title={t('Discard this draft?')}
-  labelledById="discard-draft"
-  rootClass="create-sheet"
-  onClose={() => (confirming = false)}
->
-  <p class="sheet-description">{t("What you've written here will be lost.")}</p>
-  {#snippet footer()}
-    <div class="sheet-actions">
-      <button class="sheet-cancel" type="button" onclick={() => (confirming = false)}
-        >{t('Keep editing')}</button
-      >
-      <button
-        class="sheet-submit danger"
-        type="button"
-        onclick={() => ((confirming = false), p.onClose())}>{t('Discard')}</button
-      >
-    </div>
+    <StepButtons
+      next={!last
+        ? t('Next')
+        : p.submitting
+          ? (p.submittingLabel ?? t('Creating...'))
+          : p.submitLabel}
+      faded={blocked}
+      disabled={p.submitting}
+      onNext={advance}
+      onBack={p.stepIndex > 0 ? () => go(p.stepIndex - 1) : undefined}
+    />
   {/snippet}
 </OverlaySheet>

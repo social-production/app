@@ -2,17 +2,22 @@
   import { t } from '#lib/i18n/index.ts';
   import type { Snippet } from 'svelte';
 
+  import { beforeNavigate } from '$app/navigation';
+
+  import { aboveKeyboard } from '#lib/components/actions/aboveKeyboard.ts';
   import { fitText } from '#lib/components/actions/fitText.ts';
+  import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
   import { portal } from '#lib/components/actions/portal.ts';
+
+  import LeaveDialog from './LeaveDialog.svelte';
 
   import '#lib/components/styles/sheets.css';
 
   /**
-   * web's OverlaySheet, the base of every popup: a bottom sheet on phones, a centred panel
-   * on desktop. On phones Close is the footer × (a "Close" bar when there are no actions); on
-   * desktop it is a round × in the top right corner, and a plain "Close" beside the actions
-   * (approved drawing "Popups made for a mouse", 24 Dec 2026; ux/desktopsheets.css). A footer
-   * "Cancel" button is hidden as a duplicate of it.
+   * web's OverlaySheet, the base of every popup: a bottom sheet on phones, a centred panel on
+   * desktop. The one way out is the round × at the top (on the left on phones, in the right corner
+   * on desktop; ADR 0192), so a footer holds only what can be done, with no Cancel. A sheet that is
+   * only read has one plain Close there on phones. Leaving with something typed asks first.
    */
   interface Props {
     open: boolean;
@@ -25,6 +30,10 @@
     /** Extra class on the root, so a sheet's own ported styles can scope under it. */
     rootClass?: string;
     onClose: () => void;
+    /** Whether leaving loses something, when the sheet knows better than its fields do. */
+    unsaved?: boolean | undefined;
+    /** The sheet has steps: what was typed on another step counts too. */
+    steps?: boolean;
     /** A line above the title (the vote sheet's kind line, owner 2026-11-18). */
     kicker?: Snippet;
     subtitle?: Snippet;
@@ -44,6 +53,8 @@
     elevated = false,
     rootClass = '',
     onClose,
+    unsaved,
+    steps = false,
     kicker,
     subtitle,
     headerActions,
@@ -52,31 +63,36 @@
     children,
   }: Props = $props();
 
+  let rootEl = $state<HTMLElement>();
   let footerEl = $state<HTMLElement>();
   let closeOnly = $state(true);
 
-  const isCancel = (el: Element): boolean =>
-    (el.textContent ?? '').replace(/\s+/g, ' ').trim().toLowerCase() === 'cancel';
-
   function syncFooter(): void {
-    if (!footerEl) return;
-    const controls = [...footerEl.querySelectorAll('button:not(.sheet-close), a')];
-    for (const el of controls)
-      el.classList.toggle(
-        'sheet-dismiss-duplicate',
-        el instanceof HTMLButtonElement && isCancel(el),
-      );
-    closeOnly = controls.every((el) => el.classList.contains('sheet-dismiss-duplicate'));
+    closeOnly = !footerEl?.querySelector('button:not(.sheet-close), a');
   }
 
   $effect(() => {
     if (!footerEl) return;
     const observer = new MutationObserver(syncFooter);
-    // Text changes too: wizards relabel "Cancel" to "Back" in place.
-    observer.observe(footerEl, { childList: true, subtree: true, characterData: true });
+    observer.observe(footerEl, { childList: true, subtree: true });
     syncFooter();
     return () => observer.disconnect();
   });
+
+  const guard = new LeaveGuard(() => steps);
+  const leave = (): void => guard.leave(onClose, unsaved);
+
+  // The phone's own back button would leave the page behind the sheet, and the typing with it.
+  beforeNavigate((navigation) => {
+    if (!open || navigation.type !== 'popstate' || !(unsaved ?? guard.typed)) return;
+    navigation.cancel();
+    leave();
+  });
+
+  /** Escape closes the layer on top, not every open one. */
+  const onTop = (): boolean =>
+    [...document.querySelectorAll('.overlay-root, .wizard-backdrop, .confirm-root')].at(-1) ===
+    rootEl;
 
   // Lock page scroll while open, keeping the scrollbar's width so nothing shifts.
   $effect(() => {
@@ -85,9 +101,9 @@
     document.body.style.overflow = 'hidden';
     if (gap > 0) document.body.style.paddingRight = `${gap}px`;
     const escape = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && !e.defaultPrevented && onTop()) {
         e.preventDefault();
-        onClose();
+        leave();
       }
     };
     window.addEventListener('keydown', escape);
@@ -100,13 +116,21 @@
 </script>
 
 {#if open}
-  <div class={`overlay-root ${rootClass}`} class:elevated role="presentation" use:portal>
+  <div
+    bind:this={rootEl}
+    class={`overlay-root ${rootClass}`}
+    class:elevated
+    role="presentation"
+    use:portal
+    {@attach guard.watch}
+    {@attach aboveKeyboard}
+  >
     <button
       aria-label={t('Close')}
       title={t('Close')}
       class="overlay-scrim"
       type="button"
-      onclick={onClose}
+      onclick={leave}
     ></button>
     <div
       aria-labelledby={labelledById}
@@ -129,7 +153,7 @@
           {@render subtitle?.()}
         </div>
         {#if headerActions}<div class="overlay-header-actions">{@render headerActions()}</div>{/if}
-        <button aria-label={t('Close')} class="sheet-corner" type="button" onclick={onClose}
+        <button aria-label={t('Close')} class="sheet-corner" type="button" onclick={leave}
           ><span aria-hidden="true">×</span></button
         >
       </header>
@@ -141,17 +165,13 @@
         class:has-actions={!!footer}
         class:close-only={closeOnly}
       >
-        <button
-          aria-label={t('Close')}
-          class="overlay-close sheet-close"
-          type="button"
-          onclick={onClose}
-          ><span class="close-mark">×</span>{#if closeOnly}<span class="close-label"
-              >{t('Close')}</span
-            >{:else}<span class="close-word">{t('Close')}</span>{/if}</button
-        >
+        {#if closeOnly}<button class="sheet-close" type="button" onclick={leave}
+            >{t('Close')}</button
+          >{/if}
         {@render footer?.()}
       </footer>
     </div>
   </div>
 {/if}
+
+<LeaveDialog {guard} />

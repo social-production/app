@@ -8,8 +8,7 @@
   /**
    * web's VoteChoiceBar: No, then Yes, neither side pushed (ADR 0190). Votes are final (ADR
    * 0033), so once cast it says how you voted. On a card it is the shared pair of pills;
-   * `docked` puts it in a sheet's joined dock (owner, 2026-11-18), with `lead` (the vote
-   * sheet's Next) before it.
+   * `docked` puts it at the bottom of a sheet, with `lead` (a plan's Back) before it.
    */
   interface Props {
     mine: VoteChoice | null;

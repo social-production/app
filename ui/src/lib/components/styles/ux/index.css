@@ -63,8 +63,7 @@
 @import './region.css';
 @import './reportsheet.css';
 @import './requestsheet.css';
-/* The floating dock is for thumbs; a computer's popups are desktopsheets.css. */
-@import './sheetdock.css' (max-width: 1080px);
+@import './stepbuttons.css';
 @import './rails.css';
 @import './railtabs.css';
 @import './railcards.css';

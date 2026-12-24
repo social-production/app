@@ -43,8 +43,15 @@
   }
 </script>
 
+{#snippet skip()}
+  <button class="vote-next" type="button" onclick={() => (index = (index + 1) % votable.length)}
+    >{t('Next')}</button
+  >
+{/snippet}
+
 <OverlaySheet
   {open}
+  headerActions={current && votable.length > 1 ? skip : undefined}
   title={t('Vote')}
   labelledById="scope-vote-title"
   rootClass="scope-vote"
@@ -61,11 +68,6 @@
         busy={gov.busy}
         onVote={(choice) => current && cast(current, choice)}
       />
-      {#if votable.length > 1}
-        <button class="next" type="button" onclick={() => (index = (index + 1) % votable.length)}
-          >{t('Next')}</button
-        >
-      {/if}
     {:else if !gov.loaded}
       <SkeletonRows count={2} kind="row" />
     {:else}

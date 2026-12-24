@@ -536,6 +536,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ConfirmDialog.svelte`: web's ConfirmHost (askConfirm): a small alert dialog with Keep and a confirm button.
 - `EditSheet.svelte`: web's ProposeEditSheet in the create flow's look (Edit, Plan and Meetup mockups §A, owner 2026-11-24):
 - `ImageCropper.svelte`: Move and zoom a cover or picture before it is used (Edit, Plan and Meetup mockups §A, owner 2026-11-24:
+- `LeaveDialog.svelte`: "Leave without finishing?" (ADR 0192): Discard on the left, Keep writing filled on the right. Tapping beside it, Escape and Enter all keep what was t…
 - `OverlaySheet.svelte`: web's OverlaySheet, the base of every popup:
 - `PeopleSheet.svelte`: A row's button (web's actionLabel/actionKind/actionTone/actionDisabled).
 - `PhotoViewer.svelte`: web's components/shared/PhotoViewer: a full-screen photo, wheel or pinch to zoom, drag to pan, Escape or × to close. With several photos (a post's, P…
@@ -543,6 +544,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ShareActions.svelte`: The share sheet's three ways out (Owner Notes Mockups §6):
 - `ShareSheet.svelte`: One share sheet everywhere (Owner Notes Mockups §6, approved 2026-11-24):
 - `ShareUserMenu.svelte`: web's ShareUserMenu: a Share button opening the one share sheet (`ShareSheet`, Owner Notes Mockups §6): faces to send to, a search, and Copy link / S…
+- `StepButtons.svelte`: One way to go back or go on (ADR 0192, drawings docs/mockups/step-buttons.html):
 - `UpdateSheet.svelte`: web's AddUpdateSheet in the one vote sheet's style (owner, 2026-11-18):
 
 #### `ui/src/lib/components/people/`
@@ -567,7 +569,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanSheet.svelte`: An opened plan as the one vote sheet (owner, 2026-11-18; Plan review mockup, 2026-11-25):
 - `PlanStagesEditor.svelte`: The plan wizard's stages step as cards (Edit, Plan and Meetup mockups §B, owner 2026-11-24):
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
-- `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
+- `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): the ×, step bars, and Back a…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
 - `ShareRuleStep.svelte`: A distribution plan's methods (ADR 0141, owner 9 Dec):
 
@@ -1087,10 +1089,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
 - `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
-- `sheetdock.css`: A sheet's buttons float at its bottom: a round × and its actions as separate pills with a gap, as every yes and no (ADR 0190; owner, 24 Dec 2026: "an…
-- `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
+- `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): the New message sheet takes the soft fields and the segmented switch. Sheets are port…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
+- `stepbuttons.css`: One way to go back, go on or leave (ADR 0192, drawings docs/mockups/step-buttons.html):
 - `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
@@ -1102,6 +1104,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `updatesheet.css`: The Update sheet in the one vote sheet's style (owner, 2026-11-18):
 - `values.css`: Values in the Proposal phase (Plan, Phase and Feedback Screens, 2):
 - `votecards.css`: An open vote as one soft card with a bar (Polish Pass mockups, 2026-11-16):
-- `wizarddock.css`: The plan wizard's footer as the sheets' dock (ADR 0099; owner, 2026-11-23:
+- `wizarddock.css`: The plan wizard's footer is StepButtons (ux/stepbuttons.css), clear of the phone's edge (ADR 0099; owner, 2026-11-23:
 
 <!-- INVENTORY:END -->

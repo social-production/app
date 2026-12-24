@@ -7,6 +7,7 @@
   import RoundPlusButton from '#lib/components/RoundPlusButton.svelte';
   import ChoiceRows from '#lib/components/create/ChoiceRows.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import {
     PLAN_MAKES,
     planMakesLine,
@@ -136,15 +137,16 @@
           }))}
           onChange={(value) => (chosen = value)}
         />
-        <button
-          class="plan-kind-continue"
-          type="button"
-          onclick={() => {
+      </div>
+      {#snippet footer()}
+        <StepButtons
+          next={t('Next')}
+          onNext={() => {
             choosing = false;
             composing = true;
-          }}>{t('Continue')}</button
-        >
-      </div>
+          }}
+        />
+      {/snippet}
     </OverlaySheet>
 
     <div id="participation-plans">

@@ -342,6 +342,35 @@
   }
 }
 
+/* Sign-up's Back and Next (ADR 0192) ride where the main button did, beside the round back button
+   on the first step and in its place on the others. */
+@media (max-width: 1080px) {
+  .shell:not(:has(.mobile-bottom-nav)) .onboarding [data-step] > .steps {
+    position: fixed;
+    right: 16px;
+    bottom: calc(14px + var(--shell-safe-bottom, 0px));
+    left: 82px;
+    z-index: 5;
+    width: auto;
+  }
+
+  .shell:not(:has(.mobile-bottom-nav)) .onboarding [data-step] > .steps:has(.step-back) {
+    left: 16px;
+  }
+}
+
+.shell .onboarding:has([data-step] .step-back) .ob-back {
+  display: none;
+}
+
+html[data-back-buttons='off']
+  .shell:not(:has(.mobile-bottom-nav))
+  .onboarding
+  [data-step]
+  > .steps.steps {
+  left: 16px;
+}
+
 /* A long error (a node's message with keys in it) wraps instead of widening the page. */
 .onboarding .status-note {
   overflow-wrap: anywhere;

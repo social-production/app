@@ -1,5 +1,5 @@
 /* New message and New group, as Telegram's (owner, 2026-11-14): a full page with a round
-   back button, a pill search, people as rows and a round button to go on. */
+   back button, a pill search, people as rows; a new group has a × and Next (ADR 0192). */
 .shell .messages-page .new-message {
   display: grid;
   align-content: start;
@@ -262,6 +262,16 @@
 .shell .messages-page .message-fab:disabled {
   opacity: 0.45;
   cursor: default;
+}
+
+/* A new group's steps, where the thumb is; the list scrolls under them. */
+.shell .messages-page .new-message-steps {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 0 calc(-1 * var(--page-gutter));
+  padding: 10px var(--page-gutter) 12px;
+  background: linear-gradient(to top, var(--page-bg) 78%, transparent);
 }
 
 /* An empty chat (Telegram's "No messages here yet"): one soft card in the middle. */
