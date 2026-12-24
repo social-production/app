@@ -1,0 +1,117 @@
+<title>Help the network while charging</title>
+<meta name="claude:search" content="A design proposal with five phone screens in light and dark: the switch, waiting, helping, the storage limit reached, and choosing the limit. It ends with decisions to approve. Mockups, screen designs, wireframes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: before/after picture, then phone frames that wrap, then questions. */
+:root{--bg:#f3f6f4;--fg:#18201b;--soft:#59655e;--line:#d5ddd8;--card:#fff;--accent:#2f8a57;--accent-ink:#1f6b42;--ui:Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--ui);padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:32px 24px;margin-top:24px;align-items:start}
+figure{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+figcaption{width:100%;max-width:330px;font-size:14px;color:var(--soft)}
+figcaption b{display:block;color:var(--fg);font-size:15px}
+/* The app's own colours, fixed per frame */
+.ph{--page:#fff;--panel:#fff;--hover:#f4f4f5;--bd:#e4e4e7;--tx:#18181b;--sf:#63636b;--br:#2f8a57;--on:#fff;--bs:#1f6b42;--bg2:#e8f5ee;--warn:#8a5200;--warnbg:#fdf3dc;--dg:#c0392b;--scrim:rgba(24,24,27,.42);
+ position:relative;width:100%;max-width:330px;height:640px;background:var(--page);color:var(--tx);border:1px solid var(--bd);border-radius:34px;overflow:hidden;font:15px/1.4 var(--ui);box-shadow:0 12px 32px rgba(10,30,20,.10);display:flex;flex-direction:column}
+.ph.dk{--page:#181a1b;--panel:#1e1f22;--hover:#2d3035;--bd:#33363c;--tx:#f3f4f6;--sf:#bbc0c9;--br:#5dd691;--on:#102017;--bs:#8fd4a9;--bg2:#21372b;--warn:#f0b44c;--warnbg:#3a2f18;--dg:#ff9a8d;--scrim:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 16px 10px;font-weight:700}
+.bar .r{margin-left:auto}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;flex:none}
+.body{padding:8px 16px 96px;display:grid;gap:12px;align-content:start;flex:1;min-height:0}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--hover)}
+.msg.me{justify-self:end;background:var(--bg2)}
+.msg small{color:var(--sf);font-size:12px;margin-left:6px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheet h3{margin:0;font-size:19px;font-weight:800;line-height:1.25;text-wrap:balance}
+.sheet p{margin:0;color:var(--sf)}
+.menu{position:absolute;right:14px;top:66px;width:226px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu div{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:13px}
+.menu .on{background:var(--bg2);color:var(--bs);font-weight:700}
+.menu .dg{color:var(--dg)}
+.row{display:flex;gap:12px;align-items:center;min-height:48px}
+.row>div{min-width:0;flex:1}
+.row small,.fact small{display:block;color:var(--sf);font-size:13px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.on{background:var(--br)}.sw.on::after{left:21px}
+.in{border:1px solid var(--bd);border-radius:13px;min-height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fld{display:grid;gap:6px}.fld b{font-size:14px}.fld b span{font-weight:400;color:var(--sf)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:10px 13px;font-size:14px}
+.ok{display:flex;gap:10px;align-items:center;color:var(--bs);font-weight:500}
+.btn{min-height:48px;border-radius:99px;display:grid;place-items:center;font-weight:700;background:var(--br);color:var(--on);padding:0 18px;text-align:center}
+.btn.q{background:var(--hover);color:var(--tx)}
+.btn.off{background:var(--hover);color:var(--sf)}
+.cap{display:flex;border-radius:99px;border:1px solid var(--bd);overflow:hidden;background:var(--panel)}
+.cap .x{width:52px;display:grid;place-items:center;border-right:1px solid var(--bd)}
+.cap .btn{flex:1;border-radius:0}
+.dock{position:absolute;left:16px;right:16px;bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--bg2);border-color:var(--br);color:var(--bs);font-weight:700}
+.chip svg{width:16px;height:16px;stroke-width:2.6}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--sf);display:grid;place-items:center;flex:none}
+.box.on{background:var(--br);border-color:var(--br);color:var(--on)}
+.box svg{width:15px;height:15px;stroke-width:3}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:11px;align-items:flex-start}.list svg{color:var(--bs);margin-top:1px;flex:none}
+.fact{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px;color:var(--bs)}
+.big{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--bd);font-weight:500;color:var(--sf);font-size:14px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:9px 0}.tabs .on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--br)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:46px 26px}
+.tile{width:56px;height:56px;border-radius:18px;background:var(--bg2);color:var(--bs);display:grid;place-items:center;margin-bottom:4px}
+.tile svg{width:27px;height:27px}
+.empty b{font-size:18px;text-wrap:balance}.empty p{margin:0;color:var(--sf);max-width:32ch;text-wrap:pretty}
+.empty .btn{margin-top:8px}
+.link{color:var(--bs);font-weight:700;min-height:44px;display:grid;place-items:center}
+.file{font-family:Georgia,"Times New Roman",serif}.file .big{font-size:21px}
+.file .m{border-top:1px solid var(--bd);padding-top:10px}.file .m small{font:12px var(--ui);color:var(--sf);display:block}
+.pic{height:104px;border-radius:10px;background:linear-gradient(160deg,#8fb8a2,#3d6d86 60%,#294b57)}
+.ask{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.ask li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:72ch}
+.ask b{display:block;font-size:17px}.ask span{color:var(--soft)}.ask em{font-style:normal;color:var(--accent-ink);font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--hover);border-radius:99px;padding:4px;font-size:14px;text-align:center}
+.seg span{padding:9px 0;border-radius:99px;color:var(--sf)}.seg .on{background:var(--panel);color:var(--tx);font-weight:700}
+.card{border:1px solid var(--bd);border-radius:18px;padding:14px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.card b.t{font-size:16px}.card p{margin:0;color:var(--sf);font-size:14px}
+.meter{height:8px;border-radius:99px;background:var(--hover);overflow:hidden}.meter i{display:block;height:100%;background:var(--br)}
+.state{display:flex;gap:10px;align-items:center;background:var(--hover);border-radius:13px;padding:11px 13px;font-size:14px}
+.state.go{background:var(--bg2);color:var(--bs);font-weight:500}.state.stop{background:var(--warnbg);color:var(--warn)}
+.state svg{flex:none}
+.r2{display:flex;justify-content:space-between;gap:10px;font-size:14px}.r2 span{color:var(--sf)}.r2 b{white-space:nowrap}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px}.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--sf);flex:none}.opt.on .dot{border:7px solid var(--br)}
+.opt span:last-child{margin-left:auto;color:var(--sf);font-size:14px}
+</style>
+<svg hidden width="0" height="0" style="position:absolute"><defs>
+<symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.500 10 17.500 19 7"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M12 8v5M12 16.500v.1M12 3l9.500 17h-19z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol></defs></svg>
+<div class="page">
+<header><h1>Help the network while charging</h1><p class="lead">Waiting for the owner’s OK. Android only, off until someone turns it on. The numbers are made up.</p></header>
+<section><h2>Light</h2><p class="lead">In Network, under This device.</p><div class="frames"><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw"></span></div><p>Keeps a copy of everyone’s public posts and projects, so they stay available when computers are off. Only while this phone charges on Wi‑Fi.</p></div></div></div><figcaption><b>Off, as it comes</b>Nobody helps without choosing to.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="state"><svg aria-hidden="true"><use href="#plug"/></svg>Starts when you charge on Wi‑Fi</div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div></div></div></div><figcaption><b>On, but not charging</b>Nothing extra is downloaded.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="state go"><svg aria-hidden="true"><use href="#tick"/></svg>Helping now</div><div class="r2"><span>For the network</span><b>1.2 of 5 GB</b></div><div class="meter"><i style="width:24%"></i></div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div></div></div></div><figcaption><b>Charging on Wi‑Fi</b>No notification, no sound. It stops when you unplug.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="state stop"><svg aria-hidden="true"><use href="#full"/></svg>Paused: the copy reached 5 GB</div><div class="meter"><i style="width:100%"></i></div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div><div class="r2"><span>Free up this space</span><b>Remove copy ›</b></div></div></div></div><figcaption><b>The limit is reached</b>It never goes over. Your own things are always kept.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div></div></div><div class="scrim"></div><div class="sheet"><h3>Use at most</h3><div><div class="opt"><span class="dot"></span>2 GB<span></span></div><div class="opt on"><span class="dot"></span>5 GB<span>suggested</span></div><div class="opt"><span class="dot"></span>10 GB<span></span></div><div class="opt"><span class="dot"></span>20 GB<span></span></div></div><p>41 GB is free on this phone. Helping also pauses when the phone runs low on space.</p><span class="btn">Done</span></div></div><figcaption><b>Choosing the limit</b>Opened from “Use at most”.</figcaption></figure></div></section>
+<section><h2>Dark</h2><div class="frames"><figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw"></span></div><p>Keeps a copy of everyone’s public posts and projects, so they stay available when computers are off. Only while this phone charges on Wi‑Fi.</p></div></div></div><figcaption><b>Off, as it comes</b>Nobody helps without choosing to.</figcaption></figure><figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="state"><svg aria-hidden="true"><use href="#plug"/></svg>Starts when you charge on Wi‑Fi</div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div></div></div></div><figcaption><b>On, but not charging</b>Nothing extra is downloaded.</figcaption></figure><figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="state go"><svg aria-hidden="true"><use href="#tick"/></svg>Helping now</div><div class="r2"><span>For the network</span><b>1.2 of 5 GB</b></div><div class="meter"><i style="width:24%"></i></div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div></div></div></div><figcaption><b>Charging on Wi‑Fi</b>No notification, no sound. It stops when you unplug.</figcaption></figure><figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="state stop"><svg aria-hidden="true"><use href="#full"/></svg>Paused: the copy reached 5 GB</div><div class="meter"><i style="width:100%"></i></div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div><div class="r2"><span>Free up this space</span><b>Remove copy ›</b></div></div></div></div><figcaption><b>The limit is reached</b>It never goes over. Your own things are always kept.</figcaption></figure><figure><div class="ph dk"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Network</div><div class="body"><div class="seg"><span>Network</span><span class="on">This device</span><span>Help</span></div><div class="card"><b class="t">What this phone keeps</b><p>Your posts, projects and private chats, and what you opened.</p><div class="r2"><span>Space used</span><b>310 MB</b></div></div><div class="card"><div class="row"><div><b class="t">Help the network while charging</b></div><span class="sw on"></span></div><div class="r2"><span>Use at most</span><b>5 GB ›</b></div></div></div><div class="scrim"></div><div class="sheet"><h3>Use at most</h3><div><div class="opt"><span class="dot"></span>2 GB<span></span></div><div class="opt on"><span class="dot"></span>5 GB<span>suggested</span></div><div class="opt"><span class="dot"></span>10 GB<span></span></div><div class="opt"><span class="dot"></span>20 GB<span></span></div></div><p>41 GB is free on this phone. Helping also pauses when the phone runs low on space.</p><span class="btn">Done</span></div></div><figcaption><b>Choosing the limit</b>Opened from “Use at most”.</figcaption></figure></div></section>
+<section><h2>How it behaves</h2><ul class="ask">
+<li><b>Only on the charger and on Wi‑Fi that isn’t counted</b><span>Android decides whether a connection is counted. Mobile data is. Another phone’s hotspot normally is too.</span></li>
+<li><b>It can take a few minutes to start or resume</b><span>Android chooses the moment, and may pause it when the phone is hot or busy.</span></li>
+<li><b>iPhones don’t have it</b><span>iOS doesn’t let an app do this in the background.</span></li>
+</ul></section>
+<section><h2>To decide</h2><ul class="ask">
+<li><b>Are these screens and words right?</b><span>Both can still change.</span></li>
+<li><b>Is 5 GB a good starting limit?</b><span><em>Suggested: yes.</em> Most phones have that much to spare, and anyone can change it.</span></li>
+<li><b>No notification while it helps?</b><span><em>Suggested: none.</em> Android doesn’t ask for one with the way we chose, and it would sit there every night. The page shows what is happening.</span></li>
+<li><b>Keep the copy when someone turns this off?</b><span><em>Suggested: remove it</em> after asking, so turning it off gives the space back.</span></li>
+</ul></section>
+</div>
