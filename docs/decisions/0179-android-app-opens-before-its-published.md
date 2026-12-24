@@ -14,14 +14,15 @@ Android closed the app. A virtual phone showed it on Android 11, 14 and 16.
 ## Decision
 - `vendor/tauri-plugin-hc` is the crate without its Android start-up code; `tao` sets the context
   before any of our code runs. Drop the copy when a release of the plugin no longer does it.
-- `phones.yml` has a job, `android-opens`, that installs the exact APK people download on an
-  Android 14 emulator, opens it and checks it is still the same process a minute later
-  (`tests/phone/opens.sh`). Nothing is published unless it passes.
-
+- `phones.yml` has a job, `android-opens`, that installs the app on an Android 14 emulator, opens it,
+  checks it is still the same process 45 seconds later (`tests/phone/opens.sh`), and signs up by
+  reading the screen and tapping (`tests/phone/signup.py`). The build for the emulator's own chip
+  comes from the App Bundle; nothing is published unless it stays open. The ARM file people
+  download runs too, through the emulator's translation, and only reports.
 - The page keeps clear of the clock, the navigation buttons and the keyboard (`ScreenEdges.kt`):
   Android draws apps behind them, and the first screenshot had the clock on top of our header.
 
 ## Consequences
-- About 5 minutes more per Android build.
-- It runs the ARM build through the emulator's translation, so it proves that the app starts, not
-  how fast it is. Calls, camera and push still need a real phone.
+- About 10 minutes more per Android build, and one test account on live each time.
+- The first sign-up on a virtual phone took 49 seconds with the server up.
+- Calls, camera, push and speed still need a real phone.
