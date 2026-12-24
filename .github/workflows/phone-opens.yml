@@ -26,6 +26,7 @@ jobs:
         with: { name: phone-bundle, run-id: 51394619554, github-token: "${{ github.token }}" }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: "21" }
+      - uses: gradle/actions/setup-gradle@v4
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: x86_64-linux-android }
       - uses: Swatinem/rust-cache@v2
@@ -39,7 +40,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/ndk-shims"
           ln -sf "$bin/llvm-ranlib" "$RUNNER_TEMP/ndk-shims/x86_64-linux-android-ranlib"
           export PATH="$RUNNER_TEMP/ndk-shims:$PATH"
-          npm run tauri -- android build --ci --apk --split-per-abi --target x86_64
+          for try in 1 2 3; do
+            npm run tauri -- android build --ci --apk --split-per-abi --target x86_64 && break
+            [ "$try" = 3 ] && exit 1
+            sleep 30
+          done
           apk=$(find native/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
           keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias a -keyalg RSA -validity 99 -dname CN=test
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
