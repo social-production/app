@@ -71,13 +71,14 @@ log('bob wrote in the project chat, which is now in his Public tab');
 await (await publicRow(ann, 1)).click();
 await ann.waitForURL(/\/messages\?project=/);
 await bubble(ann, hello).waitFor({ timeout: 60_000 });
-assert.match(await ann.locator('.identity-note').innerText(), /^Project chat · 1 member$/);
-// web's members panel: the count opens the project's members.
+assert.match(await ann.locator('.identity-note').innerText(), /^Proposal chat · 1 member$/);
+// The count opens the same People page as the project's own Members button.
 await ann.getByRole('button', { name: '1 member', exact: true }).click();
-await ann.locator('.people-sheet .person-row', { hasText: `ann${stamp}` }).waitFor();
+const people = ann.getByRole('dialog', { name: 'People' });
+await people.locator('.member-row', { hasText: 'You' }).waitFor();
 await ann.screenshot({ path: `${out}/phone390-public-members.png` });
-await ann.getByRole('button', { name: 'Close' }).last().click();
-await ann.locator('.people-sheet').waitFor({ state: 'detached' });
+await people.getByRole('button', { name: 'Back' }).click();
+await people.waitFor({ state: 'detached' });
 // A path to one of the app's pages becomes a same-tab link; list previews drop it (web's
 // linkifyMessageBody / withoutRawPaths).
 const path = new URL(projectUrl).pathname;

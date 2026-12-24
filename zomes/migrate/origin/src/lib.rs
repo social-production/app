@@ -23,7 +23,9 @@ use hdk::prelude::*;
 use migrate_proof::{Before, Lookup, Origin};
 use pass_proof::Cut;
 
+mod links;
 mod own;
+pub use links::{get_links, get_links_except, get_links_many};
 pub use own::{cuts_of, devices_known, devices_of, letterboxes_of, HealthLink};
 
 thread_local! {
@@ -34,49 +36,6 @@ thread_local! {
     static PASSES: RefCell<BTreeMap<ActionHash, Action>> = const { RefCell::new(BTreeMap::new()) };
     /// The devices each person removed, once asked for.
     static CUTS: RefCell<BTreeMap<AgentPubKey, Vec<Cut>>> = const { RefCell::new(BTreeMap::new()) };
-}
-
-/// `get_links`, with each link's author and time its original's, the author a person rather than
-/// a device, and the tag without its citation (ADR 0175).
-pub fn get_links(query: LinkQuery, strategy: GetStrategy) -> ExternResult<Vec<Link>> {
-    Ok(get_links_many(vec![query], strategy)?
-        .pop()
-        .unwrap_or_default())
-}
-
-/// [`get_links`] for many queries in one host read: each query's links, in the order asked.
-pub fn get_links_many(
-    queries: Vec<LinkQuery>,
-    strategy: GetStrategy,
-) -> ExternResult<Vec<Vec<Link>>> {
-    let inputs = queries
-        .into_iter()
-        .map(|q| GetLinksInput::from_query(q, strategy))
-        .collect();
-    let mut found = HDK.with(|h| h.borrow().get_links(inputs))?;
-    let mut links: Vec<&mut Link> = found.iter_mut().flatten().collect();
-    let made: Vec<ActionHash> = links.iter().map(|l| l.create_link_hash.clone()).collect();
-    // A lookup that fails shows the links as they are; a removed device's are left out.
-    let mut gone = Vec::new();
-    for (link, record) in links.iter_mut().zip(fetched(made).unwrap_or_default()) {
-        let Some(record) = record else { continue };
-        if cut_off(&record) {
-            gone.push(link.create_link_hash.clone());
-        }
-        let origin = action(record.action());
-        link.author = origin.author;
-        link.timestamp = origin.time;
-    }
-    for link in links {
-        let own = pass_proof::own_tag(&link.tag).len();
-        link.tag.0.truncate(own);
-    }
-    if !gone.is_empty() {
-        for list in &mut found {
-            list.retain(|l| !gone.contains(&l.create_link_hash));
-        }
-    }
-    Ok(found)
 }
 
 /// `get` for many records at once, in the order asked, with the lookups `origin` needs for
@@ -97,6 +56,7 @@ fn fetched(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
 /// Do the lookups [`origin`] needs for `records` in one go. For records read some other way (the
 /// caller's own chain, a local copy): asking `origin` about each alone costs a host read each.
 pub fn prepare(records: &[Option<Record>]) {
+    note(records);
     let before = records
         .iter()
         .flatten()
@@ -104,6 +64,25 @@ pub fn prepare(records: &[Option<Record>]) {
         .collect();
     look_for_proofs(before);
     look_for_passes(records);
+}
+
+/// Remember which of `records` are proofs. A link follows its message on the author's chain and the
+/// next message often follows that link, so what was just read is often the action before another.
+fn note(records: &[Option<Record>]) {
+    PROOFS.with(|p| {
+        let mut known = p.borrow_mut();
+        for record in records.iter().flatten() {
+            // An entry left out of what was read can't say whether it is a proof.
+            let told = record.entry().as_option().is_some()
+                || !matches!(record.action().data, ActionData::Create(_));
+            if told && !known.contains_key(record.action_address()) {
+                known.insert(
+                    record.action_address().clone(),
+                    migrate_proof::before_in(record),
+                );
+            }
+        }
+    });
 }
 
 /// Get the passes `records` cite, and what their people removed, in one read each.
