@@ -170,7 +170,6 @@ export class MapLibreAdapter implements MapAdapter {
     });
   }
 
-  /** `event` marks the move as the person's, so the distance follows it. */
   zoomBy(step: 1 | -1, event: Event): void {
     this.map?.[step > 0 ? 'zoomIn' : 'zoomOut']({}, { originalEvent: event });
   }
