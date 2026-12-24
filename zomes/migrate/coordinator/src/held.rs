@@ -28,29 +28,24 @@ pub fn chain_of(page: ChainPage) -> ExternResult<Export> {
     let to = page.from.saturating_add(limit - 1);
     let filter = ChainQueryFilter::new()
         .sequence_range(ChainQueryFilterRange::ActionSeqRange(page.from, to));
-    let activity = get_agent_activity(
-        page.author.clone(),
-        filter,
-        ActivityRequest::Full,
-        GetOptions::default(),
-    )?;
-    let mut hashes: Vec<(u32, ActionHash)> = activity.valid_activity;
-    hashes.sort_by_key(|(seq, _)| *seq);
-    let hashes = hashes.into_iter().map(|(_, hash)| hash).collect();
+    // Not the network's answer alone: that leaves out what this node itself holds, which for a
+    // server with no other computers around is all there is.
+    let found = acting::activity(&page.author, &filter);
+    let more = !found.is_empty();
+    let hashes = found.into_values().collect();
     let mut records: Vec<Record> = migrate_origin::records(hashes)?
         .into_iter()
         .flatten()
         .collect();
     let start = acting::start_of(&page.author)?;
     leave_out_removed(&mut records, &page.author, start.as_ref())?;
-    let head = activity.highest_observed.map_or(0, |h| h.action_seq);
     let info = dna_info()?;
     Ok(Export {
         dna: info.hash,
         zomes: info.zome_names.iter().map(|z| z.0.to_string()).collect(),
         records,
         start: start.map(signed),
-        next: (to < head).then(|| to + 1),
+        next: more.then(|| to + 1),
     })
 }
 

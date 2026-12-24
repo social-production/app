@@ -5,14 +5,18 @@
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+use archive::joined_with;
 use holo_hash::AgentPubKeyB64;
+use holochain::conductor::api::{AppInfo, CellInfo};
 use holochain::prelude::*;
+use holochain_types::app::CreateCloneCellPayload;
 use holochain_types::prelude::{AppBundle, DnaBundle, DnaManifest};
 use kitsune2_bootstrap_srv::BootstrapSrv;
 use mr_bundle::Bundle;
 
 mod accounts;
 mod fill;
+mod forged;
 mod records;
 mod see;
 mod whole;
@@ -219,7 +223,7 @@ impl Seed {
     }
 }
 
-pub(super) fn has_chat(app: &AppInfo, seed: &str) -> bool {
+fn has_chat(app: &AppInfo, seed: &str) -> bool {
     app.cell_info["conversation"]
         .iter()
         .any(|c| matches!(c, CellInfo::Cloned(c) if c.dna_modifiers.network_seed == seed))

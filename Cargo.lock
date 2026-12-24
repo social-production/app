@@ -2927,6 +2927,7 @@ dependencies = [
  "log",
  "mr_bundle",
  "nix",
+ "pass_proof",
  "push",
  "rand 0.8.8",
  "reqwest 0.12.28",

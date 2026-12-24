@@ -151,12 +151,23 @@ pub fn differences(
     for (person, was) in before {
         for (ask, was) in was {
             let is = after.get(person).and_then(|s| s.get(ask)).cloned();
-            let is = renamed(&is.unwrap_or(Value::Nil), &Names::new());
-            let was = renamed(was, names);
+            let mut is = renamed(&is.unwrap_or(Value::Nil), &Names::new());
+            let mut was = renamed(was, names);
+            // Listed by hash, so in no order that means anything.
+            if ask.contains("/my_") {
+                sort(&mut is);
+                sort(&mut was);
+            }
             if was != is {
                 out.push(format!("{person}: {ask}\n  was {was}\n  is  {is}"));
             }
         }
     }
     out
+}
+
+fn sort(list: &mut Value) {
+    if let Value::Array(all) = list {
+        all.sort_by_key(ToString::to_string);
+    }
 }

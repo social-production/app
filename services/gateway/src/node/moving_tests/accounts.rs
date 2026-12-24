@@ -2,7 +2,6 @@
 
 use std::time::Duration;
 
-use holochain::conductor::api::AdminRequest;
 use holochain::prelude::*;
 use holochain_types::app::AppStatus;
 

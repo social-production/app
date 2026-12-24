@@ -10,7 +10,7 @@ use pass_proof::{Cites, Joining, Letterbox, Pass};
 mod chains;
 mod sealed;
 pub use chains::{carried, query};
-pub use sealed::{keep, keep_raw, kept, opened, seal, Note, Opener};
+pub use sealed::{keep, keep_again, kept, opened, seal, Note, Opener};
 
 #[derive(Clone)]
 struct Caller {

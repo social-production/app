@@ -32,7 +32,11 @@ fn with_founders() -> Vec<u8> {
     })
 }
 
-async fn neighbourhood(seed: &Seed) -> World {
+pub async fn founded() -> Seed {
+    seed_with(with_founders(), Change::Rules).await
+}
+
+pub async fn neighbourhood(seed: &Seed) -> World {
     let mut people = Vec::new();
     for (name, words) in PEOPLE {
         let (key, app) = Box::pin(seed.person(words, 0)).await;
@@ -43,11 +47,16 @@ async fn neighbourhood(seed: &Seed) -> World {
             agent: app.agent_pub_key,
         });
     }
-    World {
+    let w = World {
         node: seed.before.clone(),
         people,
-        others: Vec::new(),
+    };
+    // Opening the app makes their letterbox known, which invitations are sealed to.
+    for (name, _) in PEOPLE {
+        let devices = ("health", "my_devices");
+        let _: Value = w.on(name, "directory", devices, Value::Nil).await;
     }
+    w
 }
 
 /// A direct chat, a group whose co-manager brings someone in, and a private event.
@@ -132,8 +141,48 @@ async fn private(w: &World) -> (Private, Vec<ActionHash>) {
     (all, messages)
 }
 
+/// Ann's laptop, which is never seen again after the update, and a phone of Cara's that is stolen:
+/// what it writes after she removed it counts for nobody.
+async fn devices(w: &World, seed: &Seed, things: &Things) {
+    let space = &things.project;
+    let post = |body: &str| {
+        let post =
+            v!({ "body": body, "reply_to": None::<&ActionHash>, "attachments": list(vec![]) });
+        within(space, post)
+    };
+    let talk = ("discussion", "post_message");
+    let (laptop, app) = w.device("ann", "laptop-ann", &seed.happ).await;
+    let commons = provisioned(&app, "project").expect("commons");
+    let _: ActionHash = w
+        .as_device(&laptop, commons, talk, post("From my laptop"))
+        .await;
+    let vote = v!({ "id": &things.bug, "direction": "up" });
+    let directory = provisioned(&app, "directory").expect("directory");
+    let call = ("identity", "vote_feedback");
+    let _: Value = w.as_device(&laptop, directory, call, vote).await;
+
+    let (phone, app) = w.device("cara", "phone-cara", &seed.happ).await;
+    let commons = provisioned(&app, "project").expect("commons");
+    let _: ActionHash = w
+        .as_device(&phone, commons.clone(), talk, post("From my phone"))
+        .await;
+    let at = Timestamp::now();
+    let words = &w.person("cara").words;
+    let signature = account::sign_removal(words, &phone, at.as_micros(), &[]).expect("signed");
+    let removal = v!({
+        "device": &phone, "at": at.as_micros(), "keep": list(vec![]),
+        "signature": rmpv::ext::to_value(signature).expect("value"),
+    });
+    tokio::time::sleep(Duration::from_secs(3)).await;
+    for network in ["directory", "project"] {
+        let call = ("health", "remove_device");
+        let _: ActionHash = w.on("cara", network, call, removal.clone()).await;
+    }
+    let _: ActionHash = w.as_device(&phone, commons, talk, post("Stolen!")).await;
+}
+
 /// What the app does to bring somebody in: an admission, sealed to their inbox.
-async fn invite(w: &World, who: &str, whom: &str, seed: &str) {
+pub async fn invite(w: &World, who: &str, whom: &str, seed: &str) {
     let whom = val(w.key(whom));
     let proof: Value = w.on(who, seed, ("messages", "admit"), whom.clone()).await;
     let to = v!({ "to": whom, "seed": seed, "proof": proof });
@@ -257,8 +306,7 @@ async fn restart(seed: &Seed, w: &mut World, node: &Node, happ: &Path) {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn everybody_sees_the_same_after_one_move_and_after_two() {
-    let first = with_founders();
-    let seed = seed_with(first, Change::Rules).await;
+    let seed = founded().await;
     let mut w = Box::pin(neighbourhood(&seed)).await;
     Box::pin(w.node.archivist_app(&seed.happ))
         .await
@@ -266,6 +314,7 @@ async fn everybody_sees_the_same_after_one_move_and_after_two() {
     let (bug, body) = Box::pin(directory(&w)).await;
     let things = Box::pin(projects(&w, bug, &body)).await;
     let (private, messages) = Box::pin(private(&w)).await;
+    Box::pin(devices(&w, &seed, &things)).await;
     let asks = questions(&w, &things, &private, &messages);
     let was = Box::pin(everyone(&w, &asks, &Names::new())).await;
     for (person, seen) in &was {
@@ -274,6 +323,8 @@ async fn everybody_sees_the_same_after_one_move_and_after_two() {
             assert!(!refused, "{person}: {ask}: {answer}");
         }
     }
+    let said = |text: &str| was["bob"].values().any(|v| v.to_string().contains(text));
+    assert!(said("From my laptop") && said("From my phone") && !said("Stolen!"));
 
     Box::pin(restart(&seed, &mut w, &seed.after, &seed.next)).await;
     Box::pin(same(&w, &asks, &was, "once")).await;

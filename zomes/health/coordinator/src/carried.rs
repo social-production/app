@@ -48,5 +48,9 @@ pub fn carried_here(_: ()) -> ExternResult<Vec<ActionHash>> {
 #[hdk_extern]
 pub fn own_notes(_: ()) -> ExternResult<Vec<acting::Note>> {
     let notes = acting::opened(&acting::me()?)?;
-    Ok(notes.into_iter().map(|(_, _, note)| note).collect())
+    let dated = |(_, at, note)| acting::Note {
+        at: Some(at),
+        ..note
+    };
+    Ok(notes.into_iter().map(dated).collect())
 }

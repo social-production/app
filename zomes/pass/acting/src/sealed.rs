@@ -96,6 +96,9 @@ pub struct Note {
     pub kind: String,
     pub scope: Vec<u8>,
     pub value: Vec<u8>,
+    /// When it was first kept, in an earlier network (ADR 0188).
+    #[serde(default)]
+    pub at: Option<Timestamp>,
 }
 
 /// Their live notes, from this device's chain and the network, still sealed.
@@ -144,7 +147,7 @@ pub fn opened(me: &AgentPubKey) -> ExternResult<Vec<(ActionHash, Timestamp, Note
         .into_iter()
         .filter_map(|(hash, (at, tag))| {
             let note = ExternIO(opener.open(me, &tag)?).decode::<Note>().ok()?;
-            Some((hash, at, note))
+            Some((hash, note.at.unwrap_or(at), note))
         })
         .collect();
     out.sort_by(|a, b| (a.1, &a.0).cmp(&(b.1, &b.0)));
@@ -156,6 +159,7 @@ struct KeepInput {
     kind: String,
     scope: Vec<u8>,
     value: Option<Vec<u8>>,
+    at: Option<Timestamp>,
 }
 
 fn encode<T: Serialize + std::fmt::Debug>(value: T) -> ExternResult<Vec<u8>> {
@@ -170,15 +174,23 @@ where
     V: Serialize + std::fmt::Debug,
 {
     let value = value.map(encode).transpose()?;
-    keep_raw(kind, encode(scope)?, value)
-}
-
-/// [`keep`] with a scope and a value that are encoded already.
-pub fn keep_raw(kind: &str, scope: Vec<u8>, value: Option<Vec<u8>>) -> ExternResult<()> {
     let input = KeepInput {
         kind: kind.into(),
-        scope,
+        scope: encode(scope)?,
         value,
+        at: None,
+    };
+    health("keep", input)?;
+    Ok(())
+}
+
+/// Keep a note from an earlier network as it was.
+pub fn keep_again(note: Note) -> ExternResult<()> {
+    let input = KeepInput {
+        kind: note.kind,
+        scope: note.scope,
+        value: Some(note.value),
+        at: note.at,
     };
     health("keep", input)?;
     Ok(())

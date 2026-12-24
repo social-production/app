@@ -35,7 +35,11 @@ pub fn run(batch: NoteBatch) -> ExternResult<usize> {
             continue;
         };
         if here.insert((note.kind.clone(), scope.clone())) {
-            acting::keep_raw(&note.kind, scope, Some(value))?;
+            acting::keep_again(Note {
+                scope,
+                value,
+                ..note
+            })?;
         }
     }
     Ok(waiting)

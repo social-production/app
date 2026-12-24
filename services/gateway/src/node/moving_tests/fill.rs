@@ -20,8 +20,6 @@ pub struct Person {
 pub struct World {
     pub node: Node,
     pub people: Vec<Person>,
-    /// Made for a device of someone's that isn't this seed's own: its app's id and key.
-    pub others: Vec<(String, AgentPubKey)>,
 }
 
 /// A map with these fields.
@@ -155,9 +153,18 @@ impl World {
     /// `person` joins the clone of `role` with `seed`, with `proof` or their own pass.
     pub async fn join(&self, name: &str, role: &str, seed: &str) {
         let person = self.person(name);
-        let invited: Vec<Value> = self
-            .on(name, "conversation", ("messages", "inbox"), Value::Nil)
-            .await;
+        let mut invited: Vec<Value> = Vec::new();
+        for _ in 0..20 {
+            invited = self
+                .on(name, "conversation", ("messages", "inbox"), Value::Nil)
+                .await;
+            let mine = seed.starts_with(&AgentPubKeyB64::from(person.key.clone()).to_string());
+            if mine || invited.iter().any(|i| i["seed"].as_str() == Some(seed)) {
+                break;
+            }
+            // The invitation is on its way.
+            tokio::time::sleep(Duration::from_millis(500)).await;
+        }
         let with = invited.iter().find(|i| i["seed"].as_str() == Some(seed));
         let proof = match with.map(|i| i["proof"].clone()) {
             Some(proof) if !proof.is_nil() => proof,
@@ -183,8 +190,8 @@ impl World {
             .unwrap_or_else(|e| panic!("{name} joins {seed}: {e:?}"));
     }
 
-    /// Another device of `name`'s, let in with their words, and its cell in the directory.
-    pub async fn device(&mut self, name: &str, id: &str, happ: &Path) -> (AgentPubKey, AppInfo) {
+    /// Another device of `name`'s, let in with their words, and its app, named `id`.
+    pub async fn device(&self, name: &str, id: &str, happ: &Path) -> (AgentPubKey, AppInfo) {
         let person = self.person(name);
         let device = self.node.node_key(id).await.expect("a key");
         let pass = account::joining(&person.words, &device).expect("a pass");
@@ -193,7 +200,6 @@ impl World {
             .await
             .expect("installed");
         let app = Box::pin(self.node.enable(id)).await.expect("enabled");
-        self.others.push((id.to_string(), device.clone()));
         (device, app)
     }
 }

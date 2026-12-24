@@ -140,6 +140,7 @@ struct Note {
     kind: String,
     scope: Vec<u8>,
     value: Vec<u8>,
+    at: Option<Timestamp>,
 }
 
 #[derive(Serialize, Debug)]
