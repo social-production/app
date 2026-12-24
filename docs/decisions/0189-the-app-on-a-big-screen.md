@@ -13,7 +13,7 @@ under the map, and pins sometimes shook under the mouse.
 
 "A computer" is wider than 1080 px, as in the shell. Phones keep what they had.
 
-- **One column.** The feed, #platform, channels, communities, projects, events, requests, posts and
+- **One column.** The feed, #platform, channels, communities, profiles, projects, events, requests, posts and
   threads are 720 px wide and centred, the same with the rails open or closed
   (`features/shell/frameWidth.ts`). Action buttons are as wide as their words (`ux/desktop.css`).
 - **Popups.** A round × in the top right corner, plain buttons at the bottom right

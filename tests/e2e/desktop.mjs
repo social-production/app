@@ -1,5 +1,5 @@
 // The app on a big screen (approved drawings, 24 Dec 2026). At 1280, 1440 and 1920 px, with the
-// left rail open and closed: the feed, #platform, a channel and every tab of a project stay in a
+// left rail open and closed: the feed, #platform, a channel, a profile and every tab of a project stay in a
 // centred column of 720 px, and no action button is wider than 360 px. A popup has a round × at
 // its top right and its buttons at the bottom right; Escape and a click outside close it. The
 // map's search is at the top left and its controls at the bottom right.
@@ -53,6 +53,7 @@ const TABS = ['details', 'participation', 'links', 'chat', 'history'];
 const pages = [
   ['feed', BASE],
   ['platform', `${BASE}/platform`],
+  ['profile', `${BASE}/profile`],
   ['channel', `${BASE}/channels/${TEST_CHANNEL}`],
   ...TABS.map((tab) => [tab, `${project}?tab=${tab}`]),
 ];
