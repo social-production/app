@@ -1,6 +1,6 @@
 //! How long pages that read decisions take (ADR 0191), to compare two builds of the project DNA.
 //! Ignored in CI; run it on purpose, once with each build packed:
-//!   cargo test -p scenarios --test vote_speed -- --ignored --nocapture
+//! `cargo test -p scenarios --test vote_speed -- --ignored --nocapture`
 
 use std::time::{Duration, Instant};
 
