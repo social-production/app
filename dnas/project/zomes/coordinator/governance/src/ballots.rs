@@ -41,8 +41,8 @@ impl Ballots {
             .collect()
     }
 
-    /// The vote of `person` that counts now.
-    pub fn of(&self, person: &AgentPubKey) -> Option<&Found<Vote>> {
-        self.at(None).into_iter().find(|v| &v.author == person)
+    /// The vote of `person` that counts at `until`.
+    pub fn of(&self, person: &AgentPubKey, until: Option<Timestamp>) -> Option<&Found<Vote>> {
+        self.at(until).into_iter().find(|v| &v.author == person)
     }
 }

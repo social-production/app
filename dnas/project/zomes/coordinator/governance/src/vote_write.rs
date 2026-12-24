@@ -24,12 +24,14 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
         return Err(guest(NOT_FULL));
     }
     let mut count = count(&found, &Roll::load()?)?;
-    if count.decided.is_some() {
-        return Err(guest("This vote has closed."));
-    }
-    let before = count.votes(&proposal)?.of(&me);
+    let decided = count.decided.as_ref().map(|o| o.at);
+    let before = count.votes(&proposal)?.of(&me, decided);
+    // Also once it is decided: an app closed before it heard that a vote arrived sends it again.
     if let Some(same) = before.filter(|v| v.entry.choice == choice) {
         return Ok(same.hash.clone());
+    }
+    if decided.is_some() {
+        return Err(guest("This vote has closed."));
     }
     let change = next_change(before.map(|v| v.entry.change)).ok_or_else(|| {
         guest("You've changed this vote as often as you can. Your last vote counts.")

@@ -43,6 +43,9 @@ async fn a_vote_changes_until_the_decision_is_made() {
         let late = try_vote(&net, i, &id, "Neutral").await;
         assert!(late.expect_err("locked").contains("vote has closed"));
     }
+    // An app that didn't hear its vote arrive sends it again: that is no failure.
+    vote(&net, 1, &id, "No").await;
+    vote(&net, 2, &id, "Yes").await;
     assert_eq!(seen(&net, 1, &id).await, passed, "nothing moved");
 
     // One person can change a vote only so often, and their last one stays.
