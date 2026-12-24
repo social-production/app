@@ -111,6 +111,9 @@ await batch.getByRole('textbox', { name: 'What', exact: true }).fill(item);
 await batch.getByLabel('Amount').fill('3');
 await batch.getByLabel('Unit').fill('boxes');
 await shots(ann, `${out}/distribution-batch-390`);
+// The page re-reads its stock every 30 s; that must not empty a half-filled form.
+await ann.waitForTimeout(31_000);
+assert.equal(await batch.getByRole('textbox', { name: 'What', exact: true }).inputValue(), item);
 await batch.getByRole('button', { name: 'Propose' }).click();
 await batch.waitFor({ state: 'hidden', timeout: 60_000 });
 const row = (page) => page.locator('.stock-row', { hasText: item });
