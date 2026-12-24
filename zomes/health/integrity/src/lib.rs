@@ -66,52 +66,9 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::Update(OpUpdate::Entry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. } | OpRecord::DeleteEntry { .. })
         | FlatOp::Delete(_) => invalid("heartbeats and migration proofs are immutable"),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Devices,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Devices,
-            action,
-        }) => validate_device(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Letterboxes,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Letterboxes,
-            action,
-        }) => validate_letterbox(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Removals,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Removals,
-            action,
-        }) => validate_removal(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Notes,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Notes,
-            action,
-        }) => validate_note(&action),
-        FlatOp::Link(OpLink::CreateLink {
-            link_type: LinkTypes::Carried,
-            action,
-        })
-        | FlatOp::CreateRecord(OpRecord::CreateLink {
-            link_type: LinkTypes::Carried,
-            action,
-        }) => {
-            let person = action.base_address.clone().into_agent_pub_key();
-            if person == Some(migrate_proof::link_origin(&action)?.author) {
-                Ok(ValidateCallbackResult::Valid)
-            } else {
-                invalid("people list only what is their own")
-            }
+        FlatOp::Link(OpLink::CreateLink { link_type, action })
+        | FlatOp::CreateRecord(OpRecord::CreateLink { link_type, action }) => {
+            validate_link(link_type, &action)
         }
         FlatOp::Link(OpLink::DeleteLink {
             link_type: LinkTypes::Notes,
@@ -134,6 +91,27 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             pass_proof::check_joining(action.author(), membrane_proof.as_ref(), &seed)
         }
         _ => Ok(ValidateCallbackResult::Valid),
+    }
+}
+
+fn validate_link(
+    link_type: LinkTypes,
+    action: &TypedAction<CreateLinkData>,
+) -> ExternResult<ValidateCallbackResult> {
+    match link_type {
+        LinkTypes::AllHeartbeats => Ok(ValidateCallbackResult::Valid),
+        LinkTypes::Devices => validate_device(action),
+        LinkTypes::Letterboxes => validate_letterbox(action),
+        LinkTypes::Removals => validate_removal(action),
+        LinkTypes::Notes => validate_note(action),
+        LinkTypes::Carried => {
+            let person = action.base_address.clone().into_agent_pub_key();
+            if person == Some(migrate_proof::link_origin(action)?.author) {
+                Ok(ValidateCallbackResult::Valid)
+            } else {
+                invalid("people list only what is their own")
+            }
+        }
     }
 }
 

@@ -21,7 +21,7 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
         agent: old[1].agent_pubkey().clone(),
     };
     let (from, to) = (old[1].cell_id(), new[1].cell_id());
-    let own = migrate_cell(&bob, from, &bob, to, &mut Moving::default())
+    let own = Box::pin(migrate_cell(&bob, from, &bob, to, &mut Moving::default()))
         .await
         .expect("Bob's own");
     assert!(
@@ -43,7 +43,7 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
         "Bob carries Ann's records: {carried:?}"
     );
     await_consistency(&new).await.expect("consistency");
-    let own = migrate_cell(&bob, from, &bob, to, &mut Moving::default())
+    let own = Box::pin(migrate_cell(&bob, from, &bob, to, &mut Moving::default()))
         .await
         .expect("Bob again");
     assert_eq!((own.waiting, own.refused), (0, 0), "{own:?}");
@@ -60,13 +60,13 @@ async fn records_of_someone_who_never_updates_are_carried_by_others() {
         handle: conductors[0].raw_handle(),
         agent: old[0].agent_pubkey().clone(),
     };
-    let back = migrate_cell(
+    let back = Box::pin(migrate_cell(
         &ann,
         old[0].cell_id(),
         &ann,
         new[0].cell_id(),
         &mut Moving::default(),
-    )
+    ))
     .await
     .expect("Ann's own");
     assert_eq!(

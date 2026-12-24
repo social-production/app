@@ -53,6 +53,23 @@ pub fn questions(w: &World, t: &Things, p: &Private, messages: &[ActionHash]) ->
     }
     out.push(ask("project", "assets", "my_loans", nil()));
     out.push(ask("project", "discussion", "my_chat_spaces", nil()));
+    out.extend(of_spaces(t, p));
+    let hashes: Vec<&ActionHash> = t.messages.iter().collect();
+    for f in ["message_votes", "message_moderation"] {
+        out.push(ask(
+            "project",
+            "discussion",
+            f,
+            within(&t.project, hashes.clone()),
+        ));
+    }
+    out.extend(of_chats(p, messages));
+    out
+}
+
+fn of_spaces(t: &Things, p: &Private) -> Vec<Ask> {
+    let nil = || Value::Nil;
+    let mut out = Vec::new();
     let of_space = [
         ("project", "get_project"),
         ("project", "my_membership"),
@@ -72,15 +89,12 @@ pub fn questions(w: &World, t: &Things, p: &Private, messages: &[ActionHash]) ->
         }
         out.push(ask(&p.event, zome, f, v!({ "input": nil() })));
     }
-    let hashes: Vec<&ActionHash> = t.messages.iter().collect();
-    for f in ["message_votes", "message_moderation"] {
-        out.push(ask(
-            "project",
-            "discussion",
-            f,
-            within(&t.project, hashes.clone()),
-        ));
-    }
+    out
+}
+
+fn of_chats(p: &Private, messages: &[ActionHash]) -> Vec<Ask> {
+    let nil = || Value::Nil;
+    let mut out = Vec::new();
     for chat in [&p.direct, &p.group] {
         for f in [
             "list_messages",

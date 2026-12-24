@@ -108,9 +108,15 @@ async fn a_device_joins_with_its_pass_and_everything_moves() {
     let none = joined_with(&reset.calls(1), reset.old[1].cell_id()).await;
     assert_eq!(none.expect("its start"), None);
 
-    let moved = migrate_cell(&calls, from, &calls, to, &mut Moving::default())
-        .await
-        .expect("move");
+    let moved = Box::pin(migrate_cell(
+        &calls,
+        from,
+        &calls,
+        to,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("move");
     println!("{moved:?}");
     assert!(moved.moved >= 2, "the heartbeat and its link: {moved:?}");
     assert!(moved.finished(), "what cites her pass too: {moved:?}");

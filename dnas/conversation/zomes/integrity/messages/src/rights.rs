@@ -36,6 +36,7 @@ pub fn manages(
 }
 
 /// Whom an old grant makes a manager, as [`manages`] reads one here (ADR 0188).
+#[must_use]
 pub fn made_manager(grant: &migrate_proof::MigratedFrom) -> Option<AgentPubKey> {
     let bytes = SerializedBytes::from(UnsafeBytes::from(grant.entry.clone()?));
     if let Ok(m) = Manager::try_from(bytes.clone()) {
@@ -45,6 +46,7 @@ pub fn made_manager(grant: &migrate_proof::MigratedFrom) -> Option<AgentPubKey> 
 }
 
 /// Whom an old `Invite` brings in (ADR 0188). A grant names someone too, but isn't one.
+#[must_use]
 pub fn invited(invite: &migrate_proof::MigratedFrom) -> Option<AgentPubKey> {
     if made_manager(invite).is_some() {
         return None;

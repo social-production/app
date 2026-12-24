@@ -57,11 +57,18 @@ pub async fn talk(w: &World, space: &ActionHash) -> Vec<ActionHash> {
     let _: ActionHash = w
         .on("bob", "project", talk("edit_message"), within(space, edit))
         .await;
-    let up = v!({ "message": &first, "direction": 1 });
+    react(w, space, &first, &reply).await;
+    vec![first, reply]
+}
+
+/// A vote, a report, a read mark and a note on Bob's profile.
+async fn react(w: &World, space: &ActionHash, first: &ActionHash, reply: &ActionHash) {
+    let talk = |f| ("discussion", f);
+    let up = v!({ "message": first, "direction": 1 });
     let () = w
         .on("cara", "project", talk("vote_message"), within(space, up))
         .await;
-    let spam = v!({ "message": &reply, "reason": "spam", "description": "An advert" });
+    let spam = v!({ "message": reply, "reason": "spam", "description": "An advert" });
     let report: Value = w
         .on(
             "cara",
@@ -74,11 +81,10 @@ pub async fn talk(w: &World, space: &ActionHash) -> Vec<ActionHash> {
     let () = w
         .on("cara", "project", talk("mark_read"), within(space, soon(0)))
         .await;
-    let note = v!({ "space": space, "message": &reply, "reply_to": w.key("ann"), "excerpt": "Looks great!" });
+    let note = v!({ "space": space, "message": reply, "reply_to": w.key("ann"), "excerpt": "Looks great!" });
     let _: ActionHash = w
         .on("bob", "directory", ("identity", "note_comment"), note)
         .await;
-    vec![first, reply]
 }
 
 pub async fn assets(w: &World, space: &ActionHash, body: &ActionHash, image: &EntryHash) {

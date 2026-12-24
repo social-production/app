@@ -37,19 +37,19 @@ async fn before(w: &World) -> Old {
     let ann = w.key("ann").clone();
     let (direct, group) = (clone_seed(&ann, "direct"), clone_seed(&ann, "group"));
     for seed in [&direct, &group] {
-        w.join("ann", "conversation", seed).await;
+        Box::pin(w.join("ann", "conversation", seed)).await;
         let start = v!({ "members": vec![w.key("bob")], "title": seed.contains("group").then_some("Seeds") });
         let () = w.on("ann", seed, ("messages", "start_chat"), start).await;
-        invite(w, "ann", "bob", seed).await;
-        w.join("bob", "conversation", seed).await;
+        Box::pin(invite(w, "ann", "bob", seed)).await;
+        Box::pin(w.join("bob", "conversation", seed)).await;
     }
     let post = v!({ "body": "Only between us", "reply_to": None::<&ActionHash>, "attachments": super::fill::list(vec![]) });
     let _: ActionHash = w
         .on("ann", &direct, ("messages", "post_message"), post)
         .await;
     Old {
-        ann: chain(w, "ann", "directory").await,
-        chat: chain(w, "ann", &direct).await,
+        ann: Box::pin(chain(w, "ann", "directory")).await,
+        chat: Box::pin(chain(w, "ann", &direct)).await,
         bugs: bugs.try_into().expect("two"),
         direct,
         group,

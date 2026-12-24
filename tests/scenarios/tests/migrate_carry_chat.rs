@@ -85,9 +85,15 @@ async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
         agent: bob.clone(),
     };
     let (from, to) = (old[1].cell_id(), new[1].cell_id());
-    let own = migrate_cell(&calls, from, &calls, to, &mut Moving::default())
-        .await
-        .expect("Bob's own");
+    let own = Box::pin(migrate_cell(
+        &calls,
+        from,
+        &calls,
+        to,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("Bob's own");
     let carried = Box::pin(carry_cell(
         &calls,
         from,
@@ -103,9 +109,15 @@ async fn a_member_carries_a_private_chat_for_someone_who_never_updates() {
         "Bob carries Ann's records: own {own:?}, carried {carried:?}"
     );
     await_consistency(&new[1..]).await.expect("consistency");
-    let again = migrate_cell(&calls, from, &calls, to, &mut Moving::default())
-        .await
-        .expect("Bob again");
+    let again = Box::pin(migrate_cell(
+        &calls,
+        from,
+        &calls,
+        to,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("Bob again");
     assert_eq!((again.waiting, again.refused), (0, 0), "{again:?}");
 
     let after = messages(&conductors, 1, &new[1]).await;

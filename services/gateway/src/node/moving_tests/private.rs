@@ -21,12 +21,12 @@ pub async fn private(w: &World) -> (Private, Vec<ActionHash>) {
     };
     let mut messages = Vec::new();
     for (seed, title) in [(&all.direct, None), (&all.group, Some("Seeds"))] {
-        w.join("ann", "conversation", seed).await;
+        Box::pin(w.join("ann", "conversation", seed)).await;
         let start = v!({ "members": vec![w.key("bob")], "title": title });
         let () = w.on("ann", seed, ("messages", "start_chat"), start).await;
-        invite(w, "ann", "bob", seed).await;
-        w.join("bob", "conversation", seed).await;
-        messages.extend(chat(w, seed, title.is_some()).await);
+        Box::pin(invite(w, "ann", "bob", seed)).await;
+        Box::pin(w.join("bob", "conversation", seed)).await;
+        messages.extend(Box::pin(chat(w, seed, title.is_some())).await);
     }
     let manager = v!({ "agent": w.key("bob"), "on": true });
     let () = w
@@ -40,8 +40,8 @@ pub async fn private(w: &World) -> (Private, Vec<ActionHash>) {
             val(w.key("cara")),
         )
         .await;
-    invite(w, "bob", "cara", &all.group).await;
-    w.join("cara", "conversation", &all.group).await;
+    Box::pin(invite(w, "bob", "cara", &all.group)).await;
+    Box::pin(w.join("cara", "conversation", &all.group)).await;
     let hello =
         v!({ "body": "Hello all", "reply_to": None::<&ActionHash>, "attachments": list(vec![]) });
     messages.push(
@@ -49,23 +49,29 @@ pub async fn private(w: &World) -> (Private, Vec<ActionHash>) {
             .await,
     );
 
-    w.join("ann", "project", &all.event).await;
+    Box::pin(event(w, &all.event)).await;
+    (all, messages)
+}
+
+/// Ann's birthday, which Bob comes to; and an invitation Cara declines.
+async fn event(w: &World, seed: &str) {
+    Box::pin(w.join("ann", "project", seed)).await;
     let party = v!({
         "title": "Ann's birthday", "description": "Cake.", "mode": "event", "subtype": "standard",
         "location_label": "Ann's", "phase": "Proposal", "tags": list(vec![]),
     });
     let _: ActionHash = w
-        .on("ann", &all.event, ("project", "create_charter"), party)
+        .on("ann", seed, ("project", "create_charter"), party)
         .await;
-    let to = v!({ "to": w.key("bob"), "seed": all.event.as_str(), "proof": Value::Nil });
+    let to = v!({ "to": w.key("bob"), "seed": seed, "proof": Value::Nil });
     let () = w
         .on("ann", "conversation", ("messages", "send_invite"), to)
         .await;
-    w.join("bob", "project", &all.event).await;
+    Box::pin(w.join("bob", "project", seed)).await;
     let _: Value = w
         .on(
             "bob",
-            &all.event,
+            seed,
             ("project", "join"),
             v!({ "input": Value::Nil }),
         )
@@ -73,7 +79,7 @@ pub async fn private(w: &World) -> (Private, Vec<ActionHash>) {
     let post = v!({ "body": "I'll bring candles", "reply_to": None::<&ActionHash>, "attachments": list(vec![]) });
     let post = v!({ "input": post });
     let _: ActionHash = w
-        .on("bob", &all.event, ("discussion", "post_message"), post)
+        .on("bob", seed, ("discussion", "post_message"), post)
         .await;
     let declined = clone_seed(w.key("bob"), "private");
     let () = w
@@ -84,7 +90,6 @@ pub async fn private(w: &World) -> (Private, Vec<ActionHash>) {
             val(declined),
         )
         .await;
-    (all, messages)
 }
 
 /// What the app does to bring somebody in: an admission, sealed to their inbox.

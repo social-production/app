@@ -99,7 +99,7 @@ impl World {
 
     /// `network` is a role, or a clone's seed.
     pub async fn cell(&self, person: &Person, network: &str) -> Option<CellId> {
-        cell_of(&self.app(person).await, network)
+        cell_of(&Box::pin(self.app(person)).await, network)
     }
 
     pub async fn cells(&self, person: &Person) -> Vec<CellId> {
@@ -121,7 +121,7 @@ impl World {
     {
         let person = self.person(name);
         let cell = self.cell(person, network).await.expect("their network");
-        self.as_device(&person.agent, cell, call, input).await
+        Box::pin(self.as_device(&person.agent, cell, call, input)).await
     }
 
     pub async fn as_device<O>(
@@ -137,10 +137,10 @@ impl World {
         // The record a call cites may still be on its way through validation.
         let mut tries = 0;
         loop {
-            let done: anyhow::Result<O> = self
+            let call = self
                 .node
-                .call(agent, cell.clone(), zome, func, input.clone())
-                .await;
+                .call(agent, cell.clone(), zome, func, input.clone());
+            let done: anyhow::Result<O> = Box::pin(call).await;
             match done {
                 Ok(done) => return done,
                 Err(e) if tries == 5 => panic!("{zome}/{func} {input}: {e:#}"),

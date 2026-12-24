@@ -33,45 +33,15 @@ pub async fn projects(w: &World, bug: ActionHash, body: &ActionHash) -> Things {
     let _: ActionHash = w
         .on("ann", "project", ("project", "create_charter"), channel)
         .await;
-    let garden = charter("Garden", "productive", None);
-    let project: ActionHash = w
-        .on("ann", "project", ("project", "create_charter"), garden)
-        .await;
-    let listing = v!({
-        "network_seed": public_seed(w.key("ann"), &project), "title": "Garden",
-        "summary": "Growing food together.", "mode": "productive", "subtype": "standard",
-        "location_label": "Melbourne", "phase": "Proposal", "tags": list(vec![val("food")]),
-        "picture": Value::Nil, "cover": Value::Nil,
-    });
-    let _: ActionHash = w
-        .on("ann", "directory", ("identity", "create_listing"), listing)
-        .await;
-    for who in ["bob", "cara"] {
-        let _: Value = w
-            .on(
-                who,
-                "project",
-                ("project", "join"),
-                within(&project, Value::Nil),
-            )
-            .await;
-    }
-    let () = w
-        .on(
-            "bob",
-            "project",
-            ("project", "set_signal"),
-            within(&project, "Demand"),
-        )
-        .await;
-    decide(w, &project).await;
-    let messages = talk(w, &project).await;
-    assets(w, &project, body, &image).await;
+    let project = Box::pin(garden(w)).await;
+    Box::pin(decide(w, &project)).await;
+    let messages = Box::pin(talk(w, &project)).await;
+    Box::pin(assets(w, &project, body, &image)).await;
     let help = charter("Bike repairs", "personal-service", None);
     let service: ActionHash = w
         .on("cara", "project", ("project", "create_charter"), help)
         .await;
-    act(w, &service).await;
+    Box::pin(act(w, &service)).await;
     let hours = v!({ "weekday": 2, "start": 540, "end": 720, "zone": "Australia/Melbourne", "note": "Ring first" });
     let _: ActionHash = w
         .on(
@@ -204,4 +174,40 @@ async fn act(w: &World, space: &ActionHash) {
             within(space, &day),
         )
         .await;
+}
+
+/// Ann's project, listed, which the others join.
+async fn garden(w: &World) -> ActionHash {
+    let garden = charter("Garden", "productive", None);
+    let project: ActionHash = w
+        .on("ann", "project", ("project", "create_charter"), garden)
+        .await;
+    let listing = v!({
+        "network_seed": public_seed(w.key("ann"), &project), "title": "Garden",
+        "summary": "Growing food together.", "mode": "productive", "subtype": "standard",
+        "location_label": "Melbourne", "phase": "Proposal", "tags": list(vec![val("food")]),
+        "picture": Value::Nil, "cover": Value::Nil,
+    });
+    let _: ActionHash = w
+        .on("ann", "directory", ("identity", "create_listing"), listing)
+        .await;
+    for who in ["bob", "cara"] {
+        let _: Value = w
+            .on(
+                who,
+                "project",
+                ("project", "join"),
+                within(&project, Value::Nil),
+            )
+            .await;
+    }
+    let () = w
+        .on(
+            "bob",
+            "project",
+            ("project", "set_signal"),
+            within(&project, "Demand"),
+        )
+        .await;
+    project
 }

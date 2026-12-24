@@ -139,7 +139,7 @@ async fn filled(w: &World, seed: &Seed) -> Vec<Ask> {
 
 /// How long the reads behind the pages take, before and after a move. A measurement, not a check;
 /// `SP_TEST_HAPP` measures another build of the zomes (one from before ADR 0188 can't be moved).
-///   cargo test -p gateway --lib how_long -- --ignored --nocapture
+/// `cargo test -p gateway --lib how_long -- --ignored --nocapture`
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "a measurement, not a check"]
 async fn how_long_reads_take() {
@@ -158,6 +158,7 @@ async fn how_long_reads_take() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[ignore = "takes minutes: scripts/check-scenarios.sh runs it"]
 async fn everybody_sees_the_same_after_one_move_and_after_two() {
     let seed = founded().await;
     let mut w = Box::pin(neighbourhood(&seed)).await;

@@ -20,13 +20,13 @@ async fn run(
         handle: conductors[i].raw_handle(),
         agent: old[i].agent_pubkey().clone(),
     };
-    migrate_cell(
+    Box::pin(migrate_cell(
         &calls,
         old[i].cell_id(),
         &calls,
         new[i].cell_id(),
         &mut Moving::default(),
-    )
+    ))
     .await
     .expect("a migration run")
 }

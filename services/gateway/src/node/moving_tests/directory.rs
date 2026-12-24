@@ -6,8 +6,15 @@ use rmpv::Value;
 
 use super::fill::{hash, list, v, val, World, NONE, NO_HASH};
 
-/// Profiles, vouches, follows, blocks, feedback, covers, votes on people, holding body, relay.
 pub async fn directory(w: &World) -> (ActionHash, ActionHash) {
+    Box::pin(people(w)).await;
+    let bug = Box::pin(feedback(w)).await;
+    Box::pin(board(w)).await;
+    (bug, Box::pin(bodies(w)).await)
+}
+
+/// Profiles, vouches, follows, a block and a setting.
+async fn people(w: &World) {
     let identity = |f| ("identity", f);
     for (who, bio) in [("ann", "Gardener"), ("bob", "Baker"), ("cara", "Carpenter")] {
         let profile = v!({ "name": who, "bio": bio, "home_area": "Northside",
@@ -49,6 +56,11 @@ pub async fn directory(w: &World) -> (ActionHash, ActionHash) {
         .await;
     let cover = v!({ "mime": "image/png", "bytes": Value::Binary(vec![7; 300]) });
     let _: Value = w.on("ann", "directory", identity("set_cover"), cover).await;
+}
+
+/// A bug, votes on it and a liked comment.
+async fn feedback(w: &World) -> ActionHash {
+    let identity = |f| ("identity", f);
     let bug = v!({ "kind": "bug", "title": "Links", "description": "They run off the bubble." });
     let bug: Value = w
         .on("ann", "directory", identity("create_feedback"), bug)
@@ -71,6 +83,13 @@ pub async fn directory(w: &World) -> (ActionHash, ActionHash) {
     let _: Value = w
         .on("cara", "directory", identity("like_feedback_comment"), like)
         .await;
+    bug
+}
+
+/// A candidate for moderator, a vote for them, and a doubt about somebody.
+async fn board(w: &World) {
+    let identity = |f| ("identity", f);
+    let (bob, cara) = (w.key("bob"), w.key("cara"));
     let _: ActionHash = w
         .on("bob", "directory", identity("volunteer_board"), val(true))
         .await;
@@ -80,6 +99,10 @@ pub async fn directory(w: &World) -> (ActionHash, ActionHash) {
     let _: ActionHash = w
         .on("bob", "directory", identity("set_bot_mark"), mark)
         .await;
+}
+
+/// A holding body and a relay, with what people think of them.
+async fn bodies(w: &World) -> ActionHash {
     let body = v!({
         "legal_name": "Northside Commons Inc.", "form": "Incorporated association",
         "registration": "A0123456B", "jurisdictions": list(vec![val("AU-VIC")]), "agreement": 1,
@@ -102,5 +125,5 @@ pub async fn directory(w: &World) -> (ActionHash, ActionHash) {
     let _: ActionHash = w
         .on("ann", "directory", ("relays", "mark_relay"), mark)
         .await;
-    (bug, body)
+    body
 }

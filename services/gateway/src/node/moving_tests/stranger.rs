@@ -49,17 +49,17 @@ pub async fn bob_imports(
     known: Vec<(ActionHash, ActionHash)>,
 ) -> Result<Vec<ActionHash>, String> {
     let bob = w.person("bob");
-    let cell = w.cell(bob, network).await.expect("the network");
+    let cell = Box::pin(w.cell(bob, network)).await.expect("the network");
     let import = Import {
         zomes: from.zomes.clone(),
         records,
         start,
         known,
     };
-    let done: anyhow::Result<Done> = w
+    let call = w
         .node
-        .call(&bob.agent, cell, "migrate", "import_own", import)
-        .await;
+        .call(&bob.agent, cell, "migrate", "import_own", import);
+    let done: anyhow::Result<Done> = Box::pin(call).await;
     done.map(|d| d.moved.into_iter().map(|(_, new)| new).collect())
         .map_err(|e| format!("{e:#}"))
 }
