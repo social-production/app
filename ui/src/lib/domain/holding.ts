@@ -88,3 +88,7 @@ export function byStanding(a: HoldingBody, b: HoldingBody): number {
   const rank: Record<Standing, number> = { approved: 0, grace: 1, pending: 2, frozen: 3 };
   return rank[a.standing] - rank[b.standing] || a.legalName.localeCompare(b.legalName);
 }
+
+/** Your mark as the side of the Oppose / Support pair it is (ADR 0190). */
+export const markSide = (mark: 'support' | 'oppose' | null): 'no' | 'yes' | null =>
+  mark === 'support' ? 'yes' : mark === 'oppose' ? 'no' : null;
