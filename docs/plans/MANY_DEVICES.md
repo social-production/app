@@ -27,7 +27,7 @@ and tested, merge it, let the network start fresh and refill it with demo data**
 - `zomes/pass/proof` (`pass_proof`) has the pass, its check and the citations; `zomes/pass/acting`
   has `me()`, `pass()` and `tag()` for coordinators. `health_integrity` checks the pass on joining,
   since every DNA includes it.
-- Votes are final and the first one counts, so two devices voting at once keep the earlier vote.
+- Of two devices voting at once the later vote counts, and either can change it until the decision is made (ADR 0191).
 - Passes sign raw bytes (`pass_proof::signed_bytes`), so an app can sign without a conductor.
 - **Careful:** three chain limits (steady activity, vouches, the hourly activity link) skipped
   their check when a record's author wasn't the writing key, meaning "carried over" (ADR 0146). A pass
@@ -123,7 +123,7 @@ Still open:
 
 ## Scenarios that must pass
 - Phone and desktop write at the same moment, both offline, then meet: nothing is rejected.
-- The two vote differently at the same moment: one vote, the earlier (votes are final).
+- The two vote differently at the same moment: one vote, the later (ADR 0191).
 - A project made on the phone is managed from the desktop; a post from one is deleted from the other.
 - A new device sees every project and private chat, with read marks.
 - Two devices can't get twice the vouches.

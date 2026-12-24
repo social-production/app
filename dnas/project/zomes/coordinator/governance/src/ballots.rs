@@ -13,16 +13,14 @@ pub struct Ballots(Vec<Found<Vote>>);
 
 impl Ballots {
     pub fn read(proposal: &ActionHash) -> ExternResult<Self> {
-        Ok(Self(reads::votes(proposal)?))
-    }
-
-    /// Add votes known some other way: the caller's own, which the network may not show yet.
-    pub fn add(&mut self, votes: Vec<Found<Vote>>) {
-        for vote in votes {
-            if self.0.iter().all(|v| v.hash != vote.hash) {
-                self.0.push(vote);
+        let mut all = reads::votes(proposal)?;
+        // A vote just cast counts for the one who cast it, though the network lags.
+        for mine in reads::my_votes(proposal)? {
+            if all.iter().all(|v| v.hash != mine.hash) {
+                all.push(mine);
             }
         }
+        Ok(Self(all))
     }
 
     /// The votes that count at `until`, one a person; `None` for the latest there are.

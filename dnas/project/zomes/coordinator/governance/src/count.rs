@@ -70,8 +70,7 @@ fn holding<'o>(
         } else {
             Verdict::Rejected
         };
-        if unvoted(p, &o.entry)?
-            || tally_of(&votes.at(Some(o.at)), population).verdict() == claimed
+        if unvoted(p, &o.entry)? || tally_of(&votes.at(Some(o.at)), population).verdict() == claimed
         {
             out.push(o);
         }
@@ -157,7 +156,9 @@ pub fn count(p: &Found<Proposal>, roll: &Roll) -> ExternResult<Count> {
         population,
         added: to_u32(added.len()),
         challenges: counted.into_iter().collect(),
-        decided: outcomes.into_iter().find(|o| Some(&o.hash) == decided.as_ref()),
+        decided: outcomes
+            .into_iter()
+            .find(|o| Some(&o.hash) == decided.as_ref()),
         window_end: first.map(|f| Timestamp::from_micros(window_end(f))),
         missing,
         votes,

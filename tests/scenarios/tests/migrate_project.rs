@@ -4,12 +4,13 @@
 
 use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
-use holochain::sweettest::{await_consistency, SweetAgents, SweetConductorBatch};
+use holochain::sweettest::{await_consistency, SweetAgents, SweetCell, SweetConductorBatch};
 use serde::{Deserialize, Serialize};
 
 mod common;
 
 use common::migrate::{export, import};
+use common::votes::{news, Seen, VoteInput};
 
 #[derive(Serialize, Deserialize, Debug, Clone)]
 struct Charter {
@@ -38,6 +39,61 @@ fn charter() -> Charter {
         location_label: "Melbourne".into(),
         phase: String::new(),
         tags: vec!["tools".into()],
+    }
+}
+
+async fn vote(
+    conductors: &SweetConductorBatch,
+    i: usize,
+    cell: &SweetCell,
+    proposal: &ActionHash,
+    choice: &str,
+) {
+    let input = VoteInput {
+        proposal: proposal.clone(),
+        choice,
+    };
+    let _: ActionHash = conductors[i]
+        .call(&cell.zome("governance"), "vote", input)
+        .await;
+}
+
+/// A decision Ann changed her vote on, there and back, and that waits for Bob (ADR 0191).
+async fn half_decided(conductors: &SweetConductorBatch, before: &[SweetCell]) {
+    let id: ActionHash = conductors[0]
+        .call(
+            &before[0].zome("governance"),
+            "propose",
+            news("New shelves."),
+        )
+        .await;
+    for choice in ["Neutral", "Yes"] {
+        vote(conductors, 0, &before[0], &id, choice).await;
+    }
+    await_consistency(before).await.expect("consistency");
+    vote(conductors, 1, &before[1], &id, "Neutral").await;
+    await_consistency(before).await.expect("consistency");
+}
+
+/// In the new network the same votes count, and Bob can still change his.
+async fn decided(conductors: &SweetConductorBatch, after: &[SweetCell]) {
+    let mut listed: Vec<Seen> = Vec::new();
+    for i in 0..2 {
+        listed = conductors[i]
+            .call(&after[i].zome("governance"), "list_proposals", ())
+            .await;
+        assert_eq!(listed.len(), 1);
+        assert_eq!(listed[0].is(), (1, 0, "Open"), "agent {i}");
+        assert_eq!(listed[0].neutral, 1, "agent {i}");
+    }
+    vote(conductors, 1, &after[1], &listed[0].id, "Yes").await;
+    await_consistency(after).await.expect("consistency");
+    for i in 0..2 {
+        let now: Vec<Seen> = conductors[i]
+            .call(&after[i].zome("governance"), "list_proposals", ())
+            .await;
+        assert_eq!(now[0].is(), (2, 0, "Passed"), "agent {i}");
+        assert_eq!(now[0].neutral, 0, "agent {i}");
     }
 }
 
@@ -74,6 +130,7 @@ async fn a_moved_project_opens_for_its_members() {
         .call(&before[1].zome("project"), "join", ())
         .await;
     await_consistency(&before).await.expect("consistency");
+    half_decided(&conductors, &before).await;
 
     for i in 0..2 {
         let mine = export(&conductors, i, &before[i]).await;
@@ -100,5 +157,6 @@ async fn a_moved_project_opens_for_its_members() {
         );
         assert_eq!(seen.members.len(), 2, "agent {i} sees both members");
     }
+    decided(&conductors, &after).await;
     common::shut_down(conductors).await;
 }

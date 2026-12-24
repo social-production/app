@@ -26,34 +26,32 @@ struct VoteInput {
     choice: &'static str,
 }
 
-/// A third passed, a third turned down, a third still open.
+/// A third passed, a third turned down, a third still open. Everyone votes on everything before
+/// the next person starts: waiting for each vote to arrive takes most of the time.
 async fn decide(net: &Net) {
+    let mut ids: Vec<ActionHash> = Vec::new();
     for n in 0..DECISIONS {
         let kind = ProposalKind::Update {
             body: format!("News {n}"),
         };
-        let id: ActionHash = net.call(n % PEOPLE, "governance", "propose", kind).await;
-        net.settle().await;
-        let (voters, choice) = match n % 3 {
-            0 => (PEOPLE - 1, "Yes"),
-            1 => (2, "No"),
-            _ => (1, "Yes"),
-        };
-        for i in 1..=voters {
-            let vote = VoteInput {
-                proposal: id.clone(),
-                choice,
-            };
-            let who = (n + i) % PEOPLE;
-            // Enough votes may have settled it already.
-            let _ = net
-                .try_call::<_, ActionHash>(who, "governance", "vote", vote)
-                .await;
-            net.settle().await;
-        }
-        let _: Option<ActionHash> = net.call(0, "governance", "close_proposal", &id).await;
+        ids.push(net.call(0, "governance", "propose", kind).await);
     }
     net.settle().await;
+    for who in 1..PEOPLE {
+        for (n, proposal) in ids.iter().enumerate() {
+            let choice = match (n % 3, who) {
+                (0, 1 | 2) | (2, 1) => "Yes",
+                (1, 1 | 2) => "No",
+                _ => continue,
+            };
+            let vote = VoteInput {
+                proposal: proposal.clone(),
+                choice,
+            };
+            let _: ActionHash = net.call(who, "governance", "vote", vote).await;
+        }
+        net.settle().await;
+    }
 }
 
 async fn time(net: &Net, zome: &str, func: &str) {

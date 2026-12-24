@@ -1,5 +1,7 @@
 //! A vote can be changed until its decision is made (ADR 0191).
 
+use std::time::Duration;
+
 use holochain::prelude::*;
 use sp_governance::plans::PlanKind;
 use sp_governance::votes::MAX_CHANGES;
@@ -66,11 +68,13 @@ async fn a_vote_changed_as_the_decision_is_made_ends_the_same_for_everybody() {
         net.settle().await;
         vote(&net, 1, &id, "No").await;
         net.settle().await;
-        // With this no, two of three are against. With the change, two of three are for.
-        let (changed, _) = tokio::join!(
-            try_vote(&net, 1, &id, "Yes"),
-            vote(&net, 2, &id, "No"),
-        );
+        // With this no, two of three are against. With the change, two of three are for. The change
+        // starts a little later each turn: too soon to have heard, at first, and then too late.
+        let change = async {
+            tokio::time::sleep(Duration::from_millis(turn * 700)).await;
+            try_vote(&net, 1, &id, "Yes").await
+        };
+        let (changed, _) = tokio::join!(change, vote(&net, 2, &id, "No"));
         net.settle().await;
         for i in ALL {
             close(&net, i, &id).await;
@@ -140,7 +144,13 @@ async fn changing_a_vote_on_one_plan_leaves_the_others_alone() {
     }
     for i in ALL {
         let board: PlanBoard = net.call(i, "governance", "list_plans", ()).await;
-        let yes = |id| board.plans.iter().find(|p| &p.id == id).map(|p| p.tally.yes);
+        let yes = |id| {
+            board
+                .plans
+                .iter()
+                .find(|p| &p.id == id)
+                .map(|p| p.tally.yes)
+        };
         assert_eq!((yes(&wood), yes(&brick)), (Some(2), Some(3)), "agent {i}");
         assert!(board.plans.iter().all(|p| p.approved));
         assert_eq!(board.gate_leader.as_ref(), Some(&brick), "more are for it");

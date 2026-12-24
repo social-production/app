@@ -96,11 +96,7 @@ mod tests {
 
     #[test]
     fn yes_to_no_and_back_ends_on_the_last() {
-        let rows = [
-            (1, 12, None, 5),
-            (1, 11, Some(12), 6),
-            (1, 10, Some(11), 7),
-        ];
+        let rows = [(1, 12, None, 5), (1, 11, Some(12), 6), (1, 10, Some(11), 7)];
         assert_eq!(count(&rows, None), [10], "whatever their hashes are");
     }
 

@@ -20,7 +20,7 @@ const TO_OUTCOMES: u8 = 5;
 /// `project_integrity` comes second in `dna.yaml`.
 const ZOME: u8 = 1;
 
-#[derive(Serialize, Debug, SerializedBytes)]
+#[derive(Serialize, Debug)]
 struct Vote {
     proposal: ActionHash,
     membership: Option<ActionHash>,
@@ -30,7 +30,7 @@ struct Vote {
     pass: Option<ActionHash>,
 }
 
-#[derive(Serialize, Debug, SerializedBytes)]
+#[derive(Serialize, Debug)]
 struct Outcome {
     proposal: ActionHash,
     votes: Vec<ActionHash>,
@@ -62,8 +62,9 @@ impl<'n> Forger<'n> {
         }
     }
 
-    async fn write(&self, kind: u8, entry: SerializedBytes) -> ActionHash {
-        let entry = Entry::app(entry).expect("entry");
+    async fn write<T: Serialize + std::fmt::Debug>(&self, kind: u8, entry: T) -> ActionHash {
+        let bytes = ExternIO::encode(entry).expect("encode").into_vec();
+        let entry = Entry::app(UnsafeBytes::from(bytes).into()).expect("entry");
         let at = EntryDefLocation::app(ZOME, kind);
         self.host
             .commit_entry(entry, at, EntryVisibility::Public)
@@ -92,10 +93,15 @@ impl<'n> Forger<'n> {
             change,
             pass: None,
         };
-        self.write(VOTE, vote.try_into().expect("encode")).await
+        self.write(VOTE, vote).await
     }
 
-    async fn close(&self, proposal: &ActionHash, votes: Vec<ActionHash>, passed: bool) -> ActionHash {
+    async fn close(
+        &self,
+        proposal: &ActionHash,
+        votes: Vec<ActionHash>,
+        passed: bool,
+    ) -> ActionHash {
         let outcome = Outcome {
             proposal: proposal.clone(),
             votes,
@@ -103,18 +109,20 @@ impl<'n> Forger<'n> {
             challenges: Vec::new(),
             pass: None,
         };
-        let hash = self
-            .write(OUTCOME, outcome.try_into().expect("encode"))
-            .await;
+        let hash = self.write(OUTCOME, outcome).await;
         self.link(proposal, &hash, TO_OUTCOMES).await;
         self.out().await;
         hash
     }
 
-    /// Whether this node has taken the record at `hash` as valid, or gets it from one that has.
-    async fn sees(&self, hash: &ActionHash) -> bool {
-        let found = self.host.get(hash.clone().into(), GetOptions::default());
-        found.await.into_iter().flatten().next().is_some()
+    /// What this node's validators make of the record at `hash`.
+    async fn finds(&self, hash: &ActionHash) -> Option<ValidationStatus> {
+        let hash = hash.clone().into();
+        let found = self.host.get_details(hash, GetOptions::local()).await;
+        match found.into_iter().flatten().next() {
+            Some(Details::Record(record)) => Some(record.validation_status),
+            _ => None,
+        }
     }
 
     /// Get what was written sent out and checked: writing past the conductor starts neither.
@@ -144,7 +152,7 @@ async fn an_outcome_on_votes_that_were_changed_decides_nothing() {
     // The votes are real and give this result, so validators take it. Readers don't.
     let outcome = forger.close(&id, vec![zero, one, two], true).await;
     let judge = Forger::new(&net, 0).await;
-    assert!(judge.sees(&outcome).await, "validators take it");
+    assert_eq!(judge.finds(&outcome).await, Some(ValidationStatus::Valid));
     let end = agreed(&net, &ALL, &id, |s| s.neutral == 1).await;
     assert_eq!(end.is(), (2, 0, "Open"));
 
@@ -171,18 +179,22 @@ async fn a_changed_vote_names_your_own_vote_and_changes_run_out() {
     one.link(&id, &good, TO_VOTES).await;
     one.out().await;
     agreed(&net, &ALL, &id, |s| s.is() == (2, 0, "Open")).await;
-    assert!(judge.sees(&good).await, "as the app writes it");
+    let taken = Some(ValidationStatus::Valid);
+    assert_eq!(judge.finds(&good).await, taken, "as the app writes it");
     let skipped = one.cast(&id, "No", Some(&good), 3).await;
     let two = Forger::new(&net, 2).await;
     let stolen = two.cast(&id, "No", Some(&good), 2).await;
-    for forger in [&one, &two] {
+    for (forger, vote) in [(&one, &skipped), (&two, &stolen)] {
+        forger.link(&id, vote, TO_VOTES).await;
         let _: () = net
             .call(forger.i, "project", "set_signal", Some("Demand"))
             .await;
     }
     tokio::time::sleep(std::time::Duration::from_secs(15)).await;
-    assert!(!judge.sees(&skipped).await, "changes are counted one by one");
-    assert!(!judge.sees(&stolen).await, "it replaced somebody else's");
+    let (skipped, stolen) = (judge.finds(&skipped).await, judge.finds(&stolen).await);
+    eprintln!("one change left out: {skipped:?}; somebody else's vote replaced: {stolen:?}");
+    assert_ne!(skipped, taken, "changes are counted one by one");
+    assert_ne!(stolen, taken, "it replaced somebody else's");
     assert_eq!(seen(&net, 0, &id).await.is(), (2, 0, "Open"));
     net.shut_down().await;
 }
@@ -199,10 +211,11 @@ async fn a_vote_kept_back_until_the_decision_is_made_does_not_undo_it() {
     let hidden = forger.cast(&id, "Neutral", Some(&first), 1).await;
     net.settle().await;
     vote(&net, 1, &id, "Yes").await;
-    let passed = agreed(&net, &ALL, &id, |s| s.is() == (2, 1, "Passed")).await;
+    // Everybody but the forger, whose own app knows what it wrote.
+    let passed = agreed(&net, &[0, 1], &id, |s| s.is() == (2, 1, "Passed")).await;
     forger.link(&id, &hidden, TO_VOTES).await;
     forger.out().await;
-    for i in ALL {
+    for i in [0, 1] {
         assert_eq!(seen(&net, i, &id).await, passed, "agent {i}");
     }
     net.shut_down().await;

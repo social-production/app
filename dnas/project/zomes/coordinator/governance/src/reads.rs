@@ -1,6 +1,8 @@
 //! Reading proposals, votes, outcomes and values off the DHT, plus the caller's own fresh writes.
 
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
+use std::rc::Rc;
 
 use acting::query;
 use hdk::prelude::*;
@@ -127,19 +129,36 @@ pub fn votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
     Ok(out)
 }
 
-/// The caller's own votes on `proposal` from their own chains: the network may not show one just
-/// cast.
+thread_local! {
+    /// The caller's own records of each type, read once per zome call.
+    static OWN: RefCell<BTreeMap<u8, Rc<Vec<Record>>>> = const { RefCell::new(BTreeMap::new()) };
+}
+
+/// Everything of `kind` the caller wrote, on any of their devices: the network may not show it yet.
+fn own(kind: UnitEntryTypes) -> ExternResult<Rc<Vec<Record>>> {
+    let place = kind as u8;
+    if let Some(known) = OWN.with(|o| o.borrow().get(&place).cloned()) {
+        return Ok(known);
+    }
+    let filter = ChainQueryFilter::new()
+        .entry_type(EntryType::App(kind.try_into()?))
+        .include_entries(true);
+    let found = Rc::new(query(filter)?);
+    OWN.with(|o| o.borrow_mut().insert(place, found.clone()));
+    Ok(found)
+}
+
+/// The caller just wrote something this call reads again.
+pub fn wrote() {
+    OWN.with(|o| o.borrow_mut().clear());
+}
+
+/// The caller's own votes on `proposal`.
 pub fn my_votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
-    let votes = EntryType::App(UnitEntryTypes::Vote.try_into()?);
-    let mine = query(
-        ChainQueryFilter::new()
-            .entry_type(votes)
-            .include_entries(true),
-    )?;
     let mut out = Vec::new();
-    for record in mine {
+    for record in own(UnitEntryTypes::Vote)?.iter() {
         let hash = record.action_address().clone();
-        out.extend(read_as::<Vote>(hash, &record)?.filter(|v| &v.entry.proposal == proposal));
+        out.extend(read_as::<Vote>(hash, record)?.filter(|v| &v.entry.proposal == proposal));
     }
     Ok(out)
 }
@@ -191,11 +210,7 @@ pub fn linked<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
         .into_iter()
         .map(|(_, h)| h)
         .collect();
-    let mine = query(
-        ChainQueryFilter::new()
-            .entry_type(EntryType::App(entry_type.try_into()?))
-            .include_entries(true),
-    )?;
+    let mine = own(entry_type)?;
     hashes.extend(mine.iter().map(|r| r.action_address().clone()));
     hashes.sort();
     hashes.dedup();

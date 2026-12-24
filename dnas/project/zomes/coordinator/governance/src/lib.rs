@@ -94,7 +94,7 @@ pub fn rate(call: In<RateInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn close_proposal(call: In<ActionHash>) -> ExternResult<Option<ActionHash>> {
     let proposal = enter(call)?;
-    let out = vote_write::close(&proposal, Vec::new())?;
+    let out = vote_write::close(&proposal)?;
     touch()?;
     Ok(out)
 }

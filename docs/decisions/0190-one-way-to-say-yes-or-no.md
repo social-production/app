@@ -1,8 +1,8 @@
 # 0190. One way to say yes or no, and five seconds to undo a final vote
 
 Status: accepted (owner, 24 Dec 2026, option A). UI only, no reset. Plan:
-[`YES_NO_BUTTONS.md`](../plans/YES_NO_BUTTONS.md), drawings `docs/mockups/yes-no.html`. Votes stay final
-in the network ([0033](0033-project-governance-checks.md)).
+[`YES_NO_BUTTONS.md`](../plans/YES_NO_BUTTONS.md), drawings `docs/mockups/yes-no.html`. Votes stayed final
+in the network until [0191](0191-change-your-vote.md), which keeps the five seconds.
 
 ## Context
 The same question looked different on every screen: square red and green blocks, capsules, chips and

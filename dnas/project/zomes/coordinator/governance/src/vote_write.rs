@@ -8,7 +8,7 @@ use sp_governance::Verdict;
 
 use crate::calls;
 use crate::count::count;
-use crate::reads::{self, Found};
+use crate::reads;
 use crate::roll::Roll;
 use crate::write::{guest, NOT_FULL};
 
@@ -27,9 +27,7 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
     if count.decided.is_some() {
         return Err(guest("This vote has closed."));
     }
-    let votes = count.votes(&proposal)?;
-    votes.add(reads::my_votes(&proposal)?);
-    let before = votes.of(&me);
+    let before = count.votes(&proposal)?.of(&me);
     if let Some(same) = before.filter(|v| v.entry.choice == choice) {
         return Ok(same.hash.clone());
     }
@@ -50,7 +48,8 @@ pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash
         LinkTypes::ProposalToVotes,
         (),
     )?;
-    close(&proposal, reads::my_votes(&proposal)?)?;
+    reads::wrote();
+    close(&proposal)?;
     Ok(hash)
 }
 
@@ -91,12 +90,9 @@ pub(crate) fn decide_now(proposal: &ActionHash) -> ExternResult<ActionHash> {
 }
 
 /// Write the Outcome once the result is settled; returns the deciding one when it exists.
-/// `mine` are the caller's votes, which the network may not show yet. The Outcome cites everyone's
-/// latest vote, and the counted challenges, so integrity counts the same population (ADR 0040).
-pub fn close(
-    proposal_hash: &ActionHash,
-    mine: Vec<Found<Vote>>,
-) -> ExternResult<Option<ActionHash>> {
+/// The Outcome cites everyone's latest vote, and the counted challenges, so integrity counts the
+/// same population (ADR 0040).
+pub fn close(proposal_hash: &ActionHash) -> ExternResult<Option<ActionHash>> {
     let Some(proposal) = reads::proposal(proposal_hash)? else {
         return Ok(None);
     };
@@ -104,8 +100,7 @@ pub fn close(
     if let Some(decided) = &count.decided {
         return Ok(Some(decided.hash.clone()));
     }
-    let mut ballots = std::mem::take(count.votes(proposal_hash)?);
-    ballots.add(mine);
+    let ballots = std::mem::take(count.votes(proposal_hash)?);
     // Integrity refuses an Outcome from before a vote it cites, so one written on a clock that is
     // ahead has to wait: it must not stop everyone else's.
     let votes = ballots.at(Some(sys_time()?));

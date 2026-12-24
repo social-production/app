@@ -84,15 +84,17 @@ async fn decide(w: &World, space: &ActionHash) {
     let edit =
         v!({ "Edit": v!({ "title": "Community garden", "description": NONE, "location": NONE }) });
     agree(w, space, edit).await;
-    // One that stays open, with votes both ways.
+    // One that stays open, with votes both ways and one of them changed (ADR 0191).
     let news = v!({ "Update": v!({ "body": "The beds are dug." }) });
     let news: ActionHash = w
         .on("bob", "project", governance("propose"), within(space, news))
         .await;
-    let no = v!({ "proposal": &news, "choice": "No" });
-    let _: ActionHash = w
-        .on("cara", "project", governance("vote"), within(space, no))
-        .await;
+    for choice in ["No", "Yes", "No"] {
+        let vote = v!({ "proposal": &news, "choice": choice });
+        let _: ActionHash = w
+            .on("cara", "project", governance("vote"), within(space, vote))
+            .await;
+    }
     let value: ActionHash = w
         .on(
             "ann",
