@@ -24,7 +24,7 @@ impl Node {
     pub async fn past_grace(&self, happ: &Path) -> anyhow::Result<Vec<AgentPubKey>> {
         let hosted = self.hosted_agents().await?;
         let now = Timestamp::now().as_micros();
-        let closed = self.closed_accounts(happ, hosted).await?;
+        let closed = Box::pin(self.closed_accounts(happ, hosted)).await?;
         Ok(closed
             .into_iter()
             .filter(|(_, since)| now - since.as_micros() > GRACE_US)
