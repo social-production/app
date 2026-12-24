@@ -29,7 +29,7 @@ object Calls {
     /** The latest call: `id`, `chat`, `name`, `state`, `at`. Null once it is old. */
     private fun latest(ctx: Context): JSONObject? {
         val call = runCatching { JSONObject(prefs(ctx).getString("call", "") ?: "") }.getOrNull()
-        val age = System.currentTimeMillis() - (call?.optLong("at") ?: 0)
+        val age = System.currentTimeMillis() - (call?.optLong("at") ?: 0L)
         return call?.takeIf { age in 0..STALE_MS }
     }
 

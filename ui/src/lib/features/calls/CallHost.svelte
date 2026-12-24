@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import CallControls from '#lib/components/calls/CallControls.svelte';
+  import { dropBootSplash } from '#lib/components/loading/dropBootSplash.ts';
   import { callStatusLine, formatElapsed } from '#lib/domain/calls.ts';
   import { canSelectAudioOutput } from '#lib/services/callMedia.ts';
   import { startCallTone, type CallTone } from '#lib/services/callTones.ts';
@@ -41,6 +42,11 @@
   $effect(() => {
     const ringing = view.phase === 'ringing' && !view.connecting;
     tellPhone(ringing ? view.callId : null, live);
+  });
+  // The opening screen covers the app until it is connected, which takes a closed phone most of
+  // the ring; the call can be answered before that.
+  $effect(() => {
+    if (visible) dropBootSplash();
   });
   // Over a locked phone only the call shows; the rest of the app waits for the unlock.
   $effect(() => {
