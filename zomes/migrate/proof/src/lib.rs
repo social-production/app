@@ -4,16 +4,18 @@
 //! When a person's records move into a new network, each one is written right after a
 //! `MigratedFrom` entry (health zome) holding the old signed action and the old entry. A
 //! validator that applies a time rule asks [`time`] for the moment to judge a record at: the
-//! original action's time if the record's previous action is such a proof, signed by the same
-//! person, of the same kind of action, whose content is this record's with only hashes
-//! swapped; otherwise the record's own time. A proof that doesn't fit is simply ignored, so it
-//! can never make a record invalid, only judged at its own time.
+//! original action's time after such a proof, otherwise the record's own.
 //!
 //! A proof may be signed by someone else than the record's writer: a *carried copy* (ADR 0146),
 //! written by a node that brings another person's record across. [`origin`] then gives that
 //! person as the author to judge the record as, with the original time.
+//!
+//! The health zome checks each proof when it is written ([`sound`]), and every zome refuses a
+//! record that isn't what the proof before it says ([`refused`]). So [`origin`] compares nothing,
+//! and reading a moved record costs what reading any other does (ADR 0188).
 
 use hdi::prelude::*;
+use holochain_serialized_bytes::decode;
 
 /// Marks a `MigratedFrom` entry, so no other entry is mistaken for one.
 pub const MAGIC: &str = "sp-migrated/1";
@@ -26,6 +28,29 @@ pub struct MigratedFrom {
     pub action: Action,
     pub signature: Signature,
     pub entry: Option<Vec<u8>>,
+    /// The start of the chain the old action is on, when it was written by a device with a pass
+    /// (ADR 0175): who that device acts for.
+    #[serde(default)]
+    pub start: Option<Start>,
+}
+
+/// The signed beginning of a device's chain (its `AgentValidationPkg`), which holds its pass.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct Start {
+    pub action: Action,
+    pub signature: Signature,
+}
+
+impl MigratedFrom {
+    /// Whose record it is: the person its device acted for, else the key itself.
+    #[must_use]
+    pub fn person(&self) -> AgentPubKey {
+        let device = self.action.author();
+        self.start
+            .as_ref()
+            .and_then(|start| pass_proof::person_in(&start.action, device))
+            .unwrap_or_else(|| device.clone())
+    }
 }
 
 /// What kind of action a record is, which its proof must match.
@@ -104,7 +129,7 @@ pub struct Origin {
     pub carried: bool,
 }
 
-/// The original's author and time if the record carries a fitting proof, else its own.
+/// The original's author and time if the record carries a proof, else its own.
 pub fn origin(header: &Header<'_>, content: &Content<'_>) -> ExternResult<Origin> {
     origin_by(header, content, MUST)
 }
@@ -184,15 +209,15 @@ pub fn origin_by(
         return Ok(own);
     };
     let acting = match (find.before)(prev)? {
-        Some(Before::Migrated(proof)) if fits(&proof, header, content)? => {
+        Some(Before::Migrated(proof)) => {
             return Ok(Origin {
-                author: proof.action.author().clone(),
+                author: proof.person(),
                 time: proof.action.timestamp(),
                 carried: proof.action.author() != header.author,
             });
         }
         Some(Before::Acting(pass)) => Some(pass),
-        _ => None,
+        None => None,
     };
     Ok(Origin {
         author: person(header, content, acting, find)?,
@@ -210,42 +235,41 @@ pub fn author(header: &Header<'_>, content: &Content<'_>) -> ExternResult<AgentP
     Ok(origin(header, content)?.author)
 }
 
-/// The `MigratedFrom` in `record`, if that's what it is.
+/// The `MigratedFrom` in `record`, if that's what it is: the health zome's own entry, which it has
+/// checked. The same bytes in another zome's entry prove nothing.
 #[must_use]
 pub fn proof_in(record: &Record) -> Option<MigratedFrom> {
-    if !matches!(record.action().data, ActionData::Create(_)) {
-        return None;
-    }
-    let Some(Entry::App(bytes)) = record.entry().as_option() else {
-        return None;
-    };
-    let Ok(proof) = decode::<_, MigratedFrom>(bytes.bytes()) else {
-        return None;
-    };
+    let proof: MigratedFrom = decode(entry_of_health(record, ENTRY_INDEX)?).ok()?;
     (proof.magic == MAGIC).then_some(proof)
 }
 
-fn fits(proof: &MigratedFrom, header: &Header<'_>, content: &Content<'_>) -> ExternResult<bool> {
-    let old = &proof.action;
-    if Kind::of(old) != Some(header.kind) || old.timestamp() > header.timestamp {
-        return Ok(false);
-    }
-    let same = match (content, &old.data, &proof.entry) {
-        (Content::Entry(new), _, Some(was)) => sp_migrate::same_but_hashes(was, new),
-        (Content::Tag(new), ActionData::CreateLink(link), _) => {
-            sp_migrate::same_but_hashes(&link.tag.0, new)
-        }
-        (Content::Nothing, _, None) => true,
-        _ => false,
+/// The bytes of `record`'s entry when it creates the health zome's entry type `index`. That zome
+/// comes first in every DNA (`dna.yaml`; `health` checks the numbers).
+fn entry_of_health(record: &Record, index: u8) -> Option<&Vec<u8>> {
+    let ActionData::Create(create) = &record.action().data else {
+        return None;
     };
-    Ok(same && sound(proof)?)
+    let EntryType::App(def) = &create.entry_type else {
+        return None;
+    };
+    if (def.zome_index.0, def.entry_index.0) != (0, index) {
+        return None;
+    }
+    match record.entry().as_option() {
+        Some(Entry::App(bytes)) => Some(bytes.bytes()),
+        _ => None,
+    }
 }
 
 /// `MigratedFrom` is the health zome's second entry type.
 pub const ENTRY_INDEX: u8 = 1;
+/// Its fourth.
+pub const MOVES_INDEX: u8 = 3;
 
 mod chain;
 mod held;
+mod moves;
+mod refuse;
 mod sound;
 pub use chain::{
     action_author, action_origin, action_origin_by, action_time, activity_times, author_of,
@@ -255,4 +279,6 @@ pub use held::{
     app_origin, entry_origin, entry_time, link_origin, link_time, record_author, record_origin,
     record_origin_by, record_time, removal_origin,
 };
-pub use sound::sound;
+pub use moves::{moved_copy, moves_in, Find, Moves, Stop, MOVES_MAGIC};
+pub use refuse::refused;
+pub use sound::{begins_here, sound};

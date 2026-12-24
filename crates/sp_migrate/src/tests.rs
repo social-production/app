@@ -1,9 +1,8 @@
-use super::{references, HashMapping, Kind, HASH_LEN};
+use super::{location, swaps, HashMapping, Kind};
 
 fn hash(prefix: [u8; 3], fill: u8) -> Vec<u8> {
-    let mut h = prefix.to_vec();
-    h.extend(std::iter::repeat_n(fill, HASH_LEN - 3));
-    h
+    let core = [fill; 32];
+    [&prefix[..], &core, &location(&core)].concat()
 }
 
 const ACTION: [u8; 3] = [0x84, 0x29, 0x24];
@@ -28,7 +27,8 @@ fn kinds_come_from_the_prefix() {
     assert_eq!(Kind::of(&hash(AGENT, 1)), Some(Kind::Agent));
     assert_eq!(Kind::of(b"plain text"), None);
     assert!(!Kind::Agent.changes());
-    assert!(Kind::Dna.changes());
+    assert!(!Kind::Entry.changes());
+    assert!(Kind::Action.changes());
 }
 
 #[test]
@@ -51,19 +51,17 @@ fn unknown_actions_wait_once_each() {
     let swapped = map.swap(&entry(&b, &me, &b));
     assert_eq!(swapped.waiting, vec![b.clone()]);
     assert_eq!(swapped.bytes, entry(&b, &me, &b));
-    assert_eq!(references(&entry(&a, &me, &b)), vec![a, b]);
 }
 
 #[test]
-fn unknown_entry_hashes_stay_and_known_ones_swap() {
-    // A link anchor's path hash is the same on both networks; a changed entry's is mapped.
-    let (anchor, old, new) = (hash(ENTRY, 1), hash(ENTRY, 2), hash(ENTRY, 3));
-    let me = hash(AGENT, 9);
-    let mut map = HashMapping::new();
-    map.insert(&old, &new);
-    let swapped = map.swap(&entry(&anchor, &me, &old));
-    assert!(swapped.waiting.is_empty());
-    assert_eq!(swapped.bytes, entry(&anchor, &me, &new));
+fn a_hash_like_start_is_not_a_hash() {
+    // A photo's bytes: a hash's prefix and anything after it.
+    let mut photo = vec![7; 100];
+    photo[20..23].copy_from_slice(&ACTION);
+    assert!(HashMapping::new().swap(&photo).waiting.is_empty());
+    let mut other = photo.clone();
+    other[40] = 8;
+    assert_eq!(swaps(&photo, &other), None, "its bytes must stay as they are");
 }
 
 #[test]
@@ -98,24 +96,21 @@ fn short_or_plain_bytes_pass_through() {
 
 #[test]
 fn same_but_hashes_allows_only_swapped_hashes() {
-    let old_action = [&[0x84, 0x29, 0x24][..], &[1; 36]].concat();
-    let new_action = [&[0x84, 0x29, 0x24][..], &[2; 36]].concat();
-    let agent = [&[0x84, 0x20, 0x24][..], &[3; 36]].concat();
-    let other_agent = [&[0x84, 0x20, 0x24][..], &[4; 36]].concat();
-    let old = [&b"vote:"[..], &old_action, &agent, b"yes"].concat();
-    let swapped = [&b"vote:"[..], &new_action, &agent, b"yes"].concat();
-    assert!(super::same_but_hashes(&old, &old));
-    assert!(super::same_but_hashes(&old, &swapped));
-    let changed_text = [&b"vote:"[..], &new_action, &agent, b"no!"].concat();
-    assert!(!super::same_but_hashes(&old, &changed_text));
-    let other_person = [&b"vote:"[..], &new_action, &other_agent, b"yes"].concat();
-    assert!(
-        !super::same_but_hashes(&old, &other_person),
-        "agent keys never change"
-    );
-    let kind_changed = [&b"vote:"[..], &agent, &agent, b"yes"].concat();
-    assert!(!super::same_but_hashes(&old, &kind_changed));
-    assert!(!super::same_but_hashes(&old, &old[1..]));
+    let (old_action, new_action) = (hash(ACTION, 1), hash(ACTION, 2));
+    let (agent, other_agent) = (hash(AGENT, 3), hash(AGENT, 4));
+    let vote = |on: &[u8], by: &[u8], what: &[u8]| [&b"vote:"[..], on, by, what].concat();
+    let old = vote(&old_action, &agent, b"yes");
+    assert_eq!(swaps(&old, &old), Some(vec![]));
+    let swapped = swaps(&old, &vote(&new_action, &agent, b"yes")).expect("only a hash");
+    assert_eq!(swapped.len(), 1);
+    assert_eq!((&swapped[0].old, &swapped[0].new), (&old_action, &new_action));
+    let same = |new: &[u8]| super::same_but_hashes(&old, new);
+    assert!(!same(&vote(&new_action, &agent, b"no!")), "changed text");
+    assert!(!same(&vote(&new_action, &other_agent, b"yes")), "agents");
+    assert!(!same(&vote(&agent, &agent, b"yes")), "another kind");
+    assert!(!same(&old[1..]));
+    let photo = |n| [&b"photo:"[..], &hash(ENTRY, n)].concat();
+    assert!(!super::same_but_hashes(&photo(1), &photo(2)), "content");
 }
 
 /// A listing-like entry naming a space in its network seed: `<agent>.space.<action hash>`.
@@ -150,14 +145,15 @@ fn hashes_written_as_text_are_swapped_and_waited_for() {
     let before = seed_entry(&agent, &old);
     let waiting = HashMapping::new().swap(&before);
     assert_eq!(
-        waiting.waiting,
+        waiting.waiting_text,
         vec![old.clone()],
         "the space must move first"
     );
+    assert!(waiting.waiting.is_empty());
     let mut map = HashMapping::new();
     map.insert(&old, &new);
     let after = map.swap(&before);
-    assert!(after.waiting.is_empty());
+    assert!(after.waiting_text.is_empty());
     assert_eq!(after.bytes, seed_entry(&agent, &new));
     assert!(super::same_but_hashes(&before, &after.bytes));
     // The agent in the seed must stay: swapping it is not "only hashes".

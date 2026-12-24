@@ -126,6 +126,16 @@ pub enum EntryTypes {
 
 pass_proof::cites!(EntryTypes: Charter, Proposal, Vote, Outcome, Rating, Challenge, Value, Importance, Activity, RoleSuggestion, SuggestionDecline, ActivityRating, ActivityCompletion, Organizer, AvailabilityRule, Invite, Asset, Fund, Donation, Receipt, HandOver);
 
+/// These may name records of other networks (`migrate_proof::refused`): directory listings and
+/// holding bodies, another project's half of a link or a loan, the chat message a booking is for.
+const ELSEWHERE: &[u8] = &[
+    UnitEntryTypes::Charter as u8,
+    UnitEntryTypes::Proposal as u8,
+    UnitEntryTypes::Activity as u8,
+    UnitEntryTypes::Asset as u8,
+    UnitEntryTypes::Fund as u8,
+];
+
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
 pub enum LinkTypes {
@@ -201,6 +211,9 @@ pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateC
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, ELSEWHERE)? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {

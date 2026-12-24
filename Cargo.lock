@@ -9424,6 +9424,9 @@ version = "0.0.1"
 [[package]]
 name = "sp_migrate"
 version = "0.0.1"
+dependencies = [
+ "blake2b_simd",
+]
 
 [[package]]
 name = "sp_moderation"

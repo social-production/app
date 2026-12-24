@@ -4,7 +4,7 @@
 //! migrated record's proof of its original (`MigratedFrom`, ADR 0131), since every DNA has it.
 
 use hdi::prelude::*;
-pub use migrate_proof::MigratedFrom;
+pub use migrate_proof::{MigratedFrom, Moves};
 use pass_proof::KEEP_MAX;
 pub use pass_proof::{Acting, Letterbox, Removal};
 use sp_core::limits::{text_ok, NOTE_MAX};
@@ -14,6 +14,25 @@ use sp_core::limits::{text_ok, NOTE_MAX};
 pub struct Heartbeat {
     pub note: String,
 }
+
+/// Records of a person's that others moved to this network before they came back (ADR 0188). They
+/// are on whoever carried them's chain, so the person's own devices find them through this.
+#[hdk_entry_helper]
+#[derive(Clone, PartialEq, Eq)]
+pub struct Carried {
+    pub records: Vec<CarriedRecord>,
+}
+
+/// Enough to know whether a question about someone's own chain is about this one.
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Eq)]
+pub struct CarriedRecord {
+    pub hash: ActionHash,
+    pub kind: ActionType,
+    pub entry_type: Option<EntryType>,
+}
+
+/// Most records one `Carried` lists.
+pub const CARRIED_MAX: usize = 500;
 
 // A proof is a whole old record; entries are built once per validation, so the size is fine.
 #[allow(clippy::large_enum_variant)]
@@ -25,6 +44,8 @@ pub enum EntryTypes {
     Heartbeat(Heartbeat),
     MigratedFrom(MigratedFrom),
     Acting(Acting),
+    Moves(Moves),
+    Carried(Carried),
 }
 
 #[derive(Serialize, Deserialize)]
@@ -40,15 +61,21 @@ pub enum LinkTypes {
     Notes,
     /// A person -> a device they removed; the tag is a `Removal` (ADR 0175).
     Removals,
+    /// A person -> a list of their records others carried here (`Carried`, ADR 0188).
+    Carried,
 }
 
 #[hdk_extern]
 pub fn genesis_self_check(data: GenesisSelfCheckData) -> ExternResult<ValidateCallbackResult> {
-    pass_proof::check_joining(&data.agent_key, data.membrane_proof.as_ref())
+    let seed = dna_info()?.modifiers.network_seed;
+    pass_proof::check_joining(&data.agent_key, data.membrane_proof.as_ref(), &seed)
 }
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, &[])? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, .. })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, .. }) => {
@@ -90,6 +117,21 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             link_type: LinkTypes::Notes,
             action,
         }) => validate_note(&action),
+        FlatOp::Link(OpLink::CreateLink {
+            link_type: LinkTypes::Carried,
+            action,
+        })
+        | FlatOp::CreateRecord(OpRecord::CreateLink {
+            link_type: LinkTypes::Carried,
+            action,
+        }) => {
+            let person = action.base_address.clone().into_agent_pub_key();
+            if person == Some(migrate_proof::link_origin(&action)?.author) {
+                Ok(ValidateCallbackResult::Valid)
+            } else {
+                invalid("people list only what is their own")
+            }
+        }
         FlatOp::Link(OpLink::DeleteLink {
             link_type: LinkTypes::Notes,
             action,
@@ -106,7 +148,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::AgentActivity(OpActivity::AgentValidationPkg {
             membrane_proof,
             action,
-        }) => pass_proof::check_joining(action.author(), membrane_proof.as_ref()),
+        }) => {
+            let seed = dna_info()?.modifiers.network_seed;
+            pass_proof::check_joining(action.author(), membrane_proof.as_ref(), &seed)
+        }
         _ => Ok(ValidateCallbackResult::Valid),
     }
 }
@@ -152,7 +197,9 @@ fn validate_letterbox(
     }
 }
 
-/// A removal is the person's, by their signature, whichever device writes it down.
+/// A removal is the person's, by their signature, and one of their own devices writes it down: how
+/// far the removed device still counts isn't in what they signed, and a stranger could copy the rest
+/// to make everything that device ever wrote disappear.
 fn validate_removal(action: &TypedAction<CreateLinkData>) -> ExternResult<ValidateCallbackResult> {
     let person = action.base_address.clone().into_agent_pub_key();
     let device = action.target_address.clone().into_agent_pub_key();
@@ -164,13 +211,11 @@ fn validate_removal(action: &TypedAction<CreateLinkData>) -> ExternResult<Valida
         return invalid("a removal keeps at most 12 other devices");
     }
     let data = pass_proof::removal_bytes(&person, &device, removal.at, &removal.keep);
+    if migrate_proof::link_origin(action)?.author != person {
+        return invalid("a removal is written down by the person's own device");
+    }
     if !verify_signature_raw(person, removal.signature, data)? {
         return invalid("a removal is signed with the person's words");
-    }
-    if let Some(last) = removal.last {
-        if must_get_action(last)?.action().author() != &device {
-            return invalid("the last action that counts is the removed device's own");
-        }
     }
     Ok(ValidateCallbackResult::Valid)
 }
@@ -201,6 +246,16 @@ fn validate_create(entry: &EntryTypes) -> ExternResult<ValidateCallbackResult> {
             Ok(ValidateCallbackResult::Valid)
         }
         EntryTypes::Acting(_) => invalid("not an acting record"),
+        // What it says is checked where it is used (`migrate_proof::moved_copy`).
+        EntryTypes::Moves(m) if m.magic == migrate_proof::MOVES_MAGIC => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        EntryTypes::Moves(_) => invalid("not a list of moves"),
+        // Readers check that each is the person's own.
+        EntryTypes::Carried(c) if c.records.len() <= CARRIED_MAX => {
+            Ok(ValidateCallbackResult::Valid)
+        }
+        EntryTypes::Carried(_) => invalid("a list of carried records is too long"),
         EntryTypes::Heartbeat(beat) if text_ok(&beat.note, NOTE_MAX) => {
             Ok(ValidateCallbackResult::Valid)
         }
