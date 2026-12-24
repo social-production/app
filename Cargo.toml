@@ -152,3 +152,4 @@ holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
 sysinfo = { path = "vendor/sysinfo" }
 netdev = { path = "vendor/netdev" }
 libc = { path = "vendor/libc" }
+tauri-plugin-hc = { path = "vendor/tauri-plugin-hc" }

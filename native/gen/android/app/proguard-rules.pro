@@ -28,6 +28,10 @@
 -keepclassmembers class org.socialproduction.app.UpdateBridge {
     @android.webkit.JavascriptInterface <methods>;
 }
+# The page tells ScreenEdges its theme through window.SpTheme (ADR 0179).
+-keepclassmembers class org.socialproduction.app.ScreenEdges {
+    @android.webkit.JavascriptInterface <methods>;
+}
 -keep class com.sun.jna.** { *; }
 -keep class com.goterl.lazysodium.** { *; }
 -dontwarn java.awt.**

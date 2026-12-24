@@ -179,3 +179,4 @@ One file per decision. To change a decision, write a new ADR that supersedes the
 - [0176](0176-no-reload-on-return.md) Coming back to the app keeps the page and checks quietly; new posts wait behind a button; the app opens on the last feed; UI only, no reset; accepted
 - [0177](0177-the-app-says-when-its-old.md) The desktop app and the Android download say when a newer version is out as they open; one button updates; not in the Play Store build; no reset; accepted
 - [0178](0178-seed-asks-for-new-devices-often.md) The seed asks the bootstrap server for new devices every 10 s instead of every 5 min, so a new app is answered in all its networks and sign-up no longer hangs; seed setting only, no reset; accepted
+- [0179](0179-android-app-opens-before-its-published.md) The Android app closed as soon as it was opened, because two crates set the same thing up; one is patched, and CI now opens the real APK on a virtual phone before publishing it; no reset; accepted
