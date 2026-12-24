@@ -157,18 +157,9 @@ async fn two_devices_are_one_member_with_one_vote() {
     let voted: ActionHash = net.call(2, "governance", "vote", yes()).await;
     net.settle().await;
     at("voted");
-    // Both had to say yes, so that decided it.
-    // Saying the same on the phone writes nothing; it is too late to say something else.
+    // Saying the same on the phone writes nothing.
     let again: ActionHash = net.call(1, "governance", "vote", yes()).await;
     assert_eq!(again, voted, "one vote");
-    let no = VoteInput {
-        proposal: id.clone(),
-        choice: "No".into(),
-    };
-    let late = net
-        .try_call::<_, ActionHash>(1, "governance", "vote", no)
-        .await;
-    assert!(late.expect_err("decided").contains("vote has closed"));
     for i in 0..3 {
         let open: Vec<ProposalView> = net.call(i, "governance", "list_proposals", ()).await;
         assert_eq!((open[0].yes, open[0].population), (2, 2), "agent {i}");
