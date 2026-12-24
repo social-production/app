@@ -4,7 +4,6 @@
   import HeldVoteBar from '#lib/components/governance/HeldVoteBar.svelte';
   import { explain } from '#lib/services/errors.ts';
   import { castVote } from '#lib/services/governance.ts';
-  import { connection } from '#lib/stores/connection.svelte.ts';
   import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
   /** Votes that can still be undone (ADR 0190): sends them, shows their bar, and sends what
@@ -14,8 +13,8 @@
     explain,
   });
 
-  const now = $derived(connection.current);
-  const agent = $derived(now.status === 'connected' ? now.agent : null);
+  // Before the connection too: a card must not ask again for a vote that is on its way.
+  const agent = $derived(heldVotes.agent);
   $effect(() => {
     if (agent) return untrack(() => heldVotes.resume());
   });

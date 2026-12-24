@@ -22,6 +22,7 @@ await continueSteps(ann, 3);
 await ann.getByRole('button', { name: 'Publish proposal' }).click();
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
 const url = ann.url().split('?')[0];
+log(`project: ${url}`);
 await bob.goto(url);
 await bob.getByRole('button', { name: 'Join project' }).click({ timeout: 120_000 });
 await bob.getByRole('button', { name: '2 members' }).waitFor({ timeout: 60_000 });

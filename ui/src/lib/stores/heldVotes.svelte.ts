@@ -1,3 +1,4 @@
+import { rememberedAccount } from '#lib/holo/index.ts';
 import { t } from '#lib/i18n/index.ts';
 import { UNDO_MS, VoteHold, type HeldVote, type HoldView } from '#lib/domain/voteHold.ts';
 
@@ -96,9 +97,16 @@ class HeldVotes {
     await Promise.race([way.send(vote), slow]).finally(() => stop());
   }
 
-  #key(proposal: string): string | null {
+  /** Whose votes these are. A page shows its last copy before the connection is made, so then it
+   * is whoever was signed in here. */
+  get agent(): string | null {
     const now = connection.current;
-    return now.status === 'connected' && now.agent ? `${PREFIX}${now.agent}:${proposal}` : null;
+    if (now.status === 'connected') return now.agent;
+    return now.status === 'signed-out' ? null : rememberedAccount();
+  }
+
+  #key(proposal: string): string | null {
+    return this.agent && `${PREFIX}${this.agent}:${proposal}`;
   }
 
   #keep({ project, proposal, choice }: HeldVote, going: boolean): void {
