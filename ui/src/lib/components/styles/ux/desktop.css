@@ -60,17 +60,19 @@
     justify-self: start;
   }
 
-  /* Pairs of buttons that share a phone's width. */
-  .shell .as-actions,
-  .shell .stock-flag-actions,
-  .shell .hb-row .hb-vote,
+  /* Pairs of buttons that share a phone's width. The class is doubled because some of their
+     own sheets load after this one. */
+  .shell.shell .as-actions,
+  .shell.shell .stock-flag-actions,
+  .shell.shell .hb-row .hb-vote,
   .overlay-root.overlay-root .decision-card .decision-choices {
     display: flex;
     flex-wrap: wrap;
   }
 
-  .shell .stock-flag-actions button,
-  .shell .hb-row .hb-vote button,
+  .shell.shell .as-actions .assets-cta,
+  .shell.shell .stock-flag-actions button,
+  .shell.shell .hb-row .hb-vote button,
   .overlay-root.overlay-root .decision-card .decision-choices button {
     flex: none;
     padding: 0 22px;
@@ -81,7 +83,7 @@
   }
 
   /* A project's Commons tab: each thing is its own card. */
-  .shell .assets-tab .thing-list {
+  .shell.shell .assets-tab .thing-list {
     display: grid;
     gap: 12px;
     overflow: visible;
@@ -90,7 +92,7 @@
     background: transparent;
   }
 
-  .shell .assets-tab .thing-list > li {
+  .shell.shell .assets-tab .thing-list > li {
     border: 1px solid var(--panel-border);
     border-radius: 14px;
     background: var(--panel);
