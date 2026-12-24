@@ -61,9 +61,22 @@ the person's own device can move them.
 20 of the 30 days, records are moved whatever they point at (`Unmoved`).
 
 **Removed material stays behind.** Whoever carries a network leaves out what moderators removed as child abuse
-material (`left_behind`, ADR 0184).
+material (`left_behind`, ADR 0184). Nothing waits for it. The record of who removed it moves, with the report
+it answers, so the public list stays. So do other people's replies: a moved reply or report isn't asked again
+whether what it is about exists (`Origin.moved`). Votes on the removed item stay behind with it.
+
+**Signed in while it moves.** An open page asks for permission to write in the new networks by itself, and
+`/session/resume` moves an account that isn't there yet first. An older kept network that was moved before
+isn't moved again.
+
+## Cost of reading
+The same for what people have written here: every read of `moving_tests` in one go took 16.2 and 17.9 s with
+the rules before this, 17.1 and 17.1 s with these (a debug build, two runs each). After a move, with every
+record a moved one and the old network still running beside the new, 19.6 s. No read calls another zome more
+than it did.
 
 ## What doesn't come along
+- **Something a moderator removed can't be put back** after a reset, as nobody carried it.
 - **Someone who doesn't open the app for 30 days** loses what only they could move: read marks, chat settings,
   blocks. Their public records are carried. A private chat is carried by the first member who comes back.
 - **A private chat or event none of whose members come back** within 30 days.
@@ -87,6 +100,9 @@ material (`left_behind`, ADR 0184).
   it those records can't be moved.
 - **Nothing may point at an entry that cites a pass by its *entry* hash**, as that changes.
 - `services/gateway/src/node/moving_tests` moves a neighbourhood twice. Add new kinds of records there.
+
+- **Merging this with ADR 0184:** `Takedown` goes in the directory's `ELSEWHERE.entries`, and `Takedowns` in the
+  discussion zome's `ELSEWHERE.links`. Both name records of the other network.
 
 ## Also in this reset
 The unused `DeviceLink` pairing (ADR 0024) is gone.
