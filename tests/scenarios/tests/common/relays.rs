@@ -171,3 +171,21 @@ pub async fn register(
     }
     panic!("the relay never took the registration");
 }
+
+/// `person`'s route once `cell` sees it.
+pub async fn route_seen(
+    conductor: &SweetConductor,
+    cell: &SweetCell,
+    person: &AgentPubKey,
+) -> Route {
+    for _ in 0..60 {
+        let seen: Option<Route> = conductor
+            .call(&cell.zome("relays"), "route_of", person.clone())
+            .await;
+        if let Some(route) = seen {
+            return route;
+        }
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+    panic!("the route never arrived");
+}

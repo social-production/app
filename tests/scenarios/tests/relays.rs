@@ -12,8 +12,8 @@ mod common;
 
 use common::devices::{install, proof, step};
 use common::relays::{
-    next, open_sealed, register, registration, relay_ready, DeviceKey, DropSignal, Notice,
-    RegisterAt, RegisterSignal, Route, SendInput,
+    next, open_sealed, register, registration, relay_ready, route_seen, DeviceKey, DropSignal,
+    Notice, RegisterAt, RegisterSignal, Route, SendInput,
 };
 
 #[tokio::test(flavor = "multi_thread")]
@@ -70,17 +70,7 @@ async fn a_notice_reaches_the_relays_of_whoever_it_is_for() {
     let _: ActionHash = conductors[1]
         .call(&ann.zome("relays"), "set_route", route)
         .await;
-    let mut seen = None;
-    for _ in 0..60 {
-        seen = conductors[2]
-            .call(&ben.zome("relays"), "route_of", ann.agent_pubkey().clone())
-            .await;
-        if seen.is_some() {
-            break;
-        }
-        tokio::time::sleep(Duration::from_secs(1)).await;
-    }
-    let seen: Route = seen.expect("Ben sees Ann's route");
+    let seen = route_seen(&conductors[2], ben, ann.agent_pubkey()).await;
     assert_eq!(&seen.relays, &[relay.agent_pubkey().clone()]);
 
     // Ben calls Ann: her relay gets one sealed copy for her phone, marked as a call.
@@ -172,17 +162,7 @@ async fn a_phone_with_a_pass_registers_and_calls_as_its_person() {
     let _: ActionHash = conductors[0]
         .call(&relay.zome("relays"), "set_route", route)
         .await;
-    let mut seen: Option<Route> = None;
-    for _ in 0..60 {
-        seen = conductors[1]
-            .call(&phone_cell.zome("relays"), "route_of", relay_agent.clone())
-            .await;
-        if seen.is_some() {
-            break;
-        }
-        tokio::time::sleep(Duration::from_secs(1)).await;
-    }
-    assert!(seen.is_some(), "Ann's phone sees the route");
+    route_seen(&conductors[1], &phone_cell, &relay_agent).await;
     let notice = Notice {
         kind: "call".into(),
         category: "calls".into(),
