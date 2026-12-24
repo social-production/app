@@ -1,7 +1,8 @@
 //! ADR 0037's Storage mode, for now only to decide whether this device runs the feed index
 //! (ADR 0123). The product default is "share a slice" on desktops and "light" on phones;
 //! `storage.json` in the data folder (`{"mode":"light"}`) or `SP_STORAGE` overrides it until
-//! Settings gets a Storage row. The arc stays full in every mode (ADR 0036).
+//! Settings gets a Storage row. What a device keeps of the public networks doesn't follow the mode
+//! yet: everything on computers (ADR 0036), its owner's own things on phones (ADR 0182).
 
 use std::path::Path;
 
