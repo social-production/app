@@ -142,7 +142,7 @@ pub async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
     if let Some(app) = apps.iter().find(|app| app.installed_app_id == id) {
         return Ok(Some(app.clone()));
     }
-    Box::pin(crate::migrating::carry_over(runtime, &apps))
+    Box::pin(crate::migrating::carry_over(runtime))
         .await
         .map_err(text)
 }
@@ -152,28 +152,39 @@ async fn install(
     device: AgentPubKey,
     proof: MembraneProof,
 ) -> Result<(), String> {
-    let settings = ROLES
-        .iter()
-        .map(|role| {
-            let settings = RoleSettings::Provisioned {
-                membrane_proof: Some(proof.clone()),
-                modifiers: None,
-                init_properties: None,
-            };
-            ((*role).to_string(), settings)
-        })
-        .collect();
-    let payload = InstallAppPayload {
-        source: AppBundleSource::Bytes(HAPP.to_vec().into()),
-        agent_key: Some(device),
-        installed_app_id: Some(app_id().await.map_err(text)?),
-        network_seed: None,
-        roles_settings: Some(settings),
-        ignore_genesis_failure: false,
-        restore_from_dht: false,
-    };
+    let payload = installing(app_id().await.map_err(text)?, device, Some(proof));
     Box::pin(runtime.install_app(payload)).await.map_err(text)?;
     Ok(())
+}
+
+/// The bundled hApp as app `id` for `device`; every role joins with `proof` when there is one.
+pub fn installing(
+    id: String,
+    device: AgentPubKey,
+    proof: Option<MembraneProof>,
+) -> InstallAppPayload {
+    let settings = |proof: MembraneProof| {
+        ROLES
+            .iter()
+            .map(|role| {
+                let settings = RoleSettings::Provisioned {
+                    membrane_proof: Some(proof.clone()),
+                    modifiers: None,
+                    init_properties: None,
+                };
+                ((*role).to_string(), settings)
+            })
+            .collect()
+    };
+    InstallAppPayload {
+        source: AppBundleSource::Bytes(HAPP.to_vec().into()),
+        agent_key: Some(device),
+        installed_app_id: Some(id),
+        network_seed: None,
+        roles_settings: proof.map(settings),
+        ignore_genesis_failure: false,
+        restore_from_dht: false,
+    }
 }
 
 /// The hApp's roles (`happ/happ.yaml`).

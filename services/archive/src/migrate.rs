@@ -16,9 +16,9 @@ const RESOLVE_CHUNK: usize = 100;
 const IMPORT_CHUNK: usize = 25;
 
 #[derive(Serialize, Debug)]
-struct ExportPage {
-    from: u32,
-    limit: u32,
+pub(crate) struct ExportPage {
+    pub(crate) from: u32,
+    pub(crate) limit: u32,
 }
 
 #[derive(Deserialize, Debug)]

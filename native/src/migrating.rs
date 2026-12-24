@@ -6,15 +6,16 @@
 //! one was installed. Apps from before ADR 0175 are not carried.
 
 use anyhow::anyhow;
-use archive::{carry_cell, everyone, members_only, migrate_cell, CellReport};
+use archive::{
+    carry_cell, everyone, joined_with, members_only, migrate_cell, names_old_records, CellReport,
+};
 use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
 use holochain::prelude::*;
-use holochain_types::app::{AppStatus, CreateCloneCellPayload, InstallAppPayload};
-use holochain_types::prelude::AppBundleSource;
+use holochain_types::app::{AppStatus, CreateCloneCellPayload};
 use tauri_plugin_hc::Runtime;
 
+use crate::account::installing;
 use crate::archivist::{provisioned, OnDevice};
-use crate::HAPP;
 
 const PREFIX: &str = "social-production-d-";
 /// Apps from before each device had a key of its own (ADR 0175): test data, which stays behind.
@@ -39,28 +40,45 @@ fn older<'a>(apps: &'a [AppInfo], current: &str) -> Vec<&'a AppInfo> {
     old
 }
 
-/// No app of this version yet: install it for the agent of the newest older one (no restore:
-/// a new network has no history to wait for). Apps from before ADR 0175 are removed.
-pub async fn carry_over(runtime: &Runtime, apps: &[AppInfo]) -> anyhow::Result<Option<AppInfo>> {
+/// Remove the person's apps of other versions: signing out leaves nothing to carry over.
+pub async fn remove_older(runtime: &Runtime) -> anyhow::Result<()> {
+    let apps = runtime.list_apps().await?;
+    for app in older(&apps, &app_id().await?) {
+        runtime.uninstall_app(app.installed_app_id.clone()).await?;
+    }
+    Ok(())
+}
+
+/// No app of this version yet: install it for the device key of the newest older one, with the
+/// pass it has there, or the device would be a person of its own (ADR 0175). No restore: a new
+/// network has no history to wait for. Apps from before ADR 0175 are removed.
+pub async fn carry_over(runtime: &Runtime) -> anyhow::Result<Option<AppInfo>> {
+    // Reading the pass may take a while, and the page asks again on a reload.
+    static ONE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+    let _one = ONE.lock().await;
     let id = app_id().await?;
+    let apps = runtime.list_apps().await?;
+    if let Some(app) = apps.iter().find(|a| a.installed_app_id == id) {
+        return Ok(Some(app.clone()));
+    }
     let legacy = |app: &&AppInfo| {
         app.installed_app_id.starts_with(LEGACY) && !app.installed_app_id.starts_with(PREFIX)
     };
     for app in apps.iter().filter(legacy) {
         runtime.uninstall_app(app.installed_app_id.clone()).await?;
     }
-    let Some(from) = older(apps, &id).into_iter().next() else {
+    let Some(from) = older(&apps, &id).into_iter().next() else {
         return Ok(None);
     };
-    let payload = InstallAppPayload {
-        source: AppBundleSource::Bytes(HAPP.to_vec().into()),
-        agent_key: Some(from.agent_pub_key.clone()),
-        installed_app_id: Some(id.clone()),
-        network_seed: None,
-        roles_settings: None,
-        ignore_genesis_failure: false,
-        restore_from_dht: false,
-    };
+    if !matches!(from.status, AppStatus::Enabled) {
+        runtime.enable_app(from.installed_app_id.clone()).await?;
+    }
+    let pass = Box::pin(joined_with(
+        &on_device(runtime, from),
+        &provisioned(from, "directory")?,
+    ))
+    .await?;
+    let payload = installing(id.clone(), from.agent_pub_key.clone(), pass);
     Box::pin(runtime.install_app(payload)).await?;
     let app = runtime.enable_app(id.clone()).await?;
     log::info!("account carried over to {id}");
@@ -95,7 +113,12 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
                 // A project's listing waits for the project, which moves in another network.
                 tokio::time::sleep(std::time::Duration::from_secs(15)).await;
             }
-            report = Box::pin(move_app(runtime, old, current.clone(), members_only, &[])).await?;
+            // As it is now: with the clones the round before made.
+            let apps = runtime.list_apps().await?;
+            let Some(new) = apps.into_iter().find(|a| a.installed_app_id == id) else {
+                return Ok(());
+            };
+            report = Box::pin(move_app(runtime, old, new, members_only, &[])).await?;
             if report.waiting == 0 {
                 break;
             }
@@ -128,11 +151,7 @@ pub async fn carry_public(runtime: Runtime, current: AppInfo) {
                 runtime.uninstall_app(id.clone()).await?;
                 continue;
             }
-            let from = OnDevice {
-                runtime: runtime.clone(),
-                app_id: id.clone(),
-                agent: old.agent_pub_key.clone(),
-            };
+            let from = on_device(&runtime, &old);
             // The archivist wrote nothing itself, so it starts from everyone in the directory.
             let people = match provisioned(&old, "directory") {
                 Ok(directory) => everyone(&from, &directory).await,
@@ -159,16 +178,7 @@ async fn move_app(
     carries: fn(&str, &str) -> bool,
     start: &[AgentPubKey],
 ) -> anyhow::Result<CellReport> {
-    let from = OnDevice {
-        runtime: runtime.clone(),
-        app_id: old.installed_app_id.clone(),
-        agent: old.agent_pub_key.clone(),
-    };
-    let to = OnDevice {
-        runtime: runtime.clone(),
-        app_id: new.installed_app_id.clone(),
-        agent: new.agent_pub_key.clone(),
-    };
+    let (from, to) = (on_device(runtime, old), on_device(runtime, &new));
     let mut sum = CellReport::default();
     for (role, cells) in &old.cell_info {
         for cell in cells {
@@ -179,8 +189,15 @@ async fn move_app(
                     c.dna_modifiers.network_seed.clone(),
                 ),
                 CellInfo::Cloned(c) => {
-                    let b = Box::pin(same_clone(runtime, &mut new, role, c)).await?;
-                    (c.cell_id.clone(), b, c.dna_modifiers.network_seed.clone())
+                    match Box::pin(same_clone(&from, &mut new, role, c)).await {
+                        Ok(b) => (c.cell_id.clone(), b, c.dna_modifiers.network_seed.clone()),
+                        // One chat that can't move yet doesn't hold up the rest.
+                        Err(e) => {
+                            log::warn!("{}: {e:#}", old.installed_app_id);
+                            sum.waiting += 1;
+                            continue;
+                        }
+                    }
                 }
                 CellInfo::Stem(_) => continue,
             };
@@ -202,9 +219,18 @@ async fn move_app(
     Ok(sum)
 }
 
-/// The new app's clone with the old clone's seed and properties, created when missing.
+fn on_device(runtime: &Runtime, app: &AppInfo) -> OnDevice {
+    OnDevice {
+        runtime: runtime.clone(),
+        app_id: app.installed_app_id.clone(),
+        agent: app.agent_pub_key.clone(),
+    }
+}
+
+/// The new app's clone with the old clone's seed and properties, joined with the same proof;
+/// created when missing.
 async fn same_clone(
-    runtime: &Runtime,
+    from: &OnDevice,
     new: &mut AppInfo,
     role: &str,
     old: &ClonedCell,
@@ -221,6 +247,12 @@ async fn same_clone(
     if let Some(id) = new.cell_info.get(role).into_iter().flatten().find_map(same) {
         return Ok(id);
     }
+    let proof = joined_with(from, &old.cell_id).await?;
+    if proof.as_ref().is_some_and(names_old_records) {
+        return Err(anyhow!(
+            "this chat's invitation only counts in the old network"
+        ));
+    }
     // The conductor stored the clone's properties as msgpack of the YAML value.
     let properties = YamlProperties::try_from(old.dna_modifiers.properties.clone())
         .map_err(|e| anyhow!("clone properties: {e:?}"))?;
@@ -229,11 +261,14 @@ async fn same_clone(
         modifiers: DnaModifiersOpt::none()
             .with_network_seed(old.dna_modifiers.network_seed.clone())
             .with_properties(properties),
-        membrane_proof: None,
+        membrane_proof: proof,
         name: Some(old.name.clone()),
     };
     let request = AppRequest::CreateCloneCell(Box::new(payload));
-    let answer = Box::pin(runtime.handle_app_request(new.installed_app_id.clone(), request));
+    let answer = from
+        .runtime
+        .handle_app_request(new.installed_app_id.clone(), request);
+    let answer = Box::pin(answer);
     let AppResponse::CloneCellCreated(clone) = answer.await? else {
         return Err(anyhow!("clone {role}: unexpected answer"));
     };
