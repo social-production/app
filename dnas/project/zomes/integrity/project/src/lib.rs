@@ -128,13 +128,16 @@ pass_proof::cites!(EntryTypes: Charter, Proposal, Vote, Outcome, Rating, Challen
 
 /// These may name records of other networks (`migrate_proof::refused`): directory listings and
 /// holding bodies, another project's half of a link or a loan, the chat message a booking is for.
-const ELSEWHERE: &[u8] = &[
-    UnitEntryTypes::Charter as u8,
-    UnitEntryTypes::Proposal as u8,
-    UnitEntryTypes::Activity as u8,
-    UnitEntryTypes::Asset as u8,
-    UnitEntryTypes::Fund as u8,
-];
+const ELSEWHERE: migrate_proof::Elsewhere = migrate_proof::Elsewhere {
+    entries: &[
+        UnitEntryTypes::Charter as u8,
+        UnitEntryTypes::Proposal as u8,
+        UnitEntryTypes::Activity as u8,
+        UnitEntryTypes::Asset as u8,
+        UnitEntryTypes::Fund as u8,
+    ],
+    links: &[],
+};
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

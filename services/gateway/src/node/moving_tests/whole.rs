@@ -6,9 +6,12 @@ use std::collections::BTreeMap;
 use holochain::prelude::*;
 use rmpv::Value;
 
-use super::fill::{ask, clone_seed, list, v, val, within, Person, World};
-use super::records::{chat, directory, projects, Things};
-use super::see::{differences, everyone, names, Ask, Names};
+use super::commons::{projects, Things};
+use super::directory::directory;
+use super::fill::{list, v, within, Person, World};
+use super::private::private;
+use super::questions::questions;
+use super::see::{differences, everyone, names, timed, Ask, Names};
 use super::*;
 
 const PEOPLE: [(&str, u8); 3] = [("ann", 1), ("bob", 2), ("cara", 3)];
@@ -59,88 +62,6 @@ pub async fn neighbourhood(seed: &Seed) -> World {
     w
 }
 
-/// A direct chat, a group whose co-manager brings someone in, and a private event.
-struct Private {
-    direct: String,
-    group: String,
-    event: String,
-}
-
-async fn private(w: &World) -> (Private, Vec<ActionHash>) {
-    let ann = w.key("ann").clone();
-    let all = Private {
-        direct: clone_seed(&ann, "direct"),
-        group: clone_seed(&ann, "group"),
-        event: clone_seed(&ann, "private"),
-    };
-    let mut messages = Vec::new();
-    for (seed, title) in [(&all.direct, None), (&all.group, Some("Seeds"))] {
-        w.join("ann", "conversation", seed).await;
-        let start = v!({ "members": vec![w.key("bob")], "title": title });
-        let () = w.on("ann", seed, ("messages", "start_chat"), start).await;
-        invite(w, "ann", "bob", seed).await;
-        w.join("bob", "conversation", seed).await;
-        messages.extend(chat(w, seed, title.is_some()).await);
-    }
-    let manager = v!({ "agent": w.key("bob"), "on": true });
-    let () = w
-        .on("ann", &all.group, ("messages", "set_manager"), manager)
-        .await;
-    let () = w
-        .on(
-            "bob",
-            &all.group,
-            ("messages", "add_member"),
-            val(w.key("cara")),
-        )
-        .await;
-    invite(w, "bob", "cara", &all.group).await;
-    w.join("cara", "conversation", &all.group).await;
-    let hello =
-        v!({ "body": "Hello all", "reply_to": None::<&ActionHash>, "attachments": list(vec![]) });
-    messages.push(
-        w.on("cara", &all.group, ("messages", "post_message"), hello)
-            .await,
-    );
-
-    w.join("ann", "project", &all.event).await;
-    let party = v!({
-        "title": "Ann's birthday", "description": "Cake.", "mode": "event", "subtype": "standard",
-        "location_label": "Ann's", "phase": "Proposal", "tags": list(vec![]),
-    });
-    let _: ActionHash = w
-        .on("ann", &all.event, ("project", "create_charter"), party)
-        .await;
-    let to = v!({ "to": w.key("bob"), "seed": all.event.as_str(), "proof": Value::Nil });
-    let () = w
-        .on("ann", "conversation", ("messages", "send_invite"), to)
-        .await;
-    w.join("bob", "project", &all.event).await;
-    let _: Value = w
-        .on(
-            "bob",
-            &all.event,
-            ("project", "join"),
-            v!({ "input": Value::Nil }),
-        )
-        .await;
-    let post = v!({ "body": "I'll bring candles", "reply_to": None::<&ActionHash>, "attachments": list(vec![]) });
-    let post = v!({ "input": post });
-    let _: ActionHash = w
-        .on("bob", &all.event, ("discussion", "post_message"), post)
-        .await;
-    let declined = clone_seed(w.key("bob"), "private");
-    let () = w
-        .on(
-            "cara",
-            "conversation",
-            ("messages", "decline_invite"),
-            val(declined),
-        )
-        .await;
-    (all, messages)
-}
-
 /// Ann's laptop, which is never seen again after the update, and a phone of Cara's that is stolen:
 /// what it writes after she removed it counts for nobody.
 async fn devices(w: &World, seed: &Seed, things: &Things) {
@@ -181,105 +102,6 @@ async fn devices(w: &World, seed: &Seed, things: &Things) {
     let _: ActionHash = w.as_device(&phone, commons, talk, post("Stolen!")).await;
 }
 
-/// What the app does to bring somebody in: an admission, sealed to their inbox.
-pub async fn invite(w: &World, who: &str, whom: &str, seed: &str) {
-    let whom = val(w.key(whom));
-    let proof: Value = w.on(who, seed, ("messages", "admit"), whom.clone()).await;
-    let to = v!({ "to": whom, "seed": seed, "proof": proof });
-    let () = w
-        .on(who, "conversation", ("messages", "send_invite"), to)
-        .await;
-}
-
-fn questions(w: &World, t: &Things, p: &Private, messages: &[ActionHash]) -> Vec<Ask> {
-    let nil = || Value::Nil;
-    let keys: Vec<&AgentPubKey> = w.people.iter().map(|p| &p.key).collect();
-    let mut out = Vec::new();
-    for f in [
-        "list_people",
-        "follow_requests",
-        "list_feedback",
-        "get_board",
-        "list_projects",
-        "my_blocks",
-        "my_bot_review_notices",
-        "founders",
-        "project_allowance",
-    ] {
-        out.push(ask("directory", "identity", f, nil()));
-    }
-    for f in [
-        "get_profile",
-        "get_standing",
-        "follow_view",
-        "get_cover",
-        "comments_of",
-        "get_bot_review",
-        "is_moderator",
-    ] {
-        out.extend(keys.iter().map(|k| ask("directory", "identity", f, *k)));
-    }
-    out.push(ask("directory", "identity", "get_people", keys.clone()));
-    out.push(ask("directory", "identity", "privacy_of", keys));
-    out.push(ask(
-        "directory",
-        "identity",
-        "list_feedback_comments",
-        &t.bug,
-    ));
-    out.push(ask("directory", "holding", "list_holding", nil()));
-    out.push(ask("directory", "relays", "list_relays", nil()));
-    out.push(ask("conversation", "messages", "inbox", nil()));
-    out.push(ask("conversation", "messages", "declined_invites", nil()));
-    for f in ["my_spaces", "my_signals"] {
-        out.push(ask("project", "project", f, nil()));
-    }
-    out.push(ask("project", "assets", "my_loans", nil()));
-    out.push(ask("project", "discussion", "my_chat_spaces", nil()));
-    let of_space = [
-        ("project", "get_project"),
-        ("project", "my_membership"),
-        ("project", "my_organizer_role"),
-        ("project", "scope_items"),
-        ("governance", "list_proposals"),
-        ("governance", "list_plans"),
-        ("governance", "list_values"),
-        ("governance", "asset_decisions"),
-        ("activities", "list_activities"),
-        ("activities", "list_availability_rules"),
-        ("discussion", "list_messages"),
-    ];
-    for (zome, f) in of_space {
-        for space in [&t.project, &t.service] {
-            out.push(ask("project", zome, f, within(space, nil())));
-        }
-        out.push(ask(&p.event, zome, f, v!({ "input": nil() })));
-    }
-    let hashes: Vec<&ActionHash> = t.messages.iter().collect();
-    for f in ["message_votes", "message_moderation"] {
-        out.push(ask(
-            "project",
-            "discussion",
-            f,
-            within(&t.project, hashes.clone()),
-        ));
-    }
-    for chat in [&p.direct, &p.group] {
-        for f in [
-            "list_messages",
-            "summary",
-            "pins",
-            "peer_read_at",
-            "service_requests",
-        ] {
-            out.push(ask(chat, "messages", f, nil()));
-        }
-        let all: Vec<&ActionHash> = messages.iter().collect();
-        out.push(ask(chat, "messages", "message_moderation", all));
-    }
-    out
-}
-
 /// Start on the next version, as the seed does: hosted accounts, then everything public.
 async fn restart(seed: &Seed, w: &mut World, node: &Node, happ: &Path) {
     let done = Box::pin(node.migrate_hosted(&seed.store, happ))
@@ -304,6 +126,35 @@ async fn restart(seed: &Seed, w: &mut World, node: &Node, happ: &Path) {
     w.node = node.clone();
 }
 
+/// Everything the neighbourhood wrote, and the questions about it.
+async fn filled(w: &World, seed: &Seed) -> Vec<Ask> {
+    let (bug, body) = Box::pin(directory(w)).await;
+    let things = Box::pin(projects(w, bug, &body)).await;
+    let (private, messages) = Box::pin(private(w)).await;
+    Box::pin(devices(w, seed, &things)).await;
+    questions(w, &things, &private, &messages)
+}
+
+/// How long the reads behind the pages take, before and after a move. A measurement, not a check;
+/// `SP_TEST_HAPP` measures another build of the zomes (one from before ADR 0188 can't be moved).
+///   cargo test -p gateway --lib how_long -- --ignored --nocapture
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "a measurement, not a check"]
+async fn how_long_reads_take() {
+    let seed = founded().await;
+    let mut w = Box::pin(neighbourhood(&seed)).await;
+    let asks = Box::pin(filled(&w, &seed)).await;
+    let was = Box::pin(everyone(&w, &asks, &Names::new())).await;
+    timed(&w, &asks, &Names::new(), "before").await;
+    if std::env::var("SP_TEST_HAPP").is_err() {
+        Box::pin(restart(&seed, &mut w, &seed.after, &seed.next)).await;
+        let names = names(&w, &was).await;
+        Box::pin(everyone(&w, &asks, &names)).await;
+        timed(&w, &asks, &names, "after").await;
+    }
+    seed.close().await;
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn everybody_sees_the_same_after_one_move_and_after_two() {
     let seed = founded().await;
@@ -311,11 +162,7 @@ async fn everybody_sees_the_same_after_one_move_and_after_two() {
     Box::pin(w.node.archivist_app(&seed.happ))
         .await
         .expect("the archivist");
-    let (bug, body) = Box::pin(directory(&w)).await;
-    let things = Box::pin(projects(&w, bug, &body)).await;
-    let (private, messages) = Box::pin(private(&w)).await;
-    Box::pin(devices(&w, &seed, &things)).await;
-    let asks = questions(&w, &things, &private, &messages);
+    let asks = Box::pin(filled(&w, &seed)).await;
     let was = Box::pin(everyone(&w, &asks, &Names::new())).await;
     for (person, seen) in &was {
         for (ask, answer) in seen {

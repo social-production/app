@@ -28,7 +28,7 @@ fn signed(action: &Action, signature: &Signature) -> ExternResult<bool> {
 /// in it is checked here: anyone can write a pass that names somebody else. A delete can't cite
 /// one itself, so there the start alone says who.
 fn person_proven(proof: &MigratedFrom) -> ExternResult<bool> {
-    let cited = cited(proof);
+    let cited = proof.cited();
     let Some(start) = &proof.start else {
         return Ok(cited.is_none());
     };
@@ -59,14 +59,6 @@ pub fn begins_here(start: &Start, device: &AgentPubKey) -> ExternResult<bool> {
         && joined.network.as_deref() == pass_proof::own_network(&seed)
         && signed(&start.action, &start.signature)?
         && pass_proof::check(pass, device)?.is_ok())
-}
-
-/// The pass the old record cites.
-pub(crate) fn cited(proof: &MigratedFrom) -> Option<ActionHash> {
-    if let ActionData::CreateLink(link) = &proof.action.data {
-        return pass_proof::split_tag(&link.tag.0).1;
-    }
-    pass_proof::cited_in_entry(proof.entry.as_ref()?)
 }
 
 pub(crate) fn app_entry(bytes: Vec<u8>) -> Entry {

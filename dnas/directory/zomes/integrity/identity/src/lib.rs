@@ -124,10 +124,13 @@ pub enum EntryTypes {
 pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote);
 
 /// These name spaces and messages, which are in the project network (`migrate_proof::refused`).
-const ELSEWHERE: &[u8] = &[
-    UnitEntryTypes::ProjectListing as u8,
-    UnitEntryTypes::CommentNote as u8,
-];
+const ELSEWHERE: migrate_proof::Elsewhere = migrate_proof::Elsewhere {
+    entries: &[
+        UnitEntryTypes::ProjectListing as u8,
+        UnitEntryTypes::CommentNote as u8,
+    ],
+    links: &[],
+};
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]

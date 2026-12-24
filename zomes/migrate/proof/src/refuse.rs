@@ -5,13 +5,34 @@
 use hdi::prelude::*;
 use sp_migrate::Swap;
 
-use crate::{moved_copy, proof_in, sound::cited, Kind, MigratedFrom};
+use crate::{moved_copy, proof_in, Kind, MigratedFrom};
+
+/// A zome's entry and link types that point at records of other networks (a project's asset names a
+/// holding body in the directory), which nobody can look up here: those may point at anything.
+#[derive(Clone, Copy, Debug)]
+pub struct Elsewhere {
+    pub entries: &'static [u8],
+    pub links: &'static [u8],
+}
+
+impl Elsewhere {
+    pub const NOTHING: Self = Self {
+        entries: &[],
+        links: &[],
+    };
+
+    fn holds(&self, action: &Action) -> bool {
+        match &action.data {
+            ActionData::CreateLink(link) => self.links.contains(&link.link_type.0),
+            _ => matches!(action.entry_type(), Some(EntryType::App(def))
+                if self.entries.contains(&def.entry_index.0)),
+        }
+    }
+}
 
 /// Why the record in `op` is refused as a moved one; `None` for one that fits its proof and for
-/// everything written here. `elsewhere` are this zome's entry types that point at records of other
-/// networks (a project's asset names a holding body in the directory), which nobody can look up
-/// here: those may point at anything of theirs.
-pub fn refused(op: &Op, elsewhere: &[u8]) -> ExternResult<Option<&'static str>> {
+/// everything written here.
+pub fn refused(op: &Op, elsewhere: Elsewhere) -> ExternResult<Option<&'static str>> {
     let (action, entry) = match op {
         Op::CreateRecord(o) => (o.record.action(), o.record.entry().as_option()),
         Op::CreateEntry(o) => (&o.action.hashed.content, Some(&o.entry)),
@@ -37,11 +58,10 @@ pub fn refused(op: &Op, elsewhere: &[u8]) -> ExternResult<Option<&'static str>> 
     let Some(swaps) = differences(&proof, action, bytes) else {
         return Ok(Some("a moved record says what its original said"));
     };
-    let open = matches!(action.entry_type(), Some(EntryType::App(def))
-        if elsewhere.contains(&def.entry_index.0));
+    let open = elsewhere.holds(action);
     for swap in swaps {
         // Text may name a project in another network, as a listing does.
-        if swap.text || (open && Some(&swap.old) != cited(&proof).map(raw).as_ref()) {
+        if swap.text || (open && Some(&swap.old) != proof.cited().map(raw).as_ref()) {
             continue;
         }
         if !same_thing(&swap, &proof, action)? {
@@ -97,7 +117,7 @@ fn differences(proof: &MigratedFrom, action: &Action, entry: Option<&[u8]>) -> O
 fn same_thing(swap: &Swap, proof: &MigratedFrom, action: &Action) -> ExternResult<bool> {
     let hash = |raw: &[u8]| ActionHash::from_raw_39(raw.to_vec());
     let (old, new) = (hash(&swap.old), hash(&swap.new));
-    if cited(proof).as_ref() == Some(&old) {
+    if proof.cited().as_ref() == Some(&old) {
         let device = proof.action.author();
         let start = must_get_action(new)?;
         return Ok(action.author() == device

@@ -11,6 +11,7 @@ use serde::de::DeserializeOwned;
 use serde::Serialize;
 
 pub mod api;
+mod behind;
 mod cards;
 mod carry;
 mod event_time;
@@ -31,13 +32,14 @@ pub mod relay;
 mod round;
 mod spaces;
 
+pub use behind::left_behind;
 pub use carry::{carry_cell, everyone, members_only};
 pub use event_time::utc_micros;
 pub use funds::FundCard;
 pub use held::network_bytes;
 pub use importing::{Moving, Unmoved};
 pub use index::{ProjectCard, ProjectIndex, Who};
-pub use joining::{invite_again, joined_with, rejoins_with};
+pub use joining::{can_move, invite_again, joined_with, rejoins_with};
 pub use markers::{Marker, MarkerQuery};
 pub use migrate::{migrate_cell, CellReport};
 pub use network::{network_round, NetworkIndex, NetworkSummary};

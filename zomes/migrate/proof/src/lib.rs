@@ -53,6 +53,15 @@ impl MigratedFrom {
             .and_then(|start| pass_proof::person_in(&start.action, device))
             .unwrap_or_else(|| device.clone())
     }
+
+    /// The pass the old record cites.
+    #[must_use]
+    pub fn cited(&self) -> Option<ActionHash> {
+        if let ActionData::CreateLink(link) = &self.action.data {
+            return pass_proof::split_tag(&link.tag.0).1;
+        }
+        pass_proof::cited_in_entry(self.entry.as_ref()?)
+    }
 }
 
 /// What kind of action a record is, which its proof must match.
@@ -282,5 +291,5 @@ pub use held::{
     record_origin_by, record_time, removal_origin,
 };
 pub use moves::{moved_copy, moves_in, Find, Moves, Stop, MOVES_MAGIC};
-pub use refuse::refused;
+pub use refuse::{refused, Elsewhere};
 pub use sound::{begins_here, sound};

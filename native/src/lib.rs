@@ -8,6 +8,7 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
+mod carrying;
 mod coordinators;
 mod devices;
 mod downloads;

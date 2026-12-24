@@ -31,6 +31,16 @@ pub async fn joined_with(
         .ok_or_else(|| anyhow::anyhow!("a chain without a start"))
 }
 
+/// Whether what was written in `cell`'s network can move to another: from ADR 0188 on.
+pub async fn can_move(calls: &impl Calls, cell: &CellId) -> anyhow::Result<bool> {
+    let page = ExportPage {
+        from: 0,
+        limit: START,
+    };
+    let start: Export = calls.call(cell, "migrate", "export_own", page).await?;
+    Ok(start.start.is_some())
+}
+
 /// The proof to join `cell`'s network with after a reset, `cell` being a clone of `role`. An
 /// admission to a chat names records of the old one, so the chat puts those into it (ADR 0188).
 pub async fn rejoins_with(

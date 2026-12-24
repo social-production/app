@@ -55,7 +55,7 @@ pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateC
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
-    if let Some(reason) = migrate_proof::refused(&op, &[])? {
+    if let Some(reason) = migrate_proof::refused(&op, migrate_proof::Elsewhere::NOTHING)? {
         return invalid(reason);
     }
     match op.flattened::<EntryTypes, LinkTypes>()? {

@@ -12,8 +12,8 @@ use std::path::Path;
 
 use anyhow::anyhow;
 use archive::{
-    carry_cell, invite_again, joined_with, members_only, migrate_cell, rejoins_with, CellReport,
-    Moving, Unmoved,
+    can_move, carry_cell, invite_again, joined_with, left_behind, members_only, migrate_cell,
+    rejoins_with, CellReport, Moving, Unmoved,
 };
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
@@ -52,6 +52,8 @@ impl Node {
                 tokio::time::sleep(std::time::Duration::from_secs(15)).await;
             }
             let mut pass = Migration::default();
+            // What waited last round is tried again: only what still waits counts.
+            total.carried.waiting = 0;
             for old in self.unfinished_old_apps(store).await? {
                 pass.accounts += 1;
                 total.last = round + 1 == ROUNDS;
@@ -67,6 +69,8 @@ impl Node {
                     Err(e) => tracing::warn!(app = %old.installed_app_id, error = %e, "migration"),
                 }
             }
+            println!("ROUND {round} {:?}", pass.cells);
+            tracing::info!(round, moved = ?pass.cells, "hosted accounts, one round");
             total.cells.add(&pass.cells);
             // A record retried next round was counted as waiting this one: keep only the last.
             total.cells.waiting = pass.cells.waiting;
@@ -157,7 +161,14 @@ impl Node {
         };
         let (reads, writes) = (calls(old), calls(&new));
         let mut report = CellReport::default();
-        let mut moving = Moving::default();
+        let directory = provisioned(old, "directory")?;
+        if !can_move(&reads, &directory).await? {
+            return Ok(report);
+        }
+        let mut moving = Moving {
+            leave: left_behind(&reads, &directory, &provisioned(old, "project")?).await?,
+            ..Moving::default()
+        };
         for (role, cell) in private_first(old) {
             let (from, to, seed) = match cell {
                 CellInfo::Provisioned(c) => (

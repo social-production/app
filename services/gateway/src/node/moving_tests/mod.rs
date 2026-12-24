@@ -15,10 +15,15 @@ use kitsune2_bootstrap_srv::BootstrapSrv;
 use mr_bundle::Bundle;
 
 mod accounts;
+mod commons;
+mod directory;
 mod fill;
 mod forged;
-mod records;
+mod private;
+mod questions;
 mod see;
+mod stranger;
+mod talk;
 mod whole;
 
 use super::archivist::{provisioned, AsArchivist};
@@ -49,6 +54,9 @@ struct Seed {
 }
 
 fn this_happ() -> PathBuf {
+    if let Ok(other) = std::env::var("SP_TEST_HAPP") {
+        return other.into();
+    }
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../happ/social_production.happ")
 }
 

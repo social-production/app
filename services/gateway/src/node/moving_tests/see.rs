@@ -116,6 +116,34 @@ async fn one(world: &World, person: &Person, asks: &[Ask], names: &Names) -> See
     out
 }
 
+/// Print each question's time in milliseconds, the middle one of nine per person.
+pub async fn timed(world: &World, asks: &[Ask], names: &Names, when: &str) {
+    let mut all: BTreeMap<String, u128> = BTreeMap::new();
+    for person in &world.people {
+        for (network, zome, func, input) in asks {
+            let Some(cell) = world.cell(person, network).await else {
+                continue;
+            };
+            let input = renamed(input, names);
+            let mut took = Vec::new();
+            for _ in 0..9 {
+                let (cell, input) = (cell.clone(), input.clone());
+                let start = std::time::Instant::now();
+                let call = world.node.call(&person.agent, cell, zome, func, input);
+                let _: Value = call.await.expect("an answer");
+                took.push(start.elapsed().as_micros());
+            }
+            took.sort_unstable();
+            *all.entry(format!("{zome}/{func}")).or_default() += took[4];
+        }
+    }
+    for (what, micros) in &all {
+        println!("TIME {when} {what} {}", micros / 1_000);
+    }
+    let sum: u128 = all.values().sum();
+    println!("TIME {when} all {}", sum / 1_000);
+}
+
 /// Where everything `seen` names is now, asking each network of each person.
 pub async fn names(world: &World, seen: &BTreeMap<String, Seen>) -> Names {
     let mut old = BTreeSet::new();

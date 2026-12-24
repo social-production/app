@@ -2,79 +2,14 @@
 //! imports what he likes, and says what he likes about where things moved.
 
 use holochain::prelude::*;
-use holochain_keystore::AgentPubKeyExt;
 use rmpv::Value;
-use serde::{Deserialize, Serialize};
 
-use super::fill::{ask, clone_seed, v, val, World};
-use super::records::hash;
+use super::fill::{ask, clone_seed, hash, v, val, World};
+use super::private::invite;
 use super::see::{everyone, Names};
-use super::whole::{founded, invite, neighbourhood};
+use super::stranger::{bob_imports, chain, citing, refused, sign, the, Export, Start};
+use super::whole::{founded, neighbourhood};
 use super::*;
-
-/// The migrate zome's export and import, with every field in the open.
-#[derive(Clone, Deserialize, Debug)]
-struct Export {
-    zomes: Vec<String>,
-    records: Vec<Record>,
-    start: Option<Start>,
-}
-
-#[derive(Clone, Serialize, Deserialize, Debug)]
-struct Start {
-    action: Action,
-    signature: Signature,
-}
-
-#[derive(Serialize, Debug)]
-struct Import {
-    zomes: Vec<String>,
-    records: Vec<Record>,
-    start: Option<Start>,
-    known: Vec<(ActionHash, ActionHash)>,
-}
-
-#[derive(Deserialize, Debug)]
-struct Done {
-    moved: Vec<(ActionHash, ActionHash)>,
-}
-
-/// What `name` wrote on the old `network`, whole.
-async fn chain(w: &World, name: &str, network: &str) -> Export {
-    let page = v!({ "from": 0, "limit": 200 });
-    w.on(name, network, ("migrate", "export_own"), page).await
-}
-
-/// Bob writes `records` into the new `network`; the new hashes, or why it refused.
-async fn bob_imports(
-    w: &World,
-    network: &str,
-    from: &Export,
-    records: Vec<Record>,
-    start: Option<Start>,
-    known: Vec<(ActionHash, ActionHash)>,
-) -> Result<Vec<ActionHash>, String> {
-    let bob = w.person("bob");
-    let cell = w.cell(bob, network).await.expect("the network");
-    let import = Import {
-        zomes: from.zomes.clone(),
-        records,
-        start,
-        known,
-    };
-    let done: anyhow::Result<Done> = w
-        .node
-        .call(&bob.agent, cell, "migrate", "import_own", import)
-        .await;
-    done.map(|d| d.moved.into_iter().map(|(_, new)| new).collect())
-        .map_err(|e| format!("{e:#}"))
-}
-
-/// The record that creates `made`.
-fn the(chain: &Export, made: &ActionHash) -> Record {
-    let found = chain.records.iter().find(|r| r.action_address() == made);
-    found.expect("on the chain").clone()
-}
 
 /// Two bugs by Ann, one vote of hers, and a message in a chat with Bob.
 struct Old {
@@ -173,23 +108,6 @@ async fn passes(w: &World, old: &Old) {
     let mine = vec![Record::new(mine, RecordEntry::Present(entry))];
     let done = bob_imports(w, "directory", &old.ann, mine, Some(forged), vec![]).await;
     refused(done, "signed, whole record");
-}
-
-/// `record`'s entry, citing the pass in `new` instead of the one in `old`.
-fn citing(record: &Record, old: &Action, new: &Action) -> Entry {
-    let Some(Entry::App(bytes)) = record.entry().as_option() else {
-        panic!("an app entry")
-    };
-    let mut bytes = bytes.bytes().clone();
-    let (old, new) = (hash_of(old), hash_of(new));
-    let at = bytes
-        .windows(39)
-        .position(|w| w == old.get_raw_39())
-        .expect("cited");
-    bytes[at..at + 39].copy_from_slice(new.get_raw_39());
-    Entry::App(AppEntryBytes(SerializedBytes::from(UnsafeBytes::from(
-        bytes,
-    ))))
 }
 
 /// Changed words, and a vote put on something else.
@@ -338,19 +256,4 @@ async fn removed(w: &World, late: &Late) {
         assert!(listed.contains("In time"), "{who} sees {listed}");
         assert_eq!(listed.matches("Links").count(), 1, "{who} sees {listed}");
     }
-}
-
-fn refused(done: Result<Vec<ActionHash>, String>, why: &str) {
-    let reason = done.expect_err("it must be refused");
-    assert!(reason.contains(why), "{reason}");
-}
-
-fn hash_of(action: &Action) -> ActionHash {
-    ActionHash::with_data_sync(action)
-}
-
-async fn sign(w: &World, who: &AgentPubKey, action: &Action) -> Signature {
-    who.sign(w.node.conductor.keystore(), action)
-        .await
-        .expect("sign")
 }

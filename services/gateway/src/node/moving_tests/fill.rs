@@ -169,7 +169,10 @@ impl World {
         let proof = match with.map(|i| i["proof"].clone()) {
             Some(proof) if !proof.is_nil() => proof,
             _ => {
-                self.on(name, "conversation", ("messages", "joining"), val(seed))
+                // Before ADR 0188 it took nothing (`how_long_reads_take`).
+                let old = std::env::var("SP_TEST_HAPP").is_ok();
+                let own = if old { Value::Nil } else { val(seed) };
+                self.on(name, "conversation", ("messages", "joining"), own)
                     .await
             }
         };
@@ -223,4 +226,30 @@ pub fn clone_seed(creator: &AgentPubKey, kind: &str) -> String {
 /// The question, in every network it makes sense in.
 pub fn ask(network: &str, zome: &'static str, func: &'static str, input: impl Into<V>) -> Ask {
     (network.to_string(), zome, func, input.into().0)
+}
+
+pub const NO_HASH: Option<&ActionHash> = None;
+
+pub fn hash(v: &Value) -> ActionHash {
+    ActionHash::from_raw_39(v.as_slice().expect("a hash").to_vec())
+}
+
+/// What a public space's listing names it by.
+pub fn public_seed(creator: &AgentPubKey, space: &ActionHash) -> String {
+    let creator = holo_hash::AgentPubKeyB64::from(creator.clone());
+    format!(
+        "{creator}.space.{}",
+        holo_hash::ActionHashB64::from(space.clone())
+    )
+}
+
+/// Bytes with a hash's three-byte prefix in them now and then, as any photo has.
+pub fn photo(prefixes: usize) -> Vec<u8> {
+    let mut out: Vec<u8> = (0..5_000_u32)
+        .map(|n| u8::try_from(n * 7 % 251).unwrap_or(0))
+        .collect();
+    for n in 0..prefixes {
+        out[n * 700..n * 700 + 3].copy_from_slice(&[0x84, 0x29, 0x24]);
+    }
+    out
 }

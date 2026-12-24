@@ -66,6 +66,8 @@ pub struct Moving {
     /// Old → new in private chats and projects. Only their members can look there, and a service's
     /// booking names the message it answers.
     pub known: Vec<(ActionHash, ActionHash)>,
+    /// Entries that stay behind (`left_behind`).
+    pub leave: BTreeSet<EntryHash>,
     /// Written in the last network moved: private chats have people to tell (`invite_again`).
     pub fresh: Vec<ActionHash>,
 }
@@ -125,7 +127,11 @@ pub(crate) async fn import_export(
     moving: &Moving,
 ) -> anyhow::Result<Done> {
     let mut done = Done::default();
-    let groups = groups(&export.records);
+    let mut groups = groups(&export.records);
+    groups.retain(|g| {
+        let entry = g.last().and_then(|r| r.action().entry_hash());
+        !entry.is_some_and(|e| moving.leave.contains(e))
+    });
     done.report.dropped += export.records.len() - groups.iter().map(Vec::len).sum::<usize>();
     let hashes = groups.iter().filter_map(|g| g.last());
     let hashes = hashes.map(|r| r.action_address().clone()).collect();

@@ -13,7 +13,7 @@
 //! between batches.
 //!
 //! The pass a record cites is swapped for this device's own here if this device wrote it. In
-//! anybody else's it stays as it was: the proof says who they are.
+//! anybody else's it is as it was at first: the proof says who they are.
 
 use hdk::prelude::*;
 use migrate_proof::{moves_in, proof_in, MigratedFrom, Moves, Start, Stop, MAGIC, MOVES_MAGIC};
@@ -114,8 +114,14 @@ fn step(
                 Step::Drop
             });
         }
-        match acting::pass()? {
-            Some(pass) if own && from.mine => swapping.insert(&cited, &pass),
+        let first = earlier.as_ref().and_then(|e| proof_in(&e.proof));
+        match (
+            acting::pass()?,
+            first.as_ref().and_then(MigratedFrom::cited),
+        ) {
+            (Some(pass), _) if own && from.mine => swapping.insert(&cited, &pass),
+            // As its first proof has it: the one it cites now is another network's too.
+            (_, Some(first)) => swapping.insert(&cited, &first),
             _ => swapping.insert(&cited, &cited),
         }
     }

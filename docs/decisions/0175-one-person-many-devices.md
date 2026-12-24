@@ -84,8 +84,8 @@ chooses to keep them, because a thief can add one before the removal.
 - **Limits.** Validators bind each device to the vouch and listing limits and the stock app counts all
   of a person's devices, but a changed app could still get a limit per device. Readers don't yet
   apply them per person.
-- **A later reset** carries each device's pass (`migrating.rs::same_account`). What people wrote only follows
-  once the rules read the person of a moved record: `docs/plans/MANY_DEVICES.md`, "Still to do".
+- **A later reset** carries each device's pass (`migrating.rs::same_account`) and what people wrote:
+  [ADR 0188](./0188-records-stay-theirs-through-a-reset.md).
 - **Looking up devices must not wait.** The first version asked the network for a person's devices on
   nearly every call, and with a slow server signing up in the desktop app timed out (24 Dec). Now a
   node uses what it knows, learns of new devices once per start, and waits 1.5 s at most otherwise.
