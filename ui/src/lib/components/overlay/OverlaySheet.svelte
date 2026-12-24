@@ -9,8 +9,10 @@
 
   /**
    * web's OverlaySheet, the base of every popup: a bottom sheet on phones, a centred panel
-   * on desktop. Close is always the footer × (a "Close" bar when there are no actions); a
-   * footer "Cancel" button is hidden as a duplicate of it.
+   * on desktop. On phones Close is the footer × (a "Close" bar when there are no actions); on
+   * desktop it is a round × in the top right corner, and a plain "Close" beside the actions
+   * (approved drawing "Popups made for a mouse", 24 Dec 2026; ux/desktopsheets.css). A footer
+   * "Cancel" button is hidden as a duplicate of it.
    */
   interface Props {
     open: boolean;
@@ -127,6 +129,9 @@
           {@render subtitle?.()}
         </div>
         {#if headerActions}<div class="overlay-header-actions">{@render headerActions()}</div>{/if}
+        <button aria-label={t('Close')} class="sheet-corner" type="button" onclick={onClose}
+          ><span aria-hidden="true">×</span></button
+        >
       </header>
       {#if toolbar}<div class="overlay-toolbar">{@render toolbar()}</div>{/if}
       <div class="overlay-body">{@render children()}</div>
@@ -141,7 +146,9 @@
           class="overlay-close sheet-close"
           type="button"
           onclick={onClose}
-          >×{#if closeOnly}<span class="close-label">{t('Close')}</span>{/if}</button
+          ><span class="close-mark">×</span>{#if closeOnly}<span class="close-label"
+              >{t('Close')}</span
+            >{:else}<span class="close-word">{t('Close')}</span>{/if}</button
         >
         {@render footer?.()}
       </footer>
