@@ -1,0 +1,58 @@
+/* On a computer an action button is as wide as its words (approved drawings "The app on a big
+   screen", 24 Dec 2026). The page's 720 px column is features/shell/frameWidth.ts. Phones keep
+   their full-width buttons: everything here is for wide screens only. */
+@media (min-width: 1081px) {
+  /* An open decision in History: its buttons end the title's row, then the bar with what it
+     still needs beside it. */
+  .shell .history-rail-card .history-card.open {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+  }
+
+  .shell .history-rail-card .history-card.open .history-progress {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .shell .history-rail-card .history-card.open .history-bar {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .shell .history-rail-card .history-card.open :is(.choice-bar, .history-review) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .shell .choice-bar:not(.sheet-actions) {
+    grid-template-columns: none;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    width: fit-content;
+  }
+
+  .shell .choice-bar:not(.sheet-actions) .choice {
+    padding: 0 24px;
+  }
+
+  .shell .history-rail-card .history-review {
+    width: fit-content;
+    padding: 0 20px;
+  }
+
+  /* A vote on a link, in the Links tab. */
+  .shell .link-vote .vote-buttons {
+    grid-template-columns: none;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    justify-content: end;
+  }
+
+  .shell .link-vote .vote-button {
+    padding: 0 22px;
+  }
+}
