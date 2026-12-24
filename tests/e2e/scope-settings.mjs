@@ -51,7 +51,7 @@ await settings.getByText('Vote started').waitFor({ timeout: 60_000 });
 const open = settings.locator('.decision-card.open', { hasText: 'New description' });
 await open.waitFor({ timeout: 60_000 });
 await b.screenshot({ path: `${out}/phone390-scope-decisions.png` });
-await settings.locator('.sheet-close').click();
+await settings.locator('.sheet-corner').click();
 log('two proposed the change');
 
 // One sees the Vote button and votes it through.

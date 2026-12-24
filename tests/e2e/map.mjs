@@ -24,7 +24,7 @@ const title = `Map shed ${stamp}`;
 
 const page = await device({ viewport: { width: 1280, height: 860 } });
 await signUp(page, `map${stamp}`);
-const next = () => page.getByRole('button', { name: 'Continue' }).click();
+const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
 
 await page.getByRole('button', { name: 'Create', exact: true }).click();
 await page.getByRole('menuitem', { name: /Proposal/ }).click();

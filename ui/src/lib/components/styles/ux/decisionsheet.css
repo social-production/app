@@ -198,9 +198,11 @@
 
 /* No and Yes at the bottom (stepbuttons.css); both answers look the same (ADR 0190), and a cast
    vote is one pill, "✓ You voted Yes". */
-.overlay-root.overlay-root .overlay-footer.overlay-footer .choice-bar.sheet-actions > .choice {
-  min-width: 0;
-  padding-inline: 12px;
+@media (max-width: 1080px) {
+  .overlay-root.overlay-root .overlay-footer.overlay-footer .choice-bar.sheet-actions > .choice {
+    min-width: 0;
+    padding-inline: 12px;
+  }
 }
 
 .overlay-root.overlay-root
@@ -221,7 +223,10 @@
 }
 
 /* A plan's Back: smaller and on the left, also when it is alone. */
-.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions > .vote-back {
+.overlay-root.overlay-root
+  .overlay-footer.overlay-footer.overlay-footer
+  .sheet-actions.sheet-actions
+  > .vote-back {
   flex: 0 1 auto;
   min-width: 84px;
   margin-inline-end: auto;

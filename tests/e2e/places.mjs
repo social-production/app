@@ -18,7 +18,7 @@ const page = await device({ viewport: { width: 390, height: 844 } });
 const sent = [];
 page.on('websocket', (ws) => ws.on('framesent', (f) => sent.push(Buffer.from(f.payload))));
 await signUp(page, `places${stamp}`);
-const next = () => page.getByRole('button', { name: 'Continue' }).click();
+const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
 
 await page.getByRole('button', { name: 'Create', exact: true }).click();
 await page.getByRole('menuitem', { name: /Proposal/ }).click();

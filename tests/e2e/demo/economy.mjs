@@ -76,7 +76,7 @@ export async function link(page, { url, title, other, otherUrl, why, voters }) {
     if (i >= 30) throw new Error(`${other} never showed in link search`);
     await composer.getByLabel('Search by name').fill('');
   }
-  await composer.getByRole('button', { name: 'Continue' }).click();
+  await composer.getByRole('button', { name: 'Next', exact: true }).click();
   await composer.getByLabel('Why are these linked?').fill(why);
   await composer.getByRole('button', { name: 'Propose link' }).click();
   await composer.waitFor({ state: 'hidden', timeout: 120_000 });

@@ -34,7 +34,7 @@ async function part(name, run) {
   }
 }
 
-const next = () => page.getByRole('button', { name: 'Continue' }).click();
+const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
 const create = async (item) => {
   await page.goto(BASE);
   await page.getByRole('button', { name: 'Create', exact: true }).click();

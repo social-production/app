@@ -99,7 +99,7 @@ await settings.locator('.scope-cover .art-new').waitFor({ timeout: 60_000 });
 await b.screenshot({ path: `${out}/phone390-scope-art-settings.png` });
 await settings.getByRole('button', { name: 'Propose change' }).click();
 await settings.locator('.decision-card.open', { hasText: 'New cover' }).waitFor({ timeout: 60_000 });
-await settings.locator('.sheet-close').click();
+await settings.locator('.sheet-corner').click();
 log('two proposed a new cover');
 
 // One votes from the Vote sheet, which shows Now and Proposed.

@@ -228,14 +228,14 @@ export async function tagTestChannel(page, label = TAG_SEARCH) {
   await pickScopeTag(page, label, TEST_CHANNEL);
 }
 
-/** Clicks Continue `n` times, tagging the test channel (or `tag`, for demo content) first
+/** Clicks Next `n` times, tagging the test channel (or `tag`, for demo content) first
  * whenever it is on a scope step (a project's or help request's primary channel, or an event's
  * channel tags). */
 export async function continueSteps(page, n = 1, tag = null) {
   for (let i = 0; i < n; i++) {
     if (await page.getByLabel(TAG_SEARCH, { exact: true }).count())
       await (tag ? pickScopeTag(page, TAG_SEARCH, tag) : tagTestChannel(page));
-    await page.getByRole('button', { name: 'Continue' }).click();
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
   }
 }
 
@@ -248,7 +248,7 @@ export async function addPlan(page, kind = 'Production plan') {
   await choice.or(page.getByRole('dialog')).first().waitFor({ timeout: 30_000 });
   if (!(await choice.isVisible())) return;
   await choice.getByRole('radio', { name: new RegExp(kind) }).click();
-  await choice.getByRole('button', { name: 'Continue' }).click();
+  await page.locator('.plan-kind-sheet').getByRole('button', { name: 'Next', exact: true }).click();
 }
 
 /** The feed's scope tabs (ADR 0102): 'Home', 'Global' or 'Region'. */

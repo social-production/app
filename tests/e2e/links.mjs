@@ -98,7 +98,7 @@ for (let i = 0; ; i++) {
   if (i >= 30) throw new Error('the other project never showed in search');
   await composer.getByLabel('Search by name').fill('');
 }
-await composer.getByRole('button', { name: 'Continue' }).click();
+await composer.getByRole('button', { name: 'Next', exact: true }).click();
 await composer.getByLabel('Why are these linked?').fill('The cafe borrows the shed tools.');
 await composer.getByRole('button', { name: 'Propose link' }).click();
 await composer.waitFor({ state: 'hidden', timeout: 120_000 });

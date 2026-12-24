@@ -14,7 +14,7 @@
 
 /* The top bar in the create flows' look (Owner Notes Mockups §4): a plain × on the left, the
    title centred with "Step n of m" under it, then one short bar per step, done ones green. */
-.wizard-backdrop .wizard-header.wizard-topbar {
+.wizard-backdrop .wizard-header.wizard-topbar.wizard-topbar {
   display: grid;
   grid-template-columns: 44px 1fr 44px;
   align-items: center;
@@ -79,7 +79,7 @@
 
 /* A popup on a computer has its × in the right corner, as every other. */
 @media (min-width: 1081px) {
-  .wizard-backdrop .wizard-header.wizard-topbar {
+  .wizard-backdrop .wizard-header.wizard-topbar.wizard-topbar {
     grid-template-columns: minmax(0, 1fr) 44px;
     padding: 16px 16px 10px 20px;
   }

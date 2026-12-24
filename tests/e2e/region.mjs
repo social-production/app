@@ -23,7 +23,7 @@ const title = `Region shed ${stamp}`;
 
 const page = await device({ viewport: { width: 390, height: 844 } });
 await signUp(page, `region${stamp}`);
-const next = () => page.getByRole('button', { name: 'Continue' }).click();
+const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
 
 await page.getByRole('button', { name: 'Create', exact: true }).click();
 await page.getByRole('menuitem', { name: /Proposal/ }).click();

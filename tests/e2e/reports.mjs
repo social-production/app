@@ -52,7 +52,7 @@ await composer.getByRole('radio', { name: /^Spam/ }).check();
 await composer.getByLabel("What's wrong?").fill('Adverts for pills.');
 if (shots) await ann.screenshot({ path: `${shots}/report-composer.png` });
 await composer.getByRole('button', { name: 'Send report' }).click();
-await composer.getByRole('button', { name: 'Done' }).click();
+await composer.getByRole('button', { name: 'Close' }).first().click();
 await ann
   .locator('.discussion-page .report-trigger .status-token', {
     hasText: 'Under review',

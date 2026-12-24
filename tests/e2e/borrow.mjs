@@ -136,7 +136,7 @@ assert.match(
   /posts/,
 );
 await sam.screenshot({ path: `${shots}/share-2-posted.png` });
-await donate.getByRole('button', { name: 'Done' }).click();
+await donate.getByRole('button', { name: 'Close' }).first().click();
 // Paying ends on a thank-you, which offers to say you gave.
 await sam
   .locator('.fund-cards li', { hasText: 'Box trailer' })
