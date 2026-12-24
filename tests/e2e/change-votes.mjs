@@ -88,6 +88,7 @@ await card(bob).locator('.history-toggle').click();
 const sheet = bob.locator('.vote-dock-root .overlay-sheet');
 await sheet.getByText(note).waitFor();
 await sheet.getByRole('button', { name: 'You voted No' }).waitFor();
+await bob.waitForTimeout(600); // the sheet has slid in
 await bob.screenshot({ path: `${out}/change-vote-sheet-390.png` });
 await sheet.locator('.choice.yes').click();
 await said(bob, 'You voted Yes').waitFor();
