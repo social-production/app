@@ -80,7 +80,7 @@ pub async fn left_behind(
         let behind = match behind {
             Ok(behind) => behind,
             // Left behind by an earlier reset already.
-            Err(e) if format!("{e:#}").contains("That isn't removed.") => continue,
+            Err(e) if format!("{e:#}").contains("isn't removed.") => continue,
             Err(e) => return Err(e),
         };
         let copies = Copies {
