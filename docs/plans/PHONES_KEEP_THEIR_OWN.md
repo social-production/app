@@ -2,7 +2,7 @@
 
 Branch `claude/phones-keep-their-own`, on top of `claude/real-devices` (PR #608). No PR yet. ADR 0182 (part 1) and 0183 (part 2) are not written yet.
 
-**State: none of the Rust has been compiled and no scenario has been run.** `cargo fmt` accepts it and the lock file resolves offline. `svelte-check` passes with 0 errors, and `docs/STRINGS.md` is regenerated. Prettier passes on the changed UI files. ESLint and everything else is still to do. Read "proven" below as "read in the source" unless it says measured.
+**State: "A and B" and "C" below are done, measured and described in ADR 0187 (branch `claude/sign-up-survives`).** Findings 1 to 5 were true, with one more behind them: a question's time limit didn't cover the dial. The arc policy and charging mode are not started.
 
 ## What was asked
 - **Part 1:** a phone keeps its owner's data, its private chats and events in full, and a cache. Arc zero in the public networks, full in clones. Closed devices stop being asked quickly.

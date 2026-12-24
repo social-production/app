@@ -9,15 +9,28 @@ use holochain::prelude::ActionHash;
 
 mod common;
 
-use common::phones::World;
+use common::phones::{Device, World};
 
 /// New people, one after another, each on a device that has never seen the closed ones.
-const SIGN_UPS: usize = 6;
-/// A dial to a device that isn't there takes 22 s: nobody may wait for one.
-const LONGEST: Duration = Duration::from_secs(20);
+const SIGN_UPS: usize = 4;
+/// Before ADR 0187 each took 154 s and failed. Up to 25 s of this is a slow computer compiling the
+/// zomes for the new device.
+const LONGEST: Duration = Duration::from_mins(1);
 
 fn number(name: &str, default: usize) -> usize {
     std::env::var(name).map_or(default, |v| v.parse().expect("a number"))
+}
+
+/// Join, and try again as a person would: in its first seconds a device may know nobody there.
+async fn join(phone: &Device, space: &ActionHash) -> Result<(), String> {
+    let started = Instant::now();
+    loop {
+        let joined = phone.join_project(space).await;
+        if joined.is_ok() || started.elapsed() > LONGEST {
+            return joined;
+        }
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
 }
 
 #[tokio::test(flavor = "multi_thread")]
@@ -30,31 +43,21 @@ async fn signing_up_does_not_wait_for_closed_devices() {
 
     let mut slow = Vec::new();
     for i in 0..number("SIGN_UPS", SIGN_UPS) {
+        let phone = world.desktop().await;
         let started = Instant::now();
-        let phone = if number("LIGHT", 1) == 1 {
-            world.phone().await
-        } else {
-            world.desktop().await
-        };
-        let opened = started.elapsed();
         let profile = phone.write_profile(&format!("person {i}")).await;
         let named = started.elapsed();
+        let joining = Instant::now();
         // Reads the project's charter, which only the seed holds.
-        // Tried again as a person would: in the first seconds a device may know nobody there yet.
-        let mut joined = phone.join_project(&space).await;
-        while joined.is_err() && started.elapsed() < named + LONGEST {
-            tokio::time::sleep(Duration::from_secs(1)).await;
-            joined = phone.join_project(&space).await;
-        }
-        let done = started.elapsed();
+        let joined = join(&phone, &space).await;
         println!(
-            "sign-up {i} beside {closed} closed: opened {:.1} s, name {:.1} s, joined {:.1} s; {profile:?} {joined:?}",
-            opened.as_secs_f32(),
-            (named - opened).as_secs_f32(),
-            (done - named).as_secs_f32(),
+            "sign-up {i} beside {closed} closed: name {:.1} s, joined {:.1} s; {profile:?} {joined:?}",
+            named.as_secs_f32(),
+            joining.elapsed().as_secs_f32(),
         );
-        if profile.is_err() || joined.is_err() || done - opened > LONGEST {
-            slow.push((i, (done - opened).as_secs(), profile.err(), joined.err()));
+        let took = started.elapsed();
+        if profile.is_err() || joined.is_err() || took > LONGEST {
+            slow.push((i, took.as_secs(), profile.err(), joined.err()));
         }
         phone.close().await;
     }

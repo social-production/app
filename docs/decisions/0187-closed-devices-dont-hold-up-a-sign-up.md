@@ -53,6 +53,11 @@ account has none. Holochain's own error text is never shown (`services/errors.ts
 ## Consequences
 - Beside one or three closed devices, 20 of 20 sign-ups worked. Most took about half a second
   to write the name, and the slowest 11 s.
+- Taking out one change at a time: without asking again, joining waited 60 s; without the 2 s
+  rule, 22 s; without preferring peers that answer, everything took 4-18 s; without the
+  introduction, a name typically took 11 s. The own record first and three peers for `must_get_*`
+  each showed nothing alone, but without both, one of five sign-ups waited 21 s. Sharing a failed
+  dial shows in its unit test only: 1 dial instead of 20.
 - What is left of the wait: a network that announced itself after the connection was made is only
   known once the seed next asks the bootstrap server (10 s, ADR 0178). Connecting again brought
   that to 7 s, but it cuts a live connection, so we left it out.

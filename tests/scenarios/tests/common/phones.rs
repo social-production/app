@@ -3,6 +3,7 @@
 //! (ADR 0187). Nobody is introduced by hand: `exchange_peer_info` would hide what a new phone
 //! waits for.
 
+use std::fmt::Write as _;
 use std::time::{Duration, Instant};
 
 use holochain::conductor::config::NetworkConfig;
@@ -122,10 +123,10 @@ impl World {
         for _ in 0..n {
             let agent = Ed25519LocalAgent::default();
             // Any valid key works as an address nobody is at.
-            let address: String = kitsune2_api::LocalAgent::agent(&agent)
-                .iter()
-                .map(|b| format!("{b:02x}"))
-                .collect();
+            let mut address = String::new();
+            for byte in kitsune2_api::LocalAgent::agent(&agent).iter() {
+                write!(address, "{byte:02x}").expect("text");
+            }
             let url = format!("{}/{address}", self.rendezvous.relay_addr());
             for (_, dna) in &self.dnas {
                 let now = Time::now();
