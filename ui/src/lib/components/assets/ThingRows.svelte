@@ -3,17 +3,28 @@
   import { thingKindLabel } from '#lib/domain/assetTable.ts';
   import { availability, type AssetItem } from '#lib/domain/assets.ts';
 
-  import CategoryIcon from './CategoryIcon.svelte';
+  import ThingPic from './ThingPic.svelte';
 
-  /** Commons items as rows: a picture for its kind, its name, who keeps it, and in words whether
-   * it is free. Tapping one opens its details. */
+  /** Commons items as rows: its photo or its kind's picture, its name, who keeps it (on the
+   * network's list) or how its description starts, and in words whether it is free. Tapping one
+   * opens its details. */
   interface Thing extends AssetItem {
     /** On the network's list: the group that keeps it. */
     managerTitle?: string;
     /** Its holder is frozen. */
     frozen?: boolean;
   }
-  let { things, onOpen }: { things: Thing[]; onOpen: (id: string) => void } = $props();
+  interface Props {
+    things: Thing[];
+    onOpen: (id: string) => void;
+    /** Finds a photo's address (`scopeImageUrl`). */
+    photoUrl?: (hash: string) => Promise<string | null>;
+  }
+  let { things, onOpen, photoUrl }: Props = $props();
+
+  const about = (a: Thing): string =>
+    a.managerTitle ??
+    (a.description.trim().split('\n')[0] || a.placeLabel || thingKindLabel(a.category));
 </script>
 
 <ul class="thing-list">
@@ -21,12 +32,17 @@
     {@const free = a.frozen ? { label: t('Frozen holder'), tone: 'off' } : availability(a)}
     <li>
       <button type="button" class="thing-row" onclick={() => onOpen(a.id)}>
-        <CategoryIcon category={a.category} />
+        <ThingPic category={a.category} photo={a.photo} load={photoUrl} />
         <span class="thing-copy">
           <b>{a.name}</b>
-          <small>{a.managerTitle ?? (a.placeLabel || thingKindLabel(a.category))}</small>
+          <small class:thing-line={!a.managerTitle}>{about(a)}</small>
         </span>
         <span class={`thing-tag ${free.tone}`}>{free.label}</span>
+        {#if !a.managerTitle}
+          <svg class="thing-go flip" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="m9 6 6 6-6 6" /></svg
+          >
+        {/if}
       </button>
     </li>
   {/each}

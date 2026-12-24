@@ -1,7 +1,8 @@
 // M6 phase 3c: web's Regional settings (ADR 0081). A new person searches a default location
 // and finds it again after a reload (it is kept on this device); turning on device location
-// takes one GPS fix (a fake position in Fitzroy here) and names it by the gateway's reverse
-// lookup; "Set from network" either sets the IP hint or explains why it can't.
+// takes one position (a fake one in Fitzroy here) and names it by the gateway's reverse
+// lookup. Nothing is guessed from the internet address, and the map without a place asks nobody
+// (ADR 0185).
 //   node tests/e2e/regional.mjs http://localhost:4174 [screenshot dir]
 import assert from "node:assert/strict";
 
@@ -32,35 +33,35 @@ await section
 assert.equal(await shown(), label);
 log("the default location stays after a reload:", label);
 
-const gps = section.getByRole("switch", { name: "Device location (GPS)" });
+const gps = section.getByRole("switch", { name: "Device location" });
 await gps.click();
 await row.filter({ hasText: "Fitzroy" }).waitFor({ timeout: 30_000 });
 assert.equal(await gps.getAttribute("aria-checked"), "true");
 await section.screenshot({ path: `${out}/regional-390.png` });
 log("device location named the fix:", await shown());
 
-const before = await shown();
-await section.getByRole("button", { name: "Network location" }).click();
-await page
-  .getByRole("dialog")
-  .getByRole("button", { name: "Set from network" })
-  .click();
-const said = section.getByRole("alert");
-await Promise.race([
-  said.waitFor({ timeout: 30_000 }),
-  page.waitForFunction(
-    (was) =>
-      document
-        .querySelector("#settings-regional .set-row-value")
-        ?.textContent.trim() !== was,
-    before,
-    { timeout: 30_000 },
-  ),
-]);
-log(
-  "set from network:",
-  (await said.count()) ? await said.innerText() : await shown(),
-);
+// Without a place the map shows the world: no lookup, no question to the device.
+const asked = [];
+page.on("request", (r) => r.url().includes("/locations/") && asked.push(r.url()));
+await page.evaluate(() => {
+  for (const key of Object.keys(localStorage))
+    if (key.startsWith("sp_default_location_")) localStorage.removeItem(key);
+});
+await page.addInitScript(() => {
+  window.positionAsked = 0;
+  const real = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+  navigator.geolocation.getCurrentPosition = (...args) => {
+    window.positionAsked++;
+    real(...args);
+  };
+});
+await page.goto(`${BASE}/map`);
+await page.getByText("Worldwide").first().waitFor({ timeout: 60_000 });
+await page.waitForTimeout(2000);
+await page.screenshot({ path: `${out}/map-no-place-390.png` });
+assert.deepEqual(asked, [], "the map asked for a place by itself");
+assert.equal(await page.evaluate(() => window.positionAsked), 0);
+log("the map without a place shows the world and asks nobody");
 
 assert.deepEqual(errors, []);
 await browser.close();

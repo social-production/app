@@ -63,7 +63,8 @@
 @import './region.css';
 @import './reportsheet.css';
 @import './requestsheet.css';
-@import './sheetdock.css';
+/* The floating dock is for thumbs; a computer's popups are desktopsheets.css. */
+@import './sheetdock.css' (max-width: 1080px);
 @import './rails.css';
 @import './railtabs.css';
 @import './railcards.css';
@@ -79,8 +80,11 @@
 @import './mapspot.css';
 @import './network.css';
 @import './mapcapsule.css';
+@import './mapbar.css';
 @import './directions.css';
 @import './timezone.css';
 @import './wizarddock.css';
 @import './spaceart.css';
 @import './cardsa.css';
+@import './desktop.css';
+@import './desktopsheets.css';

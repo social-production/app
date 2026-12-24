@@ -60,9 +60,11 @@
   );
   const channel = $derived(card?.tags?.[0]?.replace(/^[#@]/, '') ?? '');
   const distance = $derived(
-    item.distanceKm < 1
-      ? `${Math.round(item.distanceKm * 1000)} m`
-      : t('{n} km', { n: item.distanceKm.toFixed(1) }),
+    item.distanceKm == null
+      ? ''
+      : item.distanceKm < 1
+        ? `${Math.round(item.distanceKm * 1000)} m`
+        : t('{n} km', { n: item.distanceKm.toFixed(1) }),
   );
   const line = $derived(
     [t(KIND_LABELS[kind]), channel, approximate ? t('about here') : distance]

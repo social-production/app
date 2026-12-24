@@ -60,6 +60,8 @@ export interface MapAdapter {
   /** Mount the map into a container element. */
   mount(container: HTMLElement, viewport: MapViewport): Promise<void> | void;
   setMarkers(markers: MapMarker[]): void;
+  /** One step in (1) or out (-1), as the person asked with `event`. */
+  zoomBy?(step: 1 | -1, event: Event): void;
   setHighlightedMarker?(markerId: string | null): void;
   setViewport(viewport: MapViewport): void;
   fitToRadius?(
