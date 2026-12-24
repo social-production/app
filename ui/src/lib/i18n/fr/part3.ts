@@ -21,6 +21,7 @@ export const part3: Record<string, Entry> = {
     'Proposez-vous ; il faut les votes de {n} personnes et 66 % de oui pour un siège.',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     'Tout le monde peut se proposer. Il faut les votes de {n} personnes et 66 % de oui pour un siège.',
+  'Your vote didn’t go through.': 'Votre vote n’a pas été pris en compte.',
   "Your vote didn't go through. Try again.": 'Votre vote n’a pas été pris en compte. Réessayez.',
   'You withdrew. You can volunteer again any time.':
     'Candidature retirée. Vous pouvez vous proposer à nouveau quand vous voulez.',

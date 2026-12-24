@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { supportShare, type HoldingBody } from '#lib/domain/holding.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
+  import { markSide, supportShare, type HoldingBody } from '#lib/domain/holding.ts';
 
   import StandingDot from './StandingDot.svelte';
 
@@ -35,20 +36,12 @@
           q: body.quorum,
         })}</span
   >
-  <div class="hb-vote" role="group" aria-label={t('Your vote on {name}', { name: body.legalName })}>
-    <button
-      type="button"
-      class:on={body.myMark === 'support'}
-      aria-pressed={body.myMark === 'support'}
-      disabled={busy}
-      onclick={() => toggle('support')}>{t('Support')}</button
-    >
-    <button
-      type="button"
-      class:on={body.myMark === 'oppose'}
-      aria-pressed={body.myMark === 'oppose'}
-      disabled={busy}
-      onclick={() => toggle('oppose')}>{t('Oppose')}</button
-    >
-  </div>
+  <AnswerPair
+    no={t('Oppose')}
+    yes={t('Support')}
+    mine={markSide(body.myMark)}
+    disabled={busy}
+    label={t('Your vote on {name}', { name: body.legalName })}
+    onAnswer={(yes) => toggle(yes ? 'support' : 'oppose')}
+  />
 </li>

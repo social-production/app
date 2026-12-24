@@ -196,8 +196,8 @@
   font-size: 13px;
 }
 
-/* The dock: × | No | Yes as one capsule (sheetjoin.css joins them); Yes is the brand fill,
-   No stays plain, and a cast vote fills the capsule as "✓ You voted Yes". */
+/* The dock: × | No | Yes as one capsule (sheetjoin.css joins them); both answers look the same
+   (ADR 0190), and a cast vote fills the capsule as "✓ You voted Yes". */
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions {
   display: flex;
   width: min(272px, calc(100vw - 104px));
@@ -213,11 +213,6 @@
   color: var(--text-main);
   font-size: 15px;
   font-weight: 750;
-}
-
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice.yes {
-  background: var(--brand);
-  color: var(--on-brand);
 }
 
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice.voted {

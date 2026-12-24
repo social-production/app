@@ -10,6 +10,7 @@ node scripts/strings.mjs --check
 
 npm run check -w ui
 npm run lint -w ui
+npm run test -w ui
 npm run build -w ui
 
 # native/ embeds ui/build and the packed hApp at compile time, so pack first.
