@@ -1010,6 +1010,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `feedpills.css`: Feed rows' actions as the detail pages' soft pills (owner, 2026-11-24), under the row's text; the pills and their spread are item.css's.
 - `feedrow.css`: The feed row's header (ADR 0102) and the row's indent under it.
 - `filterbar.css`: A channel's, community's or the Platform's feed bar (Scope Filters mockups §1a):
+- `filterdock.css`: A filter sheet's buttons (feed, channels, profile, region, distance, map; owner, 24 Dec 2026):
 - `fundline.css`: A fund's row (owner, 23 Dec 2026, option B):
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):

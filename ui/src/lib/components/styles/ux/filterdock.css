@@ -1,0 +1,52 @@
+/* A filter sheet's buttons (feed, channels, profile, region, distance, map; owner, 24 Dec 2026):
+   a round × and a filled "Show results", two pills with a gap like every yes and no (ADR 0190),
+   instead of one joined capsule. Loaded after sheetdock.css and sheetjoin.css. */
+.overlay-root.feed-filter-sheet.feed-filter-sheet:not(.create-main)
+  .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p)) {
+  gap: 10px;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.overlay-root.feed-filter-sheet.feed-filter-sheet:not(.create-main)
+  .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p))
+  .sheet-close {
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: var(--float-shadow);
+}
+
+.overlay-root.feed-filter-sheet.feed-filter-sheet:not(.create-main)
+  .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p))
+  .sheet-actions {
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  overflow: visible;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.overlay-root.feed-filter-sheet.feed-filter-sheet:not(.create-main)
+  .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p))
+  .sheet-actions
+  > :is(button, a) {
+  min-height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  box-shadow: var(--float-shadow);
+}

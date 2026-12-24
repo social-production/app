@@ -37,6 +37,7 @@ Approved by the owner on 24 December 2026, option A. Drawings: `docs/mockups/yes
 | 20 | Being asked to do a role | `components/activities/ActivityRoles.svelte` | "Decline" as plain text | ✓ pills; Accept is Join, safety steps included |
 | 21 | Are you sure? | `components/overlay/ConfirmDialog.svelte`, `TakeDialog.svelte` | check the order and the red | ✓ pills; "Mark as bot" and "Dispute" no longer red |
 | + | Is this batch still good? (missed by the list) | `features/projects/distribution/StockCard.svelte` | Still good first, red | ✓ "Mark as gone off" first, neither side red |
+| + | Filter sheets: feed, channels, profile, distance, place, map (owner, 24 Dec) | `components/styles/ux/filterdock.css` | joined capsule × Show results | ✓ round × and a filled pill, apart |
 
 Left alone: Support and Oppose arrows on posts, comments and feedback (a signal, not a question), and the call
 screen. In the docks (2 to 6) the × | No | Yes capsule was approved on 18 November: keep it joined, but make both

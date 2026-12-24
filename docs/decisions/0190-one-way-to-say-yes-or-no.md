@@ -15,6 +15,8 @@ like a mistake. And a project vote can't be taken back, so a wrong tap stayed.
   computer. A `vote` looks the same on both sides, and your answer has a tick, words and the soft
   brand fill. An answer to a `person` fills the yes side.
 - **The vote sheets' joined dock stays** (× | No | Yes, 18 Nov), with both answers alike.
+- **Filter sheets** (feed, channels, profile, distance, place and map; owner, 24 Dec) drop the joined capsule
+  too: a round × and a filled "Show results", apart (`ux/filterdock.css`).
 - **Red only for what destroys or ends something.** "Mark as bot" and "Dispute" are no longer red.
 - **Words:** No and Yes for decisions, ending a link too, since the title says what is asked; Decline and
   Accept for people; Oppose and Support for marks.
