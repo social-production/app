@@ -34,9 +34,10 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
     capsules, radii).
 - **Colours:** text on brand-green fills uses `var(--page-bg)` (or `--on-brand`), never
   `#fff`.
-- **Joined capsules:** docks, toolbars and sheet footers share one look. The rules are in
-  `ux/dock.css`, `ux/dockjoin.css` (segments, the narrow "tight" mode), `ux/sheetjoin.css`
-  and `ux/sheetdock.css`.
+- **Joined capsules:** docks and toolbars share one look. The rules are in `ux/dock.css` and
+  `ux/dockjoin.css` (segments, the narrow "tight" mode).
+- **Buttons under a form or steps (ADR 0192):** `StepButtons`, or a sheet's `.sheet-actions`, both styled by
+  `ux/stepbuttons.css`: Back left, main action right. The × at the top is the only way out; no Cancel.
 
 ## The shell (on every page)
 
@@ -171,7 +172,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
   - Feedback: `components/feedback/FeedbackComposeSheet.svelte`.
   - Values: `components/values/AddValueSheet.svelte`.
   - The board: `components/board/*Sheet.svelte`.
-- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css` and `ux/sheetdock.css` (phones), `ux/desktopsheets.css` (computers), `ux/decisionsheet.css`,
+- **Styles:** `ux/sheets.css`, `ux/stepbuttons.css` (the × and the buttons), `ux/desktopsheets.css` (computers), `ux/decisionsheet.css`,
   plus one file per sheet (`ux/plansheet.css`, `ux/requestsheet.css` and so on).
 
 ## Feed cards

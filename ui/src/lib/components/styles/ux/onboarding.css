@@ -343,19 +343,20 @@
 }
 
 /* Sign-up's Back and Next (ADR 0192) ride where the main button did, beside the round back button
-   on the first step and in its place on the others. */
+   on the first step and in its place on the others. The page scrolls away under them. */
 @media (max-width: 1080px) {
-  .shell:not(:has(.mobile-bottom-nav)) .onboarding [data-step] > .steps {
+  .shell:not(:has(.mobile-bottom-nav)) .onboarding [data-step] > .steps.steps {
     position: fixed;
-    right: 16px;
-    bottom: calc(14px + var(--shell-safe-bottom, 0px));
-    left: 82px;
-    z-index: 5;
-    width: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    padding: 18px 16px calc(14px + var(--shell-safe-bottom, 0px)) 82px;
+    background: linear-gradient(to top, var(--page-bg) 75%, transparent);
   }
 
-  .shell:not(:has(.mobile-bottom-nav)) .onboarding [data-step] > .steps:has(.step-back) {
-    left: 16px;
+  .shell:not(:has(.mobile-bottom-nav)) .onboarding [data-step] > .steps.steps:has(.step-back) {
+    padding-left: 16px;
   }
 }
 
@@ -368,7 +369,7 @@ html[data-back-buttons='off']
   .onboarding
   [data-step]
   > .steps.steps {
-  left: 16px;
+  padding-left: 16px;
 }
 
 /* A long error (a node's message with keys in it) wraps instead of widening the page. */
