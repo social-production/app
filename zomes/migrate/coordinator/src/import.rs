@@ -38,10 +38,10 @@ struct From<'z> {
 }
 
 /// A record's proof from an earlier network, as it stands before it on the old chain.
-struct Earlier {
+pub struct Earlier {
     seq: u32,
-    proof: Record,
-    stops: Vec<Stop>,
+    pub proof: Record,
+    pub stops: Vec<Stop>,
 }
 
 pub fn run(batch: ImportBatch) -> ExternResult<ImportReport> {
@@ -83,11 +83,14 @@ pub fn run(batch: ImportBatch) -> ExternResult<ImportReport> {
             continue;
         }
         let before = earlier.take().filter(|e| next(e.seq));
-        match step(record, &from, &mut swapping, before)? {
+        match step(record, &from, &mut swapping, before.as_ref())? {
             Step::Moved(new) => {
                 let old = record.action_address().clone();
                 swapping.insert(&old, &new);
                 proof::link(&record.signed_action, &new)?;
+                if let Some(before) = &before {
+                    proof::link_earlier(record, before, &new)?;
+                }
                 report.moved.push((old, new));
             }
             Step::Wait => report.waiting.push(record.action_address().clone()),
@@ -101,7 +104,7 @@ fn step(
     record: &Record,
     from: &From<'_>,
     swapping: &mut Swapping,
-    earlier: Option<Earlier>,
+    earlier: Option<&Earlier>,
 ) -> ExternResult<Step> {
     if let Some(cited) = pass_proof::cited_by(record) {
         let own = from.pass.as_ref() == Some(&cited);
@@ -114,7 +117,7 @@ fn step(
                 Step::Drop
             });
         }
-        let first = earlier.as_ref().and_then(|e| proof_in(&e.proof));
+        let first = earlier.and_then(|e| proof_in(&e.proof));
         match (
             acting::pass()?,
             first.as_ref().and_then(MigratedFrom::cited),
@@ -135,7 +138,7 @@ fn step(
     write_again(write).map(Step::Moved)
 }
 
-fn prove(record: &Record, from: &From<'_>, earlier: Option<Earlier>) -> ExternResult<()> {
+fn prove(record: &Record, from: &From<'_>, earlier: Option<&Earlier>) -> ExternResult<()> {
     let Some(earlier) = earlier else {
         // A delete can't cite the pass, so its proof always says whose device it was.
         let says_who = pass_proof::cited_by(record).is_some()
@@ -156,7 +159,7 @@ fn prove(record: &Record, from: &From<'_>, earlier: Option<Earlier>) -> ExternRe
         create_entry(health_integrity::EntryTypes::MigratedFrom(proof))?;
         return Ok(());
     };
-    let mut stops = earlier.stops;
+    let mut stops = earlier.stops.clone();
     stops.push(Stop {
         record: record.action().clone(),
         proof: earlier.proof.action().clone(),

@@ -10,9 +10,13 @@
 
 use hdk::prelude::*;
 use health_integrity::LinkTypes;
-use migrate_proof::moved_copy;
+use migrate_proof::{moved_copy, proof_in};
+
+use crate::import::Earlier;
 
 pub const MIGRATED: &[u8] = b"migrated:";
+/// How long an old network is kept, and a day.
+const KEPT_US: i64 = 31 * 24 * 3600 * 1_000_000;
 /// Holochain refuses tags over 1 000 bytes.
 const TAG_MAX: usize = 1_000;
 
@@ -40,6 +44,29 @@ pub fn link(old: &SignedActionHashed, new: &ActionHash) -> ExternResult<()> {
         LinkTypes::AllHeartbeats,
         LinkTag::new(tag),
     )?;
+    Ok(())
+}
+
+/// Link the names `record` had before the network it comes from now, too (ADR 0188). A node keeps an
+/// old network for 30 days, so after two resets in a month it still has the first one, and would
+/// move everything from there a second time.
+pub fn link_earlier(record: &Record, earlier: &Earlier, new: &ActionHash) -> ExternResult<()> {
+    let age = sys_time()?.as_micros() - record.action().timestamp().as_micros();
+    if age > KEPT_US {
+        return Ok(());
+    }
+    if let Some(proof) = proof_in(&earlier.proof) {
+        let first = ActionHashed::from_content_sync(proof.action);
+        link(
+            &SignedActionHashed::with_presigned(first, proof.signature),
+            new,
+        )?;
+    }
+    for stop in &earlier.stops {
+        let base = AnyLinkableHash::from(hash_action(stop.record.clone())?);
+        let tag = LinkTag::new(MIGRATED.to_vec());
+        create_link(base, new.clone(), LinkTypes::AllHeartbeats, tag)?;
+    }
     Ok(())
 }
 

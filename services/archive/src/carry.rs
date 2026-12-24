@@ -18,7 +18,7 @@ use std::collections::{BTreeSet, VecDeque};
 use holochain_types::prelude::*;
 use serde::Serialize;
 
-use crate::importing::{import_export, Export, Moving};
+use crate::importing::{import_export, resolve, Export, Moving};
 use crate::migrate::learn;
 use crate::{Calls, CellReport};
 
@@ -27,6 +27,8 @@ const PAGE: u32 = 100;
 const PEOPLE_MAX: usize = 5_000;
 /// Passes over the people with records still waiting on each other's.
 const PASSES: usize = 3;
+/// Looks, five seconds apart, for others' moves still arriving.
+const SETTLE_ROUNDS: usize = 24;
 const BASES_CHUNK: usize = 200;
 
 /// A network only its members hold, so each member's own device carries it: every chat (the
@@ -80,6 +82,7 @@ pub async fn carry_cell(
             chains.extend(chain);
         }
     }
+    settled(to, new, &chains).await?;
     let mut report = CellReport::default();
     for pass in 0..PASSES {
         let mut still = Vec::new();
@@ -98,6 +101,23 @@ pub async fn carry_cell(
         chains = still;
     }
     Ok(report)
+}
+
+/// Wait until what others moved just now can be seen here, or it would be carried a second time. A
+/// seed carries everything public right after the accounts it hosts moved their own.
+async fn settled(to: &impl Calls, new: &CellId, chains: &[Export]) -> anyhow::Result<()> {
+    let records = chains.iter().flat_map(|c| &c.records);
+    let all: Vec<ActionHash> = records.map(|r| r.action_address().clone()).collect();
+    let mut before = None;
+    for _ in 0..SETTLE_ROUNDS {
+        let moved = resolve(to, new, all.clone()).await?.len();
+        if before == Some(moved) {
+            break;
+        }
+        before = Some(moved);
+        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+    }
+    Ok(())
 }
 
 /// Everyone with a profile in the old `directory`: where an archivist starts carrying.

@@ -12,15 +12,14 @@ use std::path::Path;
 
 use anyhow::anyhow;
 use archive::{
-    can_move, carry_cell, invite_again, joined_with, left_behind, members_only, migrate_cell,
-    rejoins_with, CellReport, Moving, Unmoved,
+    can_move, carry_cell, invite_again, left_behind, members_only, migrate_cell, rejoins_with,
+    CellReport, Moving, Unmoved,
 };
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload};
 
 use super::archivist::{provisioned, AsArchivist};
-use super::hosting::{app_id, person_in};
 use super::sleeping::STAY_AWAKE;
 use super::Node;
 use crate::store::Store;
@@ -69,7 +68,6 @@ impl Node {
                     Err(e) => tracing::warn!(app = %old.installed_app_id, error = %e, "migration"),
                 }
             }
-            println!("ROUND {round} {:?}", pass.cells);
             tracing::info!(round, moved = ?pass.cells, "hosted accounts, one round");
             total.cells.add(&pass.cells);
             // A record retried next round was counted as waiting this one: keep only the last.
@@ -125,24 +123,6 @@ impl Node {
             .await?;
         }
         moved
-    }
-
-    /// The same account's app on this hApp version: the same person, written by the same device,
-    /// which joins with the pass it has (ADR 0175). Fails rather than join without it, as the
-    /// device would then be a person of its own.
-    async fn same_account(&self, old: &AppInfo, happ: &Path) -> anyhow::Result<AppInfo> {
-        let person = person_in(&old.installed_app_id)
-            .ok_or_else(|| anyhow!("{} names nobody", old.installed_app_id))?;
-        let id = app_id(&person, &self.happ_version);
-        if self.find_app(&id).await?.is_none() {
-            let calls = AsArchivist {
-                node: self,
-                agent: old.agent_pub_key.clone(),
-            };
-            let pass = joined_with(&calls, &provisioned(old, "directory")?).await?;
-            self.install(&id, &old.agent_pub_key, happ, pass).await?;
-        }
-        Box::pin(self.enable(&id)).await
     }
 
     /// One person: their app on this version, the same clones, then each cell's records.

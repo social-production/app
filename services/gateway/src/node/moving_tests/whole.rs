@@ -110,6 +110,8 @@ async fn restart(seed: &Seed, w: &mut World, node: &Node, happ: &Path) {
     println!("{done:?}");
     let public = Box::pin(node.carry_public(happ)).await.expect("carry");
     println!("{public:?}");
+    // The accounts moved their own already: a second copy would show that nobody looked.
+    assert_eq!(public.moved, 0, "{public:?}");
     assert_eq!(
         (done.cells.waiting, done.cells.refused),
         (0, 0),
