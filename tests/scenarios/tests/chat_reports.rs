@@ -205,5 +205,41 @@ async fn a_group_removes_a_message_once_three_others_vote_yes() {
         moderation_of(&conductors, 0, &chat(0), &hello).await,
         "removed"
     );
+    child_abuse_stays_in_the_chat(&conductors, &cells).await;
     common::shut_down(conductors).await;
+}
+
+/// ADR 0184: moderators can't see a private chat, so a child abuse report hides the message for
+/// everyone in it at once, and the others in the chat decide.
+async fn child_abuse_stays_in_the_chat(conductors: &SweetConductorBatch, cells: &Cells) {
+    let chat = |i: usize| cells[i].1.zome("messages");
+    let item: ActionHash = conductors[0]
+        .call(&chat(0), "post_message", post("test item"))
+        .await;
+    settle(cells).await;
+    let input = ReportInput {
+        message: item.clone(),
+        reason: "child-abuse".into(),
+        description: "test report".into(),
+    };
+    let sent: Moderation = conductors[1].call(&chat(1), "report_message", input).await;
+    assert_eq!(sent.state, "hidden");
+    let report = sent.report.expect("the report").id;
+    settle(cells).await;
+    assert_eq!(
+        moderation_of(conductors, 3, &chat(3), &item).await,
+        "hidden"
+    );
+    for i in [2, 3] {
+        let vote = VoteInput {
+            report: report.clone(),
+            yes: true,
+        };
+        let _: Moderation = conductors[i].call(&chat(i), "vote_report", vote).await;
+        settle(cells).await;
+    }
+    assert_eq!(
+        moderation_of(conductors, 0, &chat(0), &item).await,
+        "removed"
+    );
 }

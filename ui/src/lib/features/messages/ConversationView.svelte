@@ -228,7 +228,13 @@
   onDelete={(id) => thread.remove(id)}
   onEdit={(id, body) => thread.edit(id, body)}
   onTogglePin={chat.canPin ? (id, pinned) => thread.pin(id, pinned) : null}
-  reports={{ report: reports.report, vote: reports.vote, explain, signedIn: () => true }}
+  reports={{
+    report: reports.report,
+    vote: reports.vote,
+    hidden: true,
+    explain,
+    signedIn: () => true,
+  }}
   mentionSearch={mentions.search}
   mentionAgent={mentions.agentOf}
 />

@@ -18,7 +18,9 @@ export interface ReportActions {
     reason: ReportReason,
     description: string,
     message?: string,
-  ) => Promise<Moderation>;
+    /** What is reported, in English (`post`), for the moderators' notice. */
+    what?: string,
+  ) => Promise<Moderation & { told: string[] }>;
   vote: (id: string, report: string, yes: boolean) => Promise<Moderation>;
   explain: (error: unknown) => string;
 }

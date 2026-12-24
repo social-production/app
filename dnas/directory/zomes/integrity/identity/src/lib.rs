@@ -13,6 +13,7 @@ mod listing;
 mod notes;
 mod profile;
 mod standing;
+mod takedown;
 mod vouch;
 
 use hdi::prelude::*;
@@ -28,6 +29,7 @@ pub use founders::{founder_agents, founding_key, DirectoryProperties, Founder, F
 pub use holo_hash::AgentPubKeyB64;
 pub use listing::ProjectListing;
 pub use notes::{CommentNote, Cover, ScopeImage, COVER_MAX_BYTES};
+pub use takedown::{Seat, Takedown, TAKEDOWN_PATH, URGENT_MAX};
 
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
@@ -119,15 +121,17 @@ pub enum EntryTypes {
     CommentNote(CommentNote),
     ScopeImage(ScopeImage),
     FoundingSeat(FoundingSeat),
+    Takedown(Takedown),
 }
 
-pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote);
+pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote, Takedown);
 
 /// These name spaces and messages, which are in the project network (`migrate_proof::refused`).
 const ELSEWHERE: migrate_proof::Elsewhere = migrate_proof::Elsewhere {
     entries: &[
         UnitEntryTypes::ProjectListing as u8,
         UnitEntryTypes::CommentNote as u8,
+        UnitEntryTypes::Takedown as u8,
     ],
     links: &[],
 };
@@ -167,6 +171,11 @@ pub enum LinkTypes {
     AgentToComments,
     // The "founding" anchor → each founding seat, by the founding key (ADR 0135).
     FoundingSeats,
+    // Child abuse material (ADR 0184), never deleted: a removal on the "takedowns" path and on
+    // its item; a removal → a moderator's vote to put it back; a moderator → a sealed report.
+    Takedowns,
+    PutBacks,
+    UrgentReports,
 }
 
 #[hdk_extern]
@@ -212,6 +221,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 | LinkTypes::Deactivated,
             ..
         }) => invalid("moderator, active and deactivation links are never taken back"),
+        FlatOp::Link(OpLink::DeleteLink {
+            link_type: LinkTypes::Takedowns | LinkTypes::PutBacks | LinkTypes::UrgentReports,
+            ..
+        }) => invalid("removals, votes on them and urgent reports are never taken back"),
         FlatOp::AgentActivity(OpActivity::CloseChain { action, .. }) => {
             board::validate_close_chain(&prev_action_of(action.prev_action())?)
         }
@@ -239,6 +252,7 @@ fn validate_create(
         EntryTypes::CommentNote(n) => notes::validate_note(n),
         EntryTypes::ScopeImage(i) => notes::validate_scope_image(i),
         EntryTypes::FoundingSeat(seat) => founders::validate_seat(seat, action),
+        EntryTypes::Takedown(t) => takedown::validate_create(t, action),
     }
 }
 

@@ -1,12 +1,13 @@
 //! Content reports (ADR 0071), ported from web-backend's `services/moderation`: a report names
-//! a reason (spam or serious harm) and what's wrong; people vote yes (take it down) or no. The
+//! a reason (spam, serious harm or child abuse) and what's wrong; people vote yes (take it down)
+//! or no. The
 //! report's state follows web's `advance_resolution`, replayed over the votes in time order
 //! (`replay`), with web's quorums and yes-shares (`thresholds`). Pure: no HDK, no I/O.
 
 mod replay;
 mod thresholds;
 
-pub use replay::{age_days, replay, replay_chat, Ballot, Outcome};
+pub use replay::{age_days, replay, replay_chat, replay_private, Ballot, Outcome};
 pub use thresholds::{
     age_boost_percent, audience, delete_quorum, delete_share_percent, hide_quorum,
     hide_share_percent, popularity_boost_percent, popularity_score, Thresholds, MIN_AUDIENCE,
@@ -17,6 +18,9 @@ pub use thresholds::{
 pub enum Reason {
     Spam,
     SeriousHarm,
+    /// Sexual or abusive material involving a child (ADR 0184). Members' votes count as for
+    /// serious harm; in public spaces one moderator alone can also remove it.
+    ChildAbuse,
 }
 
 impl Reason {
@@ -25,6 +29,7 @@ impl Reason {
         match id {
             "spam" => Some(Self::Spam),
             "serious-harm" => Some(Self::SeriousHarm),
+            "child-abuse" => Some(Self::ChildAbuse),
             _ => None,
         }
     }
@@ -34,6 +39,7 @@ impl Reason {
         match self {
             Self::Spam => "spam",
             Self::SeriousHarm => "serious-harm",
+            Self::ChildAbuse => "child-abuse",
         }
     }
 }
@@ -85,7 +91,7 @@ pub const DESCRIPTION_MAX: usize = 2000;
 /// The reason is unknown, or the description is empty or too long.
 pub fn check_report(reason: &str, description: &str) -> Result<(), String> {
     if Reason::parse(reason).is_none() {
-        return Err("a report's reason is spam or serious harm".into());
+        return Err("a report's reason is spam, serious harm or child abuse".into());
     }
     let text = description.trim();
     if text.is_empty() {
@@ -105,6 +111,11 @@ mod tests {
     fn reports_need_a_reason_and_text() {
         assert!(check_report("spam", "ads").is_ok());
         assert!(check_report("serious-harm", "threats").is_ok());
+        assert!(check_report("child-abuse", "a test item").is_ok());
+        assert_eq!(
+            Reason::parse(Reason::ChildAbuse.id()),
+            Some(Reason::ChildAbuse)
+        );
         assert!(check_report("rude", "x").is_err());
         assert!(check_report("spam", "   ").is_err());
         assert!(check_report("spam", &"x".repeat(DESCRIPTION_MAX + 1)).is_err());

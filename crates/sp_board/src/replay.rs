@@ -147,6 +147,20 @@ pub fn replay<A: Ord + Clone>(
     state
 }
 
+impl<A> State<A> {
+    /// Whether this seat lets its holder remove child abuse material and put it back (ADR
+    /// 0184): a founder still on the board, or a moderator whom enough people said yes to. A
+    /// volunteer seated while nobody votes has the seat and not this.
+    #[must_use]
+    pub fn may_remove(&self) -> bool {
+        matches!(self.standing, Standing::Moderator | Standing::Grace { .. })
+            && (self.founding
+                || (self.stats.approved()
+                    && usize::try_from(self.stats.yes)
+                        .is_ok_and(|yes| yes >= sp_takedown::SEAT_VOTES)))
+    }
+}
+
 fn stats<A>(votes: &BTreeMap<A, bool>) -> Stats {
     let yes = u32::try_from(votes.values().filter(|v| **v).count()).unwrap_or(u32::MAX);
     let total = u32::try_from(votes.len()).unwrap_or(u32::MAX);

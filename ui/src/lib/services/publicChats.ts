@@ -64,7 +64,8 @@ async function projectChat(seed: string, me: string): Promise<PublicChat | null>
   // showed as a project chat).
   if (NOT_CHATS.has(project.charter.mode)) return null;
   if (!project.am_member && !messages.some((m) => m.author === me)) return null;
-  const last = messages.at(-1);
+  // What a moderator removed has no words to preview (ADR 0184).
+  const last = messages.findLast((m) => m.moderation?.state !== 'removed');
   const prefs = prefsOf(me, seed);
   if (prefs.hiddenAt !== null && (last?.createdAt ?? 0) <= prefs.hiddenAt) return null;
   return {
