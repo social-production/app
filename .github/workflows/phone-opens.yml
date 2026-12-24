@@ -31,7 +31,7 @@ jobs:
         with: { targets: x86_64-linux-android }
       - uses: Swatinem/rust-cache@v2
         with: { shared-key: phone-opens, cache-on-failure: true }
-      - run: npm ci --ignore-scripts --workspaces=false
+      - run: npm ci && npm run build -w ui
       - run: bash scripts/phone-version.sh 1000
       - name: Build
         run: |
@@ -64,7 +64,9 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           disable-animations: true
-          script: bash tests/phone/opens.sh app.apk out 60
+          profile: pixel_6
+          enable-hw-keyboard: true
+          script: bash tests/phone/opens.sh app.apk out 30 && python3 tests/phone/signup.py out
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: phone-out, path: out/, retention-days: 7 }

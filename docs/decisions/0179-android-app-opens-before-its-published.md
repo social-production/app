@@ -18,6 +18,9 @@ Android closed the app. A virtual phone showed it on Android 11, 14 and 16.
   Android 14 emulator, opens it and checks it is still the same process a minute later
   (`tests/phone/opens.sh`). Nothing is published unless it passes.
 
+- The page keeps clear of the clock, the navigation buttons and the keyboard (`ScreenEdges.kt`):
+  Android draws apps behind them, and the first screenshot had the clock on top of our header.
+
 ## Consequences
 - About 5 minutes more per Android build.
 - It runs the ARM build through the emulator's translation, so it proves that the app starts, not

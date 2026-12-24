@@ -9,9 +9,12 @@ import org.socialproduction.app.push.PushState
 import org.socialproduction.app.push.Wakers
 
 class MainActivity : TauriActivity() {
+  private val edges by lazy { ScreenEdges(this) }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
+    edges.start()
     keepLink(intent)
     Wakers.start(applicationContext)
   }
@@ -25,6 +28,7 @@ class MainActivity : TauriActivity() {
   override fun onWebViewCreate(webView: WebView) {
     webView.addJavascriptInterface(PushBridge(this), "SpPush")
     webView.addJavascriptInterface(UpdateBridge(this), "SpUpdate")
+    webView.addJavascriptInterface(edges, "SpTheme")
   }
 
   /** A tapped notification's link, for the web app to open. */

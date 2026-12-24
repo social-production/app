@@ -58,4 +58,6 @@ export function applyAppearance(prefersDark: boolean): void {
   document
     .querySelector('meta[name="theme-color"]')
     ?.setAttribute('content', theme === 'light' ? '#ffffff' : '#181a1b');
+  // The Android app colours the strips behind the clock and the buttons (ScreenEdges.kt).
+  (window as { SpTheme?: { dark(on: boolean): void } }).SpTheme?.dark(theme === 'dark');
 }
