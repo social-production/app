@@ -415,6 +415,16 @@ impl TransportFactory for IrohTransportFactory {
 
 type Connections = ConnectionRegistry<ConnectionContext>;
 
+/// Social Production patch (ADR 0193): how long a message waits for this node to learn its own
+/// relay address, which takes a moment after the start. Without one a dial succeeds but can't be
+/// introduced, so it fails, and everything that waited for it too.
+pub(crate) const OWN_ADDRESS_LIMIT: Duration = Duration::from_secs(10);
+/// How often to look whether the address is known.
+const OWN_ADDRESS_CHECK: Duration = Duration::from_millis(20);
+/// What a message fails with when this node still has no address: its own trouble, not the peer's.
+pub(crate) const NOT_READY_ERR: &str =
+    "iroh connect not tried: this node has no relay address yet";
+
 /// Social Production patch (ADR 0187): held while a peer is dialled, so messages to it share one
 /// dial. It remembers when the last dial failed.
 type DialLock = Arc<tokio::sync::Mutex<Option<Instant>>>;
@@ -877,6 +887,23 @@ impl IrohTransport {
         None
     }
 
+    /// Social Production patch (ADR 0193): wait until this node has any address to introduce
+    /// itself with. Fails without touching the peer, which did nothing wrong.
+    async fn own_address(&self) -> K2Result<()> {
+        let known = || {
+            self.local_url.read().expect("poisoned").is_some()
+                || !self.space_relays.read().expect("poisoned").is_empty()
+        };
+        let waiting = async {
+            while !known() {
+                tokio::time::sleep(OWN_ADDRESS_CHECK).await;
+            }
+        };
+        tokio::time::timeout(OWN_ADDRESS_LIMIT, waiting)
+            .await
+            .map_err(|_| K2Error::other(NOT_READY_ERR))
+    }
+
     /// Creates a new connection and its associated context for a peer.
     ///
     /// The connection is established and the preflight frame is sent. If this
@@ -1193,6 +1220,8 @@ impl TxImp for IrohTransport {
                     .or_insert_with(DialLock::default)
                     .clone()
             };
+            // Before taking the lock, so that all messages wait for the address side by side.
+            self.own_address().await?;
             let asked = Instant::now();
 
             let mut ctx = {

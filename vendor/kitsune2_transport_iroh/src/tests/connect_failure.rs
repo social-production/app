@@ -1101,3 +1101,113 @@ async fn waiting_messages_share_one_failed_dial() {
     assert!(send(transport.clone()).await.is_err());
     assert_eq!(dials.load(Ordering::SeqCst), 2);
 }
+
+/// Social Production patch (ADR 0193): an endpoint nobody answers at, which counts its dials.
+#[derive(Debug)]
+struct Counting(Arc<AtomicUsize>);
+
+impl Endpoint for Counting {
+    fn watch_addr(&self) -> Box<dyn EndpointAddrWatcher> {
+        Box::new(PendingWatcher)
+    }
+    fn accept(&self) -> BoxFut<'_, Option<K2Result<DynConnection>>> {
+        Box::pin(std::future::pending())
+    }
+    fn connect(
+        &self,
+        _endpoint_addr: EndpointAddr,
+        _alpn: &[u8],
+    ) -> BoxFut<'_, K2Result<DynConnection>> {
+        self.0.fetch_add(1, Ordering::SeqCst);
+        Box::pin(async {
+            tokio::time::sleep(Duration::from_millis(200)).await;
+            Err(K2Error::other("nobody there"))
+        })
+    }
+    fn close(&self) -> BoxFut<'_, ()> {
+        Box::pin(async {})
+    }
+    fn insert_relay(
+        &self,
+        _url: RelayUrl,
+        _config: Arc<RelayConfig>,
+    ) -> BoxFut<'_, ()> {
+        Box::pin(async {})
+    }
+    fn remove_relay(
+        &self,
+        _url: &RelayUrl,
+    ) -> BoxFut<'_, Option<Arc<RelayConfig>>> {
+        Box::pin(async { None })
+    }
+    fn id_bytes(&self) -> [u8; 32] {
+        [0u8; 32]
+    }
+    fn is_home_relay_known_down(&self) -> bool {
+        false
+    }
+}
+
+/// Send twenty messages at once from a transport whose own address is known after `known_in`, if
+/// ever. Returns the dials made before and after that, the errors, and how many times the peer was
+/// marked unresponsive.
+async fn send_before_the_address_is_known(
+    known_in: Option<Duration>,
+) -> (usize, usize, Vec<String>, usize) {
+    let dials = Arc::new(AtomicUsize::new(0));
+    let unresponsive = Arc::new(Mutex::new(Vec::new()));
+    let own = Arc::new(RwLock::new(None));
+    let transport = Arc::new(build_transport(
+        Arc::new(Counting(dials.clone())),
+        build_handler_with_space(unresponsive.clone()),
+        crate::Connections::new(),
+        own.clone(),
+        config(),
+    ));
+    let sending: Vec<_> = (0..20)
+        .map(|_| {
+            let transport = transport.clone();
+            tokio::spawn(async move {
+                transport
+                    .send(fake_remote_url(), Bytes::from_static(b"hello"))
+                    .await
+            })
+        })
+        .collect();
+    let mut early = 0;
+    if let Some(known_in) = known_in {
+        tokio::time::sleep(known_in).await;
+        early = dials.load(Ordering::SeqCst);
+        *own.write().unwrap() = Some(fake_remote_url());
+    }
+    let mut errors = Vec::new();
+    for one in sending {
+        errors.push(one.await.unwrap().unwrap_err().to_string());
+    }
+    let late = dials.load(Ordering::SeqCst) - early;
+    let marked = unresponsive.lock().unwrap().len();
+    (early, late, errors, marked)
+}
+
+#[tokio::test(start_paused = true)]
+async fn nobody_is_dialled_before_our_own_address_is_known() {
+    let (early, late, _, marked) =
+        send_before_the_address_is_known(Some(Duration::from_secs(2))).await;
+    assert_eq!(early, 0, "too early to introduce ourselves");
+    assert_eq!(late, 1, "one dial for them all once it is known");
+    assert_eq!(marked, 1, "a real dial that fails still counts");
+}
+
+#[tokio::test(start_paused = true)]
+async fn without_an_own_address_messages_fail_together_and_blame_nobody() {
+    let started = tokio::time::Instant::now();
+    let (_, late, errors, marked) =
+        send_before_the_address_is_known(None).await;
+    assert_eq!(late, 0);
+    assert!(
+        errors.iter().all(|e| e.contains(crate::NOT_READY_ERR)),
+        "{errors:?}"
+    );
+    assert_eq!(marked, 0, "the peer did nothing wrong");
+    assert!(started.elapsed() < crate::OWN_ADDRESS_LIMIT * 2);
+}
