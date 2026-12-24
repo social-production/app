@@ -10,7 +10,8 @@ const TEXT = new Set(['text', 'url', 'email', 'number', 'tel', 'password']);
 function textField(target: EventTarget | null): Field | null {
   if (target instanceof HTMLTextAreaElement) return target;
   if (!(target instanceof HTMLInputElement) || !TEXT.has(target.type)) return null;
-  return target.enterKeyHint === 'search' ? null : target;
+  // A search, or a field a sheet acts on as soon as it is typed (the map's distance).
+  return ['search', 'done'].includes(target.enterKeyHint) ? null : target;
 }
 
 export class LeaveGuard {

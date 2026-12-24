@@ -98,6 +98,7 @@
             <input
               placeholder={t('Search username')}
               type="text"
+              enterkeyhint="search"
               value={query}
               oninput={(e) => search(e.currentTarget.value)}
             />
