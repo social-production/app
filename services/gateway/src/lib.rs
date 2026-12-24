@@ -142,11 +142,7 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
             Err(e) => tracing::warn!(error = %e, "archivist round failed"),
         }
         // Right after the index dropped them (ADR 0184).
-        match Box::pin(node.erase_round(&happ)).await {
-            Ok(0) => {}
-            Ok(entries) => tracing::info!(entries, "removed content taken out of use"),
-            Err(e) => tracing::warn!(error = %e, "taking out removed content failed"),
-        }
+        erase_removed(&node, &happ).await;
         // People change less often than project counts: every fourth round (a minute).
         if round % 4 == 0 {
             if let Err(e) = Box::pin(node.people_round(&happ)).await {
@@ -158,6 +154,15 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
             }
         }
         tokio::time::sleep(ARCHIVE_EVERY).await;
+    }
+}
+
+/// Take what moderators removed out of use (ADR 0184).
+async fn erase_removed(node: &node::Node, happ: &std::path::Path) {
+    match Box::pin(node.erase_round(happ)).await {
+        Ok(0) => {}
+        Ok(entries) => tracing::info!(entries, "removed content taken out of use"),
+        Err(e) => tracing::warn!(error = %e, "taking out removed content failed"),
     }
 }
 
