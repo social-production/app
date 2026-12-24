@@ -50,7 +50,7 @@ await setDefaultPlace(page, 'Fitzroy Melbourne');
 
 // The top bar's map button opens the panel; the index lists the project once it has read it.
 const mapButton = page.getByRole('button', { name: 'Open map' });
-const card = page.locator('.map-overlay .map-discovery-card', { hasText: title });
+const card = page.locator('.map-overlay :is(.map-discovery-card, .map-feed-card)', { hasText: title });
 let found = false;
 for (let i = 0; i < 45 && !found; i++) {
   await mapButton.click();
@@ -80,18 +80,18 @@ assert.equal(JSON.parse(prefs ?? '{}').entityFilter, 'projects');
 await page
   .locator('.map-page .capsule-where', { hasText: 'Fitzroy' })
   .waitFor({ timeout: 30_000 });
-await page.locator('.map-page .map-discovery-card', { hasText: title }).waitFor({ timeout: 30_000 });
+await page.locator('.map-page :is(.map-discovery-card, .map-feed-card)', { hasText: title }).waitFor({ timeout: 30_000 });
 log('/map starts from the saved place and shows it, with the saved filter');
 
 // Phone width: the map sits over the list, filters over the map.
 await page.setViewportSize({ width: 390, height: 844 });
 await page.reload();
 await page.locator('.map-page .filter-panel-overlay').waitFor({ timeout: 30_000 });
-await page.locator('.map-page .map-discovery-card', { hasText: title }).waitFor({ timeout: 30_000 });
+await page.locator('.map-page :is(.map-discovery-card, .map-feed-card)', { hasText: title }).waitFor({ timeout: 30_000 });
 await page.screenshot({ path: `${out}/map-390.png` });
 
 // A result opens its page.
-await page.locator('.map-page .map-discovery-card a.title', { hasText: title }).click();
+await page.locator('.map-page :is(.map-discovery-card, .map-feed-card) a.title', { hasText: title }).click();
 await page.getByRole('heading', { name: title }).waitFor({ timeout: 60_000 });
 log('a result opens the project');
 

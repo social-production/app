@@ -63,7 +63,7 @@ log('Region lists it, from the default place');
 // The map's "Open as list" opens Region on the map's place.
 await page.goto(`${BASE}/map`);
 const list = page.locator('.map-page').getByRole('button', { name: 'Open as list' }).first();
-await page.locator('.map-page .map-discovery-card', { hasText: title }).waitFor({ timeout: 60_000 });
+await page.locator('.map-page :is(.map-discovery-card, .map-feed-card)', { hasText: title }).waitFor({ timeout: 60_000 });
 await list.click();
 await page.waitForURL(/scope=region/, { timeout: 30_000 });
 assert.match(page.url(), /lat=-37\.\d+&lon=144\.\d+/);
@@ -75,7 +75,7 @@ log('Open as list shows Region on the map’s place');
 await page.goto(projectUrl);
 await page.getByText('Show on the map').first().click();
 await page.locator('.map-overlay .map-panel').waitFor({ timeout: 30_000 });
-await page.locator('.map-overlay .map-discovery-card', { hasText: title }).waitFor({ timeout: 60_000 });
+await page.locator('.map-overlay :is(.map-discovery-card, .map-feed-card)', { hasText: title }).waitFor({ timeout: 60_000 });
 await page.locator('.map-overlay .map-peek', { hasText: title }).waitFor({ timeout: 30_000 });
 assert.ok(page.url().startsWith(projectUrl.split('?')[0]), 'the page stays');
 await page.screenshot({ path: `${out}/region-venue-map-390.png` });
