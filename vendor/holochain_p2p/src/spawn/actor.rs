@@ -304,7 +304,7 @@ impl std::fmt::Debug for HolochainP2pActor {
 }
 
 const EVT_REG_ERR: &str = "event handler not registered";
-/// Social Production patch (ADR 0182): requests that only read, so asking twice is safe, and how
+/// Social Production patch (ADR 0187): requests that only read, so asking twice is safe, and how
 /// long after the last try each is asked again.
 const READS: [&str; 5] = [
     "get",
@@ -313,6 +313,8 @@ const READS: [&str; 5] = [
     "get_agent_activity",
     "must_get_agent_activity",
 ];
+/// Social Production patch (ADR 0187): one is enough to be let in; a seed node has hundreds.
+const INTRODUCED_PER_NETWORK: usize = 4;
 const ASK_AGAIN_AFTER: [Duration; 3] = [
     Duration::from_secs(3),
     Duration::from_secs(6),
@@ -394,8 +396,11 @@ impl kitsune2_api::KitsuneHandler for HolochainP2pActor {
         })
     }
 
-    fn preflight_gather_outgoing(&self, _peer_url: Url) -> BoxFut<'_, K2Result<bytes::Bytes>> {
-        Box::pin(async move { Ok(self.preflight.lock().unwrap().clone()) })
+    fn preflight_gather_outgoing(&self, peer_url: Url) -> BoxFut<'_, K2Result<bytes::Bytes>> {
+        Box::pin(async move {
+            let usual = self.preflight.lock().unwrap().clone();
+            Ok(self.introduction(&peer_url, &usual).await.unwrap_or(usual))
+        })
     }
 
     fn preflight_validate_incoming(
@@ -619,6 +624,9 @@ impl HolochainP2pActor {
             orig: builder.bootstrap,
         });
 
+        // Social Production patch (ADR 0187): a network opens without thousands of store reads.
+        builder.gossip = Arc::new(crate::opening_store::OpeningGossipFactory(builder.gossip));
+
         // Load default configuration provided by the module factories.
         let builder = builder.with_default_config()?;
 
@@ -833,6 +841,39 @@ impl HolochainP2pActor {
             .collect::<Vec<_>>())
     }
 
+    /// Social Production patch (ADR 0187): the `usual` preflight, which introduces this node in the
+    /// one network that announced itself last, and an introduction in each other network the peer
+    /// is known to be in. A peer drops what it gets in a network where it doesn't know the sender,
+    /// so a new device's questions were lost until the peer next asked the bootstrap server.
+    /// Networks the peer isn't known in are left out: which private chats someone is in is not for
+    /// strangers.
+    async fn introduction(&self, peer_url: &Url, usual: &bytes::Bytes) -> Option<bytes::Bytes> {
+        let mut message = crate::wire::WirePreflightMessage::decode(usual).ok()?;
+        for id in self.kitsune.list_spaces() {
+            // A network that is still opening has nobody to introduce, and isn't waited for.
+            let opening = self.kitsune.space_if_exists(id);
+            let Some(Some(space)) = futures::FutureExt::now_or_never(opening) else {
+                continue;
+            };
+            let known = space.peer_store().get_all().await.ok()?;
+            if !known.iter().any(|info| info.url.as_ref() == Some(peer_url)) {
+                continue;
+            }
+            let own = space.local_agent_store().get_all().await.ok()?;
+            for agent in own.iter().take(INTRODUCED_PER_NETWORK) {
+                let Some(info) = known.iter().find(|info| &info.agent == agent.agent()) else {
+                    continue;
+                };
+                if let Ok(info) = info.encode() {
+                    if !message.agents.contains(&info) {
+                        message.agents.push(info);
+                    }
+                }
+            }
+        }
+        message.encode().ok()
+    }
+
     /// The peers this node has an open connection to.
     async fn connected_peers(&self) -> HashSet<Url> {
         let Ok(transport) = self.kitsune.transport().await else {
@@ -877,8 +918,8 @@ impl HolochainP2pActor {
                 });
         let unique_urls: Vec<Url> = url_to_agent.keys().cloned().collect();
 
-        // Social Production patch (ADR 0182): peers that are connected or have answered before
-        // come first. Upstream picks among all alike, closed devices included.
+        // Social Production patch (ADR 0187): peers that answer are asked, and strangers only when
+        // there are none. Upstream picks among all alike, closed devices included.
         let connected = self.connected_peers().await;
         let selected_urls = {
             let store = self.latency_service.store();
@@ -990,9 +1031,9 @@ impl HolochainP2pActor {
             // For this to work, the request handler must call `send_notify_response`, which will
             // handle relaying the response back to the original sender.
 
-            self.recv_notify(to_url.clone(), dna_hash.to_k2_space(), req)?;
+            self.recv_notify(to_url.clone(), dna_hash.to_k2_space(), req.clone())?;
         } else {
-            space.send_notify(to_url.clone(), req.clone()).await?;
+            Self::send_within(timeout, space, &to_url, &req).await?;
         }
 
         let record_metric = |error: bool, zome_call_origin: Option<(ZomeName, FunctionName)>| {
@@ -1032,7 +1073,28 @@ impl HolochainP2pActor {
         }
     }
 
-    /// Social Production patch (ADR 0182): send a question again after 3, 6 and 12 s without an
+    /// Social Production patch (ADR 0187): send, giving up after `limit`. Upstream's limit starts
+    /// once the message is sent, so a caller that wanted to wait 1.5 s waited 22 s for the dial to
+    /// a closed device. The dial goes on without us: a slow peer is connected for the next
+    /// question, and one that isn't there is noted as unresponsive and no longer asked.
+    async fn send_within(
+        limit: Duration,
+        space: &DynSpace,
+        to_url: &Url,
+        message: &bytes::Bytes,
+    ) -> HolochainP2pResult<()> {
+        let (space, url, message) = (space.clone(), to_url.clone(), message.clone());
+        let sending = tokio::spawn(async move { space.send_notify(url, message).await });
+        match tokio::time::timeout(limit, sending).await {
+            Ok(Ok(sent)) => Ok(sent?),
+            Ok(Err(err)) => Err(HolochainP2pError::other(err)),
+            Err(_) => Err(HolochainP2pError::other(format!(
+                "no connection to {to_url} within {limit:?}: response timeout"
+            ))),
+        }
+    }
+
+    /// Social Production patch (ADR 0187): send a question again after 3, 6 and 12 s without an
     /// answer. A peer that hasn't heard of this node yet drops its messages (ADR 0178), so the
     /// first question of a new device was lost and waited the whole request timeout, a minute.
     /// Asking twice does no harm: the first answer counts, and a later one finds nobody waiting.
@@ -1562,7 +1624,8 @@ macro_rules! timing_trace_out {
     };
 }
 
-/// Social Production patch (ADR 0182): how long the other peers get once one answered "nothing".
+/// Social Production patch (ADR 0187): how long the other peers get once one answered "nothing".
+/// A phone can take a second to look something up, so not much shorter.
 const AFTER_EMPTY: Duration = Duration::from_secs(2);
 
 /// Select the first successful response that has non-empty data.
@@ -1572,7 +1635,7 @@ const AFTER_EMPTY: Duration = Duration::from_secs(2);
 /// 2. The last valid but empty response, once all futures have completed.
 /// 3. The last error if none of the futures produce a valid response.
 ///
-/// Social Production patch (ADR 0182): after a first valid but empty response the others get
+/// Social Production patch (ADR 0187): after a first valid but empty response the others get
 /// [`AFTER_EMPTY`] more. Upstream waits for all of them, so one closed device made every question
 /// whose answer is "nothing" (is this name taken?) last as long as a dial does, 22 s.
 async fn select_ok_non_empty<I, O>(futures: I, is_empty: fn(&O) -> bool) -> HolochainP2pResult<O>
@@ -4238,9 +4301,11 @@ mod tests {
         ];
 
         let asked = tokio::time::Instant::now();
-        let out = select_ok_non_empty(futures, |v| *v == 0).await.unwrap();
-        assert_eq!(out, 0);
-        assert_eq!(asked.elapsed(), AFTER_EMPTY);
+        let out = select_ok_non_empty(futures, |v: &u8| *v == 0)
+            .await
+            .unwrap();
+        assert_eq!(out, 0u8);
+        assert_eq!(asked.elapsed().as_millis(), AFTER_EMPTY.as_millis());
     }
 
     #[tokio::test(start_paused = true)]

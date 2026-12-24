@@ -415,7 +415,7 @@ impl TransportFactory for IrohTransportFactory {
 
 type Connections = ConnectionRegistry<ConnectionContext>;
 
-/// Social Production patch (ADR 0182): held while a peer is dialled, so messages to it share one
+/// Social Production patch (ADR 0187): held while a peer is dialled, so messages to it share one
 /// dial. It remembers when the last dial failed.
 type DialLock = Arc<tokio::sync::Mutex<Option<Instant>>>;
 
@@ -1201,7 +1201,7 @@ impl TxImp for IrohTransport {
                 if let Some(ctx) = existing {
                     ctx
                 } else if last_failure.is_some_and(|at| at >= asked) {
-                    // Social Production patch (ADR 0182): the dial this message waited for has
+                    // Social Production patch (ADR 0187): the dial this message waited for has
                     // failed. Upstream dialled again for every waiting message, one after
                     // another, so the messages of a sign-up kept a phone dialling a closed
                     // device for a quarter of an hour.

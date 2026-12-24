@@ -1025,7 +1025,7 @@ mod preflight_timeout {
     }
 }
 
-/// Social Production patch (ADR 0182): messages that wait for the same dial fail with it.
+/// Social Production patch (ADR 0187): messages that wait for the same dial fail with it.
 #[tokio::test]
 async fn waiting_messages_share_one_failed_dial() {
     struct SlowlyFailing(Arc<AtomicUsize>);

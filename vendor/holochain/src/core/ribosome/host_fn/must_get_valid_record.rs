@@ -143,7 +143,7 @@ pub fn must_get_valid_record(
     ret
 }
 
-/// Social Production patch (ADR 0182): the record as this node holds it, when it knows it is
+/// Social Production patch (ADR 0187): the record as this node holds it, when it knows it is
 /// valid, and only otherwise from the network. Upstream asks the network first on a node that
 /// isn't an authority for the hash, so whatever a phone wrote waited for someone to answer about
 /// the phone's own pass. A valid record stays valid, so what is held can't be out of date.

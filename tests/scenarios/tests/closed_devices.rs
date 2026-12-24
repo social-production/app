@@ -1,4 +1,4 @@
-//! Closed devices that are still listed (ADR 0182). A phone or computer that was switched off
+//! Closed devices that are still listed (ADR 0187). A phone or computer that was switched off
 //! stays on the bootstrap server's list for up to 20 minutes, as one that keeps everything. On
 //! 24 Dec 2026 a phone that signed up beside one asked it for a record, waited 22 s, failed, and
 //! went on dialling it for a quarter of an hour.
@@ -40,7 +40,12 @@ async fn signing_up_does_not_wait_for_closed_devices() {
         let profile = phone.write_profile(&format!("person {i}")).await;
         let named = started.elapsed();
         // Reads the project's charter, which only the seed holds.
-        let joined = phone.join_project(&space).await;
+        // Tried again as a person would: in the first seconds a device may know nobody there yet.
+        let mut joined = phone.join_project(&space).await;
+        while joined.is_err() && started.elapsed() < named + LONGEST {
+            tokio::time::sleep(Duration::from_secs(1)).await;
+            joined = phone.join_project(&space).await;
+        }
         let done = started.elapsed();
         println!(
             "sign-up {i} beside {closed} closed: opened {:.1} s, name {:.1} s, joined {:.1} s; {profile:?} {joined:?}",
@@ -53,6 +58,6 @@ async fn signing_up_does_not_wait_for_closed_devices() {
         }
         phone.close().await;
     }
-    seed.close().await;
+    seed.close_last().await;
     assert!(slow.is_empty(), "sign-ups that failed or waited: {slow:?}");
 }

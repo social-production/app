@@ -47,7 +47,7 @@ impl NetworkRequestOptions {
     /// Using defaults is dangerous in a must_get as it can undermine determinism.
     /// We want refactors to explicitly consider this.
     ///
-    /// Social Production patch (ADR 0182): three peers, as other gets ask. Upstream asks one, and
+    /// Social Production patch (ADR 0187): three peers, as other gets ask. Upstream asks one, and
     /// a closed device it happened to pick made writing fail. What is asked for is named by its
     /// hash, so whoever answers gives the same record.
     pub fn must_get_options() -> Self {

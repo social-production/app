@@ -62,29 +62,39 @@ pub(crate) fn select_weighted_urls(store: &LatencyData, urls: &[Url], count: usi
         })
 }
 
-/// Social Production patch (ADR 0182): how many peers to ask at once when none of them is known
+/// Social Production patch (ADR 0187): how many peers to ask at once when none of them is known
 /// to answer. Some may be closed devices, and asking is one small message.
 const STRANGERS: usize = 8;
 
-/// Social Production patch (ADR 0182): `count` of `urls`, those that are `connected` or have
-/// answered a ping before the others. With none of those, up to [`STRANGERS`] others.
+/// Social Production patch (ADR 0187): `count` of the `urls` that answer: `connected` now, and
+/// once answered a ping. They are asked alone, because every question whose answer is "nothing"
+/// waits for the others too. The strangers are being pinged meanwhile, so one that is there
+/// belongs to the first group at the next question. While nobody answers yet, the connected ones
+/// and [`STRANGERS`] others.
 pub(crate) fn select_answering_urls(
     store: &LatencyData,
     connected: &HashSet<Url>,
     urls: &[Url],
     count: usize,
 ) -> Vec<Url> {
-    let (answering, strangers): (Vec<Url>, Vec<Url>) = urls
+    let (open, strangers): (Vec<Url>, Vec<Url>) = urls
         .iter()
         .cloned()
-        .partition(|url| connected.contains(url) || store.get_weight(url).is_some());
+        .partition(|url| connected.contains(url));
+    let answering: Vec<Url> = open
+        .iter()
+        .filter(|url| store.get_weight(url).is_some())
+        .cloned()
+        .collect();
     let mut selected = select_weighted_urls(store, &answering, count);
-    let more = if selected.is_empty() {
-        count.max(STRANGERS)
-    } else {
-        count - selected.len()
-    };
-    selected.extend(select_weighted_urls(store, &strangers, more));
+    if selected.is_empty() {
+        selected = select_weighted_urls(store, &open, count);
+        selected.extend(select_weighted_urls(
+            store,
+            &strangers,
+            count.max(STRANGERS),
+        ));
+    }
     selected
 }
 
@@ -211,23 +221,26 @@ mod tests {
     }
 
     #[test]
-    fn peers_that_answer_come_first() {
+    fn strangers_are_asked_only_while_nobody_answers() {
         let mut store = LatencyData::default();
-        let (pinged, connected) = (test_url("pinged"), test_url("connected"));
-        store.record_sample(pinged.clone(), Duration::from_millis(500));
+        let (seed, gone) = (test_url("seed"), test_url("gone"));
         let mut urls: Vec<Url> = (0..10).map(|i| test_url(&format!("closed{i}"))).collect();
         let nobody = HashSet::new();
         assert_eq!(select_answering_urls(&store, &nobody, &urls, 1).len(), 8);
 
-        urls.extend([pinged.clone(), connected.clone()]);
-        let open = HashSet::from([connected.clone()]);
-        for _ in 0..50 {
-            let one = select_answering_urls(&store, &open, &urls, 1);
-            assert!(one == [pinged.clone()] || one == [connected.clone()]);
-            let three = select_answering_urls(&store, &open, &urls, 3);
-            assert_eq!(three.len(), 3);
-            assert!(three.contains(&pinged) && three.contains(&connected));
-        }
+        // Connected, but not known to answer yet: asked beside the strangers.
+        urls.extend([seed.clone(), gone.clone()]);
+        let open = HashSet::from([seed.clone()]);
+        let asked = select_answering_urls(&store, &open, &urls, 3);
+        assert_eq!(asked.len(), 9);
+        assert!(asked.contains(&seed));
+
+        // One that answered once and isn't connected any more doesn't count as answering.
+        store.record_sample(gone.clone(), Duration::from_millis(50));
+        assert_eq!(select_answering_urls(&store, &open, &urls, 3).len(), 9);
+
+        store.record_sample(seed.clone(), Duration::from_millis(500));
+        assert_eq!(select_answering_urls(&store, &open, &urls, 3), [seed]);
     }
 
     #[test]

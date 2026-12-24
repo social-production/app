@@ -31,6 +31,9 @@ mod weighted_selection;
 mod op_store;
 pub use op_store::*;
 
+mod opening_store;
+pub use opening_store::OpeningStore;
+
 mod publish_metadata;
 
 mod hc_report;

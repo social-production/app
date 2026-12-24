@@ -157,7 +157,7 @@ impl HcP2pHandler for StubHost {
 }
 
 /// Build a `CreateRecord` op, as it travels on the gossip wire.
-fn test_dht_op(authored_timestamp: Timestamp) -> holochain_types::op::DhtOp {
+pub(crate) fn test_dht_op(authored_timestamp: Timestamp) -> holochain_types::op::DhtOp {
     use holochain_types::op::OpEntry;
     use holochain_zome_types::action::SignedAction;
 
@@ -178,7 +178,7 @@ fn stored_size(op: &holochain_types::op::DhtOp) -> usize {
 
 /// Wrap a hashed op as a K2 [`IncomingOp`] with no metadata, mirroring how
 /// K2 gossip would pass ops to `process_incoming_ops`.
-fn incoming_op(dht_op: &DhtOp) -> IncomingOp {
+pub(crate) fn incoming_op(dht_op: &DhtOp) -> IncomingOp {
     IncomingOp {
         op_id: dht_op.to_hash().to_located_k2_op_id(&dht_op.dht_basis()),
         op_data: Bytes::from(holochain_serialized_bytes::encode(dht_op).unwrap()),
@@ -191,7 +191,7 @@ fn incoming_op(dht_op: &DhtOp) -> IncomingOp {
 /// Flips sys+app validation to `Accepted` and integrates each op in its own
 /// call with a monotonically increasing `when_integrated` (`(i + 1) * 100`),
 /// so the K2 "since" paging cursor sees a distinct timestamp per op.
-async fn set_all_integrated(store: &DhtStore, op_hashes: &[DhtOpHash]) {
+pub(crate) async fn set_all_integrated(store: &DhtStore, op_hashes: &[DhtOpHash]) {
     for (i, hash) in op_hashes.iter().enumerate() {
         store
             .record_chain_op_sys_validation_outcomes(vec![(hash.clone(), SysOutcome::Accepted)])
@@ -586,7 +586,7 @@ async fn overwrite_slice_hashes() {
     assert_eq!(Some(Bytes::from_static(b"hash-b")), hash);
 }
 
-async fn setup_test() -> (DhtStore, HolochainOpStore) {
+pub(crate) async fn setup_test() -> (DhtStore, HolochainOpStore) {
     let dna_hash = DnaHash::from_raw_36(vec![0; 36]);
     let store = DhtStore::new_test(holochain_state::data::Dht::new(Arc::new(dna_hash.clone())))
         .await

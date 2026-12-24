@@ -70,6 +70,7 @@ holochain_p2p = { path = ".", default-features = false, features = [
 ] }
 holochain_state = { path = "../holochain_state", features = ["test_utils"] }
 sqlx = "0.9.0-alpha.1"
+kitsune2_dht = "0.5.1"
 tempfile = "3.21.0"
 # used for setting default crypto provider with iroh relay
 rustls = "0.23"

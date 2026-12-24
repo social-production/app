@@ -35,6 +35,16 @@ license = "Apache-2.0"
 repository = "https://github.com/holochain/kitsune2"
 resolver = "2"
 
+# Social Production: left out of the published crate; its tests need them.
+[dev-dependencies.kitsune2_bootstrap_srv]
+version = "0.5.2"
+
+[dev-dependencies.mockall]
+version = "0.14"
+
+[dev-dependencies.rustls]
+version = "0.23"
+
 [features]
 metrics = [
     "dep:opentelemetry",

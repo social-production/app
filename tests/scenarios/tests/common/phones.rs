@@ -1,6 +1,6 @@
 //! A small network as the apps make it: a seed that keeps everything, phones that join through
 //! the bootstrap server with a pass (ADR 0175), and closed devices the server still lists
-//! (ADR 0182). Nobody is introduced by hand: `exchange_peer_info` would hide what a new phone
+//! (ADR 0187). Nobody is introduced by hand: `exchange_peer_info` would hide what a new phone
 //! waits for.
 
 use std::time::{Duration, Instant};
@@ -90,7 +90,7 @@ impl World {
         self.device(config(&self.rendezvous, 0, None)).await
     }
 
-    /// A phone as it was before ADR 0182, keeping everything; what a desktop still is.
+    /// A phone as it was before ADR 0187, keeping everything; what a desktop still is.
     pub async fn desktop(&self) -> Device {
         self.device(config(&self.rendezvous, 1, None)).await
     }
@@ -223,7 +223,14 @@ impl Device {
         Ok(found.is_some())
     }
 
-    pub async fn close(self) {
+    /// Switched off, as a person closes the app. Its databases may take a while longer to close;
+    /// waiting for that is for the end of a test (`common::shut_down`), when no other is open.
+    pub async fn close(mut self) {
+        self.conductors[0].shutdown().await;
+    }
+
+    /// The last device of a test.
+    pub async fn close_last(self) {
         super::shut_down(self.conductors).await;
     }
 }
