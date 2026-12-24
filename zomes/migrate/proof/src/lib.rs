@@ -138,6 +138,8 @@ pub struct Origin {
     /// A copy someone else carried here (ADR 0146), held to chain limits where it was written.
     /// Another key alone doesn't mean that: a device with a pass writes as its person.
     pub carried: bool,
+    /// It came from an earlier network, where the rules judged it. What it answers may have stayed.
+    pub moved: bool,
 }
 
 /// The original's author and time if the record carries a proof, else its own.
@@ -215,6 +217,7 @@ pub fn origin_by(
         author: header.author.clone(),
         time: header.timestamp,
         carried: false,
+        moved: false,
     };
     let Some(prev) = header.prev_action else {
         return Ok(own);
@@ -225,6 +228,7 @@ pub fn origin_by(
                 author: proof.person(),
                 time: proof.action.timestamp(),
                 carried: proof.action.author() != header.author,
+                moved: true,
             });
         }
         Some(Before::Acting(pass)) => Some(pass),

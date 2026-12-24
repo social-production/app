@@ -65,6 +65,7 @@ pub fn action_origin_by(action: &Action, find: Lookup<'_>) -> ExternResult<Origi
         author: action.author().clone(),
         time: action.timestamp(),
         carried: false,
+        moved: false,
     };
     let Some(header) = Header::of(action) else {
         return Ok(own);

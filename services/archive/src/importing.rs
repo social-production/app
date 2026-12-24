@@ -7,7 +7,7 @@ use holochain_types::prelude::*;
 use migrate_proof::Start;
 use serde::{Deserialize, Serialize};
 
-use crate::{Calls, CellReport};
+use crate::{Calls, CellReport, Left};
 
 pub(crate) const RESOLVE_CHUNK: usize = 100;
 const IMPORT_CHUNK: usize = 25;
@@ -66,10 +66,18 @@ pub struct Moving {
     /// Old → new in private chats and projects. Only their members can look there, and a service's
     /// booking names the message it answers.
     pub known: Vec<(ActionHash, ActionHash)>,
-    /// Entries that stay behind (`left_behind`).
-    pub leave: BTreeSet<EntryHash>,
+    /// What stays behind (`left_behind`).
+    pub leave: Left,
     /// Written in the last network moved: private chats have people to tell (`invite_again`).
     pub fresh: Vec<ActionHash>,
+}
+
+impl Moving {
+    /// Old → new for one call. What stays behind is named as it was, so that nothing waits for it.
+    pub(crate) fn known(&self) -> Vec<(ActionHash, ActionHash)> {
+        let stays = self.leave.records.iter().map(|h| (h.clone(), h.clone()));
+        self.known.iter().cloned().chain(stays).collect()
+    }
 }
 
 #[derive(Serialize, Debug)]
@@ -130,7 +138,7 @@ pub(crate) async fn import_export(
     let mut groups = groups(&export.records);
     groups.retain(|g| {
         let entry = g.last().and_then(|r| r.action().entry_hash());
-        !entry.is_some_and(|e| moving.leave.contains(e))
+        !entry.is_some_and(|e| moving.leave.entries.contains(e))
     });
     done.report.dropped += export.records.len() - groups.iter().map(Vec::len).sum::<usize>();
     let hashes = groups.iter().filter_map(|g| g.last());
@@ -208,11 +216,12 @@ async fn import_chunk(
     moving: &Moving,
     done: &mut Done,
 ) {
+    let known = &moving.known();
     let batch = |records| ImportBatch {
         zomes: &export.zomes,
         records,
         start: export.start.as_ref(),
-        known: &moving.known,
+        known,
         unmoved: moving.unmoved,
     };
     let records: Vec<Record> = groups.concat();
@@ -227,6 +236,10 @@ async fn import_chunk(
             to.call(new, "migrate", "import_own", batch(one)).await;
         match single {
             Ok(report) => add(done, report),
+            // A vote on a report of it, say: nothing without what it is about.
+            Err(e) if moving.leave.missed_by(&format!("{e:#}"), one.last()) => {
+                done.report.dropped += one.len();
+            }
             Err(e) => {
                 done.report.refused += 1;
                 done.report.why.get_or_insert_with(|| format!("{e:#}"));

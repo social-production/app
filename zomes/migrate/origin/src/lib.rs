@@ -197,6 +197,7 @@ pub fn origin(record: &Record) -> Origin {
         author: record.action().author().clone(),
         time: record.action().timestamp(),
         carried: false,
+        moved: false,
     })
 }
 
@@ -208,6 +209,7 @@ pub fn action(action: &Action) -> Origin {
         author: action.author().clone(),
         time: action.timestamp(),
         carried: false,
+        moved: false,
     })
 }
 

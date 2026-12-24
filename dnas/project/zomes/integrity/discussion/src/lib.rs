@@ -94,18 +94,16 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
             // A carried copy is judged as its original author's (ADR 0146).
             EntryTypes::ChatMessage(m) => {
-                let author =
-                    migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &m)?.author;
-                validate_message(&m, &author)
+                let origin = migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &m)?;
+                validate_message(&m, &origin)
             }
             EntryTypes::Chunk(c) => match check_chunk(c.bytes.len()) {
                 Ok(()) => Ok(ValidateCallbackResult::Valid),
                 Err(reason) => invalid(&reason),
             },
             EntryTypes::Report(r) => {
-                let author =
-                    migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?.author;
-                report::validate_report(&r, &author)
+                let origin = migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?;
+                report::validate_report(&r, &origin)
             }
         },
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
@@ -141,7 +139,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     }
 }
 
-fn validate_message(m: &ChatMessage, author: &AgentPubKey) -> ExternResult<ValidateCallbackResult> {
+fn validate_message(
+    m: &ChatMessage,
+    origin: &migrate_proof::Origin,
+) -> ExternResult<ValidateCallbackResult> {
     let text = if m.attachments.is_empty() {
         check_message(&m.body)
     } else {
@@ -158,13 +159,14 @@ fn validate_message(m: &ChatMessage, author: &AgentPubKey) -> ExternResult<Valid
         for chunk in &a.chunks {
             let signed = must_get_action(chunk.clone())?;
             if !is_type(signed.action(), UnitEntryTypes::Chunk)?
-                || migrate_proof::author_of(chunk)? != *author
+                || migrate_proof::author_of(chunk)? != origin.author
             {
                 return invalid("a message's files are parts its author wrote");
             }
         }
     }
-    if let Some(parent) = &m.reply_to {
+    // A moved reply was checked where it was written, and what it answers may have stayed there.
+    if let Some(parent) = m.reply_to.as_ref().filter(|_| !origin.moved) {
         let record = must_get_valid_record(parent.clone())?;
         if !is_message(record.action())? {
             return invalid("a reply answers a chat message");

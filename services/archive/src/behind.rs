@@ -31,7 +31,26 @@ struct Copies {
     author: AgentPubKey,
 }
 
-/// The entries of everything removed in the old network, by its `directory` and `commons`. A network
+/// What stays: entries, and the records nothing should wait for as they never come.
+#[derive(Debug, Default)]
+pub struct Left {
+    pub entries: BTreeSet<EntryHash>,
+    pub records: BTreeSet<ActionHash>,
+}
+
+impl Left {
+    /// Whether `record` was refused, with `error`, because something it needs stays: it names that,
+    /// or the rules looked for it.
+    pub(crate) fn missed_by(&self, error: &str, record: Option<&Record>) -> bool {
+        let bytes = record.and_then(|r| encode(r).ok()).unwrap_or_default();
+        self.records.iter().any(|hash| {
+            let raw = hash.get_raw_39();
+            error.contains(&hash.to_string()) || bytes.windows(raw.len()).any(|part| part == raw)
+        })
+    }
+}
+
+/// Everything removed in the old network, by its `directory` and `commons`. A network
 /// from before moderators could remove anything has none.
 ///
 /// # Errors
@@ -40,23 +59,30 @@ pub async fn left_behind(
     from: &impl Calls,
     directory: &CellId,
     commons: &CellId,
-) -> anyhow::Result<BTreeSet<EntryHash>> {
+) -> anyhow::Result<Left> {
     let removed: anyhow::Result<Vec<Takedown>> =
         from.call(directory, "identity", "takedowns", ()).await;
     let removed = match removed {
         Ok(removed) => removed,
-        Err(e) if no_such_function(&format!("{e:#}")) => return Ok(BTreeSet::new()),
+        Err(e) if no_such_function(&format!("{e:#}")) => return Ok(Left::default()),
         Err(e) => return Err(e),
     };
-    let mut out = BTreeSet::new();
+    let mut out = Left::default();
     for t in removed.into_iter().filter(|t| t.put_back.is_none()) {
+        out.records.insert(t.item.clone());
+        out.records.extend(t.listing.clone());
         let at = Scoped {
             space: t.space,
             input: t.item.clone(),
         };
-        let behind: Behind = from
-            .call(commons, "discussion", "behind_removed", at)
-            .await?;
+        let behind: anyhow::Result<Behind> =
+            from.call(commons, "discussion", "behind_removed", at).await;
+        let behind = match behind {
+            Ok(behind) => behind,
+            // Left behind by an earlier reset already.
+            Err(e) if format!("{e:#}").contains("That isn't removed.") => continue,
+            Err(e) => return Err(e),
+        };
         let copies = Copies {
             item: t.item,
             listing: t.listing,
@@ -65,8 +91,8 @@ pub async fn left_behind(
         let copies: Vec<EntryHash> = from
             .call(directory, "identity", "takedown_copies", copies)
             .await?;
-        out.extend(behind.entries);
-        out.extend(copies);
+        out.entries.extend(behind.entries);
+        out.entries.extend(copies);
     }
     Ok(out)
 }
