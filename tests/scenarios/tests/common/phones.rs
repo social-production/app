@@ -99,6 +99,7 @@ impl World {
     /// A new person opens the app: their key, this device's key and pass, and the three roles.
     async fn device(&self, config: SweetConductorConfig) -> Device {
         let conductors = SweetConductorBatch::from_config_rendezvous(1, config).await;
+        super::compile_ahead(&conductors[0], self.dnas.iter().map(|(_, dna)| dna)).await;
         let person = SweetAgents::one(conductors[0].keystore()).await;
         let agent = SweetAgents::one(conductors[0].keystore()).await;
         let pass = step(&conductors, 0, &person, &person, &agent).await;

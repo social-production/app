@@ -13,8 +13,7 @@ use common::phones::{Device, World};
 
 /// New people, one after another, each on a device that has never seen the closed ones.
 const SIGN_UPS: usize = 4;
-/// Before ADR 0187 each took 154 s and failed. Up to 25 s of this is a slow computer compiling the
-/// zomes for the new device.
+/// Before ADR 0187 each took 154 s and failed.
 const LONGEST: Duration = Duration::from_mins(1);
 
 fn number(name: &str, default: usize) -> usize {

@@ -11,8 +11,8 @@ use common::phones::{until, World};
 
 /// As many reads as a first page asks for at once.
 const READS: usize = 40;
-/// Up to 25 s of this is a slow computer compiling the zomes again.
-const LONGEST: Duration = Duration::from_mins(1);
+/// The whole request timeout: a question that was lost waits this long.
+const LONGEST: Duration = Duration::from_secs(50);
 
 #[tokio::test(flavor = "multi_thread")]
 async fn no_read_fails_because_the_app_has_only_just_started() {
