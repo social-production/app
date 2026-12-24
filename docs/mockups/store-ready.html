@@ -1,0 +1,125 @@
+<title>Ready for Google Play</title>
+<meta name="claude:search" content="A design proposal with phone screens: the 18+ tick at sign-up, the agreement naming what is forbidden, deleting an account, the privacy policy, child safety rules and reporting a person. It ends with decisions to approve. Mockups, screen designs, wireframes.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: before/after picture, then phone frames that wrap, then questions. */
+:root{--bg:#f3f6f4;--fg:#18201b;--soft:#59655e;--line:#d5ddd8;--card:#fff;--accent:#2f8a57;--accent-ink:#1f6b42;--ui:Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101312;--fg:#eef2ef;--soft:#a5afa9;--line:#2b322e;--card:#191d1b;--accent:#5dd691;--accent-ink:#8fd4a9;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--ui);padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:56px}
+h1{font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lead{max-width:62ch;margin:0;color:var(--soft)}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:32px 24px;margin-top:24px;align-items:start}
+figure{margin:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);justify-items:center}
+figcaption{width:100%;max-width:330px;font-size:14px;color:var(--soft)}
+figcaption b{display:block;color:var(--fg);font-size:15px}
+/* The app's own colours, fixed per frame */
+.ph{--page:#fff;--panel:#fff;--hover:#f4f4f5;--bd:#e4e4e7;--tx:#18181b;--sf:#63636b;--br:#2f8a57;--on:#fff;--bs:#1f6b42;--bg2:#e8f5ee;--warn:#8a5200;--warnbg:#fdf3dc;--dg:#c0392b;--scrim:rgba(24,24,27,.42);
+ position:relative;width:100%;max-width:330px;height:640px;background:var(--page);color:var(--tx);border:1px solid var(--bd);border-radius:34px;overflow:hidden;font:15px/1.4 var(--ui);box-shadow:0 12px 32px rgba(10,30,20,.10);display:flex;flex-direction:column}
+.ph.dk{--page:#181a1b;--panel:#1e1f22;--hover:#2d3035;--bd:#33363c;--tx:#f3f4f6;--sf:#bbc0c9;--br:#5dd691;--on:#102017;--bs:#8fd4a9;--bg2:#21372b;--warn:#f0b44c;--warnbg:#3a2f18;--dg:#ff9a8d;--scrim:rgba(0,0,0,.6)}
+.bar{display:flex;align-items:center;gap:10px;padding:18px 16px 10px;font-weight:700}
+.bar .r{margin-left:auto}
+.ic{width:40px;height:40px;border-radius:50%;background:var(--hover);display:grid;place-items:center;flex:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;width:20px;height:20px}
+.av{width:36px;height:36px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;flex:none}
+.body{padding:8px 16px 96px;display:grid;gap:12px;align-content:start;flex:1;min-height:0}
+.msg{max-width:78%;padding:9px 12px;border-radius:16px;background:var(--hover)}
+.msg.me{justify-self:end;background:var(--bg2)}
+.msg small{color:var(--sf);font-size:12px;margin-left:6px}
+.scrim{position:absolute;inset:0;background:var(--scrim)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px 18px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.sheet h3{margin:0;font-size:19px;font-weight:800;line-height:1.25;text-wrap:balance}
+.sheet p{margin:0;color:var(--sf)}
+.menu{position:absolute;right:14px;top:66px;width:226px;background:var(--panel);border:1px solid var(--bd);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.menu div{display:flex;gap:12px;align-items:center;min-height:46px;padding:0 12px;border-radius:13px}
+.menu .on{background:var(--bg2);color:var(--bs);font-weight:700}
+.menu .dg{color:var(--dg)}
+.row{display:flex;gap:12px;align-items:center;min-height:48px}
+.row>div{min-width:0;flex:1}
+.row small,.fact small{display:block;color:var(--sf);font-size:13px}
+.sw{width:46px;height:28px;border-radius:99px;background:var(--bd);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw.on{background:var(--br)}.sw.on::after{left:21px}
+.in{border:1px solid var(--bd);border-radius:13px;min-height:46px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fld{display:grid;gap:6px}.fld b{font-size:14px}.fld b span{font-weight:400;color:var(--sf)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:10px 13px;font-size:14px}
+.ok{display:flex;gap:10px;align-items:center;color:var(--bs);font-weight:500}
+.btn{min-height:48px;border-radius:99px;display:grid;place-items:center;font-weight:700;background:var(--br);color:var(--on);padding:0 18px;text-align:center}
+.btn.q{background:var(--hover);color:var(--tx)}
+.btn.off{background:var(--hover);color:var(--sf)}
+.cap{display:flex;border-radius:99px;border:1px solid var(--bd);overflow:hidden;background:var(--panel)}
+.cap .x{width:52px;display:grid;place-items:center;border-right:1px solid var(--bd)}
+.cap .btn{flex:1;border-radius:0}
+.dock{position:absolute;left:16px;right:16px;bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--bd);display:inline-flex;align-items:center;gap:7px}
+.chip.on{background:var(--bg2);border-color:var(--br);color:var(--bs);font-weight:700}
+.chip svg{width:16px;height:16px;stroke-width:2.6}
+.box{width:24px;height:24px;border-radius:7px;border:2px solid var(--sf);display:grid;place-items:center;flex:none}
+.box.on{background:var(--br);border-color:var(--br);color:var(--on)}
+.box svg{width:15px;height:15px;stroke-width:3}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:11px;align-items:flex-start}.list svg{color:var(--bs);margin-top:1px;flex:none}
+.fact{border:1px solid var(--bd);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.fact svg{flex:none;margin-top:2px;color:var(--bs)}
+.big{font-size:22px;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.tabs{display:flex;gap:18px;padding:0 16px;border-bottom:1px solid var(--bd);font-weight:500;color:var(--sf);font-size:14px;white-space:nowrap;overflow:hidden}
+.tabs span{padding:9px 0}.tabs .on{color:var(--tx);font-weight:700;box-shadow:inset 0 -3px var(--br)}
+.empty{display:grid;justify-items:center;text-align:center;gap:10px;padding:46px 26px}
+.tile{width:56px;height:56px;border-radius:18px;background:var(--bg2);color:var(--bs);display:grid;place-items:center;margin-bottom:4px}
+.tile svg{width:27px;height:27px}
+.empty b{font-size:18px;text-wrap:balance}.empty p{margin:0;color:var(--sf);max-width:32ch;text-wrap:pretty}
+.empty .btn{margin-top:8px}
+.link{color:var(--bs);font-weight:700;min-height:44px;display:grid;place-items:center}
+.file{font-family:Georgia,"Times New Roman",serif}.file .big{font-size:21px}
+.file .m{border-top:1px solid var(--bd);padding-top:10px}.file .m small{font:12px var(--ui);color:var(--sf);display:block}
+.pic{height:104px;border-radius:10px;background:linear-gradient(160deg,#8fb8a2,#3d6d86 60%,#294b57)}
+.ask{display:grid;gap:14px;margin:20px 0 0;padding:0;list-style:none}
+.ask li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;max-width:72ch}
+.ask b{display:block;font-size:17px}.ask span{color:var(--soft)}.ask em{font-style:normal;color:var(--accent-ink);font-weight:700}
+
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px;margin-top:24px}
+.half{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.half h2{font-size:19px}.half p{margin:0;color:var(--soft)}
+.half svg.pic2{width:100%;height:auto;margin:14px 0;stroke-width:2}
+.pic2 text{fill:var(--fg);stroke:none;font:600 15px var(--ui);text-anchor:middle}.pic2 .s{fill:var(--soft);font-weight:400;font-size:13px}
+.pic2 .ok{stroke:var(--accent)}.pic2 .bad{stroke:#c0392b}.pic2 .dev{fill:var(--bg);stroke:var(--fg)}.pic2 .me{fill:var(--accent);stroke:none}
+.qr{width:150px;height:150px;margin:auto;background:#fff;color:#18181b;border-radius:14px;padding:11px}.qr svg{width:100%;height:100%;fill:currentColor;stroke:none}
+.words{text-align:center;font-weight:800;font-size:21px}.mid{text-align:center;color:var(--sf);font-size:14px}
+.tag{font-size:12px;font-weight:700;color:var(--bs);background:var(--bg2);border-radius:99px;padding:3px 9px;flex:none}
+.rm{color:var(--dg);font-weight:700;flex:none}
+.btn.d{background:var(--dg);color:#fff}.ph.dk .btn.d{color:#2a0f0b}
+
+.small{font-size:13px;color:var(--sf)}.small a,.a{color:var(--bs);font-weight:700}
+.pt{display:flex;gap:11px;font-size:14px}.pt i{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:var(--bg2);color:var(--bs);display:grid;place-items:center;font-weight:700;font-size:12px}.pt b{display:block;font-size:14.500px}.pt span{color:var(--sf)}
+.tick{display:flex;gap:11px;align-items:center;font-size:14.500px;font-weight:500}
+.h{font-size:12px;font-weight:700;color:var(--sf);letter-spacing:.04em;text-transform:uppercase}
+.go{display:flex;gap:10px;font-size:14px}.go i{font-style:normal;color:var(--dg);font-weight:800;flex:none;width:12px}.go.s i{color:var(--sf)}
+.set{border:1px solid var(--bd);border-radius:16px;overflow:hidden}.set div{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 14px;border-top:1px solid var(--bd)}.set div:first-child{border-top:0}.set em{font-style:normal;color:var(--sf)}
+.st{display:flex;gap:12px;align-items:center;min-height:44px}.st small{display:block;color:var(--sf);font-size:13px}.st .d{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);display:grid;place-items:center;flex:none}.st .d.on{background:var(--br);border-color:var(--br);color:var(--on)}.st .d svg{width:14px;height:14px;stroke-width:3}.st .d.now{border-color:var(--br);border-right-color:transparent}
+.prog{height:8px;border-radius:9px;background:var(--hover);overflow:hidden}.prog i{display:block;height:100%;background:var(--br)}
+.doc{font-size:14px;display:grid;gap:9px}.doc h4{margin:6px 0 0;font-size:15.500px}.doc p{margin:0;color:var(--sf)}
+.opt{border:1px solid var(--bd);border-radius:16px;padding:11px 13px;font-size:14px}.opt b{display:block;font-size:15px}.opt span{color:var(--sf)}
+</style>
+<svg hidden width="0" height="0" style="position:absolute"><defs><symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="tick" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M8.500 12l2.500 2.500 4.500-5"/></symbol><symbol id="phone" viewBox="0 0 24 24"><path d="M8 3h8a1.500 1.500 0 0 1 1.500 1.500v15A1.500 1.500 0 0 1 16 21H8a1.500 1.500 0 0 1-1.500-1.500v-15A1.500 1.500 0 0 1 8 3zM11 18h2"/></symbol><symbol id="lap" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2.500 19h19"/></symbol><symbol id="globe" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol></defs></svg>
+<div class="page">
+<header><h1>What Google Play still needs people to see</h1><p class="lead">A proposal, 24 December 2026, waiting for the owner’s OK. The screens are built on a branch and nothing is live. Names and numbers are made up, and words in [brackets] are blanks.</p></header>
+<section><h2>Joining</h2><p class="lead">For people aged 18 and over.</p><div class="frames"><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Create account</div><div class="body"><div class="big">Before you join</div><div class="pt"><i>1</i><div><b>One real person, one account</b><span>Accounts that act like bots lose their vote until a review.</span></div></div><div class="pt"><i>2</i><div><b>Treat people decently</b><span>No threats and no harassment.</span></div></div><div class="pt"><i>3</i><div><b>Never allowed</b><span>Sexual content involving children, scams, and anything else that is against the law.</span></div></div><div class="pt"><i>4</i><div><b>Public is public, and it lasts</b><span>Copies on other people’s devices can’t be called back.</span></div></div><div class="small">… and two more points</div></div></div><figcaption><b>The agreement names what is forbidden</b>Point 3 is new. The rest is today’s agreement.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Create account</div><div class="body"><div class="small">… the end of the agreement</div><div class="pt"><i>6</i><div><b>You can leave</b><span>Delete your account any time in Settings. Your profile and your own posts go with it.</span></div></div><div class="tick"><span class="box on"><svg aria-hidden="true"><use href="#tick"/></svg></span>I am 18 or older</div><div class="tick"><span class="box on"><svg aria-hidden="true"><use href="#tick"/></svg></span>I agree to the community agreement</div><div class="small">Read the <a>privacy policy</a> and the <a>child safety rules</a>.</div></div><div class="dock"><span class="btn">Create account</span></div></div><figcaption><b>Sign-up’s last step</b>The button works once both boxes are ticked. Nobody is asked for a birthday, and nothing about age is stored on the network. People who already have an account tick both once, when they next log in.</figcaption></figure></div></section>
+<section><h2>Deleting an account</h2><p class="lead">Today it only closes the account. The last screen shows dark mode.</p><div class="frames"><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Settings</div><div class="scrim"></div><div class="sheet"><h3>Delete account</h3><div class="h">Goes</div><div class="go"><i>×</i><div>Your name, pictures, bio and area</div></div><div class="go"><i>×</i><div>Your posts, threads and comments</div></div><div class="go"><i>×</i><div>Your account, for good</div></div><div class="go"><i>×</i><div>Private chats on this device</div></div><div class="h">Stays</div><div class="go s"><i>–</i><div>Projects, events and requests you started, and your votes, as “Deleted account”</div></div><div class="go s"><i>–</i><div>Messages people got from you</div></div><div class="note">Copies on other people’s devices can’t be called back.</div><div class="in"><span>Type your name to confirm</span></div><div class="cap"><span class="x"><svg aria-hidden="true"><use href="#x"/></svg></span><span class="btn d">Delete account</span></div></div></div><figcaption><b>What goes and what stays</b>Said before anything happens. In a browser it also says that the server deletes its copy of your chats after 30 days.</figcaption></figure><figure><div class="ph"><div class="bar">Deleting your account</div><div class="body"><div class="st"><span class="d on"><svg aria-hidden="true"><use href="#tick"/></svg></span><div>Profile emptied</div></div><div class="st"><span class="d now"></span><div>Taking down your posts and comments<small>12 of 31</small></div></div><div class="st"><span class="d "></span><div>Closing your account</div></div><div class="st"><span class="d "></span><div>Signing out</div></div><div class="prog"><i style="width:39%"></i></div><div class="small">Keep the app open. If it closes, it carries on when you open it again.</div></div></div><figcaption><b>Progress</b>It works through everything you wrote, also what you wrote on your other devices.</figcaption></figure><figure><div class="ph dk"><div class="bar">Deleting your account</div><div class="body"><div class="st"><span class="d on"><svg aria-hidden="true"><use href="#tick"/></svg></span><div>Profile emptied</div></div><div class="st"><span class="d on"><svg aria-hidden="true"><use href="#tick"/></svg></span><div>Posts and comments<small>29 of 31 taken down</small></div></div><div class="note">2 couldn’t be reached. They are in places that aren’t answering now. Once your account is closed, nobody can take them down.</div></div><div class="dock" style="display:grid;gap:8px"><span class="btn">Try again</span><span class="btn q">Close my account anyway</span></div></div><figcaption><b>If something can’t be reached</b>The account stays open until the person decides.</figcaption></figure></div></section>
+<section><h2>Privacy and child safety</h2><p class="lead">Two public pages, and the links to them.</p><div class="frames"><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Privacy policy</div><div class="body doc"><p>Last updated: [date]. Operator: [name]. Contact: [contact address].</p><h4>The short version</h4><p>What you publish is stored by the computers taking part, including yours. Public things are public for good. We don’t sell data, show ads or track you.</p><h4>What is public</h4><p>Your profile, posts, comments, votes and roles, with your name on them.</p><h4>What is private</h4><p>Direct messages, groups and private events. If a member uses the website, our server holds that member’s copy.</p><h4>Location</h4><p>Only when you ask, and only roughly.</p></div></div><figcaption><b>The privacy policy</b>A public page at /privacy that also opens signed out. The words in [brackets] are blanks for you.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Settings</div><div class="body"><div class="h">Account</div><div class="set"><div>Sign out<em>›</em></div><div>Delete account<em>›</em></div></div><div class="h">Rules and privacy</div><div class="set"><div>Privacy policy<em>›</em></div><div>Child safety rules<em>›</em></div><div>Community agreement<em>›</em></div></div></div></div><figcaption><b>Where they are linked</b>At the end of Settings. The same three links are at the end of About, and sign-up links the first two.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Child safety rules</div><div class="body doc"><h4>Never allowed</h4><p>Any sexual content involving someone under 18, drawn or made by a computer included. Approaching a child sexually. Sharing where to find such material.</p><h4>If you see it</h4><p>Don’t share it, not even to warn others. Tap ⋮ on it, then Report. Then write to [contact address].</p><h4>If a child is in danger now</h4><p>Call the police first. In Australia: 000.</p><h4>What we do</h4><p>[We report it to the authorities as the law requires.]</p><h4>Who to contact</h4><p>[name], [contact address]</p></div></div><figcaption><b>Child safety rules</b>A public page at /child-safety. Google asks for it, with a contact. It will also mention moderators once their new powers are approved.</figcaption></figure></div></section>
+<section><h2>Reporting a person</h2><p class="lead">Today only posts and messages can be reported.</p><div class="frames"><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Profile<span class="r ic">⋮</span></div><div class="body"><div class="row"><span class="av">R</span><div><b>rex_q</b><small>New member</small></div></div></div><div class="menu"><div>Share profile</div><div>Vouch for rex_q</div><div class="dg">Mark rex_q as a bot</div><div class="dg on">Report rex_q</div><div class="dg">Block rex_q</div></div></div><figcaption><b>On their profile</b>“Report” is new in the ⋮ menu.</figcaption></figure><figure><div class="ph"><div class="bar"><span class="ic"><svg aria-hidden="true"><use href="#back"/></svg></span>Profile</div><div class="scrim"></div><div class="sheet"><h3>Report rex_q</h3><p>What is it about?</p><div class="opt"><b>Something they wrote or posted</b><span>Choose it below on their profile, tap ⋮, then Report.</span></div><div class="opt"><b>Messages or calls to me</b><span>Block them. You can also report a message in the chat.</span></div><div class="opt"><b>It isn’t a real person</b><span>Mark the account as a bot. Members review it.</span></div><div class="opt"><b>Their name, picture or bio, or something illegal</b><span>Write to [contact address]. In danger now? Call the police first.</span></div></div></div><figcaption><b>Four ways, each leading to what works</b>The network’s rules can’t store a report about a person yet, only about a post or message. Until the next reset, the sheet leads to the right place.</figcaption></figure></div></section>
+<section><h2>To decide</h2><ul class="ask">
+<li><b>Are these screens and words right?</b><span>Anything can still change.</span></li>
+<li><b>May the agreement say “anything else that is against the law”?</b><span><em>Suggested: yes.</em> Google asks for forbidden content to be named, and you didn’t want anything as broad as “hate”. The law is a line somebody else has drawn, but it differs from country to country.</span></li>
+<li><b>Should deleting an account also take down comments?</b><span><em>Suggested: yes.</em> You decided on posts. Comments are the person’s own words too. A comment with replies shows as “Comment deleted”, so the replies still make sense.</span></li>
+<li><b>Should projects, events and requests stay?</b><span><em>Suggested: yes,</em> without the person’s name. Other people work in them.</span></li>
+<li><b>Is a tick enough for the age question?</b><span><em>Suggested: yes, for the first release,</em> together with Google’s own setting that keeps minors out. Whether Australian law needs more is for eSafety or a lawyer to say.</span></li>
+<li><b>Who is named on the two pages?</b><span>You decided to be the contact yourself. Your name and address are filled in when the app is built, so they never stand in the public code. They will be visible to everyone on the pages.</span></li>
+<li><b>May the child safety page promise that you report such material to the authorities?</b><span><em>Suggested: yes.</em> Google expects it, and you would be the one who does it. In Australia that goes to the police-run centre against child exploitation (ACCCE) or to eSafety.</span></li>
+<li><b>Should a report about a person be kept on the network?</b><span><em>Suggested: yes, at the next reset,</em> so members can review a whole account and not only single posts.</span></li>
+</ul></section>
+</div>
