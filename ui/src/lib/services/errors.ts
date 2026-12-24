@@ -19,6 +19,9 @@ export function explain(error: unknown): string {
   if (text.includes('No more actions are allowed after a chain close')) return DEACTIVATED;
   const guest = /Guest\("((?:[^"\\]|\\.)*)"\)/.exec(text)?.[1];
   const invalid = /InvalidCommit\(\s*"?((?:[^"\\]|\\.)*)"?\s*\)/.exec(text)?.[1];
+  // A read that found nobody to answer it: Holochain's own words mean nothing to a person.
+  if (!guest && !invalid && /Failed to get (Record|Action|Entry)/.test(text))
+    return t('Check your connection, then reload the page.');
   return guest ? said(guest) : invalid ? `${t('Not allowed')}: ${said(invalid)}` : said(text);
 }
 
