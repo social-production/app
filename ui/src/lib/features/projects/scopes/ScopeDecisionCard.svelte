@@ -14,7 +14,7 @@
   interface Props {
     item: ScopeDecision;
     memberName: (agent: string) => string;
-    /** Shows No / Yes; votes are final (ADR 0033). */
+    /** Shows No / Yes, also to change a vote already cast (ADR 0191). */
     onVote?: ((choice: VoteChoice) => void) | undefined;
     busy?: boolean;
     /** The scope's current picture and cover, shown as "Now" beside a proposed one. */
@@ -95,6 +95,11 @@
     })}
   </p>
   {#if onVote || (open && item.myVote)}
-    <VoteChoiceBar mine={item.myVote} disabled={busy} onChoose={(choice) => onVote?.(choice)} />
+    <VoteChoiceBar
+      mine={item.myVote}
+      disabled={busy}
+      closed={!onVote}
+      onChoose={(choice) => onVote?.(choice)}
+    />
   {/if}
 </article>

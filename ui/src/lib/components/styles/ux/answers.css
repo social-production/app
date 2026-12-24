@@ -71,6 +71,14 @@
   min-height: 0;
 }
 
+/* Under a cast vote: it can still be changed (ADR 0191). A sheet's dock has its own line style. */
+.choice-bar.pair .vote-change-note {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
 /* An open report's votes: the ×, then the pair every vote uses (ADR 0190). */
 .report-ui .menu-actions.votes {
   align-items: center;

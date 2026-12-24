@@ -15,8 +15,8 @@
     yes?: string | null;
     /** Your answer so far. */
     mine?: 'no' | 'yes' | null;
-    /** It can't be changed: once answered both sides rest, and yours says "You voted …". */
-    final?: boolean;
+    /** A decision's vote: your side says "You voted …". */
+    voted?: boolean;
     disabled?: boolean;
     /** What is asked, for screen readers. */
     label?: string | undefined;
@@ -28,18 +28,16 @@
     no = t('No'),
     yes = t('Yes'),
     mine = null,
-    final = false,
+    voted = false,
     disabled = false,
     label,
     onAnswer,
   }: Props = $props();
 
-  const rests = $derived(disabled || (final && mine !== null));
-
   function words(side: 'no' | 'yes'): string {
     const plain = (side === 'yes' ? yes : no) ?? '';
     if (mine !== side) return plain;
-    if (!final) return `✓ ${plain}`;
+    if (!voted) return `✓ ${plain}`;
     return `✓ ${side === 'yes' ? t('You voted Yes') : t('You voted No')}`;
   }
 </script>
@@ -50,7 +48,7 @@
     class:mine={mine === which}
     type="button"
     aria-pressed={kind === 'vote' ? mine === which : undefined}
-    disabled={rests}
+    {disabled}
     onclick={() => onAnswer(which === 'yes')}>{words(which)}</button
   >
 {/snippet}

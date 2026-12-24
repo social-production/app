@@ -84,7 +84,8 @@ export const part77: Record<string, Entry> = {
   "Personal services don't take proposals.": 'В личных услугах нельзя вносить предложения.',
   'This project has no charter yet.': 'Описания этого проекта пока нет.',
   "Threads and posts don't take proposals.": 'В обсуждениях и постах нельзя вносить предложения.',
-  "You've already voted on this.": 'Вы уже проголосовали.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'Вы уже изменили этот голос максимальное число раз. Учитывается последний голос.',
   'At most {MAX_SPACES} spaces at a time.': 'Не больше {MAX_SPACES} пространств за раз.',
   'Only organizers can invite people to a private event.':
     'Приглашать людей на закрытое событие могут только организаторы.',

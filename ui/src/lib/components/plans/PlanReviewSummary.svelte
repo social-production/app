@@ -3,7 +3,7 @@
   import { criterionShort, ratingLabel, type PlanCriterion } from '#lib/domain/plans.ts';
 
   /**
-   * Your answers on one page before the final vote (Plan review mockup §3): each question in
+   * Your answers on one page before the vote (Plan review mockup §3): each question in
    * a few words, your answer, and the members' average now that yours is in. Tap a row to
    * change it.
    */
@@ -30,4 +30,6 @@
   {/each}
 </div>
 <p class="plan-answers-hint">{t('Tap an answer to change it.')}</p>
-<p class="outcome">{t('Does this plan meet the need? Your vote is final.')}</p>
+<p class="outcome">
+  {t('Does this plan meet the need? You can change your vote until it’s decided.')}
+</p>

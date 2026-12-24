@@ -39,7 +39,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': 'এই প্রকল্পের এখনো কোনো সনদ নেই।',
   'This vote has closed.': 'এই ভোট শেষ হয়ে গেছে।',
   "Threads and posts don't take proposals.": 'আলোচনা ও পোস্টে প্রস্তাব দেওয়া যায় না।',
-  "You've already voted on this.": 'আপনি এতে আগেই ভোট দিয়েছেন।',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'এই ভোট যতবার বদলানো যায়, আপনি ততবার বদলে ফেলেছেন। আপনার শেষ ভোটটিই গণনা হবে।',
   'At most {MAX_SPACES} spaces at a time.': 'একসঙ্গে সর্বোচ্চ {MAX_SPACES}টি স্পেস।',
   'Only organizers can invite people to a private event.':
     'ব্যক্তিগত অনুষ্ঠানে শুধু আয়োজকরা লোকজনকে আমন্ত্রণ জানাতে পারেন।',

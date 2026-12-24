@@ -669,7 +669,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Distribution |  | ar bn es fr hi id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
 | Distribution methods |  | ar bn es fr hi id pt ru zh | components/plans/ShareRuleStep.svelte |
 | Distribution plan |  | ar bn es fr hi id pt ru zh | domain/activityForm.ts, domain/history.ts |
-| Does this plan meet the need? Your vote is final. |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
+| Does this plan meet the need? You can change your vote until it’s decided. |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
 | Donate |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundRow.svelte |
 | Donate {amount} | `{amount}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Done |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/map/RadiusCombobox.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
@@ -2734,7 +2734,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Vote: {n} waiting for your vote | `{n}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
 | Voted |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Votes |  | ar bn es fr hi id pt ru zh | components/governance/VoteTally.svelte, components/rail/RailHistory.svelte, features/about/aboutContent.ts, features/people/BotReviewCard.svelte, features/shell/RightRailPanel.svelte |
-| Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Votes don’t change: theirs still count, and so do yours. |  | ar bn es fr hi id pt ru zh | features/people/BlockSheet.svelte |
 | Votes needed |  | ar bn es fr hi id pt ru zh | features/settings/NotificationSettings.svelte |
 | Votes open |  | ar bn es fr hi id pt ru zh | components/links/LinkRequestsSection.svelte |
@@ -2914,6 +2913,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You can attach up to {ATTACHMENTS\_MAX} files | `{ATTACHMENTS_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | You can attach up to {n} files | `{n}` | ar bn es fr hi id pt ru zh | components/chat/composerFiles.svelte.ts |
 | You can be signed in on several devices at once. This one stays signed in until you sign out. |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte |
+| You can change your vote until it’s decided. |  | ar bn es fr hi id pt ru zh | components/governance/VoteChoiceBar.svelte |
+| You can change your vote until the decision is made; then the votes are locked. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | You can delete your account yourself, in the app or the website, at any time. Nobody has to approve it. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
 | You can join again any time. |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte |
 | You can leave |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
@@ -3536,7 +3537,7 @@ Not listed, because nothing here can translate them:
 | Join the project to rate its plans. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
 | Join the project to rate its values. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
 | Join the project to take part in activities. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/activities/src/booking.rs, dnas/project/zomes/coordinator/activities/src/write.rs |
-| Join the project to vote. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| Join the project to vote. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/vote_write.rs |
 | Keep the link label to 120 characters. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
 | Link not found. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/link_write.rs |
 | Log-in cancelled. |  | ar bn es fr hi id pt ru zh | native app | native/src/account.rs |
@@ -3703,7 +3704,7 @@ Not listed, because nothing here can translate them:
 | This project isn't on this node yet. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/public.rs |
 | This project isn't set up. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/activities/src/calls.rs |
 | This project mode does not take this kind of plan. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/plan_write.rs |
-| This proposal hasn't reached your node yet. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs, dnas/project/zomes/coordinator/governance/src/write.rs |
+| This proposal hasn't reached your node yet. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/challenge_write.rs, dnas/project/zomes/coordinator/governance/src/vote_write.rs |
 | This recovery phrase already has an account. Sign in instead. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/account.rs |
 | This report is already resolved. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
 | This report isn't here yet. Try again in a moment. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/reports.rs, dnas/project/zomes/coordinator/discussion/src/reports.rs |
@@ -3712,7 +3713,7 @@ Not listed, because nothing here can translate them:
 | This service only accepts direct unscheduled requests |  | ar bn es fr hi id pt ru zh | zome | crates/sp_service/src/settings.rs |
 | This suggestion hasn't reached your node yet. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/activities/src/suggestions.rs |
 | This value hasn't reached your node yet. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/values.rs |
-| This vote has closed. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| This vote has closed. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/vote_write.rs |
 | Those aren’t this account’s 24 words. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/devices.rs |
 | Threads and posts don't have activities. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/activities/src/write.rs |
 | Threads and posts don't take proposals. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
@@ -3765,6 +3766,6 @@ Not listed, because nothing here can translate them:
 | You cannot follow yourself |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/follows.rs |
 | You're already on the list. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
 | You're not in this chat anymore. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
-| You've already voted on this. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |
+| You've changed this vote as often as you can. Your last vote counts. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/vote_write.rs |
 | Your invitation to this chat hasn't arrived yet. Try again in a moment. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
 | Your manager role hasn't arrived yet. Try again in a moment. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |

@@ -156,9 +156,7 @@
               {memberName}
               {art}
               busy={gov.busy}
-              onVote={(isMember || everyone) && item.myVote === null
-                ? (choice) => gov.vote(item.id, choice)
-                : undefined}
+              onVote={isMember || everyone ? (choice) => gov.vote(item.id, choice) : undefined}
             />
           {/each}
           {#if !isMember && !everyone}<p class="vote-note">

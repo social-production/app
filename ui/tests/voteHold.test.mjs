@@ -1,4 +1,4 @@
-// The five seconds a final vote can be undone in (ADR 0190). Run: npm run test -w ui
+// The five seconds a vote can be undone in (ADR 0190). Run: npm run test -w ui
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { setImmediate } from 'node:timers';
@@ -35,7 +35,6 @@ beforeEach(() => {
     keep: (v, going) => stored.set(v.proposal, going),
     forget: (v) => stored.delete(v.proposal),
     explain: (e) => e.message,
-    alreadyIn: (e) => e.message.includes('already voted'),
   });
 });
 
@@ -79,13 +78,61 @@ test('a second vote sends the first at once, each on its own proposal', async ()
   assert.deepEqual(view.answers, { a: 'Yes' });
 });
 
-test('a double tap counts once, also with the other answer', async () => {
+test('a double tap counts once', async () => {
   hold.hold(vote('a', 'Yes'));
-  hold.hold(vote('a', 'No'));
+  hold.hold(vote('a', 'Yes'));
   await hold.flush();
-  hold.hold(vote('a', 'No'));
+  hold.hold(vote('a', 'Yes'));
   await hold.flush();
   assert.deepEqual(sent, ['a:Yes']);
+});
+
+test('the other answer within the five seconds takes the place of the first', async () => {
+  hold.hold(vote('a', 'Yes'));
+  hold.hold(vote('a', 'No'));
+  assert.equal(timers.length, 1, 'the five seconds start again');
+  assert.equal(view.answers.a, 'No');
+  await hold.flush();
+  assert.deepEqual(sent, ['a:No']);
+  hold.hold(vote('b', 'Yes'));
+  hold.hold(vote('b', 'No'));
+  hold.undo();
+  assert.equal(view.answers.b, undefined, 'undo takes back both');
+});
+
+test('a sent vote can be changed, and the change undone', async () => {
+  hold.hold(vote('a', 'Yes'));
+  await hold.flush();
+  hold.hold(vote('a', 'No'));
+  assert.equal(view.answers.a, 'No');
+  hold.undo();
+  assert.equal(view.answers.a, 'Yes', 'back to what was sent');
+  hold.hold(vote('a', 'No'));
+  await hold.flush();
+  assert.deepEqual(sent, ['a:Yes', 'a:No']);
+});
+
+test('changing a vote that is still on its way loses neither', async () => {
+  let arrive;
+  const slow = new Promise((resolve) => (arrive = resolve));
+  hold.hold(vote('a', 'Yes', { ready: () => slow, after: async () => undefined }));
+  const gone = hold.flush();
+  hold.hold(vote('a', 'No'));
+  arrive();
+  await gone;
+  await settle();
+  assert.deepEqual(sent, ['a:Yes']);
+  assert.equal(view.answers.a, 'No', 'the newer answer stays on the card');
+  assert.equal(stored.get('a'), false, 'and is still remembered');
+  hold.undo();
+  assert.equal(view.answers.a, undefined, 'the page has read the first back');
+});
+
+test('once the page has read the vote back, what the network says shows', async () => {
+  hold.hold(vote('a', 'Yes', { after: async () => undefined }));
+  await hold.flush();
+  await settle();
+  assert.deepEqual(view.answers, {});
 });
 
 test('leaving sends what waits, and flush answers when it has arrived', async () => {
@@ -137,14 +184,6 @@ test('one failure does not stop the next vote', async () => {
   await hold.flush();
   assert.deepEqual(sent, ['b:Yes']);
   assert.equal(view.failed.length, 1);
-});
-
-test('a vote the network already has counts as sent', async () => {
-  refuse = "You've already voted on this.";
-  hold.resend(vote('a'));
-  assert.equal(await hold.flush(), true);
-  assert.deepEqual(view.failed, []);
-  assert.equal(stored.size, 0);
 });
 
 test('ratings go in first, and a page that cannot reload is no failure', async () => {

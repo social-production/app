@@ -13,8 +13,8 @@
 
   /**
    * web's ScopeVoteSheet, redrawn (Channel Pictures mockups §3): the open decisions you
-   * haven't voted on, one card at a time with "1 of N"; voting moves to the next. Votes are
-   * final here (ADR 0033), so there is no changing one afterwards.
+   * haven't voted on, one card at a time with "1 of N"; voting moves to the next. A vote
+   * already cast is changed in Settings › Decisions (ADR 0191).
    */
   interface Props {
     open: boolean;

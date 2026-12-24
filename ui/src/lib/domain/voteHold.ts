@@ -23,7 +23,7 @@ export interface HoldView {
   /** The vote that can still be undone. */
   waiting: HeldVote | null;
   failed: FailedVote[];
-  /** What you answered by proposal: waiting, on its way or sent. */
+  /** What you answered by proposal: waiting, on its way, or not read back by a page yet. */
   answers: Record<string, VoteChoice>;
 }
 
@@ -36,17 +36,18 @@ export interface HoldDeps {
   keep: (vote: HeldVote, going: boolean) => void;
   forget: (vote: HeldVote) => void;
   explain: (error: unknown) => string;
-  /** The network already has this vote: it counts as sent. */
-  alreadyIn: (error: unknown) => boolean;
 }
 
 /**
- * Final votes wait here for five seconds, so a wrong tap can be undone (ADR 0190). One waits at
- * a time: a second vote sends the first. They go out one after another, in the order cast.
+ * Votes wait here for five seconds, so a wrong tap can be undone (ADR 0190), a changed one too
+ * (ADR 0191). One waits at a time: a vote on something else sends the first; the other answer to the
+ * same question takes its place. They go out one after another, in the order cast.
  */
 export class VoteHold {
   #deps: HoldDeps;
   #waiting: HeldVote | null = null;
+  /** What Undo goes back to: an earlier answer to the same question still on its way. */
+  #before: VoteChoice | undefined;
   #cancel: () => void = () => undefined;
   #failed: FailedVote[] = [];
   #answers: Record<string, VoteChoice> = {};
@@ -57,10 +58,15 @@ export class VoteHold {
     this.#deps = deps;
   }
 
-  /** Hold a vote; one already answered here is ignored (a double tap). */
+  /** Hold a vote; the same answer again is ignored (a double tap). */
   hold(vote: HeldVote): void {
-    if (vote.proposal in this.#answers) return;
-    void this.flush();
+    if (this.#answers[vote.proposal] === vote.choice) return;
+    if (this.#waiting?.proposal === vote.proposal) {
+      this.#cancel();
+    } else {
+      void this.flush();
+      this.#before = this.#answers[vote.proposal];
+    }
     this.#failed = this.#failed.filter((f) => f.vote.proposal !== vote.proposal);
     this.#answers = { ...this.#answers, [vote.proposal]: vote.choice };
     this.#waiting = vote;
@@ -74,7 +80,8 @@ export class VoteHold {
     if (!vote) return;
     this.#cancel();
     this.#waiting = null;
-    this.#unanswer(vote);
+    if (this.#before) this.#answers = { ...this.#answers, [vote.proposal]: this.#before };
+    else this.#unanswer(vote);
     this.#deps.forget(vote);
     this.#show();
   }
@@ -110,12 +117,12 @@ export class VoteHold {
   /** Send a vote that failed, or one the app was closed on. */
   resend(vote: HeldVote): void {
     if (vote.proposal in this.#answers) return;
-    this.#failed = this.#failed.filter((f) => f.vote.proposal !== vote.proposal);
     this.#answers = { ...this.#answers, [vote.proposal]: vote.choice };
     this.#go(vote);
   }
 
   #go(vote: HeldVote): void {
+    this.#failed = this.#failed.filter((f) => f.vote.proposal !== vote.proposal);
     this.#deps.keep(vote, true);
     this.#line = this.#line.then(() => this.#deliver(vote));
     this.#show();
@@ -126,17 +133,33 @@ export class VoteHold {
       await vote.ready?.();
       await this.#deps.send(vote);
     } catch (e) {
-      if (!this.#deps.alreadyIn(e)) {
-        this.#misses += 1;
-        this.#unanswer(vote);
-        this.#failed = [...this.#failed, { vote, why: this.#deps.explain(e) }];
-        this.#show();
-        return;
-      }
+      this.#misses += 1;
+      this.#settled(vote);
+      this.#failed = [...this.#failed, { vote, why: this.#deps.explain(e) }];
+      this.#show();
+      return;
     }
-    this.#deps.forget(vote);
-    // A page that can't read itself again is not a vote that failed.
-    void vote.after?.().catch(() => undefined);
+    if (!this.#changing(vote)) this.#deps.forget(vote);
+    // Once the page has read itself again it shows the vote, and one from another device later. A
+    // page that can't is not a vote that failed: the answer stays.
+    void vote
+      .after?.()
+      .then(() => {
+        this.#settled(vote);
+        this.#show();
+      })
+      .catch(() => undefined);
+  }
+
+  /** Whether the other answer to the same question waits now. */
+  #changing(vote: HeldVote): boolean {
+    return this.#waiting?.proposal === vote.proposal;
+  }
+
+  /** `vote` is no longer on its way: only a newer answer to the same question stays. */
+  #settled(vote: HeldVote): void {
+    if (this.#changing(vote)) this.#before = undefined;
+    else if (this.#answers[vote.proposal] === vote.choice) this.#unanswer(vote);
   }
 
   #unanswer(vote: HeldVote): void {

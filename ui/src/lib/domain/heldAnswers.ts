@@ -6,19 +6,23 @@ import { votedProposal, type SoftwareGovernance, type SoftwareTally } from './so
 
 /**
  * Your answers laid over what the network says (ADR 0190): a vote that still waits for Undo, or
- * that the network doesn't show yet, already reads as yours on every card. Counts stay as read.
+ * that the page hasn't read back yet, already reads as yours on every card, also when it changes an
+ * earlier one (ADR 0191). Counts stay as read, and a decision that is made shows the vote it counted.
  */
 export type Answers = Record<string, VoteChoice>;
 
-export const proposalsAnswered = <T extends Pick<Proposal, 'id' | 'myVote'>>(
+const said = (open: boolean, mine: VoteChoice | null, answer: VoteChoice | undefined) =>
+  (open ? (answer ?? mine) : (mine ?? answer)) ?? null;
+
+export const proposalsAnswered = <T extends Pick<Proposal, 'id' | 'myVote' | 'status'>>(
   list: T[],
   answers: Answers,
-): T[] => list.map((p) => ({ ...p, myVote: p.myVote ?? answers[p.id] ?? null }));
+): T[] => list.map((p) => ({ ...p, myVote: said(p.status === 'Open', p.myVote, answers[p.id]) }));
 
 export const plansAnswered = (plans: PlanView[], answers: Answers): PlanView[] =>
   plans.map((p) => ({
     ...p,
-    tally: { ...p.tally, myVote: p.tally.myVote ?? answers[p.id] ?? null },
+    tally: { ...p.tally, myVote: said(p.tally.status === 'Open', p.tally.myVote, answers[p.id]) },
   }));
 
 export function softwareAnswered(
@@ -28,7 +32,7 @@ export function softwareAnswered(
   if (!g) return null;
   const tally = (t: SoftwareTally, id: string): SoftwareTally => ({
     ...t,
-    myVote: t.myVote ?? answers[id] ?? null,
+    myVote: said(t.status === 'Open', t.myVote, answers[id]),
   });
   return {
     ...g,
@@ -42,13 +46,16 @@ export function softwareAnswered(
 export const stockAnswered = (items: StockItem[], answers: Answers): StockItem[] =>
   items.map((s) => {
     const answer = answers[s.arrival?.id ?? s.id];
-    return s.vote && !s.vote.myVote && answer ? { ...s, vote: { ...s.vote, myVote: answer } } : s;
+    return s.vote && answer ? { ...s, vote: { ...s.vote, myVote: answer } } : s;
   });
 
 function sideAnswered(side: LinkSide, answers: Answers): LinkSide {
-  const answer = side.half && !side.half.myVote ? answers[side.half.id] : undefined;
-  if (!side.half || !answer) return side;
-  return { ...side, canVote: false, half: { ...side.half, myVote: answer } };
+  if (!side.half) return side;
+  const { id, status, myVote } = side.half;
+  return {
+    ...side,
+    half: { ...side.half, myVote: said(status === 'Open', myVote, answers[id]) },
+  };
 }
 
 const requestAnswered = (r: LinkRequest, answers: Answers): LinkRequest => ({

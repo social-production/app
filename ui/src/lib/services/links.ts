@@ -88,8 +88,7 @@ function half(w: HalfWire): LinkHalf {
   };
 }
 
-const votable = (h: LinkHalf | null, member: boolean) =>
-  member && h?.status === 'Open' && !h.myVote;
+const votable = (h: LinkHalf | null, member: boolean) => member && h?.status === 'Open';
 
 function card(p: PairWire, here: Project, others: Map<string, Other>): LinkRequest {
   const otherId = hashToString(p.mine.request.other.listing);

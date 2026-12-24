@@ -197,7 +197,7 @@
 }
 
 /* The dock: ×, No and Yes as separate pills (sheetdock.css); both answers look the same (ADR
-   0190), and a cast vote is one pill, "✓ You voted Yes". */
+   0190), and yours has a tick and the soft brand fill. */
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions {
   display: flex;
   width: min(290px, calc(100vw - 88px));
@@ -211,10 +211,7 @@
   font-weight: 750;
 }
 
-.overlay-root.overlay-root
-  .overlay-footer.overlay-footer
-  .choice-bar.sheet-actions
-  > .choice.voted {
+.overlay-root.overlay-root .overlay-footer.overlay-footer .choice-bar.sheet-actions > .choice.mine {
   border-color: var(--brand);
   background: var(--brand-soft);
   color: var(--brand-strong);
@@ -274,10 +271,7 @@
   font-size: 24px;
 }
 
-.overlay-root.overlay-root
-  .overlay-footer
-  .choice-bar.sheet-actions
-  > .choice:disabled:not(.voted) {
+.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice:disabled:not(.mine) {
   opacity: 0.45;
 }
 

@@ -33,7 +33,7 @@ const later = (ms: number, then: () => void): (() => void) => {
 };
 
 /**
- * Final votes that can still be undone (ADR 0190), shared by every page and sheet. HeldVoteHost
+ * Votes that can still be undone (ADR 0190), shared by every page and sheet. HeldVoteHost
  * connects it to the network, shows its bar and sends what waits when the page is left.
  */
 class HeldVotes {
@@ -46,7 +46,6 @@ class HeldVotes {
     keep: (vote, going) => this.#keep(vote, going),
     forget: (vote) => this.#forget(vote),
     explain: (e) => this.#way?.explain(e) ?? String(e),
-    alreadyIn: (e) => String(e).includes('already voted on this'),
   });
 
   get waiting() {

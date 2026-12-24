@@ -45,9 +45,6 @@ async function linksUntil(page, url, locator, what) {
   throw new Error(`timed out waiting for ${what}`);
 }
 
-/** Expand the card for `title` in the first `section` and press `button` on the viewer's own
- * side. A vote that decides the request moves the card out of the section; otherwise the
- * pressed button stays marked (votes are final). */
 /** The History tab's card for `kind` with `state` (open, approved, rejected). */
 async function historyCard(page, kind, state) {
   await page.getByRole('tab', { name: 'History' }).click();
@@ -60,6 +57,9 @@ async function historyCard(page, kind, state) {
   return card;
 }
 
+/** Expand the card for `title` in the first `section` and press `button` on the viewer's own
+ * side. A vote that decides the request moves the card out of the section; otherwise the
+ * pressed button stays marked. */
 async function voteOn(page, section, title, button, decides = false) {
   const card = page.locator(section).first().locator('.link-card', { hasText: title });
   if ((await card.getAttribute('class'))?.includes('expanded') !== true) await card.locator('.toggle-button').click();

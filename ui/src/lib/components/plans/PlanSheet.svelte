@@ -23,7 +23,7 @@
   /**
    * An opened plan as the one vote sheet (owner, 2026-11-18; Plan review mockup, 2026-11-25):
    * the plan and its count; then one question per screen, answered in words with one tap that
-   * moves on; then your answers on one page with the final No / Yes (ADR 0033).
+   * moves on; then your answers on one page with No / Yes.
    */
   interface Props {
     open: boolean;
@@ -162,7 +162,7 @@
         {#snippet lead()}{@render backButton()}{/snippet}
       </VoteChoiceBar>
     {:else if myVote}
-      <VoteChoiceBar docked mine={myVote} onChoose={() => undefined} />
+      <VoteChoiceBar docked mine={myVote} closed={!voteOpen || !canVote} onChoose={vote} />
     {:else if canVote && voteOpen && total === 0}
       <VoteChoiceBar docked mine={null} onChoose={vote} />
     {:else if canVote && voteOpen}

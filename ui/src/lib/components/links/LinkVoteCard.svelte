@@ -36,9 +36,12 @@
     h
       ? `${t('{n} of {total}', { n: h.yes + h.no, total: h.population })} · ${percent(h)}%`
       : t('Not received yet');
-  // One No / Yes pair for the side the viewer belongs to (Polish Pass mockups §6).
+  // One No / Yes pair for the side the viewer belongs to (Polish Pass mockups §6); in both, the
+  // side still waiting for their vote.
+  const sides = $derived([request.thisSide, request.otherSide]);
   const mine = $derived(
-    [request.thisSide, request.otherSide].find((s) => s.canVote || s.half?.myVote),
+    sides.find((s) => s.canVote && !s.half?.myVote) ??
+      sides.find((s) => s.canVote || s.half?.myVote),
   );
   const open = $derived(request.status === 'Open');
 </script>
@@ -75,7 +78,8 @@
     {@const voted = side.half?.myVote ?? null}
     <VoteChoiceBar
       mine={voted}
-      disabled={pending || !side.canVote}
+      disabled={pending}
+      closed={!side.canVote}
       onChoose={(choice) => onVote(side, choice)}
     />
   {/if}

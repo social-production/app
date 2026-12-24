@@ -5,7 +5,7 @@
 
   import '#lib/components/styles/ux/heldvote.css';
 
-  /** The bar a final vote waits behind for five seconds, with Undo; and a vote that didn't go
+  /** The bar a vote waits behind for five seconds, with Undo; and a vote that didn't go
    * through, with Try again (ADR 0190). Over every page and sheet; screen readers hear it. */
   interface Props {
     waiting: HeldVote | null;
@@ -33,7 +33,7 @@
     </div>
   {/each}
   {#if waiting}
-    {#key waiting.proposal}
+    {#key `${waiting.proposal} ${waiting.choice}`}
       <div class="held-vote">
         <span>✓ {waiting.choice === 'Yes' ? t('You voted Yes') : t('You voted No')}</span>
         <!-- A key held down on "Yes" must not press Undo as it takes the focus. -->

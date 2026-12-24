@@ -80,8 +80,8 @@ export const part13: Record<string, Entry> = {
     'फ़ैसले के लिए 66% हाँ चाहिए, और इतने सदस्यों के वोट कि वे समूह का सही नमूना हों।',
   'A decision passes with at least 66% yes among the votes cast, once enough members have voted. How many is enough grows with the group but much more slowly than its size: it is the sample a pollster would need for a confident answer (Cochran’s formula, with a margin of error that tightens as the group grows), and never more than three quarters of the members. Small groups need most of their members; large ones need a representative share.':
     'फ़ैसला तब पास होता है जब काफ़ी सदस्य वोट दे चुके हों और पड़े हुए वोटों में कम से कम 66% हाँ हों। कितने काफ़ी हैं, यह संख्या समूह के साथ बढ़ती है, पर उसके आकार से बहुत धीमे: यह उतना ही नमूना है जितना किसी सर्वेक्षक को भरोसेमंद जवाब के लिए चाहिए (कोक्रन का सूत्र, जिसमें समूह बढ़ने के साथ त्रुटि की गुंजाइश घटती है), और कभी भी तीन-चौथाई सदस्यों से ज़्यादा नहीं। छोटे समूहों को अपने ज़्यादातर सदस्य चाहिए; बड़े समूहों को एक प्रतिनिधि हिस्सा।',
-  'Votes are final once cast. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
-    'वोट देने के बाद उसे बदला नहीं जा सकता। वोट गिना जाता है, जब तक कि प्रस्ताव बनने के समय वोट देने वाले का अकाउंट बॉट न पाया जा चुका हो, और जिस गिनती में योग्य सदस्य छूट गए हों, उसे कोई भी चुनौती दे सकता है।',
+  'You can change your vote until the decision is made; then the votes are locked. A vote counts unless the voter’s account had been found to be a bot when the proposal was made, and anyone can challenge a count that left eligible members out.':
+    'फ़ैसला होने तक आप अपना वोट बदल सकते हैं; उसके बाद वोट बदले नहीं जा सकते। वोट गिना जाता है, जब तक कि प्रस्ताव बनने के समय वोट देने वाले का अकाउंट बॉट न पाया जा चुका हो, और जिस गिनती में योग्य सदस्य छूट गए हों, उसे कोई भी चुनौती दे सकता है।',
   Standing: 'दर्जा',
   'Everyone votes from day one. Accounts that act like bots can be reviewed and paused.':
     'वोट सब पहले दिन से देते हैं। बॉट जैसा बर्ताव करने वाले अकाउंट की जाँच हो सकती है और उन्हें रोका जा सकता है।',

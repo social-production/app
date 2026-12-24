@@ -17,7 +17,9 @@ export const part7: Record<string, Entry> = {
     'يقيّمها الأعضاء بحسب معايير الخطة وقيم المشروع. ويُحسب اقتراحك صوتًا بنعم.',
   Answer: 'الإجابة',
   'Tap an answer to change it.': 'لتغيير إجابة، يكفي النقر عليها.',
-  'Does this plan meet the need? Your vote is final.': 'هل تلبي هذه الخطة الحاجة؟ صوتك نهائي.',
+  'You can change your vote until it’s decided.': 'يمكن تغيير صوتك حتى يُتخذ القرار.',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    'هل تلبي هذه الخطة الحاجة؟ يمكن تغيير صوتك حتى يُتخذ القرار.',
   'Your review': 'مراجعتك',
   'Question {n} of {total}': 'السؤال {n} من {total}',
   'Review and vote': 'مراجعة وتصويت',
