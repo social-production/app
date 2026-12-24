@@ -588,7 +588,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Current support signals |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Current: {yes} yes · {no} no · {total} total | `{no}` `{total}` `{yes}` | ar bn es fr hi id pt ru zh | domain/moderation.ts |
 | Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
-| Custom date range |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/MapPanel.svelte |
+| Custom date range |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Custom range |  | ar bn es fr hi id pt ru zh | features/map/panelState.svelte.ts |
 | Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone. |  | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
 | Dark |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/AppearanceSettings.svelte |
@@ -666,7 +666,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Dismissed |  | ar bn es fr hi id pt ru zh | domain/moderation.ts |
 | Display timezone |  | ar bn es fr hi id pt ru zh | features/settings/TimezoneSetting.svelte |
 | Dispute |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte |
-| Distance |  | ar bn es fr hi id pt ru zh | components/map/RadiusChips.svelte, components/map/RadiusCombobox.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte, features/settings/RegionalSettings.svelte |
+| Distance |  | ar bn es fr hi id pt ru zh | components/map/RadiusChips.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte, features/settings/RegionalSettings.svelte |
 | Distance in km |  | ar bn es fr hi id pt ru zh | components/settings/DistanceChoice.svelte |
 | Distribution |  | ar bn es fr hi id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
 | Distribution methods |  | ar bn es fr hi id pt ru zh | components/plans/ShareRuleStep.svelte |
@@ -674,7 +674,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Does this plan meet the need? Your vote is final. |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
 | Donate |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundRow.svelte |
 | Donate {amount} | `{amount}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
-| Done |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/map/RadiusCombobox.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
+| Done |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
 | Donors see these once the network approves this body. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPay.svelte |
 | Donor’s username (empty for a private donor) |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
 | Download |  | ar bn es fr hi id pt ru zh | features/about/GetTheApp.svelte |
@@ -822,7 +822,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Free |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Free now |  | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Fri |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
-| From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowSheet.svelte, features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
+| From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowSheet.svelte, features/map/MapFilterCapsule.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
 | From idea to activity |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | From photo |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | From the map’s centre. Set a home area in Settings. |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
@@ -832,7 +832,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Frozen holder |  | ar bn es fr hi id pt ru zh | components/assets/ThingRows.svelte, components/assets/ThingSheet.svelte |
 | Full |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte, domain/activities.ts, features/projects/help/HelpRolesDock.svelte |
 | Full member |  | ar bn es fr hi id pt ru zh | components/people/standing.ts, domain/personLine.ts |
-| Fullscreen map |  | ar bn es fr hi id pt ru zh | features/map/MapPanel.svelte |
+| Fullscreen map |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, features/map/MapPanel.svelte |
 | Fund |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Fund it |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Fund money is spent only on its item, or returned to donors. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -857,7 +857,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Give the group a name. |  | ar bn es fr hi id pt ru zh | features/messages/NewGroupName.svelte |
 | Given |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Given to us |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
-| Global |  | ar bn es fr hi id pt ru zh | components/map/RadiusCombobox.svelte, domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
+| Global |  | ar bn es fr hi id pt ru zh | domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
 | Gloves |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Go back and rework the plan. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Go home |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
@@ -1139,10 +1139,10 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Linked to 1 place |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linked to {n} places | `{n}` | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linking with |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
-| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/MapFilters.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
+| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
 | Links could not load |  | ar bn es fr hi id pt ru zh | features/map/LinksLayer.svelte |
 | Links of {title} | `{title}` | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
-| Links on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilters.svelte |
+| Links on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte |
 | Linux |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Linux app |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
 | List |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -1183,15 +1183,15 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Make {name} the founder? | `{name}` | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
 | Managed by |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte, features/projects/assets/StartFundSheet.svelte |
 | Manager |  | ar bn es fr hi id pt ru zh | components/messages/GroupMemberRow.svelte, features/messages/ChatAboutPage.svelte |
-| Map |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/projects/detail/LinksOnMap.svelte, maps/load.ts |
-| Map entity filter |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/map/MapControls.svelte, features/projects/detail/LinksOnMap.svelte, maps/load.ts |
+| Map entity filter |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Map events |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Map filters |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map filters |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Map marker |  | ar bn es fr hi id pt ru zh | maps/load.ts |
 | Map results list |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine. |  | ar bn es fr hi id pt ru zh | maps/load.ts |
 | Map tiles could not be loaded. |  | ar bn es fr hi id pt ru zh | maps/load.ts |
-| Map time window |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map time window |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Mark all read |  | ar bn es fr hi id pt ru zh | features/notifications/NotificationsPage.svelte |
 | Mark as bot |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
 | Mark as gone off |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
@@ -1608,7 +1608,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Open [state] |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
 | Open a bank account |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Open activity |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
-| Open as list |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte, features/map/MapResults.svelte |
+| Open as list |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | Open calendar |  | ar bn es fr hi id pt ru zh | features/shell/RailWeek.svelte |
 | Open commons |  | ar bn es fr hi id pt ru zh | domain/distribution.ts |
 | Open conversation |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |
@@ -1770,7 +1770,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Pinned message |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Pinned messages |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Pinned spot |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapButton.svelte |
-| Place |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/plans.ts, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/projects/create/CreateProject.svelte, features/projects/feed/RegionControls.svelte, features/projects/help/CreateHelpRequest.svelte |
+| Place |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/plans.ts, features/map/PlaceSheet.svelte, features/projects/create/CreateProject.svelte, features/projects/feed/RegionControls.svelte, features/projects/help/CreateHelpRequest.svelte |
 | Place and distance |  | ar bn es fr hi id pt ru zh | features/map/PlaceSheet.svelte |
 | Place appropriate and accessible? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Place it on the map |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapButton.svelte, components/location/PinOnMapSheet.svelte |
@@ -2116,7 +2116,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Search place |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Search projects and events |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
 | Search projects, such as a warehouse |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Search radius |  | ar bn es fr hi id pt ru zh | components/map/RadiusCombobox.svelte |
 | Search the commons |  | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Search the storage place |  | ar bn es fr hi id pt ru zh | features/assets/OpenManager.svelte |
 | Search username |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte |
@@ -2253,7 +2252,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | Slot-bound only |  | ar bn es fr hi id pt ru zh | domain/serviceRequests.ts |
 | Small |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Snap map to radius |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte |
 | So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Social Production |  | ar bn es fr hi id pt ru zh | components/loading/OpeningScreen.svelte, components/shell/Topbar.svelte, stores/push.svelte.ts |
 | Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
@@ -2581,7 +2579,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Timing |  | ar bn es fr hi id pt ru zh | domain/plans.ts, features/projects/help/helpCreateState.svelte.ts |
 | Timing realistic? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Title |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, components/plans/PlanReview.svelte, components/plans/PlanStagesEditor.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/help/CreateHelpRequest.svelte |
-| To |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte |
+| To |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | To be an adult |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | To be decided |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/shortPlace.ts |
 | To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
@@ -2658,7 +2656,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Up to |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte |
 | Up to {n} left for them. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/TakeDialog.svelte |
 | Upcoming |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts, features/map/MapFilterCapsule.svelte |
-| Upcoming only |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte |
+| Upcoming only |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Update |  | ar bn es fr hi id pt ru zh | components/overlay/UpdateSheet.svelte, domain/voteSheet.ts |
 | Update [app] |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Update decision |  | ar bn es fr hi id pt ru zh | domain/history.ts |
@@ -2677,7 +2675,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Use at most |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Use by (optional) |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Use links to connect this with related projects, events and requests. |  | ar bn es fr hi id pt ru zh | domain/links.ts |
-| Use my location |  | ar bn es fr hi id pt ru zh | components/settings/PlaceSearchField.svelte, features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/people/EditProfileSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Use my location |  | ar bn es fr hi id pt ru zh | components/settings/PlaceSearchField.svelte, features/map/MapControls.svelte, features/map/MapFilterCapsule.svelte, features/map/PlaceSheet.svelte, features/people/EditProfileSheet.svelte, features/projects/feed/RegionControls.svelte |
 | Use the same number on your router. Most people can leave this. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Use this spot |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapSheet.svelte |
 | Use {place} | `{place}` | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
@@ -3024,8 +3022,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You’re on the list |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte |
 | You’re using |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Zoom |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
-| Zoom in |  | ar bn es fr hi id pt ru zh | maps/load.ts |
-| Zoom out |  | ar bn es fr hi id pt ru zh | maps/load.ts |
+| Zoom in |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, maps/load.ts |
+| Zoom out |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, maps/load.ts |
 | a commons item |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
 | a desktop |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | a longer time |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -3275,7 +3273,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} here | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} invite / {n} invites | `{n}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | {n} item / {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/assets/ManagersTab.svelte |
-| {n} km | `{n}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte, components/map/RadiusCombobox.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
+| {n} km | `{n}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
 | {n} left | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} member / {n} members | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
 | {n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab. | `{n}` | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte |

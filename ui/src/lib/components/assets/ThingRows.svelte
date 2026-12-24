@@ -35,12 +35,14 @@
         <ThingPic category={a.category} photo={a.photo} load={photoUrl} />
         <span class="thing-copy">
           <b>{a.name}</b>
-          <small class="thing-line">{about(a)}</small>
+          <small class:thing-line={!a.managerTitle}>{about(a)}</small>
         </span>
         <span class={`thing-tag ${free.tone}`}>{free.label}</span>
-        <svg class="thing-go flip" viewBox="0 0 24 24" aria-hidden="true"
-          ><path d="m9 6 6 6-6 6" /></svg
-        >
+        {#if !a.managerTitle}
+          <svg class="thing-go flip" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="m9 6 6 6-6 6" /></svg
+          >
+        {/if}
       </button>
     </li>
   {/each}

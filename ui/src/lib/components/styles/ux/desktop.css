@@ -55,4 +55,20 @@
   .shell .link-vote .vote-button {
     padding: 0 22px;
   }
+
+  /* A project's Commons tab: each thing is its own card. */
+  .shell .assets-tab .thing-list {
+    display: grid;
+    gap: 12px;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .shell .assets-tab .thing-list > li {
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    background: var(--panel);
+  }
 }

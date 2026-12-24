@@ -148,7 +148,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 ## Sheets and popups
 
 - **The base:** every popup builds on `components/overlay/OverlaySheet.svelte`.
-  - Close is the footer ×.
+  - Close is the footer × on phones; on a computer a round × in the top right corner, with plain buttons at the bottom right (`ux/desktopsheets.css`).
   - Actions go in `.sheet-actions`.
   - Confirms use `ConfirmDialog.svelte`.
 - **Shared sheets in `components/overlay/`:**
@@ -171,7 +171,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
   - Feedback: `components/feedback/FeedbackComposeSheet.svelte`.
   - Values: `components/values/AddValueSheet.svelte`.
   - The board: `components/board/*Sheet.svelte`.
-- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css`, `ux/sheetdock.css`, `ux/decisionsheet.css`,
+- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css` and `ux/sheetdock.css` (phones), `ux/desktopsheets.css` (computers), `ux/decisionsheet.css`,
   plus one file per sheet (`ux/plansheet.css`, `ux/requestsheet.css` and so on).
 
 ## Feed cards
@@ -204,8 +204,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | Follow / Message | `features/people/FollowButton.svelte`, `MessageButton.svelte` |
 | Report control and menu | `components/moderation/ReportControl.svelte`, `ReportMenu`, `CardReport` |
 | Language picker | `components/language/LanguagePicker.svelte` |
-| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte`, `RadiusCombobox` |
-| Map filter capsule | `features/map/MapFilterCapsule.svelte`, `MapFilters` (`ux/mapcapsule.css`) |
+| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte` |
+| Map filter capsule | `features/map/MapFilterCapsule.svelte` (`ux/mapcapsule.css`; on a computer `ux/mapbar.css`), `MapControls.svelte` |
 | Infinite scroll | `components/InfiniteSentinel.svelte` |
 
 ## Marks, badges and icons
@@ -502,7 +502,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `MapDiscoveryCard.svelte`: web's `components/cards/map/MapDiscoveryCard.svelte`:
 - `RadiusChips.svelte`: The distance as one-tap chips, for sheets with room for them (the Region filter sheet; owner, 2026-11-17), and a "km" box under them for any other di…
-- `RadiusCombobox.svelte`: web's `components/shared/RadiusCombobox.svelte` as a button that opens a Distance sheet:
 
 #### `ui/src/lib/components/messages/`
 
@@ -672,8 +671,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LinksCard.svelte`: The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
 - `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out; LinksCard says what they…
+- `MapControls.svelte`: Full screen, my location and zoom, together at the map's bottom right on a computer (approved drawing "Map controls float on the map", 24 Dec 2026).
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
-- `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).
 - `MapLoading.svelte`: Map Redesign §4 (owner, 2026-11-17): while pins load, the app's green line runs along the top of the map and faint pin shapes pulse; when they land,…
 - `MapPanel.svelte`: web's `features/map/MapPanel.svelte` (ADR 0085):
@@ -1025,6 +1024,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
 - `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
+- `mapbar.css`: The map on a computer, not full screen (approved drawing "Map controls float on the map", 24 Dec 2026):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):
 - `mapfilters.css`: The map's filters on phones and in fullscreen (ADR 0103; Polish Pass, 2026-11-16):

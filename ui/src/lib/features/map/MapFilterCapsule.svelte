@@ -8,6 +8,7 @@
   import { mapTypes, toggleMapType, type MapWhose } from '#lib/domain/mapFilter.ts';
 
   import { filterOptions, windowOptions, type MapPanelState } from './panelState.svelte.ts';
+  import { mapLinks } from '#lib/stores/mapLinks.svelte.ts';
   import LinksFilters from './LinksFilters.svelte';
   import PlaceSheet from './PlaceSheet.svelte';
 
@@ -16,10 +17,13 @@
    * capsule at the bottom with "Place · distance" (one sheet for both), Filters (a dot when
    * anything is narrowed; Upcoming or Include past lives there now). The list is at the top
    * of the cards, so the capsule no longer repeats it (owner, 2026-12-09). "My location"
-   * floats just above it on the right.
+   * floats just above it on the right. On a computer (`bar`) it sits at the top left with
+   * Upcoming and Links in it too, and MapControls has the location (approved drawing "Map
+   * controls float on the map", 24 Dec 2026).
    */
   interface Props {
     s: MapPanelState;
+    bar?: boolean;
     onPlace: (place: PlaceValue) => void;
     onLocate: () => void;
     onRadius: (value: string) => void;
@@ -27,12 +31,16 @@
     onUpcoming: () => void;
   }
 
-  let { s, onPlace, onLocate, onRadius, onFilters, onUpcoming }: Props = $props();
+  let { s, bar = false, onPlace, onLocate, onRadius, onFilters, onUpcoming }: Props = $props();
 
   let sheetOpen = $state(false);
   let placeOpen = $state(false);
+  let linksOpen = $state(false);
   const narrowed = $derived(
-    s.windowFilter !== 'all' || s.entityFilter !== 'all' || s.whose !== 'all' || !s.upcomingOnly,
+    s.windowFilter !== 'all' ||
+      s.entityFilter !== 'all' ||
+      s.whose !== 'all' ||
+      (!bar && !s.upcomingOnly),
   );
   const distance = $derived(
     s.radiusKm === 'global'
@@ -72,16 +80,22 @@
   ];
 </script>
 
-<div class="map-filter-top filter-panel-overlay" aria-label={t('Map filters')}>
-  <button
-    aria-label={t('Use my location')}
-    title={t('Use my location')}
-    class="map-locate-button"
-    type="button"
-    onclick={onLocate}
-  >
-    <ToolbarIcon name="locate" />
-  </button>
+<div
+  class="map-filter-top filter-panel-overlay"
+  class:map-filter-bar={bar}
+  aria-label={t('Map filters')}
+>
+  {#if !bar}
+    <button
+      aria-label={t('Use my location')}
+      title={t('Use my location')}
+      class="map-locate-button"
+      type="button"
+      onclick={onLocate}
+    >
+      <ToolbarIcon name="locate" />
+    </button>
+  {/if}
   <div class="map-filter-capsule">
     <button
       aria-haspopup="dialog"
@@ -95,6 +109,20 @@
         class="capsule-km">{distance}</span
       >
     </button>
+    {#if bar}
+      <button
+        aria-label={t('Upcoming only')}
+        title={t('Upcoming only')}
+        aria-pressed={s.upcomingOnly}
+        class="capsule-chip"
+        class:active={s.upcomingOnly}
+        type="button"
+        onclick={onUpcoming}
+      >
+        <ToolbarIcon name={s.upcomingOnly ? 'calendar' : 'calendar-x'} /><span>{t('Upcoming')}</span
+        >
+      </button>
+    {/if}
     <button
       aria-haspopup="dialog"
       aria-expanded={sheetOpen}
@@ -105,6 +133,18 @@
     >
       <ToolbarIcon name="filter" /><span>{t('Filters')}</span>
     </button>
+    {#if bar}
+      <button
+        aria-haspopup="dialog"
+        aria-expanded={linksOpen}
+        class="capsule-chip map-links-button"
+        class:active={mapLinks.prefs.on}
+        type="button"
+        onclick={() => (linksOpen = true)}
+      >
+        <ToolbarIcon name="link" /><span>{t('Links')}</span>
+      </button>
+    {/if}
   </div>
 </div>
 
@@ -117,6 +157,16 @@
   {onRadius}
   onClose={() => (placeOpen = false)}
 />
+
+<OverlaySheet
+  open={linksOpen}
+  title={t('Links on the map')}
+  labelledById="map-links-title"
+  rootClass="shell feed-filter-sheet map-filter-sheet"
+  onClose={() => (linksOpen = false)}
+>
+  <div class="feed-filter-groups"><LinksFilters /></div>
+</OverlaySheet>
 
 <OverlaySheet
   open={sheetOpen}
@@ -191,7 +241,7 @@
         }}
       />
     </section>
-    <LinksFilters />
+    {#if !bar}<LinksFilters />{/if}
   </div>
   {#snippet footer()}
     <div class="sheet-actions">

@@ -64,8 +64,10 @@ await page.screenshot({ path: `${out}/map-panel.png` });
 log('the map lists it:', (await card.innerText()).replace(/\s+/g, ' '));
 
 // A filter is kept on this device (web's map preferences).
-await page.getByRole('button', { name: 'Map entity filter' }).first().click();
-await page.getByRole('menuitemradio', { name: 'Projects' }).click();
+await page.getByRole('button', { name: 'Filters', exact: true }).click();
+const filters = page.getByRole('dialog', { name: 'Map filters' });
+await filters.getByRole('button', { name: 'Projects', exact: true }).click();
+await filters.locator('.sheet-submit').click();
 await card.waitFor({ timeout: 30_000 });
 await page.goto(`${BASE}/map`);
 await page.locator('.map-page .map-panel').waitFor({ timeout: 30_000 });
@@ -75,12 +77,9 @@ const prefs = await page.evaluate(() =>
 assert.equal(JSON.parse(prefs ?? '{}').entityFilter, 'projects');
 // After a page load the panel waits for the connection, then starts from this person's
 // default place (not the anonymous one, which would fall back to the network's hint).
-const place = page.locator('.map-page').getByRole('textbox', { name: 'Place' }).first();
-await page.waitForFunction(
-  (el) => el?.value.includes('Fitzroy'),
-  await place.elementHandle(),
-  { timeout: 30_000 },
-);
+await page
+  .locator('.map-page .capsule-where', { hasText: 'Fitzroy' })
+  .waitFor({ timeout: 30_000 });
 await page.locator('.map-page .map-discovery-card', { hasText: title }).waitFor({ timeout: 30_000 });
 log('/map starts from the saved place and shows it, with the saved filter');
 
