@@ -12,6 +12,11 @@
   pointer-events: none;
 }
 
+/* On a page whose dock carries its Support and vote rows, above those too. */
+body:has(.shell .dock-vote > *):not(:has(> .overlay-root)) .held-votes {
+  bottom: calc(180px + var(--shell-safe-bottom, 0px));
+}
+
 .held-votes .held-vote {
   position: relative;
   display: flex;

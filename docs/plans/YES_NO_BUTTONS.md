@@ -13,29 +13,30 @@ Approved by the owner on 24 December 2026, option A. Drawings: `docs/mockups/yes
 - One stylesheet and one component for all of them. Remove the old rules they replace.
 
 ## Places (tick each off with a screenshot at 360 px, 390 px and 1440 px, light and dark)
-| # | Place | File under `ui/src/lib` | Today |
-| --- | --- | --- | --- |
-| 1 | History card | `components/governance/VoteChoiceBar.svelte` in `DecisionHistoryCard` | square, red and green |
-| 2 | Decision sheet's dock | same, `docked` | capsule × No Yes, Yes filled |
-| 3 | Votes one after another | same, in `VoteDock` | capsule with Next |
-| 4 | Plan sheet | same, in `components/plans/PlanSheet.svelte` | capsule with back |
-| 5 | Batch vote | same, in `BatchInfoSheet` | capsule |
-| 6 | Pull request vote | same, in `PullRequestSheet` | capsule |
-| 7 | Channel and community votes | `features/projects/scopes/ScopeDecisionCard.svelte` | own style |
-| 8 | Links between projects | `components/links/LinkVoteCard.svelte` | Approve first, then Oppose |
-| 9 | Report votes | `components/moderation/ReportMenu.svelte` | chips |
-| 10 | Report votes in a chat | `components/chat/BubbleMenu.svelte` | menu rows, fine as they are; check the order |
-| 11 | Bot review | `features/people/BotReviewCard.svelte` | Real person, Bot |
-| 12 | Holding body, in the list | `components/assets/HoldingBodyRow.svelte` | Support first |
-| 13 | Holding body, its page | `features/assets/HoldingBodyPage.svelte` | Support first |
-| 14 | Push relays | `features/network/PushRelays.svelte` | Support first |
-| 15 | Moderator votes | `components/board/PlatformBoardPanel.svelte` | arrows; keep, `claude/moderator-powers` owns it |
-| 16 | Invitations | `features/invites/InvitesPage.svelte` | own style |
-| 17 | Follow requests on a profile | `features/people/FollowRequests.svelte` | Accept first |
-| 18 | Follow requests in Settings | `features/settings/FollowSettings.svelte` | Accept first |
-| 19 | Follow requests in notifications | `components/cards/NotificationCard.svelte` | "Accept follower" first |
-| 20 | Being asked to do a role | `components/activities/ActivityRoles.svelte` | "Decline" as plain text |
-| 21 | Are you sure? | `components/overlay/ConfirmDialog.svelte`, `TakeDialog.svelte` | check the order and the red |
+| # | Place | File under `ui/src/lib` | Today | Done |
+| --- | --- | --- | --- | --- |
+| 1 | History card | `components/governance/VoteChoiceBar.svelte` in `DecisionHistoryCard` | square, red and green | ✓ pills |
+| 2 | Decision sheet's dock | same, `docked` | capsule × No Yes, Yes filled | ✓ joined, both alike |
+| 3 | Votes one after another | same, in `VoteDock` | capsule with Next | ✓ same; follows the decision by id |
+| 4 | Plan sheet | same, in `components/plans/PlanSheet.svelte` | capsule with back | ✓ joined, both alike |
+| 5 | Batch vote | same, in `BatchInfoSheet` | capsule | ✓ joined, both alike |
+| 6 | Pull request vote | same, in `PullRequestSheet` | capsule | ✓ joined, both alike |
+| 7 | Channel and community votes | `features/projects/scopes/ScopeDecisionCard.svelte` | own style | ✓ pills; your answer now shows in Settings › Decisions |
+| 8 | Links between projects | `components/links/LinkVoteCard.svelte` | Approve first, then Oppose | ✓ pills, No and Yes, ending a link too |
+| 9 | Report votes | `components/moderation/ReportMenu.svelte` | chips | ✓ pills beside the × |
+| 10 | Report votes in a chat | `components/chat/BubbleMenu.svelte` | menu rows, fine as they are; check the order | ✓ rows kept; "Vote to keep" now above "Vote to remove", neither red |
+| 11 | Bot review | `features/people/BotReviewCard.svelte` | Real person, Bot | ✓ pills |
+| 12 | Holding body, in the list | `components/assets/HoldingBodyRow.svelte` | Support first | ✓ Oppose first |
+| 13 | Holding body, its page | `features/assets/HoldingBodyPage.svelte` | Support first | ✓ Oppose first |
+| 14 | Push relays | `features/network/PushRelays.svelte` | Support first | ✓ Oppose first (same component as 12) |
+| 15 | Moderator votes | `components/board/PlatformBoardPanel.svelte` | arrows; keep, `claude/moderator-powers` owns it | – untouched, `claude/moderator-powers` owns it |
+| 16 | Invitations | `features/invites/InvitesPage.svelte` | own style | ✓ pills |
+| 17 | Follow requests on a profile | `features/people/FollowRequests.svelte` | Accept first | ✓ Decline first |
+| 18 | Follow requests in Settings | `features/settings/FollowSettings.svelte` | Accept first | ✓ Decline first |
+| 19 | Follow requests in notifications | `components/cards/NotificationCard.svelte` | "Accept follower" first | ✓ Decline and Accept |
+| 20 | Being asked to do a role | `components/activities/ActivityRoles.svelte` | "Decline" as plain text | ✓ pills; Accept is Join, safety steps included |
+| 21 | Are you sure? | `components/overlay/ConfirmDialog.svelte`, `TakeDialog.svelte` | check the order and the red | ✓ pills; "Mark as bot" and "Dispute" no longer red |
+| + | Is this batch still good? (missed by the list) | `features/projects/distribution/StockCard.svelte` | Still good first, red | ✓ "Mark as gone off" first, neither side red |
 
 Left alone: Support and Oppose arrows on posts, comments and feedback (a signal, not a question), and the call
 screen. In the docks (2 to 6) the × | No | Yes capsule was approved on 18 November: keep it joined, but make both
