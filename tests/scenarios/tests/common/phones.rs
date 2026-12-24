@@ -216,6 +216,22 @@ impl Device {
         self.try_call(&self.commons, "project", "join", input).await
     }
 
+    /// Read the public project `space`, as its page does.
+    pub async fn reads_project(&self, space: &ActionHash) -> Result<(), String> {
+        let input = Scoped {
+            space: space.clone(),
+            input: (),
+        };
+        self.try_call::<_, Option<serde::de::IgnoredAny>>(
+            &self.commons,
+            "project",
+            "get_project",
+            input,
+        )
+        .await
+        .map(|_| ())
+    }
+
     /// Someone's profile, as this device sees it.
     pub async fn sees_profile(&self, person: &AgentPubKey) -> Result<bool, String> {
         let found: Option<serde::de::IgnoredAny> = self

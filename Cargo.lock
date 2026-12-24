@@ -8652,6 +8652,7 @@ dependencies = [
  "account",
  "anyhow",
  "archive",
+ "futures",
  "holo_hash",
  "holochain",
  "identity_integrity",

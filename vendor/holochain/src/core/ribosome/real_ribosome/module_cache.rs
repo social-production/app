@@ -75,7 +75,7 @@ impl ModuleCache {
     /// it tries to load a serialized module that has been compiled previously and construct a
     /// module from that and add it to the in-memory cache. Otherwise, it attempts to load WASM
     /// source code and compile it, adding to both the database and in-memory cache.
-    pub(super) async fn get(
+    pub(crate) async fn get(
         &self,
         wasm_hash: &WasmHash,
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
