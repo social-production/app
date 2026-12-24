@@ -213,9 +213,46 @@ jobs:
             --apiKey "$APPLE_API_KEY" --apiIssuer "$APPLE_API_ISSUER"
 
   # The About page's Android download points at this rolling prerelease, like desktop-latest.
-  publish:
+  # Opens the very file people will download on a virtual phone, and checks it stays open
+  # (ADR 0179: every version until 24 Dec 2026 closed at once, and nothing here noticed).
+  android-opens:
     needs: android
-    if: github.ref == 'refs/heads/main' && needs.android.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SIGNED: ${{ secrets.ANDROID_KEYSTORE != '' }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          name: android
+          path: app
+      - name: Let the emulator use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      # Android won't install an unsigned APK. This system image runs 64-bit ARM apps too.
+      - uses: reactivecircus/android-emulator-runner@v2
+        if: env.SIGNED == 'true'
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          disk-size: 6000M
+          disable-animations: true
+          script: bash tests/phone/opens.sh app/social-production-android.apk out 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-opens
+          path: out/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: [android, android-opens]
+    if: github.ref == 'refs/heads/main' && needs.android-opens.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
