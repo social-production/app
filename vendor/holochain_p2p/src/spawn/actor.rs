@@ -295,6 +295,8 @@ pub(crate) struct HolochainP2pActor {
     pruning_task_abort_handle: AbortHandle,
     request_timeout: Duration,
     incoming_request_concurrency_limit_semaphore: Arc<Semaphore>,
+    /// Places in line for that (ADR 0193).
+    line: Arc<Semaphore>,
 }
 
 impl std::fmt::Debug for HolochainP2pActor {
@@ -320,6 +322,12 @@ const ASK_AGAIN_AFTER: [Duration; 3] = [
     Duration::from_secs(6),
     Duration::from_secs(12),
 ];
+/// Social Production patch (ADR 0193): how long an introduction waits for this node's own card.
+const SIGNED_WITHIN: Duration = Duration::from_secs(1);
+/// Social Production patch (ADR 0193): questions that wait for their turn to be answered, and for
+/// how long. The asker asks again after 3 s (`ASK_AGAIN_AFTER`), so later is too late.
+const MOST_IN_LINE: usize = 512;
+const IN_LINE_FOR: Duration = Duration::from_secs(3);
 /// Timeout for each individual ping request.
 const PING_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -339,31 +347,7 @@ impl SpaceHandler for HolochainP2pActor {
             );
 
             if is_incoming_request_concurrency_limited {
-                let Ok(permit) = self
-                    .incoming_request_concurrency_limit_semaphore
-                    .clone()
-                    .try_acquire_owned()
-                else {
-                    // We have already reached our limit of concurrently handled authority requests, drop the incoming message.
-                    tracing::debug!(?from_peer, ?space, "An incoming authority request message was received but we have already reached the limit of concurrently handled authority requests. The message will be ignored.");
-
-                    // Record opentelemetry metric that request was ignored.
-                    let dna_hash = DnaHash::from_k2_space(&space);
-                    let attributes = vec![
-                        opentelemetry::KeyValue::new("message_type", msg.as_ref().to_string()),
-                        opentelemetry::KeyValue::new("dna_hash", format!("{dna_hash:?}")),
-                    ];
-                    p2p_handle_incoming_request_ignored_metric().add(1, &attributes);
-
-                    continue;
-                };
-
-                self.handle_space_wire_message_received(
-                    msg,
-                    space.clone(),
-                    from_peer.clone(),
-                    Some(permit),
-                );
+                self.answer_in_turn(msg, space.clone(), from_peer.clone());
             } else {
                 self.handle_space_wire_message_received(
                     msg,
@@ -704,6 +688,7 @@ impl HolochainP2pActor {
             space_overridable_kitsune2_config,
             pruning_task_abort_handle,
             request_timeout: config.request_timeout,
+            line: Arc::new(Semaphore::new(MOST_IN_LINE)),
             incoming_request_concurrency_limit_semaphore: Arc::new(Semaphore::new(
                 config.incoming_request_concurrency_limit as usize,
             )),
@@ -849,6 +834,7 @@ impl HolochainP2pActor {
     /// strangers.
     async fn introduction(&self, peer_url: &Url, usual: &bytes::Bytes) -> Option<bytes::Bytes> {
         let mut message = crate::wire::WirePreflightMessage::decode(usual).ok()?;
+        let until = tokio::time::Instant::now() + SIGNED_WITHIN;
         for id in self.kitsune.list_spaces() {
             // A network that is still opening has nobody to introduce, and isn't waited for.
             let opening = self.kitsune.space_if_exists(id);
@@ -860,6 +846,7 @@ impl HolochainP2pActor {
                 continue;
             }
             let own = space.local_agent_store().get_all().await.ok()?;
+            let known = Self::with_own(&space, &own, known, until).await?;
             for agent in own.iter().take(INTRODUCED_PER_NETWORK) {
                 let Some(info) = known.iter().find(|info| &info.agent == agent.agent()) else {
                     continue;
@@ -872,6 +859,31 @@ impl HolochainP2pActor {
             }
         }
         message.encode().ok()
+    }
+
+    /// Social Production patch (ADR 0193): the peers `known` in `space`, once this node's `own`
+    /// agents are among them at its present address. Kitsune signs that in the background when the
+    /// address changes, and a first dial starts at the same moment: it introduced nobody, and the
+    /// peer dropped every question until it next asked the bootstrap server.
+    async fn with_own(
+        space: &DynSpace,
+        own: &[DynLocalAgent],
+        mut known: Vec<Arc<AgentInfoSigned>>,
+        until: tokio::time::Instant,
+    ) -> Option<Vec<Arc<AgentInfoSigned>>> {
+        let ready = |known: &[Arc<AgentInfoSigned>]| {
+            let here = space.current_url();
+            own.iter().take(INTRODUCED_PER_NETWORK).all(|agent| {
+                known
+                    .iter()
+                    .any(|info| &info.agent == agent.agent() && info.url == here)
+            })
+        };
+        while !ready(&known) && tokio::time::Instant::now() < until {
+            tokio::time::sleep(Duration::from_millis(10)).await;
+            known = space.peer_store().get_all().await.ok()?;
+        }
+        Some(known)
     }
 
     /// The peers this node has an open connection to.
@@ -1187,6 +1199,45 @@ impl HolochainP2pActor {
         } else {
             Ok(None)
         }
+    }
+
+    /// Social Production patch (ADR 0193): answer `msg` when fewer than the limit are being
+    /// answered. Upstream drops what comes above the limit, 4 at a time, without telling the asker,
+    /// who then waits: a page that asks forty things at once lost most of them. They wait in line
+    /// here instead, up to [`MOST_IN_LINE`] of them; more than that are dropped as before.
+    fn answer_in_turn(&self, msg: WireMessage, space: SpaceId, from_peer: Url) {
+        let limit = self.incoming_request_concurrency_limit_semaphore.clone();
+        if let Ok(permit) = limit.clone().try_acquire_owned() {
+            self.handle_space_wire_message_received(msg, space, from_peer, Some(permit));
+            return;
+        }
+        let ignored = |msg: &WireMessage, space: &SpaceId| {
+            tracing::debug!(
+                ?space,
+                "Too many authority requests at once. This one is ignored."
+            );
+            let dna_hash = DnaHash::from_k2_space(space);
+            let attributes = vec![
+                opentelemetry::KeyValue::new("message_type", msg.as_ref().to_string()),
+                opentelemetry::KeyValue::new("dna_hash", format!("{dna_hash:?}")),
+            ];
+            p2p_handle_incoming_request_ignored_metric().add(1, &attributes);
+        };
+        let (Ok(place), Some(this)) = (self.line.clone().try_acquire_owned(), self.this.upgrade())
+        else {
+            ignored(&msg, &space);
+            return;
+        };
+        tokio::task::spawn(async move {
+            let turn = tokio::time::timeout(IN_LINE_FOR, limit.acquire_owned()).await;
+            drop(place);
+            match turn {
+                Ok(Ok(permit)) => {
+                    this.handle_space_wire_message_received(msg, space, from_peer, Some(permit));
+                }
+                _ => ignored(&msg, &space),
+            }
+        });
     }
 
     /// Handling incoming wire message for space
@@ -4163,6 +4214,36 @@ mod tests {
 
         // The non limited message is handled
         assert!(unlimited_message_reciever.await.is_ok());
+    }
+
+    /// Social Production patch (ADR 0193).
+    #[tokio::test(flavor = "multi_thread")]
+    async fn authority_requests_above_the_limit_wait_for_their_turn() {
+        let space_id = DnaHash::from_raw_32(vec![0; 32]).to_k2_space();
+        let from_peer = kitsune2_api::Url::from_str("ws://test:80/1").unwrap();
+        let harness = TestP2pActorHarness::new(3).await;
+        let handled = || *harness.event_handler.handle_get_count.lock().unwrap();
+
+        // As many as may be answered at once are being answered.
+        let busy = harness
+            .actor
+            .incoming_request_concurrency_limit_semaphore
+            .clone()
+            .acquire_many_owned(3)
+            .await
+            .unwrap();
+        for i in 0..3 {
+            let question = create_encode_wire_message_get_req(i);
+            harness
+                .recv_notify(from_peer.clone(), space_id.clone(), question)
+                .unwrap();
+        }
+        tokio::time::sleep(Duration::from_millis(300)).await;
+        assert_eq!(handled(), 0, "the limit holds");
+
+        drop(busy);
+        tokio::time::sleep(Duration::from_millis(500)).await;
+        assert_eq!(handled(), 3, "none was dropped");
     }
 
     #[tokio::test(flavor = "multi_thread")]
