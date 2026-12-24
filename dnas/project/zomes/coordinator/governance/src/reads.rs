@@ -64,17 +64,15 @@ fn read_as<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
 pub fn found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hash: ActionHash,
 ) -> ExternResult<Option<Found<T>>> {
-    match get(hash.clone(), GetOptions::default())? {
-        Some(record) => read_as(hash, &record),
-        None => Ok(None),
-    }
+    Ok(all_found(vec![hash])?.pop())
 }
 
-/// [`found`] for many records in one host read, leaving out those not found.
+/// [`found`] for many records in one host read, leaving out those not found and those validators
+/// refused.
 fn all_found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
     hashes: Vec<ActionHash>,
 ) -> ExternResult<Vec<Found<T>>> {
-    let records = migrate_origin::records(hashes.clone())?;
+    let records = migrate_origin::valid_records(hashes.clone())?;
     hashes
         .into_iter()
         .zip(records)
@@ -94,6 +92,14 @@ pub fn proposal(hash: &ActionHash) -> ExternResult<Option<Found<Proposal>>> {
     found::<Proposal>(hash.clone())
 }
 
+/// A vote somebody linked to a proposal.
+struct Known {
+    vote: ActionHash,
+    link: ActionHash,
+    by: AgentPubKey,
+    since: Timestamp,
+}
+
 /// Every vote on `proposal`, replaced ones too (`Ballots` says which count, ADR 0191). A vote
 /// is from when its voter made it known: its link comes after it on the same chain, so nobody
 /// can keep a vote back, show it once the decision is made and say it was there before.
@@ -111,18 +117,31 @@ pub fn votes(proposal: &ActionHash) -> ExternResult<Vec<Found<Vote>>> {
         };
         let theirs = read.entry(link.author.clone()).or_default();
         if theirs.len() < READ_MAX && theirs.insert(hash.clone()) {
-            known.push((hash, link.author, link.timestamp));
+            known.push(Known {
+                vote: hash,
+                by: link.author,
+                link: link.create_link_hash,
+                since: link.timestamp,
+            });
         }
     }
-    let records = migrate_origin::records(known.iter().map(|(h, ..)| h.clone()).collect())?;
+    // The link has to be a sound one too: its time says when the vote was made known.
+    let (votes, links): (Vec<_>, Vec<_>) = known
+        .iter()
+        .map(|k| (k.vote.clone(), k.link.clone()))
+        .unzip();
+    let mut records = migrate_origin::valid_records([votes, links].concat())?;
+    let links = records.split_off(known.len());
     let mut out = Vec::new();
-    for ((hash, by, since), record) in known.into_iter().zip(records) {
-        let Some(record) = record else { continue };
-        let Some(mut vote) = read_as::<Vote>(hash, &record)? else {
+    for ((known, record), link) in known.into_iter().zip(records).zip(links) {
+        let (Some(record), Some(_)) = (record, link) else {
             continue;
         };
-        if vote.entry.proposal == *proposal && vote.author == by {
-            vote.at = vote.at.max(since);
+        let Some(mut vote) = read_as::<Vote>(known.vote, &record)? else {
+            continue;
+        };
+        if vote.entry.proposal == *proposal && vote.author == known.by {
+            vote.at = vote.at.max(known.since);
             out.push(vote);
         }
     }

@@ -51,6 +51,35 @@ pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
         .collect())
 }
 
+/// [`records`], leaving out what validators refused. Holochain's `get` and `get_links` hand those
+/// back like any other (0.7.1), so a rule holds for a reader only if it asks (ADR 0191).
+pub fn valid_records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
+    if hashes.is_empty() {
+        return Ok(Vec::new());
+    }
+    let inputs = hashes
+        .into_iter()
+        .map(|h| GetInput::new(h.into(), GetOptions::default()))
+        .collect();
+    let records: Vec<Option<Record>> = HDK
+        .with(|h| h.borrow().get_details(inputs))?
+        .into_iter()
+        .map(|details| match details {
+            Some(Details::Record(d))
+                if d.validation_status == ValidationStatus::Valid && d.deletes.is_empty() =>
+            {
+                Some(d.record)
+            }
+            _ => None,
+        })
+        .collect();
+    prepare(&records);
+    Ok(records
+        .into_iter()
+        .map(|r| r.filter(|r| !cut_off(r)))
+        .collect())
+}
+
 fn fetched(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
     let records = get_many(hashes)?;
     prepare(&records);

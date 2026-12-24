@@ -45,6 +45,11 @@ already be changed. So could plan answers and how much a value matters, which ar
   Outcome, so what is shown stays as it was counted.
 - **Closing skips votes dated in the future** (a clock that is ahead, or a changed app). Before, one such vote
   made every Outcome invalid, so a decision could be blocked for good.
+- **Readers ask whether validators took a record.** Holochain's `get` and `get_links` (0.7.1) also hand back
+  what validators *refused*, so a forged vote counted for anyone who didn't ask. The scenario `forged_votes`
+  found this; it was so before this ADR. Votes and their links, Outcomes, proposals, ratings, values and
+  challenges are now read with `migrate_origin::valid_records`. **The rest of the app still reads the old way**
+  (below).
 - **At most 50 votes a person on a proposal are read**, their earliest. Validators can't stop an app from
   writing many first votes, but nobody fetches more than that.
 
@@ -71,6 +76,14 @@ already be changed. So could plan answers and how much a value matters, which ar
 - **Show an old result to someone who is behind.** A node that hasn't received a change yet goes by what it has.
   It corrects itself when the change arrives.
 - **Make everyone read up to 50 votes of theirs** on a proposal, in every network they join.
+
+## Found on the way, not solved here
+Everything outside decisions still reads with plain `get` and `get_links`: memberships, activities, assets,
+chats, profiles, vouches, standing and moderators' records. Only votes were tried with a forged record; the rest
+is from reading the code. How much harm it does depends on what each reader checks itself.
+Closing it once for everything means leaving refused records
+out in our copy of the conductor (`vendor/holochain`, the host functions `get`, `get_links` and
+`get_links_details`), which needs no reset. That is its own piece of work: each kind of read has to be tested.
 
 ## Consequences
 - A decision is made the moment the votes settle it, as before. "Rejected" comes as soon as it can't pass even if
