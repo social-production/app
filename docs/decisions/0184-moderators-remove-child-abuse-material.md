@@ -84,6 +84,8 @@ computer sends again is taken out at the next look.
 - **The outline of the record.** Its hash, author, time and signature stay everywhere, the seed
   included. They don't contain the content, but show that something was there.
 - **The report**, with what the reporter wrote, and votes, ratings and memberships in a removed project.
+- **A new title** its author writes on a removed item's directory listing afterwards. No reader shows it,
+  but the seed doesn't find it to erase.
 - **Backups** of the seed's volume, if any are made.
 - After 7 days a put-back only works while some other computer still has a copy.
 

@@ -9,7 +9,8 @@ use crate::records::{decode, links, live};
 pub fn of(q: CopiesInput) -> ExternResult<Vec<EntryHash>> {
     let mut out = Vec::new();
     if let Some(listing) = q.listing {
-        // Actions stay when their entries go, so this finds late updates too.
+        // The action stays when its entry goes. Its updates are only found while the entry is
+        // here: one made after that is never shown (`listings::get`), but isn't erased (ADR 0184).
         out.extend(entry_of(must_get_action(listing.clone())?.action()));
         if let Some(Details::Record(d)) = get_details(listing, GetOptions::local())? {
             out.extend(d.updates.iter().filter_map(|u| entry_of(u.action())));
