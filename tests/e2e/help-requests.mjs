@@ -48,6 +48,7 @@ log('founder one asked for help');
 const helper = await device();
 await signUp(helper, `Helper${stamp}`);
 let profile = '';
+const tile = (card) => card.locator('a.next-session', { hasText: 'Help needed' });
 // The feed card: when, where and sign-ups (the index reads new spaces within a minute).
 for (let i = 0; ; i++) {
   await helper.goto(BASE);
@@ -55,7 +56,8 @@ for (let i = 0; ; i++) {
   await helper.locator('.surface').first().waitFor({ timeout: 60_000 }).catch(() => {});
   const card = helper.locator('.help-request-card', { hasText: title });
   if (await card.count()) {
-    await card.getByText('0 signed up · 1 needed').waitFor();
+    // Its next-session tile (owner, 15 Dec 2026): when it is, "0 of 1 going", and Join.
+    await tile(card).filter({ hasText: '0 of 1 going' }).filter({ hasText: 'Join' }).waitFor();
     // Feed rows name no author (ADR 0097); the request's own page does. Its author link opens
     // the asker's profile, which lists the request.
     await helper.goto(`${BASE}${await card.locator('a.title').getAttribute('href')}`);
@@ -73,7 +75,7 @@ await helper.goto(`${BASE}${profile}`);
 // Profiles show the Global row (Profiles and Comments mockups §1): no author line on it.
 const personal = helper.locator('.feed-stack .help-request-card', { hasText: title });
 await personal.waitFor({ timeout: 60_000 });
-await personal.getByText('0 signed up · 1 needed').waitFor();
+await tile(personal).filter({ hasText: '0 of 1 going' }).waitFor();
 await personal.getByText('Allotment gate', { exact: false }).waitFor();
 assert.equal(await personal.locator('.feed-context').count(), 0, 'a profile names no author');
 if (process.argv[3]) await helper.screenshot({ path: `${process.argv[3]}/profile-help-request.png` });

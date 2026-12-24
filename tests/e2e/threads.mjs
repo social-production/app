@@ -88,7 +88,7 @@ await bob.goto(BASE);
 await bob.getByRole('button', { name: 'Create', exact: true }).click();
 await bob.getByRole('menuitem', { name: /Post/ }).click();
 const body = `Planting garlic this weekend ${stamp}`;
-await bob.getByLabel(/What's on your mind/).fill(`${body}\nAs discussed in ${url}`);
+await bob.getByLabel(/What's on your mind/).fill(`${body}\nAs discussed in ${url} last week.\n${url}`);
 // ADR 0101: a post carries photos, picked in the create form.
 await bob.getByLabel('Photos for this post').setInputFiles({ name: 'beds.png', mimeType: 'image/png', buffer: PHOTO });
 await bob.locator('.post-photo-pick img').waitFor({ timeout: 30_000 });
@@ -103,9 +103,14 @@ for (let i = 0; !(await shown(pagePhoto)); i++) {
 }
 assert.equal(await bob.locator('.comment-card').count(), 0, 'the photo is not a comment');
 assert.match(bob.url(), /\/posts\//);
-// web's LinkedPostBody: the thread's URL in the body is a link.
+// web's LinkedPostBody: the thread's URL inside the text is a link. A link that ends the post
+// is not repeated as text: it shows the thread as a quoted card (Owner Notes Mockups §6).
 const subject = bob.locator('.linked-body.detail a.linked-subject');
+assert.equal(await subject.count(), 1, 'the closing link is not in the text');
 assert.equal(await subject.getAttribute('href'), url);
+const quoted = bob.locator('.item-head .quoted-card a.quoted-link', { hasText: title });
+await quoted.waitFor({ timeout: 60_000 });
+assert.equal(await quoted.getAttribute('href'), new URL(url).pathname);
 const postComposer = bob.getByLabel('Add a comment');
 await postComposer.fill('Cloves pointy end up.');
 await postComposer.press('Enter');
