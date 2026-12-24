@@ -112,9 +112,9 @@ await ann.goto(coopUrl);
 await until(ann, () => ann.getByRole('button', { name: '2 members' }), 'bob joining');
 await ann.getByRole('button', { name: 'More actions' }).click();
 await ann.getByRole('menuitem', { name: 'Edit' }).click();
-await ann.locator('.edit-sheet').getByLabel('Title').fill(`${coop} co-op`);
+await ann.locator('.create-sheet').getByLabel(/^Title/).first().fill(`${coop} co-op`);
 await ann.getByRole('button', { name: 'Propose edit' }).click();
-await ann.locator('.edit-sheet').waitFor({ state: 'hidden', timeout: 60_000 });
+await ann.locator('.create-sheet').waitFor({ state: 'hidden', timeout: 60_000 });
 log('ann proposed an edit');
 
 const vote = () => rail(bob).locator('.vote-row', { hasText: coop });
