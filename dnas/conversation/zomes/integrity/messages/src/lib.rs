@@ -248,7 +248,7 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
             // A carried copy is judged as its original author's (ADR 0146).
             let origin =
                 migrate_proof::app_origin(&action, migrate_proof::Kind::Create, &app_entry)?;
-            chat::validate_entry(&app_entry, &origin.author)
+            chat::validate_entry(&app_entry, &origin)
         }
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
         | FlatOp::CreateRecord(OpRecord::UpdateEntry { .. })

@@ -32,7 +32,7 @@ pub mod relay;
 mod round;
 mod spaces;
 
-pub use behind::left_behind;
+pub use behind::{left_behind, Left};
 pub use carry::{carry_cell, everyone, members_only};
 pub use event_time::utc_micros;
 pub use funds::FundCard;

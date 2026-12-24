@@ -165,7 +165,7 @@ async fn move_notes(
     }
     let batch = NoteBatch {
         notes,
-        known: &moving.known,
+        known: &moving.known(),
         unmoved: moving.unmoved,
     };
     to.call(new, "migrate", "import_notes", batch).await
