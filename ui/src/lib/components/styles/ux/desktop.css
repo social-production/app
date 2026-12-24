@@ -56,6 +56,30 @@
     padding: 0 22px;
   }
 
+  .shell .links-tab :is(.propose-link-button, .links-map-button) {
+    justify-self: start;
+  }
+
+  /* Pairs of buttons that share a phone's width. */
+  .shell .as-actions,
+  .shell .stock-flag-actions,
+  .shell .hb-row .hb-vote,
+  .overlay-root.overlay-root .decision-card .decision-choices {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .shell .stock-flag-actions button,
+  .shell .hb-row .hb-vote button,
+  .overlay-root.overlay-root .decision-card .decision-choices button {
+    flex: none;
+    padding: 0 22px;
+  }
+
+  .overlay-root.overlay-root .decision-card .decision-choices {
+    justify-content: flex-end;
+  }
+
   /* A project's Commons tab: each thing is its own card. */
   .shell .assets-tab .thing-list {
     display: grid;
