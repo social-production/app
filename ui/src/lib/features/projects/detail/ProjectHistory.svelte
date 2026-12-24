@@ -42,7 +42,7 @@
 
 <HistoryTab
   proposals={proposalsAnswered(detail.proposals, heldVotes.answers)}
-  plans={plansAnswered(detail.plans?.plans ?? [], heldVotes.answers)}
+  plans={detail.plans && plansAnswered(detail.plans.plans, heldVotes.answers)}
   names={{ ...detail.names, ...detail.software.names, ...links.names }}
   {extra}
   {charter}
