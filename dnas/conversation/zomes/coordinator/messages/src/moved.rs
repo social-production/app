@@ -18,7 +18,7 @@ pub fn rejoining(_: ()) -> ExternResult<Option<SerializedBytes>> {
     let filter = ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg);
     let start = hdk::prelude::query(filter)?.pop();
     let Some(ActionData::AgentValidationPkg(start)) = start.map(|r| r.action().data.clone()) else {
-        return Err(guest("This chain has no start."));
+        return Err(guest("this chain has no start"));
     };
     let Some(proof) = start.membrane_proof else {
         return Ok(None);
@@ -47,7 +47,7 @@ fn taken_along(admission: SerializedBytes) -> ExternResult<SerializedBytes> {
         let start = acting::start_of(device)?;
         let pass = start.and_then(|s| pass_proof::joined(s.action())?.pass);
         let Some(pass) = pass else {
-            return Err(guest("The inviter's device can't be found now."));
+            return Err(guest("the inviter's device can't be found now"));
         };
         read.pass = Some(pass);
     }
@@ -64,10 +64,10 @@ fn grants(by: ActionHash) -> ExternResult<Vec<MigratedFrom>> {
     let mut next = Some(by);
     while let Some(hash) = next {
         if out.len() > GRANTS_MAX {
-            return Err(guest("Too many managers in a row."));
+            return Err(guest("too many managers in a row"));
         }
         let Some(record) = get(hash, GetOptions::default())? else {
-            return Err(guest("A manager's record can't be found now."));
+            return Err(guest("a manager's record can't be found now"));
         };
         next = cited(&record)?;
         out.push(original(&record)?);
