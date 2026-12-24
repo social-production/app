@@ -18,6 +18,7 @@ import { connection } from '#lib/stores/connection.svelte.ts';
 import { viewer } from '#lib/stores/viewer.svelte.ts';
 
 import { startActivityRail } from './activityRailLoop.ts';
+import { startAndroidBack } from './androidBack.ts';
 import { startBell } from './bellLoop.ts';
 import { settleBootSplash } from './bootSplash.ts';
 import { refuseIfDeactivated, showDeactivatedReason } from './deactivated.ts';
@@ -36,6 +37,8 @@ export function startShellLoops(): void {
     query.addEventListener('change', apply);
     return () => query.removeEventListener('change', apply);
   });
+
+  $effect(startAndroidBack);
 
   // Connect in the background on every page; public pages work signed out.
   $effect(() => {

@@ -32,6 +32,10 @@
 -keepclassmembers class org.socialproduction.app.ScreenEdges {
     @android.webkit.JavascriptInterface <methods>;
 }
+# The page takes Android's Back button through window.SpBack.
+-keepclassmembers class org.socialproduction.app.BackButton {
+    @android.webkit.JavascriptInterface <methods>;
+}
 -keep class com.sun.jna.** { *; }
 -keep class com.goterl.lazysodium.** { *; }
 -dontwarn java.awt.**
