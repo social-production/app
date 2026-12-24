@@ -16,7 +16,7 @@ import { relaySignals } from './incoming.ts';
 import { inTurn } from './priority.ts';
 import { forgetSharedReads, isRead, sharedRead } from './sharedReads.ts';
 import { traced } from './trace.ts';
-import { deviceHasAccount, signOutOnDevice } from './device.ts';
+import { accountShown, deviceHasAccount, signOutOnDevice } from './device.ts';
 import { gatewayApi, GatewayError } from './gateway.ts';
 import { guestRead, guestSeedOf } from './guest.ts';
 import { rememberAccount } from './earlySocket.ts';
@@ -120,6 +120,7 @@ export async function attachNative(beforeShow?: () => Promise<void>): Promise<Ap
     }),
   );
   await beforeShow?.();
+  await accountShown().catch((e: unknown) => console.warn('account not noted as shown:', e));
   emit({ status: 'connected', node: 'this device', agent });
   void shareServers(client).catch((e) => console.warn('bootstrap servers not shared:', e));
   return client;

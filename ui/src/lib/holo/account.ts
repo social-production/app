@@ -53,28 +53,14 @@ async function logInOnDevice(words: string[], progress: Progress): Promise<void>
   const seed = phraseToSeed(words);
   if ((await networkKnows(await keyOnDevice(seed))) === false) throw new NoAccountError();
   progress('connecting');
-  await openAnew(seed);
+  await openOnDevice(seed);
   await attachNative();
-  begun = false;
   noteLetterbox(seed);
 }
 
-/** An account was put on this device here and hasn't been shown yet: a sign-up or log-in under way,
- * or one that failed half-way. */
-let begun = false;
-
-/** Open the account of `seed` on this device. The same words carry on where a failed try stopped;
- * with other words, the half-made account of that try goes first (ADR 0182). */
-async function openAnew(seed: Uint8Array): Promise<void> {
-  const left = begun;
-  begun = true;
-  try {
-    await openOnDevice(seed);
-  } catch (error) {
-    if (!left || !String(error).includes('already has an account')) throw error;
-    await signOutOnDevice(true);
-    await openOnDevice(seed);
-  }
+/** The person the words name, where this device can work it out itself (the app). */
+export async function personOf(words: string[]): Promise<string | null> {
+  return inNativeApp() ? keyOnDevice(phraseToSeed(words)) : null;
 }
 
 /** Behind the open app: only adding a device from here needs it, and a log-in with the words
@@ -139,9 +125,8 @@ async function openWithPhrase(
     // A new account on this device's own node: no gateway, no proof-of-work (ADR 0090).
     progress('connecting');
     const seed = phraseToSeed(words);
-    await openAnew(seed);
+    await openOnDevice(seed);
     await attachNative(beforeShow);
-    begun = false;
     noteLetterbox(seed);
     return;
   }

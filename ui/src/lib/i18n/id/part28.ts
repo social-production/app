@@ -162,4 +162,6 @@ export const part28: Record<string, Entry> = {
   remove: 'menghapus',
   'linked record': 'catatan tertaut',
   'Check your connection, then try again.': 'Periksa koneksimu, lalu coba lagi.',
+  'This device already has an account. Close the app and open it again.':
+    'Perangkat ini sudah punya akun. Tutup aplikasi, lalu buka lagi.',
 };

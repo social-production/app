@@ -152,4 +152,6 @@ export const part28: Record<string, Entry> = {
   remove: '移除',
   'linked record': '关联的记录',
   'Check your connection, then try again.': '请检查网络连接，然后重试。',
+  'This device already has an account. Close the app and open it again.':
+    '此设备上已有账户。请关闭应用，然后重新打开。',
 };

@@ -164,4 +164,6 @@ export const part28: Record<string, Entry> = {
   remove: 'remover',
   'linked record': 'registro vinculado',
   'Check your connection, then try again.': 'Verifique sua conexão e tente de novo.',
+  'This device already has an account. Close the app and open it again.':
+    'Este dispositivo já tem uma conta. Feche o app e abra de novo.',
 };

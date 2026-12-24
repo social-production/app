@@ -178,4 +178,6 @@ export const part78: Record<string, Entry> = {
   remove: 'убирать',
   'linked record': 'связанная запись',
   'Check your connection, then try again.': 'Проверьте подключение и попробуйте ещё раз.',
+  'This device already has an account. Close the app and open it again.':
+    'На этом устройстве уже есть аккаунт. Закройте приложение и откройте его снова.',
 };

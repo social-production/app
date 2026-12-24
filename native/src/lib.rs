@@ -18,6 +18,7 @@ mod leaving;
 mod migrating;
 mod network;
 mod nodes;
+mod opening;
 mod pay;
 mod places;
 mod push_relay;
@@ -71,6 +72,7 @@ pub fn run() {
             leaving::sign_out,
             nodes::device_storage,
             nodes::set_device_storage,
+            opening::account_shown,
             pay::open_payment,
             places::locations,
             push_relay::apply_push_relay,

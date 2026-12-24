@@ -22,10 +22,21 @@ export function explain(error: unknown): string {
   // A read that found nobody to answer it: Holochain's own words mean nothing to a person.
   if (!guest && !invalid && /Failed to get (Record|Action|Entry)/.test(text))
     return t('Check your connection, then reload the page.');
-  // Every device it asked was closed or out of reach (ADR 0182).
+  // Every device it asked was closed or out of reach (ADR 0187).
   if (!guest && !invalid && /iroh connect|response timeout|Request timed out/.test(text))
     return t('Check your connection, then try again.');
-  return guest ? said(guest) : invalid ? `${t('Not allowed')}: ${said(invalid)}` : said(text);
+  // This page thought the device had no account, but it has one in use (native/src/account.rs).
+  if (text.includes('This device already has an account'))
+    return t('This device already has an account. Close the app and open it again.');
+  const words = guest ?? invalid ?? text;
+  if (ENGINE.test(words)) {
+    console.warn('shown as a plain sentence:', text);
+    return t("That didn't go through. Try again.");
+  }
+  return invalid && !guest ? `${t('Not allowed')}: ${said(invalid)}` : said(words);
 }
+
+/** How Holochain's own messages read (`RibosomeError(WasmError { … })`): never for a person. */
+const ENGINE = /[a-z]Error\b|Wasm|\w::\w|K2|iroh|[Cc]onductor|[Ss]ource chain|database is locked/;
 
 export const DEACTIVATED = t('This account was deactivated, so it can no longer sign in.');

@@ -2,6 +2,7 @@
  *  passkeys are an optional shortcut on devices that can store them. */
 import {
   callZome,
+  personOf,
   signInWithPhrase as logIn,
   signUp,
   stringToHash,
@@ -37,7 +38,8 @@ export async function createAccount(
   words: string[],
   progress: (step: AccountStep) => void,
 ): Promise<void> {
-  keepName(name);
+  const person = await personOf(words);
+  if (person) keepName({ person, name });
   await signUp(words, progress, async () => {
     await firstProfile(name);
     keepName(null);
@@ -54,27 +56,36 @@ export function signInWithPhrase(
 
 const SIGNING_UP = 'sp.signing-up';
 
-/** The name of a sign-up under way, so one that was cut off still gets it (ADR 0182). */
-function keepName(name: string | null): void {
+interface UnderWay {
+  person: string;
+  name: string;
+}
+
+/** The name of a sign-up under way in the app, so one that was cut off still gets it (ADR 0187). */
+function keepName(underWay: UnderWay | null): void {
   try {
-    if (name === null) localStorage.removeItem(SIGNING_UP);
-    else localStorage.setItem(SIGNING_UP, name);
+    if (underWay) localStorage.setItem(SIGNING_UP, JSON.stringify(underWay));
+    else localStorage.removeItem(SIGNING_UP);
   } catch {
     // private mode: nothing kept
   }
 }
 
-/** The account opened, but the app was closed or the network went before its name was written:
- * write it now. Does nothing for an account that has a name. */
-export async function finishSignUp(): Promise<void> {
-  let name: string | null = null;
+function keptName(): UnderWay | null {
   try {
-    name = localStorage.getItem(SIGNING_UP);
+    return JSON.parse(localStorage.getItem(SIGNING_UP) ?? 'null') as UnderWay | null;
   } catch {
-    return;
+    return null;
   }
-  if (!name) return;
-  if (!(await getProfileOnly(await myAgent()))) await firstProfile(name);
+}
+
+/** The account opened, but the app was closed or the network went before its name was written:
+ * write it now. Does nothing for another person, or for an account that has a name. */
+export async function finishSignUp(): Promise<void> {
+  const underWay = keptName();
+  if (!underWay) return;
+  const me = await myAgent();
+  if (me === underWay.person && !(await getProfileOnly(me))) await firstProfile(underWay.name);
   keepName(null);
 }
 
