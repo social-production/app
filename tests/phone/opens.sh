@@ -7,6 +7,8 @@ app=org.socialproduction.app
 mkdir -p "$out"
 adb shell getprop ro.product.cpu.abilist
 adb install -r "$apk" || exit 1
+# The virtual phone's own apps can be too slow and put a box over ours.
+adb shell settings put global hide_error_dialogs 1
 adb logcat -c
 adb shell am start -W -n "$app/.MainActivity"
 first=
@@ -26,4 +28,5 @@ if [ "$alive" = 0 ]; then
   exit 1
 fi
 echo "Still open after $seconds seconds."
-grep -E "RustStdoutStderr|panicked|native_lib| E .*(tauri|holochain)" "$out/logcat.txt" | head -60
+grep -E "RustStdoutStderr|panicked|native_lib" "$out/logcat.txt" | grep -v s_gl | tail -40
+exit 0
