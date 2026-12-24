@@ -1,10 +1,13 @@
 //! Reading proposals, votes, outcomes and values off the DHT, plus the caller's own fresh writes.
 
+use std::cell::Cell;
 use std::collections::BTreeMap;
 
 use acting::query;
 use hdk::prelude::*;
-use project_integrity::{Challenge, LinkTypes, Outcome, Proposal, Rating, UnitEntryTypes, Vote};
+use project_integrity::{
+    Challenge, LinkTypes, Outcome, Proposal, ProposalKind, Rating, UnitEntryTypes, Vote,
+};
 
 /// Whether the `Members` link at `membership` belongs to the current space (a person's own
 /// records span every space they are in, ADR 0065).
@@ -77,6 +80,52 @@ fn all_found<T: TryFrom<SerializedBytes, Error = SerializedBytesError>>(
         .zip(records)
         .filter_map(|(hash, record)| read(hash, &record?).transpose())
         .collect()
+}
+
+thread_local! {
+    /// Set by calls that write nothing: they may read ahead.
+    static READING: Cell<bool> = const { Cell::new(false) };
+}
+
+/// Start a call that only reads: what it will need of every proposal is then asked for at once,
+/// not one proposal and one list after another (ADR 0193).
+pub fn only_reading() {
+    READING.with(|r| r.set(true));
+}
+
+/// Read `lists` hanging off each of `bases` at once, with the records in them, if this call
+/// writes nothing.
+pub fn ahead(bases: &[ActionHash], lists: &[LinkTypes]) -> ExternResult<()> {
+    if !READING.with(Cell::get) {
+        return Ok(());
+    }
+    let mut queries = Vec::with_capacity(bases.len() * lists.len());
+    for base in bases {
+        for list in lists {
+            queries.push(LinkQuery::try_new(base.clone(), *list)?);
+        }
+    }
+    migrate_origin::look_ahead(queries, true)
+}
+
+/// Read ahead what the views and counts of `proposals` are made of.
+pub fn ahead_of(proposals: &[Found<Proposal>]) -> ExternResult<()> {
+    let hashes = |plans: bool| -> Vec<ActionHash> {
+        proposals
+            .iter()
+            .filter(|p| !plans || matches!(p.entry.kind, ProposalKind::Plan(_)))
+            .map(|p| p.hash.clone())
+            .collect()
+    };
+    ahead(
+        &hashes(false),
+        &[
+            LinkTypes::ProposalToVotes,
+            LinkTypes::ProposalToOutcomes,
+            LinkTypes::ProposalToChallenges,
+        ],
+    )?;
+    ahead(&hashes(true), &[LinkTypes::ProposalToRatings])
 }
 
 /// Every proposal, oldest first.

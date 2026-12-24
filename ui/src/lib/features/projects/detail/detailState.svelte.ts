@@ -22,7 +22,7 @@ import { addValue, rateValue } from '#lib/services/values.ts';
 import { pageFirst } from '#lib/services/priority.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
-import { readDetail } from './detailReads.ts';
+import { readDetail, whoIsOn } from './detailReads.ts';
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
 import { tellDecisions } from './outcomeNotices.ts';
 import { keepPageCopy, showPageCopy } from './pageCopy.ts';
@@ -61,7 +61,7 @@ export class DetailState {
     const p = this.project;
     // Organizer-controlled events take changes from organizers only (ADR 0061).
     const organized = p?.governance === 'organizer_controlled';
-    return !!p?.amMember && (!organized || p.amOrganizer);
+    return this.whole && !!p?.amMember && (!organized || p.amOrganizer);
   }
 
   /** Join at once; leaving always waits for the confirm dialog (owner, 2026-11-18: one tap
@@ -121,7 +121,17 @@ export class DetailState {
   /** Back in the app: read it again quietly; a failure leaves the page as it is. */
   check = (): void => void this.fetch().catch(() => undefined);
 
-  private read = () => readDetail(this.id, (fund) => (this.fund = fund));
+  private read = () => readDetail(this.id, this.showFirst, (fund) => (this.fund = fund));
+
+  /** A page this device never read before: its project shows while the rest is on its way. */
+  private showFirst = (project: Project): void => {
+    if (this.project) return;
+    this.project = project;
+    void this.loadNames([project.creator, ...project.members]);
+  };
+
+  /** The votes and plans are here too, not only the project itself. */
+  readonly whole = $derived(!!this.plans);
 
   private async fetch(): Promise<void> {
     let [project, proposals, plans, values] = await pageFirst(this.id, () => this.read());
@@ -147,31 +157,21 @@ export class DetailState {
     this.error = undefined;
     tellDecisions(this, settled, settled.length > 0);
     if (isSoftwareProject(project.charter)) void this.software.load();
-    const named = this.loadNames([
-      ...project.members,
-      project.creator,
-      ...proposals.map((p) => p.author),
-      ...plans.plans.map((p) => p.author),
-      ...values.map((v) => v.author),
-      ...project.updates.map((u) => u.author),
-    ]);
+    const named = this.loadNames(whoIsOn(project, proposals, plans, values));
     this.members = await whoTheyAre(project.members, this.members);
     await named;
     keepPageCopy(this);
   }
 
   private async loadViewer(): Promise<void> {
-    try {
-      this.viewerVotes = (await getPerson(await myAgent())).standing.level !== 'Paused';
-    } catch {
-      // Unknown standing shows no note.
-    }
+    // Unknown standing shows no note.
+    const me = await myAgent()
+      .then(getPerson)
+      .catch(() => null);
+    if (me) this.viewerVotes = me.standing.level !== 'Paused';
   }
 
-  private loadNames = (agents: string[]): Promise<void> =>
-    namesAsTheyCome(agents, (agent, name) => {
-      if (this.names[agent] !== name) this.names[agent] = name;
-    });
+  private loadNames = (who: string[]) => namesAsTheyCome(who, (a, name) => (this.names[a] = name));
 
   async toggleJoin(): Promise<void> {
     if (!this.project || !requireViewer('Sign in to join this project.')) return;

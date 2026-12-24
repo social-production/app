@@ -139,10 +139,10 @@ fn listed(keep: impl Fn(&ProposalKind) -> bool) -> ExternResult<Vec<ProposalView
     // One for the whole list: each proposal used to ask about the same voters again.
     let mut standing = Standing::default();
     let mut out = Vec::new();
-    for p in reads::proposals()? {
-        if !keep(&p.entry.kind) {
-            continue;
-        }
+    let mut kept = reads::proposals()?;
+    kept.retain(|p| keep(&p.entry.kind));
+    reads::ahead_of(&kept)?;
+    for p in kept {
         let t = tally_view(&p, &me, &roll, &mut standing)?;
         out.push(ProposalView {
             id: p.hash,

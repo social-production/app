@@ -236,7 +236,9 @@
             <LinksTab {detail} highlight={linkRequest} />
           </TabPanel>
         {/if}
-        {#if tab === 'history'}
+        {#if tab === 'history' && !detail.whole}
+          <LoadingLine />
+        {:else if tab === 'history'}
           <div class="tab-panel">
             <ProjectHistory
               {detail}
