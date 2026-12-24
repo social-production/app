@@ -863,7 +863,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Go home |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
 | Go to Settings › Account. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
 | Go to a month |  | ar bn es fr hi id pt ru zh | components/calendar/MonthPicker.svelte |
-| Go to where it’s kept |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte |
 | Goes to |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Gone |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Gone off |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockRow.svelte |
@@ -3098,7 +3097,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | for me |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | for you |  | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
 | for {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
-| for {space} | `{space}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
+| for {space} | `{space}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte |
 | founder |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
 | from {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/stock.ts, features/invites/InvitesPage.svelte, features/projects/distribution/StockCard.svelte |
 | future |  | ar bn es fr hi id pt ru zh | components/governance/PhaseStepper.svelte |
@@ -3262,9 +3261,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} chat can’t be read right now, so it won’t be in the copy. / {n} chats can’t be read right now, so they won’t be in the copy. | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} comment / {n} comments | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/cards/PostPhotos.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/discussions/DiscussionActions.svelte |
 | {n} community / {n} communities | `{n}` | ar bn es fr hi id pt ru zh | domain/scopes.ts |
-| {n} d | `{n}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte |
 | {n} day / {n} days | `{n}` | ar bn es fr hi id pt ru zh | domain/board.ts |
-| {n} days late | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
+| {n} days late | `{n}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
 | {n} each | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | {n} file / {n} files | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} followers | `{n}` | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
