@@ -73,7 +73,10 @@
 
   async function position() {
     if (!portaled || !input || !list) return;
+    // Its own width first: a narrow list wraps, and only then is its height the real one.
+    if (!listStyle) listStyle = `width: ${input.getBoundingClientRect().width}px;`;
     await tick();
+    if (!input || !list) return;
     listStyle = listStyleFor(input.getBoundingClientRect(), list.getBoundingClientRect());
   }
 

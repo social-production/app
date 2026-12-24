@@ -17,9 +17,9 @@ import { devicePlace, searchPlaces } from '#lib/services/locations.ts';
 import { getMapMarkers } from '#lib/services/map.ts';
 import { readDefaultLocation, writeDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
 import type { MapFocusRequest } from '#lib/stores/mapFocus.svelte.ts';
-import { DEFAULT_CAMERA_CENTER, type MapPanelState } from './panelState.svelte.ts';
+import { DEFAULT_CAMERA_CENTER, NO_PLACE, type MapPanelState } from './panelState.svelte.ts';
 import type { MapView } from './mapView.ts';
-import { foldSessions, mapCards } from './mapCards.ts';
+import { foldSessions, mapCards, withoutDistance } from './mapCards.ts';
 
 type Coords = { lat: number; lon: number; radiusKm?: number };
 
@@ -75,11 +75,13 @@ export class MarkerLoader {
         ...(s.showCustomDates && s.dateTo ? { dateTo: s.dateTo } : {}),
         upcomingOnly: s.upcomingOnly,
       });
-      s.cards = await cards;
+      s.cards = this.nowhere() ? withoutDistance(await cards) : await cards;
       if (token !== this.token) return;
       const mine = s.whose === 'member' ? await this.belonging() : this.scopesOnly();
       const items = keepMapItems(
-        measuredFrom(found, this.home()),
+        this.nowhere()
+          ? found.map((i) => ({ ...i, distanceKm: null }))
+          : measuredFrom(found, this.home()),
         s.entityFilter,
         s.whose,
         s.cards,
@@ -142,6 +144,11 @@ export class MarkerLoader {
     const saved = readDefaultLocation(this.s.me)?.place;
     const place = saved?.latitude != null ? saved : this.s.place;
     return { lat: place.latitude, lon: place.longitude };
+  }
+
+  /** No saved place: the search's middle is only where the map opens, so nothing is "near". */
+  private nowhere(): boolean {
+    return this.s.place.providerPlaceId === NO_PLACE;
   }
 
   private persistCenter(device?: boolean): void {
@@ -229,7 +236,7 @@ export class MarkerLoader {
     await this.applyAnchor(result.place, { device: true, broadenEmpty: true });
   }
 
-  /** The saved place, else the whole world: nobody is asked where you are, not even the
+  /** The saved place, else a zoomed-out map: nobody is asked where you are, not even the
    * device, until you tap "Use my location" (ADR 0185). */
   private initialCenter(): void {
     const s = this.s;
@@ -238,7 +245,12 @@ export class MarkerLoader {
       s.place = saved.place;
       return;
     }
-    s.place = { ...emptyPlaceValue(), displayLabel: t('Worldwide'), ...DEFAULT_CAMERA_CENTER };
+    s.place = {
+      ...emptyPlaceValue(),
+      displayLabel: t('Worldwide'),
+      providerPlaceId: NO_PLACE,
+      ...DEFAULT_CAMERA_CENTER,
+    };
     s.radiusKm = GLOBAL_RADIUS_VALUE;
   }
 

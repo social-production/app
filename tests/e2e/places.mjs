@@ -46,13 +46,13 @@ assert.equal(await field.inputValue(), label.slice(0, 160).trim());
 log('picked', label);
 
 await next(); // → Overview
-await page.locator('.overview-row', { hasText: 'Location' }).getByText(label.slice(0, 40)).waitFor();
+await page.locator('.overview-row', { hasText: 'Place' }).getByText(label.slice(0, 40)).waitFor();
 await page.getByRole('button', { name: 'Publish proposal' }).click();
 await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
 
 const charter = sent.find((b) => b.includes(title) && b.includes('provider_id'));
 assert.ok(charter, 'the create call carries a place with its geocoder id');
-assert.ok(charter.includes('approximate'), 'the place is approximate, as web defaults');
+assert.ok(charter.includes('exact'), 'a public project keeps the exact spot');
 log('the project was saved with its place');
 
 // web's ProposeEditSheet: the picker opens on the saved place; picking another proposes it.

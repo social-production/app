@@ -19,7 +19,8 @@ Four things about places kept the app out of Google Play, or broke somebody's ru
 - **No guess from an internet address, anywhere.** `services/geo`'s hint, the gateway's
   `/locations/ip-hint` and Settings' "Network location" are gone. An app from before this gets a 404
   and shows the general view.
-- **Without a saved place the map opens on the whole world** and asks nobody, the device included.
+- **Without a saved place the map opens zoomed out**, with no pin and no distances, and asks nobody, the
+  device included.
   "Use my location" is one tap away.
 - **Approximate location only.** `ACCESS_FINE_LOCATION` is out of the Android manifest, nothing asks
   for high accuracy, and the iPhone app asks for reduced accuracy by default. "My location" on the pin
