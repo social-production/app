@@ -1,0 +1,13 @@
+# Automatically generated - DO NOT EDIT!
+
+"$schema" = "../../schemas/schema.json"
+
+[[permission]]
+identifier = "allow-app-request"
+description = "Enables the app_request command without any pre-configured scope."
+commands.allow = ["app_request"]
+
+[[permission]]
+identifier = "deny-app-request"
+description = "Denies the app_request command without any pre-configured scope."
+commands.deny = ["app_request"]

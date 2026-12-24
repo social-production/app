@@ -1,44 +1,60 @@
 name: phone-opens
 
-# Opens the published Android app on virtual phones: does it start and stay open?
+# While fixing the Android start-up crash: build for the virtual phone's chip and open it.
 on:
   workflow_dispatch:
   push:
     branches: [claude/android-opens]
 
+concurrency:
+  group: phone-opens
+  cancel-in-progress: true
+
+env:
+  VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
+  CARGO_PROFILE_RELEASE_DEBUG: "0"
+
 jobs:
   opens:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { api: 34, target: google_apis, file: apk }
-          - { api: 34, target: google_apis, file: aab }
-          - { api: 30, target: google_apis, file: aab }
-          - { api: 36, target: google_apis, file: aab }
+    timeout-minutes: 90
+    permissions: { actions: read, contents: read }
     steps:
       - uses: actions/checkout@v7
-      - name: The published app
+      # The same website and hApp as the published app.
+      - uses: actions/download-artifact@v4
+        with: { name: phone-bundle, run-id: 51394619554, github-token: "${{ github.token }}" }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21" }
+      - uses: dtolnay/rust-toolchain@stable
+        with: { targets: x86_64-linux-android }
+      - uses: Swatinem/rust-cache@v2
+        with: { shared-key: android, save-if: false }
+      - run: npm ci --ignore-scripts --workspaces=false
+      - run: bash scripts/phone-version.sh 1000
+      - name: Build
         run: |
-          base=https://github.com/social-production/app/releases/download/android-latest
-          curl -fsSL -o app.${{ matrix.file }} "$base/social-production-android.${{ matrix.file }}"
-          if [ "${{ matrix.file }}" = aab ]; then
-            curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
-            keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias a -keyalg RSA -validity 99 -dname CN=test
-            java -jar bundletool.jar build-apks --bundle=app.aab --output=app.apks --mode=universal \
-              --ks=k.jks --ks-pass=pass:android --ks-key-alias=a --key-pass=pass:android
-            unzip -o app.apks universal.apk && mv universal.apk app.apk
-          fi
+          export NDK_HOME="$ANDROID_NDK_LATEST_HOME"
+          bin="$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          mkdir -p "$RUNNER_TEMP/ndk-shims"
+          ln -sf "$bin/llvm-ranlib" "$RUNNER_TEMP/ndk-shims/x86_64-linux-android-ranlib"
+          export PATH="$RUNNER_TEMP/ndk-shims:$PATH"
+          npm run tauri -- android build --ci --apk --split-per-abi --target x86_64
+          apk=$(find native/gen/android/app/build/outputs/apk -name '*.apk' | head -1)
+          keytool -genkeypair -keystore k.jks -storepass android -keypass android -alias a -keyalg RSA -validity 99 -dname CN=test
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/zipalign" -f -p 4 "$apk" aligned.apk
+          "$tools/apksigner" sign --ks k.jks --ks-pass pass:android --out app.apk aligned.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: test-apk, path: app.apk, retention-days: 7 }
       - name: KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: ${{ matrix.api }}
-          target: ${{ matrix.target }}
+          api-level: 34
+          target: google_apis
           arch: x86_64
           ram-size: 4096M
           disk-size: 6000M
@@ -46,7 +62,4 @@ jobs:
           script: bash tests/phone/opens.sh app.apk out 60
       - uses: actions/upload-artifact@v4
         if: always()
-        with:
-          name: phone-${{ matrix.api }}-${{ matrix.file }}
-          path: out/
-          retention-days: 7
+        with: { name: phone-out, path: out/, retention-days: 7 }

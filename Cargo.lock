@@ -10186,17 +10186,13 @@ dependencies = [
 [[package]]
 name = "tauri-plugin-hc"
 version = "0.1.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b9a9c8cdd1e84b323f16c186e2f22b9ce8d7cb77ac34e894c0965a9d9933114"
 dependencies = [
  "app_dirs2",
  "base64 0.23.1",
  "holochain",
  "holochain-conductor-runtime",
- "jni 0.22.4",
  "lair_keystore_api",
  "log",
- "ndk-context",
  "serde",
  "serde_json",
  "sodoken",
