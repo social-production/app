@@ -211,7 +211,10 @@
   font-weight: 750;
 }
 
-.overlay-root.overlay-root .overlay-footer.overlay-footer .choice-bar.sheet-actions > .choice.voted {
+.overlay-root.overlay-root
+  .overlay-footer.overlay-footer
+  .choice-bar.sheet-actions
+  > .choice.voted {
   border-color: var(--brand);
   background: var(--brand-soft);
   color: var(--brand-strong);
