@@ -11,7 +11,6 @@ import org.socialproduction.app.push.CallNotification
 import org.socialproduction.app.push.Calls
 import org.socialproduction.app.push.PushBridge
 import org.socialproduction.app.push.PushState
-import org.socialproduction.app.push.Wakers
 
 class MainActivity : TauriActivity() {
   private val edges by lazy { ScreenEdges(this) }
@@ -22,7 +21,6 @@ class MainActivity : TauriActivity() {
     edges.start()
     keepLink(intent)
     keepCall(intent)
-    Wakers.start(applicationContext)
   }
 
   override fun onNewIntent(intent: Intent) {

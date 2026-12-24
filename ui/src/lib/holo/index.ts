@@ -103,9 +103,11 @@ export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';
 export { osNotificationsAllowed, osNotify } from './osNotify.ts';
 export {
   askPhoneNotifications,
+  leavePhonePush,
   onPhoneLink,
   phonePush,
   registerPhone,
+  resumePhonePush,
   takePhoneLink,
   usePhonePush,
   type PhonePush,

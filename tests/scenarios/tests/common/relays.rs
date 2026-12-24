@@ -32,6 +32,12 @@ pub struct RegisterAt {
     pub registration: Registration,
 }
 
+#[derive(Serialize, Debug)]
+pub struct UnregisterAt {
+    pub relay: AgentPubKey,
+    pub device: String,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone)]
 pub struct Notice {
     pub kind: String,

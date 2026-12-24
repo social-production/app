@@ -202,3 +202,22 @@ pub fn register_with(input: RegisterAt) -> ExternResult<()> {
         other => Err(guest_error(format!("the relay didn't answer: {other:?}"))),
     }
 }
+
+#[derive(Serialize, Deserialize, Debug)]
+pub struct UnregisterAt {
+    pub relay: AgentPubKey,
+    /// The device's id in the person's route.
+    pub device: String,
+}
+
+/// The other way round (ADR 0186): have one of the person's relays forget this device's token.
+/// It writes nothing here, so it also works once the account is closed.
+#[hdk_extern]
+pub fn unregister_with(input: UnregisterAt) -> ExternResult<()> {
+    let zome = zome_info()?.name;
+    let forget = "unregister_device".into();
+    match call_remote(input.relay, zome, forget, None, input.device)? {
+        ZomeCallResponse::Ok(_) => Ok(()),
+        other => Err(guest_error(format!("the relay didn't answer: {other:?}"))),
+    }
+}

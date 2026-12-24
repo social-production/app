@@ -42,7 +42,11 @@
           android:name=".push.CallReceiver"
           android:exported="false" />
 
-        <!-- Push (ADR 0150): Google's, and UnifiedPush for phones without it. -->
+        <!-- Push (ADR 0150): Google's, and UnifiedPush for phones without it. Google gives no address
+             before `Wakers` asks for one, which waits for the person's yes (ADR 0186). -->
+        <meta-data
+          android:name="firebase_messaging_auto_init_enabled"
+          android:value="false" />
         <service
           android:name=".push.FcmService"
           android:exported="false">

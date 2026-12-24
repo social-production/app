@@ -3,13 +3,11 @@ package org.socialproduction.app.push
 import android.Manifest
 import android.app.NotificationManager
 import android.content.Intent
-import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.webkit.JavascriptInterface
 import androidx.core.app.ActivityCompat
-import androidx.core.content.ContextCompat
 import org.json.JSONObject
 import org.socialproduction.app.MainActivity
 
@@ -23,6 +21,7 @@ class PushBridge(private val activity: MainActivity) {
 
     @JavascriptInterface
     fun state(): String {
+        Wakers.follow(ctx)
         val key = DeviceKey.get(ctx)
         val token = PushState.token(ctx)
         return JSONObject()
@@ -33,7 +32,7 @@ class PushBridge(private val activity: MainActivity) {
             .put("token", token?.second ?: JSONObject.NULL)
             .put("google", Wakers.googleReady)
             .put("unifiedPush", Wakers.unifiedPushAvailable(ctx))
-            .put("allowed", allowed())
+            .put("allowed", Wakers.allowed(ctx))
             .put("fullScreen", fullScreenAllowed())
             .toString()
     }
@@ -47,13 +46,17 @@ class PushBridge(private val activity: MainActivity) {
     /** Ask for the notification permission (Android 13 and later). */
     @JavascriptInterface
     fun ask() {
-        if (Build.VERSION.SDK_INT < 33 || allowed()) return
+        if (Build.VERSION.SDK_INT < 33 || Wakers.allowed(ctx)) return
         activity.runOnUiThread {
             ActivityCompat.requestPermissions(
                 activity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 7,
             )
         }
     }
+
+    /** The account leaves this phone (ADR 0186): its address goes too. */
+    @JavascriptInterface
+    fun forget() = Wakers.stop(ctx)
 
     @JavascriptInterface
     fun takeLink(): String? = PushState.takeLink(ctx)
@@ -89,9 +92,4 @@ class PushBridge(private val activity: MainActivity) {
     private fun fullScreenAllowed(): Boolean =
         Build.VERSION.SDK_INT < 34 ||
             ctx.getSystemService(NotificationManager::class.java)?.canUseFullScreenIntent() != false
-
-    private fun allowed(): Boolean =
-        Build.VERSION.SDK_INT < 33 ||
-            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) ==
-            PackageManager.PERMISSION_GRANTED
 }

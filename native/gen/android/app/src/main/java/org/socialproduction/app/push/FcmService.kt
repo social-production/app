@@ -12,7 +12,8 @@ class FcmService : FirebaseMessagingService() {
     }
 
     override fun onNewToken(token: String) {
-        if (PushState.mode(this) == "fcm") PushState.setToken(this, "android", token)
+        if (PushState.mode(this) != "fcm" || !Wakers.allowed(this)) return
+        PushState.setToken(this, "android", token)
     }
 
     override fun onMessageReceived(message: RemoteMessage) {

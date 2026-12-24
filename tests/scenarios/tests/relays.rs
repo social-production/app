@@ -13,7 +13,7 @@ mod common;
 use common::devices::{install, proof, step};
 use common::relays::{
     next, open_sealed, register, registration, relay_ready, route_seen, DeviceKey, DropSignal,
-    Notice, RegisterAt, RegisterSignal, Route, SendInput,
+    Notice, RegisterAt, RegisterSignal, Route, SendInput, UnregisterAt,
 };
 
 #[tokio::test(flavor = "multi_thread")]
@@ -38,6 +38,21 @@ async fn a_device_registers_with_a_relay_as_its_person() {
         got.relay_register.registration.map(|r| r.token),
         Some("fcm-token-for-the-test".into())
     );
+
+    // Notifications turned off, or signing out: the relay's host is told to forget the phone.
+    let leave = UnregisterAt {
+        relay: relay.agent_pubkey().clone(),
+        device: "phone-1".into(),
+    };
+    let _: () = conductors[1]
+        .call(&ann.zome("relays"), "unregister_with", leave)
+        .await;
+    let gone: RegisterSignal = next(&mut relay_hears, Duration::from_mins(1))
+        .await
+        .expect("the relay's host hears it leave");
+    assert_eq!(&gone.relay_register.person, ann.agent_pubkey());
+    assert_eq!(gone.relay_register.device, "phone-1");
+    assert!(gone.relay_register.registration.is_none());
 
     let bad: Result<(), _> = conductors[1]
         .call_fallible(

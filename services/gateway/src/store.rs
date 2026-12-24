@@ -75,7 +75,7 @@ impl Store {
     }
 
     /// Forget a person entirely (ADR 0133: a deactivated browser account past its grace
-    /// period): passkeys, device keys, push subscriptions and the person row, in one go.
+    /// period): passkeys, device keys, push subscriptions and addresses, and the person row.
     pub async fn forget_person(&self, agent: &str) -> anyhow::Result<()> {
         let mut tx = self.pool.begin().await?;
         for statement in [
@@ -86,6 +86,11 @@ impl Store {
         ] {
             sqlx::query(statement).bind(agent).execute(&mut *tx).await?;
         }
+        // The push relay's table (services/push) names people without the key's leading "u".
+        sqlx::query("delete from relay_devices where person = ?")
+            .bind(agent.strip_prefix('u').unwrap_or(agent))
+            .execute(&mut *tx)
+            .await?;
         tx.commit().await?;
         Ok(())
     }
@@ -223,7 +228,19 @@ mod tests {
             .execute(store.pool())
             .await
             .expect("push table");
-        for agent in ["gone", "stays"] {
+        // So does the push relay (ADR 0150), which names people without the key's first letter.
+        let origin = "https://example.org";
+        push::relay::Relay::open(store.pool().clone(), origin, None, None)
+            .await
+            .expect("relay");
+        for person in ["gone", "stays"] {
+            sqlx::query("insert into relay_devices values (?, 'phone', 'android', 'token', 1)")
+                .bind(person)
+                .execute(store.pool())
+                .await
+                .expect("relay row");
+        }
+        for agent in ["ugone", "ustays"] {
             store.upsert_person(agent).await.expect("person");
             store
                 .save_passkey(&format!("cred-{agent}"), agent, "{}")
@@ -240,13 +257,13 @@ mod tests {
                 .await
                 .expect("push row");
         }
-        store.forget_person("gone").await.expect("forget");
-        assert!(!store.person_exists("gone").await.expect("query"));
-        assert!(store.person_exists("stays").await.expect("query"));
-        assert!(store.passkey("cred-gone").await.expect("query").is_none());
-        assert!(store.passkey("cred-stays").await.expect("query").is_some());
+        store.forget_person("ugone").await.expect("forget");
+        assert!(!store.person_exists("ugone").await.expect("query"));
+        assert!(store.person_exists("ustays").await.expect("query"));
+        assert!(store.passkey("cred-ugone").await.expect("query").is_none());
+        assert!(store.passkey("cred-ustays").await.expect("query").is_some());
         assert!(store
-            .agent_for_signing_key("key-gone")
+            .agent_for_signing_key("key-ugone")
             .await
             .expect("q")
             .is_none());
@@ -255,6 +272,11 @@ mod tests {
             .await
             .expect("count");
         assert_eq!(pushes, 1);
+        let phones: Vec<String> = sqlx::query_scalar("select person from relay_devices")
+            .fetch_all(store.pool())
+            .await
+            .expect("phones");
+        assert_eq!(phones, ["stays"]);
         std::fs::remove_dir_all(&dir).ok();
     }
 }

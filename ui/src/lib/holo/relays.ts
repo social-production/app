@@ -7,6 +7,7 @@ import { encodeHashToBase64, HoloHashType, hashFrom32AndType } from '@holochain/
 import sodium from 'libsodium-wrappers';
 
 import { callZome, connection } from './connection.ts';
+import { forgetJoin, isJoined, markLeft, rememberJoin, startLeaving } from './relayMarks.ts';
 
 /** A relay as the directory lists it. */
 interface RelayView {
@@ -94,28 +95,61 @@ export function withDevice(route: Route | null, id: string, key: Uint8Array): Ro
   return [...others, { id, key }].slice(-MOST_DEVICES);
 }
 
-/** What was registered last, so it isn't repeated at every start. The number goes up when
- *  everyone has to register again: before 2, relays kept a device's token under the device's key
- *  and never found it for the person (ADR 0181). */
-const JOINED = 'sp_relays_joined.2';
-
 /** [`joinRelays`] once for each account and token on this device. True once a relay has it. */
 export async function joinOnce(...args: Parameters<typeof joinRelays>): Promise<boolean> {
   const [platform, token] = args;
   const { ws } = await connection();
   const mark = `${encodeHashToBase64(ws.myPubKey)}:${platform}:${token}`;
-  try {
-    if (localStorage.getItem(JOINED) === mark) return true;
-  } catch {
-    // Storage refused: register again; the relays keep the newest.
-  }
+  if (isJoined(mark)) return true;
   if ((await joinRelays(...args)) === 0) return false;
-  try {
-    localStorage.setItem(JOINED, mark);
-  } catch {
-    // As above.
-  }
+  rememberJoin(mark);
   return true;
+}
+
+/** The person's route now, read by the person's key (their devices share it, ADR 0175). */
+async function myRoute(): Promise<Route | null> {
+  const person = await callZome<Uint8Array>('directory', 'identity', 'my_agent', null);
+  return callZome<Route | null>('directory', 'relays', 'route_of', person);
+}
+
+/** Take this device back (ADR 0186): its line in the person's route goes, and every relay that
+ *  may have its token forgets it. False while some relay hasn't answered; call again then. */
+export async function leaveRelays(device?: string): Promise<boolean> {
+  if (!startLeaving()) return true;
+  const id = device ?? (await stored())?.id;
+  if (!id) return forgetJoin();
+  const [route, all] = await Promise.all([
+    myRoute(),
+    callZome<RelayView[]>('directory', 'relays', 'list_relays', null),
+  ]);
+  const relays = relaysToLeave(route?.relays ?? [], pickRelays(all));
+  if (route?.devices.some((d) => d.id === id)) {
+    const devices = route.devices.filter((d) => d.id !== id);
+    // An account that was just closed can't write any more; the relays still forget the token.
+    await callZome('directory', 'relays', 'set_route', { relays: route.relays, devices }).catch(
+      () => undefined,
+    );
+  }
+  const left = await Promise.all(
+    relays.map((relay) =>
+      callZome('directory', 'relays', 'unregister_with', { relay, device: id }).then(
+        () => true,
+        () => false,
+      ),
+    ),
+  );
+  if (!left.every(Boolean)) return false;
+  markLeft();
+  return true;
+}
+
+/** The relays that may hold a device's token: those in the route, and today's pick. */
+export function relaysToLeave(listed: Uint8Array[], picked: Uint8Array[]): Uint8Array[] {
+  const seen = new Set<string>();
+  return [...listed, ...picked].filter((agent) => {
+    const key = encodeHashToBase64(agent);
+    return !seen.has(key) && seen.add(key);
+  });
 }
 
 /** List the relays and this device in the person's route and register `token` (a Web Push
@@ -130,10 +164,9 @@ export async function joinRelays(
     await callZome<RelayView[]>('directory', 'relays', 'list_relays', null),
   );
   if (relays.length === 0) return 0;
-  // The route is the person's, for all their devices (ADR 0175). Reading it by this device's own
-  // key found nothing, so each device that joined replaced the others.
-  const person = await callZome<Uint8Array>('directory', 'identity', 'my_agent', null);
-  const current = await callZome<Route | null>('directory', 'relays', 'route_of', person);
+  // Reading the route by this device's own key found nothing, so each device that joined
+  // replaced the others.
+  const current = await myRoute();
   const devices = withDevice(current, key.id, hashFrom32AndType(key.publicKey, HoloHashType.Agent));
   await callZome('directory', 'relays', 'set_route', { relays, devices });
   const registration = { device: key.id, platform, token };
