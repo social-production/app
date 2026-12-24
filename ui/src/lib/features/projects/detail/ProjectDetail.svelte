@@ -171,13 +171,14 @@
 
 <div class="project-detail">
   <section class="page" class:page-chat={chatFull}>
-    {#if detail.error && !detail.project}
-      <section class="hero-card"><p class="tab-loading">{detail.error}</p></section>
-    {:else if moderation.value.state === 'removed'}
-      <!-- web answers "not found" once a report removes it; the app says why. -->
+    {#if moderation.value.state === 'removed'}
+      <!-- web answers "not found" once a report removes it; the app says why. It comes first:
+           once the seed erases what a moderator removed, the page's own reads fail. -->
       <section class="hero-card">
         <RemovedNote moderation={moderation.value} />
       </section>
+    {:else if detail.error && !detail.project}
+      <section class="hero-card"><p class="tab-loading">{detail.error}</p></section>
     {:else if !detail.project?.charter}
       <LoadingLine /><SkeletonDetail />
     {:else}

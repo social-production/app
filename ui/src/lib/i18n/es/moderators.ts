@@ -108,4 +108,7 @@ export const moderators: Record<string, Entry> = {
     one: 'Denunciado por {n} persona',
     other: 'Denunciado por {n} personas',
   },
+  'Moderators already answered this report.': 'Moderación ya respondió a esta denuncia.',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'Ya lo retiraste y se restauró, así que ahora decide otra persona de moderación.',
 };

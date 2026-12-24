@@ -111,4 +111,7 @@ export const moderators: Record<string, Entry> = {
     many: 'أبلغ عنه {n} شخصًا',
     other: 'أبلغ عنه {n} شخص',
   },
+  'Moderators already answered this report.': 'أجاب المشرفون عن هذا البلاغ من قبل.',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'سبق أن أزلت هذا ثم أُعيد، لذلك يقرر الآن مشرف آخر.',
 };

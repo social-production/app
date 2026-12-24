@@ -110,7 +110,7 @@ pub(crate) fn status_of(
 pub fn submit(input: &ReportInput) -> ExternResult<ModerationView> {
     check_report(&input.reason, &input.description).map_err(|r| guest(&r))?;
     let space = anchor()?;
-    let author = migrate_origin::action(must_get_action(space.clone())?.action()).author;
+    let author = acting::writer_of(&space)?.0;
     if author == acting::me()? {
         return Err(guest("You can't report yourself"));
     }

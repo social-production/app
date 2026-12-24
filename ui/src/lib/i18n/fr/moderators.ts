@@ -107,4 +107,8 @@ export const moderators: Record<string, Entry> = {
     'Ce n’est pas encore arrivé ici. Réessayez dans un instant.',
   'This report is too long to send.': 'Ce signalement est trop long pour être envoyé.',
   'Reported by {n} people': { one: 'Signalé par {n} personne', other: 'Signalé par {n} personnes' },
+  'Moderators already answered this report.':
+    'Les modérateur·rices ont déjà répondu à ce signalement.',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'Vous l’aviez déjà retiré et il a été remis : un·e autre modérateur·rice décide maintenant.',
 };

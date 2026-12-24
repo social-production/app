@@ -107,4 +107,7 @@ export const moderators: Record<string, Entry> = {
     one: '{n} व्यक्ति ने रिपोर्ट किया',
     other: '{n} लोगों ने रिपोर्ट किया',
   },
+  'Moderators already answered this report.': 'मॉडरेटर इस रिपोर्ट का जवाब दे चुके हैं।',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'आपने इसे पहले हटाया था और यह वापस लाया गया, इसलिए अब कोई दूसरा मॉडरेटर तय करेगा।',
 };

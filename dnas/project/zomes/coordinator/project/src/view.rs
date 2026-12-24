@@ -50,9 +50,9 @@ pub struct ProjectView {
 /// What is left of a removed space: who made it and when, from the action alone, since the
 /// seed erases the charter itself.
 pub fn removed(space: &ActionHash) -> ExternResult<ProjectView> {
-    let origin = migrate_origin::action(must_get_action(space.clone())?.action());
+    let (creator, at) = acting::writer_of(space)?;
     Ok(ProjectView {
-        creator: origin.author,
+        creator,
         charter: None,
         phase: Phase::P1.id().into(),
         stage: String::new(),
@@ -66,8 +66,8 @@ pub fn removed(space: &ActionHash) -> ExternResult<ProjectView> {
         am_member: false,
         my_joined_at: None,
         my_signal: None,
-        created_at: Some(origin.time),
-        last_activity_at: Some(origin.time),
+        created_at: Some(at),
+        last_activity_at: Some(at),
         audience: "public".into(),
         governance: "collaborative".into(),
         organizers: Vec::new(),

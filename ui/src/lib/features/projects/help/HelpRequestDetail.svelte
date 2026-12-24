@@ -92,12 +92,12 @@
 
 <div class="help-request-page">
   <section class="page" class:page-chat={chatFull}>
-    {#if help.error && !help.project}
-      <section class="hero-card"><p class="tab-loading">{help.error}</p></section>
-    {:else if help.moderation.value.state === 'removed'}
+    {#if help.moderation.value.state === 'removed'}
       <section class="hero-card">
         <RemovedNote moderation={help.moderation.value} />
       </section>
+    {:else if help.error && !help.project}
+      <section class="hero-card"><p class="tab-loading">{help.error}</p></section>
     {:else if !help.project?.charter}
       <LoadingLine /><SkeletonDetail />
     {:else}

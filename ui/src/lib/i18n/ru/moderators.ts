@@ -109,4 +109,7 @@ export const moderators: Record<string, Entry> = {
     many: 'Пожаловались {n} человек',
     other: 'Пожаловались {n} человека',
   },
+  'Moderators already answered this report.': 'Модераторы уже ответили на эту жалобу.',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'Вы уже удаляли это, и это вернули, поэтому теперь решает другой модератор.',
 };

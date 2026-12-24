@@ -105,4 +105,7 @@ export const moderators: Record<string, Entry> = {
     'Ini belum sampai di sini. Coba lagi sebentar lagi.',
   'This report is too long to send.': 'Laporan ini terlalu panjang untuk dikirim.',
   'Reported by {n} people': { other: 'Dilaporkan oleh {n} orang' },
+  'Moderators already answered this report.': 'Moderator sudah menjawab laporan ini.',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'Kamu pernah menghapus ini dan sudah dikembalikan, jadi sekarang moderator lain yang memutuskan.',
 };

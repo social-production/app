@@ -75,11 +75,18 @@ pub fn take_down(input: TakeDownInput) -> ExternResult<ActionHash> {
             "Only founders and moderators people have voted for can remove this.",
         ));
     };
-    if let Some(done) = of(vec![input.item.clone()])?
-        .iter()
-        .find(|t| t.put_back.is_none())
-    {
+    // Readers would ignore these (`sp_takedown::judge`), so say why instead of doing nothing.
+    let earlier = of(vec![input.item.clone()])?;
+    if let Some(done) = earlier.iter().find(|t| t.put_back.is_none()) {
         return Ok(done.id.clone());
+    }
+    if earlier.iter().any(|t| t.report == input.report) {
+        return Err(guest_error("Moderators already answered this report."));
+    }
+    if earlier.iter().any(|t| t.by == me) {
+        return Err(guest_error(
+            "You removed this before and it was put back, so another moderator decides now.",
+        ));
     }
     let listing = match input.seed {
         Some(seed) => crate::listings::by_seed(seed)?.map(|l| l.id),

@@ -128,11 +128,10 @@ pub(crate) fn view(record: &Record, report: &Report, e: &Engagement) -> ExternRe
 
 /// A removed item's report. The item's own entry may be erased, so this needs only its action.
 pub(crate) fn bare_view(record: &Record, report: &Report) -> ExternResult<ReportView> {
-    let item = must_get_action(report.target.clone())?;
-    let origin = migrate_origin::action(item.action());
+    let (author, at) = acting::writer_of(&report.target)?;
     let e = Engagement {
-        author: origin.author,
-        created_at: origin.time.as_micros(),
+        author,
+        created_at: at.as_micros(),
         members: 0,
         commenters: 0,
         signallers: 0,

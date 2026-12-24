@@ -69,6 +69,9 @@ export async function urgentReports(): Promise<UrgentReport[]> {
     }),
   );
   const open = read.flatMap((r) => (r.status === 'fulfilled' && r.value ? [r.value] : []));
+  // Never "Nothing urgent" because a read failed.
+  const failed = read.find((r) => r.status === 'rejected');
+  if (open.length === 0 && failed) throw failed.reason;
   const names = await namesOf([...new Set(open.map((u) => u.author))]).catch(
     (): Record<string, string> => ({}),
   );

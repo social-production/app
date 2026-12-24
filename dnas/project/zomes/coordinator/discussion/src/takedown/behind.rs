@@ -80,7 +80,7 @@ fn entry_of(hash: &ActionHash) -> Option<EntryHash> {
 
 /// The author of a removed item, whose directory notes list it.
 pub fn author(item: &ActionHash) -> ExternResult<AgentPubKey> {
-    Ok(migrate_origin::action(must_get_action(item.clone())?.action()).author)
+    Ok(acting::writer_of(item)?.0)
 }
 
 #[derive(Serialize, Deserialize, Debug)]

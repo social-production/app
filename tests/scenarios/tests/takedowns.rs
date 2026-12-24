@@ -17,6 +17,7 @@ async fn one_moderator_removes_and_more_than_half_put_back() {
     // 0 and 1 are founders, so moderators; 2 reports; 3 wrote the item; 4 only volunteers.
     let net = Net::new(5, 2, "takedowns").await;
     let item = net.post(3, "test item", None).await;
+    net.settle().await;
     let answer = net.post(2, "an answer", Some(item.clone())).await;
     let _: ActionHash = net.directory(4, "volunteer_board", true).await.expect("ok");
     net.settle().await;
@@ -187,8 +188,8 @@ async fn put_back_needs_more_than_half(net: &Net, item: &ActionHash, takedown: &
 async fn a_former_moderator(net: &Net, item: &ActionHash) {
     let report = net.report(2, item, "child-abuse").await.report_id();
     net.settle().await;
-    let again = net.remove(1, &report).await.expect("written, and ignored");
-    assert_ne!(again.state, "removed", "their removal of this was undone");
+    let again = net.remove(1, &report).await.expect_err("theirs was undone");
+    assert!(again.contains("another moderator decides"), "{again}");
     let done = net.remove(0, &report).await.expect("another moderator can");
     assert_eq!(done.state, "removed");
     let later = net.post(2, "another test item", None).await;

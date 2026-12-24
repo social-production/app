@@ -104,10 +104,10 @@
 
 <div class="discussion-page">
   <section class="page">
-    {#if state.error && !state.project}
-      <p class="tab-loading">{state.error}</p>
-    {:else if state.moderation.value.state === 'removed'}
+    {#if state.moderation.value.state === 'removed'}
       <RemovedNote moderation={state.moderation.value} />
+    {:else if state.error && !state.project}
+      <p class="tab-loading">{state.error}</p>
     {:else if state.deleted}
       <p class="tab-loading space-deleted">
         {kind === 'post' ? t('This post was deleted.') : t('This thread was deleted.')}

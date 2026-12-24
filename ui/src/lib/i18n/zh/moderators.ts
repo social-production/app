@@ -101,4 +101,7 @@ export const moderators: Record<string, Entry> = {
   "This isn't here yet. Try again in a moment.": '它尚未到达这里。请稍后再试。',
   'This report is too long to send.': '此举报太长，无法发送。',
   'Reported by {n} people': { other: '{n} 人举报' },
+  'Moderators already answered this report.': '管理员已处理过此举报。',
+  'You removed this before and it was put back, so another moderator decides now.':
+    '你之前移除过它，后来被恢复，所以现在由其他管理员决定。',
 };

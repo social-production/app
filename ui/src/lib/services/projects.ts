@@ -167,7 +167,8 @@ export async function publicSeedOf(project: ProjectRef): Promise<string | null> 
 /** A listed project's title from the directory, without joining its network. */
 export async function listingTitle(id: string): Promise<string | null> {
   const found = await directory<ListingWire | null>('get_listing', stringToHash(id));
-  return found?.listing.title ?? null;
+  // A removed space's listing has no title (ADR 0184).
+  return found?.listing.title || null;
 }
 
 /** A project's cell on this node (the commons cell for a public space; a private event's

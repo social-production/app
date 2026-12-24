@@ -103,4 +103,7 @@ export const moderators: Record<string, Entry> = {
   "This isn't here yet. Try again in a moment.": 'এটি এখনও এখানে আসেনি। একটু পরে আবার চেষ্টা করুন।',
   'This report is too long to send.': 'এই রিপোর্ট পাঠানোর জন্য খুব লম্বা।',
   'Reported by {n} people': { one: '{n} জন রিপোর্ট করেছেন', other: '{n} জন রিপোর্ট করেছেন' },
+  'Moderators already answered this report.': 'মডারেটররা এই রিপোর্টের উত্তর আগেই দিয়েছেন।',
+  'You removed this before and it was put back, so another moderator decides now.':
+    'আপনি আগে এটি সরিয়েছিলেন এবং তা ফিরিয়ে আনা হয়েছে, তাই এখন অন্য একজন মডারেটর ঠিক করবেন।',
 };

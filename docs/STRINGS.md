@@ -3628,6 +3628,7 @@ Not listed, because nothing here can translate them:
 | Merge confirmation needed |  | ar bn es fr hi id pt ru zh | zome | crates/sp_software/src/lib.rs |
 | Merge needed |  | ar bn es fr hi id pt ru zh | zome | crates/sp_software/src/lib.rs |
 | Message body is required |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/lib.rs |
+| Moderators already answered this report. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/takedown/act.rs |
 | Moderators can't act in private spaces. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/discussion/src/takedown/act.rs |
 | Network software |  | ar bn es fr hi id pt ru zh | zome | crates/sp_scope/src/lib.rs |
 | No account with this phrase on this site. Check the words, or use Restore. |  | ar bn es fr hi id pt ru zh | seed node | services/gateway/src/routes/account.rs |
@@ -3852,6 +3853,7 @@ Not listed, because nothing here can translate them:
 | You can't vote on yourself. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/board.rs |
 | You can't vouch for yourself. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/standing.rs |
 | You cannot follow yourself |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/follows.rs |
+| You removed this before and it was put back, so another moderator decides now. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/takedown/act.rs |
 | You're already on the list. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/distribution.rs |
 | You're not in this chat anymore. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/people.rs |
 | You've already voted on this. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/governance/src/write.rs |

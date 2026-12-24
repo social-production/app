@@ -149,12 +149,12 @@ pub fn get(id: ActionHash) -> ExternResult<Option<ListingView>> {
 }
 
 fn stub(id: ActionHash, space: &ActionHash) -> ExternResult<ListingView> {
-    let origin = migrate_origin::action(must_get_action(id.clone())?.action());
-    let creator = AgentPubKeyB64::from(origin.author.clone());
+    let (author, created_at) = acting::writer_of(&id)?;
+    let creator = AgentPubKeyB64::from(author.clone());
     Ok(ListingView {
         id,
-        created_at: origin.time,
-        creator: origin.author,
+        created_at,
+        creator: author,
         listing: ProjectListing {
             network_seed: format!("{creator}.space.{}", ActionHashB64::from(space.clone())),
             title: String::new(),

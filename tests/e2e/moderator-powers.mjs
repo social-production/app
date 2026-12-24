@@ -50,6 +50,13 @@ async function shows(page, url, locator, what, tries = 40) {
   throw new Error(`never saw ${what}`);
 }
 
+// Moderators have opened the app before: a report is sealed to the letterbox that makes.
+const ann = await device(phone);
+await phraseSignIn(ann, one.phrase.split(' '));
+const cat = await device(phone);
+await phraseSignIn(cat, two.phrase.split(' '));
+log('the two founders, so moderators, are signed in');
+
 const poster = await device(phone);
 await signUp(poster, `Poster${stamp}`);
 await poster.goto(BASE);
@@ -85,8 +92,6 @@ await reporter.goto(`${BASE}/urgent`);
 await reporter.getByText('Nothing urgent').waitFor({ timeout: 60_000 });
 log('the reporter, not a moderator, has no urgent reports');
 
-const ann = await device(phone);
-await phraseSignIn(ann, one.phrase.split(' '));
 const urgent = ann.getByText(`Post by Poster${stamp}`);
 await shows(ann, `${BASE}/urgent`, urgent, 'the urgent report');
 await ann.getByText('Reported by 1 person').waitFor();
@@ -143,8 +148,6 @@ async function putBack(page) {
 }
 await putBack(ann);
 await ann.getByText(/1 of \d moderators want it back/).waitFor({ timeout: 60_000 });
-const cat = await device(phone);
-await phraseSignIn(cat, two.phrase.split(' '));
 await putBack(cat);
 await cat.getByText(/Moderators put it back: \d of \d agreed/).waitFor({ timeout: 60_000 });
 await shows(

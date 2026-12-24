@@ -97,6 +97,8 @@ computer sends again is taken out at the next look.
 - Someone could send false reports to wake moderators. Each is one tap to answer, and false reports are
   visible to everyone. There is no limit yet.
 - Someone who becomes a moderator later doesn't get reports from before.
+- A moderator whose account was never opened has no letterbox yet, so reports sent before they first open
+  the app can't be read. Someone who volunteered or signed up in the app always has one.
 - A removed item can be hidden from readers for a few seconds longer or shorter on different computers.
 - At a later reset, the seed must not carry removed items to the new network (ADR 0146): it no longer
   has their content, but desktops that carry records should check first.
