@@ -60,3 +60,14 @@ Push `main`, CI runs `scripts/check-all.sh`, Railway rebuilds the services, and 
   the Nix build and the seed-node Docker build. Bump both together.
 - **Breaking-change rule.** Bump `happ.yaml`'s DNA network seed only on a deliberate network reset,
   never by accident.
+
+## Who runs the network (privacy and child safety pages)
+The pages at `/privacy` and `/child-safety` show [brackets] until these are set. The repo is public, so
+set them where each build runs, never here:
+
+| On Railway (service `ui`) | GitHub secret (desktop and phone apps) | What |
+| --- | --- | --- |
+| `VITE_SP_OPERATOR` | `SP_OPERATOR` | the operator's name |
+| `VITE_SP_CONTACT` | `SP_CONTACT` | the contact address |
+| `VITE_SP_POLICY_DATE` | `SP_POLICY_DATE` | when the policy last changed |
+| `VITE_SP_SERVER_COUNTRY` | `SP_SERVER_COUNTRY` | the country the servers are in |

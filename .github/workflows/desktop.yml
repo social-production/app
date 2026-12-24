@@ -32,6 +32,11 @@ env:
   # The test network's seed node: the desktop UI still reads the feed index from a gateway
   # until SEEDLESS step 4 moves it onto the device.
   VITE_SP_GATEWAYS: https://seed-node-production.up.railway.app
+  # The privacy and child safety pages' blanks: GitHub secrets, so they never stand in the repo.
+  VITE_SP_OPERATOR: ${{ secrets.SP_OPERATOR }}
+  VITE_SP_CONTACT: ${{ secrets.SP_CONTACT }}
+  VITE_SP_POLICY_DATE: ${{ secrets.SP_POLICY_DATE }}
+  VITE_SP_SERVER_COUNTRY: ${{ secrets.SP_SERVER_COUNTRY }}
 
 jobs:
   bundle:
