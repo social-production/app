@@ -495,6 +495,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 - `PlaceModeRow.svelte`: The Physical · Online · TBD chips above a place search (LocationPicker).
 - `PlaceQuickPicks.svelte`: Suggested places under a place search (your home area, recent places; LocationPicker).
+- `PlaceSearchButton.svelte`: The magnifier at the end of a place field:
 
 #### `ui/src/lib/components/map/`
 
@@ -582,7 +583,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/settings/`
 
 - `DistanceChoice.svelte`: Owner's fix 3d (2026-11-17): preset distances you tap, and a box below them you can type any distance into (km). `value` is a radius as the Region fe…
-- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update. "Use my location" comes first, and each match shows…
+- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update; it searches on Enter or the button (ADR 0185). "Use…
 - `SettingChoice.svelte`: A setting with a few choices: a row showing the current one, and a small sheet listing them (a coloured dot beside each when it has a `swatch`). Choo…
 - `SettingPanel.svelte`: A setting that needs more than a list of choices:
 - `SettingRow.svelte`: One setting as a row (Settings as drawn, 2026-11-13):
@@ -873,7 +874,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
-- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), and the device-location opt-in. Kept on this device (ADR 0081).
 - `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
@@ -1045,6 +1046,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
 - `pinonmap.css`: "Place it on the map" (owner, 2026-12-15):
+- `placesearch.css`: The search button at the end of a place field (ADR 0185):
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).

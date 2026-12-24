@@ -35,6 +35,7 @@ await tagTestChannel(page);
 await next(); // → Location
 await page.getByRole('radio', { name: 'In person' }).check();
 await page.getByRole('textbox', { name: 'Place' }).fill('Fitzroy Melbourne');
+await page.getByRole('textbox', { name: 'Place' }).press('Enter');
 const suggestion = page.locator('.location-picker .suggestions button').first();
 await suggestion.waitFor({ timeout: 30_000 });
 await suggestion.click();

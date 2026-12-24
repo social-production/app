@@ -30,7 +30,13 @@ await next(); // → Location
 await page.getByRole('radio', { name: 'In person' }).check();
 
 const field = page.getByRole('textbox', { name: 'Place' });
-await field.fill('Fitzroy Melbourne');
+// Typing looks nothing up; the magnifier does, once (ADR 0185).
+const lookups = [];
+page.on('request', (r) => r.url().includes('/locations/') && lookups.push(r.url()));
+await field.pressSequentially('Fitzroy Melbourne', { delay: 40 });
+await page.waitForTimeout(1500);
+assert.deepEqual(lookups, [], 'typing alone asks nobody');
+await page.locator('.location-picker').getByRole('button', { name: 'Search', exact: true }).click();
 const suggestion = page.locator('.location-picker .suggestions button').first();
 await suggestion.waitFor({ timeout: 30_000 });
 await page.screenshot({ path: `${out}/places-suggestions.png` });
@@ -55,7 +61,9 @@ const sheet = page.locator('.edit-sheet');
 const editField = sheet.getByRole('textbox', { name: 'Place' });
 assert.equal(await editField.inputValue(), label.slice(0, 160).trim());
 const before = sent.length;
+assert.equal(lookups.length, 1, 'one search, one request');
 await editField.fill('Carlton Melbourne');
+await editField.press('Enter');
 const portaled = page.locator('.location-portal .suggestions button').first();
 await portaled.waitFor({ timeout: 30_000 });
 await page.screenshot({ path: `${out}/places-edit.png` });
