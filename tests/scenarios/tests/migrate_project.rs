@@ -42,6 +42,33 @@ fn charter() -> Charter {
     }
 }
 
+/// Each person's project cell in an app with that directory and project.
+async fn install(
+    conductors: &mut SweetConductorBatch,
+    app: &str,
+    agents: &[AgentPubKey],
+    directory: &DnaFile,
+    project: &DnaFile,
+) -> Vec<SweetCell> {
+    let roles = [
+        ("directory".to_string(), directory.clone()),
+        ("project".to_string(), project.clone()),
+    ];
+    let mut out = Vec::new();
+    for (i, agent) in agents.iter().enumerate() {
+        let cells = conductors[i]
+            .setup_app_for_agent(app, agent.clone(), &roles)
+            .await
+            .expect("app")
+            .into_cells();
+        let theirs = cells
+            .into_iter()
+            .find(|c| c.cell_id().dna_hash() == project.dna_hash());
+        out.push(theirs.expect("a project cell"));
+    }
+    out
+}
+
 async fn vote(
     conductors: &SweetConductorBatch,
     i: usize,
@@ -107,19 +134,11 @@ async fn a_moved_project_opens_for_its_members() {
     let ann_b64 = AgentPubKeyB64::from(agents[0].clone());
     let old = common::dna_with("project", format!("{ann_b64}.tools")).await;
     let new = common::dna_with("project", format!("{ann_b64}.tools.after")).await;
-    let (mut before, mut after) = (Vec::new(), Vec::new());
-    for (i, agent) in agents.iter().enumerate() {
-        let app = conductors[i]
-            .setup_app_for_agent("old", agent.clone(), std::slice::from_ref(&old))
-            .await
-            .expect("old app");
-        before.push(app.into_cells().remove(0));
-        let app = conductors[i]
-            .setup_app_for_agent("new", agent.clone(), std::slice::from_ref(&new))
-            .await
-            .expect("new app");
-        after.push(app.into_cells().remove(0));
-    }
+    // Voting asks the directory whose votes count.
+    let people = common::directory_with_founders(&agents).await;
+    let moved_people = common::directory_with_founders_on(&agents, Some("after")).await;
+    let before = install(&mut conductors, "old", &agents, &people, &old).await;
+    let after = install(&mut conductors, "new", &agents, &moved_people, &new).await;
     conductors.exchange_peer_info().await;
 
     let _: ActionHash = conductors[0]
