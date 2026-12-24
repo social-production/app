@@ -52,6 +52,7 @@ await composer.getByRole('radio', { name: /^Spam/ }).check();
 await composer.getByLabel("What's wrong?").fill('Adverts for pills.');
 if (shots) await ann.screenshot({ path: `${shots}/report-composer.png` });
 await composer.getByRole('button', { name: 'Send report' }).click();
+await composer.getByRole('heading', { name: 'Report sent' }).waitFor({ timeout: 60_000 });
 await composer.locator('.sheet-corner').click();
 await ann
   .locator('.discussion-page .report-trigger .status-token', {
