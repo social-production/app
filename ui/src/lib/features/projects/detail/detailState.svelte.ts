@@ -14,7 +14,7 @@ import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
 import { explain } from '#lib/services/errors.ts';
 import { castVote, challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
-import { namesAsTheyCome, whoTheyAre } from '#lib/services/names.ts';
+import { namesAsTheyCome, soFar, whoTheyAre } from '#lib/services/names.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
 import { ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
 import { joinProject, setSignal } from '#lib/services/projects.ts';
@@ -158,6 +158,9 @@ export class DetailState {
     tellDecisions(this, settled, settled.length > 0);
     if (isSoftwareProject(project.charter)) void this.software.load();
     const named = this.loadNames(whoIsOn(project, proposals, plans, values));
+    // Everyone is listed and the page is kept at once; one name can take a few seconds.
+    this.members = soFar(project.members, this.members);
+    keepPageCopy(this);
     this.members = await whoTheyAre(project.members, this.members);
     await named;
     keepPageCopy(this);

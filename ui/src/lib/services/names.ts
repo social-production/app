@@ -28,10 +28,15 @@ export async function namesAsTheyCome(
   await Promise.all([...new Set(agents)].map((a) => read(a).catch(() => void again(a))));
 }
 
-/** Everyone in a list; someone who can't be read now is as they were in `before`. */
-export function whoTheyAre(agents: string[], before: Person[]): Promise<Person[]> {
+/** Everyone in a list, as they were in `before`, or not read yet. */
+export function soFar(agents: string[], before: Person[]): Person[] {
   const known = new Map(before.map((p) => [p.agent, p]));
+  return agents.map((agent) => known.get(agent) ?? unread(agent));
+}
+
+/** Everyone in a list, read now; someone who can't be is as they were in `before`. */
+export function whoTheyAre(agents: string[], before: Person[]): Promise<Person[]> {
   return Promise.all(
-    agents.map((agent) => getPerson(agent).catch(() => known.get(agent) ?? unread(agent))),
+    soFar(agents, before).map((known) => getPerson(known.agent).catch(() => known)),
   );
 }
