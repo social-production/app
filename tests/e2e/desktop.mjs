@@ -23,7 +23,7 @@ await advance(ann); // an open vote, so Bob's History has No and Yes
 const project = url.split('?')[0];
 const history = `${project}?tab=history`;
 await bob.goto(history);
-await until(bob, () => bob.locator('.history-card.open .choice.yes'), 'the open vote in History');
+await until(bob, () => bob.locator('.history-card.open .say-yes'), 'the open vote in History');
 log('a project with an open vote');
 
 const setRail = async (page, open) => {
@@ -62,7 +62,7 @@ for (const [name, address] of pages) {
   await bob.goto(address);
   await bob.locator('.shell[data-signed-in="true"]').waitFor({ timeout: 60_000 });
   if (address.startsWith(project)) await bob.locator('.project-detail').waitFor({ timeout: 60_000 });
-  if (name === 'history') await bob.locator('.choice.yes').first().waitFor({ timeout: 60_000 });
+  if (name === 'history') await bob.locator('.say-yes').first().waitFor({ timeout: 60_000 });
   else await bob.waitForTimeout(1500);
   for (const width of [1280, 1440, 1920])
     for (const open of [true, false]) {
