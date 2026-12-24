@@ -17,6 +17,11 @@ ADR 0187 lets every waiting message fail with the dial it waited for, which made
 fail all of them. It isn't the cause: with that taken out, 49-50 of 50 messages sent right after the start
 still failed on a fast link, each after an early dial of its own.
 
+**Lost questions.** The test for this (`cold_start`) found another cause. A Holochain node answers 4 questions
+at a time and drops the rest without a word, so the asker waits 3 s to ask again. And a dial made the
+moment the address is known came before this device had signed its new card, so it introduced nobody
+and the peer ignored it until it next asked the bootstrap server.
+
 **Names.** The page showed as soon as the project was read, and wrote "Unnamed" for a name it didn't
 have *yet*. The names did come, 5-6 s later: `get_people` made about five trips to the network for
 each person, one after another.
@@ -31,6 +36,9 @@ its votes, then outcomes, then challenges.
 - **Wait for our own address, then dial** (`kitsune2_transport_iroh`, `own_address`): 10 s at most, all
   messages side by side. Without an address they fail with "not tried", and the peer isn't marked
   unresponsive: it did nothing wrong. A dial that fails is still shared (ADR 0187).
+- **Questions wait their turn** (`holochain_p2p`, `answer_in_turn`): still 4 at a time, with up to 512 in line for
+  3 s, after which the asker asks again anyway.
+- **An introduction waits for this device's own card** (`with_own`), 1 s at most.
 - **A read that reached nobody is asked again** after 0.4, 1.2 and 3 s (`holo/askAgain.ts`), in the one place
   all calls pass. Never a write, and not after 12 s. A picture that wasn't found is no longer remembered as missing.
 - **"Unnamed" means it.** Names show as they come (`services/names.ts`), "…" stands in until then, and an
@@ -57,9 +65,28 @@ turns, on a 4-core computer:
 
 Without the pause, one run each: signed in after 25.8 and 6.1 s, text after 20.9 and 5.8 s.
 
+These were taken before the two changes to questions and introductions. With those too, on another
+start of the seed, seven more runs: signed in after 1.2-5.0 s, text after 2.1-3.5 s in six and 13.8 s in one,
+names about 1-2 s later, never "Unnamed". The slow one opened the project 5 s after signing up and asked
+its questions twice or more: most likely the wait ADR 0187 left (below).
+
+Reads right after a start: 5 log lines about failed dials in each of 5 starts before, none in 5 starts after.
+
+| Scenario, zomes compiled beforehand (one run each) | Without the last two | With them |
+|---|---|---|
+| `cold_start`: 40 reads right after a start | 26.9 s | 3.3 s, none failed |
+| `first_contact`: until the seed answers, per network | 0, 10 and 2 s | 1, 1 and 1 s |
+| `closed_devices`: writing the name beside 2 closed devices | not run | 0.2-1.7 s |
+
 ## Consequences
 - The first start after an install or an update uses the processor for a while (20 zomes, 42 s here).
   How that feels on a phone wasn't measured. Peak memory was no higher (2.2 against 2.4 GB here, one run each).
 - iPhones interpret zomes, so there is nothing to compile there.
 - The first opening may show the plan count and a fund a moment after the text.
 - Someone who really has no name shows as "…" for about 4 s first, once per start.
+- A network that announced itself after the connection was made is still only known once the seed next asks
+  the bootstrap server (10 s, ADR 0178). Someone who opens a project within seconds of signing up can
+  wait for that. Introducing a device again on an open connection would end it, but apps
+  installed today would close the connection on such a message.
+- The seed and other people's apps drop questions until they are updated too.
+- `first_contact` and `closed_devices` now compile the zomes before the clock starts.
