@@ -30,7 +30,7 @@
   };
 </script>
 
-<OverlaySheet {open} title={t('Report {name}', { name })} elevated {onClose}>
+<OverlaySheet {open} title={t('Report {name}', { name })} rootClass="setting-sheet" {onClose}>
   <p class="setting-hint">{t('What is it about?')}</p>
   <div class="report-person">
     <button type="button" onclick={then(onPosts)}>

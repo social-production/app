@@ -81,3 +81,8 @@
   font-size: 14px;
   overflow-wrap: anywhere;
 }
+
+.legal-page .page-header.page-header {
+  margin-bottom: 14px;
+  padding-inline: 0;
+}

@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-import { BASE, browser, device, errors, keyOf, log, phraseSignIn, signUp, tagTestChannel } from './lib.mjs';
+import { BASE, browser, device, errors, log, phraseSignIn, signUp, tagTestChannel } from './lib.mjs';
 
 const [one] = JSON.parse(readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url)));
 const out = process.argv[3] ?? 'screens';
@@ -44,7 +44,8 @@ log('the three texts open signed out');
 
 const name = `leaver${stamp}`;
 await signUp(ann, name);
-const key = await keyOf(ann);
+await ann.goto(`${BASE}/settings`);
+const key = (await ann.locator('#settings-account .key').first().innerText({ timeout: 60_000 })).trim();
 await ann.goto(BASE);
 await ann.getByRole('button', { name: 'Create', exact: true }).click();
 await ann.getByRole('menuitem', { name: /Thread/ }).click();

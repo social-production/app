@@ -53,3 +53,13 @@ them for good." Lair keeps the key itself (it never deletes), unusable with noth
   bot marks and member-voted reports are what handle that.
 - Folding content away is done by each reader's app, so a blocked person's content still reaches
   everyone else as before.
+
+## Addition (owner, 24 Dec 2026)
+- Joining, and the first log-in on a device, also asks for a tick at "I am 18 or older". It stays on
+  the device, like the agreement.
+- The agreement names what is never allowed: sexual content involving children, scams, and anything
+  else that is against the law.
+- Leaving empties the profile and takes down the person's own posts first (ADR 0088).
+- A person can be reported from their profile. No record can hold a report about a person yet, so the
+  sheet leads to what works: reporting the post, blocking, the bot mark, or the contact address.
+  **Needs a reset:** a report entry about a person, for members to vote on.
