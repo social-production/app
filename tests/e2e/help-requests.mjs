@@ -130,12 +130,12 @@ log('the helper left the role');
 await ann.goto(url);
 await ann.getByRole('button', { name: 'Share request' }).click();
 await ann.getByRole('button', { name: 'Copy link' }).waitFor();
-const search = ann.locator('#share-people-search');
+const search = ann.getByLabel('Search people');
 // The directory may take a moment to list someone who just signed up.
 for (let i = 0; ; i++) {
   await search.fill('');
   await search.fill(`Helper${stamp}`);
-  const row = ann.locator('.contact-row', { hasText: `Helper${stamp}` }).first();
+  const row = ann.locator('.share-face', { hasText: `Helper${stamp}` }).first();
   if (await row.waitFor({ timeout: 5_000 }).then(() => true, () => false)) {
     await row.click();
     break;
