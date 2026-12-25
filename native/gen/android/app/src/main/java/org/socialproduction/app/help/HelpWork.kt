@@ -6,23 +6,28 @@ import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
+import android.os.SystemClock
 import android.util.Log
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /**
  * The helping itself (ADR 0183): one thread, for as long as Android gives this process a job. A job
- * may be ended after 10 minutes, so as one starts, the other is asked for in 8. When that starts, the
- * first one finishes, and others never notice. It also carries on when this process is gone by then.
+ * may be ended after 10 minutes, so after 9 the other one is asked for. When that starts, the first
+ * one finishes, and others never notice. The other is asked for with a delay from the start too: it
+ * carries on when this process is gone by then. Android can be minutes late with a delay.
  */
 object HelpWork {
     private const val TAG = "SpHelp"
     private const val LOOK_EVERY_MS = 5_000L
-    private const val HAND_OVER_MS = 8 * 60_000L
+    private const val HAND_OVER_MS = 9 * 60_000L
+    private const val SAFETY_MS = 10 * 60_000L
     private const val LATER_MS = 60 * 60_000L
     private const val SOON_MS = 5_000L
 
     private val jobs = LinkedHashMap<Int, Pair<HelpJob, JobParameters>>()
+    private var startedAt = 0L
+    private var asked = false
     private var worker: Thread? = null
     private var wake = CountDownLatch(1)
 
@@ -35,7 +40,9 @@ object HelpWork {
         jobs.clear()
         jobs[params.jobId] = job to params
         before.filterKeys { it != params.jobId }.values.forEach { (old, p) -> old.jobFinished(p, false) }
-        HelpJob.schedule(job, HelpJob.other(params.jobId), HAND_OVER_MS)
+        startedAt = SystemClock.elapsedRealtime()
+        asked = false
+        HelpJob.schedule(job, HelpJob.other(params.jobId), SAFETY_MS)
         if (worker == null) start(job.applicationContext)
         Log.i(TAG, "job ${params.jobId} started")
     }
@@ -90,7 +97,13 @@ object HelpWork {
 
     @Synchronized
     private fun goesOn(ctx: Context): Boolean {
-        return jobs.isNotEmpty() && HelpState.on(ctx) && HelpState.mayHelp(ctx)
+        val id = jobs.keys.firstOrNull() ?: return false
+        if (!HelpState.on(ctx) || !HelpState.mayHelp(ctx)) return false
+        if (!asked && SystemClock.elapsedRealtime() - startedAt > HAND_OVER_MS) {
+            asked = true
+            HelpJob.schedule(ctx, HelpJob.other(id))
+        }
+        return true
     }
 
     private fun pause() {

@@ -161,7 +161,8 @@ def a_long_stretch():
     if not helping():
         return
     forget()
-    until("the next job takes over", lambda: any("started" in s for s in said()), 660)
+    if not until("the next job takes over", lambda: any("started" in s for s in said()), 620):
+        print(sh("dumpsys", "jobscheduler", APP)[:6000])
     time.sleep(15)
     if "stopping" in said():
         problems.append("helping stopped as the jobs took turns")

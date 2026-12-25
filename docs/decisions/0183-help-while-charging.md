@@ -31,9 +31,11 @@ start each transfer), any foreground service started by a job (not allowed since
 `specialUse` (reviewed one by one, same ban), and a user-initiated transfer job (has to be started on
 the screen, and ends when "the transfer" does).
 
-**Two jobs take turns.** As one starts, the other is asked for in 8 minutes. When Android starts it, it
+**Two jobs take turns.** Nine minutes into one, the other is asked for. When Android starts it, it
 takes over and the first one finishes, so helping goes on without a gap and Android still decides each
-time. The one that waits also carries on when the process is gone by then, for whatever reason. A
+time. The other is also asked for from the start, with a delay of 10 minutes, so it carries on when the
+process is gone by then, for whatever reason. That alone isn't enough: Android was once more than 3
+minutes late with such a delay (virtual phone, 25 Dec). A
 stopped job never asks to be repeated: Android would wait longer after every stop, up to 5 hours. It
 schedules a new one. The same when the app is closed while a job runs: left to itself, Android hadn't
 started the job that was cut off again after 7 minutes (virtual phone, 25 Dec).
