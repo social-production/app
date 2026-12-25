@@ -1881,10 +1881,16 @@ impl actor::HcP2p for HolochainP2pActor {
             ));
 
             space.local_agent_join(local_agent.clone()).await?;
-            tokio::spawn(crate::keeping::serve_when_nobody_does(
-                Arc::downgrade(&space),
-                local_agent,
-            ));
+            // Not where this was chosen before joining, which is for private chats and events: all
+            // their members keep everything, so they have each other to compare with. Saying so
+            // too early there makes a phone look only at its own copy while that is still filling.
+            let private = self.keep.lock().expect("poisoned").contains_key(&dna_hash);
+            if !private {
+                tokio::spawn(crate::keeping::serve_when_nobody_does(
+                    Arc::downgrade(&space),
+                    local_agent,
+                ));
+            }
             Ok(())
         })
     }

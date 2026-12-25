@@ -28,7 +28,13 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
 - **A full node serves by itself when nobody else does.** Upstream it must first compare with another
   full node. Now, after 20 s with peers online and none that keeps everything, it says that it does
   (`vendor/holochain_p2p/src/keeping.rs`). With nobody online it stays quiet, so a computer that
-  starts without a network doesn't take its old copy for all there is.
+  starts without a network doesn't take its old copy for all there is. In private chats and events
+  the usual way stays: all members keep everything, so they have each other to compare with.
+- **Validation asks the others for what isn't here yet**, also on a node that says it keeps everything
+  (`must_get_valid_record`). Upstream it then looks only at its own copy. The nightly tests caught a
+  phone that couldn't answer in a new chat, because the invitation hadn't arrived in full. With the
+  20 s rule forced to act at once, 1 of 4 chats failed that way; with this and the change above,
+  none of 16.
 - **Publishing counts only when somebody answered.** For a light phone it is the only way out. A peer
   is pinged in that network first, so closed devices don't hold up the others and a message to a
   peer that doesn't know this device yet isn't counted as sent. With nobody there, a phone tries
@@ -41,6 +47,9 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
   any open desktop app.
 - **The seed must run this version before phones do.** Merging does it in that order: the seed
   deploys in minutes, the Android build takes about an hour.
+- The first message in a new chat can take up to about a minute when no server is online, because the
+  two phones learn of each other there from the meeting-point server, which they ask less and less
+  often (ADR 0178). It was usually 1-13 s.
 - Data a phone already stored for others stays until the app is reinstalled. It is no longer added to.
 - A post written with no network at all is sent when the app is next open and online.
 - A phone whose app is swiped away or that loses power can't say goodbye. It stays on the list for up
