@@ -20,8 +20,9 @@ a{color:var(--accent-ink)}
 
 .overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:24px;margin-top:20px;align-items:start}
 #drawing svg{width:100%;height:auto;max-width:520px}
-#drawing .line{stroke:var(--line);stroke-width:1.5}
-#drawing .line.on{stroke:var(--accent);stroke-width:2.5}
+#drawing .line{stroke:var(--line);stroke-width:1.5;visibility:hidden}
+#drawing .line.main{visibility:visible}
+#drawing .line.on{stroke:var(--accent);stroke-width:2.5;visibility:visible}
 #drawing .node{cursor:pointer}
 #drawing .node rect{fill:var(--card);stroke:var(--line);stroke-width:1.5}
 #drawing .node text{fill:var(--fg);stroke:none;font:600 13px var(--ui);text-anchor:middle}
@@ -83,5 +84,6 @@ dialog::backdrop{background:var(--scrim)}
 .facts dd ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
 .link{border:0;background:none;padding:0;color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px;text-align:start}
 .go{justify-self:start;min-height:48px;padding:0 20px;border-radius:99px;display:inline-grid;place-items:center;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none}
+@media (max-width:759px){.finder:has(#filters:not([hidden])){position:static}}
 @media (min-width:760px){.big{grid-template-columns:minmax(0,340px) minmax(0,1fr)}.big .top{grid-column:1/-1}}
 @media (min-width:1000px){html{scroll-padding-top:120px}}

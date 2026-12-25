@@ -1,3 +1,4 @@
+import '#lib/components/styles/profile.css';
 import { click, next, nothing, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
 import { micAsk } from '#lib/features/calls/micPrimer.svelte.ts';
@@ -48,7 +49,7 @@ export default [
     states: { who: { props: trust({ open: true }) }, 'asks: mark as bot': { props: trust({ confirming: true }) } },
   },
   {
-    id: 'bot-review', name: 'Bot review', of: 'features/people/BotReviewCard.svelte', load: () => import('#lib/features/people/BotReviewCard.svelte'), popup: false, wrap: ['page'],
+    id: 'bot-review', name: 'Bot review', of: 'features/people/BotReviewCard.svelte', load: () => import('#lib/features/people/BotReviewCard.svelte'), popup: false, wrap: ['profile-page', 'page'],
     states: { open: { props: { review, own: false, canVote: true, pending: false, onVote: nothing, onReReview: nothing } } },
   },
   {

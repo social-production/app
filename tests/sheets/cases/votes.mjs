@@ -79,6 +79,16 @@ export default [
         props: { items: moves.map((m) => ({ id: m.id, glyph: '→', label: m.label, detail: m.detail })), currentPhaseLabel: 'Plan' },
         act: () => click('.phase-menu-trigger'),
       },
+      'what can be added': {
+        props: {
+          items: [
+            { id: 'activity', glyph: '+', label: 'Activity', detail: 'A session, shift or meeting people can join.' },
+            { id: 'produced', glyph: '⇪', label: 'Produced for distribution', detail: 'Something that was made, ready to share. Members confirm it.' },
+          ],
+          standout: true, icon: 'plus', label: 'Add', sheetTitle: 'Add',
+        },
+        act: () => click('.phase-menu-trigger'),
+      },
     },
   },
   {

@@ -156,7 +156,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
-| `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell, sheets |
+| `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell |
 | `shell.sign-in-to-create` | Sign in to create | `c/shell/SignInToCreate.svelte` |  | sheets |
 | `shell.more` | The More menu | `c/shell/MobileMoreSheet.svelte` |  | shell, sheets |
 | `shell.more-guest` | The More menu, signed out | `c/shell/MobileMoreSheet.svelte` |  | guests, sheets |
@@ -182,7 +182,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `account.log-in` | Log in | `f/account/PhraseSignIn.svelte`, `f/account/Welcome.svelte` |  | accounts |
 | `account.this-device` | Add this device to your account | `f/settings/link/LinkWaiting.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices |
-| `account.add-device` | Add a device | `f/settings/link/LinkApprove.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices, sheets |
+| `account.add-device` | Add a device | `f/settings/link/LinkApprove.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices |
 | `account.how-to-delete` | Delete your account (help page) | `f/account/DeleteAccountPage.svelte`, `c/account/LeaveSummary.svelte` |  |  |
 
 **Popups and forms**

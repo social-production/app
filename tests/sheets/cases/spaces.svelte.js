@@ -1,4 +1,5 @@
 import '#lib/components/styles/service-requests.css';
+import '#lib/components/styles/values.css';
 import { click, nothing, photo, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
 

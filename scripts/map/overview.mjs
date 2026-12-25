@@ -7,7 +7,7 @@ export const NODES = [
   { id: 'create', name: 'Starting something', at: [0, 1], ids: /^(create\.|shell\.create-menu)/ },
   { id: 'project', name: 'Project', at: [1, 1], ids: /^(project\.(?!event)|take-part\.|plan\.|vote\.|activity\.|software\.|service\.|distribution\.)/ },
   { id: 'event', name: 'Event', at: [2, 1], ids: /^project\.event/ },
-  { id: 'talk', name: 'Requests, threads, posts', at: [0, 2], ids: /^(request|thread|post)\./ },
+  { id: 'talk', name: 'Requests, threads', at: [0, 2], ids: /^(request|thread|post)\./ },
   { id: 'channel', name: 'Channels, communities', at: [1, 2], ids: /^(channel|moderators)\./ },
   { id: 'map', name: 'Map', at: [2, 2], ids: /^map\./ },
   { id: 'activity', name: 'My activity', at: [0, 3], ids: /^(shell\.activity|notifications\.|invites\.)/ },

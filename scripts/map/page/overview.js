@@ -41,7 +41,10 @@ function draw() {
     const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
     const far = Math.abs(dx) > BOX.x * 1.5 || Math.abs(dy) > BOX.y * 1.5 ? 0.16 : 0;
     const bend = [(p[0] + q[0]) / 2 - dy * far, (p[1] + q[1]) / 2 + dx * far];
-    picture.append(svg('path', { class: 'line', 'data-ends': `${a} ${b}`, d: `M${p}Q${bend} ${q}` }));
+    // Only the main ways show before a part is tapped: all of them together are a tangle.
+    const ways = map.links.filter(([x, y]) => [x, y].sort().join('>') === key).reduce((n, l) => n + l[2].length, 0);
+    const main = ways > 1 && a !== 'frame' && b !== 'frame';
+    picture.append(svg('path', { class: main ? 'line main' : 'line', 'data-ends': `${a} ${b}`, d: `M${p}Q${bend} ${q}` }));
   }
   for (const node of map.nodes) {
     const [x, y] = middle(node);
@@ -79,7 +82,7 @@ function pick(id) {
   }
   const list = (title, all, other) => {
     const out = [];
-    for (const link of all) {
+    for (const link of [...all].sort((x, y) => (x[other] === 'frame') - (y[other] === 'frame'))) {
       out.push(el('h4', { textContent: `${title} ${nameOf(link[other])}` }));
       out.push(el('ul', {}, ...link[2].map(([start, how, to]) =>
         el('li', {}, placeLink(to), el('small', { textContent: `${byId.get(start).name}: ${how}` })))));

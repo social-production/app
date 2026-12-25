@@ -180,11 +180,9 @@
     "features/shell/createLinks.ts"
    ],
    "tests": [
-    "shell",
-    "sheets"
+    "shell"
    ],
-   "picture": "pictures/shell.create-menu.webp",
-   "sheet": "create-menu/open"
+   "picture": "pictures/shell.create-menu.webp"
   },
   {
    "id": "shell.sign-in-to-create",
@@ -1300,11 +1298,9 @@
     "features/settings/link/LinkDevicePage.svelte"
    ],
    "tests": [
-    "devices",
-    "sheets"
+    "devices"
    ],
-   "picture": "pictures/account.add-device.webp",
-   "sheet": "add-device/enter a code"
+   "picture": "pictures/account.add-device.webp"
   },
   {
    "id": "account.confirm-device",
@@ -3168,7 +3164,7 @@
    "name": "Add value",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Propose one value and how much it matters.",
    "from": [
     [
@@ -3390,7 +3386,7 @@
     "sheets"
    ],
    "picture": "pictures/take-part.add-menu.webp",
-   "sheet": "phase-menu/open"
+   "sheet": "phase-menu/what can be added"
   },
   {
    "id": "take-part.move",
@@ -3433,7 +3429,7 @@
    "type": "sheet",
    "kind": "popup",
    "form": false,
-   "for": "Choose whether this becomes something made, a service or an event.",
+   "for": "Choose whether this becomes a project that makes something, a service, an event or a regular meetup.",
    "from": [
     [
      "take-part.dock",
@@ -5008,7 +5004,7 @@
    "name": "Register a holding body",
    "type": "part",
    "kind": "screen",
-   "form": false,
+   "form": true,
    "for": "The form at the end of the guide.",
    "from": [
     [
@@ -5071,7 +5067,7 @@
    "name": "Borrow something",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Ask to borrow a thing for yourself or one of your projects: when, and why.",
    "from": [
     [
@@ -5101,7 +5097,7 @@
    "name": "Borrow from the commons, for a project",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "The same request, starting from the project: search, choose, say when.",
    "from": [
     [
@@ -5167,7 +5163,7 @@
    "name": "Record a gift",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Write down something that was given; members vote that it is here.",
    "from": [
     [
@@ -5193,7 +5189,7 @@
    "name": "Start a fund",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Raise money for one thing everyone will share, or that gets used up.",
    "from": [
     [
@@ -5222,7 +5218,7 @@
    "name": "Record a payment",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "A purchaser writes down money that arrived, or a refund.",
    "from": [
     [
@@ -5247,7 +5243,7 @@
    "name": "Donate: how much",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "What the money is for, and how much you give.",
    "from": [
     [
@@ -5430,7 +5426,7 @@
    "name": "Produced for distribution",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Write down what was made, how much, and how it is shared out.",
    "from": [
     [
@@ -5527,7 +5523,7 @@
    "name": "How much did you take?",
    "type": "dialog",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Asks the amount when someone receives their share.",
    "from": [
     [
@@ -8682,7 +8678,7 @@
    "name": "Delete account",
    "type": "sheet",
    "kind": "popup",
-   "form": false,
+   "form": true,
    "for": "Says what goes and what stays, and asks for your name before deleting.",
    "from": [
     [
