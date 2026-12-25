@@ -133,6 +133,17 @@ class Phone:
             self.log("the app wasn't in front: opening it again")
             self.adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
 
+    def frozen_by_translation(self):
+        """The app froze at its start in a way only a phone that translates ARM code has: iroh's
+        netwatch runs Android's `ip` to find the route, and the new process never becomes `ip`, so
+        there are two of ours. The app waits for it for good (3 of 9 starts, 25 Dec 2026)."""
+        return len(self.adb("shell", "pidof", APP).split()) > 1
+
+    def start_again(self):
+        self.adb("shell", "am", "force-stop", APP)
+        time.sleep(3)
+        self.adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
+
     def find(self, label, seconds=60, scroll=True, kind=""):
         end = time.time() + seconds
         while time.time() < end:

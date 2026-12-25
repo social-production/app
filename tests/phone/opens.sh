@@ -15,8 +15,9 @@ for ((i = 0; i < seconds; i += 5)); do
   sleep 5
   pid=$(adb shell pidof "$app" | tr -d '\r')
   first=${first:-$pid}
-  # A new process id means it crashed and Android started it again.
-  if [ -z "$pid" ] || [ "$pid" != "$first" ]; then alive=0; break; fi
+  # Without the first process it crashed, and Android may have started it again. A second one beside it
+  # is a helper that is just starting.
+  if [ -z "$pid" ] || [[ " $pid " != *" $first "* ]]; then alive=0; break; fi
 done
 adb exec-out screencap -p > "$out/screen.png"
 adb logcat -d > "$out/logcat.txt"
