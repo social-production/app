@@ -22,6 +22,16 @@ Android closed the app. A virtual phone showed it on Android 11, 14 and 16.
 - The page keeps clear of the clock, the navigation buttons and the keyboard (`ScreenEdges.kt`):
   Android draws apps behind them, and the first screenshot had the clock on top of our header.
 
+- **Signing up is told from not getting to it** (25 Dec 2026). "Pixel Launcher isn't responding", from the
+  virtual phone itself, lay over our app and the test read that instead, for 60 s. `screen.py` now puts
+  such boxes away (Android's setting to hide them did nothing), waits up to 4 minutes for the first
+  page, and brings our app back to the front. The run ends with "signed up as …", "signing up failed"
+  with the app's own words, or "the test never got to signing up". In a run started by hand either of
+  the last two fails the job; after a merge it stays a warning, since the server is restarting then.
+  A second tap on "Create account" is allowed and reported. The 24 words are never printed or pictured.
+- **A failed sign-up brings its reason into view.** It stood below the agreement, off the screen, so it
+  looked as if nothing had happened.
+
 ## Consequences
 - About 10 minutes more per Android build, and one test account on live each time.
 - The first sign-up on a virtual phone took 49 seconds with the server up.
