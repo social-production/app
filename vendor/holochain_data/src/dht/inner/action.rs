@@ -411,7 +411,10 @@ where
            AND c.op_type = ?
            AND c.validation_status = ?
            AND c.when_integrated IS NOT NULL
-           AND NOT EXISTS (SELECT 1 FROM DeletedRecord d WHERE d.deletes_action_hash = a.hash)
+           AND a.record_validity IS NOT 2
+           AND NOT EXISTS (SELECT 1 FROM DeletedRecord d JOIN Action da ON da.hash = d.action_hash
+                           WHERE d.deletes_action_hash = a.hash
+                             AND da.record_validity IS NOT 2)
            AND (a.private_entry = 0 OR a.private_entry IS NULL OR a.author = ?)",
     )
     .bind(entry_hash.get_raw_36())
@@ -442,7 +445,7 @@ where
          JOIN Action a ON c.action_hash = a.hash
          WHERE c.basis_hash = ?
            AND c.op_type = ?
-           AND c.validation_status = ?
+           AND (CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END) = ?
            AND c.when_integrated IS NOT NULL
            AND (a.private_entry = 0 OR a.private_entry IS NULL OR a.author = ?)",
     )
@@ -468,7 +471,7 @@ where
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity
          FROM DeletedRecord d
          JOIN Action a ON d.action_hash = a.hash
-         WHERE d.deletes_entry_hash = ?",
+         WHERE d.deletes_entry_hash = ? AND a.record_validity IS NOT 2",
     )
     .bind(entry_hash.get_raw_36())
     .fetch_all(executor)
@@ -489,7 +492,7 @@ where
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity
          FROM UpdatedRecord u
          JOIN Action a ON u.action_hash = a.hash
-         WHERE u.original_entry_hash = ?",
+         WHERE u.original_entry_hash = ? AND a.record_validity IS NOT 2",
     )
     .bind(entry_hash.get_raw_36())
     .fetch_all(executor)
@@ -510,7 +513,7 @@ where
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity
          FROM DeletedRecord d
          JOIN Action a ON d.action_hash = a.hash
-         WHERE d.deletes_action_hash = ?",
+         WHERE d.deletes_action_hash = ? AND a.record_validity IS NOT 2",
     )
     .bind(record_action_hash.get_raw_36())
     .fetch_all(executor)
@@ -531,7 +534,7 @@ where
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity
          FROM UpdatedRecord u
          JOIN Action a ON u.action_hash = a.hash
-         WHERE u.original_action_hash = ?",
+         WHERE u.original_action_hash = ? AND a.record_validity IS NOT 2",
     )
     .bind(record_action_hash.get_raw_36())
     .fetch_all(executor)
@@ -555,7 +558,10 @@ where
          FROM Link l
          JOIN Action a ON l.action_hash = a.hash
          WHERE l.base_hash = ?
-           AND NOT EXISTS (SELECT 1 FROM DeletedLink d WHERE d.create_link_hash = l.action_hash)",
+           AND a.record_validity IS NOT 2
+           AND NOT EXISTS (SELECT 1 FROM DeletedLink d JOIN Action da ON da.hash = d.action_hash
+                           WHERE d.create_link_hash = l.action_hash
+                             AND da.record_validity IS NOT 2)",
     )
     .bind(base.get_raw_36())
     .fetch_all(executor)
@@ -576,7 +582,7 @@ where
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity
          FROM Link l
          JOIN Action a ON l.action_hash = a.hash
-         WHERE l.base_hash = ?",
+         WHERE l.base_hash = ? AND a.record_validity IS NOT 2",
     )
     .bind(base.get_raw_36())
     .fetch_all(executor)
@@ -597,13 +603,19 @@ where
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity
          FROM DeletedLink d
          JOIN Action a ON d.action_hash = a.hash
-         WHERE d.create_link_hash = ?",
+         WHERE d.create_link_hash = ? AND a.record_validity IS NOT 2",
     )
     .bind(create_link_hash.get_raw_36())
     .fetch_all(executor)
     .await?;
     rows.into_iter().map(row_to_signed_action_hashed).collect()
 }
+
+// Social Production patch (ADR 0194), here and above: whether a record was refused is one verdict
+// over all its operations, kept in `Action.record_validity` (NULL: not known yet, which never hides
+// anything). Readers leave refused actions out, refused deletes and updates among them, and nodes
+// that ask are told that verdict rather than the one operation's. `get_authority_store_record` keeps
+// its operation's own: validators read it, and must all read the same.
 
 /// Decode a `ValidatedActionRow` to an action + its validation status.
 fn validated_action_row_to_item(
@@ -632,7 +644,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM Link l
          JOIN Action a ON l.action_hash = a.hash
          JOIN ChainOp c ON c.action_hash = a.hash AND c.op_type = ?
@@ -658,7 +671,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM DeletedLink d
          JOIN Action a ON d.action_hash = a.hash
          JOIN ChainOp c ON c.action_hash = a.hash AND c.op_type = ?
@@ -710,7 +724,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM DeletedRecord d
          JOIN Action a ON d.action_hash = a.hash
          JOIN ChainOp c ON c.action_hash = a.hash AND c.op_type = ?
@@ -736,7 +751,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM UpdatedRecord u
          JOIN Action a ON u.action_hash = a.hash
          JOIN ChainOp c ON c.action_hash = a.hash AND c.op_type = ?
@@ -762,7 +778,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM ChainOp c
          JOIN Action a ON c.action_hash = a.hash
          WHERE c.basis_hash = ? AND c.op_type = ? AND c.locally_validated = 1",
@@ -787,7 +804,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM DeletedRecord d
          JOIN Action a ON d.action_hash = a.hash
          JOIN ChainOp c ON c.action_hash = a.hash AND c.op_type = ?
@@ -813,7 +831,8 @@ where
     let rows: Vec<ValidatedActionRow> = sqlx::query_as(
         "SELECT a.hash, a.author, a.seq, a.prev_hash, a.timestamp, a.action_type,
                 a.action_data, a.signature, a.entry_hash, a.private_entry, a.record_validity,
-                c.validation_status
+                CASE WHEN a.record_validity = 2 THEN 2 ELSE c.validation_status END
+                    AS validation_status
          FROM UpdatedRecord u
          JOIN Action a ON u.action_hash = a.hash
          JOIN ChainOp c ON c.action_hash = a.hash AND c.op_type = ?

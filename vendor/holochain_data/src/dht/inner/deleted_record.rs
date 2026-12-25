@@ -49,3 +49,32 @@ where
     .fetch_all(executor)
     .await
 }
+
+/// Social Production patch (ADR 0194): whether `get` finds nothing at `action_hash`: validators
+/// refused the record, or a delete they didn't refuse takes it away.
+pub(crate) async fn is_gone<'e, E>(executor: E, action_hash: &ActionHash) -> sqlx::Result<bool>
+where
+    E: Executor<'e, Database = Sqlite>,
+{
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM Action WHERE hash = ?1 AND record_validity = 2)
+             OR EXISTS (SELECT 1 FROM DeletedRecord d JOIN Action da ON da.hash = d.action_hash
+                        WHERE d.deletes_action_hash = ?1 AND da.record_validity IS NOT 2)",
+    )
+    .bind(action_hash.get_raw_36())
+    .fetch_one(executor)
+    .await
+}
+
+/// Social Production patch (ADR 0194): whether validators refused the record at `action_hash`.
+pub(crate) async fn is_refused<'e, E>(executor: E, action_hash: &ActionHash) -> sqlx::Result<bool>
+where
+    E: Executor<'e, Database = Sqlite>,
+{
+    sqlx::query_scalar(
+        "SELECT EXISTS (SELECT 1 FROM Action WHERE hash = ? AND record_validity = 2)",
+    )
+    .bind(action_hash.get_raw_36())
+    .fetch_one(executor)
+    .await
+}

@@ -74,6 +74,7 @@ impl Forger {
     }
 
     /// The first link of `kind` on `base`, by `author`.
+    #[allow(clippy::default_trait_access)] // the options' type is not re-exported
     pub async fn made_by(
         &self,
         base: impl Into<AnyLinkableHash>,

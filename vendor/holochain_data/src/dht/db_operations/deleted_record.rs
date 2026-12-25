@@ -24,4 +24,16 @@ impl DbRead<Dht> {
         let mut conn = self.timed_conn().await?;
         deleted_record::get_deleted_records(&mut *conn, deletes_action_hash).await
     }
+
+    /// Social Production patch (ADR 0194): whether the record is refused or deleted.
+    pub async fn is_gone(&self, action_hash: &ActionHash) -> sqlx::Result<bool> {
+        let mut conn = self.timed_conn().await?;
+        deleted_record::is_gone(&mut *conn, action_hash).await
+    }
+
+    /// Social Production patch (ADR 0194): whether validators refused the record.
+    pub async fn is_refused(&self, action_hash: &ActionHash) -> sqlx::Result<bool> {
+        let mut conn = self.timed_conn().await?;
+        deleted_record::is_refused(&mut *conn, action_hash).await
+    }
 }

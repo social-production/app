@@ -51,8 +51,9 @@ pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
         .collect())
 }
 
-/// [`records`], leaving out what validators refused. Holochain's `get` and `get_links` hand those
-/// back like any other (0.7.1), so a rule holds for a reader only if it asks (ADR 0191).
+/// [`records`], leaving out what validators refused (ADR 0191), and what they haven't judged yet. Our
+/// copy of Holochain leaves refused records out of every read by now (ADR 0194); this still asks, so
+/// that a decision never rests on a vote nobody has checked.
 pub fn valid_records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
     if hashes.is_empty() {
         return Ok(Vec::new());

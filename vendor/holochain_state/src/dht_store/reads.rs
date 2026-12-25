@@ -602,12 +602,7 @@ impl DhtStore<DbRead<Dht>> {
         hash: &holo_hash::ActionHash,
         author: Option<&holo_hash::AgentPubKey>,
     ) -> StateQueryResult<Option<Record>> {
-        if !self
-            .db()
-            .get_deleted_records(hash.clone())
-            .await?
-            .is_empty()
-        {
+        if self.db().is_gone(hash).await? {
             return Ok(None);
         }
         self.retrieve_record(hash, author).await
@@ -819,13 +814,9 @@ impl DhtStore<DbRead<Dht>> {
         author: Option<&holo_hash::AgentPubKey>,
         scratch: &SyncScratch,
     ) -> StateQueryResult<Option<Record>> {
-        // An integrated delete in the store is decisive — record is dead.
-        if !self
-            .db()
-            .get_deleted_records(hash.clone())
-            .await?
-            .is_empty()
-        {
+        // An integrated delete in the store is decisive — record is dead. So is a refusal
+        // (Social Production patch, ADR 0194).
+        if self.db().is_gone(hash).await? {
             return Ok(None);
         }
         // A pending delete in the scratch also kills the record.
@@ -1939,13 +1930,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         base: &holo_hash::AnyLinkableHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_link_creates(base)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_link_creates(base).await?;
+        self.with_proof(rows).await
     }
 
     /// Authority-serving delete-link actions targeting `base`'s links:
@@ -1954,13 +1940,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         base: &holo_hash::AnyLinkableHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_delete_links(base)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_delete_links(base).await?;
+        self.with_proof(rows).await
     }
 
     /// Authority-serving `CreateRecord` action for `action_hash` (locally-validated
@@ -1969,11 +1950,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         action_hash: &holo_hash::ActionHash,
     ) -> StateQueryResult<Option<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_store_record(action_hash)
-            .await?
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity))))
+        let row = self.db().get_authority_store_record(action_hash).await?;
+        Ok(self.with_proof(row.into_iter().collect()).await?.pop())
     }
 
     /// Authority-serving deletes targeting record `action_hash` (locally-validated
@@ -1982,13 +1960,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         action_hash: &holo_hash::ActionHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_deletes_for_record(action_hash)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_deletes_for_record(action_hash).await?;
+        self.with_proof(rows).await
     }
 
     /// Authority-serving updates targeting record `action_hash` (locally-validated
@@ -1997,13 +1970,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         action_hash: &holo_hash::ActionHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_updates_for_record(action_hash)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_updates_for_record(action_hash).await?;
+        self.with_proof(rows).await
     }
 
     /// Authority-serving create actions for entry `entry_hash` (locally-validated
@@ -2012,13 +1980,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         entry_hash: &holo_hash::EntryHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_entry_creates(entry_hash)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_entry_creates(entry_hash).await?;
+        self.with_proof(rows).await
     }
 
     /// Authority-serving deletes targeting entry `entry_hash` (locally-validated
@@ -2027,13 +1990,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         entry_hash: &holo_hash::EntryHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_deletes_for_entry(entry_hash)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_deletes_for_entry(entry_hash).await?;
+        self.with_proof(rows).await
     }
 
     /// Authority-serving updates targeting entry `entry_hash` (locally-validated
@@ -2042,13 +2000,8 @@ impl DhtStore<DbRead<Dht>> {
         &self,
         entry_hash: &holo_hash::EntryHash,
     ) -> StateQueryResult<Vec<(SignedActionHashed, ValidationStatus)>> {
-        Ok(self
-            .db()
-            .get_authority_updates_for_entry(entry_hash)
-            .await?
-            .into_iter()
-            .map(|(sah, validity)| (sah, record_validity_to_status(validity)))
-            .collect())
+        let rows = self.db().get_authority_updates_for_entry(entry_hash).await?;
+        self.with_proof(rows).await
     }
 
     /// Warrants held against `warrantee`'s chain, as signed warrants.
@@ -2480,7 +2433,7 @@ fn private_entry_visible_to(action: &Action, author: Option<&holo_hash::AgentPub
 }
 
 /// Map the record validity to the validation status served on the wire.
-fn record_validity_to_status(v: RecordValidity) -> ValidationStatus {
+pub(super) fn record_validity_to_status(v: RecordValidity) -> ValidationStatus {
     match v {
         RecordValidity::Accepted => ValidationStatus::Valid,
         RecordValidity::Rejected => ValidationStatus::Rejected,

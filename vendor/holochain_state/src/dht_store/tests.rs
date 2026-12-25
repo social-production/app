@@ -8,7 +8,11 @@ use holochain_zome_types::prelude::{
     DeleteData, DeleteLinkData, EntryType, EntryVisibility, SignedAction, UpdateData,
     ValidationStatus,
 };
+use std::collections::HashMap;
 use std::sync::Arc;
+
+#[path = "refused_tests.rs"]
+mod refused_tests;
 
 fn dht_id() -> Dht {
     Dht::new(Arc::new(DnaHash::from_raw_36(vec![0u8; 36])))
@@ -2332,13 +2336,20 @@ async fn authority_link_creates_reports_rejected() {
         holo_hash::hash_type::AnyLinkable::Entry,
     );
     // Integrated but app-rejected -> locally_validated = 1, status Rejected.
-    integrate_link_op(
-        &store,
-        make_create_link_op(&base, 3),
-        AppOutcome::Rejected,
-        1,
-    )
-    .await;
+    let op = make_create_link_op(&base, 3);
+    let refused = ActionHash::with_data_sync(chain_op_action(op.as_content()));
+    integrate_link_op(&store, op, AppOutcome::Rejected, 1).await;
+
+    // Social Production patch (ADR 0194): served only with a warrant to show for it.
+    let warrant = build_invalid_chain_op_warrant(&agent(3), &refused, 4);
+    store
+        .record_locally_validated_warrants(vec![warrant])
+        .await
+        .unwrap();
+    store
+        .integrate_ready_ops(Timestamp::from_micros(2))
+        .await
+        .unwrap();
 
     let creates = store
         .as_read()

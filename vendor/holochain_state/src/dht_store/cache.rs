@@ -15,7 +15,7 @@ use holochain_data::DbWrite;
 use holochain_types::prelude::Timestamp;
 use holochain_types::warrant::WarrantOp;
 use holochain_types::wire_ops::RenderedOps;
-use holochain_zome_types::prelude::RecordValidity;
+use holochain_zome_types::prelude::{RecordValidity, ValidationStatus};
 
 impl DhtStore<DbWrite<Dht>> {
     /// Insert a batch of chain ops into the DHT store cache.
@@ -44,7 +44,12 @@ impl DhtStore<DbWrite<Dht>> {
         }
 
         for op in &ops.ops {
-            tx.insert_action(&op.action, None)
+            // Social Production patch (ADR 0194): what the answering node refused, with a warrant to
+            // show for it, is refused for readers here too, until this node's own check says
+            // otherwise. The op itself stays as upstream has it: validators read that one, and
+            // must never judge by hearsay.
+            let refused = op.validation_status == Some(ValidationStatus::Rejected);
+            tx.insert_action(&op.action, refused.then_some(RecordValidity::Rejected))
                 .await
                 .map_err(StateMutationError::from)?;
 
