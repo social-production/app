@@ -228,6 +228,14 @@ pub trait HcP2p: 'static + Send + Sync + std::fmt::Debug + Any {
         config_override: Option<CellConfigOverrides>,
     ) -> BoxFut<'_, HolochainP2pResult<()>>;
 
+    /// Social Production patch (ADR 0182): keep everything of a network, or only what is this
+    /// node's own and what it asked for, whatever `target_arc_factor` says. Also while it is open.
+    fn keep_everything(
+        &self,
+        dna_hash: DnaHash,
+        keep: bool,
+    ) -> BoxFut<'_, HolochainP2pResult<()>>;
+
     /// If a cell is disabled, we'll need to \"leave\" the network module as well.
     fn leave(
         &self,

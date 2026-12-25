@@ -2,7 +2,7 @@ use crate::core::ribosome::host_fn::cascade_from_call_context;
 use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostContext;
 use crate::core::ribosome::RibosomeError;
-use holochain_cascade::{CascadeImpl, CascadeOptions};
+use holochain_cascade::{Cascade, CascadeImpl, CascadeOptions};
 use holochain_p2p::actor::NetworkRequestOptions;
 use holochain_types::prelude::*;
 use holochain_wasmer_host::prelude::*;
@@ -147,6 +147,10 @@ pub fn must_get_valid_record(
 /// valid, and only otherwise from the network. Upstream asks the network first on a node that
 /// isn't an authority for the hash, so whatever a phone wrote waited for someone to answer about
 /// the phone's own pass. A valid record stays valid, so what is held can't be out of date.
+///
+/// A node that keeps everything doesn't ask at all upstream, though what it needs may still be on
+/// its way: an answer in a private chat failed because the invitation hadn't arrived in full
+/// (ADR 0182). So it asks too, for what it doesn't hold.
 async fn held_or_fetched(
     cascade: &CascadeImpl,
     action_hash: &ActionHash,
@@ -163,9 +167,28 @@ async fn held_or_fetched(
     {
         return Ok(held);
     }
-    cascade
+    let ask = options.get_options.strategy() == GetStrategy::Network;
+    let network = options.network_request_options.clone();
+    let found = cascade
         .get_record_details(action_hash.clone(), options)
+        .await?;
+    if found.is_some() || !ask {
+        return Ok(found);
+    }
+    let held = CascadeOptions {
+        network_request_options: network.clone(),
+        get_options: GetOptions::local(),
+    };
+    match cascade
+        .retrieve_public_record(action_hash.clone().into(), network)
         .await
+    {
+        Ok(_) => cascade.get_record_details(action_hash.clone(), held).await,
+        Err(err) => {
+            tracing::debug!(?err, "nobody else to ask for a record");
+            Ok(None)
+        }
+    }
 }
 
 #[cfg(test)]

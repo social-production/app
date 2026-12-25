@@ -283,6 +283,11 @@ impl Pending {
 pub(crate) struct HolochainP2pActor {
     this: Weak<Self>,
     target_arc_factor: u32,
+    /// Social Production patch (ADR 0182): networks that don't follow `target_arc_factor`.
+    keep: Mutex<HashMap<DnaHash, bool>>,
+    /// Social Production patch (ADR 0182): when each peer last did or didn't answer a ping before
+    /// publishing, so a round with many things to tell asks once.
+    answered: Mutex<HashMap<(DnaHash, Url), (std::time::Instant, bool)>>,
     compat: NetworkCompatParams,
     preflight: Arc<Mutex<bytes::Bytes>>,
     evt_sender: Arc<std::sync::OnceLock<WrapEvtSender>>,
@@ -328,6 +333,9 @@ const SIGNED_WITHIN: Duration = Duration::from_secs(1);
 /// how long. The asker asks again after 3 s (`ASK_AGAIN_AFTER`), so later is too late.
 const MOST_IN_LINE: usize = 512;
 const IN_LINE_FOR: Duration = Duration::from_secs(3);
+/// Social Production patch (ADR 0182): how long `answers` remembers.
+const ANSWERED_FOR: Duration = Duration::from_secs(30);
+const SILENT_FOR: Duration = Duration::from_secs(4);
 /// Timeout for each individual ping request.
 const PING_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -677,6 +685,8 @@ impl HolochainP2pActor {
         Ok(Arc::new_cyclic(|this| Self {
             this: this.clone(),
             target_arc_factor: config.target_arc_factor,
+            keep: Mutex::default(),
+            answered: Mutex::default(),
             compat: config.compat,
             preflight,
             evt_sender,
@@ -884,6 +894,12 @@ impl HolochainP2pActor {
             known = space.peer_store().get_all().await.ok()?;
         }
         Some(known)
+    }
+
+    /// Social Production patch (ADR 0182): whether this node keeps everything in a network.
+    fn keeps_everything(&self, dna_hash: &DnaHash) -> bool {
+        let chosen = self.keep.lock().expect("poisoned").get(dna_hash).copied();
+        chosen.unwrap_or(self.target_arc_factor > 0)
     }
 
     /// The peers this node has an open connection to.
@@ -1152,6 +1168,28 @@ impl HolochainP2pActor {
             Ok(WireMessage::PingRes { .. }) => Some(start.elapsed()),
             _ => None,
         }
+    }
+
+    /// Social Production patch (ADR 0182): `url`, if it answers a ping in this network.
+    async fn answers(&self, dna: &DnaHash, space: DynSpace, url: Url) -> Option<Url> {
+        let who = (dna.clone(), url.clone());
+        let known = self.answered.lock().expect("poisoned").get(&who).copied();
+        match known {
+            Some((at, true)) if at.elapsed() < ANSWERED_FOR => return Some(url),
+            Some((at, false)) if at.elapsed() < SILENT_FOR => return None,
+            _ => {}
+        }
+        let pending = self.pending.clone();
+        let to = url.clone();
+        // Not dropped when time is up: the dial goes on, and an absent peer is noted as such.
+        let ping = tokio::spawn(async move { Self::send_ping(&space, &pending, to).await });
+        let answer = tokio::time::timeout(PING_TIMEOUT, ping).await;
+        let there = matches!(answer, Ok(Ok(Some(_))));
+        let now = std::time::Instant::now();
+        let mut answered = self.answered.lock().expect("poisoned");
+        answered.retain(|_, (at, _)| at.elapsed() < ANSWERED_FOR);
+        answered.insert(who, (now, there));
+        there.then_some(url)
     }
 
     async fn inform_ops_stored(
@@ -1883,14 +1921,41 @@ impl actor::HcP2p for HolochainP2pActor {
                 .space(dna_hash.to_k2_space(), config_override)
                 .await?;
 
+            // Social Production patch (ADR 0182): what to keep is chosen for each network, and can
+            // change while it is open, so the factor is 1 and the target is all or nothing.
+            let keep = self.keeps_everything(&dna_hash);
             let local_agent: DynLocalAgent = Arc::new(HolochainP2pLocalAgent::new(
                 agent_pub_key,
-                DhtArc::FULL,
-                self.target_arc_factor,
+                if keep { DhtArc::FULL } else { DhtArc::Empty },
+                1,
                 self.lair_client.clone(),
             ));
 
-            space.local_agent_join(local_agent).await?;
+            space.local_agent_join(local_agent.clone()).await?;
+            // Not where this was chosen before joining, which is for private chats and events: all
+            // their members keep everything, so they have each other to compare with. Saying so
+            // too early there makes a phone look only at its own copy while that is still filling.
+            let private = self.keep.lock().expect("poisoned").contains_key(&dna_hash);
+            if !private {
+                tokio::spawn(crate::keeping::serve_when_nobody_does(
+                    Arc::downgrade(&space),
+                    local_agent,
+                ));
+            }
+            Ok(())
+        })
+    }
+
+    fn keep_everything(&self, dna_hash: DnaHash, keep: bool) -> BoxFut<'_, HolochainP2pResult<()>> {
+        Box::pin(async move {
+            let space_id = dna_hash.to_k2_space();
+            self.keep.lock().expect("poisoned").insert(dna_hash, keep);
+            let Some(space) = self.kitsune.space_if_exists(space_id).await else {
+                return Ok(());
+            };
+            for agent in space.local_agent_store().get_all().await? {
+                crate::keeping::set(&agent, keep);
+            }
             Ok(())
         })
     }
@@ -2174,18 +2239,30 @@ impl actor::HcP2p for HolochainP2pActor {
             })
             .collect();
 
-            if !op_hash_list.is_empty() && urls.is_empty() {
+            if op_hash_list.is_empty() {
+                return Ok(());
+            }
+            // Social Production patch (ADR 0182): only peers that answer here now are told.
+            // Upstream queues a message to every peer and counts it as published: one to a closed
+            // device held up the others for 22 s, and one to a peer that doesn't know this device
+            // yet was dropped and not sent again for five minutes.
+            let mut told = false;
+            let mut answering: futures::stream::FuturesUnordered<_> = urls
+                .into_iter()
+                .map(|url| self.answers(&dna_hash, space.clone(), url))
+                .collect();
+            while let Some(url) = futures::StreamExt::next(&mut answering).await {
+                if let Some(url) = url {
+                    let ops = op_hash_list.clone();
+                    space.publish().publish_ops(ops, url).await?;
+                    told = true;
+                }
+            }
+            if !told {
                 return Err(HolochainP2pError::NoPeersForLocation(
                     "publish".into(),
                     basis_hash.get_loc(),
                 ));
-            }
-
-            for url in urls {
-                space
-                    .publish()
-                    .publish_ops(op_hash_list.clone(), url)
-                    .await?;
             }
 
             Ok(())

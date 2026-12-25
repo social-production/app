@@ -99,8 +99,9 @@ pub fn run() {
         .run(|app, event| {
             #[cfg(desktop)]
             background::on_event(app, &event);
-            #[cfg(mobile)]
-            let _ = (app, event);
+            if matches!(event, tauri::RunEvent::Exit) {
+                network::leave(app);
+            }
         });
 }
 

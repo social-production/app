@@ -2,7 +2,9 @@
 
 Branch `claude/phones-keep-their-own`, on top of `claude/real-devices` (PR #608). No PR yet. ADR 0182 (part 1) and 0183 (part 2) are not written yet.
 
-**State: "A and B" and "C" below are done, measured and described in ADR 0187 (branch `claude/sign-up-survives`).** Findings 1 to 5 were true, with one more behind them: a question's time limit didn't cover the dial. The arc policy and charging mode are not started.
+**State: done, apart from charging mode.** "A and B" and "C" are ADR 0187 (`claude/sign-up-survives`), the arc policy is ADR 0182 (this branch), and charging mode is ADR 0183 (`claude/help-while-charging`: drawings and the network side only). What follows is kept as it was written before anything had been run.
+
+**What turned out true.** Findings 1 to 7 and 9: yes; 6 and 7 were shown by `light_phones.rs`. 8 (one dead peer holds up publishing): read in the source only, and publishing now asks first. 10: yes, both crates are vendored. 11: closing the app properly does take it off the list. 12 and 13: not looked at again.
 
 ## What was asked
 - **Part 1:** a phone keeps its owner's data, its private chats and events in full, and a cache. Arc zero in the public networks, full in clones. Closed devices stop being asked quickly.
