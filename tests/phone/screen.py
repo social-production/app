@@ -149,7 +149,7 @@ class Phone:
         return [n for n in self.look() if n.kind.endswith("EditText")]
 
     def write(self, index, text):
-        """Type into the field with this number until it holds the text: a slow phone loses letters.
+        """Type into the field with this number until it holds the text, in case letters get lost.
         What it holds is only compared, never logged."""
         for _ in range(4):
             for _ in range(10):
