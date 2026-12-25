@@ -29,11 +29,13 @@ export async function readDetail(
   onProject: (project: Project) => void,
   onFund: (fund: FundItem | null) => void,
 ) {
-  // A fund that can't be read leaves the row as it was.
-  const fund = liveFund(id).then(onFund, () => undefined);
   const project = getProject(id);
   project.then(onProject, () => undefined); // a failure is thrown below
-  const rest = await Promise.all([project, listProposals(id), listPlans(id), listValues(id)]);
+  const asked = Promise.all([project, listProposals(id), listPlans(id), listValues(id)]);
+  // Asked last: a new phone prepares code in the order it is asked for, and the text needs none of
+  // the fund's. A fund that can't be read leaves the row as it was.
+  const fund = liveFund(id).then(onFund, () => undefined);
+  const rest = await asked;
   await Promise.race([fund, new Promise((done) => setTimeout(done, FUND_WAIT_MS))]);
   return rest;
 }

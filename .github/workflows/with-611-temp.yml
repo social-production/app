@@ -1,0 +1,39 @@
+name: with-611-temp
+on:
+  push:
+    branches: [claude/phone-next-611-trial]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/cachix-action@v17
+        with:
+          name: holochain-ci
+      - uses: Swatinem/rust-cache@v2
+        with:
+          save-if: false
+      - run: nix develop --accept-flake-config --command cargo clean -p tauri-plugin-hc
+      - run: nix develop --accept-flake-config --command npm ci
+      - run: nix develop --accept-flake-config --command bash scripts/check-fast.sh
+  scenarios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/cachix-action@v17
+        with:
+          name: holochain-ci
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: scenarios
+          save-if: false
+      - run: nix develop --accept-flake-config --command bash scripts/build-happ.sh
+      - run: nix develop --accept-flake-config --command bash scripts/check-dna-hashes.sh
+      - run: |
+          tests=$(ls tests/scenarios/tests | grep -E '^(migrate.*|light_phones|closed_devices|first_contact|cold_start|devices|restore|seedless)\.rs$' | sed 's/\.rs$//; s/^/--test /' | tr '\n' ' ')
+          echo "$tests"
+          nix develop --accept-flake-config --command cargo test -p scenarios --no-fail-fast $tests -- --test-threads=1

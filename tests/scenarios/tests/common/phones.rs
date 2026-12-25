@@ -4,7 +4,7 @@
 //! waits for.
 
 use std::fmt::Write as _;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use holochain::conductor::config::NetworkConfig;
 use holochain::prelude::*;
@@ -17,6 +17,7 @@ use kitsune2_core::Ed25519LocalAgent;
 
 use super::devices::{install, proof, step};
 use super::net::{charter, Scoped};
+pub use super::waiting::until;
 
 /// The gateway's `BOOTSTRAP_POLL_MAX_MS` (services/gateway/src/node/mod.rs).
 const SEED_ASKS_EVERY_MS: u32 = 10_000;
@@ -93,6 +94,11 @@ impl World {
         self.device(config(&self.rendezvous, 0, None)).await
     }
 
+    /// A phone the app was just put on: no zome is compiled yet.
+    pub async fn just_installed(&self) -> Device {
+        self.opened(config(&self.rendezvous, 0, None), false).await
+    }
+
     /// A phone as it was before ADR 0187, keeping everything; what a desktop still is.
     pub async fn desktop(&self) -> Device {
         self.device(config(&self.rendezvous, 1, None)).await
@@ -100,8 +106,14 @@ impl World {
 
     /// A new person opens the app: their key, this device's key and pass, and the three roles.
     async fn device(&self, config: SweetConductorConfig) -> Device {
+        self.opened(config, true).await
+    }
+
+    async fn opened(&self, config: SweetConductorConfig, compiled: bool) -> Device {
         let conductors = SweetConductorBatch::from_config_rendezvous(1, config).await;
-        super::compile_ahead(&conductors[0], self.dnas.iter().map(|(_, dna)| dna)).await;
+        if compiled {
+            super::compile_ahead(&conductors[0], self.dnas.iter().map(|(_, dna)| dna)).await;
+        }
         let person = SweetAgents::one(conductors[0].keystore()).await;
         let agent = SweetAgents::one(conductors[0].keystore()).await;
         let pass = step(&conductors, 0, &person, &person, &agent).await;
@@ -276,21 +288,4 @@ struct Profile {
     bio: String,
     home_area: String,
     avatar: Option<()>,
-}
-
-/// Ask `question` every second until it says yes; how long that took, or `None` after `limit`.
-pub async fn until<F, Fut>(limit: Duration, question: F) -> Option<Duration>
-where
-    F: Fn() -> Fut,
-    Fut: std::future::Future<Output = Result<bool, String>>,
-{
-    let started = Instant::now();
-    while started.elapsed() < limit {
-        let left = limit.saturating_sub(started.elapsed());
-        if matches!(tokio::time::timeout(left, question()).await, Ok(Ok(true))) {
-            return Some(started.elapsed());
-        }
-        tokio::time::sleep(Duration::from_secs(1)).await;
-    }
-    None
 }

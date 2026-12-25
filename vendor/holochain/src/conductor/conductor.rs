@@ -2550,11 +2550,9 @@ mod app_status_impls {
 
         /// Social Production patch (ADR 0182): private chats and events, which are clones, are kept
         /// in full by all their members, also on a node that keeps nothing of others elsewhere
-        /// (`target_arc_factor` 0). Public networks are never clones (ADR 0065).
+        /// (`target_arc_factor` 0). Said on every node, so that each member is told and asked from the
+        /// start. Public networks are never clones (ADR 0065).
         async fn keep_private_networks(&self, cells: &HashSet<CellId>) -> ConductorResult<()> {
-            if self.config.network.target_arc_factor > 0 {
-                return Ok(());
-            }
             let state = self.get_state().await?;
             for app in state.installed_apps().values() {
                 for (_, clone) in app.clone_cells() {

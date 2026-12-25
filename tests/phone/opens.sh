@@ -7,18 +7,6 @@ app=org.socialproduction.app
 mkdir -p "$out"
 adb shell getprop ro.product.cpu.abilist
 adb install -r "$apk" || exit 1
-# The virtual phone's own apps can be too slow and put a box ("Pixel Launcher isn't responding") over
-# ours. Android reads this setting only when its configuration changes, so change that and back.
-adb shell settings put global hide_error_dialogs 1
-adb shell cmd uimode night yes
-adb shell cmd uimode night no
-# And let the phone finish starting: its home screen is what gets stuck when ours opens on top.
-for ((i = 0; i < 24; i++)); do
-  load=$(adb shell cat /proc/loadavg | cut -d' ' -f1)
-  echo "waiting for the phone to settle: load $load"
-  awk -v l="${load:-99}" 'BEGIN { exit !(l < 3) }' && break
-  sleep 5
-done
 adb logcat -c
 adb shell am start -W -n "$app/.MainActivity"
 first=

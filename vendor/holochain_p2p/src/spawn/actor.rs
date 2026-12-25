@@ -336,6 +336,10 @@ const IN_LINE_FOR: Duration = Duration::from_secs(3);
 /// Social Production patch (ADR 0182): how long `answers` remembers.
 const ANSWERED_FOR: Duration = Duration::from_secs(30);
 const SILENT_FOR: Duration = Duration::from_secs(4);
+/// Social Production patch (ADR 0182): how long listing what is in a private network waits for a
+/// member, and for how long one that said nothing isn't asked for a list again.
+const LISTED_WITHIN: Duration = Duration::from_secs(5);
+const NOT_ASKED_FOR: Duration = Duration::from_secs(10);
 /// Timeout for each individual ping request.
 const PING_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -452,6 +456,8 @@ struct BootWrap {
     preflight: Arc<std::sync::Mutex<bytes::Bytes>>,
     orig: kitsune2_api::DynBootstrap,
     cache: std::sync::Mutex<Vec<Arc<AgentInfoSigned>>>,
+    /// Social Production patch (ADR 0182): kept here for as long as the network is open.
+    _ask: Option<Arc<crate::strangers::Ask>>,
 }
 
 impl kitsune2_api::Bootstrap for BootWrap {
@@ -461,6 +467,7 @@ impl kitsune2_api::Bootstrap for BootWrap {
             preflight,
             orig,
             cache,
+            ..
         } = self;
 
         let agents = {
@@ -516,6 +523,8 @@ struct BootWrapFact {
     compat: NetworkCompatParams,
     preflight: Arc<std::sync::Mutex<bytes::Bytes>>,
     orig: kitsune2_api::DynBootstrapFactory,
+    /// Social Production patch (ADR 0182): `None` in tests without a bootstrap server.
+    asks: Option<crate::strangers::Asks>,
 }
 
 impl kitsune2_api::BootstrapFactory for BootWrapFact {
@@ -535,6 +544,14 @@ impl kitsune2_api::BootstrapFactory for BootWrapFact {
     ) -> BoxFut<'static, K2Result<DynBootstrap>> {
         let compat = self.compat.clone();
         let preflight = self.preflight.clone();
+        let ask = self.asks.as_ref().and_then(|asks| {
+            let ask = crate::strangers::Ask::new(&builder, peer_store.clone(), space.clone())?;
+            let ask = Arc::new(ask);
+            let mut asks = asks.lock().expect("poisoned");
+            asks.retain(|_, ask| ask.strong_count() > 0);
+            asks.insert(space.clone(), Arc::downgrade(&ask));
+            Some(ask)
+        });
         let orig_fut = self.orig.create(builder, peer_store, space);
         Box::pin(async move {
             let orig = orig_fut.await?;
@@ -543,6 +560,7 @@ impl kitsune2_api::BootstrapFactory for BootWrapFact {
                 preflight,
                 orig,
                 cache: Default::default(),
+                _ask: ask,
             });
             Ok(out)
         })
@@ -610,10 +628,16 @@ impl HolochainP2pActor {
 
         // build with whatever bootstrap module is configured,
         // but wrap it in our bootstrap wrapper.
+        // Social Production patch (ADR 0182): and ask it at once when a stranger speaks.
+        #[cfg(feature = "test_utils")]
+        let asks = (!config.disable_bootstrap).then(crate::strangers::Asks::default);
+        #[cfg(not(feature = "test_utils"))]
+        let asks = Some(crate::strangers::Asks::default());
         builder.bootstrap = Arc::new(BootWrapFact {
             compat: config.compat.clone(),
             preflight: preflight.clone(),
             orig: builder.bootstrap,
+            asks: asks.clone(),
         });
 
         // Social Production patch (ADR 0187): a network opens without thousands of store reads.
@@ -667,6 +691,12 @@ impl HolochainP2pActor {
         });
 
         let kitsune = builder.build().await?;
+
+        if let Some(asks) = asks {
+            // It ends by itself once the actor is gone.
+            let kitsune = Arc::downgrade(&kitsune);
+            tokio::spawn(crate::strangers::ask_who_they_are(kitsune, asks));
+        }
 
         let kitsune2 = kitsune.clone();
         let db_getter = config.get_db_peer_meta.clone();
@@ -805,6 +835,7 @@ impl HolochainP2pActor {
 
     async fn get_peers_for_location(
         &self,
+        dna_hash: &DnaHash,
         space: &DynSpace,
         loc: u32,
     ) -> HolochainP2pResult<Vec<(AgentPubKey, Url)>> {
@@ -817,7 +848,7 @@ impl HolochainP2pActor {
         )
         .await?;
 
-        Ok(agent_list
+        let declared: Vec<_> = agent_list
             .into_iter()
             .filter_map(|a| {
                 // much less clear code-wise that way, clippy...
@@ -833,7 +864,101 @@ impl HolochainP2pActor {
                     a.url.as_ref().unwrap().clone(),
                 ))
             })
-            .collect::<Vec<_>>())
+            .collect::<Vec<_>>();
+
+        // Social Production patch (ADR 0182): whoever says they keep everything first, and in a
+        // private network every other member when none of those is connected.
+        if !self.is_private(dna_hash) {
+            return Ok(declared);
+        }
+        let connected = self.connected_peers().await;
+        if declared.iter().any(|(_, url)| connected.contains(url)) {
+            return Ok(declared);
+        }
+        let members = Self::members(space).await?;
+        Ok(members
+            .iter()
+            .filter_map(|info| {
+                let url = info.url.clone()?;
+                Some((AgentPubKey::from_k2_agent(&info.agent), url))
+            })
+            .collect())
+    }
+
+    /// Social Production patch (ADR 0182): the other members of a private network that may be there.
+    /// All of them keep everything there, but one says so only after a round of gossip found nothing
+    /// missing, and rounds are a minute apart: until then two phones in a new chat neither told nor
+    /// asked each other anything.
+    async fn members(space: &DynSpace) -> HolochainP2pResult<Vec<Arc<AgentInfoSigned>>> {
+        let mut members = kitsune2_core::get_all_responsive_remote_agents(
+            space.peer_store().clone(),
+            space.local_agent_store().clone(),
+            space.peer_meta_store().clone(),
+        )
+        .await?;
+        let now = kitsune2_api::Timestamp::now();
+        members.retain(|info| !info.is_tombstone && info.expires_at > now);
+        Ok(members)
+    }
+
+    /// Social Production patch (ADR 0182): the members to ask for a list of links in a private
+    /// network, and how. Reading a chat lists a dozen things one after another, and each waited the
+    /// whole time limit for a phone that had just gone, though everything was here. What is missing
+    /// here comes by itself, since whoever writes tells every member.
+    fn to_list(
+        &self,
+        dna_hash: &DnaHash,
+        tag: &'static str,
+        loc: u32,
+        agents: Vec<(AgentPubKey, Url)>,
+        options: &mut NetworkRequestOptions,
+    ) -> HolochainP2pResult<Vec<(AgentPubKey, Url)>> {
+        if !self.is_private(dna_hash) {
+            return Ok(agents);
+        }
+        let limit = u64::try_from(LISTED_WITHIN.as_millis()).unwrap_or(u64::MAX);
+        options.timeout_ms = Some(options.timeout_ms.unwrap_or(limit).min(limit));
+        let answered = self.answered.lock().expect("poisoned");
+        let asked: Vec<_> = agents
+            .into_iter()
+            .filter(|(_, url)| {
+                let last = answered.get(&(dna_hash.clone(), url.clone()));
+                !last.is_some_and(|(at, there)| !there && at.elapsed() < NOT_ASKED_FOR)
+            })
+            .collect();
+        if asked.is_empty() {
+            return Err(HolochainP2pError::NoPeersForLocation(tag.into(), loc));
+        }
+        Ok(asked)
+    }
+
+    /// Social Production patch (ADR 0182): nobody in a private network answered [`Self::to_list`]'s
+    /// question. That is the same as nobody being there: what is held here is the answer.
+    fn nobody_listed(
+        &self,
+        dna_hash: &DnaHash,
+        tag: &'static str,
+        loc: u32,
+        asked: Vec<Url>,
+        err: HolochainP2pError,
+    ) -> HolochainP2pError {
+        if !self.is_private(dna_hash) {
+            return err;
+        }
+        tracing::debug!(?err, "no member answered");
+        let now = std::time::Instant::now();
+        let mut answered = self.answered.lock().expect("poisoned");
+        for url in asked {
+            answered.insert((dna_hash.clone(), url), (now, false));
+        }
+        HolochainP2pError::NoPeersForLocation(tag.into(), loc)
+    }
+
+    /// Social Production patch (ADR 0182): whether all members of this network keep everything in
+    /// it: a private chat or event (`Conductor::keep_private_networks`).
+    fn is_private(&self, dna_hash: &DnaHash) -> bool {
+        let keep = self.keep.lock().expect("poisoned");
+        keep.get(dna_hash).copied().unwrap_or(false)
     }
 
     /// Social Production patch (ADR 0187): the `usual` preflight, which introduces this node in the
@@ -918,11 +1043,12 @@ impl HolochainP2pActor {
     async fn get_peers_for_location_weighted(
         &self,
         tag: &'static str,
+        dna_hash: &DnaHash,
         space: &DynSpace,
         loc: u32,
         options: &NetworkRequestOptions,
     ) -> HolochainP2pResult<Vec<(AgentPubKey, Url)>> {
-        let agents = self.get_peers_for_location(space, loc).await?;
+        let agents = self.get_peers_for_location(dna_hash, space, loc).await?;
         if agents.is_empty() {
             return Err(HolochainP2pError::NoPeersForLocation(
                 String::from(tag),
@@ -1935,8 +2061,7 @@ impl actor::HcP2p for HolochainP2pActor {
             // Not where this was chosen before joining, which is for private chats and events: all
             // their members keep everything, so they have each other to compare with. Saying so
             // too early there makes a phone look only at its own copy while that is still filling.
-            let private = self.keep.lock().expect("poisoned").contains_key(&dna_hash);
-            if !private {
+            if !self.is_private(&dna_hash) {
                 tokio::spawn(crate::keeping::serve_when_nobody_does(
                     Arc::downgrade(&space),
                     local_agent,
@@ -2222,22 +2347,27 @@ impl actor::HcP2p for HolochainP2pActor {
                 })
                 .collect();
 
-            let urls: std::collections::HashSet<Url> = get_responsive_remote_agents_near_location(
-                space.peer_store().clone(),
-                space.local_agent_store().clone(),
-                space.peer_meta_store().clone(),
-                basis_hash.get_loc(),
-                usize::MAX,
-            )
-            .await?
-            .into_iter()
-            .filter_map(|info| {
-                if info.is_tombstone {
-                    return None;
-                }
-                info.url.clone()
-            })
-            .collect();
+            let near = if self.is_private(&dna_hash) {
+                Self::members(&space).await?
+            } else {
+                get_responsive_remote_agents_near_location(
+                    space.peer_store().clone(),
+                    space.local_agent_store().clone(),
+                    space.peer_meta_store().clone(),
+                    basis_hash.get_loc(),
+                    usize::MAX,
+                )
+                .await?
+            };
+            let urls: std::collections::HashSet<Url> = near
+                .into_iter()
+                .filter_map(|info| {
+                    if info.is_tombstone {
+                        return None;
+                    }
+                    info.url.clone()
+                })
+                .collect();
 
             if op_hash_list.is_empty() {
                 return Ok(());
@@ -2284,7 +2414,7 @@ impl actor::HcP2p for HolochainP2pActor {
                 .ok_or(HolochainP2pError::K2SpaceNotFound(space_id))?;
 
             let peers = self
-                .get_peers_for_location(&space, basis_hash.get_loc())
+                .get_peers_for_location(&dna_hash, &space, basis_hash.get_loc())
                 .await?;
 
             let out = futures::future::join_all(peers.into_iter().map(|p| {
@@ -2341,7 +2471,7 @@ impl actor::HcP2p for HolochainP2pActor {
 
             let loc = dht_hash.get_loc();
             let agents = self
-                .get_peers_for_location_weighted("get", &space, loc, &options)
+                .get_peers_for_location_weighted("get", &dna_hash, &space, loc, &options)
                 .await?;
 
             let start = std::time::Instant::now();
@@ -2413,7 +2543,7 @@ impl actor::HcP2p for HolochainP2pActor {
         &self,
         dna_hash: DnaHash,
         link_key: WireLinkKey,
-        options: GetLinksRequestOptions,
+        mut options: GetLinksRequestOptions,
         zome_call_origin: Option<(ZomeName, FunctionName)>,
     ) -> BoxFut<'_, HolochainP2pResult<Vec<WireLinkOps>>> {
         Box::pin(async move {
@@ -2427,11 +2557,16 @@ impl actor::HcP2p for HolochainP2pActor {
             let agents = self
                 .get_peers_for_location_weighted(
                     "get_links",
+                    &dna_hash,
                     &space,
                     loc,
                     &options.network_req_options,
                 )
                 .await?;
+            // Social Production patch (ADR 0182): a private network's lists don't wait long.
+            let requested = &mut options.network_req_options;
+            let agents = self.to_list(&dna_hash, "get_links", loc, agents, requested)?;
+            let asked: Vec<Url> = agents.iter().map(|(_, url)| url.clone()).collect();
 
             let start = std::time::Instant::now();
 
@@ -2474,6 +2609,7 @@ impl actor::HcP2p for HolochainP2pActor {
             timing_trace_out!(out, start, a = "send_get_links");
 
             out.map(|x| vec![x])
+                .map_err(|err| self.nobody_listed(&dna_hash, "get_links", loc, asked, err))
         })
     }
 
@@ -2493,7 +2629,7 @@ impl actor::HcP2p for HolochainP2pActor {
                 .ok_or(HolochainP2pError::K2SpaceNotFound(space_id))?;
             let loc = query.base.get_loc();
             let agents = self
-                .get_peers_for_location_weighted("count_links", &space, loc, &options)
+                .get_peers_for_location_weighted("count_links", &dna_hash, &space, loc, &options)
                 .await?;
 
             let start = std::time::Instant::now();
@@ -2553,6 +2689,7 @@ impl actor::HcP2p for HolochainP2pActor {
             let agents = self
                 .get_peers_for_location_weighted(
                     "get_agent_activity",
+                    &dna_hash,
                     &space,
                     loc,
                     &options.network_req_options,
@@ -2637,6 +2774,7 @@ impl actor::HcP2p for HolochainP2pActor {
             let agents = self
                 .get_peers_for_location_weighted(
                     "get_agent_activity_multi",
+                    &dna_hash,
                     &space,
                     loc,
                     &network_req_options,
@@ -2716,7 +2854,7 @@ impl actor::HcP2p for HolochainP2pActor {
                 .ok_or(HolochainP2pError::K2SpaceNotFound(space_id))?;
             let loc = author.get_loc();
             let agents = self
-                .get_peers_for_location_weighted("must_get_agent_activity", &space, loc, &options)
+                .get_peers_for_location_weighted("must_get_agent_activity", &dna_hash, &space, loc, &options)
                 .await?;
 
             let start = std::time::Instant::now();
