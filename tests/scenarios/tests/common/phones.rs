@@ -4,7 +4,7 @@
 //! waits for.
 
 use std::fmt::Write as _;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 use holochain::conductor::config::NetworkConfig;
 use holochain::prelude::*;
@@ -17,6 +17,7 @@ use kitsune2_core::Ed25519LocalAgent;
 
 use super::devices::{install, proof, step};
 use super::net::{charter, Scoped};
+pub use super::waiting::until;
 
 /// The gateway's `BOOTSTRAP_POLL_MAX_MS` (services/gateway/src/node/mod.rs).
 const SEED_ASKS_EVERY_MS: u32 = 10_000;
@@ -287,21 +288,4 @@ struct Profile {
     bio: String,
     home_area: String,
     avatar: Option<()>,
-}
-
-/// Ask `question` every second until it says yes; how long that took, or `None` after `limit`.
-pub async fn until<F, Fut>(limit: Duration, question: F) -> Option<Duration>
-where
-    F: Fn() -> Fut,
-    Fut: std::future::Future<Output = Result<bool, String>>,
-{
-    let started = Instant::now();
-    while started.elapsed() < limit {
-        let left = limit.saturating_sub(started.elapsed());
-        if matches!(tokio::time::timeout(left, question()).await, Ok(Ok(true))) {
-            return Some(started.elapsed());
-        }
-        tokio::time::sleep(Duration::from_secs(1)).await;
-    }
-    None
 }

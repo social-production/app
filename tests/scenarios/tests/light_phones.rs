@@ -104,6 +104,9 @@ async fn two_phones_chat_with_nobody_else() {
     ann.close().await;
     let kept = until(SOON, || chat::reads(&bob, &his, 3)).await;
     println!("with her phone off he reads it all after {kept:?}");
+    if kept.is_none() {
+        println!("what he gets: {:?}", chat::reads(&bob, &his, 3).await);
+    }
     bob.close_last().await;
     for (what, took) in [("first", first), ("second", second), ("third", third)] {
         assert!(took.is_some_and(|t| t < AT_ONCE), "{what}: {took:?}");
