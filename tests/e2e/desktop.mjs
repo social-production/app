@@ -109,9 +109,19 @@ await popup.waitFor({ state: 'detached' });
 log('a popup closes with ×, Escape and a click outside');
 
 await bob.goto(`${BASE}/map`);
-const stage = await bob.locator('.map-stage').boundingBox();
-const bar = await bob.locator('.map-filter-capsule').boundingBox();
-const controls = await bob.locator('.map-controls').boundingBox();
+await bob.locator('.map-controls').waitFor();
+// The activity panel slides in beside the map and narrows it: measure once nothing moves.
+const mapBoxes = () =>
+  Promise.all(['.map-stage', '.map-filter-capsule', '.map-controls'].map((c) => bob.locator(c).boundingBox()));
+let boxes = await mapBoxes();
+for (let still = 0, i = 0; still < 3; i++) {
+  assert.ok(i < 40, 'the map comes to rest');
+  await bob.waitForTimeout(500);
+  const now = await mapBoxes();
+  still = JSON.stringify(now) === JSON.stringify(boxes) ? still + 1 : 0;
+  boxes = now;
+}
+const [stage, bar, controls] = boxes;
 assert.ok(bar.x - stage.x < 30 && bar.y - stage.y < 30, 'search and filters at the top left');
 assert.ok(
   stage.x + stage.width - controls.x - controls.width < 30 &&
