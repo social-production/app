@@ -148,6 +148,8 @@ opt-level = 3
 [patch.crates-io]
 lair_keystore_api = { path = "vendor/lair_keystore_api" }
 holochain = { path = "vendor/holochain" }
+holochain_data = { path = "vendor/holochain_data" }
+holochain_state = { path = "vendor/holochain_state" }
 holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
 sysinfo = { path = "vendor/sysinfo" }
 netdev = { path = "vendor/netdev" }
