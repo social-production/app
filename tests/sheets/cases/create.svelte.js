@@ -54,11 +54,11 @@ export default [
   },
   {
     id: 'create-event', name: 'New private event', of: 'features/projects/create/CreateEvent.svelte', load: () => import('#lib/features/projects/create/CreateEvent.svelte'),
-    states: { 'step 1': {}, 'step 2': { act: () => through(1) }, 'step 3': { act: () => through(2) } },
+    states: { 'step 1': {}, 'step 2': { act: () => through(1) }, 'step 3': { act: () => through(2) }, 'last step': { act: () => through(6) } },
   },
   {
     id: 'create-request', name: 'New help request', of: 'features/projects/help/CreateHelpRequest.svelte', load: () => import('#lib/features/projects/help/CreateHelpRequest.svelte'),
-    states: { 'step 1': {}, 'step 2': { act: () => through(1) }, 'step 3': { act: () => through(2) } },
+    states: { 'step 1': {}, 'step 2': { act: () => through(1) }, 'step 3': { act: () => through(2) }, 'last step': { act: () => through(5) } },
   },
   {
     id: 'create-thread', name: 'New thread', of: 'features/projects/discussions/CreateThread.svelte', load: () => import('#lib/features/projects/discussions/CreateThread.svelte'),

@@ -51,12 +51,17 @@ export const nothing = () => {};
 /** Fills what this step of a create flow needs, then goes on, `steps` times. */
 export async function through(steps) {
   for (let i = 0; i < steps; i++) {
-    for (const field of document.querySelectorAll('.overlay-body [aria-required=true]')) {
+    for (const field of document.querySelectorAll('.overlay-body :is([aria-required=true], [type=date], [type=time])')) {
       if (!field.checkVisibility() || field.value.trim()) continue;
-      field.value = 'neighbourhood-garden';
+      field.value = { date: '2027-01-16', time: '10:00' }[field.type] ?? 'neighbourhood-garden';
       field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
     }
     if (document.querySelector('.tag-step')) await click('.tag-result', 0);
+    if (document.querySelector('.invite-list') && !document.querySelector('.invite-row')) {
+      await type('.invite-list input', 'leila', 0);
+      await click('.invite-list [role=option], .invite-list .suggestion-list button', 0);
+    }
     await tick();
     await next();
     // A place can't be searched here: say it is online.
