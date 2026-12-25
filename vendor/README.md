@@ -25,8 +25,3 @@ Patched copies of upstream crates, applied workspace-wide with `[patch.crates-io
 | `holochain_state` 0.7.1 | crates.io (Apache-2.0) | `cache_chain_ops` keeps the verdict that came with a fetched record, for readers only (`src/dht_store/cache.rs`); refusals are served only with their warrant (`with_proof` in `refused.rs`); `get` asks `is_gone` (`reads.rs`) | A phone keeps nothing for others, so it goes by what full nodes say, and upstream stored "refused" as "accepted" (ADR 0194). |
 | `libc` 0.2.191 | crates.io (MIT OR Apache-2.0) | The `net/route.h` constants are kept on iOS (`src/unix/bsd/mod.rs`, `src/unix/bsd/apple/mod.rs`); upstream leaves them to macOS | iroh's `netwatch` reads routes with them on iOS too, and the kernel's values are the same, so it failed to compile for the iPhone app (ADR 0143). Constants only: nothing new is linked. |
 | `tauri-plugin-hc` 0.1.0 | crates.io (MIT OR Apache-2.0) | `src/android.rs` (a `JNI_OnLoad` that sets `ndk_context`) is gone | `tao` 0.37, which Tauri 2.12 uses, sets `ndk_context` itself when the activity is created. The second setter fails an assertion, so the Android app closed as soon as it was opened (ADR 0179). |
-
-## Running the tests of `holochain_state`
-It is outside the workspace. Copy it and `holochain_data` side by side somewhere else, then
-`cargo test --features test_utils dht_store` with `--config 'patch.crates-io.holochain_data.path="../holochain_data"'`.
-The published crate's `Cargo.lock` is in the copy, so versions stay as upstream tested them.

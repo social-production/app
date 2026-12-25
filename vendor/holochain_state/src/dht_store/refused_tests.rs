@@ -1,5 +1,5 @@
 //! Social Production patch (ADR 0194): what validators refused is left out of every read, and
-//! nothing else is. How to run these: `vendor/README.md`.
+//! nothing else is. How to run these: the ADR.
 
 use super::*;
 use crate::query::link::GetLinksFilter;
