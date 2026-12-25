@@ -136,7 +136,7 @@ class Phone:
     def frozen_by_translation(self):
         """The app froze at its start in a way only a phone that translates ARM code has: iroh's
         netwatch runs Android's `ip` to find the route, and the new process never becomes `ip`, so
-        there are two of ours. The app waits for it for good (3 of 9 starts, 25 Dec 2026)."""
+        there are two of ours. The app waits for it for good (3 of 7 starts of one build, 25 Dec 2026)."""
         return len(self.adb("shell", "pidof", APP).split()) > 1
 
     def start_again(self):

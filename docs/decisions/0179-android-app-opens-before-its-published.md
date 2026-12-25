@@ -31,7 +31,7 @@ Android closed the app. A virtual phone showed it on Android 11, 14 and 16.
   A second tap on "Create account" is allowed and reported. The 24 words are never printed or pictured.
 - **A freeze of the ARM file on the virtual phone is reported, and the app started once more.** iroh's
   `netwatch` 0.19 runs `/system/bin/ip` to find the route. Under the translation from ARM the new process
-  sometimes never becomes `ip`, and the app waits for it for good: 3 of 9 starts, always at that place, with
+  sometimes never becomes `ip`, and the app waits for it for good: 3 of 7 starts of one build, always at that place, with
   two processes of ours. It wasn't seen in the build for the virtual phone's own chip or on the owner's
   phone. If a real phone ever stays white after opening, look here first.
 - **A failed sign-up brings its reason into view.** It stood below the agreement, off the screen, so it
