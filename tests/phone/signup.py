@@ -140,9 +140,12 @@ def first_project(phone):
     """How long a first project takes to open. It only looks, and never fails the run: what is on the
     live network changes. A look at the screen takes 2-4 s, so the times are that rough."""
     nodes = [n for n in phone.look() if n.said]
-    meta = next((i for i, n in enumerate(nodes) if " · " in n.said or n.said == "·"), None)
-    title = next((n for n in nodes[(meta or 0) + 1 :] if len(n.said) > 9 and "·" not in n.said), None)
-    if meta is None or not title:
+    # A card: its line "Project · Plan · 2d", then the title at the left edge below it.
+    meta = next((n for n in nodes if " · " in n.said or n.said == "·"), None)
+    title = meta and next(
+        (n for n in nodes if n.top > meta.bottom and n.left < 80 and "Button" not in n.kind), None
+    )
+    if not title:
         phone.log("no project in sight to open")
         return
     phone.tap(title)

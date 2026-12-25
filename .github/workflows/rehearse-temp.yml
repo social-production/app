@@ -8,18 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
-      max-parallel: 4
+      max-parallel: 12
       fail-fast: false
       matrix:
-        app: [download]
-        try: [1, 2, 3, 4]
+        app: [download, bundle]
+        try: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
         with:
           name: android
           path: app
-          run-id: "51766970808"
+          run-id: "51795457319"
           github-token: ${{ github.token }}
       - name: The app to install
         run: |
@@ -44,7 +44,7 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           disable-animations: true
-          script: bash tests/phone/opens.sh app.apk out 45 && python3 tests/phone/signup.py out --rehearse
+          script: bash tests/phone/opens.sh app.apk out 45 && (python3 tests/phone/signup.py out --rehearse || (bash tests/phone/stacks.sh out; false))
       - uses: actions/upload-artifact@v4
         if: always()
         with:
