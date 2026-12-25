@@ -32,8 +32,7 @@ const allGone = () => Promise.all([ann, ...both].map(screenGone));
 log('bob is signed in on two devices');
 
 await ring();
-await press(ann, 'End call');
-await Promise.all(both.map((page) => statusIs(page, 'Call ended', 5_000)));
+await Promise.all([...both.map((page) => statusIs(page, 'Call ended', 15_000)), press(ann, 'End call')]);
 await allGone();
 log('ann hung up first: both devices stop ringing');
 
@@ -52,18 +51,23 @@ await allGone();
 log('one device answered, the other stopped, and the call went on');
 
 await ring();
-await press(bob, 'Decline');
-await statusIs(ann, 'Call declined', 15_000);
-await statusIs(bob2, 'Call ended', 5_000);
+// A finished call leaves the screen after 2.5 s, so look at both at once.
+await Promise.all([
+  statusIs(ann, 'Call declined', 15_000),
+  statusIs(bob2, 'Call ended', 15_000),
+  press(bob, 'Decline'),
+]);
 await allGone();
 log('declined on one device: the other stops too');
 
 const began = Date.now();
 await ring();
-await statusIs(ann, 'No answer', 70_000);
+await Promise.all([
+  statusIs(ann, 'No answer', 70_000),
+  ...both.map((page) => statusIs(page, 'Call ended', 75_000)),
+]);
 const waited = (Date.now() - began) / 1000;
 assert.ok(waited > 40, `an open app rings for 45 seconds, not ${waited}`);
-await Promise.all(both.map((page) => statusIs(page, 'Call ended', 5_000)));
 await allGone();
 log(`nobody answered: ann gave up after ${Math.round(waited)} s`);
 
