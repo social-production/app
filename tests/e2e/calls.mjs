@@ -6,52 +6,27 @@
 // 15 s and Bob answers in the app he opens only then. With Bob's app closed and nothing to wake,
 // Ann's next call says "Not available right now". Each call leaves web's line in the chat
 // (ADR 0051): "Call declined", one "Voice call · 0:0X" on both phones, then "No answer".
+// Hanging up first, nobody answering, two devices and strangers: calls-missed.mjs.
 //   node tests/e2e/calls.mjs http://localhost:4174 [screens dir]
 // It signs up two test accounts, so it may run against the live test network too.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 
-import { BASE, browser, device, errors, log, messageFromProfile, signUp } from './lib.mjs';
+import { line, newPerson, phone, screen, screenGone, startChat, status, statusIs } from './callLib.mjs';
+import { BASE, browser, device, errors, log, messageFromProfile } from './lib.mjs';
 
 const out = process.argv[3] ?? 'screens';
 mkdirSync(out, { recursive: true });
-const phone = { width: 390, height: 844 };
 const stamp = Date.now().toString(36).slice(-5);
 const [annName, bobName] = [`ann${stamp}`, `bob${stamp}`];
 const hello = `Can I call you? ${stamp}`;
 
-const screen = (page) => page.locator('.call-screen');
-const status = (page) => page.locator('.call-screen .call-status');
-const line = (page, text) => page.locator('.chat-panel .call-line', { hasText: text });
-const row = (page, name) => page.locator('.conversation-row', { hasText: name }).first();
-
-async function statusIs(page, pattern, timeout = 60_000) {
-  await page.locator('.call-screen .call-status', { hasText: pattern }).waitFor({ timeout });
-}
-
 const ann = await device({ viewport: phone });
-await signUp(ann, annName);
+const { key: annKey } = await newPerson(ann, annName);
 const bob = await device({ viewport: phone });
-await signUp(bob, bobName);
-await bob.goto(`${BASE}/settings`);
-const key = bob.locator('#settings-account .key');
-await key.waitFor({ timeout: 60_000 });
-const bobKey = (await key.innerText()).trim();
+const { key: bobKey } = await newPerson(bob, bobName);
 log('two accounts signed up');
-
-await ann.goto(`${BASE}/profile/${bobKey}`);
-await messageFromProfile(ann, bobName, hello);
-const chatUrl = ann.url();
-log('ann messaged bob');
-
-// Bob's node learns of the chat through his inbox; wait until his list shows it.
-for (let i = 0; i < 20 && !(await row(bob, annName).count()); i++) {
-  await bob.goto(`${BASE}/messages`);
-  await bob.waitForTimeout(5000);
-}
-await row(bob, annName).waitFor({ timeout: 10_000 });
-await bob.goto(`${BASE}/`);
-log('bob has the chat');
+const chatUrl = await startChat(ann, annName, bob, bobName, bobKey, hello);
 
 const callButton = ann.getByRole('button', { name: `Call ${bobName}` });
 await ann.screenshot({ path: `${out}/phone390-call-button.png` });
@@ -64,7 +39,7 @@ await bob.getByRole('button', { name: 'Decline' }).click();
 await statusIs(ann, 'Call declined');
 log('bob declined the first call');
 
-await screen(ann).waitFor({ state: 'detached', timeout: 15_000 });
+await screenGone(ann);
 await callButton.click();
 await statusIs(bob, 'Incoming voice call');
 await bob.getByRole('button', { name: 'Accept' }).click();
@@ -94,9 +69,6 @@ await bob.goto(`${BASE}/`);
 log('the declined and the finished call left their lines');
 
 // Someone you blocked doesn't ring your app, and isn't told why.
-await ann.goto(`${BASE}/settings`);
-const annKey = (await ann.locator('#settings-account .key').innerText({ timeout: 60_000 })).trim();
-await ann.goto(chatUrl);
 await bob.goto(`${BASE}/profile/${annKey}`);
 await bob.getByRole('button', { name: `More for ${annName}` }).click();
 await bob.getByRole('menuitem', { name: `Block ${annName}` }).click();
@@ -105,7 +77,7 @@ await bob.waitForTimeout(3000);
 await callButton.click();
 await statusIs(ann, 'Not available right now', 40_000);
 assert.equal(await screen(bob).count(), 0, 'nothing rings for someone you blocked');
-await screen(ann).waitFor({ state: 'detached', timeout: 15_000 });
+await screenGone(ann);
 await bob.getByRole('button', { name: `More for ${annName}` }).click();
 await bob.getByRole('menuitem', { name: `Unblock ${annName}` }).click();
 await bob.waitForTimeout(3000);
@@ -148,10 +120,8 @@ log('a closed app is rung for longer than 15 seconds, and answers');
 // A new account for the last call: nothing of theirs can be woken.
 const cat = await device({ viewport: phone });
 const catName = `cat${stamp}`;
-await signUp(cat, catName);
-await cat.goto(`${BASE}/settings`);
-const catKey = (await cat.locator('#settings-account .key').innerText({ timeout: 60_000 })).trim();
-await screen(ann).waitFor({ state: 'detached', timeout: 15_000 });
+const { key: catKey } = await newPerson(cat, catName);
+await screenGone(ann);
 await ann.goto(`${BASE}/profile/${catKey}`);
 await messageFromProfile(ann, catName, hello);
 await phoneContext.close();

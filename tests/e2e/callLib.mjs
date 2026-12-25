@@ -1,0 +1,48 @@
+// What the call tests share (calls.mjs, calls-missed.mjs): the call screen, the chat's call
+// lines, and two people who already have a direct chat.
+import { BASE, log, messageFromProfile, signUp } from './lib.mjs';
+
+export const phone = { width: 390, height: 844 };
+
+export const screen = (page) => page.locator('.call-screen');
+export const status = (page) => page.locator('.call-screen .call-status');
+export const line = (page, text) => page.locator('.chat-panel .call-line', { hasText: text });
+export const row = (page, name) => page.locator('.conversation-row', { hasText: name }).first();
+export const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
+
+export async function statusIs(page, pattern, timeout = 60_000) {
+  await page.locator('.call-screen .call-status', { hasText: pattern }).waitFor({ timeout });
+}
+
+/** The call screen closes by itself a moment after a call. */
+export const screenGone = (page) => screen(page).waitFor({ state: 'detached', timeout: 15_000 });
+
+/** This account's key, from Settings. */
+export async function accountKey(page) {
+  await page.goto(`${BASE}/settings`);
+  const key = page.locator('#settings-account .key');
+  await key.waitFor({ timeout: 60_000 });
+  return (await key.innerText()).trim();
+}
+
+/** `a` writes to `b` first; returns the chat's address once `b`'s list shows it. */
+export async function startChat(a, aName, b, bName, bKey, body) {
+  await a.goto(`${BASE}/profile/${bKey}`);
+  await messageFromProfile(a, bName, body);
+  const url = a.url();
+  // b's node learns of the chat through the inbox; wait until the list shows it.
+  for (let i = 0; i < 20 && !(await row(b, aName).count()); i++) {
+    await b.goto(`${BASE}/messages`);
+    await b.waitForTimeout(5000);
+  }
+  await row(b, aName).waitFor({ timeout: 10_000 });
+  await b.goto(`${BASE}/`);
+  log(`${aName} has a chat with ${bName}`);
+  return url;
+}
+
+/** Signs `page` up and returns its key and its 24 words. */
+export async function newPerson(page, name) {
+  const words = await signUp(page, name);
+  return { key: await accountKey(page), words };
+}
