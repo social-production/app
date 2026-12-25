@@ -57,11 +57,9 @@ def fill_in(phone, name):
     to_the_form(phone)
     phone.picture("1-onboarding")
     phone.write(0, name)
-    phone.tap(phone.find("Next", kind="Button"))
-    phone.find("Your recovery phrase", scroll=False)
+    phone.go_on("Next", to="Your recovery phrase")
     words = read_words(phone)
-    phone.tap(phone.find("I've written them down", kind="Button"))
-    phone.find("Check your phrase", scroll=False)
+    phone.go_on("I've written them down", to="Check your phrase")
     said = [re.fullmatch(r"Word #(\d+)", n.said) for n in phone.look()]
     asked = list(dict.fromkeys(int(m.group(1)) for m in said if m))
     phone.log(f"asked for words {asked}")
@@ -69,7 +67,7 @@ def fill_in(phone, name):
         raise NotReached("couldn't read the words the app asks for")
     for i, number in enumerate(asked):
         phone.write(i, words[number])
-    phone.tap(phone.find("Next", kind="Button"))
+    phone.go_on("Next", to="Before you join")
     phone.tap(phone.find(AGREE))
     phone.picture("3-agree")
     return list(words.values())
@@ -143,7 +141,8 @@ def first_project(phone):
     live network changes. A look at the screen takes 2-4 s, so the times are that rough."""
     nodes = [n for n in phone.look() if n.said]
     meta = next((i for i, n in enumerate(nodes) if " · " in n.said or n.said == "·"), None)
-    title = next((n for n in nodes[(meta or 0) + 1 :] if len(n.said) > 9 and "·" not in n.said), None)
+    small = re.compile(r"·|^(created|updated) |^.{0,9}$")
+    title = next((n for n in nodes[(meta or 0) + 1 :] if not small.search(n.said)), None)
     if meta is None or not title:
         phone.log("no project in sight to open")
         return
