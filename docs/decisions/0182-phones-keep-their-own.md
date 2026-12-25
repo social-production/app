@@ -36,8 +36,10 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
   neither told nor asked each other anything.
 - **Reading a private chat or event doesn't wait for someone who just left** (`to_list`). It lists a dozen
   things one after another, and each waited the whole limit, a minute, for a phone that went without a
-  goodbye; then the read failed, though everything was here. Now a list waits 5 s at most, a member that
-  was silent isn't asked for 10 s, and what the phone holds is shown.
+  goodbye; then the read failed, though everything was here. Now a list that a member answered before
+  waits 5 s at most, a member that was silent isn't asked for 10 s, and what the phone holds is shown.
+  One nobody answered yet waits as before (`listed.rs`). Without that, 6 of 75 answers in a new chat
+  failed with "You're not in this chat anymore": the list of members had never arrived.
 - **Validation asks the others for what isn't here or isn't checked yet** (`must_get_valid_record`).
   Upstream a node that keeps everything looks only at its own copy.
 - **A message from somebody unknown is a reason to ask who is new** (`strangers.rs`). Kitsune drops what a

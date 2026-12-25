@@ -288,6 +288,8 @@ pub(crate) struct HolochainP2pActor {
     /// Social Production patch (ADR 0182): when each peer last did or didn't answer a ping before
     /// publishing, so a round with many things to tell asks once.
     answered: Mutex<HashMap<(DnaHash, Url), (std::time::Instant, bool)>>,
+    /// Social Production patch (ADR 0182): lists in private networks a member answered before.
+    listed: Mutex<crate::listed::Listed>,
     compat: NetworkCompatParams,
     preflight: Arc<Mutex<bytes::Bytes>>,
     evt_sender: Arc<std::sync::OnceLock<WrapEvtSender>>,
@@ -733,6 +735,7 @@ impl HolochainP2pActor {
             target_arc_factor: config.target_arc_factor,
             keep: Mutex::default(),
             answered: Mutex::default(),
+            listed: Mutex::default(),
             compat: config.compat,
             preflight,
             evt_sender,
@@ -918,17 +921,18 @@ impl HolochainP2pActor {
 
     /// Social Production patch (ADR 0182): the members to ask for a list of links in a private
     /// network, and how. Reading a chat lists a dozen things one after another, and each waited the
-    /// whole time limit for a phone that had just gone, though everything was here. What is missing
-    /// here comes by itself, since whoever writes tells every member.
+    /// whole time limit for a phone that had just gone, though everything was here. Only for a list
+    /// a member answered before: what they said is here since. One that nobody answered yet waits as
+    /// long as ever, or someone who just joined finds no invitation and isn't in the chat.
     fn to_list(
         &self,
         dna_hash: &DnaHash,
         tag: &'static str,
-        loc: u32,
+        list: &WireLinkKey,
         agents: Vec<(AgentPubKey, Url)>,
         options: &mut NetworkRequestOptions,
     ) -> HolochainP2pResult<Vec<(AgentPubKey, Url)>> {
-        if !self.is_private(dna_hash) {
+        if !self.is_private(dna_hash) || !self.is_listed(dna_hash, list) {
             return Ok(agents);
         }
         let limit = u64::try_from(LISTED_WITHIN.as_millis()).unwrap_or(u64::MAX);
@@ -942,6 +946,7 @@ impl HolochainP2pActor {
             })
             .collect();
         if asked.is_empty() {
+            let loc = list.base.get_loc();
             return Err(HolochainP2pError::NoPeersForLocation(tag.into(), loc));
         }
         Ok(asked)
@@ -953,11 +958,11 @@ impl HolochainP2pActor {
         &self,
         dna_hash: &DnaHash,
         tag: &'static str,
-        loc: u32,
+        list: &WireLinkKey,
         asked: Vec<Url>,
         err: HolochainP2pError,
     ) -> HolochainP2pError {
-        if !self.is_private(dna_hash) {
+        if !self.is_private(dna_hash) || !self.is_listed(dna_hash, list) {
             return err;
         }
         tracing::debug!(?err, "no member answered");
@@ -966,7 +971,12 @@ impl HolochainP2pActor {
         for url in asked {
             answered.insert((dna_hash.clone(), url), (now, false));
         }
-        HolochainP2pError::NoPeersForLocation(tag.into(), loc)
+        HolochainP2pError::NoPeersForLocation(tag.into(), list.base.get_loc())
+    }
+
+    fn is_listed(&self, dna_hash: &DnaHash, list: &WireLinkKey) -> bool {
+        let listed = self.listed.lock().expect("poisoned");
+        listed.contains(dna_hash, list)
     }
 
     /// Social Production patch (ADR 0182): whether all members of this network keep everything in
@@ -2514,7 +2524,7 @@ impl actor::HcP2p for HolochainP2pActor {
                 .await?;
             // Social Production patch (ADR 0182): a private network's lists don't wait long.
             let requested = &mut options.network_req_options;
-            let agents = self.to_list(&dna_hash, "get_links", loc, agents, requested)?;
+            let agents = self.to_list(&dna_hash, "get_links", &link_key, agents, requested)?;
             let asked: Vec<Url> = agents.iter().map(|(_, url)| url.clone()).collect();
 
             let start = std::time::Instant::now();
@@ -2557,8 +2567,12 @@ impl actor::HcP2p for HolochainP2pActor {
 
             timing_trace_out!(out, start, a = "send_get_links");
 
+            if out.is_ok() && self.is_private(&dna_hash) {
+                let mut listed = self.listed.lock().expect("poisoned");
+                listed.insert(&dna_hash, &link_key);
+            }
             out.map(|x| vec![x])
-                .map_err(|err| self.nobody_listed(&dna_hash, "get_links", loc, asked, err))
+                .map_err(|err| self.nobody_listed(&dna_hash, "get_links", &link_key, asked, err))
         })
     }
 
