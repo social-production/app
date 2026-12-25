@@ -91,9 +91,16 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
         carried.moved > 0 && carried.refused == 0,
         "the archivist carries Ann's and Bob's records: {carried:?}"
     );
+    // Takes about 8 s. Now and then one node takes in nothing for the whole of the usual 60 s wait. A
+    // node checks records one after another, and a request to another node that gets no answer holds
+    // the rest up for 60 s too, which is the likely cause but was never caught recovering. One that
+    // stays stuck still fails here; the time says which it was.
     let started = std::time::Instant::now();
     await_consistency_s(200, &new).await.expect("consistency");
-    eprintln!("AGREED after {:.1?}", started.elapsed());
+    eprintln!(
+        "everybody had the carried records after {:.1?}",
+        started.elapsed()
+    );
 
     let resolved: Vec<Option<ActionHash>> = conductors[2]
         .call(&new[2].zome("migrate"), "resolve", vec![bug])
