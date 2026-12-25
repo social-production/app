@@ -121,6 +121,13 @@
 }
 
 /* The insurance line's editor in a body's Details (LAUNCH A4). */
+/* Half a card wide on a phone: the buttons are as narrow as their words, so none breaks in two. */
+.shell .hb-facts-list .steps.steps.steps.steps.steps.steps > button.step-back,
+.shell .hb-facts-list .steps.steps.steps.steps.steps.steps > button.step-next {
+  min-width: 0;
+  padding-inline: 12px;
+}
+
 .shell .hb-facts-list .hb-insurance-input {
   width: 100%;
   box-sizing: border-box;

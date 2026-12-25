@@ -108,6 +108,11 @@
   flex: 1;
   height: 36px;
   padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
   background: transparent;
   color: var(--text-soft);
   font-size: 13.5px;

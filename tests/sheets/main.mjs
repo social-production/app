@@ -39,7 +39,8 @@ window.show = async (id, state) => {
   stage.className = sheet.within ?? 'shell';
   const { default: Component } = await sheet.load();
   const given = typeof props === 'function' ? props() : props;
-  const all = { ...(sheet.props?.() ?? {}), ...given };
+  // A sheet's own state object goes in whole, so it stays live.
+  const all = sheet.props ? { ...sheet.props(), ...given } : given;
   // A page that isn't a popup sits in the app's own wrappers.
   let target = stage;
   stage.replaceChildren();

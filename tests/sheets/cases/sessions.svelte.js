@@ -36,7 +36,16 @@ export default [
       'step 3': { props: wizard(), act: steps(2) },
       'last step': { props: wizard(), act: steps(3) },
       'last step, session': { props: wizard({ session: true }), act: steps(3) },
-      busy: { props: wizard({ error: 'The network didn’t answer.' }), act: steps(3) },
+      failed: { props: wizard({ error: 'The network didn’t answer.' }), act: steps(3) },
+      busy: {
+        // It turns busy on the last step.
+        props: () => {
+          const p = $state(wizard()());
+          p.onSubmit = () => (p.busy = true);
+          return p;
+        },
+        act: steps(4),
+      },
     },
   },
   {

@@ -58,8 +58,11 @@
   flex: 1 1 0;
 }
 
+/* Never narrower than its longest word: long languages broke "перезапустить" in two. */
 :is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
   > .sheet-submit {
+  min-width: min-content;
+  overflow-wrap: break-word;
   border-color: var(--brand);
   background: var(--brand);
   color: var(--on-brand);
@@ -272,5 +275,12 @@
   .shell .messages-page .new-message-head > .round-back:has(> span) {
     order: 1;
     margin-inline-start: auto;
+  }
+}
+
+@media (min-width: 1081px) {
+  .qr-panel .qr-tabs {
+    align-self: center;
+    width: min(420px, 100%);
   }
 }

@@ -43,21 +43,23 @@ const wrong = [];
 async function look(view) {
   const pictures = [];
   if (out) mkdirSync(join(out, view.name), { recursive: true });
-  // French and Russian have the longest words, Arabic runs the other way; the rest are only measured.
-  const drawn = !view.lang || ['fr', 'ru', 'ar'].includes(view.lang);
-  const shoot = out && drawn && (async (sheet, page) => {
+  // French has the longest words and Arabic runs the other way; the rest are only measured.
+  const drawn = !view.lang || ['fr', 'ar'].includes(view.lang);
+  const shoot = out && drawn ? async (sheet, page) => {
     const path = join(out, view.name, `${sheet.id}--${sheet.state.replace(/\W+/g, '-')}.jpg`);
     await page.screenshot({ path, type: 'jpeg', quality: 80 });
     pictures.push({ path, name: sheet.name, state: sheet.state });
-  });
+  } : undefined;
   const { problems, seen, sheets } = await walk(browser, url, view, { shoot, only });
   count = Math.max(count, seen.length);
   forgotten = missing(join(ui, 'src/lib'), sheets);
   wrong.push(...problems.map((p) => `${view.name}: ${p}`));
-  const wide = view.width > 1000;
-  const size = wide ? 15 : 18;
-  for (let i = 0; i < pictures.length; i += size)
-    await contactSheet(browser, pictures.slice(i, i + size), join(out, `${view.name}-${String(i / size).padStart(2, '0')}.jpg`), wide ? { columns: 3, width: 440 } : {});
+  // The light phone pictures large enough to read; the rest smaller, a computer's without its edges.
+  const layout = view.width > 1000
+    ? { size: 24, columns: 6, width: 300, middle: true }
+    : view.name === '390-light' ? { size: 18, columns: 6, width: 195 } : { size: 30, columns: 10, width: 135 };
+  for (let i = 0; i < pictures.length; i += layout.size)
+    await contactSheet(browser, pictures.slice(i, i + layout.size), join(out, `${view.name}-${String(i / layout.size).padStart(2, '0')}.jpg`), layout);
 }
 // Four at a time: one browser, a page for each view.
 const waiting = [...VIEWS];

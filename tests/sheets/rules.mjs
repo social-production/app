@@ -31,6 +31,37 @@ export function wrongButtons({ ends, popup, root }) {
   };
   const name = (el) => `"${words(el) || el.getAttribute('aria-label') || el.className}"`;
 
+  /** A word that starts on one line and ends on the next (Chinese may break anywhere). */
+  const splitWord = (el) => {
+    if (document.documentElement.lang.startsWith('zh')) return null;
+    const text = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = text.nextNode(); node; node = text.nextNode())
+      for (const { 0: word, index } of node.data.matchAll(/[\p{L}\p{M}]{3,}/gu)) {
+        const range = document.createRange();
+        range.setStart(node, index);
+        range.setEnd(node, index + word.length);
+        if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) return word;
+      }
+    return null;
+  };
+
+  // A button over the heading hides it.
+  const heading = layer.querySelector('h2');
+  for (const el of all.filter((b) => heading && b.closest('header') && !b.contains(heading))) {
+    const copy = heading.parentElement;
+    for (const line of [...copy.children].filter((c) => seen(c) && !c.matches('button'))) {
+      const range = document.createRange();
+      range.selectNodeContents(line);
+      for (const r of range.getClientRects()) {
+        const b = box(el);
+        if (r.width && Math.min(b.right, r.right) - Math.max(b.left, r.left) > 2 && Math.min(b.bottom, r.bottom) - Math.max(b.top, r.top) > 4) {
+          wrong.push(`${name(el)} covers the heading`);
+          break;
+        }
+      }
+    }
+  }
+
   if (dialog && popup) {
     if (exits.length !== 1) wrong.push(`${exits.length} × buttons`);
     for (const x of exits) {
@@ -72,6 +103,7 @@ export function wrongButtons({ ends, popup, root }) {
       const p = box(el);
       if (p.left < 0 || p.right > innerWidth + 0.5) tell(`${name(el)} runs off the side`);
       if (el.scrollWidth > el.clientWidth + 1) tell(`${name(el)} is cut off`);
+      if (splitWord(el)) tell(`${name(el)} breaks "${splitWord(el)}" in two`);
       if (!words(el) && !isExit(el)) tell(`${name(el)} has no words`);
       if (el.closest('footer') && p.bottom > innerHeight + 0.5) tell(`${name(el)} is below the screen`);
       const style = getComputedStyle(el);

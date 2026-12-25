@@ -133,3 +133,10 @@
     flex: none;
   }
 }
+
+/* The rating's button rests on a grey panel, so while it waits for a star it isn't grey itself. */
+.activity-ui.activity-ui.activity-ui
+  .rating-actions.rating-actions
+  .sheet-submit.step-next:disabled {
+  background: var(--panel);
+}
