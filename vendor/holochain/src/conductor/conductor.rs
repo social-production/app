@@ -384,6 +384,11 @@ mod startup_shutdown_impls {
             let state = self.get_state().await?;
             // create cells with their config override
             for (_, app) in state.enabled_apps() {
+                // Social Production patch (ADR 0182): private chats and events from before.
+                for (_, clone) in app.clone_cells() {
+                    self.holochain_p2p
+                        .was_here_before(clone.dna_hash().clone());
+                }
                 let config_override = Self::p2p_config_overrides(&app.manifest);
                 let cell_ids = app.all_enabled_cells();
                 self.clone()
