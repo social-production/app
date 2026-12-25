@@ -24,6 +24,11 @@ class MainActivity : TauriActivity() {
     HelpJob.ensure(applicationContext)
   }
 
+  override fun onDestroy() {
+    if (isFinishing) HelpWork.closing(applicationContext)
+    super.onDestroy()
+  }
+
   override fun onNewIntent(intent: Intent) {
     super.onNewIntent(intent)
     keepLink(intent)

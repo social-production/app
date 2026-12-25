@@ -59,9 +59,10 @@ def plug(on):
         sh("dumpsys", "battery", "unplug")
 
 
-def window():
-    """Whether the app has a window open."""
-    return APP in sh("dumpsys", "activity", "activities")
+def in_front():
+    """Whether the app is what the phone shows."""
+    all_of_it = sh("dumpsys", "activity", "activities")
+    return any(APP in line for line in all_of_it.splitlines() if "ResumedActivity" in line)
 
 
 def open_page():
@@ -119,7 +120,7 @@ def without_the_app():
     if not until("without the app, Android starts it", helping, 240):
         print(sh("dumpsys", "jobscheduler", APP)[:6000])
         return
-    print("a window meanwhile:", window(), "- memory:", memory())
+    print("the app in front meanwhile:", in_front(), "- memory:", memory())
     until("it has all of it", lambda: "helping, all of it" in said(), 420, fatal=False)
     forget()
     sh("svc", "wifi", "disable")
@@ -151,7 +152,20 @@ def the_app_on_top():
     forget()
     sh("am", "stack", "remove", task.group(1))
     until("closed, its process goes", lambda: pid() != job, 60)
-    until("and Android starts it again without the app", helping, 420)
+    if not until("and Android starts it again without the app", helping, 420):
+        print(sh("dumpsys", "jobscheduler", APP)[:6000])
+
+
+def a_long_stretch():
+    """Android may end a job after 10 minutes. Before that the other one takes over."""
+    if not helping():
+        return
+    forget()
+    until("the next job takes over", lambda: any("started" in s for s in said()), 660)
+    time.sleep(15)
+    if "stopping" in said():
+        problems.append("helping stopped as the jobs took turns")
+    print("the turns:", said())
 
 
 def opened_right_after():
@@ -165,7 +179,7 @@ def opened_right_after():
     print("the same process:", pid() == job)
     time.sleep(12)
     phone.picture("9b-opened-right-after")
-    if not window():
+    if not in_front():
         problems.append("the app closed after being opened right after a job")
 
 
@@ -173,6 +187,7 @@ def removing():
     forget()
     plug(True)
     until("helping again with the app open", helping, 300)
+    open_page()
     phone.tap(switch())
     until("turned off, it stops", lambda: "stopped" in said(), 30)
     if not any(n.said == "Remove copy" for n in phone.look()):
@@ -194,6 +209,9 @@ def low_on_space():
     """The phone fills up while it helps. It leaves a gigabyte alone, whatever the limit."""
     open_page()
     forget()
+    if not any(n.said.startswith("Keeps a copy of") for n in phone.look()):
+        problems.append("helping isn't off, so filling the phone wasn't tried")
+        return
     phone.tap(switch())
     if not until("turned on again, it helps", helping, 300):
         return
@@ -208,8 +226,8 @@ def low_on_space():
     sh("rm", "/data/local/tmp/full")
 
 
-steps = [with_the_app_open, without_the_app, the_app_on_top, opened_right_after, removing]
-for step in [*steps, low_on_space]:
+steps = [with_the_app_open, without_the_app, the_app_on_top, a_long_stretch]
+for step in [*steps, opened_right_after, removing, low_on_space]:
     print(f"-- {step.__name__.replace('_', ' ')}", flush=True)
     try:
         step()

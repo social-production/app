@@ -12,19 +12,17 @@ import java.util.concurrent.TimeUnit
 
 /**
  * The helping itself (ADR 0183): one thread, for as long as Android gives this process a job. A job
- * may be ended after 10 minutes, so before that the other job is asked for. When it starts, the
- * first one finishes, and others never notice.
+ * may be ended after 10 minutes, so as one starts, the other is asked for in 8. When that starts, the
+ * first one finishes, and others never notice. It also carries on when this process is gone by then.
  */
 object HelpWork {
     private const val TAG = "SpHelp"
     private const val LOOK_EVERY_MS = 5_000L
-    private const val HAND_OVER_MS = 9 * 60_000L
+    private const val HAND_OVER_MS = 8 * 60_000L
     private const val LATER_MS = 60 * 60_000L
     private const val SOON_MS = 5_000L
 
     private val jobs = LinkedHashMap<Int, Pair<HelpJob, JobParameters>>()
-    private var startedAt = 0L
-    private var asked = false
     private var worker: Thread? = null
     private var wake = CountDownLatch(1)
 
@@ -37,8 +35,7 @@ object HelpWork {
         jobs.clear()
         jobs[params.jobId] = job to params
         before.filterKeys { it != params.jobId }.values.forEach { (old, p) -> old.jobFinished(p, false) }
-        startedAt = System.currentTimeMillis()
-        asked = false
+        HelpJob.schedule(job, HelpJob.other(params.jobId), HAND_OVER_MS)
         if (worker == null) start(job.applicationContext)
         Log.i(TAG, "job ${params.jobId} started")
     }
@@ -50,7 +47,17 @@ object HelpWork {
         Log.i(TAG, "Android ended job $id")
         if (jobs.isNotEmpty()) return
         wake.countDown()
-        if (HelpState.on(ctx)) HelpJob.schedule(ctx, wait = SOON_MS)
+        if (HelpState.on(ctx)) HelpJob.again(ctx, SOON_MS)
+    }
+
+    /**
+     * The app's window closes, and this process with it. Android starts a job that was cut off again
+     * much later, so ask for the other one now.
+     */
+    @Synchronized
+    fun closing(ctx: Context) {
+        val id = jobs.keys.firstOrNull() ?: return
+        if (HelpState.on(ctx)) HelpJob.schedule(ctx, HelpJob.other(id), SOON_MS)
     }
 
     /** The person turned it off or on, or chose another limit: look now. */
@@ -83,12 +90,7 @@ object HelpWork {
 
     @Synchronized
     private fun goesOn(ctx: Context): Boolean {
-        val id = jobs.keys.firstOrNull() ?: return false
-        if (!asked && System.currentTimeMillis() - startedAt > HAND_OVER_MS) {
-            asked = true
-            HelpJob.schedule(ctx, HelpJob.other(id))
-        }
-        return HelpState.on(ctx) && HelpState.mayHelp(ctx)
+        return jobs.isNotEmpty() && HelpState.on(ctx) && HelpState.mayHelp(ctx)
     }
 
     private fun pause() {
@@ -110,7 +112,7 @@ object HelpWork {
             HelpJob.cancel(ctx)
         } else if (left.isNotEmpty() && HelpState.on(ctx)) {
             val later = word in listOf("full", "low", "failed") || HelpState.onlyElsewhere(ctx)
-            HelpJob.schedule(ctx, wait = if (later) LATER_MS else SOON_MS)
+            HelpJob.again(ctx, if (later) LATER_MS else SOON_MS)
         }
         if (!window) Handler(Looper.getMainLooper()).postDelayed({ quit(ctx) }, SOON_MS)
     }

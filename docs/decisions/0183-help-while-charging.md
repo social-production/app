@@ -31,10 +31,12 @@ start each transfer), any foreground service started by a job (not allowed since
 `specialUse` (reviewed one by one, same ban), and a user-initiated transfer job (has to be started on
 the screen, and ends when "the transfer" does).
 
-**Two jobs take turns.** Nine minutes into one, the other is asked for. When Android starts it, it
+**Two jobs take turns.** As one starts, the other is asked for in 8 minutes. When Android starts it, it
 takes over and the first one finishes, so helping goes on without a gap and Android still decides each
-time. A stopped job never asks to be repeated: Android would wait longer after every stop, up to 5
-hours. It schedules a new one.
+time. The one that waits also carries on when the process is gone by then, for whatever reason. A
+stopped job never asks to be repeated: Android would wait longer after every stop, up to 5 hours. It
+schedules a new one. The same when the app is closed while a job runs: left to itself, Android hadn't
+started the job that was cut off again after 7 minutes (virtual phone, 25 Dec).
 
 **It also looks itself**, every 5 seconds, whether the charger is in and the connection is Wi-Fi that
 isn't counted, and stops without waiting for Android. Android's own condition is only "isn't counted",
@@ -79,8 +81,9 @@ nobody until the limit is raised or the copy removed, and the page says it is pa
 
 **The page's numbers are measured, not estimated** (`crates/sp_charging`). *For the network* is what
 the public networks' databases grew by while the phone helped. While it doesn't help it stores nothing
-for others, so growth then is the person's own. *Space used* is everything else the app stores. The two
-add up to what is on the phone. One thing can't be told apart: what the person writes or opens while
+for others, so growth then is the person's own. *Space used* is everything else the app stores, except its
+own code: made ready for the phone that is some 650 MB, the same for everyone, and it isn't "your posts,
+projects and private chats". One thing can't be told apart: what the person writes or opens while
 the phone helps counts as the copy's.
 
 ## Removing the copy

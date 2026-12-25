@@ -46,6 +46,12 @@ class HelpJob : JobService() {
             ctx.getSystemService(JobScheduler::class.java)?.schedule(job.build())
         }
 
+        /** Helping stopped, and none of the two runs: one new job, not within `wait` ms. */
+        fun again(ctx: Context, wait: Long) {
+            cancel(ctx)
+            schedule(ctx, wait = wait)
+        }
+
         fun cancel(ctx: Context) {
             val jobs = ctx.getSystemService(JobScheduler::class.java) ?: return
             IDS.forEach { jobs.cancel(it) }

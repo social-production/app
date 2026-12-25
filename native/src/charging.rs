@@ -15,7 +15,7 @@ use tauri_plugin_hc::Runtime;
 
 use crate::account::text;
 use crate::engine::{self, ENGINE};
-use crate::nodes::folder_bytes;
+use crate::nodes::{code_bytes, folder_bytes};
 
 door::open_door!(crate::charging::tick, crate::charging::rest);
 
@@ -178,7 +178,7 @@ pub struct Charging {
     state: &'static str,
     /// Kept for others.
     copy_bytes: u64,
-    /// All the rest the app stores on this phone.
+    /// All the rest the app stores on this phone, without its own code.
     own_bytes: u64,
 }
 
@@ -195,7 +195,7 @@ pub fn charging_help(app: AppHandle, limit_gb: u32, free_bytes: u64) -> Result<C
     Ok(Charging {
         state,
         copy_bytes: copy,
-        own_bytes: folder_bytes(&dir).saturating_sub(copy),
+        own_bytes: folder_bytes(&dir).saturating_sub(copy + code_bytes(&dir)),
     })
 }
 
