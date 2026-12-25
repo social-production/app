@@ -56,6 +56,7 @@ enum Change {
     Pay,
 }
 
+#[allow(clippy::struct_field_names)] // as in `holding_integrity`
 #[derive(Serialize, Debug)]
 struct Purchasers {
     body: ActionHash,
