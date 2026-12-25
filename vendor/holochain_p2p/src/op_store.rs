@@ -158,6 +158,13 @@ impl OpStore for HolochainOpStore {
                 return Ok(ids);
             }
 
+            if let Some(kept) = &self.kept {
+                if kept.is_filling(&self.dna_hash) {
+                    let new = self.filter_out_existing_ops(ids.clone()).await?;
+                    kept.arrived(&self.dna_hash, new);
+                }
+            }
+
             use crate::types::event::HcP2pHandler;
             self.sender
                 .get()

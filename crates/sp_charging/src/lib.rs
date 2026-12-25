@@ -47,6 +47,9 @@ pub struct Ledger {
     /// While it helps: how big the databases were when it started.
     #[serde(default)]
     since: Option<u64>,
+    /// The person asked to remove the copy, and that isn't finished: the app was closed half-way.
+    #[serde(default)]
+    pub removing: bool,
 }
 
 impl Ledger {

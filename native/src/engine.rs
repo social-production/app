@@ -86,6 +86,7 @@ pub fn start_for_window(
     config: HolochainPluginConfig,
 ) {
     let app = app.clone();
+    let dir = config.data_dir.clone();
     tauri::async_runtime::spawn(Box::pin(async move {
         let opened = {
             let mut engine = ENGINE.lock().await;
@@ -95,7 +96,7 @@ pub fn start_for_window(
                 .await
         };
         let shown = match opened {
-            Ok(runtime) => hand_over(&app, runtime).await,
+            Ok(runtime) => Box::pin(hand_over(&app, runtime)).await,
             Err(e) => Err(e),
         };
         let told = match shown {
@@ -105,13 +106,18 @@ pub fn start_for_window(
         if let Err(e) = told {
             log::error!("nobody heard that the node started: {e}");
         }
+        let engine = ENGINE.lock().await;
+        if let Some(runtime) = &engine.runtime {
+            if let Err(e) = crate::charging::finish_removing(&dir, runtime).await {
+                log::warn!("the rest of the copy stays for now: {e}");
+            }
+        }
     }));
 }
 
 async fn hand_over(app: &AppHandle, runtime: Runtime) -> Result<(), String> {
     let plugin = app.holochain().map_err(|e| e.to_string())?;
-    plugin
-        .swap_runtime(runtime)
+    Box::pin(plugin.swap_runtime(runtime))
         .await
         .map_err(|e| e.to_string())
 }

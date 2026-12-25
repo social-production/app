@@ -109,8 +109,8 @@ object HelpWork {
             HelpState.choose(ctx, false, HelpState.limitGb(ctx))
             HelpJob.cancel(ctx)
         } else if (left.isNotEmpty() && HelpState.on(ctx)) {
-            val full = word == "full" || word == "low" || word == "failed"
-            HelpJob.schedule(ctx, wait = if (full) LATER_MS else SOON_MS)
+            val later = word in listOf("full", "low", "failed") || HelpState.onlyElsewhere(ctx)
+            HelpJob.schedule(ctx, wait = if (later) LATER_MS else SOON_MS)
         }
         if (!window) Handler(Looper.getMainLooper()).postDelayed({ quit(ctx) }, SOON_MS)
     }

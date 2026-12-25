@@ -1,5 +1,5 @@
 name: helping-android-temp
-# Temporary (PR #621): removed before the PR is ready. Try 2.
+# Temporary (PR #621): removed before the PR is ready. Try 3.
 on:
   push:
     branches: [claude/help-while-charging]

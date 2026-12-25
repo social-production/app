@@ -8,7 +8,7 @@ import { chromium } from "playwright";
 const base = process.argv[2] ?? "http://localhost:4175";
 const out = process.argv[3] ?? "screens";
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const GB = 1024 ** 3;
 const LANGUAGES = ["en", "ru", "es", "zh", "fr", "hi", "pt", "id", "bn", "ar"];
 

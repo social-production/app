@@ -39,7 +39,9 @@ const RESUME: &str =
     "INSERT OR IGNORE INTO SpOpened SELECT action_hash FROM ChainOp WHERE locally_validated = 0";
 const NOTE: &str = "INSERT OR IGNORE INTO SpOpened (hash) VALUES (?)";
 
-const PREPARE: [&str; 3] = [
+const PREPARE: [&str; 4] = [
+    // From here on it isn't whole any more, also when the phone is switched off half-way.
+    "UPDATE SpCopy SET complete = 0",
     "CREATE TEMP TABLE IF NOT EXISTS SpOwn (agent BLOB PRIMARY KEY) WITHOUT ROWID",
     "CREATE TEMP TABLE IF NOT EXISTS SpGone (hash BLOB PRIMARY KEY) WITHOUT ROWID",
     "DELETE FROM SpOwn",
@@ -64,7 +66,11 @@ const PICK_ACTIONS: &str = "INSERT INTO SpGone SELECT hash FROM Action
        AND NOT EXISTS (SELECT 1 FROM ChainOp
                        WHERE ChainOp.action_hash = Action.hash AND locally_validated = 0)
      ORDER BY hash LIMIT ?";
-const DROP_ACTIONS: [&str; 5] = [
+/// The sums that gossip compares are stored too, and would still count what is gone. They go with
+/// every step, so a phone that is switched off half-way doesn't think it has what it lost.
+const FORGET_SUMS: &str = "DELETE FROM SliceHash";
+const DROP_ACTIONS: [&str; 6] = [
+    FORGET_SUMS,
     "DELETE FROM ValidationReceipt WHERE op_hash IN (
          SELECT hash FROM ChainOp WHERE action_hash IN SpGone)",
     "DELETE FROM ChainOpPublish WHERE op_hash IN (
@@ -77,13 +83,9 @@ const PICK_ENTRIES: &str = "INSERT INTO SpGone SELECT hash FROM Entry
      WHERE hash > ? AND hash NOT IN (SELECT hash FROM SpOpened)
        AND hash NOT IN (SELECT entry_hash FROM Action WHERE entry_hash IS NOT NULL)
      ORDER BY hash LIMIT ?";
-const DROP_ENTRIES: [&str; 1] = ["DELETE FROM Entry WHERE hash IN SpGone"];
-/// The sums other devices compare are stored too, and would still count what is gone.
-const FINISH: [&str; 3] = [
-    "DELETE FROM SliceHash",
-    "DROP TABLE SpOpened",
-    "DROP TABLE SpCopy",
-];
+const DROP_ENTRIES: [&str; 2] = [FORGET_SUMS, "DELETE FROM Entry WHERE hash IN SpGone"];
+const GIVE_BACK: &str = "VACUUM";
+const FINISH: [&str; 2] = ["DROP TABLE SpOpened", "DROP TABLE SpCopy"];
 const SETTLE: &str = "PRAGMA wal_checkpoint(TRUNCATE)";
 
 fn db(e: sqlx::Error) -> ConductorError {
@@ -261,12 +263,23 @@ impl Copy {
         }
     }
 
-    /// With the network closed: forget the sums, and give the space back to the phone.
+    /// With the network closed: forget the sums, and give the space back to the phone. What was
+    /// noted goes last: until then removing can be done again.
     async fn finish(&self) -> ConductorResult<()> {
         let mut con = self.db.pool().acquire().await.map_err(db)?;
+        run(&mut con, &[FORGET_SUMS]).await.map_err(db)?;
+        run(&mut con, &[GIVE_BACK]).await.map_err(db)?;
         run(&mut con, &FINISH).await.map_err(db)?;
-        sqlx::query("VACUUM").execute(&mut *con).await.map_err(db)?;
         run(&mut con, &[SETTLE]).await.map_err(db)
+    }
+
+    /// The phone stops helping, with the whole copy or a part of it.
+    async fn rest(&self, whole: bool) -> ConductorResult<()> {
+        if whole {
+            self.set_complete().await?;
+        }
+        self.write_notes().await?;
+        self.settle().await
     }
 
     /// Fold what was written lately into the database, so its size says what it holds.
@@ -325,25 +338,21 @@ impl Conductor {
             return Ok(());
         }
         let helping = std::mem::take(&mut *self.spaces.copies.helping.lock());
-        // Say it everywhere before writing anything: others stop asking at once.
+        // Say it everywhere before writing anything: others stop asking at once. One network's
+        // trouble doesn't keep the others helping.
         let mut whole = Vec::new();
+        let mut result = Ok(());
         for dna_hash in &helping {
             whole.push(self.holds_all_of(dna_hash).await);
-            self.holochain_p2p()
-                .keep(dna_hash.clone(), Keep::OwnThings)
-                .await?;
+            let back = self.holochain_p2p().keep(dna_hash.clone(), Keep::OwnThings);
+            result = result.and(back.await.map_err(ConductorError::from));
         }
         for (dna_hash, whole) in helping.iter().zip(whole) {
-            let Some(copy) = self.spaces.copies.get(dna_hash) else {
-                continue;
-            };
-            if whole {
-                copy.set_complete().await?;
+            if let Some(copy) = self.spaces.copies.get(dna_hash) {
+                result = result.and(copy.rest(whole).await);
             }
-            copy.write_notes().await?;
-            copy.settle().await?;
         }
-        Ok(())
+        result
     }
 
     async fn help_in(&self, dna_hash: &DnaHash) -> ConductorResult<()> {

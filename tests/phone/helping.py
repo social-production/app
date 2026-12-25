@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Help the network while charging (ADR 0183) on the running emulator, signed up (after signup.py):
 turn it on, take the charger and the Wi-Fi away, with the app open and without it, open the app on
-top of a job, and remove the copy. The charger is Android's own pretend one; the Wi-Fi and the
+top of a job, remove the copy, and fill the phone. The charger is Android's own pretend one; the Wi-Fi and the
 network are real.   python3 tests/phone/helping.py <out>"""
 import re
 import sys
@@ -191,7 +191,26 @@ def removing():
     print("the profile:", [n[0] for n in screen() if n[0]][:30])
 
 
-for step in [with_the_app_open, without_the_app, the_app_on_top, opened_right_after, removing]:
+def low_on_space():
+    """The phone fills up while it helps. It leaves a gigabyte alone, whatever the limit."""
+    open_page()
+    forget()
+    tap(switch())
+    if not until("turned on again, it helps", helping, 300):
+        return
+    free = int(sh("df", "-k", "/data/local/tmp").splitlines()[-1].split()[3])
+    sh("fallocate", "-l", str((free - 700 * 1024) * 1024), "/data/local/tmp/full")
+    print("free now:", sh("df", "-h", "/data/local/tmp").splitlines()[-1].split()[3])
+    until("with little space left, it pauses", lambda: "low" in said() and "stopped" in said(), 30)
+    time.sleep(4)
+    picture("13-low-on-space")
+    if not any("low on space" in n[0] for n in screen()):
+        problems.append("the page doesn't say that the phone is low on space")
+    sh("rm", "/data/local/tmp/full")
+
+
+steps = [with_the_app_open, without_the_app, the_app_on_top, opened_right_after, removing]
+for step in [*steps, low_on_space]:
     print(f"-- {step.__name__.replace('_', ' ')}")
     step()
 with open(f"{sys.argv[1]}/helping-logcat.txt", "wb") as f:

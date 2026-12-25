@@ -628,10 +628,11 @@ impl HolochainP2pActor {
         builder.blocks = Arc::new(HolochainBlocksFactory {
             getter: config.get_conductor_store.clone(),
         });
+        let kept = crate::keeping::Kept::new(config.target_arc_factor);
         builder.peer_meta_store = Arc::new(HolochainPeerMetaStoreFactory {
             getter: config.get_db_peer_meta.clone(),
+            kept: kept.clone(),
         });
-        let kept = crate::keeping::Kept::new(config.target_arc_factor);
         builder.op_store = Arc::new(HolochainOpStoreFactory {
             getter: config.get_dht_store.clone(),
             handler: evt_sender.clone(),
@@ -2002,19 +2003,21 @@ impl actor::HcP2p for HolochainP2pActor {
             // Social Production patch (ADR 0182): what to keep is chosen for each network, and can
             // change while it is open, so the factor is 1 and the target is all or nothing.
             let keep = self.kept.of(&dna_hash) != Keep::OwnThings;
-            let local_agent: DynLocalAgent = Arc::new(HolochainP2pLocalAgent::new(
+            let local_agent = HolochainP2pLocalAgent::new(
                 agent_pub_key,
                 if keep { DhtArc::FULL } else { DhtArc::Empty },
                 1,
                 self.lair_client.clone(),
-            ));
+            )
+            .with_kept(self.kept.clone(), dna_hash.clone());
+            let local_agent: DynLocalAgent = Arc::new(local_agent);
 
             space.local_agent_join(local_agent.clone()).await?;
             // Not in private chats and events: all their members keep everything, so they have each
             // other to compare with. Saying so too early there makes a phone look only at its own
             // copy while that is still filling.
             if !self.is_private(&dna_hash) {
-                tokio::spawn(crate::keeping::serve_when_nobody_does(
+                tokio::spawn(crate::keeping::say_when_it_is_so(
                     Arc::downgrade(&space),
                     local_agent,
                     self.kept.clone(),
@@ -2028,10 +2031,13 @@ impl actor::HcP2p for HolochainP2pActor {
     fn keep(&self, dna_hash: DnaHash, keep: Keep) -> BoxFut<'_, HolochainP2pResult<()>> {
         Box::pin(async move {
             let space_id = dna_hash.to_k2_space();
-            self.kept.choose(dna_hash, keep);
+            self.kept.choose(dna_hash.clone(), keep);
             let Some(space) = self.kitsune.space_if_exists(space_id).await else {
                 return Ok(());
             };
+            if self.kept.is_filling(&dna_hash) {
+                crate::keeping::forget_news(&space).await?;
+            }
             for agent in space.local_agent_store().get_all().await? {
                 crate::keeping::set(&agent, keep);
             }
@@ -2074,7 +2080,13 @@ impl actor::HcP2p for HolochainP2pActor {
         space_id: SpaceId,
         ops: Vec<StoredOp>,
     ) -> BoxFut<'_, HolochainP2pResult<()>> {
-        Box::pin(async move { self.inform_ops_stored(space_id, ops).await })
+        Box::pin(async move {
+            let dna_hash = DnaHash::from_k2_space(&space_id);
+            let ids: Vec<_> = ops.iter().map(|op| op.op_id.clone()).collect();
+            self.inform_ops_stored(space_id, ops).await?;
+            self.kept.stored(&dna_hash, &ids);
+            Ok(())
+        })
     }
 
     fn call_remote(

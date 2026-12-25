@@ -126,6 +126,7 @@ async fn help(dir: &Path) -> Result<&'static str, String> {
     if now.is_empty() || dir.join("opening").exists() {
         return Ok("starting");
     }
+    Box::pin(finish_removing(dir, runtime)).await?;
     runtime.help_network(true).await.map_err(text)?;
     let mut ledger = read(dir);
     if !ledger.helping() {
@@ -208,11 +209,29 @@ pub async fn remove_network_copy(app: AppHandle) -> Result<(), String> {
         .runtime
         .as_ref()
         .ok_or("The app is still starting.")?;
-    stop_helping(&dir, runtime).await;
+    let mut ledger = read(&dir);
+    ledger.removing = true;
+    write(&dir, &ledger)?;
+    remove(&dir, runtime).await
+}
+
+/// Remove the copy. It is written down that this isn't finished until it is, so a phone that was
+/// switched off half-way finishes it later (`finish_removing`).
+async fn remove(dir: &Path, runtime: &Runtime) -> Result<(), String> {
+    stop_helping(dir, runtime).await;
     Box::pin(runtime.remove_copy()).await.map_err(text)?;
     *REMOVED.lock().unwrap_or_else(PoisonError::into_inner) = Some(Instant::now());
     log::info!("the copy for others is removed");
-    forget(&dir)
+    forget(dir)
+}
+
+/// The app was closed while it removed the copy: do the rest.
+pub async fn finish_removing(dir: &Path, runtime: &Runtime) -> Result<(), String> {
+    if !read(dir).removing {
+        return Ok(());
+    }
+    log::info!("removing the rest of the copy for others");
+    remove(dir, runtime).await
 }
 
 /// Nothing is kept for others here any more, also because the account is gone.
@@ -253,5 +272,21 @@ mod tests {
         settle(&dir);
         assert_eq!(read(&dir).copy(900), 300);
         std::fs::remove_dir_all(&dir).ok();
+    }
+
+    /// At the limit, or when the phone is nearly full, nothing is started: only the files are read.
+    #[test]
+    fn a_full_copy_or_a_full_phone_starts_nothing() {
+        let root = std::env::temp_dir().join(format!("sp-full-{}", std::process::id()));
+        let dir = root.join("holochain");
+        assert_eq!(tick(&root, 5 * GB, 9 * GB), "nothing", "no account here");
+        std::fs::create_dir_all(&dir).expect("dir");
+        let mut ledger = Ledger::default();
+        ledger.begin(&[], 0);
+        ledger.end(2 * GB);
+        write(&dir, &ledger).expect("ledger");
+        assert_eq!(tick(&root, 2 * GB, 9 * GB), "full");
+        assert_eq!(tick(&root, 5 * GB, GB / 2), "low");
+        std::fs::remove_dir_all(&root).ok();
     }
 }
