@@ -10,6 +10,9 @@ use common::chat;
 use common::phones::{until, World};
 
 const SOON: Duration = Duration::from_mins(2);
+/// In a chat both phones are in. A minute is what they wait for a second round of gossip, so this
+/// tells a message that was sent from one that was found.
+const AT_ONCE: Duration = Duration::from_secs(45);
 
 /// The seed is updated and starts again. Nobody online keeps everything, so nobody can tell it
 /// that it is complete.
@@ -102,14 +105,10 @@ async fn two_phones_chat_with_nobody_else() {
     let kept = until(SOON, || chat::reads(&bob, &his, 3)).await;
     println!("with her phone off he reads it all after {kept:?}");
     bob.close_last().await;
-    for (what, took) in [
-        ("first", first),
-        ("second", second),
-        ("third", third),
-        ("kept", kept),
-    ] {
-        assert!(took.is_some(), "{what} never arrived");
+    for (what, took) in [("first", first), ("second", second), ("third", third)] {
+        assert!(took.is_some_and(|t| t < AT_ONCE), "{what}: {took:?}");
     }
+    assert!(kept.is_some(), "he never had all of it");
 }
 
 /// A phone opens a project it has never seen, and one it saw before with the seed away.

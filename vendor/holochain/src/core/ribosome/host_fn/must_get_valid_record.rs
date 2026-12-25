@@ -2,7 +2,7 @@ use crate::core::ribosome::host_fn::cascade_from_call_context;
 use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostContext;
 use crate::core::ribosome::RibosomeError;
-use holochain_cascade::{Cascade, CascadeImpl, CascadeOptions};
+use holochain_cascade::{CascadeImpl, CascadeOptions};
 use holochain_p2p::actor::NetworkRequestOptions;
 use holochain_types::prelude::*;
 use holochain_wasmer_host::prelude::*;
@@ -179,11 +179,14 @@ async fn held_or_fetched(
         network_request_options: network.clone(),
         get_options: GetOptions::local(),
     };
+    // Not `retrieve_public_record`: that is content with a copy that arrived but isn't checked yet, and
+    // then asks nobody. On a slow phone 3 of 20 answers in a new chat failed that way. What another
+    // member answers from is checked.
     match cascade
-        .retrieve_public_record(action_hash.clone().into(), network)
+        .fetch_record(action_hash.clone().into(), network)
         .await
     {
-        Ok(_) => cascade.get_record_details(action_hash.clone(), held).await,
+        Ok(()) => cascade.get_record_details(action_hash.clone(), held).await,
         Err(err) => {
             tracing::debug!(?err, "nobody else to ask for a record");
             Ok(None)
