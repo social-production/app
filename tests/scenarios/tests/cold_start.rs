@@ -7,7 +7,8 @@ use holochain::prelude::ActionHash;
 
 mod common;
 
-use common::phones::{until, World};
+use common::phones::World;
+use common::waiting::until;
 
 /// As many reads as a first page asks for at once.
 const READS: usize = 40;

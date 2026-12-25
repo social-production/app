@@ -17,7 +17,6 @@ use kitsune2_core::Ed25519LocalAgent;
 
 use super::devices::{install, proof, step};
 use super::net::{charter, Scoped};
-pub use super::waiting::until;
 
 /// The gateway's `BOOTSTRAP_POLL_MAX_MS` (services/gateway/src/node/mod.rs).
 const SEED_ASKS_EVERY_MS: u32 = 10_000;
