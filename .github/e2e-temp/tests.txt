@@ -9,5 +9,5 @@ software distribution scope-settings scope-pictures
 collective-requests closed-communities private-events platform
 messages message-reports public-chats notifications mentions
 desktop devices edits attachments group-options
-whole-chat bot-reviews calls retire chat-speed
+whole-chat bot-reviews calls chat-speed
 people-lag memory-projects
