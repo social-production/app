@@ -1,6 +1,7 @@
 export {
   addPasskey,
   cancelLogIn,
+  personOf,
   NoAccountError,
   signInWithPasskey,
   signInWithPhrase,
@@ -87,6 +88,15 @@ export {
   type Reach,
   type UpdateState,
 } from './servers.ts';
+export {
+  canHelpWhileCharging,
+  chooseCharging,
+  phoneCharging,
+  removeNetworkCopy,
+  storedCopy,
+  type PhoneCharging,
+  type StoredCopy,
+} from './charging.ts';
 export { saveToDownloads } from './device.ts';
 export { acceptSignals, onSignal, sendSignal } from './signals.ts';
 export { enableNotices, onNotice, sendNotice, type Notice } from './notices.ts';

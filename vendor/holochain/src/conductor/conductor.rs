@@ -92,6 +92,7 @@ use holochain_conductor_api::{
 use holochain_keystore::lair_keystore::spawn_lair_keystore;
 use holochain_keystore::lair_keystore::spawn_lair_keystore_in_proc;
 use holochain_keystore::MetaLairClient;
+use holochain_p2p::actor::Keep;
 use holochain_p2p::HolochainP2pDnaT;
 use holochain_state::host_fn_workspace::SourceChainWorkspace;
 use holochain_state::prelude::*;
@@ -383,6 +384,11 @@ mod startup_shutdown_impls {
             let state = self.get_state().await?;
             // create cells with their config override
             for (_, app) in state.enabled_apps() {
+                // Social Production patch (ADR 0182): private chats and events from before.
+                for (_, clone) in app.clone_cells() {
+                    self.holochain_p2p
+                        .was_here_before(clone.dna_hash().clone());
+                }
                 let config_override = Self::p2p_config_overrides(&app.manifest);
                 let cell_ids = app.all_enabled_cells();
                 self.clone()
@@ -2484,6 +2490,7 @@ mod app_status_impls {
                 .map(|c| (c.id().clone(), Arc::new(c)))
                 .collect();
             let new_cell_ids: HashSet<_> = new_cells_map.keys().cloned().collect();
+            self.keep_private_networks(&new_cell_ids).await?;
 
             // Add agents to local agent store in kitsune with bounded parallelism (max 10 concurrent)
             let join_futures = new_cells_map
@@ -2521,6 +2528,30 @@ mod app_status_impls {
                 trigger.initialize_workflows();
             }
 
+            Ok(())
+        }
+
+        /// Social Production patch (ADR 0182): private chats and events, which are clones, are kept
+        /// in full by all their members, also on a node that keeps nothing of others elsewhere
+        /// (`target_arc_factor` 0). Said on every node, so that each member is told and asked from the
+        /// start. Public networks are never clones (ADR 0065).
+        async fn keep_private_networks(&self, cells: &HashSet<CellId>) -> ConductorResult<()> {
+            let state = self.get_state().await?;
+            for app in state.installed_apps().values() {
+                for (_, clone) in app.clone_cells() {
+                    if cells.contains(&clone) {
+                        self.holochain_p2p
+                            .keep(clone.dna_hash().clone(), Keep::Private)
+                            .await?;
+                    }
+                }
+                // A copy for others from an earlier time (ADR 0183).
+                for (_, cell) in app.provisioned_cells() {
+                    if cells.contains(&cell) {
+                        self.recall_copy(cell.dna_hash()).await?;
+                    }
+                }
+            }
             Ok(())
         }
 

@@ -1,4 +1,5 @@
 use crate::core::ribosome::host_fn::cascade_from_call_context;
+use crate::core::ribosome::host_fn::opened::Opened;
 use crate::core::ribosome::HostContext;
 use crate::core::ribosome::HostFnAccess;
 use crate::core::ribosome::RibosomeError;
@@ -62,7 +63,12 @@ pub fn must_get_agent_activity(
                 use MustGetAgentActivityResponse::*;
 
                 let result: Result<_, RuntimeError> = match (result, &call_context.host_context) {
-                    (Activity {activity, warrants: _}, _) => Ok(activity),
+                    (Activity {activity, warrants: _}, _) => {
+                        let mut opened = Opened::default();
+                        activity.iter().for_each(|a| opened.action(a.action.as_hash()));
+                        opened.tell(&call_context);
+                        Ok(activity)
+                    }
                     (
                         IncompleteChain
                         | ChainTopNotFound(_)

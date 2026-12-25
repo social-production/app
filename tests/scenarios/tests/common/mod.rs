@@ -6,6 +6,7 @@ use holo_hash::AgentPubKeyB64;
 use holochain::prelude::*;
 
 pub mod assets;
+pub mod chat;
 pub mod chats;
 pub mod devices;
 pub mod distribution;
@@ -13,6 +14,7 @@ pub mod lending;
 pub mod links;
 pub mod migrate;
 pub mod net;
+pub mod phones;
 pub mod plans;
 pub mod steps;
 use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};

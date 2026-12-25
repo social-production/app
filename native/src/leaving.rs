@@ -69,6 +69,8 @@ pub async fn sign_out(app: AppHandle, window: WebviewWindow, anyway: bool) -> Re
         .uninstall_app(info.installed_app_id)
         .await
         .map_err(text)?;
+    crate::charging::signed_out(&app);
+    crate::opening::account_shown(app)?;
     Ok(true)
 }
 

@@ -16,6 +16,7 @@ members = [
   "services/geo",
   "services/push",
   "native",
+  "native/door",
   "tests/scenarios",
   "tests/mobile-conductor",
 ]
@@ -52,6 +53,7 @@ sp_event = { path = "crates/sp_event" }
 sp_distribution = { path = "crates/sp_distribution" }
 sp_governance = { path = "crates/sp_governance" }
 sp_help = { path = "crates/sp_help" }
+sp_charging = { path = "crates/sp_charging" }
 sp_discussion = { path = "crates/sp_discussion" }
 sp_moderation = { path = "crates/sp_moderation" }
 sp_bot_review = { path = "crates/sp_bot_review" }
@@ -148,8 +150,11 @@ opt-level = 3
 [patch.crates-io]
 lair_keystore_api = { path = "vendor/lair_keystore_api" }
 holochain = { path = "vendor/holochain" }
+holochain_p2p = { path = "vendor/holochain_p2p" }
+kitsune2_transport_iroh = { path = "vendor/kitsune2_transport_iroh" }
 holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
 sysinfo = { path = "vendor/sysinfo" }
 netdev = { path = "vendor/netdev" }
 libc = { path = "vendor/libc" }
 tauri-plugin-hc = { path = "vendor/tauri-plugin-hc" }
+ndk-context = { path = "vendor/ndk-context" }

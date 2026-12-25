@@ -24,6 +24,9 @@ use tracing::*;
 #[cfg(test)]
 mod unit_tests;
 
+/// Social Production patch (ADR 0182): how soon to try again when nobody could be told.
+const NOBODY_THERE: Duration = Duration::from_secs(5);
+
 /// Default redundancy factor for validation receipts
 pub const DEFAULT_RECEIPT_BUNDLE_SIZE: u8 = 5;
 
@@ -59,6 +62,11 @@ pub async fn publish_dht_ops_workflow(
                 if let holochain_p2p::HolochainP2pError::RoutingDnaError(_) = e {
                     // TODO if this doesn't change what is the loop terminate condition?
                     complete = WorkComplete::Incomplete(None);
+                }
+                // Social Production patch (ADR 0182): nobody to tell yet. Upstream tries again
+                // after a minute; a phone's owner may have closed the app by then.
+                if let holochain_p2p::HolochainP2pError::NoPeersForLocation(..) = e {
+                    complete = WorkComplete::Incomplete(Some(NOBODY_THERE));
                 }
                 warn!(failed_to_send_publish = ?e);
             }

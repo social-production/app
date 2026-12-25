@@ -63,7 +63,9 @@
   });
 
   function keydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') onDismiss();
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    onDismiss();
   }
 </script>
 

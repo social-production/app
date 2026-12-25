@@ -8,9 +8,11 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
+mod charging;
 mod coordinators;
 mod devices;
 mod downloads;
+mod engine;
 mod feed;
 mod helping;
 mod keystore;
@@ -18,6 +20,7 @@ mod leaving;
 mod migrating;
 mod network;
 mod nodes;
+mod opening;
 mod pay;
 mod places;
 mod push_relay;
@@ -63,6 +66,8 @@ pub fn run() {
             devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
+            charging::charging_help,
+            charging::remove_network_copy,
             downloads::save_to_downloads,
             feed::feed_index,
             helping::help_network_state,
@@ -71,6 +76,7 @@ pub fn run() {
             leaving::sign_out,
             nodes::device_storage,
             nodes::set_device_storage,
+            opening::account_shown,
             pay::open_payment,
             places::locations,
             push_relay::apply_push_relay,
@@ -96,8 +102,9 @@ pub fn run() {
         .run(|app, event| {
             #[cfg(desktop)]
             background::on_event(app, &event);
-            #[cfg(mobile)]
-            let _ = (app, event);
+            if matches!(event, tauri::RunEvent::Exit) {
+                network::leave(app);
+            }
         });
 }
 
@@ -129,7 +136,13 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let server = servers::choose(&data_dir, own);
     app.manage(servers::managed_path(&data_dir));
     let config = HolochainPluginConfig::new(data_dir, network::config(&server));
-    app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    // On Android a job may have started the node already (ADR 0183).
+    if cfg!(target_os = "android") {
+        app.plugin(tauri_plugin_hc::init_deferred(config.clone()))?;
+        engine::start_for_window(app, passphrase, config);
+    } else {
+        app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    }
     Ok(())
 }
 

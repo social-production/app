@@ -2270,6 +2270,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "door"
+version = "0.0.1"
+dependencies = [
+ "jni 0.21.1",
+ "ndk-context",
+]
+
+[[package]]
 name = "dotenvy"
 version = "0.15.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3689,6 +3697,7 @@ dependencies = [
  "serde_json",
  "shrinkwraprs",
  "sodoken",
+ "sqlx",
  "strum 0.27.2",
  "subtle-encoding",
  "task-motel",
@@ -3927,8 +3936,6 @@ dependencies = [
 [[package]]
 name = "holochain_p2p"
 version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9763e38349f218d4718048e4a578e937a69e686ce84e6e79895685d6849bf175"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3947,6 +3954,7 @@ dependencies = [
  "holochain_zome_types",
  "kitsune2",
  "kitsune2_api",
+ "kitsune2_bootstrap_client",
  "kitsune2_bootstrap_srv",
  "kitsune2_core",
  "kitsune2_transport_iroh",
@@ -5304,8 +5312,6 @@ dependencies = [
 [[package]]
 name = "kitsune2_transport_iroh"
 version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6f462639b92a749fac35b73345ebe407c60a53f986709abdf3edce29d656f76"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -6093,6 +6099,7 @@ dependencies = [
  "account",
  "anyhow",
  "archive",
+ "door",
  "futures",
  "geo",
  "holo_hash",
@@ -6109,6 +6116,7 @@ dependencies = [
  "serde_urlencoded",
  "sha2 0.10.9",
  "sodoken",
+ "sp_charging",
  "sp_core",
  "sqlx",
  "tauri",
@@ -6141,8 +6149,6 @@ dependencies = [
 [[package]]
 name = "ndk-context"
 version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b"
 
 [[package]]
 name = "ndk-sys"
@@ -8659,7 +8665,10 @@ dependencies = [
  "holo_hash",
  "holochain",
  "identity_integrity",
+ "kitsune2_api",
+ "kitsune2_bootstrap_client",
  "kitsune2_bootstrap_srv",
+ "kitsune2_core",
  "lair_keystore_api",
  "pass_proof",
  "serde",
@@ -9372,6 +9381,13 @@ dependencies = [
 [[package]]
 name = "sp_call"
 version = "0.0.1"
+
+[[package]]
+name = "sp_charging"
+version = "0.0.1"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "sp_core"

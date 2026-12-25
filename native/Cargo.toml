@@ -27,6 +27,9 @@ geo = { workspace = true }
 archive = { workspace = true }
 # The keys the 24 words make, as the gateway makes them (ADR 0175).
 account = { workspace = true }
+# How Android calls the app, and the rules for helping while charging (ADR 0183).
+door = { path = "door" }
+sp_charging = { workspace = true }
 anyhow = "1"
 futures = "0.3"
 mr_bundle = "=0.7.1"
