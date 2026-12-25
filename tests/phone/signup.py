@@ -57,11 +57,9 @@ def fill_in(phone, name):
     to_the_form(phone)
     phone.picture("1-onboarding")
     phone.write(0, name)
-    phone.tap(phone.find("Next", kind="Button"))
-    phone.find("Your recovery phrase", scroll=False)
+    phone.go_on("Next", to="Your recovery phrase")
     words = read_words(phone)
-    phone.tap(phone.find("I've written them down", kind="Button"))
-    phone.find("Check your phrase", scroll=False)
+    phone.go_on("I've written them down", to="Check your phrase")
     said = [re.fullmatch(r"Word #(\d+)", n.said) for n in phone.look()]
     asked = list(dict.fromkeys(int(m.group(1)) for m in said if m))
     phone.log(f"asked for words {asked}")
@@ -69,7 +67,7 @@ def fill_in(phone, name):
         raise NotReached("couldn't read the words the app asks for")
     for i, number in enumerate(asked):
         phone.write(i, words[number])
-    phone.tap(phone.find("Next", kind="Button"))
+    phone.go_on("Next", to="Before you join")
     phone.tap(phone.find(AGREE))
     phone.picture("3-agree")
     return list(words.values())
@@ -138,6 +136,34 @@ def sign_up(phone, name):
     raise Failed("; ".join(reasons))
 
 
+def first_project(phone):
+    """How long a first project takes to open. It only looks, and never fails the run: what is on the
+    live network changes. A look at the screen takes 2-4 s, so the times are that rough."""
+    nodes = [n for n in phone.look() if n.said]
+    meta = next((i for i, n in enumerate(nodes) if " · " in n.said or n.said == "·"), None)
+    title = next((n for n in nodes[(meta or 0) + 1 :] if len(n.said) > 9 and "·" not in n.said), None)
+    if meta is None or not title:
+        phone.log("no project in sight to open")
+        return
+    phone.tap(title)
+    started, shown = time.time(), None
+    while time.time() - started < 120:
+        texts = [n.said for n in phone.look() if n.said]
+        there = any(t.startswith("Started by") for t in texts)
+        if there and shown is None:
+            shown = int(time.time() - started)
+            phone.log(f"“{title.said}” opened in {shown} s")
+        if any("Unnamed" in t for t in texts):
+            phone.log("someone shows as Unnamed")
+        if there and not any(t == "…" or "…," in t or t.endswith(" …") for t in texts):
+            phone.log(f"with everyone's names after {int(time.time() - started)} s")
+            break
+        time.sleep(1)
+    else:
+        phone.log(f"“{title.said}” wasn't complete after 120 s")
+    phone.picture("5-first-project")
+
+
 def main():
     phone = Phone(sys.argv[1])
     name = f"phone{int(time.time()) % 1000000}"
@@ -149,6 +175,7 @@ def main():
             phone.log("rehearsal: everything up to “Create account” works, nothing was made")
         else:
             sign_up(phone, name)
+            first_project(phone)
     except NotReached as e:
         phone.log(f"on the screen: {phone.told()}")
         phone.picture("stuck")

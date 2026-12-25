@@ -149,16 +149,38 @@ class Phone:
         return [n for n in self.look() if n.kind.endswith("EditText")]
 
     def write(self, index, text):
-        """Type into the field with this number, once it is there."""
-        for _ in range(10):
-            fields = self.fields()
-            if len(fields) > index:
-                self.tap(fields[index])
-                self.adb("shell", "input", "text", text)
+        """Type into the field with this number until it holds the text: a slow phone loses letters.
+        What it holds is only compared, never logged."""
+        for _ in range(4):
+            for _ in range(10):
+                fields = self.fields()
+                if len(fields) > index:
+                    break
                 time.sleep(1)
+            else:
+                raise NotReached(f"field {index + 1} of this step never showed")
+            if fields[index].said == text:
                 return
-            time.sleep(1)
-        raise NotReached(f"field {index + 1} of this step never showed")
+            self.tap(fields[index])
+            if fields[index].said:
+                self.adb("shell", "input", "keyevent", "KEYCODE_MOVE_END")
+                self.adb("shell", "input", "keyevent", *["KEYCODE_DEL"] * (len(text) + 12))
+            self.adb("shell", "input", "text", text)
+            time.sleep(2)
+        fields = self.fields()
+        if len(fields) <= index or fields[index].said != text:
+            raise NotReached(f"typed into field {index + 1} four times and it holds something else")
+
+    def go_on(self, button, to, seconds=90):
+        """Tap this step's button until the next step, known by the text `to`, is there."""
+        end = time.time() + seconds
+        while time.time() < end:
+            self.tap(self.find(button, kind="Button"))
+            for _ in range(4):
+                if any(n.said == to for n in self.look()):
+                    return
+                time.sleep(1)
+        raise NotReached(f"tapped “{button}” for {seconds} s and “{to}” never came")
 
     def save_log(self, name, words):
         """Android's log, without any line that holds one of the typed commands or several words."""
