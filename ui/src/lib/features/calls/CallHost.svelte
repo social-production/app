@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { t } from '#lib/i18n/index.ts';
   import CallControls from '#lib/components/calls/CallControls.svelte';
   import { dropBootSplash } from '#lib/components/loading/dropBootSplash.ts';
@@ -56,7 +57,8 @@
   const signedIn = $derived(connection.current.status === 'connected');
   $effect(() => {
     if (!signedIn) return;
-    calls.connect();
+    // Connecting looks at the call on the screen; following it would hang up at every change.
+    untrack(() => calls.connect());
     return () => calls.disconnect();
   });
 
@@ -70,7 +72,7 @@
     const next = callRequest.next;
     if (!next) return;
     callRequest.next = null;
-    void calls.placeDirectCall(next.seed, next.name, next.peer);
+    untrack(() => void calls.placeDirectCall(next.seed, next.name, next.peer));
   });
 
   $effect(() => {
