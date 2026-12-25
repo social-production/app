@@ -7,7 +7,8 @@ use std::time::Duration;
 mod common;
 
 use common::chat;
-use common::phones::{until, World};
+use common::phones::World;
+use common::waiting::until;
 
 const SOON: Duration = Duration::from_mins(2);
 /// In a chat both phones are in. A minute is what they wait for a second round of gossip, so this
