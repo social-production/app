@@ -100,7 +100,7 @@ async fn refused_project_records_count_for_nobody() {
     let made = project.entry(ASSET, asset(&space, member.clone())).await;
     project.link(space.clone(), made.clone(), ASSETS, &[]).await;
     // Nobody can judge a record that rests on something nobody has: neither taken nor refused.
-    let nothing = ActionHash::from_raw_36(vec![7; 36]);
+    let nothing = ActionHash::from_raw_32(vec![7; 32]);
     let open = project.entry(ASSET, asset(&space, nothing)).await;
     project.link(space.clone(), open.clone(), ASSETS, &[]).await;
     let made = vec![
@@ -114,10 +114,15 @@ async fn refused_project_records_count_for_nobody() {
     judged(&[&first, &second], &made).await;
 
     let assets: Vec<AssetView> = net.call(0, "assets", "inventory", ()).await;
-    let seen = assets.iter().find(|a| a.id == open);
+    let seen = assets.iter().find(|a| a.id == open).map(|a| &a.status);
+    let here = first
+        .host
+        .get(open.clone().into(), GetOptions::local())
+        .await;
     println!(
-        "FORGED | project | an asset nobody can judge | shown as: {:?}",
-        seen.map(|a| &a.status)
+        "FORGED | project | an asset nobody can judge | refused: {}, here: {}, shown as: {seen:?}",
+        first.refused(&open).await,
+        here.iter().flatten().count(),
     );
     let members: Vec<ActionHash> = net.call(0, "project", "member_snapshot", ()).await;
     let page: Page = net

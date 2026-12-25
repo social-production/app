@@ -10,7 +10,7 @@ use crate::common::forger::{judged, none_counts, Forger, Forgery};
 
 /// The zomes of `dna.yaml`, and the kinds of `identity_integrity` and `holding_integrity`.
 pub const IDENTITY: u8 = 1;
-const HOLDING: u8 = 2;
+pub const HOLDING: u8 = 2;
 pub const VOUCH: u8 = 1;
 pub const AGENT_TO_PROFILE: u8 = 0;
 pub const VOUCHEE_TO_VOUCHES: u8 = 2;
@@ -68,7 +68,7 @@ struct Purchasers {
     pay: Option<String>,
 }
 
-fn body() -> HoldingBody {
+pub fn body() -> HoldingBody {
     HoldingBody {
         legal_name: "Northside Commons Inc.".into(),
         form: "Incorporated association".into(),

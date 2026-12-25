@@ -6,14 +6,17 @@ use std::time::{Duration, Instant};
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetConductorBatch, SweetConductorConfig};
 
+use crate::common::assets::BodyView;
 use crate::common::forger::{judged, none_counts, Forgery};
 use crate::directory::{
-    named, People, Standing, StandingProof, Vouch, AGENT_TO_PROFILE, IDENTITY, VOUCH,
-    VOUCHEE_TO_VOUCHES,
+    body, named, People, Standing, StandingProof, Vouch, AGENT_TO_PROFILE, HOLDING, IDENTITY,
+    VOUCH, VOUCHEE_TO_VOUCHES,
 };
 
 const FORGER: usize = 2;
 const PHONE: usize = 3;
+/// `HoldingBody` among `holding_integrity`'s kinds.
+const BODY: u8 = 0;
 
 /// Three nodes that keep everything, the third of them the forger's, and a phone.
 async fn people() -> People {
@@ -59,6 +62,22 @@ async fn settled(p: &People) -> [bool; 3] {
     }
 }
 
+/// Whether the phone finds the holding body at `id`, by its address.
+async fn finds(p: &People, id: &ActionHash) -> bool {
+    let zome = p.cells[PHONE].zome("holding");
+    let found: Result<Option<BodyView>, _> = p.conductors[PHONE]
+        .call_fallible(&zome, "get_holding", id.clone())
+        .await;
+    found.is_ok_and(|b| b.is_some())
+}
+
+/// A body that signs an agreement there isn't, which validators refuse.
+async fn unsigned(p: &People) -> ActionHash {
+    let mut body = body();
+    body.agreement = 99;
+    p.forger(FORGER, HOLDING).await.entry(BODY, body).await
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn a_phone_leaves_out_what_full_nodes_refused() {
     let mut p = people().await;
@@ -78,7 +97,10 @@ async fn a_phone_leaves_out_what_full_nodes_refused() {
         .link(p.agent(1), vouch.clone(), VOUCHEE_TO_VOUCHES, &[])
         .await;
     let gone = forger.unlink(&link).await;
+    let (asked, not_asked) = (unsigned(&p).await, unsigned(&p).await);
     let made = vec![
+        ("a body the phone asked for early", asked.clone()),
+        ("a body", not_asked.clone()),
         ("somebody else's profile", profile),
         ("a vouch", vouch),
         ("a profile's link deleted", gone),
@@ -91,10 +113,15 @@ async fn a_phone_leaves_out_what_full_nodes_refused() {
 
     // The forger's own node still serves these as fine; whoever answers first is believed.
     println!("PHONE | with the forger online: {:?}", reads(&p).await);
+    println!("PHONE | a body asked for: {}", finds(&p, &asked).await);
     p.conductors[FORGER].shutdown().await;
-    let counts = settled(&p).await;
+    let [profile, vouch, gone] = settled(&p).await;
+    // Known gap (ADR 0194), so only shown: a phone doesn't ask again about a record it has.
+    println!("PHONE | asked again: {}", finds(&p, &asked).await);
+    let counts = [finds(&p, &not_asked).await, profile, vouch, gone];
     let found: Vec<Forgery> = made
         .into_iter()
+        .skip(1)
         .zip(counts)
         .map(|((what, hash), counts)| Forgery { what, hash, counts })
         .collect();

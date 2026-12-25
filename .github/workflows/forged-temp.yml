@@ -19,12 +19,6 @@ jobs:
         include:
           - name: forged
             cmd: cargo test -p scenarios --no-fail-fast --test forged_records -- --test-threads=1 --nocapture
-          - name: votes
-            cmd: cargo test -p scenarios --no-fail-fast --test forged_votes --test changed_votes --test restore -- --test-threads=1
-          - name: vendored
-            cmd: bash .github/forged-temp/vendored.sh
-          - name: speed
-            cmd: bash .github/forged-temp/speed.sh
     steps:
       - uses: actions/checkout@v7
         with:

@@ -55,9 +55,10 @@ The seed, the desktop app and the phones all run this copy. The seed's index and
 through the same zome calls.
 
 ## What an attacker can still do
-- **Fool a phone that asks them first.** A phone believes whoever answers. A forger's own node says its
-  records are fine, so a phone may show one until a node that refused it answers; from then on it stays out.
-  It was so before.
+- **Fool a phone that asks them first.** A phone believes whoever answers, and a forger's own node says its
+  records are fine. Lists, links, deletes and updates are asked for each time, so a refusal gets through
+  with the first honest answer and then stays. **A single record the phone already fetched isn't asked for
+  again**, so that one can stay. Before this ADR a phone never learned of any refusal.
 - **Say "refused" about something that isn't,** to a phone, with a made-up warrant. The phone hides that record
   until it has checked the warrant itself, which happens when the app next starts. New with this ADR; that
   node could already have answered "nothing there".
