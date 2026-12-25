@@ -43,6 +43,17 @@ export async function startChat(a, aName, b, bName, bKey, body) {
   return url;
 }
 
+/** In the page: a chat's random part loses its + and / (holo/cells.ts), so ids differ in length.
+ * Drawing again until there are none makes them equally long, for swapping one for another. */
+export function evenChatIds() {
+  const draw = crypto.getRandomValues.bind(crypto);
+  crypto.getRandomValues = (bytes) => {
+    do draw(bytes);
+    while (bytes.length === 24 && /[+/]/.test(btoa(String.fromCharCode(...bytes))));
+    return bytes;
+  };
+}
+
 /** Signs `page` up and returns its key and its 24 words. */
 export async function newPerson(page, name) {
   const words = await signUp(page, name);

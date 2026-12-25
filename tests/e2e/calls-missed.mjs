@@ -7,7 +7,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 
-import { line, newPerson, phone, press, row, screen, screenGone, startChat, statusIs } from './callLib.mjs';
+import { evenChatIds, line, newPerson, phone, press, row, screen, screenGone, startChat, statusIs } from './callLib.mjs';
 import { BASE, browser, device, errors, log, phraseSignIn } from './lib.mjs';
 
 const out = process.argv[3] ?? 'screens';
@@ -17,6 +17,7 @@ const [annName, bobName, catName] = ['ann', 'bob', 'cat'].map((n) => n + stamp);
 const timer = /^\d\d:\d\d$/;
 
 const ann = await device({ viewport: phone });
+await ann.addInitScript(evenChatIds);
 const { key: annKey } = await newPerson(ann, annName);
 const bob = await device({ viewport: phone });
 const { key: bobKey, words } = await newPerson(bob, bobName);
@@ -129,6 +130,7 @@ const raw = (key) => [...Buffer.from(key.slice(1), 'base64url')];
 const text = (value) => [...Buffer.from(value)];
 const seedOf = (url) => new URL(url).searchParams.get('conversation');
 const cat = await device({ viewport: phone });
+await cat.addInitScript(evenChatIds);
 await newPerson(cat, catName);
 const catChat = await startChat(cat, catName, ann, annName, annKey, `Hi ${stamp}`);
 const toBob = [raw(annKey), raw(bobKey)];
