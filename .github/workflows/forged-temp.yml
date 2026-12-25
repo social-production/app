@@ -3,6 +3,7 @@ name: forged-temp
 on:
   push:
     branches: [claude/refuse-forged-records]
+    paths: [.github/forged-temp/run]
 concurrency:
   group: forged-temp-${{ github.sha }}
 permissions:

@@ -53,3 +53,25 @@ ADR 0191 fixed this for decisions, in the zome. Everything else read the old way
 
 The seed, the desktop app and the phones all run this copy. The seed's index and archivist read
 through the same zome calls.
+
+## What an attacker can still do
+- **Fool a phone that asks them first.** A phone believes whoever answers. A forger's own node says its
+  records are fine, so a phone may show one until a node that refused it answers; from then on it stays out.
+  It was so before.
+- **Say "refused" about something that isn't,** to a phone, with a made-up warrant. The phone hides that record
+  until it has checked the warrant itself, which happens when the app next starts. New with this ADR; that
+  node could already have answered "nothing there".
+- **Write a record that rests on something nobody has.** Validators wait for it for ever, so it is never refused,
+  and `get` shows it to whoever has its address or finds a link to it. Hiding what isn't judged yet would hide
+  honest records too, for as long as a phone or computer that holds what they cite is off.
+- **Make a phone ask again** for a refused record each time it meets a link to it, as for a deleted one.
+
+## Tests
+- `forged_records`: a node with a changed app writes what every other node refuses, in the directory, a
+  project and a group chat, read on two full nodes and on a phone.
+- `refused_tests.rs` in `vendor/holochain_state`: one refused operation, deletes, warrants, what a node is told,
+  its own check afterwards, restoring an account, a record nobody judged yet. The crate is outside the
+  workspace: copy it and `holochain_data` side by side somewhere else, add `fixt = "0.7.1"` to its
+  dev-dependencies, cut the tests from `src/wasm.rs` (they need a wasm toolchain), and run
+  `cargo test --features test_utils dht_store --config 'patch.crates-io.holochain_data.path="../holochain_data"'`.
+- `read_speed` and `vote_speed` time the pages, by hand.
