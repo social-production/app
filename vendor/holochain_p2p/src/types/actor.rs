@@ -157,6 +157,8 @@ pub enum Keep {
     EverythingOnceCompared,
     /// Everything, also when nobody who does is there to compare with.
     Everything,
+    /// Everything of a private chat or event, as all its members do (ADR 0182).
+    Private,
 }
 
 /// Trait defining the main holochain_p2p interface.
