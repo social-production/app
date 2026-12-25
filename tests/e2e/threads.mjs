@@ -88,7 +88,7 @@ await bob.goto(BASE);
 await bob.getByRole('button', { name: 'Create', exact: true }).click();
 await bob.getByRole('menuitem', { name: /Post/ }).click();
 const body = `Planting garlic this weekend ${stamp}`;
-await bob.getByLabel(/What's on your mind/).fill(`${body}\nAs discussed in ${url}`);
+await bob.getByLabel(/What's on your mind/).fill(`${body}\nAs discussed in ${url} last week.\n${url}`);
 // ADR 0101: a post carries photos, picked in the create form.
 await bob.getByLabel('Photos for this post').setInputFiles({ name: 'beds.png', mimeType: 'image/png', buffer: PHOTO });
 await bob.locator('.post-photo-pick img').waitFor({ timeout: 30_000 });
@@ -103,16 +103,20 @@ for (let i = 0; !(await shown(pagePhoto)); i++) {
 }
 assert.equal(await bob.locator('.comment-card').count(), 0, 'the photo is not a comment');
 assert.match(bob.url(), /\/posts\//);
-// web's LinkedPostBody: the thread's URL in the body is a link.
+// web's LinkedPostBody: the thread's URL inside the text is a link. A link that ends the post
+// is not repeated as text: it shows the thread as a quoted card (Owner Notes Mockups §6).
 const subject = bob.locator('.linked-body.detail a.linked-subject');
+assert.equal(await subject.count(), 1, 'the closing link is not in the text');
 assert.equal(await subject.getAttribute('href'), url);
+const quoted = bob.locator('.item-head .quoted-card a.quoted-link', { hasText: title });
+await quoted.waitFor({ timeout: 60_000 });
+assert.equal(await quoted.getAttribute('href'), new URL(url).pathname);
 const postComposer = bob.getByLabel('Add a comment');
 await postComposer.fill('Cloves pointy end up.');
 await postComposer.press('Enter');
 const postComment = bob.locator('.comment-card.flat', { hasText: 'pointy end up' }).first();
 await postComment.waitFor({ timeout: 60_000 });
-// ADR 0100: a post's own row has soft action pills and a Comments heading with Sort, and its comments are flat: a
-// reply sits at the same level, naming who it answers.
+// ADR 0100: a post's own row has soft action pills and a Comments heading with Sort, and its comments are flat.
 const actions = bob.locator('.item-head .item-actions');
 await actions.getByLabel('1 comment').waitFor();
 await bob.locator('.item-head .comments-head .icon-menu-trigger', { hasText: 'Oldest first' }).waitFor();
@@ -120,14 +124,22 @@ await postComment.getByRole('button', { name: 'Reply' }).first().click();
 const postReply = bob.getByLabel(/^Reply to /);
 await postReply.fill('About a hand apart.');
 await postReply.press('Enter');
-const flatReply = bob.locator('.comment-card.flat', { hasText: 'a hand apart' }).last();
-await flatReply.waitFor({ timeout: 60_000 });
-assert.equal(await flatReply.locator('.replying-to').innerText(), `Replying to Reader${stamp}`);
-const [parentBox, replyBox] = [await postComment.boundingBox(), await flatReply.boundingBox()];
-assert.equal(Math.round(replyBox.x), Math.round(parentBox.x), 'a reply is not indented');
+// Replies live inside their comment (owner, 24 Nov 2026): the post counts one on the comment's
+// pill, and tapping the comment opens it with its replies below.
+await postComment.getByRole('button', { name: 'Reply · 1 reply', exact: true }).waitFor({ timeout: 60_000 });
 await actions.getByLabel('2 comments').waitFor();
+const postReplies = bob.locator('.discussion-shell .comment-card.flat', { hasText: 'a hand apart' });
+assert.equal(await postReplies.count(), 0, "the post's own list leaves replies out");
 if (shots) await bob.screenshot({ path: `${shots}/post.png`, fullPage: true });
-log(`post ${bob.url()} thread ${url}`);
+const postUrl = bob.url();
+await postComment.locator('.body').click();
+await bob.waitForURL(/\?reply=/);
+await bob.locator('.post-comment-opened .comment-card', { hasText: 'pointy end up' }).waitFor();
+await bob.getByRole('heading', { name: 'Replies' }).waitFor();
+await postReplies.waitFor({ timeout: 60_000 });
+assert.equal(await postReplies.count(), 1, 'the opened comment lists its reply once');
+if (shots) await bob.screenshot({ path: `${shots}/post-comment.png`, fullPage: true });
+log(`post ${postUrl} thread ${url}`);
 log('they published a post (its link to the thread is live) and commented on it');
 
 const profile = await bob.locator('.discussion-page .header-name').getAttribute('href');
