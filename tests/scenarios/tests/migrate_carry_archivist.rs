@@ -4,7 +4,9 @@
 
 use archive::{carry_cell, everyone, Moving};
 use holochain::prelude::*;
-use holochain::sweettest::{await_consistency, await_consistency_s, SweetAgents, SweetCell, SweetConductorBatch};
+use holochain::sweettest::{
+    await_consistency, await_consistency_s, SweetAgents, SweetCell, SweetConductorBatch,
+};
 use serde::Serialize;
 
 mod common;
