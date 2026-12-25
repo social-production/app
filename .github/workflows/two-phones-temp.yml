@@ -11,12 +11,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        which: [before, after]
+        which: [before]
         cpus: ["0-3", "0-1", "0"]
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ matrix.which == 'before' && '76840a55' || 'a1bd79f29c9e7c02bbe6daa67952dbda8a642f4b' }}
+          ref: ${{ matrix.which == 'before' && '76840a552c02fb3518243cb22b4720824244fc48' || 'a1bd79f29c9e7c02bbe6daa67952dbda8a642f4b' }}
       - uses: DeterminateSystems/nix-installer-action@v23
       - uses: cachix/cachix-action@v17
         with:
