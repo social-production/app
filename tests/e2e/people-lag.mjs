@@ -34,6 +34,8 @@ const t0 = Date.now();
 for (;;) {
   await watcher.goto(`${BASE}/people`);
   await watcher.getByRole('heading', { name: 'People' }).waitFor({ timeout: 60_000 });
+  // The heading shows first; look once the people have loaded under it.
+  await watcher.locator('.people-list').waitFor({ timeout: 60_000 });
   if (await watcher.getByText(`lag_newcomer_${stamp}`).count()) break;
   if (Date.now() - t0 > 15 * 60_000) {
     console.log('newcomer not visible after 15 min');
