@@ -3,6 +3,7 @@ use holo_hash::WasmHash;
 use holochain_state::wasm::WasmStore;
 use holochain_types::prelude::DnaWasm;
 use holochain_wasmer_host::module::ModuleBuilder;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Debug;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
@@ -75,11 +76,27 @@ pub struct ModuleCache {
 
     /// Social Production patch (ADR 0193): compiles somebody waits for, and when the last ended.
     needed: Mutex<(usize, Option<Instant>)>,
+
+    /// Social Production patch (ADR 0193): how many compiles somebody waits for run at once.
+    turns: Arc<tokio::sync::Semaphore>,
+
+    /// Social Production patch (ADR 0193): the zome being compiled ahead, and held while it is.
+    ahead: Mutex<Option<WasmHash>>,
+    under_way: tokio::sync::Mutex<()>,
+
+    /// Social Production patch (ADR 0193): what each zome that isn't compiled yet offers.
+    offered: Mutex<HashMap<WasmHash, Arc<HashSet<String>>>>,
 }
 
 /// Social Production patch (ADR 0193): how long nobody must have waited for a compile before one is
 /// made ahead. A network's first call compiles all its zomes in a row.
 const QUIET: Duration = Duration::from_secs(2);
+
+/// Social Production patch (ADR 0193): one compile keeps about four cores busy. Side by side on fewer
+/// they all end late, and the first zome a page needs waits for the ones it needs later.
+fn at_once() -> usize {
+    std::thread::available_parallelism().map_or(1, |cores| (cores.get() / 4).max(1))
+}
 
 /// Social Production patch (ADR 0193): a compile somebody waits for, counted while it lasts.
 struct Needed<'a>(&'a ModuleCache);
@@ -96,6 +113,22 @@ impl Drop for Needed<'_> {
         let mut needed = self.0.needed.lock().expect("poisoned");
         needed.0 -= 1;
         needed.1 = Some(Instant::now());
+    }
+}
+
+/// Social Production patch (ADR 0193): the zome being compiled ahead, until this is dropped.
+struct Ahead<'a>(&'a ModuleCache);
+
+impl<'a> Ahead<'a> {
+    fn start(cache: &'a ModuleCache, wasm_hash: &WasmHash) -> Self {
+        *cache.ahead.lock().expect("poisoned") = Some(wasm_hash.clone());
+        Self(cache)
+    }
+}
+
+impl Drop for Ahead<'_> {
+    fn drop(&mut self) {
+        *self.0.ahead.lock().expect("poisoned") = None;
     }
 }
 
@@ -125,6 +158,10 @@ impl ModuleCache {
             wasm_store,
             builder,
             needed: Mutex::default(),
+            turns: Arc::new(tokio::sync::Semaphore::new(at_once())),
+            ahead: Mutex::default(),
+            under_way: tokio::sync::Mutex::default(),
+            offered: Mutex::default(),
         }
     }
 
@@ -141,28 +178,8 @@ impl ModuleCache {
         self.cache.try_get_with(wasm_hash.clone(), async {
             if let Some(builder) = self.builder.clone() {
                 // Wasm is not cached in memory, so try to load an already built module from the database
-                let maybe_serialized = self
-                    .wasm_store
-                    .as_read()
-                    .get_compiled(wasm_hash)
-                    .await
-                    .map_err(|err| {
-                        tracing::error!(?err, "Failed to read compiled module from the database");
-                        wasmer::RuntimeError::new(format!("Failed to read compiled module from the database: {}", err))
-                    })?;
-                if let Some(serialized) = maybe_serialized {
-                    match builder.from_serialized_module(serialized) {
-                        Ok(module) => {
-                            // The serialized module was found, but is not currently cached, so add it to the
-                            // in memory cache.
-                            self.cache.insert(wasm_hash.clone(), module.clone()).await;
-
-                            return Ok(module);
-                        }
-                        Err(err) => {
-                            tracing::info!(?err, ?wasm_hash, "Invalid compiled, serialized module found in the database. Attempting recovery");
-                        }
-                    }
+                if let Some(module) = self.load_compiled(&builder, wasm_hash).await? {
+                    return Ok(module);
                 }
 
                 // Attempt to load the WASM source code and populate the cache that way
@@ -175,6 +192,62 @@ impl ModuleCache {
                 self.get_interpreted(wasm_hash).await
             }
         }).await.map_err(|e| (*e).clone())
+    }
+
+    /// The module compiled earlier and kept in the database. (A function of its own for ADR 0193.)
+    async fn load_compiled(
+        &self,
+        builder: &ModuleBuilder,
+        wasm_hash: &WasmHash,
+    ) -> Result<Option<Arc<wasmer::Module>>, wasmer::RuntimeError> {
+        let store = self.wasm_store.as_read();
+        let maybe_serialized = store.get_compiled(wasm_hash).await.map_err(|err| {
+            tracing::error!(?err, "Failed to read compiled module from the database");
+            wasmer::RuntimeError::new(format!(
+                "Failed to read compiled module from the database: {err}"
+            ))
+        })?;
+        let Some(serialized) = maybe_serialized else {
+            return Ok(None);
+        };
+        match builder.from_serialized_module(serialized) {
+            Ok(module) => {
+                // The serialized module was found, but is not currently cached, so add it to the
+                // in memory cache.
+                self.cache.insert(wasm_hash.clone(), module.clone()).await;
+                Ok(Some(module))
+            }
+            Err(err) => {
+                tracing::info!(?err, ?wasm_hash, "Invalid compiled, serialized module found in the database. Attempting recovery");
+                Ok(None)
+            }
+        }
+    }
+
+    /// Social Production patch (ADR 0193): whether the zome surely has no function of this name.
+    /// Read from its source, so asking costs no compile. Unsure (`false`) when it is loaded
+    /// already, since the module answers that itself, and when the source can't be read.
+    pub(super) async fn surely_lacks(&self, wasm_hash: &WasmHash, function: &str) -> bool {
+        let known = self.offered.lock().expect("poisoned").get(wasm_hash).cloned();
+        let offered = match known {
+            Some(offered) => offered,
+            None => {
+                if self.cache.contains_key(wasm_hash) {
+                    return false;
+                }
+                let Ok(Some(source)) = self.wasm_store.as_read().get(wasm_hash).await else {
+                    return false;
+                };
+                let Some(names) = super::exports::functions(&source.content.code) else {
+                    return false;
+                };
+                let names = Arc::new(names);
+                let mut offered = self.offered.lock().expect("poisoned");
+                offered.insert(wasm_hash.clone(), names.clone());
+                names
+            }
+        };
+        !offered.contains(function)
     }
 
     /// Social Production patch (ADR 0193): wait until nobody waits for a compile, which would take
@@ -192,8 +265,8 @@ impl ModuleCache {
     }
 
     /// Social Production patch (ADR 0193): compile `source` in the background and store the result
-    /// for the first call to load. Not through [`Self::get`]: a call that needs it now would wait
-    /// for this slow compile, where it makes its own at full speed. Whether there was a need.
+    /// for the first call to load. A call that needs this very zome meanwhile waits for the rest of it
+    /// ([`Self::get_from_source`]). Whether there was a need.
     pub(crate) async fn compile_behind(
         &self,
         wasm_hash: &WasmHash,
@@ -202,6 +275,8 @@ impl ModuleCache {
         let Some(builder) = self.builder.clone() else {
             return Ok(false); // interpreted: there is nothing to compile
         };
+        let _under_way = self.under_way.lock().await;
+        let _ahead = Ahead::start(self, wasm_hash);
         let compiling = tokio::task::spawn_blocking(move || {
             behind(|| {
                 let module = builder.from_binary(&source.code)?;
@@ -284,6 +359,21 @@ impl ModuleCache {
     ) -> Result<Arc<wasmer::Module>, wasmer::RuntimeError> {
         // Read the original source code for this WASM from the database.
         let _needed = Needed::start(self);
+
+        // Social Production patch (ADR 0193): taken in the order they were asked for. The zome may be
+        // ready by then. When it is being compiled ahead, what is left of that is less than all of
+        // it, and nobody else's turn slows it down.
+        let turn = self.turns.clone().acquire_owned().await;
+        let turn = turn.map_err(|e| wasmer::RuntimeError::new(e.to_string()))?;
+        let is_ahead = self.ahead.lock().expect("poisoned").as_ref() == Some(wasm_hash);
+        if is_ahead {
+            drop(self.under_way.lock().await);
+        }
+        let builder = self.builder.clone().expect("Missing builder");
+        if let Some(module) = self.load_compiled(&builder, wasm_hash).await? {
+            return Ok(module);
+        }
+
         let maybe_code = self
             .wasm_store
             .as_read()
@@ -306,10 +396,12 @@ impl ModuleCache {
 
         // Run the compile step, on a thread where blocking is acceptable.
         let module = match tokio::task::spawn_blocking({
-            let builder = self.builder.clone().expect("Missing builder");
+            let builder = builder.clone();
             move || {
                 // Compile the module
-                builder.from_binary(&source.code)
+                let module = builder.from_binary(&source.code);
+                drop(turn);
+                module
             }
         })
         .await
@@ -367,7 +459,6 @@ impl ModuleCache {
         // and stores unnecessary.
         //
         // See https://github.com/wasmerio/wasmer/discussions/3829#discussioncomment-5790763
-        let builder = self.builder.clone().expect("Missing builder");
         let module = builder.from_serialized_module(serialized)?;
 
         self.cache.insert(wasm_hash.clone(), module.clone()).await;

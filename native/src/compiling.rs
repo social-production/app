@@ -17,8 +17,29 @@ use crate::HAPP;
 
 const LOOK_AGAIN: Duration = Duration::from_millis(500);
 
-/// The networks in the order a new person needs them; within each, the bundle's own order.
+/// The networks in the order a new person needs them.
 const ROLES: [&str; 3] = ["directory", "project", "conversation"];
+
+/// What someone needs first: every network's rules when the account opens, then these, for signing up
+/// and reading a first project. The rest follows in the bundle's own order.
+const FIRST: [&str; 7] = [
+    "health",
+    "identity",
+    "project",
+    "governance",
+    "assets",
+    "relays",
+    "notices",
+];
+
+/// Lower is sooner.
+fn turn(zome: &str, integrity: bool) -> usize {
+    if integrity {
+        return 0;
+    }
+    let place = FIRST.iter().position(|first| *first == zome);
+    1 + place.unwrap_or(FIRST.len())
+}
 
 pub fn start(app: AppHandle) {
     tauri::async_runtime::spawn(async move {
@@ -30,7 +51,7 @@ pub fn start(app: AppHandle) {
 }
 
 /// One at a time and behind everything else, so the phone stays usable. A zome that is needed before
-/// its turn is compiled right then, without waiting for this. While an account is being opened this rests: that needs the whole phone.
+/// its turn is compiled right then, and one whose turn it is gets finished first. While an account is being opened this rests: that needs the whole phone.
 async fn all(app: &AppHandle) -> anyhow::Result<()> {
     let started = Instant::now();
     let runtime = app.holochain()?.try_runtime()?;
@@ -75,12 +96,15 @@ async fn bundled() -> anyhow::Result<Vec<DnaWasm>> {
         let dna: DnaBundle = mr_bundle::Bundle::unpack(bytes.as_ref())?.into();
         let (file, _) = dna.into_dna_file(DnaModifiersOpt::none()).await?;
         let def = file.dna_def();
-        let names = def.integrity_zomes.iter().map(|(name, _)| name);
-        for name in names.chain(def.coordinator_zomes.iter().map(|(name, _)| name)) {
-            zomes.push(file.get_wasm_for_zome(name)?.clone());
+        let rules = def.integrity_zomes.iter().map(|(name, _)| (name, true));
+        let code = def.coordinator_zomes.iter().map(|(name, _)| (name, false));
+        for (name, integrity) in rules.chain(code) {
+            let turn = turn(&name.0, integrity);
+            zomes.push((turn, file.get_wasm_for_zome(name)?.clone()));
         }
     }
-    Ok(zomes)
+    zomes.sort_by_key(|(turn, _)| *turn); // stable: the bundle's order within a turn
+    Ok(zomes.into_iter().map(|(_, code)| code).collect())
 }
 
 #[cfg(test)]
@@ -90,5 +114,17 @@ mod tests {
     #[tokio::test]
     async fn every_zome_of_the_app_is_found() {
         assert!(bundled().await.expect("the app's zomes").len() >= 20);
+    }
+
+    #[test]
+    fn signing_up_comes_before_a_project_and_both_before_the_rest() {
+        let mut zomes = [
+            ("discussion", false),
+            ("governance", false),
+            ("identity", false),
+        ];
+        zomes.sort_by_key(|(name, integrity)| turn(name, *integrity));
+        assert_eq!(zomes.map(|z| z.0), ["identity", "governance", "discussion"]);
+        assert!(turn("messages_integrity", true) < turn("health", false));
     }
 }

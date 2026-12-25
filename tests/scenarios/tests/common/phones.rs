@@ -93,6 +93,11 @@ impl World {
         self.device(config(&self.rendezvous, 0, None)).await
     }
 
+    /// A phone the app was just put on: no zome is compiled yet.
+    pub async fn just_installed(&self) -> Device {
+        self.opened(config(&self.rendezvous, 0, None), false).await
+    }
+
     /// A phone as it was before ADR 0187, keeping everything; what a desktop still is.
     pub async fn desktop(&self) -> Device {
         self.device(config(&self.rendezvous, 1, None)).await
@@ -100,8 +105,14 @@ impl World {
 
     /// A new person opens the app: their key, this device's key and pass, and the three roles.
     async fn device(&self, config: SweetConductorConfig) -> Device {
+        self.opened(config, true).await
+    }
+
+    async fn opened(&self, config: SweetConductorConfig, compiled: bool) -> Device {
         let conductors = SweetConductorBatch::from_config_rendezvous(1, config).await;
-        super::compile_ahead(&conductors[0], self.dnas.iter().map(|(_, dna)| dna)).await;
+        if compiled {
+            super::compile_ahead(&conductors[0], self.dnas.iter().map(|(_, dna)| dna)).await;
+        }
         let person = SweetAgents::one(conductors[0].keystore()).await;
         let agent = SweetAgents::one(conductors[0].keystore()).await;
         let pass = step(&conductors, 0, &person, &person, &agent).await;
