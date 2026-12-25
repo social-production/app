@@ -38,7 +38,8 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
   things one after another, and each waited the whole limit, a minute, for a phone that went without a
   goodbye; then the read failed, though everything was here. Now a list that a member answered before
   waits 5 s at most, a member that was silent isn't asked for 10 s, and what the phone holds is shown.
-  One nobody answered yet waits as before (`listed.rs`). Without that, 6 of 75 answers in a new chat
+  One nobody answered yet waits as before (`listed.rs`, remembered on the disk beside the links, or
+  someone who restarts the app just as the other leaves would wait again). Without that, 6 of 75 answers in a new chat
   failed with "You're not in this chat anymore": the list of members had never arrived.
 - **Validation asks the others for what isn't here or isn't checked yet** (`must_get_valid_record`).
   Upstream a node that keeps everything looks only at its own copy.
