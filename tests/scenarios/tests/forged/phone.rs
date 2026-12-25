@@ -171,20 +171,31 @@ async fn a_phone_told_wrongly_soon_sees_for_itself() {
     await_consistency(cells).await.expect("consistency");
     let started = Instant::now();
     while !finds(&p, &id).await {
-        assert!(started.elapsed() < Duration::from_mins(3), "never found");
+        assert!(started.elapsed() < Duration::from_mins(5), "never found");
         tokio::time::sleep(Duration::from_secs(1)).await;
     }
     told_wrongly(&p, &id).await;
-    // The check takes seconds, and blocks who made the warrant up. A read that had just asked them
-    // waits its full minute for the answer.
+    let store = p.forger(PHONE, HOLDING).await.host.dht_store;
+    let hidden = async || store.as_read().is_refused(&id).await.expect("read");
+    assert!(hidden().await, "believed until it has looked");
+    // The first read makes the phone look for itself. Its answer isn't what counts here: with or
+    // without all this, a phone's read now and then waits a whole minute for the network.
     let started = Instant::now();
+    let looked = async {
+        while hidden().await {
+            assert!(
+                started.elapsed() < Duration::from_mins(1),
+                "an honest record stays hidden"
+            );
+            tokio::time::sleep(Duration::from_millis(200)).await;
+        }
+        started.elapsed()
+    };
+    let (_, looked) = tokio::join!(finds(&p, &id), looked);
+    println!("PHONE | told wrongly, cleared after {looked:?}");
     while !finds(&p, &id).await {
-        assert!(
-            started.elapsed() < Duration::from_mins(2),
-            "an honest record stays hidden"
-        );
-        tokio::time::sleep(Duration::from_millis(200)).await;
+        assert!(started.elapsed() < Duration::from_mins(5), "never found");
+        tokio::time::sleep(Duration::from_secs(1)).await;
     }
-    println!("PHONE | told wrongly, back after {:?}", started.elapsed());
     crate::common::shut_down(p.conductors).await;
 }
