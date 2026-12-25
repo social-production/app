@@ -417,7 +417,7 @@ impl Runtime {
     }
 
     /// The public networks this node is in.
-    pub async fn public_networks(&self) -> RuntimeResult<Vec<DnaHash>> {
+    pub async fn public_networks(&self) -> RuntimeResult<Vec<holochain::prelude::DnaHash>> {
         Ok(self.conductor.public_networks().await?)
     }
 
