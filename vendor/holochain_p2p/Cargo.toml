@@ -108,6 +108,9 @@ default-features = false
 [dependencies.kitsune2_api]
 version = "0.5.1"
 
+[dependencies.kitsune2_bootstrap_client]
+version = "0.5.1"
+
 [dependencies.kitsune2_bootstrap_srv]
 version = "0.5.1"
 features = ["iroh-relay"]

@@ -3946,6 +3946,7 @@ dependencies = [
  "holochain_zome_types",
  "kitsune2",
  "kitsune2_api",
+ "kitsune2_bootstrap_client",
  "kitsune2_bootstrap_srv",
  "kitsune2_core",
  "kitsune2_transport_iroh",
