@@ -3,7 +3,10 @@
 
 use super::*;
 use crate::query::link::GetLinksFilter;
-use holochain_zome_types::prelude::LinkTypeFilter;
+use holochain_keystore::WarrantOpExt;
+use holochain_types::warrant::WarrantOp;
+use holochain_zome_types::prelude::{LinkTypeFilter, SignedAction};
+use holochain_zome_types::warrant::{ChainIntegrityWarrant, SignedWarrant, Warrant, WarrantProof};
 
 type Store = DhtStore<DbWrite<Dht>>;
 
@@ -53,18 +56,52 @@ async fn warrant(store: &Store, author: &AgentPubKey, action: &ActionHash) {
         .unwrap();
 }
 
-/// `op`'s action, as another node serves it.
-fn served(op: &DhtOpHashed, kind: ChainOpType, status: ValidationStatus) -> RenderedOps {
-    let DhtOp::ChainOp(op) = op.as_content() else {
-        panic!("expected a ChainOp");
-    };
-    let signed = op.signed_action();
+/// Keep `op`'s action as a node that keeps nothing for others does: as another node served it.
+async fn fetched(store: &Store, op: &DhtOpHashed, kind: ChainOpType) {
+    let signed = signed_action(op);
     let (action, signature) = (signed.data().clone(), signed.signature().clone());
-    RenderedOps {
+    let status = Some(ValidationStatus::Valid);
+    let ops = RenderedOps {
         entry: None,
-        ops: vec![RenderedOp::new(action, signature, Some(status), kind).unwrap()],
+        ops: vec![RenderedOp::new(action, signature, status, kind).unwrap()],
         warrant: None,
+    };
+    store.cache_chain_ops(&ops).await.unwrap();
+}
+
+fn signed_action(op: &DhtOpHashed) -> SignedAction {
+    match op.as_content() {
+        DhtOp::ChainOp(op) => op.signed_action().clone(),
+        DhtOp::WarrantOp(_) => panic!("expected a ChainOp"),
     }
+}
+
+/// Somebody's word, signed, that the op of `kind` of `op`'s action was refused.
+async fn word(op: &DhtOpHashed, kind: ChainOpType) -> WarrantOp {
+    let signed = signed_action(op);
+    let action_author = signed.data().author().clone();
+    let proof = ChainIntegrityWarrant::InvalidChainOp {
+        action_author: action_author.clone(),
+        action: (action_of(op), signed.signature().clone()),
+        chain_op_type: kind,
+        reason: "told".into(),
+    };
+    by_somebody(proof, action_author).await
+}
+
+async fn by_somebody(proof: ChainIntegrityWarrant, about: AgentPubKey) -> WarrantOp {
+    let keystore = holochain_keystore::test_keystore();
+    let somebody = keystore.new_sign_keypair_random().await.unwrap();
+    let now = Timestamp::from_micros(5);
+    let warrant = Warrant::new(WarrantProof::ChainIntegrity(proof), somebody, now, about);
+    WarrantOp::sign(&keystore, warrant).await.unwrap()
+}
+
+async fn told(store: &Store, word: WarrantOp) {
+    store
+        .stage_warrants_for_validation(vec![word])
+        .await
+        .unwrap();
 }
 
 #[tokio::test]
@@ -139,28 +176,56 @@ async fn one_refused_operation_refuses_the_record() {
 }
 
 /// A node that keeps nothing hears "fine" from one node and "refused" from another.
-#[tokio::test]
+#[tokio::test(flavor = "multi_thread")]
 async fn what_a_node_is_told_is_refused_stays_out_until_its_own_check_clears_it() {
     let store = store().await;
     let link = make_create_link_op(&base(), 1);
     let made = action_of(&link);
-    let fine = served(&link, ChainOpType::CreateLink, ValidationStatus::Valid);
-    let refused = served(&link, ChainOpType::CreateLink, ValidationStatus::Rejected);
-    store.cache_chain_ops(&fine).await.unwrap();
+    let kind = ChainOpType::CreateLink;
+    fetched(&store, &link, kind).await;
     assert_eq!(read(&store).await, vec![made.clone()], "not known: shown");
-    store.cache_chain_ops(&refused).await.unwrap();
+    assert!(!store.take_must_check());
+    told(&store, word(&link, kind).await).await;
     assert!(read(&store).await.is_empty());
-    store.cache_chain_ops(&fine).await.unwrap();
-    assert!(
-        read(&store).await.is_empty(),
-        "saying so again helps nobody"
-    );
+    assert!(store.take_must_check(), "and looked into at once");
+    assert!(!store.take_must_check());
+    fetched(&store, &link, kind).await;
+    let read_again = read(&store).await;
+    assert!(read_again.is_empty(), "saying it's fine again helps nobody");
 
-    // The warrant that came with it turns out wrong: this node checks the record and takes it.
-    integrate_link_op(&store, link, AppOutcome::Accepted, 1).await;
+    // The warrant turns out wrong: this node checks the record and takes it.
+    integrate_link_op(&store, link.clone(), AppOutcome::Accepted, 1).await;
     assert_eq!(read(&store).await, vec![made.clone()]);
-    store.cache_chain_ops(&refused).await.unwrap();
+    told(&store, word(&link, kind).await).await;
     assert_eq!(read(&store).await, vec![made], "its own word counts");
+}
+
+/// Only what this node can check for itself hides a record, or it could stay hidden for ever: the
+/// author's own signature on the warrant, about an op the record's author sends.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_word_that_cant_be_checked_hides_nothing() {
+    let store = store().await;
+    let link = make_create_link_op(&base(), 1);
+    let made = action_of(&link);
+    fetched(&store, &link, ChainOpType::CreateLink).await;
+
+    let author = signed_action(&link).data().author().clone();
+    let other = (
+        action_of(&make_create_link_op(&base(), 2)),
+        Signature([7; 64]),
+    );
+    let fork = ChainIntegrityWarrant::ChainFork {
+        chain_author: author.clone(),
+        action_pair: (other.clone(), other),
+        seq: 1,
+    };
+    told(&store, by_somebody(fork, author).await).await;
+    told(&store, word(&link, ChainOpType::UpdateRecord).await).await;
+    let signed = word(&link, ChainOpType::CreateLink).await;
+    let unsigned = SignedWarrant::new(signed.warrant().clone(), Signature([7; 64]));
+    told(&store, WarrantOp::from(unsigned)).await;
+    assert_eq!(read(&store).await, vec![made]);
+    assert!(!store.take_must_check());
 }
 
 #[tokio::test]

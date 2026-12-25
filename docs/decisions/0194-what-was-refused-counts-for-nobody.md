@@ -24,7 +24,7 @@ ADR 0191 fixed this for decisions, in the zome. Everything else read the old way
 | Waiting for its check, or for something it cites | nothing yet | show it, as before |
 | Written here | accepted | show it |
 | Fetched: the other node says fine, or doesn't say | nothing yet | show it |
-| Fetched: the other node says refused, with a warrant for that very record | nothing yet | **leave it out** |
+| Fetched: the other node says refused, with a signed warrant for that very record | nothing yet | **leave it out, and check it now** |
 
 ## Options
 | | In every zome (`valid_records` everywhere) | In our copy of Holochain |
@@ -45,9 +45,18 @@ ADR 0191 fixed this for decisions, in the zome. Everything else read the old way
 - **Nodes that ask are told that verdict**, with its warrant. While the warrant isn't there yet, the record is
   left out of the answer: the asking node throws away a whole answer with one unproven refusal in it, so one
   forged link could have blanked a list for phones.
-- **A node that is told "refused" remembers it for its readers only.** Validators never go by what somebody
-  said: a node that is still catching up would otherwise refuse honest records on a liar's word, and
-  accuse their authors. A node's own check replaces what it was told, either way.
+- **A node that is told "refused" remembers it for its readers only, and checks at once.** Validators never go
+  by what somebody said: a node that is still catching up would otherwise refuse honest records on a liar's
+  word, and accuse their authors. The node's own check starts after the call that heard it, takes seconds,
+  and replaces what it was told, either way. Whoever made it up is blocked, as upstream does.
+- **Only a word that can be checked counts:** a warrant with its author's signature, about this very record.
+  Upstream takes a warrant that only names the record's author, and doesn't look at the signature.
+- **Nobody's record is judged by what somebody else did to it.** A signature covers what a person wrote, not
+  how it is sent on. Upstream judges a mangled copy all the same, and the verdict lands on the record; as
+  upstream's readers don't look at it, it did no harm there. Going by verdicts made it a way to hide
+  anybody's record. So a copy its author can't have sent is left out before it is stored
+  (`is_as_its_author_sends`), and the genuine one is still welcome. The same goes for a copy that a warrant
+  asks a node to make.
 - **`must_get_*` is unchanged.** Validators use it, and all of them must see the same.
 - `migrate_origin::valid_records` stays for decisions. It also leaves out votes nobody has checked yet.
 
@@ -60,8 +69,9 @@ through the same zome calls.
   with the first honest answer and then stays. **A single record the phone already fetched isn't asked for
   again**, so that one can stay. Before this ADR a phone never learned of any refusal.
 - **Say "refused" about something that isn't,** to a phone, with a made-up warrant. The phone hides that record
-  until it has checked the warrant itself, which happens when the app next starts. New with this ADR; that
-  node could already have answered "nothing there".
+  until it has checked it itself: two seconds in the test, longer if what the record rests on has to be
+  fetched, and as long as nobody who has that can be reached. A read that had just asked the liar waits out
+  its minute. New with this ADR; that node could already have answered "nothing there".
 - **Write a record that rests on something nobody has.** Validators wait for it for ever, so it is never refused,
   and `get` shows it to whoever has its address or finds a link to it. Hiding what isn't judged yet would hide
   honest records too, for as long as a phone or computer that holds what they cite is off.
@@ -69,9 +79,14 @@ through the same zome calls.
 
 ## Tests
 - `forged_records`: a node with a changed app writes what every other node refuses, in the directory, a
-  project and a group chat, read on two full nodes and on a phone.
+  project and a group chat, read on two full nodes and on a phone. And the other way round (`honest.rs`, and
+  a phone that is told wrongly): nobody can have an honest record refused.
+- In `vendor/holochain`: `op_its_author_never_sent_is_left_out` and
+  `validate_invalid_chain_op_warrant_rejected_no_such_op`. Its tests run outside the workspace too, with the
+  three copies side by side and `fixt` as below; those that need Holochain's test zomes can't, as the
+  published crate leaves them out.
 - `refused_tests.rs` in `vendor/holochain_state`: one refused operation, deletes, warrants, what a node is told,
-  its own check afterwards, restoring an account, a record nobody judged yet. The crate is outside the
+  a word that can't be checked, its own check afterwards, restoring an account, a record nobody judged yet. The crate is outside the
   workspace: copy it and `holochain_data` side by side somewhere else, add `fixt = "0.7.1"` to its
   dev-dependencies, cut the tests from `src/wasm.rs` (they need a wasm toolchain), and run
   `cargo test --features test_utils dht_store --config 'patch.crates-io.holochain_data.path="../holochain_data"'`.

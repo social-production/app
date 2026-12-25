@@ -15,7 +15,8 @@ use holochain_data::DbWrite;
 use holochain_types::prelude::Timestamp;
 use holochain_types::warrant::WarrantOp;
 use holochain_types::wire_ops::RenderedOps;
-use holochain_zome_types::prelude::{RecordValidity, ValidationStatus};
+use holochain_zome_types::prelude::RecordValidity;
+use std::sync::atomic::Ordering;
 
 impl DhtStore<DbWrite<Dht>> {
     /// Insert a batch of chain ops into the DHT store cache.
@@ -44,12 +45,7 @@ impl DhtStore<DbWrite<Dht>> {
         }
 
         for op in &ops.ops {
-            // Social Production patch (ADR 0194): what the answering node refused, with a warrant to
-            // show for it, is refused for readers here too, until this node's own check says
-            // otherwise. The op itself stays as upstream has it: validators read that one, and
-            // must never judge by hearsay.
-            let refused = op.validation_status == Some(ValidationStatus::Rejected);
-            tx.insert_action(&op.action, refused.then_some(RecordValidity::Rejected))
+            tx.insert_action(&op.action, None)
                 .await
                 .map_err(StateMutationError::from)?;
 
@@ -81,16 +77,28 @@ impl DhtStore<DbWrite<Dht>> {
     ///
     /// Warrants must be locally validated regardless of arc coverage, so they
     /// are routed through limbo rather than inserted directly.
+    ///
+    /// Social Production patch (ADR 0194): those whose signature is wrong are dropped, and what the
+    /// others say is refused is so for readers here, until this node has checked (`refused.rs`).
     pub async fn stage_warrants_for_validation(
         &self,
         warrants: Vec<WarrantOp>,
     ) -> StateMutationResult<()> {
+        let warrants = self.signed_warrants(warrants).await;
         if warrants.is_empty() {
             return Ok(());
         }
 
+        let told_refused = self.told_refused(&warrants).await?;
         let mut tx = self.db().begin().await.map_err(StateMutationError::from)?;
         let now = Timestamp::now();
+
+        for action in &told_refused {
+            // Changes nothing where this node already has a verdict of its own.
+            tx.insert_action(action, Some(RecordValidity::Rejected))
+                .await
+                .map_err(StateMutationError::from)?;
+        }
 
         for warrant_op in warrants {
             let op_hash = holo_hash::DhtOpHash::with_data_sync(&warrant_op);
@@ -119,6 +127,9 @@ impl DhtStore<DbWrite<Dht>> {
         }
 
         tx.commit().await.map_err(StateMutationError::from)?;
+        if !told_refused.is_empty() {
+            self.must_check.store(true, Ordering::Relaxed);
+        }
         Ok(())
     }
 }
@@ -127,6 +138,7 @@ impl DhtStore<DbWrite<Dht>> {
 mod tests {
     use super::*;
     use holo_hash::{ActionHash, AgentPubKey, AnyLinkableHash, DnaHash, EntryHash};
+    use holochain_keystore::WarrantOpExt;
     use holochain_serialized_bytes::UnsafeBytes;
     use holochain_types::prelude::{AppEntryBytes, Entry, EntryHashed, Signature};
     use holochain_types::warrant::WarrantOp;
@@ -520,10 +532,14 @@ mod tests {
         assert_eq!(row.validation_status, i64::from(RecordValidity::Accepted));
     }
 
-    #[tokio::test]
+    #[tokio::test(flavor = "multi_thread")]
     async fn stage_warrants_for_validation_enters_limbo() {
         let store = DhtStore::new_test(dht_id()).await.unwrap();
-        let warrant_op = build_warrant_op(8);
+        // Social Production patch (ADR 0194): signed, as only such warrants are staged.
+        let keystore = holochain_keystore::test_keystore();
+        let mut warrant = build_warrant_op(8).warrant().clone();
+        warrant.author = keystore.new_sign_keypair_random().await.unwrap();
+        let warrant_op = WarrantOp::sign(&keystore, warrant).await.unwrap();
         let op_hash = holo_hash::DhtOpHash::with_data_sync(&warrant_op);
 
         store

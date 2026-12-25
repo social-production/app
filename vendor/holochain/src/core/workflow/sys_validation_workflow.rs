@@ -116,7 +116,7 @@ use holochain_cascade::Cascade;
 use holochain_cascade::CascadeImpl;
 use holochain_keystore::{MetaLairClient, WarrantOpExt};
 use holochain_p2p::DynHolochainP2pDna;
-use holochain_state::dht_store::DhtStore;
+use holochain_state::dht_store::{author_sends, DhtStore};
 use holochain_state::prelude::*;
 use std::sync::Arc;
 use std::time::Duration;
@@ -593,15 +593,19 @@ async fn move_and_check_warrant_deps(
         // under a different op type, so materialise the op of the required type
         // from that record and record it into limbo. If neither is available
         // yet, it is re-fetched and cached on a later tick.
+        //
+        // Social Production patch (ADR 0194): the op type is the warrant's word, and anybody can
+        // write a warrant. An op the author never sent, or one whose entry isn't here, is not judged.
+        let Some(warranted) = warranted_op(workspace, &action_hash, op_type).await else {
+            continue;
+        };
         let moved = match workspace
             .dht_store
             .move_warranted_op_to_limbo(&action_hash, op_type)
             .await
         {
             Ok(true) => true,
-            Ok(false) => {
-                materialise_warranted_op_into_limbo(workspace, &action_hash, op_type).await
-            }
+            Ok(false) => record_warranted_op_into_limbo(workspace, warranted).await,
             Err(e) => {
                 tracing::debug!(error = ?e, "Could not move warranted op to limbo (may already be integrated)");
                 false
@@ -636,37 +640,44 @@ async fn move_and_check_warrant_deps(
     }
 }
 
-/// Build the warranted op of `op_type` from the cached record for `action_hash`
-/// and record it into limbo so it can be validated. Returns whether an op was
-/// recorded. The record is fetched into the cache by the network cascade during
-/// dependency resolution; if it is not cached yet, nothing is recorded and the
-/// caller retries on a later tick.
-async fn materialise_warranted_op_into_limbo(
+/// Build the warranted op of `op_type` from the cached record for `action_hash`. The record is
+/// fetched into the cache by the network cascade during dependency resolution. `None` if it is not
+/// cached yet, and the caller retries on a later tick.
+///
+/// Social Production patch (ADR 0194): `None` too if the author never sent such an op.
+async fn warranted_op(
     workspace: &Arc<SysValidationWorkspace>,
     action_hash: &ActionHash,
     op_type: ChainOpType,
-) -> bool {
-    let record = match workspace
-        .dht_store
-        .as_read()
-        .retrieve_record(action_hash, None)
-        .await
-    {
-        Ok(Some(record)) => record,
-        Ok(None) => return false,
+) -> Option<ChainOp> {
+    let store = workspace.dht_store.as_read();
+    let read = async {
+        let action = store.retrieve_action(action_hash).await?;
+        let record = store.retrieve_record(action_hash, None).await?;
+        StateQueryResult::Ok((action, record))
+    };
+    let (action, record) = match read.await {
+        Ok((action, record)) => (action?, record),
         Err(e) => {
             tracing::debug!(error = ?e, "Could not read warranted record from the DhtStore");
-            return false;
+            return None;
         }
     };
-
-    let signed_action = SignedAction::new(record.action().clone(), record.signature().clone());
-    let op_entry = match record.entry() {
-        RecordEntry::Present(entry) => OpEntry::Present(entry.clone()),
-        RecordEntry::Hidden => OpEntry::Hidden,
-        RecordEntry::NA | RecordEntry::NotStored => OpEntry::ActionOnly,
+    let signed_action = SignedAction::new(action.action().clone(), action.signature().clone());
+    let op_entry = match record.as_ref().map(|r| r.entry()) {
+        Some(RecordEntry::Present(entry)) => OpEntry::Present(entry.clone()),
+        Some(RecordEntry::Hidden) => OpEntry::Hidden,
+        Some(RecordEntry::NA | RecordEntry::NotStored) | None => OpEntry::ActionOnly,
     };
-    let chain_op = ChainOp::from_type(op_type, signed_action, op_entry);
+    let op = ChainOp::from_type(op_type, signed_action, op_entry);
+    is_as_its_author_sends(&op).then_some(op)
+}
+
+/// Record a warranted op into limbo so it can be validated. Returns whether it was recorded.
+async fn record_warranted_op_into_limbo(
+    workspace: &Arc<SysValidationWorkspace>,
+    chain_op: ChainOp,
+) -> bool {
     let op = DhtOpHashed::from_content_sync(DhtOp::from(chain_op));
 
     // Warranted deps do not require a validation receipt.
@@ -1075,7 +1086,7 @@ async fn validate_warrant_op(
                 action: (action_hash, action_sig),
                 action_author,
                 reason,
-                ..
+                chain_op_type,
             } => {
                 if reason.len() > holochain_zome_types::warrant::MAX_WARRANT_REASON_BYTES {
                     return Err(ValidationOutcome::InvalidWarrant(
@@ -1086,6 +1097,16 @@ async fn validate_warrant_op(
                 }
                 let (action, validation_status) = {
                     let deps = validation_dependencies.lock().expect("poisoned");
+                    // Social Production patch (ADR 0194): a warrant about an op the author never sent
+                    // proves nothing. That op is never judged, so the warrant would wait for ever.
+                    let warranted = deps.get(action_hash).and_then(|s| s.as_signed_action());
+                    if warranted.is_some_and(|a| !author_sends(a.action(), *chain_op_type)) {
+                        return Err(ValidationOutcome::InvalidWarrant(
+                            Box::new(op.warrant().clone()),
+                            "the action's author sends no such op".into(),
+                        )
+                        .into());
+                    }
                     let (signed_action, validation_status) = deps
                         .get(action_hash)
                         .and_then(|s| s.as_signed_action_and_validation_status())
