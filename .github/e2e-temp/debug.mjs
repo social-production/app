@@ -15,7 +15,7 @@ const hook = setInterval(() => {
       const tail = [];
       consoleTail.set(p, tail);
       p.on('console', (m) => m.type() === 'error' && tail.push(m.text().slice(0, 300)));
-      p.on('pageerror', (e) => tail.push('PAGEERROR ' + String(e.stack ?? e).slice(0, 600)));
+      p.on('pageerror', (e) => ((m) => tail.includes(m) || tail.push(m))('PAGEERROR ' + String(e.stack ?? e).slice(0, 600)));
     }
 }, 200);
 hook.unref();
