@@ -126,7 +126,7 @@ struct Copy {
 impl Copy {
     async fn open(spaces: &Spaces, dna_hash: &DnaHash) -> ConductorResult<Self> {
         let db = open_db(
-            spaces.db_dir.as_ref().as_ref(),
+            spaces.db_dir.to_path_buf(),
             Dht::new(Arc::new(dna_hash.clone())),
             spaces.space_data_config.clone().with_max_readers(1),
         )

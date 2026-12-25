@@ -8,6 +8,10 @@ import org.json.JSONObject
 class HelpBridge(context: Context) {
     private val ctx = context.applicationContext
 
+    init {
+        HelpEngine.makeRoom(ctx)
+    }
+
     @JavascriptInterface
     fun state(): String = JSONObject()
         .put("on", HelpState.on(ctx))

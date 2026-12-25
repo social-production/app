@@ -155,8 +155,25 @@ def the_app_on_top():
     until("and Android starts it again without the app", helping, 420)
 
 
-def removing():
+def opened_right_after():
+    """The node a job started has just closed, and its process isn't gone yet."""
+    job = pid()
+    forget()
+    plug(False)
+    if not until("unplugged without the app, it stops", lambda: "stopped" in said(), 30):
+        return
     open_page()
+    print("the same process:", pid() == job)
+    time.sleep(12)
+    picture("9b-opened-right-after")
+    if not window():
+        problems.append("the app closed after being opened right after a job")
+
+
+def removing():
+    forget()
+    plug(True)
+    until("helping again with the app open", helping, 300)
     tap(switch())
     until("turned off, it stops", lambda: "stopped" in said(), 30)
     if not any(n[0] == "Remove copy" for n in screen()):
@@ -174,7 +191,7 @@ def removing():
     print("the profile:", [n[0] for n in screen() if n[0]][:30])
 
 
-for step in [with_the_app_open, without_the_app, the_app_on_top, removing]:
+for step in [with_the_app_open, without_the_app, the_app_on_top, opened_right_after, removing]:
     print(f"-- {step.__name__.replace('_', ' ')}")
     step()
 with open(f"{sys.argv[1]}/helping-logcat.txt", "wb") as f:

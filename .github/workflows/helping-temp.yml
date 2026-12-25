@@ -1,5 +1,5 @@
 name: helping-temp
-# Temporary (PR #621): removed before the PR is ready.
+# Temporary (PR #621): removed before the PR is ready. Try 2.
 on:
   push:
     branches: [claude/help-while-charging]

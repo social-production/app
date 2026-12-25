@@ -55,7 +55,7 @@ pub fn must_get_entry(
                     })? {
                     Some((entry, _)) => {
                         let mut opened = Opened::default();
-                        opened.entry(entry.as_hash());
+                        opened.entry(&entry.hash);
                         opened.tell(&call_context);
                         Ok(entry)
                     }

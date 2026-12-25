@@ -21,9 +21,13 @@ object HelpEngine {
      * `nothing` or `failed`. The first call may take many seconds: it starts the node.
      */
     fun help(ctx: Context): String {
-        // The database needs a place for temporary files, and older Androids name none.
-        runCatching { Os.setenv("TMPDIR", ctx.cacheDir.path, true) }
+        makeRoom(ctx)
         return tick(ctx, HelpState.dataDir(ctx).path, HelpState.limit(ctx), HelpState.free(ctx))
+    }
+
+    /** The database needs a place for temporary files, and older Androids name none. */
+    fun makeRoom(ctx: Context) {
+        runCatching { Os.setenv("TMPDIR", ctx.cacheDir.path, true) }
     }
 
     /** Back to the owner's own things. Without a window the node says goodbye and closes. */
