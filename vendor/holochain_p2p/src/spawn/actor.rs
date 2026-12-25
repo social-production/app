@@ -932,9 +932,6 @@ impl HolochainP2pActor {
         agents: Vec<(AgentPubKey, Url)>,
         options: &mut NetworkRequestOptions,
     ) -> HolochainP2pResult<Vec<(AgentPubKey, Url)>> {
-        if !self.is_private(dna_hash) || !self.is_listed(dna_hash, list) {
-            return Ok(agents);
-        }
         let limit = u64::try_from(LISTED_WITHIN.as_millis()).unwrap_or(u64::MAX);
         options.timeout_ms = Some(options.timeout_ms.unwrap_or(limit).min(limit));
         let answered = self.answered.lock().expect("poisoned");
@@ -962,9 +959,6 @@ impl HolochainP2pActor {
         asked: Vec<Url>,
         err: HolochainP2pError,
     ) -> HolochainP2pError {
-        if !self.is_private(dna_hash) || !self.is_listed(dna_hash, list) {
-            return err;
-        }
         tracing::debug!(?err, "no member answered");
         let now = std::time::Instant::now();
         let mut answered = self.answered.lock().expect("poisoned");
@@ -974,9 +968,28 @@ impl HolochainP2pActor {
         HolochainP2pError::NoPeersForLocation(tag.into(), list.base.get_loc())
     }
 
-    fn is_listed(&self, dna_hash: &DnaHash, list: &WireLinkKey) -> bool {
-        let listed = self.listed.lock().expect("poisoned");
-        listed.contains(dna_hash, list)
+    /// Social Production patch (ADR 0182): whether a member answered this list before, now or
+    /// before this node last started: what they said is on the disk too.
+    async fn is_listed(&self, space: &DynSpace, dna_hash: &DnaHash, list: &WireLinkKey) -> bool {
+        let key = crate::listed::key(dna_hash, list);
+        if self.listed.lock().expect("poisoned").contains(key) {
+            return true;
+        }
+        let kept = crate::listed::kept(space.peer_meta_store(), key).await;
+        if kept {
+            self.listed.lock().expect("poisoned").insert(key);
+        }
+        kept
+    }
+
+    /// Social Production patch (ADR 0182): a member answered this list.
+    async fn note_listed(&self, space: &DynSpace, dna_hash: &DnaHash, list: &WireLinkKey) {
+        let key = crate::listed::key(dna_hash, list);
+        let new = self.listed.lock().expect("poisoned").insert(key);
+        // One page of a list is only worth remembering for now: there is no end to them.
+        if new && list.after.is_none() && list.before.is_none() {
+            crate::listed::keep(space.peer_meta_store(), key).await;
+        }
     }
 
     /// Social Production patch (ADR 0182): whether all members of this network keep everything in
@@ -2524,7 +2537,13 @@ impl actor::HcP2p for HolochainP2pActor {
                 .await?;
             // Social Production patch (ADR 0182): a private network's lists don't wait long.
             let requested = &mut options.network_req_options;
-            let agents = self.to_list(&dna_hash, "get_links", &link_key, agents, requested)?;
+            let private = self.is_private(&dna_hash);
+            let listed = private && self.is_listed(&space, &dna_hash, &link_key).await;
+            let agents = if listed {
+                self.to_list(&dna_hash, "get_links", &link_key, agents, requested)?
+            } else {
+                agents
+            };
             let asked: Vec<Url> = agents.iter().map(|(_, url)| url.clone()).collect();
 
             let start = std::time::Instant::now();
@@ -2567,12 +2586,16 @@ impl actor::HcP2p for HolochainP2pActor {
 
             timing_trace_out!(out, start, a = "send_get_links");
 
-            if out.is_ok() && self.is_private(&dna_hash) {
-                let mut listed = self.listed.lock().expect("poisoned");
-                listed.insert(&dna_hash, &link_key);
+            if private && out.is_ok() {
+                self.note_listed(&space, &dna_hash, &link_key).await;
             }
-            out.map(|x| vec![x])
-                .map_err(|err| self.nobody_listed(&dna_hash, "get_links", &link_key, asked, err))
+            match out {
+                Ok(links) => Ok(vec![links]),
+                Err(err) if listed => {
+                    Err(self.nobody_listed(&dna_hash, "get_links", &link_key, asked, err))
+                }
+                Err(err) => Err(err),
+            }
         })
     }
 
