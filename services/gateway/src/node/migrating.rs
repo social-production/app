@@ -1,21 +1,26 @@
 //! Carrying hosted accounts across an integrity change (ADR 0131). When the seed starts with a
 //! hApp whose DNAs changed, each person it hosts gets an app on the new version with the same
-//! clones, and `archive::migrate_cell` moves their own records into it. The old app stays for
-//! 30 days (`release.rs`); once nothing of it is left waiting it is disabled, so it stops
-//! running but keeps its data. Everyone else's records are carried too (`archive::carry_cell`,
-//! ADR 0146), so nobody's things wait for them to come back: private chats and projects by a
-//! member's account, everything public by the seed's archivist (`carry_public`).
+//! device key and pass (ADR 0175) and the same clones, and `archive::migrate_cell` moves their own
+//! records into it. The old app stays for 30 days (`release.rs`); once nothing of it is left
+//! waiting it is marked as moved (`Store::mark_moved`) and stops running, but keeps its data.
+//! Everyone else's records are carried too (`archive::carry_cell`, ADR 0146), so nobody's things
+//! wait for them to come back: private chats and projects by a member's account, everything
+//! public by the seed's archivist (`carrying.rs`).
 
 use std::collections::HashSet;
 use std::path::Path;
 
-use archive::{carry_cell, everyone, members_only, migrate_cell, CellReport};
+use anyhow::anyhow;
+use archive::{carry_cell, joined_with, members_only, migrate_cell, names_old_records, CellReport};
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
 use holochain_types::app::{AppStatus, CreateCloneCellPayload};
 
-use super::archivist::AsArchivist;
+use super::archivist::{provisioned, AsArchivist};
+use super::hosting::{app_id, person_in};
+use super::sleeping::STAY_AWAKE;
 use super::Node;
+use crate::store::Store;
 
 /// What one start moved, over every hosted account.
 #[derive(Debug, Default)]
@@ -30,7 +35,7 @@ pub struct Migration {
 impl Node {
     /// Move every hosted account still on an older hApp version. Twice, so a record waiting on
     /// someone later in the first pass moves in the second. Safe to repeat on every start.
-    pub async fn migrate_hosted(&self, happ: &Path) -> anyhow::Result<Migration> {
+    pub async fn migrate_hosted(&self, store: &Store, happ: &Path) -> anyhow::Result<Migration> {
         let mut total = Migration::default();
         let mut carried: HashSet<DnaHash> = HashSet::new();
         for round in 0..4 {
@@ -39,15 +44,14 @@ impl Node {
                 tokio::time::sleep(std::time::Duration::from_secs(15)).await;
             }
             let mut pass = Migration::default();
-            for old in self.unfinished_old_apps().await? {
+            for old in self.unfinished_old_apps(store).await? {
                 pass.accounts += 1;
-                let moved = self.migrate_account(&old, happ, &mut carried, &mut total.carried);
+                let moved = self.wake_and_move(&old, happ, &mut carried, &mut total.carried);
                 match Box::pin(moved).await {
                     Ok(report) => {
-                        let done = report.waiting == 0 && report.refused == 0;
                         add(&mut pass.cells, &report);
-                        if done {
-                            self.finish(&old.installed_app_id).await?;
+                        if finished(&report) {
+                            store.mark_moved(&old.installed_app_id).await?;
                             pass.finished += 1;
                         }
                     }
@@ -66,45 +70,8 @@ impl Node {
         Ok(total)
     }
 
-    /// The seed's archivist carries every public network it holds across (ADR 0146): its old
-    /// app's cells, the same clones on the new version, then everyone's records in each. Run on
-    /// every start while an old archivist app is kept (30 days); cheap once all have moved.
-    pub async fn carry_public(&self, happ: &Path) -> anyhow::Result<CellReport> {
-        let current = self.archivist_app(happ).await?;
-        let mut total = CellReport::default();
-        for old in self.old_archivists().await? {
-            let mut new = current.clone();
-            let calls = AsArchivist {
-                node: self,
-                agent: old.agent_pub_key.clone(),
-            };
-            let people = match provisioned_in(&old, "directory") {
-                Ok(directory) => everyone(&calls, &directory).await,
-                Err(_) => Vec::new(),
-            };
-            for (role, cells) in &old.cell_info {
-                for cell in cells {
-                    let (from, to) = match cell {
-                        CellInfo::Provisioned(c) => {
-                            (c.cell_id.clone(), provisioned_in(&new, role)?)
-                        }
-                        CellInfo::Cloned(c) => {
-                            let to = Box::pin(self.same_clone(&mut new, role, c)).await?;
-                            (c.cell_id.clone(), to)
-                        }
-                        CellInfo::Stem(_) => continue,
-                    };
-                    match Box::pin(carry_cell(&calls, &from, &calls, &to, &people)).await {
-                        Ok(theirs) => add(&mut total, &theirs),
-                        Err(e) => tracing::warn!(error = %e, "carrying public records"),
-                    }
-                }
-            }
-        }
-        Ok(total)
-    }
-
-    async fn old_archivists(&self) -> anyhow::Result<Vec<AppInfo>> {
+    /// Hosted people's apps of other hApp versions with something left to move, asleep or not.
+    pub(super) async fn unfinished_old_apps(&self, store: &Store) -> anyhow::Result<Vec<AppInfo>> {
         let AdminResponse::AppsListed(apps) = self
             .admin(AdminRequest::ListApps {
                 status_filter: None,
@@ -113,40 +80,54 @@ impl Node {
         else {
             return Ok(Vec::new());
         };
-        let current = format!("archivist-{}", self.happ_version);
-        Ok(apps
-            .into_iter()
-            .filter(|a| a.installed_app_id.starts_with("archivist-"))
-            .filter(|a| a.installed_app_id != current)
-            .filter(|a| matches!(a.status, AppStatus::Enabled))
-            .collect())
-    }
-
-    /// Hosted people's apps of other hApp versions that are still enabled (not yet finished).
-    async fn unfinished_old_apps(&self) -> anyhow::Result<Vec<AppInfo>> {
-        let AdminResponse::AppsListed(apps) = self
-            .admin(AdminRequest::ListApps {
-                status_filter: None,
-            })
-            .await?
-        else {
-            return Ok(Vec::new());
-        };
+        let moved = store.moved_apps().await?;
         let suffix = format!("-{}", self.happ_version);
         Ok(apps
             .into_iter()
             .filter(|a| a.installed_app_id.starts_with("person-"))
             .filter(|a| !a.installed_app_id.ends_with(&suffix))
-            .filter(|a| matches!(a.status, AppStatus::Enabled))
+            .filter(|a| !moved.contains(&a.installed_app_id))
+            .filter(|a| matches!(a.status, AppStatus::Enabled | AppStatus::Disabled(_)))
             .collect())
     }
 
-    /// The same account's app on this hApp version. A device's pass has to come along (ADR 0175:
-    /// `docs/plans/MANY_DEVICES.md`, before the first reset that keeps people's data).
-    async fn same_account(&self, agent: &AgentPubKey, happ: &Path) -> anyhow::Result<AppInfo> {
-        let id = super::app_id(agent, &self.happ_version);
+    /// Move one account with both its apps awake. The old one stops again if everything moved or
+    /// if it was asleep before: it keeps its data until `remove_stale_apps`.
+    async fn wake_and_move(
+        &self,
+        old: &AppInfo,
+        happ: &Path,
+        carried: &mut HashSet<DnaHash>,
+        others: &mut CellReport,
+    ) -> anyhow::Result<CellReport> {
+        let _awake = STAY_AWAKE.lock().await;
+        let slept = matches!(old.status, AppStatus::Disabled(_));
+        // Not `wake`, which would give it the new version's coordinators.
+        let old = Box::pin(self.enable(&old.installed_app_id)).await?;
+        let moved = Box::pin(self.migrate_account(&old, happ, carried, others)).await;
+        if slept || moved.as_ref().is_ok_and(finished) {
+            self.admin(AdminRequest::DisableApp {
+                installed_app_id: old.installed_app_id,
+            })
+            .await?;
+        }
+        moved
+    }
+
+    /// The same account's app on this hApp version: the same person, written by the same device,
+    /// which joins with the pass it has (ADR 0175). Fails rather than join without it, as the
+    /// device would then be a person of its own.
+    async fn same_account(&self, old: &AppInfo, happ: &Path) -> anyhow::Result<AppInfo> {
+        let person = person_in(&old.installed_app_id)
+            .ok_or_else(|| anyhow!("{} names nobody", old.installed_app_id))?;
+        let id = app_id(&person, &self.happ_version);
         if self.find_app(&id).await?.is_none() {
-            self.install(&id, agent, happ, None).await?;
+            let calls = AsArchivist {
+                node: self,
+                agent: old.agent_pub_key.clone(),
+            };
+            let pass = joined_with(&calls, &provisioned(old, "directory")?).await?;
+            self.install(&id, &old.agent_pub_key, happ, pass).await?;
         }
         Box::pin(self.enable(&id)).await
     }
@@ -160,35 +141,40 @@ impl Node {
         carried: &mut HashSet<DnaHash>,
         others: &mut CellReport,
     ) -> anyhow::Result<CellReport> {
-        let agent = old.agent_pub_key.clone();
-        let mut new = Box::pin(self.same_account(&agent, happ)).await?;
-        let calls = AsArchivist {
+        let mut new = Box::pin(self.same_account(old, happ)).await?;
+        let calls = |app: &AppInfo| AsArchivist {
             node: self,
-            agent: agent.clone(),
+            agent: app.agent_pub_key.clone(),
         };
+        let (reads, writes) = (calls(old), calls(&new));
         let mut report = CellReport::default();
         for (role, cells) in &old.cell_info {
             for cell in cells {
                 let (from, to, seed) = match cell {
                     CellInfo::Provisioned(c) => (
                         c.cell_id.clone(),
-                        provisioned_in(&new, role)?,
+                        provisioned(&new, role)?,
                         c.dna_modifiers.network_seed.clone(),
                     ),
                     CellInfo::Cloned(c) => {
-                        let to = Box::pin(self.same_clone(&mut new, role, c)).await?;
-                        (c.cell_id.clone(), to, c.dna_modifiers.network_seed.clone())
+                        match Box::pin(self.same_clone(&reads, &mut new, role, c)).await {
+                            Ok(to) => (c.cell_id.clone(), to, c.dna_modifiers.network_seed.clone()),
+                            // One chat that can't move yet doesn't hold up the rest.
+                            Err(e) => {
+                                tracing::warn!(app = %old.installed_app_id, error = %e, "clone");
+                                report.waiting += 1;
+                                continue;
+                            }
+                        }
                     }
                     CellInfo::Stem(_) => continue,
                 };
-                let moved = Box::pin(migrate_cell(&calls, &from, &calls, &to)).await?;
-                tracing::info!(%agent, role, moved = moved.moved, already = moved.already,
-                    waiting = moved.waiting, dropped = moved.dropped, refused = moved.refused,
-                    "account network moved");
+                let moved = Box::pin(migrate_cell(&reads, &from, &writes, &to)).await?;
+                tracing::info!(app = %new.installed_app_id, role, ?moved, "account network moved");
                 add(&mut report, &moved);
                 // Public networks are the archivist's to carry (`carry_public`).
                 if members_only(role, &seed) && carried.insert(to.dna_hash().clone()) {
-                    match Box::pin(carry_cell(&calls, &from, &calls, &to, &[])).await {
+                    match Box::pin(carry_cell(&reads, &from, &writes, &to, &[])).await {
                         Ok(theirs) => add(others, &theirs),
                         Err(e) => tracing::warn!(error = %e, "carrying others' records"),
                     }
@@ -198,9 +184,11 @@ impl Node {
         Ok(report)
     }
 
-    /// The new app's clone with the old clone's seed and properties, created when missing.
-    async fn same_clone(
+    /// The new app's clone with the old clone's seed and properties, joined with the same proof;
+    /// created when missing.
+    pub(super) async fn same_clone(
         &self,
+        reads: &AsArchivist<'_>,
         new: &mut AppInfo,
         role: &str,
         old: &ClonedCell,
@@ -217,15 +205,19 @@ impl Node {
         if let Some(id) = new.cell_info.get(role).into_iter().flatten().find_map(same) {
             return Ok(id);
         }
+        let proof = joined_with(reads, &old.cell_id).await?;
+        if proof.as_ref().is_some_and(names_old_records) {
+            anyhow::bail!("this chat's invitation only counts in the old network");
+        }
         // The conductor stored the clone's properties as msgpack of the YAML value.
         let properties = YamlProperties::try_from(old.dna_modifiers.properties.clone())
-            .map_err(|e| anyhow::anyhow!("clone properties: {e:?}"))?;
+            .map_err(|e| anyhow!("clone properties: {e:?}"))?;
         let payload = CreateCloneCellPayload {
             role_name: role.to_string(),
             modifiers: DnaModifiersOpt::none()
                 .with_network_seed(old.dna_modifiers.network_seed.clone())
                 .with_properties(properties),
-            membrane_proof: None,
+            membrane_proof: proof,
             name: Some(old.name.clone()),
         };
         let clone = self
@@ -233,32 +225,28 @@ impl Node {
             .clone()
             .create_clone_cell(&new.installed_app_id, payload)
             .await
-            .map_err(|e| anyhow::anyhow!("clone {role}: {e:?}"))?;
+            .map_err(|e| anyhow!("clone {role}: {e:?}"))?;
         new.cell_info
             .entry(role.to_string())
             .or_default()
             .push(CellInfo::Cloned(clone.clone()));
         Ok(clone.cell_id)
     }
-
-    /// Everything moved: stop the old app but keep its data until `remove_stale_apps`.
-    async fn finish(&self, id: &str) -> anyhow::Result<()> {
-        self.admin(AdminRequest::DisableApp {
-            installed_app_id: id.to_string(),
-        })
-        .await?;
-        Ok(())
-    }
 }
 
-fn provisioned_in(app: &AppInfo, role: &str) -> anyhow::Result<CellId> {
-    super::archivist::provisioned(app, role)
+/// Nothing of the old app is left to move.
+fn finished(report: &CellReport) -> bool {
+    report.waiting == 0 && report.refused == 0
 }
 
-fn add(sum: &mut CellReport, one: &CellReport) {
+pub(super) fn add(sum: &mut CellReport, one: &CellReport) {
     sum.moved += one.moved;
     sum.already += one.already;
     sum.waiting += one.waiting;
     sum.dropped += one.dropped;
     sum.refused += one.refused;
 }
+
+#[cfg(test)]
+#[path = "migrating_tests.rs"]
+mod tests;

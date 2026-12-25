@@ -65,6 +65,10 @@ pub async fn sign_out(app: AppHandle, window: WebviewWindow, anyway: bool) -> Re
         Box::pin(bind(&app, &window)).await?;
         return Ok(false);
     }
+    // The ones kept after an update first, or the account would be carried over again from them.
+    crate::migrating::remove_older(&runtime)
+        .await
+        .map_err(text)?;
     runtime
         .uninstall_app(info.installed_app_id)
         .await
