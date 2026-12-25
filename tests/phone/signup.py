@@ -1,115 +1,168 @@
 #!/usr/bin/env python3
 """Sign up in the Android app on the running emulator, as a person would: read the screen, tap,
-type. Run after opens.sh, with the app open and signed out.   python3 tests/phone/signup.py <out>"""
+type. Run after opens.sh, with the app open and signed out.
+    python3 tests/phone/signup.py <out> [--rehearse]
+--rehearse stops before "Create account", so nothing is made on the live network.
+
+It ends with one of:
+  0  "signed up as …"
+  1  "signing up failed": the app was asked to make the account and didn't
+  3  "the test never got to signing up": something was in the way, sign-up wasn't tried
+"""
+
 import re
-import subprocess
 import sys
 import time
-import xml.etree.ElementTree as ET
 
-OUT = sys.argv[1]
+from screen import NAME, NotReached, Phone
 
-
-def adb(*args):
-    return subprocess.run(["adb", *args], capture_output=True, timeout=60).stdout
-
-
-def picture(name):
-    with open(f"{OUT}/{name}.png", "wb") as f:
-        f.write(adb("exec-out", "screencap", "-p"))
+CREATE = "Create account"
+AGREE = "I agree to the community agreement"
+PAGE = 240  # the slowest virtual phone (ARM, translated) needs minutes to show the first page
+FINISH = 240
+TRIES = 2  # a person who reads "Try again" does: the app then finishes the same account
 
 
-def screen():
-    """What is on the screen: (text, class, left, top, right, bottom), in reading order."""
-    adb("shell", "uiautomator", "dump", "/sdcard/ui.xml")
-    raw = adb("exec-out", "cat", "/sdcard/ui.xml").decode("utf8", "replace")
-    try:
-        nodes = ET.fromstring(raw).iter("node")
-    except ET.ParseError:
-        return []
-    out = []
-    for n in nodes:
-        box = [int(v) for v in re.findall(r"-?\d+", n.get("bounds", ""))]
-        said = (n.get("text") or n.get("content-desc") or "").strip()
-        if len(box) == 4 and box[2] > box[0] and box[3] > box[1]:
-            out.append((said, n.get("class", ""), *box))
-    return out
+class Failed(Exception):
+    """The app was asked to make the account and didn't."""
 
 
-def tap(box):
-    adb("shell", "input", "tap", str((box[2] + box[4]) // 2), str((box[3] + box[5]) // 2))
-    time.sleep(1)
+def to_the_form(phone):
+    """From the first page to the empty name field."""
+    phone.find("Sign up", seconds=PAGE, scroll=False)
+    phone.log("the first page is there")
+    for _ in range(4):
+        if phone.fields() and any(n.said == "Next" for n in phone.look()):
+            return
+        phone.tap(phone.find("Sign up", scroll=False))
+        time.sleep(4)
+    raise NotReached("tapped “Sign up” four times and the name field never showed")
 
 
-def find(label, seconds=60, scroll=True, kind=""):
-    end = time.time() + seconds
-    while time.time() < end:
-        nodes = screen()
-        for n in nodes:
-            if n[0] == label and kind in n[1]:
-                return n
-        if scroll:
-            adb("shell", "input", "swipe", "500", "1500", "500", "900", "300")
-        time.sleep(1)
-    picture("stuck")
-    print([n[0] for n in screen() if n[0]])
-    sys.exit(f"::error::never saw “{label}”")
+def read_words(phone):
+    words = {}
+    for _ in range(10):
+        said = " ".join(n.said for n in phone.look() if n.said)
+        for number, word in re.findall(r"\b(\d{1,2})[.)]?\s+([a-z]{3,8})\b", said):
+            words[int(number)] = word
+        if all(n in words for n in range(1, 25)):
+            break
+        phone.swipe(400)
+    phone.log(f"read {len(words)} words")
+    return words
 
 
-def fields():
-    return [n for n in screen() if n[1].endswith("EditText")]
+def fill_in(phone, name):
+    """Everything up to the last button. Gives the words, which never leave this process."""
+    to_the_form(phone)
+    phone.picture("1-onboarding")
+    phone.write(0, name)
+    phone.tap(phone.find("Next", kind="Button"))
+    phone.find("Your recovery phrase", scroll=False)
+    words = read_words(phone)
+    phone.tap(phone.find("I've written them down", kind="Button"))
+    phone.find("Check your phrase", scroll=False)
+    said = [re.fullmatch(r"Word #(\d+)", n.said) for n in phone.look()]
+    asked = list(dict.fromkeys(int(m.group(1)) for m in said if m))
+    phone.log(f"asked for words {asked}")
+    if not asked or any(n not in words for n in asked):
+        raise NotReached("couldn't read the words the app asks for")
+    for i, number in enumerate(asked):
+        phone.write(i, words[number])
+    phone.tap(phone.find("Next", kind="Button"))
+    phone.tap(phone.find(AGREE))
+    phone.picture("3-agree")
+    return list(words.values())
 
 
-def write(box, text):
-    tap(box)
-    adb("shell", "input", "text", text)
-    time.sleep(1)
+def complaint(phone):
+    """What the app says went wrong: the line between the agreement and the button."""
+    for _ in range(4):
+        texts = [n.said for n in phone.look() if n.said]
+        if AGREE in texts:
+            after = texts[texts.index(AGREE) + 1 :]
+            known = (AGREE, CREATE, "Back", NAME, "Just looking?", "English")
+            told = [t for t in after if t not in known and "without an account" not in t]
+            if told:
+                return " / ".join(told)
+        phone.swipe()
+    return "the app showed no reason"
 
 
-name = f"phone{int(time.time()) % 1000000}"
-tap(find("Sign up", scroll=False))
-time.sleep(4)
-picture("1-onboarding")
-if not fields():
-    tap(find("Sign up", scroll=False, kind=""))
-    time.sleep(2)
-write(fields()[0], name)
-tap(find("Next", kind="Button"))
-find("Your recovery phrase", scroll=False)
-words = {}
-for _ in range(8):
-    texts = [n[0] for n in screen() if n[0]]
-    said = " ".join(texts)
-    for number, word in re.findall(r"\b(\d{1,2})[.)]?\s+([a-z]{3,8})\b", said):
-        words[int(number)] = word
-    if len(words) >= 24:
-        break
-    adb("shell", "input", "swipe", "500", "1500", "500", "1100", "300")
-    time.sleep(1)
-print(f"read {len(words)} words")
-tap(find("I've written them down", kind="Button"))
-time.sleep(1)
-asked = [int(m.group(1)) for n in screen() if (m := re.fullmatch(r"Word #(\d+)", n[0]))]
-asked = list(dict.fromkeys(asked))
-print(f"asked for words {asked}")
-picture("2-check")
-for i, number in enumerate(asked):
-    write(fields()[i], words[number])
-tap(find("Next", kind="Button"))
-tap(find("I agree to the community agreement"))
-picture("3-agree")
-tap(find("Create account", kind="Button"))
-started = time.time()
-while time.time() - started < 150:
-    said = [n[0] for n in screen() if n[0]]
-    if any(t.startswith(("Home", "Global")) for t in said) and "Sign up" not in said:
-        print(f"signed up as {name} in {int(time.time() - started)} s")
+def signed_in(texts):
+    return "Sign up" not in texts and any(t.startswith(("Home", "Global")) for t in texts)
+
+
+def create(phone):
+    """Tap the last button and wait. Raises Failed with the app's own words."""
+    phone.tap(phone.find(CREATE, kind="Button"))
+    started, left, last, told = time.time(), False, None, []
+    while time.time() - started < FINISH:
+        texts = [n.said for n in phone.look() if n.said]
+        if signed_in(texts):
+            return int(time.time() - started)
+        waiting = next((t for t in texts if t.endswith("…") and len(t) > 12), None)
+        if waiting and waiting != last:
+            phone.log(waiting)
+            last = waiting
+        if CREATE in texts:
+            took = int(time.time() - started)
+            if left or took > 15:
+                raise Failed(f"after {took} s the app said: {complaint(phone)}")
+        elif texts:
+            left = True
+        told = texts or told
+        time.sleep(2)
+    raise Failed(f"nothing after {FINISH} s; the screen says {told}")
+
+
+def sign_up(phone, name):
+    reasons = []
+    for attempt in range(1, TRIES + 1):
+        try:
+            seconds = create(phone)
+        except Failed as e:
+            reasons.append(str(e))
+            phone.log(f"try {attempt} failed: {e}")
+            phone.picture(f"failed-{attempt}")
+            if CREATE not in [n.said for n in phone.look()]:
+                break
+            continue
+        extra = f" (try {attempt}; before that: {'; '.join(reasons)})" if reasons else ""
+        phone.log(f"signed up as {name} in {seconds} s{extra}")
+        if extra:
+            print(f"::warning::Signing up needed {attempt} tries: {'; '.join(reasons)}", flush=True)
         time.sleep(5)
-        picture("4-signed-up")
-        sys.exit(0)
-    if any("Request timed out" in t for t in said):
-        break
-    time.sleep(3)
-picture("stuck")
-print([n[0] for n in screen() if n[0]])
-sys.exit("::error::signing up didn't finish")
+        phone.picture("4-signed-up")
+        return
+    raise Failed("; ".join(reasons))
+
+
+def main():
+    phone = Phone(sys.argv[1])
+    name = f"phone{int(time.time()) % 1000000}"
+    words = []
+    code = 0
+    try:
+        words = fill_in(phone, name)
+        if "--rehearse" in sys.argv:
+            phone.log("rehearsal: everything up to “Create account” works, nothing was made")
+        else:
+            sign_up(phone, name)
+    except NotReached as e:
+        phone.log(f"on the screen: {phone.told()}")
+        phone.picture("stuck")
+        print(f"::error::The test never got to signing up, so sign-up is unproven: {e}")
+        code = 3
+    except Failed as e:
+        phone.log(f"on the screen: {phone.told()}")
+        print(f"::error::Signing up failed: {e}")
+        code = 1
+    if phone.froze:
+        print(f"::warning::Android said {phone.froze} times that our app doesn't answer.")
+    phone.save_log("logcat-signup.txt", words)
+    sys.exit(code)
+
+
+if __name__ == "__main__":
+    main()
