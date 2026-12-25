@@ -3,7 +3,9 @@
 import { chromium } from 'playwright';
 
 const BASE = process.argv[2] ?? 'http://localhost:4174';
-const browser = await chromium.launch();
+const browser = await chromium.launch(
+  process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {},
+);
 
 async function signUp(name) {
   const page = await (await browser.newContext()).newPage();
@@ -30,7 +32,7 @@ const watcher = await signUp(`lag_watcher_${stamp}`);
 await signUp(`lag_newcomer_${stamp}`);
 const t0 = Date.now();
 for (;;) {
-  await watcher.reload();
+  await watcher.goto(`${BASE}/people`);
   await watcher.getByRole('heading', { name: 'People' }).waitFor({ timeout: 60_000 });
   if (await watcher.getByText(`lag_newcomer_${stamp}`).count()) break;
   if (Date.now() - t0 > 15 * 60_000) {
