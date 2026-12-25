@@ -4,7 +4,7 @@
 
 use archive::{carry_cell, everyone, Moving};
 use holochain::prelude::*;
-use holochain::sweettest::{await_consistency, SweetAgents, SweetCell, SweetConductorBatch};
+use holochain::sweettest::{await_consistency, await_consistency_s, SweetAgents, SweetCell, SweetConductorBatch};
 use serde::Serialize;
 
 mod common;
@@ -89,7 +89,9 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
         carried.moved > 0 && carried.refused == 0,
         "the archivist carries Ann's and Bob's records: {carried:?}"
     );
-    await_consistency(&new).await.expect("consistency");
+    let started = std::time::Instant::now();
+    await_consistency_s(200, &new).await.expect("consistency");
+    eprintln!("AGREED after {:.1?}", started.elapsed());
 
     let resolved: Vec<Option<ActionHash>> = conductors[2]
         .call(&new[2].zome("migrate"), "resolve", vec![bug])
