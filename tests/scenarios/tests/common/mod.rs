@@ -9,6 +9,7 @@ pub mod assets;
 pub mod chats;
 pub mod devices;
 pub mod distribution;
+pub mod forger;
 pub mod lending;
 pub mod links;
 pub mod migrate;
