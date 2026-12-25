@@ -69,14 +69,14 @@ pub fn running_or_start(dir: &Path) -> Result<bool, String> {
     }
     let passphrase = crate::keystore::passphrase(dir).map_err(|e| e.to_string())?;
     let network = crate::network::config(&crate::servers::choose(dir, None));
-    tauri::async_runtime::block_on(async {
+    tauri::async_runtime::block_on(Box::pin(async {
         let mut engine = ENGINE.lock().await;
         // The app may have been opened meanwhile: then its own start is under way.
         if engine.window {
             return Ok(engine.runtime.is_some());
         }
         engine.open(passphrase, dir, network).await.map(|_| true)
-    })
+    }))
 }
 
 /// For the app's window: the node a job started, or a new one. Says so the way the plugin does.
@@ -86,7 +86,7 @@ pub fn start_for_window(
     config: HolochainPluginConfig,
 ) {
     let app = app.clone();
-    tauri::async_runtime::spawn(async move {
+    tauri::async_runtime::spawn(Box::pin(async move {
         let opened = {
             let mut engine = ENGINE.lock().await;
             engine.window = true;
@@ -105,7 +105,7 @@ pub fn start_for_window(
         if let Err(e) = told {
             log::error!("nobody heard that the node started: {e}");
         }
-    });
+    }));
 }
 
 async fn hand_over(app: &AppHandle, runtime: Runtime) -> Result<(), String> {
