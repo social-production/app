@@ -24,6 +24,7 @@ pub use peer_meta_store::*;
 mod peer_latency_store;
 
 mod keeping;
+mod listed;
 mod strangers;
 
 mod local_agent;
