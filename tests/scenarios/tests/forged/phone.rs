@@ -5,6 +5,7 @@ use std::time::{Duration, Instant};
 
 use holochain::prelude::*;
 use holochain::sweettest::{await_consistency, SweetConductorBatch, SweetConductorConfig};
+use holochain_keystore::WarrantOpExt;
 
 use crate::common::assets::BodyView;
 use crate::common::forger::{judged, none_counts, Forgery};
@@ -126,5 +127,64 @@ async fn a_phone_leaves_out_what_full_nodes_refused() {
         .map(|((what, hash), counts)| Forgery { what, hash, counts })
         .collect();
     none_counts("phone", &found);
+    crate::common::shut_down(p.conductors).await;
+}
+
+/// A node told the phone that an honest record is refused, with a warrant it made up. This is what
+/// the phone keeps of such an answer.
+async fn told_wrongly(p: &People, id: &ActionHash) {
+    let phone = p.forger(PHONE, HOLDING).await.host.dht_store;
+    let record = phone.as_read().retrieve_record(id, None).await;
+    let record = record.expect("read").expect("the phone has it");
+    let (action, signature) = (record.action().clone(), record.signature().clone());
+    let kind = ChainOpType::CreateRecord;
+    let warrant = Warrant::new(
+        WarrantProof::ChainIntegrity(ChainIntegrityWarrant::InvalidChainOp {
+            action_author: p.agent(0),
+            action: (id.clone(), signature.clone()),
+            chain_op_type: kind,
+            reason: "made up".into(),
+        }),
+        p.agent(FORGER),
+        Timestamp::now(),
+        p.agent(0),
+    );
+    let keystore = p.conductors[FORGER].raw_handle().keystore().clone();
+    let warrant = WarrantOp::sign(&keystore, warrant).await.expect("signed");
+    let status = Some(ValidationStatus::Rejected);
+    let told = RenderedOps {
+        entry: None,
+        ops: vec![RenderedOp::new(action, signature, status, kind).expect("an op")],
+        warrant: None,
+    };
+    phone.cache_chain_ops(&told).await.expect("cached");
+    let staged = phone.stage_warrants_for_validation(vec![warrant]).await;
+    staged.expect("staged");
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_phone_told_wrongly_soon_sees_for_itself() {
+    let p = people().await;
+    assert_eq!(settled(&p).await, [false; 3], "the phone reads everybody");
+    let id: ActionHash = p.call(0, "holding", "apply_holding", body()).await;
+    let cells = &p.cells[..PHONE];
+    await_consistency(cells).await.expect("consistency");
+    let started = Instant::now();
+    while !finds(&p, &id).await {
+        assert!(started.elapsed() < Duration::from_mins(3), "never found");
+        tokio::time::sleep(Duration::from_secs(1)).await;
+    }
+    told_wrongly(&p, &id).await;
+    // The check takes seconds, and blocks who made the warrant up. A read that had just asked them
+    // waits its full minute for the answer.
+    let started = Instant::now();
+    while !finds(&p, &id).await {
+        assert!(
+            started.elapsed() < Duration::from_mins(2),
+            "an honest record stays hidden"
+        );
+        tokio::time::sleep(Duration::from_millis(200)).await;
+    }
+    println!("PHONE | told wrongly, back after {:?}", started.elapsed());
     crate::common::shut_down(p.conductors).await;
 }

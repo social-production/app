@@ -8,6 +8,8 @@ mod common;
 mod chat;
 #[path = "forged/directory.rs"]
 mod directory;
+#[path = "forged/honest.rs"]
+mod honest;
 #[path = "forged/phone.rs"]
 mod phone;
 #[path = "forged/project.rs"]

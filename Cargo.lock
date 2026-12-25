@@ -8663,6 +8663,7 @@ dependencies = [
  "archive",
  "holo_hash",
  "holochain",
+ "holochain_keystore",
  "identity_integrity",
  "kitsune2_bootstrap_srv",
  "lair_keystore_api",
