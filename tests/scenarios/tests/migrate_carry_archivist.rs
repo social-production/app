@@ -48,6 +48,19 @@ async fn three_on_two_networks(
     (before, after)
 }
 
+/// Wait for what was carried. Takes about 8 s, but now and then one node takes in nothing for the
+/// whole of the usual 60 s wait. A node checks records one after another, and a request to another node
+/// that gets no answer holds the rest up for 60 s too: the likely cause, though it was never caught
+/// recovering. One that stays stuck still fails here; the time says which it was.
+async fn everybody_has_it(cells: &[SweetCell]) {
+    let started = std::time::Instant::now();
+    await_consistency_s(200, cells).await.expect("consistency");
+    eprintln!(
+        "everybody had the carried records after {:.1?}",
+        started.elapsed()
+    );
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn an_archivist_carries_public_records_for_people_who_never_update() {
     let mut conductors = SweetConductorBatch::standard(3).await;
@@ -91,16 +104,7 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
         carried.moved > 0 && carried.refused == 0,
         "the archivist carries Ann's and Bob's records: {carried:?}"
     );
-    // Takes about 8 s. Now and then one node takes in nothing for the whole of the usual 60 s wait. A
-    // node checks records one after another, and a request to another node that gets no answer holds
-    // the rest up for 60 s too, which is the likely cause but was never caught recovering. One that
-    // stays stuck still fails here; the time says which it was.
-    let started = std::time::Instant::now();
-    await_consistency_s(200, &new).await.expect("consistency");
-    eprintln!(
-        "everybody had the carried records after {:.1?}",
-        started.elapsed()
-    );
+    everybody_has_it(&new).await;
 
     let resolved: Vec<Option<ActionHash>> = conductors[2]
         .call(&new[2].zome("migrate"), "resolve", vec![bug])
