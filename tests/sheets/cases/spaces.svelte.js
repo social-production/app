@@ -63,7 +63,7 @@ export default [
   },
   {
     id: 'share', name: 'Share', of: 'components/overlay/ShareSheet.svelte', load: () => import('#lib/components/overlay/ShareSheet.svelte'),
-    states: { open: { props: share }, picked: { props: share, act: () => click('.share-face', 0) } },
+    states: { open: { props: share }, picked: { props: share, act: () => click('.share-face', 0) }, 'invite to a private event': { props: { ...share, title: 'Invite to event', kindLabel: 'Event', subject: 'Birthday lunch', submitLabel: 'Invite', onQuote: null }, act: () => click('.share-face', 0) } },
   },
   {
     id: 'scope-list', name: 'A card’s channels and communities', of: 'components/overlay/ScopeSheet.svelte', load: () => import('#lib/components/overlay/ScopeSheet.svelte'),

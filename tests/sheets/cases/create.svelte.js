@@ -25,17 +25,21 @@ const stages = async () => {
   await through(1);
   for (let i = 0; i < 6 && !document.querySelector('.stage-fields, .stage-add'); i++) await through(1);
 };
+/** 'step 2' … 'step n', the steps between the first and the last. */
+const stepsTo = (n) => Object.fromEntries(Array.from({ length: n - 1 }, (_, i) => [`step ${i + 2}`, { act: () => through(i + 1) }]));
 const linked = async () => {
   await type('.link-find input', 'bike');
   await click('.link-result', 0);
   await next();
 };
-const pullSteps = async () => {
+const pullSteps = async (steps = 3) => {
   await type('.question-block input', 'Faster search');
   await next();
+  if (steps === 1) return;
   await type('.question-block input', '42', 0);
   await type('.question-block input', 'https://git.example.org/pr/42', 1);
   await next();
+  if (steps === 2) return;
   await type('.question-block textarea', 'Search answers in half the time.');
   await next();
 };
@@ -47,6 +51,7 @@ export default [
       'step 1': {},
       'something missing': { act: next },
       'step 2': { act: () => through(1) },
+      'step 3': { act: () => through(2) },
       'last step': { act: () => through(3) },
       'the direct-use rule': { act: () => click('.policy-chip button') },
       'asks: unsaved': { act: () => leaveTyped('.overlay-body input[aria-required=true]', '.sheet-corner') },
@@ -54,11 +59,11 @@ export default [
   },
   {
     id: 'create-event', name: 'New private event', of: 'features/projects/create/CreateEvent.svelte', load: () => import('#lib/features/projects/create/CreateEvent.svelte'),
-    states: { 'step 1': {}, 'step 2': { act: () => through(1) }, 'step 3': { act: () => through(2) }, 'last step': { act: () => through(6) } },
+    states: { 'step 1': {}, ...stepsTo(6), 'last step': { act: () => through(6) } },
   },
   {
     id: 'create-request', name: 'New help request', of: 'features/projects/help/CreateHelpRequest.svelte', load: () => import('#lib/features/projects/help/CreateHelpRequest.svelte'),
-    states: { 'step 1': {}, 'step 2': { act: () => through(1) }, 'step 3': { act: () => through(2) }, 'last step': { act: () => through(5) } },
+    states: { 'step 1': {}, ...stepsTo(5), 'last step': { act: () => through(5) } },
   },
   {
     id: 'create-thread', name: 'New thread', of: 'features/projects/discussions/CreateThread.svelte', load: () => import('#lib/features/projects/discussions/CreateThread.svelte'),
@@ -90,6 +95,13 @@ export default [
       'two stages': { props: plan('Production'), ends: true, act: async () => (await stages(), await click('.stage-add')) },
       'last step': { props: plan('Production'), act: async () => (await stages(), await through(1)) },
       'event plan': { props: plan('Event'), act: () => through(1) },
+      'event date': { props: plan('Event'), act: () => through(2) },
+      'event times': { props: plan('Event'), act: () => through(3) },
+      where: { props: plan('Production'), act: () => through(2) },
+      repository: { props: plan('Production'), act: async () => (await through(1), await click('.overlay-body [role=radio]', 1), await next()) },
+      requests: { props: plan('Organisation'), act: () => through(3) },
+      'how it is shared': { props: plan('Distribution'), act: () => through(2) },
+      support: { props: plan('Production'), act: () => through(3) },
     },
   },
   {
@@ -108,7 +120,9 @@ export default [
     id: 'software', name: 'Software wizards', of: 'features/projects/software/SoftwareWizard.svelte', load: () => import('#lib/features/projects/software/SoftwareWizard.svelte'),
     states: {
       'pull request, step 1': { props: software('create-pr') },
-      'pull request, last step': { props: software('create-pr'), act: pullSteps },
+      'pull request, step 2': { props: software('create-pr'), act: () => pullSteps(1) },
+      'pull request, step 3': { props: software('create-pr'), act: () => pullSteps(2) },
+      'pull request, last step': { props: software('create-pr'), act: () => pullSteps() },
       'who may merge': { props: software('merge-capability'), act: next },
       'who may merge, last step': { props: software('merge-capability'), act: async () => (await next(), await next()) },
       'replace repository': { props: software('repository-replacement'), act: next },

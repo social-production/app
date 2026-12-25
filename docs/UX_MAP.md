@@ -1,11 +1,16 @@
 # UX map: where every screen, dock, sheet, card and button lives
 
-The index for UX and modernisation work. The guide is written by hand: the shell, each
-screen's anatomy, and the shared parts (docks, sheets, cards, buttons, marks, styles). Below
-it, the **inventory** lists every route, every Svelte component and every stylesheet under
-`ui/src` with its one-line purpose. `scripts/ux-map.py` generates the inventory from each
-file's first doc comment, and `scripts/check-fast.sh` fails when it is out of date. So a new
-file can't be missed: run `python3 scripts/ux-map.py` and commit the doc with it.
+The index for UX and modernisation work, in three parts:
+
+1. **The guide**, by hand: how to work on UX, the shell, buttons, cards and marks.
+2. **[Every screen, bar, sheet and menu](#every-screen-bar-sheet-and-menu)** with its files, state
+   and browser test, made by `node scripts/map.mjs` from `docs/map/parts/*.json`. The same data
+   makes **[the map with pictures](map/index.html)** in plain words, where every place has an id
+   such as `project.history` for the owner to point at.
+3. **[The inventory](#inventory)**: every route, component and stylesheet with its one-line
+   purpose, made by `python3 scripts/ux-map.py` from each file's first doc comment.
+
+`scripts/check-fast.sh` fails when 2 or 3 is out of date, or when a page, sheet or menu is missing.
 
 How the code is layered (`docs/CODE_RULES.md`, CI-enforced):
 
@@ -34,10 +39,17 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
     capsules, radii).
 - **Colours:** text on brand-green fills uses `var(--page-bg)` (or `--on-brand`), never
   `#fff`.
-- **Joined capsules:** docks and toolbars share one look. The rules are in `ux/dock.css` and
-  `ux/dockjoin.css` (segments, the narrow "tight" mode).
-- **Buttons under a form or steps (ADR 0192):** `StepButtons`, or a sheet's `.sheet-actions`, both styled by
-  `ux/stepbuttons.css`: Back left, main action right. The × at the top is the only way out; no Cancel.
+- **Buttons: which kind goes where.**
+  - *Under a form, in a sheet or a wizard (ADR 0192):* separate pills, at most two in a row. Back on
+    the left, the main action on the right: `StepButtons`, or a sheet's `.sheet-actions`, both styled
+    by `ux/stepbuttons.css`. The × at the top is the only way out; no Cancel beside it. Leaving
+    with something typed asks first, by itself (`actions/leaveGuard.svelte.ts`).
+  - *A yes or no (ADR 0190):* `components/governance/AnswerPair.svelte`, or `VoteChoiceBar` for votes,
+    with `ux/answers.css`: no first, yes second. Red only for what ends or destroys something.
+  - *A page's own bottom bar:* the one place left with joined segments, in one floating capsule
+    beside the round back button (`DetailActionDock`; `ux/dock.css`, `ux/dockjoin.css`). The owner
+    likes the project page's bar: leave it as it is.
+  - `node tests/e2e/sheets.mjs` opens every sheet with sample data and checks these rules.
 
 ## The shell (on every page)
 
@@ -50,7 +62,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 | Left rail (desktop nav) | `components/shell/LeftRail.svelte`, `RailLinkRow.svelte` | `rail.css`, `ux/rail.css` |
 | Right rail (activity, upcoming, cleared) | `features/shell/RightRailPanel.svelte`, `components/rail/*` | `ux/railcards.css`, `ux/railtabs.css` |
 | Bottom nav (phone) and its More sheet | `components/shell/MobileBottomNav.svelte`, `MobileMoreSheet.svelte` | `ux/controls.css` |
-| Create button and its type picker | `components/shell/CreateFab.svelte`, `components/create/TypeSelector.svelte` | `fab.css` |
+| Create button and its menu | `components/shell/CreateFab.svelte`, `features/shell/createLinks.ts` | `fab.css` |
 | "Sign in to …" notice | `features/shell/AuthActionNotice.svelte`, `stores/authNotice.svelte.ts` | `notice.css` |
 | Channel and community discovery sheet | `features/shell/ScopeDiscoverSheet.svelte` | `ux/discover.css` |
 | Share sheet host | `features/shell/ShareHost.svelte`, then `components/overlay/ShareSheet.svelte` | `ux/sharesheet.css` |
@@ -60,120 +72,17 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 | Calls | `features/calls/CallHost.svelte`, `components/calls/CallControls.svelte` | `calls.css` |
 | Back buttons | `components/BackButton.svelte`, `stores/backButtons.svelte.ts` | `ux/backbuttons.css` |
 
-## Screens
+## Bars and sheets: the shared pieces
 
-The route table in the inventory gives every URL's page file and the feature it mounts.
-
-- **Home feed (`/`):** `features/projects/feed/ProjectFeed.svelte`, with:
-  - the header and filters: `FeedHeader`, `FeedFilterBar` and `FeedFilterSheet`;
-  - Region controls: `RegionControls`;
-  - the empty state: `HomeFeedEmpty`;
-  - state: `homeFeedState`, `feedState` and `regionState`.
-- **Detail pages** (`/projects/[id]`, `/events/[id]`): `features/projects/detail/ProjectDetail.svelte`.
-  - Header: `SpaceArtHeader` (cover and picture) and `ContextPanel` (facts:
-    `components/detail/*`).
-  - Tabs: `components/DetailTopTabs.svelte`.
-  - **Take part** tab: `ParticipationPanel`. It holds:
-    - `PhaseStepper` and `DetailPhaseContext`;
-    - the phase body: `PlanPhase`, `ActivityPhase`, `ValuePhase` or `ClosedSummary`;
-    - `PhaseChangeSection`;
-    - the toolbar: `components/governance/PhaseWorkToolbar.svelte`.
-  - Chat tab: `ProjectChat`, then `components/chat/ChatPanel.svelte`.
-  - Links tab: `LinksTab`, then `components/links/*`.
-  - History tab: `ProjectHistory`, then `components/governance/HistoryTab.svelte`.
-  - Members: `features/projects/members/MembersPage.svelte`.
-  - Edit: `ProposeEditSheet`. Updates: `components/overlay/UpdateSheet.svelte`.
-- **Request detail (`/help-requests/[id]`):** `features/projects/help/HelpRequestDetail.svelte`,
-  with the dock `HelpRolesDock`.
-- **Post and thread pages** (`/posts/[id]`, `/threads/[id]`):
-  `features/projects/discussions/DiscussionPage.svelte`.
-  - Post: `PostHeader` and `PostCommentView`.
-  - Thread: `ThreadOverview`.
-  - Comments: `components/discussion/*`. Dock: `DiscussionActions`.
-- **Channels, communities and #platform** (`/channels/[slug]`, `/communities/[slug]`,
-  `/platform`): `features/projects/scopes/ScopePage.svelte`.
-  - Header: `ScopeHeader`.
-  - Sheets: `ScopeSettingsSheet` and `ScopeVoteSheet`.
-  - The moderator board: `components/board/*`.
-- **Create flows (`/create/*`):**
-  - Project: `features/projects/create/CreateProject.svelte` (`createState`).
-  - Event: `CreateEvent.svelte` (`eventCreateState`).
-  - Request: `help/CreateHelpRequest.svelte`.
-  - Post and thread: `discussions/CreatePost.svelte` and `CreateThread.svelte`.
-  - Channel and community: `scopes/CreateScope.svelte`.
-  - Shared steps: `components/create/*`.
-- **Wizards:**
-  - Plans: `components/plans/PlanWizard.svelte` (shell `PlanWizardShell`).
-  - Activities: `components/activities/ActivityWizard.svelte`.
-  - Software: `features/projects/software/SoftwareWizard.svelte`.
-  - Styles: `ux/wizarddock.css`, `ux/createsteps.css` and `ux/activitywizard.css`.
-- **Messages (`/messages`):** `features/messages/MessagesPage.svelte`.
-  - Conversation: `ConversationView`, `ChatHeader` and `ChatMenus`.
-  - Group info: `ChatAboutPage`. New chat: `NewMessagePage`.
-  - Parts: `components/messages/*`.
-- **Profile** (`/profile`, `/profile/[agent]`): `features/people/ProfileView.svelte`, with:
-  - the hero: `components/people/ProfileHero.svelte`;
-  - `ProfileMenu`, `EditProfileSheet` and `TrustSheets`;
-  - the bot review card: `BotReviewCard`;
-  - the feed under it: `features/projects/feed/ProfileFeed.svelte`.
-- **Other pages:**
-  - Settings: `features/settings/SettingsPage.svelte`. Each section is its own `*Settings`
-    file, built from `components/settings/*`.
-  - Notifications: `features/notifications/NotificationsPage.svelte`, with cards in
-    `components/cards/NotificationCard.svelte`.
-  - Search: `features/search/SearchPage.svelte`.
-  - People: `features/people/PeoplePage.svelte`.
-  - Invites: `features/invites/InvitesPage.svelte`.
-  - Feedback: `features/feedback/*`.
-  - About and Get the app: `features/about/*`.
-  - Onboarding and sign-in: `features/account/*`.
-  - Health: `features/health/HealthPanel.svelte`.
-
-## Docks and toolbars (the bar at the bottom of a detail page)
-
-| Dock | File | Used on |
-| --- | --- | --- |
-| The frame every detail dock sits in (portal target `#detail-participation-actions`) | `components/DetailActionDock.svelte` | all detail pages |
-| Project/event dock: Support/Oppose, Join, Share, ⋯ | `features/projects/detail/ProjectDock.svelte` (+ `JoinActions`, `DetailShare`, `DockMore`) | project, event |
-| Take part dock (votes in progress, join) | `features/projects/detail/ParticipationDock.svelte`, `components/governance/VoteDock.svelte` | Take part tab |
-| Take part toolbar: `+ Add`, Requests, Phase ▾ (portalled into the dock) | `components/governance/PhaseWorkToolbar.svelte`, `AddMenu.svelte`, `PhaseMenu.svelte` | Take part tab |
-| Phase moves and repository votes sheet | `components/governance/PhaseMoveSheet.svelte` | Phase ▾ |
-| Request roles dock | `features/projects/help/HelpRolesDock.svelte` | request detail |
-| Post/thread dock | `features/projects/discussions/DiscussionActions.svelte` | post, thread |
-| Collective service requests (Request ▾ / Requests ▾) | `features/projects/requests/CollectiveRequests.svelte` | services |
-| Join/follow split button with count | `components/MembershipSplitButton.svelte` | scopes, profiles |
-| Round green `+` | `components/RoundPlusButton.svelte` | toolbars |
-
-Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css`.
-
-## Sheets and popups
-
-- **The base:** every popup builds on `components/overlay/OverlaySheet.svelte`.
-  - Close is the footer × on phones; on a computer a round × in the top right corner, with plain buttons at the bottom right (`ux/desktopsheets.css`).
-  - Actions go in `.sheet-actions`.
-  - Confirms use `ConfirmDialog.svelte`.
-- **Shared sheets in `components/overlay/`:**
-  - `EditSheet` and `UpdateSheet`
-  - `PeopleSheet` (members, followers)
-  - `ScopeSheet`
-  - `ShareSheet`, `ShareActions`, `ShareOutside` and `ShareUserMenu`
-  - `PhotoViewer` (zoom and pan)
-  - `ImageCropper`
-- **Vote sheets** (phase, edit, update, plan, PR, merge, capability) share one layout:
-  `components/governance/VoteDecisionBody.svelte`, `VoteTally`, `VoteChoiceBar` and
-  `VoteKicker`.
-- **Other sheets:**
-  - Plans: `PlanSheet`.
-  - Pull requests: `PullRequestSheet`.
-  - Requests: `RequestsSheet`, `RequestComposer` and `RequestSettingsSheet`.
-  - QR cards: `features/projects/qrcard/QrCardSheet.svelte`.
-  - Directions and places: `features/map/DirectionsSheet.svelte` and `PlaceSheet`.
-  - Reports: `components/moderation/ReportComposer.svelte`.
-  - Feedback: `components/feedback/FeedbackComposeSheet.svelte`.
-  - Values: `components/values/AddValueSheet.svelte`.
-  - The board: `components/board/*Sheet.svelte`.
-- **Styles:** `ux/sheets.css`, `ux/stepbuttons.css` (the × and the buttons), `ux/desktopsheets.css` (computers), `ux/decisionsheet.css`,
-  plus one file per sheet (`ux/plansheet.css`, `ux/requestsheet.css` and so on).
+| Piece | File |
+| --- | --- |
+| The bar at the bottom of a detail page (portal target `#detail-participation-actions`) | `components/DetailActionDock.svelte` |
+| What a phase adds to that bar: the green + and the phase button | `components/governance/PhaseWorkToolbar.svelte`, `AddMenu.svelte`, `PhaseMenu.svelte`, `components/RoundPlusButton.svelte` |
+| The vote waiting above that bar | `components/governance/VoteDock.svelte` |
+| Every sheet: from the bottom on phones, a centred popup on a computer | `components/overlay/OverlaySheet.svelte` (`ux/sheets.css`, `ux/desktopsheets.css`) |
+| A form with steps behind the + button; other wizards | `components/create/CreateSheet.svelte` (`ux/createsteps.css`); `components/plans/PlanWizardShell.svelte` |
+| A small question; "Leave without finishing?" | `components/overlay/ConfirmDialog.svelte`, `LeaveDialog.svelte` |
+| What every vote sheet shows | `components/governance/VoteDecisionBody.svelte`, `VoteTally`, `VoteChoiceBar`, `VoteKicker` (`ux/decisionsheet.css`) |
 
 ## Feed cards
 
@@ -223,6 +132,466 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | Kind and scope glyphs (feed, map pins) | `components/icons/KindGlyph.svelte`, `ScopeGlyph`, `SurfaceIcon`, `ToolbarIcon` |
 | Empty states and feed end | `components/empty/EmptyState.svelte`, `FeedEnd` (`ux/empty.css`) |
 | Loading | `components/loading/*` (skeletons, `LoadingLine`) |
+
+<!-- MAP:START (made by scripts/map.mjs; do not edit by hand) -->
+
+## Every screen, bar, sheet and menu
+
+272 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
+
+### Everywhere
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `shell.top-bar` | Top bar | `c/shell/Topbar.svelte` |  | shell |
+| `shell.bottom-bar` | Bottom bar | `c/shell/MobileBottomNav.svelte`, `f/shell/navTabs.ts` |  | shell |
+| `shell.activity-coming-up` | My activity: Coming up | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.activity-votes` | My activity: Votes | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.activity-requests` | My activity: Requests | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.search` | Search | `f/search/SearchOverlay.svelte` | `f/search/liveSearch.ts` | search, sheets |
+| `search.results` | Search results | `f/search/SearchPage.svelte` |  | search |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell, sheets |
+| `shell.sign-in-to-create` | Sign in to create | `c/shell/SignInToCreate.svelte` |  | sheets |
+| `shell.more` | The More menu | `c/shell/MobileMoreSheet.svelte` |  | shell, sheets |
+| `shell.more-guest` | The More menu, signed out | `c/shell/MobileMoreSheet.svelte` |  | guests, sheets |
+| `shell.networks` | Channels and communities panel | `c/shell/LeftRail.svelte`, `c/shell/RailLinkRow.svelte` |  | shell, rail |
+| `shell.discover` | Discover channels and communities | `f/shell/ScopeDiscoverSheet.svelte` |  | discover, sheets |
+| `shell.activity` | My activity panel | `f/shell/RightRailPanel.svelte`, `f/shell/RailWeek.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.sign-in-notice` | Sign in to do this | `f/shell/AuthActionNotice.svelte` | `stores/authNotice.svelte.ts` | guests |
+| `shell.share` | Share | `c/overlay/ShareSheet.svelte`, `c/overlay/ShareUserMenu.svelte`, `c/overlay/ShareActions.svelte`, `f/shell/ShareHost.svelte` |  | shell, sheets |
+| `shell.photo` | Looking at a photo | `c/overlay/PhotoViewer.svelte` |  | attachments, sheets |
+| `shell.crop` | Adjust a photo | `c/overlay/ImageCropper.svelte`, `f/shell/PhotoCropHost.svelte` |  | scope-pictures, sheets |
+| `shell.options` | The ⋮ menu of a post, thread, project or comment | `c/moderation/ReportMenu.svelte`, `c/moderation/ReportControl.svelte`, `c/moderation/CardReport.svelte` |  | reports, edits, sheets |
+| `shell.report-vote` | Vote on a report | `c/moderation/ReportMenu.svelte` |  | reports, sheets |
+| `shell.report` | Report something | `c/moderation/ReportComposer.svelte`, `c/chat/ChatReportComposer.svelte` |  | reports, message-reports, sheets |
+| `shell.card-places` | A card’s channels and communities | `c/overlay/ScopeSheet.svelte` |  | sheets |
+| `shell.are-you-sure` | Are you sure? | `c/overlay/ConfirmDialog.svelte`, `f/projects/detail/ProjectDetail.svelte`, `f/projects/discussions/DiscussionPage.svelte`, `c/chat/ChatPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | edits, chat, sheets |
+| `shell.leave-unfinished` | Leave without finishing? | `c/overlay/LeaveDialog.svelte` |  | steps, sheets |
+| `shell.undo-vote` | Five seconds to undo a vote | `c/governance/HeldVoteBar.svelte`, `f/shell/HeldVoteHost.svelte` |  | undo-votes, sheets |
+| `shell.new-version` | A new version is ready | `f/network/UpdateOffer.svelte` |  | sheets |
+
+### Account
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `account.log-in` | Log in | `f/account/PhraseSignIn.svelte`, `f/account/Welcome.svelte` |  | accounts |
+| `account.this-device` | Add this device to your account | `f/settings/link/LinkWaiting.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices |
+| `account.add-device` | Add a device | `f/settings/link/LinkApprove.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices, sheets |
+| `account.how-to-delete` | Delete your account (help page) | `f/account/DeleteAccountPage.svelte`, `c/account/LeaveSummary.svelte` |  |  |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `account.sign-up` | Sign up: username | `f/account/SignupFlow.svelte`, `f/account/Welcome.svelte`, `f/account/OnboardingPage.svelte` |  | accounts |
+| `account.sign-up-words` | Sign up: your 24 words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
+| `account.sign-up-check` | Sign up: check the words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
+| `account.sign-up-agreement` | Sign up: community agreement | `f/account/SignupFlow.svelte`, `c/account/CommunityAgreement.svelte` |  | accounts, sheets |
+| `account.sign-up-working` | Making the account | `f/account/SignupFlow.svelte` |  | accounts, sheets |
+| `account.log-in-wait` | Waiting while logging in | `f/account/ProgressSteps.svelte` |  | accounts, sheets |
+| `account.confirm-device` | Add this device? | `f/settings/link/LinkConfirm.svelte` |  | devices, sheets |
+| `account.offer-passkey` | Offer: a passkey | `f/account/PasskeyOffer.svelte` |  | accounts, sheets |
+| `account.offer-notifications` | Offer: notifications | `f/account/NotifyOffer.svelte` |  | sheets |
+| `account.not-saved-yet` | Signing out before the account is saved | `c/account/LeaveDialogs.svelte`, `f/account/AccountGate.svelte` |  | sheets |
+
+### Home
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `home.feed` | Home feed: Global | `f/projects/feed/ProjectFeed.svelte`, `f/projects/feed/FeedHeader.svelte` | `f/projects/feed/homeFeedState.svelte.ts` | shell, coming-back |
+| `home.mine` | Home feed: Home | `f/projects/feed/ProjectFeed.svelte`, `f/projects/feed/FeedHeader.svelte` | `f/projects/feed/homeFeedState.svelte.ts` | follows |
+| `home.region` | Home feed: Region | `f/projects/feed/ProjectFeed.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
+| `home.card` | A card in the feed | `c/cards/SpaceCard.svelte`, `c/cards/ProjectCard.svelte`, `c/cards/EventCard.svelte`, `c/cards/HelpRequestCard.svelte`, `c/cards/ThreadCard.svelte`, `c/cards/PersonalPostCard.svelte`, `c/cards/FeedActions.svelte`, `c/cards/FeedCardTop.svelte` |  | projects |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `home.empty` | An empty feed | `f/projects/feed/HomeFeedEmpty.svelte` |  | region |
+| `home.filters` | Filter the feed | `f/projects/feed/FeedFilterSheet.svelte`, `f/projects/feed/FeedFilterBar.svelte` | `f/projects/feed/feedState.svelte.ts` | shell, sheets |
+| `home.region-filters` | Filter the feed, with place and distance | `f/projects/feed/RegionControls.svelte`, `f/projects/feed/FeedFilterSheet.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
+
+### Starting something
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `create.post` | New post | `f/projects/discussions/CreatePost.svelte` |  | threads, sheets |
+| `create.thread` | New thread: title and text | `f/projects/discussions/CreateThread.svelte` |  | threads, sheets |
+| `create.thread-tags` | New thread: where people find it | `f/projects/discussions/CreateThread.svelte`, `f/projects/scopes/ScopeTagsStep.svelte` |  | threads, sheets |
+| `create.project-basics` | New proposal: what you propose | `f/projects/create/CreateProject.svelte` | `f/projects/create/createState.svelte.ts` | projects, steps, sheets |
+| `create.project-tags` | New proposal: where people find it | `f/projects/create/CreateProject.svelte`, `f/projects/scopes/ScopeTagsStep.svelte` | `f/projects/create/createState.svelte.ts` | projects, sheets |
+| `create.project-place` | New proposal: where it happens | `f/projects/create/CreateProject.svelte`, `c/create/LocationIntent.svelte` | `f/projects/create/createState.svelte.ts` | projects, places, sheets |
+| `create.project-check` | New proposal: check and publish | `f/projects/create/CreateProject.svelte` | `f/projects/create/createState.svelte.ts` | projects, sheets |
+| `create.direct-use` | The direct-use rule | `c/create/PolicyNotice.svelte` |  | sheets |
+| `create.event-basics` | New private event: what is happening | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, events, sheets |
+| `create.event-audience` | New private event: who can find it | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-invite` | New private event: who is invited | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-control` | New private event: who runs it | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-place` | New private event: where it happens | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-plan` | New private event: when, and what happens | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-check` | New private event: check and publish | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.request-basics` | New request: what you need | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-place` | New request: where it is | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-time` | New request: when | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-tags` | New request: where people find it | `f/projects/help/CreateHelpRequest.svelte`, `f/projects/scopes/ScopeTagsStep.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-roles` | New request: who you need | `f/projects/help/HelpRolesStep.svelte`, `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-check` | New request: check and publish | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.channel` | New channel | `f/projects/scopes/CreateScope.svelte` |  | scope-pictures, sheets |
+| `create.community` | New community | `f/projects/scopes/CreateScope.svelte` |  | closed-communities, sheets |
+| `create.pin` | Place it on the map | `c/location/PinOnMapSheet.svelte`, `c/location/PinOnMapButton.svelte` |  | places, sheets |
+
+### Project
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `project.details` | Project page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte`, `c/DetailTopTabs.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, guests |
+| `project.event` | Event page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | events, private-events |
+| `project.take-part` | Project page: Take part | `f/projects/detail/ParticipationPanel.svelte`, `c/governance/PhaseStepper.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow |
+| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow |
+| `project.chat` | Project page: Chat | `f/projects/detail/ProjectChat.svelte`, `c/chat/ChatPanel.svelte` | `c/chat/chatState.svelte.ts` | public-chats, chat |
+| `project.links` | Project page: Links | `f/projects/detail/LinksTab.svelte` | `f/projects/detail/linksState.svelte.ts` | links |
+| `project.history` | Project page: History | `f/projects/detail/ProjectHistory.svelte`, `c/governance/HistoryTab.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `project.dock` | Project page’s bottom bar | `f/projects/detail/ProjectDock.svelte`, `f/projects/detail/JoinActions.svelte`, `c/DetailActionDock.svelte` | `f/projects/detail/detailState.svelte.ts` | projects |
+| `project.dock-guest` | Project page’s bottom bar, signed out | `f/projects/detail/JoinActions.svelte`, `f/projects/detail/GuestShare.svelte` | `f/projects/detail/detailState.svelte.ts` | guests |
+| `project.members` | People in a project | `f/projects/members/MembersPage.svelte`, `f/projects/members/ProjectMembers.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, private-events, sheets |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `project.dock-more` | Project page’s ⋮ menu | `f/projects/detail/DockMore.svelte` |  | projects, edits |
+| `project.update` | What’s new? | `c/overlay/UpdateSheet.svelte` |  | governance, sheets |
+| `project.edit` | Propose an edit | `f/projects/detail/ProposeEditSheet.svelte`, `c/overlay/EditSheet.svelte` |  | edits, sheets |
+| `project.invite` | Invite to a private event | `f/projects/detail/DetailShare.svelte`, `c/overlay/ShareSheet.svelte` | `f/projects/detail/detailState.svelte.ts` | private-events, sheets |
+| `project.member-menu` | A member’s ⋮ menu | `f/projects/members/MemberRow.svelte` |  | private-events |
+| `project.link` | Link a project: which one | `c/links/LinkComposer.svelte` |  | links, sheets |
+| `project.link-why` | Link a project: why | `c/links/LinkComposer.svelte` |  | links, sheets |
+| `project.qr-card` | Download a QR card | `f/projects/qrcard/QrCardSheet.svelte` |  | sheets |
+
+### Take part
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `take-part.proposal` | Proposal phase: values | `f/projects/phases/ValuePhase.svelte`, `c/values/ValueCard.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `take-part.plan` | Plan phase | `f/projects/phases/PlanPhase.svelte`, `c/plans/PlanCard.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `take-part.activity` | Activity phase | `f/projects/phases/ActivityPhase.svelte`, `c/activities/ActivityCalendar.svelte`, `c/activities/ActivityAgenda.svelte`, `f/projects/phases/PastSessions.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities |
+| `take-part.closed` | Closed | `f/projects/phases/ClosedSummary.svelte` | `f/projects/detail/detailState.svelte.ts` | convert |
+| `take-part.dock` | Take part’s bottom bar | `f/projects/detail/ParticipationDock.svelte`, `c/governance/PhaseWorkToolbar.svelte`, `c/governance/VoteDock.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `take-part.add-value` | Add value | `c/values/AddValueSheet.svelte` |  | governance, sheets |
+| `take-part.about-value` | About a value | `c/values/ValueCard.svelte` |  | sheets |
+| `take-part.add-menu` | The + Add menu | `c/governance/PhaseMenu.svelte`, `c/governance/AddMenu.svelte`, `f/projects/phases/takePartAdds.ts` |  | software, distribution, sheets |
+| `take-part.move` | Where should this go next? | `c/governance/PhaseMoveSheet.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/detail/detailState.svelte.ts` | governance, convert, sheets |
+| `plan.kind` | What kind of plan? | `f/projects/phases/PlanPhase.svelte` | `f/projects/detail/detailState.svelte.ts` | governance, sheets |
+| `plan.new-overview` | Making a plan: title and text | `c/plans/PlanWizard.svelte`, `c/plans/PlanWizardStep.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-type` | Making a plan: standard or software | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | software, sheets |
+| `plan.new-repository` | Making a plan: the repository | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | software, sheets |
+| `plan.new-place` | Making a plan: where | `c/plans/PlanPlace.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-requests` | Making a plan: does it take requests? | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | collective-requests, sheets |
+| `plan.new-sharing` | Making a plan: how things are shared out | `c/plans/ShareRuleStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | distribution, sheets |
+| `plan.new-when` | Making a plan: when is it? | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | events, sheets |
+| `plan.new-date` | Making a plan: which date | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | events, sheets |
+| `plan.new-time` | Making a plan: start and finish | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | events, sheets |
+| `plan.new-support` | Making a plan: what support it answers | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-stages` | Making a plan: the stages | `c/plans/PlanStagesEditor.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-check` | Making a plan: check and propose | `c/plans/PlanReviewSummary.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.read` | Reading a plan | `c/plans/PlanSheet.svelte`, `c/plans/PlanDetails.svelte` |  | governance, sheets |
+| `plan.question` | Voting on a plan: one question | `c/plans/PlanQuestion.svelte`, `c/plans/PlanSheet.svelte` |  | governance, sheets |
+| `plan.vote` | Voting on a plan: No or Yes | `c/plans/PlanReview.svelte`, `c/plans/PlanSheet.svelte` |  | governance, undo-votes, sheets |
+| `vote.dock-sheet` | Votes one after another | `c/governance/VoteDock.svelte`, `c/governance/VoteDecisionBody.svelte`, `c/governance/VoteTally.svelte`, `c/governance/VoteChoiceBar.svelte` |  | governance, undo-votes, sheets |
+| `vote.history-sheet` | A decision in History | `c/governance/DecisionHistoryCard.svelte` |  | governance, sheets |
+
+### Activities, software and requests
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `software.code` | Software project: Code | `f/projects/software/SoftwarePanel.svelte`, `f/projects/software/CodeAddDock.svelte` | `f/projects/software/softwareState.svelte.ts` | software |
+| `service.requests` | Service: Requests | `f/projects/requests/RequestList.svelte`, `f/projects/requests/CollectiveRequests.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, service-requests |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `activity.open` | An activity | `c/activities/ActivityCard.svelte`, `c/activities/ActivityRoles.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities, sheets |
+| `activity.join-first` | Join first? | `f/projects/phases/JoinFirst.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities, sheets |
+| `activity.safety` | Safety steps before joining | `c/activities/SafetyJoinSheet.svelte` |  | activity-safety, sheets |
+| `activity.past` | A past activity: was it completed? | `c/activities/ActivityHistory.svelte`, `c/activities/HistoryRating.svelte` |  | activities, sheets |
+| `activity.new-when` | New activity: name and time | `c/activities/ActivityWhenStep.svelte`, `c/activities/ActivityWizard.svelte`, `c/plans/PlanWizardShell.svelte` | `domain/activityForm.ts` | activities, sheets |
+| `activity.new-where` | New activity: where | `c/activities/ActivityWhereStep.svelte`, `c/activities/ActivityWizard.svelte` | `domain/activityForm.ts` | activities, sheets |
+| `activity.new-roles` | New activity: who’s needed | `c/activities/RolesEditor.svelte`, `c/activities/ActivityWizard.svelte`, `c/activities/SafetyEditor.svelte` | `domain/activityForm.ts` | activities, activity-safety, sheets |
+| `activity.new-check` | New activity: check and add | `c/activities/ActivityReview.svelte`, `c/activities/ActivityWizard.svelte` | `domain/activityForm.ts` | activities, sheets |
+| `software.new-pr` | Pull request: title | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.new-pr-link` | Pull request: number and address | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.new-pr-summary` | Pull request: summary | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.new-pr-check` | Pull request: check and propose | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.pr-vote` | Vote on a pull request | `f/projects/software/PullRequestSheet.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.pr-merge` | Record the merge | `f/projects/software/PullRequestSheet.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.mergers` | Who may merge | `f/projects/software/SoftwareWizard.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.repository` | Replace the repository | `f/projects/software/SoftwareWizard.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `service.new-request` | Request service | `f/projects/requests/RequestComposer.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
+| `service.settings` | Request settings | `f/projects/requests/RequestSettingsSheet.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
+
+### Commons
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `commons.things` | Commons | `f/assets/AssetsPage.svelte`, `f/assets/NetworkAssetsTab.svelte`, `c/assets/ThingFilters.svelte` |  | borrow |
+| `commons.mine` | Commons: Mine | `f/assets/MineTab.svelte`, `f/assets/MineGiving.svelte` |  | borrow |
+| `commons.funds` | Commons: Funds | `f/assets/NetworkFundsTab.svelte`, `c/assets/FundRows.svelte` |  | borrow |
+| `commons.groups` | Commons: Groups | `f/assets/ManagersTab.svelte` |  |  |
+| `commons.holders` | Commons: Holders | `f/assets/HoldingBodiesTab.svelte`, `c/assets/HoldingBodyRow.svelte` |  |  |
+| `commons.holder` | A holding body | `f/assets/HoldingBodyPage.svelte`, `f/assets/HoldingMoney.svelte`, `f/assets/HoldingKey.svelte`, `f/assets/OpenManager.svelte` |  |  |
+| `commons.holder-pay` | How to pay a holding body | `f/assets/HoldingPay.svelte`, `c/assets/PayOptionsFields.svelte` |  | sheets |
+| `commons.holder-insurance` | A holding body’s insurance | `f/assets/HoldingInsurance.svelte` |  | sheets |
+| `commons.holder-purchasers` | Purchasers | `f/assets/HoldingPurchasers.svelte` |  | sheets |
+| `commons.guide` | Set up a holding body | `f/assets/HoldingGuidePage.svelte` |  |  |
+| `commons.apply` | Register a holding body | `f/assets/HoldingApplyForm.svelte` |  | sheets |
+| `distribution.produced` | Take part: Produced | `f/projects/distribution/StockCard.svelte`, `f/projects/distribution/ProducedAddDock.svelte`, `f/projects/distribution/StockRow.svelte` | `f/projects/distribution/stockState.svelte.ts` | distribution |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `commons.thing` | One thing in the commons | `c/assets/ThingSheet.svelte`, `f/projects/assets/CommonsItem.svelte` |  | borrow, sheets |
+| `commons.borrow` | Borrow something | `f/borrow/BorrowSheet.svelte`, `f/borrow/BorrowHost.svelte` |  | borrow, sheets |
+| `commons.borrow-for-project` | Borrow from the commons, for a project | `f/projects/assets/RequestAssetSheet.svelte`, `c/assets/AssetPicker.svelte`, `c/assets/AssetSearchList.svelte` |  | borrow, sheets |
+| `commons.hand-over` | Hand-over | `f/projects/assets/HandOverSheet.svelte`, `c/assets/HandOverTimeline.svelte` |  | borrow, sheets |
+| `commons.gift` | Record a gift | `f/projects/assets/RecordGiftSheet.svelte` |  | borrow, sheets |
+| `commons.start-fund` | Start a fund | `f/projects/assets/StartFundSheet.svelte` |  | sheets |
+| `commons.payment` | Record a payment | `f/projects/assets/RecordPaymentSheet.svelte` |  | sheets |
+| `commons.donate` | Donate: how much | `c/assets/DonateSheet.svelte`, `f/projects/assets/FundDonate.svelte`, `f/projects/assets/DonateHost.svelte`, `c/assets/DonateExtras.svelte` |  | sheets |
+| `commons.donate-pay` | Donate: how to pay | `c/assets/DonatePay.svelte`, `c/assets/DonateSheet.svelte` |  | sheets |
+| `commons.donate-thanks` | Donate: thanks | `c/assets/DonateShare.svelte`, `c/assets/DonateSheet.svelte` |  | sheets |
+| `commons.how` | How sharing and funds work | `c/assets/CommonsHowSheet.svelte` |  | sheets |
+| `distribution.new-batch` | Produced for distribution | `f/projects/distribution/BatchSheet.svelte`, `f/projects/distribution/BatchTerms.svelte`, `f/projects/distribution/FollowPick.svelte` |  | distribution, sheets |
+| `distribution.batch-info` | One batch | `f/projects/distribution/BatchInfoSheet.svelte` |  | distribution, sheets |
+| `distribution.list` | A batch’s list and hand-out | `f/projects/distribution/ItemSheet.svelte`, `f/projects/distribution/ShareQueue.svelte`, `f/projects/distribution/ShareYou.svelte` |  | distribution, sheets |
+| `distribution.how-much` | How much did you take? | `f/projects/distribution/TakeDialog.svelte`, `f/projects/distribution/ItemSheet.svelte` |  | distribution, sheets |
+| `distribution.dispute` | Say it didn’t happen? | `f/projects/distribution/ItemSheet.svelte` |  | distribution, sheets |
+
+### Requests, threads and posts
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `request.details` | Help request page: Details | `f/projects/help/HelpRequestDetail.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.chat` | Help request page: Chat | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/ProjectChat.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.links` | Help request page: Links | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/LinksTab.svelte` | `f/projects/help/helpState.svelte.ts` | links |
+| `request.dock` | Help request page’s bottom bar | `f/projects/help/HelpRolesDock.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `thread.page` | Thread page | `f/projects/discussions/DiscussionPage.svelte`, `f/projects/discussions/ThreadOverview.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+| `post.page` | Post page | `f/projects/discussions/DiscussionPage.svelte`, `f/projects/discussions/PostHeader.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+| `thread.actions` | Thread and post buttons | `f/projects/discussions/DiscussionActions.svelte`, `f/projects/discussions/DiscussionTools.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+| `thread.comment` | A comment | `c/discussion/DiscussionComment.svelte`, `c/cards/CommentPills.svelte`, `c/discussion/CommentComposer.svelte` |  | threads |
+| `post.comment` | One comment of a post | `f/projects/discussions/PostCommentView.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `thread.sort-menu` | Sort comments | `f/projects/discussions/DiscussionTools.svelte`, `c/IconMenuButton.svelte` |  | threads |
+| `thread.edit` | Edit a thread | `f/projects/discussions/EditSpace.svelte` | `f/projects/discussions/discussionState.svelte.ts` | edits, sheets |
+| `post.edit` | Edit a post | `f/projects/discussions/EditSpace.svelte` | `f/projects/discussions/discussionState.svelte.ts` | edits, sheets |
+
+### Channels, communities and Platform
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `channel.page` | Channel page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte` | `f/projects/scopes/scopeState.svelte.ts` | scope-settings, discover |
+| `channel.community` | Community page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
+| `channel.platform` | Platform page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte`, `f/projects/scopes/PlatformSource.svelte` | `f/projects/scopes/scopeState.svelte.ts` | platform |
+| `channel.settings-decisions` | Channel or community settings: Decisions | `f/projects/scopes/ScopeSettingsSheet.svelte`, `f/projects/scopes/ScopeDecisionCard.svelte` |  | scope-settings, sheets |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `channel.members` | A list of people | `c/overlay/PeopleSheet.svelte` |  | follows, sheets |
+| `channel.invite` | Invite people to a private community | `f/projects/scopes/CommunityInvitePanel.svelte`, `c/IconPopoverMenu.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
+| `channel.join-with-invite` | Join with invite | `f/projects/scopes/CommunityInvitePanel.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
+| `channel.settings` | Channel or community settings | `f/projects/scopes/ScopeSettingsSheet.svelte`, `f/projects/scopes/ScopeSheetArt.svelte` |  | scope-settings, scope-pictures, sheets |
+| `channel.who-decides` | Remove someone from a community | `f/projects/scopes/ScopeWhoDecides.svelte` |  | closed-communities, sheets |
+| `channel.votes` | Votes in a channel or community | `f/projects/scopes/ScopeVoteSheet.svelte` |  | scope-pictures, sheets |
+| `moderators.board` | Moderators | `c/board/PlatformBoardPanel.svelte`, `c/board/BoardRow.svelte` | `f/projects/scopes/boardState.svelte.ts` | platform, sheets |
+| `moderators.ask` | Volunteer, withdraw or step down? | `c/board/BoardConfirmSheet.svelte` |  | platform, sheets |
+| `moderators.step-down` | Step down as moderator | `c/board/BoardConfirmSheet.svelte` |  | platform, sheets |
+| `moderators.how` | How moderators work | `c/board/BoardHowSheet.svelte` |  | sheets |
+| `moderators.platform-votes` | Voting on #platform | `c/board/NetworkVoteSheet.svelte` |  | sheets |
+
+### Map
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `map.panel` | Map | `f/map/MapPanel.svelte`, `f/map/MapHost.svelte`, `f/map/MapResults.svelte` | `f/map/panelState.svelte.ts` | map |
+| `map.page` | Map, on its own address | `f/map/MapHost.svelte`, `f/map/MapPanel.svelte` | `f/map/panelState.svelte.ts` | map |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `map.filters` | Map filters | `f/map/MapFilterCapsule.svelte` | `f/map/panelState.svelte.ts` | map, sheets |
+| `map.place` | Map: place and distance | `f/map/PlaceSheet.svelte`, `c/location/LocationPicker.svelte` | `f/map/panelState.svelte.ts` | map, place-search, sheets |
+| `map.link-filters` | Links on the map | `f/map/LinksFilters.svelte`, `f/map/MapFilterCapsule.svelte` | `f/map/linksState.svelte.ts` | map, sheets |
+| `map.pin` | A pin’s card | `f/map/MapPeek.svelte`, `f/map/MapTapped.svelte` | `f/map/panelState.svelte.ts` | map, sheets |
+| `map.same-place` | Several things in one place | `f/map/MapSpot.svelte`, `f/map/MapTapped.svelte` | `f/map/panelState.svelte.ts` | map, sheets |
+| `map.links-of` | A place’s links on the map | `f/map/LinksCard.svelte`, `f/map/LinksLayer.svelte` | `f/map/linksState.svelte.ts` | links, sheets |
+| `map.directions` | Directions | `f/map/DirectionsSheet.svelte` |  | map, sheets |
+
+### Messages and calls
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `messages.list` | Messages: Personal | `f/messages/MessagesPage.svelte` | `f/messages/inboxState.svelte.ts` | messages |
+| `messages.public` | Messages: Public | `f/messages/PublicChatList.svelte` | `f/messages/publicState.svelte.ts` | public-chats |
+| `messages.chat` | A chat | `f/messages/ConversationView.svelte`, `f/messages/ChatHeader.svelte`, `f/messages/DraftChatView.svelte`, `c/chat/ChatPanel.svelte` | `f/messages/inboxState.svelte.ts` | messages, chat |
+| `messages.public-chat` | A project’s chat, in Messages | `f/messages/PublicChatView.svelte`, `c/chat/ChatPanel.svelte` | `f/messages/publicState.svelte.ts` | public-chats |
+| `messages.new` | New message | `f/messages/NewMessagePage.svelte` |  | messages, sheets |
+| `messages.about` | About a chat | `f/messages/ChatAboutPage.svelte` |  | messages |
+| `messages.about-space` | About a project’s chat | `f/messages/ChatAboutPage.svelte` |  | public-chats |
+| `call.screen` | A call | `f/calls/CallHost.svelte`, `c/calls/CallControls.svelte` | `f/calls/callSession.svelte.ts` | calls |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `messages.new-group` | New group: who | `f/messages/NewMessagePage.svelte` |  | messages, group-options, sheets |
+| `messages.new-group-name` | New group: its name | `f/messages/NewGroupName.svelte` |  | messages, group-options, sheets |
+| `messages.chat-menu` | A chat’s menu | `c/messages/ChatMenu.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | messages, group-options, sheets |
+| `messages.leave-group` | Leave this group? | `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | group-options, sheets |
+| `messages.bubble-menu` | A message’s menu | `c/chat/BubbleMenu.svelte` |  | messages, message-reports |
+| `messages.group-info` | Edit group, group info | `c/messages/GroupInfoSheet.svelte` |  | group-options, sheets |
+| `messages.group-member-menu` | A group member’s ⋮ menu | `c/messages/GroupMemberRow.svelte` |  | group-options, sheets |
+| `messages.save-copy` | Save a copy of chats | `c/messages/SaveCopySheet.svelte` |  | save-copy, sheets |
+| `call.microphone` | Allow the microphone | `f/calls/MicPrimer.svelte` |  | sheets |
+
+### Calendar, notifications and invites
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `calendar.week` | My calendar: week | `f/calendar/CalendarPage.svelte`, `c/calendar/WeekStrip.svelte` | `f/calendar/calendarState.svelte.ts` | rail |
+| `calendar.month` | My calendar: month | `f/calendar/CalendarPage.svelte`, `c/calendar/MonthGrid.svelte` | `f/calendar/calendarState.svelte.ts` | rail |
+| `notifications.page` | Notifications | `f/notifications/NotificationsPage.svelte`, `c/cards/NotificationCard.svelte` | `stores/notifications.svelte.ts` | notifications |
+| `invites.page` | Invites | `f/invites/InvitesPage.svelte` |  | private-events, closed-communities |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `calendar.go-to-month` | Go to a month | `c/calendar/MonthPicker.svelte` |  | sheets |
+| `calendar.near-me` | What’s on near me | `c/calendar/NearSettingsSheet.svelte` |  | sheets |
+
+### People
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `profile.page` | A person’s profile | `f/people/ProfileView.svelte`, `c/people/ProfileHero.svelte`, `f/projects/feed/ProfileFeed.svelte` | `f/people/blockState.svelte.ts` | follows |
+| `profile.own` | Your own profile | `f/people/OwnProfile.svelte`, `f/people/ProfileView.svelte`, `f/people/FollowRequests.svelte` | `f/people/blockState.svelte.ts` | follows |
+| `profile.bot-review` | Bot review | `f/people/BotReviewCard.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
+| `profile.become-full` | Become a full member | `f/people/ProfileView.svelte` | `f/people/blockState.svelte.ts` |  |
+| `people.page` | People | `f/people/PeoplePage.svelte` |  | people-lag |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `profile.edit` | Edit profile | `f/people/EditProfileSheet.svelte` | `f/people/profileEdit.svelte.ts` | follows, sheets |
+| `profile.menu` | A profile’s ⋮ menu | `f/people/ProfileMenu.svelte` |  | bot-reviews |
+| `profile.trust` | Trust | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
+| `profile.mark-bot` | Mark as a possible bot? | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
+| `profile.block` | Block someone | `f/people/BlockSheet.svelte`, `f/people/ProfileBlockSheet.svelte` | `f/people/blockState.svelte.ts` | sheets |
+| `profile.filters` | Filter a profile | `f/projects/feed/ProfileFeed.svelte` | `f/projects/feed/profileFeedState.svelte.ts` | follows, sheets |
+
+### Network
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `network.page` | Network | `f/network/NetworkPage.svelte`, `c/network/NetworkOverview.svelte`, `f/network/PushRelays.svelte` |  |  |
+| `network.this-device` | Network: This device | `f/network/DeviceStorageCard.svelte`, `f/network/StartSwitch.svelte` |  |  |
+| `network.help` | Network: Help | `f/network/HelpTab.svelte`, `c/network/HelpCard.svelte`, `f/network/AdvancedServers.svelte` |  |  |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `network.meeting-point` | Be a meeting point | `f/network/MeetingPointSheet.svelte` |  | sheets |
+| `network.meeting-point-address` | Be a meeting point: address | `f/network/MeetingPointSheet.svelte` |  | sheets |
+| `network.meeting-point-test` | Be a meeting point: test | `f/network/MeetingPointSheet.svelte` |  | sheets |
+| `network.wake-phones` | Wake people’s phones | `f/network/WakePhonesSheet.svelte` |  | sheets |
+
+### Settings
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `settings.page` | Settings: Profile | `f/settings/SettingsPage.svelte`, `f/settings/ProfileSettings.svelte` |  | accounts |
+| `settings.my-qr` | My QR code | `f/settings/qr/QrPanel.svelte`, `f/settings/qr/MyCode.svelte` |  | sheets |
+| `settings.scan` | Scan a QR code | `f/settings/qr/QrScan.svelte`, `f/settings/qr/QrPanel.svelte` |  | sheets |
+| `settings.appearance` | Settings: Appearance | `f/settings/AppearanceSettings.svelte` |  | accounts |
+| `settings.regional` | Settings: Regional | `f/settings/RegionalSettings.svelte` |  | regional |
+| `settings.notifications` | Settings: Notifications | `f/settings/NotificationSettings.svelte`, `f/settings/PushSettings.svelte` |  | notifications |
+| `settings.devices` | Settings: Devices | `f/settings/DeviceSettings.svelte` |  | devices |
+| `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows |
+| `settings.blocked` | Settings: Blocked people | `f/settings/BlockedSettings.svelte` |  |  |
+| `settings.account` | Settings: Account | `f/settings/AccountSettings.svelte` |  | accounts |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `settings.username` | Username | `f/settings/ProfileSettings.svelte` |  | accounts, sheets |
+| `settings.home-area` | Home area | `f/settings/ProfileSettings.svelte` |  | regional, sheets |
+| `settings.about-you` | About you | `f/settings/ProfileSettings.svelte` |  | sheets |
+| `settings.choice` | A setting with choices | `c/settings/SettingChoice.svelte` |  | sheets |
+| `settings.language` | Language | `c/language/LanguagePicker.svelte` |  | sheets |
+| `settings.timezone` | Display timezone | `f/settings/TimezoneSetting.svelte` |  | sheets |
+| `settings.region-place` | Default place | `f/settings/RegionalSettings.svelte`, `c/settings/SettingPanel.svelte` |  | regional, sheets |
+| `settings.region-distance` | Default distance | `f/settings/RegionalSettings.svelte` |  | regional, sheets |
+| `settings.remove-device` | Remove a device | `f/settings/RemoveDevice.svelte` |  | devices, sheets |
+| `settings.key` | Your key | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
+| `settings.passkey` | Passkey | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
+| `settings.sign-out` | Sign out | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
+| `settings.delete-account` | Delete account | `f/settings/AccountSettings.svelte`, `c/account/LeaveSummary.svelte` |  | retire, sheets |
+
+### About and feedback
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `about.page` | About: Why | `f/about/AboutPage.svelte`, `f/about/GetTheApp.svelte` | `f/about/aboutContent.ts` |  |
+| `about.how` | About: How it works | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `about.decisions` | About: Decisions | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `about.network` | About: The network | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `feedback.list` | Feedback | `f/feedback/FeedbackPage.svelte` | `f/feedback/feedbackState.svelte.ts` |  |
+| `feedback.item` | One piece of feedback | `f/feedback/FeedbackItemPage.svelte` | `f/feedback/feedbackItemState.svelte.ts` |  |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `feedback.new` | Add feedback | `c/feedback/FeedbackComposeSheet.svelte` |  | sheets |
+
+### Shared frames
+
+- `c/overlay/OverlaySheet.svelte`: the frame of every sheet
+- `c/overlay/StepButtons.svelte`: the Back and Next buttons of every form
+- `c/create/CreateSheet.svelte`: the frame of every form behind the + button
+- `c/overlay/EditSheet.svelte`: the frame of Propose an edit
+- `c/plans/PlanWizardShell.svelte`: the frame of New activity and the software forms
+- `c/settings/SettingPanel.svelte`: the frame of the small sheets in Settings
+- `c/governance/VoteChoiceBar.svelte`: the No and Yes of every vote
+- `c/IconMenuButton.svelte`: the button and frame of Sort comments
+- `c/IconPopoverMenu.svelte`: the button and frame of the invite popups
+
+<!-- MAP:END -->
 
 <!-- INVENTORY:START (generated by scripts/ux-map.py; do not edit by hand) -->
 

@@ -2,7 +2,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const SHEET =
+export const SHEET =
   /<(OverlaySheet|CreateSheet|EditSheet|PlanWizardShell|ConfirmDialog|TakeDialog|StepButtons|dialog|footer)\b|class="[^"]*sheet-actions|role="(alert)?dialog"/;
 
 /** What the pictures show through another one, or can't show; and why. */

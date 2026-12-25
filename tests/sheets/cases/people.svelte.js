@@ -21,6 +21,7 @@ const menus = {
   menu: null, publicChats: { chats: [] }, onClose: nothing, onInfo: nothing, onGone: nothing, onError: nothing,
   inbox: { me: 'maria', all: [{ id: 'g1', kind: 'group', members: ['maria', 'sam'], manager: 'maria', pinned: false, muted: false }], leave: async () => {}, setPrefs: async () => {} },
 };
+const review = { status: 'open', isAppeal: false, botVotes: 3, realVotes: 6, votesRequired: 12, closesAt: s.micros(4e8), myVote: null, reReviewFrom: null, markers: ['sam'], myCooldownUntil: null };
 const at = { list: 'personal', id: 'g1', x: 20, y: 60, header: false };
 const sections = [{ title: 'Members', emptyCopy: '', people: ['sam', 'leila'].map(s.person), action: () => ({ label: 'Remove', danger: true, run: nothing }) }];
 const signedIn = () => {
@@ -47,6 +48,10 @@ export default [
     states: { who: { props: trust({ open: true }) }, 'asks: mark as bot': { props: trust({ confirming: true }) } },
   },
   {
+    id: 'bot-review', name: 'Bot review', of: 'features/people/BotReviewCard.svelte', load: () => import('#lib/features/people/BotReviewCard.svelte'), popup: false, wrap: ['page'],
+    states: { open: { props: { review, own: false, canVote: true, pending: false, onVote: nothing, onReReview: nothing } } },
+  },
+  {
     id: 'people', name: 'A list of people', of: 'components/overlay/PeopleSheet.svelte', load: () => import('#lib/components/overlay/PeopleSheet.svelte'),
     states: { list: { props: { open: true, title: 'Members', sections, onClose: nothing }, ends: true } },
   },
@@ -56,6 +61,7 @@ export default [
       manager: { props: group() },
       renamed: { props: group(), act: () => type('.group-name-field input', 'Thursday crew') },
       member: { props: group({ manager: 'sam', managers: ['sam'] }), ends: true },
+      'member menu': { props: group(), ends: true, act: () => click('[aria-haspopup=menu]', 0) },
       leaving: { props: group(), act: () => click('.group-leave') },
       'asks: unsaved': { props: group(), act: async () => (await type('.group-name-field input', 'Thursday crew'), await click('.group-x')) },
     },
