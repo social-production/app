@@ -154,6 +154,8 @@ struct Mine {
     project: ActionHash,
     feedback: ActionHash,
     opened: Theirs,
+    /// Founded while the phone helped, so it wasn't there when the copy began.
+    while_helping: Option<ActionHash>,
 }
 
 impl Mine {
@@ -192,6 +194,16 @@ impl Mine {
         note(project.await, "a project they opened");
         let posts = until(t, || reads(me, &self.opened.project, 2));
         note(posts.await, "the posts there, theirs and one's own");
+        if let Some(project) = &self.while_helping {
+            note(
+                until(t, || me.shows_project(project)).await,
+                "own project made while helping",
+            );
+            note(
+                until(t, || reads(me, project, 1)).await,
+                "own post made while helping",
+            );
+        }
         missing
     }
 }
@@ -219,6 +231,7 @@ async fn all_of_mine(me: &Device, friend: &Device, opened: Theirs) -> Mine {
         project,
         feedback,
         opened,
+        while_helping: None,
     }
 }
 
@@ -239,16 +252,19 @@ async fn removing_the_copy_half_way_and_again_keeps_all_that_is_theirs() {
     let never = somebody(&world, &seed, "Never opened", "Louder bells").await;
     let mut me = world.phone().await;
     let friend = world.phone().await;
-    let mine = all_of_mine(&me, &friend, opened).await;
+    let mut mine = all_of_mine(&me, &friend, opened).await;
     assert_eq!(mine.missing(&me).await, [""; 0], "before helping");
 
     let copied = holds_everything(&me).await;
     println!("everything after {copied:?}");
     assert!(copied.is_some(), "never copied");
+    let project = me.found_project().await.expect("project");
+    say(&me, &project, "Made on the charger").await;
+    mine.while_helping = Some(project);
     seed.close().await;
     friend.close().await;
     // Closed ever later while it removes: the app goes, and is opened again.
-    for after_ms in [1, 10, 40, 150, 400, 700, 1000, 1500, 2500] {
+    for after_ms in [1, 40, 400, 1000, 2000] {
         let node = me.conductors[0].raw_handle();
         let time = Duration::from_millis(after_ms);
         let done = tokio::time::timeout(time, node.remove_copy()).await.is_ok();

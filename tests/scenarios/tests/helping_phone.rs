@@ -164,6 +164,10 @@ async fn removing_the_copy_takes_nothing_of_the_persons_own() {
     // Nobody else is there: what this phone shows now is what it kept.
     seed.close().await;
     friend.close().await;
+    // Opened again: a phone that keeps only its own things asks others who have just gone, also
+    // for its own project, and waits a minute or more for each answer. Helping doesn't change that.
+    phone.switch_off().await;
+    phone.switch_on().await;
     for (who, what) in [
         (&phone.person, "their own profile"),
         (&before, "opened before"),
