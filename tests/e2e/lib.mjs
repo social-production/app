@@ -244,6 +244,10 @@ export async function continueSteps(page, n = 1, tag = null) {
  * that already has its type goes straight to the wizard. */
 export async function addPlan(page, kind = 'Production plan') {
   await page.getByRole('button', { name: 'Add plan' }).click();
+  // Only a typed project has distribution plans. A page still showing its older copy may ask the
+  // kind for a moment, and must go on to the plan by itself.
+  if (kind === 'Distribution plan')
+    return page.getByRole('dialog', { name: /distribution plan/i }).waitFor({ timeout: 30_000 });
   const choice = page.locator('.plan-kind-choice');
   await choice.or(page.getByRole('dialog')).first().waitFor({ timeout: 30_000 });
   if (!(await choice.isVisible())) return;
