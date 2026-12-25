@@ -29,7 +29,13 @@ class Failed(Exception):
 
 def to_the_form(phone):
     """From the first page to the empty name field."""
-    phone.find("Sign up", seconds=PAGE, scroll=False)
+    try:
+        phone.find("Sign up", seconds=PAGE // 2, scroll=False)
+    except NotReached:
+        if phone.frozen_by_translation():
+            print("::warning::The app froze at its start, waiting for Android's `ip`. Started again.")
+            phone.start_again()
+        phone.find("Sign up", seconds=PAGE, scroll=False)
     phone.log("the first page is there")
     for _ in range(4):
         if phone.fields() and any(n.said == "Next" for n in phone.look()):
@@ -39,12 +45,18 @@ def to_the_form(phone):
     raise NotReached("tapped “Sign up” four times and the name field never showed")
 
 
+def numbered(said):
+    """The numbered words in this text. "These 24 words are your account" isn't one of them: "words"
+    is in no recovery phrase, and as word 24 it made one run in eight fail."""
+    found = re.findall(r"\b(\d{1,2})[.)]?\s+([a-z]{3,8})\b", said)
+    return {int(number): word for number, word in found if word != "words"}
+
+
 def read_words(phone):
     words = {}
     for _ in range(10):
         said = " ".join(n.said for n in phone.look() if n.said)
-        for number, word in re.findall(r"\b(\d{1,2})[.)]?\s+([a-z]{3,8})\b", said):
-            words[int(number)] = word
+        words.update(numbered(said))
         if all(n in words for n in range(1, 25)):
             break
         phone.swipe(400)
