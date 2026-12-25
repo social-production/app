@@ -29,7 +29,13 @@ class Failed(Exception):
 
 def to_the_form(phone):
     """From the first page to the empty name field."""
-    phone.find("Sign up", seconds=PAGE, scroll=False)
+    try:
+        phone.find("Sign up", seconds=PAGE // 2, scroll=False)
+    except NotReached:
+        if phone.frozen_by_translation():
+            print("::warning::The app froze at its start, waiting for Android's `ip`. Started again.")
+            phone.start_again()
+        phone.find("Sign up", seconds=PAGE, scroll=False)
     phone.log("the first page is there")
     for _ in range(4):
         if phone.fields() and any(n.said == "Next" for n in phone.look()):
