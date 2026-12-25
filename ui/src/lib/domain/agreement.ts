@@ -6,7 +6,7 @@ import { t } from '#lib/i18n/index.ts';
  * could be stretched to silence people. No moderator hides posts: reports are decided by the
  * members' votes (ADR 0071; owner, 2026-12-02). Raise `AGREEMENT_VERSION` when the wording changes.
  */
-export const AGREEMENT_VERSION = 2;
+export const AGREEMENT_VERSION = 3;
 
 export interface AgreementPoint {
   title: string;
@@ -40,6 +40,8 @@ export const AGREEMENT: AgreementPoint[] = [
   },
   {
     title: t('You can leave'),
-    body: t('Deactivate any time; your name stops showing and nobody can act as you.'),
+    body: t(
+      'Delete your account any time in Settings. Nobody can act as you after that; your public posts stay, under your old name.',
+    ),
   },
 ];

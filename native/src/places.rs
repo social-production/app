@@ -1,8 +1,8 @@
 //! Place lookups from this device (SEEDLESS step 5, ADR 0093): the gateway's
-//! `/locations/search`, `/reverse` and `/ip-hint` (ADR 0079), run here with the same code
+//! `/locations/search` and `/reverse` (ADR 0079), run here with the same code
 //! (`services/geo`), so the place picker works with no gateway. Nominatim sees this device's
-//! address and the desktop app's User-Agent; the limits (30 lookups a minute, 10 IP hints)
-//! keep it within Nominatim's one-a-second policy.
+//! address and the desktop app's User-Agent; the limits (30 lookups a minute, one a second)
+//! keep it within Nominatim's policy.
 
 use std::collections::HashMap;
 use std::sync::OnceLock;
@@ -55,7 +55,7 @@ fn invalid(code: &str) -> Refusal {
     }
 }
 
-/// `route` is `search`, `reverse` or `ip-hint`; `query` holds the gateway route's parameters.
+/// `route` is `search` or `reverse`; `query` holds the gateway route's parameters.
 #[tauri::command]
 pub async fn locations(route: String, query: HashMap<String, String>) -> Result<Items, Refusal> {
     let geo = geo()?;
@@ -79,7 +79,6 @@ pub async fn locations(route: String, query: HashMap<String, String>) -> Result<
             geo.check_limit(DEVICE)?;
             geo.reverse(lat, lon).await?
         }
-        "ip-hint" => vec![geo.own_ip_hint().await?],
         _ => return Err(invalid("unknown_location_route")),
     };
     Ok(Items { items })

@@ -32,7 +32,7 @@ await phraseSignIn(ann, one.phrase.split(" "));
 await ann.goto(BASE);
 await ann.getByRole("button", { name: "Create", exact: true }).click();
 await ann.getByRole("menuitem", { name: /Private event/ }).click();
-const next = () => ann.getByRole("button", { name: "Continue" }).click();
+const next = () => ann.getByRole("button", { name: "Next", exact: true }).click();
 await ann.getByLabel("Event title").fill(title);
 await ann.getByLabel("Description").fill("Lunch, then cake.");
 await next(); // → Audience

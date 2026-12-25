@@ -429,14 +429,6 @@
   padding-inline: 18px;
 }
 
-/* The result line and Review sit across the sheet above the dock, so "× Close" never covers
-   them (owner, 2026-11-18: History's plan sheet). */
-.overlay-root.overlay-root.plan-scope .overlay-footer > .plan-sheet-foot {
-  grid-column: 1 / -1;
-  grid-row: 1;
-  margin-bottom: 10px;
-}
-
 /* A software project's Repository votes under the moves, each opening its own sheet. */
 .overlay-root.phase-move-sheet .phase-extras {
   display: grid;

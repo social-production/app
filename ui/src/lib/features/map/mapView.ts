@@ -22,6 +22,7 @@ import { CARTO_FAILURE } from '#lib/maps/load.ts';
 import {
   DEFAULT_CAMERA_CENTER,
   LOCAL_ZOOM,
+  NO_PLACE,
   WORLD_ZOOM,
   type MapPanelState,
 } from './panelState.svelte.ts';
@@ -126,7 +127,8 @@ export class MapView {
       this.adapter?.clearRadiusCircle?.();
       return;
     }
-    this.adapter.setCenterMarker?.({ latitude: lat, longitude: lon });
+    const nowhere = this.s.place.providerPlaceId === NO_PLACE;
+    this.adapter.setCenterMarker?.(nowhere ? null : { latitude: lat, longitude: lon });
     const radius =
       this.currentRadiusKm ??
       this.adapter.getViewportRadiusKm?.() ??
@@ -152,7 +154,7 @@ export class MapView {
     const zoom = global ? WORLD_ZOOM : km <= 25 ? 12 : km <= 100 ? 10 : 8;
     const center = { latitude: lat, longitude: lon };
     adapter.setViewport({ center, zoom });
-    adapter.setCenterMarker?.(center);
+    adapter.setCenterMarker?.(this.s.place.providerPlaceId === NO_PLACE ? null : center);
     if (global) adapter.clearRadiusCircle?.();
     else {
       this.currentRadiusKm = km;

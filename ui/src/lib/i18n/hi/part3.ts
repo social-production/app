@@ -20,6 +20,7 @@ export const part3: Record<string, Entry> = {
     'आगे आएँ; सीट के लिए {n} लोगों के वोट और 66% हाँ चाहिए।',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     'कोई भी आगे आ सकता है। सीट के लिए {n} लोगों के वोट और 66% हाँ चाहिए।',
+  'Your vote didn’t go through.': 'आपका वोट दर्ज नहीं हुआ।',
   "Your vote didn't go through. Try again.": 'आपका वोट दर्ज नहीं हुआ। फिर से कोशिश करें।',
   'You withdrew. You can volunteer again any time.':
     'आपने नाम वापस ले लिया। कभी भी फिर से आगे आया जा सकता है।',

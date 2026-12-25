@@ -45,7 +45,6 @@
   let fromAnswers = $state(false);
   // Shown at once; the next load brings the network's view.
   let local = $state<Record<string, PlanRating | null>>({});
-  let localVote = $state<VoteChoice>();
 
   $effect(() => {
     if (!open) screen = null;
@@ -54,7 +53,7 @@
   const criteria = $derived(
     plan.criteria.map((c) => (c.id in local ? { ...c, mine: local[c.id] ?? null } : c)),
   );
-  const myVote = $derived(localVote ?? plan.tally.myVote);
+  const myVote = $derived(plan.tally.myVote);
   const voteOpen = $derived(plan.tally.status === 'Open');
   const chip = $derived(planChip(plan));
   const current = $derived(typeof screen === 'number' ? (criteria[screen] ?? null) : null);
@@ -76,8 +75,7 @@
   }
 
   function back(): void {
-    if (screen === 'answers') screen = total - 1;
-    else if (typeof screen === 'number') screen = screen > 0 ? screen - 1 : null;
+    if (typeof screen === 'number') screen = screen > 0 ? screen - 1 : null;
   }
 
   function begin(): void {
@@ -86,15 +84,10 @@
   }
 
   function vote(choice: VoteChoice): void {
-    localVote = choice;
     screen = null;
     onVote(choice);
   }
 </script>
-
-{#snippet backButton()}
-  <button class="vote-back" type="button" aria-label={t('Back')} onclick={back}>‹</button>
-{/snippet}
 
 <OverlaySheet
   {open}
@@ -158,11 +151,12 @@
   </div>
   {#snippet footer()}
     {#if typeof screen === 'number'}
-      <div class="sheet-actions">{@render backButton()}</div>
+      <div class="sheet-actions">
+        <button class="vote-back" type="button" onclick={back}>{t('Back')}</button>
+      </div>
     {:else if screen === 'answers'}
-      <VoteChoiceBar docked mine={myVote ?? null} disabled={!allRated} onChoose={vote}>
-        {#snippet lead()}{@render backButton()}{/snippet}
-      </VoteChoiceBar>
+      <!-- No and Yes alone: a tap on an answer is the way back to its question. -->
+      <VoteChoiceBar docked mine={myVote} disabled={!allRated} onChoose={vote} />
     {:else if myVote}
       <VoteChoiceBar docked mine={myVote} onChoose={() => undefined} />
     {:else if canVote && voteOpen && total === 0}

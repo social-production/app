@@ -63,10 +63,10 @@ async function historyCard(page, kind, state) {
 async function voteOn(page, section, title, button, decides = false) {
   const card = page.locator(section).first().locator('.link-card', { hasText: title });
   if ((await card.getAttribute('class'))?.includes('expanded') !== true) await card.locator('.toggle-button').click();
-  await card.locator('.vote-button:not([disabled])', { hasText: button }).first().click();
+  await card.getByRole('button', { name: button, exact: true, disabled: false }).first().click();
   const done = decides
     ? card.waitFor({ state: 'detached', timeout: 120_000 })
-    : card.locator('.vote-button.active', { hasText: button }).waitFor({ timeout: 120_000 });
+    : card.locator('.answer.mine', { hasText: `You voted ${button}` }).waitFor({ timeout: 120_000 });
   await done.catch(async (e) => {
     await page.screenshot({ path: `${shots}/links-vote-failed.png`, fullPage: true });
     log(await page.locator('.links-tab').innerText());
@@ -98,12 +98,12 @@ for (let i = 0; ; i++) {
   if (i >= 30) throw new Error('the other project never showed in search');
   await composer.getByLabel('Search by name').fill('');
 }
-await composer.getByRole('button', { name: 'Continue' }).click();
+await composer.getByRole('button', { name: 'Next', exact: true }).click();
 await composer.getByLabel('Why are these linked?').fill('The cafe borrows the shed tools.');
 await composer.getByRole('button', { name: 'Propose link' }).click();
 await composer.waitFor({ state: 'hidden', timeout: 120_000 });
 await ann.locator('.request-stack .link-card', { hasText: titles[1] }).waitFor({ timeout: 60_000 });
-await voteOn(ann, '.request-stack', titles[1], 'Approve');
+await voteOn(ann, '.request-stack', titles[1], 'Yes');
 await ann.screenshot({ path: `${shots}/links-pending-390.png` });
 log('founder one proposed the link and approved it for project A');
 
@@ -118,7 +118,7 @@ await linkRow().getByRole('button', { name: 'Assess', exact: true }).click();
 await bob.locator('.request-stack .link-card.expanded', { hasText: titles[0] }).waitFor({ timeout: 180_000 });
 assert.match(bob.url(), /tab=links&linkRequest=/);
 log('founder two opened the link vote from the rail');
-await voteOn(bob, '.request-stack', titles[0], 'Approve', true);
+await voteOn(bob, '.request-stack', titles[0], 'Yes', true);
 await linksUntil(bob, urlB, () => bob.locator('.network-stack .link-card', { hasText: titles[0] }), 'the active link');
 log('founder two approved it for project B: the link is active');
 
@@ -129,7 +129,7 @@ log("A's History lists the approved link decision");
 await ann.getByRole('tab', { name: 'Links' }).click();
 await ann.locator('.network-stack').first().locator('.link-card .toggle-button').click();
 await ann.getByRole('button', { name: 'End this link' }).click();
-await voteOn(ann, '.network-stack', titles[1], 'Remove link');
+await voteOn(ann, '.network-stack', titles[1], 'Yes');
 await linksUntil(bob, urlB, () => bob.locator('.network-stack .link-card .side-vote-line'), 'the sever vote in B');
 // Founder two votes on B's half from History (web's DecisionHistoryCard opens the vote sheet).
 await (await historyCard(bob, 'End the link with', 'open')).locator('.history-toggle').click();

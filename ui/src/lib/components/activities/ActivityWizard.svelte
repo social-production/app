@@ -130,7 +130,6 @@
   canGoBack={index > 0}
   canGoNext={!busy && ready}
   onClose={close}
-  onDismiss={onCancel}
   onBack={() => (index = Math.max(0, index - 1))}
   onNext={next}
 >

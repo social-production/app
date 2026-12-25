@@ -4,10 +4,11 @@
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import BackButton from '#lib/components/BackButton.svelte';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import StandingDot from '#lib/components/assets/StandingDot.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { purchasesBy } from '#lib/domain/assets.ts';
-  import { supportShare, type HoldingBody } from '#lib/domain/holding.ts';
+  import { markSide, supportShare, type HoldingBody } from '#lib/domain/holding.ts';
   import type { Place } from '#lib/domain/places.ts';
   import { explain } from '#lib/services/errors.ts';
   import {
@@ -134,22 +135,14 @@
           })}
         </p>
       {/if}
-      <div class="hb-vote big" role="group" aria-label={t('Your vote')}>
-        <button
-          type="button"
-          class:on={body.myMark === 'support'}
-          aria-pressed={body.myMark === 'support'}
-          disabled={busy}
-          onclick={() => void mark('support')}>{t('Support')}</button
-        >
-        <button
-          type="button"
-          class:on={body.myMark === 'oppose'}
-          aria-pressed={body.myMark === 'oppose'}
-          disabled={busy}
-          onclick={() => void mark('oppose')}>{t('Oppose')}</button
-        >
-      </div>
+      <AnswerPair
+        no={t('Oppose')}
+        yes={t('Support')}
+        mine={markSide(body.myMark)}
+        disabled={busy}
+        label={t('Your vote')}
+        onAnswer={(yes) => void mark(yes ? 'support' : 'oppose')}
+      />
     </div>
 
     {#if error}<p class="assets-error" role="alert">{error}</p>{/if}

@@ -1,0 +1,54 @@
+// Parts of pages that need a lot of voting before they show on a real network: the commons, a
+// project's code, what it produced, and a closed one.
+import '#lib/components/styles/detail.css';
+import '#lib/components/styles/ux/share.css';
+import { connection } from '#lib/stores/connection.svelte.ts';
+import { click, nothing } from '../tools.mjs';
+import * as s from '../sample.mjs';
+
+const signedIn = () => {
+  s.fillCommons(true);
+  connection.current = { status: 'connected', node: 'x', agent: 'maria' };
+};
+const tab = (n) => ({ before: signedIn, act: () => click('.nat-tabs [role=tab]', n) });
+const project = { id: 'm1', governance: 'collaborative', amMember: true, amOrganizer: false, networkSeed: 's1', members: ['maria', 'sam', 'leila'], updates: [1, 2], lineage: {}, charter: s.charter };
+const taken = { wrap: ['main-frame', 'project-detail', 'page', 'hero-card'], popup: false };
+const sw = {
+  names: s.names, activeId: null, open: nothing,
+  governance: {
+    repositoryUrl: 'https://github.com/example/courier-routes', mergers: [{ agent: 'leila', source: 'vote' }], candidates: ['sam'], capabilityRequests: [],
+    repositoryRequests: [], canPropose: true, platform: false,
+    pullRequests: [s.pull('approval'), { ...s.pull('awaiting-merge'), id: 'pr2', title: 'Group drops by street', pullRequestId: '#41' }],
+  },
+};
+const closing = s.proposal({ kind: { Phase: { to: 'phase-7', reason: 'We walked, and it was lovely. Same time next year.' } }, status: 'Passed', closedAt: s.micros(-9e7) });
+
+export default [
+  {
+    id: 'commons', name: 'The commons page', of: 'features/assets/AssetsPage.svelte', load: () => import('#lib/features/assets/AssetsPage.svelte'), popup: false, wrap: ['main-frame'],
+    states: { mine: tab(0), things: tab(1), funds: tab(2), groups: tab(3), holders: tab(4) },
+  },
+  {
+    id: 'holder', name: 'A holding body’s page', of: 'features/assets/HoldingBodyPage.svelte', load: () => import('#lib/features/assets/HoldingBodyPage.svelte'), popup: false, wrap: ['main-frame'],
+    states: { page: { before: signedIn, props: { id: 'b1' }, ends: true } },
+  },
+  {
+    id: 'commons-tab', name: 'A project’s Commons tab', of: 'features/projects/assets/AssetsTab.svelte', load: () => import('#lib/features/projects/assets/AssetsTab.svelte'), ...taken,
+    states: {
+      'a group that keeps things': { before: signedIn, props: { project, charter: { ...s.charter, subtype: 'asset-management' } } },
+      'any other project': { before: signedIn, props: { project: { ...project, id: 'p1' }, charter: s.charter } },
+    },
+  },
+  {
+    id: 'code', name: 'A software project’s code', of: 'features/projects/software/SoftwarePanel.svelte', load: () => import('#lib/features/projects/software/SoftwarePanel.svelte'), ...taken,
+    states: { open: { props: { sw } } },
+  },
+  {
+    id: 'produced', name: 'What a project produced', of: 'features/projects/distribution/StockCard.svelte', load: () => import('#lib/features/projects/distribution/StockCard.svelte'), ...taken,
+    states: { list: { before: signedIn, props: { here: { id: 'p1', seed: 's1', name: 'Community kitchen' }, register: nothing, onDropOff: nothing } } },
+  },
+  {
+    id: 'closed', name: 'A closed project', of: 'features/projects/phases/ClosedSummary.svelte', load: () => import('#lib/features/projects/phases/ClosedSummary.svelte'), ...taken,
+    states: { read: { props: { detail: { id: 'p1', project, proposals: [closing, s.proposal({ status: 'Passed' })], names: s.names }, onActivity: nothing } } },
+  },
+];

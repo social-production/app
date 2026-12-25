@@ -110,30 +110,3 @@
   stroke: currentColor;
   stroke-width: 1.8;
 }
-
-.shell .invites-ux .actions {
-  display: flex;
-  gap: 8px;
-}
-
-.shell .invites-ux .actions button {
-  height: 42px;
-  border: none;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.shell .invites-ux .actions .decline {
-  flex: 1;
-  background: var(--page-bg);
-  color: var(--text-main);
-  font-weight: 600;
-}
-
-.shell .invites-ux .actions .accept {
-  flex: 1.6;
-  background: var(--brand);
-  color: var(--on-brand);
-}

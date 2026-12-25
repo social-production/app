@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Map of Social Production</title>
+<meta name="claude:search" content="A visual map of an app: every screen, tab, popup, menu and form step with a phone picture, what it is for, how you get there and what it leads to. People search it by name, filter it by kind and by who can see it, and copy an id to point at a place. Also called a sitemap, screen inventory or UI catalogue.">
+<!-- Made by scripts/map.mjs. Do not edit by hand. -->
+<style>
+{{STYLE}}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+<h1>Map of Social Production</h1>
+<p class="lead">Every screen, tab, popup and form of the app: what it is for and how you get there. Names and content in the pictures are made up. To ask for a change, copy an id and say, for example, “change project.history”.</p>
+</header>
+<section aria-labelledby="overview-title">
+<h2 id="overview-title">How the parts connect</h2>
+<p class="lead">Tap a part to see where it leads and what leads to it.</p>
+<div class="overview"><div id="drawing"></div><div id="ways" class="ways" aria-live="polite"></div></div>
+</section>
+<section aria-labelledby="all-title">
+<h2 id="all-title">Every place, by area</h2>
+<p class="lead">{{TOTAL}} places: {{COUNTS}}. {{PICTURES}}</p>
+<div class="finder" id="finder">
+<label class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.500-4.500"/></svg><input id="search" type="search" placeholder="Find by name, id or word" aria-label="Find by name, id or word" autocomplete="off"></label>
+<button type="button" id="more-filters" class="chip" aria-expanded="false" aria-controls="filters">Filters</button>
+<div id="filters" class="filters" hidden>
+<div class="row" role="group" aria-label="What to show" id="kinds"></div>
+<label class="pick">Who can see it <select id="who"></select></label>
+<label class="pick">Where <select id="on"></select></label>
+<label class="pick">Area <select id="area"></select></label>
+<label class="switch"><input type="checkbox" id="files"><i aria-hidden="true"></i>Show files</label>
+</div>
+<p id="found" class="found" role="status"></p>
+</div>
+<div id="areas"></div>
+</section>
+</div>
+<dialog id="big" aria-labelledby="big-name"><div id="big-body"></div></dialog>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+{{SCRIPT}}
+</script>
+</body>
+</html>

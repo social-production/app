@@ -18,7 +18,7 @@ const page = await device({ viewport: { width: 390, height: 844 } });
 const sent = [];
 page.on('websocket', (ws) => ws.on('framesent', (f) => sent.push(Buffer.from(f.payload))));
 await signUp(page, `places${stamp}`);
-const next = () => page.getByRole('button', { name: 'Continue' }).click();
+const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
 
 await page.getByRole('button', { name: 'Create', exact: true }).click();
 await page.getByRole('menuitem', { name: /Proposal/ }).click();
@@ -30,7 +30,13 @@ await next(); // → Location
 await page.getByRole('radio', { name: 'In person' }).check();
 
 const field = page.getByRole('textbox', { name: 'Place' });
-await field.fill('Fitzroy Melbourne');
+// Typing looks nothing up; the magnifier does, once (ADR 0185).
+const lookups = [];
+page.on('request', (r) => r.url().includes('/locations/') && lookups.push(r.url()));
+await field.pressSequentially('Fitzroy Melbourne', { delay: 40 });
+await page.waitForTimeout(1500);
+assert.deepEqual(lookups, [], 'typing alone asks nobody');
+await page.locator('.location-picker').getByRole('button', { name: 'Search', exact: true }).click();
 const suggestion = page.locator('.location-picker .suggestions button').first();
 await suggestion.waitFor({ timeout: 30_000 });
 await page.screenshot({ path: `${out}/places-suggestions.png` });
@@ -40,13 +46,13 @@ assert.equal(await field.inputValue(), label.slice(0, 160).trim());
 log('picked', label);
 
 await next(); // → Overview
-await page.locator('.overview-row', { hasText: 'Location' }).getByText(label.slice(0, 40)).waitFor();
+await page.locator('.overview-row', { hasText: 'Place' }).getByText(label.slice(0, 40)).waitFor();
 await page.getByRole('button', { name: 'Publish proposal' }).click();
 await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
 
 const charter = sent.find((b) => b.includes(title) && b.includes('provider_id'));
 assert.ok(charter, 'the create call carries a place with its geocoder id');
-assert.ok(charter.includes('approximate'), 'the place is approximate, as web defaults');
+assert.ok(charter.includes('exact'), 'a public project keeps the exact spot');
 log('the project was saved with its place');
 
 // web's ProposeEditSheet: the picker opens on the saved place; picking another proposes it.
@@ -55,7 +61,9 @@ const sheet = page.locator('.edit-sheet');
 const editField = sheet.getByRole('textbox', { name: 'Place' });
 assert.equal(await editField.inputValue(), label.slice(0, 160).trim());
 const before = sent.length;
+assert.equal(lookups.length, 1, 'one search, one request');
 await editField.fill('Carlton Melbourne');
+await editField.press('Enter');
 const portaled = page.locator('.location-portal .suggestions button').first();
 await portaled.waitFor({ timeout: 30_000 });
 await page.screenshot({ path: `${out}/places-edit.png` });
