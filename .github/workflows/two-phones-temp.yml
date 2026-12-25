@@ -1,0 +1,59 @@
+name: two-phones-temp
+on:
+  push:
+    branches: [claude/two-phones-trial]
+jobs:
+  crate-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/cachix-action@v17
+        with:
+          name: holochain-ci
+      - run: |
+          curl -fsSL https://static.crates.io/crates/holochain_p2p/holochain_p2p-0.7.1.crate | tar xz -C "$RUNNER_TEMP"
+          cp "$RUNNER_TEMP/holochain_p2p-0.7.1/Cargo.lock" vendor/holochain_p2p/Cargo.lock
+          cd vendor/holochain_p2p
+          grep -q '^\[workspace\]' Cargo.toml || printf '\n[workspace]\n' >> Cargo.toml
+          nix develop ../.. --accept-flake-config --command cargo test --features test_utils
+  repeat:
+    name: on cores ${{ matrix.cpus }} (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        cpus: ["0-3", "0-1", "0"]
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/cachix-action@v17
+        with:
+          name: holochain-ci
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: scenarios
+          save-if: false
+      - run: nix develop --accept-flake-config --command bash scripts/build-happ.sh
+      - run: nix develop --accept-flake-config --command cargo test -p scenarios --test light_phones --no-run
+      - name: Twenty times
+        run: |
+          cat > loop.sh <<'L'
+          bin=$PWD/$(ls -t target/debug/deps/light_phones-* | grep -v '\.d$' | head -1); cd tests/scenarios; ok=0; bad=0
+          for i in $(seq 20); do
+            [ $SECONDS -gt 5000 ] && break
+            log=../../log-$i.txt
+            taskset -c "$1" $bin two_phones --nocapture > $log 2>&1 & p=$!
+            # Closing three conductors takes minutes and says nothing: stop once the chat is over.
+            while kill -0 $p 2>/dev/null; do grep -qE "reads it all after|panicked" $log && break; sleep 1; done
+            sleep 1; kill -9 $p 2>/dev/null; wait $p 2>/dev/null
+            if grep -q "reads it all after Some" $log; then ok=$((ok+1)); r=ok; else bad=$((bad+1)); r=FAILED; fi
+            echo "== $i: $r in 0 s: $(grep -hoE '(arrived after|reads it all after) .*' $log | tr '\n' ' ')"
+            [ $r = ok ] || grep -hE -A3 "panicked at|what he gets" $log | cut -c1-700
+          done
+          echo "RESULT $ok ok, $bad failed"
+          L
+          nix develop --accept-flake-config --command bash loop.sh "${{ matrix.cpus }}"
