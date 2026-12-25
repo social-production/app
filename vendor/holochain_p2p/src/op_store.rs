@@ -39,6 +39,8 @@ pub struct HolochainOpStoreFactory {
     pub getter: crate::GetDhtStore,
     /// The event handler.
     pub handler: Arc<std::sync::OnceLock<crate::spawn::WrapEvtSender>>,
+    /// Social Production patch (ADR 0183): what the node keeps of each network.
+    pub(crate) kept: crate::keeping::Kept,
 }
 
 impl std::fmt::Debug for HolochainOpStoreFactory {
@@ -63,13 +65,15 @@ impl kitsune2_api::OpStoreFactory for HolochainOpStoreFactory {
     ) -> BoxFut<'static, kitsune2_api::K2Result<kitsune2_api::DynOpStore>> {
         let getter = self.getter.clone();
         let handler = self.handler.clone();
+        let kept = self.kept.clone();
         Box::pin(async move {
             let dna_hash = DnaHash::from_k2_space(&space);
             let store = getter(dna_hash.clone())
                 .await
                 .map_err(|err| kitsune2_api::K2Error::other_src("failed to get dht store", err))?;
-            let op_store: kitsune2_api::DynOpStore =
-                Arc::new(HolochainOpStore::new(store, dna_hash, handler));
+            let mut op_store = HolochainOpStore::new(store, dna_hash, handler);
+            op_store.kept = Some(kept);
+            let op_store: kitsune2_api::DynOpStore = Arc::new(op_store);
             Ok(op_store)
         })
     }
@@ -80,6 +84,7 @@ pub struct HolochainOpStore {
     store: DhtStore,
     dna_hash: DnaHash,
     sender: Arc<std::sync::OnceLock<crate::spawn::WrapEvtSender>>,
+    kept: Option<crate::keeping::Kept>,
 }
 
 impl Debug for HolochainOpStore {
@@ -101,6 +106,7 @@ impl HolochainOpStore {
             store,
             dna_hash,
             sender,
+            kept: None,
         }
     }
 }
@@ -142,6 +148,14 @@ impl OpStore for HolochainOpStore {
                         &op_bytes.metadata,
                     );
                 dht_ops.push((op, require_validation_receipt));
+            }
+
+            // Social Production patch (ADR 0183): a phone that stopped helping stores nothing more
+            // for others, though what it asked for just before may still arrive. The ids go back, so
+            // it isn't asked for again.
+            let kept = self.kept.as_ref().map(|kept| kept.of(&self.dna_hash));
+            if kept == Some(crate::actor::Keep::OwnThings) {
+                return Ok(ids);
             }
 
             use crate::types::event::HcP2pHandler;
@@ -517,4 +531,28 @@ fn decode_signature(bytes: &[u8]) -> Result<holochain_zome_types::prelude::Signa
         .try_into()
         .map_err(|_| format!("signature length {} is not 64 bytes", bytes.len()))?;
     Ok(holochain_zome_types::prelude::Signature::from(arr))
+}
+
+#[cfg(all(test, feature = "test_utils"))]
+mod tests {
+    use super::*;
+    use crate::actor::Keep;
+
+    /// Nobody listens here, so whatever is passed on fails: only a refusal succeeds.
+    #[tokio::test]
+    async fn a_node_that_stopped_helping_stores_nothing_for_others() {
+        let dna_hash = DnaHash::from_raw_36(vec![0; 36]);
+        let id = holochain_state::data::Dht::new(Arc::new(dna_hash.clone()));
+        let store = DhtStore::new_test(id).await.unwrap();
+        let kept = crate::keeping::Kept::new(0);
+        let mut op_store = HolochainOpStore::new(store, dna_hash.clone(), Arc::default());
+        op_store.kept = Some(kept.clone());
+        assert!(op_store.process_incoming_ops(vec![]).await.is_ok());
+        for keep in [Keep::Everything, Keep::EverythingOnceCompared] {
+            kept.choose(dna_hash.clone(), keep);
+            assert!(op_store.process_incoming_ops(vec![]).await.is_err());
+        }
+        kept.choose(dna_hash, Keep::OwnThings);
+        assert!(op_store.process_incoming_ops(vec![]).await.is_ok());
+    }
 }

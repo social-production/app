@@ -2270,6 +2270,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "door"
+version = "0.0.1"
+dependencies = [
+ "jni 0.21.1",
+ "ndk-context",
+]
+
+[[package]]
 name = "dotenvy"
 version = "0.15.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3689,6 +3697,7 @@ dependencies = [
  "serde_json",
  "shrinkwraprs",
  "sodoken",
+ "sqlx",
  "strum 0.27.2",
  "subtle-encoding",
  "task-motel",
@@ -6089,6 +6098,7 @@ dependencies = [
  "account",
  "anyhow",
  "archive",
+ "door",
  "futures",
  "geo",
  "holo_hash",
@@ -6105,6 +6115,7 @@ dependencies = [
  "serde_urlencoded",
  "sha2 0.10.9",
  "sodoken",
+ "sp_charging",
  "sp_core",
  "sqlx",
  "tauri",
@@ -6137,8 +6148,6 @@ dependencies = [
 [[package]]
 name = "ndk-context"
 version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b"
 
 [[package]]
 name = "ndk-sys"
@@ -9371,6 +9380,13 @@ dependencies = [
 [[package]]
 name = "sp_call"
 version = "0.0.1"
+
+[[package]]
+name = "sp_charging"
+version = "0.0.1"
+dependencies = [
+ "serde",
+]
 
 [[package]]
 name = "sp_core"

@@ -92,6 +92,7 @@ use holochain_conductor_api::{
 use holochain_keystore::lair_keystore::spawn_lair_keystore;
 use holochain_keystore::lair_keystore::spawn_lair_keystore_in_proc;
 use holochain_keystore::MetaLairClient;
+use holochain_p2p::actor::Keep;
 use holochain_p2p::HolochainP2pDnaT;
 use holochain_state::host_fn_workspace::SourceChainWorkspace;
 use holochain_state::prelude::*;
@@ -2537,8 +2538,14 @@ mod app_status_impls {
                 for (_, clone) in app.clone_cells() {
                     if cells.contains(&clone) {
                         self.holochain_p2p
-                            .keep_everything(clone.dna_hash().clone(), true)
+                            .keep(clone.dna_hash().clone(), Keep::Everything)
                             .await?;
+                    }
+                }
+                // A copy for others from an earlier time (ADR 0183).
+                for (_, cell) in app.provisioned_cells() {
+                    if cells.contains(&cell) {
+                        self.recall_copy(cell.dna_hash()).await?;
                     }
                 }
             }

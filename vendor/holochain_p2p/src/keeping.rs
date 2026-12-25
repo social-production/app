@@ -5,16 +5,50 @@
 //! things, there is nobody to compare with. It never said so, and the phones found nobody to ask
 //! or to tell.
 
+use crate::actor::Keep;
+use holo_hash::DnaHash;
 use kitsune2_api::*;
-use std::sync::Weak;
+use std::collections::HashMap;
+use std::sync::{Arc, Mutex, Weak};
 use std::time::Duration;
 
 /// How often to look, and how long the usual way gets first.
 const LOOK_EVERY: Duration = Duration::from_secs(5);
 const USUAL_WAY: Duration = Duration::from_secs(20);
 
+/// What this node keeps of each network.
+#[derive(Clone, Debug)]
+pub(crate) struct Kept {
+    /// `target_arc_factor`: whether it keeps everything unless told otherwise.
+    usually_all: bool,
+    chosen: Arc<Mutex<HashMap<DnaHash, Keep>>>,
+}
+
+impl Kept {
+    pub(crate) fn new(target_arc_factor: u32) -> Self {
+        Self {
+            usually_all: target_arc_factor > 0,
+            chosen: Arc::default(),
+        }
+    }
+
+    pub(crate) fn of(&self, dna_hash: &DnaHash) -> Keep {
+        let chosen = self.chosen.lock().expect("poisoned");
+        match chosen.get(dna_hash) {
+            Some(keep) => *keep,
+            None if self.usually_all => Keep::Everything,
+            None => Keep::OwnThings,
+        }
+    }
+
+    pub(crate) fn choose(&self, dna_hash: DnaHash, keep: Keep) {
+        self.chosen.lock().expect("poisoned").insert(dna_hash, keep);
+    }
+}
+
 /// Keep everything from now on, or stop saying so.
-pub(crate) fn set(agent: &DynLocalAgent, keep: bool) {
+pub(crate) fn set(agent: &DynLocalAgent, keep: Keep) {
+    let keep = keep != Keep::OwnThings;
     let target = if keep { DhtArc::FULL } else { DhtArc::Empty };
     if agent.get_tgt_storage_arc() == target {
         return;
@@ -29,8 +63,13 @@ pub(crate) fn set(agent: &DynLocalAgent, keep: bool) {
 /// Say that `agent` keeps everything once peers are online and none of them does. With nobody
 /// online it says nothing, so a computer that starts without a network doesn't take its old copy
 /// for all there is.
-pub(crate) async fn serve_when_nobody_does(space: Weak<dyn Space>, agent: DynLocalAgent) {
-    let started = tokio::time::Instant::now();
+pub(crate) async fn serve_when_nobody_does(
+    space: Weak<dyn Space>,
+    agent: DynLocalAgent,
+    kept: Kept,
+    dna_hash: DnaHash,
+) {
+    let mut since = Some(tokio::time::Instant::now());
     loop {
         tokio::time::sleep(LOOK_EVERY).await;
         let Some(space) = space.upgrade() else {
@@ -40,9 +79,18 @@ pub(crate) async fn serve_when_nobody_does(space: Weak<dyn Space>, agent: DynLoc
         if !here.is_ok_and(|all| all.iter().any(|a| a.agent() == agent.agent())) {
             return;
         }
-        let waiting = agent.get_tgt_storage_arc() == DhtArc::FULL
+        let waiting = kept.of(&dna_hash) == Keep::Everything
+            && agent.get_tgt_storage_arc() == DhtArc::FULL
             && agent.get_cur_storage_arc() == DhtArc::Empty;
-        if !waiting || started.elapsed() < USUAL_WAY {
+        if !waiting {
+            since = None;
+            continue;
+        }
+        if since
+            .get_or_insert_with(tokio::time::Instant::now)
+            .elapsed()
+            < USUAL_WAY
+        {
             continue;
         }
         if matches!(only_light_peers(&space).await, Ok(true)) {

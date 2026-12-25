@@ -139,6 +139,9 @@ pub trait CellConductorReadHandleT: Send + Sync {
     /// Get a [`EntryDef`] from the [`EntryDefBufferKey`]
     fn get_entry_def(&self, key: &EntryDefBufferKey) -> Option<EntryDef>;
 
+    /// Social Production patch (ADR 0183): the person's app read these actions and entries.
+    fn opened(&self, hashes: Vec<Vec<u8>>);
+
     /// Try to put the nonce from a calling agent in the db. Fails with a stale result if a newer nonce exists.
     async fn witness_nonce_from_calling_agent(
         &self,
@@ -234,6 +237,11 @@ impl CellConductorReadHandleT for CellConductorApi {
 
     fn get_entry_def(&self, key: &EntryDefBufferKey) -> Option<EntryDef> {
         CellConductorApiT::get_entry_def(self, key)
+    }
+
+    fn opened(&self, hashes: Vec<Vec<u8>>) {
+        let copies = &self.conductor_handle.spaces.copies;
+        copies.opened(self.cell_id.dna_hash(), hashes);
     }
 
     async fn witness_nonce_from_calling_agent(

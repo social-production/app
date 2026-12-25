@@ -1,4 +1,5 @@
 use crate::core::ribosome::host_fn::cascade_from_call_context;
+use crate::core::ribosome::host_fn::opened::Opened;
 use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostContext;
 use crate::core::ribosome::RibosomeError;
@@ -89,7 +90,12 @@ pub fn must_get_valid_record(
                         record,
                         validation_status: ValidationStatus::Valid,
                         ..
-                    }) => Ok(record),
+                    }) => {
+                        let mut opened = Opened::default();
+                        opened.record(&record);
+                        opened.tell(&call_context);
+                        Ok(record)
+                    }
                     _ => match call_context.host_context {
                         HostContext::EntryDefs(_)
                         | HostContext::GenesisSelfCheckV1(_)

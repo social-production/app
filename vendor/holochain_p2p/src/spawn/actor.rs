@@ -1,6 +1,6 @@
 #![allow(clippy::too_many_arguments)]
 
-use crate::actor::{GetLinksRequestOptions, NetworkRequestOptions};
+use crate::actor::{GetLinksRequestOptions, Keep, NetworkRequestOptions};
 use crate::metrics::{
     p2p_handle_incoming_request_duration_metric, p2p_handle_incoming_request_ignored_metric,
     p2p_outgoing_request_duration_metric, p2p_recv_remote_signal_direct_metric,
@@ -282,9 +282,8 @@ impl Pending {
 
 pub(crate) struct HolochainP2pActor {
     this: Weak<Self>,
-    target_arc_factor: u32,
-    /// Social Production patch (ADR 0182): networks that don't follow `target_arc_factor`.
-    keep: Mutex<HashMap<DnaHash, bool>>,
+    /// Social Production patch (ADR 0182): what it keeps of each network.
+    kept: crate::keeping::Kept,
     /// Social Production patch (ADR 0182): when each peer last did or didn't answer a ping before
     /// publishing, so a round with many things to tell asks once.
     answered: Mutex<HashMap<(DnaHash, Url), (std::time::Instant, bool)>>,
@@ -612,9 +611,11 @@ impl HolochainP2pActor {
         builder.peer_meta_store = Arc::new(HolochainPeerMetaStoreFactory {
             getter: config.get_db_peer_meta.clone(),
         });
+        let kept = crate::keeping::Kept::new(config.target_arc_factor);
         builder.op_store = Arc::new(HolochainOpStoreFactory {
             getter: config.get_dht_store.clone(),
             handler: evt_sender.clone(),
+            kept: kept.clone(),
         });
         let preflight = Arc::new(Mutex::new(
             crate::wire::WirePreflightMessage {
@@ -700,8 +701,7 @@ impl HolochainP2pActor {
 
         Ok(Arc::new_cyclic(|this| Self {
             this: this.clone(),
-            target_arc_factor: config.target_arc_factor,
-            keep: Mutex::default(),
+            kept,
             answered: Mutex::default(),
             compat: config.compat,
             preflight,
@@ -882,12 +882,6 @@ impl HolochainP2pActor {
             }
         }
         message.encode().ok()
-    }
-
-    /// Social Production patch (ADR 0182): whether this node keeps everything in a network.
-    fn keeps_everything(&self, dna_hash: &DnaHash) -> bool {
-        let chosen = self.keep.lock().expect("poisoned").get(dna_hash).copied();
-        chosen.unwrap_or(self.target_arc_factor > 0)
     }
 
     /// The peers this node has an open connection to.
@@ -1872,7 +1866,7 @@ impl actor::HcP2p for HolochainP2pActor {
 
             // Social Production patch (ADR 0182): what to keep is chosen for each network, and can
             // change while it is open, so the factor is 1 and the target is all or nothing.
-            let keep = self.keeps_everything(&dna_hash);
+            let keep = self.kept.of(&dna_hash) != Keep::OwnThings;
             let local_agent: DynLocalAgent = Arc::new(HolochainP2pLocalAgent::new(
                 agent_pub_key,
                 if keep { DhtArc::FULL } else { DhtArc::Empty },
@@ -1884,15 +1878,17 @@ impl actor::HcP2p for HolochainP2pActor {
             tokio::spawn(crate::keeping::serve_when_nobody_does(
                 Arc::downgrade(&space),
                 local_agent,
+                self.kept.clone(),
+                dna_hash,
             ));
             Ok(())
         })
     }
 
-    fn keep_everything(&self, dna_hash: DnaHash, keep: bool) -> BoxFut<'_, HolochainP2pResult<()>> {
+    fn keep(&self, dna_hash: DnaHash, keep: Keep) -> BoxFut<'_, HolochainP2pResult<()>> {
         Box::pin(async move {
             let space_id = dna_hash.to_k2_space();
-            self.keep.lock().expect("poisoned").insert(dna_hash, keep);
+            self.kept.choose(dna_hash, keep);
             let Some(space) = self.kitsune.space_if_exists(space_id).await else {
                 return Ok(());
             };

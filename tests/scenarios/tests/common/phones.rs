@@ -223,6 +223,18 @@ impl Device {
         self.try_call(&self.commons, "project", "join", input).await
     }
 
+    /// Whether this device can show the public project `space`.
+    pub async fn shows_project(&self, space: &ActionHash) -> Result<bool, String> {
+        let input = Scoped {
+            space: space.clone(),
+            input: (),
+        };
+        let found: Option<serde::de::IgnoredAny> = self
+            .try_call(&self.commons, "project", "get_project", input)
+            .await?;
+        Ok(found.is_some())
+    }
+
     /// Someone's profile, as this device sees it.
     pub async fn sees_profile(&self, person: &AgentPubKey) -> Result<bool, String> {
         let found: Option<serde::de::IgnoredAny> = self

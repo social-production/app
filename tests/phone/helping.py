@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Help the network while charging (ADR 0183) on the running emulator, signed up (after signup.py):
+turn it on, take the charger and the Wi-Fi away, with the app open and without it, open the app on
+top of a job, and remove the copy. The charger is Android's own pretend one; the Wi-Fi and the
+network are real.   python3 tests/phone/helping.py <out>"""
+import re
+import sys
+import time
+
+from screen import adb, find, picture, screen, tap
+
+APP = "org.socialproduction.app"
+JOB = "1830"
+started = time.time()
+problems = []
+
+
+def sh(*args):
+    return adb("shell", *args).decode("utf8", "replace").strip()
+
+
+def said():
+    """What the helping wrote down since the last `forget`, oldest first."""
+    lines = adb("logcat", "-d", "-v", "brief", "-s", "SpHelp:I").decode("utf8", "replace")
+    return [line.split("): ", 1)[1].strip() for line in lines.splitlines() if "): " in line]
+
+
+def forget():
+    adb("logcat", "-c")
+
+
+def until(what, ready, seconds, fatal=True):
+    """Wait for `ready`, say how long it took, and note it when it never comes."""
+    begun = time.time()
+    while time.time() - begun < seconds:
+        if ready():
+            print(f"[{time.time() - started:4.0f}s] {what}: after {time.time() - begun:.0f} s")
+            return True
+        time.sleep(1)
+    print(f"::{'error' if fatal else 'warning'}::{what}: not within {seconds} s. It said {said()}")
+    if fatal:
+        problems.append(what)
+        picture(f"never-{len(problems)}")
+    return False
+
+
+def pid():
+    return sh("pidof", APP)
+
+
+def helping():
+    return any(line.startswith("helping") for line in said())
+
+
+def plug(on):
+    if on:
+        sh("dumpsys", "battery", "set", "ac", "1")
+        sh("dumpsys", "battery", "set", "status", "2")
+    else:
+        sh("dumpsys", "battery", "unplug")
+
+
+def window():
+    """Whether the app has a window open."""
+    return APP in sh("dumpsys", "activity", "activities")
+
+
+def open_page():
+    sh("am", "start", "-n", f"{APP}/.MainActivity", "--es", "sp_link", "/network")
+    tap(find("This device", scroll=False, seconds=90))
+    find("What this phone keeps", scroll=False)
+
+
+def switch():
+    """The switch beside its name."""
+    find("Help the network while charging", scroll=False)
+    return next(n for n in screen() if "Switch" in n[1] or "ToggleButton" in n[1])
+
+
+def memory():
+    total = re.search(r"TOTAL PSS:\s+(\d+)", sh("dumpsys", "meminfo", APP))
+    return f"{int(total.group(1)) // 1024} MB" if total else "unknown"
+
+
+def with_the_app_open():
+    plug(False)
+    sh("svc", "data", "disable")
+    open_page()
+    picture("5-off")
+    forget()
+    tap(switch())
+    time.sleep(2)
+    picture("6-waiting")
+    time.sleep(10)
+    if said():
+        problems.append("it started without a charger")
+    plug(True)
+    if not until("on the charger, Android starts it", helping, 180):
+        print(sh("dumpsys", "jobscheduler", APP)[:6000])
+        return
+    until("it has all of it", lambda: "helping, all of it" in said(), 420, fatal=False)
+    time.sleep(6)
+    picture("7-helping")
+    print("the page:", [n[0] for n in screen() if n[0]])
+    forget()
+    plug(False)
+    until("unplugged, it stops", lambda: "stopped" in said(), 30)
+    time.sleep(4)
+    picture("8-unplugged")
+
+
+def without_the_app():
+    before = pid()
+    sh("input", "keyevent", "HOME")
+    time.sleep(3)
+    sh("am", "kill", APP)
+    until("the app is gone", lambda: pid() != before, 60)
+    forget()
+    plug(True)
+    if not until("without the app, Android starts it", helping, 240):
+        print(sh("dumpsys", "jobscheduler", APP)[:6000])
+        return
+    print("a window meanwhile:", window(), "- memory:", memory())
+    until("it has all of it", lambda: "helping, all of it" in said(), 420, fatal=False)
+    forget()
+    sh("svc", "wifi", "disable")
+    until("without Wi-Fi, it stops", lambda: "stopped" in said(), 30)
+    until("and its process goes", lambda: not pid(), 90)
+    sh("svc", "wifi", "enable")
+    until("Wi-Fi again, Android starts it again", helping, 300)
+
+
+def the_app_on_top():
+    """One node: the app takes over the one the job started, and gives it back by closing."""
+    job = pid()
+    forget()
+    open_page()
+    if pid() != job:
+        problems.append("opening the app started another process")
+    time.sleep(8)
+    picture("9-opened-on-top")
+    log = adb("logcat", "-d").decode("utf8", "replace")
+    print("same node:", "the node is running already" in log)
+    if "the node is running already" not in log:
+        problems.append("the app didn't take over the node")
+    if "stopping" in said():
+        problems.append("opening the app stopped the helping")
+    task = re.search(rf"taskId=(\d+): {re.escape(APP)}", sh("am", "stack", "list"))
+    if not task:
+        print("::warning::the app's task wasn't found, so closing it isn't tried")
+        return
+    forget()
+    sh("am", "stack", "remove", task.group(1))
+    until("closed, its process goes", lambda: pid() != job, 60)
+    until("and Android starts it again without the app", helping, 420)
+
+
+def removing():
+    open_page()
+    tap(switch())
+    until("turned off, it stops", lambda: "stopped" in said(), 30)
+    if not any(n[0] == "Remove copy" for n in screen()):
+        print("::warning::there was no copy to remove")
+        return
+    picture("10-remove")
+    tap([n for n in screen() if n[0] == "Remove copy" and "Button" in n[1]][-1])
+    gone = lambda: not any("Remov" in n[0] or "Free up" in n[0] for n in screen())
+    until("the copy is removed", gone, 180)
+    picture("11-removed")
+    print("the page:", [n[0] for n in screen() if n[0]])
+    sh("am", "start", "-n", f"{APP}/.MainActivity", "--es", "sp_link", "/profile")
+    time.sleep(15)
+    picture("12-own-profile")
+    print("the profile:", [n[0] for n in screen() if n[0]][:30])
+
+
+for step in [with_the_app_open, without_the_app, the_app_on_top, removing]:
+    print(f"-- {step.__name__.replace('_', ' ')}")
+    step()
+with open(f"{sys.argv[1]}/helping-logcat.txt", "wb") as f:
+    f.write(adb("logcat", "-d"))
+sh("dumpsys", "battery", "reset")
+sys.exit(f"::error::{problems}" if problems else 0)

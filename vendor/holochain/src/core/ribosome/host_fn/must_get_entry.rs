@@ -1,4 +1,5 @@
 use crate::core::ribosome::host_fn::cascade_from_call_context;
+use crate::core::ribosome::host_fn::opened::Opened;
 use crate::core::ribosome::HostContext;
 use crate::core::ribosome::RibosomeError;
 use crate::core::ribosome::{CallContext, Ribosome};
@@ -52,7 +53,12 @@ pub fn must_get_entry(
                     .map_err(|cascade_error| -> RuntimeError {
                         wasm_error!(WasmErrorInner::Host(cascade_error.to_string())).into()
                     })? {
-                    Some((entry, _)) => Ok(entry),
+                    Some((entry, _)) => {
+                        let mut opened = Opened::default();
+                        opened.entry(entry.as_hash());
+                        opened.tell(&call_context);
+                        Ok(entry)
+                    }
                     None => match call_context.host_context {
                         HostContext::EntryDefs(_)
                         | HostContext::GenesisSelfCheckV1(_)

@@ -226,7 +226,7 @@ jobs:
   android-opens:
     needs: android
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -271,7 +271,8 @@ jobs:
           ram-size: 4096M
           disk-size: 6000M
           disable-animations: true
-          script: bash tests/phone/opens.sh app.apk out 45 && (python3 tests/phone/signup.py out || echo "::warning::The app opens, but signing up on the virtual phone failed.")
+          # Helping while charging (ADR 0183) needs an account, so it runs only after signing up.
+          script: bash tests/phone/opens.sh app.apk out 45 && if python3 tests/phone/signup.py out; then python3 tests/phone/helping.py out; else echo "::warning::The app opens, but signing up on the virtual phone failed."; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

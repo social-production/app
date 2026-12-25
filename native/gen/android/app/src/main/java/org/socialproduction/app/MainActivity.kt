@@ -4,6 +4,9 @@ import android.content.Intent
 import android.os.Bundle
 import android.webkit.WebView
 import androidx.activity.enableEdgeToEdge
+import org.socialproduction.app.help.HelpBridge
+import org.socialproduction.app.help.HelpJob
+import org.socialproduction.app.help.HelpWork
 import org.socialproduction.app.push.PushBridge
 import org.socialproduction.app.push.PushState
 import org.socialproduction.app.push.Wakers
@@ -12,11 +15,13 @@ class MainActivity : TauriActivity() {
   private val edges by lazy { ScreenEdges(this) }
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    HelpWork.window = true
     enableEdgeToEdge()
     super.onCreate(savedInstanceState)
     edges.start()
     keepLink(intent)
     Wakers.start(applicationContext)
+    HelpJob.ensure(applicationContext)
   }
 
   override fun onNewIntent(intent: Intent) {
@@ -28,6 +33,7 @@ class MainActivity : TauriActivity() {
   override fun onWebViewCreate(webView: WebView) {
     webView.addJavascriptInterface(PushBridge(this), "SpPush")
     webView.addJavascriptInterface(UpdateBridge(this), "SpUpdate")
+    webView.addJavascriptInterface(HelpBridge(this), "SpHelp")
     webView.addJavascriptInterface(edges, "SpTheme")
     webView.addJavascriptInterface(BackButton(this, webView), "SpBack")
   }
