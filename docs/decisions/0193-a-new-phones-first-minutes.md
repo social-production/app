@@ -131,3 +131,6 @@ Reads right after a start: 5 log lines about failed dials in each of 5 starts be
   installed today would close the connection on such a message.
 - The seed and other people's apps drop questions until they are updated too.
 - `first_contact` and `closed_devices` now compile the zomes before the clock starts.
+- A zome is now compiled on its own first use, not with all others on the network's first call. Someone who
+  goes straight to activities on a weak phone waits for that zome then, unless the background got to it.
+  Tests that count seconds (`bookings`, `migrate_time`) compile everything before they start.
