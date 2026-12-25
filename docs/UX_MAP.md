@@ -554,7 +554,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.choice` | A setting with choices | `c/settings/SettingChoice.svelte` |  | sheets |
 | `settings.language` | Language | `c/language/LanguagePicker.svelte` |  | sheets |
 | `settings.timezone` | Display timezone | `f/settings/TimezoneSetting.svelte` |  | sheets |
-| `settings.region-place` | Default place | `f/settings/RegionalSettings.svelte`, `c/settings/SettingPanel.svelte` |  | regional, sheets |
+| `settings.region-place` | Default location | `f/settings/RegionalSettings.svelte`, `c/settings/SettingPanel.svelte` |  | regional, sheets |
 | `settings.region-distance` | Default distance | `f/settings/RegionalSettings.svelte` |  | regional, sheets |
 | `settings.remove-device` | Remove a device | `f/settings/RemoveDevice.svelte` |  | devices, sheets |
 | `settings.key` | Your key | `f/settings/AccountSettings.svelte` |  | accounts, sheets |

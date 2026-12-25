@@ -544,8 +544,13 @@
    "leads": [
     "create.post"
    ],
-   "who": "member",
+   "who": "anyone",
+   "but": "Signed out it only copies or passes on the link.",
    "on": "both",
+   "liveNear": {
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
+   },
    "file": "components/overlay/ShareSheet.svelte",
    "also": [
     "components/overlay/ShareUserMenu.svelte",
@@ -2714,7 +2719,7 @@
    "leads": [
     "project.link",
     "project.qr-card",
-    "map.page"
+    "map.panel"
    ],
    "who": "anyone",
    "on": "both",
@@ -6517,6 +6522,10 @@
      "the place"
     ],
     [
+     "project.links",
+     "See these links on the map"
+    ],
+    [
      "profile.page",
      "the home area"
     ]
@@ -6553,13 +6562,9 @@
    "kind": "screen",
    "form": false,
    "for": "The same map filling the page.",
-   "from": [
-    [
-     "project.links",
-     "See these links on the map"
-    ]
-   ],
+   "from": [],
    "leads": [],
+   "reach": "Only by its address; the app itself opens the map over the page you are on.",
    "who": "anyone",
    "on": "both",
    "route": "/map",
@@ -8388,7 +8393,7 @@
   {
    "id": "settings.region-place",
    "area": "Settings",
-   "name": "Default place",
+   "name": "Default location",
    "type": "sheet",
    "kind": "popup",
    "form": false,
@@ -8396,7 +8401,7 @@
    "from": [
     [
      "settings.regional",
-     "Place"
+     "Default location"
     ]
    ],
    "leads": [],

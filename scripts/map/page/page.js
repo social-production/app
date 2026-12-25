@@ -23,6 +23,8 @@ const TYPES = { screen: 'Screen', tab: 'Tab', part: 'Part of a screen', step: 'F
 const at = (id) => document.getElementById(id);
 const chosen = { kind: 'all', who: 'all', on: 'all', area: 'all', text: '' };
 const COPY = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>';
+// An address on claude.ai may only end in letters, numbers and dashes.
+const hashOf = (id) => id.replace('.', '-');
 let showFiles = false;
 let shown = [];
 
@@ -121,7 +123,7 @@ function show(id) {
   at('big').scrollTop = 0;
   // Inside another page the address may be out of reach; the map works without it.
   try {
-    history.replaceState(null, '', `#${id}`);
+    history.replaceState(null, '', `#${hashOf(id)}`);
   } catch {}
 }
 
@@ -152,4 +154,9 @@ at('big').addEventListener('close', () => {
 draw();
 pick('home');
 render();
-if (byId.has(location.hash.slice(1))) show(location.hash.slice(1));
+const fromHash = () => {
+  const item = map.items.find((i) => hashOf(i.id) === location.hash.slice(1).replace('.', '-'));
+  if (item) show(item.id);
+};
+addEventListener('hashchange', fromHash);
+fromHash();

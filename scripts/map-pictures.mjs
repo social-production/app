@@ -6,6 +6,8 @@
 //   node tests/e2e/readme-shots.mjs http://localhost:4174 /tmp/demo
 //   node tests/e2e/demo-economy.mjs http://localhost:4174 /tmp/demo/accounts.json
 //   node tests/e2e/demo-assets.mjs http://localhost:4174 /tmp/demo/accounts.json
+//   node scripts/map/more-content.mjs http://localhost:4174
+// (readme-shots may stop at its fourth picture, depending on the day of the week: go on.)
 // Then:
 //   node scripts/map-pictures.mjs               all of them
 //   PART=sheets node scripts/map-pictures.mjs   only the sheets (or PART=screens)

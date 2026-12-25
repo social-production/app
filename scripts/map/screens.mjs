@@ -31,12 +31,13 @@ const part = (id) => at(`/settings#${id}`, async (t) => {
   await t.page.locator(`#${id}`).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 70));
 });
 const firstCard = '.surface';
+const home = (then, as) => ({ as, go: async (t) => (await t.open('/'), await t.page.locator(firstCard).first().waitFor({ timeout: 45_000 }), await t.settle(1500), await then?.(t)) });
 
 export const SCREENS = {
-  'shell.top-bar': at('/', (t) => t.mark('.topbar')),
-  'shell.bottom-bar': at('/', (t) => t.mark('.mobile-bottom-nav')),
-  'shell.create-menu': at('/', (t) => t.button('Create')),
-  'shell.networks': at('/', (t) => t.button('Open networks')),
+  'shell.top-bar': home((t) => t.mark('.topbar')),
+  'shell.bottom-bar': home((t) => t.mark('.mobile-bottom-nav')),
+  'shell.create-menu': home((t) => t.button('Create')),
+  'shell.networks': home((t) => t.button('Open networks')),
   'shell.activity': rail(),
   'shell.activity-coming-up': rail('Coming up'),
   'shell.activity-votes': rail('Votes'),
@@ -50,12 +51,12 @@ export const SCREENS = {
   'account.add-device': at('/link-device', (t) => t.page.getByRole('radio', { name: 'Enter a code' }).click()),
   'account.how-to-delete': guest('/delete-account'),
 
-  'home.feed': guest('/', (t) => t.page.locator(firstCard).first().waitFor({ timeout: 45_000 })),
+  'home.feed': home(undefined, 'guest'),
   'home.mine': at('/', async (t) => (await t.tab('Home'), await t.settle(2500))),
   'home.region': at('/', async (t) => (await t.tab('Region'), await t.settle(2500))),
   'home.empty': guest('/', async (t) => (await t.tab('Region'), await t.settle(1500))),
   'home.region-filters': at('/', async (t) => (await t.tab('Region'), await t.settle(1500), await t.button('Feed filters'))),
-  'home.card': guest('/', async (t) => (await t.page.locator(firstCard).first().waitFor({ timeout: 45_000 }), await t.settle(1500), await t.mark(firstCard))),
+  'home.card': home((t) => t.mark(firstCard), 'guest'),
 
   'project.details': place(KITCHEN),
   'project.event': place(EVENT),

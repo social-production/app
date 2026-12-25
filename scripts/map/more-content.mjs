@@ -109,6 +109,33 @@ await part('a closed project', async () => {
   await sheet.getByRole('button', { name: 'Start the vote' }).click();
   await sheet.waitFor({ state: 'hidden', timeout: 60_000 });
 });
+await part('something made to share out', async () => {
+  const kitchen = 'Footscray community kitchen';
+  const open = async (page) => {
+    await page.goto(`${BASE}/search?q=${encodeURIComponent(kitchen)}`);
+    const href = await page.locator('main a', { hasText: kitchen }).first().getAttribute('href', { timeout: 60_000 });
+    await page.goto(BASE + href);
+    await page.getByRole('tab', { name: 'Participation' }).click({ timeout: 60_000 });
+  };
+  await open(ann);
+  await ann.getByRole('button', { name: 'Add', exact: true }).click({ timeout: 60_000 });
+  await ann.getByRole('button', { name: /Produced for distribution/ }).click();
+  const batch = ann.getByRole('dialog', { name: 'Produced for distribution' });
+  await batch.getByRole('textbox', { name: 'What', exact: true }).fill('Family meals');
+  await batch.getByLabel('Amount').fill('60');
+  await batch.getByLabel('Unit').fill('meals');
+  await batch.getByRole('button', { name: 'Propose' }).click();
+  await batch.waitFor({ state: 'hidden', timeout: 60_000 });
+  const row = bob.locator('.stock-row', { hasText: 'Family meals' }).first();
+  for (let i = 0; i < 10 && !(await row.isVisible()); i++) {
+    await open(bob);
+    await bob.getByRole('radio', { name: /^Produced/ }).click({ timeout: 20_000 }).catch(() => {});
+    await row.waitFor({ timeout: 15_000 }).catch(() => {});
+  }
+  await row.locator('.stock-chip').click();
+  await bob.locator('.choice-bar .choice.yes').click({ timeout: 30_000 });
+  await bob.waitForTimeout(8000); // The vote waits five seconds before it is sent (ADR 0190).
+});
 log(`names: ${annName}, ${bobName}`);
 log(failed.length ? `failed: ${failed.join(', ')}` : 'done');
 await browser.close();
