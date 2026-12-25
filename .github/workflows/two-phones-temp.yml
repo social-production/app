@@ -1,0 +1,49 @@
+name: two-phones-temp
+on:
+  push:
+    branches: [claude/phone-next-trial]
+    paths: [.github/workflows/two-phones-temp.yml]
+jobs:
+  repeat:
+    name: ${{ matrix.which }} on ${{ matrix.cpus }} cores
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        which: [before, after]
+        cpus: ["0-3", "0-1", "0"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ matrix.which == 'before' && '76840a55' || 'a1bd79f29c9e7c02bbe6daa67952dbda8a642f4b' }}
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: cachix/cachix-action@v17
+        with:
+          name: holochain-ci
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: scenarios
+          save-if: false
+      - run: nix develop --accept-flake-config --command bash scripts/build-happ.sh
+      - run: nix develop --accept-flake-config --command cargo test -p scenarios --test light_phones --no-run
+      - name: Twenty times
+        run: |
+          cat > loop.sh <<'L'
+          ok=0; bad=0
+          for i in $(seq 20); do
+            [ $SECONDS -gt 5400 ] && break
+            s=$SECONDS
+            if taskset -c "$1" cargo test -q -p scenarios --test light_phones two_phones -- --nocapture > "log-$i.txt" 2>&1; then ok=$((ok+1)); r=ok; else bad=$((bad+1)); r=FAILED; fi
+            echo "== $i: $r in $((SECONDS-s)) s: $(grep -hoE '(arrived after|reads it all after) .*' "log-$i.txt" | tr '\n' ' ')"
+            [ $r = ok ] || { grep -A6 "panicked at" "log-$i.txt" | cut -c1-900; grep -E "never arrived" "log-$i.txt" | head -3; }
+          done
+          echo "RESULT $ok ok, $bad failed"
+          L
+          nix develop --accept-flake-config --command bash loop.sh "${{ matrix.cpus }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: two-${{ matrix.which }}-${{ matrix.cpus }}
+          path: log-*.txt
+          retention-days: 3
