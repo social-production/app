@@ -16,7 +16,6 @@ use holochain_types::prelude::Timestamp;
 use holochain_types::warrant::WarrantOp;
 use holochain_types::wire_ops::RenderedOps;
 use holochain_zome_types::prelude::RecordValidity;
-use std::sync::atomic::Ordering;
 
 impl DhtStore<DbWrite<Dht>> {
     /// Insert a batch of chain ops into the DHT store cache.
@@ -128,7 +127,7 @@ impl DhtStore<DbWrite<Dht>> {
 
         tx.commit().await.map_err(StateMutationError::from)?;
         if !told_refused.is_empty() {
-            self.must_check.store(true, Ordering::Relaxed);
+            self.db.check_soon();
         }
         Ok(())
     }

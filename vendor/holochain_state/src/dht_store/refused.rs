@@ -16,7 +16,46 @@ use holochain_zome_types::prelude::{
 };
 use holochain_zome_types::warrant::{ChainIntegrityWarrant, SignedWarrant, WarrantProof};
 use std::collections::HashMap;
-use std::sync::atomic::Ordering;
+use std::ops::Deref;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
+
+/// The database handle of a store, with what all clones of the store share. One pointer, so that the
+/// conductor's futures, nearly all of which hold a store, don't grow by it.
+#[derive(Debug)]
+pub struct Shared<Db>(Arc<Inner<Db>>);
+
+#[derive(Debug)]
+struct Inner<Db> {
+    db: Db,
+    /// Another node said a record is refused, and this one hasn't looked for itself yet.
+    must_check: AtomicBool,
+}
+
+impl<Db> Shared<Db> {
+    pub(super) fn new(db: Db) -> Self {
+        let must_check = AtomicBool::new(false);
+        Self(Arc::new(Inner { db, must_check }))
+    }
+
+    pub(super) fn check_soon(&self) {
+        self.0.must_check.store(true, Ordering::Relaxed);
+    }
+}
+
+impl<Db> Clone for Shared<Db> {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+}
+
+impl<Db> Deref for Shared<Db> {
+    type Target = Db;
+
+    fn deref(&self) -> &Db {
+        &self.0.db
+    }
+}
 
 impl DhtStoreRead {
     /// Whether validators refused the record at `hash`. A record nobody judged yet is not refused.
@@ -105,7 +144,7 @@ impl DhtStore<DbWrite<Dht>> {
     /// node's own check, which the caller starts, so that a made-up one hides an honest record for a
     /// moment only.
     pub fn take_must_check(&self) -> bool {
-        self.must_check.swap(false, Ordering::Relaxed)
+        self.db.0.must_check.swap(false, Ordering::Relaxed)
     }
 
     /// `warrants` that came with an answer, without those their author didn't sign. Upstream stores

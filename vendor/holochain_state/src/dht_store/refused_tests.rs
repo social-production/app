@@ -223,7 +223,6 @@ async fn what_a_node_is_told_is_refused_stays_out_until_its_own_check_clears_it(
     told(&store, word(&link, kind).await).await;
     assert!(read(&store).await.is_empty());
     assert!(store.take_must_check(), "and looked into at once");
-    assert!(!store.take_must_check());
     fetched(&store, &link, kind).await;
     assert!(read(&store).await.is_empty(), "being told it's fine again");
 

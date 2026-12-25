@@ -5,8 +5,6 @@
 //! obtain a reference from [`Space`](crate) and invoke named methods; they do
 //! not need to interact with the underlying handle directly.
 
-use std::sync::atomic::AtomicBool;
-use std::sync::Arc;
 use holo_hash::{ActionHash, AgentPubKey, DhtOpHash, DnaHash, EntryHash, HasHash};
 use holochain_data::dht::{
     InsertLimboChainOp, InsertLimboWarrant, InsertScheduledFunction,
@@ -144,18 +142,14 @@ use holochain_zome_types::prelude::{Action, ActionData, OpValidity, SignedAction
 /// pool.
 #[derive(Clone, Debug)]
 pub struct DhtStore<Db = DbWrite<Dht>> {
-    db: Db,
-    /// Social Production patch (ADR 0194): another node said a record is refused, and this one
-    /// hasn't looked for itself yet. Shared by all clones.
-    must_check: Arc<AtomicBool>,
+    db: refused::Shared<Db>,
 }
 
 impl<Db> DhtStore<Db> {
     /// Create a new `DhtStore` from a database handle.
     pub fn new(db: Db) -> Self {
         Self {
-            db,
-            must_check: Arc::default(),
+            db: refused::Shared::new(db),
         }
     }
 
