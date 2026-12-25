@@ -2,8 +2,8 @@
 // services can no longer be created, so a service's requests start from its operations plan:
 // the two founders propose a bike co-op, file an operations plan that answers "Will this
 // service take requests?" with a mode, approve it and move on to Activity. With no settings
-// vote, Cleo (not a member) finds "Request service", sends a request and sees it Pending under
-// "Your requests". collective-requests.mjs covers the vote that switches requests on later and
+// vote, Cleo (not a member) finds + New request, sends a request and sees it Pending on the
+// Requests tab. collective-requests.mjs covers the vote that switches requests on later and
 // a member planning a request into an activity.
 //   node tests/e2e/service-requests.mjs http://localhost:4174 [screens dir]
 import assert from 'node:assert/strict';
@@ -82,20 +82,20 @@ log('the plan made it a collective service as it reached Activity');
 // No settings vote: the plan switched requests on.
 const cleo = await device({ viewport: phone });
 await signUp(cleo, `cleo${stamp}`);
-const request = cleo.getByRole('button', { name: 'Request', exact: true });
+const request = cleo.getByRole('button', { name: 'New request', exact: true });
 for (let i = 0; i < 20; i++) {
   await cleo.goto(projectUrl);
   await cleo.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
   await cleo.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   if (await request.waitFor({ timeout: 10_000 }).then(() => true, () => false)) break;
-  if (i === 19) throw new Error('no "Request service" button: the plan did not switch requests on');
+  if (i === 19) throw new Error('no "New request" button: the plan did not switch requests on');
 }
 await request.click();
 const composer = cleo.getByRole('dialog');
 await composer.getByPlaceholder('Request title').fill(ask);
 await composer.locator('textarea').first().fill('The back tyre keeps going flat.');
 await composer.getByRole('button', { name: 'Request', exact: true }).click();
-await cleo.getByRole('heading', { name: 'Your requests' }).waitFor({ timeout: 120_000 });
+await cleo.getByRole('radio', { name: /^Requests/, checked: true }).waitFor({ timeout: 120_000 });
 const mine = cleo.locator('.request-card-shell', { hasText: ask });
 await mine.getByText('Pending', { exact: true }).waitFor({ timeout: 60_000 });
 await cleo.screenshot({ path: `${out}/phone390-your-requests.png` });
