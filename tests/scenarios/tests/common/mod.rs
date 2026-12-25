@@ -229,6 +229,8 @@ pub async fn install_project_with_directory(
         .expect("load project dna");
     let mut out = Vec::new();
     for (i, agent) in agents.into_iter().enumerate() {
+        // Not at their first use, while the few seconds pass that a test counts on.
+        compile_ahead(&conductors[i], [&directory, &project]).await;
         let roles = [
             ("directory".to_string(), directory.clone()),
             ("project".to_string(), project.clone()),
