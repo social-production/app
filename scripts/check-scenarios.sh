@@ -17,6 +17,7 @@ shards=${2:-1}
 # time changes a lot: a shard over CI's limit is cancelled mid-file (shard 5 lost `links` that
 # way every night from 26 Nov, when `invites`, 78 minutes, was still counted as a new file).
 declare -A minutes=(
+  [forged_records]=20 [read_speed]=0
   [invites]=89 [private_events]=86 [governance]=60 [scope_pictures]=46 [bookings]=43
   [service_requests]=43 [activities]=37 [activity_safety]=20 [whole_chats]=30 [reports]=37 [health]=35 [plans]=34 [scopes]=33
   [discussion]=28 [collective_bookings]=27 [challenges]=26 [identity]=25 [projects]=25
@@ -26,7 +27,7 @@ declare -A minutes=(
   [notices]=10 [attachments]=7 [seedless]=7 [calls]=6 [collective_requests]=6 [feedback]=6 [restore]=6
   [devices]=15 [chat_devices]=15 [device_adding]=6 [migrate_devices]=8
   [changed_votes]=15 [forged_votes]=15 [late_votes]=7 [voting_devices]=10 [vote_speed]=0
-  [feedback_comments]=6 [notes]=6 [receipts]=6 [scale]=0 [forged_records]=20 [read_speed]=0
+  [feedback_comments]=6 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15
 
