@@ -1,6 +1,7 @@
 // The platform map: joins docs/map/parts with the code and writes docs/map/map.json (all of it as
 // data), docs/map/index.html (the page people look through) and the lists in docs/UX_MAP.md.
 //   node scripts/map.mjs           write them
+//   node scripts/map.mjs --one-file <path>   the page with its pictures inside, to send or publish
 //   node scripts/map.mjs --check   fail when a page or sheet is missing, or a file is out of date (CI)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,6 +23,14 @@ const files = {
   [join(mapDir, 'index.html')]: page(map),
   [ux]: `${before}${START}\n\n${uxSection(map)}\n\n${END}${rest.split(END)[1]}`,
 };
+
+const oneFile = process.argv[process.argv.indexOf('--one-file') + 1];
+if (process.argv.includes('--one-file')) {
+  const inside = (i) => (i.picture ? { ...i, picture: `data:image/webp;base64,${readFileSync(join(mapDir, i.picture)).toString('base64')}` } : i);
+  writeFileSync(oneFile, page({ ...map, items: map.items.map(inside) }));
+  console.log(`written: ${oneFile}`);
+  process.exit(0);
+}
 
 const wrong = problems(map);
 if (process.argv.includes('--check')) {
