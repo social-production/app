@@ -4,10 +4,11 @@
 // network and no seed node.
 //   node tests/e2e/sheets.mjs                       the rules, at 360, 390 and 1440 px, ten languages
 //   SHOTS=<folder> node tests/e2e/sheets.mjs        and a picture of each, light and dark
+//   SHOTS=<folder> VIEWS=390-light node tests/e2e/sheets.mjs   what docs/mockups/buttons-check holds
 //   SHEETS=board,plan-sheet node tests/e2e/sheets.mjs   only these
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -16,6 +17,7 @@ import { chromium } from 'playwright';
 import { config, ui, vite } from '../sheets/config.mjs';
 import { contactSheet } from '../sheets/contact.mjs';
 import { missing } from '../sheets/covered.mjs';
+import { list } from '../sheets/list.mjs';
 import { serve, walk } from '../sheets/run.mjs';
 
 const out = process.env.SHOTS;
@@ -58,8 +60,12 @@ async function look(view) {
   const layout = view.width > 1000
     ? { size: 24, columns: 6, width: 300, middle: true }
     : view.name === '390-light' ? { size: 18, columns: 6, width: 195 } : { size: 30, columns: 10, width: 135 };
-  for (let i = 0; i < pictures.length; i += layout.size)
-    await contactSheet(browser, pictures.slice(i, i + layout.size), join(out, `${view.name}-${String(i / layout.size).padStart(2, '0')}.jpg`), layout);
+  const pages = [];
+  for (let i = 0; i < pictures.length; i += layout.size) {
+    pages.push(`${view.name}-${String(i / layout.size).padStart(2, '0')}.jpg`);
+    await contactSheet(browser, pictures.slice(i, i + layout.size), join(out, pages.at(-1)), layout);
+  }
+  if (out && view.name === '390-light' && !only) writeFileSync(join(out, 'README.md'), list(sheets, pages));
 }
 // Four at a time: one browser, a page for each view.
 const waiting = [...VIEWS];

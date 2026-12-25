@@ -1046,6 +1046,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `menus.css`: The create menu and the phone's More menu (ADR 0098):
 - `messages.css`: Messages (owner approved 2026-11-13): a soft Personal / Public switch, larger rows with unread in bold and a count, and a conversation header of roun…
 - `network.css`: The Network page (mockup B, owner 2026-12-02; ADR 0132):
+- `newgroupsteps.css`: A new group's steps, where the thumb is; the list scrolls under them.
 - `newmessage.css`: New message and New group, as Telegram's (owner, 2026-11-14):
 - `newposts.css`: The "New posts" button (ADR 0176): floats over the feed under the top bar and takes no room, so nothing moves when it comes.
 - `nextsession.css`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):

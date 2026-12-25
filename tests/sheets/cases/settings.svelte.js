@@ -125,7 +125,7 @@ export default [
   },
   {
     id: 'log-in', name: 'Logging in with your words', of: 'features/account/PhraseSignIn.svelte', load: () => import('#lib/features/account/PhraseSignIn.svelte'), ...onboarding,
-    states: { empty: {}, failed: { writes: 'fail', act: async () => (await type('textarea', words()), await click('.agree-box input'), await click('.button-primary')) } },
+    states: { empty: {}, failed: { writes: 'fail', act: async () => (await type('textarea', words()), await click('.agree-box input'), await next()) } },
   },
   {
     id: 'log-in-wait', name: 'Waiting while logging in', of: 'features/account/ProgressSteps.svelte', load: () => import('#lib/features/account/ProgressSteps.svelte'), ...onboarding,

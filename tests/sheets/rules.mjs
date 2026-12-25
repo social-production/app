@@ -75,6 +75,16 @@ export function wrongButtons({ ends, popup, root }) {
   }
   if (all.some((el) => words(el) === go)) wrong.push('a button says Continue');
 
+  // A button that floats over a scrolling page needs something solid behind it.
+  const floating = (el) => {
+    for (let at = el; at && at !== layer && at !== document.body; at = at.parentElement) {
+      const { position, backgroundColor, backgroundImage } = getComputedStyle(at);
+      if (position === 'fixed' || position === 'sticky') return at !== el && backgroundImage === 'none' && /, 0\)|transparent/.test(backgroundColor);
+    }
+    return false;
+  };
+  for (const el of all.filter(floating)) wrong.push(`${name(el)} floats over the text`);
+
   // The rows of buttons: every footer, and whatever sits lowest on the sheet.
   const rows = [...layer.querySelectorAll('footer, .sheet-actions, .steps, .confirm-actions, .answers, [class*="actions"]')]
     .filter(seen)
