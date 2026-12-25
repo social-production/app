@@ -1,32 +1,31 @@
 #!/usr/bin/env python3
 """Help the network while charging (ADR 0183) on the running emulator, signed up (after signup.py):
 turn it on, take the charger and the Wi-Fi away, with the app open and without it, open the app on
-top of a job, remove the copy, and fill the phone. The charger is Android's own pretend one; the Wi-Fi and the
-network are real.   python3 tests/phone/helping.py <out>"""
+top of a job, remove the copy, and fill the phone. The charger is Android's own pretend one; the
+Wi-Fi and the network are real.   python3 tests/phone/helping.py <out>"""
 import re
 import sys
 import time
 
-from screen import adb, find, picture, screen, tap
+from screen import APP, NotReached, Phone
 
-APP = "org.socialproduction.app"
-JOB = "1830"
+phone = Phone(sys.argv[1])
 started = time.time()
 problems = []
 
 
 def sh(*args):
-    return adb("shell", *args).decode("utf8", "replace").strip()
+    return phone.adb("shell", *args).decode("utf8", "replace").strip()
 
 
 def said():
     """What the helping wrote down since the last `forget`, oldest first."""
-    lines = adb("logcat", "-d", "-v", "brief", "-s", "SpHelp:I").decode("utf8", "replace")
+    lines = phone.adb("logcat", "-d", "-v", "brief", "-s", "SpHelp:I").decode("utf8", "replace")
     return [line.split("): ", 1)[1].strip() for line in lines.splitlines() if "): " in line]
 
 
 def forget():
-    adb("logcat", "-c")
+    phone.adb("logcat", "-c")
 
 
 def until(what, ready, seconds, fatal=True):
@@ -40,7 +39,7 @@ def until(what, ready, seconds, fatal=True):
     print(f"::{'error' if fatal else 'warning'}::{what}: not within {seconds} s. It said {said()}")
     if fatal:
         problems.append(what)
-        picture(f"never-{len(problems)}")
+        phone.picture(f"never-{len(problems)}")
     return False
 
 
@@ -67,14 +66,14 @@ def window():
 
 def open_page():
     sh("am", "start", "-n", f"{APP}/.MainActivity", "--es", "sp_link", "/network")
-    tap(find("This device", scroll=False, seconds=90))
-    find("What this phone keeps", scroll=False)
+    phone.tap(phone.find("This device", scroll=False, seconds=90))
+    phone.find("What this phone keeps", scroll=False)
 
 
 def switch():
     """The switch beside its name."""
-    find("Help the network while charging", scroll=False)
-    return next(n for n in screen() if "Switch" in n[1] or "ToggleButton" in n[1])
+    phone.find("Help the network while charging", scroll=False)
+    return next(n for n in phone.look() if "Switch" in n.kind or "ToggleButton" in n.kind)
 
 
 def memory():
@@ -86,11 +85,11 @@ def with_the_app_open():
     plug(False)
     sh("svc", "data", "disable")
     open_page()
-    picture("5-off")
+    phone.picture("5-off")
     forget()
-    tap(switch())
+    phone.tap(switch())
     time.sleep(2)
-    picture("6-waiting")
+    phone.picture("6-waiting")
     time.sleep(10)
     if said():
         problems.append("it started without a charger")
@@ -100,13 +99,13 @@ def with_the_app_open():
         return
     until("it has all of it", lambda: "helping, all of it" in said(), 420, fatal=False)
     time.sleep(6)
-    picture("7-helping")
-    print("the page:", [n[0] for n in screen() if n[0]])
+    phone.picture("7-helping")
+    print("the page:", [n.said for n in phone.look() if n.said])
     forget()
     plug(False)
     until("unplugged, it stops", lambda: "stopped" in said(), 30)
     time.sleep(4)
-    picture("8-unplugged")
+    phone.picture("8-unplugged")
 
 
 def without_the_app():
@@ -138,8 +137,8 @@ def the_app_on_top():
     if pid() != job:
         problems.append("opening the app started another process")
     time.sleep(8)
-    picture("9-opened-on-top")
-    log = adb("logcat", "-d").decode("utf8", "replace")
+    phone.picture("9-opened-on-top")
+    log = phone.adb("logcat", "-d").decode("utf8", "replace")
     print("same node:", "the node is running already" in log)
     if "the node is running already" not in log:
         problems.append("the app didn't take over the node")
@@ -165,7 +164,7 @@ def opened_right_after():
     open_page()
     print("the same process:", pid() == job)
     time.sleep(12)
-    picture("9b-opened-right-after")
+    phone.picture("9b-opened-right-after")
     if not window():
         problems.append("the app closed after being opened right after a job")
 
@@ -174,28 +173,28 @@ def removing():
     forget()
     plug(True)
     until("helping again with the app open", helping, 300)
-    tap(switch())
+    phone.tap(switch())
     until("turned off, it stops", lambda: "stopped" in said(), 30)
-    if not any(n[0] == "Remove copy" for n in screen()):
+    if not any(n.said == "Remove copy" for n in phone.look()):
         print("::warning::there was no copy to remove")
         return
-    picture("10-remove")
-    tap([n for n in screen() if n[0] == "Remove copy" and "Button" in n[1]][-1])
-    gone = lambda: not any("Remov" in n[0] or "Free up" in n[0] for n in screen())
+    phone.picture("10-remove")
+    phone.tap([n for n in phone.look() if n.said == "Remove copy" and "Button" in n.kind][-1])
+    gone = lambda: not any("Remov" in n.said or "Free up" in n.said for n in phone.look())
     until("the copy is removed", gone, 180)
-    picture("11-removed")
-    print("the page:", [n[0] for n in screen() if n[0]])
+    phone.picture("11-removed")
+    print("the page:", [n.said for n in phone.look() if n.said])
     sh("am", "start", "-n", f"{APP}/.MainActivity", "--es", "sp_link", "/profile")
     time.sleep(15)
-    picture("12-own-profile")
-    print("the profile:", [n[0] for n in screen() if n[0]][:30])
+    phone.picture("12-own-profile")
+    print("the profile:", [n.said for n in phone.look() if n.said][:30])
 
 
 def low_on_space():
     """The phone fills up while it helps. It leaves a gigabyte alone, whatever the limit."""
     open_page()
     forget()
-    tap(switch())
+    phone.tap(switch())
     if not until("turned on again, it helps", helping, 300):
         return
     free = int(sh("df", "-k", "/data/local/tmp").splitlines()[-1].split()[3])
@@ -203,17 +202,21 @@ def low_on_space():
     print("free now:", sh("df", "-h", "/data/local/tmp").splitlines()[-1].split()[3])
     until("with little space left, it pauses", lambda: "low" in said() and "stopped" in said(), 30)
     time.sleep(4)
-    picture("13-low-on-space")
-    if not any("low on space" in n[0] for n in screen()):
+    phone.picture("13-low-on-space")
+    if not any("low on space" in n.said for n in phone.look()):
         problems.append("the page doesn't say that the phone is low on space")
     sh("rm", "/data/local/tmp/full")
 
 
 steps = [with_the_app_open, without_the_app, the_app_on_top, opened_right_after, removing]
 for step in [*steps, low_on_space]:
-    print(f"-- {step.__name__.replace('_', ' ')}")
-    step()
-with open(f"{sys.argv[1]}/helping-logcat.txt", "wb") as f:
-    f.write(adb("logcat", "-d"))
+    print(f"-- {step.__name__.replace('_', ' ')}", flush=True)
+    try:
+        step()
+    except NotReached as e:
+        problems.append(f"{step.__name__}: {e}")
+        phone.log(f"on the screen: {phone.told()}")
+        phone.picture(f"stuck-{step.__name__}")
+phone.save_log("logcat-helping.txt", [])
 sh("dumpsys", "battery", "reset")
 sys.exit(f"::error::{problems}" if problems else 0)

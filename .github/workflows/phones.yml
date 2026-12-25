@@ -234,6 +234,7 @@ jobs:
     continue-on-error: ${{ matrix.app == 'download' }}
     env:
       SIGNED: ${{ secrets.ANDROID_KEYSTORE != '' }}
+      MUST_SIGN_UP: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v4
@@ -258,7 +259,9 @@ jobs:
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-      # Signing up needs the live server, which may be restarting: a failure there is a warning.
+      # Signing up needs the live server, which a merge to main has just restarted: there a failure is
+      # a warning. In a run somebody started to get a build to try, it fails the job. signup.py's
+      # last lines say whether signing up failed or the test never got to it.
       # Android won't install an unsigned APK, so `download` waits for the signing key.
       - uses: reactivecircus/android-emulator-runner@v2
         if: matrix.app == 'bundle' || env.SIGNED == 'true'
@@ -272,7 +275,7 @@ jobs:
           disk-size: 6000M
           disable-animations: true
           # Helping while charging (ADR 0183) needs an account, so it runs only after signing up.
-          script: bash tests/phone/opens.sh app.apk out 45 && if python3 tests/phone/signup.py out; then python3 tests/phone/helping.py out; else echo "::warning::The app opens, but signing up on the virtual phone failed."; fi
+          script: bash tests/phone/opens.sh app.apk out 45 && (python3 tests/phone/signup.py out && python3 tests/phone/helping.py out || [ "$MUST_SIGN_UP" != true ])
       - uses: actions/upload-artifact@v4
         if: always()
         with:
