@@ -797,11 +797,11 @@ impl DhtStore<DbWrite<Dht>> {
                 .get_action(action_hash.clone())
                 .await
                 .map_err(StateMutationError::from)?;
-            let (action_author, authored_timestamp, action_data) = match action {
+            let (action_author, authored_timestamp, action) = match action {
                 Some(sah) => (
                     Some(sah.hashed.content.header.author.clone()),
                     sah.hashed.content.header.timestamp,
-                    Some(sah.hashed.content.data.clone()),
+                    Some(sah.hashed.content.clone()),
                 ),
                 None => (None, Timestamp::from_micros(0), None),
             };
@@ -814,9 +814,12 @@ impl DhtStore<DbWrite<Dht>> {
                 // Populate the per-action index tables for the integrated action,
                 // mirroring `cache_chain_ops`, so integrated incoming data
                 // (links, deletes, updates) is queryable via the indexes.
-                if let Some(action_data) = action_data {
-                    action_indexes::insert_action_indexes(&mut tx, &action_hash, &action_data)
-                        .await?;
+                if let Some(action) = action {
+                    // Social Production patch (ADR 0194): a delete or an update only once judged.
+                    if refused::is_judged(&mut tx, &action).await? {
+                        action_indexes::insert_action_indexes(&mut tx, &action_hash, &action.data)
+                            .await?;
+                    }
                 }
 
                 out.push(IntegratedOpSummary {

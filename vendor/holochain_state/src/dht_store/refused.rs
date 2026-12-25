@@ -2,16 +2,17 @@
 
 use super::reads::record_validity_to_status;
 use super::{DhtStore, DhtStoreRead};
+use crate::mutations::StateMutationResult;
 use crate::query::StateQueryResult;
 use holo_hash::{ActionHash, AgentPubKey};
 use holochain_data::kind::Dht;
-use holochain_data::DbWrite;
+use holochain_data::{DbWrite, TxWrite};
 use holochain_keystore::AgentPubKeyExt;
-use holochain_types::op::action_to_op_types;
+use holochain_types::op::{action_to_op_types, ChainOpUniqueForm};
 use holochain_types::warrant::WarrantOp;
 use holochain_zome_types::op::ChainOpType;
 use holochain_zome_types::prelude::{
-    Action, EntryVisibility, RecordValidity, SignedActionHashed, ValidationStatus,
+    Action, ActionData, EntryVisibility, RecordValidity, SignedActionHashed, ValidationStatus,
 };
 use holochain_zome_types::warrant::{ChainIntegrityWarrant, SignedWarrant, WarrantProof};
 use std::collections::HashMap;
@@ -63,6 +64,40 @@ pub fn author_sends(action: &Action, op_type: ChainOpType) -> bool {
     let private = action.entry_visibility() == Some(&EntryVisibility::Private);
     action_to_op_types(action).contains(&op_type)
         && !(private && op_type == ChainOpType::CreateEntry)
+}
+
+/// Whether a delete or an update may take something away or replace it: one of its own ops has a
+/// verdict, and none that came with it still waits for one. Upstream lets it at the first verdict on
+/// any op, so that one the rules refuse worked until they got to it. Asked again at each verdict.
+/// `AgentActivity` is left out: it is about the chain, and can wait long for a record before it.
+/// Everything else counts at once.
+pub(super) async fn is_judged(tx: &mut TxWrite<Dht>, action: &Action) -> StateMutationResult<bool> {
+    use ChainOpType::{DeleteEntry, DeleteLink, DeleteRecord, UpdateEntry, UpdateRecord};
+    let own = match action.data {
+        ActionData::DeleteLink(_) => vec![DeleteLink],
+        ActionData::Delete(_) => vec![DeleteRecord, DeleteEntry],
+        ActionData::Update(_) => vec![UpdateRecord, UpdateEntry],
+        _ => return Ok(true),
+    };
+    let mut judged = false;
+    for op_type in action_to_op_types(action) {
+        if op_type == ChainOpType::AgentActivity {
+            continue;
+        }
+        let hash = ChainOpUniqueForm::op_hash(op_type, action);
+        if tx
+            .as_mut()
+            .get_limbo_chain_op(hash.clone())
+            .await?
+            .is_some()
+        {
+            return Ok(false);
+        }
+        if own.contains(&op_type) {
+            judged |= tx.as_mut().get_chain_op(hash).await?.is_some();
+        }
+    }
+    Ok(judged)
 }
 
 impl DhtStore<DbWrite<Dht>> {

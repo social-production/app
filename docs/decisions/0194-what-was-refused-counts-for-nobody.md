@@ -41,7 +41,11 @@ ADR 0191 fixed this for decisions, in the zome. Everything else read the old way
 `vendor/holochain`), so no zome has to remember it.
 - **One verdict for a record.** Validators judge a record's operations one by one, and rules often sit in one
   of them. Holochain already adds them up in `Action.record_validity`: refused if any was. Reads go by that.
-- **Refused deletes and updates don't exist** for `get`, `get_links` and both kinds of details.
+- **Refused deletes and updates don't exist** for `get`, `get_links` and both kinds of details. **One that
+  waits for its verdict doesn't count yet**: showing a record nobody judged hides nothing, but letting such a
+  delete work would hide what may be honest. Upstream lets it work at the first verdict on any of its
+  operations, so one the rules refuse worked until they got to it (`is_judged`, checked when an operation
+  is taken in, so reads cost nothing more). What a person deletes themselves still goes at once for them.
 - **Nodes that ask are told that verdict**, with its warrant. While the warrant isn't there yet, the record is
   left out of the answer: the asking node throws away a whole answer with one unproven refusal in it, so one
   forged link could have blanked a list for phones.

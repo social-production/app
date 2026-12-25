@@ -45,15 +45,13 @@ async fn read(store: &Store) -> Vec<ActionHash> {
 }
 
 async fn warrant(store: &Store, author: &AgentPubKey, action: &ActionHash) {
-    let warrant = build_invalid_chain_op_warrant(author, action, 77);
+    let warrant = vec![build_invalid_chain_op_warrant(author, action, 77)];
+    let now = Timestamp::from_micros(9);
     store
-        .record_locally_validated_warrants(vec![warrant])
+        .record_locally_validated_warrants(warrant)
         .await
         .unwrap();
-    store
-        .integrate_ready_ops(Timestamp::from_micros(9))
-        .await
-        .unwrap();
+    store.integrate_ready_ops(now).await.unwrap();
 }
 
 /// Keep `op`'s action as a node that keeps nothing for others does: as another node served it.
@@ -107,10 +105,8 @@ async fn told(store: &Store, word: WarrantOp) {
 #[tokio::test]
 async fn a_refused_link_is_left_out_and_told_only_with_its_warrant() {
     let store = store().await;
-    let (good, bad) = (
-        make_create_link_op(&base(), 1),
-        make_create_link_op(&base(), 2),
-    );
+    let good = make_create_link_op(&base(), 1);
+    let bad = make_create_link_op(&base(), 2);
     let (good_hash, bad_hash) = (action_of(&good), action_of(&bad));
     integrate_link_op(&store, good, AppOutcome::Accepted, 1).await;
     integrate_link_op(&store, bad, AppOutcome::Rejected, 2).await;
@@ -129,10 +125,8 @@ async fn a_refused_link_is_left_out_and_told_only_with_its_warrant() {
     let only = HashMap::from([(good_hash.clone(), ValidationStatus::Valid)]);
     assert_eq!(told().await, only);
     warrant(&store, &agent(2), &bad_hash).await;
-    let both = HashMap::from([
-        (good_hash, ValidationStatus::Valid),
-        (bad_hash, ValidationStatus::Rejected),
-    ]);
+    let mut both = only;
+    both.insert(bad_hash, ValidationStatus::Rejected);
     assert_eq!(told().await, both);
 }
 
@@ -151,6 +145,13 @@ async fn a_refused_delete_takes_nothing_away() {
     assert!(read(&store).await.is_empty());
 }
 
+/// The op that stores the whole record of `op`'s action.
+fn record_op(op: &DhtOpHashed) -> DhtOpHashed {
+    let kind = ChainOpType::CreateRecord;
+    let op = ChainOp::from_type(kind, signed_action(op), OpEntry::ActionOnly);
+    DhtOpHashed::from_content_sync(DhtOp::ChainOp(Box::new(op)))
+}
+
 /// Validators judge a record's operations one by one. A refused delete of a link can come with a
 /// record of it that they took: the record counts as refused, whichever came first.
 #[tokio::test]
@@ -161,18 +162,52 @@ async fn one_refused_operation_refuses_the_record() {
     integrate_link_op(&store, link, AppOutcome::Accepted, 1).await;
     let delete = make_delete_link_op(&base(), &made, 2);
     let hash = action_of(&delete);
-    let record = DhtOpHashed::from_content_sync(DhtOp::ChainOp(Box::new(ChainOp::from_type(
-        ChainOpType::CreateRecord,
-        match delete.as_content() {
-            DhtOp::ChainOp(op) => op.signed_action().clone(),
-            DhtOp::WarrantOp(_) => unreachable!(),
-        },
-        OpEntry::ActionOnly,
-    ))));
+    let record = record_op(&delete);
     integrate_link_op(&store, delete, AppOutcome::Rejected, 2).await;
     integrate_link_op(&store, record, AppOutcome::Accepted, 3).await;
     assert!(store.as_read().is_refused(&hash).await.unwrap());
     assert_eq!(read(&store).await, vec![made]);
+}
+
+/// Judge `op`, and integrate everything that has a verdict by now.
+async fn judge(store: &Store, op: &DhtOpHashed, app: AppOutcome) {
+    let hash = op.as_hash().clone();
+    let sys = vec![(hash.clone(), SysOutcome::Accepted)];
+    store
+        .record_chain_op_sys_validation_outcomes(sys)
+        .await
+        .unwrap();
+    store
+        .record_app_validation_outcomes(vec![(hash, app)])
+        .await
+        .unwrap();
+    let now = Timestamp::from_micros(4);
+    store.integrate_ready_ops(now).await.unwrap();
+}
+
+/// The op that refuses a delete can be judged after another of the same delete. Until then the delete
+/// isn't refused, but it takes nothing away either: what it is about may be honest.
+#[tokio::test]
+async fn a_delete_takes_effect_only_once_it_is_judged() {
+    for verdict in [AppOutcome::Rejected, AppOutcome::Accepted] {
+        let store = store().await;
+        let link = make_create_link_op(&base(), 1);
+        let made = action_of(&link);
+        integrate_link_op(&store, link, AppOutcome::Accepted, 1).await;
+        let delete = make_delete_link_op(&base(), &made, 2);
+        let record = record_op(&delete);
+        let ops = vec![(delete.clone(), false), (record.clone(), false)];
+        store.record_incoming_ops(ops).await.unwrap();
+
+        judge(&store, &record, AppOutcome::Accepted).await;
+        assert_eq!(read(&store).await, vec![made.clone()], "waiting");
+        judge(&store, &delete, verdict).await;
+        let left = match verdict {
+            AppOutcome::Rejected => vec![made],
+            _ => Vec::new(),
+        };
+        assert_eq!(read(&store).await, left);
+    }
 }
 
 /// A node that keeps nothing hears "fine" from one node and "refused" from another.
@@ -190,8 +225,7 @@ async fn what_a_node_is_told_is_refused_stays_out_until_its_own_check_clears_it(
     assert!(store.take_must_check(), "and looked into at once");
     assert!(!store.take_must_check());
     fetched(&store, &link, kind).await;
-    let read_again = read(&store).await;
-    assert!(read_again.is_empty(), "saying it's fine again helps nobody");
+    assert!(read(&store).await.is_empty(), "being told it's fine again");
 
     // The warrant turns out wrong: this node checks the record and takes it.
     integrate_link_op(&store, link.clone(), AppOutcome::Accepted, 1).await;
@@ -233,10 +267,8 @@ async fn a_record_nobody_judged_yet_is_still_found() {
     let store = store().await;
     let (op, _) = build_test_store_record_op_hashed(1);
     let hash = action_of(&op);
-    store
-        .record_incoming_ops(vec![(op.clone(), false)])
-        .await
-        .unwrap();
+    let waiting = vec![(op.clone(), false)];
+    store.record_incoming_ops(waiting).await.unwrap();
     let get = || async { store.as_read().get_live_record(&hash, None).await.unwrap() };
     assert!(get().await.is_some(), "waiting for its check");
     integrate_link_op(&store, op, AppOutcome::Rejected, 1).await;
