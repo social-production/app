@@ -88,6 +88,7 @@ use wasmer::RuntimeError;
 use wasmer::Store;
 use wasmer::Type;
 
+mod exports;
 pub mod module_cache;
 
 #[cfg(any(feature = "wasmer-sys-cranelift", feature = "wasmer-sys-llvm"))]
@@ -249,6 +250,15 @@ impl RealRibosome {
     pub fn get_module_cache_key(&self, zome_name: &ZomeName) -> Result<WasmHash, DnaError> {
         let wasm_zome_hash = self.dna_def.lock().get_wasm_zome_hash(zome_name)?;
         Ok(wasm_zome_hash)
+    }
+
+    /// Social Production patch (ADR 0193): whether `zome` surely has no function `name`, found out
+    /// without compiling it. A network's first call asks every zome for an `init`.
+    async fn surely_lacks(&self, zome: &Zome, name: &str) -> bool {
+        match self.get_module_cache_key(zome.zome_name()) {
+            Ok(hash) => self.wasmer_module_cache.surely_lacks(&hash, name).await,
+            Err(_) => false,
+        }
     }
 
     #[cfg_attr(feature = "instrument", tracing::instrument(skip_all))]
@@ -583,6 +593,9 @@ impl RibosomeImplT for RealRibosome {
         let zome = zome.clone();
         let fn_name = fn_name.clone();
         let f = tokio::spawn(async move {
+            if this.surely_lacks(&zome, fn_name.as_ref()).await {
+                return Ok(None);
+            }
             let module = this.get_module_for_zome(&zome).await?;
             if module.info().exports.contains_key(fn_name.as_ref()) {
                 // there is a corresponding zome fn
@@ -646,6 +659,9 @@ impl RibosomeImplT for RealRibosome {
         Box::pin(async move {
             match zome.zome_def() {
                 ZomeDef::Wasm(_) => {
+                    if self.surely_lacks(&zome, &name).await {
+                        return Ok(None);
+                    }
                     let module = self.get_module_for_zome(&zome).await?;
                     if module.exports().functions().any(|f| {
                         f.name() == name

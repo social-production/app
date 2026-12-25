@@ -78,13 +78,37 @@ On the final version, with other closed phones still listed:
 | 2 cores, before (5 runs) | 20 s | 51-61 s | 33-52 s in 4, not within 45 s in 1 | 33-57 s |
 | 2 cores, after (3 runs) | 20 s | 10-11 s | 66 s in the one watched for longer, not within 45 s in 2 | 66 s |
 
-With 2 cores a first project is still slow: the network's first call compiles all its zomes, which takes
-longer than the 30 s its other calls wait (ADR 0165). From "Create account" to the project's text it
-is 81 s after and 117 s before, in one pair of runs.
+With 2 cores a first project was still slow; the next part is about that.
+
+## Weak phones (25 Dec, later)
+A network's first call runs every zome's `init`, and Holochain compiled each zome only to see whether it
+has one. Only `health` does. So reading one project compiled all ten, 28 s on 2 cores, and the page's
+other calls give up after 30 s (`InitTimeout`, ADR 0165) and start over. Now:
+- **What a zome offers is read from its code**, which takes no compile. Reading a project prepares 6
+  zomes instead of 10 (`first_use.rs` checks that, whatever the computer's speed).
+- **Compiles somebody waits for take turns**, one for each four cores. One already uses four; side by side
+  on two they all ended late. The fund is asked for last, as the page's text doesn't need it.
+- **A zome under way in the background is finished, not begun again.** That was tried before and left
+  out, because it waits at low priority. Now that others wait their turn, nothing competes with it.
+- **The background starts with what comes first**: the rules of all three networks, then `health`,
+  `identity`, `project`, `governance`.
+
+The app's steps (20 or 30 s at the words, sign up, 5 s, a project page's calls at once) as a scenario,
+without the app itself:
+
+| | Signed in after | The page's text after | Fund after |
+|---|---|---|---|
+| 2 cores, before (3 runs) | 29-43 s | 32-38 s; calls timed out each time | 32-38 s |
+| 2 cores, now (3 runs) | 16-17 s | 11-14 s | 17-20 s |
+| 4 cores, before (1 run) | 8.8 s | 14.0 s | 13.8 s |
+| 4 cores, now (1 run) | 5.9 s | 0.8 s | 0.7 s |
+
+Compiling without optimising would save another 20-35 %, but every later call would be slower, so we left
+it out.
 
 Tried and left out: half the cores (13-16 s for the text after a 30 s pause), a project page's zomes first
 (signing up then took 13-16 s), letting a call wait for the compile under way (it waits at low
-priority), and treating an answered question like an answered ping (no gain). Two earlier builds showed
+priority; see "Weak phones" below for why that changed), and treating an answered question like an answered ping (no gain). Two earlier builds showed
 the text after about 14 s in 1 of 7 and 1 of 3 runs, with the compiling done. That isn't explained.
 
 Reads right after a start: 5 log lines about failed dials in each of 5 starts before, none in 5 starts after.
