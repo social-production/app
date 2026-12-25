@@ -108,10 +108,14 @@ async fn two_phones_chat_with_nobody_else() {
         println!("what he gets: {:?}", chat::reads(&bob, &his, 3).await);
     }
     bob.close_last().await;
-    for (what, took) in [("first", first), ("second", second), ("third", third)] {
+    for (what, took) in [
+        ("first", first),
+        ("second", second),
+        ("third", third),
+        ("kept", kept),
+    ] {
         assert!(took.is_some_and(|t| t < AT_ONCE), "{what}: {took:?}");
     }
-    assert!(kept.is_some(), "he never had all of it");
 }
 
 /// A phone opens a project it has never seen, and one it saw before with the seed away.

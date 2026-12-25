@@ -34,6 +34,10 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
   (`members` in `actor.rs`). All of them keep everything there, but a node says so only after a round of
   gossip found nothing missing, and rounds are a minute apart. Until then two phones in a new chat
   neither told nor asked each other anything.
+- **Reading a private chat or event doesn't wait for someone who just left** (`to_list`). It lists a dozen
+  things one after another, and each waited the whole limit, a minute, for a phone that went without a
+  goodbye; then the read failed, though everything was here. Now a list waits 5 s at most, a member that
+  was silent isn't asked for 10 s, and what the phone holds is shown.
 - **Validation asks the others for what isn't here or isn't checked yet** (`must_get_valid_record`).
   Upstream a node that keeps everything looks only at its own copy.
 - **A message from somebody unknown is a reason to ask who is new** (`strangers.rs`). Kitsune drops what a
