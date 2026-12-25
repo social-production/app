@@ -1,30 +1,36 @@
-// What the demo scripts don't make and the platform map's pictures need: a closed project, a
-// private community, an invite waiting for the first founder, feedback, and chats. Local seed only.
+// What the demo scripts don't make and the platform map's pictures need: a private
+// community, an invite waiting for the first founder, feedback, a request, a post and chats. Local seed only.
 //   node scripts/map/more-content.mjs http://localhost:4174
-import { BASE, browser, device, log, startGroup, tagTestChannel } from '../../tests/e2e/lib.mjs';
+// PARTS=feedback,chats makes only the parts whose names start so (a run that failed half-way).
+import { BASE, TAG_SEARCH, browser, log, pickScopeTag } from '../../tests/e2e/lib.mjs';
 import { daysFromNow, signInFounders } from '../../tests/e2e/event-flow.mjs';
 import { privateCommunity } from '../../tests/e2e/demo/economy.mjs';
-import { answer, keyOf, message, thread, comment } from '../../tests/e2e/demo/social.mjs';
+import { projectChat } from '../../tests/e2e/demo/steps.mjs';
+import { answer, comment, gardenPhoto, helpRequest, keyOf, message, post, thread } from '../../tests/e2e/demo/social.mjs';
 
 if (!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(BASE)) throw new Error(`only on a local seed, not ${BASE}`);
 
 export const MORE = {
-  closed: 'Lantern walk by the creek',
   community: 'elm-street-crew',
   invite: 'Birthday lunch at the hall',
   group: 'Kitchen crew',
+  request: 'Help moving a couch',
+  proposal: 'Night walk along the creek',
   thread: 'What should we cook when it is hot?',
   bug: 'The map forgets my place',
 };
 
 const failed = [];
+const parts = process.env.PARTS?.split(',');
 async function part(name, run) {
+  if (parts && !parts.some((p) => name.startsWith(p))) return;
   try {
     await run();
     log(`✓ ${name}`);
   } catch (e) {
     failed.push(name);
-    log(`✗ ${name}: ${String(e?.message ?? e).split('\n')[0]}`);
+    log(`✗ ${name}: ${String(e?.message ?? e).split('\n').slice(0, 3).join(' ')}`);
+    if (process.env.DEBUG_SHOTS) await ann.screenshot({ path: `${process.env.DEBUG_SHOTS}/more-${name.replace(/\W+/g, '-')}.png` });
   }
 }
 const nameOf = async (page) => {
@@ -41,8 +47,20 @@ const [annName, bobName] = [await nameOf(ann), await nameOf(bob)];
 await part('chats', async () => {
   await message(ann, await keyOf(bob), 'Can you bring the big pot on Thursday?');
   await answer(bob, annName, 'Yes, and two boxes of tomatoes from the market.');
+});
+await part('a group', async () => {
   await bob.goto(`${BASE}/messages`);
-  await startGroup(bob, MORE.group, [annName], 'Shopping at 9, cooking from 10. Who has a car?');
+  await bob.getByRole('button', { name: 'New message' }).click();
+  await bob.getByRole('button', { name: 'New group' }).click();
+  await bob.locator('.person-row').filter({ has: bob.getByText(annName, { exact: true }) }).first().click({ timeout: 60_000 });
+  await bob.getByRole('button', { name: 'Next' }).click();
+  await bob.getByLabel('Group name').fill(MORE.group);
+  await bob.getByRole('button', { name: 'Create group' }).click();
+  await bob.waitForURL(/\/messages\?conversation=/, { timeout: 300_000 });
+  const box = bob.getByRole('textbox', { name: 'Write a message...' });
+  await box.fill('Shopping at 9, cooking from 10. Who has a car?', { timeout: 120_000 });
+  await box.press('Enter');
+  await bob.waitForTimeout(4000);
 });
 await part('a private community', () => privateCommunity(ann, MORE.community, 'Neighbours on Elm Street. Ask someone here for an invite.'));
 await part('an invite waiting', async () => {
@@ -54,7 +72,7 @@ await part('an invite waiting', async () => {
   await bob.getByText('Invite only', { exact: true }).click();
   await next();
   await bob.getByLabel('Invite people').fill(annName);
-  await bob.getByRole('option', { name: annName, exact: true }).first().click({ timeout: 60_000 });
+  await bob.getByRole('option').filter({ has: bob.getByText(annName, { exact: true }) }).first().click({ timeout: 60_000 });
   await bob.locator('.invite-row').first().waitFor();
   for (let i = 0; i < 3; i++) await next();
   await bob.getByLabel('Plan title').fill('Lunch at the hall');
@@ -87,54 +105,44 @@ await part('a thread with an answer', async () => {
   const url = await thread(ann, { title: MORE.thread, tag: 'food', text: 'Forty degrees on Thursday. Nobody wants soup.' });
   await comment(bob, url, 'Cold noodles with cucumber. We made them last summer.');
 });
-await part('a closed project', async () => {
-  const next = nextOf(ann);
-  await ann.goto(`${BASE}/create/project`);
-  await ann.getByLabel(/^Title/).first().fill(MORE.closed);
-  await ann.getByLabel('What do you propose?').fill('Make paper lanterns together, then walk the creek path at dusk.');
-  await next();
-  await tagTestChannel(ann);
-  await next();
-  await next();
-  await ann.getByRole('button', { name: 'Publish proposal' }).click();
-  await ann.getByRole('heading', { name: MORE.closed }).waitFor({ timeout: 120_000 });
-  await ann.getByRole('button', { name: /^Support/ }).click();
-  await ann.waitForTimeout(3000);
-  await ann.reload();
-  await ann.getByRole('tab', { name: 'Participation' }).click({ timeout: 60_000 });
-  await ann.getByRole('button', { name: 'Phase', exact: true }).click({ timeout: 60_000 });
-  const sheet = ann.getByRole('dialog', { name: 'Where should this go next?' });
-  await sheet.getByRole('radio', { name: /^Close/ }).click();
-  await sheet.getByPlaceholder('State why this phase change should happen now.').fill('We walked, and it was lovely. Same time next year.');
-  await sheet.getByRole('button', { name: 'Start the vote' }).click();
-  await sheet.waitFor({ state: 'hidden', timeout: 60_000 });
+await part('a request for help', () => helpRequest(bob, {
+  title: MORE.request, text: 'A three-seater, down one flight of stairs. Pizza after!', place: 'Hope Lane, Brunswick', tag: 'food',
+  roles: [['Lifting', 'Two or three pairs of hands for an hour.'], ['A van', 'Anyone with room for a couch.']],
+}));
+await part('a post with a photo', async () => {
+  await post(ann, { text: 'The beds are in. Twelve of them, soil and all. Watering starts on Monday.', photo: await gardenPhoto(ann) });
+  const url = ann.url().split('?')[0];
+  await bob.goto(url);
+  const box = bob.getByRole('textbox', { name: 'Add a comment' });
+  await box.fill('I can water on Tuesdays.', { timeout: 60_000 });
+  await box.press('Enter');
+  await bob.locator('.comment-card').first().waitFor({ timeout: 60_000 });
 });
-await part('something made to share out', async () => {
-  const kitchen = 'Footscray community kitchen';
-  const open = async (page) => {
-    await page.goto(`${BASE}/search?q=${encodeURIComponent(kitchen)}`);
-    const href = await page.locator('main a', { hasText: kitchen }).first().getAttribute('href', { timeout: 60_000 });
-    await page.goto(BASE + href);
-    await page.getByRole('tab', { name: 'Participation' }).click({ timeout: 60_000 });
-  };
-  await open(ann);
-  await ann.getByRole('button', { name: 'Add', exact: true }).click({ timeout: 60_000 });
-  await ann.getByRole('button', { name: /Produced for distribution/ }).click();
-  const batch = ann.getByRole('dialog', { name: 'Produced for distribution' });
-  await batch.getByRole('textbox', { name: 'What', exact: true }).fill('Family meals');
-  await batch.getByLabel('Amount').fill('60');
-  await batch.getByLabel('Unit').fill('meals');
-  await batch.getByRole('button', { name: 'Propose' }).click();
-  await batch.waitFor({ state: 'hidden', timeout: 60_000 });
-  const row = bob.locator('.stock-row', { hasText: 'Family meals' }).first();
-  for (let i = 0; i < 10 && !(await row.isVisible()); i++) {
-    await open(bob);
-    await bob.getByRole('radio', { name: /^Produced/ }).click({ timeout: 20_000 }).catch(() => {});
-    await row.waitFor({ timeout: 15_000 }).catch(() => {});
+await part('a proposal with a value', async () => {
+  await ann.goto(`${BASE}/create/project`);
+  await ann.getByLabel(/^Title/).first().fill(MORE.proposal);
+  await ann.getByLabel('What do you propose?').fill('Make paper lanterns together, then walk the creek path at dusk.');
+  await ann.getByRole('button', { name: 'Next', exact: true }).click();
+  await pickScopeTag(ann, TAG_SEARCH, 'food');
+  for (let i = 0; i < 2; i++) await ann.getByRole('button', { name: 'Next', exact: true }).click();
+  await ann.getByRole('button', { name: 'Publish proposal' }).click();
+  await ann.getByRole('heading', { name: MORE.proposal }).waitFor({ timeout: 120_000 });
+  await ann.getByRole('button', { name: /^Support/ }).click();
+  await ann.getByRole('tab', { name: 'Participation' }).click();
+  for (const [value, score] of [['Everyone can walk it', 9], ['Made from what we have', 7]]) {
+    await ann.getByRole('button', { name: 'Add value' }).click({ timeout: 60_000 });
+    const sheet = ann.getByRole('dialog', { name: 'Add value' });
+    await sheet.getByPlaceholder(/^Add a value/).fill(value);
+    await sheet.locator('.dots button').nth(score - 1).click();
+    await sheet.getByRole('button', { name: 'Add value' }).click();
+    await sheet.waitFor({ state: 'hidden', timeout: 90_000 });
   }
-  await row.locator('.stock-chip').click();
-  await bob.locator('.choice-bar .choice.yes').click({ timeout: 30_000 });
-  await bob.waitForTimeout(8000); // The vote waits five seconds before it is sent (ADR 0190).
+});
+await part('words in the project’s chat', async () => {
+  await ann.goto(`${BASE}/search?q=Footscray`);
+  const href = await ann.locator('main a', { hasText: 'Footscray community kitchen' }).first().getAttribute('href', { timeout: 60_000 });
+  await projectChat(ann, BASE + href, 'Knives and boards are in the blue box by the door.');
+  await projectChat(bob, BASE + href, 'I can do the market run if someone lends me a trolley.');
 });
 log(`names: ${annName}, ${bobName}`);
 log(failed.length ? `failed: ${failed.join(', ')}` : 'done');

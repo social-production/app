@@ -163,7 +163,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `shell.networks` | Channels and communities panel | `c/shell/LeftRail.svelte`, `c/shell/RailLinkRow.svelte` |  | shell, rail |
 | `shell.discover` | Discover channels and communities | `f/shell/ScopeDiscoverSheet.svelte` |  | discover, sheets |
 | `shell.activity` | My activity panel | `f/shell/RightRailPanel.svelte`, `f/shell/RailWeek.svelte` | `stores/activityRail.svelte.ts` | rail |
-| `shell.sign-in-notice` | Sign in to do this | `f/shell/AuthActionNotice.svelte` | `stores/authNotice.svelte.ts` | guests |
+| `shell.signed-out-notice` | Why you were signed out | `f/shell/AuthActionNotice.svelte` | `stores/authNotice.svelte.ts` | sheets |
 | `shell.share` | Share | `c/overlay/ShareSheet.svelte`, `c/overlay/ShareUserMenu.svelte`, `c/overlay/ShareActions.svelte`, `f/shell/ShareHost.svelte` |  | shell, sheets |
 | `shell.photo` | Looking at a photo | `c/overlay/PhotoViewer.svelte` |  | attachments, sheets |
 | `shell.crop` | Adjust a photo | `c/overlay/ImageCropper.svelte`, `f/shell/PhotoCropHost.svelte` |  | scope-pictures, sheets |
@@ -255,8 +255,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `project.details` | Project page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte`, `c/DetailTopTabs.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, guests |
 | `project.event` | Event page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | events, private-events |
 | `project.take-part` | Project page: Take part | `f/projects/detail/ParticipationPanel.svelte`, `c/governance/PhaseStepper.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
-| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow |
-| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow |
+| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
+| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
 | `project.chat` | Project page: Chat | `f/projects/detail/ProjectChat.svelte`, `c/chat/ChatPanel.svelte` | `c/chat/chatState.svelte.ts` | public-chats, chat |
 | `project.links` | Project page: Links | `f/projects/detail/LinksTab.svelte` | `f/projects/detail/linksState.svelte.ts` | links |
 | `project.history` | Project page: History | `f/projects/detail/ProjectHistory.svelte`, `c/governance/HistoryTab.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
@@ -284,7 +284,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `take-part.proposal` | Proposal phase: values | `f/projects/phases/ValuePhase.svelte`, `c/values/ValueCard.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
 | `take-part.plan` | Plan phase | `f/projects/phases/PlanPhase.svelte`, `c/plans/PlanCard.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
 | `take-part.activity` | Activity phase | `f/projects/phases/ActivityPhase.svelte`, `c/activities/ActivityCalendar.svelte`, `c/activities/ActivityAgenda.svelte`, `f/projects/phases/PastSessions.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities |
-| `take-part.closed` | Closed | `f/projects/phases/ClosedSummary.svelte` | `f/projects/detail/detailState.svelte.ts` | convert |
+| `take-part.closed` | Closed | `f/projects/phases/ClosedSummary.svelte` | `f/projects/detail/detailState.svelte.ts` | convert, sheets |
 | `take-part.dock` | Take part’s bottom bar | `f/projects/detail/ParticipationDock.svelte`, `c/governance/PhaseWorkToolbar.svelte`, `c/governance/VoteDock.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
 
 **Popups and forms**
@@ -318,7 +318,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
-| `software.code` | Software project: Code | `f/projects/software/SoftwarePanel.svelte`, `f/projects/software/CodeAddDock.svelte` | `f/projects/software/softwareState.svelte.ts` | software |
+| `software.code` | Software project: Code | `f/projects/software/SoftwarePanel.svelte`, `f/projects/software/CodeAddDock.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
 | `service.requests` | Service: Requests | `f/projects/requests/RequestList.svelte`, `f/projects/requests/CollectiveRequests.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, service-requests |
 
 **Popups and forms**
@@ -348,18 +348,18 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
-| `commons.things` | Commons | `f/assets/AssetsPage.svelte`, `f/assets/NetworkAssetsTab.svelte`, `c/assets/ThingFilters.svelte` |  | borrow |
-| `commons.mine` | Commons: Mine | `f/assets/MineTab.svelte`, `f/assets/MineGiving.svelte` |  | borrow |
-| `commons.funds` | Commons: Funds | `f/assets/NetworkFundsTab.svelte`, `c/assets/FundRows.svelte` |  | borrow |
-| `commons.groups` | Commons: Groups | `f/assets/ManagersTab.svelte` |  |  |
-| `commons.holders` | Commons: Holders | `f/assets/HoldingBodiesTab.svelte`, `c/assets/HoldingBodyRow.svelte` |  |  |
-| `commons.holder` | A holding body | `f/assets/HoldingBodyPage.svelte`, `f/assets/HoldingMoney.svelte`, `f/assets/HoldingKey.svelte`, `f/assets/OpenManager.svelte` |  |  |
+| `commons.things` | Commons | `f/assets/AssetsPage.svelte`, `f/assets/NetworkAssetsTab.svelte`, `c/assets/ThingFilters.svelte` |  | borrow, sheets |
+| `commons.mine` | Commons: Mine | `f/assets/MineTab.svelte`, `f/assets/MineGiving.svelte` |  | borrow, sheets |
+| `commons.funds` | Commons: Funds | `f/assets/NetworkFundsTab.svelte`, `c/assets/FundRows.svelte` |  | borrow, sheets |
+| `commons.groups` | Commons: Groups | `f/assets/ManagersTab.svelte` |  | sheets |
+| `commons.holders` | Commons: Holders | `f/assets/HoldingBodiesTab.svelte`, `c/assets/HoldingBodyRow.svelte` |  | sheets |
+| `commons.holder` | A holding body | `f/assets/HoldingBodyPage.svelte`, `f/assets/HoldingMoney.svelte`, `f/assets/HoldingKey.svelte`, `f/assets/OpenManager.svelte` |  | sheets |
 | `commons.holder-pay` | How to pay a holding body | `f/assets/HoldingPay.svelte`, `c/assets/PayOptionsFields.svelte` |  | sheets |
 | `commons.holder-insurance` | A holding body’s insurance | `f/assets/HoldingInsurance.svelte` |  | sheets |
 | `commons.holder-purchasers` | Purchasers | `f/assets/HoldingPurchasers.svelte` |  | sheets |
 | `commons.guide` | Set up a holding body | `f/assets/HoldingGuidePage.svelte` |  |  |
 | `commons.apply` | Register a holding body | `f/assets/HoldingApplyForm.svelte` |  | sheets |
-| `distribution.produced` | Take part: Produced | `f/projects/distribution/StockCard.svelte`, `f/projects/distribution/ProducedAddDock.svelte`, `f/projects/distribution/StockRow.svelte` | `f/projects/distribution/stockState.svelte.ts` | distribution |
+| `distribution.produced` | Take part: Produced | `f/projects/distribution/StockCard.svelte`, `f/projects/distribution/ProducedAddDock.svelte`, `f/projects/distribution/StockRow.svelte` | `f/projects/distribution/stockState.svelte.ts` | distribution, sheets |
 
 **Popups and forms**
 
@@ -419,7 +419,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `channel.members` | A list of people | `c/overlay/PeopleSheet.svelte` |  | follows, sheets |
 | `channel.invite` | Invite people to a private community | `f/projects/scopes/CommunityInvitePanel.svelte`, `c/IconPopoverMenu.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
-| `channel.join-with-invite` | Join with invite | `f/projects/scopes/CommunityInvitePanel.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
+| `channel.join-with-invite` | Join with invite | `f/projects/scopes/CommunityInvitePanel.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities, sheets |
 | `channel.settings` | Channel or community settings | `f/projects/scopes/ScopeSettingsSheet.svelte`, `f/projects/scopes/ScopeSheetArt.svelte` |  | scope-settings, scope-pictures, sheets |
 | `channel.who-decides` | Remove someone from a community | `f/projects/scopes/ScopeWhoDecides.svelte` |  | closed-communities, sheets |
 | `channel.votes` | Votes in a channel or community | `f/projects/scopes/ScopeVoteSheet.svelte` |  | scope-pictures, sheets |

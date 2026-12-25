@@ -2,6 +2,7 @@ import '#lib/components/styles/service-requests.css';
 import '#lib/components/styles/values.css';
 import { click, nothing, photo, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
+import { authNotice } from '#lib/stores/authNotice.svelte.ts';
 
 const update = { open: true, pending: false, message: undefined, projectTitle: 'Community kitchen', onSubmit: nothing, onClose: nothing };
 const value = (mine) => ({
@@ -91,6 +92,14 @@ export default [
       decisions: { props: settings({ gov: gov({ open: [s.proposal()] }) }), act: () => click('.sheet-tabs button') },
       'only looking': { props: settings({ isMember: false }) },
     },
+  },
+  {
+    id: 'community-invite', name: 'Join with invite', of: 'features/projects/scopes/CommunityInvitePanel.svelte', load: () => import('#lib/features/projects/scopes/CommunityInvitePanel.svelte'), popup: false, wrap: ['main-frame', 'page', 'hero-card'],
+    states: { join: { props: { s: { scope: s.scopes[1], project: null, inviteDraft: '', invitePending: false, inviteFeedback: '' }, onRedeem: nothing, onInvite: nothing } } },
+  },
+  {
+    id: 'signed-out-notice', name: 'Why you were signed out', of: 'features/shell/AuthActionNotice.svelte', load: () => import('#lib/features/shell/AuthActionNotice.svelte'), popup: false,
+    states: { shows: { before: () => void (authNotice.message = 'This account was deleted, so you were signed out.') } },
   },
   {
     id: 'remove-member', name: 'Remove someone from a community', of: 'features/projects/scopes/ScopeWhoDecides.svelte', load: () => import('#lib/features/projects/scopes/ScopeWhoDecides.svelte'), popup: false,

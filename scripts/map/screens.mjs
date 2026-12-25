@@ -4,9 +4,7 @@
 const KITCHEN = 'Footscray community kitchen';
 const PLAN = 'Coburg Lake skatepark';
 const SERVICE = 'Inner North street and rubbish removal';
-const SOFTWARE = 'Courier routes app';
-const EVENT = 'Skatepark design night';
-const MANAGER = 'Demo Northside Commons Inc.';
+const EVENT = 'Birthday lunch at the hall';
 const REQUEST = 'Help moving a couch';
 const THREAD = 'What should we cook when it is hot?';
 const PART = 'Participation';
@@ -14,12 +12,14 @@ const PART = 'Participation';
 const at = (path, then) => ({ go: async (t) => (await t.open(path), await then?.(t)) });
 const guest = (path, then) => ({ as: 'guest', ...at(path, then) });
 const place = (name, tab, then) => ({ go: async (t) => (await t.place(name, tab), await then?.(t)) });
-const rail = (tab) => at('/', async (t) => {
+const rail = (tab) => ({ as: 'other', go: async (t) => {
+  await t.open('/');
   await t.button('Open activity');
   await t.page.locator('.right-rail [role=tab]').first().waitFor({ timeout: 30_000 });
   if (tab) await t.page.locator('.right-rail [role=tab]', { hasText: tab }).click();
-  await t.settle(4000);
-});
+  await t.page.locator('.right-rail .rail-item').first().waitFor({ timeout: tab === 'Requests' ? 5000 : 60_000 }).catch(() => {});
+  await t.settle(1500);
+} });
 const chat = (name, then) => at('/messages', async (t) => {
   await t.page.locator('.conversation-row', { hasText: name }).first().click({ timeout: 45_000 });
   await t.settle(1500);
@@ -30,8 +30,10 @@ const part = (id) => at(`/settings#${id}`, async (t) => {
   await t.settle(1500);
   await t.page.locator(`#${id}`).evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + scrollY - 70));
 });
+// The calendar and My activity read every space you are in, which takes a while on a fresh device.
+const planned = (t) => t.page.getByText('Loading your plans').first().waitFor({ state: 'detached', timeout: 150_000 }).then(() => t.settle(1500));
 const firstCard = '.surface';
-const home = (then, as) => ({ as, go: async (t) => (await t.open('/'), await t.page.locator(firstCard).first().waitFor({ timeout: 45_000 }), await t.settle(1500), await then?.(t)) });
+const home = (then, as) => ({ as, go: async (t) => (await t.open('/'), await t.tab('Global'), await t.page.locator(firstCard).first().waitFor({ timeout: 45_000 }), await t.settle(1500), await then?.(t)) });
 
 export const SCREENS = {
   'shell.top-bar': home((t) => t.mark('.topbar')),
@@ -42,7 +44,6 @@ export const SCREENS = {
   'shell.activity-coming-up': rail('Coming up'),
   'shell.activity-votes': rail('Votes'),
   'shell.activity-requests': rail('Requests'),
-  'shell.sign-in-notice': { as: 'guest', go: async (t) => (await t.place(THREAD), await t.page.getByRole('button', { name: 'Vote up' }).first().click()) },
   'search.results': guest('/search?q=kitchen', (t) => t.page.locator('main a').first().waitFor({ timeout: 45_000 })),
 
   'account.sign-up': guest('/onboarding', (t) => t.tab('Sign up')),
@@ -53,51 +54,44 @@ export const SCREENS = {
 
   'home.feed': home(undefined, 'guest'),
   'home.mine': at('/', async (t) => (await t.tab('Home'), await t.settle(2500))),
-  'home.region': at('/', async (t) => (await t.tab('Region'), await t.settle(2500))),
+  'home.region': guest('/', async (t) => {
+    await t.tab('Region');
+    await t.button('Choose a place');
+    await t.page.getByPlaceholder('Search a place').fill('Brunswick, Victoria');
+    await t.page.getByPlaceholder('Search a place').press('Enter');
+    await t.page.locator('.region-suggestions button').first().click({ timeout: 30_000 });
+    await t.button('Show results');
+    await t.settle(3000);
+  }),
   'home.empty': guest('/', async (t) => (await t.tab('Region'), await t.settle(1500))),
   'home.region-filters': at('/', async (t) => (await t.tab('Region'), await t.settle(1500), await t.button('Feed filters'))),
   'home.card': home((t) => t.mark(firstCard), 'guest'),
 
   'project.details': place(KITCHEN),
-  'project.event': place(EVENT),
-  'project.take-part': place(PLAN, PART),
-  'project.commons': place('Saturday working bee', 'Commons'),
-  'project.commons-manager': place(MANAGER, 'Commons'),
+  'project.event': { as: 'other', go: (t) => t.mine(EVENT) },
+  'project.take-part': place(SERVICE, PART),
   'project.chat': place(KITCHEN, 'Chat'),
   'project.links': place(PLAN, 'Links'),
   'project.history': place(KITCHEN, 'History'),
-  'project.dock': place(KITCHEN, undefined, (t) => t.mark('.dock-row')),
-  'project.dock-guest': { as: 'guest', go: async (t) => (await t.place(KITCHEN), await t.mark('.dock-row')) },
+  'project.dock': place(KITCHEN, undefined, (t) => t.mark('.dock-capsule:visible')),
+  'project.dock-guest': { as: 'guest', go: async (t) => (await t.place(KITCHEN), await t.mark('.dock-capsule:visible')) },
   'project.dock-more': place(KITCHEN, undefined, (t) => t.button('More actions')),
   'project.member-menu': place(KITCHEN, undefined, async (t) => (await t.button('More actions'), await t.page.getByRole('menuitem', { name: 'Members' }).click(), await t.button(/^More for /, false))),
-  'take-part.proposal': place('Hope Street', PART),
+  'take-part.proposal': place('Night walk along the creek', PART),
   'take-part.plan': place(PLAN, PART, (t) => t.page.locator('.plan-card').first().scrollIntoViewIfNeeded({ timeout: 45_000 })),
   'take-part.activity': place(KITCHEN, PART),
-  'take-part.closed': place('Lantern walk by the creek', PART),
-  'take-part.dock': place(KITCHEN, PART, (t) => t.mark('.dock-row')),
-  'software.code': place(SOFTWARE, PART, (t) => t.page.getByRole('radio', { name: /^Code/ }).click({ timeout: 45_000 })),
+  'take-part.dock': place(KITCHEN, PART, (t) => t.mark('.dock-capsule:visible')),
   'service.requests': place(SERVICE, PART, (t) => t.page.getByRole('radio', { name: /^Requests/ }).click({ timeout: 45_000 })),
-  'distribution.produced': place(KITCHEN, PART, (t) => t.page.getByRole('radio', { name: /^Produced/ }).click({ timeout: 45_000 })),
 
-  'commons.things': guest('/assets', async (t) => (await t.tab('Commons'), await t.settle(2500))),
-  'commons.mine': at('/assets?tab=mine', (t) => t.settle(4000)),
-  'commons.funds': guest('/assets', async (t) => (await t.tab('Funds'), await t.settle(2500))),
-  'commons.groups': guest('/assets', async (t) => (await t.tab('Groups'), await t.settle(2500))),
-  'commons.holders': guest('/assets', async (t) => (await t.tab('Holders'), await t.settle(2500))),
-  'commons.holder': at('/assets', async (t) => {
-    await t.tab('Holders');
-    await t.page.getByRole('link', { name: /Northside/ }).first().click({ timeout: 45_000 });
-    await t.settle(2500);
-  }),
   'commons.guide': guest('/assets/guide'),
 
   'request.details': place(REQUEST),
   'request.chat': place(REQUEST, 'Chat'),
   'request.links': place(REQUEST, 'Links'),
-  'request.dock': place(REQUEST, undefined, (t) => t.mark('.dock-row')),
+  'request.dock': place(REQUEST, undefined, (t) => t.mark('.dock-capsule:visible')),
   'thread.page': place(THREAD),
-  'post.page': { as: 'guest', go: async (t) => {
-    await t.open('/');
+  'post.page': { go: async (t) => {
+    await t.open('/profile');
     const link = t.page.locator('main a[href^="/posts/"]').first();
     await link.waitFor({ state: 'attached', timeout: 60_000 });
     await t.open(await link.getAttribute('href'));
@@ -105,9 +99,9 @@ export const SCREENS = {
   'thread.actions': place(THREAD, undefined, (t) => t.mark('.item-actions')),
   'thread.sort-menu': place(THREAD, undefined, (t) => t.button('Sort comments', false)),
   'thread.comment': place(THREAD, undefined, (t) => t.mark('.comment-card')),
-  'post.comment': { as: 'guest', go: async (t) => {
+  'post.comment': { go: async (t) => {
     await SCREENS['post.page'].go(t);
-    await t.page.locator('.comment-card .comment-body, .comment-card [role=link]').first().click({ timeout: 45_000 });
+    await t.page.locator('.comment-card p.body').first().click({ timeout: 45_000 });
     await t.settle(1500);
   } },
 
@@ -115,7 +109,6 @@ export const SCREENS = {
   'channel.community': at('/communities/elm-street-crew', (t) => t.settle(1500)),
   'channel.platform': at('/platform', (t) => t.settle(2000)),
   'channel.invite': at('/communities/elm-street-crew', (t) => t.button(/^Invite people to /, false)),
-  'channel.join-with-invite': { as: 'other', go: async (t) => (await t.open('/communities/elm-street-crew'), await t.button(/^Join .* with invite/, false)) },
 
   'map.panel': guest('/', async (t) => (await t.button('Open map'), await t.settle(6000))),
   'map.page': guest('/map', (t) => t.settle(6000)),
@@ -125,20 +118,21 @@ export const SCREENS = {
   'messages.chat': chat('jordan'),
   'messages.public-chat': at('/messages', async (t) => {
     await t.tab(/^Public/);
-    await t.page.locator('.conversation-row', { hasText: KITCHEN }).first().click({ timeout: 45_000 });
+    await t.page.locator('.conversation-row', { hasText: KITCHEN }).first().click({ timeout: 90_000 });
     await t.settle(1500);
   }),
   'messages.about': chat('jordan', (t) => t.button(/^About /, false)),
   'messages.about-space': at('/messages', async (t) => {
     await SCREENS['messages.public-chat'].go(t);
     await t.button(/^About /, false);
+    await t.page.locator('.about-tile', { hasText: 'Page' }).waitFor({ timeout: 60_000 });
   }),
   'messages.bubble-menu': chat('jordan', (t) => t.page.locator('.chat-log').getByText('Can you bring the big pot').first().click({ button: 'right' })),
   'call.screen': chat('jordan', async (t) => (await t.button(/^Call /, false), await t.settle(1500), await t.page.getByRole('button', { name: 'Allow microphone' }).click({ timeout: 4000 }).catch(() => {}), await t.page.locator('.call-screen').waitFor({ timeout: 20_000 }))),
 
-  'calendar.week': at('/calendar', (t) => t.settle(6000)),
-  'calendar.month': at('/calendar', async (t) => (await t.button('Month'), await t.settle(6000))),
-  'notifications.page': at('/notifications', (t) => t.settle(2500)),
+  'calendar.month': at('/calendar', (t) => planned(t)),
+  'calendar.week': at('/calendar', async (t) => (await t.button('Week'), await planned(t))),
+  'notifications.page': { as: 'other', go: async (t) => (await t.open('/notifications'), await t.page.locator('.notification-card, article').first().waitFor({ timeout: 90_000 }), await t.settle(1500)) },
   'invites.page': at('/invites', (t) => t.page.locator('.invites li').first().waitFor({ timeout: 90_000 })),
 
   'profile.page': guest('/search?q=maya', async (t) => {
@@ -168,5 +162,5 @@ export const SCREENS = {
   'about.decisions': guest('/about', (t) => t.tab(/Decisions/)),
   'about.network': guest('/about', (t) => t.tab(/network/i)),
   'feedback.list': guest('/feedback', (t) => t.settle(1500)),
-  'feedback.item': guest('/feedback', async (t) => (await t.page.getByText('The map forgets my place').first().click({ timeout: 45_000 }), await t.settle(1500))),
+  'feedback.item': at('/feedback', async (t) => (await t.page.getByText('The map forgets my place').first().click({ timeout: 45_000 }), await t.settle(1500))),
 };

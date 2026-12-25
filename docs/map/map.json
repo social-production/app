@@ -338,7 +338,6 @@
     ]
    ],
    "leads": [
-    "shell.sign-in-notice",
     "create.channel",
     "channel.page",
     "channel.community"
@@ -376,7 +375,7 @@
     "shell.activity-coming-up",
     "shell.activity-votes",
     "shell.activity-requests",
-    "calendar.week"
+    "calendar.month"
    ],
    "who": "member",
    "on": "both",
@@ -473,21 +472,17 @@
    "picture": "pictures/shell.activity-requests.webp"
   },
   {
-   "id": "shell.sign-in-notice",
+   "id": "shell.signed-out-notice",
    "area": "Everywhere",
-   "name": "Sign in to do this",
+   "name": "Why you were signed out",
    "type": "notice",
    "kind": "popup",
    "form": false,
-   "for": "A small bar when someone signed out taps something that needs an account.",
+   "for": "A small bar that says why the account was signed out here, with a link to sign in.",
    "from": [
     [
-     "thread.page",
-     "Support, a comment or Report while signed out"
-    ],
-    [
-     "shell.discover",
-     "Join while signed out"
+     "home.feed",
+     "shows by itself after the account was signed out"
     ]
    ],
    "leads": [
@@ -497,15 +492,16 @@
    "but": "Only while signed out.",
    "on": "both",
    "liveNear": {
-    "id": "search.results",
-    "url": "https://ui-production-333c.up.railway.app/search"
+    "id": "home.feed",
+    "url": "https://ui-production-333c.up.railway.app/"
    },
    "file": "features/shell/AuthActionNotice.svelte",
    "data": "stores/authNotice.svelte.ts",
    "tests": [
-    "guests"
+    "sheets"
    ],
-   "picture": "pictures/shell.sign-in-notice.webp"
+   "picture": "pictures/shell.signed-out-notice.webp",
+   "sheet": "signed-out-notice/shows"
   },
   {
    "id": "shell.share",
@@ -1028,7 +1024,11 @@
      "Sign up to join"
     ],
     [
-     "shell.sign-in-notice",
+     "thread.page",
+     "Vote or comment, while signed out"
+    ],
+    [
+     "shell.signed-out-notice",
      "Sign in"
     ],
     [
@@ -1459,6 +1459,7 @@
     "shell.bottom-bar",
     "shell.create-menu",
     "shell.sign-in-to-create",
+    "shell.signed-out-notice",
     "shell.new-version",
     "account.offer-passkey",
     "account.offer-notifications",
@@ -2613,9 +2614,11 @@
    },
    "file": "features/projects/assets/AssetsTab.svelte",
    "tests": [
-    "borrow"
+    "borrow",
+    "sheets"
    ],
-   "picture": "pictures/project.commons.webp"
+   "picture": "pictures/project.commons.webp",
+   "sheet": "commons-tab/any other project"
   },
   {
    "id": "project.commons-manager",
@@ -2650,9 +2653,11 @@
    },
    "file": "features/projects/assets/AssetsTab.svelte",
    "tests": [
-    "borrow"
+    "borrow",
+    "sheets"
    ],
-   "picture": "pictures/project.commons-manager.webp"
+   "picture": "pictures/project.commons-manager.webp",
+   "sheet": "commons-tab/a group that keeps things"
   },
   {
    "id": "project.chat",
@@ -3316,9 +3321,11 @@
    "file": "features/projects/phases/ClosedSummary.svelte",
    "data": "features/projects/detail/detailState.svelte.ts",
    "tests": [
-    "convert"
+    "convert",
+    "sheets"
    ],
-   "picture": "pictures/take-part.closed.webp"
+   "picture": "pictures/take-part.closed.webp",
+   "sheet": "closed/read"
   },
   {
    "id": "take-part.dock",
@@ -4327,9 +4334,11 @@
    ],
    "data": "features/projects/software/softwareState.svelte.ts",
    "tests": [
-    "software"
+    "software",
+    "sheets"
    ],
-   "picture": "pictures/software.code.webp"
+   "picture": "pictures/software.code.webp",
+   "sheet": "code/open"
   },
   {
    "id": "software.new-pr",
@@ -4712,9 +4721,11 @@
     "components/assets/ThingFilters.svelte"
    ],
    "tests": [
-    "borrow"
+    "borrow",
+    "sheets"
    ],
-   "picture": "pictures/commons.things.webp"
+   "picture": "pictures/commons.things.webp",
+   "sheet": "commons/things"
   },
   {
    "id": "commons.mine",
@@ -4746,9 +4757,11 @@
     "features/assets/MineGiving.svelte"
    ],
    "tests": [
-    "borrow"
+    "borrow",
+    "sheets"
    ],
-   "picture": "pictures/commons.mine.webp"
+   "picture": "pictures/commons.mine.webp",
+   "sheet": "commons/mine"
   },
   {
    "id": "commons.funds",
@@ -4779,9 +4792,11 @@
     "components/assets/FundRows.svelte"
    ],
    "tests": [
-    "borrow"
+    "borrow",
+    "sheets"
    ],
-   "picture": "pictures/commons.funds.webp"
+   "picture": "pictures/commons.funds.webp",
+   "sheet": "commons/funds"
   },
   {
    "id": "commons.groups",
@@ -4808,8 +4823,11 @@
     "url": "https://ui-production-333c.up.railway.app/assets"
    },
    "file": "features/assets/ManagersTab.svelte",
-   "tests": [],
-   "picture": "pictures/commons.groups.webp"
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/commons.groups.webp",
+   "sheet": "commons/groups"
   },
   {
    "id": "commons.holders",
@@ -4840,8 +4858,11 @@
    "also": [
     "components/assets/HoldingBodyRow.svelte"
    ],
-   "tests": [],
-   "picture": "pictures/commons.holders.webp"
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/commons.holders.webp",
+   "sheet": "commons/holders"
   },
   {
    "id": "commons.holder",
@@ -4880,8 +4901,11 @@
     "features/assets/HoldingKey.svelte",
     "features/assets/OpenManager.svelte"
    ],
-   "tests": [],
-   "picture": "pictures/commons.holder.webp"
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/commons.holder.webp",
+   "sheet": "holder/page"
   },
   {
    "id": "commons.holder-pay",
@@ -5421,9 +5445,11 @@
    ],
    "data": "features/projects/distribution/stockState.svelte.ts",
    "tests": [
-    "distribution"
+    "distribution",
+    "sheets"
    ],
-   "picture": "pictures/distribution.produced.webp"
+   "picture": "pictures/distribution.produced.webp",
+   "sheet": "produced/list"
   },
   {
    "id": "distribution.new-batch",
@@ -5735,8 +5761,8 @@
     ]
    ],
    "leads": [
-    "shell.sign-in-notice",
     "shell.options",
+    "account.sign-up",
     "thread.actions",
     "thread.sort-menu",
     "thread.comment"
@@ -6076,7 +6102,7 @@
     "channel.settings"
    ],
    "who": "anyone",
-   "but": "A private community shows only its name until you are invited.",
+   "but": "A private community opens only for its members and people with an invite.",
    "on": "both",
    "route": "/communities/[slug]",
    "liveNear": {
@@ -6206,7 +6232,7 @@
    "from": [
     [
      "channel.community",
-     "Join with invite, before joining"
+     "Join with invite, after opening an invite link"
     ]
    ],
    "leads": [],
@@ -6219,9 +6245,11 @@
    "file": "features/projects/scopes/CommunityInvitePanel.svelte",
    "data": "features/projects/scopes/scopeState.svelte.ts",
    "tests": [
-    "closed-communities"
+    "closed-communities",
+    "sheets"
    ],
-   "picture": "pictures/channel.join-with-invite.webp"
+   "picture": "pictures/channel.join-with-invite.webp",
+   "sheet": "community-invite/join"
   },
   {
    "id": "channel.settings",
@@ -7339,14 +7367,14 @@
    "id": "calendar.week",
    "area": "Calendar, notifications and invites",
    "name": "My calendar: week",
-   "type": "screen",
+   "type": "tab",
    "kind": "screen",
    "form": false,
    "for": "Your activities and events day by day.",
    "from": [
     [
-     "shell.activity",
-     "the calendar button, or a day"
+     "calendar.month",
+     "Week"
     ],
     [
      "project.details",
@@ -7365,7 +7393,6 @@
    ],
    "who": "member",
    "on": "both",
-   "route": "/calendar",
    "file": "features/calendar/CalendarPage.svelte",
    "also": [
     "components/calendar/WeekStrip.svelte"
@@ -7380,22 +7407,28 @@
    "id": "calendar.month",
    "area": "Calendar, notifications and invites",
    "name": "My calendar: month",
-   "type": "tab",
+   "type": "screen",
    "kind": "screen",
    "form": false,
-   "for": "The whole month, with dots for what is planned.",
+   "for": "The whole month, with what is planned on each day.",
    "from": [
+    [
+     "shell.activity",
+     "the calendar button, or a day"
+    ],
     [
      "calendar.week",
      "Month"
     ]
    ],
    "leads": [
+    "calendar.week",
     "calendar.go-to-month",
     "calendar.near-me"
    ],
    "who": "member",
    "on": "both",
+   "route": "/calendar",
    "file": "features/calendar/CalendarPage.svelte",
    "also": [
     "components/calendar/MonthGrid.svelte"

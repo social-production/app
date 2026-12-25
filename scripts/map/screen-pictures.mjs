@@ -30,7 +30,8 @@ async function person(browser, words) {
 function tools(page) {
   const found = new Map();
   const settle = async (ms = 700) => {
-    await page.locator('.skeleton, [aria-busy="true"], #boot-shell').first().waitFor({ state: 'detached', timeout: 20_000 }).catch(() => {});
+    // The grey bars and the green line of a page that is still loading, or its opening screen.
+    await page.waitForFunction(() => ![...document.querySelectorAll('.sk, .loading-line, .opening-screen, #boot-shell')].some((n) => n.checkVisibility()), null, { timeout: 40_000 }).catch(() => {});
     await page.waitForTimeout(ms);
   };
   const open = async (path) => {
@@ -56,11 +57,23 @@ function tools(page) {
         await settle(1500);
       }
     },
+    /** Opens a private event of yours: search doesn't list those, Messages does. */
+    async mine(name) {
+      await open('/messages');
+      await page.getByRole('tab', { name: /^Public/ }).click();
+      await page.locator('.conversation-row', { hasText: name }).first().click({ timeout: 60_000 });
+      await page.getByRole('button', { name: /^About / }).first().click({ timeout: 30_000 });
+      await page.locator('.about-tile', { hasText: 'Page' }).click();
+      await page.locator('.project-detail h1').waitFor({ timeout: 60_000 });
+      await settle(1500);
+    },
     button: (name, exact = true) => page.getByRole('button', { name, exact }).first().click({ timeout: 30_000 }),
     tab: (name) => page.getByRole('tab', { name }).first().click({ timeout: 30_000 }),
     /** A green line round the part the picture is about. */
     async mark(selector) {
-      const box = await page.locator(selector).first().boundingBox({ timeout: 20_000 });
+      const part = page.locator(selector).first();
+      await part.waitFor({ timeout: 30_000 });
+      const box = await part.boundingBox();
       await page.evaluate(({ x, y, width, height }) => {
         const line = document.createElement('div');
         line.style.cssText = `position:fixed;z-index:2147483647;pointer-events:none;border:3px solid #2f8a57;border-radius:16px;box-shadow:0 0 0 2000px rgba(24,24,27,.28);left:${Math.max(x - 6, 3)}px;top:${Math.max(y - 6, 3)}px;width:${Math.min(width + 12, innerWidth - 6)}px;height:${height + 12}px`;
@@ -95,11 +108,10 @@ export async function screenPictures(browser, items, save) {
     }
     await page.context().close();
   };
-  // Two readers at once; the second founder's few pictures come after, on the same pace.
-  const half = Math.ceil(todo.me.length / 2);
+  // Three readers at once; the second founder's few pictures come after the guest's.
+  const share = Math.ceil(todo.me.length / 3);
   await Promise.all([
-    run(todo.me.slice(0, half), one.phrase),
-    run(todo.me.slice(half), one.phrase),
+    ...[0, 1, 2].map((n) => run(todo.me.slice(n * share, (n + 1) * share), one.phrase)),
     run(todo.guest).then(() => run(todo.other, two.phrase)),
   ]);
   return missed;

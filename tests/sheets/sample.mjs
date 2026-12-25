@@ -138,3 +138,26 @@ export const help = (enabled) => ({
   settings: { enabled, port: 8787, publicUrl: enabled ? 'http://203.0.113.7:8787' : '' }, running: true, error: null, announce: null,
 });
 export const device = (id, more = {}) => ({ id, kind: 'app', name: 'Old phone', seen: micros(-DAY), this: false, via: [], ...more });
+
+// What the commons pages read: empty, or a small tool library (`fillCommons(true)`).
+const nothingShared = { things: [], funds: [], loans: [], bodies: [], stock: [], mine: { loans: [], buying: [], donations: [] }, network: { assets: [], funds: [], managers: [] } };
+const item = (id, name, category, more = {}) => ({ ...drill, id, name, category, count: 1, lent: 0, manager: 'm1', managerTitle: 'Fitzroy tool library', holder: body.legalName, ...more });
+const things = [
+  item('a1', 'Cordless drill', 'tools', { count: 3, lent: 1 }), item('a3', 'Ladder', 'tools', { count: 2 }), item('a4', 'Box trailer', 'vehicles', { lent: 1 }),
+  item('a5', 'Back room at the hall', 'spaces'), item('a6', 'Compost', 'materials', { counting: 'quantity', count: 200, unit: 'kg' }),
+];
+const mulch = { ...fund, id: 'f2', title: 'Mulch for the hall garden', total: 12000, raised: 11000, donors: 3, useUp: true, owed: [] };
+const funds = [fund, mulch].map((f) => ({ ...f, manager: 'm1', managerTitle: 'Fitzroy tool library' }));
+const mine = (more) => ({
+  request: 'r1', manager: 'm1', custodian: 'maria', asset: 'a1', assetName: 'Cordless drill', count: 1, useUp: false, from: millis(-3 * DAY), until: millis(4 * DAY),
+  forSpace: null, status: 'passed', state: 'out', daysOverdue: 0, ...more,
+});
+const fullCommons = {
+  things, funds, stock: [stock('in-stock', { view: list(), vote: null }), stock('voting', { id: 's2' }, { item: 'Bread', unit: 'loaves', amount: 30 })],
+  loans: [loan({ sent: 'x', received: 'y', steps: lent, state: 'out' }), loan({ id: 'r2', asset: 'a3', forSpace: 'Saturday working bee' })],
+  bodies: [body, { ...body, id: 'b2', legalName: 'Brunswick Garden Trust', standing: 'pending', support: 3, oppose: 1, project: null }],
+  mine: { loans: [mine({}), mine({ request: 'r2', asset: 'a3', assetName: 'Ladder', forSpace: 'Community kitchen', status: 'open', state: null })], buying: [], donations: [{ fund: funds[0], amount: 2500, at: millis(-DAY), refunded: false }] },
+  network: { assets: things, funds, managers: [{ ...managers[0], assets: 5, funds: 2 }] },
+};
+export let shared = nothingShared;
+export const fillCommons = (full) => void (shared = full ? fullCommons : nothingShared);
