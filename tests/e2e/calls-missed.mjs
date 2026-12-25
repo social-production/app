@@ -18,6 +18,7 @@ const timer = /^\d\d:\d\d$/;
 
 const ann = await device({ viewport: phone });
 await ann.addInitScript(evenChatIds);
+await ann.addInitScript(tapInvites);
 const { key: annKey } = await newPerson(ann, annName);
 const bob = await device({ viewport: phone });
 const { key: bobKey, words } = await newPerson(bob, bobName);
@@ -110,39 +111,48 @@ function countInvites() {
   };
 }
 
-/** In the page: send each invite to someone else, as a changed app could. `swaps` are pairs of
- * equally long byte strings. */
-function redirectInvites(swaps) {
+/** In the page: remember which device each call invite goes to and, once `redirect` is set, send it
+ * to that device and chat instead, as a changed app could. A device's key isn't its person's. */
+function tapInvites() {
+  window.redirect = null;
+  const text = (value) => [...new TextEncoder().encode(value)];
+  const find = (bytes, part, from = 0) => {
+    for (let i = from; i + part.length <= bytes.length; i++) if (part.every((b, j) => bytes[i + j] === b)) return i;
+    return -1;
+  };
+  // MessagePack: "agents", a list of one, 39 bytes.
+  const head = [...text('agents'), 0x91, 0xc4, 39];
   const send = WebSocket.prototype.send;
   WebSocket.prototype.send = function (data) {
     if (typeof data === 'string' || data instanceof Blob) return send.call(this, data);
     const bytes = new Uint8Array(data.buffer ?? data, data.byteOffset ?? 0, data.byteLength).slice();
-    if (new TextDecoder().decode(bytes).includes('"type":"invite"')) {
-      for (const [from, to] of swaps)
-        for (let i = 0; i + from.length <= bytes.length; i++)
-          if (from.every((b, j) => bytes[i + j] === b)) bytes.set(to, i);
-    }
+    if (find(bytes, text('"type":"invite"')) < 0) return send.call(this, data);
+    const at = find(bytes, head) + head.length;
+    if (at < head.length) throw new Error('the invite does not go to exactly one device');
+    window.invited = [...bytes.slice(at, at + 39)];
+    const { device, chat, as } = window.redirect ?? {};
+    if (device) bytes.set(device, at);
+    for (let i = 0; as && (i = find(bytes, text(chat), i)) >= 0; ) bytes.set(text(as), i);
     return send.call(this, bytes);
   };
 }
 
-const raw = (key) => [...Buffer.from(key.slice(1), 'base64url')];
-const text = (value) => [...Buffer.from(value)];
 const seedOf = (url) => new URL(url).searchParams.get('conversation');
+const bobsDevice = await ann.evaluate(() => window.invited);
 const cat = await device({ viewport: phone });
 await cat.addInitScript(evenChatIds);
+await cat.addInitScript(tapInvites);
 await newPerson(cat, catName);
 const catChat = await startChat(cat, catName, ann, annName, annKey, `Hi ${stamp}`);
-const toBob = [raw(annKey), raw(bobKey)];
-const asAnnsChat = [text(seedOf(catChat)), text(seedOf(chatUrl))];
-assert.equal(asAnnsChat[0].length, asAnnsChat[1].length, 'chat ids are equally long');
+const [chat, annsChat] = [seedOf(catChat), seedOf(chatUrl)];
+assert.equal(chat.length, annsChat.length, 'chat ids are equally long');
 
-for (const [what, swaps] of [
-  ['a chat that is not his', [toBob]],
-  ['his chat with Ann', [toBob, asAnnsChat]],
+for (const [what, redirect] of [
+  ['a chat that is not his', { device: bobsDevice }],
+  ['his chat with Ann', { device: bobsDevice, chat, as: annsChat }],
 ]) {
   await cat.goto(catChat);
-  await cat.evaluate(redirectInvites, swaps);
+  await cat.evaluate((to) => (window.redirect = to), redirect);
   const before = await later.evaluate(() => window.invites);
   await cat.getByRole('button', { name: `Call ${annName}` }).click();
   await later.waitForFunction((n) => window.invites >= n + 3, before, { timeout: 60_000 });
