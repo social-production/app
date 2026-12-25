@@ -83,7 +83,7 @@ const later = await bobContext.newPage();
 later.on('pageerror', (e) => errors.push(String(e)));
 await later.addInitScript(countInvites);
 await later.goto(`${BASE}/messages`);
-await row(later, annName).locator('.conversation-preview', { hasText: 'Missed call' }).waitFor({ timeout: 120_000 });
+await row(later, annName).locator('.unread-pill').waitFor({ timeout: 120_000 });
 await later.screenshot({ path: `${out}/phone390-call-missed-row.png` });
 await later.goto(chatUrl);
 await line(later, 'Missed call').nth(2).waitFor({ timeout: 120_000 });

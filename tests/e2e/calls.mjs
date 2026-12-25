@@ -8,11 +8,11 @@
 // (ADR 0051): "Call declined", one "Voice call · 0:0X" on both phones, then "No answer".
 // Hanging up first, nobody answering, two devices and strangers: calls-missed.mjs.
 //   node tests/e2e/calls.mjs http://localhost:4174 [screens dir]
-// It signs up two test accounts, so it may run against the live test network too.
+// It signs up two test accounts, and the dev founders vote, so it runs only against a local seed node.
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 
-import { line, newPerson, phone, screen, screenGone, startChat, status, statusIs } from './callLib.mjs';
+import { approveRelay, line, newPerson, phone, screen, screenGone, startChat, status, statusIs } from './callLib.mjs';
 import { BASE, browser, device, errors, log, messageFromProfile } from './lib.mjs';
 
 const out = process.argv[3] ?? 'screens';
@@ -85,6 +85,7 @@ log('a blocked caller does not ring');
 
 // Bob's app is closed, on a phone that a push can wake: what the Android app adds to the page.
 // The push itself needs Google; here he "opens the app" by hand, 20 seconds into the ring.
+await approveRelay();
 await bob.context().addInitScript(() => {
   const key = btoa(String.fromCharCode(...new Uint8Array(32).fill(9)));
   window.SpPush = {

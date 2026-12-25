@@ -1,6 +1,8 @@
 // What the call tests share (calls.mjs, calls-missed.mjs): the call screen, the chat's call
 // lines, and two people who already have a direct chat.
-import { BASE, log, messageFromProfile, signUp } from './lib.mjs';
+import { readFileSync } from 'node:fs';
+
+import { BASE, device, log, messageFromProfile, phraseSignIn, signUp } from './lib.mjs';
 
 export const phone = { width: 390, height: 844 };
 
@@ -45,4 +47,21 @@ export async function startChat(a, aName, b, bName, bKey, body) {
 export async function newPerson(page, name) {
   const words = await signUp(page, name);
   return { key: await accountKey(page), words };
+}
+
+/** The dev founders vote the local seed in as a push relay. On the launch network it counts as
+ * approved from the start, because its key founded that network; a local one has another key. */
+export async function approveRelay() {
+  const founders = JSON.parse(readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url)));
+  for (const { phrase } of founders) {
+    const page = await device({ viewport: phone });
+    await phraseSignIn(page, phrase.split(' '));
+    await page.goto(`${BASE}/network`);
+    const support = page.locator('#push-relays').getByRole('button', { name: 'Support' });
+    await support.click({ timeout: 60_000 });
+    await page.locator('#push-relays [aria-pressed="true"]', { hasText: 'Support' }).waitFor({ timeout: 60_000 });
+    if (phrase === founders.at(-1).phrase)
+      await page.locator('#push-relays .hb-standing', { hasText: 'Approved' }).waitFor({ timeout: 60_000 });
+    await page.context().close();
+  }
 }
