@@ -118,6 +118,42 @@ async fn two_phones_chat_with_nobody_else() {
     }
 }
 
+/// The other's phone was swiped away or lost power, so it is still listed. Opening the app then shows
+/// the chat, which is all here, and a message can be written.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_chat_opens_while_the_others_phone_is_gone() {
+    let world = World::new("gone").await;
+    let seed = world.seed().await;
+    let mut ann = world.phone().await;
+    let bob = world.phone().await;
+    ann.write_profile("Ann").await.expect("profile");
+    bob.write_profile("Bob").await.expect("profile");
+    let name = chat::seed_of(&ann.person);
+    let hers = chat::start(&ann, &name, &bob.person).await;
+    chat::accept(&bob, SOON).await.expect("the invitation");
+    chat::post(&ann, &hers, "hello").await.expect("post");
+    bob.close().await;
+    ann.switch_off().await;
+    let gone = kitsune2_core::Ed25519LocalAgent::default();
+    world.closed_device(&gone, hers.dna_hash()).await;
+    ann.switch_on().await;
+    // The app has asked who is there before a person gets to the chat.
+    tokio::time::sleep(Duration::from_secs(3)).await;
+
+    let started = std::time::Instant::now();
+    let read = chat::reads(&ann, &hers, 1).await;
+    let opened = started.elapsed();
+    println!("the chat opened after {opened:?}: {read:?}");
+    let wrote = chat::post(&ann, &hers, "are you there?").await;
+    let done = started.elapsed();
+    println!("written after {done:?}: {}", wrote.is_ok());
+    ann.close().await;
+    seed.close_last().await;
+    assert_eq!(read, Ok(true), "the chat didn't open");
+    wrote.expect("writing");
+    assert!(done < Duration::from_secs(15), "it took {done:?}");
+}
+
 /// A phone opens a project it has never seen, and one it saw before with the seed away.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_phone_opens_a_project() {
