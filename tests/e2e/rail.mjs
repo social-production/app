@@ -131,7 +131,8 @@ log('bob opened the vote from his rail and voted yes');
 const history = () => rail(bob).locator('.history-row', { hasText: 'You voted Yes' });
 for (let i = 0; ; i++) {
   await railButton(bob).click();
-  await rail(bob).getByText('No votes waiting').waitFor({ state: 'attached', timeout: 60_000 }).catch(() => {});
+  await railTab(bob, 'Votes');
+  await rail(bob).getByText('No votes waiting').waitFor({ timeout: 15_000 }).catch(() => {});
   if (await rail(bob).getByText('History', { exact: true }).count()) {
     await rail(bob).getByText('History', { exact: true }).click();
     if (await history().waitFor({ timeout: 5_000 }).then(() => true, () => false)) break;
