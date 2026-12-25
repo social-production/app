@@ -60,7 +60,7 @@ a{color:var(--accent-ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(158px,45%),1fr));gap:26px 16px;margin-top:18px;align-items:start}
 .place{display:grid;gap:8px;grid-template-columns:minmax(0,1fr);align-content:start}
 .shot{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
-.shot img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;object-position:top}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:390/844;object-fit:cover;object-position:top}
 .shot span{display:grid;place-content:center;gap:6px;aspect-ratio:390/844;padding:14px;text-align:center;font-size:13px;color:var(--soft)}
 .place b{line-height:1.25;overflow-wrap:break-word}
 .place small{color:var(--soft)}
