@@ -328,6 +328,10 @@ const ASK_AGAIN_AFTER: [Duration; 3] = [
 /// Social Production patch (ADR 0182): how long `answers` remembers.
 const ANSWERED_FOR: Duration = Duration::from_secs(30);
 const SILENT_FOR: Duration = Duration::from_secs(4);
+/// Social Production patch (ADR 0182): how long listing what is in a private network waits for a
+/// member, and for how long one that said nothing isn't asked for a list again.
+const LISTED_WITHIN: Duration = Duration::from_secs(5);
+const NOT_ASKED_FOR: Duration = Duration::from_secs(10);
 /// Timeout for each individual ping request.
 const PING_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -910,6 +914,59 @@ impl HolochainP2pActor {
         let now = kitsune2_api::Timestamp::now();
         members.retain(|info| !info.is_tombstone && info.expires_at > now);
         Ok(members)
+    }
+
+    /// Social Production patch (ADR 0182): the members to ask for a list of links in a private
+    /// network, and how. Reading a chat lists a dozen things one after another, and each waited the
+    /// whole time limit for a phone that had just gone, though everything was here. What is missing
+    /// here comes by itself, since whoever writes tells every member.
+    fn to_list(
+        &self,
+        dna_hash: &DnaHash,
+        tag: &'static str,
+        loc: u32,
+        agents: Vec<(AgentPubKey, Url)>,
+        options: &mut NetworkRequestOptions,
+    ) -> HolochainP2pResult<Vec<(AgentPubKey, Url)>> {
+        if !self.is_private(dna_hash) {
+            return Ok(agents);
+        }
+        let limit = u64::try_from(LISTED_WITHIN.as_millis()).unwrap_or(u64::MAX);
+        options.timeout_ms = Some(options.timeout_ms.unwrap_or(limit).min(limit));
+        let answered = self.answered.lock().expect("poisoned");
+        let asked: Vec<_> = agents
+            .into_iter()
+            .filter(|(_, url)| {
+                let last = answered.get(&(dna_hash.clone(), url.clone()));
+                !last.is_some_and(|(at, there)| !there && at.elapsed() < NOT_ASKED_FOR)
+            })
+            .collect();
+        if asked.is_empty() {
+            return Err(HolochainP2pError::NoPeersForLocation(tag.into(), loc));
+        }
+        Ok(asked)
+    }
+
+    /// Social Production patch (ADR 0182): nobody in a private network answered [`Self::to_list`]'s
+    /// question. That is the same as nobody being there: what is held here is the answer.
+    fn nobody_listed(
+        &self,
+        dna_hash: &DnaHash,
+        tag: &'static str,
+        loc: u32,
+        asked: Vec<Url>,
+        err: HolochainP2pError,
+    ) -> HolochainP2pError {
+        if !self.is_private(dna_hash) {
+            return err;
+        }
+        tracing::debug!(?err, "no member answered");
+        let now = std::time::Instant::now();
+        let mut answered = self.answered.lock().expect("poisoned");
+        for url in asked {
+            answered.insert((dna_hash.clone(), url), (now, false));
+        }
+        HolochainP2pError::NoPeersForLocation(tag.into(), loc)
     }
 
     /// Social Production patch (ADR 0182): whether all members of this network keep everything in
@@ -2435,7 +2492,7 @@ impl actor::HcP2p for HolochainP2pActor {
         &self,
         dna_hash: DnaHash,
         link_key: WireLinkKey,
-        options: GetLinksRequestOptions,
+        mut options: GetLinksRequestOptions,
         zome_call_origin: Option<(ZomeName, FunctionName)>,
     ) -> BoxFut<'_, HolochainP2pResult<Vec<WireLinkOps>>> {
         Box::pin(async move {
@@ -2455,6 +2512,10 @@ impl actor::HcP2p for HolochainP2pActor {
                     &options.network_req_options,
                 )
                 .await?;
+            // Social Production patch (ADR 0182): a private network's lists don't wait long.
+            let requested = &mut options.network_req_options;
+            let agents = self.to_list(&dna_hash, "get_links", loc, agents, requested)?;
+            let asked: Vec<Url> = agents.iter().map(|(_, url)| url.clone()).collect();
 
             let start = std::time::Instant::now();
 
@@ -2497,6 +2558,7 @@ impl actor::HcP2p for HolochainP2pActor {
             timing_trace_out!(out, start, a = "send_get_links");
 
             out.map(|x| vec![x])
+                .map_err(|err| self.nobody_listed(&dna_hash, "get_links", loc, asked, err))
         })
     }
 
