@@ -245,3 +245,32 @@
     padding: 4px 22px;
   }
 }
+
+/* Forms that fill the screen: on a computer their × is in the right corner too. */
+@media (min-width: 1081px) {
+  .group-page .group-top > .group-x,
+  .cropper .cropper-top > .cropper-close {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .group-page .group-top > b,
+  .cropper .cropper-top > strong {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .qr-panel .qr-panel-bar > .qr-round {
+    order: 1;
+  }
+
+  .qr-panel .qr-panel-bar > .qr-panel-gap {
+    order: -1;
+  }
+
+  /* New group's ×; New message has an arrow there, which stays. */
+  .shell .messages-page .new-message-head > .round-back:has(> span) {
+    order: 1;
+    margin-inline-start: auto;
+  }
+}

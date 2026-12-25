@@ -71,6 +71,23 @@
           <b>{stage.title.trim() || t('New stage')}</b>
           <small>{stageLine(stage) || t('Tap to add what happens')}</small>
         </button>
+        <!-- Above the fields, so only Remove and Done share the row below them. -->
+        {#if opened === index && stages.length > 1}
+          <div class="stage-move">
+            <button
+              type="button"
+              aria-label={t('Move up')}
+              disabled={index === 0}
+              onclick={() => move(index, index - 1)}>↑</button
+            >
+            <button
+              type="button"
+              aria-label={t('Move down')}
+              disabled={index === stages.length - 1}
+              onclick={() => move(index, index + 1)}>↓</button
+            >
+          </div>
+        {/if}
         <span
           class="stage-handle"
           role="button"
@@ -112,18 +129,6 @@
               </label>
             </div>{/if}
           <div class="stage-tools">
-            <button
-              type="button"
-              aria-label={t('Move up')}
-              disabled={index === 0}
-              onclick={() => move(index, index - 1)}>↑</button
-            >
-            <button
-              type="button"
-              aria-label={t('Move down')}
-              disabled={index === stages.length - 1}
-              onclick={() => move(index, index + 1)}>↓</button
-            >
             {#if stages.length > 1}
               <button type="button" class="stage-remove" onclick={() => remove(index)}
                 >{t('Remove')}</button

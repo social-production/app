@@ -29,6 +29,8 @@
     submitting: boolean;
     /** A post: one field, Post at the top right and no dock (Polish Pass mockups). */
     composer?: boolean;
+    /** The composer's own short word, when it isn't "Post" (editing one saves it). */
+    composerLabel?: string;
     onStep: (index: number) => void;
     onSubmit: () => void;
     onClose: () => void;
@@ -84,7 +86,9 @@
     aria-disabled={blocked}
     disabled={p.submitting}
     onclick={advance}
-    >{p.submitting ? (p.submittingLabel ?? t('Posting...')) : t('Post [action]')}</button
+    >{p.submitting
+      ? (p.submittingLabel ?? t('Posting...'))
+      : (p.composerLabel ?? t('Post [action]'))}</button
   >
 {/snippet}
 

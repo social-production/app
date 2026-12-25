@@ -135,11 +135,12 @@
         role="dialog"
         tabindex="-1"
       >
-        {#if report}
-          <header class="menu-header">
-            <h2 class="menu-title">{title}</h2>
-          </header>
-        {/if}
+        <header class="menu-header">
+          <button aria-label={t('Close')} class="menu-dismiss" type="button" onclick={onClose}
+            ><span aria-hidden="true">×</span></button
+          >
+          <h2 class="menu-title">{title}</h2>
+        </header>
         <div class="menu-body">
           {#if error}<p class="menu-label" role="alert">{error}</p>{/if}
           {#if pin && !report}
@@ -244,19 +245,16 @@
             </button>
           {/if}
         </div>
-        <footer class="menu-actions" class:votes={canVote}>
-          <button aria-label={t('Close')} class="menu-dismiss" type="button" onclick={onClose}
-            >×</button
-          >
-          {#if canVote && report}
+        {#if canVote && report}
+          <footer class="menu-actions votes">
             <AnswerPair
               mine={report.activeVote ?? null}
               disabled={pending}
               label={t('Your vote')}
               onAnswer={onVote}
             />
-          {/if}
-        </footer>
+          </footer>
+        {/if}
       </div>
     </div>
   </div>

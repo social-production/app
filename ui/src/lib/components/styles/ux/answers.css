@@ -71,17 +71,12 @@
   min-height: 0;
 }
 
-/* An open report's votes: the ×, then the pair every vote uses (ADR 0190). */
+/* An open report's votes: the pair every vote uses (ADR 0190). */
 .report-ui .menu-actions.votes {
-  align-items: center;
-  gap: 6px;
-  padding: 10px 14px calc(10px + var(--shell-safe-bottom, 0px)) 6px;
-}
-
-.report-ui .menu-actions.votes > .menu-dismiss {
-  min-height: 46px;
-  padding: 0;
-  border: none;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding: 10px 16px
+    calc(16px + max(var(--shell-safe-bottom, 0px), env(safe-area-inset-bottom, 0px)));
 }
 
 /* On a computer a button is as wide as its words. */
@@ -126,4 +121,15 @@
   border-color: var(--danger);
   background: var(--danger);
   color: #fff;
+}
+
+/* A past activity's check-in: the question, then its two answers (it was two square buttons). */
+.activity-ui .completion-side-row > .answers {
+  flex: 1 1 240px;
+}
+
+@media (min-width: 1081px) {
+  .activity-ui .completion-side-row > .answers {
+    flex: none;
+  }
 }

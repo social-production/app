@@ -1135,7 +1135,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Linked to 1 place |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linked to {n} places | `{n}` | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linking with |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
-| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
+| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte, features/messages/ChatAboutPage.svelte |
 | Links could not load |  | ar bn es fr hi id pt ru zh | features/map/LinksLayer.svelte |
 | Links of {title} | `{title}` | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
 | Links on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte |
@@ -2124,7 +2124,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Seats are checked every week. Once people vote, a seat needs their votes and 66% yes. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | See everything the network holds |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
 | See it in Mine |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
-| See its links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
+| See its links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte, features/map/MapPeek.svelte |
 | See the commons |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | See these links on the map |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksOnMap.svelte |
 | See your post |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |

@@ -100,19 +100,19 @@
 }
 .links-reach {
   display: flex;
-  flex: 2;
   padding: 2px;
   border-radius: 999px;
   background: var(--panel-hover);
 }
-.shell .map-panel .map-peek-actions .links-reach button {
+.shell .map-panel .links-reach button {
+  flex: 1;
   height: 36px;
   padding: 0 6px;
   background: transparent;
   color: var(--text-soft);
   font-size: 13.5px;
 }
-.shell .map-panel .map-peek-actions .links-reach button.on {
+.shell .map-panel .links-reach button.on {
   background: var(--panel);
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.16);
   color: var(--text-main);

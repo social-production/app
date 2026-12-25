@@ -75,8 +75,7 @@
   }
 
   function back(): void {
-    if (screen === 'answers') screen = total - 1;
-    else if (typeof screen === 'number') screen = screen > 0 ? screen - 1 : null;
+    if (typeof screen === 'number') screen = screen > 0 ? screen - 1 : null;
   }
 
   function begin(): void {
@@ -89,10 +88,6 @@
     onVote(choice);
   }
 </script>
-
-{#snippet backButton()}
-  <button class="vote-back" type="button" onclick={back}>{t('Back')}</button>
-{/snippet}
 
 <OverlaySheet
   {open}
@@ -156,11 +151,12 @@
   </div>
   {#snippet footer()}
     {#if typeof screen === 'number'}
-      <div class="sheet-actions">{@render backButton()}</div>
+      <div class="sheet-actions">
+        <button class="vote-back" type="button" onclick={back}>{t('Back')}</button>
+      </div>
     {:else if screen === 'answers'}
-      <VoteChoiceBar docked mine={myVote} disabled={!allRated} onChoose={vote}>
-        {#snippet lead()}{@render backButton()}{/snippet}
-      </VoteChoiceBar>
+      <!-- No and Yes alone: a tap on an answer is the way back to its question. -->
+      <VoteChoiceBar docked mine={myVote} disabled={!allRated} onChoose={vote} />
     {:else if myVote}
       <VoteChoiceBar docked mine={myVote} onChoose={() => undefined} />
     {:else if canVote && voteOpen && total === 0}
