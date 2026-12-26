@@ -41,6 +41,8 @@ export interface ChatMessage {
   call?: CallLine | null;
   /** A moderator removed it (ADR 0184): it has no words, and says so before its report is read. */
   moderation?: Moderation;
+  /** The deleted chat it is from: shown, but no longer answered, edited or pinned. */
+  earlier?: string;
 }
 
 /** A message's place in its chat, for asking what came before it (ADR 0171). */
@@ -59,7 +61,8 @@ export interface OlderMessages {
   missing: number;
 }
 
-export type ChatKindOfLine = 'text' | 'system' | 'call';
+/** `deleted`: one of the two deleted the chat before this one (ADR 0197). */
+export type ChatKindOfLine = 'text' | 'system' | 'call' | 'deleted';
 
 /** web's `callOutcome` and `callDurationSeconds`. */
 export interface CallLine {
@@ -89,6 +92,8 @@ export interface ChatLine {
   call: CallLine | null;
   /** Your own message in a direct chat: web's ✓ (sent) or ✓✓ (the other person read it). */
   receipt?: 'sent' | 'read';
+  /** From a chat the other person deleted (`ChatMessage.earlier`). */
+  earlier?: string | undefined;
   /** Its report, in a space's chat (ADR 0071 part b). */
   moderation?: Moderation;
 }

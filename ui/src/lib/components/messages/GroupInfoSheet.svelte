@@ -34,7 +34,7 @@
     onPicture: (photo: Blob) => Promise<void>;
     /** The shared crop screen: the placed photo, or `null` when closed. */
     crop: (file: File) => Promise<Blob | null>;
-    onLeave?: () => Promise<void>;
+    onLeave?: (erase: boolean) => Promise<void>;
     onClose: () => void;
   }
 
@@ -136,10 +136,10 @@
     );
   }
 
-  async function leave(): Promise<void> {
+  async function leave(erase: boolean): Promise<void> {
     leaving = false;
     await run(
-      () => p.onLeave?.() ?? Promise.resolve(),
+      () => p.onLeave?.(erase) ?? Promise.resolve(),
       t('You left the group.'),
       t('Could not leave.'),
     );
@@ -244,7 +244,7 @@
 <LeaveGroupDialog
   open={p.open && leaving}
   started={p.manager === p.me}
-  onSettle={(ok) => (ok ? void leave() : (leaving = false))}
+  onSettle={(ok, erase) => (ok ? void leave(erase) : (leaving = false))}
 />
 <ConfirmDialog
   open={p.open && removing !== null}

@@ -90,7 +90,8 @@ export class ChatState {
       id: m.id,
       author: m.author,
       authorName: this.nameOf(m.author),
-      body: m.body,
+      // The line where a chat was deleted names the other person.
+      body: m.kind === 'deleted' ? this.nameOf(m.body) : m.body,
       createdAt: m.createdAt / 1000,
       own: m.author === this.me,
       pending: false,
@@ -103,6 +104,7 @@ export class ChatState {
       pinned: m.pinned ?? false,
       attachments: m.attachments ?? [],
       call: m.call ?? null,
+      earlier: m.earlier,
     };
   }
 

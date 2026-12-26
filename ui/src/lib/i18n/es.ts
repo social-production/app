@@ -32,6 +32,7 @@ import { devices } from './es/devices.ts';
 import { linksCommons } from './es/linksCommons.ts';
 import { moderators } from './es/moderators.ts';
 import { agreed } from './es/agreed.ts';
+import { deleteChat } from './es/deleteChat.ts';
 import { oddities } from './es/oddities.ts';
 import { steps } from './es/steps.ts';
 import { store } from './es/store.ts';
@@ -74,6 +75,7 @@ export const es: Record<string, Entry> = {
   ...steps,
   ...oddities,
   ...agreed,
+  ...deleteChat,
   ...store,
   ...charging,
 };

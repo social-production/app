@@ -151,6 +151,9 @@ pub struct KnownQuery {
 pub struct Known {
     /// Hosted here, or the directory has a profile for it; `null` while the index is filling.
     known: Option<bool>,
+    /// Their website copy is kept here, beside those of everyone else who uses the website: what
+    /// one of them writes the other has at once (ADR 0197).
+    hosted: bool,
 }
 
 /// `GET /account/known?agent=`: whether this network has an account for `agent`, so the
@@ -158,10 +161,14 @@ pub struct Known {
 /// Public: profiles are public already.
 pub async fn known(State(state): State<AppState>, Query(q): Query<KnownQuery>) -> ApiResult<Known> {
     if state.store.person_exists(&q.agent).await? {
-        return Ok(Json(Known { known: Some(true) }));
+        return Ok(Json(Known {
+            known: Some(true),
+            hosted: true,
+        }));
     }
     Ok(Json(Known {
         known: state.node.people.knows(&q.agent).await,
+        hosted: false,
     }))
 }
 

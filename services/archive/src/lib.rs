@@ -41,7 +41,7 @@ pub use held::network_bytes;
 pub use importing::{Moving, Unmoved};
 pub use index::{ProjectCard, ProjectIndex, Who};
 pub use introducing::{closed, introduce, taken_away};
-pub use joining::{can_move, invite_again, joined_with, rejoins_with};
+pub use joining::{can_move, deleted_chats, invite_again, joined_with, rejoins_with};
 pub use markers::{Marker, MarkerQuery};
 pub use migrate::{migrate_cell, CellReport};
 pub use network::{network_round, NetworkIndex, NetworkSummary};

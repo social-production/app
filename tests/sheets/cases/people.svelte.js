@@ -21,7 +21,7 @@ const message = (more) => ({ group: false, people, onBack: nothing, onPerson: no
 const menus = {
   menu: null, publicChats: { chats: [s.publicChat], setPrefs: did('setPublicPrefs') }, onClose: nothing, onInfo: nothing, onGone: nothing, onError: nothing,
   inbox: {
-    me: 'maria', leave: did('leave'), setPrefs: did('setPrefs'),
+    me: 'maria', leave: did('leave'), setPrefs: did('setPrefs'), erase: did('erase'), title: () => 'sam',
     all: ['group', 'direct'].map((kind) => ({ id: kind[0] + '1', kind, members: ['maria', 'sam'], manager: 'maria', pinned: false, muted: false })),
   },
 };
@@ -87,12 +87,15 @@ export default [
     },
   },
   {
-    id: 'chat-menu', name: 'A chat’s menu, leaving a group', of: 'features/messages/ChatMenus.svelte, components/messages/LeaveGroupDialog.svelte', load: () => import('#lib/features/messages/ChatMenus.svelte'), popup: false, wrap: ['messages-page'],
+    id: 'chat-menu', name: 'A chat’s menu, deleting a chat, leaving a group', of: 'features/messages/ChatMenus.svelte, components/messages/DeleteChatDialog.svelte, components/messages/LeaveGroupDialog.svelte', load: () => import('#lib/features/messages/ChatMenus.svelte'), popup: false, wrap: ['messages-page'],
     states: {
       menu: { props: { ...menus, menu: at }, ends: true },
       'asks: leave': { props: { ...menus, menu: at }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
       'one person’s': { props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true },
-      'asks: hide': { props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
+      'asks: hide': { props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true, act: () => click('.chat-row-menu [role=menuitem]', -2) },
+      'asks: delete': { props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
+      'asks: delete, unsent': { before: () => (s.deleting.unsent = 2), props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
+      'asks: delete, open request': { before: () => (s.deleting.request = true), props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
       'a project’s': { props: { ...menus, menu: { ...at, list: 'public', id: 's1' } }, ends: true },
     },
   },

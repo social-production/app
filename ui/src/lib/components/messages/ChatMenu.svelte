@@ -21,7 +21,7 @@
 
   /**
    * web's chat-row-menu: opened from a list row (right-click, long press) or the chat
-   * header, at the pointer, kept on screen (220 × 300, the card's size); a press outside closes it.
+   * header, at the pointer, kept on screen (220 × 350, the card's size); a press outside closes it.
    */
   interface Props {
     x: number;
@@ -33,7 +33,7 @@
   let { x, y, items, onClose }: Props = $props();
 
   const left = $derived(Math.max(8, Math.min(x, window.innerWidth - 228)));
-  const top = $derived(Math.max(8, Math.min(y, window.innerHeight - 300)));
+  const top = $derived(Math.max(8, Math.min(y, window.innerHeight - 350)));
   const plain = $derived(items.filter((i) => !i.danger));
   const danger = $derived(items.filter((i) => i.danger));
 

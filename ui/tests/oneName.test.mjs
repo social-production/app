@@ -18,7 +18,6 @@ const GONE = [
   [/^Participation$|Participation tab/, 'Take part'],
   [/^Create thread$/, 'New thread'],
   [/^Default location$/, 'Starting place'],
-  [/^Delete chat$/, 'Hide chat'],
   [/^Public events (need|stay)/, 'nothing: a public event starts as a proposal'],
 ];
 

@@ -1,3 +1,4 @@
+import type { ChatMessage } from '#lib/domain/chat.ts';
 import { msg, t } from '#lib/i18n/index.ts';
 /**
  * Reports (web's ⋮ Report, ADR 0071): the discussion zome's `ModerationView`, and web's
@@ -64,6 +65,24 @@ export function moderated<
     const moderation = byId[l.id];
     const quote = l.replyToId && isCovered(byId[l.replyToId]) ? { replyPreview: '' } : {};
     return { ...l, ...quote, ...(moderation ? { moderation } : {}) };
+  });
+}
+
+/** `messages` as a saved copy holds them: a covered or removed one only says so (`words`). */
+export function withoutCovered(
+  messages: ChatMessage[],
+  byId: Record<string, Moderation>,
+  words: { covered: string; removed: string },
+): ChatMessage[] {
+  const away = (id: string, own?: Moderation): string | null => {
+    const m = byId[id] ?? own;
+    if (isCovered(m)) return words.covered;
+    return m?.state === 'removed' ? words.removed : null;
+  };
+  return messages.map((m) => {
+    const body = away(m.id, m.moderation);
+    if (body) return { ...m, body, replyTo: null, attachments: [] };
+    return m.replyTo && away(m.replyTo.id) ? { ...m, replyTo: null } : m;
   });
 }
 

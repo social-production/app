@@ -10,6 +10,7 @@ mod ask;
 mod background;
 mod carrying;
 mod charging;
+mod clones;
 mod compiling;
 mod coordinators;
 mod devices;

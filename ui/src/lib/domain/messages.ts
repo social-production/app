@@ -37,6 +37,12 @@ export interface ChatSummary {
   pinned: boolean;
   muted: boolean;
   hidden: boolean;
+  /** The chats with the same person this one goes on from, oldest first (`oneChat.ts`). */
+  earlier?: ChatSummary[];
+  /** Someone wrote in this chat itself, not only in the `earlier` ones. */
+  spoken?: boolean;
+  /** It took a deleted chat's place and nobody has written in it: the list leaves it out. */
+  blank?: boolean;
 }
 
 /** One pinned message, as web's pin bar shows it. */

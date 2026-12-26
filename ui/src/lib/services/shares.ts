@@ -2,7 +2,7 @@ import { shareNotice } from './pushNotices.ts';
 import type { Contact } from '#lib/domain/messages.ts';
 import { shareMessage } from '#lib/domain/share.ts';
 
-import { sendNewChat } from './messages.ts';
+import { sendNewChat } from './newChat.ts';
 
 /**
  * shares.py `send_share_message` for a project or an event (`share_project_with_user`,

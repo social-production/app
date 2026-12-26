@@ -18,7 +18,7 @@ import { projectAttachmentBlob, uploadProjectFiles } from './attachments.ts';
 import { listMessages, postMessage, queued, type AttachmentWire } from './chat.ts';
 import { allBefore, inGroups, olderProjectMessages } from './olderMessages.ts';
 import { getMessageModeration } from './moderation.ts';
-import { sendNewChat } from './messages.ts';
+import { sendNewChat } from './newChat.ts';
 import { cellFor, createProject } from './projects.ts';
 
 /** Threads and posts (ADR 0070): commons spaces whose chat holds their comments. */

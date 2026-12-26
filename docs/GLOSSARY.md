@@ -26,6 +26,7 @@ English words chosen on 26 Dec 2026 from what the platform map found (#631): the
 | Home area | the town on your profile, which everyone sees; the commons uses it | Area |
 | Starting place | where the Region feed and the map open; only this device knows it | Default location, home area |
 | Hide chat | a chat leaves your list until someone writes; nothing is deleted | Delete chat |
+| Delete chat | your copy of a chat with one person goes from all your devices, for good; they keep theirs | Hide chat |
 
 ## Spanish, Mandarin, French, Hindi
 

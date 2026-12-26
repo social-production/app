@@ -32,6 +32,7 @@ import { devices } from './bn/devices.ts';
 import { linksCommons } from './bn/linksCommons.ts';
 import { moderators } from './bn/moderators.ts';
 import { agreed } from './bn/agreed.ts';
+import { deleteChat } from './bn/deleteChat.ts';
 import { oddities } from './bn/oddities.ts';
 import { steps } from './bn/steps.ts';
 import { store } from './bn/store.ts';
@@ -74,6 +75,7 @@ export const bn: Record<string, Entry> = {
   ...steps,
   ...oddities,
   ...agreed,
+  ...deleteChat,
   ...store,
   ...charging,
 };

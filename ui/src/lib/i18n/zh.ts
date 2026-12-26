@@ -32,6 +32,7 @@ import { devices } from './zh/devices.ts';
 import { linksCommons } from './zh/linksCommons.ts';
 import { moderators } from './zh/moderators.ts';
 import { agreed } from './zh/agreed.ts';
+import { deleteChat } from './zh/deleteChat.ts';
 import { oddities } from './zh/oddities.ts';
 import { steps } from './zh/steps.ts';
 import { store } from './zh/store.ts';
@@ -74,6 +75,7 @@ export const zh: Record<string, Entry> = {
   ...steps,
   ...oddities,
   ...agreed,
+  ...deleteChat,
   ...store,
   ...charging,
 };

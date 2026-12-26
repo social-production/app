@@ -5,18 +5,18 @@
 //! clones. An old app is disabled once nothing of it waits, and removed 30 days after the new
 //! one was installed. Apps from before ADR 0175 are not carried.
 
-use anyhow::anyhow;
 use archive::{
-    can_move, carry_cell, closed, introduce, invite_again, joined_with, left_behind, members_only,
-    migrate_cell, rejoins_with, taken_away, Calls, CellReport, Moving, Unmoved,
+    can_move, carry_cell, closed, deleted_chats, introduce, invite_again, joined_with, left_behind,
+    members_only, migrate_cell, taken_away, Calls, CellReport, Moving, Unmoved,
 };
-use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
+use holochain::conductor::api::{AppInfo, CellInfo};
 use holochain::prelude::*;
-use holochain_types::app::{AppStatus, CreateCloneCellPayload};
+use holochain_types::app::AppStatus;
 use tauri_plugin_hc::Runtime;
 
 use crate::account::installing;
 use crate::archivist::{provisioned, OnDevice};
+use crate::clones::{private_first, same_clone};
 
 const PREFIX: &str = "social-production-d-";
 /// Apps from before each device had a key of its own (ADR 0175): test data, which stays behind.
@@ -183,12 +183,10 @@ pub async fn move_app(
         leave: left_behind(&from, &directory, &provisioned(old, "project")?).await?,
         ..Moving::default()
     };
-    let mut cells: Vec<(&String, &CellInfo)> = Vec::new();
-    for (role, of_role) in &old.cell_info {
-        cells.extend(of_role.iter().map(|cell| (role, cell)));
-    }
-    cells.sort_by_key(|(_, cell)| !matches!(cell, CellInfo::Cloned(_)));
-    for (role, cell) in cells {
+    let role = "conversation";
+    let (was, now) = (provisioned(old, role)?, provisioned(&new, role)?);
+    let gone = deleted_chats(&from, &was, &to, &now).await?;
+    for (role, cell) in private_first(old, &gone) {
         let (a, b, seed) = match cell {
             CellInfo::Provisioned(c) => (
                 c.cell_id.clone(),
@@ -244,51 +242,4 @@ pub fn on_device(runtime: &Runtime, app: &AppInfo) -> OnDevice {
         app_id: app.installed_app_id.clone(),
         agent: app.agent_pub_key.clone(),
     }
-}
-
-/// The new app's clone with the old clone's seed and properties, joined with the same proof;
-/// created when missing.
-async fn same_clone(
-    from: &OnDevice,
-    new: &mut AppInfo,
-    role: &str,
-    old: &ClonedCell,
-) -> anyhow::Result<CellId> {
-    let same = |c: &CellInfo| match c {
-        CellInfo::Cloned(c)
-            if c.dna_modifiers.network_seed == old.dna_modifiers.network_seed
-                && c.dna_modifiers.properties == old.dna_modifiers.properties =>
-        {
-            Some(c.cell_id.clone())
-        }
-        _ => None,
-    };
-    if let Some(id) = new.cell_info.get(role).into_iter().flatten().find_map(same) {
-        return Ok(id);
-    }
-    let proof = rejoins_with(from, role, &old.cell_id).await?;
-    // The conductor stored the clone's properties as msgpack of the YAML value.
-    let properties = YamlProperties::try_from(old.dna_modifiers.properties.clone())
-        .map_err(|e| anyhow!("clone properties: {e:?}"))?;
-    let payload = CreateCloneCellPayload {
-        role_name: role.to_string(),
-        modifiers: DnaModifiersOpt::none()
-            .with_network_seed(old.dna_modifiers.network_seed.clone())
-            .with_properties(properties),
-        membrane_proof: proof,
-        name: Some(old.name.clone()),
-    };
-    let request = AppRequest::CreateCloneCell(Box::new(payload));
-    let answer = from
-        .runtime
-        .handle_app_request(new.installed_app_id.clone(), request);
-    let answer = Box::pin(answer);
-    let AppResponse::CloneCellCreated(clone) = answer.await? else {
-        return Err(anyhow!("clone {role}: unexpected answer"));
-    };
-    new.cell_info
-        .entry(role.to_string())
-        .or_default()
-        .push(CellInfo::Cloned(clone.clone()));
-    Ok(clone.cell_id)
 }

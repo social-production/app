@@ -5,7 +5,7 @@ use std::time::Duration;
 use holochain::prelude::*;
 use holochain_types::app::AppStatus;
 
-use super::{has_chat, seed, Change};
+use super::{has_chat, provisioned, seed, Change};
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_sleeping_account_moves_and_stays_the_same_person() {
@@ -85,5 +85,37 @@ async fn a_chat_that_cannot_move_waits_and_the_rest_moves() {
     assert!(done.cells.moved > 0, "the rest moved: {done:?}");
     assert_eq!(done.finished, 0, "so the old app is kept");
     assert!(!has_chat(&seed.moved_app(&ann).await, &chat));
+    seed.close().await;
+}
+
+/// ADR 0197: another device deleted a chat, and this one still had its copy when the reset came.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_deleted_chat_stays_behind() {
+    let seed = seed(Change::Rules).await;
+    let (ann, old) = Box::pin(seed.person(1, 0)).await;
+    let chat = seed.chat(&ann, &old).await;
+    let inbox = provisioned(&old, "conversation").expect("inbox");
+    let (me, gone) = (&old.agent_pub_key, vec![chat.clone()]);
+    let () = seed
+        .before
+        .call(me, inbox, "messages", "delete_chats", gone)
+        .await
+        .expect("the note her devices act on");
+    let done = Box::pin(seed.after.migrate_hosted(&seed.store, &seed.next))
+        .await
+        .expect("move");
+    assert_eq!((done.finished, done.cells.waiting), (1, 0), "{done:?}");
+    let new = seed.moved_app(&ann).await;
+    assert!(!has_chat(&new, &chat), "it came back");
+    let new = Box::pin(seed.after.enable(&new.installed_app_id))
+        .await
+        .expect("awake");
+    let inbox = provisioned(&new, "conversation").expect("inbox");
+    let still: Vec<serde_json::Value> = seed
+        .after
+        .call(me, inbox, "messages", "deleted_chats", ())
+        .await
+        .expect("notes");
+    assert_eq!(still[0]["seed"], chat, "the note came along");
     seed.close().await;
 }

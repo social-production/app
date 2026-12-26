@@ -7,13 +7,13 @@
 //! wait for them to come back: private chats and projects by a member's account, everything
 //! public by the seed's archivist (`carrying.rs`).
 
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 use std::path::Path;
 
 use anyhow::anyhow;
 use archive::{
-    carry_cell, invite_again, left_behind, members_only, migrate_cell, rejoins_with, CellReport,
-    Moving, Unmoved,
+    carry_cell, deleted_chats, invite_again, left_behind, members_only, migrate_cell, rejoins_with,
+    CellReport, Moving, Unmoved,
 };
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
@@ -149,7 +149,10 @@ impl Node {
             leave: left_behind(&reads, &directory, &provisioned(old, "project")?).await?,
             ..Moving::default()
         };
-        for (role, cell) in private_first(old) {
+        let inbox = |app| provisioned(app, "conversation");
+        let (was, now) = (inbox(old)?, inbox(&new)?);
+        let gone = deleted_chats(&reads, &was, &writes, &now).await?;
+        for (role, cell) in private_first(old, &gone) {
             let (from, to, seed) = match cell {
                 CellInfo::Provisioned(c) => (
                     c.cell_id.clone(),
@@ -188,8 +191,7 @@ impl Node {
                 }
             }
             if role == "conversation" && matches!(cell, CellInfo::Cloned(_)) {
-                let inbox = provisioned(&new, role)?;
-                Box::pin(invite_again(&writes, &inbox, &to, &moving)).await?;
+                Box::pin(invite_again(&writes, &now, &to, &moving)).await?;
             }
         }
         Ok(report)
@@ -243,12 +245,16 @@ impl Node {
 }
 
 /// Every cell of `app` with its role, chats and private projects first: a public project's booking
-/// names a message in one, which nothing but its members' own cells can look up.
-fn private_first(app: &AppInfo) -> Vec<(&str, &CellInfo)> {
+/// names a message in one, which nothing but its members' own cells can look up. Without the chats
+/// that are `gone`: their person deleted them.
+fn private_first<'a>(app: &'a AppInfo, gone: &BTreeSet<String>) -> Vec<(&'a str, &'a CellInfo)> {
     let mut cells: Vec<(&str, &CellInfo)> = Vec::new();
     for (role, of_role) in &app.cell_info {
         cells.extend(of_role.iter().map(|cell| (role.as_str(), cell)));
     }
+    cells.retain(|(_, cell)| {
+        !matches!(cell, CellInfo::Cloned(c) if gone.contains(&c.dna_modifiers.network_seed))
+    });
     cells.sort_by_key(|(_, cell)| !matches!(cell, CellInfo::Cloned(_)));
     cells
 }

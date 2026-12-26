@@ -14,6 +14,7 @@ import { chromium } from 'playwright';
 import { config, ui, vite } from '../sheets/config.mjs';
 import { serve } from '../sheets/run.mjs';
 import borrowing from './oddities/borrowing.mjs';
+import deleting from './oddities/deleting.mjs';
 import onePlace from './oddities/onePlace.mjs';
 
 const only = process.env.ONLY?.split(',');
@@ -49,13 +50,12 @@ test('1 a group has one Leave group, which asks', async (page) => {
   await quiet(page);
   assert.deepEqual(await calls(page, 'leave'), [], 'nothing left before the answer');
   await asked(page, 'Leave');
-  assert.deepEqual(await calls(page, 'leave'), [['g1']]);
+  assert.deepEqual(await calls(page, 'leave'), [['g1', false]]);
 });
 
 for (const [state, id, call] of [['one person’s', 'd1', 'setPrefs'], ['a project’s', 's1', 'setPublicPrefs']])
   test(`1 hiding a chat says what happens: ${state}`, async (page) => {
     await show(page, 'chat-menu', state);
-    assert.equal(await page.getByRole('menuitem', { name: /Delete/ }).count(), 0, 'nothing is deleted, so it isn’t called that');
     await page.getByRole('menuitem', { name: 'Hide chat' }).click();
     await quiet(page);
     assert.deepEqual(await calls(page, call), []);
@@ -153,7 +153,7 @@ test('8 a photo on a project chat’s page goes to that photo', async (page) => 
   await page.locator('.flash', { hasText: 'Look at this' }).waitFor({ timeout: 3000 });
 });
 
-for (const agreed of [borrowing, onePlace]) agreed(test, { show, button, calls });
+for (const agreed of [borrowing, onePlace, deleting]) agreed(test, { show, button, calls });
 
 test('14 the Region filters have one Order', async (page) => {
   await show(page, 'region-feed', 'open');

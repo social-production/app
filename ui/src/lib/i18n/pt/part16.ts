@@ -4,7 +4,7 @@ export const part16: Record<string, Entry> = {
   'Chat menu': 'Menu do chat',
   'Could not update the chat': 'Não foi possível atualizar o chat',
   'Chat info': 'Dados do chat',
-  'Delete chat': 'Apagar chat',
+  'Delete chat': 'Apagar conversa',
   'Could not leave the group.': 'Não foi possível sair do grupo.',
   'Leave this group?': 'Sair deste grupo?',
   "You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back.":

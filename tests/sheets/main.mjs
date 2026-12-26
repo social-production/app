@@ -10,7 +10,7 @@ import { viewer } from '#lib/stores/viewer.svelte.ts';
 import { sheets } from './cases/index.mjs';
 import { setWrites } from './fakes.mjs';
 import { page } from './kit/state.mjs';
-import { fillCommons } from './sample.mjs';
+import { deleting, fillCommons } from './sample.mjs';
 
 const stage = document.getElementById('stage');
 let shown = null;
@@ -36,6 +36,7 @@ window.show = async (id, state) => {
   const { props = {}, act, writes = 'wait', before, url = '/' } = sheet.states[state];
   setWrites(writes);
   fillCommons(false);
+  Object.assign(deleting, { unsent: 0, request: false });
   page.url = new URL(url, location.origin);
   await before?.();
   stage.className = sheet.within ?? 'shell';

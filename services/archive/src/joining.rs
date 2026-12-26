@@ -2,6 +2,8 @@
 //! person's admission. Without them it would be somebody else there: a key without a pass is its own
 //! person.
 
+use std::collections::BTreeSet;
+
 use holochain_types::prelude::*;
 use serde::{Deserialize, Serialize};
 
@@ -80,4 +82,26 @@ pub async fn invite_again(
         }
     }
     Ok(())
+}
+
+/// A chat its person deleted (the messages zome's `DeletedChat`).
+#[derive(Deserialize, Debug)]
+struct Deleted {
+    seed: String,
+}
+
+/// The chats this person deleted (ADR 0197), as the inboxes of the old and the new version know it.
+/// Such a chat doesn't move: a device that hadn't removed its copy yet would bring it back, and one
+/// that had would join it a second time.
+pub async fn deleted_chats(
+    from: &impl Calls,
+    old_inbox: &CellId,
+    to: &impl Calls,
+    new_inbox: &CellId,
+) -> anyhow::Result<BTreeSet<String>> {
+    let was: Vec<Deleted> = from
+        .call(old_inbox, "messages", "deleted_chats", ())
+        .await?;
+    let since: Vec<Deleted> = to.call(new_inbox, "messages", "deleted_chats", ()).await?;
+    Ok(was.into_iter().chain(since).map(|d| d.seed).collect())
 }

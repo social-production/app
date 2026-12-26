@@ -12,7 +12,11 @@ export {
   admitWith,
   clonedSeeds,
   commonsCell,
+  chatClones,
+  type ChatClone,
   conversationCell,
+  forgetChat,
+  freshChatSeed,
   newChatSeed,
   newPrivateEventSeed,
   projectCell,
@@ -42,6 +46,7 @@ export { GatewayError } from './gateway.ts';
 export { notReached } from './askAgain.ts';
 export { unsavedOnDevice as accountUnsaved, type Unsaved } from './device.ts';
 export { pingAlive } from './awake.ts';
+export { hostedWithMe } from './hosted.ts';
 export {
   approveLink,
   collectLink,

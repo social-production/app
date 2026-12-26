@@ -11,6 +11,7 @@ export const FAKED = {
   'services/charging.ts': ['chargingHelp', 'chooseCharging', 'removeCopy'],
   'services/urgent.ts': ['urgentReports', 'uncover', 'removeReported'],
   'services/chatCopy.ts': ['readForCopy', 'makeCopy', 'keepOnDevice'],
+  'services/deletedChats.ts': ['checkBeforeDeleting'],
   'services/devices.ts': ['removeRow'],
   'services/follows.ts': ['followView', 'followRequests', 'decideFollow', 'setFollowApproval', 'setPrivacy'],
   'services/holding.ts': ['setHoldingPay', 'setHoldingInsurance', 'changePurchasers', 'applyHoldingBody', 'listHoldingBodies', 'listHoldingBodiesFast', 'getHoldingBody', 'getMyHoldingBody'],

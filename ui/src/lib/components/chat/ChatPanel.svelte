@@ -223,7 +223,7 @@
                 flashed={jumps.flashed === message.id}
                 highlighted={p.highlighted === message.id}
                 mentionAgent={p.mentionAgent}
-                canReply={!p.paused && !message.pending}
+                canReply={!p.paused && !message.pending && !message.earlier}
                 onOpenMenu={menu.show}
                 onReply={reply}
                 onJump={(id) => void jumps.to(id)}
@@ -244,15 +244,15 @@
       message={menu.open.message}
       x={menu.open.x}
       y={menu.open.y}
-      canWrite={!p.paused && !p.signIn}
-      canPin={!!p.onTogglePin}
+      canWrite={!p.paused && !p.signIn && !menu.open.message.earlier}
+      canPin={!!p.onTogglePin && !menu.open.message.earlier}
       canEdit={!!p.onEdit}
       onReply={reply}
       onCopy={copy}
       onPin={pin}
       onEdit={beginEdit}
       onDelete={(m) => ((confirming = m), menu.close())}
-      onReport={p.reports ? reporting.open : undefined}
+      onReport={p.reports && !menu.open.message.earlier ? reporting.open : undefined}
       onVote={p.reports ? reporting.vote : undefined}
       onClose={menu.close}
     />
