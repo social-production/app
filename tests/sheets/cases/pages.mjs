@@ -70,6 +70,7 @@ export default [
     states: {
       'a group that keeps things': { before: signedIn, props: { project, charter: { ...s.charter, subtype: 'asset-management' } } },
       'any other project, borrowing': { before: withBorrowing, writes: 'done', props: { project: { ...project, id: 'p1' }, charter: s.charter } },
+      'any other project, still connecting': { before: async () => (await withBorrowing(), void (connection.current = { status: 'connecting' })), props: { project: { ...project, id: 'p1' }, charter: s.charter } },
       'any other project': { before: signedIn, props: { project: { ...project, id: 'p1' }, charter: s.charter } },
     },
   },

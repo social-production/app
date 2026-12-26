@@ -6,7 +6,7 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import NotificationCard from '#lib/components/cards/NotificationCard.svelte';
-  import { answered, type NotificationItem } from '#lib/domain/notifications.ts';
+  import { accepted, type NotificationItem } from '#lib/domain/notifications.ts';
   import { explain } from '#lib/services/errors.ts';
   import { decideFollow } from '#lib/services/follows.ts';
   import {
@@ -79,7 +79,7 @@
       await decideFollow(item.actor, accept);
       await read(item);
       showNotifications(
-        notifications.items.flatMap((n) => (n.id === item.id ? answered(n, accept) : [n])),
+        notifications.items.flatMap((n) => (n.id !== item.id ? [n] : accept ? [accepted(n)] : [])),
       );
     } catch (e) {
       error = explain(e);

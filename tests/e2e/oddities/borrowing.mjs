@@ -58,6 +58,12 @@ export default (test, { show, button, calls }) => {
     assert.equal(await fund.locator('.as-field input').first().inputValue(), 'Delivery of Cordless drill');
   });
 
+  test('13 the form opens while the app is still connecting', async (page) => {
+    await show(page, 'commons-tab', 'any other project, still connecting');
+    await button(page, 'Borrow').click();
+    await page.getByRole('dialog', { name: 'Borrow from the commons' }).waitFor({ timeout: 2000 });
+  });
+
   test('13 an organizer-run event says who approves', async (page) => {
     await show(page, 'borrow', 'an organizer’s event');
     await page.getByText('For Harvest dinner. As an organizer you approve it here; the group that keeps it votes.').waitFor({ timeout: 2000 });
