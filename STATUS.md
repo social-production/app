@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-26; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-27; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -8,7 +8,15 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (26 Dec 2026, ~9:15 pm Melbourne, scheduled cloud session): the Android app is published, 0.1.159 (no reset)
+## START HERE. Update (27 Dec 2026, scheduled cloud session): everything built so far, in one release (draft PR #642, **needs a reset, not merged**)
+- **What it is:** `claude/release-reset` = main + #626 (with #625, #623, #618), #616, #639 (with #636, #631, #629, #628, #624, #617, #613, #612), #627 (with #614, #610), #620, #621, two commits of #608, #640. The PR says how each conflict was settled, every test and its result, and what the owner decides. Close the contained PRs once it is merged. #641 (Delete chat, no reset) is not in it.
+- **The owner's answers about reports** (comments of 26 Dec on #616) are built here: `sp_moderation::hiding`, `sp_board`, ADR 0184.
+- **The reset (ADR 0198, steps in `docs/DEPLOYMENT.md`):** all three hashes change. `GENERATION` stays `"devices"`, unlike what #623 had: no wipe, so accounts come across by themselves and the old version can be put back for 30 days. **The first two browser sign-ups on the new network become its founders:** the owner's two people sign up before any demo data. An account from before isn't one.
+- **Rehearse it again:** main in a second worktree, then `tests/e2e/reset-keeps-accounts.mjs` (its top says how). It goes there and back.
+- **Demo data, one command:** `scripts/demo-data.sh <site> <folder outside the repo>`. On live it refuses until there are two founders.
+- **Clashes that merged without a conflict,** worth knowing when joining branches: a call that got a new argument (`joining`), buttons renamed in one branch and clicked by another's test, validity checks that went around main's read-ahead (one trip per decision on phones again), a browser that forgot its old networks after the move.
+
+## Update (26 Dec 2026, ~9:15 pm Melbourne, scheduled cloud session): the Android app is published, 0.1.159 (no reset)
 - **Android 0.1.159 published at 9:00 pm Melbourne** from f7815b8e (#638, merged 8:01 pm; `phones` run 51925283451). APK 52.3 MB (was 58.6), `libnative_lib.so` 98.4 MB (was 104.4, and 130.7 in the build that was refused). The size limit is unchanged. `android.json` says 0.1.159 and the downloaded APK has the release's checksum.
 - **The unexplained 16 MB below was the hApp packed in several times:** a `const` is copied into each part that uses it. It is a `static` now.
 - **Signing up worked on both virtual phones**, without a warning, in that run: the build for their own chip in 7 s, the ARM file people download in 20 s. The first opened Coburg Lake skatepark with all names in 5 s. On the second the test found no project in sight to open; in the run before the merge (51915065115) signing up worked on both too.
