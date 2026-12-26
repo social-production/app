@@ -34,9 +34,10 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
     capsules, radii).
 - **Colours:** text on brand-green fills uses `var(--page-bg)` (or `--on-brand`), never
   `#fff`.
-- **Joined capsules:** docks, toolbars and sheet footers share one look. The rules are in
-  `ux/dock.css`, `ux/dockjoin.css` (segments, the narrow "tight" mode), `ux/sheetjoin.css`
-  and `ux/sheetdock.css`.
+- **Joined capsules:** docks and toolbars share one look. The rules are in `ux/dock.css` and
+  `ux/dockjoin.css` (segments, the narrow "tight" mode).
+- **Buttons under a form or steps (ADR 0192):** `StepButtons`, or a sheet's `.sheet-actions`, both styled by
+  `ux/stepbuttons.css`: Back left, main action right. The × at the top is the only way out; no Cancel.
 
 ## The shell (on every page)
 
@@ -148,7 +149,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 ## Sheets and popups
 
 - **The base:** every popup builds on `components/overlay/OverlaySheet.svelte`.
-  - Close is the footer ×.
+  - Close is the footer × on phones; on a computer a round × in the top right corner, with plain buttons at the bottom right (`ux/desktopsheets.css`).
   - Actions go in `.sheet-actions`.
   - Confirms use `ConfirmDialog.svelte`.
 - **Shared sheets in `components/overlay/`:**
@@ -171,7 +172,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
   - Feedback: `components/feedback/FeedbackComposeSheet.svelte`.
   - Values: `components/values/AddValueSheet.svelte`.
   - The board: `components/board/*Sheet.svelte`.
-- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css`, `ux/sheetdock.css`, `ux/decisionsheet.css`,
+- **Styles:** `ux/sheets.css`, `ux/stepbuttons.css` (the × and the buttons), `ux/desktopsheets.css` (computers), `ux/decisionsheet.css`,
   plus one file per sheet (`ux/plansheet.css`, `ux/requestsheet.css` and so on).
 
 ## Feed cards
@@ -204,8 +205,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | Follow / Message | `features/people/FollowButton.svelte`, `MessageButton.svelte` |
 | Report control and menu | `components/moderation/ReportControl.svelte`, `ReportMenu`, `CardReport` |
 | Language picker | `components/language/LanguagePicker.svelte` |
-| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte`, `RadiusCombobox` |
-| Map filter capsule | `features/map/MapFilterCapsule.svelte`, `MapFilters` (`ux/mapcapsule.css`) |
+| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte` |
+| Map filter capsule | `features/map/MapFilterCapsule.svelte` (`ux/mapcapsule.css`; on a computer `ux/mapbar.css`), `MapControls.svelte` |
 | Infinite scroll | `components/InfiniteSentinel.svelte` |
 
 ## Marks, badges and icons
@@ -327,10 +328,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
-- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
+- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open. The whole row opens the vote, or the hand-over once it passed (owner, 24 Dec 2…
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 - `ThingFilters.svelte`: Search, and one tap a filter: only kinds that are here, and whether it is free now. The two can be on together; All clears both.
-- `ThingRows.svelte`: Commons items as rows: a picture for its kind, its name, who keeps it, and in words whether it is free. Tapping one opens its details.
+- `ThingPic.svelte`: A commons item's own photo, or the picture for its kind while it has none (approved drawing "A project's Commons tab", 24 Dec 2026).
+- `ThingRows.svelte`: Commons items as rows: its photo or its kind's picture, its name, who keeps it (on the network's list) or how its description starts, and in words wh…
 - `ThingSheet.svelte`: One commons item's details, over the list it was tapped in (owner, 23 Dec 2026:
 
 #### `ui/src/lib/components/board/`
@@ -443,14 +445,16 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/governance/`
 
 - `AddMenu.svelte`: The dock's one green add action (owner-approved mockup, 2026-11-26:
+- `AnswerPair.svelte`: The one way to say yes or no (ADR 0190): no first, yes second, two pills with a gap. A `vote` looks the same on both sides and marks your answer with…
 - `DecisionHistoryCard.svelte`: web's DecisionHistoryCard: a decision's status, requirement, tally and author; it opens the decision's vote sheet (open ones can still be voted). A p…
 - `DetailPhaseContext.svelte`: web's DetailPhaseContext: kicker, phase title and the summary's first sentence. ADR 0099: one line under the progress line, "Phase 2 of 5 · Productio…
+- `HeldVoteBar.svelte`: The bar a final vote waits behind for five seconds, with Undo; and a vote that didn't go through, with Try again (ADR 0190).
 - `HistoryTab.svelte`: web's ProjectHistoryTab / EventHistoryTab:
 - `PhaseMenu.svelte`: web's PhaseMenu: every phase move behind one button, so the bar keeps one clear work action.
 - `PhaseMoveSheet.svelte`: "Advance to Activity", "Return to Proposal", "Close project".
 - `PhaseStepper.svelte`: web's DetailPhaseStepper: the project's phases, earlier ones complete, the current one marked.
 - `PhaseWorkToolbar.svelte`: web's PhaseWorkToolbar: a phase's work actions ("Add plan") and the Phase ▾ menu, moved into the Take part dock (`#detail-participation-actions`). Th…
-- `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes. Votes are final here (ADR 0033), so once cast the bar says how you voted. `docked` puts it in a sheet's joined doc…
+- `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes, neither side pushed (ADR 0190). Votes are final (ADR 0033), so once cast it says how you voted. On a card it is th…
 - `VoteDecisionBody.svelte`: The one vote sheet's body (owner, 2026-11-18):
 - `VoteDock.svelte`: web's VoteDockControl: a row above the action dock (ADR 0125: what is up for a vote, how many, ›) opening the full vote sheet that walks through open…
 - `VoteKicker.svelte`: The vote sheet's top line (owner, 2026-11-18):
@@ -495,12 +499,12 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 - `PlaceModeRow.svelte`: The Physical · Online · TBD chips above a place search (LocationPicker).
 - `PlaceQuickPicks.svelte`: Suggested places under a place search (your home area, recent places; LocationPicker).
+- `PlaceSearchButton.svelte`: The magnifier at the end of a place field:
 
 #### `ui/src/lib/components/map/`
 
 - `MapDiscoveryCard.svelte`: web's `components/cards/map/MapDiscoveryCard.svelte`:
 - `RadiusChips.svelte`: The distance as one-tap chips, for sheets with room for them (the Region filter sheet; owner, 2026-11-17), and a "km" box under them for any other di…
-- `RadiusCombobox.svelte`: web's `components/shared/RadiusCombobox.svelte` as a button that opens a Distance sheet:
 
 #### `ui/src/lib/components/messages/`
 
@@ -533,6 +537,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ConfirmDialog.svelte`: web's ConfirmHost (askConfirm): a small alert dialog with Keep and a confirm button.
 - `EditSheet.svelte`: web's ProposeEditSheet in the create flow's look (Edit, Plan and Meetup mockups §A, owner 2026-11-24):
 - `ImageCropper.svelte`: Move and zoom a cover or picture before it is used (Edit, Plan and Meetup mockups §A, owner 2026-11-24:
+- `LeaveDialog.svelte`: "Leave without finishing?" (ADR 0192): Discard on the left, Keep writing filled on the right. Tapping beside it, Escape and Enter all keep what was t…
 - `OverlaySheet.svelte`: web's OverlaySheet, the base of every popup:
 - `PeopleSheet.svelte`: A row's button (web's actionLabel/actionKind/actionTone/actionDisabled).
 - `PhotoViewer.svelte`: web's components/shared/PhotoViewer: a full-screen photo, wheel or pinch to zoom, drag to pan, Escape or × to close. With several photos (a post's, P…
@@ -540,6 +545,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ShareActions.svelte`: The share sheet's three ways out (Owner Notes Mockups §6):
 - `ShareSheet.svelte`: One share sheet everywhere (Owner Notes Mockups §6, approved 2026-11-24):
 - `ShareUserMenu.svelte`: web's ShareUserMenu: a Share button opening the one share sheet (`ShareSheet`, Owner Notes Mockups §6): faces to send to, a search, and Copy link / S…
+- `StepButtons.svelte`: One way to go back or go on (ADR 0192, drawings docs/mockups/step-buttons.html):
 - `UpdateSheet.svelte`: web's AddUpdateSheet in the one vote sheet's style (owner, 2026-11-18):
 
 #### `ui/src/lib/components/people/`
@@ -564,7 +570,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanSheet.svelte`: An opened plan as the one vote sheet (owner, 2026-11-18; Plan review mockup, 2026-11-25):
 - `PlanStagesEditor.svelte`: The plan wizard's stages step as cards (Edit, Plan and Meetup mockups §B, owner 2026-11-24):
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
-- `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
+- `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): the ×, step bars, and Back a…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
 - `ShareRuleStep.svelte`: A distribution plan's methods (ADR 0141, owner 9 Dec):
 
@@ -582,7 +588,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/settings/`
 
 - `DistanceChoice.svelte`: Owner's fix 3d (2026-11-17): preset distances you tap, and a box below them you can type any distance into (km). `value` is a radius as the Region fe…
-- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update. "Use my location" comes first, and each match shows…
+- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update; it searches on Enter or the button (ADR 0185). "Use…
 - `SettingChoice.svelte`: A setting with a few choices: a row showing the current one, and a small sheet listing them (a coloured dot beside each when it has a `swatch`). Choo…
 - `SettingPanel.svelte`: A setting that needs more than a list of choices:
 - `SettingRow.svelte`: One setting as a row (Settings as drawn, 2026-11-13):
@@ -670,8 +676,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LinksCard.svelte`: The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
 - `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out; LinksCard says what they…
+- `MapControls.svelte`: Full screen, my location and zoom, together at the map's bottom right on a computer (approved drawing "Map controls float on the map", 24 Dec 2026).
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
-- `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).
 - `MapLoading.svelte`: Map Redesign §4 (owner, 2026-11-17): while pins load, the app's green line runs along the top of the map and faint pin shapes pulse; when they land,…
 - `MapPanel.svelte`: web's `features/map/MapPanel.svelte` (ADR 0085):
@@ -716,7 +722,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `BotReviewCard.svelte`: web's ProfilePage `.bot-review-card`: an open review with its tally and votes, or a paused account's verdict and re-review (ADR 0074). The tally is t…
 - `EditProfileSheet.svelte`: Edit profile, opened over your profile (Profiles and Comments mockups §2):
 - `FollowButton.svelte`: web's profile "Follow" action: Follow → Requested (pending approval) or Following.
-- `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Accept / Decline).
+- `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Decline / Accept).
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
@@ -728,6 +734,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved drawing "Links and commons, tidied", owner 23 Dec 2026):
+- `CommonsItem.svelte`: An item opened in the Commons tab of the project that keeps it:
 - `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
 - `FundDonate.svelte`: The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post.
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
@@ -873,7 +880,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
-- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), and the device-location opt-in. Kept on this device (ADR 0081).
 - `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
@@ -897,6 +904,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
 - `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
+- `HeldVoteHost.svelte`: Votes that can still be undone (ADR 0190):
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
 - `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
@@ -955,6 +963,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
+- `answers.css`: One way to say yes or no (ADR 0190, drawings docs/mockups/yes-no.html):
 - `assetmine.css`: Commons › Mine: the lists are things.css's; this is only their columns.
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
@@ -985,6 +994,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `daytime.css`: A small month calendar and time wheels (Activity creation mockup v2, owner 2026-11-25).
 - `decisionsheet.css`: The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green kind line over a plain headline, the proposal unboxed, o…
 - `deleteaccount.css`: The public account-deletion page (ADR 0147).
+- `desktop.css`: On a computer an action button is as wide as its words (approved drawings "The app on a big screen", 24 Dec 2026).
+- `desktopsheets.css`: Popups on a computer (approved drawing "Popups made for a mouse", 24 Dec 2026):
 - `detail.css`: Detail pages (ADR 0099): overrides of the ported detail.css. Tabs are plain words with an underline on phones (as on Twitter's profile page) and a ro…
 - `detailchat.css`: Owner's fix 3a (2026-11-17): the Chat tab of projects, events and requests looks like Messenger. The page's tabs name the chat, so there's no "# proj…
 - `detailfacts.css`: Detail Pages Cleanup §3–4: a detail page's facts as one grouped card of rows.
@@ -1009,6 +1020,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `fundline.css`: A fund's row (owner, 23 Dec 2026, option B):
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
+- `heldvote.css`: The five seconds a final vote can be undone in (ADR 0190):
 - `help.css`: A request's page as drawn (Invites, Help Requests and Software Screens, 2):
 - `helping.css`: Network › Help and its popups (approved drawing "Helping the network", 23 Dec 2026).
 - `index.css`: The UX pass's styles (docs/plans/UX.md), loaded by AppShell after the ported styles.
@@ -1020,6 +1032,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
 - `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
+- `mapbar.css`: The map on a computer, not full screen (approved drawing "Map controls float on the map", 24 Dec 2026):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):
 - `mapfilters.css`: The map's filters on phones and in fullscreen (ADR 0103; Polish Pass, 2026-11-16):
@@ -1045,6 +1058,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
 - `pinonmap.css`: "Place it on the map" (owner, 2026-12-15):
+- `placesearch.css`: The search button at the end of a place field (ADR 0185):
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).
@@ -1076,11 +1090,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
 - `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
-- `sheetdock.css`: Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should both be on the dock". A sheet's footer is now the detail…
-- `sheetjoin.css`: Sheet docks as joined segments (owner, 2026-11-18:
-- `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
+- `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): the New message sheet takes the soft fields and the segmented switch. Sheets are port…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
+- `stepbuttons.css`: One way to go back, go on or leave (ADR 0192, drawings docs/mockups/step-buttons.html):
 - `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
@@ -1092,6 +1105,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `updatesheet.css`: The Update sheet in the one vote sheet's style (owner, 2026-11-18):
 - `values.css`: Values in the Proposal phase (Plan, Phase and Feedback Screens, 2):
 - `votecards.css`: An open vote as one soft card with a bar (Polish Pass mockups, 2026-11-16):
-- `wizarddock.css`: The plan wizard's footer as the sheets' dock (ADR 0099; owner, 2026-11-23:
+- `wizarddock.css`: The plan wizard's footer is StepButtons (ux/stepbuttons.css), clear of the phone's edge (ADR 0099; owner, 2026-11-23:
 
 <!-- INVENTORY:END -->

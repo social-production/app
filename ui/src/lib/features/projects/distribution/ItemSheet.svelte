@@ -240,7 +240,6 @@
   title={t('Say it didn’t happen?')}
   body={disputeBody}
   confirmLabel={t('Dispute')}
-  danger
   onSettle={(yes) => {
     const tick = view && disputing ? tickFor(view, disputing) : undefined;
     disputing = null;

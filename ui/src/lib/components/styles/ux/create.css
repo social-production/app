@@ -103,16 +103,6 @@
   box-shadow: inset 0 0 0 2px var(--brand);
 }
 
-.plan-kind-sheet .plan-kind-continue {
-  height: 46px;
-  border: none;
-  border-radius: 999px;
-  background: var(--brand);
-  color: var(--page-bg);
-  font-size: 15px;
-  font-weight: 700;
-}
-
 /* Every create flow (Remaining Screens, 1): soft filled fields with no border, as drawn.
    Create sheets are portaled outside the shell, so these rules scope to the sheet. */
 .create-sheet.create-sheet input:not([type]),

@@ -96,7 +96,7 @@ export function networkIndex<T>(): Promise<T> {
 /** web's place routes on the home node's gateway (GET /locations/*, ADR 0079). The native
  * app runs them on the device instead, so places work with no gateway (ADR 0093). */
 export function locationLookup<T>(
-  route: 'search' | 'reverse' | 'ip-hint',
+  route: 'search' | 'reverse',
   query: Record<string, string>,
 ): Promise<T> {
   if (inNativeApp()) return deviceLocations<T>(route, query);

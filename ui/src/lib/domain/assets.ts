@@ -23,6 +23,10 @@ export interface AssetItem {
   lent: number;
   damageReports: number;
   donated: boolean;
+  /** Its first photo's hash (`scopeImageUrl`). */
+  photo: string | null;
+  /** The holding body that legally holds it. */
+  holderId: string;
 }
 
 export interface FundItem {
@@ -156,6 +160,23 @@ export function assetQuantity(a: AssetItem): string {
   if (a.counting === 'booked') return '—';
   const unit = a.unit ? ` ${a.unit}` : '';
   return `${a.count}${unit}`;
+}
+
+/** A project's requests by who they wait on: what is overdue, then what waits for a vote; what is
+ * with the project now; and what its own things are lent out for. */
+export function byNeed(
+  requests: AssetRequestItem[],
+  now: number,
+): Record<'urgent' | 'withUs' | 'lent', AssetRequestItem[]> {
+  const passed = requests.filter((r) => r.status === 'passed');
+  const overdue = passed.filter((r) => !r.useUp && r.state === 'overdue');
+  return {
+    urgent: [...overdue, ...requests.filter((r) => r.status === 'open')],
+    withUs: passed.filter(
+      (r) => r.won && (r.useUp || (r.until ?? 0) > now) && !overdue.includes(r),
+    ),
+    lent: passed.filter((r) => !r.useUp && ['booked', 'out'].includes(r.state ?? '')),
+  };
 }
 
 /** Funds still under way (not finished or failed). */

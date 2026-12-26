@@ -75,7 +75,8 @@ log('ann turns on two privacy switches');
 const guest = await device({ viewport: phone });
 const note = () => guest.getByText(`ann${stamp} shares their activity with followers`);
 await until(guest, annProfile, () => note().isVisible(), 'the followers-only note');
-assert.equal(await guest.locator('.project-card', { hasText: title }).count(), 0);
+// The feed is read meanwhile but kept off the page (80112409), so count what is on it.
+assert.equal(await guest.locator('.project-card:visible', { hasText: title }).count(), 0);
 await guest.screenshot({ path: `${out}/phone390-privacy-guest-profile.png` });
 log('a guest sees the note, not her feed');
 

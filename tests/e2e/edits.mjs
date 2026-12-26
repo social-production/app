@@ -31,7 +31,7 @@ await ann.getByLabel(/^Thread title/).fill(title);
 await ann.getByLabel(/^Opening post/).fill('Someone dumped bags and bottles on the path.');
 await ann.locator('.create-sheet input[type=file]').setInputFiles(photos(2, 'mess'));
 await ann.locator('.post-photo-pick img').nth(1).waitFor({ timeout: 30_000 });
-await ann.getByRole('button', { name: 'Continue' }).click();
+await ann.getByRole('button', { name: 'Next', exact: true }).click();
 await tagTestChannel(ann);
 await ann.getByRole('button', { name: 'Publish thread' }).click();
 await ann.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });

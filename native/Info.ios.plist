@@ -5,11 +5,14 @@
 <plist version="1.0">
 <dict>
   <key>NSCameraUsageDescription</key>
-  <string>To scan people's QR codes and to show your video in calls.</string>
+  <string>To scan QR codes: other people's, and to sign in on another of your devices.</string>
   <key>NSMicrophoneUsageDescription</key>
   <string>So people can hear you in calls.</string>
   <key>NSLocationWhenInUseUsageDescription</key>
-  <string>To show projects and events near you.</string>
+  <string>To show projects and events near you, and to place something on the map.</string>
+  <!-- Approximate location is enough, as on Android (ADR 0185). -->
+  <key>NSLocationDefaultAccuracyReduced</key>
+  <true/>
   <!-- Export compliance (ADR 0147): only standard, published encryption (TLS, QUIC, libsodium),
        used for the network's own security. Saves the question on every upload; the owner
        confirms the same answer once in App Store Connect. -->

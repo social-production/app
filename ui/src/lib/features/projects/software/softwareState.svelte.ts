@@ -4,12 +4,14 @@ import {
   type SoftwarePullRequest,
   type SoftwareRequest,
 } from '#lib/domain/software.ts';
+import { softwareAnswered } from '#lib/domain/heldAnswers.ts';
 import { softwareDockVotes, softwareHistory } from '#lib/domain/softwareVotes.ts';
 import { explain } from '#lib/services/errors.ts';
-import { castVote, closeProposal } from '#lib/services/governance.ts';
+import { closeProposal } from '#lib/services/governance.ts';
 import { namesOf } from '#lib/services/people.ts';
 import { joinProject } from '#lib/services/projects.ts';
 import { loadSoftware, proposeSoftware } from '#lib/services/software.ts';
+import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 import { tellApprovals } from '../detail/outcomeNotices.ts';
 
@@ -23,7 +25,9 @@ export type SoftwareMode =
  * vote is the pull request's own while it is approved, then its recorded merge's.
  */
 export class SoftwareState {
-  governance = $state<SoftwareGovernance | null>(null);
+  #read = $state.raw<SoftwareGovernance | null>(null);
+  /** With your own votes, also those still waiting for Undo (ADR 0190). */
+  readonly governance = $derived(softwareAnswered(this.#read, heldVotes.answers));
   names = $state<Record<string, string>>({});
   error = $state('');
   busy = $state(false);
@@ -62,7 +66,7 @@ export class SoftwareState {
       ];
       const missing = people.filter((a, i) => people.indexOf(a) === i && !this.names[a]);
       if (missing.length > 0) this.names = { ...this.names, ...(await namesOf(missing)) };
-      this.governance = g;
+      this.#read = g;
       this.error = '';
       // A pull request this device's vote or close just approved tells its author (push).
       void tellApprovals(this.projectId, g).catch(() => {});
@@ -108,8 +112,9 @@ export class SoftwareState {
   }
 
   /** The vote open on `pr`: its own, or its recorded merge's (the confirmation). */
-  vote(pr: SoftwarePullRequest, choice: 'Yes' | 'No'): Promise<boolean> {
-    return this.run(() => castVote(this.projectId, votedProposal(pr), choice));
+  vote(pr: SoftwarePullRequest, choice: 'Yes' | 'No'): void {
+    const [project, proposal] = [this.projectId, votedProposal(pr)];
+    heldVotes.hold({ project, proposal, choice, after: () => this.load() });
   }
 }
 

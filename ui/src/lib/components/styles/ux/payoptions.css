@@ -132,3 +132,8 @@
   color: var(--text-main);
   font: inherit;
 }
+
+.shell .hb-pay-form {
+  display: grid;
+  gap: 14px;
+}

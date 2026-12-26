@@ -1,5 +1,6 @@
 <script lang="ts">
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { codeComplete, codeInPath, typedCode } from '#lib/domain/linkCode.ts';
   import { t } from '#lib/i18n/index.ts';
 
@@ -87,11 +88,7 @@
           spellcheck="false"
           placeholder={t('fern otter lamp')}
         />
-        <div class="sheet-actions">
-          <button class="sheet-submit" type="submit" disabled={!codeComplete(typed)}>
-            {t('Continue')}
-          </button>
-        </div>
+        <StepButtons submit next={t('Next')} disabled={!codeComplete(typed)} />
       </form>
     {/if}
   {/if}

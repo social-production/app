@@ -1,0 +1,57 @@
+/* The search button at the end of a place field (ADR 0185): the Region sheet's round buttons and
+   spinner (ux/region.css), for every place field. */
+.location-picker .place-search-line {
+  position: relative;
+}
+
+.location-picker .place-search-line input {
+  padding-right: 42px;
+}
+
+.location-picker .place-search-line .place-search-go {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  transform: translateY(-50%);
+}
+
+.place-search-go.place-search-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 38px;
+  min-width: 0;
+  height: 38px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--brand-strong);
+  cursor: pointer;
+}
+
+.place-search-go.place-search-go:disabled {
+  color: var(--text-soft);
+  cursor: default;
+}
+
+.place-search-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+.place-search-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--panel-border);
+  border-top-color: var(--brand);
+  border-radius: 50%;
+  animation: region-spin 0.7s linear infinite;
+}
+
+@keyframes region-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

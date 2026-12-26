@@ -78,7 +78,6 @@
   submitLabel={kind === 'post' ? t('Save') : t('Save changes')}
   submittingLabel={t('Saving…')}
   composer={kind === 'post'}
-  askBeforeClose={false}
   {submitting}
   onStep={() => undefined}
   onSubmit={() => void save()}
