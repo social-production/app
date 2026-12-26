@@ -35,6 +35,7 @@ import { agreed } from './zh/agreed.ts';
 import { oddities } from './zh/oddities.ts';
 import { steps } from './zh/steps.ts';
 import { store } from './zh/store.ts';
+import { charging } from './zh/charging.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const zh: Record<string, Entry> = {
@@ -74,4 +75,5 @@ export const zh: Record<string, Entry> = {
   ...oddities,
   ...agreed,
   ...store,
+  ...charging,
 };

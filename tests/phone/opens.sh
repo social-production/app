@@ -11,13 +11,24 @@ adb logcat -c
 adb shell am start -W -n "$app/.MainActivity"
 first=
 alive=1
+again=0
 for ((i = 0; i < seconds; i += 5)); do
   sleep 5
   pid=$(adb shell pidof "$app" | tr -d '\r')
   first=${first:-$pid}
-  # Without the first process it crashed, and Android may have started it again. A second one beside it
-  # is a helper that is just starting.
-  if [ -z "$pid" ] || [[ " $pid " != *" $first "* ]]; then alive=0; break; fi
+  # A second process beside the first is a helper that is just starting.
+  if [[ " $pid " == *" ${first:-none} "* ]]; then continue; fi
+  # On a phone that has just started, Google's services restart themselves, and Android closes every
+  # app that uses them. That says nothing about ours: open it again, once.
+  if [ "$again" = 0 ] && adb logcat -d | grep -qE "Killing $first:$app.*depends on provider"; then
+    echo "Google's services restarted and took the app with them: opening it again."
+    adb shell am start -W -n "$app/.MainActivity"
+    again=1 first='' i=0
+    continue
+  fi
+  # Without the first process it crashed, and Android may have started it again.
+  alive=0
+  break
 done
 adb exec-out screencap -p > "$out/screen.png"
 adb logcat -d > "$out/logcat.txt"

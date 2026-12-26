@@ -147,6 +147,20 @@ impl Default for GetActivityMultiOptions {
     }
 }
 
+/// Social Production patch (ADR 0182, 0183): what a node keeps of a network.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Keep {
+    /// What is its own and what it asked for. Anything else that still arrives is refused.
+    OwnThings,
+    /// Everything, for others too. It says so once it compared what it holds with somebody who
+    /// does, never before: a phone that only starts to copy has nothing to serve yet.
+    EverythingOnceCompared,
+    /// Everything, also when nobody who does is there to compare with.
+    Everything,
+    /// Everything of a private chat or event, as all its members do (ADR 0182).
+    Private,
+}
+
 /// Trait defining the main holochain_p2p interface.
 #[cfg_attr(feature = "test_utils", automock)]
 pub trait HcP2p: 'static + Send + Sync + std::fmt::Debug + Any {
@@ -232,13 +246,9 @@ pub trait HcP2p: 'static + Send + Sync + std::fmt::Debug + Any {
     /// started, so what it holds there will do when no other member answers.
     fn was_here_before(&self, dna_hash: DnaHash);
 
-    /// Social Production patch (ADR 0182): keep everything of a network, or only what is this
-    /// node's own and what it asked for, whatever `target_arc_factor` says. Also while it is open.
-    fn keep_everything(
-        &self,
-        dna_hash: DnaHash,
-        keep: bool,
-    ) -> BoxFut<'_, HolochainP2pResult<()>>;
+    /// Social Production patch (ADR 0182): what this node keeps of a network, whatever
+    /// `target_arc_factor` says. Also while it is open.
+    fn keep(&self, dna_hash: DnaHash, keep: Keep) -> BoxFut<'_, HolochainP2pResult<()>>;
 
     /// If a cell is disabled, we'll need to \"leave\" the network module as well.
     fn leave(

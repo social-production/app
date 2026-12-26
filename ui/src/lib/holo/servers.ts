@@ -29,7 +29,7 @@ interface TauriWindow {
   };
 }
 
-function invoke<T>(command: string, args?: Record<string, unknown>): Promise<T> {
+export function invoke<T>(command: string, args?: Record<string, unknown>): Promise<T> {
   const internals = (window as TauriWindow).__TAURI_INTERNALS__;
   if (!internals) return Promise.reject(new Error('Not running in the app.'));
   return internals.invoke<T>(command, args);

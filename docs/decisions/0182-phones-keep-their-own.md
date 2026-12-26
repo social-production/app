@@ -23,7 +23,7 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
 ## Decision
 - **Phones set `target_arc_factor` 0** (`native/src/network.rs`), computers stay at 1.
 - **Private chats and events are kept in full by every member.** They are clones, and public networks
-  never are (ADR 0065), so the conductor turns the switch back on for clones (`keep_everything` in
+  never are (ADR 0065), so the conductor turns the switch back on for clones (`keep` in
   `vendor/holochain_p2p`, `keep_private_networks` in `vendor/holochain`).
 - **A full node serves by itself when nobody else does.** Upstream it must first compare with another
   full node. Now, after 20 s with peers online and none that keeps everything, it says that it does

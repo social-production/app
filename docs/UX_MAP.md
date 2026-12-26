@@ -1085,8 +1085,10 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `AdvancedServers.svelte`: Desktop only, folded away (ADR 0091, 0168):
 - `DeviceStorageCard.svelte`: The Network page's This device tab (mockup B, ADR 0132; ADR 0037's Storage setting):
 - `HelpTab.svelte`: Network › Help, desktop only (approved drawing, 23 Dec 2026; ADR 0168):
+- `LimitSheet.svelte`: How much space helping while charging may take (ADR 0183).
 - `MeetingPointSheet.svelte`: Become a meeting point (ADR 0094's bootstrap server, ADR 0168):
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
+- `PhoneStorage.svelte`: Network › This device on Android (approved drawing "Help the network while charging", ADR 0183):
 - `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
 - `StartSwitch.svelte`: Network › This device, desktop only (ADR 0168):
 - `UpdateOffer.svelte`: The installed app says when a newer one is out (ADR 0177), as it opens and when you come back to it.
@@ -1357,6 +1359,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `calendar.css`: My calendar and the right rail's week (ADR 0155; mockups "Calendar" and "Month" approved 18 Dec 2026, rebuilt to them 19 Dec:
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
+- `charging.css`: Network › This device on Android (approved drawing "Help the network while charging").
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
 - `chathead.css`: An open chat's header as Telegram draws it (owner, 2026-11-16, Chats mockups v2):

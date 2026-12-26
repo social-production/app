@@ -8,11 +8,13 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
-mod compiling;
 mod carrying;
+mod charging;
+mod compiling;
 mod coordinators;
 mod devices;
 mod downloads;
+mod engine;
 mod feed;
 mod helping;
 mod keystore;
@@ -68,6 +70,8 @@ pub fn run() {
             devices::import_letterbox,
             account::open_account,
             announced::remember_servers,
+            charging::charging_help,
+            charging::remove_network_copy,
             downloads::save_to_downloads,
             feed::feed_index,
             helping::help_network_state,
@@ -137,7 +141,13 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let server = servers::choose(&data_dir, own);
     app.manage(servers::managed_path(&data_dir));
     let config = HolochainPluginConfig::new(data_dir, network::config(&server));
-    app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    // On Android a job may have started the node already (ADR 0183).
+    if cfg!(target_os = "android") {
+        app.plugin(tauri_plugin_hc::init_deferred(config.clone()))?;
+        engine::start_for_window(app, passphrase, config);
+    } else {
+        app.plugin(tauri_plugin_hc::init(passphrase, config))?;
+    }
     Ok(())
 }
 

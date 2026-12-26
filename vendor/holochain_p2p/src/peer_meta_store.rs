@@ -9,6 +9,8 @@ use std::sync::Arc;
 pub struct HolochainPeerMetaStoreFactory {
     /// The database connection getter.
     pub getter: crate::GetDbPeerMeta,
+    /// Social Production patch (ADR 0183): what the node keeps of each network.
+    pub(crate) kept: crate::keeping::Kept,
 }
 
 impl std::fmt::Debug for HolochainPeerMetaStoreFactory {
@@ -32,16 +34,20 @@ impl kitsune2_api::PeerMetaStoreFactory for HolochainPeerMetaStoreFactory {
         space: kitsune2_api::SpaceId,
     ) -> BoxFut<'static, kitsune2_api::K2Result<kitsune2_api::DynPeerMetaStore>> {
         let getter = self.getter.clone();
+        let kept = self.kept.clone();
         Box::pin(async move {
-            let store = getter(holo_hash::DnaHash::from_k2_space(&space))
+            let dna_hash = holo_hash::DnaHash::from_k2_space(&space);
+            let store = getter(dna_hash.clone())
                 .await
                 .map_err(|err| {
                     kitsune2_api::K2Error::other_src("failed to get peer_meta_store", err)
                 })?;
-            let peer_meta_store: kitsune2_api::DynPeerMetaStore =
-                Arc::new(HolochainPeerMetaStore::create(store).await.map_err(|err| {
+            let mut peer_meta_store =
+                HolochainPeerMetaStore::create(store).await.map_err(|err| {
                     K2Error::other_src("failed to connect to peer store database", err)
-                })?);
+                })?;
+            peer_meta_store.kept = Some((kept, dna_hash));
+            let peer_meta_store: kitsune2_api::DynPeerMetaStore = Arc::new(peer_meta_store);
 
             Ok(peer_meta_store)
         })
@@ -52,6 +58,7 @@ impl kitsune2_api::PeerMetaStoreFactory for HolochainPeerMetaStoreFactory {
 #[derive(Debug)]
 pub struct HolochainPeerMetaStore {
     db: PeerMetaStore,
+    kept: Option<(crate::keeping::Kept, holo_hash::DnaHash)>,
 }
 
 impl HolochainPeerMetaStore {
@@ -64,7 +71,7 @@ impl HolochainPeerMetaStore {
             .map_err(|e| K2Error::other_src("Failed to prune peer meta store on startup", e))?;
         tracing::debug!("pruned {prune_count} rows from peer meta store");
 
-        Ok(Self { db })
+        Ok(Self { db, kept: None })
     }
 }
 
@@ -76,6 +83,12 @@ impl kitsune2_api::PeerMetaStore for HolochainPeerMetaStore {
         value: Bytes,
         expiry: Option<Timestamp>,
     ) -> BoxFuture<'_, K2Result<()>> {
+        // Social Production patch (ADR 0183): see `Kept::remembers_news`.
+        if let Some((kept, dna_hash)) = &self.kept {
+            if key == crate::keeping::NEWS && !kept.remembers_news(dna_hash) {
+                return Box::pin(async { Ok(()) });
+            }
+        }
         let db = self.db.clone();
         Box::pin(async move {
             db.put(

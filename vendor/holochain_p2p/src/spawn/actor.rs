@@ -1,6 +1,6 @@
 #![allow(clippy::too_many_arguments)]
 
-use crate::actor::{GetLinksRequestOptions, NetworkRequestOptions};
+use crate::actor::{GetLinksRequestOptions, Keep, NetworkRequestOptions};
 use crate::metrics::{
     p2p_handle_incoming_request_duration_metric, p2p_handle_incoming_request_ignored_metric,
     p2p_outgoing_request_duration_metric, p2p_recv_remote_signal_direct_metric,
@@ -282,9 +282,8 @@ impl Pending {
 
 pub(crate) struct HolochainP2pActor {
     this: Weak<Self>,
-    target_arc_factor: u32,
-    /// Social Production patch (ADR 0182): networks that don't follow `target_arc_factor`.
-    keep: Mutex<HashMap<DnaHash, bool>>,
+    /// Social Production patch (ADR 0182): what it keeps of each network.
+    kept: crate::keeping::Kept,
     /// Social Production patch (ADR 0182): when each peer last did or didn't answer a ping before
     /// publishing, so a round with many things to tell asks once.
     answered: Mutex<HashMap<(DnaHash, Url), (std::time::Instant, bool)>>,
@@ -613,12 +612,15 @@ impl HolochainP2pActor {
         builder.blocks = Arc::new(HolochainBlocksFactory {
             getter: config.get_conductor_store.clone(),
         });
+        let kept = crate::keeping::Kept::new(config.target_arc_factor);
         builder.peer_meta_store = Arc::new(HolochainPeerMetaStoreFactory {
             getter: config.get_db_peer_meta.clone(),
+            kept: kept.clone(),
         });
         builder.op_store = Arc::new(HolochainOpStoreFactory {
             getter: config.get_dht_store.clone(),
             handler: evt_sender.clone(),
+            kept: kept.clone(),
         });
         let preflight = Arc::new(Mutex::new(
             crate::wire::WirePreflightMessage {
@@ -716,8 +718,7 @@ impl HolochainP2pActor {
 
         Ok(Arc::new_cyclic(|this| Self {
             this: this.clone(),
-            target_arc_factor: config.target_arc_factor,
-            keep: Mutex::default(),
+            kept,
             answered: Mutex::default(),
             listed: Mutex::default(),
             compat: config.compat,
@@ -984,8 +985,7 @@ impl HolochainP2pActor {
     /// Social Production patch (ADR 0182): whether all members of this network keep everything in
     /// it: a private chat or event (`Conductor::keep_private_networks`).
     fn is_private(&self, dna_hash: &DnaHash) -> bool {
-        let keep = self.keep.lock().expect("poisoned");
-        keep.get(dna_hash).copied().unwrap_or(false)
+        self.kept.of(dna_hash) == Keep::Private
     }
 
     /// Social Production patch (ADR 0187): the `usual` preflight, which introduces this node in the
@@ -1046,12 +1046,6 @@ impl HolochainP2pActor {
             known = space.peer_store().get_all().await.ok()?;
         }
         Some(known)
-    }
-
-    /// Social Production patch (ADR 0182): whether this node keeps everything in a network.
-    fn keeps_everything(&self, dna_hash: &DnaHash) -> bool {
-        let chosen = self.keep.lock().expect("poisoned").get(dna_hash).copied();
-        chosen.unwrap_or(self.target_arc_factor > 0)
     }
 
     /// The peers this node has an open connection to.
@@ -2076,22 +2070,26 @@ impl actor::HcP2p for HolochainP2pActor {
 
             // Social Production patch (ADR 0182): what to keep is chosen for each network, and can
             // change while it is open, so the factor is 1 and the target is all or nothing.
-            let keep = self.keeps_everything(&dna_hash);
-            let local_agent: DynLocalAgent = Arc::new(HolochainP2pLocalAgent::new(
+            let keep = self.kept.of(&dna_hash) != Keep::OwnThings;
+            let local_agent = HolochainP2pLocalAgent::new(
                 agent_pub_key,
                 if keep { DhtArc::FULL } else { DhtArc::Empty },
                 1,
                 self.lair_client.clone(),
-            ));
+            )
+            .with_kept(self.kept.clone(), dna_hash.clone());
+            let local_agent: DynLocalAgent = Arc::new(local_agent);
 
             space.local_agent_join(local_agent.clone()).await?;
-            // Not where this was chosen before joining, which is for private chats and events: all
-            // their members keep everything, so they have each other to compare with. Saying so
-            // too early there makes a phone look only at its own copy while that is still filling.
+            // Not in private chats and events: all their members keep everything, so they have each
+            // other to compare with. Saying so too early there makes a phone look only at its own
+            // copy while that is still filling.
             if !self.is_private(&dna_hash) {
-                tokio::spawn(crate::keeping::serve_when_nobody_does(
+                tokio::spawn(crate::keeping::say_when_it_is_so(
                     Arc::downgrade(&space),
                     local_agent,
+                    self.kept.clone(),
+                    dna_hash,
                 ));
             }
             Ok(())
@@ -2102,13 +2100,16 @@ impl actor::HcP2p for HolochainP2pActor {
         self.listed.lock().expect("poisoned").all_of(dna_hash);
     }
 
-    fn keep_everything(&self, dna_hash: DnaHash, keep: bool) -> BoxFut<'_, HolochainP2pResult<()>> {
+    fn keep(&self, dna_hash: DnaHash, keep: Keep) -> BoxFut<'_, HolochainP2pResult<()>> {
         Box::pin(async move {
             let space_id = dna_hash.to_k2_space();
-            self.keep.lock().expect("poisoned").insert(dna_hash, keep);
+            self.kept.choose(dna_hash.clone(), keep);
             let Some(space) = self.kitsune.space_if_exists(space_id).await else {
                 return Ok(());
             };
+            if self.kept.is_filling(&dna_hash) {
+                crate::keeping::forget_news(&space).await?;
+            }
             for agent in space.local_agent_store().get_all().await? {
                 crate::keeping::set(&agent, keep);
             }
@@ -2151,7 +2152,13 @@ impl actor::HcP2p for HolochainP2pActor {
         space_id: SpaceId,
         ops: Vec<StoredOp>,
     ) -> BoxFut<'_, HolochainP2pResult<()>> {
-        Box::pin(async move { self.inform_ops_stored(space_id, ops).await })
+        Box::pin(async move {
+            let dna_hash = DnaHash::from_k2_space(&space_id);
+            let ids: Vec<_> = ops.iter().map(|op| op.op_id.clone()).collect();
+            self.inform_ops_stored(space_id, ops).await?;
+            self.kept.stored(&dna_hash, &ids);
+            Ok(())
+        })
     }
 
     fn call_remote(

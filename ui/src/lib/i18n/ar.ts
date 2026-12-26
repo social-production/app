@@ -35,6 +35,7 @@ import { agreed } from './ar/agreed.ts';
 import { oddities } from './ar/oddities.ts';
 import { steps } from './ar/steps.ts';
 import { store } from './ar/store.ts';
+import { charging } from './ar/charging.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const ar: Record<string, Entry> = {
@@ -74,4 +75,5 @@ export const ar: Record<string, Entry> = {
   ...oddities,
   ...agreed,
   ...store,
+  ...charging,
 };

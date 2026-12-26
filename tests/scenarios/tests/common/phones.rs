@@ -242,18 +242,19 @@ impl Device {
 
     /// Read the public project `space`, as its page does.
     pub async fn reads_project(&self, space: &ActionHash) -> Result<(), String> {
+        self.shows_project(space).await.map(|_| ())
+    }
+
+    /// Whether this device can show the public project `space`.
+    pub async fn shows_project(&self, space: &ActionHash) -> Result<bool, String> {
         let input = Scoped {
             space: space.clone(),
             input: (),
         };
-        self.try_call::<_, Option<serde::de::IgnoredAny>>(
-            &self.commons,
-            "project",
-            "get_project",
-            input,
-        )
-        .await
-        .map(|_| ())
+        let found: Option<serde::de::IgnoredAny> = self
+            .try_call(&self.commons, "project", "get_project", input)
+            .await?;
+        Ok(found.is_some())
     }
 
     /// Someone's profile, as this device sees it.

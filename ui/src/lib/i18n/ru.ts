@@ -83,6 +83,7 @@ import { agreed } from './ru/agreed.ts';
 import { oddities } from './ru/oddities.ts';
 import { steps } from './ru/steps.ts';
 import { store } from './ru/store.ts';
+import { charging } from './ru/charging.ts';
 
 /**
  * Russian (ADR 0114): English text → Russian, split into parts to keep files short. A plural
@@ -179,4 +180,5 @@ export const ru: Record<string, Entry> = {
   ...oddities,
   ...agreed,
   ...store,
+  ...charging,
 };

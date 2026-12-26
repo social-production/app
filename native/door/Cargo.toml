@@ -1,0 +1,14 @@
+[package]
+name = "door"
+description = "How Android's own code calls the native app (ADR 0183)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+publish = false
+
+# No `[lints] workspace = true`: a function Java can call needs `unsafe`, which is forbidden
+# everywhere else. Nothing but that belongs here.
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21.1"
+ndk-context = "0.1.1"

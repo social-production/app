@@ -50,9 +50,17 @@ pub struct HolochainP2pLocalAgent {
     inner: Mutex<LocalAgentInner>,
     /// The target arc factor to apply to hints.
     target_arc_factor: u32,
+    /// Social Production patch (ADR 0183): the network it is in, and what the node keeps of it.
+    kept: Option<(crate::keeping::Kept, holo_hash::DnaHash)>,
 }
 
 impl HolochainP2pLocalAgent {
+    /// Social Production patch (ADR 0183): say that it keeps everything only once it does.
+    pub(crate) fn with_kept(mut self, kept: crate::keeping::Kept, dna: holo_hash::DnaHash) -> Self {
+        self.kept = Some((kept, dna));
+        self
+    }
+
     /// Create a new [HolochainP2pLocalAgent].
     pub fn new(
         agent: AgentPubKey,
@@ -71,6 +79,7 @@ impl HolochainP2pLocalAgent {
                 target_arc: apply_arc_factor(initial_target_arc, initial_target_arc_factor),
             }),
             target_arc_factor: initial_target_arc_factor,
+            kept: None,
         }
     }
 }
@@ -121,6 +130,11 @@ impl LocalAgent for HolochainP2pLocalAgent {
     }
 
     fn set_cur_storage_arc(&self, arc: DhtArc) {
+        if let Some((kept, dna_hash)) = &self.kept {
+            if arc != DhtArc::Empty && kept.has_to_wait(dna_hash) {
+                return;
+            }
+        }
         self.inner.lock().storage_arc = arc;
     }
 
