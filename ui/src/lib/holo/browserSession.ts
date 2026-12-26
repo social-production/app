@@ -65,10 +65,11 @@ export async function useCells(session: DeviceSession, info: AppInfo | null): Pr
   const asked = new Set(session.cells.map((c) => c.dna));
   if (base.some(([dna]) => !asked.has(encodeHashToBase64(dna)))) {
     await grantCells(session, cells);
-    session.cells = cells.map(([dna, agent]) => ({
-      dna: encodeHashToBase64(dna),
-      agent: encodeHashToBase64(agent),
-    }));
+    // The earlier ones stay noted: put back, the version before signs with nothing else (ADR 0198).
+    const added = cells
+      .map(([dna, agent]) => ({ dna: encodeHashToBase64(dna), agent: encodeHashToBase64(agent) }))
+      .filter(({ dna }) => !asked.has(dna));
+    session.cells = [...session.cells, ...added];
     await saveSession(session);
   }
   for (const cell of cells) setSigningCredentials(cell, session);
