@@ -5,8 +5,8 @@
   import '#lib/components/styles/report.css';
 
   /**
-   * Reporting (Chats, Search and Reports mockups §4): why, as two cards with examples (the
-   * two reasons a report records, ADR 0071), then what's wrong; once sent, the same sheet
+   * Reporting (Chats, Search and Reports mockups §4): why, as cards with examples (the
+   * reasons a report records, ADR 0071 and 0184), then what's wrong; once sent, the same sheet
    * says it's under review.
    */
   interface Props {
@@ -17,6 +17,10 @@
     error: string;
     /** The report went in: the sheet shows the confirmation until Done. */
     sent?: boolean;
+    /** How many moderators a child abuse report went to (ADR 0184). */
+    told?: number;
+    /** In a private chat or space, which moderators can't see. */
+    hidden?: boolean;
     reason: ReportReason;
     description: string;
     onClose: () => void;
@@ -29,28 +33,36 @@
     pending,
     error,
     sent = false,
+    told = 0,
+    hidden = false,
     reason = $bindable(),
     description = $bindable(),
     onClose,
     onSubmit,
   }: Props = $props();
 
-  const REASONS: { value: ReportReason; label: string; examples: string }[] = [
+  const REASONS: { value: ReportReason; label: string; examples: string }[] = $derived([
     {
       value: 'spam',
       label: t('Spam'),
-      examples: t(
-        'Adverts, scams, the same thing posted again and again, or an account run by a bot.',
-      ),
+      examples: t('Adverts, scams, or the same thing again and again.'),
     },
     {
       value: 'serious-harm',
       label: t('Serious harm'),
-      examples: t(
-        "Threats, harassment, hate, sharing someone's private details, or anything that puts someone in danger.",
-      ),
+      examples: t('Threats, harassment, or anything that puts someone in danger.'),
     },
-  ];
+    {
+      value: 'child-abuse',
+      label: t('Child abuse'),
+      examples: hidden
+        ? t(
+            'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.',
+          )
+        : t('Sexual or abusive material involving a child. A moderator is told straight away.'),
+    },
+  ]);
+  const urgent = $derived(reason === 'child-abuse');
 </script>
 
 <OverlaySheet
@@ -75,11 +87,18 @@
           /></svg
         ></span
       >
-      <h3>{t("Thanks, it's under review")}</h3>
+      <h3>
+        {urgent && told > 0 ? t('Moderators have been told') : t("Thanks, it's under review")}
+      </h3>
       <p>
-        {t(
-          'Members now review it. If they agree, it\'s hidden for everyone and the author is told why. Until then it carries an "Under review" label.',
-        )}
+        {#if urgent && told > 0}
+          {t('One of them can remove it at once.')}
+        {:else if urgent && hidden}
+          {t('It’s hidden here now. The people here decide whether it goes.')}
+        {:else}{t(
+            'Members now review it. If they agree, it\'s hidden for everyone and the author is told why. Until then it carries an "Under review" label.',
+          )}{/if}
+        {#if urgent}{t('If a child is in danger now, call the police first.')}{/if}
       </p>
     </div>
   {:else}
@@ -94,8 +113,13 @@
           </label>
         {/each}
       </div>
+      {#if urgent}
+        <p class="report-police">{t('If a child is in danger now, call the police first.')}</p>
+      {/if}
       <label class="field-stack">
-        <span class="field-label">{t("What's wrong?")}</span>
+        <span class="field-label"
+          >{urgent ? t('What did you see? (optional)') : t("What's wrong?")}</span
+        >
         <textarea bind:value={description} placeholder={t('Say what you saw...')} rows="3"
         ></textarea>
       </label>
@@ -109,7 +133,7 @@
       {:else}
         <button
           class="sheet-submit"
-          disabled={pending || !description.trim()}
+          disabled={pending || (!urgent && !description.trim())}
           type="button"
           onclick={onSubmit}
         >

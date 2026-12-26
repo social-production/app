@@ -18,6 +18,7 @@ import { prApprovedNotifications } from '#lib/domain/softwareNotifications.ts';
 import { requestNotifications } from '#lib/domain/requestNotifications.ts';
 import { botReviewNotifications } from '#lib/domain/botReviewNotifications.ts';
 import { VISIBLE } from '#lib/domain/moderation.ts';
+import { urgentNotifications } from '#lib/domain/urgent.ts';
 import { activityNotifications } from '#lib/domain/activityNotifications.ts';
 import { shareNotifications } from '#lib/domain/share.ts';
 import type { CharterMode } from '#lib/domain/projects.ts';
@@ -36,6 +37,7 @@ import { myServiceRequests } from './serviceRequests.ts';
 import { listingIdOf, myProjectSeeds } from './projects.ts';
 import { loadSoftware } from './software.ts';
 import { glanceEach, type GlanceRead } from '#lib/holo/glance.ts';
+import { urgentReports } from './urgent.ts';
 import { inBackground, readingBehind } from '#lib/holo/priority.ts';
 
 /** What the bell reads of each project, fetched together first (ADR 0163). */
@@ -94,6 +96,7 @@ export async function myNotifications(
     pendingInvites().then(inviteNotifications),
     fromBotReviews(me, off, sharedPeople(spaces)),
     myServiceRequests().then((r) => requestNotifications(r, me)),
+    urgentReports().then(urgentNotifications),
   ]);
   // Nothing from people you blocked (ADR 0133).
   const blocked = await blockedSet();

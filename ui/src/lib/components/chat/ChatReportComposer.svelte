@@ -2,7 +2,7 @@
   import { msg } from '#lib/i18n/index.ts';
   import ReportComposer from '#lib/components/moderation/ReportComposer.svelte';
   import type { ChatLine } from '#lib/domain/chat.ts';
-  import type { ReportReason } from '#lib/domain/moderation.ts';
+  import { reportText, type ReportReason } from '#lib/domain/moderation.ts';
 
   import type { ChatReports } from './chatReports.ts';
 
@@ -20,6 +20,7 @@
   let pending = $state(false);
   let error = $state('');
   let sent = $state(false);
+  let told = $state(0);
 
   function close(): void {
     sent = false;
@@ -34,7 +35,7 @@
     pending = true;
     error = '';
     try {
-      await reports.report(target.id, reason, description);
+      told = await reports.report(target.id, reason, reportText(reason, description));
       sent = true;
     } catch (e) {
       error = reports.explain(e);
@@ -50,6 +51,8 @@
   {pending}
   {error}
   {sent}
+  {told}
+  hidden={reports.hidden ?? false}
   bind:reason
   bind:description
   onClose={close}

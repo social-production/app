@@ -179,6 +179,15 @@ pub fn start_of(device: &AgentPubKey) -> ExternResult<Option<Record>> {
     }
 }
 
+/// Who wrote the action at `hash` and when, without its entry, which may be erased (ADR 0184):
+/// the pass it cites went with it, so the person comes from the start of the device's chain.
+pub fn writer_of(hash: &ActionHash) -> ExternResult<(AgentPubKey, Timestamp)> {
+    let origin = migrate_origin::action(must_get_action(hash.clone())?.action());
+    let person = start_of(&origin.author)?
+        .and_then(|start| pass_proof::person_in(start.action(), &origin.author));
+    Ok((person.unwrap_or(origin.author), origin.time))
+}
+
 fn held(device: &AgentPubKey, filter: &ChainQueryFilter) -> BTreeMap<u32, ActionHash> {
     wrote(device, filter, GetOptions::local()).unwrap_or_default()
 }

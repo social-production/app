@@ -217,3 +217,15 @@ export function awaitingMergeNotice(
     `/projects/${project}?open=vote&voteTarget=${encodeURIComponent(pr)}&voteKind=pull_request_merge`,
   );
 }
+
+/** To every moderator who may remove child abuse material (ADR 0184): that a report waits and
+ * the kind of thing it is about, never its words, a picture, its author or where it is. */
+export function urgentReportNotice(moderators: string[], what = 'message'): Promise<void> {
+  return notify(
+    moderators,
+    'urgent-report',
+    () => 'Child abuse reported',
+    `${what === 'event' ? 'An' : 'A'} ${what} needs a moderator now`,
+    '/urgent',
+  );
+}

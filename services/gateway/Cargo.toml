@@ -17,6 +17,8 @@ geo = { workspace = true }
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
 holochain = { workspace = true, features = ["wasmer-sys-cranelift", "encryption", "schema"] }
 holochain_keystore = "=0.7.1"
+# The databases themselves, to erase what moderators removed (ADR 0184).
+holochain_data = "=0.7.1"
 holochain_types = "=0.7.1"
 lair_keystore_api = "=0.7.1"
 mr_bundle = "=0.7.1"

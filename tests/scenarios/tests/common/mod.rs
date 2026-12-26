@@ -17,6 +17,7 @@ pub mod net;
 pub mod phones;
 pub mod plans;
 pub mod steps;
+pub mod takedowns;
 pub mod waiting;
 use holochain::sweettest::{
     SweetAgents, SweetCell, SweetConductor, SweetConductorBatch, SweetDnaFile,

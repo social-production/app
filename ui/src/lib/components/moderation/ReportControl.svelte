@@ -1,7 +1,9 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { isPrivateSeed } from '#lib/domain/projects.ts';
   import {
     VISIBLE,
+    reportText,
     type Moderation,
     type ModerationState,
     type ReportReason,
@@ -61,6 +63,7 @@
   let reason = $state<ReportReason>('spam');
   let description = $state('');
   let sent = $state(false);
+  let told = $state(0);
   let error = $state('');
   let voteError = $state('');
 
@@ -112,7 +115,15 @@
     pending = true;
     error = '';
     try {
-      apply(await actions.report(id, reason, description, message));
+      const next = await actions.report(
+        id,
+        reason,
+        reportText(reason, description),
+        message,
+        itemLabel,
+      );
+      told = next.told.length;
+      apply(next);
       sent = true;
     } catch (e) {
       error = actions.explain(e);
@@ -183,6 +194,8 @@
   {pending}
   {error}
   {sent}
+  {told}
+  hidden={isPrivateSeed(id)}
   bind:reason
   bind:description
   onClose={closeComposer}

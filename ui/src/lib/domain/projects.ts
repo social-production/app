@@ -85,6 +85,8 @@ export interface ProjectCard {
 
 export interface Project {
   id: string;
+  /** A moderator removed it (ADR 0184): no charter or words are left. */
+  removed: boolean;
   networkSeed: string;
   creator: string;
   charter: Charter | null;

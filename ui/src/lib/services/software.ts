@@ -41,13 +41,20 @@ interface Filed {
 }
 
 interface PullRequestWire extends Filed {
+  approval?: TallyWire | null;
   title: string;
   summary: string;
   pull_request_id: string;
   pull_request_url: string;
   stage: SoftwareStage;
   stage_label: string;
-  merge: { proposal: ActionHash; merge_id: string; merge_url: string; by: AgentPubKey } | null;
+  merge: {
+    proposal: ActionHash;
+    merge_id: string;
+    merge_url: string;
+    by: AgentPubKey;
+    at?: number | null;
+  } | null;
   approved: { at: number; by: AgentPubKey } | null;
   can_record_merge: boolean;
 }
@@ -110,7 +117,9 @@ export async function loadSoftware(project: ProjectRef): Promise<SoftwareGoverna
         mergeId: p.merge.merge_id,
         mergeUrl: p.merge.merge_url,
         by: hashToString(p.merge.by),
+        at: p.merge.at ?? null,
       },
+      approval: p.approval ? tally(p.approval) : null,
       approved: p.approved && { at: p.approved.at, by: hashToString(p.approved.by) },
       canRecordMerge: p.can_record_merge,
     })),

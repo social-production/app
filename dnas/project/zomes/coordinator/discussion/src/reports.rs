@@ -3,18 +3,18 @@
 //! from the votes (`sp_moderation::replay`); only voters not found to be bots at the time of
 //! their vote count, as for proposals (ADR 0033).
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
 use acting::{create_entry, create_link};
 use discussion_integrity::{EntryTypes, LinkTypes, Report};
 use hdk::prelude::*;
-use sp_moderation::{
-    audience, check_report, popularity_score, replay, Ballot, Reason, Resolution, Thresholds, NO,
-    YES,
-};
+use sp_moderation::{check_report, Reason, Resolution, NO, YES};
 
-use crate::report_links::{self, Seen};
+use crate::engagement::{engagement, Engagement};
+use crate::report_links;
+use crate::report_view::{view, visible, ModerationView, ReportView};
 use crate::standing::full_before;
+use crate::takedown::{self, Decided};
 use crate::{anchor, guest, message_reports, reads, scope};
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -29,83 +29,7 @@ pub struct ReportVoteInput {
     pub yes: bool,
 }
 
-/// web's `ContentReportSummary` for one report, with the bars it is measured against.
-#[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct ReportView {
-    pub id: ActionHash,
-    pub reporter: AgentPubKey,
-    pub reason: String,
-    pub description: String,
-    pub created_at: Timestamp,
-    /// web's resolution id: `open`, `under_review`, `hidden`, `removed` or `dismissed`.
-    pub resolution: String,
-    pub yes: u32,
-    pub no: u32,
-    /// The caller's latest vote, counted or not.
-    pub mine: Option<bool>,
-    pub audience: u32,
-    pub delete_quorum: u32,
-    pub hide_quorum: u32,
-    /// Whole percentages.
-    pub delete_share: u32,
-    pub hide_share: u32,
-}
-
-/// What the space's reports add up to: web's moderation state and the report to show.
-#[derive(Serialize, Deserialize, Debug, Clone)]
-pub struct ModerationView {
-    /// `visible`, `under_review`, `hidden` or `removed`.
-    pub state: String,
-    /// The removing report, else the earliest still open; `None` when nothing is open.
-    pub report: Option<ReportView>,
-}
-
-/// The item's audience and popularity, as web's `electorate_size_for_target` and
-/// `load_target_engagement` (members, commenters and signallers; ADR 0071 "Audience").
-#[derive(Clone)]
-pub(crate) struct Engagement {
-    pub author: AgentPubKey,
-    pub created_at: i64,
-    pub members: u32,
-    pub commenters: u32,
-    pub signallers: u32,
-    pub score: u32,
-}
-
-#[derive(Deserialize, Debug)]
-struct SignalCounts {
-    demand: u32,
-    opposition: u32,
-}
-
-pub(crate) fn engagement() -> ExternResult<Engagement> {
-    let space = anchor()?;
-    let charter = must_get_valid_record(space.clone())?;
-    let members: Vec<ActionHash> = scope::call_project("member_snapshot")?;
-    let signals: SignalCounts = scope::call_project("signal_counts")?;
-    let author = migrate_origin::author(&charter);
-    let commenters: BTreeSet<AgentPubKey> = report_links::on(&space, LinkTypes::ChatMessages)?
-        .into_iter()
-        .map(|s| s.author)
-        .filter(|a| *a != author)
-        .collect();
-    let signallers = signals.demand + signals.opposition;
-    let commenters = count(commenters.len());
-    Ok(Engagement {
-        author,
-        created_at: migrate_origin::time(&charter).as_micros(),
-        members: count(members.len()),
-        commenters,
-        signallers,
-        score: popularity_score(signallers, commenters),
-    })
-}
-
-pub(crate) fn count(n: usize) -> u32 {
-    u32::try_from(n).unwrap_or(u32::MAX)
-}
-
-fn decode(hash: &ActionHash) -> ExternResult<Option<(Record, Report)>> {
+pub(crate) fn decode(hash: &ActionHash) -> ExternResult<Option<(Record, Report)>> {
     let Some(record) = reads::record(hash)? else {
         return Ok(None);
     };
@@ -128,91 +52,45 @@ pub(crate) fn reports_on(base: &ActionHash) -> ExternResult<Vec<(Record, Report)
     Ok(out)
 }
 
-fn view(record: &Record, report: &Report, e: &Engagement) -> ExternResult<ReportView> {
-    let reason = Reason::parse(&report.reason).unwrap_or(Reason::Spam);
-    let me = acting::me()?;
-    let votes: Vec<Seen> = report_links::on(record.action_address(), LinkTypes::ReportVotes)?;
-    let mut full: BTreeMap<(AgentPubKey, Timestamp), bool> = BTreeMap::new();
-    let mut ballots = Vec::new();
-    let mut mine = None;
-    for v in votes.iter().filter(|v| v.author != e.author) {
-        let yes = v.tag.as_slice() == [YES];
-        if v.author == me {
-            mine = Some(yes);
-        }
-        let key = (v.author.clone(), v.at);
-        let counted = match full.get(&key) {
-            Some(known) => *known,
-            None => *full.entry(key).or_insert(full_before(&v.author, v.at)?),
-        };
-        if counted {
-            ballots.push(Ballot {
-                at: v.at.as_micros(),
-                voter: v.author.clone(),
-                yes,
-            });
-        }
-    }
-    let voters: BTreeSet<&AgentPubKey> = ballots.iter().map(|b| &b.voter).collect();
-    let audience = audience(e.members, e.commenters, e.signallers, count(voters.len()));
-    let out = replay(reason, audience, e.score, e.created_at, &ballots);
-    let now = sys_time()?.as_micros();
-    let t = Thresholds::at(
-        reason,
-        audience,
-        sp_moderation::age_days(e.created_at, now),
-        e.score,
-    );
-    Ok(ReportView {
-        id: record.action_address().clone(),
-        reporter: migrate_origin::author(record),
-        reason: report.reason.clone(),
-        description: report.description.clone(),
-        created_at: migrate_origin::time(record),
-        resolution: out.resolution.id().to_string(),
-        yes: out.yes,
-        no: out.no,
-        mine,
-        audience: t.audience,
-        delete_quorum: t.delete_quorum,
-        hide_quorum: t.hide_quorum,
-        delete_share: t.delete_share,
-        hide_share: t.hide_share,
-    })
-}
-
 /// web's `moderation_state` and active report for the space.
 pub fn status() -> ExternResult<ModerationView> {
-    let found = reports_on(&anchor()?)?;
+    let space = anchor()?;
+    let found = reports_on(&space)?;
     if found.is_empty() {
         return Ok(visible());
     }
-    status_of(&found, &engagement()?)
-}
-
-pub(crate) fn visible() -> ModerationView {
-    ModerationView {
-        state: "visible".into(),
-        report: None,
+    match takedown::decided(&space, &found)? {
+        Decided::Removed(view) => Ok(*view),
+        Decided::Ended(ended) => status_of(&found, &engagement()?, &ended),
     }
 }
 
-/// What `found` adds up to: a removing report wins; otherwise the earliest open one (web
-/// keeps one active report per item).
+/// What `found` adds up to: a removing report wins; otherwise an open child abuse report, else
+/// the earliest open one (web keeps one active report per item). `ended`: reports about an item
+/// moderators put back.
 pub(crate) fn status_of(
     found: &[(Record, Report)],
     e: &Engagement,
+    ended: &BTreeSet<ActionHash>,
 ) -> ExternResult<ModerationView> {
     let mut active: Option<ReportView> = None;
     for (record, report) in found {
+        if ended.contains(record.action_address()) {
+            continue;
+        }
         let v = view(record, report, e)?;
         if v.resolution == Resolution::Removed.id() {
             return Ok(ModerationView {
                 state: "removed".into(),
                 report: Some(v),
+                ..visible()
             });
         }
-        if active.is_none() && v.resolution != Resolution::Dismissed.id() {
+        if v.resolution == Resolution::Dismissed.id() {
+            continue;
+        }
+        let urgent = |v: &ReportView| v.reason == Reason::ChildAbuse.id();
+        if active.as_ref().is_none_or(|a| urgent(&v) && !urgent(a)) {
             active = Some(v);
         }
     }
@@ -224,6 +102,7 @@ pub(crate) fn status_of(
     Ok(ModerationView {
         state: state.into(),
         report: active,
+        ..visible()
     })
 }
 
@@ -231,21 +110,37 @@ pub(crate) fn status_of(
 pub fn submit(input: &ReportInput) -> ExternResult<ModerationView> {
     check_report(&input.reason, &input.description).map_err(|r| guest(&r))?;
     let space = anchor()?;
-    if migrate_origin::author(&must_get_valid_record(space.clone())?) == acting::me()? {
+    let author = acting::writer_of(&space)?.0;
+    if author == acting::me()? {
         return Err(guest("You can't report yourself"));
     }
-    if status()?.report.is_some() {
-        return Err(guest(ALREADY_OPEN));
+    check_room(&status()?, input)?;
+    let told = open(space, input, author)?;
+    Ok(ModerationView { told, ..status()? })
+}
+
+/// One active report per item, but an open one for another reason never stands in the way of
+/// telling moderators about child abuse.
+pub(crate) fn check_room(now: &ModerationView, input: &ReportInput) -> ExternResult<()> {
+    let urgent = Reason::ChildAbuse.id();
+    match &now.report {
+        Some(r) if now.state == "removed" || r.reason == urgent || input.reason != urgent => {
+            Err(guest(ALREADY_OPEN))
+        }
+        _ => Ok(()),
     }
-    open(space, input)?;
-    status()
 }
 
 pub(crate) const ALREADY_OPEN: &str =
     "This is already being reviewed. Vote on that report instead.";
 
-/// Write the report on `target`, list it there, and add the reporter's yes (web's).
-pub(crate) fn open(target: ActionHash, input: &ReportInput) -> ExternResult<()> {
+/// Write the report on `target`, list it there, and add the reporter's yes (web's). Child abuse
+/// goes to the moderators at once: returns whom it was sent to.
+pub(crate) fn open(
+    target: ActionHash,
+    input: &ReportInput,
+    author: AgentPubKey,
+) -> ExternResult<Vec<AgentPubKey>> {
     let me = acting::me()?;
     let report = Report {
         pass: None,
@@ -254,9 +149,18 @@ pub(crate) fn open(target: ActionHash, input: &ReportInput) -> ExternResult<()> 
         description: input.description.trim().to_string(),
     };
     let hash = create_entry(EntryTypes::Report(report))?;
-    create_link(target, hash.clone(), LinkTypes::Reports, ())?;
-    create_link(hash, me, LinkTypes::ReportVotes, LinkTag::new(vec![YES]))?;
-    scope::touch()
+    create_link(target.clone(), hash.clone(), LinkTypes::Reports, ())?;
+    create_link(
+        hash.clone(),
+        me,
+        LinkTypes::ReportVotes,
+        LinkTag::new(vec![YES]),
+    )?;
+    scope::touch()?;
+    if input.reason == Reason::ChildAbuse.id() {
+        return takedown::act::tell(target, hash, author);
+    }
+    Ok(Vec::new())
 }
 
 /// web's `vote_report`: yes or no on the open report of the space or of one of its messages;

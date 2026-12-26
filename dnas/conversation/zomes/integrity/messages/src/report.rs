@@ -14,7 +14,7 @@ use crate::{invalid, is_type, UnitEntryTypes};
 #[derive(Clone, PartialEq)]
 pub struct Report {
     pub message: ActionHash,
-    /// web's reason id: `spam` or `serious-harm`.
+    /// web's reason id: `spam` or `serious-harm`; or `child-abuse` (ADR 0184).
     pub reason: String,
     pub description: String,
     /// The reporter's invitation; `None` for the chat's creator.

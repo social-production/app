@@ -5,12 +5,16 @@
 //! Each zome call runs in its own WASM instance, so `enter` at the top of an extern sets the
 //! space for the rest of that call; calls to the DNA's other zomes pass it on (`pass`).
 
+mod removed;
+
 use std::cell::RefCell;
 
 use acting::{create_link, query};
 use hdk::prelude::*;
 use holo_hash::{ActionHashB64, AgentPubKeyB64};
 use project_integrity::{creator, space_creator, LinkTypes, UnitEntryTypes, SPACE_SEED_WORD};
+
+pub use removed::removed;
 
 /// A call's input with the space it is about. A bare input (no `{space, input}` around it)
 /// means the clone's one space, so private-space callers need not name it.

@@ -14,9 +14,7 @@ mod view;
 
 use hdk::prelude::*;
 pub use lineage::{LineageInput, LineageView};
-use project_integrity::{
-    audience, space_creator, Applied, Charter, ImageChange, LinkTypes, OrganizerRole,
-};
+use project_integrity::{audience, space_creator, Charter, LinkTypes, OrganizerRole};
 use reads::applied;
 pub(crate) use reads::links;
 use sp_governance::phases::{next_phase, stage_label, visible_phases, Phase, Shape};
@@ -126,6 +124,13 @@ pub fn member_snapshot(call: In<()>) -> ExternResult<Vec<ActionHash>> {
     people::snapshot()
 }
 
+/// What the discussion zome needs to know of a space to handle a child abuse report (ADR 0184).
+#[hdk_extern]
+pub fn space_facts(call: In<()>) -> ExternResult<spaces::SpaceFacts> {
+    enter(call)?;
+    spaces::facts()
+}
+
 #[hdk_extern]
 pub fn signal_counts(call: In<()>) -> ExternResult<SignalCounts> {
     enter(call)?;
@@ -145,7 +150,11 @@ pub fn link_lineage(call: In<LineageInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
     enter(call)?;
-    let Some(creator) = space_creator(&space_scope::current()?)? else {
+    let space = space_scope::current()?;
+    if space_scope::removed(std::slice::from_ref(&space))?.contains(&space) {
+        return view::removed(&space).map(Some);
+    }
+    let Some(creator) = space_creator(&space)? else {
         return Ok(None);
     };
     let base = charter::base()?;
@@ -153,7 +162,7 @@ pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
     reads::look_ahead()?;
     let people = people::read_without(&applied.removed)?;
     let created_at = base.as_ref().map(|(_, at)| *at);
-    let charter = base.map(|(c, _)| merge(c, &applied));
+    let charter = base.map(|(c, _)| charter::merge(c, &applied));
 
     let current = applied
         .phase
@@ -202,6 +211,7 @@ pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
         organizers,
         requests,
         lineage: lineage::read(applied.converted)?,
+        removed: false,
     }))
 }
 
@@ -240,41 +250,4 @@ fn lifecycle(
         returnable(shape, current).into_iter().map(step).collect(),
         stage_label(shape, current).to_string(),
     )
-}
-
-fn merge(mut c: Charter, a: &Applied) -> Charter {
-    if let Some(t) = &a.title {
-        c.title.clone_from(t);
-    }
-    if let Some(d) = &a.description {
-        c.description.clone_from(d);
-    }
-    if let Some(l) = &a.location {
-        c.location_label.clone_from(l);
-        c.place.clone_from(&a.place);
-    }
-    // A scope's picture and cover (ADR 0109).
-    for (slot, change) in [(&mut c.picture, &a.picture), (&mut c.cover, &a.cover)] {
-        match change {
-            Some(ImageChange::Set(hash)) => *slot = Some(hash.clone()),
-            Some(ImageChange::Remove) => *slot = None,
-            None => {}
-        }
-    }
-    // Where it's shared (ADR 0126).
-    if let Some(tags) = &a.tags {
-        c.tags.clone_from(tags);
-    }
-    if a.pins.is_some() {
-        c.pins.clone_from(&a.pins); // ADR 0129
-    }
-    // The production or operations plan chooses the subtype (ADR 0039).
-    if let Some(s) = &a.subtype {
-        c.subtype.clone_from(s);
-    }
-    // A proposal's leading plan gives it its type (ADR 0059).
-    if let Some(m) = &a.mode {
-        c.mode.clone_from(m);
-    }
-    c
 }

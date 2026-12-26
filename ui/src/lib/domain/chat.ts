@@ -39,6 +39,8 @@ export interface ChatMessage {
   pinned?: boolean;
   attachments?: ChatAttachment[];
   call?: CallLine | null;
+  /** A moderator removed it (ADR 0184): it has no words, and says so before its report is read. */
+  moderation?: Moderation;
 }
 
 /** A message's place in its chat, for asking what came before it (ADR 0171). */
