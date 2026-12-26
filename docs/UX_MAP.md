@@ -359,6 +359,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `commons.holder-purchasers` | Purchasers | `f/assets/HoldingPurchasers.svelte` |  | sheets |
 | `commons.guide` | Set up a holding body | `f/assets/HoldingGuidePage.svelte` |  |  |
 | `commons.apply` | Register a holding body | `f/assets/HoldingApplyForm.svelte` |  | sheets |
+| `commons.borrow-for-project` | Borrow something: find it first | `f/borrow/BorrowFind.svelte`, `c/assets/AssetPicker.svelte`, `c/assets/AssetSearchList.svelte` |  | borrow, oddities, sheets |
 | `distribution.produced` | Take part: Produced | `f/projects/distribution/StockCard.svelte`, `f/projects/distribution/ProducedAddDock.svelte`, `f/projects/distribution/StockRow.svelte` | `f/projects/distribution/stockState.svelte.ts` | distribution, sheets |
 
 **Popups and forms**
@@ -366,8 +367,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
 | `commons.thing` | One thing in the commons | `c/assets/ThingSheet.svelte`, `f/projects/assets/CommonsItem.svelte` |  | borrow, sheets |
-| `commons.borrow` | Borrow something | `f/borrow/BorrowSheet.svelte`, `f/borrow/BorrowHost.svelte` |  | borrow, sheets |
-| `commons.borrow-for-project` | Borrow from the commons, for a project | `f/projects/assets/RequestAssetSheet.svelte`, `c/assets/AssetPicker.svelte`, `c/assets/AssetSearchList.svelte` |  | borrow, sheets |
+| `commons.borrow` | Borrow something | `f/borrow/BorrowSheet.svelte`, `f/borrow/BorrowHost.svelte`, `f/borrow/BorrowWho.svelte`, `f/borrow/BorrowDates.svelte` |  | borrow, oddities, sheets |
 | `commons.hand-over` | Hand-over | `f/projects/assets/HandOverSheet.svelte`, `c/assets/HandOverTimeline.svelte` |  | borrow, sheets |
 | `commons.gift` | Record a gift | `f/projects/assets/RecordGiftSheet.svelte` |  | borrow, sheets |
 | `commons.start-fund` | Start a fund | `f/projects/assets/StartFundSheet.svelte` |  | sheets |
@@ -1020,8 +1020,11 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 #### `ui/src/lib/features/borrow/`
 
-- `BorrowHost.svelte`: An item's Borrow button (`sp:borrow` from ThingSheet) opens here, over whatever page it is on:
-- `BorrowSheet.svelte`: Borrow the item you tapped (owner, 23 Dec 2026):
+- `BorrowDates.svelte`: Whether it comes back, and when.
+- `BorrowFind.svelte`: Find what to borrow when no item was tapped (approved mockup "Request", 3 Dec):
+- `BorrowHost.svelte`: The one borrowing form, over whatever page it is asked for on (`sp:borrow`):
+- `BorrowSheet.svelte`: The one form for borrowing (owner, 23 and 26 Dec 2026):
+- `BorrowWho.svelte`: Who an item is borrowed for: you, or a project or event you're in.
 
 #### `ui/src/lib/features/calendar/`
 
@@ -1111,7 +1114,6 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
-- `RequestAssetSheet.svelte`: Borrow from the commons (approved mockup "Request", 3 Dec; ADR 0136):
 - `StartFundSheet.svelte`: Start a fund (approved mockup "Fund", 3 Dec; ADR 0136):
 
 #### `ui/src/lib/features/projects/create/`

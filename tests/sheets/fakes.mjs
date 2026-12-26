@@ -56,7 +56,7 @@ export const fakes = {
   'services/assetWrites.ts:startFund': write(),
   'services/assetWrites.ts:signHandOver': write(),
   'services/assetWrites.ts:writeOffLoan': write(),
-  'services/borrow.ts:myBorrowers': say([{ id: 'p1', seed: 's1', title: 'Community kitchen', hidden: false }]),
+  'services/borrow.ts:myBorrowers': say([{ id: 'p1', seed: 's1', title: 'Community kitchen', organizers: false, hidden: false }]),
   'services/borrow.ts:borrowForMe': write(),
   'services/borrow.ts:signReceivedForMe': write(),
   'services/chatCopy.ts:readForCopy': say(sample.copyReady),

@@ -107,7 +107,6 @@ export const DATA = {
   'lib/domain/plans.ts': ['Event', 'Production', 'Organisation', 'Access', 'Distribution'],
   'lib/domain/share.ts': ['help request'],
   'lib/features/map/mapView.ts': ['failed to fetch', 'load failed'],
-  'lib/features/projects/assets/RequestAssetSheet.svelte': ['Collect'],
   'lib/features/projects/create/eventCreateState.svelte.ts': ['Event'],
   'lib/features/projects/detail/heldSignal.ts': ['Demand', 'Oppose'],
   'lib/features/projects/phases/PlanPhase.svelte': ['Production'],

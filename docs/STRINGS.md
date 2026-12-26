@@ -283,6 +283,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Asked |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte |
 | Asked by |  | ar bn es fr hi id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
 | Asked for {name} | `{name}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
+| Asked for {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Asked. Members are voting on this computer. |  | ar bn es fr hi id pt ru zh | features/network/WakePhonesSheet.svelte |
 | Assess |  | ar bn es fr hi id pt ru zh | components/plans/PlanCard.svelte, features/shell/RightRailPanel.svelte |
 | Assess and approve this plan |  | ar bn es fr hi id pt ru zh | domain/activityRail.ts |
@@ -326,7 +327,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Booked |  | ar bn es fr hi id pt ru zh | domain/assets.ts, domain/loans.ts |
 | Bootstrap and relay servers |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | Borrow |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte, features/projects/assets/AssetsTab.svelte |
-| Borrow from the commons |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts, features/projects/assets/RequestAssetSheet.svelte |
+| Borrow from the commons |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts, features/borrow/BorrowSheet.svelte |
 | Borrow {name} | `{name}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Bot |  | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | Bot marks |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
@@ -335,7 +336,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Bought by a fund |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Bringing your history from the network. This can take a few minutes… |  | ar bn es fr hi id pt ru zh | features/account/ProgressSteps.svelte |
 | Broken? |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
-| Browse a group |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Browse a group |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowFind.svelte |
 | Browser accounts on the seed |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | Bug |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackCard.svelte, components/feedback/FeedbackComposeSheet.svelte, features/feedback/FeedbackItemPage.svelte |
 | Bugs |  | ar bn es fr hi id pt ru zh | features/feedback/FeedbackPage.svelte |
@@ -424,7 +425,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Choose both the start date and end date. |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts |
 | Choose how much |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
 | Choose how much space to give. You’re using {size}. | `{size}` | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
-| Choose one |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RecordPaymentSheet.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| Choose one |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowFind.svelte, features/borrow/BorrowWho.svelte, features/projects/assets/RecordPaymentSheet.svelte, features/projects/assets/StartFundSheet.svelte |
 | Choose one private community. |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte, services/events.ts |
 | Choose personal audience |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedHeader.svelte |
 | Choose physical or online |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
@@ -469,7 +470,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Committed activity |  | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
 | Commons |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/shell/LeftRail.svelte, components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, domain/assetVotes.ts, features/assets/AssetsPage.svelte |
 | Commons management |  | ar bn es fr hi id pt ru zh | domain/plans.ts, features/assets/HoldingBodyPage.svelte |
-| Commons management project |  | ar bn es fr hi id pt ru zh | features/assets/HoldingMoney.svelte, features/assets/NetworkAssetsTab.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Commons management project |  | ar bn es fr hi id pt ru zh | features/assets/HoldingMoney.svelte, features/assets/NetworkAssetsTab.svelte, features/borrow/BorrowFind.svelte |
 | Commons · overdue |  | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
 | Commons · pick up |  | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
 | Commons · return by |  | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
@@ -679,7 +680,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Drag to turn the map, tap to face north |  | ar bn es fr hi id pt ru zh | maps/load.ts |
 | Drawing the card… |  | ar bn es fr hi id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
 | Drawing your code… |  | ar bn es fr hi id pt ru zh | features/settings/qr/MyCode.svelte |
-| Due back when the event ends. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Due back when the event ends. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowDates.svelte |
 | EIN 12-3456789 |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Each batch is its own item. Tap one to see its list. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
 | Each batch names a project it goes to, such as a warehouse, which shares it by its own methods. |  | ar bn es fr hi id pt ru zh | domain/distribution.ts |
@@ -806,15 +807,15 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | For posts, stories, stickers and flyers |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksTab.svelte |
 | For tools, bikes and other lasting things: the hand-out desk takes them back. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchTerms.svelte |
 | For {space} | `{space}` | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
-| For {title}. As an organizer you approve it here; the group that keeps it votes. | `{title}` | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
-| For {title}. Your members and the group that keeps it both vote. | `{title}` | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| For {title}. As an organizer you approve it here; the group that keeps it votes. | `{title}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
+| For {title}. Your members and the group that keeps it both vote. | `{title}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Format |  | ar bn es fr hi id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
 | Found to be a bot |  | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | Founder |  | ar bn es fr hi id pt ru zh | components/board/BoardRow.svelte, components/people/standing.ts |
 | Free |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Free now |  | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Fri |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
-| From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowSheet.svelte, features/map/MapFilterCapsule.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
+| From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowDates.svelte, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
 | From idea to activity |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | From photo |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | From the map’s centre. Set a starting place in Settings. |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
@@ -930,7 +931,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | How sharing starts |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte, features/assets/NetworkAssetsTab.svelte |
 | How the network is doing, and what this device holds. |  | ar bn es fr hi id pt ru zh | features/network/NetworkPage.svelte |
 | How this private event is run. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
-| How to find it |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| How to find it |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowFind.svelte |
 | How to pay |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPay.svelte |
 | How to pay on the next step |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | How well does it satisfy "{value}"? | `{value}` | ar bn es fr hi id pt ru zh | domain/plans.ts |
@@ -1069,7 +1070,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Joined · leave? |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDock.svelte |
 | Joining… |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | Just looking? |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
-| Just me |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
+| Just me |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowWho.svelte |
 | Just taking a break? Sign out instead; your 24 words bring everything back. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Keep |  | ar bn es fr hi id pt ru zh | components/overlay/ConfirmDialog.svelte |
 | Keep browsing without an account |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
@@ -1109,7 +1110,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Legally held by {body} | `{body}` | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
 | Lend |  | ar bn es fr hi id pt ru zh | components/assets/FundRows.svelte |
 | Lend · it returns |  | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
-| Lend · they return |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Lend · they return |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowDates.svelte |
 | Lent |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Lent and brought back |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Lent out |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
@@ -1148,7 +1149,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Loading older messages… |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | Loading open votes… |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksTab.svelte |
 | Loading your plans… The first time can take a minute. |  | ar bn es fr hi id pt ru zh | components/calendar/DayCard.svelte, features/calendar/CalendarPage.svelte |
-| Loading… |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/borrow/BorrowSheet.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
+| Loading… |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/moderation/ReportMenu.svelte, features/borrow/BorrowWho.svelte, features/projects/discussions/PostCommentView.svelte, features/settings/qr/Scanned.svelte |
 | Location |  | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/help/helpCreateState.svelte.ts |
 | Location intent |  | ar bn es fr hi id pt ru zh | components/create/LocationIntent.svelte |
 | Location is required. |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
@@ -1307,7 +1308,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | My channels and communities |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte, features/map/MapFilterCapsule.svelte |
 | My code |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrPanel.svelte |
 | My location |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapSheet.svelte |
-| My project |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
+| My project |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowWho.svelte |
 | My projects |  | ar bn es fr hi id pt ru zh | features/calendar/CalendarPage.svelte |
 | Name |  | ar bn es fr hi id pt ru zh | components/activities/ActivityReview.svelte, components/activities/ActivityWhenStep.svelte, features/people/EditProfileSheet.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
 | Near |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedHeader.svelte |
@@ -1384,7 +1385,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No camera here. Read a code from a photo instead. |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | No central server. Your 24 words are your account, and the data lives on members’ devices. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | No comments yet. |  | ar bn es fr hi id pt ru zh | features/feedback/FeedbackItemPage.svelte |
-| No commons management project is open yet: an approved holding body opens one. |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| No commons management project is open yet: an approved holding body opens one. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/StartFundSheet.svelte |
 | No community |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | No community rating yet |  | ar bn es fr hi id pt ru zh | components/values/ValueCard.svelte |
 | No decisions yet. |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
@@ -1756,7 +1757,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Pick one |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Pick one to see it |  | ar bn es fr hi id pt ru zh | features/map/MapSpot.svelte |
 | Pick up {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
-| Pick what you need first. |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Pick what you need first. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Pick-up |  | ar bn es fr hi id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
 | Picture |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
 | Picture image |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
@@ -2000,14 +2001,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Request chat |  | ar bn es fr hi id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
 | Request chat · |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte |
 | Request detail tabs |  | ar bn es fr hi id pt ru zh | features/projects/help/HelpRequestDetail.svelte |
-| Request it |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Request it |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Request mode |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Request not met |  | ar bn es fr hi id pt ru zh | domain/requestNotifications.ts |
 | Request service |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestComposer.svelte |
 | Request settings |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts, features/projects/detail/DockMore.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestSettingsSheet.svelte |
 | Request title |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestComposer.svelte |
 | Request title is required. |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
-| Request {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Request {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Request {status} | `{status}` | ar bn es fr hi id pt ru zh | domain/requestNotifications.ts |
 | Requested |  | ar bn es fr hi id pt ru zh | features/people/FollowButton.svelte, features/settings/qr/Scanned.svelte |
 | Requested by {name} | `{name}` | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/requestRail.ts |
@@ -2024,7 +2025,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Restore all |  | ar bn es fr hi id pt ru zh | components/rail/RailCleared.svelte |
 | Restricted key |  | ar bn es fr hi id pt ru zh | features/assets/HoldingKey.svelte |
 | Results |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
-| Return by |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Return by |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowDates.svelte |
 | Return to {phase} | `{phase}` | ar bn es fr hi id pt ru zh | domain/history.ts, domain/voteSheet.ts, features/projects/phases/PhaseChangeSection.svelte |
 | Return {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
 | Returned |  | ar bn es fr hi id pt ru zh | domain/loans.ts |
@@ -2104,7 +2105,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Search Social Production |  | ar bn es fr hi id pt ru zh | features/search/SearchOverlay.svelte |
 | Search a place |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/LocationPicker.svelte, components/plans/PlanPlace.svelte, components/settings/PlaceSearchField.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte |
 | Search a place or use your location to see what's near it. |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
-| Search all |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
+| Search all |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowFind.svelte |
 | Search by name |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
 | Search by username and send a direct invite. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
 | Search channels and communities |  | ar bn es fr hi id pt ru zh | components/overlay/ScopeSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte |
@@ -2264,7 +2265,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Software {noun} | `{noun}` | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Some private chats may not come back when you sign in again. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
 | Someone |  | ar bn es fr hi id pt ru zh | domain/activityNotifications.ts, domain/notifications.ts, features/calls/CallHost.svelte, features/calls/callSignals.ts, features/notifications/NotificationsPage.svelte, features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte, features/projects/requests/RequestList.svelte, features/projects/scopes/scopeGovernance.svelte.ts, services/calls.ts |
-| Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Someone sets up a holding body |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | Something new |  | ar bn es fr hi id pt ru zh | features/projects/distribution/FollowPick.svelte |
 | Something new is waiting for you. |  | ar bn es fr hi id pt ru zh | stores/push.svelte.ts |
@@ -2456,7 +2457,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The proposed changes were made. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
 | The reference stops a payment being counted twice. A private donor’s name stays in your own account, not on the network. |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
 | The request settings changed. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
-| The return date must come after the start. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| The return date must come after the start. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | The review cleared {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The review found {name} is a bot | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The seed keeps the private chats and sign-in records it holds for you for {n} days, then deletes them for good. | `{n}` | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
@@ -2571,7 +2572,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Thu |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
 | Tick all that apply. No amounts here: during Activity, whoever makes something adds it from the + menu, picks one of these, and members confirm it. |  | ar bn es fr hi id pt ru zh | domain/distribution.ts |
 | Tick none if it’s simply published, or said in the description. Still to talk about: by need, and standing orders. Nothing is priced or weighted by hours worked. |  | ar bn es fr hi id pt ru zh | components/plans/ShareRuleStep.svelte |
-| Tick the borrowing waiver to send it. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Tick the borrowing waiver to send it. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Tied |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Time TBD |  | ar bn es fr hi id pt ru zh | domain/helpRequests.ts |
 | Times are in {zone}. | `{zone}` | ar bn es fr hi id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
@@ -2686,7 +2687,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Use-value is what a thing is good for. Exchange-value is what it sells for. We make things for their use. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Use-value, exchange-value and value |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Used today |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
-| Used up |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, features/assets/MineTab.svelte, features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
+| Used up |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, features/assets/MineTab.svelte, features/borrow/BorrowDates.svelte, features/projects/assets/StartFundSheet.svelte |
 | Used yesterday |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
 | Used {n} days ago | `{n}` | ar bn es fr hi id pt ru zh | domain/devices.ts |
 | Username |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte, features/settings/ProfileSettings.svelte |
@@ -2751,7 +2752,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Wake people’s phones |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
 | Wake this phone through your UnifiedPush app (ntfy, for one) instead of Google’s service. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Was {title} merged? | `{title}` | ar bn es fr hi id pt ru zh | features/projects/software/PullRequestSheet.svelte |
-| We accept the borrowing waiver: we use them at our own risk, look after them and report any damage. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| We accept the borrowing waiver: we use them at our own risk, look after them and report any damage. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | We couldn't find your location. Search for a place instead. |  | ar bn es fr hi id pt ru zh | domain/defaultLocation.ts |
 | We deliver it |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte, features/projects/distribution/BatchSheet.svelte |
 | We paid a refund |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
@@ -2780,7 +2781,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | What is this plan called, and what does it deliver? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | What is this plan called, and what does it do? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | What it is |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
-| What it’s for (optional) |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| What it’s for (optional) |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | What kind of thing should this become? |  | ar bn es fr hi id pt ru zh | features/projects/phases/PlanPhase.svelte |
 | What moderators do |  | ar bn es fr hi id pt ru zh | components/board/BoardHowSheet.svelte |
 | What must people have? |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
@@ -2846,7 +2847,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Which licence or ticket? |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
 | Which links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte, features/map/LinksFilters.svelte |
 | Which member? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
-| Which project or event? |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte, features/borrow/BorrowSheet.svelte |
+| Which project or event? |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte, features/borrow/BorrowWho.svelte |
 | While it’s open, this computer keeps a copy of the public data and shares it with others. |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
 | While the network is small, every always-on node keeps a full copy. Once there are about 30, each keeps a share inside its limit and they spread the rest between them. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | White |  | ar bn es fr hi id pt ru zh | features/projects/qrcard/QrCardSheet.svelte |
@@ -2858,7 +2859,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Who do you need? |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
 | Who gave it, and its condition (optional) |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
 | Who is invited? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts |
-| Who is it for? |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
+| Who is it for? |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowWho.svelte |
 | Who it reaches, how often, and how it happens. |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Who receives what this project makes? |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Who runs it? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts |
@@ -2875,7 +2876,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Why does the repository need replacing? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Why should they be linked? |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
 | Why value under capitalism is a social form expressed in exchange, not a natural property of useful things. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
-| Will they come back? |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Will they come back? |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowDates.svelte |
 | Will this service take requests? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | Windows |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Windows 10 or later. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
@@ -2988,7 +2989,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your map app |  | ar bn es fr hi id pt ru zh | domain/directions.ts |
 | Your members and {keeper}’s members vote on the fund and its deadline. | `{keeper}` | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
 | Your microphone is blocked |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
-| Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Your name shows as “deactivated” and you leave every space and chat. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Your next requests show this as a flag; nothing is blocked. |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Your own data and spaces you joined are always kept, whatever the limit. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
@@ -3013,11 +3014,11 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your vote didn’t go through. |  | ar bn es fr hi id pt ru zh | components/governance/HeldVoteBar.svelte |
 | Your vote on {name} | `{name}` | ar bn es fr hi id pt ru zh | components/assets/HoldingBodyRow.svelte, features/network/PushRelays.svelte |
 | Your {amount} shows on the bar once {body} confirms it. | `{amount}` `{body}` | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |
-| You’ll be the custodian. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
+| You’ll be the custodian. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | You’ll lose your place. You can join again later, at the back of the list. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | You’ll need |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | You’re #{n} on the list | `{n}` | ar bn es fr hi id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
-| You’re not in a project or event that can borrow yet. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
+| You’re not in a project or event that can borrow yet. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowWho.svelte |
 | You’re not using anything yet |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | You’re number {n} on the list. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareYou.svelte |
 | You’re on the list |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte |
@@ -3025,7 +3026,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Zoom |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
 | Zoom in |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, maps/load.ts |
 | Zoom out |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, maps/load.ts |
-| a commons item |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
+| a commons item |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/AssetsTab.svelte |
 | a desktop |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | a longer time |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | a meetup |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
@@ -3043,7 +3044,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | after {name} | `{name}` | ar bn es fr hi id pt ru zh | features/projects/software/SoftwarePanel.svelte |
 | against |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | always-on computers |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
-| an asset |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
 | and |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | and {n} more | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareQueue.svelte |
 | anywhere |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |

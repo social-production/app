@@ -5,10 +5,19 @@ import '#lib/components/styles/ux/share.css';
 import { connection } from '#lib/stores/connection.svelte.ts';
 import { click, nothing } from '../tools.mjs';
 import * as s from '../sample.mjs';
+import BorrowHost from '#lib/features/borrow/BorrowHost.svelte';
+import { mount, unmount } from 'svelte';
 
 const signedIn = () => {
   s.fillCommons(true);
   connection.current = { status: 'connected', node: 'x', agent: 'maria' };
+};
+/** The page that opens the borrowing form, as the shell has it. */
+let host = null;
+const withBorrowing = async () => {
+  signedIn();
+  if (host) await unmount(host);
+  host = mount(BorrowHost, { target: document.body });
 };
 const tab = (n) => ({ before: signedIn, act: () => click('.nat-tabs [role=tab]', n) });
 const project = { id: 'm1', governance: 'collaborative', amMember: true, amOrganizer: false, networkSeed: 's1', members: ['maria', 'sam', 'leila'], updates: [1, 2], lineage: {}, charter: s.charter };
@@ -43,6 +52,7 @@ export default [
     id: 'commons-tab', name: 'A project’s Commons tab', of: 'features/projects/assets/AssetsTab.svelte', load: () => import('#lib/features/projects/assets/AssetsTab.svelte'), ...taken,
     states: {
       'a group that keeps things': { before: signedIn, props: { project, charter: { ...s.charter, subtype: 'asset-management' } } },
+      'any other project, borrowing': { before: withBorrowing, writes: 'done', props: { project: { ...project, id: 'p1' }, charter: s.charter } },
       'any other project': { before: signedIn, props: { project: { ...project, id: 'p1' }, charter: s.charter } },
     },
   },

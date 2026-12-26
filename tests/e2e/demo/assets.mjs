@@ -264,5 +264,8 @@ export async function requestAsset(
   await sheet
     .getByRole("button", { name: /^Request (it|\d+ assets)$/ })
     .click();
-  await sheet.waitFor({ state: "hidden", ...slow });
+  const asked = page.getByRole("dialog", { name: /^Asked for / });
+  await asked.waitFor(slow);
+  await asked.getByRole("button", { name: "Close", exact: true }).click();
+  await asked.waitFor({ state: "hidden", ...slow });
 }

@@ -13,6 +13,7 @@ import { chromium } from 'playwright';
 
 import { config, ui, vite } from '../sheets/config.mjs';
 import { serve } from '../sheets/run.mjs';
+import borrowing from './oddities/borrowing.mjs';
 
 const only = process.env.ONLY?.split(',');
 execFileSync('npx', ['svelte-kit', 'sync'], { cwd: ui, stdio: 'ignore' });
@@ -150,6 +151,8 @@ test('8 a photo on a project chat’s page goes to that photo', async (page) => 
   await page.locator('.chat-about').waitFor({ state: 'hidden' });
   await page.locator('.flash', { hasText: 'Look at this' }).waitFor({ timeout: 3000 });
 });
+
+borrowing(test, { show, button, calls });
 
 test('14 the Region filters have one Order', async (page) => {
   await show(page, 'region-feed', 'open');

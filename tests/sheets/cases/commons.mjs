@@ -6,7 +6,8 @@ import * as s from '../sample.mjs';
 const gift = { open: true, space: 'm1', onClose: nothing, onDone: nothing };
 const pay = { fund: s.fund, space: 'm1', onClose: nothing, onDone: nothing };
 const hand = (side, more) => ({ request: s.loan(more), name: 'Cordless drill', space: 'p1', side, onClose: nothing, onDone: nothing });
-const ask = { open: true, space: 'p1', spaceTitle: 'Community kitchen', spaceSeed: 's1', onClose: nothing, onDone: nothing };
+const kitchen = { id: 'p1', seed: 's1', title: 'Community kitchen', organizers: false, hidden: false };
+const ask = (more) => ({ space: { ...kitchen, ...more }, onFund: nothing, onClose: nothing });
 const start = { open: true, space: 'p1', spaceTitle: 'Community kitchen', isManager: false, onClose: nothing, onDone: nothing };
 const donate = (more) => ({ fund: s.fund, body: s.body, space: 'Community kitchen', me: { agent: 'maria', name: 'maria' }, onShare: async () => 'post1', onClose: nothing, ...more });
 const both = { ...s.body, pay: 'BSB 000-000, account 12345678' };
@@ -24,7 +25,7 @@ const filled = async () => {
 
 export default [
   {
-    id: 'borrow', name: 'Borrow something', of: 'features/borrow/BorrowSheet.svelte', load: () => import('#lib/features/borrow/BorrowSheet.svelte'),
+    id: 'borrow', name: 'Borrow something', of: 'features/borrow/BorrowSheet.svelte, features/borrow/BorrowFind.svelte', load: () => import('#lib/features/borrow/BorrowSheet.svelte'),
     states: {
       empty: { props: borrow },
       ready: { props: borrow, act: agree },
@@ -32,11 +33,11 @@ export default [
       busy: { props: borrow, act: async () => (await agree(), await click('.sheet-submit')) },
       failed: { props: borrow, writes: 'fail', act: async () => (await agree(), await click('.sheet-submit')) },
       asked: { props: borrow, writes: 'done', act: async () => (await agree(), await click('.sheet-submit')) },
+      'from a project': { props: ask() },
+      'from a project: browse': { props: ask(), act: () => click('.overlay-body [role=radio]', 1) },
+      'a private event': { props: ask({ hidden: true }) },
+      'an organizer’s event': { props: ask({ title: 'Harvest dinner', organizers: true }) },
     },
-  },
-  {
-    id: 'request-asset', name: 'Borrow from the commons, for a project', of: 'features/projects/assets/RequestAssetSheet.svelte', load: () => import('#lib/features/projects/assets/RequestAssetSheet.svelte'),
-    states: { search: { props: ask }, browse: { props: ask, act: () => click('.overlay-body [role=radio]', 1) }, 'private event': { props: { ...ask, hidden: true } } },
   },
   {
     id: 'thing', name: 'One thing in the commons', of: 'components/assets/ThingSheet.svelte', load: () => import('#lib/components/assets/ThingSheet.svelte'),

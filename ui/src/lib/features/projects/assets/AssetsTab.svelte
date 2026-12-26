@@ -14,11 +14,11 @@
     type AssetItem,
     type AssetRequestItem,
     type FundItem,
-    type Getting,
   } from '#lib/domain/assets.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
+  import { openBorrow } from '#lib/services/borrow.ts';
   import { nextFor } from '#lib/domain/handOver.ts';
   import { explain } from '#lib/services/errors.ts';
   import { myAgent } from '#lib/services/people.ts';
@@ -29,7 +29,6 @@
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RecordPaymentSheet from './RecordPaymentSheet.svelte';
-  import RequestAssetSheet from './RequestAssetSheet.svelte';
   import FundDonate from './FundDonate.svelte';
   import StartFundSheet from './StartFundSheet.svelte';
   import { loadAssets } from './assetsLoad.ts';
@@ -57,7 +56,7 @@
   let filter = $state<AssetFilter>({ ...EMPTY_FILTER });
   /** The item whose details are open. */
   let opened = $state<string | null>(null);
-  let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
+  let sheet = $state<'fund' | 'gift' | null>(null);
   let paying = $state<FundItem | null>(null);
   let donating = $state<FundItem | null>(null);
   let askedDonate = false;
@@ -127,13 +126,21 @@
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
   let fundFor = $state<{ title: string; keeper?: string; useUp?: boolean }>({ title: '' });
-  /** A request that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
-  const requested = (getting: Getting, what: string, keeper: string) =>
-    getting === 'Fund'
-      ? ((fundFor = { title: t('Delivery of {what}', { what }), keeper, useUp: true }),
-        (sheet = 'fund'),
-        reload++)
-      : done();
+  /** A loan that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
+  const borrow = () =>
+    openBorrow({
+      space: {
+        id: project.id,
+        seed: project.networkSeed,
+        title: charter.title,
+        organizers: project.governance === 'organizer_controlled',
+        hidden: isPrivateSeed(project.id),
+      },
+      onFund: (what, keeper) => {
+        fundFor = { title: t('Delivery of {what}', { what }), keeper, useUp: true };
+        sheet = 'fund';
+      },
+    });
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -168,7 +175,7 @@
         <button
           class="assets-cta"
           type="button"
-          onclick={() => (sheet = manager ? 'gift' : 'request')}
+          onclick={() => (manager ? (sheet = 'gift') : borrow())}
           >{manager ? t('Record a gift') : t('Borrow')}</button
         >
         <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
@@ -239,18 +246,7 @@
   {/if}
 </section>
 
-{#if !manager}
-  <RequestAssetSheet
-    open={sheet === 'request'}
-    space={project.id}
-    spaceSeed={project.networkSeed}
-    approvers={project.governance === 'organizer_controlled' ? 'organizers' : 'members'}
-    hidden={isPrivateSeed(project.id)}
-    spaceTitle={charter.title}
-    onClose={close}
-    onDone={requested}
-  />
-{:else}
+{#if manager}
   <RecordGiftSheet open={sheet === 'gift'} space={project.id} onClose={close} onDone={done} />
 {/if}
 <StartFundSheet

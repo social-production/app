@@ -40,6 +40,7 @@ export const linksCommons: Record<string, Entry> = {
   'Your donations': '你的捐款',
   'Borrow {name}': '借用{name}',
   'Asked for {name}': '已申请{name}',
+  'Asked for {n} items': '已申请 {n} 件物品',
   'Who is it for?': '给谁用？',
   'Just me': '只给我自己',
   'My project': '我的项目',

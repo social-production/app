@@ -2621,6 +2621,7 @@
    ],
    "leads": [
     "commons.things",
+    "commons.borrow",
     "commons.borrow-for-project",
     "commons.hand-over",
     "commons.start-fund",
@@ -5122,11 +5123,15 @@
    "type": "sheet",
    "kind": "popup",
    "form": true,
-   "for": "Ask to borrow a thing for yourself or one of your projects: when, and why.",
+   "for": "The one form for borrowing: for yourself or one of your projects, when, and why.",
    "from": [
     [
      "commons.thing",
      "Borrow"
+    ],
+    [
+     "project.commons",
+     "Borrow, after finding the thing"
     ]
    ],
    "leads": [
@@ -5136,10 +5141,13 @@
    "on": "both",
    "file": "features/borrow/BorrowSheet.svelte",
    "also": [
-    "features/borrow/BorrowHost.svelte"
+    "features/borrow/BorrowHost.svelte",
+    "features/borrow/BorrowWho.svelte",
+    "features/borrow/BorrowDates.svelte"
    ],
    "tests": [
     "borrow",
+    "oddities",
     "sheets"
    ],
    "picture": "pictures/commons.borrow.webp",
@@ -5148,11 +5156,11 @@
   {
    "id": "commons.borrow-for-project",
    "area": "Commons",
-   "name": "Borrow from the commons, for a project",
-   "type": "sheet",
-   "kind": "popup",
+   "name": "Borrow something: find it first",
+   "type": "part",
+   "kind": "screen",
    "form": true,
-   "for": "The same request, starting from the project: search, choose, say when.",
+   "for": "The same form, opened from a project: search or browse a group, and choose one thing or several.",
    "from": [
     [
      "project.commons",
@@ -5163,17 +5171,18 @@
    "who": "member",
    "but": "After joining. In an event run by organizers, only they can.",
    "on": "both",
-   "file": "features/projects/assets/RequestAssetSheet.svelte",
+   "file": "features/borrow/BorrowFind.svelte",
    "also": [
     "components/assets/AssetPicker.svelte",
     "components/assets/AssetSearchList.svelte"
    ],
    "tests": [
     "borrow",
+    "oddities",
     "sheets"
    ],
    "picture": "pictures/commons.borrow-for-project.webp",
-   "sheet": "request-asset/search"
+   "sheet": "borrow/from a project"
   },
   {
    "id": "commons.hand-over",
