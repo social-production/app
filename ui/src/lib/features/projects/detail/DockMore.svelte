@@ -61,7 +61,13 @@
 </script>
 
 <svelte:document onpointerdown={outside} />
-<svelte:window onkeydown={(e) => open && e.key === 'Escape' && (open = false)} />
+<svelte:window
+  onkeydown={(e) => {
+    if (!open || e.key !== 'Escape') return;
+    e.preventDefault();
+    open = false;
+  }}
+/>
 
 <span class="dock-more" bind:this={root}>
   <button

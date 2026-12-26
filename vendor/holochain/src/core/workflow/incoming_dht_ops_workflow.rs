@@ -4,6 +4,7 @@ use super::error::WorkflowResult;
 use super::sys_validation_workflow::{
     counterfeit_check_action, counterfeit_check_entry, counterfeit_check_warrant,
 };
+use crate::core::sys_validate::is_as_its_author_sends;
 use crate::{conductor::space::Space, core::queue_consumer::TriggerSender};
 use holo_hash::DhtOpHash;
 use holochain_types::op::{DhtOp, DhtOpHashed};
@@ -128,7 +129,18 @@ pub async fn incoming_dht_ops_workflow(
             // TODO we are returning here without blocking this author?
             return Err(e);
         }
+        // Social Production patch: only ops in their author's form are taken in. One that isn't is
+        // left out by itself, and the rest of the batch arrives.
+        if let DhtOp::ChainOp(chain_op) = &op.op.content {
+            if !is_as_its_author_sends(chain_op) {
+                tracing::warn!(op_hash = ?op.op.hash, "Leaving out an op that is not in its author's form");
+                continue;
+            }
+        }
         filter_ops.push(op);
+    }
+    if filter_ops.is_empty() {
+        return Ok(());
     }
 
     let (mut maybe_batch, rcv) = incoming_ops_batch.check_insert(filter_ops);

@@ -1,4 +1,3 @@
-import { t } from '#lib/i18n/index.ts';
 import {
   commentPath,
   type CommentSort,
@@ -11,7 +10,8 @@ import { deleteMessage, queued } from '#lib/services/chat.ts';
 import { blockedSet } from '#lib/services/blocks.ts';
 import { addComment, listComments, voteComment } from '#lib/services/discussions.ts';
 import { explain } from '#lib/services/errors.ts';
-import { getPerson, myAgent } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
+import { myAgent } from '#lib/services/people.ts';
 import { pageFirst } from '#lib/services/priority.ts';
 import { getProject, setSignal } from '#lib/services/projects.ts';
 import { noteComment, unnoteComment } from '#lib/services/profileNotes.ts';
@@ -111,12 +111,8 @@ export class DiscussionState {
     this.comments = comments;
     this.error = undefined;
     const agents = [project.creator, ...authors(comments)];
-    const missing = agents.filter((a, i) => agents.indexOf(a) === i && !(a in this.names));
-    const people = await Promise.all(missing.map(getPerson));
-    this.names = {
-      ...this.names,
-      ...Object.fromEntries(people.map((p) => [p.agent, p.profile?.name ?? t('Unnamed')])),
-    };
+    const missing = agents.filter((a) => !(a in this.names));
+    await namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
   }
 
   /** Re-read the edits and photos (after opening, and after the author saves). */

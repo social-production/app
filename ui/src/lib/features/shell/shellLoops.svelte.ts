@@ -7,7 +7,7 @@
 import { t } from '#lib/i18n/index.ts';
 import { untrack } from 'svelte';
 import { page } from '$app/state';
-import { connect } from '#lib/services/account.ts';
+import { connect, finishSignUp } from '#lib/services/account.ts';
 import { getPerson } from '#lib/services/people.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
@@ -18,6 +18,7 @@ import { connection } from '#lib/stores/connection.svelte.ts';
 import { viewer } from '#lib/stores/viewer.svelte.ts';
 
 import { startActivityRail } from './activityRailLoop.ts';
+import { startAndroidBack } from './androidBack.ts';
 import { startBell } from './bellLoop.ts';
 import { settleBootSplash } from './bootSplash.ts';
 import { refuseIfDeactivated, showDeactivatedReason } from './deactivated.ts';
@@ -36,6 +37,8 @@ export function startShellLoops(): void {
     query.addEventListener('change', apply);
     return () => query.removeEventListener('change', apply);
   });
+
+  $effect(startAndroidBack);
 
   // Connect in the background on every page; public pages work signed out.
   $effect(() => {
@@ -72,9 +75,12 @@ export function startShellLoops(): void {
   $effect(() => {
     const current = connection.current;
     if (current.status !== 'connected') return;
-    void getPerson(current.agent).then(({ profile: me }) =>
-      Object.assign(viewer, { name: me?.name ?? t('Profile'), avatar: me?.avatar ?? null }),
-    );
+    void finishSignUp()
+      .catch((e) => console.warn('sign-up not finished:', e))
+      .then(() => getPerson(current.agent))
+      .then(({ profile: me }) =>
+        Object.assign(viewer, { name: me?.name ?? t('Profile'), avatar: me?.avatar ?? null }),
+      );
     void refuseIfDeactivated(current.agent);
   });
 }

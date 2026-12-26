@@ -5,6 +5,7 @@ import {
   callZome,
   GatewayError,
   hashToString,
+  notReached,
   stringToHash,
   type ActionHash,
   type AgentPubKey,
@@ -32,10 +33,27 @@ const people = new Map<string, { at: number; read: Promise<Person> }>();
 export function getPerson(agent: string): Promise<Person> {
   const kept = people.get(agent);
   if (kept && Date.now() - kept.at < 10_000) return kept.read;
-  const read = readPerson(agent);
+  const read = readNamed(agent);
   read.catch(() => people.delete(agent));
   people.set(agent, { at: Date.now(), read });
   return read;
+}
+
+/** Everyone has a name, so an answer without one is most likely from somebody who hasn't got it
+ * yet. Ask again before believing it, once per person: a few accounts really have none. */
+const NAMELESS_WAITS_MS = [1_000, 3_000];
+const nameless = new Set<string>();
+
+async function readNamed(agent: string): Promise<Person> {
+  let person = await readPerson(agent);
+  if (nameless.has(agent)) return person;
+  for (const wait of NAMELESS_WAITS_MS) {
+    if (person.profile) return person;
+    await new Promise((done) => setTimeout(done, wait));
+    person = await readPerson(agent).catch(() => person);
+  }
+  if (!person.profile) nameless.add(agent);
+  return person;
 }
 
 /** The people asked for in the same moment, read in one call (ADR 0173). */
@@ -77,7 +95,9 @@ async function readTogether(batch: Asked[]): Promise<void> {
     // Not known there yet (a guest is refused what the gateway doesn't list).
     if (/doesn't exist/.test(String(e)) || (e instanceof GatewayError && e.status === 403))
       oneByOne = true;
-    for (const { agent, give } of batch) give(readOne(agent));
+    // Nobody could be asked: asking for each person apart would only fail many times more.
+    const failed = notReached(e);
+    for (const { agent, give } of batch) give(failed ? Promise.reject(e) : readOne(agent));
   }
 }
 
@@ -159,7 +179,11 @@ export function cachedPerson(agent: string): Promise<Person> {
   let found = picked.get(agent);
   if (!found) {
     found = getPerson(agent);
-    found.catch(() => picked.delete(agent));
+    // Neither a failure nor a missing profile is remembered.
+    found.then(
+      (p) => p.profile ?? picked.delete(agent),
+      () => picked.delete(agent),
+    );
     picked.set(agent, found);
   }
   return found;

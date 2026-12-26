@@ -8,6 +8,7 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
+mod compiling;
 mod coordinators;
 mod devices;
 mod downloads;
@@ -18,6 +19,7 @@ mod leaving;
 mod migrating;
 mod network;
 mod nodes;
+mod opening;
 mod pay;
 mod places;
 mod push_relay;
@@ -71,6 +73,7 @@ pub fn run() {
             leaving::sign_out,
             nodes::device_storage,
             nodes::set_device_storage,
+            opening::account_shown,
             pay::open_payment,
             places::locations,
             push_relay::apply_push_relay,
@@ -96,8 +99,9 @@ pub fn run() {
         .run(|app, event| {
             #[cfg(desktop)]
             background::on_event(app, &event);
-            #[cfg(mobile)]
-            let _ = (app, event);
+            if matches!(event, tauri::RunEvent::Exit) {
+                network::leave(app);
+            }
         });
 }
 
@@ -111,6 +115,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let handle = app.clone();
     app.listen(EVENT_READY, move |_| {
         network::log_stats(handle.clone());
+        compiling::start(handle.clone());
         if index {
             feed::start(handle.clone());
         } else {

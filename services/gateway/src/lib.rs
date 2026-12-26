@@ -31,8 +31,9 @@ pub async fn serve(
         wipe::fresh_start_once(&config.data_dir)?;
     }
     let node = Box::pin(node::Node::start(&config, passphrase)).await?;
-    tokio::spawn(background(node.clone(), config.happ_path.clone()));
     let store = store::Store::open(&config.data_dir).await?;
+    let happ = config.happ_path.clone();
+    tokio::spawn(background(node.clone(), store.clone(), happ));
     Box::pin(dev_accounts::create(&node, &store, &config.happ_path)).await?;
     // The UI's origin names this gateway to the push services (ADR 0108).
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
@@ -92,7 +93,7 @@ pub async fn serve(
 /// After start: compile the zomes, swap in new coordinators, move hosted accounts after an
 /// integrity change, then keep the archivist
 /// joining new projects and refreshing the feed index.
-async fn background(node: node::Node, happ: std::path::PathBuf) {
+async fn background(node: node::Node, store: store::Store, happ: std::path::PathBuf) {
     let started = std::time::Instant::now();
     match Box::pin(node.warm_up(&happ)).await {
         Ok(()) => tracing::info!(
@@ -106,7 +107,7 @@ async fn background(node: node::Node, happ: std::path::PathBuf) {
         Err(e) => tracing::warn!(error = %e, "coordinator update failed"),
     }
     // After an integrity change: hosted accounts move to the new network (ADR 0131).
-    match Box::pin(node.migrate_hosted(&happ)).await {
+    match Box::pin(node.migrate_hosted(&store, &happ)).await {
         Ok(m) if m.accounts > 0 => tracing::info!(
             accounts = m.accounts,
             finished = m.finished,
@@ -171,7 +172,7 @@ async fn forget_leavers(node: node::Node, store: store::Store, happ: std::path::
         };
         for agent in agents {
             let b64 = holo_hash::AgentPubKeyB64::from(agent.clone()).to_string();
-            let removed = Box::pin(node.retire_hosted(&agent)).await;
+            let removed = Box::pin(node.forget_hosted(&agent)).await;
             let forgot = store.forget_person(&b64).await;
             tracing::info!(
                 agent = %b64,

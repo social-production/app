@@ -72,7 +72,9 @@
       if (!shell?.contains(target) && !menu?.contains(target)) open = false;
     };
     const escape = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') open = false;
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      open = false;
     };
     const reflow = (): void => void place();
     document.addEventListener('click', outside);

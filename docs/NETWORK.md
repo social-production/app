@@ -8,15 +8,14 @@ How the platform keeps running when any one machine, including Railway, disappea
 |---|---|---|---|---|
 | **seed** (Railway, later VPS/Pi) | conductor + gateway | everything (full arc) | yes (PWA users) | yes |
 | **full** (desktop app, Pi) | conductor in Tauri | everything until sharding (full arc) | no | often |
-| **light** (phone app, M7) | conductor in Tauri | own chain + member projects + small arc | no | only while open |
+| **light** (phone app) | conductor in Tauri | its owner’s own things, their private chats and events in full, and what they opened (ADR 0182) | no | only while open |
 | **thin** (PWA/browser) | nothing | nothing | — | — |
 
 - A thin client is a UI connected to someone else's conductor. It has no keys of its own
   in the browser; its agent is hosted (see IDENTITY.md).
-- Phones become light nodes in M7. The zomes are written so the same code runs unchanged at
-  any arc size. iOS needs Holochain's `wasmer-wasmi` interpreter build because Apple forbids
+- Phones are light nodes (ADR 0182). The same zomes run unchanged at any arc size. iOS needs Holochain's `wasmer-wasmi` interpreter build because Apple forbids
   the WASM JIT; the M0 platform check verifies this.
-- Mobile OSes suspend apps in the background. Phones sync **through** always-on peers. They
+- Mobile OSes suspend apps in the background, and private chats and events are kept by their members only. Phones sync **through** always-on peers. They
   never rely on meeting another phone directly.
 
 ## Discovery and transport

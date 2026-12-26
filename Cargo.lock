@@ -278,6 +278,7 @@ dependencies = [
  "anyhow",
  "holo_hash",
  "holochain_types",
+ "pass_proof",
  "serde",
  "serde_json",
  "serde_urlencoded",
@@ -2921,6 +2922,7 @@ dependencies = [
  "holochain",
  "holochain_keystore",
  "holochain_types",
+ "kitsune2_bootstrap_srv",
  "lair_keystore_api",
  "log",
  "mr_bundle",
@@ -3669,6 +3671,7 @@ dependencies = [
  "kitsune2_core",
  "lair_keystore",
  "lair_keystore_api",
+ "libc",
  "matches",
  "mockall",
  "moka",
@@ -3927,8 +3930,6 @@ dependencies = [
 [[package]]
 name = "holochain_p2p"
 version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9763e38349f218d4718048e4a578e937a69e686ce84e6e79895685d6849bf175"
 dependencies = [
  "async-trait",
  "base64 0.22.1",
@@ -3947,6 +3948,7 @@ dependencies = [
  "holochain_zome_types",
  "kitsune2",
  "kitsune2_api",
+ "kitsune2_bootstrap_client",
  "kitsune2_bootstrap_srv",
  "kitsune2_core",
  "kitsune2_transport_iroh",
@@ -5304,8 +5306,6 @@ dependencies = [
 [[package]]
 name = "kitsune2_transport_iroh"
 version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6f462639b92a749fac35b73345ebe407c60a53f986709abdf3edce29d656f76"
 dependencies = [
  "base64 0.22.1",
  "bytes",
@@ -8656,10 +8656,14 @@ dependencies = [
  "account",
  "anyhow",
  "archive",
+ "futures",
  "holo_hash",
  "holochain",
  "identity_integrity",
+ "kitsune2_api",
+ "kitsune2_bootstrap_client",
  "kitsune2_bootstrap_srv",
+ "kitsune2_core",
  "lair_keystore_api",
  "pass_proof",
  "serde",

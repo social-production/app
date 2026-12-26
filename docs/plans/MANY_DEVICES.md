@@ -64,14 +64,59 @@ No difference beyond the noise. Not measured yet: sign-up time and seed memory w
   unused `DeviceLink` code at the next reset.
 
 ## Before the first reset that keeps people's data
-Found by the UI session on 23 Dec, rehearsing a migrated reset on a kept data folder (not checked here):
-- `migrating.rs` takes a disabled app as already moved, but sleeping accounts are disabled too, so they
-  are skipped. It needs its own "moved" mark, and to wake each old app.
-- `sleep_idle` puts new apps to sleep while they are being moved, and their records are refused.
-- A clone keeps its own network seed and properties, so if a DNA's integrity code didn't change, its
-  clones have the same hash on both versions and making one fails (`DuplicateCellId`). Private chats
-  didn't move. The integrity code has to change, not `network_seed` in `dna.yaml`.
-- Each device's pass has to come along (`migrating.rs::same_account` installs without one).
+Checked in the code on 24 Dec. **Accounts come across; what people wrote does not yet.** Records with a
+pass wait on the old network until the rules below change, so a reset today would lose nothing for 30
+days and then lose it all. Don't reset with real data before the list under "Still to do" is done.
+
+Done (`services/gateway/src/node/migrating.rs`, `native/src/migrating.rs`, `services/archive`):
+- **Sleeping accounts.** An old app is done when `gateway.sqlite` says so (`moved_apps`), not when it is
+  disabled. One that sleeps is woken, moved and put back to sleep. The apps on people's own devices
+  never sleep, so there a disabled app still means done.
+- **Falling asleep halfway.** `sleep_idle` and a move take turns (`sleeping::STAY_AWAKE`).
+- **The pass.** The new app joins with the proof at the start of the old chain (`archive::joined_with`),
+  in clones too, and never without it: a key without a pass is a person of its own.
+- **The person's app id.** `same_account` named the new app after the device key instead of the person,
+  so nobody would have found their account, and logging in with the words would have failed
+  (`CellAlreadyExists`).
+- **Finding people's devices.** Carrying public records started from the people in the directory, whose
+  own keys have no chain since ADR 0175, so it found nothing. It now goes on to their devices.
+- **One chat that can't move** no longer stops the rest of the account; it counts as waiting.
+- **Signing out** (apps) and forgetting a deactivated account (seed) also remove the app kept from
+  before the update, which would have brought the account back at the next start.
+
+### A reset has to change the integrity code of all three DNAs
+A clone keeps its own seed and properties, so with the same code it is the same network as before
+(`DuplicateCellId`). Changing `network_seed` in `dna.yaml` doesn't help; a DNA that doesn't change at all
+fails earlier, for the whole account (`CellAlreadyExists`). The ways out:
+- **A. Every reset changes `migrate_proof`, `pass_proof` or `health_integrity`**, which all three DNAs
+  hold. Recommended: the next reset has to change `migrate_proof` anyway (below).
+  `check-dna-hashes.sh --write` now refuses a reset that leaves one DNA's code as it was.
+- **B. Hand the unchanged cell over** from the old app to the new one, in our copy of the conductor
+  (`vendor/holochain`). No hash changes, but it edits the conductor's own state; only worth it if a reset
+  of one DNA alone is ever needed.
+
+### Still to do, in the reset's own integrity code
+None of this can be done earlier: each changes every DNA's hash.
+1. **A moved record has to stay its person's.** `migrate_proof::origin_by` gives a moved record the
+   *key* that signed the original, which is now a device. Moved as it is, a post would be by a stranger,
+   and a profile, vote or membership would be refused. `MigratedFrom` needs the start of the old chain
+   (its signed `AgentValidationPkg`) in a new optional field, and `origin_by` takes the person from it
+   after checking its signature **and `pass_proof::check`**: nobody on the new network checked that pass
+   when it joined, and without the check anyone could write one naming somebody else.
+   Then `import_own` swaps the cited pass: for your own records to your new pass, for carried ones it
+   stays as it was. Until then the cited pass is a hash nobody has moved, so these records wait, which is
+   what keeps them from moving as somebody else's. Scenario `migrate_devices`
+   (`a_moved_record_is_still_its_persons`) is ready and ignored; take the `ignore` off.
+2. **Private chats.** An invitation names the inviting device's pass, or a manager's grant, by its hash in
+   the old chat. In the new one members would wait for those records for ever and take nothing from whoever
+   joined. So these chats wait (`archive::names_old_records`); only chats you started yourself are made
+   again. `Admission` needs room for the pass itself and the signed old grant, which the driver reads from
+   the old chat; `validate_joining` checks those instead of fetching.
+3. **Removed devices** (coordinator only, but it matters once 1 is in): a carrier has to leave out what a
+   removed device wrote after its removal (`chain_of` can read with `migrate_origin::records`), and a
+   `Removal` whose last action doesn't move (a proof, a grant) has to name the one before it, or the
+   removal waits and the device counts again.
+4. Then rehearse it on a kept data folder with the real apps.
 
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two

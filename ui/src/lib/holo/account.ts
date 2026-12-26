@@ -58,6 +58,11 @@ async function logInOnDevice(words: string[], progress: Progress): Promise<void>
   noteLetterbox(seed);
 }
 
+/** The person the words name, where this device can work it out itself (the app). */
+export async function personOf(words: string[]): Promise<string | null> {
+  return inNativeApp() ? keyOnDevice(phraseToSeed(words)) : null;
+}
+
 /** Behind the open app: only adding a device from here needs it, and a log-in with the words
  * tries again. */
 function noteLetterbox(words: Uint8Array): void {

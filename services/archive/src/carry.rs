@@ -3,8 +3,8 @@
 //! old and new cells.
 //!
 //! It walks outwards from one's own chain: every person a record names or points at, and
-//! everyone who linked from what it points at, has their chain read on the old network and
-//! written on the new one as carried copies. Records already moved (by their author or an
+//! everyone who linked from what it points at, has their chains read on the old network (a
+//! person's are their devices', ADR 0175) and written on the new one as carried copies. Records already moved (by their author or an
 //! earlier carrier) are skipped, so it is safe to repeat and cheap once everyone has moved.
 //! Records that point at something not yet carried wait for the next pass.
 //!
@@ -63,25 +63,19 @@ pub async fn carry_cell(
     }
     let mut chains: Vec<Export> = Vec::new();
     while let Some(author) = queue.pop_front() {
-        let Ok(chain) = chain_of(from, old, &author).await else {
-            continue;
+        let chain = chain_of(from, old, &author).await.ok();
+        let chain = chain.filter(|c| !c.records.is_empty());
+        let found = match &chain {
+            Some(chain) => around(from, old, chain).await,
+            None => devices_of(from, old, &author).await,
         };
-        let (people, bases) = named(&chain.records);
-        let mut found = people;
-        for chunk in bases.chunks(BASES_CHUNK) {
-            let more: Vec<AgentPubKey> = from
-                .call(old, "migrate", "link_authors", chunk.to_vec())
-                .await
-                .unwrap_or_default();
-            found.extend(more);
-        }
         for person in found {
             if seen.len() < PEOPLE_MAX && seen.insert(person.clone()) {
                 queue.push_back(person);
             }
         }
         if &author != old.agent_pubkey() {
-            chains.push(chain);
+            chains.extend(chain);
         }
     }
     let mut report = CellReport::default();
@@ -106,6 +100,26 @@ pub async fn carry_cell(
 /// Everyone with a profile in the old `directory`: where an archivist starts carrying.
 pub async fn everyone(from: &impl Calls, directory: &CellId) -> Vec<AgentPubKey> {
     from.call(directory, "identity", "list_people", ())
+        .await
+        .unwrap_or_default()
+}
+
+/// Everyone `chain`'s records name, and everyone who wrote around what they point at.
+async fn around(from: &impl Calls, old: &CellId, chain: &Export) -> Vec<AgentPubKey> {
+    let (mut found, bases) = named(&chain.records);
+    for chunk in bases.chunks(BASES_CHUNK) {
+        let more: Vec<AgentPubKey> = from
+            .call(old, "migrate", "link_authors", chunk.to_vec())
+            .await
+            .unwrap_or_default();
+        found.extend(more);
+    }
+    found
+}
+
+/// The devices a person writes with: their own key has no chain (ADR 0175).
+async fn devices_of(from: &impl Calls, old: &CellId, person: &AgentPubKey) -> Vec<AgentPubKey> {
+    from.call(old, "health", "devices_of", person.clone())
         .await
         .unwrap_or_default()
 }

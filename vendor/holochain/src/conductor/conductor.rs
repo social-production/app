@@ -1802,6 +1802,29 @@ mod restore_impls {
         }
     }
 
+    /// Social Production patch (ADR 0193): the wait of a zome's first use, taken beforehand.
+    impl Conductor {
+        /// Compile `code` in the background and keep the result for its first call, unless this
+        /// device did before. Whether it had to.
+        pub async fn compile_ahead(&self, code: DnaWasm) -> ConductorResult<bool> {
+            let wasm = DnaWasmHashed::from_content(code.clone()).await;
+            let hash = wasm.hash.clone();
+            let store = &self.spaces.wasm_store;
+            self.wasmer_module_cache.quiet().await;
+            if store.as_read().contains_compiled(&hash).await? {
+                return Ok(false);
+            }
+            // The compiled code is stored beside its source.
+            if !store.as_read().contains(&hash).await? {
+                store.put(wasm).await?;
+            }
+            self.wasmer_module_cache
+                .compile_behind(&hash, code)
+                .await
+                .map_err(ConductorError::other)
+        }
+    }
+
     /// Social Production patch (ADR 0092): what a device asks before it deletes its copy of an
     /// account.
     impl Conductor {
@@ -2484,6 +2507,7 @@ mod app_status_impls {
                 .map(|c| (c.id().clone(), Arc::new(c)))
                 .collect();
             let new_cell_ids: HashSet<_> = new_cells_map.keys().cloned().collect();
+            self.keep_private_networks(&new_cell_ids).await?;
 
             // Add agents to local agent store in kitsune with bounded parallelism (max 10 concurrent)
             let join_futures = new_cells_map
@@ -2521,6 +2545,24 @@ mod app_status_impls {
                 trigger.initialize_workflows();
             }
 
+            Ok(())
+        }
+
+        /// Social Production patch (ADR 0182): private chats and events, which are clones, are kept
+        /// in full by all their members, also on a node that keeps nothing of others elsewhere
+        /// (`target_arc_factor` 0). Said on every node, so that each member is told and asked from the
+        /// start. Public networks are never clones (ADR 0065).
+        async fn keep_private_networks(&self, cells: &HashSet<CellId>) -> ConductorResult<()> {
+            let state = self.get_state().await?;
+            for app in state.installed_apps().values() {
+                for (_, clone) in app.clone_cells() {
+                    if cells.contains(&clone) {
+                        self.holochain_p2p
+                            .keep_everything(clone.dna_hash().clone(), true)
+                            .await?;
+                    }
+                }
+            }
             Ok(())
         }
 
