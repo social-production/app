@@ -5,10 +5,12 @@ use std::cell::RefCell;
 use std::collections::BTreeMap;
 
 use hdk::prelude::*;
-use pass_proof::{Cites, Joining, Letterbox, Pass};
+use pass_proof::{Cites, Joining, Letterbox};
 
 mod sealed;
+mod shown;
 pub use sealed::{keep, kept, opened, seal, Note, Opener};
+pub use shown::{own_pass, person_of};
 
 #[derive(Clone)]
 struct Caller {
@@ -243,11 +245,6 @@ where
 /// The letterbox this device was given when it joined, if any.
 pub fn letterbox() -> ExternResult<Option<Letterbox>> {
     Ok(caller()?.joined_with.and_then(|j| j.letterbox))
-}
-
-/// This device's pass itself, to join another network with.
-fn own_pass() -> ExternResult<Option<Pass>> {
-    Ok(caller()?.joined_with.and_then(|j| j.pass))
 }
 
 /// The membrane proof this device joins another network with: `admission` (a chat's) as it is

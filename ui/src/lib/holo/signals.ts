@@ -54,13 +54,16 @@ function stored(key: string): boolean {
 export async function sendSignal(to: string, data: Uint8Array): Promise<void> {
   const [dna] = await inboxCell();
   const { ws } = await connection();
-  const agents = await callZome<Uint8Array[]>(
-    'conversation',
-    'health',
-    'reach_of',
-    decodeHashFromBase64(to),
-  );
-  await ws.sendDirectSignal({ dna_hash: dna, agents, signal: data });
+  await ws.sendDirectSignal({ dna_hash: dna, agents: await reachOf(to), signal: data });
+}
+
+function reachOf(person: string): Promise<Uint8Array[]> {
+  return callZome('conversation', 'health', 'reach_of', decodeHashFromBase64(person));
+}
+
+/** The devices a person's signals and notices come from (ADR 0175). */
+export async function devicesOf(person: string): Promise<string[]> {
+  return (await reachOf(person)).map(encodeHashToBase64);
 }
 
 /** Whose device this is (ADR 0175); asked once for each. */
@@ -73,10 +76,19 @@ function personBehind(device: string): Promise<string> {
       'health',
       'person_of',
       decodeHashFromBase64(device),
-    ).then(encodeHashToBase64, () => {
-      people.delete(device);
-      return device;
-    });
+    ).then(
+      (found) => {
+        const who = encodeHashToBase64(found);
+        // Its own key also means "not known here yet", as for an app that has only just opened:
+        // keeping that would leave every ring from this device unanswered until a restart.
+        if (who === device) people.delete(device);
+        return who;
+      },
+      () => {
+        people.delete(device);
+        return device;
+      },
+    );
     people.set(device, person);
   }
   return person;

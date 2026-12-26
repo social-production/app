@@ -10,6 +10,9 @@ export type CallSignalType =
   | 'ringing'
   | 'accept'
   | 'reject'
+  /** App-only: the caller tells a person's other devices that one of them answered (ADR 0181).
+   * `device` in the payload says which; an app that doesn't know this ignores it. */
+  | 'taken'
   | 'offer'
   | 'answer'
   | 'ice'
@@ -26,6 +29,14 @@ export interface CallEnvelope {
   fromUsername?: string;
 }
 
+/**
+ * Whether a signal may do anything here (ADR 0050, 0181): only from the other person of one of
+ * your direct chats (`peer`; null if the chat isn't yours), and never from someone you blocked.
+ * A caller who is turned away hears nothing back, so for them you are "Not available right now".
+ */
+export const maySignal = (from: string, peer: string | null, blocked: boolean): boolean =>
+  peer !== null && from === peer && !blocked;
+
 export interface CallChannel {
   send(envelope: CallEnvelope): void;
   close(): void;
@@ -36,6 +47,7 @@ export const CALL_SIGNAL_TYPES: readonly CallSignalType[] = [
   'ringing',
   'accept',
   'reject',
+  'taken',
   'offer',
   'answer',
   'ice',

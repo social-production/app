@@ -18,13 +18,17 @@ struct Envelope {
     notice: push::Notice,
 }
 
-/// The notice a signal carries, if it is one (other signals are the UI's own).
+/// A call's notices (ADR 0181). They reach a browser through the relays only, sealed and with the
+/// caller's pass, so its service worker can tell who is calling; this copy says neither.
+const CALLS: [&str; 3] = ["call", "missed-call", "call-over"];
+
+/// The notice a signal carries, if it is one to push (other signals are the UI's own).
 pub fn notice_of(signal: &Signal) -> Option<push::Notice> {
     let Signal::App { signal, .. } = signal else {
         return None;
     };
     let envelope: Envelope = signal.clone().into_inner().decode().ok()?;
-    Some(envelope.notice)
+    Some(envelope.notice).filter(|n| !CALLS.contains(&n.kind.as_str()))
 }
 
 /// The agents being listened to, so each gets one listener.
@@ -117,5 +121,13 @@ mod tests {
         assert_eq!(found.category, "comments");
         assert_eq!(found.link, "/projects/x");
         assert!(notice_of(&app_signal(&serde_json::json!({ "typing": true }))).is_none());
+        let call = serde_json::json!({ "notice": {
+            "kind": "call", "category": "calls", "title": "Ann is calling you",
+            "body": "", "link": "/messages"
+        }});
+        assert!(
+            notice_of(&app_signal(&call)).is_none(),
+            "the relays carry calls"
+        );
     }
 }

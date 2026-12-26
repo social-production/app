@@ -90,4 +90,6 @@ export const devices: Record<string, Entry> = {
   "This server doesn't have your account yet. Log in with your recovery phrase.":
     'Server ini belum punya akunmu. Masuk dengan frasa pemulihanmu.',
   "You can't block yourself.": 'Kamu tidak bisa memblokir dirimu sendiri.',
+  'Answered on another device': 'Dijawab di perangkat lain',
+  'Show calls on the lock screen': 'Tampilkan panggilan di layar kunci',
 };

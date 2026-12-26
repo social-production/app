@@ -79,6 +79,7 @@ export const UNCHANGED = new Set([
 export const SENT = [
   'lib/services/pushNotices.ts',
   'lib/services/pushAsks.ts',
+  'lib/services/callNotices.ts',
   'lib/services/notices.ts',
   'lib/services/shares.ts',
   'lib/services/networkSoftware.ts',
