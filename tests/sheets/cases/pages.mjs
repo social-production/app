@@ -29,7 +29,7 @@ export default [
     states: { mine: tab(0), things: tab(1), funds: tab(2), groups: tab(3), holders: tab(4) },
   },
   {
-    id: 'feedback-item', name: 'One piece of feedback', of: 'features/feedback/FeedbackItemPage.svelte', load: () => import('#lib/features/feedback/FeedbackItemPage.svelte'), popup: false, wrap: ['main-frame'],
+    id: 'feedback-item', name: 'One piece of feedback', of: 'features/feedback/FeedbackItemPage.svelte', load: () => import('#lib/features/feedback/FeedbackItemPage.svelte'), popup: false, bar: true, wrap: ['main-frame'],
     states: {
       'signed in': { before: signedIn, props: { id: 'f1' } },
       'signed out': { before: () => void (connection.current = { status: 'signed-out' }), props: { id: 'f1' } },

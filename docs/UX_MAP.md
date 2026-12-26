@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-272 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+273 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -342,7 +342,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `software.mergers` | Who may merge | `f/projects/software/SoftwareWizard.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
 | `software.repository` | Replace the repository | `f/projects/software/SoftwareWizard.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
 | `service.new-request` | Request service | `f/projects/requests/RequestComposer.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
-| `service.settings` | Request settings | `f/projects/requests/RequestSettingsSheet.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
+| `service.settings` | Request settings | `f/projects/requests/RequestSettingsSheet.svelte`, `f/projects/requests/ServiceSettings.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
 
 ### Commons
 
@@ -352,7 +352,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `commons.mine` | Commons: Mine | `f/assets/MineTab.svelte`, `f/assets/MineGiving.svelte` |  | borrow, sheets |
 | `commons.funds` | Commons: Funds | `f/assets/NetworkFundsTab.svelte`, `c/assets/FundRows.svelte` |  | borrow, sheets |
 | `commons.groups` | Commons: Groups | `f/assets/ManagersTab.svelte` |  | sheets |
-| `commons.holders` | Commons: Holders | `f/assets/HoldingBodiesTab.svelte`, `c/assets/HoldingBodyRow.svelte` |  | sheets |
+| `commons.holders` | Commons: Holding bodies | `f/assets/HoldingBodiesTab.svelte`, `c/assets/HoldingBodyRow.svelte` |  | sheets |
 | `commons.holder` | A holding body | `f/assets/HoldingBodyPage.svelte`, `f/assets/HoldingMoney.svelte`, `f/assets/HoldingKey.svelte`, `f/assets/OpenManager.svelte` |  | sheets |
 | `commons.holder-pay` | How to pay a holding body | `f/assets/HoldingPay.svelte`, `c/assets/PayOptionsFields.svelte` |  | sheets |
 | `commons.holder-insurance` | A holding body’s insurance | `f/assets/HoldingInsurance.svelte` |  | sheets |
@@ -468,7 +468,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `messages.new-group` | New group: who | `f/messages/NewMessagePage.svelte` |  | messages, group-options, sheets |
 | `messages.new-group-name` | New group: its name | `f/messages/NewGroupName.svelte` |  | messages, group-options, sheets |
 | `messages.chat-menu` | A chat’s menu | `c/messages/ChatMenu.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | messages, group-options, sheets |
-| `messages.leave-group` | Leave this group? | `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | group-options, sheets |
+| `messages.leave-group` | Leave this group? | `c/messages/LeaveGroupDialog.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | group-options, sheets |
+| `messages.hide-chat` | Hide this chat? | `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | oddities, sheets |
 | `messages.bubble-menu` | A message’s menu | `c/chat/BubbleMenu.svelte` |  | messages, message-reports |
 | `messages.group-info` | Edit group, group info | `c/messages/GroupInfoSheet.svelte` |  | group-options, sheets |
 | `messages.group-member-menu` | A group member’s ⋮ menu | `c/messages/GroupMemberRow.svelte` |  | group-options, sheets |
@@ -554,13 +555,13 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.choice` | A setting with choices | `c/settings/SettingChoice.svelte` |  | sheets |
 | `settings.language` | Language | `c/language/LanguagePicker.svelte` |  | sheets |
 | `settings.timezone` | Display timezone | `f/settings/TimezoneSetting.svelte` |  | sheets |
-| `settings.region-place` | Default location | `f/settings/RegionalSettings.svelte`, `c/settings/SettingPanel.svelte` |  | regional, sheets |
+| `settings.region-place` | Starting place | `f/settings/RegionalSettings.svelte`, `c/settings/SettingPanel.svelte` |  | regional, sheets |
 | `settings.region-distance` | Default distance | `f/settings/RegionalSettings.svelte` |  | regional, sheets |
 | `settings.remove-device` | Remove a device | `f/settings/RemoveDevice.svelte` |  | devices, sheets |
 | `settings.key` | Your key | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
 | `settings.passkey` | Passkey | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
 | `settings.sign-out` | Sign out | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
-| `settings.delete-account` | Delete account | `f/settings/AccountSettings.svelte`, `c/account/LeaveSummary.svelte` |  | retire, sheets |
+| `settings.delete-account` | Delete account | `f/settings/AccountSettings.svelte`, `c/account/LeaveSummary.svelte` |  | sheets |
 
 ### About and feedback
 

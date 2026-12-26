@@ -128,7 +128,7 @@ await part('a proposal with a value', async () => {
   await ann.getByRole('button', { name: 'Publish proposal' }).click();
   await ann.getByRole('heading', { name: MORE.proposal }).waitFor({ timeout: 120_000 });
   await ann.getByRole('button', { name: /^Support/ }).click();
-  await ann.getByRole('tab', { name: 'Participation' }).click();
+  await ann.getByRole('tab', { name: 'Take part' }).click();
   for (const [value, score] of [['Everyone can walk it', 9], ['Made from what we have', 7]]) {
     await ann.getByRole('button', { name: 'Add value' }).click({ timeout: 60_000 });
     const sheet = ann.getByRole('dialog', { name: 'Add value' });

@@ -170,6 +170,35 @@ test('found: Leave group on the group’s page asks the same question', async (p
   assert.match(await asked(page, 'Leave'), /Leave this group\?/);
   assert.equal((await calls(page, 'leave')).length, 1);
 });
+test('found: leaving a channel or community asks', async (page) => {
+  await show(page, 'scope-header', 'channel');
+  await button(page, 'Leave garden-crew').click();
+  await quiet(page);
+  assert.deepEqual(await calls(page, 'toggleJoin'), []);
+  await asked(page, 'Leave');
+  assert.equal((await calls(page, 'toggleJoin')).length, 1);
+});
+test('found: cancelling your request asks', async (page) => {
+  await show(page, 'my-requests', 'list');
+  await page.locator('.collapse-toggle').click();
+  await button(page, 'Cancel request').click();
+  await quiet(page);
+  assert.deepEqual(await calls(page, 'decide'), []);
+  await asked(page, 'Cancel request');
+  assert.equal((await calls(page, 'decide'))[0][1], 'cancelled');
+});
+test('found: removing your cover asks', async (page) => {
+  await show(page, 'edit-profile', 'with a cover');
+  await button(page, 'Remove').click();
+  await quiet(page);
+  assert.deepEqual(await calls(page, 'removeCover'), []);
+  await asked(page, 'Remove');
+  assert.equal((await calls(page, 'removeCover')).length, 1);
+});
+test('19 the menu calls Request settings what they are', async (page) => {
+  await show(page, 'project-menu', 'service');
+  await page.getByRole('menuitem', { name: 'Request settings' }).waitFor({ timeout: 1000 });
+});
 test('found: removing your photo asks', async (page) => {
   await show(page, 'profile-settings', 'with a photo');
   await button(page, 'Remove photo').click();

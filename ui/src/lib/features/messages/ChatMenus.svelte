@@ -23,8 +23,8 @@
 
   /**
    * web's chat menu (MessagesPage `chatMenu`): View profile (direct), Pin, Mute, Chat info
-   * (groups), Save a copy (ADR 0169), then after a divider Leave group for a group and Hide chat
-   * for any other. A project chat's face opens its page instead (owner, 2026-11-24), where Mute
+   * (groups), Save a copy (ADR 0169), then Hide chat, or for a group Leave group after a
+   * divider. A project chat's face opens its page instead (owner, 2026-11-24), where Mute
    * and Pin are. web says Delete chat, but nothing is deleted: the chat leaves your list until
    * someone writes. Both ask first.
    */
@@ -57,7 +57,6 @@
   const hide = (at: MenuAt): ChatMenuItem => ({
     label: t('Hide chat'),
     icon: 'eye-off',
-    danger: true,
     onSelect: () => (hiding = at),
   });
 

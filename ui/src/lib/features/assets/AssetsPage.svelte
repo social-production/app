@@ -114,6 +114,12 @@
   const shownTab = $derived<Tab>(
     tab ?? (mineCount && !guest ? 'mine' : net && !net.managers.length ? 'bodies' : 'assets'),
   );
+  // In longer languages the tabs scroll: the one that is open is always whole in view.
+  let strip = $state<HTMLElement>();
+  $effect(() => {
+    void shownTab;
+    strip?.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  });
   const openFunds = $derived(net?.funds.filter((f) => LIVE_STAGES.includes(f.stage)) ?? []);
   // Plain names in one control (owner, 23 Dec 2026): the commons, the money, who looks after them
   // and who legally holds them.
@@ -165,7 +171,7 @@
     </div>
   {/if}
 
-  <div class="nat-tabs" role="tablist" aria-label={t('Commons')}>
+  <div bind:this={strip} class="nat-tabs" role="tablist" aria-label={t('Commons')}>
     {#each tabs as x (x.id)}
       <button
         type="button"

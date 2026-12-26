@@ -330,7 +330,7 @@
    "type": "sheet",
    "kind": "popup",
    "form": false,
-   "for": "Search all channels and communities, and join them from the list.",
+   "for": "Search all channels and communities, join them from the list, or create one with the name you typed.",
    "from": [
     [
      "shell.networks",
@@ -339,6 +339,7 @@
    ],
    "leads": [
     "create.channel",
+    "create.community",
     "channel.page",
     "channel.community"
    ],
@@ -803,12 +804,28 @@
      "Leave project"
     ],
     [
+     "channel.page",
+     "Joined"
+    ],
+    [
      "shell.options",
      "Delete"
     ],
     [
      "messages.bubble-menu",
      "Delete"
+    ],
+    [
+     "messages.group-info",
+     "Remove from group"
+    ],
+    [
+     "service.requests",
+     "Cancel request"
+    ],
+    [
+     "settings.page",
+     "× on your photo"
     ],
     [
      "project.edit",
@@ -2344,7 +2361,7 @@
     ],
     [
      "shell.discover",
-     "Start “…” yourself"
+     "Create the channel “…”"
     ]
    ],
    "leads": [],
@@ -2371,6 +2388,10 @@
     [
      "shell.create-menu",
      "Community"
+    ],
+    [
+     "shell.discover",
+     "Create the community “…”"
     ]
    ],
    "leads": [],
@@ -2856,7 +2877,7 @@
    "type": "menu",
    "kind": "popup",
    "form": false,
-   "for": "Post an update, Edit, Service settings, Members, Copy link and Leave.",
+   "for": "Post an update, Edit, Request settings, Members, Copy link and Leave.",
    "from": [
     [
      "project.dock",
@@ -4599,6 +4620,7 @@
     ]
    ],
    "leads": [
+    "shell.are-you-sure",
     "activity.new-when",
     "service.new-request"
    ],
@@ -4660,7 +4682,7 @@
    "from": [
     [
      "project.dock-more",
-     "Service settings"
+     "Request settings"
     ],
     [
      "take-part.add-menu",
@@ -4672,6 +4694,9 @@
    "but": "After joining.",
    "on": "both",
    "file": "features/projects/requests/RequestSettingsSheet.svelte",
+   "also": [
+    "features/projects/requests/ServiceSettings.svelte"
+   ],
    "data": "features/projects/requests/serviceRequestsState.svelte.ts",
    "tests": [
     "collective-requests",
@@ -4832,7 +4857,7 @@
   {
    "id": "commons.holders",
    "area": "Commons",
-   "name": "Commons: Holders",
+   "name": "Commons: Holding bodies",
    "type": "tab",
    "kind": "screen",
    "form": false,
@@ -4840,7 +4865,7 @@
    "from": [
     [
      "commons.things",
-     "Holders"
+     "Holding bodies"
     ]
    ],
    "leads": [
@@ -4871,7 +4896,7 @@
    "type": "screen",
    "kind": "screen",
    "form": false,
-   "for": "One holder: its support, details, purchasers, how to pay it and its money.",
+   "for": "One holding body: its support, details, purchasers, how to pay it and its money.",
    "from": [
     [
      "commons.holders",
@@ -6048,6 +6073,7 @@
     ]
    ],
    "leads": [
+    "shell.are-you-sure",
     "home.filters",
     "home.card",
     "create.thread",
@@ -7084,7 +7110,7 @@
    "type": "screen",
    "kind": "screen",
    "form": false,
-   "for": "The same page for a project’s chat, with a button to its page and its members.",
+   "for": "The same page for a project’s chat, with a button to its page, its members, and its photos, files and links.",
    "from": [
     [
      "messages.public-chat",
@@ -7109,7 +7135,7 @@
    "type": "menu",
    "kind": "popup",
    "form": false,
-   "for": "Pin, mute, save a copy, chat info, delete or leave.",
+   "for": "Pin, mute, save a copy, chat info, hide a chat or leave a group.",
    "from": [
     [
      "messages.list",
@@ -7126,6 +7152,7 @@
    ],
    "leads": [
     "messages.leave-group",
+    "messages.hide-chat",
     "messages.group-info",
     "messages.save-copy"
    ],
@@ -7165,7 +7192,10 @@
    "leads": [],
    "who": "member",
    "on": "both",
-   "file": "features/messages/ChatMenus.svelte",
+   "file": "components/messages/LeaveGroupDialog.svelte",
+   "also": [
+    "features/messages/ChatMenus.svelte"
+   ],
    "data": "features/messages/inboxState.svelte.ts",
    "tests": [
     "group-options",
@@ -7173,6 +7203,32 @@
    ],
    "picture": "pictures/messages.leave-group.webp",
    "sheet": "chat-menu/asks: leave"
+  },
+  {
+   "id": "messages.hide-chat",
+   "area": "Messages and calls",
+   "name": "Hide this chat?",
+   "type": "dialog",
+   "kind": "popup",
+   "form": false,
+   "for": "Says that the chat only leaves your list until someone writes in it, and asks.",
+   "from": [
+    [
+     "messages.chat-menu",
+     "Hide chat"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "on": "both",
+   "file": "features/messages/ChatMenus.svelte",
+   "data": "features/messages/inboxState.svelte.ts",
+   "tests": [
+    "oddities",
+    "sheets"
+   ],
+   "picture": "pictures/messages.hide-chat.webp",
+   "sheet": "chat-menu/asks: hide"
   },
   {
    "id": "messages.bubble-menu",
@@ -7233,6 +7289,7 @@
    ],
    "leads": [
     "shell.crop",
+    "shell.are-you-sure",
     "messages.leave-group",
     "messages.group-member-menu"
    ],
@@ -8124,6 +8181,7 @@
     ]
    ],
    "leads": [
+    "shell.are-you-sure",
     "network.page",
     "settings.username",
     "settings.home-area",
@@ -8182,7 +8240,7 @@
    "type": "sheet",
    "kind": "popup",
    "form": true,
-   "for": "Search your suburb or town, or use your location.",
+   "for": "The town you live in, on your profile for everyone to see. The commons uses it. Search it, or use your location.",
    "from": [
     [
      "settings.page",
@@ -8426,15 +8484,15 @@
   {
    "id": "settings.region-place",
    "area": "Settings",
-   "name": "Default location",
+   "name": "Starting place",
    "type": "sheet",
    "kind": "popup",
    "form": false,
-   "for": "The place the Region feed and the map start at.",
+   "for": "Where the Region feed and the map open. Kept on this device only.",
    "from": [
     [
      "settings.regional",
-     "Default location"
+     "Starting place"
     ]
    ],
    "leads": [],
@@ -8732,7 +8790,6 @@
     "components/account/LeaveSummary.svelte"
    ],
    "tests": [
-    "retire",
     "sheets"
    ],
    "picture": "pictures/settings.delete-account.webp",
@@ -8923,6 +8980,7 @@
    ],
    "leads": [],
    "who": "anyone",
+   "but": "Reading the comments, voting and commenting need an account.",
    "on": "both",
    "route": "/feedback/[id]",
    "liveNear": {

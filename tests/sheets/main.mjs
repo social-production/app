@@ -17,8 +17,8 @@ let shown = null;
 
 const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
-window.sheets = sheets.map(({ id, name, of, popup = true, root, states }) => ({
-  id, name, of, popup, root,
+window.sheets = sheets.map(({ id, name, of, popup = true, root, bar, states }) => ({
+  id, name, of, popup, root, bar,
   states: Object.entries(states).map(([state, { ends = false }]) => ({ state, ends })),
 }));
 // The words the rules look for, in the language on the screen.

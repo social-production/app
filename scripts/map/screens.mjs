@@ -7,7 +7,7 @@ const SERVICE = 'Inner North street and rubbish removal';
 const EVENT = 'Birthday lunch at the hall';
 const REQUEST = 'Help moving a couch';
 const THREAD = 'What should we cook when it is hot?';
-const PART = 'Participation';
+const PART = 'Take part';
 
 const at = (path, then) => ({ go: async (t) => (await t.open(path), await then?.(t)) });
 const guest = (path, then) => ({ as: 'guest', ...at(path, then) });
@@ -39,7 +39,7 @@ export const SCREENS = {
   'shell.top-bar': home((t) => t.mark('.topbar')),
   'shell.bottom-bar': home((t) => t.mark('.mobile-bottom-nav')),
   'shell.create-menu': home((t) => t.button('Create')),
-  'shell.networks': home((t) => t.button('Open networks')),
+  'shell.networks': home((t) => t.button('Open channels and communities')),
   'shell.activity': rail(),
   'shell.activity-coming-up': rail('Coming up'),
   'shell.activity-votes': rail('Votes'),

@@ -49,7 +49,7 @@ export async function walk(browser, url, view, { shoot, only } = {}) {
       where = `${sheet.id} (${state})`;
       try {
         await page.evaluate(([id, name]) => window.show(id, name), [sheet.id, state]);
-        const wrong = await page.evaluate(wrongButtons, { ends, popup: sheet.popup, root: sheet.root });
+        const wrong = await page.evaluate(wrongButtons, { ends, popup: sheet.popup, root: sheet.root, bar: sheet.bar });
         problems.push(...wrong.map((w) => `${where}: ${w}`));
         seen.push({ ...sheet, state });
         await shoot?.({ ...sheet, state }, page);

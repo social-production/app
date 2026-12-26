@@ -1,6 +1,7 @@
 // The rules for the buttons of every sheet, wizard and form (ADR 0192), measured on the screen.
 // Runs inside the page; `ends` says this one destroys or ends something, so it may be red.
-export function wrongButtons({ ends, popup, root }) {
+// `bar`: a screen whose bottom bar floats over what scrolls by design (a chat, a page's comments).
+export function wrongButtons({ ends, popup, root, bar }) {
   const { back, cancel, close, go } = window.words;
   const wrong = [];
   const rtl = document.documentElement.dir === 'rtl';
@@ -83,7 +84,7 @@ export function wrongButtons({ ends, popup, root }) {
     }
     return false;
   };
-  for (const el of all.filter(floating)) wrong.push(`${name(el)} floats over the text`);
+  if (!bar) for (const el of all.filter(floating)) wrong.push(`${name(el)} floats over the text`);
 
   // The rows of buttons: every footer, and whatever sits lowest on the sheet.
   const rows = [...layer.querySelectorAll('footer, .sheet-actions, .steps, .confirm-actions, .answers, [class*="actions"]')]

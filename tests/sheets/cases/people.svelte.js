@@ -1,5 +1,5 @@
 import '#lib/components/styles/profile.css';
-import { click, did, next, nothing, type } from '../tools.mjs';
+import { click, did, next, nothing, photo, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
 import { micAsk } from '#lib/features/calls/micPrimer.svelte.ts';
 import { connection } from '#lib/stores/connection.svelte.ts';
@@ -38,7 +38,9 @@ const copy = { title: 'Save a copy of this chat', read: async () => s.copyReady,
 export default [
   {
     id: 'edit-profile', name: 'Edit profile', of: 'features/people/EditProfileSheet.svelte', load: () => import('#lib/features/people/EditProfileSheet.svelte'),
-    states: { edit: { props: editor() }, saving: { props: editor({ saving: true }) }, failed: { props: editor({ error: 'The network didn’t answer.' }) } },
+    states: {
+      edit: { props: editor() }, 'with a cover': { props: editor({ cover: photo(), removeCover: did('removeCover') }) }, 'asks: remove the cover': { props: editor({ cover: photo(), removeCover: did('removeCover') }), ends: true, act: () => click('.edit-cover-remove') },
+      saving: { props: editor({ saving: true }) }, failed: { props: editor({ error: 'The network didn’t answer.' }) } },
   },
   {
     id: 'block', name: 'Block someone', of: 'features/people/BlockSheet.svelte', load: () => import('#lib/features/people/BlockSheet.svelte'),
@@ -66,7 +68,8 @@ export default [
       renamed: { props: group(), act: () => type('.group-name-field input', 'Thursday crew') },
       member: { props: group({ manager: 'sam', managers: ['sam'] }), ends: true },
       'member menu': { props: group(), ends: true, act: () => click('[aria-haspopup=menu]', 0) },
-      leaving: { props: group(), act: () => click('.group-leave') },
+      leaving: { props: group(), ends: true, act: () => click('.group-leave') },
+      'asks: remove someone': { props: group(), ends: true, act: async () => (await click('[aria-haspopup=menu]', 0), await click('.group-menu .danger')) },
       'asks: unsaved': { props: group(), act: async () => (await type('.group-name-field input', 'Thursday crew'), await click('.group-x')) },
     },
   },
@@ -84,7 +87,7 @@ export default [
     },
   },
   {
-    id: 'chat-menu', name: 'A chat’s menu, leaving a group', of: 'features/messages/ChatMenus.svelte', load: () => import('#lib/features/messages/ChatMenus.svelte'), popup: false, wrap: ['messages-page'],
+    id: 'chat-menu', name: 'A chat’s menu, leaving a group', of: 'features/messages/ChatMenus.svelte, components/messages/LeaveGroupDialog.svelte', load: () => import('#lib/features/messages/ChatMenus.svelte'), popup: false, wrap: ['messages-page'],
     states: {
       menu: { props: { ...menus, menu: at }, ends: true },
       'asks: leave': { props: { ...menus, menu: at }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
@@ -94,7 +97,7 @@ export default [
     },
   },
   {
-    id: 'public-chat', name: 'A project’s chat in Messages', of: 'features/messages/PublicChatView.svelte', load: () => import('#lib/features/messages/PublicChatView.svelte'), popup: false, wrap: ['messages-page', 'conversation-panel'],
+    id: 'public-chat', name: 'A project’s chat in Messages', of: 'features/messages/PublicChatView.svelte', load: () => import('#lib/features/messages/PublicChatView.svelte'), popup: false, bar: true, wrap: ['messages-page', 'conversation-panel'],
     states: { chat: { before: signedIn, props: { chat: s.publicChat, onBack: nothing, onRead: nothing, onPrefs: nothing, membersPage: nothing } } },
   },
   {

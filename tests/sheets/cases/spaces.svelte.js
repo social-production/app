@@ -1,6 +1,6 @@
 import '#lib/components/styles/service-requests.css';
 import '#lib/components/styles/values.css';
-import { click, nothing, photo, type } from '../tools.mjs';
+import { click, did, nothing, photo, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
 import { RegionFeedState } from '#lib/features/projects/feed/regionState.svelte.ts';
 import { authNotice } from '#lib/stores/authNotice.svelte.ts';
@@ -10,6 +10,20 @@ const regionFeed = () => {
   const region = new RegionFeedState(() => ({ sort: 'trending', window: 'all' }));
   region.follow({ lat: -37.8, lon: 144.98, place: 'Fitzroy', radius: '25' });
   return { feed: { shownScope: 'region', window: 'all', sort: 'trending', audience: 'popular', region }, signedIn: true, filter: [], open: true };
+};
+/** A channel or community you joined. */
+const joined = (isPrivate) => ({
+  s: {
+    scope: { ...s.scopes[0], id: 'c1', handle: 'garden-crew', isPrivate }, project: { amMember: true, members: ['maria', 'sam'], charter: s.charter, governance: 'collaborative' },
+    platform: false, joining: false, toggleJoin: did('toggleJoin'),
+  },
+  art: { coverUrl: null, pictureUrl: null }, kind: isPrivate ? 'community' : 'channel', waiting: 0, invitePanel: nothing,
+  membersOpen: false, inviteOpen: false, settingsOpen: false, boardOpen: false, onVotes: nothing,
+});
+/** Someone's own request to a service, still open. */
+const asked = {
+  state: { loaded: true, error: '', busy: false, names: s.names, shown: [{ id: 'q1', title: 'Fix my gate', body: 'The hinge broke.', requester: 'maria', status: 'open', createdAt: s.micros(-9e7), startsAt: null, endsAt: null, declineReason: '' }], decide: did('decide') },
+  reviewer: false, requestsOff: false, highlighted: null, chatOf: () => null,
 };
 const update = { open: true, pending: false, message: undefined, projectTitle: 'Community kitchen', onSubmit: nothing, onClose: nothing };
 const value = (mine) => ({
@@ -123,6 +137,18 @@ export default [
       list: { props: { open: true, onClose: nothing, onNavigate: nothing } },
       typed: { props: { open: true, onClose: nothing, onNavigate: nothing, initialQuery: 'Seed swap' } },
     },
+  },
+  {
+    id: 'scope-header', name: 'A channel you joined', of: 'features/projects/scopes/ScopeHeader.svelte', load: () => import('#lib/features/projects/scopes/ScopeHeader.svelte'), popup: false, wrap: ['main-frame'],
+    states: { channel: { props: joined(false) }, 'asks: leave a private one': { props: joined(true), ends: true, act: () => click('.membership-join') } },
+  },
+  {
+    id: 'my-requests', name: 'Your requests to a service', of: 'features/projects/requests/RequestList.svelte', load: () => import('#lib/features/projects/requests/RequestList.svelte'), popup: false, wrap: ['main-frame', 'project-detail', 'page'],
+    states: { list: { props: asked, ends: true }, 'asks: cancel': { props: asked, ends: true, act: async () => (await click('.collapse-toggle'), await click('.vote-chip.negative')) } },
+  },
+  {
+    id: 'project-menu', name: 'A project page’s ⋮ menu', of: 'features/projects/detail/DockMore.svelte', load: () => import('#lib/features/projects/detail/DockMore.svelte'), popup: false,
+    states: { service: { props: { noun: 'project', canEdit: true, onEdit: nothing, onUpdate: nothing, onMembers: nothing, onSettings: nothing, onLeave: nothing }, ends: true, act: () => click('.dock-icon') } },
   },
   {
     id: 'region-feed', name: 'The Region feed’s place and filters', of: 'features/projects/feed/FeedHeader.svelte, RegionControls.svelte', load: () => import('#lib/features/projects/feed/FeedHeader.svelte'),
