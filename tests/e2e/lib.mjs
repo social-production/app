@@ -274,7 +274,10 @@ export async function setDefaultPlace(page, query) {
   const row = regional.getByRole('button', { name: /^Default location/ });
   await row.click();
   const sheet = page.getByRole('dialog', { name: 'Default location' });
-  await sheet.getByRole('textbox', { name: 'Search a place' }).fill(query);
+  // Places are looked up on Enter or the button, never while typing (ADR 0185).
+  const field = sheet.getByRole('textbox', { name: 'Search a place' });
+  await field.fill(query);
+  await field.press('Enter');
   // The first row is "Use my location"; the matches follow it.
   const match = sheet.locator('.place-search-list li:nth-child(2) button');
   await match.waitFor({ timeout: 30_000 });
