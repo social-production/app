@@ -31,14 +31,15 @@ back as empty profiles. Now nobody sees them again.
 - **Closed accounts** don't open again by themselves, and neither does a device or a server copy that its person
   took away. Someone who has the 24 words can start the account again, empty.
 
-**The old network stops and stays for 30 days** (`remove_stale_apps`), switched off, beside the new one. So the old
-version of the server finds everything as it was.
+**The old network stays for 30 days** (`remove_stale_apps`). People's old apps on the server are switched off, and
+the server's own copy of what is public runs on: the old version doesn't switch that one on by itself. So the
+old version of the server finds everything as it was.
 
 ## Consequences
 - **Going back is possible for the server and the website**, for 30 days, by putting the old version back. What was
   written on the new network isn't seen there. Phones and desktops that have updated can't go back by themselves:
   they keep their old data too, but only an older app would use it, and Android installs no older one.
-- The volume holds both networks for 30 days.
+- The volume holds both networks for 30 days, and the server runs both, which takes memory.
 - A device that was taken away from an account before the reset, and whose app was changed by whoever has it,
   can join the new network with its old pass. Taking it away again, with the 24 words, ends that. Later resets
   carry the removal along (ADR 0188).

@@ -98,11 +98,11 @@ async function createProject(page) {
   await page
     .getByLabel("What do you propose?")
     .fill("Share seeds between gardens.");
-  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await pickScopeTag(page, "Search channels and communities", channel);
-  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("radio", { name: /Online/ }).check();
-  await page.getByRole("button", { name: "Continue" }).click();
+  await page.getByRole("button", { name: "Next", exact: true }).click();
   await page.getByRole("button", { name: "Publish proposal" }).click();
   await page
     .getByRole("heading", { name: title })

@@ -40,7 +40,7 @@ async fn everybody_is_still_signed_in_after_the_reset() {
     named(&seed.before, &his, "bob").await;
     let closing = provisioned(&his, "directory").expect("directory");
     let me = &his.agent_pub_key;
-    let _: u32 = seed
+    let _: Timestamp = seed
         .before
         .call(me, closing, "identity", "deactivate_account", ())
         .await

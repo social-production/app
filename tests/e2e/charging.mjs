@@ -164,7 +164,7 @@ async function taps() {
   await page.getByRole("button", { name: /Use at most/ }).click();
   await page.getByText("41 GB is free on this phone.").waitFor();
   await page.getByRole("radio", { name: /10 GB/ }).check();
-  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Save" }).click();
   assert.deepEqual((await asked()).at(-1), ["choose", true, 10]);
 
   // It starts to help by itself, and the page says so without being opened again.
