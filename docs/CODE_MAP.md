@@ -57,6 +57,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | Voting maths (66%, quorum, who counts) | `crates/sp_governance`, then `dnas/project/zomes/coordinator/governance` |
 | Vote sheets | `components/governance/` |
 | Chats and calls | `features/messages/`, `components/chat/`, `features/calls/`; network side `dnas/conversation` |
+| A call to a closed app | sending: `services/callNotices.ts`; who may ring: `services/callers.ts`; Android: `push/Calls.kt`, `push/CallNotification.kt`; browsers: `ui/static/sw-calls.js` (ADR 0181) |
 | The map | `features/map/`, `ui/src/lib/maps/`, pins in `domain/mapMarkers.ts` |
 | Notifications | text: `domain/*Notifications.ts`; page: `features/notifications/`; push: `services/push` |
 | Sign-up, log-in, linking a device | `features/account/`, `features/settings/link/`, `holo/account.ts`; seed side `services/gateway/src` |

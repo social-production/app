@@ -1,6 +1,12 @@
 /** Account flows for features (docs/IDENTITY.md): the recovery phrase always works;
  *  passkeys are an optional shortcut on devices that can store them. */
-import { callZome, signUp, stringToHash, type AccountStep } from '#lib/holo/index.ts';
+import {
+  callZome,
+  leavePhonePush,
+  signUp,
+  stringToHash,
+  type AccountStep,
+} from '#lib/holo/index.ts';
 
 import { saveProfile } from './people.ts';
 
@@ -52,6 +58,7 @@ async function firstProfile(name: string): Promise<void> {
 /** web's deactivateAccount (ADR 0088): a `Deactivated` record, then the account's directory
  * chain closes for good. The caller signs out afterwards. */
 export async function deactivateAccount(): Promise<void> {
+  await leavePhonePush(); // While the account can still write its route (ADR 0186).
   await callZome<number>('directory', 'identity', 'deactivate_account');
 }
 

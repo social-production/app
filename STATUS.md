@@ -10,6 +10,7 @@ and continue from Next."
 
 ## START HERE. Update (24 Dec 2026, ~1 pm Melbourne, cloud session): the Android app opens (no reset)
 - **Every published Android app until now closed as soon as it was opened.** Two crates set up `ndk_context`, and the second one panicked (ADR 0179, `vendor/tauri-plugin-hc`). CI had only ever built the app. `phones.yml` now opens it on a virtual phone and signs up before publishing; its pictures and log are in the run's `android-opens-*` artifacts.
+- **Published: 0.1.125 (1:41 pm Melbourne).** Checked on virtual phones: the build for their own chip opens and signs up on Android 14, 15 and 16. The ARM file people download shows the feed on 14 and 16, about a minute after opening because it is translated. **On Android 15 the ARM file stayed white** (2 of 2): the app was asleep, not crashed, from the moment the network started. The native build works on 15, so it is probably the translator, but only a real ARM phone can say. The `android-opens (download)` job therefore often warns that signing up failed.
 - The page keeps clear of the clock, the buttons and the keyboard on Android (`ScreenEdges.kt`).
 - **The white ring round the downloaded file's icon isn't in our icon**; the phone's file list most likely draws it.
 - **Still only a real phone can tell:** speed, calls, camera, push, the update notice.

@@ -1,7 +1,9 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import SettingRow from '#lib/components/settings/SettingRow.svelte';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
   import {
+    allowFullScreenCalls,
     loadPush,
     push,
     setPushDetails,
@@ -12,6 +14,10 @@
   /** Push notifications on this device (ADR 0108), under the categories they follow. */
   $effect(() => {
     void loadPush();
+    // Back from the phone's own settings, where a permission may have changed.
+    const again = (): void => void loadPush();
+    window.addEventListener('focus', again);
+    return () => window.removeEventListener('focus', again);
   });
 
   const pushNote = $derived(
@@ -43,6 +49,13 @@
     disabled={push.busy || !push.on}
     onToggle={() => void setPushDetails(!push.details)}
   />
+  {#if push.where === 'phone' && push.callsHidden}
+    <SettingRow
+      label={t('Show calls on the lock screen')}
+      value={t('Off')}
+      onOpen={allowFullScreenCalls}
+    />
+  {/if}
   {#if push.where === 'phone' && push.unifiedPush}
     <SettingSwitch
       label={t('Use UnifiedPush')}
