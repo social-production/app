@@ -1,0 +1,91 @@
+/* The map on a computer, not full screen (approved drawing "Map controls float on the map",
+   24 Dec 2026): the full-screen map's capsule at the top left, and one capsule of controls at
+   the bottom right in place of MapLibre's own zoom buttons. Loaded after mapcapsule.css. */
+.shell .map-panel .map-filter-top.filter-panel-overlay.filter-panel-overlay.map-filter-bar {
+  inset: 16px 16px auto;
+  align-items: flex-start;
+}
+
+.shell .map-panel .map-filter-bar .map-filter-capsule.map-filter-capsule {
+  display: flex;
+  width: auto;
+}
+
+.shell .map-panel .map-filter-bar .capsule-place {
+  min-width: 0;
+  background: transparent;
+  color: var(--text-main);
+}
+
+.shell .map-panel .map-filter-bar .capsule-place .capsule-km {
+  margin-left: 6px;
+}
+
+.shell .map-panel .map-filter-capsule.map-filter-capsule > .capsule-chip.active {
+  background: var(--brand-soft);
+}
+
+.shell .map-panel .map-controls {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 11;
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--float-border);
+  border-radius: 999px;
+  background: var(--float-background);
+  -webkit-backdrop-filter: var(--float-blur);
+  backdrop-filter: var(--float-blur);
+  box-shadow: var(--float-shadow);
+}
+
+.shell .map-panel .map-controls button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.shell .map-panel .map-controls button:hover {
+  background: var(--panel-hover);
+}
+
+.shell .map-panel .map-controls button:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.shell .map-panel .map-controls svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.shell .map-panel .map-controls path {
+  stroke-linecap: round;
+}
+
+.shell .map-panel .map-stage:has(.map-controls) .maplibregl-ctrl-group {
+  display: none;
+}
+
+/* The credit stands in the free corner, and what the map says stays clear of the bar. */
+.shell
+  .map-panel
+  .map-stage:has(.map-controls)
+  :is(.maplibregl-ctrl-top-left, .maplibregl-ctrl-top-right) {
+  top: auto;
+  bottom: 0;
+}
+
+.shell .map-panel .map-stage:has(.map-controls) .map-count-pill,
+.shell .map-panel .map-stage:has(.map-controls) .location-toast {
+  top: 74px;
+}

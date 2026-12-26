@@ -61,8 +61,6 @@
   background: var(--brand);
 }
 
-.shell .notification-card .accept-button,
-.shell .notification-card .decline-button,
 .shell .notification-card .mark-read {
   min-height: 34px;
   padding: 0 14px;
@@ -72,11 +70,6 @@
   color: var(--text-main);
   font-size: 13px;
   font-weight: 600;
-}
-
-.shell .notification-card .accept-button {
-  background: var(--brand);
-  color: var(--on-brand);
 }
 
 /* The row as drawn: icon, one bold line with the excerpt under it, time and dot at the end. */
@@ -148,9 +141,7 @@
 }
 
 .shell .notification-row .note-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 6px;
+  margin-top: 8px;
 }
 
 .shell .notification-row .note-end {

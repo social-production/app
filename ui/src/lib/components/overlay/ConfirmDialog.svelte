@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import type { Snippet } from 'svelte';
   import { portal } from '#lib/components/actions/portal.ts';
 
   import '#lib/components/styles/confirm.css';
@@ -15,6 +16,10 @@
     /** Focus the keep button, and colour it unless `danger` colours the other, when a stray
      * Enter could cost something. */
     keepFirst?: boolean;
+    /** The confirm button can't be used (yet). */
+    disabled?: boolean;
+    /** More to say or choose, above the buttons. */
+    children?: Snippet;
     onSettle: (confirmed: boolean) => void;
   }
 
@@ -26,6 +31,8 @@
     danger = false,
     keepLabel = t('Keep'),
     keepFirst = false,
+    disabled = false,
+    children,
     onSettle,
   }: Props = $props();
 
@@ -63,6 +70,7 @@
       {#if body}
         <p>{body}</p>
       {/if}
+      {@render children?.()}
       <div class="confirm-actions">
         <button
           bind:this={keepButton}
@@ -74,6 +82,7 @@
           bind:this={confirmButton}
           class={keepFirst && !danger ? 'keep' : 'go'}
           class:danger
+          {disabled}
           type="button"
           onclick={() => onSettle(true)}>{t(confirmLabel)}</button
         >

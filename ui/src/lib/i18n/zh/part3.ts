@@ -18,6 +18,7 @@ export const part3: Record<string, Entry> = {
     '自荐后，席位需要 {n} 人投票且 66% 赞成。',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     '谁都可以自荐。席位需要 {n} 人投票且 66% 赞成。',
+  'Your vote didn’t go through.': '投票没有成功。',
   "Your vote didn't go through. Try again.": '投票没有成功。请重试。',
   'You withdrew. You can volunteer again any time.': '你已撤回。可以随时再次自荐。',
   'You stepped down.': '你已卸任。',
@@ -54,7 +55,6 @@ export const part3: Record<string, Entry> = {
   'This month': '本月',
   'Events and meetups': '活动和聚会',
   'Project sessions': '项目场次',
-  'Help requests': '求助',
   'My channels and communities': '我的频道和社区',
   'What’s on near me': '我附近有什么',
   'Show it in my calendar': '显示在我的日历中',

@@ -16,7 +16,7 @@ assert.equal(await a.getByRole('button', { name: 'Log in with a passkey' }).coun
 const t0 = Date.now();
 const words = await signUp(a, 'AnnTester');
 log(`signed up in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-assert.equal(await a.getByText('Save a passkey').count(), 0, 'no passkey offer without a store');
+assert.equal(await a.getByRole('button', { name: 'Save passkey' }).count(), 0, 'no passkey offer without a store');
 const annKey = await keyOf(a);
 
 await open(a, 'Settings');
@@ -61,7 +61,8 @@ const b = await device({ passkeys: true });
 await phraseSignIn(b, words);
 // The passkey offer is a sheet over the page right after sign-in (PasskeyOffer.svelte).
 await b.getByRole('button', { name: 'Save passkey' }).click();
-await b.getByText('Sign in faster on this device').waitFor({ state: 'detached', timeout: 60_000 });
+const offer = b.getByText('Next time, just use your fingerprint or face');
+await offer.waitFor({ state: 'detached', timeout: 60_000 });
 assert.equal(await keyOf(b), annKey, 'same identity on a second device');
 await signOut(b);
 await onboarding(b);

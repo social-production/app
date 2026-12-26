@@ -1,6 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import type { EventAudience, EventGovernance } from '#lib/domain/projects.ts';
+  import type { PrivateAudience, EventGovernance } from '#lib/domain/projects.ts';
 
   /**
    * web's CreateEventVisibilityPanel: the Audience step, or the Control step for a private
@@ -8,12 +8,12 @@
    */
   interface Props {
     mode: 'audience' | 'control';
-    audience: EventAudience;
+    audience: PrivateAudience;
     governance: EventGovernance;
     inviteeCount: number;
     /** The chosen private community's handle. */
     communityLabel?: string | null;
-    onAudience: (audience: EventAudience) => void;
+    onAudience: (audience: PrivateAudience) => void;
     onGovernance: (governance: EventGovernance) => void;
   }
 
@@ -65,18 +65,6 @@
       </label>
     </div>
   </section>
-{:else if audience === 'public'}
-  <section class="panel">
-    <h2>{t('Control')}</h2>
-    <p class="description">{t('Public events stay collaborative.')}</p>
-    <div class="body">
-      <p class="helper-text">
-        {t('Current mode:')} <strong>{t('Collaborative')}</strong>{t(
-          '. Members shape the plan through signals, values, and votes.',
-        )}
-      </p>
-    </div>
-  </section>
 {:else}
   <section class="panel">
     <h2>{t('Control')}</h2>
@@ -87,8 +75,6 @@
           {t('Private community:')} <strong>{communityLabel}</strong>.
         {:else if audience === 'invite_only'}
           {t('Invite-only ({n} invited).', { n: inviteeCount })}
-        {:else}
-          {t('Private audience selected.')}
         {/if}
       </p>
       <label class="control-option">

@@ -79,6 +79,11 @@ import { part75 } from './ru/part75.ts';
 import { part76 } from './ru/part76.ts';
 import { part77 } from './ru/part77.ts';
 import { part78 } from './ru/part78.ts';
+import { agreed } from './ru/agreed.ts';
+import { deleteChat } from './ru/deleteChat.ts';
+import { oddities } from './ru/oddities.ts';
+import { steps } from './ru/steps.ts';
+import { store } from './ru/store.ts';
 
 /**
  * Russian (ADR 0114): English text → Russian, split into parts to keep files short. A plural
@@ -169,4 +174,9 @@ export const ru: Record<string, Entry> = {
   ...part76,
   ...part77,
   ...part78,
+  ...steps,
+  ...oddities,
+  ...agreed,
+  ...deleteChat,
+  ...store,
 };

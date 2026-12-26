@@ -38,7 +38,7 @@ const DECLINED: &str = "declined";
 /// What an invitation seals: the seed and, for a chat, the admission.
 type Sealed = (String, Option<SerializedBytes>);
 
-fn inbox_only() -> ExternResult<()> {
+pub fn inbox_only() -> ExternResult<()> {
     match network()? {
         Network::Inbox => Ok(()),
         Network::Chat(..) => Err(guest("Invitations go through the inbox cell.")),
@@ -50,7 +50,7 @@ fn inbox_only() -> ExternResult<()> {
 #[hdk_extern]
 pub fn send_invite(input: InviteInput) -> ExternResult<()> {
     inbox_only()?;
-    if !invitable(&input.seed) {
+    if !is_invitable(&input.seed) {
         return Err(guest("That isn't a chat or a private event."));
     }
     let plain =
@@ -65,15 +65,15 @@ pub fn send_invite(input: InviteInput) -> ExternResult<()> {
 
 fn open(opener: &Opener, from: &AgentPubKey, tag: &[u8]) -> Option<Sealed> {
     let (seed, proof): Sealed = ExternIO(opener.open(from, tag)?).decode().ok()?;
-    invitable(&seed).then_some((seed, proof))
+    is_invitable(&seed).then_some((seed, proof))
 }
 
 /// A chat seed, or a private event's (`<creator>.private|organized.<nonce>`).
-fn invitable(seed: &str) -> bool {
+pub fn is_invitable(seed: &str) -> bool {
     chat_seed(seed).is_some() || sp_event::Audience::of_seed(seed).is_private()
 }
 
-/// Every chat you were invited to, oldest first, each once. Invitations that don't open
+/// Every chat you were invited to and haven't deleted, oldest first, each once. Invitations that don't open
 /// (not for you, or damaged) are skipped.
 #[hdk_extern]
 pub fn inbox() -> ExternResult<Vec<Invitation>> {
@@ -103,6 +103,9 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
             }),
         }
     }
+    // Chats you deleted stay away, on every device (ADR 0197).
+    let gone = crate::deleting::deleted_seeds()?;
+    out.retain(|i| !gone.contains(&i.seed));
     for i in &mut out {
         // As this device joins with it: the admission, with its own pass.
         i.proof = acting::joining(i.proof.take())?;
@@ -146,7 +149,7 @@ fn own_links_to(me: &AgentPubKey) -> ExternResult<Vec<(AgentPubKey, Vec<u8>, Tim
 #[hdk_extern]
 pub fn decline_invite(seed: String) -> ExternResult<()> {
     inbox_only()?;
-    if !invitable(&seed) {
+    if !is_invitable(&seed) {
         return Err(guest("That isn't a chat or a private event."));
     }
     if declined_invites(())?.contains(&seed) {

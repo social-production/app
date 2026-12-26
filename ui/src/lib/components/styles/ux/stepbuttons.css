@@ -1,0 +1,286 @@
+/* One way to go back, go on or leave (ADR 0192, drawings docs/mockups/step-buttons.html): a row of
+   pills with a 10 px gap, the smaller ones outlined on the left, the main one filled on the right.
+   Shared by every sheet's footer (`.sheet-actions`) and by StepButtons outside a sheet (`.steps`).
+   The long selectors outweigh the ported sheets.css; sheets are portaled outside `.shell`. */
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps) {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: stretch;
+  justify-content: flex-end;
+  gap: 10px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+}
+
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > :is(button, a),
+.overlay-root.overlay-root .overlay-footer.overlay-footer > :is(button, a) {
+  display: inline-flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 104px;
+  height: auto;
+  min-height: 48px;
+  margin: 0;
+  padding: 5px 18px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  box-shadow: none;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  cursor: pointer;
+}
+
+/* The main one takes the room that is left; alone, any button takes all of it. */
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > :is(.sheet-submit, .choice, :only-child),
+.overlay-root.overlay-root .overlay-footer.overlay-footer > :is(button, a):only-child {
+  flex: 1 1 0;
+}
+
+/* Never narrower than its longest word: long languages broke "перезапустить" in two. */
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > .sheet-submit {
+  min-width: min-content;
+  overflow-wrap: break-word;
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > .sheet-submit.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > :is(button, a):not(.sheet-submit):hover:not(:disabled) {
+  background: var(--panel-hover);
+  color: var(--text-main);
+}
+
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > .sheet-submit:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > :is(button, a):focus-visible {
+  outline: 3px solid var(--brand-strong);
+  outline-offset: 2px;
+}
+
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > :is(button, a):disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Until the form is filled: a quiet grey pill, not a see-through green one (owner, 9 Dec). A
+   `faded` one can be tapped, and says what is missing. */
+:is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+  > .sheet-submit:is(:disabled, .faded) {
+  border-color: var(--panel-border);
+  background: var(--panel-hover);
+  color: var(--text-soft);
+  filter: none;
+  opacity: 1;
+}
+
+/* The footer itself: clear of the phone's edge everywhere (Android's gesture bar reports its inset
+   too, not only iPhone's home bar). The ported one sets its bottom padding with !important. */
+.overlay-root.overlay-root .overlay-footer.overlay-footer {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 16px
+    calc(16px + max(var(--shell-safe-bottom, 0px), env(safe-area-inset-bottom, 0px))) !important;
+  border-top: none;
+  background: transparent;
+}
+
+/* A line of text goes above the buttons, across the sheet. */
+.overlay-root.overlay-root .overlay-footer.overlay-footer :is(p, .plan-sheet-foot) {
+  flex: 1 1 100%;
+  order: -1;
+  margin: 0;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* The one way out: a round × at the top, on the left on phones with the title in the middle. */
+.overlay-root.overlay-root .sheet-corner {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.overlay-root.overlay-root .sheet-corner:hover {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+/* An iPhone lays its keyboard over the page (actions/aboveKeyboard.ts). */
+.overlay-root,
+.wizard-backdrop {
+  bottom: var(--keyboard, 0px);
+}
+
+.confirm-root.leave-root .confirm-actions button {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1080px) {
+  .overlay-root.overlay-root .overlay-sheet.overlay-sheet {
+    max-height: calc(100dvh - var(--keyboard, 0px));
+  }
+
+  .overlay-root.overlay-root .overlay-header.overlay-header {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(44px, auto);
+    align-items: center;
+    gap: 0 4px;
+    padding: calc(10px + var(--shell-safe-top, 0px)) 14px 8px;
+  }
+
+  .overlay-root.overlay-root .overlay-header .sheet-corner {
+    grid-row: 1;
+    grid-column: 1;
+    align-self: start;
+  }
+
+  .overlay-root.overlay-root .overlay-header .overlay-header-copy {
+    grid-row: 1;
+    grid-column: 2;
+    justify-items: center;
+    min-height: 36px;
+    padding: 0;
+    text-align: center;
+  }
+
+  .overlay-root.overlay-root .overlay-header .overlay-header-actions {
+    grid-row: 1;
+    grid-column: 3;
+    align-self: start;
+    justify-self: end;
+    min-height: 36px;
+    padding: 0;
+  }
+
+  .confirm-root.leave-root {
+    place-items: end center;
+    padding-bottom: calc(16px + var(--shell-safe-bottom, 0px));
+  }
+
+  .confirm-root.leave-root .confirm-card {
+    width: 100%;
+    max-width: 480px;
+    border-radius: 24px;
+  }
+}
+
+/* On a computer the buttons are as wide as their words, at the end of the row. */
+@media (min-width: 1081px) {
+  .overlay-root.overlay-root .overlay-footer.overlay-footer {
+    padding: 12px 20px 20px !important;
+  }
+
+  /* Nothing to do but read: the × in the corner closes it. */
+  .overlay-root.overlay-root .overlay-footer.overlay-footer.close-only:not(:has(p)) {
+    display: none;
+  }
+
+  .overlay-root.overlay-root .overlay-footer.overlay-footer.close-only > .sheet-close {
+    display: none;
+  }
+
+  .overlay-root.overlay-root .overlay-body:has(+ .close-only) {
+    padding-bottom: 20px;
+  }
+
+  .overlay-root.overlay-root .overlay-footer.overlay-footer :is(p, .plan-sheet-foot) {
+    text-align: start;
+  }
+
+  :is(.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions, .steps)
+    > :is(button, a, .choice, .sheet-submit, :only-child) {
+    flex: 0 1 auto;
+    min-width: 96px;
+    max-width: 360px;
+    min-height: 44px;
+    padding: 4px 22px;
+  }
+}
+
+/* Forms that fill the screen: on a computer their × is in the right corner too. */
+@media (min-width: 1081px) {
+  .group-page .group-top > .group-x,
+  .cropper .cropper-top > .cropper-close {
+    grid-row: 1;
+    grid-column: 3;
+  }
+
+  .group-page .group-top > b,
+  .cropper .cropper-top > strong {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .qr-panel .qr-panel-bar > .qr-round {
+    order: 1;
+  }
+
+  .qr-panel .qr-panel-bar > .qr-panel-gap {
+    order: -1;
+  }
+
+  /* New group's ×; New message has an arrow there, which stays. */
+  .shell .messages-page .new-message-head > .round-back:has(> span) {
+    order: 1;
+    margin-inline-start: auto;
+  }
+}
+
+@media (min-width: 1081px) {
+  .qr-panel .qr-tabs {
+    align-self: center;
+    width: min(420px, 100%);
+  }
+}

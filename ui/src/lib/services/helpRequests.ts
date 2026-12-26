@@ -7,7 +7,7 @@ import { shareMessage } from '#lib/domain/share.ts';
 
 import { createActivity, listActivities, setCommitment } from './activities.ts';
 import { addSpacePhotos } from './discussions.ts';
-import { sendNewChat } from './messages.ts';
+import { sendNewChat } from './newChat.ts';
 import { createProject, joinProject } from './projects.ts';
 
 /** What web's create-help-request page sends. */

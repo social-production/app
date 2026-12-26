@@ -1,5 +1,5 @@
 // M6 phase 5b: web's Region feed scope and "show on map" (ADR 0084, 0085). A new person makes a
-// project at a searched place in Fitzroy and sets Fitzroy as their default location: the
+// project at a searched place in Fitzroy and sets Fitzroy as their starting place: the
 // feed's Region scope lists the project (the gateway's /index/region); the map's "Open as
 // list" opens Region on the map's place; the project's Venue link opens the map there.
 //   node tests/e2e/region.mjs http://localhost:4174 [screenshot dir]
@@ -23,7 +23,7 @@ const title = `Region shed ${stamp}`;
 
 const page = await device({ viewport: { width: 390, height: 844 } });
 await signUp(page, `region${stamp}`);
-const next = () => page.getByRole('button', { name: 'Continue' }).click();
+const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
 
 await page.getByRole('button', { name: 'Create', exact: true }).click();
 await page.getByRole('menuitem', { name: /Proposal/ }).click();
@@ -34,6 +34,7 @@ await tagTestChannel(page);
 await next(); // → Location
 await page.getByRole('radio', { name: 'In person' }).check();
 await page.getByRole('textbox', { name: 'Place' }).fill('Fitzroy Melbourne');
+await page.getByRole('textbox', { name: 'Place' }).press('Enter');
 await page.locator('.location-picker .suggestions button').first().click({ timeout: 30_000 });
 await next(); // → Overview
 await page.getByRole('button', { name: 'Publish proposal' }).click();
@@ -62,7 +63,7 @@ log('Region lists it, from the default place');
 // The map's "Open as list" opens Region on the map's place.
 await page.goto(`${BASE}/map`);
 const list = page.locator('.map-page').getByRole('button', { name: 'Open as list' }).first();
-await page.locator('.map-page .map-discovery-card', { hasText: title }).waitFor({ timeout: 60_000 });
+await page.locator('.map-page :is(.map-discovery-card, .map-feed-card)', { hasText: title }).waitFor({ timeout: 60_000 });
 await list.click();
 await page.waitForURL(/scope=region/, { timeout: 30_000 });
 assert.match(page.url(), /lat=-37\.\d+&lon=144\.\d+/);
@@ -70,11 +71,10 @@ await card.first().waitFor({ timeout: 60_000 });
 log('Open as list shows Region on the map’s place');
 
 // The project's place on Details opens the app's map there (not OpenStreetMap), with its
-// own pin's card open.
+// own pin's card open. It opens full screen, so there is no list beside it.
 await page.goto(projectUrl);
 await page.getByText('Show on the map').first().click();
 await page.locator('.map-overlay .map-panel').waitFor({ timeout: 30_000 });
-await page.locator('.map-overlay .map-discovery-card', { hasText: title }).waitFor({ timeout: 60_000 });
 await page.locator('.map-overlay .map-peek', { hasText: title }).waitFor({ timeout: 30_000 });
 assert.ok(page.url().startsWith(projectUrl.split('?')[0]), 'the page stays');
 await page.screenshot({ path: `${out}/region-venue-map-390.png` });

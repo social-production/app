@@ -7,8 +7,6 @@ export const part18: Record<string, Entry> = {
   'What it’s for (optional)': '用途（可选）',
   'We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.':
     '我们接受借用免责声明：自行承担使用风险，妥善保管，有损坏会报告。',
-  'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.':
-    '有人请求了同一件东西，日期有重叠。两个请求都会投票，先通过的得到它。',
   'the commons management project': '共有资源管理项目',
   'its holding body': '它的持有机构',
   'Nothing like it in the network? Raise the exact price of one item for {title}.':

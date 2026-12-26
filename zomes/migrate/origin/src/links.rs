@@ -63,3 +63,17 @@ pub fn get_links_where(
     }
     Ok(found)
 }
+
+/// [`get_links`] without the links to what `held` names, which the caller has already: a list of
+/// their own messages costs a look-up for each link otherwise.
+pub fn get_links_except(
+    query: LinkQuery,
+    strategy: GetStrategy,
+    held: impl Fn(&AnyLinkableHash) -> bool,
+) -> ExternResult<Vec<Link>> {
+    Ok(
+        get_links_where(vec![query], strategy, |l| !held(&l.target))?
+            .pop()
+            .unwrap_or_default(),
+    )
+}

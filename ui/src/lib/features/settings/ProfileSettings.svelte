@@ -3,17 +3,20 @@
   import { t } from '#lib/i18n/index.ts';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import PlaceSearchField from '#lib/components/settings/PlaceSearchField.svelte';
   import SettingRow from '#lib/components/settings/SettingRow.svelte';
   import { devicePositionMessage } from '#lib/domain/defaultLocation.ts';
   import type { PlaceValue } from '#lib/domain/places.ts';
   import { devicePlace, placeSearch } from '#lib/services/locations.ts';
+  import { townOf } from '#lib/domain/homeCountry.ts';
   import { USERNAME_MAX, usernameProblem } from '#lib/domain/handle.ts';
   import { BIO_MAX, HOME_AREA_MAX, type Avatar } from '#lib/domain/people.ts';
   import { toAvatar } from '#lib/components/people/avatar.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson, saveProfile } from '#lib/services/people.ts';
+  import { keepHomeCountry } from '#lib/stores/homeCountry.svelte.ts';
   import { viewer } from '#lib/stores/viewer.svelte.ts';
 
   import QrPanel from './qr/QrPanel.svelte';
@@ -30,10 +33,12 @@
   let saving = $state(false);
   let loaded = $state(false);
   let photoInput = $state<HTMLInputElement>();
+  let removingPhoto = $state(false);
   let editing = $state<'name' | 'area' | 'bio' | null>(null);
   let qr = $state<'mine' | 'scan' | null>(null);
   // Home area comes from the place picker, as the Region place does (owner, 2026-11-24):
-  // the suburb or town and its state, e.g. "Fitzroy, Victoria".
+  // the suburb or town and its state, e.g. "Fitzroy, Victoria". Words that were only typed are
+  // never saved: the sheet's button waits for a picked place.
   let pickedArea = $state<PlaceValue | null>(null);
   let areaMessage = $state('');
   const areaOf = (p: PlaceValue): string =>
@@ -41,14 +46,15 @@
       .filter(Boolean)
       .join(', ')
       .slice(0, HOME_AREA_MAX);
-  function pickArea(p: PlaceValue): void {
-    pickedArea = p;
+  function saveArea(p: PlaceValue): void {
     homeArea = areaOf(p);
+    keepHomeCountry({ area: homeArea, country: p.country });
   }
   async function locateArea(): Promise<void> {
     areaMessage = '';
     const result = await devicePlace();
-    if (result.ok) pickArea(result.place);
+    if (result.ok)
+      pickedArea = { ...result.place, displayLabel: townOf(result.place.displayLabel) };
     else areaMessage = devicePositionMessage(result.error);
   }
 
@@ -120,10 +126,7 @@
             class="avatar-remove"
             type="button"
             aria-label={t('Remove photo')}
-            onclick={() => {
-              avatar = null;
-              void save();
-            }}>×</button
+            onclick={() => (removingPhoto = true)}>×</button
           >
         {/if}
       </div>
@@ -144,7 +147,7 @@
       <SettingRow
         label={t('Home area')}
         value={homeArea || t('Add')}
-        onOpen={() => (editing = 'area')}
+        onOpen={() => ((pickedArea = null), (editing = 'area'))}
       />
       <SettingRow
         label={t('About you')}
@@ -183,10 +186,15 @@
       />
       {#if problem}<p class="setting-hint">{problem}</p>{/if}
     {:else if editing === 'area'}
+      <p class="setting-hint">
+        {t(
+          'The town you live in, on your profile for everyone to see. The commons uses it to say who looks after things there.',
+        )}
+      </p>
       <PlaceSearchField
         initial={homeArea}
         picked={pickedArea}
-        onPick={pickArea}
+        onPick={(p) => (pickedArea = p)}
         onLocate={() => void locateArea()}
         search={placeSearch.search}
         failure={placeSearch.failure}
@@ -206,15 +214,38 @@
     <div class="sheet-actions">
       <button
         class="sheet-submit"
-        disabled={saving || !!problem}
+        disabled={saving || !!problem || (editing === 'area' && !pickedArea)}
         type="button"
-        onclick={() => void save().then(() => (editing = null))}
+        onclick={() => {
+          if (editing === 'area' && pickedArea) saveArea(pickedArea);
+          void save().then(() => (editing = null));
+        }}
       >
-        {saving ? t('Saving…') : t('Save profile')}
+        {saving
+          ? t('Saving…')
+          : editing !== 'area'
+            ? t('Save profile')
+            : pickedArea
+              ? t('Use {place}', { place: pickedArea.displayLabel.split(',')[0] ?? '' })
+              : t('Pick a place')}
       </button>
     </div>
   {/snippet}
 </OverlaySheet>
+
+<ConfirmDialog
+  open={removingPhoto}
+  title={t('Remove your photo?')}
+  body={t('Your profile shows your first letter instead. You can add a photo again any time.')}
+  confirmLabel={t('Remove')}
+  danger
+  onSettle={(ok) => {
+    removingPhoto = false;
+    if (!ok) return;
+    avatar = null;
+    void save();
+  }}
+/>
 
 <style>
   .status-line {

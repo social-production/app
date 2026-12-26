@@ -71,8 +71,6 @@ export const part17: Record<string, Entry> = {
     'Penyelenggara meminjam dari milik bersama untuk acara ini.',
   Borrow: 'Pinjam',
   'Start a fund': 'Mulai dana',
-  'Look for what the network already has first. Requests open in Take part.':
-    'Cari dulu apa yang sudah ada di jaringan. Permintaan dibuka di Ikut serta.',
   'With us · {n}': 'Ada pada kami · {n}',
   'Nothing borrowed yet.': 'Belum ada yang dipinjam.',
   'Requests · {n}': 'Permintaan · {n}',
@@ -137,15 +135,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': 'Tanggal kembali harus setelah tanggal mulai.',
   'Tick the borrowing waiver to send it.': 'Centang pernyataan peminjaman untuk mengirimnya.',
   'an asset': 'sebuah aset',
-  'Request {n} items': 'Minta {n} barang',
-  'Request it': 'Minta',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     'Untuk {title}. Sebagai penyelenggara kamu menyetujuinya di sini; kelompok yang menyimpannya memberi suara.',
   'For {title}. Your members and the group that keeps it both vote.':
     'Untuk {title}. Anggotamu dan kelompok yang menyimpannya sama-sama memberi suara.',
   'You’ll be the custodian.': 'Kamu yang akan menjaganya.',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    'Namamu tercantum di permintaan dan kamu bertanggung jawab atasnya sampai kembali. Kelompok yang meminjamkan hanya melihat “Acara privat”.',
   'No commons management project is open yet: an approved holding body opens one.':
     'Belum ada proyek pengelolaan milik bersama yang dibuka: lembaga pemegang yang disetujui yang membukanya.',
   'How to find it': 'Cara mencarinya',

@@ -4,7 +4,7 @@ export const part16: Record<string, Entry> = {
   'Chat menu': 'قائمة الدردشة',
   'Could not update the chat': 'تعذر تحديث الدردشة',
   'Chat info': 'معلومات الدردشة',
-  'Delete chat': 'حذف الدردشة',
+  'Delete chat': 'حذف المحادثة',
   'Could not leave the group.': 'تعذرت مغادرة المجموعة.',
   'Leave this group?': 'مغادرة هذه المجموعة؟',
   "You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back.":

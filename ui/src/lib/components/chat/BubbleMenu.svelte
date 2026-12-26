@@ -57,8 +57,9 @@
     >
   {/if}
   {#if report && p.onVote}
-    {@render item('thumb-down', t('Vote to remove'), () => p.onVote?.(m, report, true))}
+    <!-- The no side first, as everywhere (ADR 0190). -->
     {@render item('thumb-up', t('Vote to keep'), () => p.onVote?.(m, report, false))}
+    {@render item('thumb-down', t('Vote to remove'), () => p.onVote?.(m, report, true))}
   {/if}
   {#if sent && (m.own || p.onReport)}
     <hr class="menu-divider" />

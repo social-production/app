@@ -55,6 +55,7 @@ export const linksCommons: Record<string, Entry> = {
   'Your donations': 'تبرعاتك',
   'Borrow {name}': 'استعارة {name}',
   'Asked for {name}': 'تم طلب {name}',
+  'Asked for {n} items': 'الأغراض المطلوبة: {n}',
   'Who is it for?': 'لمن هذا؟',
   'Just me': 'لي فقط',
   'My project': 'مشروعي',

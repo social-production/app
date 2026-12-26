@@ -3,7 +3,6 @@ import type { Entry } from '../languages.ts';
 export const part2: Record<string, Entry> = {
   'Filter its commons': 'Filtrer ses communs',
   'Loading its commons…': 'Chargement de ses communs…',
-  'Nothing here can be requested yet.': 'Rien ne peut encore être demandé ici.',
   'How many {name}': 'Combien : {name}',
   Item: 'Objet',
   Quantity: 'Quantité',

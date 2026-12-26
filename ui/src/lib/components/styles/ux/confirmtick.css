@@ -1,0 +1,36 @@
+/* A choice inside a question (Delete a private chat, picture 8): a tick box above the buttons, and
+   what it means under its words. Also the part of a question that has to stand out. */
+.confirm-root .confirm-tick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 4px 0;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.confirm-root .confirm-tick input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--brand);
+}
+
+.confirm-root .confirm-tick small {
+  display: block;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.confirm-root .confirm-strong {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+/* Not yet, or not possible now: the words above say why. */
+.confirm-root .confirm-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -99,7 +99,7 @@ await settings.locator('.scope-cover .art-new').waitFor({ timeout: 60_000 });
 await b.screenshot({ path: `${out}/phone390-scope-art-settings.png` });
 await settings.getByRole('button', { name: 'Propose change' }).click();
 await settings.locator('.decision-card.open', { hasText: 'New cover' }).waitFor({ timeout: 60_000 });
-await settings.locator('.sheet-close').click();
+await settings.locator('.sheet-corner').click();
 log('two proposed a new cover');
 
 // One votes from the Vote sheet, which shows Now and Proposed.
@@ -119,8 +119,10 @@ await a.waitForTimeout(1500);
 await a.screenshot({ path: `${out}/phone390-scope-art-vote.png` });
 await vote.getByRole('button', { name: 'Yes', exact: true }).click();
 // Stay until the vote is written (leaving at once can drop it).
-await vote.getByText(/You voted Yes/).waitFor({ timeout: 60_000 });
+await a.locator('.held-votes').getByText('You voted Yes').waitFor({ timeout: 60_000 });
 await vote.waitFor({ state: 'detached', timeout: 30_000 });
+// The bar goes once the vote is on its way; the next page load sends it anyway.
+await a.locator('.held-vote').waitFor({ state: 'detached', timeout: 30_000 });
 log('one voted');
 
 for (let i = 0; ; i++) {

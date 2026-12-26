@@ -27,7 +27,7 @@ mod ahead;
 mod links;
 mod own;
 pub use ahead::look_ahead;
-pub use links::{get_links, get_links_many, get_links_where};
+pub use links::{get_links, get_links_except, get_links_many, get_links_where};
 pub use own::{cuts_of, devices_known, devices_of, letterboxes_of, HealthLink};
 
 thread_local! {
@@ -58,6 +58,7 @@ fn fetched(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
 /// Do the lookups [`origin`] needs for `records` in one go. For records read some other way (the
 /// caller's own chain, a local copy): asking `origin` about each alone costs a host read each.
 pub fn prepare(records: &[Option<Record>]) {
+    note(records);
     let before = records
         .iter()
         .flatten()
@@ -65,6 +66,25 @@ pub fn prepare(records: &[Option<Record>]) {
         .collect();
     look_for_proofs(before);
     look_for_passes(records);
+}
+
+/// Remember which of `records` are proofs. A link follows its message on the author's chain and the
+/// next message often follows that link, so what was just read is often the action before another.
+fn note(records: &[Option<Record>]) {
+    PROOFS.with(|p| {
+        let mut known = p.borrow_mut();
+        for record in records.iter().flatten() {
+            // An entry left out of what was read can't say whether it is a proof.
+            let told = record.entry().as_option().is_some()
+                || !matches!(record.action().data, ActionData::Create(_));
+            if told && !known.contains_key(record.action_address()) {
+                known.insert(
+                    record.action_address().clone(),
+                    migrate_proof::before_in(record),
+                );
+            }
+        }
+    });
 }
 
 /// Get the passes `records` cite, and what their people removed, in one read each.

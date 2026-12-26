@@ -4086,6 +4086,21 @@ impl Conductor {
                 }
             }
 
+            // Social Production patch (ADR 0197): the network's own notes about this DNA (whom it
+            // talked to, when) go too. Left behind, they show that a deleted chat existed.
+            let peer_meta_id =
+                holochain_state::data::PeerMetaStore::new(Arc::new(dna_hash.clone()));
+            let peer_meta_path = self.spaces.db_dir.as_ref().as_ref().join(
+                holochain_state::data::DatabaseIdentifier::database_id(&peer_meta_id),
+            );
+            for path in ["", "-shm", "-wal"]
+                .map(|end| PathBuf::from(format!("{}{end}", peer_meta_path.to_string_lossy())))
+            {
+                if let Err(err) = ffs::remove_file(&path).await {
+                    tracing::debug!(?err, "No peer notes to delete here");
+                }
+            }
+
             // Drop the cached space now its databases are gone, so a reinstall
             // of this DNA opens fresh, migrated databases rather than reusing
             // pools that point at the deleted files.

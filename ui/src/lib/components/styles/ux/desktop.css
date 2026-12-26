@@ -1,0 +1,100 @@
+/* On a computer an action button is as wide as its words (approved drawings "The app on a big
+   screen", 24 Dec 2026). The page's 720 px column is features/shell/frameWidth.ts. Phones keep
+   their full-width buttons: everything here is for wide screens only. */
+@media (min-width: 1081px) {
+  /* An open decision in History: its buttons end the title's row, then the bar with what it
+     still needs beside it. */
+  .shell .history-rail-card .history-card.open {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 14px;
+  }
+
+  .shell .history-rail-card .history-card.open .history-progress {
+    display: flex;
+    grid-row: 2;
+    grid-column: 1 / -1;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .shell .history-rail-card .history-card.open .history-bar {
+    flex: 1;
+    min-width: 80px;
+  }
+
+  .shell .history-rail-card .history-card.open :is(.choice-bar, .history-review) {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .shell .choice-bar:not(.sheet-actions) {
+    grid-template-columns: none;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    width: fit-content;
+  }
+
+  .shell .choice-bar:not(.sheet-actions) .choice {
+    padding: 0 24px;
+  }
+
+  .shell .history-rail-card .history-review {
+    width: fit-content;
+    padding: 0 20px;
+  }
+
+  /* A vote on a link, in the Links tab. */
+  .shell .link-vote .vote-buttons {
+    grid-template-columns: none;
+    grid-auto-columns: auto;
+    grid-auto-flow: column;
+    justify-content: end;
+  }
+
+  .shell .link-vote .vote-button {
+    padding: 0 22px;
+  }
+
+  .shell .links-tab :is(.propose-link-button, .links-map-button) {
+    justify-self: start;
+  }
+
+  /* Pairs of buttons that share a phone's width. The class is doubled because some of their
+     own sheets load after this one. */
+  .shell.shell .as-actions,
+  .shell.shell .stock-flag-actions,
+  .shell.shell .hb-row .hb-vote,
+  .overlay-root.overlay-root .decision-card .decision-choices {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .shell.shell .as-actions .assets-cta,
+  .shell.shell .stock-flag-actions button,
+  .shell.shell .hb-row .hb-vote button,
+  .overlay-root.overlay-root .decision-card .decision-choices button {
+    flex: none;
+    padding: 0 22px;
+  }
+
+  .overlay-root.overlay-root .decision-card .decision-choices {
+    justify-content: flex-end;
+  }
+
+  /* A project's Commons tab: each thing is its own card. */
+  .shell.shell .assets-tab .thing-list {
+    display: grid;
+    gap: 12px;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .shell.shell .assets-tab .thing-list > li {
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    background: var(--panel);
+  }
+}
