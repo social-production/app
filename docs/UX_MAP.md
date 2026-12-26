@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-273 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+274 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -213,7 +213,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
-| `home.empty` | An empty feed | `f/projects/feed/HomeFeedEmpty.svelte` |  | region |
+| `home.empty` | An empty feed | `f/projects/feed/HomeFeedEmpty.svelte` |  | region, discover, oddities |
 | `home.filters` | Filter the feed | `f/projects/feed/FeedFilterSheet.svelte`, `f/projects/feed/FeedFilterBar.svelte` | `f/projects/feed/feedState.svelte.ts` | shell, sheets |
 | `home.region-filters` | Filter the feed, with place and distance | `f/projects/feed/RegionControls.svelte`, `f/projects/feed/FeedFilterSheet.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
 
@@ -386,10 +386,10 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
-| `request.details` | Help request page: Details | `f/projects/help/HelpRequestDetail.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
-| `request.chat` | Help request page: Chat | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/ProjectChat.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
-| `request.links` | Help request page: Links | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/LinksTab.svelte` | `f/projects/help/helpState.svelte.ts` | links |
-| `request.dock` | Help request page’s bottom bar | `f/projects/help/HelpRolesDock.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.details` | Request page: Details | `f/projects/help/HelpRequestDetail.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.chat` | Request page: Chat | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/ProjectChat.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.links` | Request page: Links | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/LinksTab.svelte` | `f/projects/help/helpState.svelte.ts` | links |
+| `request.dock` | Request page’s bottom bar | `f/projects/help/HelpRolesDock.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
 | `thread.page` | Thread page | `f/projects/discussions/DiscussionPage.svelte`, `f/projects/discussions/ThreadOverview.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
 | `post.page` | Post page | `f/projects/discussions/DiscussionPage.svelte`, `f/projects/discussions/PostHeader.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
 | `thread.actions` | Thread and post buttons | `f/projects/discussions/DiscussionActions.svelte`, `f/projects/discussions/DiscussionTools.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
@@ -482,7 +482,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `calendar.week` | My calendar: week | `f/calendar/CalendarPage.svelte`, `c/calendar/WeekStrip.svelte` | `f/calendar/calendarState.svelte.ts` | rail |
 | `calendar.month` | My calendar: month | `f/calendar/CalendarPage.svelte`, `c/calendar/MonthGrid.svelte` | `f/calendar/calendarState.svelte.ts` | rail |
-| `notifications.page` | Notifications | `f/notifications/NotificationsPage.svelte`, `c/cards/NotificationCard.svelte` | `stores/notifications.svelte.ts` | notifications |
+| `notifications.page` | Notifications | `f/notifications/NotificationsPage.svelte`, `c/cards/NotificationCard.svelte` | `stores/notifications.svelte.ts` | notifications, follows, oddities |
 | `invites.page` | Invites | `f/invites/InvitesPage.svelte` |  | private-events, closed-communities |
 
 **Popups and forms**
@@ -541,6 +541,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `settings.regional` | Settings: Regional | `f/settings/RegionalSettings.svelte` |  | regional |
 | `settings.notifications` | Settings: Notifications | `f/settings/NotificationSettings.svelte`, `f/settings/PushSettings.svelte` |  | notifications |
 | `settings.devices` | Settings: Devices | `f/settings/DeviceSettings.svelte` |  | devices |
+| `settings.follow-requests` | Settings: Follow requests | `f/settings/FollowSettings.svelte` |  | follows, oddities, sheets |
 | `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows |
 | `settings.blocked` | Settings: Blocked people | `f/settings/BlockedSettings.svelte` |  |  |
 | `settings.account` | Settings: Account | `f/settings/AccountSettings.svelte` |  | accounts |

@@ -5,10 +5,9 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const list = readFileSync(new URL('../../docs/STRINGS.md', import.meta.url), 'utf8');
-const texts = list
-  .split('\n')
-  .filter((line) => line.startsWith('| ') && line.includes('.svelte'))
-  .map((line) => line.split('|')[1].trim());
+const rows = list.split('\n').filter((line) => line.startsWith('| '));
+const text = (line) => line.split('|')[1].trim();
+const texts = rows.filter((line) => line.includes('.svelte')).map(text);
 
 /** [the word given up, the one to use] */
 const GONE = [
@@ -31,3 +30,22 @@ for (const [word, use] of GONE)
       [],
     );
   });
+
+// A person asks with a Request (owner, 26 Dec 2026), here and in what the network answers.
+test('help request is now Request, everywhere', () => {
+  assert.deepEqual(
+    rows.map(text).filter((t) => /help[ -]?requests?/i.test(t)),
+    [],
+  );
+});
+
+test('borrowing says Borrow, not request', () => {
+  const borrowing =
+    /features\/borrow\/|features\/assets\/MineTab|components\/assets\/|projects\/assets\/|domain\/(handOver|assetVotes|loans)\./;
+  const found = rows.filter((line) => borrowing.test(line.split('|').slice(4).join('|'))).map(text);
+  assert.ok(found.length > 50, 'the borrowing texts were read');
+  assert.deepEqual(
+    found.filter((t) => /request/i.test(t)),
+    [],
+  );
+});

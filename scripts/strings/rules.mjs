@@ -106,6 +106,7 @@ export const DATA = {
   'lib/domain/myCalendar.ts': ['PRODID:-//Social Production//Calendar//EN'],
   'lib/domain/plans.ts': ['Event', 'Production', 'Organisation', 'Access', 'Distribution'],
   'lib/domain/share.ts': ['help request'],
+  'lib/services/helpRequests.ts': ['help request'],
   'lib/features/map/mapView.ts': ['failed to fetch', 'load failed'],
   'lib/features/projects/create/eventCreateState.svelte.ts': ['Event'],
   'lib/features/projects/detail/heldSignal.ts': ['Demand', 'Oppose'],

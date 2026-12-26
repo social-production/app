@@ -10,7 +10,7 @@ Every text is listed in [STRINGS.md](STRINGS.md); how the list works is in [ADR 
 - Never translate: Social Production, Holochain, Stripe, people's names, project titles, channel names.
 
 ## One name for one thing
-English words chosen on 26 Dec 2026 from what the platform map found (#631): the one the app already used most. `ui/tests/oneName.test.mjs` fails when an old one comes back.
+English words chosen on 26 Dec 2026 from what the platform map found (#631): the one the app already used most. Asking a service for something keeps its own words (New request, Request settings). `ui/tests/oneName.test.mjs` fails when an old one comes back.
 
 | Use | For | Not |
 | --- | --- | --- |
@@ -20,6 +20,8 @@ English words chosen on 26 Dec 2026 from what the platform map found (#631): the
 | Take part | the tab of a project where the work is, for screen readers too | Participation |
 | Organizer | someone who runs an event or community | Organiser |
 | New … | the title of a form behind + ("New channel", "New thread"); its last button says Create, Publish or Post | Create … as a title |
+| Request | what one person asks others for: hands, time and roles, on its own page. Projects don't make requests; they start activities. Renamed from "help request" by the owner on purpose | Help request, anywhere a person can see it |
+| Borrow, Ask to borrow | taking something from the commons, for yourself or your project | Request it |
 | Order, Show first | Order is Trending or Most recent; in Region, Show first is Nearest or Soonest | two parts called Order |
 | Home area | the town on your profile, which everyone sees; the commons uses it | Area |
 | Starting place | where the Region feed and the map open; only this device knows it | Default location, home area |

@@ -19,7 +19,7 @@
   const kinds = $derived([
     { key: 'events', label: t('Events and meetups'), on: settings.events },
     { key: 'activities', label: t('Project sessions'), on: settings.activities },
-    { key: 'help', label: t('Help requests'), on: settings.help },
+    { key: 'help', label: t('Requests'), on: settings.help },
     { key: 'scopes', label: t('My channels and communities'), on: settings.scopes },
   ] as const);
 </script>

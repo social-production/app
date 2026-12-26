@@ -179,8 +179,8 @@
         >{busy
           ? t('Working...')
           : chosen.length > 1
-            ? t('Request {n} items', { n: chosen.length })
-            : t('Request it')}</button
+            ? t('Ask to borrow {n} items', { n: chosen.length })
+            : t('Ask to borrow')}</button
       >
     {/if}
   </div>
@@ -225,7 +225,7 @@
       <p class="as-sheet-custodian">
         <b>{t('You’ll be the custodian.')}</b>
         {t(
-          'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.',
+          'You borrow it in your name and answer for it until it’s back. The lending group sees only “A private event”.',
         )}
       </p>
     {/if}
@@ -281,7 +281,7 @@
       {#if competing > 0}
         <p class="as-sheet-note">
           {t(
-            'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.',
+            'Someone else has asked for this for overlapping dates. Both go to a vote; the first to pass gets it.',
           )}
         </p>
       {/if}

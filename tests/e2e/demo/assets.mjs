@@ -262,7 +262,7 @@ export async function requestAsset(
     .locator("label.as-check", { hasText: "borrowing waiver" })
     .click();
   await sheet
-    .getByRole("button", { name: /^Request (it|\d+ assets)$/ })
+    .getByRole("button", { name: /^Ask to borrow/ })
     .click();
   const asked = page.getByRole("dialog", { name: /^Asked for / });
   await asked.waitFor(slow);

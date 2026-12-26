@@ -36,7 +36,7 @@
   },
   {
    "area": "Requests, threads and posts",
-   "about": "The pages of a help request, a thread and a post, and the comments under them."
+   "about": "The pages of a request, a thread and a post, and the comments under them."
   },
   {
    "area": "Channels, communities and Platform",
@@ -335,6 +335,10 @@
     [
      "shell.networks",
      "Discover, or typing in its search field"
+    ],
+    [
+     "home.empty",
+     "Find channels"
     ]
    ],
    "leads": [
@@ -452,7 +456,7 @@
    "type": "tab",
    "kind": "screen",
    "form": false,
-   "for": "Requests to your projects, and help requests in your channels.",
+   "for": "Requests to your projects, and people’s requests in your channels.",
    "from": [
     [
      "shell.activity",
@@ -992,10 +996,6 @@
     [
      "shell.search",
      "Search for “…”"
-    ],
-    [
-     "home.empty",
-     "Find channels"
     ],
     [
      "distribution.batch-info",
@@ -1575,7 +1575,7 @@
     ]
    ],
    "leads": [
-    "search.results",
+    "shell.discover",
     "create.thread"
    ],
    "who": "anyone",
@@ -1586,7 +1586,9 @@
    },
    "file": "features/projects/feed/HomeFeedEmpty.svelte",
    "tests": [
-    "region"
+    "region",
+    "discover",
+    "oddities"
    ],
    "picture": "pictures/home.empty.webp"
   },
@@ -5638,7 +5640,7 @@
   {
    "id": "request.details",
    "area": "Requests, threads and posts",
-   "name": "Help request page: Details",
+   "name": "Request page: Details",
    "type": "screen",
    "kind": "screen",
    "form": false,
@@ -5682,7 +5684,7 @@
   {
    "id": "request.chat",
    "area": "Requests, threads and posts",
-   "name": "Help request page: Chat",
+   "name": "Request page: Chat",
    "type": "tab",
    "kind": "screen",
    "form": false,
@@ -5716,7 +5718,7 @@
   {
    "id": "request.links",
    "area": "Requests, threads and posts",
-   "name": "Help request page: Links",
+   "name": "Request page: Links",
    "type": "tab",
    "kind": "screen",
    "form": false,
@@ -5749,7 +5751,7 @@
   {
    "id": "request.dock",
    "area": "Requests, threads and posts",
-   "name": "Help request page’s bottom bar",
+   "name": "Request page’s bottom bar",
    "type": "toolbar",
    "kind": "bar",
    "form": false,
@@ -7569,6 +7571,10 @@
     [
      "shell.bottom-bar",
      "Notifications"
+    ],
+    [
+     "settings.follow-requests",
+     "Notifications"
     ]
    ],
    "leads": [
@@ -7583,7 +7589,9 @@
    ],
    "data": "stores/notifications.svelte.ts",
    "tests": [
-    "notifications"
+    "notifications",
+    "follows",
+    "oddities"
    ],
    "picture": "pictures/notifications.page.webp"
   },
@@ -7696,6 +7704,10 @@
     [
      "shell.top-bar",
      "your name (on a computer)"
+    ],
+    [
+     "settings.follow-requests",
+     "Your profile"
     ]
    ],
    "leads": [
@@ -8201,6 +8213,7 @@
     "settings.regional",
     "settings.notifications",
     "settings.devices",
+    "settings.follow-requests",
     "settings.privacy",
     "settings.blocked",
     "settings.account"
@@ -8623,13 +8636,43 @@
    "sheet": "remove-device/empty"
   },
   {
+   "id": "settings.follow-requests",
+   "area": "Settings",
+   "name": "Settings: Follow requests",
+   "type": "part",
+   "kind": "screen",
+   "form": false,
+   "for": "Says how many people want to follow you, with links to where you answer.",
+   "from": [
+    [
+     "settings.page",
+     "scrolling down, when someone waits"
+    ]
+   ],
+   "leads": [
+    "notifications.page",
+    "profile.own"
+   ],
+   "who": "member",
+   "but": "Shows only while a request waits.",
+   "on": "both",
+   "file": "features/settings/FollowSettings.svelte",
+   "tests": [
+    "follows",
+    "oddities",
+    "sheets"
+   ],
+   "picture": "pictures/settings.follow-requests.webp",
+   "sheet": "follow-settings/two waiting"
+  },
+  {
    "id": "settings.privacy",
    "area": "Settings",
    "name": "Settings: Privacy",
    "type": "part",
    "kind": "screen",
    "form": false,
-   "for": "Approve followers, and hide parts of your activity.",
+   "for": "Whether people need your OK to follow you, and what the app hides of your activity.",
    "from": [
     [
      "settings.page",

@@ -48,7 +48,7 @@ await sheet.waitFor(slow);
 await priya.screenshot({ path: `${shots}/borrow-1-sheet.png` });
 await sheet.getByLabel('What it’s for (optional)').fill('Putting up a shelf.');
 await sheet.getByRole('checkbox').check();
-await sheet.getByRole('button', { name: 'Request it' }).click();
+await sheet.getByRole('button', { name: 'Ask to borrow' }).click();
 await priya.getByRole('dialog', { name: 'Asked for Cordless drill' }).waitFor(slow);
 await priya.screenshot({ path: `${shots}/borrow-2-asked.png` });
 await priya.getByRole('button', { name: 'See it in Mine' }).click();
@@ -113,7 +113,7 @@ await which.selectOption(value);
 await forProject.getByLabel(/^How many/).fill('3');
 await forProject.getByRole('checkbox').check();
 await ann.screenshot({ path: `${shots}/borrow-6-project.png` });
-await forProject.getByRole('button', { name: 'Request it' }).click();
+await forProject.getByRole('button', { name: 'Ask to borrow' }).click();
 await ann.getByRole('dialog', { name: 'Asked for Seedlings' }).waitFor(slow);
 log('asked for a project, from the project that keeps it');
 
