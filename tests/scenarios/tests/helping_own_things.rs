@@ -12,8 +12,7 @@ mod common;
 
 use common::net::{charter, Scoped};
 use common::phones::{Device, World};
-use common::waiting::until;
-use common::{chat, chat::open_private, chat::own_pass};
+use common::{chat, chat::open_private, chat::own_pass, waiting::until};
 
 const SOON: Duration = Duration::from_mins(3);
 
