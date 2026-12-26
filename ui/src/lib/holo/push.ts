@@ -3,7 +3,8 @@
 // notifications instead, so none of this runs there.
 import { gatewayApi } from './gateway.ts';
 import { loadSession } from './keys.ts';
-import { joinRelays } from './relays.ts';
+import { inTime } from './phonePush.ts';
+import { joinOnce, joinRelays, leaveRelays } from './relays.ts';
 import { homeGateway, inNativeApp } from './nodes.ts';
 
 export interface PushChoices {
@@ -56,6 +57,16 @@ export async function turnPushOn(choices: PushChoices): Promise<boolean> {
   return true;
 }
 
+/** Tell the relays about this browser's subscription, if they don't have it for this account. */
+export async function rejoinRelays(): Promise<void> {
+  if (!pushSupported()) return;
+  // Turned off here or in the browser's own settings: the relays forget it (ADR 0186).
+  if (!(await pushIsOn())) return void (await leaveRelays());
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  const subscription = await registration?.pushManager.getSubscription();
+  if (subscription) await joinOnce('web', JSON.stringify(subscription.toJSON()));
+}
+
 /** Save new choices for the subscription this browser already has. */
 export async function updatePushChoices(choices: PushChoices): Promise<void> {
   if (await pushIsOn()) await turnPushOn(choices);
@@ -69,6 +80,7 @@ export async function turnPushOff(): Promise<void> {
   if (!subscription) return;
   const { endpoint } = subscription;
   await subscription.unsubscribe();
+  await inTime(leaveRelays());
   const { gateway, device } = await signedIn().catch(() => ({ gateway: '', device: null }));
   if (gateway && device) await gatewayApi.pushUnsubscribe(gateway, { ...device, endpoint });
 }

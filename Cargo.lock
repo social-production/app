@@ -6432,6 +6432,7 @@ version = "0.0.1"
 dependencies = [
  "acting",
  "hdk",
+ "pass_proof",
  "serde",
  "serde_bytes",
  "serde_json",

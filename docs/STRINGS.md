@@ -243,6 +243,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Another program on this computer uses port {port}. | `{port}` | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Another project |  | ar bn es fr hi id pt ru zh | services/links.ts |
 | Answer |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
+| Answered on another device |  | ar bn es fr hi id pt ru zh | features/calls/callSignals.ts |
 | Any |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte |
 | Any group |  | ar bn es fr hi id pt ru zh | features/assets/NetworkAssetsTab.svelte |
 | Any member of the network may enforce these rules. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -999,7 +1000,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Include past |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte |
 | Include the clauses in the articles and by-laws, especially distribution of property on dissolution. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Incoming |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte |
-| Incoming voice call |  | ar bn es fr hi id pt ru zh | domain/calls.ts |
+| Incoming voice call |  | ar bn es fr hi id pt ru zh | domain/calls.ts, services/callers.ts |
 | Incorporated association |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | IndexedDB request failed |  | ar bn es fr hi id pt ru zh | holo/keys.ts |
 | IndexedDB unavailable |  | ar bn es fr hi id pt ru zh | holo/keys.ts |
@@ -1290,7 +1291,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Microphone unavailable |  | ar bn es fr hi id pt ru zh | features/calls/callSession.svelte.ts |
 | Microphone unavailable. Allow microphone access to call. |  | ar bn es fr hi id pt ru zh | features/calls/callSession.svelte.ts |
 | Mine |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte |
-| Missed call |  | ar bn es fr hi id pt ru zh | domain/callText.ts |
+| Missed call |  | ar bn es fr hi id pt ru zh | domain/callText.ts, services/callNotices.ts, services/callers.ts |
 | Misses the deadline: everyone is refunded. Price goes up: members vote to enlarge it. Price goes down: members vote to refund the last donors or move the difference to another fund. |  | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
 | Missing something? Ask in the chat before you come. |  | ar bn es fr hi id pt ru zh | components/activities/SafetyJoinSheet.svelte |
 | Mixed completion |  | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
@@ -1578,7 +1579,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Now |  | ar bn es fr hi id pt ru zh | domain/nextSession.ts, features/projects/scopes/ScopeDecisionCard.svelte |
 | Now in |  | ar bn es fr hi id pt ru zh | components/governance/PhaseMenu.svelte |
 | OK |  | ar bn es fr hi id pt ru zh | features/calls/MicPrimer.svelte |
-| Off |  | ar bn es fr hi id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpTab.svelte |
+| Off |  | ar bn es fr hi id pt ru zh | components/settings/SettingSwitch.svelte, features/network/HelpTab.svelte, features/settings/PushSettings.svelte |
 | Off-schedule allowed |  | ar bn es fr hi id pt ru zh | domain/serviceRequests.ts |
 | Off-schedule requests can ask for a time that is not already listed. |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Off: a notification only says something is new, so your lock screen stays private. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
@@ -2236,6 +2237,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Show all time |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Show availability on the calendar and let people request a slot. |  | ar bn es fr hi id pt ru zh | domain/projectTypes.ts |
 | Show back buttons |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
+| Show calls on the lock screen |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Show comments ({n}) | `{n}` | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Show first |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
 | Show in my calendar |  | ar bn es fr hi id pt ru zh | components/cards/CardFacts.svelte, features/projects/detail/ContextPanel.svelte, features/projects/help/HelpRequestDetail.svelte |
@@ -3468,6 +3470,7 @@ Share messages keep their exact wording, because the reader's app recognises it 
 | Looking after the tools, spaces and materials {legalName} holds for the network. | `{legalName}` | services/holding.ts |
 | Maintain and upgrade the network's software: review pull requests, merge them and publish updates. |  | domain/software.ts |
 | Maintain the network software |  | services/networkSoftware.ts |
+| Missed call from {me} | `{me}` | services/callNotices.ts |
 | Network software |  | domain/software.ts |
 | Open source |  | services/networkSoftware.ts |
 | Plan became leading |  | services/pushNotices.ts |
@@ -3480,7 +3483,7 @@ Share messages keep their exact wording, because the reader's app recognises it 
 | Reviewed changes |  | services/networkSoftware.ts |
 | Set by the organizers; this event takes no support signals. |  | domain/eventCreate.ts |
 | Shared a {shown}: {title}⏎Open {shown}: {href} | `{href}` `{shown}` `{title}` | domain/share.ts |
-| Someone |  | services/notices.ts |
+| Someone |  | services/callNotices.ts, services/notices.ts |
 | Suggested for {role} | `{role}` | services/pushNotices.ts |
 | The organizers are ready. |  | services/events.ts |
 | The project phase changed to {to}. | `{to}` | services/pushNotices.ts |
@@ -3495,9 +3498,11 @@ Share messages keep their exact wording, because the reader's app recognises it 
 | in a project chat |  | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
 | project |  | services/pushAsks.ts |
 | {legalName} assets | `{legalName}` | services/holding.ts |
+| {me} is calling you | `{me}` | services/callNotices.ts |
 | {me} mentioned you {where} | `{me}` `{where}` | services/notices.ts |
 | {me} replied to your comment | `{me}` | services/pushAsks.ts |
 | {me} replied to your {noun} | `{me}` `{noun}` | services/pushAsks.ts |
+| {me}’s call was answered | `{me}` | services/callNotices.ts |
 | {name} accepted your follow request | `{name}` | services/pushNotices.ts |
 | {name} invited you to {value} | `{name}` `{value}` | services/pushNotices.ts |
 | {name} requested to follow you | `{name}` | services/pushNotices.ts |

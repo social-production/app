@@ -10,6 +10,7 @@
     <!-- ADR 0150: notifications, and a call's full-screen ring while the phone is locked. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
@@ -36,7 +37,16 @@
             </intent-filter>
         </activity>
 
-        <!-- Push (ADR 0150): Google's, and UnifiedPush for phones without it. -->
+        <!-- A ringing call's Decline button, and its end when nobody picks up (ADR 0181). -->
+        <receiver
+          android:name=".push.CallReceiver"
+          android:exported="false" />
+
+        <!-- Push (ADR 0150): Google's, and UnifiedPush for phones without it. Google gives no address
+             before `Wakers` asks for one, which waits for the person's yes (ADR 0186). -->
+        <meta-data
+          android:name="firebase_messaging_auto_init_enabled"
+          android:value="false" />
         <service
           android:name=".push.FcmService"
           android:exported="false">

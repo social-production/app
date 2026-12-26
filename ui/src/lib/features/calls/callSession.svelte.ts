@@ -1,22 +1,16 @@
 import { t } from '#lib/i18n/index.ts';
+import { CallerRing, CONNECT_MS, INVITE_REPEAT_MS, RING_MAX_MS } from '#lib/domain/callTiming.ts';
 import { micReady } from './micPrimer.svelte.ts';
 import type { CallChannel, CallEnvelope, CallPhase, CallView } from '#lib/domain/calls.ts';
 import type { CallLine } from '#lib/domain/chat.ts';
 import { configuredIceServers, createCallMedia, type CallMedia } from '#lib/services/callMedia.ts';
+import { ringClosedApps, type CallNotices } from '#lib/services/callNotices.ts';
 import { openCallChannel, rememberPeer } from '#lib/services/calls.ts';
 import { logChatCall } from '#lib/services/messages.ts';
 
 import { handleEnvelope } from './callSignals.ts';
 
 /** web/src/lib/calls/session.ts: one direct call at a time, signalled node to node (ADR 0050). */
-
-/** Ring this long before the caller gives up, as phone apps do (web's NO_ANSWER_MS). */
-const NO_ANSWER_MS = 45_000;
-/** App-only: with no `ringing` back by then, the other person doesn't have the app open. */
-const RING_ACK_MS = 15_000;
-/** App-only: direct signals are best effort (one sent while the other page reloads is lost),
- * so the invite repeats this often until their device answers `ringing`. */
-const INVITE_REPEAT_MS = 2_500;
 
 const idleView: CallView = {
   phase: 'idle',
@@ -41,13 +35,29 @@ export class CallSession {
   private channel: CallChannel | null = null;
   private attempt = 0;
   private timers: ReturnType<typeof setTimeout>[] = [];
-  /** Set when the callee's device answered the invite with `ringing`. */
-  ringConfirmed = false;
+  /** This app among the person's devices, so that only the one that answers takes the call. */
+  readonly device = crypto.randomUUID().slice(0, 8);
+  /** Caller: the invite, repeated until someone answers. */
+  ring: CallerRing | null = null;
+  /** Caller: the same for their closed apps, which a push wakes (ADR 0181). */
+  notices: CallNotices | null = null;
+  /** Caller: the device that answered ('' for an app that doesn't say). */
+  answeredBy: string | null = null;
+  /** Caller: the offer, in case the answering device asks again. */
+  offer: Record<string, unknown> | null = null;
+  /** Callee: the caller's offer is here. */
+  answering = false;
+  private declined: string[] = [];
   /** Calls that ended here, so a repeated invite still on its way doesn't ring again. */
   private finished: string[] = [];
 
   hasFinished(callId: string): boolean {
     return this.finished.includes(callId);
+  }
+
+  /** Declined here: the caller may not have heard it yet. */
+  hasDeclined(callId: string): boolean {
+    return this.declined.includes(callId);
   }
 
   patch(next: Partial<CallView>): void {
@@ -62,6 +72,27 @@ export class CallSession {
   clearTimers(): void {
     for (const timer of this.timers) clearTimeout(timer);
     this.timers = [];
+    this.ring?.stop();
+  }
+
+  /** Run `then` after `ms`, unless this call has ended by then. */
+  private after(ms: number, then: () => void): void {
+    const { callId } = this.view;
+    this.timers.push(setTimeout(() => void (this.view.callId === callId && then()), ms));
+  }
+
+  /** Forget the call: its sound, its timers and what each side kept for it. */
+  private drop(): void {
+    this.attempt += 1;
+    this.clearTimers();
+    this.media?.stop();
+    this.media = null;
+    this.role = null;
+    this.ring = null;
+    this.notices = null;
+    this.answeredBy = null;
+    this.offer = null;
+    this.answering = false;
   }
 
   /** web's `logFinishedCall`: one line per call in the chat. A call that connected is
@@ -82,11 +113,12 @@ export class CallSession {
   reset(phase: CallPhase = 'idle', notice: string | null = null, logLine = true): void {
     if (logLine && isLive(this.view.phase)) this.logLine(phase);
     if (this.view.callId) this.finished = [...this.finished.slice(-19), this.view.callId];
-    this.attempt += 1;
-    this.clearTimers();
-    this.media?.stop();
-    this.media = null;
-    this.role = null;
+    // Nobody took it: their phones stop ringing, with a missed call unless they said no.
+    if (this.answeredBy === null) {
+      if (phase === 'declined') this.notices?.over();
+      else this.notices?.missed();
+    }
+    this.drop();
     const lastDurationMs = this.view.connectedAt ? Date.now() - this.view.connectedAt : null;
     this.view = { ...idleView, phase, peerName: this.view.peerName, notice, lastDurationMs };
   }
@@ -99,7 +131,8 @@ export class CallSession {
 
   /** Answer an envelope that isn't for the current call (web's auto-reject while busy). */
   reply(to: CallEnvelope, type: CallEnvelope['type']): void {
-    this.channel?.send({ callId: to.callId, conversationId: to.conversationId, type, payload: {} });
+    const { callId, conversationId } = to;
+    this.channel?.send({ callId, conversationId, type, payload: { device: this.device } });
   }
 
   async ensureMedia(): Promise<CallMedia> {
@@ -125,17 +158,19 @@ export class CallSession {
   connect(): void {
     if (this.channel) return;
     this.channel = openCallChannel((envelope) => handleEnvelope(this, envelope));
+    // The phone was woken for a call before it could say so.
+    if (this.view.phase === 'ringing') this.send('ringing');
   }
 
   disconnect(): void {
-    this.attempt += 1;
-    this.clearTimers();
-    if (isLive(this.view.phase)) this.send('hangup');
-    this.media?.stop();
-    this.media = null;
+    // One device leaving while it rings doesn't end the call for the others, nor for its own page
+    // after a reload.
+    const { phase, connecting } = this.view;
+    if (isLive(phase) && (phase !== 'ringing' || connecting))
+      this.send('hangup', { device: this.device });
+    this.drop();
     this.channel?.close();
     this.channel = null;
-    this.role = null;
     this.view = { ...idleView };
   }
 
@@ -160,52 +195,79 @@ export class CallSession {
       return;
     }
     if (attempt !== this.attempt) return;
-    this.ringConfirmed = false;
-    this.send('invite', {});
+    this.notices = ringClosedApps(conversationId, callId);
+    this.ring = new CallerRing({
+      invite: () => this.send('invite', {}),
+      canWake: this.notices.canWake,
+      giveUp: (why) => {
+        this.send('hangup', { device: this.device });
+        if (why === 'unavailable') this.reset('unavailable');
+        else this.reset('ended', t('No answer'));
+      },
+    });
+  }
+
+  /** Someone is calling: their invite arrived, or this phone was woken for it (ADR 0181). False
+   * if this device can't ring for it: the call is over, or another one is on. */
+  incoming(callId: string, conversationId: string, name: string): boolean {
+    if (this.hasFinished(callId)) return false;
+    if (this.view.callId === callId) return true;
+    if (isLive(this.view.phase)) return false;
     this.clearTimers();
-    for (let at = INVITE_REPEAT_MS; at < RING_ACK_MS; at += INVITE_REPEAT_MS) {
-      this.timers.push(
-        setTimeout(() => {
-          const unanswered = this.view.callId === callId && this.view.phase === 'calling';
-          if (unanswered && !this.ringConfirmed) this.send('invite', {});
-        }, at),
-      );
-    }
-    const giveUp = (phase: CallPhase, notice: string | null) => () => {
-      if (this.view.callId !== callId || this.view.phase !== 'calling') return;
-      if (phase === 'unavailable' && this.ringConfirmed) return;
-      this.send('hangup');
-      this.reset(phase, notice);
-    };
-    this.timers.push(
-      setTimeout(giveUp('unavailable', null), RING_ACK_MS),
-      setTimeout(giveUp('ended', t('No answer')), NO_ANSWER_MS),
-    );
+    this.role = 'callee';
+    this.open('ringing', callId, conversationId, name);
+    this.send('ringing');
+    this.after(RING_MAX_MS, () => {
+      if (this.view.phase === 'ringing' && !this.view.connecting) this.reset('ended');
+    });
+    return true;
   }
 
   async acceptCall(): Promise<void> {
-    if (this.view.phase !== 'ringing' || this.role !== 'callee') return;
+    const { phase, callId, connecting } = this.view;
+    if (phase !== 'ringing' || this.role !== 'callee' || connecting) return;
+    this.clearTimers();
+    this.patch({ connecting: true });
     try {
       await this.ensureMedia();
     } catch {
-      this.send('reject');
+      if (this.view.callId !== callId) return;
+      this.send('reject', { device: this.device });
       this.reset('ended', t('Microphone unavailable'));
       return;
     }
-    this.patch({ connecting: true });
-    this.send('accept', {});
+    if (this.view.callId !== callId) return;
+    // Said again until the caller's offer arrives: an app opened by the call may not be in touch
+    // with them yet, or not even connected.
+    const say = (): void => {
+      if (!this.answering) this.send('accept', { device: this.device });
+    };
+    say();
+    this.timers.push(setInterval(say, INVITE_REPEAT_MS));
+    this.connectSoon();
+  }
+
+  /** Between Accept and sound: give up if the other side never comes. */
+  connectSoon(): void {
+    this.after(CONNECT_MS, () => {
+      if (this.view.phase === 'active') return;
+      this.send('hangup', { device: this.device });
+      this.reset('ended');
+    });
   }
 
   declineCall(): void {
-    if (this.view.phase !== 'ringing') return;
-    this.send('reject');
+    const { phase, callId } = this.view;
+    if (phase !== 'ringing' || !callId) return;
+    this.declined = [...this.declined.slice(-19), callId];
+    this.send('reject', { device: this.device });
     this.reset('idle');
   }
 
   hangUpCall(): void {
     if (!isLive(this.view.phase)) return;
     const wasActive = this.view.phase === 'active';
-    this.send('hangup');
+    this.send('hangup', { device: this.device });
     this.reset(wasActive ? 'ended' : 'idle');
   }
 

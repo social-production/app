@@ -21,6 +21,7 @@ import { guestRead, guestSeedOf } from './guest.ts';
 import { rememberAccount } from './earlySocket.ts';
 import { forgetSession, loadSession, type DeviceSession } from './keys.ts';
 import { describeGateway, homeGateway, inNativeApp } from './nodes.ts';
+import { leavePhonePush } from './phonePush.ts';
 import { turnPushOff } from './push.ts';
 import { shareServers } from './servers.ts';
 import { seedOf, spaceOf } from './spaces.ts';
@@ -153,6 +154,8 @@ export async function attach(
 export async function signOut(anyway = false): Promise<boolean> {
   const gateway = homeGateway();
   if (inNativeApp()) {
+    // Usually done before this (stores/leaving.svelte.ts); a removed device comes straight here.
+    await leavePhonePush();
     if (!(await signOutOnDevice(anyway))) return false;
   } else if (gateway) {
     // No pushes for this account in this browser once signed out (ADR 0108).

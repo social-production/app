@@ -17,6 +17,7 @@ pub mod migrate;
 pub mod net;
 pub mod phones;
 pub mod plans;
+pub mod relays;
 pub mod steps;
 pub mod takedowns;
 pub mod votes;

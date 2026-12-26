@@ -1,4 +1,11 @@
-import { accountUnsaved, inNativeApp, signOut, type Unsaved } from '#lib/holo/index.ts';
+import {
+  accountUnsaved,
+  inNativeApp,
+  leavePhonePush,
+  resumePhonePush,
+  signOut,
+  type Unsaved,
+} from '#lib/holo/index.ts';
 
 import { heldVotes } from './heldVotes.svelte.ts';
 
@@ -32,6 +39,8 @@ class Leaving {
     this.closing = closing;
     this.unsaved = NOT_KNOWN;
     this.step = 'saving';
+    // First, because it writes to the account, and that has to be saved too (ADR 0186).
+    await leavePhonePush();
     while (round === this.#round) {
       const unsaved = await accountUnsaved().catch(() => NOT_KNOWN);
       if (round !== this.#round) return;
@@ -49,6 +58,7 @@ class Leaving {
   }
 
   stay(): void {
+    resumePhonePush();
     this.#round++;
     this.step = 'here';
   }
