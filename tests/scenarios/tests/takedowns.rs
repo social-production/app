@@ -222,14 +222,14 @@ async fn a_former_moderator(net: &Net, item: &ActionHash) {
     let later = net.post(2, "another test item", None).await;
     net.settle().await;
 
-    // One no isn't enough: it takes the vote formula's number, never fewer than three.
-    net.board_vote(3, 0, "no").await;
-    net.settle().await;
-    let board: Board = net.directory(3, "get_board", ()).await.expect("the board");
-    assert!(board.rows.iter().any(|r| r.agent == net.agent(0)));
-    for i in [2, 4] {
+    // It takes the vote formula's number, never fewer than three: four of these five people.
+    for i in [3, 2, 4] {
         net.board_vote(i, 0, "no").await;
+        net.settle().await;
+        let board: Board = net.directory(3, "get_board", ()).await.expect("the board");
+        assert!(board.rows.iter().any(|r| r.agent == net.agent(0)));
     }
+    net.board_vote(1, 0, "no").await;
     net.settle().await;
     assert_eq!(
         net.state(4, item).await,
