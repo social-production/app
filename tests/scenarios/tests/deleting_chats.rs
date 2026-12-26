@@ -131,6 +131,7 @@ async fn clones(c: &SweetConductor) -> usize {
 }
 
 #[tokio::test(flavor = "multi_thread")]
+#[allow(clippy::too_many_lines)] // one story, told in order
 async fn a_deleted_chat_is_gone_here_and_kept_there() {
     // What someone offline missed comes to them by gossip, which gives no receipt; sending again does,
     // within some minutes by default.
@@ -162,7 +163,7 @@ async fn a_deleted_chat_is_gone_here_and_kept_there() {
     await_consistency([&cells[0].0, &cells[1].0])
         .await
         .expect("inboxes");
-    assert_eq!(inbox(&net[1], &cells[1].0).await, [seed.clone()]);
+    assert_eq!(inbox(&net[1], &cells[1].0).await, vec![seed.clone()]);
     all_sent(&net[1], at_ann).await;
 
     // What Sam's phone can't have yet is counted.
