@@ -14,9 +14,14 @@ use super::hosting::app_id;
 use super::Node;
 use crate::store::Store;
 
+/// Held while an account moves to a new network (`migrating.rs`) and while idle ones are put to
+/// sleep: a moving account has no open page either, and asleep it refuses its records.
+pub(super) static STAY_AWAKE: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 impl Node {
     /// Disable the apps of accounts nobody has had open for `minutes`; returns how many slept.
     pub async fn sleep_idle(&self, store: &Store, minutes: u32) -> anyhow::Result<usize> {
+        let _nobody_moves = STAY_AWAKE.lock().await;
         let now = unix_now();
         let mut slept = 0;
         for agent in store.idle_since(now - i64::from(minutes) * 60).await? {

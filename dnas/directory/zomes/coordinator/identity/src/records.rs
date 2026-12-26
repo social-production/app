@@ -15,7 +15,7 @@ pub fn action_targets(links: Vec<Link>) -> Vec<ActionHash> {
         .collect()
 }
 
-/// The newest version of an updatable record (by update timestamp), unless it was deleted.
+/// The newest version of an updatable record (by when each was first written), unless it was deleted.
 pub fn latest(original: ActionHash) -> ExternResult<Option<Record>> {
     let Some(Details::Record(details)) = get_details(original, GetOptions::default())? else {
         return Ok(None);
@@ -26,7 +26,7 @@ pub fn latest(original: ActionHash) -> ExternResult<Option<Record>> {
     let newest = details
         .updates
         .iter()
-        .max_by_key(|u| u.action().timestamp())
+        .max_by_key(|u| migrate_origin::action(u.action()).time)
         .map(|u| u.action_address().clone());
     match newest {
         Some(hash) => get(hash, GetOptions::default()),
@@ -57,7 +57,5 @@ pub fn own_latest(unit: identity_integrity::UnitEntryTypes) -> ExternResult<Opti
     let filter = ChainQueryFilter::new()
         .entry_type(EntryType::App(unit.try_into()?))
         .include_entries(true);
-    Ok(query(filter)?
-        .into_iter()
-        .max_by_key(|r| r.action().timestamp()))
+    Ok(query(filter)?.pop())
 }

@@ -3,8 +3,8 @@
 //! old and new cells.
 //!
 //! It walks outwards from one's own chain: every person a record names or points at, and
-//! everyone who linked from what it points at, has their chain read on the old network and
-//! written on the new one as carried copies. Records already moved (by their author or an
+//! everyone who linked from what it points at, has their chains read on the old network (a
+//! person's are their devices', ADR 0175) and written on the new one as carried copies. Records already moved (by their author or an
 //! earlier carrier) are skipped, so it is safe to repeat and cheap once everyone has moved.
 //! Records that point at something not yet carried wait for the next pass.
 //!
@@ -18,7 +18,8 @@ use std::collections::{BTreeSet, VecDeque};
 use holochain_types::prelude::*;
 use serde::Serialize;
 
-use crate::migrate::{import_export, Export};
+use crate::importing::{import_export, resolve, Export, Moving};
+use crate::migrate::learn;
 use crate::{Calls, CellReport};
 
 const PAGE: u32 = 100;
@@ -26,6 +27,8 @@ const PAGE: u32 = 100;
 const PEOPLE_MAX: usize = 5_000;
 /// Passes over the people with records still waiting on each other's.
 const PASSES: usize = 3;
+/// Looks, five seconds apart, for others' moves still arriving.
+const SETTLE_ROUNDS: usize = 24;
 const BASES_CHUNK: usize = 200;
 
 /// A network only its members hold, so each member's own device carries it: every chat (the
@@ -52,6 +55,7 @@ pub async fn carry_cell(
     to: &impl Calls,
     new: &CellId,
     start: &[AgentPubKey],
+    moving: &mut Moving,
 ) -> anyhow::Result<CellReport> {
     let mut seen: BTreeSet<AgentPubKey> = BTreeSet::new();
     let mut queue: VecDeque<AgentPubKey> = VecDeque::from([old.agent_pubkey().clone()]);
@@ -63,34 +67,30 @@ pub async fn carry_cell(
     }
     let mut chains: Vec<Export> = Vec::new();
     while let Some(author) = queue.pop_front() {
-        let Ok(chain) = chain_of(from, old, &author).await else {
-            continue;
+        let chain = chain_of(from, old, &author).await.ok();
+        let chain = chain.filter(|c| !c.records.is_empty());
+        let found = match &chain {
+            Some(chain) => around(from, old, chain).await,
+            None => devices_of(from, old, &author).await,
         };
-        let (people, bases) = named(&chain.records);
-        let mut found = people;
-        for chunk in bases.chunks(BASES_CHUNK) {
-            let more: Vec<AgentPubKey> = from
-                .call(old, "migrate", "link_authors", chunk.to_vec())
-                .await
-                .unwrap_or_default();
-            found.extend(more);
-        }
         for person in found {
             if seen.len() < PEOPLE_MAX && seen.insert(person.clone()) {
                 queue.push_back(person);
             }
         }
         if &author != old.agent_pubkey() {
-            chains.push(chain);
+            chains.extend(chain);
         }
     }
+    settled(to, new, &chains).await?;
     let mut report = CellReport::default();
     for pass in 0..PASSES {
         let mut still = Vec::new();
         for chain in chains {
-            let done = import_export(to, new, &chain).await?;
-            let retry = done.waiting > 0 && pass + 1 < PASSES;
-            add(&mut report, &done, pass == 0, !retry);
+            let done = import_export(to, new, &chain, moving).await?;
+            let retry = done.report.waiting > 0 && pass + 1 < PASSES;
+            add(&mut report, &done.report, pass == 0, !retry);
+            learn(moving, done);
             if retry {
                 still.push(chain);
             }
@@ -103,6 +103,23 @@ pub async fn carry_cell(
     Ok(report)
 }
 
+/// Wait until what others moved just now can be seen here, or it would be carried a second time. A
+/// seed carries everything public right after the accounts it hosts moved their own.
+async fn settled(to: &impl Calls, new: &CellId, chains: &[Export]) -> anyhow::Result<()> {
+    let records = chains.iter().flat_map(|c| &c.records);
+    let all: Vec<ActionHash> = records.map(|r| r.action_address().clone()).collect();
+    let mut before = None;
+    for _ in 0..SETTLE_ROUNDS {
+        let moved = resolve(to, new, all.clone()).await?.len();
+        if before == Some(moved) {
+            break;
+        }
+        before = Some(moved);
+        tokio::time::sleep(std::time::Duration::from_secs(5)).await;
+    }
+    Ok(())
+}
+
 /// Everyone with a profile in the old `directory`: where an archivist starts carrying.
 pub async fn everyone(from: &impl Calls, directory: &CellId) -> Vec<AgentPubKey> {
     from.call(directory, "identity", "list_people", ())
@@ -110,7 +127,35 @@ pub async fn everyone(from: &impl Calls, directory: &CellId) -> Vec<AgentPubKey>
         .unwrap_or_default()
 }
 
-async fn chain_of(from: &impl Calls, old: &CellId, author: &AgentPubKey) -> anyhow::Result<Export> {
+/// Everyone `chain`'s records name, and everyone who wrote around what they point at.
+async fn around(from: &impl Calls, old: &CellId, chain: &Export) -> Vec<AgentPubKey> {
+    let (mut found, bases) = named(&chain.records);
+    for chunk in bases.chunks(BASES_CHUNK) {
+        let more: Vec<AgentPubKey> = from
+            .call(old, "migrate", "link_authors", chunk.to_vec())
+            .await
+            .unwrap_or_default();
+        found.extend(more);
+    }
+    found
+}
+
+/// The devices a person writes with: their own key has no chain (ADR 0175).
+pub(crate) async fn devices_of(
+    from: &impl Calls,
+    old: &CellId,
+    person: &AgentPubKey,
+) -> Vec<AgentPubKey> {
+    from.call(old, "health", "devices_of", person.clone())
+        .await
+        .unwrap_or_default()
+}
+
+pub(crate) async fn chain_of(
+    from: &impl Calls,
+    old: &CellId,
+    author: &AgentPubKey,
+) -> anyhow::Result<Export> {
     let page = |from_seq| ChainPage {
         author: author.clone(),
         from: from_seq,
@@ -170,6 +215,7 @@ fn add(total: &mut CellReport, done: &CellReport, first: bool, last: bool) {
     total.moved += done.moved;
     total.dropped += done.dropped;
     total.refused += done.refused;
+    total.why = total.why.take().or_else(|| done.why.clone());
     if first {
         total.already += done.already;
     }

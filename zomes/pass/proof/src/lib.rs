@@ -7,8 +7,10 @@
 use hdi::prelude::*;
 use holochain_serialized_bytes::decode;
 
+mod carried;
 mod removal;
-pub use removal::{cut_off, removal_bytes, Cut, Removal, KEEP_MAX};
+pub use carried::{Carried, CarriedRecord, CARRIED_MAX};
+pub use removal::{cut_off, removal_bytes, Cut, Place, Removal, KEEP_MAX};
 
 /// Passes in a row: a device added by a device added by a device.
 pub const STEPS_MAX: usize = 8;
@@ -64,6 +66,18 @@ pub struct Joining {
     /// The person's letterbox, for the device to make known where it joins.
     #[serde(default)]
     pub letterbox: Option<Letterbox>,
+    /// The chat or private project this is for ([`own_network`]). The start of a device's chain
+    /// is signed with this in it, so after a reset nobody can pass off what someone wrote in one
+    /// chat as written in another (ADR 0188).
+    #[serde(default)]
+    pub network: Option<String>,
+}
+
+/// `seed` when it is a chat's or a private project's own: those begin with who made them. The
+/// networks everyone is in have none, and a chat keeps its seed through a network reset.
+#[must_use]
+pub fn own_network(seed: &str) -> Option<&str> {
+    seed.starts_with("uhCAk").then_some(seed)
 }
 
 /// The bytes a step signs. Raw, so an app can sign them without a conductor.
@@ -108,12 +122,22 @@ pub fn check(pass: &Pass, device: &AgentPubKey) -> ExternResult<Result<(), &'sta
     Ok(Ok(()))
 }
 
-/// The join check for a membrane proof; one without a pass is not this rule's business.
+/// The join check for a membrane proof, in the network with `seed`; one without a pass is not this
+/// rule's business.
 pub fn check_joining(
     device: &AgentPubKey,
     proof: Option<&MembraneProof>,
+    seed: &str,
 ) -> ExternResult<ValidateCallbackResult> {
-    let Some(pass) = joining(proof).and_then(|j| j.pass) else {
+    let Some(joining) = joining(proof) else {
+        return Ok(ValidateCallbackResult::Valid);
+    };
+    if joining.network.as_deref() != own_network(seed) {
+        return Ok(ValidateCallbackResult::Invalid(
+            "that pass was made out for another network".into(),
+        ));
+    }
+    let Some(pass) = joining.pass else {
         return Ok(ValidateCallbackResult::Valid);
     };
     Ok(match check(&pass, device)? {
@@ -126,15 +150,19 @@ pub fn check_joining(
 /// pass. Someone else's pass gives `None`: citing it changes nothing.
 #[must_use]
 pub fn person_in(action: &Action, author: &AgentPubKey) -> Option<AgentPubKey> {
-    let ActionData::AgentValidationPkg(start) = &action.data else {
-        return None;
-    };
     if action.author() != author {
         return None;
     }
-    joining(start.membrane_proof.as_ref())?
-        .pass
-        .map(|p| p.person)
+    joined(action)?.pass.map(|p| p.person)
+}
+
+/// The pass in the start of a device's chain, whoever's it is.
+#[must_use]
+pub fn joined(start: &Action) -> Option<Joining> {
+    match &start.data {
+        ActionData::AgentValidationPkg(start) => joining(start.membrane_proof.as_ref()),
+        _ => None,
+    }
 }
 
 /// The pass an entry cites in its `pass` field.

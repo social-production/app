@@ -1,7 +1,8 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import StandingDot from '#lib/components/assets/StandingDot.svelte';
-  import { supportShare } from '#lib/domain/holding.ts';
+  import { markSide, supportShare } from '#lib/domain/holding.ts';
   import { explain } from '#lib/services/errors.ts';
   import { markPushRelay, pushRelays, type PushRelay } from '#lib/services/pushRelays.ts';
 
@@ -71,22 +72,14 @@
             {/if}
           </div>
           {#if !relay.founding}
-            <div
-              class="hb-vote"
-              role="group"
-              aria-label={t('Your vote on {name}', { name: relay.name })}
-            >
-              {#each ['support', 'oppose'] as const as m (m)}
-                <button
-                  type="button"
-                  class:on={relay.myMark === m}
-                  aria-pressed={relay.myMark === m}
-                  disabled={busy === relay.id}
-                  onclick={() => void mark(relay, m)}
-                  >{m === 'support' ? t('Support') : t('Oppose')}</button
-                >
-              {/each}
-            </div>
+            <AnswerPair
+              no={t('Oppose')}
+              yes={t('Support')}
+              mine={markSide(relay.myMark)}
+              disabled={busy === relay.id}
+              label={t('Your vote on {name}', { name: relay.name })}
+              onAnswer={(yes) => void mark(relay, yes ? 'support' : 'oppose')}
+            />
           {/if}
         </li>
       {/each}

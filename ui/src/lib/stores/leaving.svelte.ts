@@ -1,5 +1,7 @@
 import { accountUnsaved, inNativeApp, signOut, type Unsaved } from '#lib/holo/index.ts';
 
+import { heldVotes } from './heldVotes.svelte.ts';
+
 /** Between two looks at whether other computers hold the account. */
 const LOOK_AGAIN_MS = 3_000;
 
@@ -22,6 +24,9 @@ class Leaving {
   #round = 0;
 
   async leave(closing = false): Promise<void> {
+    // A vote just cast goes out first (ADR 0190). If it can't, stay: its bar says so and offers to
+    // try again; asking to leave once more leaves. A closed account can't vote any more.
+    if (!(await heldVotes.flush()) && !closing) return;
     if (!inNativeApp()) return void (await signOut());
     const round = ++this.#round;
     this.closing = closing;

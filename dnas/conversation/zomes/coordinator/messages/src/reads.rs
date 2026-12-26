@@ -159,14 +159,17 @@ fn stretch(
         .filter(|r| !deleted.contains(r.action_address()))
         .map(|r| (r.action_address().clone(), r))
         .collect();
-    let links = migrate_origin::get_links(
+    let links = migrate_origin::get_links_except(
         LinkQuery::try_new(anchor()?, LinkTypes::Messages)?,
         GetStrategy::default(),
+        |target| {
+            let message = target.clone().into_action_hash();
+            message.is_some_and(|h| deleted.contains(&h) || own.contains_key(&h))
+        },
     )?;
     let links: Vec<Place> = links
         .into_iter()
         .filter_map(|l| Some((l.timestamp.as_micros(), l.target.into_action_hash()?)))
-        .filter(|(_, h)| !deleted.contains(h) && !own.contains_key(h))
         .collect::<BTreeSet<_>>()
         .into_iter()
         .collect();

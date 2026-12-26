@@ -24,7 +24,8 @@ declare -A minutes=(
   [groups]=18 [software]=18 [values]=18 [convert]=17 [follows]=17 [reverts]=17 [proposals]=16
   [links]=15 [messages]=14 [bot_reviews]=13 [places]=13 [group_managers]=12 [index_relay]=12
   [notices]=10 [attachments]=7 [seedless]=7 [calls]=6 [collective_requests]=6 [feedback]=6 [restore]=6
-  [devices]=15 [chat_devices]=15 [device_adding]=6
+  [devices]=15 [chat_devices]=15 [device_adding]=6 [migrate_devices]=8
+  [changed_votes]=15 [forged_votes]=15 [late_votes]=7 [voting_devices]=10 [vote_speed]=0
   [feedback_comments]=6 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15
@@ -52,6 +53,11 @@ done <<<"$order"
 if ((${#tests[@]} == 0)); then
   echo "no scenario files in shard $shard of $shards"
   exit 0
+fi
+# A whole neighbourhood through two network resets on a real seed node (ADR 0188), ~15 minutes: with
+# the scenarios, as the fast check runs on every PR.
+if ((shard == shards - 1)); then
+  cargo test -p gateway --lib moving_tests -- --ignored --skip how_long --test-threads=1
 fi
 echo "scenarios (~${load[shard]} min on CI): ${tests[*]}"
 # One at a time: on small CI runners, parallel conductors starve each other until signed zome

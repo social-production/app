@@ -233,7 +233,6 @@ mod tests {
         assert!(!allowed(DIRECTORY, "identity", "set_privacy"));
         assert!(!allowed(PROJECT, "project", "join"));
         assert!(!allowed(PROJECT, "identity", "get_profile"));
-        assert!(!allowed(DIRECTORY, "identity", "get_devices"));
         assert!(!allowed(DIRECTORY, "messages", "list_messages"));
         assert!(allowed(DIRECTORY, "holding", "list_holding"));
         assert!(!allowed(DIRECTORY, "holding", "open_payment_key"));

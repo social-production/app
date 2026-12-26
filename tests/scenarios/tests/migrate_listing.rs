@@ -152,7 +152,6 @@ async fn list(net: &Net, ann: &AgentPubKey, old_space: &ActionHash) {
 async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
     // Ann's directory moves first: its listing waits for the project's charter.
     let (old_dir, new_dir) = (&net.cells[0].0, &new[0].0);
-    let dir_dnas = (old_dir.dna_hash().clone(), new_dir.dna_hash().clone());
     let dir = export(&net.conductors, 0, old_dir).await;
     let first = Box::pin(import(
         &net.conductors,
@@ -160,7 +159,6 @@ async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
         new_dir,
         &dir,
         dir.records.clone(),
-        &dir_dnas,
     ))
     .await;
     assert!(
@@ -169,7 +167,6 @@ async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
     );
     // Then the project; then the listing again, which now finds the charter's new hash.
     let (old_proj, new_proj) = (&net.cells[0].1, &new[0].1);
-    let proj_dnas = (old_proj.dna_hash().clone(), new_proj.dna_hash().clone());
     let proj = export(&net.conductors, 0, old_proj).await;
     let _ = Box::pin(import(
         &net.conductors,
@@ -177,7 +174,6 @@ async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
         new_proj,
         &proj,
         proj.records.clone(),
-        &proj_dnas,
     ))
     .await;
     let projects: Vec<SweetCell> = new.iter().map(|c| c.1.clone()).collect();
@@ -188,7 +184,7 @@ async fn move_ann(net: &Net, new: &[(SweetCell, SweetCell)]) {
         .filter(|r| first.waiting.contains(r.action_address()))
         .cloned()
         .collect();
-    let second = Box::pin(import(&net.conductors, 0, new_dir, &dir, again, &dir_dnas)).await;
+    let second = Box::pin(import(&net.conductors, 0, new_dir, &dir, again)).await;
     assert!(
         second.waiting.is_empty(),
         "still waiting: {:?}",
@@ -216,10 +212,9 @@ async fn a_public_chat_keeps_everyones_messages() {
     let mut waiting: Vec<Option<Vec<Record>>> = vec![None, None];
     for i in [1, 0, 1] {
         let (old, to) = (&net.cells[i].1, &new[i].1);
-        let dnas = (old.dna_hash().clone(), to.dna_hash().clone());
         let all = export(&net.conductors, i, old).await;
         let records = waiting[i].take().unwrap_or_else(|| all.records.clone());
-        let report = Box::pin(import(&net.conductors, i, to, &all, records, &dnas)).await;
+        let report = Box::pin(import(&net.conductors, i, to, &all, records)).await;
         let rest = all
             .records
             .iter()

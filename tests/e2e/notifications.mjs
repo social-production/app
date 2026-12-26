@@ -1,6 +1,6 @@
 // M4d notifications end to end at phone width (ADR 0046), against a local seed node started by
 // scripts/dev-seed.sh (the dev founders, so a phase vote can pass). Ann starts a project, Bob
-// joins and writes in its chat: Ann gets "Replied to your project". Ann replies: Bob gets
+// joins and writes in its chat: Ann gets "Replied to your proposal". Ann replies: Bob gets
 // "Replied to your comment". Ann proposes a phase move: Bob's card opens the Vote sheet, he votes
 // it through and gets "Project phase change executed". The bell's count follows the reads.
 //   node tests/e2e/notifications.mjs http://localhost:4174 [screens dir]

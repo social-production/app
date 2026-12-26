@@ -13,6 +13,7 @@ mod entries;
 mod files;
 mod group;
 mod inbox;
+mod moved;
 mod own;
 mod people;
 mod pins;

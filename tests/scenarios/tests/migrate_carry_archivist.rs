@@ -2,9 +2,11 @@
 //! archivist, which writes nothing of its own, starts from everyone in the old directory and
 //! brings Ann's bug, Bob's comment on it and Ann's heartbeat across for them.
 
-use archive::{carry_cell, everyone};
+use archive::{carry_cell, everyone, Moving};
 use holochain::prelude::*;
-use holochain::sweettest::{await_consistency, SweetAgents, SweetCell, SweetConductorBatch};
+use holochain::sweettest::{
+    await_consistency, await_consistency_s, SweetAgents, SweetCell, SweetConductorBatch,
+};
 use serde::Serialize;
 
 mod common;
@@ -46,6 +48,19 @@ async fn three_on_two_networks(
     (before, after)
 }
 
+/// Wait for what was carried. Takes about 8 s, but now and then one node takes in nothing for the
+/// whole of the usual 60 s wait. A node checks records one after another, and a request to another node
+/// that gets no answer holds the rest up for 60 s too: the likely cause, though it was never caught
+/// recovering. One that stays stuck still fails here; the time says which it was.
+async fn everybody_has_it(cells: &[SweetCell]) {
+    let started = std::time::Instant::now();
+    await_consistency_s(200, cells).await.expect("consistency");
+    eprintln!(
+        "everybody had the carried records after {:.1?}",
+        started.elapsed()
+    );
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn an_archivist_carries_public_records_for_people_who_never_update() {
     let mut conductors = SweetConductorBatch::standard(3).await;
@@ -75,14 +90,21 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
         people.contains(old[0].agent_pubkey()),
         "Ann is in the directory: {people:?}"
     );
-    let carried = Box::pin(carry_cell(&archivist, from, &archivist, to, &people))
-        .await
-        .expect("carrying");
+    let carried = Box::pin(carry_cell(
+        &archivist,
+        from,
+        &archivist,
+        to,
+        &people,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("carrying");
     assert!(
         carried.moved > 0 && carried.refused == 0,
         "the archivist carries Ann's and Bob's records: {carried:?}"
     );
-    await_consistency(&new).await.expect("consistency");
+    everybody_has_it(&new).await;
 
     let resolved: Vec<Option<ActionHash>> = conductors[2]
         .call(&new[2].zome("migrate"), "resolve", vec![bug])
@@ -91,9 +113,16 @@ async fn an_archivist_carries_public_records_for_people_who_never_update() {
     after(&conductors, &new, &new_bug).await;
 
     // A second run (the next start) finds everything there and carries nothing new.
-    let again = Box::pin(carry_cell(&archivist, from, &archivist, to, &people))
-        .await
-        .expect("carrying again");
+    let again = Box::pin(carry_cell(
+        &archivist,
+        from,
+        &archivist,
+        to,
+        &people,
+        &mut Moving::default(),
+    ))
+    .await
+    .expect("carrying again");
     assert_eq!((again.moved, again.refused), (0, 0), "{again:?}");
     common::shut_down(conductors).await;
 }

@@ -13,6 +13,7 @@ pub mod rubric;
 pub mod standing;
 pub mod tally;
 pub mod values;
+pub mod votes;
 
 pub use quorum::required_votes;
 pub use standing::StandingLevel;

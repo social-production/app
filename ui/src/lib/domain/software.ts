@@ -112,11 +112,15 @@ export function inProgress(pr: SoftwarePullRequest): boolean {
   return pr.stage === 'approval' || pr.stage === 'awaiting-merge' || pr.stage === 'confirmation';
 }
 
-/** The vote a member may cast now: web's `viewerCanVote && canStillPass && !passes`. */
-export function canVote(pr: SoftwarePullRequest): boolean {
+/** Undecided: a vote can be cast, or changed (ADR 0191). */
+export function voteOpen(pr: SoftwarePullRequest): boolean {
   const open = pr.stage === 'approval' || pr.stage === 'confirmation';
-  return open && pr.tally.status === 'Open' && !pr.tally.settled && pr.tally.myVote === null;
+  return open && pr.tally.status === 'Open' && !pr.tally.settled;
 }
+
+/** The vote a member is asked for now: web's `viewerCanVote && canStillPass && !passes`. */
+export const canVote = (pr: SoftwarePullRequest): boolean =>
+  voteOpen(pr) && pr.tally.myVote === null;
 
 /** web's stage dots: how many of the three stages are reached. */
 export function stageFilled(stage: SoftwareStage): number {
