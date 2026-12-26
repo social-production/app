@@ -133,8 +133,8 @@ async fn clones(c: &SweetConductor) -> usize {
 #[tokio::test(flavor = "multi_thread")]
 #[allow(clippy::too_many_lines)] // one story, told in order
 async fn a_deleted_chat_is_gone_here_and_kept_there() {
-    // What someone offline missed comes to them by gossip, which gives no receipt; sending again does,
-    // within some minutes by default.
+    // What someone offline missed comes to them by gossip or by sending again, within some minutes by
+    // default; either way they confirm it (vendor/README.md).
     let config = SweetConductorConfig::rendezvous(true).tune_conductor(|c| {
         c.min_publish_interval = Some(Duration::from_secs(5));
         c.publish_trigger_interval = Some(Duration::from_secs(5));

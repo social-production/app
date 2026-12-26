@@ -137,6 +137,11 @@ impl OpStore for HolochainOpStore {
         Box::pin(async move {
             let mut dht_ops = Vec::with_capacity(op_list.len());
             let mut ids = Vec::with_capacity(op_list.len());
+            // Social Production patch (ADR 0197): in a private chat the author hears that an op
+            // arrived however it came. One that came by gossip, after this node was off, is never
+            // fetched again when its author publishes it, so there would be no receipt at all.
+            let kept = self.kept.as_ref().map(|kept| kept.of(&self.dna_hash));
+            let private = kept == Some(crate::actor::Keep::Private);
             for op_bytes in op_list {
                 let op = decode::<_, DhtOp>(&op_bytes.op_data)
                     .map_err(|e| K2Error::other_src("Could not decode op", e))?;
@@ -147,13 +152,12 @@ impl OpStore for HolochainOpStore {
                     crate::publish_metadata::get_require_validation_receipt_from_metadata(
                         &op_bytes.metadata,
                     );
-                dht_ops.push((op, require_validation_receipt));
+                dht_ops.push((op, require_validation_receipt || private));
             }
 
             // Social Production patch (ADR 0183): a phone that stopped helping stores nothing more
             // for others, though what it asked for just before may still arrive. The ids go back, so
             // it isn't asked for again.
-            let kept = self.kept.as_ref().map(|kept| kept.of(&self.dna_hash));
             if kept == Some(crate::actor::Keep::OwnThings) {
                 return Ok(ids);
             }
