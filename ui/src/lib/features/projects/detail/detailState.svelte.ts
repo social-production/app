@@ -8,12 +8,13 @@ import {
 } from '#lib/domain/governance.ts';
 import type { Person } from '#lib/domain/people.ts';
 import type { Plan, PlanBoard, PlanRating } from '#lib/domain/plans.ts';
+import { proposalsAnswered } from '#lib/domain/heldAnswers.ts';
 import { stageName } from '#lib/domain/phaseCopy.ts';
 import { charterEdit, type CharterDraft, type Project, type Stance } from '#lib/domain/projects.ts';
 import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
 import { explain } from '#lib/services/errors.ts';
-import { castVote, challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
+import { challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
 import { namesAsTheyCome, soFar, whoTheyAre } from '#lib/services/names.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
 import { ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
@@ -21,6 +22,7 @@ import { joinProject, setSignal } from '#lib/services/projects.ts';
 import { addValue, rateValue } from '#lib/services/values.ts';
 import { pageFirst } from '#lib/services/priority.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
+import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 import { readDetail, whoIsOn } from './detailReads.ts';
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
@@ -67,16 +69,13 @@ export class DetailState {
   /** Join at once; leaving always waits for the confirm dialog (owner, 2026-11-18: one tap
    * on the ⋯ menu's Leave took a member out of a project). */
   requestToggleJoin(): void {
-    if (this.project?.amMember) {
-      this.confirmingLeave = true;
-      return;
-    }
-    void this.toggleJoin();
+    if (this.project?.amMember) this.confirmingLeave = true;
+    else void this.toggleJoin();
   }
 
   /** Open proposals, the viewer's unvoted ones first. */
   get openProposals(): Proposal[] {
-    return this.proposals
+    return proposalsAnswered(this.proposals, heldVotes.answers)
       .filter((p) => p.status === 'Open')
       .sort((a, b) => Number(!!a.myVote) - Number(!!b.myVote));
   }
@@ -197,10 +196,10 @@ export class DetailState {
     if (this.project) [this.project, this.#held] = withSignal(this.project, next);
   }
 
-  async vote(proposal: Proposal, choice: VoteChoice): Promise<void> {
-    await castVote(this.id, proposal.id, choice);
-    await this.load();
-    tellDecisions(this, [proposal.id], false);
+  /** A vote waits for Undo before it goes (ADR 0190). */
+  vote({ id: proposal }: Proposal, choice: VoteChoice): void {
+    const after = () => this.load().then(() => tellDecisions(this, [proposal], false));
+    heldVotes.hold({ project: this.id, proposal, choice, after });
   }
 
   /** web's ProposeEditSheet: only fields that change are proposed. Returns true when filed. */
@@ -256,9 +255,9 @@ export class DetailState {
     return this.inTurn(() => rate(this.id, plan, criterion, rating));
   }
 
-  votePlan(plan: string, choice: VoteChoice): Promise<void> {
-    const voted = this.inTurn(() => castVote(this.id, plan, choice));
-    return voted.then(() => tellDecisions(this, [], true));
+  votePlan(proposal: string, choice: VoteChoice): void {
+    const after = () => this.load().then(() => tellDecisions(this, [], true));
+    heldVotes.hold({ project: this.id, proposal, choice, ready: () => this.writes, after });
   }
 
   // Quick taps (three ratings, then Yes) must not write to the chain at the same time: the

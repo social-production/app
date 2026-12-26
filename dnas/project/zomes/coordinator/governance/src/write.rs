@@ -24,7 +24,7 @@ pub fn guest(message: impl Into<String>) -> WasmError {
 /// Help requests, threads and posts have no lifecycle, plans or links (ADR 0067, 0070).
 fn takes_proposals() -> ExternResult<()> {
     match calls::base_charter()?.map(|c| c.mode) {
-        Some(m) if m == sp_help::MODE => Err(guest("Help requests don't take proposals.")),
+        Some(m) if m == sp_help::MODE => Err(guest("Requests don't take proposals.")),
         Some(m) if sp_discussion::is_discussion(&m) => {
             Err(guest("Threads and posts don't take proposals."))
         }

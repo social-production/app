@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import { ruleLabel, shareWhen, type ShareRule } from '#lib/domain/distribution.ts';
   import {
     amountLabel,
@@ -173,15 +174,13 @@
           {t('Is it still good? A member checks it.')}
         </p>
         <div class="stock-flag-actions">
-          <button type="button" disabled={stock.busy} onclick={() => stock.checkUseBy(s.id, false)}
-            >{t('Still good')}</button
-          >
-          <button
-            class="danger"
-            type="button"
+          <AnswerPair
+            no={t('Mark as gone off')}
+            yes={t('Still good')}
             disabled={stock.busy}
-            onclick={() => stock.checkUseBy(s.id, true)}>{t('Mark as gone off')}</button
-          >
+            label={t('Is it still good? A member checks it.')}
+            onAnswer={(good) => void stock.checkUseBy(s.id, !good)}
+          />
         </div>
       </div>
     {/each}
@@ -204,7 +203,7 @@
   item={open && !(open.view && open.status === 'in-stock') ? open : null}
   busy={stock.busy}
   {names}
-  onVote={(c) => open && void stock.vote(open.arrival?.id ?? open.id, c)}
+  onVote={(c) => open && stock.vote(open.arrival?.id ?? open.id, c)}
   onDropOff={() => ((stock.openId = null), onDropOff())}
   onClose={() => (stock.openId = null)}
 />

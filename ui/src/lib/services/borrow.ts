@@ -1,3 +1,4 @@
+import type { AssetItem } from '#lib/domain/assets.ts';
 import { isPrivateSeed, type Project } from '#lib/domain/projects.ts';
 import { callCell, stringToHash, type ActionHash } from '#lib/holo/index.ts';
 
@@ -14,6 +15,16 @@ export interface Borrower {
   /** A private event: the lenders see only "A private event" and your name. */
   hidden: boolean;
 }
+
+/** What opens the borrowing form (`sp:borrow`, heard by BorrowHost): an item, or a project that
+ * looks for one. `onFund`: the project goes on to raise money for the delivery. */
+export type BorrowAsk =
+  | { thing: AssetItem; manager: string }
+  | { space: Borrower; onFund: (what: string, keeper: string) => void };
+
+/** Open the borrowing form over this page. */
+export const openBorrow = (ask: BorrowAsk): void =>
+  void window.dispatchEvent(new CustomEvent('sp:borrow', { detail: ask }));
 
 const BORROWS = ['proposal', 'productive', 'collective-service', 'personal-service', 'event'];
 

@@ -7,7 +7,7 @@
   import '#lib/components/styles/ux/safety.css';
 
   /** Before joining an activity with safety steps (approved drawing, 23 Dec 2026; ADR 0170):
-   * what you need and one tick. The app can't check a licence, so the organiser still should. */
+   * what you need and one tick. The app can't check a licence, so the organizer still should. */
   interface Props {
     safety: Safety;
     onJoin: () => void;
@@ -33,7 +33,7 @@
   </ul>
   <label>
     <input type="checkbox" bind:checked={ticked} />
-    <span>{t('I have these, and I’ll follow the organiser’s safety instructions.')}</span>
+    <span>{t('I have these, and I’ll follow the organizer’s safety instructions.')}</span>
   </label>
   <p>{t('Missing something? Ask in the chat before you come.')}</p>
   {#snippet footer()}

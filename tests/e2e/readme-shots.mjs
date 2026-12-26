@@ -56,7 +56,7 @@ const takePart = (page) =>
     .getByRole("tab", { name: /^(Take part|Participation)$/ })
     .click({ timeout: 120_000 });
 const next = (wizard) =>
-  wizard.getByRole("button", { name: "Continue" }).click();
+  wizard.getByRole("button", { name: "Next", exact: true }).click();
 
 /** A step's picture: settle, then hide the boot shell and any toast. */
 async function shot(page, name) {

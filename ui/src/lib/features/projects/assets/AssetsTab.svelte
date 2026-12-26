@@ -6,28 +6,29 @@
   import RequestRows from '#lib/components/assets/RequestRows.svelte';
   import ThingFilters from '#lib/components/assets/ThingFilters.svelte';
   import ThingRows from '#lib/components/assets/ThingRows.svelte';
-  import ThingSheet from '#lib/components/assets/ThingSheet.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { EMPTY_FILTER, matches, type AssetFilter } from '#lib/domain/assetTable.ts';
   import {
+    byNeed,
     LIVE_STAGES,
     type AssetItem,
     type AssetRequestItem,
     type FundItem,
-    type Getting,
   } from '#lib/domain/assets.ts';
   import { isPrivateSeed, type Charter, type Project } from '#lib/domain/projects.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
   import { myPurchasing } from '#lib/services/assetWrites.ts';
+  import { openBorrow } from '#lib/services/borrow.ts';
   import { nextFor } from '#lib/domain/handOver.ts';
   import { explain } from '#lib/services/errors.ts';
   import { myAgent } from '#lib/services/people.ts';
+  import { scopeImageUrl } from '#lib/services/scopeImages.ts';
   import { syncStripe } from '#lib/services/stripeSync.ts';
 
+  import CommonsItem from './CommonsItem.svelte';
   import HandOverSheet from './HandOverSheet.svelte';
   import RecordGiftSheet from './RecordGiftSheet.svelte';
   import RecordPaymentSheet from './RecordPaymentSheet.svelte';
-  import RequestAssetSheet from './RequestAssetSheet.svelte';
   import FundDonate from './FundDonate.svelte';
   import StartFundSheet from './StartFundSheet.svelte';
   import { loadAssets } from './assetsLoad.ts';
@@ -55,7 +56,7 @@
   let filter = $state<AssetFilter>({ ...EMPTY_FILTER });
   /** The item whose details are open. */
   let opened = $state<string | null>(null);
-  let sheet = $state<'request' | 'fund' | 'gift' | null>(null);
+  let sheet = $state<'fund' | 'gift' | null>(null);
   let paying = $state<FundItem | null>(null);
   let donating = $state<FundItem | null>(null);
   let askedDonate = false;
@@ -102,23 +103,12 @@
     );
   });
 
-  const names = $derived(new Map(assets.map((a) => [a.id, a.name])));
-  const kinds = $derived(new Map(assets.map((a) => [a.id, a.category])));
+  const things = $derived(new Map(assets.map((a) => [a.id, a])));
   const thing = $derived(assets.find((a) => a.id === opened));
   const organizersOnly = $derived(
     !manager && project.governance === 'organizer_controlled' && !project.amOrganizer,
   );
-  const now = Date.now();
-  const passed = $derived(requests.filter((r) => r.status === 'passed'));
-  // What waits on someone comes first: what is overdue, then what waits for a vote.
-  const overdue = $derived(passed.filter((r) => !r.useUp && r.state === 'overdue'));
-  const urgent = $derived([...overdue, ...requests.filter((r) => r.status === 'open')]);
-  const withUs = $derived(
-    passed.filter((r) => r.won && (r.useUp || (r.until ?? 0) > now) && !overdue.includes(r)),
-  );
-  const lent = $derived(
-    passed.filter((r) => !r.useUp && ['booked', 'out'].includes(r.state ?? '')),
-  );
+  const { urgent, withUs, lent } = $derived(byNeed(requests, Date.now()));
   const live = $derived(funds.filter((f) => LIVE_STAGES.includes(f.stage) || f.owed.length > 0));
   const shown = $derived(assets.filter((a) => matches(a, filter)));
   // Asked for from an item here (BorrowHost): show it among what waits for a vote.
@@ -131,16 +121,26 @@
   let me = $state('');
   $effect(() => void myAgent().then((a) => (me = a), console.warn));
   const isMine = (r: AssetRequestItem): boolean => r.forUser && r.custodian === me;
+  /** Whose hand-overs you may sign; anyone else opens one to read it. */
+  const signs = (r: AssetRequestItem): boolean => project.amMember || isMine(r);
   const close = () => (sheet = null);
   const done = () => ((sheet = null), (paying = null), (loan = null), reload++);
   let fundFor = $state<{ title: string; keeper?: string; useUp?: boolean }>({ title: '' });
-  /** A request that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
-  const requested = (getting: Getting, what: string, keeper: string) =>
-    getting === 'Fund'
-      ? ((fundFor = { title: t('Delivery of {what}', { what }), keeper, useUp: true }),
-        (sheet = 'fund'),
-        reload++)
-      : done();
+  /** A loan that funds its own delivery goes straight on to Start a fund (LAUNCH A3). */
+  const borrow = () =>
+    openBorrow({
+      space: {
+        id: project.id,
+        seed: project.networkSeed,
+        title: charter.title,
+        organizers: project.governance === 'organizer_controlled',
+        hidden: isPrivateSeed(project.id),
+      },
+      onFund: (what, keeper) => {
+        fundFor = { title: t('Delivery of {what}', { what }), keeper, useUp: true };
+        sheet = 'fund';
+      },
+    });
   const voteHref = (id: string) =>
     `${resolve('/projects/[id]', { id: project.id })}?open=vote&voteTarget=${id}`;
 </script>
@@ -151,11 +151,11 @@
 {#snippet loans(list: AssetRequestItem[])}
   <RequestRows
     requests={list}
-    {names}
-    {kinds}
+    {things}
+    photoUrl={scopeImageUrl}
     {voteHref}
     onLoan={(r) => (loan = r)}
-    canLoan={(r) => project.amMember || isMine(r)}
+    canLoan={signs}
   />
 {/snippet}
 
@@ -175,7 +175,7 @@
         <button
           class="assets-cta"
           type="button"
-          onclick={() => (sheet = manager ? 'gift' : 'request')}
+          onclick={() => (manager ? (sheet = 'gift') : borrow())}
           >{manager ? t('Record a gift') : t('Borrow')}</button
         >
         <button class="assets-cta alt" type="button" onclick={() => (sheet = 'fund')}
@@ -200,7 +200,7 @@
         <ThingFilters things={assets} {filter} onFilter={(f) => (filter = f)} />
       {/if}
       {#if shown.length}
-        <ThingRows things={shown} onOpen={(id) => (opened = id)} />
+        <ThingRows things={shown} photoUrl={scopeImageUrl} onOpen={(id) => (opened = id)} />
       {:else}
         <p class="assets-soft">
           {assets.length
@@ -239,25 +239,15 @@
           ? t(
               'A gift: a member receives it, adds a photo, and members vote that it’s here. Running costs (rent, insurance, repairs) are funds raised against a quote.',
             )
-          : t('Look for what the network already has first. Requests open in Take part.')}<br
-        />{/if}
+          : t(
+              'Look for what the network already has first. What you ask to borrow is voted on in Take part.',
+            )}<br />{/if}
       <a class="assets-link" href={resolve('/assets')}>{t('See everything the network holds')} ›</a>
     </p>
   {/if}
 </section>
 
-{#if !manager}
-  <RequestAssetSheet
-    open={sheet === 'request'}
-    space={project.id}
-    spaceSeed={project.networkSeed}
-    approvers={project.governance === 'organizer_controlled' ? 'organizers' : 'members'}
-    hidden={isPrivateSeed(project.id)}
-    spaceTitle={charter.title}
-    onClose={close}
-    onDone={requested}
-  />
-{:else}
+{#if manager}
   <RecordGiftSheet open={sheet === 'gift'} space={project.id} onClose={close} onDone={done} />
 {/if}
 <StartFundSheet
@@ -283,14 +273,23 @@
 />
 <HandOverSheet
   request={loan}
-  name={loan ? (names.get(loan.asset) ?? (loan.assetName || t('a commons item'))) : ''}
+  name={loan ? (things.get(loan.asset)?.name ?? (loan.assetName || t('a commons item'))) : ''}
   space={project.id}
-  side={loan && isMine(loan) && (!project.amMember || nextFor(loan, 'borrower'))
-    ? 'me'
-    : manager
-      ? 'manager'
-      : 'borrower'}
+  side={loan && !signs(loan)
+    ? 'none'
+    : loan && isMine(loan) && (!project.amMember || nextFor(loan, 'borrower'))
+      ? 'me'
+      : manager
+        ? 'manager'
+        : 'borrower'}
   onClose={() => (loan = null)}
   onDone={done}
 />
-{#if thing}<ThingSheet {thing} manager={project.id} onClose={() => (opened = null)} />{/if}
+{#if thing}
+  <CommonsItem
+    {thing}
+    project={project.id}
+    projectTitle={charter.title}
+    onClose={() => (opened = null)}
+  />
+{/if}

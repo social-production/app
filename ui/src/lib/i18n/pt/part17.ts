@@ -73,8 +73,6 @@ export const part17: Record<string, Entry> = {
     'Quem organiza pega emprestado dos bens comuns para este evento.',
   Borrow: 'Pegar emprestado',
   'Start a fund': 'Abrir um fundo',
-  'Look for what the network already has first. Requests open in Take part.':
-    'Procure primeiro o que a rede já tem. Os pedidos abrem em Participar.',
   'With us · {n}': 'Conosco · {n}',
   'Nothing borrowed yet.': 'Nada emprestado ainda.',
   'Requests · {n}': 'Pedidos · {n}',
@@ -139,15 +137,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': 'A data de devolução precisa ser depois do início.',
   'Tick the borrowing waiver to send it.': 'Marque o termo de responsabilidade para enviar.',
   'an asset': 'um item',
-  'Request {n} items': 'Pedir {n} itens',
-  'Request it': 'Pedir',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     'Para {title}. Como você organiza, você aprova aqui; o grupo que guarda o item vota.',
   'For {title}. Your members and the group that keeps it both vote.':
     'Para {title}. Os seus membros e o grupo que guarda o item votam.',
   'You’ll be the custodian.': 'Você ficará responsável pela guarda.',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    'Seu nome vai no pedido e você responde pelo item até a devolução. O grupo que empresta vê só “Um evento privado”.',
   'No commons management project is open yet: an approved holding body opens one.':
     'Ainda não há projeto de gestão dos bens comuns aberto: uma entidade titular aprovada abre um.',
   'How to find it': 'Como encontrar',

@@ -111,6 +111,7 @@
     try {
       await joinProject(scope.id, true);
       showMyScopes(await loadMyScopes().catch(() => []));
+      window.dispatchEvent(new CustomEvent('sp:joined'));
     } catch (e) {
       joinError = explain(e);
     } finally {
@@ -203,13 +204,26 @@
       {/each}
     {/if}
     {#if needle}
-      <a class="discover-start" href={resolve('/create/channel')} onclick={choose}>
-        <span class="scope-icon">+</span>
-        <span class="scope-copy">
-          <strong>{t('Start "{name}" yourself', { name: query.trim() })}</strong>
-          <span class="scope-meta">{t('Create a channel or a community')}</span>
-        </span>
-      </a>
+      {@const name = query.trim()}
+      {@const named = `?name=${encodeURIComponent(name)}`}
+      {#if activeFilter !== 'community'}
+        <a class="discover-start" href={`${resolve('/create/channel')}${named}`} onclick={choose}>
+          <span class="scope-icon">+</span>
+          <span class="scope-copy">
+            <strong>{t('Create the channel “{name}”', { name })}</strong>
+            <span class="scope-meta">{t('A topic people follow and post in')}</span>
+          </span>
+        </a>
+      {/if}
+      {#if activeFilter !== 'channel'}
+        <a class="discover-start" href={`${resolve('/create/community')}${named}`} onclick={choose}>
+          <span class="scope-icon">+</span>
+          <span class="scope-copy">
+            <strong>{t('Create the community “{name}”', { name })}</strong>
+            <span class="scope-meta">{t('People who belong together')}</span>
+          </span>
+        </a>
+      {/if}
     {/if}
     {#if joinError}<p class="empty-row" role="alert">{joinError}</p>{/if}
   </div>

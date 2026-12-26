@@ -28,7 +28,7 @@
 {#if assets === null}
   <p class="as-sheet-note">{t('Loading its commons…')}</p>
 {:else if assets.length === 0}
-  <p class="as-sheet-note">{t('Nothing here can be requested yet.')}</p>
+  <p class="as-sheet-note">{t('Nothing here can be borrowed yet.')}</p>
 {:else}
   <ul class="as-pick">
     {#each shown as a (a.id)}

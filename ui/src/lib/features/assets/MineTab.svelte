@@ -97,7 +97,7 @@
         {@render head(t('Needs attention'), overdue.length)}
         {@render rows(overdue, true)}
         <p class="assets-soft small">
-          {t('Your next requests show this as a flag; nothing is blocked.')}
+          {t('When you ask to borrow again, the others see this as a flag; nothing is blocked.')}
         </p>
       {/if}
 

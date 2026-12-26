@@ -212,10 +212,7 @@ export const gatewayApi = {
     route: 'map-markers' | 'region' | 'links',
     query: Record<string, string>,
   ) => get<T>(g, `/index/${route}`, query),
-  /** Place search, reverse lookup and the IP hint (ADR 0079). */
-  locations: <T>(
-    g: string,
-    route: 'search' | 'reverse' | 'ip-hint',
-    query: Record<string, string>,
-  ) => get<T>(g, `/locations/${route}`, query),
+  /** Place search and reverse lookup (ADR 0079). */
+  locations: <T>(g: string, route: 'search' | 'reverse', query: Record<string, string>) =>
+    get<T>(g, `/locations/${route}`, query),
 };

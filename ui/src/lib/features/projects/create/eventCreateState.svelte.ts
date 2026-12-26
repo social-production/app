@@ -8,7 +8,7 @@ import {
 import type { Contact } from '#lib/domain/messages.ts';
 import type { Plan } from '#lib/domain/plans.ts';
 import { emptyPlanForm, planFromForm, type PlanForm } from '#lib/domain/planForm.ts';
-import type { EventAudience, EventGovernance } from '#lib/domain/projects.ts';
+import type { EventGovernance, PrivateAudience } from '#lib/domain/projects.ts';
 import type { Scope } from '#lib/domain/scopes.ts';
 import { myClosedCommunities } from '#lib/services/closedCommunities.ts';
 import { explain } from '#lib/services/errors.ts';
@@ -18,12 +18,12 @@ import { myAgent } from '#lib/services/people.ts';
 
 import { CreateState } from './createState.svelte.ts';
 
-/** web's CreateEventPage draft: the project draft plus audience, people, control and plan. */
+/** web's CreateEventPage draft: the project draft plus audience, people, control and plan. Private
+ * events only: a public one starts as a proposal (ADR 0059). */
 export class EventCreateState extends CreateState {
-  /** Private events only: a public event starts as a proposal (ADR 0059). */
-  audience = $state<EventAudience>('invite_only');
+  audience = $state<PrivateAudience>('invite_only');
   /** web preselects organizer-controlled for private events. */
-  chosenGovernance = $state<EventGovernance>('organizer_controlled');
+  governance = $state<EventGovernance>('organizer_controlled');
   invitees = $state<Contact[]>([]);
   organizers = $state<Contact[]>([]);
   /** web's home community: the one private community a `private_community` event is for. */
@@ -33,12 +33,8 @@ export class EventCreateState extends CreateState {
   private communities: Promise<Scope[]> | undefined;
   private seenCommunities: Scope[] = [];
 
-  readonly isPrivate = $derived(this.audience !== 'public');
-  readonly governance = $derived<EventGovernance>(
-    this.isPrivate ? this.chosenGovernance : 'collaborative',
-  );
   readonly upfrontPlan = $derived(this.governance === 'organizer_controlled');
-  override readonly steps = $derived(eventSteps(this.isPrivate, this.upfrontPlan));
+  override readonly steps = $derived(eventSteps(this.upfrontPlan));
   readonly planProblems = $derived(
     this.upfrontPlan ? upfrontPlanProblems(this.planWithPlace(), this.intent === 'physical') : [],
   );
@@ -75,9 +71,9 @@ export class EventCreateState extends CreateState {
     return { ...plan, place: plan.location ? this.placeFor(plan.location) : null };
   }
 
-  /** web: public events need at least one channel or community tag; private ones none. */
+  /** A private event has no channel or community tags. */
   protected override scopeNeeded(): string {
-    return this.isPrivate || this.tags.length > 0 ? '' : t('Channel or community tag');
+    return '';
   }
 
   /** People matching `query` by name, not yourself (as the compose sheet searches). */
@@ -140,10 +136,10 @@ export class EventCreateState extends CreateState {
       return await createEvent({
         charter: this.charter(),
         audience: this.audience,
-        organized: this.isPrivate && this.upfrontPlan,
+        organized: this.upfrontPlan,
         community: this.audience === 'private_community' ? this.community : null,
         invitees: this.audience === 'invite_only' ? this.invitees.map((c) => c.agent) : [],
-        organizers: this.isPrivate ? this.organizers.map((c) => c.agent) : [],
+        organizers: this.organizers.map((c) => c.agent),
         plan: this.upfrontPlan ? this.upfrontPlanRecord() : null,
       });
     } catch (e) {

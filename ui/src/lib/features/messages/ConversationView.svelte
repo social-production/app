@@ -95,8 +95,9 @@
       viewer,
       names: namesOf,
       explain,
-      seen: () =>
-        void inTurn(() => markChatRead(seed)).then(
+      // Marking read waits its turn with your messages, so the next one would wait for it.
+      seen: (theirs) =>
+        void (theirs ? inTurn(() => markChatRead(seed)) : Promise.resolve()).then(
           () => inbox.refresh(),
           () => undefined,
         ),
@@ -140,12 +141,15 @@
   // Pins and the read receipt follow each load of the chat (web reads `peer_read_at` with
   // the thread); receipts are for direct chats only, as on web.
   let peerReadAt = $state<number | null>(null);
+  // Not `chat.kind` in the effect below: `chat` is new after every refresh of the chat list,
+  // which would read the pins and receipt twice for each message.
+  const direct = $derived(chat.kind === 'direct');
   const lines = $derived.by(() => {
     const moderated = thread.lines.map((l) => {
       const moderation = reports.byId[l.id];
       return moderation ? { ...l, moderation } : l;
     });
-    return chat.kind === 'direct' ? withReceipts(moderated, peerReadAt) : moderated;
+    return direct ? withReceipts(moderated, peerReadAt) : moderated;
   });
   $effect(() => {
     void thread.messages;
@@ -153,7 +157,7 @@
       (list) => (pins = list),
       () => undefined,
     );
-    if (chat.kind === 'direct') {
+    if (direct) {
       void chatPeerReadAt(seed).then(
         (at) => (peerReadAt = at),
         () => undefined,

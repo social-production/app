@@ -27,6 +27,7 @@ export const part3: Record<string, Entry> = {
     'يمكنك التطوع، ويحتاج المقعد إلى أصوات من أشخاص عددهم {n} و66% «نعم».',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     'يمكن لأي شخص التطوع. ويحتاج المقعد إلى أصوات من أشخاص عددهم {n} و66% «نعم».',
+  'Your vote didn’t go through.': 'لم يُسجَّل صوتك.',
   "Your vote didn't go through. Try again.": 'لم يُسجَّل صوتك. يُرجى إعادة المحاولة.',
   'You withdrew. You can volunteer again any time.':
     'تم سحب ترشحك. يمكنك التطوع مرة أخرى في أي وقت.',
@@ -65,7 +66,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'هذا الشهر',
   'Events and meetups': 'الفعاليات واللقاءات',
   'Project sessions': 'جلسات المشاريع',
-  'Help requests': 'طلبات المساعدة',
   'My channels and communities': 'قنواتي ومجتمعاتي',
   'What’s on near me': 'ما يحدث بالقرب مني',
   'Show it in my calendar': 'عرضه في تقويمي',
