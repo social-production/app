@@ -1,7 +1,7 @@
 // Borrowing an item from where you see it, and a fund shared as a post (owner, 23 Dec 2026).
 // Run after demo-assets.mjs has made its commons, with the same accounts file:
 //   node tests/e2e/borrow.mjs http://localhost:4174 <accounts file>
-// A second run on the same network borrows something else: ITEM=Ladder.
+// A second run on the same network borrows something else: ITEM=Wheelbarrow (nothing else may be booked on those days).
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
