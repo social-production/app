@@ -133,6 +133,14 @@ pub async fn post(from: &Device, chat: &SweetCell, body: &str) -> Result<ActionH
     from.try_call(chat, "messages", "post_message", post).await
 }
 
+/// `from` answers once the first message is there, as a person does: until the chat itself has
+/// arrived, the app has nothing to answer in.
+pub async fn answer(from: &Device, chat: &SweetCell, body: &str) {
+    let first = super::waiting::until(Duration::from_mins(2), || reads(from, chat, 1)).await;
+    assert!(first.is_some(), "the first message never came");
+    post(from, chat, body).await.expect("answer");
+}
+
 /// Whether `who` reads `count` messages in the chat.
 pub async fn reads(who: &Device, chat: &SweetCell, count: usize) -> Result<bool, String> {
     let all: Vec<serde::de::IgnoredAny> =

@@ -24,6 +24,8 @@ case "$folder/" in "$(pwd)"/*) echo "Keep the words outside the repo, not in $fo
 
 node tests/e2e/demo-people.mjs "$url" "$folder"
 export SP_FOUNDERS="$folder/founders.json"
+export DEMO_SHOTS="$folder/failed" # what the page showed when a part broke off
+mkdir -p "$DEMO_SHOTS"
 log="$folder/log.txt"
 node tests/e2e/demo-economy.mjs "$url" "$folder/people.json" 2>&1 | tee "$log"
 node tests/e2e/demo-assets.mjs "$url" "$folder/people.json" 2>&1 | tee -a "$log" || true

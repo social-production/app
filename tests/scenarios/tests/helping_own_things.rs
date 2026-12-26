@@ -214,7 +214,7 @@ async fn all_of_mine(me: &Device, friend: &Device, opened: Theirs) -> Mine {
     let chat = chat::start(me, &chat::seed_of(&me.person), &friend.person).await;
     let theirs = chat::accept(friend, SOON).await.expect("the invitation");
     chat::post(me, &chat, "first").await.expect("post");
-    chat::post(friend, &theirs, "second").await.expect("post");
+    chat::answer(friend, &theirs, "second").await;
     let project = me.found_project().await.expect("project");
     say(me, &project, "Mine").await;
     let feedback = suggest(me, "My idea").await;
