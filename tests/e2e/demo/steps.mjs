@@ -136,6 +136,25 @@ export async function productionPlan(page, plan) {
   await page.locator('.plan-card', { hasText: plan.title }).waitFor({ timeout: 60_000 });
 }
 
+/** How what a project makes reaches people: first come, first served. It comes before any activity. */
+export async function distributionPlan(page, plan) {
+  await page.reload();
+  await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
+  await addPlan(page, 'Distribution plan');
+  const wizard = page.getByRole('dialog', { name: /distribution plan/i });
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
+  await wizard.getByLabel(/^Title/).first().fill(plan.title);
+  await wizard.getByLabel(/^Description/).first().fill(plan.about);
+  await next(); // → where
+  await wizard.getByRole('textbox', { name: 'Place' }).fill(plan.place);
+  await next(); // → methods
+  const methods = wizard.getByRole('group', { name: 'Distribution methods' });
+  await methods.getByRole('checkbox', { name: /First come, first served/ }).click();
+  await next();
+  await finishPlan(page, wizard, 'Distribution Plan', plan);
+  await page.locator('.plan-card', { hasText: plan.title }).waitFor({ timeout: 60_000 });
+}
+
 /** An operations plan that takes requests (makes the proposal a service). */
 export async function operationsPlan(page, plan) {
   await page.reload();

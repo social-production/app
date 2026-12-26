@@ -84,7 +84,12 @@ async function grow(key, proposal, plan, joiners) {
   const now = await s.advancePast(ann, bob, 'Proposal');
   await plan.kind(ann, plan);
   await s.approve(ann, bob, plan.title);
-  await s.advancePast(ann, bob, now);
+  const phase = await s.advancePast(ann, bob, now);
+  if (plan.sharing) {
+    await s.distributionPlan(ann, plan.sharing);
+    await s.approve(ann, bob, plan.sharing.title);
+    await s.advancePast(ann, bob, phase);
+  }
   for (const p of joiners.filter(Boolean)) await s.joinAndSupport(p, url, proposal.title);
 }
 
@@ -159,7 +164,8 @@ await part('project: Footscray community kitchen', async () => {
   await grow(
     'kitchen',
     { title: 'Footscray community kitchen', art: ['🍲', 25], tag: 'neighbourhood', place: 'Footscray Market', text: 'Cook big batches together every week and share them with anyone who wants a meal.' },
-    { kind: s.productionPlan, title: 'Weekly cook-up', about: 'Every Wednesday: shop at the market at 2, cook from 3, share and deliver at 6.', place: 'Footscray Market', why: 'Plenty of food goes to waste while neighbours go without.', step: 'Cook-up', detail: 'Two big pots, one oven, whoever turns up chops.' },
+    { kind: s.productionPlan, title: 'Weekly cook-up', about: 'Every Wednesday: shop at the market at 2, cook from 3, share and deliver at 6.', place: 'Footscray Market', why: 'Plenty of food goes to waste while neighbours go without.', step: 'Cook-up', detail: 'Two big pots, one oven, whoever turns up chops.',
+      sharing: { title: 'A tub for whoever comes', about: 'Meals go out at the door from 6; couriers take the rest to people who can’t come.', place: 'Footscray Market', why: 'Hot food goes to whoever is hungry tonight.', step: 'Share and deliver', detail: 'Two people at the door, two packing for the couriers.' } },
     [priya, dee, ngaio],
   );
   await e.activity(ann, urls.kitchen, { title: 'Wednesday cook-up', note: 'Dal and rice this week; bring a container.' });
