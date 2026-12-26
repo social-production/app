@@ -58,9 +58,10 @@ if ((${#tests[@]} == 0)); then
   exit 0
 fi
 # A whole neighbourhood through two network resets on a real seed node (ADR 0188), ~15 minutes: with
-# the scenarios, as the fast check runs on every PR.
+# the scenarios, as the fast check runs on every PR. `old_rules` needs the hApp of the version before the
+# reset, which isn't here: run it by hand with SP_OLD_HAPP=<that file>.
 if ((shard == shards - 1)); then
-  cargo test -p gateway --lib moving_tests -- --ignored --skip how_long --test-threads=1
+  cargo test -p gateway --lib moving_tests -- --ignored --skip how_long --skip old_rules --test-threads=1
 fi
 echo "scenarios (~${load[shard]} min on CI): ${tests[*]}"
 # One at a time: on small CI runners, parallel conductors starve each other until signed zome

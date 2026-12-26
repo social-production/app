@@ -95,7 +95,7 @@ async fn shows_feedback(who: &Device, id: &ActionHash, voted: bool) -> Result<bo
 /// A private event of one's own, with a post in it.
 async fn private_event(who: &Device) -> SweetCell {
     let seed = "private.birthday";
-    let event = open_private(who, "project", seed, own_pass(who).await).await;
+    let event = open_private(who, "project", seed, own_pass(who, seed).await).await;
     let founded: Result<ActionHash, _> = who
         .try_call(&event, "project", "create_charter", charter("event"))
         .await;

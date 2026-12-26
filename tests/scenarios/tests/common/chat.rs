@@ -43,10 +43,10 @@ async fn open(device: &Device, seed: &str, proof: Option<SerializedBytes>) -> Sw
     open_private(device, "conversation", seed, proof).await
 }
 
-/// This device's pass, as a private network asks for it.
-pub async fn own_pass(device: &Device) -> Option<SerializedBytes> {
+/// This device's pass, as the private network `seed` asks for it.
+pub async fn own_pass(device: &Device, seed: &str) -> Option<SerializedBytes> {
     let own: Result<Option<SerializedBytes>, _> = device
-        .try_call(&device.inbox, "messages", "joining", ())
+        .try_call(&device.inbox, "messages", "joining", seed.to_string())
         .await;
     own.expect("own pass")
 }
@@ -76,7 +76,7 @@ pub async fn open_private(
 
 /// `from` starts a chat with `with` and invites them.
 pub async fn start(from: &Device, seed: &str, with: &AgentPubKey) -> SweetCell {
-    let chat = open(from, seed, own_pass(from).await).await;
+    let chat = open(from, seed, own_pass(from, seed).await).await;
     let begin = Start {
         members: vec![with.clone()],
         title: None,
