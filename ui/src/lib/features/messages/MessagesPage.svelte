@@ -11,6 +11,7 @@
   import ChatRow from '#lib/components/messages/ChatRow.svelte';
   import PublicChatList from './PublicChatList.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
+  import { chatWith } from '#lib/domain/oneChat.ts';
   import { relativeCompact } from '#lib/domain/time.ts';
   import { chatChrome } from '#lib/stores/chatChrome.svelte.ts';
   import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
@@ -42,7 +43,9 @@
   const openId = $derived(page.url.searchParams.get('conversation'));
   const openProject = $derived(page.url.searchParams.get('project'));
   const about = $derived(page.url.searchParams.get('about') === '1');
-  const active = $derived(inbox.all.find((c) => c.id === openId && c.member) ?? null);
+  const active = $derived(
+    (chatWith(inbox.all, openId)?.member && chatWith(inbox.all, openId)) || null,
+  );
   const activeProject = $derived(publicChats.chats.find((c) => c.id === openProject) ?? null);
   const composing = $derived(page.url.searchParams.get('new'));
   const toAgent = $derived(page.url.searchParams.get('to'));
@@ -263,7 +266,7 @@
     {publicChats}
     onClose={() => (menu = null)}
     onInfo={openInfo}
-    onGone={(id) => (id === openId || id === openProject) && open(null)}
+    onGone={(id) => [active?.id, openId, openProject].includes(id) && open(null)}
     onError={(message) => (menuError = message)}
   />
 </div>

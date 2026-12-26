@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-274 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+275 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -468,7 +468,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `messages.new-group` | New group: who | `f/messages/NewMessagePage.svelte` |  | messages, group-options, sheets |
 | `messages.new-group-name` | New group: its name | `f/messages/NewGroupName.svelte` |  | messages, group-options, sheets |
 | `messages.chat-menu` | A chat’s menu | `c/messages/ChatMenu.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | messages, group-options, sheets |
-| `messages.leave-group` | Leave this group? | `c/messages/LeaveGroupDialog.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | group-options, sheets |
+| `messages.leave-group` | Leave this group? | `c/messages/LeaveGroupDialog.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | group-options, delete-chat, sheets |
+| `messages.delete-chat` | Delete this chat? | `c/messages/DeleteChatDialog.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | delete-chat, oddities, sheets |
 | `messages.hide-chat` | Hide this chat? | `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | oddities, sheets |
 | `messages.bubble-menu` | A message’s menu | `c/chat/BubbleMenu.svelte` |  | messages, message-reports |
 | `messages.group-info` | Edit group, group info | `c/messages/GroupInfoSheet.svelte` |  | group-options, sheets |
@@ -768,7 +769,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `ChatBubble.svelte`: One message of web's LiveChatPanel (text, photos and files, reply quote, time, read receipt, hover reply), with web's "Removed for …" and serious-har…
 - `ChatComposer.svelte`: web LiveChatPanel's composer card: the reply bar, photos and files to send, the growing textarea and Send.
 - `ChatEmpty.svelte`: A chat with no messages: its empty line, or skeleton rows while it loads (no copy yet).
-- `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051) or a leave ("<name> left the group.").
+- `ChatNote.svelte`: web's centred chat lines: a finished call ("Voice call · 4:12", ADR 0051), a leave ("<name> left the group."), or where one of the two deleted the ch…
 - `ChatPanel.svelte`: web's LiveChatPanel for text chats (ADR 0038, 0049; reports:
 - `ChatReportComposer.svelte`: web LiveChatPanel's ReportComposerModal for the message picked in the bubble menu.
 - `ChatTop.svelte`: The top of a long chat (ADR 0171): older messages on their way, a way to ask again if they didn't come, and the start once it is reached.
@@ -882,6 +883,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `ChatMarks.svelte`: web's pin and mute marks beside a chat's name (list rows and the chat header).
 - `ChatMenu.svelte`: One entry of web's chat menu: a link or an action; `danger` ones sit below a divider.
 - `ChatRow.svelte`: One row of web's Messages list: avatar, name, time, last message and unread count, with pin and mute marks. Right-click or a long press (450 ms) open…
+- `DeleteChatDialog.svelte`: "Delete this chat?" (ADR 0197, `docs/mockups/delete-from-phone.html`):
 - `GroupAddPeople.svelte`: Add people, on a group's page for its managers:
 - `GroupFace.svelte`: A group's photo on its page; managers get a camera button and Change photo (ADR 0122).
 - `GroupInfoSheet.svelte`: A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25):
@@ -1350,6 +1352,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
+- `chatdeleted.css`: Deleting a private chat (docs/mockups/delete-from-phone.html):
 - `chathead.css`: An open chat's header as Telegram draws it (owner, 2026-11-16, Chats mockups v2):
 - `chatmenus.css`: The chat menu (⋮ on a chat, a row's long press) and a message's menu as one floating card:
 - `chattop.css`: The top of a long chat: older messages on their way, or its start (ADR 0171).
@@ -1358,6 +1361,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `commentreply.css`: Comments with their author's photo, one composer that a bar points at a comment, the comment being answered outlined, and "Sending…" (Profiles and Co…
 - `commentrow.css`: "Commented" rows and the context line over a followed person's card (Profiles and Comments mockups §1, §3; ADR 0107).
 - `comments.css`: Comments on posts (ADR 0100): flat, Twitter-style rows. An avatar column, the name and time, the comment; replies sit at the same level under their p…
+- `confirmtick.css`: A choice inside a question (Delete a private chat, picture 8):
 - `connerror.css`: Can't reach the network (option B, owner 2026-12-02):
 - `controls.css`: Bare icon buttons and floating controls (ADR 0098):
 - `create.css`: A new proposal (Creating Through Plans mockup, ADR 0059):

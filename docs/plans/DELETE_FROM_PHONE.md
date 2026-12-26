@@ -1,10 +1,11 @@
 # Plan: delete a private chat
 
-26 December 2026. Drawings: `docs/mockups/delete-from-phone.html`. **Nothing is built.** Hide chat stays as it is.
+26 December 2026. Drawings: `docs/mockups/delete-from-phone.html`. **Built** on 26 December, see
+[ADR 0197](../decisions/0197-delete-a-private-chat.md) for how it works; this is the research before it. Hide chat stays as it is.
 
 **The owner's answers (26 December 2026):** the other person sees one quiet line; it goes from **all your devices**; it doesn't
 come back on a device added later; it can't be brought back; it is built **before launch**. Because it is no longer only this
-phone, the drawings call it **Delete chat**. Still open: groups (below).
+phone, the drawings call it **Delete chat**. For groups: a tick in Leave group, off by default.
 
 Each statement says how sure it is: **[read]** in the code, **[test]** seen in a throwaway test with real
 Holochain devices on one machine, **[open]** not known.
@@ -86,18 +87,6 @@ whole account, not one chat, [read] and it would bring the deleted messages back
 - A real "left this chat" entry in chats of two: the rules allow leaving only for groups. [read] The new chat does the job.
 - Deleting for both people. Even then it could only ask the other app; a copy can always be kept.
 
-## Still open for the owner
-**Groups.** When you leave a group today, its messages stay stored on your devices where you can't see them. Should leaving offer a
-tick, "Also delete its messages"? Suggest yes, off by default. With it, you can't come back to that same group.
-
-## Order of work, before launch
-1. The private note, and every way into a chat checks it.
-2. The coordinator function that switches a chat off and deletes it, tested on a device and on the server.
-3. One conversation shown from two chats with the same person, with the quiet line on both sides.
-4. The menu, the question, unsent messages, and the other devices.
-5. Scenarios with two devices each: one offline while the chat is deleted, both people deleting, a device added later.
-6. A Holochain patch for the leftover network file.
-
 ## Not tried
-Real phones, a poor connection between two phones, deleting through a zome function (the test used the server's
-interface), a server with sleeping accounts, and more than one device per person.
+Real phones, a poor connection between two phones, and two devices of one person deleting for real: a scenario checks that the
+second device learns of it and leaves the chat out, not that its copy then goes.

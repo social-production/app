@@ -193,6 +193,8 @@ export const publicChat = {
   activeAt: micros(-HOUR), pinned: false, muted: false,
 };
 /** A project chat with a photo far above its newest message. */
+/** What deleting a chat would lose; a case sets it. */
+export const deleting = { unsent: 0, request: false };
 export const photoChat = Array.from({ length: 40 }, (_, i) => ({
   id: `m${i}`, author: i % 2 ? 'sam' : 'leila', body: i ? `Message ${i}` : 'Look at this', createdAt: micros(-DAY + i * 60_000),
   replyTo: null, kind: 'text',

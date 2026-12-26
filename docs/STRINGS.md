@@ -97,6 +97,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A reason is at most {REASON\_MAX} characters | `{REASON_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | A registered association (e.V.), founded by at least 7 members. Ask the Finanzamt for non-profit status (Gemeinnützigkeit). |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | A request asks people to take a role for a specific need, with a time and a place. |  | ar bn es fr hi id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
+| A request in this chat still waits for an answer. Settle or cancel it first. |  | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | A request needs a title of at most {TITLE\_MAX} characters | `{TITLE_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | A request needs details of at most {BODY\_MAX} characters | `{BODY_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | A request was shared with you. |  | ar bn es fr hi id pt ru zh | domain/share.ts |
@@ -225,6 +226,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Almost everything people need reaches them as a commodity: something made to be sold. Social Production is a tool for making things the other way, because they are useful, and for organising that on purpose and at scale. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Alongside projects there are events, requests (for one-off help with a time and roles), services that people can request, and channels and communities for discussion. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Already a full member. |  | ar bn es fr hi id pt ru zh | features/people/ProfileMenu.svelte |
+| Also delete its messages |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | Always-on computers that wake your phone when something arrives while the app is closed. They pass on sealed nudges they can’t read; the network votes on which to trust. |  | ar bn es fr hi id pt ru zh | features/network/PushRelays.svelte |
 | Always-on computers, different people |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | Amount |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, features/projects/distribution/BatchSheet.svelte |
@@ -396,6 +398,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Charitable incorporated organisation |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Charity no. 1201234 |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Chat |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/cards/CommentActivityCard.svelte, domain/notifications.ts |
+| Chat deleted |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Chat info |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Chat menu |  | ar bn es fr hi id pt ru zh | features/messages/ChatHeader.svelte |
 | Check and create |  | ar bn es fr hi id pt ru zh | domain/activityForm.ts |
@@ -410,6 +413,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Check your internet connection. We'll keep trying in the background. |  | ar bn es fr hi id pt ru zh | components/loading/ConnectionError.svelte |
 | Check your phrase |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | Checking the code… |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
+| Checking… |  | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | Chip in for {title}! | `{title}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Choose a date. |  | ar bn es fr hi id pt ru zh | domain/eventSchedule.ts |
 | Choose a different request setup before adding a reason or starting a vote. |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
@@ -531,6 +535,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Could not crop the image. |  | ar bn es fr hi id pt ru zh | components/overlay/cropMath.ts |
 | Could not deactivate this account. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
 | Could not delete that message |  | ar bn es fr hi id pt ru zh | components/chat/chatState.svelte.ts |
+| Could not delete the chat. |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Could not edit message |  | ar bn es fr hi id pt ru zh | components/chat/chatState.svelte.ts |
 | Could not find {place} on the map | `{place}` | ar bn es fr hi id pt ru zh | features/map/MapPanel.svelte |
 | Could not leave the group. |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
@@ -608,11 +613,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Declined |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
 | Define how the service will operate day to day. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Define what this project should achieve and how strongly members care about each value. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
-| Delete |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte, components/chat/ChatPanel.svelte, features/projects/discussions/DiscussionPage.svelte |
+| Delete |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte, components/chat/ChatPanel.svelte, components/messages/DeleteChatDialog.svelte, features/projects/discussions/DiscussionPage.svelte |
 | Delete account |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
+| Delete anyway |  | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | Delete at {n} votes cast | `{n}` | ar bn es fr hi id pt ru zh | domain/moderation.ts |
+| Delete chat |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Delete comment |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionComment.svelte |
 | Delete post |  | ar bn es fr hi id pt ru zh | features/projects/discussions/PostHeader.svelte |
+| Delete this chat? |  | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | Delete this comment? |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionPage.svelte |
 | Delete this message? |  | ar bn es fr hi id pt ru zh | components/chat/ChatPanel.svelte |
 | Delete this post? |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionPage.svelte |
@@ -820,6 +828,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Free now |  | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Fri |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
 | From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowDates.svelte, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
+| From all your devices |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
+| From all your devices. You can’t come back to this group afterwards. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | From idea to activity |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | From photo |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | From the map’s centre. Set a starting place in Settings. |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
@@ -1046,6 +1056,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Its address: |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Its keys and your chats are kept by the seed’s operator. Move to the app to keep them on your own phone or desktop, and to help hold the network. |  | ar bn es fr hi id pt ru zh | features/network/NetworkPage.svelte |
 | Its links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
+| Its messages and photos go from all your devices, and you can’t bring them back. A device that is off deletes them when you next open the app there. |  | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | Its new proposal |  | ar bn es fr hi id pt ru zh | features/projects/phases/ClosedSummary.svelte |
 | It’s theirs |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchTerms.svelte |
 | It’s {n} days late. Members can vote it written off: the flag clears and nobody is penalised. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
@@ -2457,6 +2468,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The proposed changes were made. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
 | The reference stops a payment being counted twice. A private donor’s name stays in your own account, not on the network. |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
 | The request settings changed. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
+| The rest goes from all your devices, and you can’t bring it back. |  | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | The return date must come after the start. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | The review cleared {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The review found {name} is a bot | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
@@ -2651,6 +2663,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Unpin {title} | `{title}` | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Unsure |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Until |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte |
+| Until someone writes |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Until {date} | `{date}` | ar bn es fr hi id pt ru zh | components/activities/ActivityCard.svelte |
 | Until {day} | `{day}` | ar bn es fr hi id pt ru zh | domain/planStages.ts |
 | Until {name} says it arrived, it stays here as “On the way”, in both projects. Nothing expires: members of either project can chase it up in chat. | `{name}` | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
@@ -2925,6 +2938,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You can use all of these at once. People see one of you, and you have one vote. |  | ar bn es fr hi id pt ru zh | features/settings/DeviceSettings.svelte |
 | You could lose private chats for good |  | ar bn es fr hi id pt ru zh | components/account/LeaveDialogs.svelte |
 | You could lose your account for good |  | ar bn es fr hi id pt ru zh | components/account/LeaveDialogs.svelte |
+| You deleted the earlier messages. {name} still has them. | `{name}` | ar bn es fr hi id pt ru zh | components/chat/ChatNote.svelte |
+| You deleted this chat. |  | ar bn es fr hi id pt ru zh | holo/cells.ts |
 | You did not participate |  | ar bn es fr hi id pt ru zh | domain/activityRailHistory.ts |
 | You have no private chats to save. |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | You have the newest version. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
@@ -2961,7 +2976,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. / You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. | `{n}` | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
 | You'll leave the board straight away. To come back, volunteer again. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
 | You'll leave the candidates list. You can volunteer again later. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
+| You'll stop getting its messages. Everyone else keeps theirs. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | You'll stop getting its messages. Someone in the group can add you back. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
+| You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | You're a candidate. Members can vote on you now. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | You're all caught up |  | ar bn es fr hi id pt ru zh | components/empty/FeedEnd.svelte |
@@ -3236,10 +3253,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {name} (Private) | `{name}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte, features/projects/create/eventCreateState.svelte.ts |
 | {name} confirmed it arrived. | `{name}` | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
 | {name} could not be saved | `{name}` | ar bn es fr hi id pt ru zh | domain/chatCopy.ts |
+| {name} deleted the messages above. You still have them. | `{name}` | ar bn es fr hi id pt ru zh | components/chat/ChatNote.svelte |
 | {name} is already in this community. | `{name}` | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeState.svelte.ts |
 | {name} is in a bot review, and you share a space with them. If you know them, vote Real person or Bot on their profile. | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | {name} is now read-only, and their votes no longer count. | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | {name} joined the group. | `{name}` | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
+| {name} keeps their copy. Files you saved stay too. | `{name}` | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | {name} left the group. | `{name}` | ar bn es fr hi id pt ru zh | components/chat/ChatNote.svelte, features/messages/inboxState.svelte.ts, services/chatCopy.ts |
 | {name} manages the group too. | `{name}` | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | {name} mentioned you in a chat. | `{name}` | ar bn es fr hi id pt ru zh | domain/notifications.ts |
@@ -3282,6 +3301,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} member / {n} members | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
 | {n} member who joined before this was proposed isn't counted. Challenge the count in the Take part tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Take part tab. | `{n}` | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte |
 | {n} message isn’t in it, because nobody who has it is online. Try again later. / {n} messages aren’t in it, because nobody who has them is online. Try again later. | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
+| {n} message may not have reached {name} yet. If you delete now, it may never arrive. / {n} messages may not have reached {name} yet. If you delete now, they may never arrive. | `{name}` `{n}` | ar bn es fr hi id pt ru zh | components/messages/DeleteChatDialog.svelte |
 | {n} more item / {n} more items | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte |
 | {n} more needed | `{n}` | ar bn es fr hi id pt ru zh | domain/activities.ts |
 | {n} more photo / {n} more photos | `{n}` | ar bn es fr hi id pt ru zh | components/cards/PostPhotos.svelte |
@@ -3657,7 +3677,7 @@ Not listed, because nothing here can translate them:
 | That holding body isn't approved, so it can't hold new assets or funds. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/assets/src/bodies.rs |
 | That holding body isn't listed (yet). |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/holding/src/project.rs |
 | That is not part of a file. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/files.rs, dnas/project/zomes/coordinator/discussion/src/files.rs |
-| That isn't a chat or a private event. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
+| That isn't a chat or a private event. |  | ar bn es fr hi id pt ru zh | zome | dnas/conversation/zomes/coordinator/messages/src/deleting.rs, dnas/conversation/zomes/coordinator/messages/src/inbox.rs |
 | That isn't a project. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/space_scope/src/lib.rs |
 | That isn't listed. |  | ar bn es fr hi id pt ru zh | zome | dnas/directory/zomes/coordinator/identity/src/listings.rs |
 | That message was deleted. |  | ar bn es fr hi id pt ru zh | zome | dnas/project/zomes/coordinator/discussion/src/edits.rs |

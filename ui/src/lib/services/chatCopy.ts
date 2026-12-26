@@ -16,6 +16,7 @@ import { inNativeApp, saveToDownloads } from '#lib/holo/index.ts';
 
 import { attachmentBlob } from './attachments.ts';
 import { blockedSince } from './blocks.ts';
+import { joinChats, seedsOf } from '#lib/domain/oneChat.ts';
 import { chatSummary, myChats } from './messages.ts';
 import { allBefore, olderChatMessages } from './olderMessages.ts';
 import { myAgent, namesOf } from './people.ts';
@@ -75,12 +76,15 @@ export async function readForCopy(only?: ChatSummary): Promise<Ready> {
     const [invites, blocked] = await Promise.all([myChats(), blockedSince()]);
     const settled = await Promise.allSettled(invites.map((i) => chatSummary(i.seed, i.at)));
     unread = settled.filter((r) => r.status === 'rejected').length;
-    found = settled
-      .flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []))
+    found = joinChats(
+      settled.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : [])),
+      me,
+    )
       .filter(
         (c) =>
           c.member &&
           !c.hidden &&
+          !c.blank &&
           !(c.kind === 'group' && c.title?.startsWith(HOLDER_PREFIX)) &&
           !chatTurnedAway(c, me, blocked),
       )
@@ -92,9 +96,14 @@ export async function readForCopy(only?: ChatSummary): Promise<Ready> {
   for (const chat of found) {
     try {
       // The whole chat, back to its first message (ADR 0171).
-      const all = await allBefore((at, limit) => olderChatMessages(chat.id, at, limit), null);
-      read.push({ chat, messages: all.messages });
-      missing += all.missing;
+      // With the chats before it that the other person deleted (ADR 0197).
+      const messages: ChatMessage[] = [];
+      for (const seed of seedsOf(chat)) {
+        const all = await allBefore((at, limit) => olderChatMessages(seed, at, limit), null);
+        messages.push(...all.messages.map((m) => ({ ...m, earlier: seed })));
+        missing += all.missing;
+      }
+      read.push({ chat, messages });
     } catch (e) {
       if (only) throw e;
       unread += 1;
@@ -148,7 +157,7 @@ async function lineOf(ready: Ready, seed: string, m: ChatMessage, files: boolean
   }
   const attached = m.attachments ?? [];
   if (!files) return { ...line, leftOut: attached.length };
-  for (const a of attached) line.files.push(await fileOf(seed, a));
+  for (const a of attached) line.files.push(await fileOf(m.earlier ?? seed, a));
   return line;
 }
 

@@ -14,7 +14,6 @@
   import ChatAboutPage from './ChatAboutPage.svelte';
   import ChatHeader from './ChatHeader.svelte';
   import type { ChatPin, ChatSummary } from '#lib/domain/messages.ts';
-  import { attachmentBlob } from '#lib/services/attachments.ts';
   import {
     chatModeration,
     reportChatMessage,
@@ -24,21 +23,17 @@
   import {
     chatPeerReadAt,
     chatPins,
-    deleteChatMessage,
     editChatMessage,
-    listChatMessages,
-    markChatRead,
     mentionPool,
     pinChatMessage,
     postChatMessage,
   } from '#lib/services/messages.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
-  import { olderChatMessages } from '#lib/services/olderMessages.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
-  import { chatFirst } from '#lib/services/priority.ts';
   import { callRequest } from '#lib/stores/callRequest.svelte.ts';
 
   import type { InboxState } from './inboxState.svelte.ts';
+  import { joinedChat } from './joinedChat.ts';
   import { inTurn } from './writes.ts';
 
   /** web's MessagesPage with a conversation open: its header (tap it for the chat menu), the
@@ -77,19 +72,22 @@
   // The page keys this view by chat, so the first chat and names are the ones to keep.
   // svelte-ignore state_referenced_locally
   const seed = chat.id;
+  // With the chats before it that the other person deleted (ADR 0197).
+  // svelte-ignore state_referenced_locally
+  const joined = joinedChat(chat, inbox.me);
   // svelte-ignore state_referenced_locally
   const thread = new ChatState(
     {
-      list: chatFirst(seed, () => listChatMessages(seed)),
-      older: (before) => olderChatMessages(seed, before),
+      list: joined.list,
+      older: joined.older,
       post: async (body, replyTo, files) => {
         const id = await inTurn(() => postChatMessage(seed, body, replyTo, files));
         const link = `${location.pathname}?conversation=${encodeURIComponent(seed)}`;
         notifyMentions(mentions.mentioned(body), 'in a chat', body, link);
         return id;
       },
-      file: (attachment) => attachmentBlob(seed, attachment),
-      remove: (id) => inTurn(() => deleteChatMessage(seed, id)),
+      file: joined.file,
+      remove: joined.remove,
       edit: (id, body) => inTurn(() => editChatMessage(seed, id, body)),
       pin: (id, pinned) => inTurn(() => pinChatMessage(seed, id, pinned)),
       viewer,
@@ -97,7 +95,7 @@
       explain,
       // Marking read waits its turn with your messages, so the next one would wait for it.
       seen: (theirs) =>
-        void (theirs ? inTurn(() => markChatRead(seed)) : Promise.resolve()).then(
+        void (theirs ? inTurn(joined.markRead) : Promise.resolve()).then(
           () => inbox.refresh(),
           () => undefined,
         ),
@@ -113,7 +111,8 @@
     vote: (report, yes) => inTurn(() => voteOnChatReport(seed, report, yes)),
   });
   $effect(() => {
-    const ids = thread.messages.map((m) => m.id);
+    const own = thread.messages.filter((m) => !m.earlier && m.kind !== 'deleted');
+    const ids = own.map((m) => m.id);
     void reports.refresh(ids);
     const timer = setInterval(() => void reports.refresh(ids, true), 30_000);
     return () => clearInterval(timer);
@@ -141,6 +140,14 @@
   // Pins and the read receipt follow each load of the chat (web reads `peer_read_at` with
   // the thread); receipts are for direct chats only, as on web.
   let peerReadAt = $state<number | null>(null);
+  let earlierReadAt = $state<number | null>(null);
+  // svelte-ignore state_referenced_locally
+  const before = chat.earlier?.at(-1)?.id;
+  if (before)
+    void chatPeerReadAt(before).then(
+      (at) => (earlierReadAt = at),
+      () => undefined,
+    );
   // Not `chat.kind` in the effect below: `chat` is new after every refresh of the chat list,
   // which would read the pins and receipt twice for each message.
   const direct = $derived(chat.kind === 'direct');
@@ -149,7 +156,7 @@
       const moderation = reports.byId[l.id];
       return moderation ? { ...l, moderation } : l;
     });
-    return direct ? withReceipts(moderated, peerReadAt) : moderated;
+    return direct ? withReceipts(moderated, peerReadAt, earlierReadAt) : moderated;
   });
   $effect(() => {
     void thread.messages;
@@ -270,7 +277,7 @@
     onManager={(c, on) => inbox.setManager(seed, c.agent, on)}
     onPicture={(photo) => inbox.setPicture(seed, photo)}
     crop={(file) => cropPhoto(file, 'round')}
-    onLeave={() => inbox.leave(seed)}
+    onLeave={(erase) => inbox.leave(seed, erase)}
     onClose={onInfoClose}
   />
 {/if}

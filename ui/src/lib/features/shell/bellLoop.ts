@@ -1,4 +1,5 @@
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
+import { sweepDeletedChats } from '#lib/services/deletedChats.ts';
 import { enableNotices, onNotice } from '#lib/services/notices.ts';
 import { myNotifications } from '#lib/services/notifications.ts';
 import { unreadMessageCount } from '#lib/services/unread.ts';
@@ -20,6 +21,10 @@ export function startBell(onMessages: () => boolean): () => void {
     if (items.status === 'fulfilled') bell.showNotifications(items.value.items);
     if (unread.status === 'fulfilled' && unread.value !== null) messageBadge.unread = unread.value;
   };
+  // Chats deleted on another device go from this one too (ADR 0197).
+  const sweep = () => void sweepDeletedChats().catch((e) => console.warn('deleted chats:', e));
+  sweep();
+  const sweeping = setInterval(sweep, 5 * 60_000);
   void refresh();
   const stop = startVisibilityPoll(refresh, { activeMs: 60_000 });
   // Other people's apps may now tell this one about new cards (ADR 0108); one arriving
@@ -32,6 +37,7 @@ export function startBell(onMessages: () => boolean): () => void {
   return () => {
     quiet();
     stop();
+    clearInterval(sweeping);
     bell.showNotifications([]);
     messageBadge.unread = 0;
   };

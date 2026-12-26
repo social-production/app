@@ -175,7 +175,7 @@ export const gatewayApi = {
     post<{ saved: boolean }>(g, '/account/passkey/finish', body),
   /** Whether the network has an account for `agent`; null while the node can't tell yet. */
   known: (g: string, agent: string) =>
-    get<{ known: boolean | null }>(g, '/account/known', { agent }),
+    get<{ known: boolean | null; hosted?: boolean }>(g, '/account/known', { agent }),
   /** Linking a device by QR or three words (ADR 0145). */
   linkWait: (g: string, body: { device: string; signingKey?: number[]; key?: string }) =>
     post<{ code: string; poll: string }>(g, '/account/link/wait', body),

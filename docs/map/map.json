@@ -7146,7 +7146,7 @@
    "type": "menu",
    "kind": "popup",
    "form": false,
-   "for": "Pin, mute, save a copy, chat info, hide a chat or leave a group.",
+   "for": "Pin, mute, save a copy, chat info, hide or delete a chat, or leave a group.",
    "from": [
     [
      "messages.list",
@@ -7163,6 +7163,7 @@
    ],
    "leads": [
     "messages.leave-group",
+    "messages.delete-chat",
     "messages.hide-chat",
     "messages.group-info",
     "messages.save-copy"
@@ -7189,7 +7190,7 @@
    "type": "dialog",
    "kind": "popup",
    "form": false,
-   "for": "Asks before you leave a group.",
+   "for": "Asks before you leave a group, with a box to delete its messages from your devices too.",
    "from": [
     [
      "messages.chat-menu",
@@ -7210,10 +7211,42 @@
    "data": "features/messages/inboxState.svelte.ts",
    "tests": [
     "group-options",
+    "delete-chat",
     "sheets"
    ],
    "picture": "pictures/messages.leave-group.webp",
    "sheet": "chat-menu/asks: leave"
+  },
+  {
+   "id": "messages.delete-chat",
+   "area": "Messages and calls",
+   "name": "Delete this chat?",
+   "type": "dialog",
+   "kind": "popup",
+   "form": false,
+   "for": "Says that your copy goes from all your devices for good and the other person keeps theirs, and warns about messages that may not have arrived.",
+   "from": [
+    [
+     "messages.chat-menu",
+     "Delete chat"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "but": "Only for a chat with one person. A request in it has to be settled first.",
+   "on": "both",
+   "file": "components/messages/DeleteChatDialog.svelte",
+   "also": [
+    "features/messages/ChatMenus.svelte"
+   ],
+   "data": "features/messages/inboxState.svelte.ts",
+   "tests": [
+    "delete-chat",
+    "oddities",
+    "sheets"
+   ],
+   "picture": "pictures/messages.delete-chat.webp",
+   "sheet": "chat-menu/asks: delete"
   },
   {
    "id": "messages.hide-chat",

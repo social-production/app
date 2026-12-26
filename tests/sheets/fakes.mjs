@@ -67,6 +67,7 @@ export const fakes = {
   'services/chatCopy.ts:readForCopy': say(sample.copyReady),
   'services/chatCopy.ts:makeCopy': write({ blob: new Blob(['x']), name: 'chats.html', missing: 0 }),
   'services/chatCopy.ts:keepOnDevice': say('Downloads/chats.html'),
+  'services/deletedChats.ts:checkBeforeDeleting': async () => sample.deleting,
   'services/devices.ts:removeRow': write(),
   'services/holding.ts:setHoldingPay': write(),
   'services/holding.ts:setHoldingInsurance': write(),

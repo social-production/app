@@ -31,6 +31,7 @@ import { chats } from './id/chats.ts';
 import { devices } from './id/devices.ts';
 import { linksCommons } from './id/linksCommons.ts';
 import { agreed } from './id/agreed.ts';
+import { deleteChat } from './id/deleteChat.ts';
 import { oddities } from './id/oddities.ts';
 import { steps } from './id/steps.ts';
 import { store } from './id/store.ts';
@@ -71,5 +72,6 @@ export const id: Record<string, Entry> = {
   ...steps,
   ...oddities,
   ...agreed,
+  ...deleteChat,
   ...store,
 };

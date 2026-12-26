@@ -1,12 +1,5 @@
 import type { CallLine, ChatKindOfLine, ChatMessage } from '#lib/domain/chat.ts';
-import type {
-  ChatKind,
-  ChatPin,
-  ChatSummary,
-  Contact,
-  ListPrefs,
-  NewChat,
-} from '#lib/domain/messages.ts';
+import type { ChatKind, ChatPin, ChatSummary, Contact, ListPrefs } from '#lib/domain/messages.ts';
 import { t } from '#lib/i18n/index.ts';
 import {
   admitWith,
@@ -77,7 +70,7 @@ export async function inboxInvitations(): Promise<{ seed: string; from: string; 
 /** A chat seed is `<creator>.direct|group.<nonce>`; private events share the inbox. */
 const isChatSeed = (seed: string) => /^[^.]+\.(direct|group)\./.test(seed);
 
-/** Every chat you're in, each once: their seeds and when the invitation came. */
+/** Every chat you're in and haven't deleted, each once: their seeds and when the invitation came. */
 export async function myChats(): Promise<{ seed: string; at: number }[]> {
   return (await inboxInvitations())
     .filter((i) => isChatSeed(i.seed))
@@ -264,36 +257,4 @@ export async function mentionPool(known?: ChatSummary[]): Promise<MentionPool> {
   };
   const [people, mine, follows] = await Promise.all([contacts(), chats(), followCircles()]);
   return { people, ...follows, partners: mine.filter((c) => c.member).flatMap((c) => c.members) };
-}
-
-/**
- * Start what the compose sheet asked for, or post into the direct chat you already have with
- * that person (web's start_direct_conversation reuses it). `known` saves reading every chat
- * when the caller already has the list. Returns the chat's id.
- */
-export async function sendNewChat(
-  chat: NewChat,
-  known?: ChatSummary[],
-  files: File[] = [],
-): Promise<string> {
-  const [only] = chat.members;
-  if (chat.kind === 'direct' && only) {
-    const chats =
-      known ??
-      (await Promise.all(
-        (await myChats()).map((c) => chatSummary(c.seed, c.at).catch(() => null)),
-      ));
-    const existing = chats.find(
-      (c) => c?.kind === 'direct' && c.members.length === 2 && c.members.includes(only.agent),
-    );
-    if (existing) {
-      await postChatMessage(existing.id, chat.body, null, files);
-      return existing.id;
-    }
-  }
-  const members = chat.members.map((m) => m.agent);
-  // A group may start empty (New group names it and creates it; the first message follows).
-  const seed = await startChat(chat.kind, members, chat.title || null, null);
-  if (chat.body || files.length > 0) await postChatMessage(seed, chat.body, null, files);
-  return seed;
 }

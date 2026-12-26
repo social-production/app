@@ -1,5 +1,7 @@
 import { CellType, setSigningCredentials, type ActionHash, type CellId } from '@holochain/client';
 
+import { freshNonce } from '#lib/domain/oneChat.ts';
+
 import { callZome, connect, connection, isGuest, personHere } from './connection.ts';
 import { grantCell } from './browserSession.ts';
 import { guestCell } from './guest.ts';
@@ -103,6 +105,52 @@ type CloneRole = 'project' | 'conversation';
  * refused join leaves its clone behind, which would block the real join later. */
 export const NEEDS_INVITATION = 'This chat needs an invitation. Ask someone in it to invite you.';
 
+/** Shown when a chat you deleted is asked for: joining it again would give this device's key two
+ * histories in it (ADR 0197). */
+export const DELETED_CHAT = 'You deleted this chat.';
+
+/** Each private chat this device has a copy of. */
+export interface ChatClone {
+  seed: string;
+  dna: Uint8Array;
+  running: boolean;
+}
+
+export async function chatClones(): Promise<ChatClone[]> {
+  const { ws } = await connection();
+  const cells = (await ws.appInfo())?.cell_info.conversation ?? [];
+  return cells.flatMap((c) =>
+    c.type === CellType.Cloned
+      ? [
+          {
+            seed: c.value.dna_modifiers.network_seed,
+            dna: c.value.cell_id[0],
+            running: c.value.enabled,
+          },
+        ]
+      : [],
+  );
+}
+
+/** Its copy is gone: don't answer with the old cell. */
+export function forgetChat(seed: string): void {
+  known.delete(seed);
+  admissions.delete(seed);
+}
+
+async function refuseDeleted(seed: string): Promise<void> {
+  const gone = await callZome<{ seed: string }[]>(
+    'conversation',
+    'messages',
+    'deleted_chats',
+  ).catch((e: unknown) => {
+    // A server from before this can't delete chats, so there are none.
+    if (/doesn't exist/.test(String(e))) return [];
+    throw e;
+  });
+  if (gone.some((c) => c.seed === seed)) throw new Error(DELETED_CHAT);
+}
+
 /** The admission for `seed` from your inbox (it may not be loaded yet, e.g. after a reload). */
 async function invitationProof(seed: string): Promise<Uint8Array | undefined> {
   const inbox = await callZome<{ seed: string; proof: Uint8Array | null }[]>(
@@ -120,6 +168,7 @@ async function resolveCell(role: CloneRole, networkSeed: string, title: string):
   const existing = info?.cell_info[role]?.find(
     (c) => c.type === CellType.Cloned && c.value.dna_modifiers.network_seed === networkSeed,
   );
+  if (!existing && role === 'conversation') await refuseDeleted(networkSeed);
   let proof = admissions.get(networkSeed);
   if (!existing && !proof) {
     // Your own: this device's pass. Someone else's: their invitation, with the pass in it.
@@ -180,4 +229,9 @@ export function newPrivateEventSeed(creator: string, organized: boolean): string
  * so the random part is long. */
 export function newChatSeed(creator: string, kind: 'direct' | 'group'): string {
   return `${creator}.${kind}.${nonce(24)}`;
+}
+
+/** The seed of the chat that takes a deleted one's place (`domain/oneChat.ts`). */
+export function freshChatSeed(creator: string): string {
+  return `${creator}.direct.${freshNonce(nonce(24))}`;
 }

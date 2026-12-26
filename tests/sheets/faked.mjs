@@ -9,6 +9,7 @@ export const FAKED = {
   'services/assetWrites.ts': ['recordGift', 'recordPayment', 'startFund', 'signHandOver', 'writeOffLoan', 'myPurchasing'],
   'services/borrow.ts': ['myBorrowers', 'borrowForMe', 'signReceivedForMe'],
   'services/chatCopy.ts': ['readForCopy', 'makeCopy', 'keepOnDevice'],
+  'services/deletedChats.ts': ['checkBeforeDeleting'],
   'services/devices.ts': ['removeRow'],
   'services/follows.ts': ['followView', 'followRequests', 'decideFollow', 'setFollowApproval', 'setPrivacy'],
   'services/holding.ts': ['setHoldingPay', 'setHoldingInsurance', 'changePurchasers', 'applyHoldingBody', 'listHoldingBodies', 'listHoldingBodiesFast', 'getHoldingBody', 'getMyHoldingBody'],
