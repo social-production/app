@@ -23,7 +23,7 @@
   /**
    * An opened plan as the one vote sheet (owner, 2026-11-18; Plan review mockup, 2026-11-25):
    * the plan and its count; then one question per screen, answered in words with one tap that
-   * moves on; then your answers on one page with the final No / Yes (ADR 0033).
+   * moves on; then your answers on one page with No / Yes.
    */
   interface Props {
     open: boolean;
@@ -45,7 +45,6 @@
   let fromAnswers = $state(false);
   // Shown at once; the next load brings the network's view.
   let local = $state<Record<string, PlanRating | null>>({});
-  let localVote = $state<VoteChoice>();
 
   $effect(() => {
     if (!open) screen = null;
@@ -54,7 +53,7 @@
   const criteria = $derived(
     plan.criteria.map((c) => (c.id in local ? { ...c, mine: local[c.id] ?? null } : c)),
   );
-  const myVote = $derived(localVote ?? plan.tally.myVote);
+  const myVote = $derived(plan.tally.myVote);
   const voteOpen = $derived(plan.tally.status === 'Open');
   const chip = $derived(planChip(plan));
   const current = $derived(typeof screen === 'number' ? (criteria[screen] ?? null) : null);
@@ -86,7 +85,6 @@
   }
 
   function vote(choice: VoteChoice): void {
-    localVote = choice;
     screen = null;
     onVote(choice);
   }
@@ -160,11 +158,11 @@
     {#if typeof screen === 'number'}
       <div class="sheet-actions">{@render backButton()}</div>
     {:else if screen === 'answers'}
-      <VoteChoiceBar docked mine={myVote ?? null} disabled={!allRated} onChoose={vote}>
+      <VoteChoiceBar docked mine={myVote} disabled={!allRated} onChoose={vote}>
         {#snippet lead()}{@render backButton()}{/snippet}
       </VoteChoiceBar>
     {:else if myVote}
-      <VoteChoiceBar docked mine={myVote} onChoose={() => undefined} />
+      <VoteChoiceBar docked mine={myVote} closed={!voteOpen || !canVote} onChoose={vote} />
     {:else if canVote && voteOpen && total === 0}
       <VoteChoiceBar docked mine={null} onChoose={vote} />
     {:else if canVote && voteOpen}

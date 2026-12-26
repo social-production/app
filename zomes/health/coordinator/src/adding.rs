@@ -81,7 +81,7 @@ pub fn add_device(input: AddInput) -> ExternResult<Parcel> {
     let device = input.device;
     let this = agent_info()?.agent_initial_pubkey;
     let refuse = |why: &str| wasm_error!(WasmErrorInner::Guest(why.into()));
-    let own = acting::joining(None)?
+    let own = acting::joining(None, "")?
         .and_then(|j| Joining::try_from(j).ok())
         .ok_or_else(|| refuse("this account can't add devices"))?;
     let mut pass = own.pass.ok_or_else(|| refuse("no pass"))?;
@@ -106,6 +106,7 @@ pub fn add_device(input: AddInput) -> ExternResult<Parcel> {
         pass: Some(pass),
         admission: None,
         letterbox: own.letterbox,
+        network: None,
     };
     let joining = SerializedBytes::try_from(joining).map_err(|e| wasm_error!(e))?;
     Ok(Parcel {

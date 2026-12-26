@@ -27,7 +27,7 @@ and tested, merge it, let the network start fresh and refill it with demo data**
 - `zomes/pass/proof` (`pass_proof`) has the pass, its check and the citations; `zomes/pass/acting`
   has `me()`, `pass()` and `tag()` for coordinators. `health_integrity` checks the pass on joining,
   since every DNA includes it.
-- Votes are final and the first one counts, so two devices voting at once keep the earlier vote.
+- Of two devices voting at once the later vote counts, and either can change it until the decision is made (ADR 0191).
 - Passes sign raw bytes (`pass_proof::signed_bytes`), so an app can sign without a conductor.
 - **Careful:** three chain limits (steady activity, vouches, the hourly activity link) skipped
   their check when a record's author wasn't the writing key, meaning "carried over" (ADR 0146). A pass
@@ -59,19 +59,51 @@ No difference beyond the noise. Not measured yet: sign-up time and seed memory w
   ready for this device; `joining` gives one for a chat of your own).
 - Done: adding by code, removing with the words, a new letterbox after a removal
   (`device_adding`), the website's and the apps' own keys, the screens, all languages.
-- Left: limits per person in readers (coordinator-only), passes through a later reset that keeps data,
-  how many accounts fit in the server's memory, the apps tried on real devices, and dropping the
-  unused `DeviceLink` code at the next reset.
+- Left: limits per person in readers (coordinator-only), how many accounts fit in the server's memory,
+  and the apps tried on real devices.
 
 ## Before the first reset that keeps people's data
-Found by the UI session on 23 Dec, rehearsing a migrated reset on a kept data folder (not checked here):
-- `migrating.rs` takes a disabled app as already moved, but sleeping accounts are disabled too, so they
-  are skipped. It needs its own "moved" mark, and to wake each old app.
-- `sleep_idle` puts new apps to sleep while they are being moved, and their records are refused.
-- A clone keeps its own network seed and properties, so if a DNA's integrity code didn't change, its
-  clones have the same hash on both versions and making one fails (`DuplicateCellId`). Private chats
-  didn't move. The integrity code has to change, not `network_seed` in `dna.yaml`.
-- Each device's pass has to come along (`migrating.rs::same_account` installs without one).
+**Accounts come across, and from the reset with ADR 0188 on so does what people wrote.** That reset itself
+starts clean, as records from before it don't hold what the rules need.
+
+Done (`services/gateway/src/node/migrating.rs`, `native/src/migrating.rs`, `services/archive`):
+- **Sleeping accounts.** An old app is done when `gateway.sqlite` says so (`moved_apps`), not when it is
+  disabled. One that sleeps is woken, moved and put back to sleep. The apps on people's own devices
+  never sleep, so there a disabled app still means done.
+- **Falling asleep halfway.** `sleep_idle` and a move take turns (`sleeping::STAY_AWAKE`).
+- **The pass.** The new app joins with the proof at the start of the old chain (`archive::joined_with`),
+  in clones too, and never without it: a key without a pass is a person of its own.
+- **The person's app id.** `same_account` named the new app after the device key instead of the person,
+  so nobody would have found their account, and logging in with the words would have failed
+  (`CellAlreadyExists`).
+- **Finding people's devices.** Carrying public records started from the people in the directory, whose
+  own keys have no chain since ADR 0175, so it found nothing. It now goes on to their devices.
+- **One chat that can't move** no longer stops the rest of the account; it counts as waiting.
+- **Signing out** (apps) and forgetting a deactivated account (seed) also remove the app kept from
+  before the update, which would have brought the account back at the next start.
+
+### A reset has to change the integrity code of all three DNAs
+A clone keeps its own seed and properties, so with the same code it is the same network as before
+(`DuplicateCellId`). Changing `network_seed` in `dna.yaml` doesn't help; a DNA that doesn't change at all
+fails earlier, for the whole account (`CellAlreadyExists`). The ways out:
+- **A. Every reset changes `migrate_proof`, `pass_proof` or `health_integrity`**, which all three DNAs
+  hold. Recommended: the next reset has to change `migrate_proof` anyway (below).
+  `check-dna-hashes.sh --write` now refuses a reset that leaves one DNA's code as it was.
+- **B. Hand the unchanged cell over** from the old app to the new one, in our copy of the conductor
+  (`vendor/holochain`). No hash changes, but it edits the conductor's own state; only worth it if a reset
+  of one DNA alone is ever needed.
+
+### The rules for it (ADR 0188, 24 Dec)
+All in `claude/reset-integrity`, which ships in one reset with moderator powers: moved records stay their
+person's, private chats and events can be joined again, and removed devices stay removed.
+`services/gateway/src/node/moving_tests` moves a neighbourhood with every kind of record twice on a real
+node and compares what each person sees. ADR 0188 lists what doesn't come along, and what the next reset has
+to keep to.
+
+Still open:
+- The desktop and phone apps updated for real across a reset.
+- A list of where each chain ended, signed at the reset, so nobody can add to the past. It can go in the next
+  reset's own rules.
 
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two
@@ -91,7 +123,7 @@ Found by the UI session on 23 Dec, rehearsing a migrated reset on a kept data fo
 
 ## Scenarios that must pass
 - Phone and desktop write at the same moment, both offline, then meet: nothing is rejected.
-- The two vote differently at the same moment: one vote, the earlier (votes are final).
+- The two vote differently at the same moment: one vote, the later (ADR 0191).
 - A project made on the phone is managed from the desktop; a post from one is deleted from the other.
 - A new device sees every project and private chat, with read marks.
 - Two devices can't get twice the vouches.

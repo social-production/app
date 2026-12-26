@@ -40,7 +40,6 @@ export const part15: Record<string, Entry> = {
   'Your requests': 'Ваши запросы',
   'Your review': 'Ваша оценка',
   'Your server': 'Ваш сервер',
-  'Your vote is final once cast.': 'После голосования изменить голос нельзя.',
   'a longer time': 'больший период',
   'a member': 'участник',
   'a merge is recorded, then members confirm it':

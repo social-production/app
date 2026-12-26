@@ -18,13 +18,19 @@
 
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+use std::rc::Rc;
 
 use hdk::prelude::*;
-use migrate_proof::{Before, Lookup, Origin};
+use migrate_proof::{Before, Lookup, MigratedFrom, Origin};
 use pass_proof::Cut;
 
+mod links;
 mod own;
-pub use own::{cuts_of, devices_known, devices_of, letterboxes_of, HealthLink};
+pub use links::{get_links, get_links_except, get_links_many};
+mod removed;
+pub use own::{cuts_of, devices_of, known_here, letterboxes_of, HealthLink, KnownHere};
+use removed::cut_off;
+pub use removed::{counting, delete_counts};
 
 thread_local! {
     /// Whether an action, found once in this call, is a proof of migration.
@@ -36,53 +42,40 @@ thread_local! {
     static CUTS: RefCell<BTreeMap<AgentPubKey, Vec<Cut>>> = const { RefCell::new(BTreeMap::new()) };
 }
 
-/// `get_links`, with each link's author and time its original's, the author a person rather than
-/// a device, and the tag without its citation (ADR 0175).
-pub fn get_links(query: LinkQuery, strategy: GetStrategy) -> ExternResult<Vec<Link>> {
-    Ok(get_links_many(vec![query], strategy)?
-        .pop()
-        .unwrap_or_default())
-}
-
-/// [`get_links`] for many queries in one host read: each query's links, in the order asked.
-pub fn get_links_many(
-    queries: Vec<LinkQuery>,
-    strategy: GetStrategy,
-) -> ExternResult<Vec<Vec<Link>>> {
-    let inputs = queries
-        .into_iter()
-        .map(|q| GetLinksInput::from_query(q, strategy))
-        .collect();
-    let mut found = HDK.with(|h| h.borrow().get_links(inputs))?;
-    let mut links: Vec<&mut Link> = found.iter_mut().flatten().collect();
-    let made: Vec<ActionHash> = links.iter().map(|l| l.create_link_hash.clone()).collect();
-    // A lookup that fails shows the links as they are; a removed device's are left out.
-    let mut gone = Vec::new();
-    for (link, record) in links.iter_mut().zip(fetched(made).unwrap_or_default()) {
-        let Some(record) = record else { continue };
-        if cut_off(&record) {
-            gone.push(link.create_link_hash.clone());
-        }
-        let origin = action(record.action());
-        link.author = origin.author;
-        link.timestamp = origin.time;
-    }
-    for link in links {
-        let own = pass_proof::own_tag(&link.tag).len();
-        link.tag.0.truncate(own);
-    }
-    if !gone.is_empty() {
-        for list in &mut found {
-            list.retain(|l| !gone.contains(&l.create_link_hash));
-        }
-    }
-    Ok(found)
-}
-
 /// `get` for many records at once, in the order asked, with the lookups `origin` needs for
 /// them done too. What a device wrote after its person removed it reads as not found (ADR 0175).
 pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
     Ok(fetched(hashes)?
+        .into_iter()
+        .map(|r| r.filter(|r| !cut_off(r)))
+        .collect())
+}
+
+/// [`records`], leaving out what validators refused (ADR 0191), and what they haven't judged yet. Our
+/// copy of Holochain leaves refused records out of every read by now (ADR 0194); this still asks, so
+/// that a decision never rests on a vote nobody has checked.
+pub fn valid_records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
+    if hashes.is_empty() {
+        return Ok(Vec::new());
+    }
+    let inputs = hashes
+        .into_iter()
+        .map(|h| GetInput::new(h.into(), GetOptions::default()))
+        .collect();
+    let records: Vec<Option<Record>> = HDK
+        .with(|h| h.borrow().get_details(inputs))?
+        .into_iter()
+        .map(|details| match details {
+            Some(Details::Record(d))
+                if d.validation_status == ValidationStatus::Valid && d.deletes.is_empty() =>
+            {
+                Some(d.record)
+            }
+            _ => None,
+        })
+        .collect();
+    prepare(&records);
+    Ok(records
         .into_iter()
         .map(|r| r.filter(|r| !cut_off(r)))
         .collect())
@@ -97,6 +90,7 @@ fn fetched(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
 /// Do the lookups [`origin`] needs for `records` in one go. For records read some other way (the
 /// caller's own chain, a local copy): asking `origin` about each alone costs a host read each.
 pub fn prepare(records: &[Option<Record>]) {
+    note(records);
     let before = records
         .iter()
         .flatten()
@@ -106,11 +100,33 @@ pub fn prepare(records: &[Option<Record>]) {
     look_for_passes(records);
 }
 
-/// Get the passes `records` cite, and what their people removed, in one read each.
+/// Remember which of `records` are proofs. A link follows its message on the author's chain and the
+/// next message often follows that link, so what was just read is often the action before another.
+fn note(records: &[Option<Record>]) {
+    PROOFS.with(|p| {
+        let mut known = p.borrow_mut();
+        for record in records.iter().flatten() {
+            // An entry left out of what was read can't say whether it is a proof.
+            let told = record.entry().as_option().is_some()
+                || !matches!(record.action().data, ActionData::Create(_));
+            if told && !known.contains_key(record.action_address()) {
+                known.insert(
+                    record.action_address().clone(),
+                    migrate_proof::before_in(record),
+                );
+            }
+        }
+    });
+}
+
+/// Get the passes `records` cite, and what their people removed, in one read each. A moved record
+/// needs no pass: the proof before it says whose it is, and the pass it cites is one of an earlier
+/// network, which nobody here has.
 fn look_for_passes(records: &[Option<Record>]) {
     let mut wanted: Vec<ActionHash> = records
         .iter()
         .flatten()
+        .filter(|r| moved_from(r.action()).is_none())
         .filter_map(pass_proof::cited_by)
         .collect();
     wanted.sort();
@@ -128,66 +144,31 @@ fn look_for_passes(records: &[Option<Record>]) {
             });
         }
     }
-    let mut people: Vec<AgentPubKey> = PASSES.with(|p| {
-        let passes = p.borrow();
-        passes
-            .values()
-            .filter_map(|start| pass_proof::person_in(start, start.author()))
-            .collect()
-    });
-    people.sort();
-    people.dedup();
-    CUTS.with(|c| people.retain(|p| !c.borrow().contains_key(p)));
-    if people.is_empty() {
-        return;
-    }
-    // A failure hides nothing.
-    let Ok(cuts) = cuts_of(people.clone()) else {
-        return;
-    };
-    CUTS.with(|c| c.borrow_mut().extend(people.into_iter().zip(cuts)));
+    removed::look_for_cuts(records);
 }
 
-/// Whether a device wrote `record` after its person removed it.
-fn cut_off(record: &Record) -> bool {
-    let Some(start) = pass_proof::cited_by(record)
-        .and_then(|hash| PASSES.with(|p| p.borrow().get(&hash).cloned()))
-    else {
-        return false;
-    };
-    let Some(person) = pass_proof::person_in(&start, record.action().author()) else {
-        return false;
-    };
-    CUTS.with(|c| {
-        c.borrow()
-            .get(&person)
-            .is_some_and(|cuts| pass_proof::cut_off(record.action(), &start, cuts))
+/// The proof right before `action`, when it is a moved record's and was looked for.
+fn moved_from(action: &Action) -> Option<Rc<MigratedFrom>> {
+    let prev = action.prev_action()?;
+    PROOFS.with(|p| match p.borrow().get(prev) {
+        Some(Some(Before::Migrated(proof))) => Some(proof.clone()),
+        _ => None,
     })
 }
 
-/// Whether each of these actions still counts: `false` for what a device wrote after its person
-/// removed it (ADR 0175). For lists that come without their records (`get_links_details`).
-pub fn counting(hashes: Vec<ActionHash>) -> ExternResult<Vec<bool>> {
-    Ok(fetched(hashes)?
-        .into_iter()
-        .map(|r| r.is_none_or(|r| !cut_off(&r)))
-        .collect())
-}
-
-/// Whether a delete on something of `person`'s still counts. It has nowhere to cite a pass, so it
-/// is known by its device; ask [`counting`] about what it deletes first, which looks up the cuts.
+/// The start of the chain `device` wrote on, if something read in this call cited or carried it.
 #[must_use]
-pub fn delete_counts(delete: &Action, person: &AgentPubKey) -> bool {
-    CUTS.with(|c| {
-        c.borrow()
-            .get(person)
-            .into_iter()
-            .flatten()
-            .filter(|cut| &cut.device == delete.author())
-            .all(|cut| match cut.last_seq {
-                Some(last) => delete.action_seq() <= last,
-                None => delete.timestamp() <= cut.at,
+pub fn start_seen(device: &AgentPubKey) -> Option<Action> {
+    let native = PASSES.with(|p| p.borrow().values().find(|s| s.author() == device).cloned());
+    native.or_else(|| {
+        PROOFS.with(|p| {
+            p.borrow().values().find_map(|before| match before {
+                Some(Before::Migrated(proof)) if proof.action.author() == device => {
+                    proof.start.as_ref().map(|s| s.action.clone())
+                }
+                _ => None,
             })
+        })
     })
 }
 
@@ -246,6 +227,7 @@ pub fn origin(record: &Record) -> Origin {
         author: record.action().author().clone(),
         time: record.action().timestamp(),
         carried: false,
+        moved: false,
     })
 }
 
@@ -257,6 +239,7 @@ pub fn action(action: &Action) -> Origin {
         author: action.author().clone(),
         time: action.timestamp(),
         carried: false,
+        moved: false,
     })
 }
 

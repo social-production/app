@@ -1,0 +1,137 @@
+/* One way to say yes or no (ADR 0190, drawings docs/mockups/yes-no.html): no first, yes second,
+   two pills of 46 px with a gap. Both sides of a vote look the same; your answer gets the soft
+   brand fill with a tick and words; the yes side of an answer to a person is filled. The doubled
+   class outweighs the buttons' styles of the pages, cards and sheets it sits in. */
+.answers.answers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+}
+
+.answers.answers .answer {
+  min-width: 0;
+  min-height: 46px;
+  margin: 0;
+  padding: 4px 12px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  box-shadow: none;
+  filter: none;
+  transform: none;
+  cursor: pointer;
+}
+
+.answers.answers.person .say-yes {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.answers.answers.vote .answer.mine {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.answers.answers.vote .answer:not(.mine):hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--text-main) 32%, transparent);
+}
+
+.answers.answers.person .say-yes:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.answers.answers .answer:focus-visible {
+  outline: 3px solid var(--brand-strong);
+  outline-offset: 2px;
+}
+
+.answers.answers .answer:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.answers.answers .answer.mine:disabled {
+  opacity: 1;
+}
+
+/* A card's vote bar is only the pair's place on the card (the ported bar is two joined blocks). */
+.choice-bar.pair.pair {
+  display: block;
+  min-height: 0;
+}
+
+/* Under a cast vote: it can still be changed (ADR 0191). A sheet's dock has its own line style. */
+.choice-bar.pair .vote-change-note {
+  margin: 8px 0 0;
+  color: var(--text-soft);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+
+/* An open report's votes: the ×, then the pair every vote uses (ADR 0190). */
+.report-ui .menu-actions.votes {
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px calc(10px + var(--shell-safe-bottom, 0px)) 6px;
+}
+
+.report-ui .menu-actions.votes > .menu-dismiss {
+  min-height: 46px;
+  padding: 0;
+  border: none;
+}
+
+/* On a computer a button is as wide as its words. */
+@media (min-width: 1081px) {
+  .answers.answers {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(96px, auto);
+    width: fit-content;
+    max-width: 360px;
+  }
+
+  .answers.answers .answer {
+    padding: 4px 22px;
+  }
+}
+
+/* "Are you sure?": the same pills. Only the button that ends something is red. */
+.confirm-root .confirm-actions.confirm-actions {
+  gap: 10px;
+}
+
+.confirm-root .confirm-actions.confirm-actions button {
+  min-height: 46px;
+  padding: 4px 12px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--text-main);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.confirm-root .confirm-actions.confirm-actions .go {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.confirm-root .confirm-actions.confirm-actions .go.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}

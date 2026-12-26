@@ -38,7 +38,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': 'Este projeto ainda não tem carta de fundação.',
   'This vote has closed.': 'Esta votação foi encerrada.',
   "Threads and posts don't take proposals.": 'Tópicos e publicações não aceitam propostas.',
-  "You've already voted on this.": 'Você já votou nisto.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'Você já mudou este voto o máximo de vezes possível. Vale o seu último voto.',
   'At most {MAX_SPACES} spaces at a time.': 'No máximo {MAX_SPACES} espaços por vez.',
   'Only organizers can invite people to a private event.':
     'Só quem organiza pode convidar pessoas para um evento privado.',

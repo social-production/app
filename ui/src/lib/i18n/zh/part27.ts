@@ -36,7 +36,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': '这个项目还没有章程。',
   'This vote has closed.': '这项投票已经结束。',
   "Threads and posts don't take proposals.": '讨论帖和帖子不接受提案。',
-  "You've already voted on this.": '你已经对此投过票了。',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    '你更改这次投票的次数已达上限。以你最后一次投票为准。',
   'At most {MAX_SPACES} spaces at a time.': '一次最多 {MAX_SPACES} 个空间。',
   'Only organizers can invite people to a private event.': '只有组织者可以邀请人参加私密活动。',
   "Organizer-controlled events don't use proposal signals.": '由组织者管理的活动不使用提案信号。',

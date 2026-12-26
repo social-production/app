@@ -10,9 +10,12 @@
 //! `chain_of` reads their chain here and `import_own` writes it there as carried copies.
 
 use hdk::prelude::*;
+use migrate_proof::Start;
 
 mod held;
 mod import;
+mod notes;
+mod plan;
 mod proof;
 
 pub use held::ChainPage;
@@ -31,26 +34,41 @@ pub struct Export {
     pub dna: DnaHash,
     pub zomes: Vec<String>,
     pub records: Vec<Record>,
+    /// The beginning of that chain, with the pass of the device whose it is (ADR 0188).
+    pub start: Option<Start>,
     /// The next page's `from`, or `None` at the chain's head.
     pub next: Option<u32>,
 }
 
-/// Records exported from the old network, oldest first, and hashes already known to have
-/// moved (own records from earlier batches, the old DNA → this DNA, resolved others).
+/// What to do with a record that points at something nobody has moved.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Unmoved {
+    /// Leave it for a later start.
+    #[default]
+    Wait,
+    /// Move it when only its text names such a thing: a link in a message to a page that is gone.
+    KeepText,
+    /// Move it as it is: the old network is about to go, and all of the rest of it is worth keeping.
+    Keep,
+}
+
+/// Records of one chain on the old network, oldest first, and hashes known to have moved in
+/// networks this one can't ask (private chats).
 #[derive(Serialize, Deserialize, Debug)]
 pub struct ImportBatch {
     pub zomes: Vec<String>,
     pub records: Vec<Record>,
-    pub known: Vec<(Vec<u8>, Vec<u8>)>,
+    pub start: Option<Start>,
+    pub known: Vec<(ActionHash, ActionHash)>,
+    #[serde(default)]
+    pub unmoved: Unmoved,
 }
 
-/// What `import_own` did: old → new for each record written (actions, then entries), the old
-/// actions still waiting on someone else's migration, and how many records had nothing to
+/// What `import_own` did: old → new for each record written, the old actions still waiting on someone else's migration, and how many records had nothing to
 /// carry over (genesis, capability grants, deletes of those).
 #[derive(Serialize, Deserialize, Debug, Default)]
 pub struct ImportReport {
     pub moved: Vec<(ActionHash, ActionHash)>,
-    pub entries: Vec<(EntryHash, EntryHash)>,
     pub waiting: Vec<ActionHash>,
     pub dropped: u32,
 }
@@ -62,7 +80,11 @@ pub fn export_own(page: ExportPage) -> ExternResult<Export> {
     let filter = ChainQueryFilter::new()
         .sequence_range(ChainQueryFilterRange::ActionSeqRange(page.from, to))
         .include_entries(true);
-    let records = query(filter)?;
+    let mut records = query(filter)?;
+    let start = query(ChainQueryFilter::new().action_type(ActionType::AgentValidationPkg))?.pop();
+    // A device its person removed takes along only what it wrote before.
+    let this = agent_info()?.agent_initial_pubkey;
+    held::leave_out_removed(&mut records, &this, start.as_ref())?;
     let head = query(ChainQueryFilter::new().descending())?
         .first()
         .map_or(0, |r| r.action().action_seq());
@@ -71,6 +93,7 @@ pub fn export_own(page: ExportPage) -> ExternResult<Export> {
         dna: info.hash,
         zomes: info.zome_names.iter().map(|z| z.0.to_string()).collect(),
         records,
+        start: start.map(held::signed),
         next: (to < head).then(|| to + 1),
     })
 }
@@ -95,5 +118,12 @@ pub fn link_authors(bases: Vec<AnyLinkableHash>) -> ExternResult<Vec<AgentPubKey
 /// Where each old action hash moved, if its author has migrated it (`None` otherwise).
 #[hdk_extern]
 pub fn resolve(old: Vec<ActionHash>) -> ExternResult<Vec<Option<ActionHash>>> {
-    old.into_iter().map(|h| proof::moved_to(&h)).collect()
+    proof::moved_to(&old)
+}
+
+/// Keep the caller's notes from the old network here, with the hashes in them swapped
+/// (`health::own_notes`). Returns how many point at something nobody has moved.
+#[hdk_extern]
+pub fn import_notes(batch: notes::NoteBatch) -> ExternResult<usize> {
+    notes::run(batch)
 }

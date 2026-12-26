@@ -5,12 +5,16 @@
 //! bytes, so an old hash can be swapped for its new one **in place**, without decoding the
 //! entry's type: the bytes keep their length and the encoding stays valid.
 //!
-//! Agent keys stay the same across networks, so they are never swapped. Action and DNA hashes
-//! change; one that has no new hash yet is reported as waiting, so the caller can look it up
-//! (another person's `Migrated` link) or leave the record for a later start. Entry hashes are
-//! swapped when known and otherwise kept (see `Kind::changes`).
+//! Only action hashes change. One that has no new hash yet is reported as waiting, so the caller
+//! can look it up (another person's `Migrated` link) or leave the record for a later start. Agent
+//! keys are the same everywhere, and entry hashes are hashes of content that doesn't change:
+//! nothing points at an entry that holds action hashes by its entry hash (ADR 0188).
 //!
 //! Hashes written as text (`u` + base64url, see `text`) are swapped the same way.
+//!
+//! Three bytes are no proof of a hash: a photo's bytes hold a hash's prefix by chance every few
+//! dozen files, and would then wait for ever for a record that never was. The last four bytes of a
+//! hash are made from the 32 before them, so those are checked too.
 
 use std::collections::HashMap;
 
@@ -27,9 +31,15 @@ pub enum Kind {
 }
 
 impl Kind {
-    /// The kind a hash at the start of `bytes` has, if `bytes` starts with a hash prefix.
+    /// The kind of the hash at the start of `bytes`, if a whole hash starts there.
     #[must_use]
     pub fn of(bytes: &[u8]) -> Option<Self> {
+        let kind = Self::prefix(bytes)?;
+        let hash = bytes.get(3..HASH_LEN)?;
+        (hash[32..] == location(&hash[..32])).then_some(kind)
+    }
+
+    const fn prefix(bytes: &[u8]) -> Option<Self> {
         match bytes {
             [0x84, 0x20, 0x24, ..] => Some(Self::Agent),
             [0x84, 0x21, 0x24, ..] => Some(Self::Entry),
@@ -40,15 +50,23 @@ impl Kind {
         }
     }
 
-    /// Whether a hash of this kind must be known before a record pointing at it can move.
-    /// Action and DNA hashes always differ in a new network. Entry hashes are content hashes:
-    /// an entry that comes across unchanged (a link anchor's path, most entries) keeps its
-    /// hash, so an unknown one is left as it is; one whose content had hashes swapped is in
-    /// the mapping and swapped too.
+    /// Whether a hash of this kind is another one in a new network.
     #[must_use]
     pub const fn changes(self) -> bool {
-        matches!(self, Self::Action | Self::Dna)
+        matches!(self, Self::Action)
     }
+}
+
+/// The last four bytes of a hash, as Holochain makes them from the 32 before (`holo_hash`).
+fn location(core: &[u8]) -> [u8; 4] {
+    let hash = blake2b_simd::Params::new().hash_length(16).hash(core);
+    let mut out = [0; 4];
+    for four in hash.as_bytes().chunks(4) {
+        for (o, b) in out.iter_mut().zip(four) {
+            *o ^= b;
+        }
+    }
+    out
 }
 
 /// Old hash → new hash, for everything migrated so far (own records and resolved others).
@@ -62,6 +80,8 @@ pub struct HashMapping {
 pub struct Swapped {
     pub bytes: Vec<u8>,
     pub waiting: Vec<Vec<u8>>,
+    /// Unknown hashes that are only written as text: people paste links to things that are gone.
+    pub waiting_text: Vec<Vec<u8>>,
 }
 
 impl HashMapping {
@@ -99,11 +119,11 @@ impl HashMapping {
     }
 
     /// Swap every known old hash in `bytes` for its new one. Hashes that change in a new
-    /// network but aren't known yet are listed in `waiting` (each once, in order).
+    /// network but aren't known yet are listed as waiting (each once, in order).
     #[must_use]
     pub fn swap(&self, bytes: &[u8]) -> Swapped {
         let mut out = bytes.to_vec();
-        let mut waiting: Vec<Vec<u8>> = Vec::new();
+        let (mut waiting, mut waiting_text) = (Vec::new(), Vec::new());
         let mut at = 0;
         while at + HASH_LEN <= out.len() {
             let Some((old, len)) = hash_at(&out[at..]) else {
@@ -117,57 +137,77 @@ impl HashMapping {
                     text::encode(new)
                 };
                 out[at..at + len].copy_from_slice(&new);
-            } else if Kind::of(&old).is_some_and(Kind::changes) && !waiting.contains(&old) {
-                waiting.push(old);
+            } else if Kind::of(&old).is_some_and(Kind::changes) {
+                let list = if len == HASH_LEN {
+                    &mut waiting
+                } else {
+                    &mut waiting_text
+                };
+                if !list.contains(&old) {
+                    list.push(old);
+                }
             }
             at += len;
         }
         Swapped {
             bytes: out,
             waiting,
+            waiting_text,
         }
     }
 }
 
-/// Whether `new` is `old` with only hashes swapped, as `HashMapping::swap` would do it (ADR 0131
-/// amendment): the same length, the same bytes outside hashes, and each hash of a kind that
-/// can change (action, DNA, entry) replaced only by one of the same kind. Agent keys and
-/// external hashes must match exactly, so a migrated record can't name someone else.
+/// One hash that is another in the new network.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Swap {
+    pub old: Vec<u8>,
+    pub new: Vec<u8>,
+    /// Written as text (`text`), not as its 39 bytes.
+    pub text: bool,
+}
+
+/// The hashes swapped between `old` and `new`, if swapping is all that differs, as
+/// [`HashMapping::swap`] would do it (ADR 0131 amendment): the same length, the same bytes outside
+/// hashes, and only an action hash replaced, by another. Everything else must match exactly, so a
+/// migrated record can't name someone else.
 #[must_use]
-pub fn same_but_hashes(old: &[u8], new: &[u8]) -> bool {
+pub fn swaps(old: &[u8], new: &[u8]) -> Option<Vec<Swap>> {
+    let mut out = Vec::new();
+    if old == new {
+        return Some(out);
+    }
     if old.len() != new.len() {
-        return false;
+        return None;
     }
     let mut at = 0;
     while at < old.len() {
-        if let Some((a, len)) = hash_at(&old[at..]) {
-            let b = hash_at(&new[at..])
-                .filter(|(_, l)| *l == len)
-                .map(|(b, _)| b);
-            let kind = Kind::of(&a);
-            let swappable = matches!(kind, Some(Kind::Action | Kind::Dna | Kind::Entry));
-            let fine = match b {
-                Some(b) => a == b || (swappable && Kind::of(&b) == kind),
-                None => false,
-            };
-            if !fine {
-                return false;
+        let Some((a, len)) = hash_at(&old[at..]) else {
+            if old[at] != new[at] {
+                return None;
             }
-            at += len;
+            at += 1;
             continue;
+        };
+        if old[at..at + len] != new[at..at + len] {
+            let (b, _) = hash_at(&new[at..]).filter(|(_, l)| *l == len)?;
+            if !Kind::of(&a).is_some_and(Kind::changes) || Kind::of(&a) != Kind::of(&b) {
+                return None;
+            }
+            out.push(Swap {
+                old: a,
+                new: b,
+                text: len != HASH_LEN,
+            });
         }
-        if old[at] != new[at] {
-            return false;
-        }
-        at += 1;
+        at += len;
     }
-    true
+    Some(out)
 }
 
-/// Hashes `bytes` points at that change in a new network (each once, in order).
+/// Whether `new` is `old` with only hashes swapped ([`swaps`]).
 #[must_use]
-pub fn references(bytes: &[u8]) -> Vec<Vec<u8>> {
-    HashMapping::new().swap(bytes).waiting
+pub fn same_but_hashes(old: &[u8], new: &[u8]) -> bool {
+    swaps(old, new).is_some()
 }
 
 /// The hash starting `bytes` (as 39 bytes) and how many bytes it takes there: 39 for a binary

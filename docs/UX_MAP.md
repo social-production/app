@@ -443,14 +443,16 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/governance/`
 
 - `AddMenu.svelte`: The dock's one green add action (owner-approved mockup, 2026-11-26:
+- `AnswerPair.svelte`: The one way to say yes or no (ADR 0190): no first, yes second, two pills with a gap. A `vote` looks the same on both sides and marks your answer with…
 - `DecisionHistoryCard.svelte`: web's DecisionHistoryCard: a decision's status, requirement, tally and author; it opens the decision's vote sheet (open ones can still be voted). A p…
 - `DetailPhaseContext.svelte`: web's DetailPhaseContext: kicker, phase title and the summary's first sentence. ADR 0099: one line under the progress line, "Phase 2 of 5 · Productio…
+- `HeldVoteBar.svelte`: The bar a vote waits behind for five seconds, with Undo; and a vote that didn't go through, with Try again (ADR 0190).
 - `HistoryTab.svelte`: web's ProjectHistoryTab / EventHistoryTab:
 - `PhaseMenu.svelte`: web's PhaseMenu: every phase move behind one button, so the bar keeps one clear work action.
 - `PhaseMoveSheet.svelte`: "Advance to Activity", "Return to Proposal", "Close project".
 - `PhaseStepper.svelte`: web's DetailPhaseStepper: the project's phases, earlier ones complete, the current one marked.
 - `PhaseWorkToolbar.svelte`: web's PhaseWorkToolbar: a phase's work actions ("Add plan") and the Phase ▾ menu, moved into the Take part dock (`#detail-participation-actions`). Th…
-- `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes. Votes are final here (ADR 0033), so once cast the bar says how you voted. `docked` puts it in a sheet's joined doc…
+- `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes, neither side pushed (ADR 0190). Until the decision is made tapping the other side changes your vote, and a line sa…
 - `VoteDecisionBody.svelte`: The one vote sheet's body (owner, 2026-11-18):
 - `VoteDock.svelte`: web's VoteDockControl: a row above the action dock (ADR 0125: what is up for a vote, how many, ›) opening the full vote sheet that walks through open…
 - `VoteKicker.svelte`: The vote sheet's top line (owner, 2026-11-18):
@@ -560,7 +562,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanPlace.svelte`: Where a plan happens, as rows (owner, 2026-11-24:
 - `PlanQuestion.svelte`: One question of a plan review (Plan review mockup §2, owner 2026-11-25):
 - `PlanReview.svelte`: The plan wizard's last step as one card (Edit, Plan and Meetup mockups §B, owner 2026-11-24):
-- `PlanReviewSummary.svelte`: Your answers on one page before the final vote (Plan review mockup §3):
+- `PlanReviewSummary.svelte`: Your answers on one page before the vote (Plan review mockup §3):
 - `PlanSheet.svelte`: An opened plan as the one vote sheet (owner, 2026-11-18; Plan review mockup, 2026-11-25):
 - `PlanStagesEditor.svelte`: The plan wizard's stages step as cards (Edit, Plan and Meetup mockups §B, owner 2026-11-24):
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
@@ -716,7 +718,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `BotReviewCard.svelte`: web's ProfilePage `.bot-review-card`: an open review with its tally and votes, or a paused account's verdict and re-review (ADR 0074). The tally is t…
 - `EditProfileSheet.svelte`: Edit profile, opened over your profile (Profiles and Comments mockups §2):
 - `FollowButton.svelte`: web's profile "Follow" action: Follow → Requested (pending approval) or Following.
-- `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Accept / Decline).
+- `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Decline / Accept).
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
@@ -897,6 +899,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
 - `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
+- `HeldVoteHost.svelte`: Votes that can still be undone (ADR 0190):
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
 - `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
@@ -955,6 +958,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
+- `answers.css`: One way to say yes or no (ADR 0190, drawings docs/mockups/yes-no.html):
 - `assetmine.css`: Commons › Mine: the lists are things.css's; this is only their columns.
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
@@ -1009,6 +1013,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `fundline.css`: A fund's row (owner, 23 Dec 2026, option B):
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
+- `heldvote.css`: The five seconds a final vote can be undone in (ADR 0190):
 - `help.css`: A request's page as drawn (Invites, Help Requests and Software Screens, 2):
 - `helping.css`: Network › Help and its popups (approved drawing "Helping the network", 23 Dec 2026).
 - `index.css`: The UX pass's styles (docs/plans/UX.md), loaded by AppShell after the ported styles.
@@ -1076,8 +1081,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
 - `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
-- `sheetdock.css`: Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should both be on the dock". A sheet's footer is now the detail…
-- `sheetjoin.css`: Sheet docks as joined segments (owner, 2026-11-18:
+- `sheetdock.css`: A sheet's buttons float at its bottom: a round × and its actions as separate pills with a gap, as every yes and no (ADR 0190; owner, 24 Dec 2026: "an…
 - `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):

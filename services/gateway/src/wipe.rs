@@ -13,9 +13,9 @@ use std::path::Path;
 
 use anyhow::Context;
 
-// One account on several devices (ADR 0175) starts clean: the owner agreed to it on 23 Dec 2026, all
-// data being test data. From launch on, updates move data instead (ADR 0131).
-const GENERATION: &str = "devices";
+// The rules that let later resets keep what people wrote (ADR 0188) start clean: the owner agreed to
+// it on 24 Dec 2026, all data being test data. From then on updates move data instead (ADR 0131).
+const GENERATION: &str = "keeps";
 
 /// Clear `data_dir` unless it already holds this generation's data.
 pub fn fresh_start_once(data_dir: &Path) -> anyhow::Result<()> {

@@ -9,12 +9,14 @@ pub mod assets;
 pub mod chats;
 pub mod devices;
 pub mod distribution;
+pub mod forger;
 pub mod lending;
 pub mod links;
 pub mod migrate;
 pub mod net;
 pub mod plans;
 pub mod steps;
+pub mod votes;
 use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};
 use identity_integrity::{DirectoryProperties, Founder};
 

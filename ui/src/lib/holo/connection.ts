@@ -1,16 +1,14 @@
 import { t } from '#lib/i18n/index.ts';
 import {
   AppWebsocket,
-  CellType,
   decodeHashFromBase64,
   encodeHashToBase64,
-  setSigningCredentials,
   type CellId,
 } from '@holochain/client';
 
 import { noteCall } from './active.ts';
 import { keepAwake } from './awake.ts';
-import { forgetThisBrowser, withGrant } from './browserSession.ts';
+import { forgetThisBrowser, useCells, withGrant } from './browserSession.ts';
 import { withHeadRetry } from './headRetry.ts';
 import { relaySignals } from './incoming.ts';
 import { inTurn } from './priority.ts';
@@ -135,21 +133,13 @@ export async function attach(
   token: number[],
   beforeShow?: () => Promise<void>,
 ): Promise<AppWebsocket> {
-  for (const cell of session.cells) {
-    const cellId: CellId = [decodeHashFromBase64(cell.dna), decodeHashFromBase64(cell.agent)];
-    setSigningCredentials(cellId, session);
-  }
   forgetSharedReads();
-  client = await AppWebsocket.connect({ url: new URL(appWsUrl), token });
+  const opened = await AppWebsocket.connect({ url: new URL(appWsUrl), token });
+  await useCells(session, opened.cachedAppInfo ?? (await opened.appInfo()));
+  client = opened;
   relaySignals(client);
   deviceSession = session;
   keepAwake(session.gateway, session.signingKey);
-  // Project cells joined since sign-in were granted to this key too (/session/cells).
-  for (const cells of Object.values(client.cachedAppInfo?.cell_info ?? {})) {
-    for (const cell of cells) {
-      if (cell.type === CellType.Cloned) setSigningCredentials(cell.value.cell_id, session);
-    }
-  }
   await beforeShow?.();
   rememberAccount(session.agent);
   emit({ status: 'connected', node: describeGateway(session.gateway), agent: session.agent });

@@ -7,7 +7,7 @@ use std::collections::BTreeSet;
 
 use acting::{create_link, query, Opener};
 use hdk::prelude::*;
-use messages_integrity::{network, LinkTypes, Network};
+use messages_integrity::{network, Admission, LinkTypes, Listed, Network};
 use sp_core::conversation::{chat_seed, INBOX_TAG_MAX};
 
 use crate::guest;
@@ -94,7 +94,7 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
         };
         match out.iter_mut().find(|i| i.seed == seed) {
             // Your note to yourself may come first; the inviter's carries the admission.
-            Some(first) => first.proof = first.proof.take().or(proof),
+            Some(first) => first.proof = better(first.proof.take(), proof),
             None => out.push(Invitation {
                 from,
                 seed,
@@ -105,16 +105,45 @@ pub fn inbox() -> ExternResult<Vec<Invitation>> {
     }
     for i in &mut out {
         // As this device joins with it: the admission, with its own pass.
-        i.proof = acting::joining(i.proof.take())?;
+        let admission = i.proof.take().map(whole).transpose()?;
+        i.proof = acting::joining(admission, &i.seed)?;
     }
     Ok(out)
 }
 
-/// The membrane proof this device starts a chat or a private event of its own with: its pass,
-/// or nothing when its key is the person.
+/// After a network reset an admission by a manager names their grant in the old chat, and what lets
+/// someone's devices in is a note they, or a member who moved the chat, sent since (`moved.rs`).
+fn better(
+    first: Option<SerializedBytes>,
+    other: Option<SerializedBytes>,
+) -> Option<SerializedBytes> {
+    let listed = |p: &SerializedBytes| Listed::try_from(p.clone()).is_ok();
+    if other.as_ref().is_some_and(listed) && !first.as_ref().is_some_and(listed) {
+        return other;
+    }
+    first.or(other)
+}
+
+/// An admission with its inviter's pass in it, when what was read here holds that. The chat may
+/// have moved to a new network, where the pass it names isn't (ADR 0188).
+fn whole(admission: SerializedBytes) -> ExternResult<SerializedBytes> {
+    let Ok(mut read) = Admission::try_from(admission.clone()) else {
+        return Ok(admission);
+    };
+    let Some((device, _)) = &read.device else {
+        return Ok(admission);
+    };
+    read.pass = migrate_origin::start_seen(device)
+        .and_then(|start| pass_proof::joined(&start)?.pass)
+        .filter(|pass| pass.person == read.inviter);
+    SerializedBytes::try_from(read).map_err(|e| wasm_error!(e))
+}
+
+/// The membrane proof this device starts a chat or a private event of its own with, whose seed is
+/// `seed`: its pass, or nothing when its key is the person.
 #[hdk_extern]
-pub fn joining(_: ()) -> ExternResult<Option<SerializedBytes>> {
-    acting::joining(None)
+pub fn joining(seed: String) -> ExternResult<Option<SerializedBytes>> {
+    acting::joining(None, &seed)
 }
 
 /// Invitations you sent yourself, from your own chain (shown before gossip).

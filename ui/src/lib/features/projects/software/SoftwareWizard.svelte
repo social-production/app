@@ -52,8 +52,9 @@
     if (await sw.submit(filed)) sw.close();
   }
 
-  async function vote(choice: 'Yes' | 'No'): Promise<void> {
-    if (pr && (await sw.vote(pr, choice))) sw.close();
+  function vote(choice: 'Yes' | 'No'): void {
+    if (pr) sw.vote(pr, choice);
+    sw.close();
   }
 </script>
 
@@ -64,7 +65,7 @@
     names={sw.names}
     busy={sw.busy}
     canSubmit={canGoNext}
-    onVote={(c) => void vote(c)}
+    onVote={vote}
     onSubmit={() => void next()}
     onClose={() => sw.close()}
   >
