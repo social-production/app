@@ -203,6 +203,12 @@ async function openVotes(page) {
     else break;
   }
   await page.keyboard.press("Escape");
+  // A vote waits five seconds for Undo (ADR 0190); the next person must find it cast. One that
+  // came after the others had decided is refused, and stays with "Try again".
+  const answered = () =>
+    Object.keys(localStorage).filter((k) => k.startsWith("held-vote:")).length <=
+    [...document.querySelectorAll("button")].filter((b) => b.textContent.trim() === "Try again").length;
+  await page.waitForFunction(answered, null, slow);
   return Math.min(cast + seen, total);
 }
 

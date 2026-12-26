@@ -5,12 +5,16 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
 
-import { BASE, browser, continueSteps, device, errors, log, onboarding, phraseSignIn } from './lib.mjs';
+import { BASE, browser, continueSteps, device, errors, log, onboarding, phraseSignIn, signUp } from './lib.mjs';
 
 const [one] = JSON.parse(readFileSync(new URL('./fixtures/dev-founders.json', import.meta.url)));
 const out = process.env.E2E_OUT ?? 'screens';
 mkdirSync(out, { recursive: true });
 const stamp = Date.now().toString(36).slice(-4);
+const friend = `Friend${stamp}`;
+const other = await device();
+await signUp(other, friend); // Someone to put in a group: a fresh network has nobody.
+await other.context().close();
 
 /** What is wrong with the buttons on the screen now; a list of plain sentences. */
 const wrongNow = (page) =>
@@ -178,20 +182,17 @@ log("the browser's back button asks as well");
 await page.goto(`${BASE}/messages`);
 await page.getByRole('button', { name: 'New message' }).click({ timeout: 60_000 });
 await page.getByRole('button', { name: 'New group' }).click();
-const person = page.locator('button.person-row').first();
-if (await person.waitFor({ timeout: 30_000 }).then(() => true, () => false)) {
-  await person.click();
-  await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await right(page, 'naming a group');
-  await page.screenshot({ path: `${out}/steps-group-390.png` });
-  await page.getByLabel('Group name').fill('Wall crew');
-  await page.getByRole('button', { name: 'Close', exact: true }).click();
-  await ask(page).getByRole('button', { name: 'Keep writing' }).click();
-  assert.equal(await page.getByLabel('Group name').inputValue(), 'Wall crew');
-  await page.locator('.step-back').click();
-  await page.getByText('1 selected').waitFor();
-  log('a new group goes back, on and out');
-} else log('SKIPPED: a new group (nobody else on this network yet)');
+await page.locator('button.person-row:not(.group-row)', { hasText: friend }).click({ timeout: 60_000 });
+await page.getByRole('button', { name: 'Next', exact: true }).click();
+await right(page, 'naming a group');
+await page.screenshot({ path: `${out}/steps-group-390.png` });
+await page.getByLabel('Group name').fill('Wall crew');
+await page.getByRole('button', { name: 'Close', exact: true }).click();
+await ask(page).getByRole('button', { name: 'Keep writing' }).click();
+assert.equal(await page.getByLabel('Group name').inputValue(), 'Wall crew');
+await page.locator('.step-back').click();
+await page.getByText('1 selected').waitFor();
+log('a new group goes back, on and out');
 
 // Arabic: Back is on the right and the main button on the left.
 await page.evaluate(() => localStorage.setItem('sp_language', 'ar'));

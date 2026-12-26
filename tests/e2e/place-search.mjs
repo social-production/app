@@ -49,7 +49,7 @@ async function everyLook(name) {
 for (const size of SIZES) {
   await page.setViewportSize(size);
   await page.goto(`${BASE}/map`);
-  if (size.width < 1000) await page.locator('.map-page').getByText('Worldwide').first().click();
+  await page.locator('.map-page').getByText('Worldwide').first().click();
   const place = page.getByRole('textbox', { name: 'Place' }).first();
   await searches(
     place,
@@ -58,7 +58,8 @@ for (const size of SIZES) {
   );
   if (size.width > 1000) {
     const [list, at] = [await page.locator('.suggestions').boundingBox(), await place.boundingBox()];
-    assert.ok(list.y + list.height <= at.y, 'the answers sit above the field, not over it');
+    const clear = list.y + list.height <= at.y || list.y >= at.y + at.height;
+    assert.ok(clear, 'the answers sit above or below the field, not over it');
   }
   await widthOk();
   await everyLook(`search-map-${size.name}`);

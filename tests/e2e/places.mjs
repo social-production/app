@@ -56,19 +56,20 @@ assert.ok(charter.includes('exact'), 'a public project keeps the exact spot');
 log('the project was saved with its place');
 
 // web's ProposeEditSheet: the picker opens on the saved place; picking another proposes it.
-await page.getByRole('button', { name: 'Edit', exact: true }).click();
-const sheet = page.locator('.edit-sheet');
+await page.getByRole('button', { name: 'More actions' }).click();
+await page.getByRole('menuitem', { name: 'Edit' }).click();
+const sheet = page.locator('.create-sheet');
 const editField = sheet.getByRole('textbox', { name: 'Place' });
 assert.equal(await editField.inputValue(), label.slice(0, 160).trim());
 const before = sent.length;
 assert.equal(lookups.length, 1, 'one search, one request');
 await editField.fill('Carlton Melbourne');
 await editField.press('Enter');
-const portaled = page.locator('.location-portal .suggestions button').first();
-await portaled.waitFor({ timeout: 30_000 });
+const nearby = sheet.locator('.location-picker .suggestions button').first();
+await nearby.waitFor({ timeout: 30_000 });
 await page.screenshot({ path: `${out}/places-edit.png` });
-const moved = (await portaled.innerText()).trim();
-await portaled.click();
+const moved = (await nearby.innerText()).trim();
+await nearby.click();
 assert.equal(await editField.inputValue(), moved.slice(0, 160).trim());
 await sheet.getByRole('button', { name: 'Propose Edit' }).click();
 await sheet.waitFor({ state: 'hidden', timeout: 60_000 });
