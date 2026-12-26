@@ -153,7 +153,7 @@ fn newest(
             continue;
         }
         if let Some(message) = reads::decode(&record)? {
-            return Ok(Some((message, record.action().timestamp())));
+            return Ok(Some((message, migrate_origin::time(&record))));
         }
     }
     Ok(None)

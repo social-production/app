@@ -129,7 +129,7 @@ pub fn newest(
             continue;
         }
         if let Some(message) = reads::decode(&record)? {
-            out.insert(original, (message, record.action().timestamp()));
+            out.insert(original, (message, migrate_origin::time(&record)));
         }
     }
     Ok(out)

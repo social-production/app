@@ -14,6 +14,7 @@ pub enum HealthLink {
     Letterboxes = 2,
     Notes = 3,
     Removals = 4,
+    Carried = 5,
 }
 
 const HEALTH: ZomeIndex = ZomeIndex(0);
@@ -64,15 +65,34 @@ pub fn devices_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
     listed(links_soon(vec![person], HealthLink::Devices)?)
 }
 
+/// What this node has about where a person's records are.
+#[derive(Clone, Debug, Default)]
+pub struct KnownHere {
+    pub devices: Vec<AgentPubKey>,
+    /// Lists of their records that others carried here (`health_integrity::Carried`).
+    pub carried: Vec<ActionHash>,
+}
+
 /// [`devices_of`] as this node has them, without asking the network when it knows of several: every
-/// start asks (`holo/devices.ts`), and one added since shows from then on.
-pub fn devices_known(person: &AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    let here = vec![person.clone()];
-    let known = listed(links(here, HealthLink::Devices, &GetOptions::local())?)?;
-    if known.len() > 1 {
-        return Ok(known);
-    }
-    devices_of(person.clone())
+/// start asks (`holo/devices.ts`), and one added since shows from then on. The lists come in the
+/// same read.
+pub fn known_here(person: &AgentPubKey) -> ExternResult<KnownHere> {
+    let local = GetOptions::local();
+    let input = |link: HealthLink| {
+        GetLinksInput::from_query(LinkQuery::new(person.clone(), link.filter()), local.clone())
+    };
+    let inputs = vec![input(HealthLink::Devices), input(HealthLink::Carried)];
+    let mut found = HDK.with(|h| h.borrow().get_links(inputs))?;
+    let lists = found.pop().unwrap_or_default().into_iter();
+    let devices = listed(found)?;
+    Ok(KnownHere {
+        devices: if devices.len() > 1 {
+            devices
+        } else {
+            devices_of(person.clone())?
+        },
+        carried: lists.filter_map(|l| l.target.into_action_hash()).collect(),
+    })
 }
 
 fn listed(found: Vec<Vec<Link>>) -> ExternResult<Vec<AgentPubKey>> {
@@ -113,27 +133,23 @@ pub fn letterboxes_of(person: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
 /// The devices each of `people` removed, as readers apply it. The earliest end counts when several
 /// devices wrote one down.
 pub fn cuts_of(people: Vec<AgentPubKey>) -> ExternResult<Vec<Vec<Cut>>> {
-    links_soon(people, HealthLink::Removals)?
+    Ok(links_soon(people, HealthLink::Removals)?
         .into_iter()
         .map(cuts)
-        .collect()
+        .collect())
 }
 
-fn cuts(links: Vec<Link>) -> ExternResult<Vec<Cut>> {
+fn cuts(links: Vec<Link>) -> Vec<Cut> {
     let mut out: Vec<Cut> = Vec::new();
     for link in links {
         let removal = Removal::from_tag(own_tag(&link.tag));
         let (Some(device), Some(removal)) = (link.target.into_agent_pub_key(), removal) else {
             continue;
         };
-        let last_seq = match removal.last {
-            Some(hash) => get(hash, GetOptions::default())?.map(|r| r.action().action_seq()),
-            None => None,
-        };
         match out.iter_mut().find(|c| c.device == device) {
             Some(cut) => {
                 cut.at = cut.at.min(removal.at);
-                cut.last_seq = match (cut.last_seq, last_seq) {
+                cut.last = match (cut.last, removal.last) {
                     (Some(a), Some(b)) => Some(a.min(b)),
                     (a, b) => a.or(b),
                 };
@@ -142,9 +158,9 @@ fn cuts(links: Vec<Link>) -> ExternResult<Vec<Cut>> {
                 device,
                 at: removal.at,
                 keep: removal.keep,
-                last_seq,
+                last: removal.last,
             }),
         }
     }
-    Ok(out)
+    out
 }

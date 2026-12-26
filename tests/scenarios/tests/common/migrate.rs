@@ -15,6 +15,7 @@ pub struct ExportPage {
 pub struct Export {
     pub zomes: Vec<String>,
     pub records: Vec<Record>,
+    pub start: Option<migrate_proof::Start>,
     pub next: Option<u32>,
 }
 
@@ -22,7 +23,8 @@ pub struct Export {
 pub struct ImportBatch {
     pub zomes: Vec<String>,
     pub records: Vec<Record>,
-    pub known: Vec<(Vec<u8>, Vec<u8>)>,
+    pub start: Option<migrate_proof::Start>,
+    pub known: Vec<(ActionHash, ActionHash)>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -78,12 +80,12 @@ pub async fn import(
     cell: &SweetCell,
     old: &Export,
     records: Vec<Record>,
-    dnas: &(DnaHash, DnaHash),
 ) -> ImportReport {
     let batch = ImportBatch {
         zomes: old.zomes.clone(),
         records,
-        known: vec![(dnas.0.get_raw_39().to_vec(), dnas.1.get_raw_39().to_vec())],
+        start: old.start.clone(),
+        known: Vec::new(),
     };
     conductors[i]
         .call(&cell.zome("migrate"), "import_own", batch)

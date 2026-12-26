@@ -8,7 +8,6 @@ mod board_api;
 mod bot_notices;
 mod bot_review;
 mod deactivation;
-mod devices;
 mod feedback;
 mod feedback_comments;
 mod follow_links;
@@ -161,28 +160,6 @@ pub fn project_allowance(_: ()) -> ExternResult<Allowance> {
 #[hdk_extern]
 pub fn claim_full_standing(_: ()) -> ExternResult<ActionHash> {
     standing::claim()
-}
-
-#[hdk_extern]
-pub fn link_device(link: identity_integrity::DeviceLink) -> ExternResult<ActionHash> {
-    devices::link(link)
-}
-
-#[hdk_extern]
-pub fn get_devices(agent: AgentPubKey) -> ExternResult<Vec<AgentPubKey>> {
-    devices::confirmed(&agent)
-}
-
-/// Whose device `agent` is, and which devices it has (for showing one person per row).
-#[hdk_extern]
-pub fn get_pairing(agent: AgentPubKey) -> ExternResult<devices::Pairing> {
-    devices::pairing(&agent)
-}
-
-/// Pairings other devices started with me, waiting for my confirmation.
-#[hdk_extern]
-pub fn device_requests(_: ()) -> ExternResult<Vec<identity_integrity::DeviceLink>> {
-    devices::requests()
 }
 
 /// Write a vouch exactly as given, skipping the friendly checks in `vouch`. The rules are

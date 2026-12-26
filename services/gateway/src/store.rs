@@ -2,6 +2,7 @@
 //! gateway needs to host people: which passkeys and device signing keys belong to which
 //! hosted agent. No names, emails or passwords; everything else lives in Holochain.
 
+use std::collections::HashSet;
 use std::path::Path;
 
 use sqlx::sqlite::{SqliteConnectOptions, SqliteJournalMode, SqlitePool, SqliteSynchronous};
@@ -24,6 +25,9 @@ create table if not exists signing_keys (
   signing_key text primary key,
   agent text not null references persons(agent),
   created_at integer not null
+);
+create table if not exists moved_apps (
+  app text primary key
 );";
 
 #[derive(Clone, Debug)]
@@ -98,6 +102,23 @@ impl Store {
                 .fetch_all(&self.pool)
                 .await?;
         Ok(rows.iter().map(|r| r.get("agent")).collect())
+    }
+
+    /// Old apps with nothing left to move to the new network (ADR 0131). Being disabled doesn't say
+    /// so: an account that sleeps is disabled too.
+    pub async fn moved_apps(&self) -> anyhow::Result<HashSet<String>> {
+        let rows = sqlx::query("select app from moved_apps")
+            .fetch_all(&self.pool)
+            .await?;
+        Ok(rows.iter().map(|r| r.get("app")).collect())
+    }
+
+    pub async fn mark_moved(&self, app: &str) -> anyhow::Result<()> {
+        sqlx::query("insert or ignore into moved_apps (app) values (?)")
+            .bind(app)
+            .execute(&self.pool)
+            .await?;
+        Ok(())
     }
 
     /// The person's page is open (`/session/alive`): note it so their app stays awake.

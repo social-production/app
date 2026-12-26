@@ -3,6 +3,7 @@
 
 mod adding;
 mod announce;
+mod carried;
 mod devices;
 mod notes;
 pub use adding::{AddInput, Parcel, TurnInput};
@@ -11,7 +12,7 @@ pub use devices::{DeviceView, SignedRemoval};
 
 use hdk::prelude::*;
 use health_integrity::{Acting, EntryTypes, Heartbeat, LinkTypes, Removal};
-use pass_proof::Cut;
+use pass_proof::{Cut, Place};
 
 const ANCHOR: &str = "all_heartbeats";
 
@@ -72,9 +73,16 @@ pub struct RemoveInput {
 /// this device sees it, still counts.
 #[hdk_extern]
 pub fn remove_device(input: RemoveInput) -> ExternResult<ActionHash> {
-    let last = acting::activity(&input.device, &ChainQueryFilter::new())
-        .into_values()
+    let seq = acting::activity(&input.device, &ChainQueryFilter::new())
+        .into_keys()
         .next_back();
+    let last = match (seq, acting::start_of(&input.device)?) {
+        (Some(seq), Some(start)) => Some(Place {
+            chain: start.action().timestamp(),
+            seq,
+        }),
+        _ => None,
+    };
     let removal = Removal {
         at: input.at,
         keep: input.keep,
@@ -144,6 +152,7 @@ pub fn get_heartbeat(hash: ActionHash) -> ExternResult<Option<Record>> {
 #[cfg(test)]
 mod tests {
     use super::LinkTypes;
+    use health_integrity::UnitEntryTypes;
     use migrate_origin::HealthLink;
 
     /// Other zomes read these links by number (`migrate_origin::HealthLink`).
@@ -153,5 +162,23 @@ mod tests {
         assert_eq!(LinkTypes::Letterboxes as u8, HealthLink::Letterboxes as u8);
         assert_eq!(LinkTypes::Notes as u8, HealthLink::Notes as u8);
         assert_eq!(LinkTypes::Removals as u8, HealthLink::Removals as u8);
+        assert_eq!(LinkTypes::Carried as u8, HealthLink::Carried as u8);
+    }
+
+    /// Rules tell the proof before a moved record by these numbers, and by this zome coming first.
+    #[test]
+    fn entry_numbers_match() {
+        assert_eq!(
+            UnitEntryTypes::MigratedFrom as u8,
+            migrate_proof::ENTRY_INDEX
+        );
+        assert_eq!(UnitEntryTypes::Moves as u8, migrate_proof::MOVES_INDEX);
+        for dna in ["directory", "project", "conversation"] {
+            let root = env!("CARGO_MANIFEST_DIR");
+            let yaml = std::fs::read_to_string(format!("{root}/../../../dnas/{dna}/dna.yaml"));
+            let yaml = yaml.expect("dna.yaml");
+            let first = yaml.lines().find_map(|l| l.trim().strip_prefix("- name: "));
+            assert_eq!(first, Some("health_integrity"), "{dna}");
+        }
     }
 }
