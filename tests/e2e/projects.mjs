@@ -187,6 +187,21 @@ await ann.getByText('No type yet').waitFor({ timeout: 60_000 });
 assert.equal(await ann.getByText('New members can start').count(), 0, 'the limit shows near its end');
 log('a New member with most of the week left sees no limit note');
 
+// A page you have seen before opens on its copy, reads the project once more and rests. It used to
+// read it over and over, which also kept the bell and the activity panel waiting for ever.
+await ann.goto(projectUrl);
+await ann.getByRole('heading', { name: title }).waitFor({ timeout: 60_000 });
+const lastRead = () =>
+  ann.evaluate(() => {
+    const key = Object.keys(localStorage).find((k) => k.startsWith('project-page:'));
+    return JSON.parse(localStorage.getItem(key)).at;
+  });
+await ann.waitForTimeout(10_000);
+const restedAt = await lastRead();
+await ann.waitForTimeout(5000);
+assert.equal(await lastRead(), restedAt, 'an open project page is not read again and again');
+log('a project page seen before rests once it is read');
+
 assert.deepEqual(errors, [], 'no page errors');
 log('all M2 project checks passed');
 await browser.close();
