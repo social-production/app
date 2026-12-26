@@ -18,6 +18,7 @@ mod commons;
 mod directory;
 mod fill;
 mod forged;
+mod old_rules;
 mod private;
 mod questions;
 mod removed;
@@ -109,6 +110,12 @@ async fn seed(change: Change) -> Seed {
 }
 
 async fn seed_with(packed: Vec<u8>, change: Change) -> Seed {
+    let next = next_version(&packed, change);
+    seed_between(packed, next).await
+}
+
+/// A seed on `packed`, and the same one after an update to `packed_next`.
+async fn seed_between(packed: Vec<u8>, packed_next: Vec<u8>) -> Seed {
     static RUN: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
     let run = RUN.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let dir = std::env::temp_dir().join(format!("seed-moves-{}-{run}", std::process::id()));
@@ -122,7 +129,6 @@ async fn seed_with(packed: Vec<u8>, change: Change) -> Seed {
     let url = format!("http://{}", bootstrap.listen_addrs()[0]);
     let happ = dir.join("this.happ");
     std::fs::write(&happ, &packed).expect("write");
-    let packed_next = next_version(&packed, change);
     let next = dir.join("next.happ");
     std::fs::write(&next, &packed_next).expect("write");
     let config = Config {

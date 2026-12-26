@@ -280,6 +280,7 @@ dependencies = [
  "holochain_types",
  "migrate_proof",
  "serde",
+ "serde_bytes",
  "serde_json",
  "serde_urlencoded",
  "sp_core",

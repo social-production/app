@@ -80,6 +80,10 @@ impl Node {
     ) -> anyhow::Result<AppInfo> {
         let id = app_id(person, &self.happ_version);
         let mut here = self.find_app(&id).await?;
+        // Right after a reset it is still on the old network, with their name (ADR 0198).
+        if here.is_none() && Box::pin(self.follow_update(person, happ)).await? {
+            here = self.find_app(&id).await?;
+        }
         if start.is_some() && here.is_some() {
             let device = Box::pin(self.device_key(person, happ)).await?;
             if here.as_ref().is_some_and(|app| app.agent_pub_key != device) {

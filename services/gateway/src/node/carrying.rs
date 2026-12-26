@@ -26,6 +26,12 @@ impl Node {
             };
             let directory = provisioned(&old, "directory")?;
             if !can_move(&calls, &directory).await? {
+                // Nothing here comes along (ADR 0198). It stops, so that two networks don't run side
+                // by side, and keeps its data until `remove_stale_apps`.
+                self.admin(AdminRequest::DisableApp {
+                    installed_app_id: old.installed_app_id.clone(),
+                })
+                .await?;
                 continue;
             }
             let people = everyone(&calls, &directory).await;

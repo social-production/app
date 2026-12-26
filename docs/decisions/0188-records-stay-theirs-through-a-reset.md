@@ -2,7 +2,7 @@
 
 Date: 2026-12-24. Status: accepted (the owner agreed to the reset; all data today is test data). Builds on
 ADRs 0131, 0146 and 0175. **Changes the rules of all three DNAs**, and ships in the same reset as moderator
-powers (ADR 0184). That reset may lose data. Every later one can keep it, because of this.
+powers (ADR 0184). That reset loses what was written before and keeps the accounts (ADR 0198). Every later one can keep it, because of this.
 
 ## Context
 ADR 0131 moves records to a new network with proof of their original, and ADR 0146 lets any node carry other

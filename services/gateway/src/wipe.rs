@@ -13,9 +13,10 @@ use std::path::Path;
 
 use anyhow::Context;
 
-// The rules that let later resets keep what people wrote (ADR 0188) start clean: the owner agreed to
-// it on 24 Dec 2026, all data being test data. From then on updates move data instead (ADR 0131).
-const GENERATION: &str = "keeps";
+// Left as it is on purpose at the reset of ADR 0188 and 0184: a wipe would sign everybody out, and would
+// make going back impossible. That reset leaves the old network's data where it is instead (ADR
+// 0198), and later ones move it (ADR 0131).
+const GENERATION: &str = "devices";
 
 /// Clear `data_dir` unless it already holds this generation's data.
 pub fn fresh_start_once(data_dir: &Path) -> anyhow::Result<()> {

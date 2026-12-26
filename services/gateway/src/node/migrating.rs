@@ -12,8 +12,8 @@ use std::path::Path;
 
 use anyhow::anyhow;
 use archive::{
-    can_move, carry_cell, invite_again, left_behind, members_only, migrate_cell, rejoins_with,
-    CellReport, Moving, Unmoved,
+    carry_cell, invite_again, left_behind, members_only, migrate_cell, rejoins_with, CellReport,
+    Moving, Unmoved,
 };
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain::prelude::*;
@@ -134,6 +134,9 @@ impl Node {
         carried: &mut HashSet<DnaHash>,
         total: &mut Migration,
     ) -> anyhow::Result<CellReport> {
+        if self.stays_behind(old).await? {
+            return Ok(CellReport::default());
+        }
         let mut new = Box::pin(self.same_account(old, happ)).await?;
         let calls = |app: &AppInfo| AsArchivist {
             node: self,
@@ -142,9 +145,6 @@ impl Node {
         let (reads, writes) = (calls(old), calls(&new));
         let mut report = CellReport::default();
         let directory = provisioned(old, "directory")?;
-        if !can_move(&reads, &directory).await? {
-            return Ok(report);
-        }
         let mut moving = Moving {
             leave: left_behind(&reads, &directory, &provisioned(old, "project")?).await?,
             ..Moving::default()

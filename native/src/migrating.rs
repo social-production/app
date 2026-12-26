@@ -7,8 +7,8 @@
 
 use anyhow::anyhow;
 use archive::{
-    can_move, carry_cell, invite_again, joined_with, left_behind, members_only, migrate_cell,
-    rejoins_with, CellReport, Moving, Unmoved,
+    can_move, carry_cell, closed, introduce, invite_again, joined_with, left_behind, members_only,
+    migrate_cell, rejoins_with, taken_away, Calls, CellReport, Moving, Unmoved,
 };
 use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
 use holochain::prelude::*;
@@ -77,16 +77,28 @@ pub async fn carry_over(runtime: &Runtime) -> anyhow::Result<Option<AppInfo>> {
     if !matches!(from.status, AppStatus::Enabled) {
         runtime.enable_app(from.installed_app_id.clone()).await?;
     }
-    let pass = Box::pin(joined_with(
-        &on_device(runtime, from),
-        &provisioned(from, "directory")?,
-    ))
-    .await?;
+    let (calls, directory) = (on_device(runtime, from), provisioned(from, "directory")?);
+    if Box::pin(stays_out(&calls, &directory)).await? {
+        log::info!("this device is no longer the account's, or the account is closed");
+        return Ok(None);
+    }
+    let pass = Box::pin(joined_with(&calls, &directory)).await?;
     let payload = installing(id.clone(), from.agent_pub_key.clone(), pass);
     Box::pin(runtime.install_app(payload)).await?;
     let app = runtime.enable_app(id.clone()).await?;
     log::info!("account carried over to {id}");
     Ok(Some(app))
+}
+
+/// Whether this device was taken away from the account, or the account was closed: neither starts
+/// again on a new network by itself.
+async fn stays_out(calls: &OnDevice, directory: &CellId) -> anyhow::Result<bool> {
+    let device = directory.agent_pubkey().clone();
+    let person: AgentPubKey = calls
+        .call(directory, "health", "person_of", device.clone())
+        .await?;
+    Ok(closed(calls, directory, &person).await?
+        || taken_away(calls, directory, &person, &device).await?)
 }
 
 /// Move what is still on older versions, then tidy them. Safe to run on every start.
@@ -162,6 +174,9 @@ pub async fn move_app(
     let mut sum = CellReport::default();
     let directory = provisioned(old, "directory")?;
     if !can_move(&from, &directory).await? {
+        if matches!(whose, Whose::Own { .. }) {
+            bring_name(&from, &directory, &to, &provisioned(&new, "directory")?).await?;
+        }
         return Ok(sum);
     }
     let mut moving = Moving {
@@ -209,6 +224,18 @@ pub async fn move_app(
         }
     }
     Ok(sum)
+}
+
+/// From a network whose records can't move, the person comes with their profile only (ADR 0198).
+async fn bring_name(
+    from: &OnDevice,
+    old: &CellId,
+    to: &OnDevice,
+    new: &CellId,
+) -> anyhow::Result<()> {
+    let device = old.agent_pubkey().clone();
+    let person: AgentPubKey = from.call(old, "health", "person_of", device).await?;
+    introduce(from, old, to, new, &person).await.map(|_| ())
 }
 
 pub fn on_device(runtime: &Runtime, app: &AppInfo) -> OnDevice {
