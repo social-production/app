@@ -148,7 +148,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 ## Sheets and popups
 
 - **The base:** every popup builds on `components/overlay/OverlaySheet.svelte`.
-  - Close is the footer ×.
+  - Close is the footer × on phones; on a computer a round × in the top right corner, with plain buttons at the bottom right (`ux/desktopsheets.css`).
   - Actions go in `.sheet-actions`.
   - Confirms use `ConfirmDialog.svelte`.
 - **Shared sheets in `components/overlay/`:**
@@ -171,7 +171,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
   - Feedback: `components/feedback/FeedbackComposeSheet.svelte`.
   - Values: `components/values/AddValueSheet.svelte`.
   - The board: `components/board/*Sheet.svelte`.
-- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css`, `ux/sheetdock.css`, `ux/decisionsheet.css`,
+- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css` and `ux/sheetdock.css` (phones), `ux/desktopsheets.css` (computers), `ux/decisionsheet.css`,
   plus one file per sheet (`ux/plansheet.css`, `ux/requestsheet.css` and so on).
 
 ## Feed cards
@@ -204,8 +204,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | Follow / Message | `features/people/FollowButton.svelte`, `MessageButton.svelte` |
 | Report control and menu | `components/moderation/ReportControl.svelte`, `ReportMenu`, `CardReport` |
 | Language picker | `components/language/LanguagePicker.svelte` |
-| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte`, `RadiusCombobox` |
-| Map filter capsule | `features/map/MapFilterCapsule.svelte`, `MapFilters` (`ux/mapcapsule.css`) |
+| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte` |
+| Map filter capsule | `features/map/MapFilterCapsule.svelte` (`ux/mapcapsule.css`; on a computer `ux/mapbar.css`), `MapControls.svelte` |
 | Infinite scroll | `components/InfiniteSentinel.svelte` |
 
 ## Marks, badges and icons
@@ -327,10 +327,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
-- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
+- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open. The whole row opens the vote, or the hand-over once it passed (owner, 24 Dec 2…
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 - `ThingFilters.svelte`: Search, and one tap a filter: only kinds that are here, and whether it is free now. The two can be on together; All clears both.
-- `ThingRows.svelte`: Commons items as rows: a picture for its kind, its name, who keeps it, and in words whether it is free. Tapping one opens its details.
+- `ThingPic.svelte`: A commons item's own photo, or the picture for its kind while it has none (approved drawing "A project's Commons tab", 24 Dec 2026).
+- `ThingRows.svelte`: Commons items as rows: its photo or its kind's picture, its name, who keeps it (on the network's list) or how its description starts, and in words wh…
 - `ThingSheet.svelte`: One commons item's details, over the list it was tapped in (owner, 23 Dec 2026:
 
 #### `ui/src/lib/components/board/`
@@ -495,12 +496,12 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 - `PlaceModeRow.svelte`: The Physical · Online · TBD chips above a place search (LocationPicker).
 - `PlaceQuickPicks.svelte`: Suggested places under a place search (your home area, recent places; LocationPicker).
+- `PlaceSearchButton.svelte`: The magnifier at the end of a place field:
 
 #### `ui/src/lib/components/map/`
 
 - `MapDiscoveryCard.svelte`: web's `components/cards/map/MapDiscoveryCard.svelte`:
 - `RadiusChips.svelte`: The distance as one-tap chips, for sheets with room for them (the Region filter sheet; owner, 2026-11-17), and a "km" box under them for any other di…
-- `RadiusCombobox.svelte`: web's `components/shared/RadiusCombobox.svelte` as a button that opens a Distance sheet:
 
 #### `ui/src/lib/components/messages/`
 
@@ -582,7 +583,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/settings/`
 
 - `DistanceChoice.svelte`: Owner's fix 3d (2026-11-17): preset distances you tap, and a box below them you can type any distance into (km). `value` is a radius as the Region fe…
-- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update. "Use my location" comes first, and each match shows…
+- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update; it searches on Enter or the button (ADR 0185). "Use…
 - `SettingChoice.svelte`: A setting with a few choices: a row showing the current one, and a small sheet listing them (a coloured dot beside each when it has a `swatch`). Choo…
 - `SettingPanel.svelte`: A setting that needs more than a list of choices:
 - `SettingRow.svelte`: One setting as a row (Settings as drawn, 2026-11-13):
@@ -670,8 +671,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LinksCard.svelte`: The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
 - `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out; LinksCard says what they…
+- `MapControls.svelte`: Full screen, my location and zoom, together at the map's bottom right on a computer (approved drawing "Map controls float on the map", 24 Dec 2026).
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
-- `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).
 - `MapLoading.svelte`: Map Redesign §4 (owner, 2026-11-17): while pins load, the app's green line runs along the top of the map and faint pin shapes pulse; when they land,…
 - `MapPanel.svelte`: web's `features/map/MapPanel.svelte` (ADR 0085):
@@ -728,6 +729,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved drawing "Links and commons, tidied", owner 23 Dec 2026):
+- `CommonsItem.svelte`: An item opened in the Commons tab of the project that keeps it:
 - `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
 - `FundDonate.svelte`: The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post.
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
@@ -873,7 +875,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
-- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), and the device-location opt-in. Kept on this device (ADR 0081).
 - `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
@@ -985,6 +987,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `daytime.css`: A small month calendar and time wheels (Activity creation mockup v2, owner 2026-11-25).
 - `decisionsheet.css`: The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green kind line over a plain headline, the proposal unboxed, o…
 - `deleteaccount.css`: The public account-deletion page (ADR 0147).
+- `desktop.css`: On a computer an action button is as wide as its words (approved drawings "The app on a big screen", 24 Dec 2026).
+- `desktopsheets.css`: Popups on a computer (approved drawing "Popups made for a mouse", 24 Dec 2026):
 - `detail.css`: Detail pages (ADR 0099): overrides of the ported detail.css. Tabs are plain words with an underline on phones (as on Twitter's profile page) and a ro…
 - `detailchat.css`: Owner's fix 3a (2026-11-17): the Chat tab of projects, events and requests looks like Messenger. The page's tabs name the chat, so there's no "# proj…
 - `detailfacts.css`: Detail Pages Cleanup §3–4: a detail page's facts as one grouped card of rows.
@@ -1020,6 +1024,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
 - `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
+- `mapbar.css`: The map on a computer, not full screen (approved drawing "Map controls float on the map", 24 Dec 2026):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):
 - `mapfilters.css`: The map's filters on phones and in fullscreen (ADR 0103; Polish Pass, 2026-11-16):
@@ -1045,6 +1050,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
 - `pinonmap.css`: "Place it on the map" (owner, 2026-12-15):
+- `placesearch.css`: The search button at the end of a place field (ADR 0185):
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).

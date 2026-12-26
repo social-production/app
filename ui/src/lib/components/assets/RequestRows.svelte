@@ -1,27 +1,33 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
-  import { dateSpan, GETTING_LABELS, type AssetRequestItem } from '#lib/domain/assets.ts';
+  import {
+    dateSpan,
+    GETTING_LABELS,
+    type AssetItem,
+    type AssetRequestItem,
+  } from '#lib/domain/assets.ts';
   import { LOAN_STATES } from '#lib/domain/loans.ts';
 
-  import CategoryIcon from './CategoryIcon.svelte';
+  import ThingPic from './ThingPic.svelte';
   import '#lib/components/styles/ux/things.css';
 
-  /** Requests to use assets: what, when, and a Vote link while one is open. */
+  /** Requests to use assets: what, when, and a Vote link while one is open. The whole row opens
+   * the vote, or the hand-over once it passed (owner, 24 Dec 2026). */
   interface Props {
     requests: AssetRequestItem[];
-    /** Asset names by id, where this project holds them. */
-    names: Map<string, string>;
-    /** What kind of thing each is, where known, for its picture. */
-    kinds?: Map<string, string> | undefined;
+    /** The commons items this project holds, by id: their names, kinds and photos. */
+    things: Map<string, AssetItem>;
+    /** Finds a photo's address (`scopeImageUrl`). */
+    photoUrl?: (hash: string) => Promise<string | null>;
     voteHref: (id: string) => string;
     /** Opens a passed request's hand-over: sent and back for the manager, received for the
      * borrower (ADR 0136, 0138). */
     onLoan?: ((r: AssetRequestItem) => void) | undefined;
-    /** Whose hand-over this viewer may open; all of them when absent. */
+    /** Whose hand-over this viewer may sign; all of them when absent. */
     canLoan?: (r: AssetRequestItem) => boolean;
   }
 
-  let { requests, names, kinds, voteHref, onLoan, canLoan }: Props = $props();
+  let { requests, things, photoUrl, voteHref, onLoan, canLoan }: Props = $props();
 
   const TONE: Record<string, string> = {
     booked: 'use',
@@ -31,20 +37,39 @@
   };
 
   const when = (r: AssetRequestItem) => dateSpan(r.from, r.until);
+  const late = (r: AssetRequestItem) => r.status === 'passed' && r.state === 'overdue';
 </script>
+
+{#snippet what(r: AssetRequestItem)}
+  <b
+    >{things.get(r.asset)?.name ?? (r.assetName || t('A commons item'))}{r.count > 1
+      ? ` ×${r.count}`
+      : ''}</b
+  >
+{/snippet}
 
 <ul class="thing-list">
   {#each requests as r (r.id)}
     <li class="thing-row">
-      <CategoryIcon category={kinds?.get(r.asset)} />
+      <ThingPic
+        category={things.get(r.asset)?.category}
+        photo={things.get(r.asset)?.photo}
+        load={photoUrl}
+      />
       <span class="thing-copy">
-        <b
-          >{names.get(r.asset) ?? (r.assetName || t('A commons item'))}{r.count > 1
-            ? ` ×${r.count}`
-            : ''}</b
-        >
+        {#if r.status === 'open'}
+          <a class="thing-whole" href={voteHref(r.id)} data-sveltekit-reload>{@render what(r)}</a>
+        {:else if onLoan}
+          <button class="thing-whole" type="button" onclick={() => onLoan(r)}
+            >{@render what(r)}</button
+          >
+        {:else}
+          {@render what(r)}
+        {/if}
         <small
-          >{when(r)} · {r.useUp ? t('used up') : t('lend')}{r.forUser
+          >{late(r)
+            ? `${t('{n} days late', { n: r.daysOverdue })}${r.forSpace ? ` · ${t('for {space}', { space: t(r.forSpace) })}` : ''} · `
+            : ''}{when(r)} · {r.useUp ? t('used up') : t('lend')}{r.forUser
             ? ` · ${t('for a person')}`
             : ''}{r.getting !== 'Collect' ? ` · ${t(GETTING_LABELS[r.getting])}` : ''}</small
         >
@@ -59,11 +84,7 @@
         {#if r.status === 'open'}
           <a class="thing-act primary" href={voteHref(r.id)} data-sveltekit-reload>{t('Vote')}</a>
         {:else if r.state && LOAN_STATES[r.state]}
-          <span class={`thing-tag ${TONE[r.state] ?? ''}`}
-            >{t(LOAN_STATES[r.state] ?? '')}{r.daysOverdue > 0 && r.state === 'overdue'
-              ? ` · ${t('{n} d', { n: r.daysOverdue })}`
-              : ''}</span
-          >
+          <span class={`thing-tag ${TONE[r.state] ?? ''}`}>{t(LOAN_STATES[r.state] ?? '')}</span>
         {:else if r.handedOver}
           <span class="thing-tag">{t('Handed over')}</span>
         {:else}

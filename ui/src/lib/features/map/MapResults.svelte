@@ -21,7 +21,7 @@
     onLeave: () => void;
     onSelect: (id: string) => void;
     onClose: () => void;
-    /** web's "Open as list", in the results' header on phones (ADR 0103). */
+    /** web's "Open as list", in the results' header (ADR 0103). */
     onList: () => void;
   }
 
@@ -70,14 +70,12 @@
   {:else if s.listItems.length === 0}
     <EmptyState icon="map-pin" title={t('Nothing here yet')} text={nothingText} />
   {:else}
-    {#if s.overlayFilters}
-      <header class="results-head">
-        <strong>{t('{n} near here', { n: s.listItems.length })}</strong>
-        <button aria-label={t('Open as list')} class="results-list" type="button" onclick={onList}>
-          <ToolbarIcon name="list" /><span>{t('List')}</span>
-        </button>
-      </header>
-    {/if}
+    <header class="results-head">
+      <strong>{t('{n} near here', { n: s.listItems.length })}</strong>
+      <button aria-label={t('Open as list')} class="results-list" type="button" onclick={onList}>
+        <ToolbarIcon name="list" /><span>{t('List')}</span>
+      </button>
+    </header>
     <div class="card-list">
       {#each s.listItems as item (item.id)}
         {@const card = item.entityType === 'activity' ? null : cardOf(s.cards, item)}

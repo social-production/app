@@ -13,6 +13,7 @@ export async function pickPlace(page, field, query) {
     if (await inPerson.count()) await inPerson.click();
   }
   await field.fill(query);
+  await field.press('Enter'); // places are searched on Enter (ADR 0185)
   const first = page.locator('.location-picker .suggestions button').first();
   try {
     await first.waitFor({ timeout: 15_000 });
