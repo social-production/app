@@ -1,6 +1,7 @@
 <script lang="ts">
   import { blockedSet } from '#lib/services/blocks.ts';
   import { t } from '#lib/i18n/index.ts';
+  import { moderated } from '#lib/domain/moderation.ts';
   import { untrack } from 'svelte';
 
   import ChatPanel from '#lib/components/chat/ChatPanel.svelte';
@@ -145,11 +146,8 @@
   // which would read the pins and receipt twice for each message.
   const direct = $derived(chat.kind === 'direct');
   const lines = $derived.by(() => {
-    const moderated = thread.lines.map((l) => {
-      const moderation = reports.byId[l.id];
-      return moderation ? { ...l, moderation } : l;
-    });
-    return direct ? withReceipts(moderated, peerReadAt) : moderated;
+    const shown = moderated(thread.lines, reports.byId);
+    return direct ? withReceipts(shown, peerReadAt) : shown;
   });
   $effect(() => {
     void thread.messages;

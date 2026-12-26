@@ -11,16 +11,12 @@ export const moderators: Record<string, Entry> = {
   'Comment by {name}': 'Komentar oleh {name}',
   'Cover it again': 'Tutup lagi',
   'Event by {name}': 'Acara oleh {name}',
-  'Founders and moderators at least three people voted for can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
-    'Pendiri dan moderator yang dipilih setidaknya tiga orang dapat menghapus sendiri, seketika, materi kekerasan terhadap anak yang dilaporkan. Siapa pun dapat membaca yang mereka hapus di Riwayat, dan lebih dari separuh dari mereka dapat mengembalikannya.',
   'Hidden: reported for child abuse': 'Disembunyikan: dilaporkan karena kekerasan terhadap anak',
   'If a child is in danger now, call the police first.':
     'Jika seorang anak sedang dalam bahaya, hubungi polisi dulu.',
   'It isn’t child abuse': 'Ini bukan kekerasan terhadap anak',
   'It’s gone for everyone. If it was a mistake, more than half of the moderators can put it back.':
     'Ini sudah hilang bagi semua orang. Jika keliru, lebih dari separuh moderator dapat mengembalikannya.',
-  'It’s hidden here now. The people here decide whether it goes.':
-    'Sekarang disembunyikan di sini. Orang-orang di sini memutuskan apakah ini dihapus.',
   'Keep it removed': 'Biarkan terhapus',
   'Members can see who removed it and when under Platform › Moderators › Activity.':
     'Anggota dapat melihat siapa yang menghapus dan kapan di Platform › Moderator › Riwayat.',
@@ -40,7 +36,6 @@ export const moderators: Record<string, Entry> = {
     'Moderator mengembalikannya: {yes} dari {n} setuju bahwa itu keliru.',
   'Nothing urgent': 'Tidak ada yang mendesak',
   'Nothing yet': 'Belum ada apa-apa',
-  'One of them can remove it at once.': 'Salah satu dari mereka dapat langsung menghapusnya.',
   'Post by {name}': 'Postingan oleh {name}',
   'Project by {name}': 'Proyek oleh {name}',
   'Put it back': 'Kembalikan',
@@ -59,8 +54,6 @@ export const moderators: Record<string, Entry> = {
   'See who and when': 'Lihat siapa dan kapan',
   'Sexual or abusive material involving a child. A moderator is told straight away.':
     'Materi seksual atau kekerasan yang melibatkan anak. Moderator langsung diberi tahu.',
-  'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.':
-    'Materi seksual atau kekerasan yang melibatkan anak. Moderator tidak bisa melihat obrolan privat: ini langsung disembunyikan di sini, dan orang-orang di sini yang memutuskan.',
   'Something needs a moderator now.': 'Ada yang butuh moderator sekarang.',
   'The activity couldn’t load.': 'Riwayat tidak dapat dimuat.',
   'The one exception': 'Satu-satunya pengecualian',
@@ -108,4 +101,18 @@ export const moderators: Record<string, Entry> = {
   'Moderators already answered this report.': 'Moderator sudah menjawab laporan ini.',
   'You removed this before and it was put back, so another moderator decides now.':
     'Kamu pernah menghapus ini dan sudah dikembalikan, jadi sekarang moderator lain yang memutuskan.',
+  'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.':
+    'Materi seksual atau kekerasan yang melibatkan anak. Moderator tidak bisa melihat obrolan pribadi: laporan yang cukup menyembunyikannya di sini, dan orang-orang di sini yang memutuskan.',
+  'Once enough people here report it, it’s hidden. The people here decide whether it goes.':
+    'Setelah cukup banyak orang di sini melaporkannya, ini disembunyikan. Orang-orang di sini yang memutuskan apakah ini dihapus.',
+  'One of them can remove it at once. Until then, enough reports hide it.':
+    'Salah satu dari mereka bisa langsung menghapusnya. Sampai saat itu, laporan yang cukup menyembunyikannya.',
+  'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
+    'Pendiri, dan moderator dengan suara yang cukup (sedikitnya tiga), bisa langsung menghapus sendiri materi kekerasan terhadap anak yang dilaporkan. Siapa pun bisa membaca apa yang mereka hapus di Riwayat, dan lebih dari separuh dari mereka bisa mengembalikannya.',
+  'Enough people reported it, so its words and pictures are hidden. You can vote on the report without seeing them.':
+    'Cukup banyak orang melaporkannya, jadi kata-kata dan gambarnya disembunyikan. Kamu bisa memberi suara pada laporan ini tanpa melihatnya.',
+  'Hidden once {n} people say yes': 'Disembunyikan setelah {n} orang bilang ya',
+  'Voted out': 'Diberhentikan lewat suara',
+  'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.':
+    'Setelah orang yang memberi suara sebanyak yang dibutuhkan sebuah kursi, dan sedikitnya tiga, kurang dari 66% ya langsung mengakhirinya. Ini berlaku juga untuk pendiri.',
 };

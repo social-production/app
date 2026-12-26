@@ -2,8 +2,9 @@
 //!
 //! Anyone may volunteer. Full members vote yes or no on each candidate or moderator; votes
 //! persist. A candidate with at least the quorum of votes and 66% yes becomes a moderator. A
-//! moderator whose approval falls below 66% is removed at once; one whose vote count falls
-//! below the quorum gets a one-week grace period, then is removed.
+//! moderator whose approval falls below 66% is removed at once, once as many people as the quorum
+//! voted and never fewer than three; one whose vote count falls below the quorum gets a one-week
+//! grace period, then is removed.
 //!
 //! Nothing is stored as a state: every reader replays the same candidacies and votes in time
 //! order (`replay`). The quorum comes from the caller (web: `required_votes(weekly active)`),

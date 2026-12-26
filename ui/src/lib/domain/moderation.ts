@@ -6,7 +6,8 @@ import { msg, t } from '#lib/i18n/index.ts';
 
 export type ReportReason = 'spam' | 'serious-harm' | 'child-abuse';
 export type ReportResolution = 'open' | 'under_review' | 'hidden' | 'removed' | 'dismissed';
-export type ModerationState = 'visible' | 'under_review' | 'hidden' | 'removed';
+/** `covered`: a card hidden after enough child abuse reports, which has no words (ADR 0184). */
+export type ModerationState = 'visible' | 'under_review' | 'hidden' | 'covered' | 'removed';
 
 /** web's `ContentReportSummary` (shares as fractions, as web's are). */
 export interface ContentReport {
@@ -47,9 +48,30 @@ export function isHidden(m: Moderation): boolean {
   return m.state === 'hidden' || m.report?.resolution === 'hidden';
 }
 
+/** Hidden after enough child abuse reports (ADR 0184): nobody can uncover it, also to vote. */
+export function isCovered(m: Moderation | undefined): boolean {
+  return m?.state === 'covered' || (!!m && isHidden(m) && m.report?.reason === 'child-abuse');
+}
+
+/** Whether a page shows only the note about its item (`CoveredPage`). */
+export const standsIn = (m: Moderation): boolean => m.state === 'removed' || isCovered(m);
+
+/** `lines` with what is known of their reports; an answer to a covered one doesn't quote it. */
+export function moderated<
+  L extends { id: string; replyToId?: string | null; replyPreview?: string | null },
+>(lines: L[], byId: Record<string, Moderation>): (L & { moderation?: Moderation })[] {
+  return lines.map((l) => {
+    const moderation = byId[l.id];
+    const quote = l.replyToId && isCovered(byId[l.replyToId]) ? { replyPreview: '' } : {};
+    return { ...l, ...quote, ...(moderation ? { moderation } : {}) };
+  });
+}
+
+const CARD_STATES: ModerationState[] = ['under_review', 'hidden', 'covered', 'removed'];
+
 /** A card's moderation field from the index (absent while nothing is reported). */
 export function cardModeration(state: string | undefined): ModerationState {
-  return state === 'under_review' || state === 'hidden' || state === 'removed' ? state : 'visible';
+  return CARD_STATES.find((s) => s === state) ?? 'visible';
 }
 
 /** web's `moderationStatusLabel`. */
@@ -57,7 +79,9 @@ export function moderationStatusLabel(
   state: ModerationState,
   report: ContentReport | null,
 ): 'Under review' | 'Hidden' | null {
-  if (state === 'hidden' || report?.resolution === 'hidden') return msg('Hidden');
+  if (state === 'hidden' || state === 'covered' || report?.resolution === 'hidden') {
+    return msg('Hidden');
+  }
   if (state === 'under_review' || (report && report.resolution !== 'dismissed')) {
     return msg('Under review');
   }
@@ -100,7 +124,7 @@ export function hiddenLabel(reason: ReportReason | undefined): string {
 /** A comment or message whose words stay folded until the reader opens them (web's
  * supportsHiddenToggle): reported for more than spam, or hidden by votes. */
 export function foldsBody(m: Moderation | undefined): boolean {
-  if (!m || m.state === 'removed') return false;
+  if (!m || m.state === 'removed' || isCovered(m)) return false;
   return m.state === 'hidden' || (!!m.report && m.report.reason !== 'spam');
 }
 
@@ -114,13 +138,14 @@ export function thresholdLines(report: ContentReport): string[] {
   ];
   if (report.reason !== 'spam' && report.resolution !== 'removed') {
     const n = report.hideQuorum;
+    const share = t('{percent}% yes', { percent: Math.round(report.hideYesShare * 100) });
+    // Counted in yes votes, from a table of how many people can vote there (ADR 0184).
+    const people = `${t('Hidden once {n} people say yes', { n })} · ${share}`;
     const at =
       report.resolution === 'hidden'
         ? t('Hidden at {n} votes cast', { n })
         : t('Hide at {n} votes cast', { n });
-    lines.unshift(
-      `${at} · ${t('{percent}% yes', { percent: Math.round(report.hideYesShare * 100) })}${note(n)}`,
-    );
+    lines.unshift(report.reason === 'child-abuse' ? people : `${at} · ${share}${note(n)}`);
   }
   return lines;
 }

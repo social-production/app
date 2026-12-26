@@ -11,16 +11,12 @@ export const moderators: Record<string, Entry> = {
   'Comment by {name}': 'Комментарий: {name}',
   'Cover it again': 'Снова закрыть',
   'Event by {name}': 'Событие: {name}',
-  'Founders and moderators at least three people voted for can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
-    'Основатели и модераторы, за которых проголосовали хотя бы три человека, могут сами и сразу удалить материалы о насилии над ребёнком, на которые пожаловались. Что они удалили, может прочитать любой в «Журнале», а больше половины из них могут всё вернуть.',
   'Hidden: reported for child abuse': 'Скрыто: жалоба на насилие над ребёнком',
   'If a child is in danger now, call the police first.':
     'Если ребёнок сейчас в опасности, сначала позвоните в полицию.',
   'It isn’t child abuse': 'Это не насилие над ребёнком',
   'It’s gone for everyone. If it was a mistake, more than half of the moderators can put it back.':
     'Этого больше никто не видит. Если это ошибка, больше половины модераторов могут всё вернуть.',
-  'It’s hidden here now. The people here decide whether it goes.':
-    'Теперь это здесь скрыто. Удалить или нет, решают люди в этом чате.',
   'Keep it removed': 'Не возвращать',
   'Members can see who removed it and when under Platform › Moderators › Activity.':
     'Кто и когда это удалил, участники видят в разделе «Платформа › Модераторы › Журнал».',
@@ -40,7 +36,6 @@ export const moderators: Record<string, Entry> = {
     'Модераторы это вернули: {yes} из {n} сочли удаление ошибкой.',
   'Nothing urgent': 'Ничего срочного',
   'Nothing yet': 'Пока ничего',
-  'One of them can remove it at once.': 'Любой из них может сразу это удалить.',
   'Post by {name}': 'Пост: {name}',
   'Project by {name}': 'Проект: {name}',
   'Put it back': 'Вернуть',
@@ -59,8 +54,6 @@ export const moderators: Record<string, Entry> = {
   'See who and when': 'Кто и когда',
   'Sexual or abusive material involving a child. A moderator is told straight away.':
     'Сексуальные материалы или насилие с участием ребёнка. Модератор узнаёт сразу.',
-  'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.':
-    'Сексуальные материалы или насилие с участием ребёнка. Модераторы не видят закрытые чаты: здесь это сразу скрывается, а решают люди в этом чате.',
   'Something needs a moderator now.': 'Сейчас нужен модератор.',
   'The activity couldn’t load.': 'Не удалось загрузить журнал.',
   'The one exception': 'Единственное исключение',
@@ -112,4 +105,18 @@ export const moderators: Record<string, Entry> = {
   'Moderators already answered this report.': 'Модераторы уже ответили на эту жалобу.',
   'You removed this before and it was put back, so another moderator decides now.':
     'Вы уже удаляли это, и это вернули, поэтому теперь решает другой модератор.',
+  'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.':
+    'Сексуальные материалы или насилие с участием ребёнка. Модераторы не видят личных чатов: здесь это скрывается, когда жалоб достаточно, а решают участники.',
+  'Once enough people here report it, it’s hidden. The people here decide whether it goes.':
+    'Когда пожалуется достаточно людей отсюда, это будет скрыто. Удалить ли это, решают участники.',
+  'One of them can remove it at once. Until then, enough reports hide it.':
+    'Любой из них может удалить это сразу. А до тех пор это скрывается, когда жалоб достаточно.',
+  'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
+    'Основатели и модераторы, набравшие достаточно голосов (не меньше трёх), могут сами и сразу удалить материалы о насилии над детьми, на которые пожаловались. Любой может прочитать в Истории, что они удалили, а больше половины из них могут это вернуть.',
+  'Enough people reported it, so its words and pictures are hidden. You can vote on the report without seeing them.':
+    'На это пожаловалось достаточно людей, поэтому слова и изображения скрыты. Вы можете проголосовать по жалобе, не видя их.',
+  'Hidden once {n} people say yes': 'Скрывается, когда «да» скажут {n} чел.',
+  'Voted out': 'Снятие голосованием',
+  'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.':
+    'Когда проголосует столько людей, сколько нужно для места, и не меньше трёх, при доле «да» ниже 66% оно сразу теряется. Это касается и основателей.',
 };

@@ -86,4 +86,24 @@ export default [
     id: 'closed', name: 'A closed project', of: 'features/projects/phases/ClosedSummary.svelte', load: () => import('#lib/features/projects/phases/ClosedSummary.svelte'), ...taken,
     states: { read: { props: { detail: { id: 'p1', project, proposals: [closing, s.proposal({ status: 'Passed' })], names: s.names }, onActivity: nothing } } },
   },
+  {
+    id: 'urgent', name: 'A moderator’s urgent report', of: 'features/urgent/UrgentPage.svelte', load: () => import('#lib/features/urgent/UrgentPage.svelte'), popup: false, wrap: ['main-frame'],
+    states: {
+      'a report': { before: () => (signedIn(), s.reportUrgent(true)), ends: true },
+      nothing: { before: () => (signedIn(), s.reportUrgent(false)) },
+    },
+  },
+  {
+    id: 'covered', name: 'Something hidden after enough reports', of: 'components/moderation/CoveredNote.svelte', load: () => import('#lib/components/moderation/CoveredNote.svelte'), popup: false, wrap: ['main-frame', 'project-detail', 'page', 'hero-card'],
+    states: { read: {} },
+  },
+  {
+    id: 'phone-storage', name: 'Network on Android: This device', of: 'features/network/PhoneStorage.svelte', load: () => import('#lib/features/network/PhoneStorage.svelte'), popup: false, wrap: ['main-frame', 'network-page'],
+    states: {
+      helping: { before: () => s.charge() },
+      off: { before: () => s.charge({ on: false, copyBytes: 0, state: 'waiting' }) },
+      full: { before: () => s.charge({ state: 'full', copyBytes: 5 * 1024 ** 3 }) },
+      'asks: remove the copy': { before: () => s.charge({ on: false }), act: () => click('button.charging-row') },
+    },
+  },
 ];

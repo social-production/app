@@ -58,7 +58,7 @@
       label: t('Child abuse'),
       examples: hidden
         ? t(
-            'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.',
+            'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.',
           )
         : t('Sexual or abusive material involving a child. A moderator is told straight away.'),
     },
@@ -93,9 +93,11 @@
       </h3>
       <p>
         {#if urgent && told > 0}
-          {t('One of them can remove it at once.')}
+          {t('One of them can remove it at once. Until then, enough reports hide it.')}
         {:else if urgent && hidden}
-          {t('It’s hidden here now. The people here decide whether it goes.')}
+          {t(
+            'Once enough people here report it, it’s hidden. The people here decide whether it goes.',
+          )}
         {:else}{t(
             'Members now review it. If they agree, it\'s hidden for everyone and the author is told why. Until then it carries an "Under review" label.',
           )}{/if}

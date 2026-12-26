@@ -163,7 +163,7 @@ fn a_founder_is_seated_at_the_start_and_stays_short_of_the_quorum() {
 #[test]
 fn votes_still_remove_a_founder_and_then_the_usual_rules_apply() {
     let mut acts = vec![founding(0)];
-    acts.push(vote(2, 5, Some(false)));
+    acts.extend((10..13).map(|who| vote(who, 5, Some(false))));
     let s = replay(&ME, &acts, 10, |_| 3);
     assert_eq!(
         (s.standing, s.removed_at, s.founding),
@@ -201,11 +201,65 @@ fn a_volunteer_nobody_voted_for_may_not_remove_anything() {
 #[test]
 fn a_founder_may_remove_until_voted_out() {
     assert!(replay(&ME, &[founding(0)], 10, |_| 3).may_remove());
-    let out = replay(&ME, &[founding(0), vote(1, 5, Some(false))], 10, |_| 3);
-    assert!(!out.may_remove());
+    let mut acts = vec![founding(0)];
+    acts.extend((1..4).map(|who| vote(who, 5, Some(false))));
+    assert!(!replay(&ME, &acts, 10, |_| 3).may_remove());
     // Back as a volunteer without votes: no longer a founder's seat.
     let acts = [founding(0), volunteer(4, false), volunteer(5, true)];
     let back = replay(&ME, &acts, 10, |_| 0);
     assert_eq!(back.standing, Standing::Moderator);
     assert!(!back.may_remove());
+}
+
+/// Owner, 26 Dec 2026: voting any moderator out takes the formula's number of votes, never fewer
+/// than three.
+#[test]
+fn a_few_no_votes_remove_nobody() {
+    let no = |n: u8| (1..=n).map(|who| vote(who, 5, Some(false)));
+    for (quorum, needed) in [(0, 3), (2, 3), (3, 3), (5, 5)] {
+        let founder = |n: u8| {
+            let acts: Vec<_> = std::iter::once(founding(0)).chain(no(n)).collect();
+            replay(&ME, &acts, 10, |_| quorum)
+        };
+        let short = founder(needed - 1);
+        assert_eq!(short.standing, Standing::Moderator, "quorum {quorum}");
+        assert!(short.founding && short.may_remove());
+        assert_eq!(founder(needed).standing, Standing::None, "quorum {quorum}");
+    }
+    // A volunteer seated while nobody votes: the same three.
+    let volunteer = |n: u8| {
+        let acts: Vec<_> = std::iter::once(volunteer(1, true)).chain(no(n)).collect();
+        replay(&ME, &acts, 10, |_| 0).standing
+    };
+    assert_eq!(volunteer(2), Standing::Moderator);
+    assert_eq!(volunteer(3), Standing::None);
+}
+
+#[test]
+fn the_power_to_remove_takes_the_formulas_votes() {
+    // Seated while nobody was active; then five votes are needed, and three aren't enough.
+    let quorum = |at: i64| if at >= 2 { 5 } else { 0 };
+    let seated = |votes: u8| {
+        let mut acts = vec![volunteer(1, true)];
+        acts.extend(yes_votes(1, votes, 2));
+        replay(&ME, &acts, 10, quorum)
+    };
+    assert!(matches!(seated(3).standing, Standing::Grace { .. }));
+    assert!(!seated(3).may_remove() && !seated(4).may_remove());
+    assert!(seated(5).may_remove());
+}
+
+#[test]
+fn a_seat_short_of_the_number_keeps_the_power_for_its_week_only() {
+    let mut acts = vec![volunteer(1, true)];
+    acts.extend(yes_votes(1, 3, 2));
+    let next = week_start(1) + WEEK_US;
+    let quorum = move |at: i64| if at >= next { 5 } else { 3 };
+    assert!(replay(&ME, &acts, next - 1, quorum).may_remove());
+    assert!(replay(&ME, &acts, next + GRACE_US, quorum).may_remove());
+    assert!(!replay(&ME, &acts, next + GRACE_US + 1, quorum).may_remove());
+    // And not even that long once people no longer agree, though too few voted to end the seat.
+    acts.extend([vote(1, next + 1, None), vote(2, next + 1, Some(false))]);
+    let s = replay(&ME, &acts, next + 2, quorum);
+    assert!(matches!(s.standing, Standing::Grace { .. }) && !s.may_remove());
 }

@@ -11,6 +11,7 @@
   import { olderProjectMessages } from '#lib/services/olderMessages.ts';
   import { explain } from '#lib/services/errors.ts';
   import { mentionPool } from '#lib/services/messages.ts';
+  import { moderated } from '#lib/domain/moderation.ts';
   import { getMessageModeration, reportMessage, voteOnReport } from '#lib/services/moderation.ts';
   import { notifyMentions } from '#lib/services/notices.ts';
   import { namesOf, viewer } from '#lib/services/people.ts';
@@ -87,12 +88,7 @@
       reportMessage(projectId, message, reason, description),
     vote: (report, yes) => voteOnReport(projectId, report, yes),
   });
-  const lines = $derived(
-    chat.lines.map((l) => {
-      const moderation = reports.byId[l.id];
-      return moderation ? { ...l, moderation } : l;
-    }),
-  );
+  const lines = $derived(moderated(chat.lines, reports.byId));
 
   $effect(() => {
     const ids = chat.messages.map((m) => m.id);

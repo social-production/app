@@ -125,32 +125,86 @@ fn votes_never_end_a_public_child_abuse_report() {
     // A second yes in a small audience keeps it open too, and the third removes it.
     let yes = [b(1, 1, true), b(2, 2, true), b(3, 3, true)];
     let two = replay(Reason::ChildAbuse, 3, 0, 0, &yes[..2]);
-    assert_eq!(two.resolution, Resolution::UnderReview);
+    assert_eq!(two.resolution, Resolution::Hidden);
     assert_eq!(
         replay(Reason::ChildAbuse, 3, 0, 0, &yes).resolution,
         Resolution::Removed,
     );
 }
 
+/// The same votes, with `voters` people who can vote there.
+fn abuse(voters: u32, votes: &[Ballot<u8>]) -> Resolution {
+    let people = People {
+        audience: voters.max(3),
+        voters,
+    };
+    replay(Reason::ChildAbuse, people, 0, 0, votes).resolution
+}
+
 #[test]
-fn a_private_child_abuse_report_hides_at_once_and_members_decide() {
-    let one = [b(1, 1, true)];
-    let chat = |votes: &[Ballot<u8>]| replay_chat(Reason::ChildAbuse, 3, 0, votes).resolution;
-    assert_eq!(chat(&one), Resolution::Hidden);
+fn enough_child_abuse_reports_hide_a_public_item_until_the_votes_change() {
+    let yes: Vec<_> = (1..=5).map(|v| b(i64::from(v), v, true)).collect();
+    // One is never enough where two or more can vote; from there on it follows the table.
+    for (voters, needed) in [(2, 2), (10, 2), (11, 3), (100, 3), (101, 4), (1001, 5)] {
+        assert_eq!(
+            abuse(voters, &yes[..needed - 1]),
+            Resolution::UnderReview,
+            "{voters}"
+        );
+        assert_eq!(
+            abuse(voters, &yes[..needed]),
+            Resolution::Hidden,
+            "{voters}"
+        );
+    }
+    // 2 of 3 is 66.7%; 2 of 4 shows it again, and a changed mind hides it again.
+    let mut votes = vec![yes[0].clone(), yes[1].clone(), b(3, 3, false)];
+    assert_eq!(abuse(10, &votes), Resolution::Hidden);
+    votes.push(b(4, 4, false));
+    assert_eq!(abuse(10, &votes), Resolution::UnderReview);
+    votes.push(b(5, 4, true));
+    assert_eq!(abuse(10, &votes), Resolution::Hidden);
+}
+
+#[test]
+fn one_person_counts_once_however_often_they_answer() {
+    let same = [b(1, 1, true), b(2, 1, true), b(3, 1, true)];
+    assert_eq!(abuse(10, &same), Resolution::UnderReview);
+}
+
+#[test]
+fn age_and_popularity_make_hiding_child_abuse_no_harder() {
+    let old = 400 * DAY_MICROS;
+    let votes = [b(old, 1, true), b(old + 1, 2, true), b(old + 2, 3, false)];
+    let out = replay(Reason::ChildAbuse, 10, 100, 0, &votes);
+    assert_eq!(out.resolution, Resolution::Hidden);
+}
+
+#[test]
+fn in_private_the_table_counts_the_people_there_and_they_decide() {
+    let chat = |others: u32, votes: &[Ballot<u8>]| {
+        replay_chat(Reason::ChildAbuse, others, 0, votes).resolution
+    };
+    let yes = [b(1, 1, true), b(2, 2, true), b(3, 3, true)];
+    // With one other person, theirs decides.
+    assert_eq!(chat(1, &yes[..1]), Resolution::Removed);
+    assert_eq!(chat(3, &yes[..1]), Resolution::UnderReview);
+    assert_eq!(chat(3, &yes[..2]), Resolution::Hidden);
+    assert_eq!(chat(3, &yes), Resolution::Removed);
     assert_eq!(
-        chat(&[b(1, 1, true), b(2, 2, true), b(3, 3, true)]),
-        Resolution::Removed
-    );
-    assert_eq!(
-        chat(&[b(1, 1, true), b(2, 2, false), b(3, 3, false)]),
+        chat(3, &[b(1, 1, true), b(2, 2, false), b(3, 3, false)]),
         Resolution::Dismissed
     );
+    // A private space with one other person in it: the audience's floor doesn't hold it up.
+    let two = People {
+        audience: 3,
+        voters: 1,
+    };
+    let space = |people: People, reason| replay_private(reason, people, 0, 0, &yes[..1]).resolution;
+    assert_eq!(space(two, Reason::ChildAbuse), Resolution::Hidden);
+    assert_eq!(space(3.into(), Reason::ChildAbuse), Resolution::UnderReview);
     assert_eq!(
-        replay_private(Reason::ChildAbuse, 3, 0, 0, &one).resolution,
-        Resolution::Hidden
-    );
-    assert_eq!(
-        replay_private(Reason::SeriousHarm, 8, 0, 0, &one).resolution,
+        space(8.into(), Reason::SeriousHarm),
         Resolution::UnderReview
     );
 }

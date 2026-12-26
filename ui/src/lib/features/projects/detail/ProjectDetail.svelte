@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
+  import { standsIn } from '#lib/domain/moderation.ts';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import DetailTopTabs from '#lib/components/DetailTopTabs.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import UpdateSheet from '#lib/components/overlay/UpdateSheet.svelte';
-  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
+  import CoveredPage from '#lib/components/moderation/CoveredPage.svelte';
   import { slugOf } from '#lib/domain/scopes.ts';
   import { tellRemoved } from './outcomeNotices.ts';
   import { isEvent, isPrivateSeed, type DetailTabId, type Project } from '#lib/domain/projects.ts';
@@ -164,12 +165,15 @@
 
 <div class="project-detail">
   <section class="page" class:page-chat={chatFull}>
-    {#if moderation.value.state === 'removed'}
+    {#if standsIn(moderation.value)}
       <!-- web answers "not found" once a report removes it; the app says why. It comes first:
            once the seed erases what a moderator removed, the page's own reads fail. -->
-      <section class="hero-card">
-        <RemovedNote moderation={moderation.value} />
-      </section>
+      <CoveredPage
+        {id}
+        itemLabel={msg('project')}
+        state={moderation}
+        by={detail.project?.creator}
+      />
     {:else if detail.error && !detail.project}
       <section class="hero-card"><p class="tab-loading">{detail.error}</p></section>
     {:else if !detail.project?.charter}

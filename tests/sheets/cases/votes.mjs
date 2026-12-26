@@ -23,7 +23,20 @@ const phase = { open: true, moves, pending: false, message: undefined, onSubmit:
 const board = (viewerState, canVolunteer = false) => ({
   open: true, board: s.board(viewerState), people: Object.fromEntries(['sam', 'leila', 'maria'].map((a) => [a, s.person(a)])),
   me: 'maria', canVolunteer, onVolunteer: () => new Promise(nothing), onVote: async () => {}, onClose: nothing,
+  acts: null, onActivity: nothing, onPutBack: async () => {},
 });
+// What moderators did (ADR 0184): who, when and why, never what was removed.
+const minute = 60_000;
+const removal = (more) => ({ id: 't1', by: 'sam', at: s.micros(-40 * minute), kind: 'post', putBack: null, yes: 1, of: 3, mine: null, mayVote: false, ...more });
+const activity = (more) => ({
+  ...board(null), startOnActivity: true,
+  acts: [
+    { type: 'removed', id: 't1', at: s.micros(-40 * minute), takedown: removal(more) },
+    { type: 'merged', id: 'm1', at: s.micros(-60 * minute), by: 'leila', title: 'Bigger map pins', yes: 8, no: 1, project: 'p1', pullRequest: 'r1' },
+    { type: 'put-back', id: 't2:back', at: s.micros(-90 * minute), takedown: removal({ id: 't2', kind: 'comment', putBack: { at: s.micros(-90 * minute), yes: 2, of: 3 } }) },
+  ],
+});
+const decision = { act: () => click('.board-acts button', 0) };
 const opened = { act: () => click('.history-toggle') };
 const pr = (stage, mode, more) => ({
   sw: {
@@ -104,6 +117,16 @@ export default [
       'asks: withdraw': { props: board('candidate'), act: () => click('.sheet-cancel') },
       busy: { props: board(null, true), act: async () => (await click('.sheet-submit'), await click('.sheet-submit')) },
       'how it works': { props: board(null, true), act: () => click('.board-how-link') },
+      activity: { props: activity() },
+      'activity, nothing yet': { props: { ...activity(), acts: [] } },
+    },
+  },
+  {
+    id: 'takedown', name: 'A removal’s decision', of: 'components/board/TakedownSheet.svelte', load: () => import('#lib/components/board/PlatformBoardPanel.svelte'),
+    states: {
+      'only looking': { props: activity(), ...decision },
+      'a moderator': { props: activity({ mayVote: true }), ...decision },
+      'voted to put it back': { props: activity({ mayVote: true, mine: true }), ...decision },
     },
   },
   {

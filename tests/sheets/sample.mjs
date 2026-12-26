@@ -25,6 +25,14 @@ export const findPeople = async (q) => contacts.filter((c) => c.name.includes(q.
 const asking = (agent, i) => ({ agent, status: 'pending', since: micros(-(i + 1) * HOUR), acceptedAt: null, privacy: [] });
 export const follows = { requiresApproval: true, privacy: [], following: [], myStatus: null, followers: [] };
 export const wantToFollow = (...agents) => void (follows.followers = agents.map(asking));
+/** Helping while charging, as an Android phone reports it (ADR 0183). */
+const GB = 1024 ** 3;
+export const charging = {};
+export const charge = (more) => void Object.assign(charging, { on: true, limitGb: 5, mayHelp: true, freeBytes: 41 * GB, state: 'helping', copyBytes: 1.2 * GB, ownBytes: 0.3 * GB, ...more });
+charge();
+/** A child abuse report waiting for a moderator (ADR 0184): never what it is about. */
+export const urgent = [];
+export const reportUrgent = (waiting) => void urgent.splice(0, urgent.length, ...(waiting ? [{ report: 'r1', at: micros(-12 * 60_000), seed: 's1', message: null, kind: 'post', author: 'river', authorName: 'river', said: '', people: 2 }] : []));
 export const notes = () => followNotifications(follows).map((n) => ({ ...n, isUnread: false }));
 
 const place = (displayLabel) => ({

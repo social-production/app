@@ -11,6 +11,16 @@ mod common;
 use common::net::Net;
 use common::takedowns::{removal, ModerationView, PointerInput, ReportVoteInput};
 
+#[derive(serde::Deserialize, Debug)]
+struct Board {
+    rows: Vec<Row>,
+}
+
+#[derive(serde::Deserialize, Debug)]
+struct Row {
+    agent: AgentPubKey,
+}
+
 #[tokio::test(flavor = "multi_thread")]
 async fn one_moderator_removes_and_more_than_half_put_back() {
     // 0 and 1 are founders, so moderators; 2 reports; 3 wrote the item; 4 only volunteers.
@@ -212,7 +222,14 @@ async fn a_former_moderator(net: &Net, item: &ActionHash) {
     let later = net.post(2, "another test item", None).await;
     net.settle().await;
 
+    // One no isn't enough: it takes the vote formula's number, never fewer than three.
     net.board_vote(3, 0, "no").await;
+    net.settle().await;
+    let board: Board = net.directory(3, "get_board", ()).await.expect("the board");
+    assert!(board.rows.iter().any(|r| r.agent == net.agent(0)));
+    for i in [2, 4] {
+        net.board_vote(i, 0, "no").await;
+    }
     net.settle().await;
     assert_eq!(
         net.state(4, item).await,

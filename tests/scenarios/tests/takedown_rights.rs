@@ -42,16 +42,19 @@ async fn a_seat_without_votes_has_no_power() {
     common::shut_down(conductors).await;
 }
 
-/// Moderators can't see a private space, so nobody outside hears of a report in one. It hides
-/// the item at once, and the people in the space decide.
+/// Moderators can't see a private space, so nobody outside hears of a report in one. Two reports
+/// hide the item in a space with two others, and the people in the space decide.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_private_space_keeps_its_reports_inside() {
     let net = Net::new(3, 1, "private.takedowns").await;
     let item = net.post(1, "test item", None).await;
     net.settle().await;
     let sent = net.report(2, &item, "child-abuse").await;
-    assert_eq!((sent.state.as_str(), sent.told.len()), ("hidden", 0));
+    assert_eq!((sent.state.as_str(), sent.told.len()), ("under_review", 0));
     net.settle().await;
+    net.vote_report(0, &sent.report_id(), true).await;
+    net.settle().await;
+    assert_eq!(net.state(1, &item).await, "hidden");
     let refused = net.remove(0, &sent.report_id()).await.expect_err("private");
     assert!(refused.contains("private spaces"), "{refused}");
     // The space's own report works the same way.
@@ -60,6 +63,9 @@ async fn a_private_space_keeps_its_reports_inside() {
         description: "test report".into(),
     };
     let whole: ModerationView = net.call(1, "discussion", "report_space", whole).await;
-    assert_eq!((whole.state.as_str(), whole.told.len()), ("hidden", 0));
+    assert_eq!(
+        (whole.state.as_str(), whole.told.len()),
+        ("under_review", 0)
+    );
     net.shut_down().await;
 }

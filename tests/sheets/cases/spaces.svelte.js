@@ -73,7 +73,7 @@ export default [
   },
   {
     id: 'report', name: 'Report something', of: 'components/moderation/ReportComposer.svelte', load: () => import('#lib/components/moderation/ReportComposer.svelte'),
-    states: { empty: { props: report() }, ready: { props: report({ description: 'The same advert five times.' }) }, busy: { props: report({ pending: true }) }, sent: { props: report({ sent: true }) } },
+    states: { empty: { props: report() }, ready: { props: report({ description: 'The same advert five times.' }) }, busy: { props: report({ pending: true }) }, sent: { props: report({ sent: true }) }, 'child abuse': { props: report({ reason: 'child-abuse' }) }, 'child abuse, sent': { props: report({ reason: 'child-abuse', sent: true, told: 3 }) }, 'child abuse, in private': { props: report({ reason: 'child-abuse', hidden: true }) } },
   },
   {
     id: 'report-menu', name: 'A post’s ⋮ menu, and an open report', of: 'components/moderation/ReportMenu.svelte', load: () => import('#lib/components/moderation/ReportMenu.svelte'),
@@ -82,6 +82,7 @@ export default [
       'vote on a report': { props: reported() },
       voted: { props: reported({ activeVote: 'yes' }) },
       decided: { props: reported({ resolution: 'dismissed' }) },
+      'hidden for child abuse': { props: menu({ moderation: 'hidden', report: s.report({ reason: 'child-abuse', resolution: 'hidden', hideQuorum: 2, hideYesShare: 0.66 }) }) },
     },
   },
   {

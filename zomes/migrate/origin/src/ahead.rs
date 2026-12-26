@@ -55,9 +55,14 @@ pub(crate) fn known(query: &LinkQuery) -> Option<Vec<Link>> {
     })
 }
 
-/// The record at `hash`, if it was read ahead in this call: `None` inside for one that doesn't count.
-pub(crate) fn checked(hash: &ActionHash) -> Option<Option<Record>> {
-    CHECKED.with(|c| c.borrow().get(hash).cloned())
+/// Whether the record at `hash` was read ahead in this call, with its verdict.
+pub(crate) fn is_checked(hash: &ActionHash) -> bool {
+    CHECKED.with(|c| c.borrow().contains_key(hash))
+}
+
+/// That record, unless it doesn't count.
+pub(crate) fn checked(hash: &ActionHash) -> Option<Record> {
+    CHECKED.with(|c| c.borrow().get(hash).cloned().flatten())
 }
 
 fn same(a: &LinkQuery, b: &LinkQuery) -> bool {

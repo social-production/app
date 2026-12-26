@@ -10,16 +10,12 @@ export const moderators: Record<string, Entry> = {
   'Comment by {name}': '{name}-এর মন্তব্য',
   'Cover it again': 'আবার ঢেকে দিন',
   'Event by {name}': '{name}-এর অনুষ্ঠান',
-  'Founders and moderators at least three people voted for can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
-    'প্রতিষ্ঠাতারা এবং অন্তত তিনজনের ভোটে নির্বাচিত মডারেটররা রিপোর্ট করা শিশু নির্যাতনের উপাদান একাই, সঙ্গে সঙ্গে সরাতে পারেন। তাঁরা কী সরিয়েছেন তা যে কেউ ইতিহাসে পড়তে পারেন, আর তাঁদের অর্ধেকের বেশি মিলে তা ফিরিয়ে আনতে পারেন।',
   'Hidden: reported for child abuse': 'লুকানো: শিশু নির্যাতনের রিপোর্ট',
   'If a child is in danger now, call the police first.':
     'কোনো শিশু এখন বিপদে থাকলে আগে পুলিশকে ফোন করুন।',
   'It isn’t child abuse': 'এটি শিশু নির্যাতন নয়',
   'It’s gone for everyone. If it was a mistake, more than half of the moderators can put it back.':
     'এটি সবার জন্য সরানো হয়েছে। ভুল হয়ে থাকলে অর্ধেকের বেশি মডারেটর তা ফিরিয়ে আনতে পারেন।',
-  'It’s hidden here now. The people here decide whether it goes.':
-    'এটি এখন এখানে লুকানো। এখানকার মানুষ ঠিক করবেন এটি সরানো হবে কি না।',
   'Keep it removed': 'সরানোই থাক',
   'Members can see who removed it and when under Platform › Moderators › Activity.':
     'কে কখন সরিয়েছেন তা সদস্যরা প্ল্যাটফর্ম › মডারেটর › ইতিহাস-এ দেখতে পারেন।',
@@ -39,7 +35,6 @@ export const moderators: Record<string, Entry> = {
     'মডারেটররা এটি ফিরিয়ে এনেছেন: {n} জনের মধ্যে {yes} জন মেনেছেন এটি ভুল ছিল।',
   'Nothing urgent': 'জরুরি কিছু নেই',
   'Nothing yet': 'এখনও কিছু নেই',
-  'One of them can remove it at once.': 'তাঁদের যে কেউ এটি সঙ্গে সঙ্গে সরাতে পারেন।',
   'Post by {name}': '{name}-এর পোস্ট',
   'Project by {name}': '{name}-এর প্রকল্প',
   'Put it back': 'ফিরিয়ে আনুন',
@@ -58,8 +53,6 @@ export const moderators: Record<string, Entry> = {
   'See who and when': 'কে ও কখন দেখুন',
   'Sexual or abusive material involving a child. A moderator is told straight away.':
     'শিশু জড়িত এমন যৌন বা নির্যাতনের উপাদান। একজন মডারেটরকে সঙ্গে সঙ্গে জানানো হয়।',
-  'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.':
-    'শিশু জড়িত এমন যৌন বা নির্যাতনের উপাদান। মডারেটররা ব্যক্তিগত চ্যাট দেখতে পান না: এটি এখানে সঙ্গে সঙ্গে লুকানো হয়, আর এখানকার মানুষ ঠিক করেন।',
   'Something needs a moderator now.': 'কিছু একটার এখনই মডারেটর দরকার।',
   'The activity couldn’t load.': 'ইতিহাস লোড করা যায়নি।',
   'The one exception': 'একমাত্র ব্যতিক্রম',
@@ -106,4 +99,18 @@ export const moderators: Record<string, Entry> = {
   'Moderators already answered this report.': 'মডারেটররা এই রিপোর্টের উত্তর আগেই দিয়েছেন।',
   'You removed this before and it was put back, so another moderator decides now.':
     'আপনি আগে এটি সরিয়েছিলেন এবং তা ফিরিয়ে আনা হয়েছে, তাই এখন অন্য একজন মডারেটর ঠিক করবেন।',
+  'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.':
+    'শিশু জড়িত যৌন বা নির্যাতনমূলক বিষয়বস্তু। মডারেটররা ব্যক্তিগত চ্যাট দেখতে পান না: যথেষ্ট রিপোর্ট হলে এটি এখানে লুকানো হয়, আর সিদ্ধান্ত নেন এখানকার মানুষ।',
+  'Once enough people here report it, it’s hidden. The people here decide whether it goes.':
+    'এখানকার যথেষ্ট মানুষ রিপোর্ট করলে এটি লুকানো হবে। এটি সরানো হবে কি না, তা এখানকার মানুষ ঠিক করেন।',
+  'One of them can remove it at once. Until then, enough reports hide it.':
+    'তাঁদের যে কেউ এটি সঙ্গে সঙ্গে সরাতে পারেন। তার আগে, যথেষ্ট রিপোর্ট এটিকে লুকিয়ে দেয়।',
+  'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
+    'প্রতিষ্ঠাতারা, এবং যথেষ্ট ভোট (অন্তত তিনটি) পাওয়া মডারেটররা, রিপোর্ট করা শিশু নির্যাতনের বিষয়বস্তু একাই সঙ্গে সঙ্গে সরাতে পারেন। তাঁরা কী সরিয়েছেন তা যে কেউ ইতিহাসে পড়তে পারেন, আর তাঁদের অর্ধেকের বেশি এটি ফিরিয়ে আনতে পারেন।',
+  'Enough people reported it, so its words and pictures are hidden. You can vote on the report without seeing them.':
+    'যথেষ্ট মানুষ এটি রিপোর্ট করেছেন, তাই এর লেখা ও ছবি লুকানো আছে। এগুলো না দেখেই আপনি রিপোর্টে ভোট দিতে পারেন।',
+  'Hidden once {n} people say yes': '{n} জন হ্যাঁ বললে লুকানো হয়',
+  'Voted out': 'ভোটে অপসারণ',
+  'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.':
+    'একটি আসনের জন্য যত ভোট লাগে তত মানুষ, এবং অন্তত তিনজন, ভোট দিলে ৬৬%-এর কম হ্যাঁ হলে আসনটি সঙ্গে সঙ্গে শেষ হয়। প্রতিষ্ঠাতাদের ক্ষেত্রেও তা-ই।',
 };

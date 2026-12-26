@@ -137,7 +137,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 
 ## Every screen, bar, sheet and menu
 
-274 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+280 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
 as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
 
 ### Everywhere
@@ -412,6 +412,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `channel.community` | Community page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
 | `channel.platform` | Platform page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte`, `f/projects/scopes/PlatformSource.svelte` | `f/projects/scopes/scopeState.svelte.ts` | platform |
 | `channel.settings-decisions` | Channel or community settings: Decisions | `f/projects/scopes/ScopeSettingsSheet.svelte`, `f/projects/scopes/ScopeDecisionCard.svelte` |  | scope-settings, sheets |
+| `moderators.activity` | What moderators did | `c/board/BoardTabs.svelte`, `c/board/BoardActivity.svelte` | `f/projects/scopes/boardState.svelte.ts` | moderator-powers, moderator-merges, sheets |
+| `moderators.urgent` | Urgent report | `f/urgent/UrgentPage.svelte`, `c/moderation/RemovedNote.svelte`, `c/moderation/CoveredNote.svelte`, `c/moderation/CoveredPage.svelte` | `f/urgent/urgentState.svelte.ts` | moderator-powers, sheets |
 
 **Popups and forms**
 
@@ -424,6 +426,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | `channel.who-decides` | Remove someone from a community | `f/projects/scopes/ScopeWhoDecides.svelte` |  | closed-communities, sheets |
 | `channel.votes` | Votes in a channel or community | `f/projects/scopes/ScopeVoteSheet.svelte` |  | scope-pictures, sheets |
 | `moderators.board` | Moderators | `c/board/PlatformBoardPanel.svelte`, `c/board/BoardRow.svelte` | `f/projects/scopes/boardState.svelte.ts` | platform, sheets |
+| `moderators.decision` | A removal’s decision | `c/board/TakedownSheet.svelte` |  | moderator-powers, sheets |
 | `moderators.ask` | Volunteer, withdraw or step down? | `c/board/BoardConfirmSheet.svelte` |  | platform, sheets |
 | `moderators.step-down` | Step down as moderator | `c/board/BoardConfirmSheet.svelte` |  | platform, sheets |
 | `moderators.how` | How moderators work | `c/board/BoardHowSheet.svelte` |  | sheets |
@@ -519,12 +522,15 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 | --- | --- | --- | --- | --- |
 | `network.page` | Network | `f/network/NetworkPage.svelte`, `c/network/NetworkOverview.svelte`, `f/network/PushRelays.svelte` |  |  |
 | `network.this-device` | Network: This device | `f/network/DeviceStorageCard.svelte`, `f/network/StartSwitch.svelte` |  |  |
+| `network.phone-storage` | Network: This device, on Android | `f/network/PhoneStorage.svelte` | `services/charging.ts` | sheets |
 | `network.help` | Network: Help | `f/network/HelpTab.svelte`, `c/network/HelpCard.svelte`, `f/network/AdvancedServers.svelte` |  |  |
 
 **Popups and forms**
 
 | Id | Name | Component, and its parts | State | Browser test |
 | --- | --- | --- | --- | --- |
+| `network.phone-remove-copy` | Remove the copy? | `f/network/PhoneStorage.svelte` |  | sheets |
+| `network.phone-limit` | Use at most | `f/network/LimitSheet.svelte` |  | sheets |
 | `network.meeting-point` | Be a meeting point | `f/network/MeetingPointSheet.svelte` |  | sheets |
 | `network.meeting-point-address` | Be a meeting point: address | `f/network/MeetingPointSheet.svelte` |  | sheets |
 | `network.meeting-point-test` | Be a meeting point: test | `f/network/MeetingPointSheet.svelte` |  | sheets |
@@ -898,6 +904,8 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 #### `ui/src/lib/components/moderation/`
 
 - `CardReport.svelte`: web's ReportControl on a feed card: the index's state, the card's author and link.
+- `CoveredNote.svelte`: What stands in for an item enough people reported for child abuse, before a moderator decides (ADR 0184).
+- `CoveredPage.svelte`: All that a removed or covered item's own page shows:
 - `RemovedNote.svelte`: What stands in for something that was removed.
 - `ReportComposer.svelte`: Reporting (Chats, Search and Reports mockups §4):
 - `ReportControl.svelte`: web's ReportControl (ADR 0071): the ⋮ menu on a card or a detail header, and the report composer. Cards pass the index's state; the open report itsel…

@@ -6,7 +6,7 @@
 use std::collections::BTreeMap;
 
 use crate::thresholds::Thresholds;
-use crate::{Reason, Resolution};
+use crate::{People, Reason, Resolution};
 
 const DAY_MICROS: i64 = 86_400_000_000;
 
@@ -27,18 +27,19 @@ pub struct Outcome {
 }
 
 /// Replay `ballots` (any order) on a report about an item created at `created_at` (micros).
-/// `audience` is the item's eligible audience (author left out) and `score` its popularity,
+/// `people` is the item's eligible audience (author left out) and `score` its popularity,
 /// both as read now; each vote is weighed with the item's age at that vote, as on web.
 #[must_use]
 pub fn replay<K: Ord + Clone>(
     reason: Reason,
-    audience: u32,
+    people: impl Into<People>,
     score: u32,
     created_at: i64,
     ballots: &[Ballot<K>],
 ) -> Outcome {
+    let people = people.into();
     run(reason, created_at, ballots, |age| {
-        Thresholds::at(reason, audience, age, score)
+        Thresholds::at(reason, people, age, score)
     })
 }
 
@@ -46,13 +47,14 @@ pub fn replay<K: Ord + Clone>(
 #[must_use]
 pub fn replay_private<K: Ord + Clone>(
     reason: Reason,
-    audience: u32,
+    people: impl Into<People>,
     score: u32,
     created_at: i64,
     ballots: &[Ballot<K>],
 ) -> Outcome {
+    let people = people.into();
     run(reason, created_at, ballots, |age| {
-        Thresholds::at(reason, audience, age, score).in_private(reason)
+        Thresholds::at(reason, people, age, score).in_private()
     })
 }
 
@@ -153,6 +155,13 @@ fn step(reason: Reason, current: Resolution, yes: u32, no: u32, t: &Thresholds) 
     }
     if current == Resolution::UnderReview && t.hide_ready(reason, yes, no) {
         return Resolution::Hidden;
+    }
+    // Hiding for child abuse lasts only while the votes hold it up (`hiding`).
+    if reason == Reason::ChildAbuse
+        && current == Resolution::Hidden
+        && !t.hide_ready(reason, yes, no)
+    {
+        return Resolution::UnderReview;
     }
     if current.active() {
         current

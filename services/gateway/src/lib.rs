@@ -39,14 +39,7 @@ pub async fn serve(
     let pusher = Arc::new(push::Pusher::open(store.pool().clone(), &config.rp_origin).await?);
     let listeners = notices::Listeners::default();
     listeners.start_all(&node, &pusher).await;
-    // The seed is the network's first push relay (ADR 0150).
-    let (fcm, apns) = node::relay_keys();
-    let relay = Arc::new(
-        push::relay::Relay::open(store.pool().clone(), &config.rp_origin, fcm, apns).await?,
-    );
-    tracing::info!(platforms = ?relay.platforms(), "push relay");
-    let relaying = node::relay_loop(node.clone(), config.happ_path.clone(), relay.clone());
-    tokio::spawn(relaying);
+    let relay = push_relay(&node, &store, &config).await?;
     let state = routes::AppState {
         store,
         pusher,
@@ -90,6 +83,21 @@ pub async fn serve(
         .with_graceful_shutdown(shutdown)
         .await?;
     Ok(())
+}
+
+/// The seed is the network's first push relay (ADR 0150).
+async fn push_relay(
+    node: &node::Node,
+    store: &store::Store,
+    config: &Config,
+) -> anyhow::Result<Arc<push::relay::Relay>> {
+    let (fcm, apns) = node::relay_keys();
+    let pool = store.pool().clone();
+    let relay = Arc::new(push::relay::Relay::open(pool, &config.rp_origin, fcm, apns).await?);
+    tracing::info!(platforms = ?relay.platforms(), "push relay");
+    let relaying = node::relay_loop(node.clone(), config.happ_path.clone(), relay.clone());
+    tokio::spawn(relaying);
+    Ok(relay)
 }
 
 /// After start: compile the zomes, swap in new coordinators, move hosted accounts after an

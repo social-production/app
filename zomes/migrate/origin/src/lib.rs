@@ -57,16 +57,17 @@ pub fn records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
 /// copy of Holochain leaves refused records out of every read by now (ADR 0194); this still asks, so
 /// that a decision never rests on a vote nobody has checked.
 pub fn valid_records(hashes: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
-    let known: Vec<_> = hashes.iter().map(ahead::checked).collect();
-    let unknown = hashes.into_iter().zip(&known);
-    let unknown: Vec<ActionHash> = unknown
-        .filter(|(_, known)| known.is_none())
-        .map(|(hash, _)| hash)
-        .collect();
-    let mut read = judged(unknown)?.into_iter();
-    Ok(known
-        .into_iter()
-        .map(|known| known.unwrap_or_else(|| read.next().flatten()))
+    let unknown = hashes.iter().filter(|h| !ahead::is_checked(h));
+    let mut read = judged(unknown.cloned().collect())?.into_iter();
+    Ok(hashes
+        .iter()
+        .map(|hash| {
+            if ahead::is_checked(hash) {
+                ahead::checked(hash)
+            } else {
+                read.next().flatten()
+            }
+        })
         .collect())
 }
 

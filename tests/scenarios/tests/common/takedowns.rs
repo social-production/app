@@ -167,6 +167,15 @@ impl Net {
         self.call(i, "discussion", "report_message", input).await
     }
 
+    /// Yes or no on a report; what it adds up to then.
+    pub async fn vote_report(&self, i: usize, report: &ActionHash, yes: bool) -> ModerationView {
+        let input = ReportVoteInput {
+            report: report.clone(),
+            yes,
+        };
+        self.call(i, "discussion", "vote_report", input).await
+    }
+
     pub async fn remove(&self, i: usize, report: &ActionHash) -> Result<ModerationView, String> {
         self.try_call(i, "discussion", "remove_item", report.clone())
             .await

@@ -11,7 +11,8 @@ use identity_integrity::{Feedback, FeedbackKind};
 mod common;
 
 use common::net::{charter, Scoped};
-use common::phones::{until, Device, World};
+use common::phones::{Device, World};
+use common::waiting::until;
 use common::{chat, chat::open_private, chat::own_pass};
 
 const SOON: Duration = Duration::from_mins(3);

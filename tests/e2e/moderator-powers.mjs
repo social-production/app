@@ -94,7 +94,7 @@ await shoot(reporter, '1-report');
 await composer.getByRole('button', { name: 'Send report' }).click();
 await composer.getByText('Moderators have been told').waitFor({ timeout: 60_000 });
 await shoot(reporter, '1b-sent');
-await composer.getByRole('button', { name: 'Done' }).click();
+await composer.getByRole('button', { name: 'Close' }).first().click();
 log('someone reported it as child abuse, without having to write anything');
 
 // A new person isn't a moderator: the urgent screen has nothing for them.

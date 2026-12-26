@@ -4,6 +4,7 @@
   import EmptyState from '#lib/components/empty/EmptyState.svelte';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import { relativeTime } from '#lib/domain/time.ts';
   import { reportedLine } from '#lib/domain/takedowns.ts';
@@ -106,12 +107,15 @@
       >
     {/if}
     <div class="urgent-dock">
-      <button class="urgent-remove" type="button" disabled={s.busy} onclick={() => void s.remove()}
-        >{s.busy ? t('Working…') : t('Remove now')}</button
-      >
-      <button class="urgent-clear" type="button" disabled={s.busy} onclick={() => void s.clear()}
-        >{t('It isn’t child abuse')}</button
-      >
+      <StepButtons
+        back={t('It isn’t child abuse')}
+        backDisabled={s.busy}
+        onBack={() => void s.clear()}
+        next={s.busy ? t('Working…') : t('Remove now')}
+        disabled={s.busy}
+        danger
+        onNext={() => void s.remove()}
+      />
     </div>
   {/if}
 </section>

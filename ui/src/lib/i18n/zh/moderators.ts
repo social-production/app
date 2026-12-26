@@ -10,15 +10,11 @@ export const moderators: Record<string, Entry> = {
   'Comment by {name}': '{name} 的评论',
   'Cover it again': '重新遮住',
   'Event by {name}': '{name} 的活动',
-  'Founders and moderators at least three people voted for can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
-    '创始人和至少获得三人投票的管理员，可以独自立即移除被举报的虐待儿童内容。任何人都能在“记录”中查看他们移除了什么，超过半数的管理员可以将其恢复。',
   'Hidden: reported for child abuse': '已隐藏：被举报虐待儿童',
   'If a child is in danger now, call the police first.': '如果有儿童正处于危险中，请先报警。',
   'It isn’t child abuse': '这不是虐待儿童',
   'It’s gone for everyone. If it was a mistake, more than half of the moderators can put it back.':
     '所有人都已看不到它。如果是误判，超过半数的管理员可以将其恢复。',
-  'It’s hidden here now. The people here decide whether it goes.':
-    '它现在已在这里隐藏。由这里的人决定是否移除。',
   'Keep it removed': '保持移除',
   'Members can see who removed it and when under Platform › Moderators › Activity.':
     '成员可以在“平台 › 管理员 › 记录”中查看是谁在何时移除的。',
@@ -38,7 +34,6 @@ export const moderators: Record<string, Entry> = {
     '管理员已恢复：{n} 人中有 {yes} 人认为是误判。',
   'Nothing urgent': '没有紧急事项',
   'Nothing yet': '暂无内容',
-  'One of them can remove it at once.': '其中任何一人都可以立即移除它。',
   'Post by {name}': '{name} 的帖子',
   'Project by {name}': '{name} 的项目',
   'Put it back': '恢复',
@@ -57,8 +52,6 @@ export const moderators: Record<string, Entry> = {
   'See who and when': '查看是谁、何时',
   'Sexual or abusive material involving a child. A moderator is told straight away.':
     '涉及儿童的色情或虐待内容。会立即通知管理员。',
-  'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.':
-    '涉及儿童的色情或虐待内容。管理员看不到私聊：它会立即在这里隐藏，由这里的人决定。',
   'Something needs a moderator now.': '有内容现在需要管理员处理。',
   'The activity couldn’t load.': '记录加载失败。',
   'The one exception': '唯一的例外',
@@ -104,4 +97,18 @@ export const moderators: Record<string, Entry> = {
   'Moderators already answered this report.': '管理员已处理过此举报。',
   'You removed this before and it was put back, so another moderator decides now.':
     '你之前移除过它，后来被恢复，所以现在由其他管理员决定。',
+  'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.':
+    '涉及儿童的性内容或虐待内容。管理员看不到私人聊天：举报人数足够时会在这里隐藏，由这里的人决定。',
+  'Once enough people here report it, it’s hidden. The people here decide whether it goes.':
+    '这里有足够多的人举报后，它就会被隐藏。是否移除由这里的人决定。',
+  'One of them can remove it at once. Until then, enough reports hide it.':
+    '他们中的任何一位都可以立即移除。在此之前，举报人数足够时它会被隐藏。',
+  'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
+    '创始人，以及获得足够票数（至少三票）的管理员，可以单独立即移除被举报的虐待儿童内容。任何人都可以在“历史”中查看他们移除了什么，他们当中超过半数的人可以恢复它。',
+  'Enough people reported it, so its words and pictures are hidden. You can vote on the report without seeing them.':
+    '举报的人数已经足够，所以文字和图片已被隐藏。你不必看到它们也可以对举报投票。',
+  'Hidden once {n} people say yes': '有 {n} 人投“是”后隐藏',
+  'Voted out': '投票罢免',
+  'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.':
+    '投票人数达到一个席位所需的票数且至少三人后，如果“是”低于 66%，席位立即终止。创始人也一样。',
 };

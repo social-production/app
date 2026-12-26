@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
+  import { msg, t } from '#lib/i18n/index.ts';
+  import { isCovered } from '#lib/domain/moderation.ts';
   import SkeletonDetail from '#lib/components/loading/SkeletonDetail.svelte';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import FeedSurface from '#lib/components/cards/FeedSurface.svelte';
@@ -8,6 +9,7 @@
   import { provideCommentActions } from '#lib/components/discussion/commentActions.ts';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import { commentPath, type DiscussionComment as Comment } from '#lib/domain/discussions.ts';
+  import CoveredPage from '#lib/components/moderation/CoveredPage.svelte';
   import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
   import { modeAccent } from '#lib/domain/projects.ts';
   import { mentionPool } from '#lib/services/messages.ts';
@@ -106,6 +108,13 @@
   <section class="page">
     {#if state.moderation.value.state === 'removed'}
       <RemovedNote moderation={state.moderation.value} />
+    {:else if isCovered(state.moderation.value)}
+      <CoveredPage
+        {id}
+        itemLabel={kind === 'post' ? msg('post') : msg('thread')}
+        state={state.moderation}
+        by={state.project?.creator}
+      />
     {:else if state.error && !state.project}
       <p class="tab-loading">{state.error}</p>
     {:else if state.deleted}

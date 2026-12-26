@@ -104,6 +104,10 @@ export default [
     },
   },
   {
+    id: 'charging-limit', name: 'How much space helping may take', of: 'features/network/LimitSheet.svelte', load: () => import('#lib/features/network/LimitSheet.svelte'),
+    states: { choose: { props: { help: s.charging, onChoose: nothing, onClose: nothing } } },
+  },
+  {
     id: 'meeting-point', name: 'Be a meeting point', of: 'features/network/MeetingPointSheet.svelte', load: () => import('#lib/features/network/MeetingPointSheet.svelte'),
     states: {
       about: { props: point(false) },

@@ -36,6 +36,22 @@
   margin: 16px;
 }
 
+/* Hidden after enough reports: the note, with the ⋮ menu above it to vote. */
+.covered-page {
+  display: grid;
+  gap: 8px;
+}
+
+.covered-page .covered-menu {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 8px 0;
+}
+
+.covered-page > .removed-note {
+  margin-top: 0;
+}
+
 /* The urgent report. */
 .urgent-page {
   display: grid;
@@ -126,32 +142,10 @@
 }
 
 .urgent-dock {
-  display: grid;
-  gap: 10px;
   margin-top: 8px;
 }
 
-.urgent-page .urgent-dock button {
-  min-height: 48px;
-  padding: 0 18px;
-  border: none;
-  border-radius: 999px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.urgent-page .urgent-dock .urgent-remove {
-  background: #c0392b;
-  color: #fff;
-}
-
-.urgent-page .urgent-dock .urgent-clear {
-  background: var(--panel-hover);
-  color: var(--text-main);
-}
-
-.urgent-page button:disabled {
+.urgent-page .urgent-uncover:disabled {
   opacity: 0.6;
   cursor: default;
 }

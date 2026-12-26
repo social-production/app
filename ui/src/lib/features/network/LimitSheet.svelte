@@ -3,7 +3,9 @@
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { freeLabel, LIMITS_GB, SUGGESTED_GB, type ChargingHelp } from '#lib/domain/charging.ts';
 
-  /** How much space helping while charging may take (ADR 0183). Applies with Done. */
+  import '#lib/components/styles/ux/charging.css';
+
+  /** How much space helping while charging may take (ADR 0183). Applies with Save. */
   interface Props {
     help: ChargingHelp;
     onChoose: (limitGb: number) => void;
@@ -33,7 +35,7 @@
   </p>
   {#snippet footer()}
     <div class="sheet-actions">
-      <button class="sheet-submit" type="button" onclick={() => onChoose(limit)}>{t('Done')}</button
+      <button class="sheet-submit" type="button" onclick={() => onChoose(limit)}>{t('Save')}</button
       >
     </div>
   {/snippet}

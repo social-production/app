@@ -25,7 +25,7 @@ use super::Node;
 use tables::{forget, give_back, hold, prepare};
 
 /// How long a removed item can still be put back with its content (ADR 0184).
-pub const KEEP_DAYS: i64 = 7;
+pub const KEEP_DAYS: i64 = 30;
 const KEEP_US: i64 = KEEP_DAYS * 24 * 3600 * 1_000_000;
 
 /// This node's removed items: whose rows it holds back, and which spaces guests can't read.

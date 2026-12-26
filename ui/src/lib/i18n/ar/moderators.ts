@@ -11,16 +11,12 @@ export const moderators: Record<string, Entry> = {
   'Comment by {name}': 'تعليق من {name}',
   'Cover it again': 'تغطيته من جديد',
   'Event by {name}': 'فعالية من {name}',
-  'Founders and moderators at least three people voted for can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
-    'يمكن للمؤسسين وللمشرفين الذين صوّت لهم ثلاثة أشخاص على الأقل إزالة مواد الإساءة إلى الأطفال المبلَّغ عنها، كلٌّ بمفرده وفورًا. يمكن لأي شخص قراءة ما أزالوه في السجل، ويمكن لأكثر من نصفهم إعادته.',
   'Hidden: reported for child abuse': 'مخفي: بلاغ عن إساءة إلى طفل',
   'If a child is in danger now, call the police first.':
     'إذا كان هناك طفل في خطر الآن، فالاتصال بالشرطة أولًا.',
   'It isn’t child abuse': 'ليست إساءة إلى طفل',
   'It’s gone for everyone. If it was a mistake, more than half of the moderators can put it back.':
     'اختفى عن الجميع. إن كان ذلك خطأ، فيمكن لأكثر من نصف المشرفين إعادته.',
-  'It’s hidden here now. The people here decide whether it goes.':
-    'أصبح مخفيًا هنا الآن. الأشخاص هنا يقررون إزالته أم لا.',
   'Keep it removed': 'إبقاؤه مُزالًا',
   'Members can see who removed it and when under Platform › Moderators › Activity.':
     'يمكن للأعضاء رؤية من أزاله ومتى في المنصة › المشرفون › السجل.',
@@ -40,7 +36,6 @@ export const moderators: Record<string, Entry> = {
     'أعاده المشرفون: اتفق {yes} من {n} على أنه كان خطأ.',
   'Nothing urgent': 'لا شيء عاجل',
   'Nothing yet': 'لا شيء بعد',
-  'One of them can remove it at once.': 'يمكن لأي منهم إزالته فورًا.',
   'Post by {name}': 'منشور من {name}',
   'Project by {name}': 'مشروع من {name}',
   'Put it back': 'إعادته',
@@ -59,8 +54,6 @@ export const moderators: Record<string, Entry> = {
   'See who and when': 'عرض من ومتى',
   'Sexual or abusive material involving a child. A moderator is told straight away.':
     'مواد جنسية أو مسيئة تخص طفلًا. يُبلَّغ أحد المشرفين فورًا.',
-  'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.':
-    'مواد جنسية أو مسيئة تخص طفلًا. لا يرى المشرفون المحادثات الخاصة: تُخفى هنا فورًا، والأشخاص هنا يقررون.',
   'Something needs a moderator now.': 'هناك ما يحتاج إلى مشرف الآن.',
   'The activity couldn’t load.': 'تعذّر تحميل السجل.',
   'The one exception': 'الاستثناء الوحيد',
@@ -114,4 +107,18 @@ export const moderators: Record<string, Entry> = {
   'Moderators already answered this report.': 'أجاب المشرفون عن هذا البلاغ من قبل.',
   'You removed this before and it was put back, so another moderator decides now.':
     'سبق أن أزلت هذا ثم أُعيد، لذلك يقرر الآن مشرف آخر.',
+  'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.':
+    'مواد جنسية أو مسيئة تتعلق بطفل. لا يستطيع المشرفون رؤية المحادثات الخاصة: تُخفى هنا عند وجود بلاغات كافية، ويقرر الموجودون هنا.',
+  'Once enough people here report it, it’s hidden. The people here decide whether it goes.':
+    'عندما يبلّغ عنه عدد كافٍ من الموجودين هنا، يُخفى. والموجودون هنا يقررون هل يُزال.',
+  'One of them can remove it at once. Until then, enough reports hide it.':
+    'يستطيع أي منهم إزالته فورًا. وحتى ذلك الحين، تُخفيه البلاغات الكافية.',
+  'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
+    'يستطيع المؤسسون، والمشرفون الذين نالوا أصواتًا كافية (ثلاثة على الأقل)، أن يزيلوا بمفردهم وفورًا مواد الإساءة للأطفال المبلّغ عنها. ويمكن لأي شخص أن يقرأ في السجل ما أزالوه، ويمكن لأكثر من نصفهم إعادته.',
+  'Enough people reported it, so its words and pictures are hidden. You can vote on the report without seeing them.':
+    'أبلغ عنه عدد كافٍ من الناس، لذلك أُخفيت كلماته وصوره. يمكنك التصويت على البلاغ دون رؤيتها.',
+  'Hidden once {n} people say yes': 'يُخفى عندما يقول {n} أشخاص نعم',
+  'Voted out': 'العزل بالتصويت',
+  'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.':
+    'عندما يصوّت عدد يساوي ما يحتاجه المقعد، وثلاثة على الأقل، تُنهيه فورًا نسبة نعم أقل من 66%. وينطبق هذا على المؤسسين أيضًا.',
 };

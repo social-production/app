@@ -4,9 +4,11 @@
 //! report's state follows web's `advance_resolution`, replayed over the votes in time order
 //! (`replay`), with web's quorums and yes-shares (`thresholds`). Pure: no HDK, no I/O.
 
+mod hiding;
 mod replay;
 mod thresholds;
 
+pub use hiding::{hides, reports_to_hide, People, HIDE_SHARE, PUBLIC_VOTERS_MIN};
 pub use replay::{age_days, replay, replay_chat, replay_private, Ballot, Outcome};
 pub use thresholds::{
     age_boost_percent, audience, delete_quorum, delete_share_percent, hide_quorum,

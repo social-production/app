@@ -28,7 +28,7 @@ declare -A minutes=(
   [closed_devices]=8 [cold_start]=4 [first_use]=5 [light_phones]=13
   [helping_phone]=20 [helping_own_things]=15 [devices]=15 [chat_devices]=15 [device_adding]=6
   [changed_votes]=15 [forged_votes]=15 [late_votes]=7 [voting_devices]=10 [vote_speed]=0
-  [takedowns]=30 [takedown_spaces]=20
+  [takedowns]=30 [takedown_spaces]=20 [takedown_hiding]=10
   [feedback_comments]=6 [migrate_devices]=8 [notes]=6 [receipts]=6 [scale]=0
 )
 NEW_FILE_MINUTES=15

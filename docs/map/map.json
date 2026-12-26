@@ -6437,6 +6437,7 @@
     ]
    ],
    "leads": [
+    "moderators.activity",
     "moderators.ask",
     "moderators.step-down",
     "moderators.how"
@@ -6457,6 +6458,109 @@
    ],
    "picture": "pictures/moderators.board.webp",
    "sheet": "board/can volunteer"
+  },
+  {
+   "id": "moderators.activity",
+   "area": "Channels, communities and Platform",
+   "name": "What moderators did",
+   "type": "tab",
+   "kind": "screen",
+   "form": false,
+   "for": "Everything moderators removed, put back and merged, newest first, for anyone to read; never what was removed.",
+   "from": [
+    [
+     "moderators.board",
+     "Activity"
+    ],
+    [
+     "moderators.urgent",
+     "See what moderators did"
+    ]
+   ],
+   "leads": [
+    "moderators.decision"
+   ],
+   "who": "anyone",
+   "on": "both",
+   "route": "/platform?board=activity",
+   "live": "https://ui-production-333c.up.railway.app/platform?board=activity",
+   "file": "components/board/BoardTabs.svelte",
+   "also": [
+    "components/board/BoardActivity.svelte"
+   ],
+   "data": "features/projects/scopes/boardState.svelte.ts",
+   "tests": [
+    "moderator-powers",
+    "moderator-merges",
+    "sheets"
+   ],
+   "picture": "pictures/moderators.activity.webp",
+   "sheet": "board/activity"
+  },
+  {
+   "id": "moderators.decision",
+   "area": "Channels, communities and Platform",
+   "name": "A removal’s decision",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "Who removed something, when and why; moderators can vote to put it back here.",
+   "from": [
+    [
+     "moderators.activity",
+     "See the decision"
+    ]
+   ],
+   "leads": [],
+   "who": "anyone",
+   "but": "Only moderators who may remove things can vote.",
+   "on": "both",
+   "liveNear": {
+    "id": "moderators.activity",
+    "url": "https://ui-production-333c.up.railway.app/platform?board=activity"
+   },
+   "file": "components/board/TakedownSheet.svelte",
+   "tests": [
+    "moderator-powers",
+    "sheets"
+   ],
+   "picture": "pictures/moderators.decision.webp",
+   "sheet": "takedown/a moderator"
+  },
+  {
+   "id": "moderators.urgent",
+   "area": "Channels, communities and Platform",
+   "name": "Urgent report",
+   "type": "screen",
+   "kind": "screen",
+   "form": false,
+   "for": "A moderator decides about a child abuse report, with the words and pictures covered.",
+   "from": [
+    [
+     "notifications.page",
+     "Child abuse reported"
+    ]
+   ],
+   "leads": [
+    "moderators.activity"
+   ],
+   "who": "moderator",
+   "but": "Anyone else sees that nothing is urgent.",
+   "on": "both",
+   "route": "/urgent",
+   "file": "features/urgent/UrgentPage.svelte",
+   "also": [
+    "components/moderation/RemovedNote.svelte",
+    "components/moderation/CoveredNote.svelte",
+    "components/moderation/CoveredPage.svelte"
+   ],
+   "data": "features/urgent/urgentState.svelte.ts",
+   "tests": [
+    "moderator-powers",
+    "sheets"
+   ],
+   "picture": "pictures/moderators.urgent.webp",
+   "sheet": "urgent/a report"
   },
   {
    "id": "moderators.ask",
@@ -7578,6 +7682,7 @@
     ]
    ],
    "leads": [
+    "moderators.urgent",
     "invites.page"
    ],
    "who": "member",
@@ -8006,6 +8111,7 @@
    ],
    "leads": [
     "network.this-device",
+    "network.phone-storage",
     "network.help",
     "about.page"
    ],
@@ -8045,6 +8151,85 @@
    ],
    "tests": [],
    "nopic": "Only the installed app has it; the pictures are made in a browser."
+  },
+  {
+   "id": "network.phone-storage",
+   "area": "Network",
+   "name": "Network: This device, on Android",
+   "type": "tab",
+   "kind": "screen",
+   "form": false,
+   "for": "What the phone keeps, and helping the network while it charges on Wi-Fi.",
+   "from": [
+    [
+     "network.page",
+     "This device"
+    ]
+   ],
+   "leads": [
+    "network.phone-remove-copy",
+    "network.phone-limit"
+   ],
+   "who": "member",
+   "but": "Only in the Android app.",
+   "on": "phone",
+   "file": "features/network/PhoneStorage.svelte",
+   "data": "services/charging.ts",
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/network.phone-storage.webp",
+   "sheet": "phone-storage/helping"
+  },
+  {
+   "id": "network.phone-remove-copy",
+   "area": "Network",
+   "name": "Remove the copy?",
+   "type": "dialog",
+   "kind": "popup",
+   "form": false,
+   "for": "Asks before the copy kept for others is taken off the phone.",
+   "from": [
+    [
+     "network.phone-storage",
+     "Remove copy, or turning helping off"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "but": "Only in the Android app.",
+   "on": "phone",
+   "file": "features/network/PhoneStorage.svelte",
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/network.phone-remove-copy.webp",
+   "sheet": "phone-storage/asks: remove the copy"
+  },
+  {
+   "id": "network.phone-limit",
+   "area": "Network",
+   "name": "Use at most",
+   "type": "sheet",
+   "kind": "popup",
+   "form": false,
+   "for": "How much space helping while charging may take.",
+   "from": [
+    [
+     "network.phone-storage",
+     "Use at most"
+    ]
+   ],
+   "leads": [],
+   "who": "member",
+   "but": "Only in the Android app.",
+   "on": "phone",
+   "file": "features/network/LimitSheet.svelte",
+   "tests": [
+    "sheets"
+   ],
+   "picture": "pictures/network.phone-limit.webp",
+   "sheet": "charging-limit/choose"
   },
   {
    "id": "network.help",

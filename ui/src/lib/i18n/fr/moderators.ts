@@ -11,16 +11,12 @@ export const moderators: Record<string, Entry> = {
   'Comment by {name}': 'Commentaire de {name}',
   'Cover it again': 'Recouvrir',
   'Event by {name}': 'Événement de {name}',
-  'Founders and moderators at least three people voted for can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
-    'Les fondateur·rices et les modérateur·rices élu·es par au moins trois personnes peuvent retirer seul·es, tout de suite, un contenu signalé pour abus sur enfant. Tout le monde peut lire dans Historique ce qui a été retiré, et plus de la moitié d’entre eux peut le remettre.',
   'Hidden: reported for child abuse': 'Masqué : signalé pour abus sur enfant',
   'If a child is in danger now, call the police first.':
     'Si un enfant est en danger maintenant, appelez d’abord la police.',
   'It isn’t child abuse': 'Ce n’est pas un abus sur enfant',
   'It’s gone for everyone. If it was a mistake, more than half of the moderators can put it back.':
     'Il n’est plus visible pour personne. Si c’était une erreur, plus de la moitié des modérateur·rices peut le remettre.',
-  'It’s hidden here now. The people here decide whether it goes.':
-    'C’est masqué ici à présent. Les personnes présentes ici décident de son retrait.',
   'Keep it removed': 'Le laisser retiré',
   'Members can see who removed it and when under Platform › Moderators › Activity.':
     'Les membres peuvent voir qui l’a retiré et quand dans Plateforme › Modérateur·rices › Historique.',
@@ -40,8 +36,6 @@ export const moderators: Record<string, Entry> = {
     'Remis par les modérateur·rices : {yes} sur {n} ont estimé que c’était une erreur.',
   'Nothing urgent': 'Rien d’urgent',
   'Nothing yet': 'Rien pour l’instant',
-  'One of them can remove it at once.':
-    'N’importe lequel d’entre eux peut le retirer tout de suite.',
   'Post by {name}': 'Publication de {name}',
   'Project by {name}': 'Projet de {name}',
   'Put it back': 'Le remettre',
@@ -60,8 +54,6 @@ export const moderators: Record<string, Entry> = {
   'See who and when': 'Voir qui et quand',
   'Sexual or abusive material involving a child. A moderator is told straight away.':
     'Contenu sexuel ou violent impliquant un enfant. Un·e modérateur·rice est prévenu·e tout de suite.',
-  'Sexual or abusive material involving a child. Moderators can’t see private chats: it’s hidden here at once, and the people here decide.':
-    'Contenu sexuel ou violent impliquant un enfant. Les modérateur·rices ne voient pas les discussions privées : il est masqué ici tout de suite, et les personnes présentes ici décident.',
   'Something needs a moderator now.': 'Quelque chose demande une modération maintenant.',
   'The activity couldn’t load.': 'L’historique n’a pas pu se charger.',
   'The one exception': 'La seule exception',
@@ -111,4 +103,18 @@ export const moderators: Record<string, Entry> = {
     'Les modérateur·rices ont déjà répondu à ce signalement.',
   'You removed this before and it was put back, so another moderator decides now.':
     'Vous l’aviez déjà retiré et il a été remis : un·e autre modérateur·rice décide maintenant.',
+  'Sexual or abusive material involving a child. Moderators can’t see private chats: enough reports hide it here, and the people here decide.':
+    'Contenu sexuel ou violent impliquant un enfant. La modération ne voit pas les discussions privées : ici, assez de signalements le masquent, et ce sont les personnes présentes qui décident.',
+  'Once enough people here report it, it’s hidden. The people here decide whether it goes.':
+    'Quand assez de personnes ici l’auront signalé, il sera masqué. Ce sont les personnes présentes qui décident s’il est retiré.',
+  'One of them can remove it at once. Until then, enough reports hide it.':
+    'N’importe laquelle peut le retirer immédiatement. En attendant, assez de signalements le masquent.',
+  'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.':
+    'Les personnes qui ont fondé le réseau, et celles qui modèrent avec assez de votes (au moins trois), peuvent retirer seules et immédiatement un contenu signalé pour abus sur enfant. Tout le monde peut lire dans Historique ce qu’elles ont retiré, et plus de la moitié d’entre elles peut le rétablir.',
+  'Enough people reported it, so its words and pictures are hidden. You can vote on the report without seeing them.':
+    'Assez de personnes l’ont signalé : son texte et ses images sont masqués. Vous pouvez voter sur le signalement sans les voir.',
+  'Hidden once {n} people say yes': 'Masqué quand {n} personnes disent oui',
+  'Voted out': 'Perdre son siège par un vote',
+  'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.':
+    'Quand autant de personnes ont voté qu’il en faut pour un siège, et au moins trois, moins de 66 % de oui y met fin aussitôt. Cela vaut aussi pour les personnes qui ont fondé le réseau.',
 };

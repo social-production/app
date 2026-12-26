@@ -11,8 +11,8 @@
   import PostPhotos from '#lib/components/cards/PostPhotos.svelte';
   import ReportControl from '#lib/components/moderation/ReportControl.svelte';
   import RestrictionNotice from '#lib/components/moderation/RestrictionNotice.svelte';
-  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
-  import { isHidden } from '#lib/domain/moderation.ts';
+  import CoveredPage from '#lib/components/moderation/CoveredPage.svelte';
+  import { isHidden, standsIn } from '#lib/domain/moderation.ts';
   import DetailTopTabs from '#lib/components/DetailTopTabs.svelte';
   import { localDateTime } from '#lib/domain/helpRequests.ts';
   import type { DetailTabId } from '#lib/domain/projects.ts';
@@ -92,10 +92,13 @@
 
 <div class="help-request-page">
   <section class="page" class:page-chat={chatFull}>
-    {#if help.moderation.value.state === 'removed'}
-      <section class="hero-card">
-        <RemovedNote moderation={help.moderation.value} />
-      </section>
+    {#if standsIn(help.moderation.value)}
+      <CoveredPage
+        id={help.id}
+        itemLabel={t('request')}
+        state={help.moderation}
+        by={help.project?.creator}
+      />
     {:else if help.error && !help.project}
       <section class="hero-card"><p class="tab-loading">{help.error}</p></section>
     {:else if !help.project?.charter}
