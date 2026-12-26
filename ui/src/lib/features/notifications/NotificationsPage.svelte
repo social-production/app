@@ -6,7 +6,7 @@
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import NotificationCard from '#lib/components/cards/NotificationCard.svelte';
-  import type { NotificationItem } from '#lib/domain/notifications.ts';
+  import { answered, type NotificationItem } from '#lib/domain/notifications.ts';
   import { explain } from '#lib/services/errors.ts';
   import { decideFollow } from '#lib/services/follows.ts';
   import {
@@ -72,12 +72,15 @@
     void namesOf(missing).then((found) => (names = { ...names, ...found }));
   });
 
-  /** web's follow-request card actions: decide, then read the card. */
+  /** web's follow-request card actions: decide, then read the card and show it as answered. */
   async function decide(item: NotificationItem, accept: boolean): Promise<void> {
     deciding = item.id;
     try {
       await decideFollow(item.actor, accept);
       await read(item);
+      showNotifications(
+        notifications.items.flatMap((n) => (n.id === item.id ? answered(n, accept) : [n])),
+      );
     } catch (e) {
       error = explain(e);
     } finally {

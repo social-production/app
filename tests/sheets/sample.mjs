@@ -1,4 +1,6 @@
 // Made-up people, projects and things, for pictures of sheets. Nothing here is real.
+import { followNotifications } from '#lib/domain/notifications.ts';
+
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
 const now = Date.now();
@@ -18,6 +20,12 @@ export const person = (agent) => ({
 });
 export const contacts = ['sam', 'leila', 'tom', 'ines'].map((name) => ({ agent: name, name }));
 export const findPeople = async (q) => contacts.filter((c) => c.name.includes(q.toLowerCase()));
+
+/** Who asked to follow you; `follows.followers` is set by the case. */
+const asking = (agent, i) => ({ agent, status: 'pending', since: micros(-(i + 1) * HOUR), acceptedAt: null, privacy: [] });
+export const follows = { requiresApproval: true, privacy: [], following: [], myStatus: null, followers: [] };
+export const wantToFollow = (...agents) => void (follows.followers = agents.map(asking));
+export const notes = () => followNotifications(follows).map((n) => ({ ...n, isUnread: false }));
 
 const place = (displayLabel) => ({
   mode: 'physical', displayLabel, providerPlaceId: null, latitude: -37.8, longitude: 144.98,

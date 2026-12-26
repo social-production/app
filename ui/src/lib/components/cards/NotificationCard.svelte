@@ -20,7 +20,7 @@
     actorName: string;
     onRead: () => void;
     onActivate: () => void;
-    /** Unread follow requests: Decline / Accept (ADR 0190). */
+    /** Follow requests nobody answered yet: Decline / Accept (ADR 0190). */
     deciding?: boolean;
     onDecide?: ((accept: boolean) => void) | undefined;
   }
@@ -108,7 +108,7 @@
       <p class="body">{item.body}</p>
     {/if}
     {#if !social && item.actor}<p class="note-by">{t(subject)} · {actorName}</p>{/if}
-    {#if item.kind === 'follow-request' && item.isUnread && onDecide}
+    {#if item.kind === 'follow-request' && onDecide}
       <div class="note-actions">
         <AnswerPair
           kind="person"

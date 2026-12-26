@@ -30,6 +30,7 @@ import { part28 } from './ar/part28.ts';
 import { chats } from './ar/chats.ts';
 import { devices } from './ar/devices.ts';
 import { linksCommons } from './ar/linksCommons.ts';
+import { agreed } from './ar/agreed.ts';
 import { oddities } from './ar/oddities.ts';
 import { steps } from './ar/steps.ts';
 import { store } from './ar/store.ts';
@@ -69,5 +70,6 @@ export const ar: Record<string, Entry> = {
   ...linksCommons,
   ...steps,
   ...oddities,
+  ...agreed,
   ...store,
 };

@@ -3,7 +3,6 @@ import type { Entry } from '../languages.ts';
 export const part2: Record<string, Entry> = {
   'Filter its commons': '筛选它的共有资源',
   'Loading its commons…': '正在加载它的共有资源…',
-  'Nothing here can be requested yet.': '这里还没有可以申请的东西。',
   'How many {name}': '需要多少：{name}',
   Item: '物品',
   Quantity: '数量',

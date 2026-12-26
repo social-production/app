@@ -138,8 +138,6 @@ export const part9: Record<string, Entry> = {
     'Kalau ini lolos, {list} berubah. Yang lainnya tetap seperti sekarang.',
   'If this passes, the {list} change. Everything else stays as it is.':
     'Kalau ini lolos, {list} berubah. Yang lainnya tetap seperti sekarang.',
-  'Request approved by both': 'Permintaan disetujui keduanya',
-  'Both sides vote on the request': 'Kedua pihak memberi suara untuk permintaan ini',
   Sent: 'Dikirim',
   'A member of the group that keeps it signs, with a photo':
     'Anggota kelompok yang menyimpannya menandatangani, dengan foto',

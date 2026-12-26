@@ -14,9 +14,6 @@ export const part5: Record<string, Entry> = {
   Help: 'Помощь',
   'Help and service requests in your projects and channels show up here.':
     'Здесь появятся запросы помощи и услуг в ваших проектах и каналах.',
-  'Help request': 'Запрос помощи',
-  'Help request detail tabs': 'Вкладки запроса помощи',
-  'Help requests': 'Запросы помощи',
   'Help the network': 'Помочь сети',
   'Hidden at': 'Скрыто при',
   'Hidden for serious harm report — reveal to read':

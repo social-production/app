@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 
-import { BASE, browser, device, errors, log, signUp, TEST_CHANNEL, ensureTestChannel } from './lib.mjs';
+import { BASE, browser, device, errors, log, signUp, feedScope, TEST_CHANNEL, ensureTestChannel } from './lib.mjs';
 
 const out = process.argv[3] ?? 'screens';
 mkdirSync(out, { recursive: true });
@@ -56,6 +56,17 @@ await annSheet.getByRole('link', { name: 'Create the community “seed-swap”' 
 await ann.waitForURL('**/create/community?name=seed-swap');
 assert.equal(await ann.getByLabel(/^Community handle/).inputValue(), 'seed-swap');
 log('Discover starts a channel or a community with the name typed');
+
+// A new account's Home is empty: Find channels opens Discover there, and joining fills Home.
+await ann.goto(BASE);
+await feedScope(ann, 'Home');
+await ann.getByText('Your Home is quiet').waitFor({ timeout: 60_000 });
+await ann.screenshot({ path: `${out}/phone390-home-quiet.png` });
+await ann.getByRole('button', { name: 'Find channels' }).click();
+await annSheet.locator('.scope-row', { hasText: TEST_CHANNEL }).first().getByRole('button', { name: /^Join/ }).click({ timeout: 60_000 });
+await annSheet.locator('.scope-row', { hasText: TEST_CHANNEL }).first().getByText('Joined').waitFor({ timeout: 60_000 });
+assert.equal(new URL(ann.url()).pathname, '/', 'still on Home');
+log('Find channels on an empty Home opens Discover, and you join there');
 
 assert.deepEqual(errors, []);
 await browser.close();

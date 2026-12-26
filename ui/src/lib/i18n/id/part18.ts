@@ -5,8 +5,6 @@ export const part18: Record<string, Entry> = {
   'What it’s for (optional)': 'Untuk apa (opsional)',
   'We accept the borrowing waiver: we use them at our own risk, look after them and report any damage.':
     'Kami menerima pernyataan peminjaman: kami memakainya dengan risiko sendiri, merawatnya, dan melaporkan kerusakan apa pun.',
-  'Someone else has asked for this for overlapping dates. Both requests go to a vote; the first to pass gets it.':
-    'Orang lain juga meminta ini untuk tanggal yang bertumpang tindih. Kedua permintaan dikirim ke pemungutan suara; yang lolos lebih dulu yang mendapatkannya.',
   'the commons management project': 'proyek pengelolaan milik bersama',
   'its holding body': 'lembaga pemegangnya',
   'Nothing like it in the network? Raise the exact price of one item for {title}.':

@@ -10,6 +10,7 @@ export const FAKED = {
   'services/borrow.ts': ['myBorrowers', 'borrowForMe', 'signReceivedForMe'],
   'services/chatCopy.ts': ['readForCopy', 'makeCopy', 'keepOnDevice'],
   'services/devices.ts': ['removeRow'],
+  'services/follows.ts': ['followView', 'followRequests', 'decideFollow', 'setFollowApproval', 'setPrivacy'],
   'services/holding.ts': ['setHoldingPay', 'setHoldingInsurance', 'changePurchasers', 'applyHoldingBody', 'listHoldingBodies', 'listHoldingBodiesFast', 'getHoldingBody', 'getMyHoldingBody'],
   'services/donate.ts': ['donorMe'],
   'services/myAssets.ts': ['mine'],
@@ -29,7 +30,7 @@ export const FAKED = {
   'services/olderMessages.ts': ['olderProjectMessages'],
   'services/attachments.ts': ['projectAttachmentBlob'],
   'services/publicChats.ts': ['projectChatMembers', 'markProjectChatRead'],
-  'services/notifications.ts': ['projectPageOf'],
+  'services/notifications.ts': ['projectPageOf', 'myNotifications', 'markNotificationRead'],
   'services/region.ts': ['regionFeed'],
   'services/discussions.ts': ['createThread', 'createPost'],
 };

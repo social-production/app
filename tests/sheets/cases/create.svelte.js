@@ -62,7 +62,7 @@ export default [
     states: { 'step 1': {}, ...stepsTo(6), 'last step': { act: () => through(6) } },
   },
   {
-    id: 'create-request', name: 'New help request', of: 'features/projects/help/CreateHelpRequest.svelte', load: () => import('#lib/features/projects/help/CreateHelpRequest.svelte'),
+    id: 'create-request', name: 'New request', of: 'features/projects/help/CreateHelpRequest.svelte', load: () => import('#lib/features/projects/help/CreateHelpRequest.svelte'),
     states: { 'step 1': {}, ...stepsTo(5), 'last step': { act: () => through(5) } },
   },
   {

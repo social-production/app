@@ -111,6 +111,7 @@
     try {
       await joinProject(scope.id, true);
       showMyScopes(await loadMyScopes().catch(() => []));
+      window.dispatchEvent(new CustomEvent('sp:joined'));
     } catch (e) {
       joinError = explain(e);
     } finally {

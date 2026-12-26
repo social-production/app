@@ -55,7 +55,6 @@ export const part3: Record<string, Entry> = {
   'This month': '本月',
   'Events and meetups': '活动和聚会',
   'Project sessions': '项目场次',
-  'Help requests': '求助',
   'My channels and communities': '我的频道和社区',
   'What’s on near me': '我附近有什么',
   'Show it in my calendar': '显示在我的日历中',

@@ -20,6 +20,9 @@
   }
 
   let { error, scope, hasPlace, narrowed, search, onChoosePlace, onClear }: Props = $props();
+
+  /** The shell opens Discover over this page, where you can join at once. */
+  const discover = () => window.dispatchEvent(new CustomEvent('sp:discover'));
 </script>
 
 {#if error}
@@ -53,7 +56,7 @@
     title={t('Your Home is quiet')}
     text={t('Join channels or follow people to fill it.')}
   >
-    <a class="empty-action" href={resolve('/search')}>{t('Find channels')}</a>
+    <button class="empty-action" type="button" onclick={discover}>{t('Find channels')}</button>
   </EmptyState>
 {:else if scope === 'region'}
   <EmptyState

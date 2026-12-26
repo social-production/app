@@ -265,6 +265,20 @@ export function followNotifications(mine: FollowView): Unread[] {
   return [...followers, ...accepted];
 }
 
+/** A follow request you just answered: an accepted one is a new follower, a declined one is gone. */
+export const answered = (item: NotificationItem, accept: boolean): NotificationItem[] =>
+  accept
+    ? [
+        {
+          ...item,
+          kind: 'new-follower',
+          title: t('New follower'),
+          body: t('started following you.'),
+          isUnread: false,
+        },
+      ]
+    : [];
+
 /** What this device has read: everything up to `all`, plus single cards read since. */
 export interface ReadMarks {
   all: number;

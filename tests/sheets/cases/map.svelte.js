@@ -32,7 +32,7 @@ export default [
     states: {
       event: { props: peek() },
       'no links': { props: peek({ onLinks: undefined }) },
-      'help request': { props: peek({ item: s.marker({ entityType: 'help_request', precision: 'approximate' }) }) },
+      request: { props: peek({ item: s.marker({ entityType: 'help_request', precision: 'approximate' }) }) },
     },
   },
   {

@@ -50,6 +50,12 @@
   let rightOpen = $state(false);
   let moreOpen = $state(false);
   let discover = $state({ open: false, query: '' });
+  // An empty Home asks for it too (HomeFeedEmpty, owner 26 Dec 2026).
+  $effect(() => {
+    const open = () => void (discover = { open: true, query: '' });
+    window.addEventListener('sp:discover', open);
+    return () => window.removeEventListener('sp:discover', open);
+  });
   // web's map panel over the content, or the `/map` page (mapToggle.ts, ADR 0085).
   const mapPage = $derived(page.url.pathname === '/map');
   const map = new MapToggle(

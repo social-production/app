@@ -1,6 +1,8 @@
 // Parts of pages that need a lot of voting before they show on a real network: the commons, a
 // project's code, what it produced, and a closed one.
 import '#lib/components/styles/detail.css';
+import '#lib/components/styles/feed.css';
+import '#lib/components/styles/settings.css';
 import '#lib/components/styles/ux/share.css';
 import { connection } from '#lib/stores/connection.svelte.ts';
 import { click, nothing } from '../tools.mjs';
@@ -43,6 +45,21 @@ export default [
       'signed in': { before: signedIn, props: { id: 'f1' } },
       'signed out': { before: () => void (connection.current = { status: 'signed-out' }), props: { id: 'f1' } },
     },
+  },
+  {
+    id: 'notifications', name: 'Notifications', of: 'features/notifications/NotificationsPage.svelte', load: () => import('#lib/features/notifications/NotificationsPage.svelte'), popup: false, wrap: ['main-frame'],
+    states: { 'a read request': { before: () => (signedIn(), s.wantToFollow('leila')) } },
+  },
+  {
+    id: 'follow-settings', name: 'Settings: follow requests and privacy', of: 'features/settings/FollowSettings.svelte', load: () => import('#lib/features/settings/FollowSettings.svelte'), popup: false, wrap: ['settings-page settings-scope'],
+    states: {
+      'two waiting': { before: () => s.wantToFollow('leila', 'tom'), props: { me: 'maria', onRequests: nothing } },
+      none: { before: () => s.wantToFollow(), props: { me: 'maria', onRequests: nothing } },
+    },
+  },
+  {
+    id: 'home-empty', name: 'An empty Home', of: 'features/projects/feed/HomeFeedEmpty.svelte', load: () => import('#lib/features/projects/feed/HomeFeedEmpty.svelte'), popup: false, wrap: ['main-frame', 'feed-page'],
+    states: { home: { props: { scope: 'home', hasPlace: true, narrowed: false, search: '', onChoosePlace: nothing, onClear: nothing } } },
   },
   {
     id: 'holder', name: 'A holding body’s page', of: 'features/assets/HoldingBodyPage.svelte', load: () => import('#lib/features/assets/HoldingBodyPage.svelte'), popup: false, wrap: ['main-frame'],
