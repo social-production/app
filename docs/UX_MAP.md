@@ -885,6 +885,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `GroupFace.svelte`: A group's photo on its page; managers get a camera button and Change photo (ADR 0122).
 - `GroupInfoSheet.svelte`: A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25):
 - `GroupMemberRow.svelte`: One member on a group's page: face, name, Manager pill, and for a manager a ⋮ with a floating menu (Make manager or Stop managing, View profile, Remo…
+- `LeaveGroupDialog.svelte`: "Leave this group?", from a chat's menu and from the group's page.
 - `PinBar.svelte`: web's Telegram-style pin bar: shows the newest pin; each tap jumps to it and moves on to the next older one. People who may pin can unpin from here.
 - `SaveCopySheet.svelte`: Messages nobody online has right now.
 - `SuggestionList.svelte`: web's SuggestionList with avatars: people matching what was typed.
@@ -1115,7 +1116,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 
 #### `ui/src/lib/features/projects/create/`
 
-- `CreateEvent.svelte`: web's CreateEventPage: basics → audience → tags (public) or who + control (private) → location → plan (organizer-controlled) → overview. A public eve…
+- `CreateEvent.svelte`: web's CreateEventPage: basics → audience → who → control → location → plan (organizer-controlled) → overview. A public event starts as a proposal, no…
 - `CreateProject.svelte`: web's CreateProjectPage without its Type step (ADR 0059), in the Creating Through Plans mockup's order:
 
 #### `ui/src/lib/features/projects/detail/`
@@ -1213,6 +1214,7 @@ as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/`
 - `RequestComposer.svelte`: web's personal-request-form-sheet ("Request service").
 - `RequestList.svelte`: A collective service's Requests tab (approved mockup, 2026-12-09):
 - `RequestSettingsSheet.svelte`: web's personal-request-settings-sheet: the creator's settings apply at once. With `vote`, web's collective-request-settings-sheet: a change members v…
+- `ServiceSettings.svelte`: A collective service's Request settings, a change the members vote on (ADR 0089).
 
 #### `ui/src/lib/features/projects/scopes/`
 
