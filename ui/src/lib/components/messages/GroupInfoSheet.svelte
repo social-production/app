@@ -1,5 +1,8 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
+  import LeaveDialog from '#lib/components/overlay/LeaveDialog.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { resolve } from '$app/paths';
   import { GROUP_TITLE_MAX, type Contact } from '#lib/domain/messages.ts';
   import GroupAddPeople from './GroupAddPeople.svelte';
@@ -9,7 +12,7 @@
 
   /**
    * A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25): a top bar
-   * with Cancel and Save, the group's photo (Change photo for managers), its name, then its
+   * with the × (ADR 0192), the group's photo (Change photo for managers), its name, then its
    * members with their role and a ⋮ menu for managers (make or stop a manager, remove; ADR
    * 0122), and Leave group. Everyone else sees Group info without the controls.
    */
@@ -135,10 +138,14 @@
     if (feedback?.ok) p.onClose();
   }
 
+  const guard = new LeaveGuard();
+  const close = (): void => guard.leave(p.onClose, managing && renamed);
+
   function keys(e: KeyboardEvent): void {
     if (e.key !== 'Escape') return;
+    if (e.defaultPrevented) return;
     if (openMenu) openMenu = null;
-    else p.onClose();
+    else close();
   }
 </script>
 
@@ -152,18 +159,11 @@
     aria-label={managing ? t('Edit group') : t('Group info')}
   >
     <header class="group-top">
-      <button class="group-top-side" type="button" onclick={p.onClose}
-        >{managing ? t('Cancel') : t('Close')}</button
+      <button class="group-x" type="button" aria-label={t('Close')} onclick={close}
+        ><span aria-hidden="true">×</span></button
       >
       <b>{managing ? t('Edit group') : t('Group info')}</b>
-      {#if managing}
-        <button
-          class="group-top-side group-save"
-          type="button"
-          disabled={saving}
-          onclick={() => void save()}>{t('Save')}</button
-        >
-      {:else}<span class="group-top-side"></span>{/if}
+      <span></span>
     </header>
 
     <div class="group-scroll">
@@ -227,5 +227,12 @@
         >
       {/if}
     </div>
+    {#if managing}
+      <footer class="group-foot">
+        <StepButtons next={t('Save')} disabled={saving || !renamed} onNext={() => void save()} />
+      </footer>
+    {/if}
   </div>
 {/if}
+
+<LeaveDialog {guard} />

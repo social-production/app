@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
+  import PlaceSearchButton from '#lib/components/location/PlaceSearchButton.svelte';
   import RadiusChips from '#lib/components/map/RadiusChips.svelte';
   import SegmentedChoice from '#lib/components/SegmentedChoice.svelte';
   import { radiusPresetOptions } from '#lib/domain/mapRadius.ts';
@@ -39,26 +40,26 @@
         focused = true;
       }}
       onblur={blur}
-      oninput={(e) => region.search(e.currentTarget.value)}
+      oninput={(e) => region.typed(e.currentTarget.value)}
       onkeydown={(e) => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
         const first = region.suggestions[0];
-        if (e.key === 'Enter' && first) {
-          e.preventDefault();
-          void region.select(first);
-        }
+        if (first) void region.select(first);
+        else void region.find();
       }}
       autocomplete="off"
       enterkeyhint="search"
     />
-    {#if region.searching}
-      <span class="region-spinner" aria-label={t('Searching')}></span>
+    {#if region.searching || region.canSearch}
+      <PlaceSearchButton searching={region.searching} onSearch={() => void region.find()} />
     {:else if focused && region.placeQuery}
       <button
         aria-label={t('Clear place')}
         class="region-clear"
         type="button"
         onmousedown={(e) => e.preventDefault()}
-        onclick={() => region.search('')}
+        onclick={() => region.typed('')}
       >
         <ToolbarIcon name="x" />
       </button>

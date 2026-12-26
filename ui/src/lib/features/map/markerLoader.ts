@@ -1,7 +1,7 @@
 /**
  * web's MapPanel data half: markers for the anchor and filters (`loadMarkers`, with one
  * broadening when a saved narrow filter finds nothing), the anchor place (`applyAnchor`), the
- * first centre (saved default, IP hint, device, Worldwide) and "show on map" requests.
+ * first centre (saved default, else Worldwide) and "show on map" requests.
  */
 import { t } from '#lib/i18n/index.ts';
 import { tick } from 'svelte';
@@ -13,13 +13,13 @@ import { myProjectSeeds } from '#lib/services/projects.ts';
 import { myScopes } from '#lib/stores/myScopes.svelte.ts';
 import { GLOBAL_RADIUS_VALUE, effectiveRadiusKm } from '#lib/domain/mapRadius.ts';
 import { emptyPlaceValue, type PlaceValue } from '#lib/domain/places.ts';
-import { ipPlaceHint, devicePlace, searchPlaces } from '#lib/services/locations.ts';
+import { devicePlace, searchPlaces } from '#lib/services/locations.ts';
 import { getMapMarkers } from '#lib/services/map.ts';
 import { readDefaultLocation, writeDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
 import type { MapFocusRequest } from '#lib/stores/mapFocus.svelte.ts';
-import { DEFAULT_CAMERA_CENTER, type MapPanelState } from './panelState.svelte.ts';
+import { DEFAULT_CAMERA_CENTER, NO_PLACE, type MapPanelState } from './panelState.svelte.ts';
 import type { MapView } from './mapView.ts';
-import { foldSessions, mapCards } from './mapCards.ts';
+import { foldSessions, mapCards, withoutDistance } from './mapCards.ts';
 
 type Coords = { lat: number; lon: number; radiusKm?: number };
 
@@ -75,11 +75,13 @@ export class MarkerLoader {
         ...(s.showCustomDates && s.dateTo ? { dateTo: s.dateTo } : {}),
         upcomingOnly: s.upcomingOnly,
       });
-      s.cards = await cards;
+      s.cards = this.nowhere() ? withoutDistance(await cards) : await cards;
       if (token !== this.token) return;
       const mine = s.whose === 'member' ? await this.belonging() : this.scopesOnly();
       const items = keepMapItems(
-        measuredFrom(found, this.home()),
+        this.nowhere()
+          ? found.map((i) => ({ ...i, distanceKm: null }))
+          : measuredFrom(found, this.home()),
         s.entityFilter,
         s.whose,
         s.cards,
@@ -142,6 +144,11 @@ export class MarkerLoader {
     const saved = readDefaultLocation(this.s.me)?.place;
     const place = saved?.latitude != null ? saved : this.s.place;
     return { lat: place.latitude, lon: place.longitude };
+  }
+
+  /** No saved place: the search's middle is only where the map opens, so nothing is "near". */
+  private nowhere(): boolean {
+    return this.s.place.providerPlaceId === NO_PLACE;
   }
 
   private persistCenter(device?: boolean): void {
@@ -207,11 +214,11 @@ export class MarkerLoader {
   }
 
   /** The first centre and markers. A place another page asked for goes first: it used to
-   * wait behind the first load (IP hint, then widening), and on a slow connection the map
-   * stayed on the IP's city (owner, 2026-11-18). */
+   * wait behind the first load, and on a slow connection the map stayed there (owner,
+   * 2026-11-18). */
   async boot(pending: MapFocusRequest | null, onMissing: (label: string) => void): Promise<void> {
     if (pending && (await this.focus(pending, onMissing))) return;
-    await this.initialCenter();
+    this.initialCenter();
     await tick();
     const { centerLat: lat, centerLon: lon } = this.s;
     if (lat == null || lon == null) return this.view.mountIfNeeded(this.container());
@@ -229,27 +236,21 @@ export class MarkerLoader {
     await this.applyAnchor(result.place, { device: true, broadenEmpty: true });
   }
 
-  /** web's `resolveInitialCenter`. */
-  async initialCenter(): Promise<void> {
+  /** The saved place, else a zoomed-out map: nobody is asked where you are, not even the
+   * device, until you tap "Use my location" (ADR 0185). */
+  private initialCenter(): void {
     const s = this.s;
     const saved = readDefaultLocation(s.me);
     if (saved?.place.latitude != null && saved.place.longitude != null) {
       s.place = saved.place;
       return;
     }
-    const [hint] = await ipPlaceHint().catch(() => []);
-    if (hint?.latitude != null && hint.longitude != null) {
-      s.place = hint;
-      return this.persistCenter();
-    }
-    if (saved?.deviceGeolocation) {
-      const device = await devicePlace();
-      if (device.ok) {
-        s.place = device.place;
-        return this.persistCenter(true);
-      }
-    }
-    s.place = { ...emptyPlaceValue(), displayLabel: t('Worldwide'), ...DEFAULT_CAMERA_CENTER };
+    s.place = {
+      ...emptyPlaceValue(),
+      displayLabel: t('Worldwide'),
+      providerPlaceId: NO_PLACE,
+      ...DEFAULT_CAMERA_CENTER,
+    };
     s.radiusKm = GLOBAL_RADIUS_VALUE;
   }
 

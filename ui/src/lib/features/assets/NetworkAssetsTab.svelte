@@ -13,13 +13,14 @@
     pageOf,
     type AssetFilter,
   } from '#lib/domain/assetTable.ts';
+  import { scopeImageUrl } from '#lib/services/scopeImages.ts';
   import type { ManagerRow, NetworkAsset } from '#lib/services/networkAssets.ts';
 
   /**
    * The Assets tab of More › Assets (approved mockups "Main" and "MainPhone", 3 Dec): every
    * asset the network holds, searchable and filtered by type, status and managing project, ten
-   * to a page. A row opens its details, with the way to the project that keeps it, where it can
-   * be requested (owner, 23 Dec 2026).
+   * to a page. A row opens its details, where it can be requested, with the ways to the project that
+   * keeps it and to its legal holder (owner, 24 Dec 2026).
    */
   interface Props {
     assets: NetworkAsset[];
@@ -34,8 +35,6 @@
 
   const found = $derived(assets.filter((a) => matches(a, filter)));
   const shown = $derived(pageOf(found, page));
-  const href = (a: { manager: string }) =>
-    `${resolve('/projects/[id]', { id: a.manager })}?tab=assets`;
   const set = (next: AssetFilter) => ((filter = next), (page = 0));
   let opened = $state<string | null>(null);
   const thing = $derived(assets.find((a) => a.id === opened));
@@ -72,7 +71,7 @@
 {#if assets.length && !found.length}
   <p class="assets-soft">{t('Nothing matches. Try another word or filter.')}</p>
 {:else if assets.length}
-  <ThingRows things={shown.rows} onOpen={(id) => (opened = id)} />
+  <ThingRows things={shown.rows} photoUrl={scopeImageUrl} onOpen={(id) => (opened = id)} />
   {#if found.length > PAGE_SIZE}
     <div class="nat-pager">
       <span>{t('{from}–{to} of {n}', { from: shown.from, to: shown.to, n: found.length })}</span>
@@ -90,5 +89,12 @@
 
 {#if how}<CommonsHowSheet about="sharing" onClose={() => (how = false)} />{/if}
 {#if thing}
-  <ThingSheet {thing} manager={thing.manager} href={href(thing)} onClose={() => (opened = null)} />
+  <ThingSheet
+    {thing}
+    manager={thing.manager}
+    managerHref={`${resolve('/projects/[id]', { id: thing.manager })}?tab=assets`}
+    holderHref={resolve('/assets/bodies/[id]', { id: thing.holderId })}
+    photoUrl={scopeImageUrl}
+    onClose={() => (opened = null)}
+  />
 {/if}

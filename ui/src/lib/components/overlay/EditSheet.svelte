@@ -94,7 +94,6 @@
     submitLabel={t(submitLabel)}
     submittingLabel={t('Working...')}
     submitting={pending}
-    askBeforeClose={false}
     onStep={() => {}}
     onSubmit={() => onSubmit({ title: title.trim(), description, location })}
     {onClose}

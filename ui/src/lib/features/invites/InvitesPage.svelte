@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import LoadingLine from '#lib/components/loading/LoadingLine.svelte';
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
@@ -97,20 +98,14 @@
               >{when}
             </p>
           {/if}
-          <div class="actions">
-            <button
-              class="decline"
-              type="button"
-              disabled={busyId === invite.seed}
-              onclick={() => answer(invite, false)}>{t('Decline')}</button
-            >
-            <button
-              class="accept"
-              type="button"
-              disabled={busyId === invite.seed}
-              onclick={() => answer(invite, true)}>{t('Accept')}</button
-            >
-          </div>
+          <AnswerPair
+            kind="person"
+            no={t('Decline')}
+            yes={t('Accept')}
+            disabled={busyId === invite.seed}
+            label={invite.title}
+            onAnswer={(yes) => void answer(invite, yes)}
+          />
         </li>
       {/each}
     </ul>

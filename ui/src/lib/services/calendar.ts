@@ -26,7 +26,8 @@ export async function nearMe(
   });
   return markers.flatMap((m): CalItem[] => {
     if (!m.scheduledAt || !nearKindOk(m.entityType, s)) return [];
-    const km = m.distanceKm < 10 ? m.distanceKm.toFixed(1) : String(Math.round(m.distanceKm));
+    const far = m.distanceKm ?? 0;
+    const km = far < 10 ? far.toFixed(1) : String(Math.round(far));
     return [
       {
         id: `near:${m.id}`,

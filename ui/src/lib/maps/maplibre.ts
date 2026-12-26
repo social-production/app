@@ -170,6 +170,10 @@ export class MapLibreAdapter implements MapAdapter {
     });
   }
 
+  zoomBy(step: 1 | -1, event: Event): void {
+    this.map?.[step > 0 ? 'zoomIn' : 'zoomOut']({}, { originalEvent: event });
+  }
+
   setHighlightedMarker(markerId: string | null): void {
     this.pins.highlight(markerId);
   }

@@ -120,7 +120,7 @@ export async function deviceIndex<T>(route: string, query: Record<string, string
 /** web's place lookups run by the device itself (native/src/places.rs, ADR 0093), with the
  * gateway route's parameters and answers; a refusal becomes the gateway's `GatewayError`. */
 export async function deviceLocations<T>(
-  route: 'search' | 'reverse' | 'ip-hint',
+  route: 'search' | 'reverse',
   query: Record<string, string>,
 ): Promise<T> {
   try {
