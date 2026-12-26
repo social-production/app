@@ -91,6 +91,18 @@ async function press(page, name, item = null, role = 'button') {
   throw new Error(`no "${name}" button`);
 }
 
+// The dock's ⋮ opens Request settings at once, also when Take part shows another phase.
+await ann.goto(projectUrl);
+await ann.getByRole('tab', { name: 'Take part' }).click();
+await ann.locator('.phase-bar .segment', { hasText: 'Proposal' }).click();
+await ann.getByRole('heading', { name: 'Proposal' }).first().waitFor({ timeout: 30_000 }).catch(() => {});
+await ann.getByRole('tab', { name: 'Details' }).click();
+await ann.getByRole('button', { name: 'More actions' }).click();
+await ann.getByRole('menuitem', { name: 'Request settings' }).click();
+await ann.getByRole('dialog', { name: 'Request settings' }).waitFor({ timeout: 5000 });
+await ann.getByRole('dialog', { name: 'Request settings' }).getByRole('button', { name: 'Close' }).click();
+log('Request settings opens from the project page, whatever phase shows');
+
 // Requests start off (web's collective default); the members vote them on with a reason.
 await press(ann, 'Add', /Request settings/);
 const settings = ann.getByRole('dialog', { name: 'Request settings' });

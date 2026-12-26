@@ -6,9 +6,14 @@ export const micros = (ms) => (now + ms) * 1000;
 const millis = (ms) => now + ms;
 export const names = { maria: 'maria', sam: 'sam', leila: 'leila', tom: 'tom', ines: 'ines' };
 
+/** A one-dot picture: Leila has a photo. */
+const face = {
+  mime: 'image/png',
+  bytes: Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='), (c) => c.charCodeAt(0)),
+};
 export const person = (agent) => ({
   agent,
-  profile: { name: agent, bio: 'I fix bikes on Saturdays.', home_area: 'Fitzroy, Victoria', avatar: null },
+  profile: { name: agent, bio: 'I fix bikes on Saturdays.', home_area: 'Fitzroy, Victoria', avatar: agent === 'leila' ? face : null },
   standing: { level: 'Full', founder: false, vouchers: ['sam', 'leila'], deactivated: false },
 });
 export const contacts = ['sam', 'leila', 'tom', 'ines'].map((name) => ({ agent: name, name }));
@@ -161,3 +166,27 @@ const fullCommons = {
 };
 export let shared = nothingShared;
 export const fillCommons = (full) => void (shared = full ? fullCommons : nothingShared);
+
+/** What a place search finds: one place for a full name, two for a short one. */
+const found1 = (name, region) => ({
+  provider_place_id: name, display_label: `${name}, ${region}, Australia`, latitude: -37.8, longitude: 144.98,
+  region, country: 'Australia', precision: 'approximate', is_online: false,
+});
+const PLACES = [found1('Fitzroy', 'Victoria'), found1('Fitzroy', 'Tasmania'), found1('Brunswick', 'Victoria')];
+export const found = (q) => PLACES.filter((p) => p.display_label.toLowerCase().startsWith(q.trim().toLowerCase()));
+
+export const feedback = {
+  id: 'f1', kind: 'bug', title: 'The map opens twice', description: 'Tap Map, go back, tap it again.', author: 'sam',
+  createdAt: micros(-DAY), upvotes: 4, downvotes: 0, myVote: null, lastActivity: micros(-DAY), comments: 2,
+};
+
+export const publicChat = {
+  id: 's1', title: 'Community kitchen', mode: 'productive', picture: null, subtype: null, members: 2, last: null, unread: 0,
+  activeAt: micros(-HOUR), pinned: false, muted: false,
+};
+/** A project chat with a photo far above its newest message. */
+export const photoChat = Array.from({ length: 40 }, (_, i) => ({
+  id: `m${i}`, author: i % 2 ? 'sam' : 'leila', body: i ? `Message ${i}` : 'Look at this', createdAt: micros(-DAY + i * 60_000),
+  replyTo: null, kind: 'text',
+  attachments: i ? [] : [{ kind: 'image', name: 'garden.png', mime: 'image/png', size: 900, chunks: ['c1'] }],
+}));

@@ -154,7 +154,7 @@ await ann.screenshot({ path: `${shots}/take-part-values-390.png` });
 log('a value was added and both founders rated it');
 
 await advance(ann);
-await voteYes(bob, 'Participation');
+await voteYes(bob, 'Take part');
 const planStage = () => bob.locator('.phase-bar .segment.current .label', { hasText: /^\s*Plan\s*$/ });
 await until(bob, planStage, 'the phase move');
 log('the proposal moved to its Plan phase');
@@ -216,7 +216,7 @@ await ann.reload();
 await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await ann.screenshot({ path: `${shots}/take-part-plan-390.png` });
 await advance(ann);
-await voteYes(bob, 'Participation');
+await voteYes(bob, 'Take part');
 const pastPlan = () => bob.locator('.phase-bar .segment.current .label').filter({ hasNotText: /^\s*(Plan|Proposal)\s*$/ });
 await until(bob, pastPlan, 'the move past the plan');
 assert.equal(await bob.locator('.context-panel .feed-lead-meta .surface-type-label').innerText(), 'Project');
@@ -232,8 +232,8 @@ await returning.getByPlaceholder('State why this phase change should happen now.
 await returning.getByRole('button', { name: 'Start the vote' }).click();
 await returning.waitFor({ state: 'hidden', timeout: 60_000 });
 // Proposing a return is not a Yes (as on web), so both founders vote.
-await voteYes(bob, 'Participation');
-await voteYes(ann, 'Participation');
+await voteYes(bob, 'Take part');
+await voteYes(ann, 'Take part');
 // A return to the Plan phase reopens the type (ADR 0059).
 await until(bob, planStage, 'the return to the Plan phase');
 log('a return to the Plan phase passed');

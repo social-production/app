@@ -144,7 +144,7 @@ const menu = async () => {
 for (let i = 0; ; i++) {
   await ann.getByRole("tab", { name: "Details" }).click(); // the people row lives there
   await ann.getByRole("button", { name: /^\d+ members$/ }).click();
-  await sheet.getByRole("heading", { name: /^Organisers/ }).waitFor();
+  await sheet.getByRole("heading", { name: /^Organizers/ }).waitFor();
   if (await row.count()) break;
   if (i >= 20) throw new Error(`${guestName} never appeared under Members`);
   await sheet.getByRole("button", { name: "Back" }).click();
@@ -152,10 +152,10 @@ for (let i = 0; ; i++) {
   await ann.reload();
 }
 await (await menu()).getByRole("menuitem", { name: "Make organiser" }).click();
-await row.locator(".member-badge", { hasText: "Organiser" }).waitFor({ timeout: 60_000 });
+await row.locator(".member-badge", { hasText: "Organizer" }).waitFor({ timeout: 60_000 });
 log("founder one made the invitee an organiser");
 
-await (await menu()).getByRole("menuitem", { name: "Remove" }).click();
+await (await menu()).getByRole("menuitem", { name: "Remove as organizer" }).click();
 await row.locator(".member-badge").waitFor({ state: "detached", timeout: 60_000 });
 log("founder one removed the invitee as organiser");
 

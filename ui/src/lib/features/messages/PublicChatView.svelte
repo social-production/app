@@ -108,6 +108,8 @@
     }
   }
 
+  let focus = $state<{ id: string; n: number } | null>(null);
+
   // The chat's page (Owner Notes Mockups §7): tap the name, as for a person.
   let about = $state(false);
   $effect(() => {
@@ -218,6 +220,7 @@
   showHeader={false}
   paused={talk.paused}
   error={talk.error}
+  {focus}
   onSend={(body, replyTo, files) => talk.send(body, replyTo, files)}
   fileUrl={talk.fileUrl}
   history={talk.history}
@@ -244,7 +247,10 @@
     onCall={() => undefined}
     {onPrefs}
     onEditGroup={() => undefined}
-    onJump={() => (about = false)}
+    onJump={(message) => {
+      about = false;
+      focus = { id: message, n: (focus?.n ?? 0) + 1 };
+    }}
     onOpenChat={() => undefined}
   />
 {/if}

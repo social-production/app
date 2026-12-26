@@ -1,5 +1,5 @@
 import '#lib/components/styles/profile.css';
-import { click, next, nothing, type } from '../tools.mjs';
+import { click, did, next, nothing, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
 import { micAsk } from '#lib/features/calls/micPrimer.svelte.ts';
 import { connection } from '#lib/stores/connection.svelte.ts';
@@ -13,14 +13,17 @@ const trust = (more) => ({ trust: { open: false, confirming: false, vouchers: [s
 const group = (more) => ({
   open: true, title: 'Kitchen crew', me: 'maria', manager: 'maria', managers: ['maria'], picture: null,
   members: [{ agent: 'maria', name: 'maria' }, ...s.contacts.slice(0, 2)], search: s.findPeople,
-  onRename: () => new Promise(nothing), onAdd: async () => {}, onRemove: async () => {}, onManager: async () => {}, onPicture: async () => {},
-  crop: async () => null, onLeave: async () => {}, onClose: nothing, ...more,
+  onRename: () => new Promise(nothing), onAdd: async () => {}, onRemove: did('removeMember'), onManager: async () => {}, onPicture: async () => {},
+  crop: async () => null, onLeave: did('leave'), onClose: nothing, ...more,
 });
 const people = async () => s.contacts;
 const message = (more) => ({ group: false, people, onBack: nothing, onPerson: nothing, onGroup: nothing, onCreate: () => new Promise(nothing), ...more });
 const menus = {
-  menu: null, publicChats: { chats: [] }, onClose: nothing, onInfo: nothing, onGone: nothing, onError: nothing,
-  inbox: { me: 'maria', all: [{ id: 'g1', kind: 'group', members: ['maria', 'sam'], manager: 'maria', pinned: false, muted: false }], leave: async () => {}, setPrefs: async () => {} },
+  menu: null, publicChats: { chats: [s.publicChat], setPrefs: did('setPublicPrefs') }, onClose: nothing, onInfo: nothing, onGone: nothing, onError: nothing,
+  inbox: {
+    me: 'maria', leave: did('leave'), setPrefs: did('setPrefs'),
+    all: ['group', 'direct'].map((kind) => ({ id: kind[0] + '1', kind, members: ['maria', 'sam'], manager: 'maria', pinned: false, muted: false })),
+  },
 };
 const review = { status: 'open', isAppeal: false, botVotes: 3, realVotes: 6, votesRequired: 12, closesAt: s.micros(4e8), myVote: null, reReviewFrom: null, markers: ['sam'], myCooldownUntil: null };
 const at = { list: 'personal', id: 'g1', x: 20, y: 60, header: false };
@@ -85,7 +88,14 @@ export default [
     states: {
       menu: { props: { ...menus, menu: at }, ends: true },
       'asks: leave': { props: { ...menus, menu: at }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
+      'one person’s': { props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true },
+      'asks: hide': { props: { ...menus, menu: { ...at, id: 'd1' } }, ends: true, act: () => click('.chat-row-menu [role=menuitem]') },
+      'a project’s': { props: { ...menus, menu: { ...at, list: 'public', id: 's1' } }, ends: true },
     },
+  },
+  {
+    id: 'public-chat', name: 'A project’s chat in Messages', of: 'features/messages/PublicChatView.svelte', load: () => import('#lib/features/messages/PublicChatView.svelte'), popup: false, wrap: ['messages-page', 'conversation-panel'],
+    states: { chat: { before: signedIn, props: { chat: s.publicChat, onBack: nothing, onRead: nothing, onPrefs: nothing, membersPage: nothing } } },
   },
   {
     id: 'save-copy', name: 'Save a copy of chats', of: 'components/messages/SaveCopySheet.svelte', load: () => import('#lib/components/messages/SaveCopySheet.svelte'),

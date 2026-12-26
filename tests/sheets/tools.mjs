@@ -76,3 +76,5 @@ export async function leaveTyped(field, exit) {
   await type(field, 'Half a thought', 0);
   await click(exit);
 }
+/** A write a case passes in: noted in `window.calls`, and done at once. */
+export const did = (name) => async (...args) => void globalThis.calls?.push([name, ...args]);

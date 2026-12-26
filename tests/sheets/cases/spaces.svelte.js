@@ -2,8 +2,15 @@ import '#lib/components/styles/service-requests.css';
 import '#lib/components/styles/values.css';
 import { click, nothing, photo, type } from '../tools.mjs';
 import * as s from '../sample.mjs';
+import { RegionFeedState } from '#lib/features/projects/feed/regionState.svelte.ts';
 import { authNotice } from '#lib/stores/authNotice.svelte.ts';
 
+/** The Region feed, near Fitzroy. */
+const regionFeed = () => {
+  const region = new RegionFeedState(() => ({ sort: 'trending', window: 'all' }));
+  region.follow({ lat: -37.8, lon: 144.98, place: 'Fitzroy', radius: '25' });
+  return { feed: { shownScope: 'region', window: 'all', sort: 'trending', audience: 'popular', region }, signedIn: true, filter: [], open: true };
+};
 const update = { open: true, pending: false, message: undefined, projectTitle: 'Community kitchen', onSubmit: nothing, onClose: nothing };
 const value = (mine) => ({
   value: { id: 'w1', author: 'sam', createdAt: s.micros(-9e8), label: 'Uses unused space', importanceScore: 7.4, voteCount: 5, activeImportanceVote: mine },
@@ -112,7 +119,14 @@ export default [
   },
   {
     id: 'discover', name: 'Discover channels and communities', of: 'features/shell/ScopeDiscoverSheet.svelte', load: () => import('#lib/features/shell/ScopeDiscoverSheet.svelte'),
-    states: { list: { props: { open: true, onClose: nothing, onNavigate: nothing } } },
+    states: {
+      list: { props: { open: true, onClose: nothing, onNavigate: nothing } },
+      typed: { props: { open: true, onClose: nothing, onNavigate: nothing, initialQuery: 'Seed swap' } },
+    },
+  },
+  {
+    id: 'region-feed', name: 'The Region feed’s place and filters', of: 'features/projects/feed/FeedHeader.svelte, RegionControls.svelte', load: () => import('#lib/features/projects/feed/FeedHeader.svelte'),
+    states: { open: { props: regionFeed } },
   },
   {
     id: 'feed-filter', name: 'Filter the feed', of: 'features/projects/feed/FeedFilterSheet.svelte', load: () => import('#lib/features/projects/feed/FeedFilterSheet.svelte'),

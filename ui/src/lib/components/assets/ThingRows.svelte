@@ -29,7 +29,7 @@
 
 <ul class="thing-list">
   {#each things as a (a.id)}
-    {@const free = a.frozen ? { label: t('Frozen holder'), tone: 'off' } : availability(a)}
+    {@const free = a.frozen ? { label: t('Frozen holding body'), tone: 'off' } : availability(a)}
     <li>
       <button type="button" class="thing-row" onclick={() => onOpen(a.id)}>
         <ThingPic category={a.category} photo={a.photo} load={photoUrl} />

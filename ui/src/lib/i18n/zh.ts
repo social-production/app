@@ -30,6 +30,7 @@ import { part28 } from './zh/part28.ts';
 import { chats } from './zh/chats.ts';
 import { devices } from './zh/devices.ts';
 import { linksCommons } from './zh/linksCommons.ts';
+import { oddities } from './zh/oddities.ts';
 import { steps } from './zh/steps.ts';
 import { store } from './zh/store.ts';
 
@@ -67,5 +68,6 @@ export const zh: Record<string, Entry> = {
   ...devices,
   ...linksCommons,
   ...steps,
+  ...oddities,
   ...store,
 };

@@ -99,8 +99,8 @@
     {/if}
     {#if thing.holder}
       {@render keeper(
-        t('Legal holder'),
-        `${thing.holder}${thing.frozen ? ` · ${t('Frozen holder')}` : ''}`,
+        t('Holding body'),
+        `${thing.holder}${thing.frozen ? ` · ${t('Frozen holding body')}` : ''}`,
         holderHref,
         BUILDING,
       )}

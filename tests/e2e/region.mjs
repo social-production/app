@@ -1,5 +1,5 @@
 // M6 phase 5b: web's Region feed scope and "show on map" (ADR 0084, 0085). A new person makes a
-// project at a searched place in Fitzroy and sets Fitzroy as their default location: the
+// project at a searched place in Fitzroy and sets Fitzroy as their starting place: the
 // feed's Region scope lists the project (the gateway's /index/region); the map's "Open as
 // list" opens Region on the map's place; the project's Venue link opens the map there.
 //   node tests/e2e/region.mjs http://localhost:4174 [screenshot dir]

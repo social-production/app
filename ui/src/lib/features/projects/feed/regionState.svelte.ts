@@ -17,7 +17,10 @@ import { readRegionRadius } from '#lib/stores/regionRadius.svelte.ts';
 export class RegionFeedState {
   lat = $state<number | null>(null);
   lon = $state<number | null>(null);
+  /** What is in the search field: words being typed are not a place yet. */
   placeQuery = $state('');
+  /** The name of the place in use ("Near Fitzroy"). */
+  placeName = $state('');
   radius = $state('25');
   includeOnline = $state(false);
   order = $state<RegionOrder>('nearest');
@@ -37,6 +40,10 @@ export class RegionFeedState {
   readonly canSearch = $derived(
     this.placeQuery.trim().length > 1 && this.placeQuery.trim() !== this.searched,
   );
+  /** Typed, but not picked: the place in use is still the one before. */
+  readonly unpicked = $derived(
+    !!this.placeQuery.trim() && this.placeQuery.trim() !== this.placeName.trim(),
+  );
   readonly hasMore = $derived(this.items.length < this.total);
 
   constructor(private readonly query: () => { sort: FeedSort; window: FeedWindow }) {}
@@ -53,7 +60,7 @@ export class RegionFeedState {
 
   /** A link's place and radius (the map's "Open as list"), over the default. */
   follow(link: RegionLink): void {
-    this.setCenter(link.lat, link.lon, link.place || this.placeQuery);
+    this.setCenter(link.lat, link.lon, link.place || this.placeName);
     this.radius = normalizeRadiusFromUrl(link.radius) ?? '25';
   }
 
@@ -61,6 +68,7 @@ export class RegionFeedState {
     this.lat = lat;
     this.lon = lon;
     this.placeQuery = label;
+    this.placeName = label;
     this.searched = label.trim();
   }
 
@@ -113,6 +121,12 @@ export class RegionFeedState {
     this.suggestions = [];
   }
 
+  /** The sheet closed: words that were never picked go, and the place in use stays. */
+  settle(): void {
+    this.typed(this.placeName);
+    this.searched = this.placeName.trim();
+  }
+
   /** web's place search under the toolbar, on Enter or the button. */
   async find(): Promise<void> {
     if (!this.canSearch) return;
@@ -130,6 +144,8 @@ export class RegionFeedState {
           p.latitude != null && found.findIndex((q) => q.displayLabel === p.displayLabel) === i,
       );
       if (this.suggestions.length === 0) this.message = t('No places match.');
+      const only = this.suggestions.length === 1 ? this.suggestions[0] : undefined;
+      if (only) await this.select(only);
     } catch (e) {
       if (ticket === this.asked) this.message = searchFailure(e);
     } finally {

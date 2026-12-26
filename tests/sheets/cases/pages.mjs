@@ -29,6 +29,13 @@ export default [
     states: { mine: tab(0), things: tab(1), funds: tab(2), groups: tab(3), holders: tab(4) },
   },
   {
+    id: 'feedback-item', name: 'One piece of feedback', of: 'features/feedback/FeedbackItemPage.svelte', load: () => import('#lib/features/feedback/FeedbackItemPage.svelte'), popup: false, wrap: ['main-frame'],
+    states: {
+      'signed in': { before: signedIn, props: { id: 'f1' } },
+      'signed out': { before: () => void (connection.current = { status: 'signed-out' }), props: { id: 'f1' } },
+    },
+  },
+  {
     id: 'holder', name: 'A holding body’s page', of: 'features/assets/HoldingBodyPage.svelte', load: () => import('#lib/features/assets/HoldingBodyPage.svelte'), popup: false, wrap: ['main-frame'],
     states: { page: { before: signedIn, props: { id: 'b1' }, ends: true } },
   },

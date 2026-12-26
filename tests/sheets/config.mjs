@@ -38,7 +38,7 @@ const standIns = {
     return [
       `export * from ${JSON.stringify(file)};`,
       `import { fakes } from ${JSON.stringify(`${here}/fakes.mjs`)};`,
-      ...FAKED[name].map((f) => `export const ${f} = (...a) => fakes[${JSON.stringify(`${name}:${f}`)}](...a);`),
+      ...FAKED[name].map((f) => `export const ${f} = (...a) => (globalThis.calls?.push([${JSON.stringify(f)}, ...a]), fakes[${JSON.stringify(`${name}:${f}`)}](...a));`),
     ].join('\n');
   },
 };

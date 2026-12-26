@@ -79,6 +79,7 @@ import { part75 } from './ru/part75.ts';
 import { part76 } from './ru/part76.ts';
 import { part77 } from './ru/part77.ts';
 import { part78 } from './ru/part78.ts';
+import { oddities } from './ru/oddities.ts';
 import { steps } from './ru/steps.ts';
 import { store } from './ru/store.ts';
 
@@ -172,5 +173,6 @@ export const ru: Record<string, Entry> = {
   ...part77,
   ...part78,
   ...steps,
+  ...oddities,
   ...store,
 };

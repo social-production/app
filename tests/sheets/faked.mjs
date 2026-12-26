@@ -1,6 +1,6 @@
 // The service functions the gallery answers itself (fakes.mjs), by module. Everything else is real.
 export const FAKED = {
-  'holo/index.ts': ['callZome', 'callCell', 'publicRead', 'connect', 'inNativeApp', 'checkUpdate', 'updatesByDownload', 'installUpdate'],
+  'holo/index.ts': ['callZome', 'callCell', 'publicRead', 'connect', 'inNativeApp', 'checkUpdate', 'updatesByDownload', 'installUpdate', 'locationLookup'],
   'services/account.ts': ['devicePasskeysAvailable', 'addPasskey', 'createAccount', 'signInWithPhrase'],
   'services/activities.ts': ['lastSessionEnd'],
   'services/assetRequests.ts': ['assetManagers', 'myFlags', 'requestAsset'],
@@ -19,10 +19,17 @@ export const FAKED = {
   'services/messages.ts': ['contacts'],
   'services/network.ts': ['testReach', 'setHelpNetwork'],
   'services/networkAssets.ts': ['networkAssets'],
-  'services/people.ts': ['cachedPerson', 'getPerson', 'myAgent', 'namesOf', 'saveProfile'],
+  'services/people.ts': ['cachedPerson', 'getPerson', 'myAgent', 'namesOf', 'saveProfile', 'viewer'],
   'services/pushRelays.ts': ['applyPushRelay', 'setPushRelayKeys'],
   'services/scopeImages.ts': ['scopeImageUrl', 'putScopeImage'],
   'services/scopes.ts': ['listScopes', 'myScopes', 'createScope'],
   'services/stock.ts': ['proposeBatch', 'listStock', 'planMethods'],
+  'services/feedback.ts': ['getFeedback', 'feedbackComments'],
+  'services/chat.ts': ['listMessages'],
+  'services/olderMessages.ts': ['olderProjectMessages'],
+  'services/attachments.ts': ['projectAttachmentBlob'],
+  'services/publicChats.ts': ['projectChatMembers', 'markProjectChatRead'],
+  'services/notifications.ts': ['projectPageOf'],
+  'services/region.ts': ['regionFeed'],
   'services/discussions.ts': ['createThread', 'createPost'],
 };

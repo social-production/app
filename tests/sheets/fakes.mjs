@@ -1,5 +1,9 @@
 // Sample answers for the network, so a sheet can be drawn without one.
+import { connection } from '#lib/stores/connection.svelte.ts';
 import * as sample from './sample.mjs';
+import { photo } from './tools.mjs';
+
+const isGuest = () => connection.current.status === 'signed-out';
 
 /** What saving does: `wait` (still busy), `fail`, or `done`. */
 let writes = 'wait';
@@ -24,6 +28,7 @@ export const fakes = {
   'holo/index.ts:checkUpdate': say({ available: '1.4.0' }),
   'holo/index.ts:updatesByDownload': () => true,
   'holo/index.ts:installUpdate': write(),
+  'holo/index.ts:locationLookup': async (_kind, { q = '' }) => ({ items: sample.found(q) }),
   'services/account.ts:devicePasskeysAvailable': say(true),
   'services/account.ts:addPasskey': write(),
   'services/account.ts:createAccount': write(),
@@ -80,6 +85,20 @@ export const fakes = {
   'services/people.ts:myAgent': say('maria'),
   'services/people.ts:namesOf': async (agents) => Object.fromEntries(agents.map((a) => [a, a])),
   'services/people.ts:saveProfile': write(),
+  'services/people.ts:viewer': say({ agent: 'maria', name: 'maria', paused: false }),
+  'services/feedback.ts:getFeedback': async () => sample.feedback,
+  // The gateway lets signed-out people read an item, not its comments.
+  'services/feedback.ts:feedbackComments': async () => {
+    if (!isGuest()) return [];
+    throw new Error('Sign in to continue.');
+  },
+  'services/chat.ts:listMessages': async () => sample.photoChat,
+  'services/olderMessages.ts:olderProjectMessages': say({ messages: [], next: null, missing: 0 }),
+  'services/attachments.ts:projectAttachmentBlob': async () => (await fetch(photo())).blob(),
+  'services/publicChats.ts:projectChatMembers': async () => ['maria', 'sam'].map(sample.person),
+  'services/publicChats.ts:markProjectChatRead': say(undefined),
+  'services/notifications.ts:projectPageOf': say('p1'),
+  'services/region.ts:regionFeed': say({ items: [], total: 0 }),
   'services/pushRelays.ts:applyPushRelay': write(),
   'services/pushRelays.ts:setPushRelayKeys': write(),
   'services/scopeImages.ts:scopeImageUrl': say(null),

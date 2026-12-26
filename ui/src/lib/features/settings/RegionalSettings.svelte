@@ -74,9 +74,9 @@
   <h2>{t('Regional')}</h2>
   <div class="card stack flush">
     <SettingPanel
-      label={t('Default location')}
+      label={t('Starting place')}
       value={place.displayLabel.trim() || t('Add')}
-      hint={t('Used for the Region feed and the map.')}
+      hint={t('Where the Region feed and the map open. Only this device knows it.')}
       bind:open={placeOpen}
     >
       {#snippet footer()}

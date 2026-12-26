@@ -167,7 +167,7 @@ if (!only || only === 'create') {
     await page.getByRole('button', { name: 'Publish proposal' }).click();
     await page.locator('.project-detail h1').waitFor({ timeout: 120_000 });
     await shot('page-proposal');
-    for (const tab of ['Participation', 'Chat', 'Links', 'History']) {
+    for (const tab of ['Take part', 'Chat', 'Links', 'History']) {
       await page.getByRole('tab', { name: tab }).click();
       await page.waitForTimeout(2000);
       await shot(`page-proposal-${tab.toLowerCase()}`);

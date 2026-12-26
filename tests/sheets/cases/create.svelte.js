@@ -80,7 +80,7 @@ export default [
   },
   {
     id: 'create-scope', name: 'New channel or community', of: 'features/projects/scopes/CreateScope.svelte', load: () => import('#lib/features/projects/scopes/CreateScope.svelte'),
-    states: { channel: { props: { kind: 'channel' } }, community: { props: { kind: 'community' } }, busy: { props: { kind: 'channel' }, act: () => through(1) } },
+    states: { channel: { props: { kind: 'channel' } }, community: { props: { kind: 'community' } }, named: { url: '/create/channel?name=Seed%20swap', props: { kind: 'channel' } }, busy: { props: { kind: 'channel' }, act: () => through(1) } },
   },
   {
     id: 'plan-kind', name: 'What kind of plan?', of: 'features/projects/phases/PlanPhase.svelte', load: () => import('#lib/features/projects/phases/PlanPhase.svelte'),

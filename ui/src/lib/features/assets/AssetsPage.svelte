@@ -4,7 +4,7 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import { LIVE_STAGES } from '#lib/domain/assets.ts';
   import { byStanding, coveredIn, type HoldingBody } from '#lib/domain/holding.ts';
-  import { countryCode, guideFor } from '#lib/domain/holdingGuides.ts';
+  import { guideFor } from '#lib/domain/holdingGuides.ts';
   import { explain } from '#lib/services/errors.ts';
   import {
     listHoldingBodies,
@@ -13,12 +13,11 @@
   } from '#lib/services/holding.ts';
   import { networkAssets, type NetworkAssets } from '#lib/services/networkAssets.ts';
   import { mine as readMine, type Mine } from '#lib/services/myAssets.ts';
-  import { myAgent } from '#lib/services/people.ts';
   import { connection } from '#lib/stores/connection.svelte.ts';
-  import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
 
+  import { homeArea, type HomeArea } from './homeArea.ts';
   import HoldingBodiesTab from './HoldingBodiesTab.svelte';
   import ManagersTab from './ManagersTab.svelte';
   import MineTab from './MineTab.svelte';
@@ -41,7 +40,7 @@
   let bodies = $state<HoldingBody[] | null>(null);
   let error = $state<string>();
   let busy = $state<string | null>(null);
-  let country = $state<string | null>(null);
+  let home = $state<HomeArea | null>(null);
   let net = $state<NetworkAssets | null>(null);
   let tab = $state<Tab | null>(null);
   let mine = $state<Mine | null>(null);
@@ -74,8 +73,8 @@
         () => (mine = { loans: [], buying: [], donations: [] }),
       );
     if (!guest)
-      myAgent().then(
-        (me) => (country = countryCode(readDefaultLocation(me)?.place.country)),
+      homeArea().then(
+        (h) => (home = h),
         () => undefined,
       );
   });
@@ -123,12 +122,19 @@
     { id: 'assets', label: t('Commons') },
     { id: 'funds', label: t('Funds') },
     { id: 'managers', label: t('Groups') },
-    { id: 'bodies', label: t('Holders') },
+    { id: 'bodies', label: t('Holding bodies') },
   ]);
 
   const tabs = $derived(guest ? allTabs.filter((x) => x.id !== 'mine') : allTabs);
+  const country = $derived(home?.country ?? null);
   const here = $derived(country ? guideFor(country) : null);
-  const uncovered = $derived(!!bodies && (!country || !coveredIn(bodies, country)));
+  // Without a country only one thing is sure: while no body is approved, none covers you.
+  const uncovered = $derived(
+    !!bodies &&
+      !(country
+        ? coveredIn(bodies, country)
+        : bodies.some((b) => b.standing === 'approved' || b.standing === 'grace')),
+  );
 </script>
 
 <section class="assets-page">
@@ -139,13 +145,13 @@
 
   {#if guest}
     <!-- Signed out: nothing personal to say. -->
-  {:else if bodies && !country}
+  {:else if bodies && home && !home.area}
     <div class="assets-notice">
       <b>{t('Add your home area to see whether a holding body covers it.')}</b>
       {t('The commons and its funds are held by a non-profit for the place they’re in.')}
       <a class="assets-cta" href={resolve('/settings')}>{t('Add your home area')}</a>
     </div>
-  {:else if uncovered}
+  {:else if uncovered && home}
     <div class="assets-notice">
       <b
         >{here?.known

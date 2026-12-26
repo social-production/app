@@ -4,6 +4,7 @@
 
   import IconPopoverMenu from '#lib/components/IconPopoverMenu.svelte';
   import NetworkVoteSheet from '#lib/components/board/NetworkVoteSheet.svelte';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import SurfaceIcon from '#lib/components/icons/SurfaceIcon.svelte';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
@@ -76,6 +77,7 @@
       : t('{n} active in the last 7 days', { n: n.toLocaleString(locale()) });
   });
   let networkOpen = $state(false);
+  let leaving = $state(false);
   const faces = $derived((board?.moderators ?? []).slice(0, 3));
   const more = $derived(Math.max(0, (board?.moderators.length ?? 0) - 3));
 </script>
@@ -137,7 +139,8 @@
             class:primary={!joined}
             disabled={pending}
             type="button"
-            onclick={() => void s.toggleJoin()}>{joined ? t('Joined') : t('Join')}</button
+            onclick={() => (joined ? (leaving = true) : void s.toggleJoin())}
+            >{joined ? t('Joined') : t('Join')}</button
           >
         {/if}
         {#if !s.platform}<button
@@ -232,3 +235,17 @@
     onClose={() => (networkOpen = false)}
   />
 {/if}
+
+<ConfirmDialog
+  open={leaving}
+  title={t('Leave {title}?', { title: s.platform ? t('Platform') : (scope?.handle ?? '') })}
+  body={scope?.isPrivate
+    ? t("It's private, so you'll need a new invite to come back.")
+    : t('You can join again any time.')}
+  confirmLabel={t('Leave')}
+  danger
+  onSettle={(ok) => {
+    leaving = false;
+    if (ok) void s.toggleJoin();
+  }}
+/>

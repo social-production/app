@@ -65,8 +65,8 @@ for (const size of SIZES) {
   await everyLook(`search-map-${size.name}`);
 
   await page.goto(`${BASE}/settings`);
-  await page.locator('#settings-regional').getByRole('button', { name: /^Default location/ }).click();
-  const sheet = page.getByRole('dialog', { name: 'Default location' });
+  await page.locator('#settings-regional').getByRole('button', { name: /^Starting place/ }).click();
+  const sheet = page.getByRole('dialog', { name: 'Starting place' });
   const field = sheet.getByRole('textbox', { name: 'Search a place' });
   await searches(field, () => field.press('Enter'), sheet.locator('li:nth-child(2) button'));
   await widthOk();

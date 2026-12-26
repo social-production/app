@@ -1,5 +1,5 @@
 // M6 phase 5a: web's map panel (ADR 0085). A new person creates a project at a searched place
-// in Fitzroy, sets Fitzroy as their default location, and opens the map from the top bar: the
+// in Fitzroy, sets Fitzroy as their starting place, and opens the map from the top bar: the
 // panel lists the project with its distance (from the gateway's /index/map-markers, ADR 0082),
 // a saved filter survives a reload, `/map` shows the same panel, and a result opens the
 // project and closes the panel. Map tiles come from Carto; when the sandbox can't reach it,
@@ -44,7 +44,7 @@ await page.getByRole('button', { name: 'Publish proposal' }).click();
 await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
 log('created', title);
 
-// Fitzroy as the default location, so the map starts there (web's Regional settings).
+// Fitzroy as the starting place, so the map starts there (web's Regional settings).
 await page.goto(`${BASE}/settings`);
 await setDefaultPlace(page, 'Fitzroy Melbourne');
 

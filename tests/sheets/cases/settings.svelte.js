@@ -45,7 +45,13 @@ export default [
   },
   {
     id: 'profile-settings', name: 'Profile settings', of: 'features/settings/ProfileSettings.svelte', load: () => import('#lib/features/settings/ProfileSettings.svelte'), props: () => ({ me: 'maria' }), ...settings,
-    states: { username: { act: () => click('.card.flush button', 0) }, 'home area': { act: () => click('.card.flush button', 1) }, 'about you': { act: () => click('.card.flush button', 2) } },
+    states: {
+      username: { act: () => click('.card.flush button', 0) },
+      'home area': { act: () => click('.card.flush button', 1) },
+      'about you': { act: () => click('.card.flush button', 2) },
+      'with a photo': { props: { me: 'leila' } },
+      'asks: remove the photo': { props: { me: 'leila' }, ends: true, act: () => click('.avatar-remove') },
+    },
   },
   {
     id: 'region', name: 'Area and distance', of: 'features/settings/RegionalSettings.svelte', load: () => import('#lib/features/settings/RegionalSettings.svelte'), props: () => ({ me: 'maria' }), ...settings,
