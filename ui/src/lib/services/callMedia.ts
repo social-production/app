@@ -105,9 +105,15 @@ class PeerAudio implements CallMedia {
   }
 
   async startLocalAudio(): Promise<void> {
-    this.localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-    for (const track of this.localStream.getTracks()) {
-      this.peer.addTrack(track, this.localStream);
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    if (this.stopped) {
+      // The call ended while the phone was still asking for the microphone.
+      for (const track of stream.getTracks()) track.stop();
+      throw new Error('stopped');
+    }
+    this.localStream = stream;
+    for (const track of stream.getTracks()) {
+      this.peer.addTrack(track, stream);
     }
     void this.remoteAudio.play().catch(() => {
       /* No remote stream yet. ontrack retries playback. */

@@ -34,18 +34,25 @@ object Wakers {
         start(ctx)
     }
 
-    private fun startGoogle(ctx: Context) {
+    /** Give Firebase the app's settings, once per process. */
+    fun prepare(ctx: Context) {
         if (!googleReady) return
         runCatching {
-            if (FirebaseApp.getApps(ctx).isEmpty()) {
-                val options = FirebaseOptions.Builder()
-                    .setApplicationId(BuildConfig.FCM_APP_ID)
-                    .setProjectId(BuildConfig.FCM_PROJECT_ID)
-                    .setApiKey(BuildConfig.FCM_API_KEY)
-                    .setGcmSenderId(BuildConfig.FCM_SENDER_ID)
-                    .build()
-                FirebaseApp.initializeApp(ctx, options)
-            }
+            if (FirebaseApp.getApps(ctx).isNotEmpty()) return
+            val options = FirebaseOptions.Builder()
+                .setApplicationId(BuildConfig.FCM_APP_ID)
+                .setProjectId(BuildConfig.FCM_PROJECT_ID)
+                .setApiKey(BuildConfig.FCM_API_KEY)
+                .setGcmSenderId(BuildConfig.FCM_SENDER_ID)
+                .build()
+            FirebaseApp.initializeApp(ctx, options)
+        }
+    }
+
+    private fun startGoogle(ctx: Context) {
+        if (!googleReady) return
+        prepare(ctx)
+        runCatching {
             FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
                 if (PushState.mode(ctx) == "fcm") PushState.setToken(ctx, "android", token)
             }

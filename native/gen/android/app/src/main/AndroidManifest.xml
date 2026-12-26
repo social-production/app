@@ -10,6 +10,7 @@
     <!-- ADR 0150: notifications, and a call's full-screen ring while the phone is locked. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.location" android:required="false" />
@@ -35,6 +36,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- A ringing call's Decline button, and its end when nobody picks up (ADR 0181). -->
+        <receiver
+          android:name=".push.CallReceiver"
+          android:exported="false" />
 
         <!-- Push (ADR 0150): Google's, and UnifiedPush for phones without it. -->
         <service

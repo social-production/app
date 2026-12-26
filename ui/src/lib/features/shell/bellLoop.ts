@@ -1,6 +1,9 @@
 import { startVisibilityPoll } from '#lib/components/actions/visibilityPoll.ts';
+import { isCallNotice } from '#lib/domain/callNotices.ts';
+import { missedCall } from '#lib/services/callNotices.ts';
 import { enableNotices, onNotice } from '#lib/services/notices.ts';
 import { myNotifications } from '#lib/services/notifications.ts';
+import { phonePush } from '#lib/services/phonePush.ts';
 import { unreadMessageCount } from '#lib/services/unread.ts';
 import { messageBadge } from '#lib/stores/messageBadge.svelte.ts';
 import * as bell from '#lib/stores/notifications.svelte.ts';
@@ -26,6 +29,16 @@ export function startBell(onMessages: () => boolean): () => void {
   // refreshes the bell at once instead of at the next round, and the desktop app shows it.
   void enableNotices().catch(() => undefined);
   const quiet = onNotice((notice) => {
+    // An open app rings through the call screen; only a missed call leaves something behind, and
+    // the Android app leaves its own (ADR 0181).
+    if (isCallNotice(notice.kind)) {
+      if (phonePush()) return;
+      void missedCall(notice).then(
+        (missed) => missed && (void refresh(), showOnDesktop(missed)),
+        () => undefined,
+      );
+      return;
+    }
     void refresh();
     showOnDesktop(notice);
   });

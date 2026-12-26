@@ -3,7 +3,7 @@
 // sender seals each notice to it, so a relay only ever forwards something it can't read. This
 // file makes that key (kept in IndexedDB, where the service worker reads it), lists the relays
 // and the key in the person's route, and registers this browser's push subscription with them.
-import { HoloHashType, hashFrom32AndType } from '@holochain/client';
+import { encodeHashToBase64, HoloHashType, hashFrom32AndType } from '@holochain/client';
 import sodium from 'libsodium-wrappers';
 
 import { callZome, connection } from './connection.ts';
@@ -50,14 +50,20 @@ async function stored(): Promise<DeviceKey | undefined> {
   });
 }
 
-async function store(key: DeviceKey): Promise<void> {
+async function store(value: unknown, name: string): Promise<void> {
   const db = await openDb();
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction(STORE, 'readwrite');
-    tx.objectStore(STORE).put(key, 'me');
+    tx.objectStore(STORE).put(value, name);
     tx.oncomplete = () => resolve();
     tx.onerror = () => reject(tx.error);
   });
+}
+
+/** Who may ring this browser while the app is closed (ADR 0181), and what to say, for the
+ *  service worker (`static/sw-calls.js`). Null: nobody. */
+export function saveCallers(list: object | null): Promise<void> {
+  return store(list, 'callers');
 }
 
 /** This device's notice key, made on first use. */
@@ -68,7 +74,7 @@ export async function deviceKey(): Promise<DeviceKey> {
   const pair = sodium.crypto_sign_keypair();
   const id = `web-${sodium.to_hex(sodium.randombytes_buf(5))}`;
   const key = { id, publicKey: pair.publicKey, secret: pair.privateKey };
-  await store(key);
+  await store(key, 'me');
   return key;
 }
 
@@ -88,6 +94,30 @@ export function withDevice(route: Route | null, id: string, key: Uint8Array): Ro
   return [...others, { id, key }].slice(-MOST_DEVICES);
 }
 
+/** What was registered last, so it isn't repeated at every start. The number goes up when
+ *  everyone has to register again: before 2, relays kept a device's token under the device's key
+ *  and never found it for the person (ADR 0181). */
+const JOINED = 'sp_relays_joined.2';
+
+/** [`joinRelays`] once for each account and token on this device. True once a relay has it. */
+export async function joinOnce(...args: Parameters<typeof joinRelays>): Promise<boolean> {
+  const [platform, token] = args;
+  const { ws } = await connection();
+  const mark = `${encodeHashToBase64(ws.myPubKey)}:${platform}:${token}`;
+  try {
+    if (localStorage.getItem(JOINED) === mark) return true;
+  } catch {
+    // Storage refused: register again; the relays keep the newest.
+  }
+  if ((await joinRelays(...args)) === 0) return false;
+  try {
+    localStorage.setItem(JOINED, mark);
+  } catch {
+    // As above.
+  }
+  return true;
+}
+
 /** List the relays and this device in the person's route and register `token` (a Web Push
  *  subscription as JSON, or a UnifiedPush endpoint) with each relay. Returns how many took it. */
 export async function joinRelays(
@@ -100,8 +130,10 @@ export async function joinRelays(
     await callZome<RelayView[]>('directory', 'relays', 'list_relays', null),
   );
   if (relays.length === 0) return 0;
-  const { ws } = await connection();
-  const current = await callZome<Route | null>('directory', 'relays', 'route_of', ws.myPubKey);
+  // The route is the person's, for all their devices (ADR 0175). Reading it by this device's own
+  // key found nothing, so each device that joined replaced the others.
+  const person = await callZome<Uint8Array>('directory', 'identity', 'my_agent', null);
+  const current = await callZome<Route | null>('directory', 'relays', 'route_of', person);
   const devices = withDevice(current, key.id, hashFrom32AndType(key.publicKey, HoloHashType.Agent));
   await callZome('directory', 'relays', 'set_route', { relays, devices });
   const registration = { device: key.id, platform, token };

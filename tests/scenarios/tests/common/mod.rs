@@ -14,6 +14,7 @@ pub mod links;
 pub mod migrate;
 pub mod net;
 pub mod plans;
+pub mod relays;
 pub mod steps;
 use holochain::sweettest::{SweetAgents, SweetCell, SweetConductorBatch, SweetDnaFile};
 use identity_integrity::{DirectoryProperties, Founder};

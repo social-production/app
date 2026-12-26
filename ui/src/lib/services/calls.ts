@@ -1,19 +1,22 @@
 import {
   CALL_PAYLOAD_MAX,
   CALL_SIGNAL_TYPES,
+  maySignal,
   type CallChannel,
   type CallEnvelope,
 } from '#lib/domain/calls.ts';
 import { t } from '#lib/i18n/index.ts';
 import { acceptSignals, onSignal, sendSignal } from '#lib/holo/index.ts';
 
+import { isBlocked } from './blocks.ts';
 import { chatSummary, myChats } from './messages.ts';
 import { myAgent, namesOf } from './people.ts';
 
 /**
  * web's call socket (`/calls/ws`) as direct signals between the two people's nodes
  * (ADR 0050). web's server checked that both are in the direct chat; here the receiving side
- * does: a signal counts only from the other person in one of your direct chats.
+ * does: a signal counts only from the other person in one of your direct chats, and never from
+ * someone you blocked (ADR 0181).
  */
 
 /** Direct chat seed → the other person, once confirmed. */
@@ -62,7 +65,7 @@ export function directPeer(seed: string): Promise<string | null> {
   return finding;
 }
 
-function nameOf(agent: string): Promise<string> {
+export function nameOf(agent: string): Promise<string> {
   let found = names.get(agent);
   if (!found) {
     found = namesOf([agent]).then(
@@ -98,7 +101,10 @@ async function receive(
   onEnvelope: (envelope: CallEnvelope) => void,
 ): Promise<void> {
   const envelope = parse(data);
-  if (!envelope || (await directPeer(envelope.conversationId)) !== from) return;
+  if (!envelope) return;
+  // If the block list can't be read now this throws: the invite repeats, and is judged then.
+  const [peer, blocked] = await Promise.all([directPeer(envelope.conversationId), isBlocked(from)]);
+  if (!maySignal(from, peer, blocked)) return;
   onEnvelope({ ...envelope, fromUserId: from, fromUsername: await nameOf(from) });
 }
 
