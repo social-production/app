@@ -67,6 +67,7 @@ export class ChatState {
   private readonly files = new Map<string, Promise<string>>();
   /** Who the viewer is: a copy being sent carries their key (and links to their profile). */
   private ready: Promise<void> = Promise.resolve();
+  private unknown = false;
 
   constructor(
     readonly source: ChatSource,
@@ -177,11 +178,15 @@ export class ChatState {
       };
       this.paused = viewer.paused;
     } catch {
-      // Names and the paused notice fill in on the next refresh.
+      this.unknown = true; // Asked again with the next refresh.
     }
   }
 
   async refresh(): Promise<void> {
+    if (this.unknown) {
+      this.unknown = false;
+      this.ready = this.whoAmI();
+    }
     try {
       const newest = this.messages.at(-1)?.id;
       const known = lookup(this.messages.map((m) => m.id));
