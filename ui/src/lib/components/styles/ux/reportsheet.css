@@ -9,7 +9,6 @@
   .report-ui .report-menu.report-menu {
     height: auto;
     max-height: 85dvh;
-    padding-top: 6px;
     border-radius: 24px 24px 0 0;
     animation: report-sheet-up 0.2s ease;
   }
@@ -54,8 +53,59 @@
   height: 20px;
 }
 
-.report-ui .report-menu.action-sheet .menu-actions {
-  border-top: none;
+/* The × at the top, as on every sheet (ADR 0192): on the left on phones, with the title in the
+   middle, and in the right corner on a computer. */
+.report-ui .report-menu .menu-header {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 4px;
+  min-height: 0;
+  padding: 10px 14px 8px;
+  border-bottom: none;
+}
+
+.report-ui .report-menu .menu-title {
+  text-align: center;
+}
+
+.report-ui .report-menu .menu-dismiss {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--panel-hover);
+  color: var(--text-main);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.report-ui .report-menu .menu-dismiss:hover {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.report-ui .report-menu.action-sheet .menu-body {
+  padding-bottom: calc(12px + max(var(--shell-safe-bottom, 0px), env(safe-area-inset-bottom, 0px)));
+}
+
+@media (min-width: 1081px) {
+  .report-ui .report-menu .menu-header {
+    grid-template-columns: minmax(0, 1fr) 36px;
+    padding: 16px 16px 8px 20px;
+  }
+
+  .report-ui .report-menu .menu-title {
+    text-align: start;
+  }
+
+  .report-ui .report-menu .menu-dismiss {
+    grid-row: 1;
+    grid-column: 2;
+  }
 }
 
 /* The report form: the two reasons as cards. */

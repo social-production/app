@@ -76,7 +76,7 @@ export async function link(page, { url, title, other, otherUrl, why, voters }) {
     if (i >= 30) throw new Error(`${other} never showed in link search`);
     await composer.getByLabel('Search by name').fill('');
   }
-  await composer.getByRole('button', { name: 'Continue' }).click();
+  await composer.getByRole('button', { name: 'Next', exact: true }).click();
   await composer.getByLabel('Why are these linked?').fill(why);
   await composer.getByRole('button', { name: 'Propose link' }).click();
   await composer.waitFor({ state: 'hidden', timeout: 120_000 });
@@ -93,9 +93,9 @@ async function vote(page, url, title) {
     const card = page.locator('.request-stack .link-card', { hasText: title }).first();
     if (await card.waitFor({ timeout: 8_000 }).then(() => true, () => false)) {
       if (!(await card.getAttribute('class'))?.includes('expanded')) await card.locator('.toggle-button').click();
-      const yes = card.locator('.vote-button:not([disabled])', { hasText: 'Approve' }).first();
+      const yes = card.getByRole('button', { name: 'Yes', exact: true, disabled: false }).first();
       if (await yes.count()) await yes.click();
-      await page.waitForTimeout(4000);
+      await page.waitForTimeout(7000);
       return;
     }
     await page.waitForTimeout(3000);

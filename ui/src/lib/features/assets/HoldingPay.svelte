@@ -1,5 +1,8 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
+  import LeaveDialog from '#lib/components/overlay/LeaveDialog.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import PayOptionsFields from '#lib/components/assets/PayOptionsFields.svelte';
   import type { HoldingBody } from '#lib/domain/holding.ts';
   import {
@@ -38,6 +41,8 @@
     }
   }
 
+  // No × here, so Cancel stays (ADR 0192).
+  const guard = new LeaveGuard();
   let editing = $state(false);
   let draft = $state<PayOptions>({});
   let busy = $state(false);
@@ -93,14 +98,15 @@
 
 {#if purchaser}
   {#if editing}
-    <PayOptionsFields bind:options={draft} />
-    <div class="as-actions">
-      <button class="assets-cta" type="button" disabled={busy || !!payProblem(draft)} onclick={save}
-        >{t('Save')}</button
-      >
-      <button class="assets-cta alt" type="button" onclick={() => (editing = false)}
-        >{t('Cancel')}</button
-      >
+    <div class="hb-pay-form" {@attach guard.watch}>
+      <PayOptionsFields bind:options={draft} />
+      <StepButtons
+        next={t('Save')}
+        disabled={busy || !!payProblem(draft)}
+        onNext={save}
+        back={t('Cancel')}
+        onBack={() => guard.leave(() => (editing = false))}
+      />
     </div>
   {:else}
     <button
@@ -112,3 +118,5 @@
   {/if}
   {#if error}<p class="assets-error" role="alert">{error}</p>{/if}
 {/if}
+
+<LeaveDialog {guard} />

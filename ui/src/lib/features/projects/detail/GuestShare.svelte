@@ -1,9 +1,10 @@
 <script lang="ts">
+  import { copyLink } from '#lib/components/copyLink.ts';
   import { t } from '#lib/i18n/index.ts';
   /** Share for someone browsing signed out: the device's share sheet, or the link copied. */
   let { title }: { title: string } = $props();
 
-  let copied = $state(false);
+  let copied = $state('');
 
   async function share(): Promise<void> {
     const url = `${location.origin}${location.pathname}`;
@@ -11,17 +12,16 @@
       await navigator.share({ url, title }).catch(() => {});
       return;
     }
-    await navigator.clipboard?.writeText(url).catch(() => {});
-    copied = true;
-    setTimeout(() => (copied = false), 1500);
+    copied = (await copyLink(url)) ? t('Link copied') : t('Copy failed');
+    setTimeout(() => (copied = ''), 1500);
   }
 </script>
 
 <button
   type="button"
   class="share-button"
-  aria-label={copied ? t('Link copied') : t('Share')}
-  title={copied ? t('Link copied') : t('Share')}
+  aria-label={copied || t('Share')}
+  title={copied || t('Share')}
   onclick={() => void share()}
 >
   <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"

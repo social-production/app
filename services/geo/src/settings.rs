@@ -12,8 +12,6 @@ pub struct Settings {
     pub per_ip: u32,
     pub window: Duration,
     pub timeout: Duration,
-    /// ip-api.com's lookup; the client's IP is appended.
-    pub ip_hint_url: String,
 }
 
 impl Settings {
@@ -42,7 +40,6 @@ impl Settings {
             per_ip: num("GEOCODING_RATE_LIMIT", 30.0) as u32,
             window: Duration::from_secs_f64(num("GEOCODING_RATE_LIMIT_WINDOW_SECONDS", 60.0)),
             timeout: Duration::from_secs_f64(num("GEOCODING_TIMEOUT_SECONDS", 8.0)),
-            ip_hint_url: var("IP_HINT_URL", "http://ip-api.com/json/"),
         }
     }
 }

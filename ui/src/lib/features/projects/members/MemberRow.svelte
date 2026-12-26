@@ -8,7 +8,7 @@
   /**
    * One row of the member list (Detail Pages Cleanup §6): face, name, and a second line
    * (where they live and their standing, or who invited them and when). Your own row says
-   * You. ⋯ holds View profile and Message, and an organiser's Make organiser / Remove.
+   * You. ⋯ holds View profile and Message, and an organizer's Make organizer / Remove as organizer.
    */
   interface Action {
     label: string;

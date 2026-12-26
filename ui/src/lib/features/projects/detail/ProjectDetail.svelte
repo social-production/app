@@ -24,6 +24,7 @@
   import { detailLink } from './detailLinks.ts';
   import { DetailState } from './detailState.svelte.ts';
   import LinksTab from './LinksTab.svelte';
+  import ServiceSettings from '../requests/ServiceSettings.svelte';
   import MembersPage from '../members/MembersPage.svelte';
   import { ModerationLoader } from './moderationState.svelte.ts';
   import ParticipationDock from './ParticipationDock.svelte';
@@ -263,6 +264,7 @@
       {#if sheet === 'members'}
         <MembersPage {detail} invites={event ? invites : null} onClose={() => (sheet = null)} />
       {/if}
+      <ServiceSettings {detail} />
       <ProposeEditSheet
         open={sheet === 'edit'}
         sheetTitle={editLabel(project, false)}

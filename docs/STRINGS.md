@@ -23,7 +23,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | + Add a purchaser |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
 | + Add a role |  | ar bn es fr hi id pt ru zh | features/projects/help/HelpRolesStep.svelte |
 | +{n} more / +{n} more | `{n}` | ar bn es fr hi id pt ru zh | domain/nextSession.ts, features/map/MapPeek.svelte |
-| . Members shape the plan through signals, values, and votes. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | 1 always-on computer keeps everything |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | 1 comment from someone you blocked |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionPanel.svelte |
 | 1 place |  | ar bn es fr hi id pt ru zh | features/map/MapLoading.svelte |
@@ -79,7 +78,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A non-profit that legally holds things for the network. It never sells them, and it doesn’t decide how they’re used. The people who use this app organise that together, and anyone can join in. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingGuidePage.svelte |
 | A nonprofit corporation in your state. Apply to the IRS for 501(c)(3) status (Form 1023-EZ if small) so donations are tax-deductible. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | A not-for-profit corporation, federally under the CNCA or in your province. Charity registration with the CRA is optional. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
-| A one-time set of your default place from your public IP, for when GPS isn’t available or you don’t want it. Coarser than GPS, and it only runs when you press the button. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | A payment came in |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
 | A payment page link starts with https:// |  | ar bn es fr hi id pt ru zh | domain/payOptions.ts |
 | A phase vote is already open. Vote on it in Pending votes first. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
@@ -109,6 +107,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | A slice |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte, features/network/HelpTab.svelte |
 | A thread is a discussion people can follow and reply to. Tag it to a channel or community so it shows up where that topic already lives. |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreateThread.svelte |
 | A thread was shared with you. |  | ar bn es fr hi id pt ru zh | domain/share.ts |
+| A topic people follow and post in |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | A value is at most {LABEL\_MAX} characters. | `{LABEL_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | A vote passed and your event plan is now leading. |  | ar bn es fr hi id pt ru zh | domain/planLeadNotifications.ts |
 | A vote passed and your plan is now leading. |  | ar bn es fr hi id pt ru zh | domain/planLeadNotifications.ts |
@@ -120,12 +119,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | About |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/AboutPage.svelte |
 | About Social Production |  | ar bn es fr hi id pt ru zh | features/about/AboutPage.svelte |
 | About private proposals |  | ar bn es fr hi id pt ru zh | features/projects/detail/PostedWhere.svelte |
+| About where you are, for the map’s “Use my location” button. Never used in the background. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | About you |  | ar bn es fr hi id pt ru zh | features/people/EditProfileSheet.svelte, features/settings/ProfileSettings.svelte |
 | About {title} | `{title}` | ar bn es fr hi id pt ru zh | components/values/ValueCard.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/PublicChatView.svelte |
 | Accent |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Accept |  | ar bn es fr hi id pt ru zh | components/calls/CallControls.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
+| Accept |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte, components/calls/CallControls.svelte, components/cards/NotificationCard.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
 | Accept a gift |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
-| Accept follower |  | ar bn es fr hi id pt ru zh | components/cards/NotificationCard.svelte |
 | Accepted |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
 | Access |  | ar bn es fr hi id pt ru zh | domain/plans.ts, features/projects/phases/activitiesState.svelte.ts |
 | Access and requests appropriate? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
@@ -267,14 +266,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Approach |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Approval |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwarePanel.svelte |
 | Approval needs {n} of {members} to vote, and at least 66% Yes. | `{members}` `{n}` | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
-| Approve |  | ar bn es fr hi id pt ru zh | components/links/LinkVoteCard.svelte |
 | Approve a fund |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | Approve followers who need your permission before they can see personal content. |  | ar bn es fr hi id pt ru zh | features/people/FollowRequests.svelte |
 | Approve “{title}”? | `{title}` | ar bn es fr hi id pt ru zh | domain/activityRail.ts |
 | Approved |  | ar bn es fr hi id pt ru zh | components/assets/StandingDot.svelte, domain/history.ts, domain/plans.ts, features/assets/HoldingBodiesTab.svelte |
 | Approved holding body |  | ar bn es fr hi id pt ru zh | components/assets/StandingDot.svelte |
 | Approved on this side. |  | ar bn es fr hi id pt ru zh | domain/links.ts |
-| Area |  | ar bn es fr hi id pt ru zh | features/people/EditProfileSheet.svelte |
 | Ask a delivery service |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
 | Ask for a re-review |  | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | Ask for help with roles and schedule |  | ar bn es fr hi id pt ru zh | features/shell/createLinks.ts |
@@ -301,7 +298,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Awaiting a merge-capable member to record the merge ID and merge link. |  | ar bn es fr hi id pt ru zh | domain/software.ts |
 | Awaiting approval before anyone can record a merge. |  | ar bn es fr hi id pt ru zh | domain/software.ts |
 | Awaiting confirmation that the recorded merge matches this pull request. |  | ar bn es fr hi id pt ru zh | domain/software.ts |
-| Back |  | ar bn es fr hi id pt ru zh | components/BackButton.svelte, components/assets/DonateSheet.svelte, components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/plans/PlanSheet.svelte, components/plans/PlanWizardShell.svelte, features/calendar/CalendarPage.svelte, features/messages/NewGroupName.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte |
+| Back |  | ar bn es fr hi id pt ru zh | components/BackButton.svelte, components/overlay/StepButtons.svelte, components/plans/PlanSheet.svelte, features/calendar/CalendarPage.svelte, features/messages/NewMessagePage.svelte, features/network/MeetingPointSheet.svelte, features/projects/members/MembersPage.svelte |
 | Back to chats |  | ar bn es fr hi id pt ru zh | features/messages/ChatHeader.svelte, features/messages/DraftChatView.svelte, features/messages/PublicChatView.svelte |
 | Back to the app |  | ar bn es fr hi id pt ru zh | features/calls/CallHost.svelte |
 | Back to the chat |  | ar bn es fr hi id pt ru zh | features/messages/ChatAboutPage.svelte |
@@ -362,11 +359,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Can't connect right now |  | ar bn es fr hi id pt ru zh | components/loading/ConnectionError.svelte |
 | Can't use the network's public means of production. Make it public from ⋯ › Propose edit. |  | ar bn es fr hi id pt ru zh | features/projects/detail/PrivateRow.svelte |
 | Canada |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
-| Cancel |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/messages/GroupInfoSheet.svelte, components/overlay/ConfirmDialog.svelte, components/overlay/ImageCropper.svelte, components/values/AddValueSheet.svelte, features/account/ProgressSteps.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/feedback/FeedbackItemPage.svelte, features/people/BlockSheet.svelte, features/projects/distribution/TakeDialog.svelte, features/projects/requests/RequestComposer.svelte, features/projects/requests/RequestSettingsSheet.svelte, features/search/SearchOverlay.svelte, features/settings/link/LinkConfirm.svelte |
+| Cancel |  | ar bn es fr hi id pt ru zh | components/overlay/ConfirmDialog.svelte, components/overlay/ImageCropper.svelte, features/account/ProgressSteps.svelte, features/assets/HoldingInsurance.svelte, features/assets/HoldingPay.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/distribution/TakeDialog.svelte, features/search/SearchOverlay.svelte |
 | Cancel edit |  | ar bn es fr hi id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte |
 | Cancel follow request to {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/FollowButton.svelte |
 | Cancel reply |  | ar bn es fr hi id pt ru zh | components/chat/ChatComposer.svelte, components/discussion/DiscussionPanel.svelte |
 | Cancel request |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |
+| Cancel this request? |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |
 | Cancelled |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
 | Candidates |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | Capital is value set in motion to make more value. Owners of the means of production buy labour-power for a wage and sell what it makes for more than they paid; the difference is surplus value, and making it is the point of the whole exercise. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
@@ -386,10 +384,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Channel |  | ar bn es fr hi id pt ru zh | components/cards/tagLinks.ts, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/search.ts, features/projects/create/createState.svelte.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte, features/shell/createLinks.ts |
 | Channel handle |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Channel name |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
-| Channel or community tag |  | ar bn es fr hi id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
 | Channels |  | ar bn es fr hi id pt ru zh | components/shell/LeftRail.svelte, features/projects/create/CreateProject.svelte, features/projects/help/CreateHelpRequest.svelte, features/search/SearchPage.svelte, features/shell/ScopeDiscoverSheet.svelte |
 | Channels & communities |  | ar bn es fr hi id pt ru zh | components/overlay/ScopeSheet.svelte |
-| Channels and communities |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
+| Channels and communities |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
 | Channels to explore |  | ar bn es fr hi id pt ru zh | features/search/SearchOverlay.svelte |
 | Channels, communities, projects, usernames... |  | ar bn es fr hi id pt ru zh | features/search/SearchPage.svelte |
 | Charitable incorporated organisation |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -404,7 +401,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Check that port {port} on your router points to this computer, then try again. | `{port}` | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Check the commit, then confirm. |  | ar bn es fr hi id pt ru zh | features/projects/software/PullRequestSheet.svelte |
 | Check the spelling or try fewer words. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Check your connection, then reload the page. |  | ar bn es fr hi id pt ru zh | routes/+error.svelte, services/errors.ts |
+| Check your connection, then reload the page. |  | ar bn es fr hi id pt ru zh | routes/+error.svelte, services/errors.ts, stores/heldVotes.svelte.ts |
 | Check your internet connection. We'll keep trying in the background. |  | ar bn es fr hi id pt ru zh | components/loading/ConnectionError.svelte |
 | Check your phrase |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | Checking the code… |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
@@ -446,7 +443,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Clear place |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
 | Clear what and why? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Cleared |  | ar bn es fr hi id pt ru zh | components/rail/RailCleared.svelte |
-| Close |  | ar bn es fr hi id pt ru zh | components/calls/CallControls.svelte, components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, components/messages/GroupInfoSheet.svelte, components/moderation/ReportMenu.svelte, components/overlay/OverlaySheet.svelte, components/plans/PlanWizardShell.svelte, components/shell/CreateFab.svelte, features/map/LinksCard.svelte, features/map/MapPeek.svelte, features/map/MapSpot.svelte, features/settings/qr/QrPanel.svelte |
+| Close |  | ar bn es fr hi id pt ru zh | components/calls/CallControls.svelte, components/messages/GroupInfoSheet.svelte, components/moderation/ReportMenu.svelte, components/overlay/OverlaySheet.svelte, components/plans/PlanWizardShell.svelte, components/shell/CreateFab.svelte, features/map/LinksCard.svelte, features/map/MapPeek.svelte, features/map/MapSpot.svelte, features/messages/NewGroupName.svelte, features/messages/NewMessagePage.svelte, features/settings/link/LinkConfirm.svelte, features/settings/qr/QrPanel.svelte |
 | Close create menu |  | ar bn es fr hi id pt ru zh | components/shell/CreateFab.svelte |
 | Close event |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Close menu |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/members/MemberRow.svelte |
@@ -500,7 +497,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Constitution |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodyPage.svelte |
 | Constitution (link) |  | ar bn es fr hi id pt ru zh | features/assets/HoldingApplyForm.svelte |
 | Content |  | ar bn es fr hi id pt ru zh | components/shell/CreateFab.svelte |
-| Continue |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte, components/links/LinkComposer.svelte, features/network/MeetingPointSheet.svelte, features/projects/phases/PlanPhase.svelte, features/settings/link/LinkApprove.svelte |
 | Continues the work of |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
 | Control |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte, domain/eventCreate.ts, features/projects/create/CreateEvent.svelte |
 | Convert |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts |
@@ -516,7 +512,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Copy a link to this activity |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCard.svelte |
 | Copy address |  | ar bn es fr hi id pt ru zh | features/map/DirectionsSheet.svelte |
 | Copy all 24 words |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
-| Copy failed |  | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/overlay/ShareActions.svelte |
+| Copy failed |  | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/overlay/ShareActions.svelte, features/feedback/FeedbackItemPage.svelte, features/map/DirectionsSheet.svelte, features/projects/detail/DockMore.svelte, features/projects/detail/GuestShare.svelte, features/settings/qr/MyCode.svelte |
 | Copy link |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte, components/overlay/ShareActions.svelte, features/projects/detail/DockMore.svelte |
 | Copy my key |  | ar bn es fr hi id pt ru zh | components/CopyKey.svelte |
 | Copy the value manually from the field below. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CommunityInvitePanel.svelte |
@@ -567,28 +563,27 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Cover photo: {name} | `{name}` | ar bn es fr hi id pt ru zh | components/people/ProfileHero.svelte |
 | Covers the 3 who asked, weekly. |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Create |  | ar bn es fr hi id pt ru zh | components/shell/CreateFab.svelte, components/shell/MobileBottomNav.svelte |
-| Create a channel or a community |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | Create account |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | Create activity |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
 | Create channel |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Create community |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Create group |  | ar bn es fr hi id pt ru zh | features/messages/NewGroupName.svelte |
 | Create session |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
-| Create thread |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreateThread.svelte |
+| Create the channel “{name}” | `{name}` | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
+| Create the community “{name}” | `{name}` | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | Created by |  | ar bn es fr hi id pt ru zh | features/projects/discussions/ThreadOverview.svelte |
 | Created with the network |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
 | Creating the group… |  | ar bn es fr hi id pt ru zh | features/messages/NewGroupName.svelte |
-| Creating... |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte |
+| Creating... |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte, features/messages/NewGroupName.svelte |
 | Creating… |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
 | Current location |  | ar bn es fr hi id pt ru zh | domain/defaultLocation.ts, services/locations.ts |
-| Current mode: |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | Current only |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte |
 | Current phase |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Current selection: |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | Current support signals |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Current: {yes} yes · {no} no · {total} total | `{no}` `{total}` `{yes}` | ar bn es fr hi id pt ru zh | domain/moderation.ts |
 | Currents that emphasise abolishing exchange and building new relations directly, rather than managing the old ones under new owners. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
-| Custom date range |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/MapPanel.svelte |
+| Custom date range |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Custom range |  | ar bn es fr hi id pt ru zh | features/map/panelState.svelte.ts |
 | Damage or loss is recorded and both sides vote on what happened. Nothing else happens to anyone. |  | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
 | Dark |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, features/projects/qrcard/QrCardSheet.svelte, features/settings/AppearanceSettings.svelte |
@@ -596,7 +591,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Date range |  | ar bn es fr hi id pt ru zh | components/create/EventPlanStep.svelte, components/plans/PlanWizardStep.svelte |
 | Dates |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | Day |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte |
-| Deactivate any time; your name stops showing and nobody can act as you. |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
 | Deactivated |  | ar bn es fr hi id pt ru zh | components/people/standing.ts |
 | Deadline |  | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
 | Decide how outputs reach the people who need them. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
@@ -607,13 +601,11 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Decisions that need your vote show up here. Once you vote, they move to History. |  | ar bn es fr hi id pt ru zh | features/shell/RightRailPanel.svelte |
 | Decline |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte, components/calls/CallControls.svelte, components/cards/NotificationCard.svelte, features/invites/InvitesPage.svelte, features/people/FollowRequests.svelte, features/settings/FollowSettings.svelte |
 | Declined |  | ar bn es fr hi id pt ru zh | components/requests/ServiceRequestCard.svelte, domain/serviceRequests.ts |
-| Default location |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Define how the service will operate day to day. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Define what this project should achieve and how strongly members care about each value. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
-| Delete |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte, components/chat/ChatPanel.svelte, features/messages/ChatMenus.svelte, features/projects/discussions/DiscussionPage.svelte |
+| Delete |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte, components/chat/ChatPanel.svelte, features/projects/discussions/DiscussionPage.svelte |
 | Delete account |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
 | Delete at {n} votes cast | `{n}` | ar bn es fr hi id pt ru zh | domain/moderation.ts |
-| Delete chat |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Delete comment |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionComment.svelte |
 | Delete post |  | ar bn es fr hi id pt ru zh | features/projects/discussions/PostHeader.svelte |
 | Delete this comment? |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionPage.svelte |
@@ -622,6 +614,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Delete this thread? |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionPage.svelte |
 | Delete thread |  | ar bn es fr hi id pt ru zh | features/projects/discussions/ThreadOverview.svelte |
 | Delete your account |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
+| Delete your account any time in Settings. Nobody can act as you after that; your public posts stay, under your old name. |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
 | Deleted |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionComment.svelte |
 | Deleted message |  | ar bn es fr hi id pt ru zh | components/chat/chatState.svelte.ts |
 | Deleting… |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
@@ -639,7 +632,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Description is required. |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
 | Desktop apps are unsigned previews, so your computer may warn before opening them. |  | ar bn es fr hi id pt ru zh | features/about/GetTheApp.svelte |
 | Details |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/loading/ConnectionError.svelte, features/assets/HoldingBodyPage.svelte |
-| Device location (GPS) |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
+| Device location |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Devices |  | ar bn es fr hi id pt ru zh | features/settings/DeviceSettings.svelte, features/settings/SettingsPage.svelte |
 | Did a blocked pull request prompt this? |  | ar bn es fr hi id pt ru zh | features/projects/software/SoftwareWizard.svelte |
 | Did it arrive? {what} | `{what}` | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchInfoSheet.svelte |
@@ -655,18 +648,17 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Direct-use policy |  | ar bn es fr hi id pt ru zh | components/create/PolicyNotice.svelte |
 | Directions |  | ar bn es fr hi id pt ru zh | features/map/DirectionsSheet.svelte, features/map/MapPeek.svelte |
 | Disabled |  | ar bn es fr hi id pt ru zh | domain/serviceRequests.ts |
-| Discard |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte |
-| Discard this draft? |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte |
+| Discard |  | ar bn es fr hi id pt ru zh | components/overlay/LeaveDialog.svelte |
 | Discord |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Discover |  | ar bn es fr hi id pt ru zh | components/shell/LeftRail.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| Dismiss |  | ar bn es fr hi id pt ru zh | features/shell/AuthActionNotice.svelte |
+| Dismiss |  | ar bn es fr hi id pt ru zh | components/governance/HeldVoteBar.svelte, features/shell/AuthActionNotice.svelte |
 | Dismiss activity card |  | ar bn es fr hi id pt ru zh | features/shell/RightRailPanel.svelte |
 | Dismiss request card |  | ar bn es fr hi id pt ru zh | features/shell/RightRailPanel.svelte |
 | Dismiss vote card |  | ar bn es fr hi id pt ru zh | features/shell/RightRailPanel.svelte |
 | Dismissed |  | ar bn es fr hi id pt ru zh | domain/moderation.ts |
 | Display timezone |  | ar bn es fr hi id pt ru zh | features/settings/TimezoneSetting.svelte |
 | Dispute |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte, features/projects/distribution/ShareQueue.svelte |
-| Distance |  | ar bn es fr hi id pt ru zh | components/map/RadiusChips.svelte, components/map/RadiusCombobox.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte, features/settings/RegionalSettings.svelte |
+| Distance |  | ar bn es fr hi id pt ru zh | components/map/RadiusChips.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte, features/settings/RegionalSettings.svelte |
 | Distance in km |  | ar bn es fr hi id pt ru zh | components/settings/DistanceChoice.svelte |
 | Distribution |  | ar bn es fr hi id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
 | Distribution methods |  | ar bn es fr hi id pt ru zh | components/plans/ShareRuleStep.svelte |
@@ -674,7 +666,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Does this plan meet the need? Your vote is final. |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
 | Donate |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, components/cards/FundRow.svelte |
 | Donate {amount} | `{amount}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
-| Done |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/map/RadiusCombobox.svelte, components/moderation/ReportComposer.svelte, components/overlay/ImageCropper.svelte, components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/map/PlaceSheet.svelte, features/projects/software/softwareWizard.ts, features/settings/link/LinkConfirm.svelte |
+| Done |  | ar bn es fr hi id pt ru zh | components/plans/PlanStagesEditor.svelte, components/requests/ServiceRequestCard.svelte, domain/activityHistory.ts, domain/assets.ts, features/projects/software/softwareWizard.ts |
 | Donors see these once the network approves this body. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPay.svelte |
 | Donor’s username (empty for a private donor) |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordPaymentSheet.svelte |
 | Download |  | ar bn es fr hi id pt ru zh | features/about/GetTheApp.svelte |
@@ -812,7 +804,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | For now every computer that keeps everything holds a whole copy. Once there are about {n}, each holds a slice instead. Private spaces and chats stay only on their members’ devices. | `{n}` | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | For now the seed node is paid for by people who believe in the project, with no return expected except the network itself. As more people run the desktop app, the network carries itself and that cost falls away. There is nothing to buy and nothing for sale. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | For posts, stories, stickers and flyers |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksTab.svelte |
-| For the map’s “Use my location” button. Never used in the background. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | For tools, bikes and other lasting things: the hand-out desk takes them back. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchTerms.svelte |
 | For {space} | `{space}` | ar bn es fr hi id pt ru zh | features/projects/assets/HandOverSheet.svelte |
 | For {title}. As an organizer you approve it here; the group that keeps it votes. | `{title}` | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
@@ -823,17 +814,17 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Free |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Free now |  | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Fri |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
-| From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowSheet.svelte, features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
+| From |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte, features/borrow/BorrowSheet.svelte, features/map/MapFilterCapsule.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/feed/FeedHeader.svelte |
 | From idea to activity |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | From photo |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
-| From the map’s centre. Set a home area in Settings. |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
-| From {area}, your home area. | `{area}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
+| From the map’s centre. Set a starting place in Settings. |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
+| From {area}, your starting place. | `{area}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
 | From {day} | `{day}` | ar bn es fr hi id pt ru zh | domain/planStages.ts |
 | Frozen |  | ar bn es fr hi id pt ru zh | components/assets/StandingDot.svelte, features/assets/HoldingBodiesTab.svelte |
-| Frozen holder |  | ar bn es fr hi id pt ru zh | components/assets/ThingRows.svelte, components/assets/ThingSheet.svelte |
+| Frozen holding body |  | ar bn es fr hi id pt ru zh | components/assets/ThingRows.svelte, components/assets/ThingSheet.svelte |
 | Full |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte, domain/activities.ts, features/projects/help/HelpRolesDock.svelte |
 | Full member |  | ar bn es fr hi id pt ru zh | components/people/standing.ts, domain/personLine.ts |
-| Fullscreen map |  | ar bn es fr hi id pt ru zh | features/map/MapPanel.svelte |
+| Fullscreen map |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, features/map/MapPanel.svelte |
 | Fund |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
 | Fund it |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Fund money is spent only on its item, or returned to donors. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -858,13 +849,12 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Give the group a name. |  | ar bn es fr hi id pt ru zh | features/messages/NewGroupName.svelte |
 | Given |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
 | Given to us |  | ar bn es fr hi id pt ru zh | domain/linkWeb.ts |
-| Global |  | ar bn es fr hi id pt ru zh | components/map/RadiusCombobox.svelte, domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
+| Global |  | ar bn es fr hi id pt ru zh | domain/mapRadius.ts, features/map/MapFilterCapsule.svelte, features/projects/feed/FeedHeader.svelte |
 | Gloves |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | Go back and rework the plan. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Go home |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
 | Go to Settings › Account. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
 | Go to a month |  | ar bn es fr hi id pt ru zh | components/calendar/MonthPicker.svelte |
-| Go to where it’s kept |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte |
 | Goes to |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Gone |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Gone off |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockRow.svelte |
@@ -898,21 +888,24 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Hidden |  | ar bn es fr hi id pt ru zh | domain/moderation.ts, features/map/LinksFilters.svelte |
 | Hidden at {n} votes cast | `{n}` | ar bn es fr hi id pt ru zh | domain/moderation.ts |
 | Hidden for serious harm report — reveal to read |  | ar bn es fr hi id pt ru zh | components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte |
-| Hide |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
+| Hide |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte, features/messages/ChatMenus.svelte |
 | Hide again |  | ar bn es fr hi id pt ru zh | components/cards/FeedSurface.svelte, components/chat/ChatBubble.svelte, components/discussion/DiscussionComment.svelte, components/moderation/RestrictionNotice.svelte |
 | Hide at {n} votes cast | `{n}` | ar bn es fr hi id pt ru zh | domain/moderation.ts |
+| Hide chat |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Hide comments |  | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Hide my public activity from others’ personal feeds |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
 | Hide past |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Hide personal posts from non-followers |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
 | Hide photo details |  | ar bn es fr hi id pt ru zh | components/overlay/PhotoViewer.svelte |
 | Hide profile activity from non-followers |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
+| Hide this chat? |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | Hide this comment and its replies |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionComment.svelte |
 | History |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/rail/RailHistory.svelte |
 | History filter |  | ar bn es fr hi id pt ru zh | components/rail/RailHistory.svelte |
-| Holders |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte |
+| Holding bodies |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte |
+| Holding body |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte, features/assets/ManagersTab.svelte |
 | Home |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/projects/feed/FeedHeader.svelte, features/shell/navTabs.ts |
-| Home area |  | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte |
+| Home area |  | ar bn es fr hi id pt ru zh | features/people/EditProfileSheet.svelte, features/settings/ProfileSettings.svelte |
 | How |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
 | How Wikipedia and Linux get made: everyone picks their part and the result belongs to all. We bring it to physical work. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | How a society organises production, ownership, and the relations through which people make and share things. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
@@ -945,12 +938,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | I accept the borrowing waiver: I use it at my own risk, look after it and report any damage. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | I agree to the community agreement |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte, features/account/SignupFlow.svelte |
 | I gave {amount} to {title}. Can you chip in too? | `{amount}` `{title}` | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte |
-| I have these, and I’ll follow the organiser’s safety instructions. |  | ar bn es fr hi id pt ru zh | components/activities/SafetyJoinSheet.svelte |
+| I have these, and I’ll follow the organizer’s safety instructions. |  | ar bn es fr hi id pt ru zh | components/activities/SafetyJoinSheet.svelte |
 | I received one |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareYou.svelte |
 | I've written them down |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
-| IP location is unavailable on localhost. Use search or device location, or try again from a network address. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
-| IP location is unavailable right now. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
-| IP location is unavailable. On localhost use search or device location; on a deployed site this uses your public IP. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | If every group asked agrees, it’s set aside for the borrower. |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | If members agree, you’ll get a message here with a key to paste in. Nothing changes until then. |  | ar bn es fr hi id pt ru zh | features/network/WakePhonesSheet.svelte |
 | If support is withdrawn, all assets pass to another approved body in the same jurisdiction. |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -977,6 +967,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | If this passes, this moves from {from} to {to}. | `{from}` `{to}` | ar bn es fr hi id pt ru zh | domain/governance.ts |
 | If this passes, this update is posted. |  | ar bn es fr hi id pt ru zh | domain/governance.ts |
 | If votes fall short but stay mostly yes, a seat lasts a week before it is lost. |  | ar bn es fr hi id pt ru zh | components/board/BoardHowSheet.svelte |
+| If you also used the website, the seed keeps your private chats and sign-in records from there for {n} days, then deletes them for good. | `{n}` | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | If you forget this password, nobody can open the copy, including us. |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | Importance {n} of 10 | `{n}` | ar bn es fr hi id pt ru zh | domain/values.ts |
 | In Safari, tap Share, then Add to Home Screen. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
@@ -1026,11 +1017,13 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | It becomes a project, a service or an event when its members approve a plan. |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateProject.svelte |
 | It can’t post, vote or act as you any more. |  | ar bn es fr hi id pt ru zh | features/settings/RemoveDevice.svelte |
 | It gets bought |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
+| It goes from your profile at once. You can add a cover again any time. |  | ar bn es fr hi id pt ru zh | features/people/EditProfileSheet.svelte |
 | It has already moved: it is in {} now. |  | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | It is removed for everyone. |  | ar bn es fr hi id pt ru zh | components/chat/ChatPanel.svelte |
 | It is removed for everyone. Replies to it stay, under "Comment deleted". |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionPage.svelte |
 | It keeps what it already downloaded, and may still get new messages in private chats it was in. If it was stolen, tell the people in those chats. |  | ar bn es fr hi id pt ru zh | features/settings/RemoveDevice.svelte |
 | It leaves every feed and your profile, with its photos and comments. This can't be undone. |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionPage.svelte |
+| It leaves your list until someone writes in it again. Nothing is deleted, and everyone else keeps it. |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
 | It may be private, or it may have been removed. |  | ar bn es fr hi id pt ru zh | routes/+error.svelte |
 | It opens a commons project |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | It puts the project on the map, with lines to what it lends and gives. |  | ar bn es fr hi id pt ru zh | features/assets/OpenManager.svelte |
@@ -1043,7 +1036,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | It will be signed out of your account. |  | ar bn es fr hi id pt ru zh | features/settings/RemoveDevice.svelte |
 | It will not show on the map. |  | ar bn es fr hi id pt ru zh | components/create/LocationIntent.svelte |
 | It's a private event, so they get an invite to accept under Invites. |  | ar bn es fr hi id pt ru zh | features/projects/detail/DetailShare.svelte |
-| It's private, so you'll need a new invite to come back. |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| It's private, so you'll need a new invite to come back. |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte, features/projects/scopes/ScopeHeader.svelte |
 | Items |  | ar bn es fr hi id pt ru zh | features/assets/HoldingMoney.svelte |
 | Its activities and roles |  | ar bn es fr hi id pt ru zh | features/projects/phases/ClosedSummary.svelte |
 | Its address: |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
@@ -1080,12 +1073,11 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Just taking a break? Sign out instead; your 24 words bring everything back. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Keep |  | ar bn es fr hi id pt ru zh | components/overlay/ConfirmDialog.svelte |
 | Keep browsing without an account |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
-| Keep editing |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte |
 | Keep it somewhere safe, and open it once to check it. |  | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | Keep it within the plan's times that day. |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
-| Keep link |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte |
 | Keep more |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
 | Keep slot booking and allow standalone written requests. |  | ar bn es fr hi id pt ru zh | domain/projectTypes.ts |
+| Keep writing |  | ar bn es fr hi id pt ru zh | components/overlay/LeaveDialog.svelte |
 | Keep {device} | `{device}` | ar bn es fr hi id pt ru zh | features/settings/RemoveDevice.svelte |
 | Kept |  | ar bn es fr hi id pt ru zh | domain/linksPast.ts |
 | Kept up by {n} always-on computers | `{n}` | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
@@ -1099,19 +1091,19 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Latest update |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
 | Latest: {update} | `{update}` | ar bn es fr hi id pt ru zh | components/cards/EventCard.svelte, components/cards/ProjectCard.svelte |
 | Leading |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
-| Leave |  | ar bn es fr hi id pt ru zh | domain/activities.ts, features/messages/ChatMenus.svelte, features/projects/detail/ProjectDetail.svelte, features/projects/help/HelpRolesDock.svelte |
+| Leave |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte, domain/activities.ts, features/projects/detail/ProjectDetail.svelte, features/projects/help/HelpRolesDock.svelte, features/projects/scopes/ScopeHeader.svelte |
 | Leave group |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte, features/messages/ChatMenus.svelte |
 | Leave it as Players for a session anyone can join. |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
 | Leave the list |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | Leave the list? |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | Leave this app open |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
-| Leave this group? |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
+| Leave this group? |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | Leave this list |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
+| Leave without finishing? |  | ar bn es fr hi id pt ru zh | components/overlay/LeaveDialog.svelte |
 | Leave {name} | `{name}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeHeader.svelte |
 | Leave {noun} | `{noun}` | ar bn es fr hi id pt ru zh | features/projects/detail/DockMore.svelte |
-| Leave {title}? | `{title}` | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Leave {title}? | `{title}` | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte, features/projects/scopes/ScopeHeader.svelte |
 | Legal form |  | ar bn es fr hi id pt ru zh | features/assets/HoldingApplyForm.svelte |
-| Legal holder |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte, features/assets/ManagersTab.svelte |
 | Legal name |  | ar bn es fr hi id pt ru zh | features/assets/HoldingApplyForm.svelte |
 | Legally held by |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchTerms.svelte |
 | Legally held by {body} | `{body}` | ar bn es fr hi id pt ru zh | features/projects/assets/StartFundSheet.svelte |
@@ -1143,10 +1135,10 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Linked to 1 place |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linked to {n} places | `{n}` | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte, features/map/LinksCard.svelte |
 | Linking with |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
-| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/MapFilters.svelte, features/map/MapPeek.svelte, features/messages/ChatAboutPage.svelte |
+| Links |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, components/links/LinksSection.svelte, features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte, features/messages/ChatAboutPage.svelte |
 | Links could not load |  | ar bn es fr hi id pt ru zh | features/map/LinksLayer.svelte |
 | Links of {title} | `{title}` | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
-| Links on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilters.svelte |
+| Links on the map |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte, features/map/MapFilterCapsule.svelte |
 | Linux |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Linux app |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
 | List |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -1183,19 +1175,19 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Make it public? |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProposeEditSheet.svelte |
 | Make it together, then share what’s made: plan sessions, register what was produced, and hand it out. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | Make manager |  | ar bn es fr hi id pt ru zh | components/messages/GroupMemberRow.svelte |
-| Make organiser |  | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
+| Make organizer |  | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
 | Make {name} the founder? | `{name}` | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
 | Managed by |  | ar bn es fr hi id pt ru zh | components/assets/ThingSheet.svelte, features/projects/assets/StartFundSheet.svelte |
 | Manager |  | ar bn es fr hi id pt ru zh | components/messages/GroupMemberRow.svelte, features/messages/ChatAboutPage.svelte |
-| Map |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/projects/detail/LinksOnMap.svelte, maps/load.ts |
-| Map entity filter |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/map/MapControls.svelte, features/projects/detail/LinksOnMap.svelte, maps/load.ts |
+| Map entity filter |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Map events |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
-| Map filters |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map filters |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Map marker |  | ar bn es fr hi id pt ru zh | maps/load.ts |
 | Map results list |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | Map tiles could not be loaded from the internet (Carto basemaps). Local auth and feeds can still work — check DNS, firewall, VPN, or ad-blockers if the rest of the app is fine. |  | ar bn es fr hi id pt ru zh | maps/load.ts |
 | Map tiles could not be loaded. |  | ar bn es fr hi id pt ru zh | maps/load.ts |
-| Map time window |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte |
+| Map time window |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Mark all read |  | ar bn es fr hi id pt ru zh | features/notifications/NotificationsPage.svelte |
 | Mark as bot |  | ar bn es fr hi id pt ru zh | features/people/TrustSheets.svelte |
 | Mark as gone off |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
@@ -1329,13 +1321,13 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Needs {n} more yes | `{n}` | ar bn es fr hi id pt ru zh | domain/history.ts |
 | Network |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte, features/about/aboutContent.ts, features/network/NetworkPage.svelte, features/settings/SettingsPage.svelte |
 | Network data |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
-| Network location |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Network vote |  | ar bn es fr hi id pt ru zh | components/assets/StandingDot.svelte, features/assets/HoldingBodiesTab.svelte |
 | Network/service use still requires publishing modifications (closes the GPL service loophole). |  | ar bn es fr hi id pt ru zh | domain/policy.ts |
-| Networks |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
 | Neutral |  | ar bn es fr hi id pt ru zh | domain/activityRailHistory.ts |
 | New |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSheetArt.svelte |
 | New activity |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
+| New channel |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
+| New community |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | New cover |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New description |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts, features/projects/scopes/scopeGovernance.svelte.ts |
 | New details |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts |
@@ -1353,17 +1345,19 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | New picture and cover |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New post |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreatePost.svelte |
 | New posts |  | ar bn es fr hi id pt ru zh | features/projects/feed/NewPosts.svelte |
+| New private event |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | New proposal |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateProject.svelte |
 | New proposals for this space show up here. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
 | New request |  | ar bn es fr hi id pt ru zh | features/projects/help/CreateHelpRequest.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestList.svelte |
 | New session |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte |
 | New settings |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeGovernance.svelte.ts |
 | New stage |  | ar bn es fr hi id pt ru zh | components/plans/PlanStagesEditor.svelte |
+| New thread |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreateThread.svelte |
 | New title |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts |
 | New update |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts |
 | Newest |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Newest first |  | ar bn es fr hi id pt ru zh | features/projects/discussions/DiscussionTools.svelte |
-| Next |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte, components/governance/VoteDock.svelte, features/account/SignupFlow.svelte, features/assets/NetworkAssetsTab.svelte, features/messages/NewMessagePage.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwareWizard.svelte |
+| Next |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWizard.svelte, components/create/CreateSheet.svelte, components/governance/VoteDock.svelte, components/links/LinkComposer.svelte, features/account/SignupFlow.svelte, features/assets/NetworkAssetsTab.svelte, features/messages/NewMessagePage.svelte, features/network/MeetingPointSheet.svelte, features/projects/phases/PlanPhase.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwareWizard.svelte, features/settings/link/LinkApprove.svelte |
 | Next hand-out not planned |  | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
 | Next hand-out {when} | `{when}` | ar bn es fr hi id pt ru zh | features/projects/distribution/StockCard.svelte |
 | Next hand-out: {title}, {when} | `{title}` `{when}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
@@ -1374,7 +1368,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Next year |  | ar bn es fr hi id pt ru zh | components/calendar/MonthPicker.svelte |
 | Next you get 24 words. They are your account; keep them somewhere safe. |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | Next you start a fund for the delivery, so people can chip in. |  | ar bn es fr hi id pt ru zh | components/assets/GettingChoice.svelte |
-| No |  | ar bn es fr hi id pt ru zh | components/governance/VoteChoiceBar.svelte, components/moderation/ReportMenu.svelte, domain/activityRailHistory.ts, domain/plans.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| No |  | ar bn es fr hi id pt ru zh | components/governance/AnswerPair.svelte, components/governance/VoteChoiceBar.svelte, domain/activityRailHistory.ts, domain/plans.ts |
 | No QR code was found in that photo. |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | No account with this recovery phrase on this network. Check the words, or create a new account. |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte |
 | No account with this recovery phrase on this network. Check the words. |  | ar bn es fr hi id pt ru zh | holo/account.ts |
@@ -1394,7 +1388,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No community |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | No community rating yet |  | ar bn es fr hi id pt ru zh | components/values/ValueCard.svelte |
 | No decisions yet. |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
-| No default location yet. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | No eligible people are assigned on this side yet. |  | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
 | No event chat yet. |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
 | No feedback yet |  | ar bn es fr hi id pt ru zh | domain/feedback.ts |
@@ -1441,7 +1434,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No payment details yet. |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPay.svelte |
 | No people yet. |  | ar bn es fr hi id pt ru zh | components/overlay/PeopleSheet.svelte |
 | No photos in this chat yet. |  | ar bn es fr hi id pt ru zh | features/messages/ChatAboutPage.svelte |
-| No places match yet. |  | ar bn es fr hi id pt ru zh | components/settings/PlaceSearchField.svelte |
+| No places match. |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, components/settings/PlaceSearchField.svelte, features/projects/feed/regionState.svelte.ts |
 | No plans yet |  | ar bn es fr hi id pt ru zh | features/projects/phases/PlanPhase.svelte |
 | No project chat yet. |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
 | No public chats yet |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatList.svelte |
@@ -1559,6 +1552,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Off: a notification only says something is new, so your lock screen stays private. |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Off: you’re listed as “a private donor”. Only {body} can see it’s you, for refunds. | `{body}` | ar bn es fr hi id pt ru zh | components/assets/DonateExtras.svelte |
 | Offer this computer |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte, features/network/WakePhonesSheet.svelte |
+| Old keys that can’t do anything any more: in the app until you uninstall it, and on the seed if you used the website. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | Older messages |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | Older messages didn't load. |  | ar bn es fr hi id pt ru zh | components/chat/ChatTop.svelte |
 | Oldest |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
@@ -1613,14 +1607,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Open [state] |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeDecisionCard.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
 | Open a bank account |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
 | Open activity |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
-| Open as list |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte, features/map/MapResults.svelte |
+| Open as list |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
 | Open calendar |  | ar bn es fr hi id pt ru zh | features/shell/RailWeek.svelte |
+| Open channels and communities |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
 | Open commons |  | ar bn es fr hi id pt ru zh | domain/distribution.ts |
 | Open conversation |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |
 | Open item |  | ar bn es fr hi id pt ru zh | components/cards/FeedSurface.svelte |
 | Open link |  | ar bn es fr hi id pt ru zh | features/settings/qr/QrScan.svelte |
 | Open map |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
-| Open networks |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte |
 | Open post |  | ar bn es fr hi id pt ru zh | components/cards/PostPhotos.svelte |
 | Open profile |  | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
 | Open someone's profile to vouch for them. |  | ar bn es fr hi id pt ru zh | features/people/PeoplePage.svelte |
@@ -1635,26 +1629,26 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Opens quietly in the background, so you keep helping without thinking about it. A small icon near the clock opens or stops it. |  | ar bn es fr hi id pt ru zh | features/network/StartSwitch.svelte |
 | Operations |  | ar bn es fr hi id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
 | Operations plan |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
-| Oppose |  | ar bn es fr hi id pt ru zh | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, components/links/LinkVoteCard.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
+| Oppose |  | ar bn es fr hi id pt ru zh | components/assets/HoldingBodyRow.svelte, components/cards/SignalStrip.svelte, components/feedback/FeedbackVoteStrip.svelte, features/assets/HoldingBodyPage.svelte, features/network/PushRelays.svelte |
 | Optional comment |  | ar bn es fr hi id pt ru zh | components/activities/HistoryRating.svelte |
 | Options |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte |
 | Or everyone is paid back |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | Or type a distance |  | ar bn es fr hi id pt ru zh | components/settings/DistanceChoice.svelte |
 | Or without a download: in Chrome, open the ⋮ menu and tap Install app. |  | ar bn es fr hi id pt ru zh | features/about/getTheApp.ts |
 | Orange |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Order |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Order |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
 | Organise useful work with the people around you. |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
-| Organised by |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
-| Organiser |  | ar bn es fr hi id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte |
-| Organisers |  | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
-| Organisers can invite people and plan activities with you. |  | ar bn es fr hi id pt ru zh | components/create/InviteList.svelte |
 | Organising useful work together, for use rather than sale. |  | ar bn es fr hi id pt ru zh | features/about/AboutPage.svelte |
+| Organized by |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Organizer |  | ar bn es fr hi id pt ru zh | components/create/InviteList.svelte, features/projects/members/MembersPage.svelte |
 | Organizer added |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
 | Organizer controlled: you and organizers you choose |  | ar bn es fr hi id pt ru zh | features/projects/scopes/CreateScope.svelte |
 | Organizer-controlled |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte, features/projects/create/CreateEvent.svelte |
 | Organizer-controlled private events skip signals, values, and proposal votes. Set the plan now so the event can start in Activity. Members can still join and sign up for roles once activities exist. |  | ar bn es fr hi id pt ru zh | components/create/EventPlanStep.svelte |
+| Organizers |  | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
 | Organizers (optional) |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | Organizers ({names}) look after these settings. | `{names}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
+| Organizers can invite people and plan activities with you. |  | ar bn es fr hi id pt ru zh | components/create/InviteList.svelte |
 | Organizers decide: read only for you |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
 | Organizers decide: saved at once |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
 | Organizers decide; members are notified. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
@@ -1684,7 +1678,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Participant |  | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Participants |  | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Participants: |  | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
-| Participation |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte |
 | Pass on its management |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | Passed |  | ar bn es fr hi id pt ru zh | components/governance/DecisionHistoryCard.svelte, domain/activityRailHistory.ts, features/projects/scopes/ScopeDecisionCard.svelte |
 | Passkey |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
@@ -1727,6 +1720,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | People outside the service can ask it for something. Members can change this later by a vote. |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | People propose what’s needed, decide together, share the work and share what’s made. Nothing is bought or sold. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | People tick these before they join |  | ar bn es fr hi id pt ru zh | components/activities/SafetyEditor.svelte |
+| People who belong together |  | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | People who connect can see your home internet address. If you’d rather keep that private, don’t turn this on. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | People who don’t follow you don’t see your posts. |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
 | People with organizer authority |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
@@ -1752,7 +1746,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Photos must be 10MB or smaller. |  | ar bn es fr hi id pt ru zh | components/chat/attachmentLimits.ts |
 | Physical |  | ar bn es fr hi id pt ru zh | components/location/PlaceModeRow.svelte, features/projects/create/createState.svelte.ts |
 | Pick a legal form |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
-| Pick a place |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/projects/feed/HomeFeedEmpty.svelte, features/settings/RegionalSettings.svelte |
+| Pick a place |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/projects/feed/HomeFeedEmpty.svelte, features/settings/ProfileSettings.svelte, features/settings/RegionalSettings.svelte |
 | Pick at least one channel. The first channel is its main one. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
 | Pick at least one. Requests are tagged like threads; the first is the main one. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
 | Pick at least one. The first is where it mainly lives. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
@@ -1761,7 +1755,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Pick it up |  | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | Pick one |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Pick one to see it |  | ar bn es fr hi id pt ru zh | features/map/MapSpot.svelte |
-| Pick the channels people follow, and any communities. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeTagsStep.svelte |
 | Pick up {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
 | Pick what you need first. |  | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
 | Pick-up |  | ar bn es fr hi id pt ru zh | components/activities/ActivityAgenda.svelte, components/rail/RailRow.svelte |
@@ -1775,7 +1768,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Pinned message |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Pinned messages |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |
 | Pinned spot |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapButton.svelte |
-| Place |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/plans.ts, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/projects/create/CreateProject.svelte, features/projects/feed/RegionControls.svelte, features/projects/help/CreateHelpRequest.svelte |
+| Place |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/plans.ts, features/map/PlaceSheet.svelte, features/projects/create/CreateProject.svelte, features/projects/feed/RegionControls.svelte, features/projects/help/CreateHelpRequest.svelte |
 | Place and distance |  | ar bn es fr hi id pt ru zh | features/map/PlaceSheet.svelte |
 | Place appropriate and accessible? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Place it on the map |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapButton.svelte, components/location/PinOnMapSheet.svelte |
@@ -1826,10 +1819,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Primary tag |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreateThread.svelte |
 | Privacy |  | ar bn es fr hi id pt ru zh | features/settings/FollowSettings.svelte, features/settings/SettingsPage.svelte |
 | Private |  | ar bn es fr hi id pt ru zh | components/cards/PrivateMark.svelte, features/projects/scopes/CreateScope.svelte, features/projects/scopes/ScopeHeader.svelte |
-| Private audience selected. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | Private community |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte, features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte, features/projects/detail/PostedWhere.svelte, features/projects/detail/WhereShared.svelte |
 | Private community: |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
-| Private event |  | ar bn es fr hi id pt ru zh | features/invites/InvitesPage.svelte, features/projects/create/CreateEvent.svelte, features/shell/createLinks.ts |
+| Private event |  | ar bn es fr hi id pt ru zh | features/invites/InvitesPage.svelte, features/shell/createLinks.ts |
 | Private proposals can't use what the network owns |  | ar bn es fr hi id pt ru zh | features/projects/detail/PostedWhere.svelte |
 | Private to {community} | `{community}` | ar bn es fr hi id pt ru zh | features/projects/detail/PrivateRow.svelte |
 | Private: only invited people and members see this |  | ar bn es fr hi id pt ru zh | components/cards/PrivateMark.svelte |
@@ -1874,9 +1866,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Proposed |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeDecisionCard.svelte |
 | Proposed by {name} | `{name}` | ar bn es fr hi id pt ru zh | components/links/LinkVoteCard.svelte |
 | Proving you are not a bot (a few seconds)… |  | ar bn es fr hi id pt ru zh | features/account/ProgressSteps.svelte |
-| Public |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte, features/projects/create/CreateEvent.svelte, features/projects/detail/PostedWhere.svelte |
-| Public events need at least one channel or community tag. |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
-| Public events stay collaborative. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
+| Public |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte, features/projects/detail/PostedWhere.svelte |
 | Public feed time window |  | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterSheet.svelte |
 | Public is public, and it lasts |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
 | Public only |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
@@ -1957,18 +1947,21 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Registration |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodyPage.svelte |
 | Registration number |  | ar bn es fr hi id pt ru zh | features/assets/HoldingApplyForm.svelte |
 | Rejected |  | ar bn es fr hi id pt ru zh | domain/history.ts, domain/plans.ts, features/projects/scopes/ScopeDecisionCard.svelte |
-| Remove |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte, components/chat/ChatComposer.svelte, components/plans/PlanStagesEditor.svelte, features/assets/HoldingPurchasers.svelte, features/people/EditProfileSheet.svelte, features/projects/help/HelpRolesStep.svelte, features/projects/members/MembersPage.svelte, features/projects/scopes/ScopeWhoDecides.svelte, features/settings/DeviceSettings.svelte |
+| Remove |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte, components/chat/ChatComposer.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanStagesEditor.svelte, features/assets/HoldingPurchasers.svelte, features/people/EditProfileSheet.svelte, features/projects/help/HelpRolesStep.svelte, features/projects/scopes/ScopeWhoDecides.svelte, features/settings/DeviceSettings.svelte, features/settings/ProfileSettings.svelte |
+| Remove as organizer |  | ar bn es fr hi id pt ru zh | features/projects/members/MembersPage.svelte |
 | Remove attachment |  | ar bn es fr hi id pt ru zh | components/chat/ChatComposer.svelte |
 | Remove device |  | ar bn es fr hi id pt ru zh | features/settings/RemoveDevice.svelte |
 | Remove from group |  | ar bn es fr hi id pt ru zh | components/messages/GroupMemberRow.svelte |
-| Remove link |  | ar bn es fr hi id pt ru zh | components/links/LinksSection.svelte |
 | Remove member |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts |
 | Remove photo |  | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte |
 | Remove photo {n} | `{n}` | ar bn es fr hi id pt ru zh | components/discussion/DiscussionPanel.svelte, components/photos/PhotoField.svelte |
 | Remove rating |  | ar bn es fr hi id pt ru zh | components/activities/HistoryRating.svelte |
+| Remove your cover? |  | ar bn es fr hi id pt ru zh | features/people/EditProfileSheet.svelte |
+| Remove your photo? |  | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte |
 | Remove {device} | `{device}` | ar bn es fr hi id pt ru zh | features/settings/DeviceSettings.svelte |
 | Remove {name} | `{name}` | ar bn es fr hi id pt ru zh | components/create/InviteList.svelte, features/messages/NewMessagePage.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/projects/scopes/scopeGovernance.svelte.ts, features/search/SearchOverlay.svelte |
 | Remove {name} as a purchaser? | `{name}` | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
+| Remove {name} from the group? | `{name}` | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | Remove {name}? | `{name}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
 | Remove “{device}”? | `{device}` | ar bn es fr hi id pt ru zh | features/settings/RemoveDevice.svelte |
 | Removed |  | ar bn es fr hi id pt ru zh | domain/moderation.ts, features/projects/scopes/ScopeDecisionCard.svelte |
@@ -2011,7 +2004,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Request mode |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Request not met |  | ar bn es fr hi id pt ru zh | domain/requestNotifications.ts |
 | Request service |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestComposer.svelte |
-| Request settings |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestSettingsSheet.svelte |
+| Request settings |  | ar bn es fr hi id pt ru zh | domain/voteSheet.ts, features/projects/detail/DockMore.svelte, features/projects/requests/CollectiveRequests.svelte, features/projects/requests/RequestSettingsSheet.svelte |
 | Request title |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestComposer.svelte |
 | Request title is required. |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
 | Request {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/projects/assets/RequestAssetSheet.svelte |
@@ -2107,7 +2100,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Scope |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
 | Seal the key |  | ar bn es fr hi id pt ru zh | features/assets/HoldingKey.svelte |
 | Sealed to {n} purchasers. | `{n}` | ar bn es fr hi id pt ru zh | features/assets/HoldingKey.svelte |
-| Search |  | ar bn es fr hi id pt ru zh | components/shell/Topbar.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte, features/search/SearchOverlay.svelte, features/search/SearchPage.svelte |
+| Search |  | ar bn es fr hi id pt ru zh | components/location/PlaceSearchButton.svelte, components/shell/Topbar.svelte, features/messages/NewMessagePage.svelte, features/projects/members/MembersPage.svelte, features/search/SearchOverlay.svelte, features/search/SearchPage.svelte |
 | Search Social Production |  | ar bn es fr hi id pt ru zh | features/search/SearchOverlay.svelte |
 | Search a place |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWhereStep.svelte, components/create/LocationIntent.svelte, components/location/LocationPicker.svelte, components/plans/PlanPlace.svelte, components/settings/PlaceSearchField.svelte, features/map/PlaceSheet.svelte, features/projects/feed/RegionControls.svelte |
 | Search a place or use your location to see what's near it. |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -2121,21 +2114,21 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Search place |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Search projects and events |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte |
 | Search projects, such as a warehouse |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
-| Search radius |  | ar bn es fr hi id pt ru zh | components/map/RadiusCombobox.svelte |
 | Search the commons |  | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Search the storage place |  | ar bn es fr hi id pt ru zh | features/assets/OpenManager.svelte |
 | Search username |  | ar bn es fr hi id pt ru zh | components/activities/ActivityRoles.svelte |
 | Search {n} items | `{n}` | ar bn es fr hi id pt ru zh | components/assets/ThingFilters.svelte |
 | Search {things} | `{things}` | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
-| Searching |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
-| Searching… |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte, components/location/LocationPicker.svelte, components/overlay/ShareSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
+| Search, then pick a place from the list. |  | ar bn es fr hi id pt ru zh | components/settings/PlaceSearchField.svelte, features/projects/feed/RegionControls.svelte |
+| Searching |  | ar bn es fr hi id pt ru zh | components/location/PlaceSearchButton.svelte |
+| Searching… |  | ar bn es fr hi id pt ru zh | components/links/LinkComposer.svelte, components/overlay/ShareSheet.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte |
 | Seated |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | Seated at the next count |  | ar bn es fr hi id pt ru zh | domain/board.ts |
 | Seated straight away |  | ar bn es fr hi id pt ru zh | domain/board.ts |
 | Seats are checked every week. Once people vote, a seat needs their votes and 66% yes. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | See everything the network holds |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
 | See it in Mine |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
-| See its links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
+| See its links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte, features/map/MapPeek.svelte |
 | See the commons |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | See these links on the map |  | ar bn es fr hi id pt ru zh | features/projects/detail/LinksOnMap.svelte |
 | See your post |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |
@@ -2159,8 +2152,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Service |  | ar bn es fr hi id pt ru zh | components/rail/SurfaceTypeLabel.svelte, domain/kindGlyphs.ts, domain/projectTypes.ts, domain/projects.ts, features/projects/requests/CollectiveRequests.svelte |
 | Service lead |  | ar bn es fr hi id pt ru zh | features/projects/phases/activitiesState.svelte.ts |
 | Service request |  | ar bn es fr hi id pt ru zh | domain/railKicker.ts |
-| Service settings |  | ar bn es fr hi id pt ru zh | features/projects/detail/DockMore.svelte |
-| Set from network |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Set it up |  | ar bn es fr hi id pt ru zh | features/network/HelpTab.svelte |
 | Set up a holding body |  | ar bn es fr hi id pt ru zh | features/assets/AssetsPage.svelte, features/assets/HoldingBodiesTab.svelte, features/assets/HoldingGuidePage.svelte |
 | Set when members approve the event's plan |  | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
@@ -2199,6 +2190,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Show availability on the calendar and let people request a slot. |  | ar bn es fr hi id pt ru zh | domain/projectTypes.ts |
 | Show back buttons |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | Show comments ({n}) | `{n}` | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
+| Show first |  | ar bn es fr hi id pt ru zh | features/projects/feed/RegionControls.svelte |
 | Show in my calendar |  | ar bn es fr hi id pt ru zh | components/cards/CardFacts.svelte, features/projects/detail/ContextPanel.svelte, features/projects/help/HelpRequestDetail.svelte |
 | Show in {place} | `{place}` | ar bn es fr hi id pt ru zh | features/projects/feed/FeedFilterBar.svelte, features/projects/feed/FeedHeader.svelte |
 | Show it in my calendar |  | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte |
@@ -2216,7 +2208,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Show the links |  | ar bn es fr hi id pt ru zh | features/map/LinksCard.svelte |
 | Show the original message |  | ar bn es fr hi id pt ru zh | components/chat/ChatBubble.svelte |
 | Show the whole month |  | ar bn es fr hi id pt ru zh | components/activities/ActivityCalendar.svelte |
-| Show the words again |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | Show this comment and its replies |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionComment.svelte |
 | Show what it’s about |  | ar bn es fr hi id pt ru zh | features/settings/PushSettings.svelte |
 | Show what was made. Optional. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
@@ -2228,7 +2219,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Showing {country}, from where you are. | `{country}` | ar bn es fr hi id pt ru zh | features/assets/HoldingGuidePage.svelte |
 | Shown |  | ar bn es fr hi id pt ru zh | features/map/LinksFilters.svelte |
 | Shown as a hint; members still add each session |  | ar bn es fr hi id pt ru zh | components/create/MeetupSchedule.svelte |
-| Sign in |  | ar bn es fr hi id pt ru zh | components/chat/ChatComposer.svelte, features/shell/AuthActionNotice.svelte |
+| Sign in |  | ar bn es fr hi id pt ru zh | components/chat/ChatComposer.svelte, features/feedback/FeedbackItemPage.svelte, features/shell/AuthActionNotice.svelte |
 | Sign in / Sign up |  | ar bn es fr hi id pt ru zh | components/shell/MobileMoreSheet.svelte, components/shell/Topbar.svelte |
 | Sign in again |  | ar bn es fr hi id pt ru zh | components/loading/ConnectionError.svelte |
 | Sign in on this device with fingerprint, face or screen lock. Your 24 words always work too. |  | ar bn es fr hi id pt ru zh | features/settings/AccountSettings.svelte |
@@ -2236,6 +2227,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Sign in to continue. |  | ar bn es fr hi id pt ru zh | holo/connection.ts |
 | Sign in to create |  | ar bn es fr hi id pt ru zh | components/shell/CreateFab.svelte, components/shell/SignInToCreate.svelte |
 | Sign in to join {handle}. | `{handle}` | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeState.svelte.ts, features/shell/ScopeDiscoverSheet.svelte |
+| Sign in to read the comments |  | ar bn es fr hi id pt ru zh | features/feedback/FeedbackItemPage.svelte |
 | Sign in to reply. |  | ar bn es fr hi id pt ru zh | components/discussion/DiscussionPanel.svelte |
 | Sign in to report this {item}. | `{item}` | ar bn es fr hi id pt ru zh | components/moderation/ReportControl.svelte |
 | Sign in to send it to people here. |  | ar bn es fr hi id pt ru zh | features/shell/ShareHost.svelte |
@@ -2259,7 +2251,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Skip signals, values, and proposal votes. Set the plan up front and start in Activity. Creators and co-organizers manage changes; members can still join and sign up for roles. |  | ar bn es fr hi id pt ru zh | components/create/EventAudiencePanel.svelte |
 | Slot-bound only |  | ar bn es fr hi id pt ru zh | domain/serviceRequests.ts |
 | Small |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
-| Snap map to radius |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte |
 | So production follows what sells at a profit, not what is needed. A useful thing nobody can profit from goes unmade, a harmful one that sells gets made, and work is organised for the owner rather than the people doing it or using it. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Social Production |  | ar bn es fr hi id pt ru zh | components/loading/OpeningScreen.svelte, components/shell/Topbar.svelte, stores/push.svelte.ts |
 | Social Production builds those relations directly rather than managing the market more fairly or handing it to new owners, an idea communization theory names: people propose what is needed, decide openly, share the work and share the result. Nothing made here is bought or sold. There are no prices, wages, ads or data sales, and no one owns the platform. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
@@ -2301,7 +2292,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Standard |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Standard {noun} | `{noun}` | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Standing |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
-| Start "{name}" yourself | `{name}` | ar bn es fr hi id pt ru zh | features/shell/ScopeDiscoverSheet.svelte |
 | Start a chat with someone you work with. |  | ar bn es fr hi id pt ru zh | features/messages/MessagesPage.svelte |
 | Start a conversation |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreateThread.svelte |
 | Start a discussion thread |  | ar bn es fr hi id pt ru zh | features/shell/createLinks.ts |
@@ -2318,6 +2308,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Start vote |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Start when I turn on this computer |  | ar bn es fr hi id pt ru zh | features/network/StartSwitch.svelte |
 | Started by |  | ar bn es fr hi id pt ru zh | features/projects/detail/ContextPanel.svelte |
+| Starting place |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Starts |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWhenStep.svelte, components/plans/PlanStagesEditor.svelte, features/projects/help/CreateHelpRequest.svelte |
 | Starts with https://. Leave it empty to use the built-in list. |  | ar bn es fr hi id pt ru zh | features/network/AdvancedServers.svelte |
 | State why this phase change should happen now. |  | ar bn es fr hi id pt ru zh | components/governance/PhaseMoveSheet.svelte |
@@ -2373,14 +2364,13 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | System follows your device's light or dark setting. |  | ar bn es fr hi id pt ru zh | features/settings/AppearanceSettings.svelte |
 | TBD |  | ar bn es fr hi id pt ru zh | features/projects/create/eventCreateState.svelte.ts |
 | Tag |  | ar bn es fr hi id pt ru zh | components/cards/tagLinks.ts |
-| Tags |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts, features/projects/create/CreateEvent.svelte, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte |
+| Tags |  | ar bn es fr hi id pt ru zh | features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte |
 | Tags use this name, so it stays as it is. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
 | Take part |  | ar bn es fr hi id pt ru zh | components/DetailTopTabs.svelte, features/projects/phases/ActivityPhase.svelte |
 | Take what you need |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte, features/projects/distribution/StockRow.svelte |
 | Take what you need, on trust |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | Takes requests |  | ar bn es fr hi id pt ru zh | components/plans/PlanDetails.svelte |
 | Tap Add a device, then scan this code or type the three words. |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| Tap again to leave |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | Tap an answer to change it. |  | ar bn es fr hi id pt ru zh | components/plans/PlanReviewSummary.svelte |
 | Tap the other to change your vote. |  | ar bn es fr hi id pt ru zh | features/people/BotReviewCard.svelte |
 | Tap to add what happens |  | ar bn es fr hi id pt ru zh | components/plans/PlanStagesEditor.svelte |
@@ -2416,7 +2406,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | That user could not be invited. Check the username and try again. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/scopeState.svelte.ts |
 | That's you |  | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
 | That's {n} words; a phrase has 24. | `{n}` | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte |
-| The 30 days apply to accounts made in a web browser, whose keys a seed node holds. An account made in the phone or desktop app keeps its keys only on your devices, so deleting it there removes them at once. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
+| The 30 days are for people who used the website, where the seed holds a copy of their private chats. The phone and desktop apps remove theirs at once. Your other devices sign out when you next open them. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
 | The account is now read-only. You can ask for one re-review from {from}. | `{from}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The address must start with https:// |  | ar bn es fr hi id pt ru zh | holo/servers.ts |
 | The app did not open the account. |  | ar bn es fr hi id pt ru zh | holo/device.ts |
@@ -2446,6 +2436,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The leading plan decides what this becomes: a project, a service or an event. |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts |
 | The map could not be loaded. Reload the page to try again. |  | ar bn es fr hi id pt ru zh | features/map/MapHost.svelte |
 | The map couldn't load |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
+| The members see that you no longer need it. To ask again, send a new request. |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestList.svelte |
 | The message could not be sent. |  | ar bn es fr hi id pt ru zh | features/messages/DraftChatView.svelte |
 | The moderators couldn’t load. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | The money can only be spent on that one thing, and it then belongs to the commons. |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
@@ -2468,13 +2459,14 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | The return date must come after the start. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
 | The review cleared {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
 | The review found {name} is a bot | `{name}` | ar bn es fr hi id pt ru zh | domain/botReviewNotifications.ts |
-| The seed keeps the keys and private chats it holds for you for {n} days, then deletes them for good. | `{n}` | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
+| The seed keeps the private chats and sign-in records it holds for you for {n} days, then deletes them for good. | `{n}` | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | The seed will stay on for a long time. The app can already run without it; this shows how close the network is to not needing it. |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | The server answered {status}. | `{status}` | ar bn es fr hi id pt ru zh | holo/gateway.ts, holo/guest.ts |
 | The server has just restarted. This can take about five minutes. |  | ar bn es fr hi id pt ru zh | components/loading/StartingNote.svelte |
 | The site is updating. Please try again in a minute. |  | ar bn es fr hi id pt ru zh | holo/gateway.ts |
 | The spot under the pin |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapSheet.svelte |
 | The three words on the other device |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkApprove.svelte |
+| The town you live in, on your profile for everyone to see. The commons uses it to say who looks after things there. |  | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte |
 | The usual place |  | ar bn es fr hi id pt ru zh | components/activities/ActivityWhereStep.svelte |
 | The votes a decision needs are sized from {sized}, and it passes with 66% yes, as every vote here does. | `{sized}` | ar bn es fr hi id pt ru zh | components/board/NetworkVoteSheet.svelte |
 | The website |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
@@ -2498,6 +2490,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | They can’t message you, and you don’t see what they post. They aren’t told. |  | ar bn es fr hi id pt ru zh | features/settings/BlockedSettings.svelte |
 | They get it as a message and a notification. |  | ar bn es fr hi id pt ru zh | components/overlay/ShareSheet.svelte, components/overlay/ShareUserMenu.svelte, features/projects/detail/DetailShare.svelte, features/shell/ShareHost.svelte |
 | They stop being a member straight away, but anyone who still has the invite link can join again. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeWhoDecides.svelte |
+| They stop getting its messages. Someone in the group can add them back. |  | ar bn es fr hi id pt ru zh | components/messages/GroupInfoSheet.svelte |
 | They won’t be told. You can unblock them any time in Settings. |  | ar bn es fr hi id pt ru zh | features/people/BlockSheet.svelte |
 | Things come in |  | ar bn es fr hi id pt ru zh | components/assets/CommonsHowSheet.svelte |
 | This account has no project cell. |  | ar bn es fr hi id pt ru zh | holo/cells.ts |
@@ -2525,9 +2518,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This copy has a password |  | ar bn es fr hi id pt ru zh | domain/lockedPage.ts |
 | This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | This device |  | ar bn es fr hi id pt ru zh | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte, features/settings/TimezoneSetting.svelte |
-| This device forgets your keys and your private chats. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | This device hasn’t accepted the community agreement yet. Everyone here agrees to it. |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte |
 | This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back. |  | ar bn es fr hi id pt ru zh | components/account/LeaveDialogs.svelte |
+| This device removes its copy of your account and your private chats. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | This device was removed from your account, so it was signed out. |  | ar bn es fr hi id pt ru zh | features/account/Welcome.svelte |
 | This device's |  | ar bn es fr hi id pt ru zh | features/settings/TimezoneSetting.svelte |
 | This didn't pass, so nothing changed. |  | ar bn es fr hi id pt ru zh | domain/decided.ts |
@@ -2587,7 +2580,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Timing |  | ar bn es fr hi id pt ru zh | domain/plans.ts, features/projects/help/helpCreateState.svelte.ts |
 | Timing realistic? |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Title |  | ar bn es fr hi id pt ru zh | components/feedback/FeedbackComposeSheet.svelte, components/governance/VoteDecisionBody.svelte, components/overlay/EditSheet.svelte, components/plans/PlanReview.svelte, components/plans/PlanStagesEditor.svelte, components/plans/PlanWizardStep.svelte, features/projects/create/CreateProject.svelte, features/projects/create/createState.svelte.ts, features/projects/help/CreateHelpRequest.svelte |
-| To |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte, features/map/MapPanel.svelte |
+| To |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | To be an adult |  | ar bn es fr hi id pt ru zh | domain/safety.ts |
 | To be decided |  | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte, domain/shortPlace.ts |
 | To change one setting on your internet router, called “port forwarding”. Your router’s guide shows how. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
@@ -2598,7 +2591,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Today |  | ar bn es fr hi id pt ru zh | components/chat/chatFormat.ts, domain/activityTime.ts, domain/feedTypes.ts, domain/nextSession.ts, domain/railDays.ts, features/map/panelState.svelte.ts, features/shell/RailWeek.svelte |
 | Today things get made when they sell at a profit, not because people need them. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Tomorrow |  | ar bn es fr hi id pt ru zh | domain/activityTime.ts, domain/nextSession.ts, domain/railDays.ts |
-| Too many IP location requests. Wait a moment and try again. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
 | Too many searches. Wait a moment and try again. |  | ar bn es fr hi id pt ru zh | services/locations.ts |
 | Took it back |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareQueue.svelte |
 | Tools |  | ar bn es fr hi id pt ru zh | domain/assetTable.ts |
@@ -2614,7 +2606,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Try a longer time or another type. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte, features/projects/scopes/ScopePage.svelte |
 | Try a longer time. |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
 | Try a wider distance, or start something nearby. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
-| Try again |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte, components/chat/ChatTop.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/qr/QrScan.svelte |
+| Try again |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte, components/chat/ChatTop.svelte, components/governance/HeldVoteBar.svelte, components/loading/ConnectionError.svelte, features/messages/NewMessagePage.svelte, features/projects/assets/AssetsTab.svelte, features/settings/link/LinkWaiting.svelte, features/settings/qr/QrScan.svelte |
 | Try again later, or turn it on without a test. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Try another code |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
 | Try {things}. | `{things}` | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -2641,7 +2633,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Uncompleted |  | ar bn es fr hi id pt ru zh | components/activities/ActivityHistory.svelte |
 | Under Delete account, read what goes and what stays, type your name and tap Delete account. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
 | Under review |  | ar bn es fr hi id pt ru zh | domain/moderation.ts |
-| Undo |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareQueue.svelte |
+| Undo |  | ar bn es fr hi id pt ru zh | components/governance/HeldVoteBar.svelte, features/projects/distribution/ShareQueue.svelte |
 | Unfollow {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/FollowButton.svelte |
 | Unit |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordGiftSheet.svelte, features/projects/distribution/BatchSheet.svelte |
 | United Kingdom |  | ar bn es fr hi id pt ru zh | domain/holdingGuides.ts |
@@ -2665,7 +2657,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Up to |  | ar bn es fr hi id pt ru zh | components/activities/RolesEditor.svelte |
 | Up to {n} left for them. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/TakeDialog.svelte |
 | Upcoming |  | ar bn es fr hi id pt ru zh | domain/phaseCopy.ts, features/map/MapFilterCapsule.svelte |
-| Upcoming only |  | ar bn es fr hi id pt ru zh | features/map/MapFilters.svelte |
+| Upcoming only |  | ar bn es fr hi id pt ru zh | features/map/MapFilterCapsule.svelte |
 | Update |  | ar bn es fr hi id pt ru zh | components/overlay/UpdateSheet.svelte, domain/voteSheet.ts |
 | Update [app] |  | ar bn es fr hi id pt ru zh | features/network/UpdateOffer.svelte |
 | Update decision |  | ar bn es fr hi id pt ru zh | domain/history.ts |
@@ -2684,15 +2676,15 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Use at most |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | Use by (optional) |  | ar bn es fr hi id pt ru zh | features/projects/distribution/BatchSheet.svelte |
 | Use links to connect this with related projects, events and requests. |  | ar bn es fr hi id pt ru zh | domain/links.ts |
-| Use my location |  | ar bn es fr hi id pt ru zh | components/settings/PlaceSearchField.svelte, features/map/MapFilterCapsule.svelte, features/map/MapFilters.svelte, features/map/PlaceSheet.svelte, features/people/EditProfileSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Use my location |  | ar bn es fr hi id pt ru zh | components/settings/PlaceSearchField.svelte, features/map/MapControls.svelte, features/map/MapFilterCapsule.svelte, features/map/PlaceSheet.svelte, features/people/EditProfileSheet.svelte, features/projects/feed/RegionControls.svelte |
+| Use photo |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
 | Use the same number on your router. Most people can leave this. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Use this spot |  | ar bn es fr hi id pt ru zh | components/location/PinOnMapSheet.svelte |
-| Use {place} | `{place}` | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
+| Use {place} | `{place}` | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte, features/settings/RegionalSettings.svelte |
 | Use “{name}” as the place name | `{name}` | ar bn es fr hi id pt ru zh | components/location/LocationPicker.svelte |
 | Use-value and exchange-value |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Use-value is what a thing is good for. Exchange-value is what it sells for. We make things for their use. |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | Use-value, exchange-value and value |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
-| Used for the Region feed and the map. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Used today |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
 | Used up |  | ar bn es fr hi id pt ru zh | components/assets/DonateSheet.svelte, components/assets/FundRows.svelte, features/assets/MineTab.svelte, features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte, features/projects/assets/StartFundSheet.svelte |
 | Used yesterday |  | ar bn es fr hi id pt ru zh | domain/devices.ts |
@@ -2727,8 +2719,6 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Vote |  | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte, components/governance/DecisionHistoryCard.svelte, components/governance/VoteDock.svelte, components/plans/PlanCard.svelte, domain/railKicker.ts, features/projects/distribution/StockCard.svelte, features/projects/distribution/StockRow.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeVoteSheet.svelte, features/projects/software/SoftwarePanel.svelte |
 | Vote down |  | ar bn es fr hi id pt ru zh | components/cards/VoteStrip.svelte |
 | Vote on advancing to {phase}. | `{phase}` | ar bn es fr hi id pt ru zh | domain/notifications.ts |
-| Vote recorded |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
-| Vote recorded. That decision is now settled. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
 | Vote started |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte, features/projects/scopes/ScopeWhoDecides.svelte |
 | Vote to end the link |  | ar bn es fr hi id pt ru zh | domain/linksPast.ts |
 | Vote to keep |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte |
@@ -2806,7 +2796,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | What was made |  | ar bn es fr hi id pt ru zh | features/projects/distribution/FollowPick.svelte |
 | What you need |  | ar bn es fr hi id pt ru zh | components/assets/AssetPicker.svelte |
 | What you share shows up here. |  | ar bn es fr hi id pt ru zh | features/projects/feed/ProfileFeed.svelte |
-| What you've written here will be lost. |  | ar bn es fr hi id pt ru zh | components/create/CreateSheet.svelte |
+| What you typed will be lost. |  | ar bn es fr hi id pt ru zh | components/overlay/LeaveDialog.svelte |
 | What's new? |  | ar bn es fr hi id pt ru zh | components/overlay/UpdateSheet.svelte |
 | What's on your mind? |  | ar bn es fr hi id pt ru zh | features/projects/discussions/CreatePost.svelte |
 | What's on, and when? |  | ar bn es fr hi id pt ru zh | domain/activityForm.ts |
@@ -2843,8 +2833,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Where it's shared |  | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte, features/projects/detail/WhereShared.svelte |
 | Where people can reach you |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
 | Where people should come, or that it happens online. |  | ar bn es fr hi id pt ru zh | features/projects/help/CreateHelpRequest.svelte |
-| Where should people find it? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts, features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts |
+| Where should people find it? |  | ar bn es fr hi id pt ru zh | features/projects/create/createState.svelte.ts, features/projects/discussions/CreateThread.svelte, features/projects/help/helpCreateState.svelte.ts |
 | Where should this go next? |  | ar bn es fr hi id pt ru zh | components/governance/PhaseMoveSheet.svelte |
+| Where the Region feed and the map open. Only this device knows it. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | Where the work continues |  | ar bn es fr hi id pt ru zh | features/projects/phases/ClosedSummary.svelte |
 | Where will distribution or access happen? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
 | Where will production or operations happen? |  | ar bn es fr hi id pt ru zh | domain/planForm.ts |
@@ -2867,7 +2858,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Who do you need? |  | ar bn es fr hi id pt ru zh | features/projects/help/helpCreateState.svelte.ts |
 | Who gave it, and its condition (optional) |  | ar bn es fr hi id pt ru zh | features/projects/assets/RecordGiftSheet.svelte |
 | Who is invited? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts |
-| Who is it for? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts, features/borrow/BorrowSheet.svelte |
+| Who is it for? |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte |
 | Who it reaches, how often, and how it happens. |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Who receives what this project makes? |  | ar bn es fr hi id pt ru zh | components/plans/PlanWizardStep.svelte |
 | Who runs it? |  | ar bn es fr hi id pt ru zh | domain/eventCreate.ts |
@@ -2906,7 +2897,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Write off an asset |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | Write off an overdue loan |  | ar bn es fr hi id pt ru zh | domain/assetVotes.ts |
 | Written off |  | ar bn es fr hi id pt ru zh | domain/assets.ts, domain/loans.ts |
-| Yes |  | ar bn es fr hi id pt ru zh | components/governance/VoteChoiceBar.svelte, components/moderation/ReportMenu.svelte, domain/activityRailHistory.ts, features/projects/scopes/ScopeDecisionCard.svelte |
+| Yes |  | ar bn es fr hi id pt ru zh | components/governance/AnswerPair.svelte, components/governance/VoteChoiceBar.svelte, domain/activityRailHistory.ts |
 | Yes to {name} · {n} | `{name}` `{n}` | ar bn es fr hi id pt ru zh | components/board/BoardRow.svelte |
 | Yes, fully |  | ar bn es fr hi id pt ru zh | domain/plans.ts |
 | Yesterday |  | ar bn es fr hi id pt ru zh | components/chat/chatFormat.ts |
@@ -2921,7 +2912,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You can attach up to {n} files | `{n}` | ar bn es fr hi id pt ru zh | components/chat/composerFiles.svelte.ts |
 | You can be signed in on several devices at once. This one stays signed in until you sign out. |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte |
 | You can delete your account yourself, in the app or the website, at any time. Nobody has to approve it. |  | ar bn es fr hi id pt ru zh | features/account/DeleteAccountPage.svelte |
-| You can join again any time. |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| You can join again any time. |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte, features/projects/scopes/ScopeHeader.svelte |
 | You can leave |  | ar bn es fr hi id pt ru zh | domain/agreement.ts |
 | You can pin at most {PINS\_MAX} messages | `{PINS_MAX}` | ar bn es fr hi id pt ru zh | services/serverTexts.ts |
 | You can step down any time. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
@@ -2953,10 +2944,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You support this, {percent} support. Change | `{percent}` | ar bn es fr hi id pt ru zh | components/StanceChip.svelte |
 | You took a role at this hand-out: tick people off as they receive one. |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | You took {n}. Join the list again for the next hand-out. | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ShareYou.svelte |
-| You voted No |  | ar bn es fr hi id pt ru zh | components/governance/VoteChoiceBar.svelte |
-| You voted Yes |  | ar bn es fr hi id pt ru zh | components/governance/VoteChoiceBar.svelte |
+| You voted No |  | ar bn es fr hi id pt ru zh | components/governance/AnswerPair.svelte, components/governance/HeldVoteBar.svelte, components/governance/VoteChoiceBar.svelte |
+| You voted Yes |  | ar bn es fr hi id pt ru zh | components/governance/AnswerPair.svelte, components/governance/HeldVoteBar.svelte, components/governance/VoteChoiceBar.svelte |
 | You voted {choice} | `{choice}` | ar bn es fr hi id pt ru zh | domain/activityRailHistory.ts |
-| You voted {choice}. | `{choice}` | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeVoteSheet.svelte |
 | You vouched for {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/ProfileMenu.svelte |
 | You were invited to an event: {title}. Accept or decline it in Invites. | `{title}` | ar bn es fr hi id pt ru zh | domain/inviteNotifications.ts |
 | You were invited to join {title}. Accept or decline it in Invites. | `{title}` | ar bn es fr hi id pt ru zh | domain/inviteNotifications.ts |
@@ -2966,8 +2956,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You'll be listed as a candidate. Once {n} person has voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. / You'll be listed as a candidate. Once {n} people have voted and at least 66% say yes, you're seated, and you can merge approved changes on platform software projects. | `{n}` | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
 | You'll leave the board straight away. To come back, volunteer again. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
 | You'll leave the candidates list. You can volunteer again later. |  | ar bn es fr hi id pt ru zh | components/board/BoardConfirmSheet.svelte |
-| You'll stop getting its messages. Someone in the group can add you back. |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
-| You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back. |  | ar bn es fr hi id pt ru zh | features/messages/ChatMenus.svelte |
+| You'll stop getting its messages. Someone in the group can add you back. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
+| You'll stop getting its messages. You started it, so the longest-standing member takes over managing it. Someone in the group can add you back. |  | ar bn es fr hi id pt ru zh | components/messages/LeaveGroupDialog.svelte |
 | You're a candidate. Members can vote on you now. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
 | You're all caught up |  | ar bn es fr hi id pt ru zh | components/empty/FeedEnd.svelte |
 | You're an organizer, so changes apply straight away. |  | ar bn es fr hi id pt ru zh | features/projects/scopes/ScopeSettingsSheet.svelte |
@@ -3009,6 +2999,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your post |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte, features/projects/discussions/EditSpace.svelte |
 | Your post is up |  | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |
 | Your profile and follows are public to everyone on the network. Approval decides whose follow counts; the hide switches decide what the app shows to whom. Everyone on the network can still reach it; the app just doesn't show it. |  | ar bn es fr hi id pt ru zh | features/settings/FollowSettings.svelte |
+| Your profile shows your first letter instead. You can add a photo again any time. |  | ar bn es fr hi id pt ru zh | features/settings/ProfileSettings.svelte |
 | Your profile, appearance, notifications, devices, privacy and sign-in. |  | ar bn es fr hi id pt ru zh | features/settings/SettingsPage.svelte |
 | Your projects, threads and events stay out of your followers’ Home feeds. |  | ar bn es fr hi id pt ru zh | domain/privacy.ts |
 | Your rating: {n} out of 5 stars | `{n}` | ar bn es fr hi id pt ru zh | components/activities/HistoryRating.svelte |
@@ -3017,8 +3008,9 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Your request |  | ar bn es fr hi id pt ru zh | domain/helpRail.ts |
 | Your review |  | ar bn es fr hi id pt ru zh | components/plans/PlanSheet.svelte |
 | Your router’s page shows this, often as “WAN” or “public IP”. |  | ar bn es fr hi id pt ru zh | features/network/MeetingPointSheet.svelte |
-| Your vote |  | ar bn es fr hi id pt ru zh | features/assets/HoldingBodyPage.svelte, features/people/BotReviewCard.svelte |
+| Your vote |  | ar bn es fr hi id pt ru zh | components/moderation/ReportMenu.svelte, features/assets/HoldingBodyPage.svelte, features/people/BotReviewCard.svelte |
 | Your vote didn't go through. Try again. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| Your vote didn’t go through. |  | ar bn es fr hi id pt ru zh | components/governance/HeldVoteBar.svelte |
 | Your vote on {name} | `{name}` | ar bn es fr hi id pt ru zh | components/assets/HoldingBodyRow.svelte, features/network/PushRelays.svelte |
 | Your {amount} shows on the bar once {body} confirms it. | `{amount}` `{body}` | ar bn es fr hi id pt ru zh | components/assets/DonateShare.svelte |
 | You’ll be the custodian. |  | ar bn es fr hi id pt ru zh | features/borrow/BorrowSheet.svelte, features/projects/assets/RequestAssetSheet.svelte |
@@ -3031,8 +3023,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | You’re on the list |  | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte |
 | You’re using |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | Zoom |  | ar bn es fr hi id pt ru zh | components/overlay/ImageCropper.svelte |
-| Zoom in |  | ar bn es fr hi id pt ru zh | maps/load.ts |
-| Zoom out |  | ar bn es fr hi id pt ru zh | maps/load.ts |
+| Zoom in |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, maps/load.ts |
+| Zoom out |  | ar bn es fr hi id pt ru zh | features/map/MapControls.svelte, maps/load.ts |
 | a commons item |  | ar bn es fr hi id pt ru zh | features/projects/assets/AssetsTab.svelte |
 | a desktop |  | ar bn es fr hi id pt ru zh | components/network/NetworkOverview.svelte |
 | a longer time |  | ar bn es fr hi id pt ru zh | features/map/MapResults.svelte |
@@ -3104,7 +3096,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | for me |  | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
 | for you |  | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
 | for {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/myCalendar.ts |
-| for {space} | `{space}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte |
+| for {space} | `{space}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte |
 | founder |  | ar bn es fr hi id pt ru zh | features/assets/HoldingPurchasers.svelte |
 | from {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/stock.ts, features/invites/InvitesPage.svelte, features/projects/distribution/StockCard.svelte |
 | future |  | ar bn es fr hi id pt ru zh | components/governance/PhaseStepper.svelte |
@@ -3268,9 +3260,8 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} chat can’t be read right now, so it won’t be in the copy. / {n} chats can’t be read right now, so they won’t be in the copy. | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} comment / {n} comments | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/cards/PostPhotos.svelte, features/feedback/FeedbackItemPage.svelte, features/projects/discussions/DiscussionActions.svelte |
 | {n} community / {n} communities | `{n}` | ar bn es fr hi id pt ru zh | domain/scopes.ts |
-| {n} d | `{n}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte |
 | {n} day / {n} days | `{n}` | ar bn es fr hi id pt ru zh | domain/board.ts |
-| {n} days late | `{n}` | ar bn es fr hi id pt ru zh | features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
+| {n} days late | `{n}` | ar bn es fr hi id pt ru zh | components/assets/RequestRows.svelte, features/assets/MineTab.svelte, features/projects/assets/HandOverSheet.svelte |
 | {n} each | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ItemSheet.svelte |
 | {n} file / {n} files | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} followers | `{n}` | ar bn es fr hi id pt ru zh | features/settings/qr/Scanned.svelte |
@@ -3283,10 +3274,10 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | {n} here | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} invite / {n} invites | `{n}` | ar bn es fr hi id pt ru zh | features/projects/create/CreateEvent.svelte |
 | {n} item / {n} items | `{n}` | ar bn es fr hi id pt ru zh | features/assets/ManagersTab.svelte |
-| {n} km | `{n}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte, components/map/RadiusCombobox.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
+| {n} km | `{n}` | ar bn es fr hi id pt ru zh | components/calendar/NearSettingsSheet.svelte, domain/mapMarkers.ts, domain/places.ts, features/map/MapFilterCapsule.svelte, features/map/MapPeek.svelte, features/projects/feed/FeedHeader.svelte, features/settings/RegionalSettings.svelte, services/calendar.ts |
 | {n} left | `{n}` | ar bn es fr hi id pt ru zh | domain/assets.ts |
 | {n} member / {n} members | `{n}` | ar bn es fr hi id pt ru zh | components/cards/FeedActions.svelte, components/messages/GroupInfoSheet.svelte, components/plans/PlanWizardStep.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatHeader.svelte, features/messages/NewGroupName.svelte, features/messages/PublicChatView.svelte, features/projects/detail/ContextPanel.svelte, features/projects/detail/PostedWhere.svelte, features/projects/scopes/ScopeHeader.svelte, features/projects/scopes/ScopeTagsStep.svelte, features/search/SearchOverlay.svelte, features/shell/ScopeDiscoverSheet.svelte |
-| {n} member who joined before this was proposed isn't counted. Challenge the count in the Participation tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Participation tab. | `{n}` | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte |
+| {n} member who joined before this was proposed isn't counted. Challenge the count in the Take part tab. / {n} members who joined before this was proposed aren't counted. Challenge the count in the Take part tab. | `{n}` | ar bn es fr hi id pt ru zh | components/governance/VoteDecisionBody.svelte |
 | {n} message isn’t in it, because nobody who has it is online. Try again later. / {n} messages aren’t in it, because nobody who has them is online. Try again later. | `{n}` | ar bn es fr hi id pt ru zh | components/messages/SaveCopySheet.svelte |
 | {n} more item / {n} more items | `{n}` | ar bn es fr hi id pt ru zh | features/projects/distribution/ProducedFact.svelte |
 | {n} more needed | `{n}` | ar bn es fr hi id pt ru zh | domain/activities.ts |

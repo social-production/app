@@ -61,7 +61,10 @@ await ann.getByRole("menuitem", { name: "Chat info" }).click();
 const info = ann.getByRole("dialog");
 await info.getByLabel("Group name").fill(renamed);
 await info.getByRole("button", { name: "Save" }).click();
-await info.getByText("Group name updated.").waitFor({ timeout: 60_000 });
+// Saving closes the page; it opens again to add someone.
+await info.waitFor({ state: "detached", timeout: 60_000 });
+await ann.getByRole("button", { name: "Chat menu" }).click();
+await ann.getByRole("menuitem", { name: "Chat info" }).click();
 await info.getByRole("button", { name: "Add people" }).click();
 await info.getByPlaceholder("Type a username").fill(catName);
 await info

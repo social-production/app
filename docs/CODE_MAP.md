@@ -2,7 +2,7 @@
 
 Where to go to change something. For *why* things are built this way, read
 [ARCHITECTURE.md](ARCHITECTURE.md) and the [decision records](decisions/README.md). For every
-screen, dock, sheet and button by name, see [UX_MAP.md](UX_MAP.md). The rules every change
+screen, dock, sheet and button by name, see [UX_MAP.md](UX_MAP.md); with pictures, [map/index.html](map/index.html). The rules every change
 follows (layers, file sizes) are in [CODE_RULES.md](CODE_RULES.md).
 
 ## The shape of it

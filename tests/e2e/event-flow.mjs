@@ -127,7 +127,7 @@ export async function filePlan(page, { title, date, range, start, finish, place 
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Event plan');
   const wizard = page.getByRole('dialog', { name: /^Event plan$/i });
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel(/^Title/).first().fill(title);
   await wizard.getByLabel(/^Description/).first().fill('Tools out at nine, lunch at noon.');
   await next(); // → schedule mode

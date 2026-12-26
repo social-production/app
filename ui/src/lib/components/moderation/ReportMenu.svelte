@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import { portal } from '#lib/components/actions/portal.ts';
   import {
     moderationStatusLabel,
@@ -134,11 +135,12 @@
         role="dialog"
         tabindex="-1"
       >
-        {#if report}
-          <header class="menu-header">
-            <h2 class="menu-title">{title}</h2>
-          </header>
-        {/if}
+        <header class="menu-header">
+          <button aria-label={t('Close')} class="menu-dismiss" type="button" onclick={onClose}
+            ><span aria-hidden="true">×</span></button
+          >
+          <h2 class="menu-title">{title}</h2>
+        </header>
         <div class="menu-body">
           {#if error}<p class="menu-label" role="alert">{error}</p>{/if}
           {#if pin && !report}
@@ -243,27 +245,16 @@
             </button>
           {/if}
         </div>
-        <footer class="menu-actions" class:votes={canVote}>
-          <button aria-label={t('Close')} class="menu-dismiss" type="button" onclick={onClose}
-            >×</button
-          >
-          {#if canVote && report}
-            <button
-              class="vote-chip"
-              class:active-vote={report.activeVote === 'no'}
+        {#if canVote && report}
+          <footer class="menu-actions votes">
+            <AnswerPair
+              mine={report.activeVote ?? null}
               disabled={pending}
-              type="button"
-              onclick={() => onVote(false)}>{t('No')}</button
-            >
-            <button
-              class="vote-chip yes"
-              class:active-vote={report.activeVote === 'yes'}
-              disabled={pending}
-              type="button"
-              onclick={() => onVote(true)}>{t('Yes')}</button
-            >
-          {/if}
-        </footer>
+              label={t('Your vote')}
+              onAnswer={onVote}
+            />
+          </footer>
+        {/if}
       </div>
     </div>
   </div>

@@ -69,7 +69,7 @@ await guest.goto(`${BASE}/onboarding`);
 await guest.getByRole('heading', { name: 'Join Social Production' }).waitFor();
 assert.equal(await guest.locator('.mobile-bottom-nav').count(), 0, 'no bottom nav');
 assert.equal(
-  await guest.getByRole('button', { name: 'Open networks' }).count(),
+  await guest.getByRole('button', { name: 'Open channels and communities' }).count(),
   0,
   'no rail toggle',
 );

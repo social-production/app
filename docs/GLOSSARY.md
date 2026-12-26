@@ -9,6 +9,22 @@ Every text is listed in [STRINGS.md](STRINGS.md); how the list works is in [ADR 
 - How each language says "you": Spanish `tú`, French `vous`, Portuguese `você`, Indonesian `kamu`, Hindi `आप`, Bengali `আপনি`, Chinese `你`. Arabic buttons use nouns ("استعارة", "متابعة") where that reads naturally, which avoids addressing a man or a woman; the same goes for gendered words elsewhere.
 - Never translate: Social Production, Holochain, Stripe, people's names, project titles, channel names.
 
+## One name for one thing
+English words chosen on 26 Dec 2026 from what the platform map found (#631): the one the app already used most. `ui/tests/oneName.test.mjs` fails when an old one comes back.
+
+| Use | For | Not |
+| --- | --- | --- |
+| Holding body | the non-profit that legally holds things: its tab, its page, and on a thing | Holders, Legal holder |
+| Request settings | whether and how a service takes requests | Service settings |
+| Channels and communities | the panel at the left | Networks (Network is the page about computers) |
+| Take part | the tab of a project where the work is, for screen readers too | Participation |
+| Organizer | someone who runs an event or community | Organiser |
+| New … | the title of a form behind + ("New channel", "New thread"); its last button says Create, Publish or Post | Create … as a title |
+| Order, Show first | Order is Trending or Most recent; in Region, Show first is Nearest or Soonest | two parts called Order |
+| Home area | the town on your profile, which everyone sees; the commons uses it | Area |
+| Starting place | where the Region feed and the map open; only this device knows it | Default location, home area |
+| Hide chat | a chat leaves your list until someone writes; nothing is deleted | Delete chat |
+
 ## Spanish, Mandarin, French, Hindi
 
 | English | Spanish | Mandarin | French | Hindi |

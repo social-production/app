@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { copyLink } from '#lib/components/copyLink.ts';
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
 
   import '#lib/components/styles/ux/dockmore.css';
@@ -36,7 +37,7 @@
   }: Props = $props();
 
   let open = $state(false);
-  let copied = $state(false);
+  let copied = $state('');
   let root = $state<HTMLSpanElement>();
 
   // A tap anywhere else on the page closes it. A fixed backdrop can't do this: the dock's
@@ -51,10 +52,11 @@
   }
 
   async function copy(): Promise<void> {
-    await navigator.clipboard?.writeText(`${location.origin}${location.pathname}`).catch(() => {});
-    copied = true;
+    copied = (await copyLink(`${location.origin}${location.pathname}`))
+      ? t('Link copied')
+      : t('Copy failed');
     setTimeout(() => {
-      copied = false;
+      copied = '';
       open = false;
     }, 900);
   }
@@ -89,14 +91,14 @@
       {/if}
       {#if onSettings}
         <button type="button" role="menuitem" onclick={() => pick(onSettings)}>
-          <ToolbarIcon name="gear" />{t('Service settings')}
+          <ToolbarIcon name="gear" />{t('Request settings')}
         </button>
       {/if}
       <button type="button" role="menuitem" onclick={() => pick(onMembers)}>
         <ToolbarIcon name="people" />{t('Members')}
       </button>
       <button type="button" role="menuitem" onclick={() => void copy()}>
-        <ToolbarIcon name="link" />{copied ? t('Link copied') : t('Copy link')}
+        <ToolbarIcon name="link" />{copied || t('Copy link')}
       </button>
       {#if member}
         <hr />
