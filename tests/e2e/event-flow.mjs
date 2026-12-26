@@ -54,12 +54,13 @@ export async function createEvent(ann, bob, title, art, about = 'Weed, mulch and
   return eventUrl;
 }
 
-/** Reload until the loaded event page shows `locator` (gossip between the two agents). */
+/** Reload until the loaded event page shows `locator` (gossip between the two agents). Each page gets
+ * some time: it may be what writes a vote's result, and a reload cuts that off. */
 export async function until(page, locator, what) {
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 20; i++) {
     await page.locator('.project-detail h1').waitFor({ state: 'attached', timeout: 60_000 });
-    if (await locator().count()) return;
-    await page.waitForTimeout(3000);
+    const there = locator().first().waitFor({ state: 'attached', timeout: 10_000 });
+    if (await there.then(() => true, () => false)) return;
     await page.reload();
   }
   throw new Error(`timed out waiting for ${what}`);
