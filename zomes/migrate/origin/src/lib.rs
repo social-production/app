@@ -23,7 +23,11 @@ use hdk::prelude::*;
 use migrate_proof::{Before, Lookup, Origin};
 use pass_proof::Cut;
 
+mod ahead;
+mod links;
 mod own;
+pub use ahead::look_ahead;
+pub use links::{get_links, get_links_many, get_links_where};
 pub use own::{cuts_of, devices_known, devices_of, letterboxes_of, HealthLink};
 
 thread_local! {
@@ -34,49 +38,6 @@ thread_local! {
     static PASSES: RefCell<BTreeMap<ActionHash, Action>> = const { RefCell::new(BTreeMap::new()) };
     /// The devices each person removed, once asked for.
     static CUTS: RefCell<BTreeMap<AgentPubKey, Vec<Cut>>> = const { RefCell::new(BTreeMap::new()) };
-}
-
-/// `get_links`, with each link's author and time its original's, the author a person rather than
-/// a device, and the tag without its citation (ADR 0175).
-pub fn get_links(query: LinkQuery, strategy: GetStrategy) -> ExternResult<Vec<Link>> {
-    Ok(get_links_many(vec![query], strategy)?
-        .pop()
-        .unwrap_or_default())
-}
-
-/// [`get_links`] for many queries in one host read: each query's links, in the order asked.
-pub fn get_links_many(
-    queries: Vec<LinkQuery>,
-    strategy: GetStrategy,
-) -> ExternResult<Vec<Vec<Link>>> {
-    let inputs = queries
-        .into_iter()
-        .map(|q| GetLinksInput::from_query(q, strategy))
-        .collect();
-    let mut found = HDK.with(|h| h.borrow().get_links(inputs))?;
-    let mut links: Vec<&mut Link> = found.iter_mut().flatten().collect();
-    let made: Vec<ActionHash> = links.iter().map(|l| l.create_link_hash.clone()).collect();
-    // A lookup that fails shows the links as they are; a removed device's are left out.
-    let mut gone = Vec::new();
-    for (link, record) in links.iter_mut().zip(fetched(made).unwrap_or_default()) {
-        let Some(record) = record else { continue };
-        if cut_off(&record) {
-            gone.push(link.create_link_hash.clone());
-        }
-        let origin = action(record.action());
-        link.author = origin.author;
-        link.timestamp = origin.time;
-    }
-    for link in links {
-        let own = pass_proof::own_tag(&link.tag).len();
-        link.tag.0.truncate(own);
-    }
-    if !gone.is_empty() {
-        for list in &mut found {
-            list.retain(|l| !gone.contains(&l.create_link_hash));
-        }
-    }
-    Ok(found)
 }
 
 /// `get` for many records at once, in the order asked, with the lookups `origin` needs for

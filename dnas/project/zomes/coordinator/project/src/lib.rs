@@ -7,13 +7,16 @@ mod lineage;
 mod organizers;
 mod own;
 mod people;
+mod reads;
 mod scope_items;
 mod spaces;
 mod view;
 
 use hdk::prelude::*;
 pub use lineage::{LineageInput, LineageView};
-use project_integrity::{audience, space_creator, Applied, Charter, LinkTypes, OrganizerRole};
+use project_integrity::{audience, space_creator, Charter, LinkTypes, OrganizerRole};
+use reads::applied;
+pub(crate) use reads::links;
 use sp_governance::phases::{next_phase, stage_label, visible_phases, Phase, Shape};
 use sp_governance::returns::returnable;
 use space_scope::{enter, In};
@@ -156,6 +159,7 @@ pub fn get_project(call: In<()>) -> ExternResult<Option<ProjectView>> {
     };
     let base = charter::base()?;
     let applied = applied()?;
+    reads::look_ahead()?;
     let people = people::read_without(&applied.removed)?;
     let created_at = base.as_ref().map(|(_, at)| *at);
     let charter = base.map(|(c, _)| charter::merge(c, &applied));
@@ -245,29 +249,5 @@ fn lifecycle(
         next_phase(shape, current).map(step),
         returnable(shape, current).into_iter().map(step).collect(),
         stage_label(shape, current).to_string(),
-    )
-}
-
-/// Passed decisions, from the governance zome of this cell.
-fn applied() -> ExternResult<Applied> {
-    match call(
-        CallTargetCell::Local,
-        ZomeName::from("governance"),
-        "applied".into(),
-        None,
-        space_scope::pass(())?,
-    )? {
-        ZomeCallResponse::Ok(io) => io.decode().map_err(|e| wasm_error!(e)),
-        other => Err(wasm_error!(WasmErrorInner::Guest(format!(
-            "governance/applied: {other:?}"
-        )))),
-    }
-}
-
-/// The current space's links of `link_type` (members, signals, organizers hang off it).
-pub(crate) fn links(link_type: LinkTypes) -> ExternResult<Vec<Link>> {
-    migrate_origin::get_links(
-        LinkQuery::try_new(space_scope::base()?, link_type)?,
-        GetStrategy::default(),
     )
 }

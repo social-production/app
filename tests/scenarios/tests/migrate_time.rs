@@ -94,6 +94,7 @@ async fn new_network(net: &mut Net) -> Vec<SweetCell> {
 #[tokio::test(flavor = "multi_thread")]
 async fn a_role_taken_before_the_end_survives_a_migration_after_it() {
     let mut net = Net::with_charter(2, 1, "migrate-time", charter("personal-service")).await;
+    net.activities_ready().await;
     let roles = vec![NewRole {
         label: "Helper".into(),
         required: 1,

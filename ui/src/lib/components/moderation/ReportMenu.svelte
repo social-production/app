@@ -98,7 +98,9 @@
   }
 
   function keydown(event: KeyboardEvent): void {
-    if (open && event.key === 'Escape') onClose();
+    if (!open || event.key !== 'Escape') return;
+    event.preventDefault();
+    onClose();
   }
 </script>
 

@@ -3,7 +3,7 @@
   import { untrack } from 'svelte';
 
   import ToolbarIcon from '#lib/components/icons/ToolbarIcon.svelte';
-  import type { Person } from '#lib/domain/people.ts';
+  import { NAME_COMING, type Person } from '#lib/domain/people.ts';
   import { placeAndStanding } from '#lib/domain/personLine.ts';
   import type { EventInvite } from '#lib/services/eventInvites.ts';
   import { cachedPerson, myAgent } from '#lib/services/people.ts';
@@ -45,7 +45,7 @@
   const organizers = $derived(isPrivate ? actions.organizers() : []);
   const needle = $derived(query.trim().toLowerCase());
   const nameOf = (agent: string): string =>
-    people[agent]?.profile?.name || detail.names[agent] || t('Unnamed');
+    people[agent]?.profile?.name || detail.names[agent] || NAME_COMING;
   const matches = (agent: string): boolean =>
     !needle || nameOf(agent).toLowerCase().includes(needle);
   // Your row first, then by name.

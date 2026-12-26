@@ -1,6 +1,7 @@
 import { LIVE_STAGES, type FundItem } from '#lib/domain/assets.ts';
 import type { Proposal } from '#lib/domain/governance.ts';
 import type { PlanBoard } from '#lib/domain/plans.ts';
+import type { Project } from '#lib/domain/projects.ts';
 import type { ProjectValue } from '#lib/domain/values.ts';
 import { projectFunds } from '#lib/services/assets.ts';
 import { listProposals } from '#lib/services/governance.ts';
@@ -35,16 +36,39 @@ async function liveFund(id: string): Promise<FundItem | null> {
 /**
  * Everything the Details tab shows, asked for at once. The fund goes to `onFund` as it comes,
  * and the rest waits a moment for it, so its row doesn't push in later (owner, 23 Dec 2026).
+ * The project itself goes to `onProject` as it comes: a page never opened here shows it at once
+ * instead of waiting for the votes and plans too (ADR 0193).
  */
-export async function readDetail(id: string, onFund: (fund: FundItem | null) => void) {
-  // A fund that can't be read leaves the row as it was.
-  const fund = liveFund(id).then(onFund, () => undefined);
-  const reading = getProject(id);
+export async function readDetail(
+  id: string,
+  onProject: (project: Project) => void,
+  onFund: (fund: FundItem | null) => void,
+) {
+  const project = getProject(id);
+  project.then(onProject, () => undefined); // a failure is thrown below
   const others = Promise.all([listProposals(id), listPlans(id), listValues(id)]);
   others.catch(() => undefined); // awaited below, unless the project turns out to be removed
-  const project = await reading;
-  const [proposals, plans, values] = project.removed ? NOTHING : await others;
-  const rest = [project, proposals, plans, values] as const;
+  // Asked last: a new phone prepares code in the order it is asked for, and the text needs none of
+  // the fund's. A fund that can't be read leaves the row as it was.
+  const fund = liveFund(id).then(onFund, () => undefined);
+  const read = await project;
+  const [proposals, plans, values] = read.removed ? NOTHING : await others;
+  const rest = [read, proposals, plans, values] as const;
   await Promise.race([fund, new Promise((done) => setTimeout(done, FUND_WAIT_MS))]);
   return rest;
 }
+
+/** Everyone a project page names. */
+export const whoIsOn = (
+  project: Project,
+  proposals: Proposal[],
+  plans: PlanBoard,
+  values: ProjectValue[],
+): string[] => [
+  ...project.members,
+  project.creator,
+  ...proposals.map((p) => p.author),
+  ...plans.plans.map((p) => p.author),
+  ...values.map((v) => v.author),
+  ...project.updates.map((u) => u.author),
+];

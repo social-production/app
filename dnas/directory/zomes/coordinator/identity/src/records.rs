@@ -17,21 +17,45 @@ pub fn action_targets(links: Vec<Link>) -> Vec<ActionHash> {
 
 /// The newest version of an updatable record (by update timestamp), unless it was deleted.
 pub fn latest(original: ActionHash) -> ExternResult<Option<Record>> {
-    let Some(Details::Record(details)) = get_details(original, GetOptions::default())? else {
-        return Ok(None);
-    };
-    if !details.deletes.is_empty() {
-        return Ok(None);
+    Ok(latest_many(vec![original])?.pop().flatten())
+}
+
+/// [`latest`] for many records, in the order asked, in two trips to the network.
+pub fn latest_many(originals: Vec<ActionHash>) -> ExternResult<Vec<Option<Record>>> {
+    let asked = |hash: ActionHash| GetInput::new(hash.into(), GetOptions::default());
+    if originals.is_empty() {
+        return Ok(Vec::new());
     }
-    let newest = details
-        .updates
-        .iter()
-        .max_by_key(|u| u.action().timestamp())
-        .map(|u| u.action_address().clone());
-    match newest {
-        Some(hash) => get(hash, GetOptions::default()),
-        None => Ok(Some(details.record)),
+    let inputs = originals.into_iter().map(asked).collect();
+    let mut found: Vec<Option<Record>> = Vec::new();
+    let mut newer: Vec<(usize, ActionHash)> = Vec::new();
+    for details in HDK.with(|h| h.borrow().get_details(inputs))? {
+        let Some(Details::Record(details)) = details else {
+            found.push(None);
+            continue;
+        };
+        if !details.deletes.is_empty() {
+            found.push(None);
+            continue;
+        }
+        let newest = details
+            .updates
+            .iter()
+            .max_by_key(|u| u.action().timestamp())
+            .map(|u| u.action_address().clone());
+        if let Some(hash) = newest {
+            newer.push((found.len(), hash));
+        }
+        found.push(Some(details.record));
     }
+    if !newer.is_empty() {
+        let inputs = newer.iter().map(|(_, hash)| asked(hash.clone())).collect();
+        let records = HDK.with(|h| h.borrow().get(inputs))?;
+        for ((place, _), record) in newer.into_iter().zip(records) {
+            found[place] = record;
+        }
+    }
+    Ok(found)
 }
 
 /// A record that exists and has not been deleted.

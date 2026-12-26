@@ -23,6 +23,7 @@
   import ContextPanel from './ContextPanel.svelte';
   import { detailLink } from './detailLinks.ts';
   import { DetailState } from './detailState.svelte.ts';
+  import { eventChat } from './eventChat.ts';
   import LinksTab from './LinksTab.svelte';
   import MembersPage from '../members/MembersPage.svelte';
   import { ModerationLoader } from './moderationState.svelte.ts';
@@ -42,13 +43,6 @@
    * are project clones (ADR 0057), so web's EventDetailPage is this page with its event copy.
    */
   let { id }: { id: string } = $props();
-
-  // web's EventChatTab wording.
-  const EVENT_CHAT = {
-    title: t('Event chat'),
-    placeholder: t('Message members...'),
-    empty: t('No event chat yet.'),
-  };
 
   // The route re-creates this page per id ({#key}), so reading `id` once is intended.
   // svelte-ignore state_referenced_locally
@@ -228,7 +222,7 @@
               active={tab === 'chat'}
               highlighted={commentLink}
               onWrote={clearCommentLink}
-              copy={event ? EVENT_CHAT : undefined}
+              copy={event ? eventChat() : undefined}
             />
           </TabPanel>
         {/if}
@@ -237,7 +231,9 @@
             <LinksTab {detail} highlight={linkRequest} />
           </TabPanel>
         {/if}
-        {#if tab === 'history'}
+        {#if tab === 'history' && !detail.whole}
+          <LoadingLine />
+        {:else if tab === 'history'}
           <div class="tab-panel">
             <ProjectHistory
               {detail}

@@ -407,6 +407,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Check the commit, then confirm. |  | ar bn es fr hi id pt ru zh | features/projects/software/PullRequestSheet.svelte |
 | Check the spelling or try fewer words. |  | ar bn es fr hi id pt ru zh | features/projects/feed/HomeFeedEmpty.svelte |
 | Check your connection, then reload the page. |  | ar bn es fr hi id pt ru zh | routes/+error.svelte, services/errors.ts |
+| Check your connection, then try again. |  | ar bn es fr hi id pt ru zh | services/errors.ts |
 | Check your internet connection. We'll keep trying in the background. |  | ar bn es fr hi id pt ru zh | components/loading/ConnectionError.svelte |
 | Check your phrase |  | ar bn es fr hi id pt ru zh | features/account/SignupFlow.svelte |
 | Checking the code… |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkConfirm.svelte |
@@ -742,7 +743,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Event |  | ar bn es fr hi id pt ru zh | components/cards/NotificationCard.svelte, components/rail/SurfaceTypeLabel.svelte, domain/commentNotes.ts, domain/kindGlyphs.ts, domain/search.ts, features/projects/detail/ContextPanel.svelte, features/projects/detail/DetailShare.svelte, features/search/SearchOverlay.svelte, features/shell/ShareHost.svelte |
 | Event activity |  | ar bn es fr hi id pt ru zh | domain/railKicker.ts |
 | Event by {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/takedowns.ts |
-| Event chat |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte |
+| Event chat |  | ar bn es fr hi id pt ru zh | features/projects/detail/eventChat.ts |
 | Event chat · |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte |
 | Event detail tabs |  | ar bn es fr hi id pt ru zh | features/projects/detail/ProjectDetail.svelte |
 | Event location |  | ar bn es fr hi id pt ru zh | domain/activityForm.ts |
@@ -1284,7 +1285,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Message |  | ar bn es fr hi id pt ru zh | components/chat/ChatBubble.svelte, components/chat/chatState.svelte.ts, features/people/MessageButton.svelte, features/projects/members/MemberRow.svelte |
 | Message by {name} | `{name}` | ar bn es fr hi id pt ru zh | domain/takedowns.ts |
 | Message from someone you blocked |  | ar bn es fr hi id pt ru zh | components/chat/FoldedLine.svelte |
-| Message members... |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
+| Message members... |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/eventChat.ts |
 | Message requests only |  | ar bn es fr hi id pt ru zh | features/projects/requests/RequestSettingsSheet.svelte |
 | Message the project... |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectChat.svelte |
 | Message {name} | `{name}` | ar bn es fr hi id pt ru zh | features/people/MessageButton.svelte |
@@ -1422,7 +1423,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | No decisions yet. |  | ar bn es fr hi id pt ru zh | components/governance/HistoryTab.svelte, features/projects/scopes/ScopeSettingsSheet.svelte |
 | No default location yet. |  | ar bn es fr hi id pt ru zh | features/settings/RegionalSettings.svelte |
 | No eligible people are assigned on this side yet. |  | ar bn es fr hi id pt ru zh | domain/activityHistory.ts |
-| No event chat yet. |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/ProjectDetail.svelte |
+| No event chat yet. |  | ar bn es fr hi id pt ru zh | features/messages/PublicChatView.svelte, features/projects/detail/eventChat.ts |
 | No feedback yet |  | ar bn es fr hi id pt ru zh | domain/feedback.ts |
 | No files here |  | ar bn es fr hi id pt ru zh | components/chat/chatState.svelte.ts |
 | No files in this chat yet. |  | ar bn es fr hi id pt ru zh | features/messages/ChatAboutPage.svelte |
@@ -2445,7 +2446,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | That channel name is reserved |  | ar bn es fr hi id pt ru zh | domain/scopes.ts |
 | That code didn’t work. Try again. |  | ar bn es fr hi id pt ru zh | holo/linking.ts |
 | That code expired. |  | ar bn es fr hi id pt ru zh | features/settings/link/LinkWaiting.svelte |
-| That didn't go through. Try again. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte |
+| That didn't go through. Try again. |  | ar bn es fr hi id pt ru zh | components/board/PlatformBoardPanel.svelte, services/errors.ts |
 | That handle is already used by a channel or community |  | ar bn es fr hi id pt ru zh | services/scopes.ts |
 | That has worked best for information, which costs almost nothing to copy. Social Production carries the pattern into the physical world of workshops, food, repairs, care, events and services, adding what those need: plans, roles, schedules and places, and signals people leave for each other in place of prices (stigmergy, under How it works). |  | ar bn es fr hi id pt ru zh | features/about/aboutContent.ts |
 | That image is too large even after shrinking. Try another one. |  | ar bn es fr hi id pt ru zh | components/people/avatar.ts |
@@ -2576,6 +2577,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | This copy has a password |  | ar bn es fr hi id pt ru zh | domain/lockedPage.ts |
 | This desktop holds more than your limit. While the network is small, every always-on node keeps a full copy; once there are about 30, each keeps a share inside its limit. |  | ar bn es fr hi id pt ru zh | features/network/DeviceStorageCard.svelte |
 | This device |  | ar bn es fr hi id pt ru zh | features/about/GetTheApp.svelte, features/network/NetworkPage.svelte, features/settings/TimezoneSetting.svelte |
+| This device already has an account. Close the app and open it again. |  | ar bn es fr hi id pt ru zh | services/errors.ts |
 | This device forgets your keys and your private chats. |  | ar bn es fr hi id pt ru zh | components/account/LeaveSummary.svelte |
 | This device hasn’t accepted the community agreement yet. Everyone here agrees to it. |  | ar bn es fr hi id pt ru zh | features/account/PhraseSignIn.svelte |
 | This device may hold the only full copy. If you sign out now, your profile, history and chats may be lost for good. Your 24 words won’t bring them back. |  | ar bn es fr hi id pt ru zh | components/account/LeaveDialogs.svelte |
@@ -2705,7 +2707,7 @@ date (ADR 0164). Totals and what each language lacks: `node scripts/strings.mjs`
 | Unlike |  | ar bn es fr hi id pt ru zh | features/feedback/FeedbackItemPage.svelte |
 | Unlocks after this project gets a Support signal. |  | ar bn es fr hi id pt ru zh | features/projects/phases/PhaseChangeSection.svelte |
 | Unmute |  | ar bn es fr hi id pt ru zh | components/calls/CallControls.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
-| Unnamed |  | ar bn es fr hi id pt ru zh | components/PersonChip.svelte, components/activities/ActivityHistory.svelte, components/activities/ActivityRoles.svelte, components/board/BoardRow.svelte, components/board/PlatformBoardPanel.svelte, components/cards/PersonalSpaceCard.svelte, components/chat/chatState.svelte.ts, components/discussion/DiscussionPanel.svelte, domain/botReviewNotifications.ts, domain/people.ts, features/messages/PublicChatView.svelte, features/people/FollowRequests.svelte, features/people/ProfileView.svelte, features/people/botReviewNotice.ts, features/projects/detail/detailState.svelte.ts, features/projects/detail/linksState.svelte.ts, features/projects/discussions/discussionState.svelte.ts, features/projects/help/helpState.svelte.ts, features/projects/members/MembersPage.svelte, features/settings/FollowSettings.svelte, features/settings/ProfileSettings.svelte, features/settings/qr/Scanned.svelte, features/settings/qr/profileCode.ts, services/chatCopy.ts, services/messages.ts, services/people.ts, services/profileNotes.ts |
+| Unnamed |  | ar bn es fr hi id pt ru zh | components/PersonChip.svelte, components/cards/PersonalSpaceCard.svelte, components/chat/chatState.svelte.ts, domain/botReviewNotifications.ts, domain/people.ts, features/messages/PublicChatView.svelte, features/people/ProfileView.svelte, features/people/botReviewNotice.ts, features/settings/ProfileSettings.svelte, features/settings/qr/Scanned.svelte, features/settings/qr/profileCode.ts, services/chatCopy.ts, services/messages.ts, services/people.ts, services/profileNotes.ts |
 | Unnecessary |  | ar bn es fr hi id pt ru zh | components/values/AddValueSheet.svelte, components/values/ValueCard.svelte, domain/values.ts |
 | Unpin |  | ar bn es fr hi id pt ru zh | components/chat/BubbleMenu.svelte, components/messages/PinBar.svelte, components/moderation/CardReport.svelte, features/messages/ChatAboutPage.svelte, features/messages/ChatMenus.svelte |
 | Unpin message |  | ar bn es fr hi id pt ru zh | components/messages/PinBar.svelte |

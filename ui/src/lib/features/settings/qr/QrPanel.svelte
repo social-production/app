@@ -29,7 +29,9 @@
   $effect(() => {
     panel?.focus();
     const key = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Escape') return;
+      e.preventDefault();
+      onClose();
     };
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);

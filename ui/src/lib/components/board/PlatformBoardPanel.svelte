@@ -7,7 +7,7 @@
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import { boardOrder, type Board, type BoardMember } from '#lib/domain/board.ts';
   import type { BoardAct, Takedown } from '#lib/domain/takedowns.ts';
-  import { displayName, type Person } from '#lib/domain/people.ts';
+  import { displayName, NAME_COMING, type Person } from '#lib/domain/people.ts';
 
   import BoardActivity from './BoardActivity.svelte';
   import BoardConfirmSheet, { type BoardAsk } from './BoardConfirmSheet.svelte';
@@ -95,7 +95,7 @@
 
   const nameOf = (agent: string) => {
     const p = people[agent];
-    return p ? displayName(p) : t('Unnamed');
+    return p ? displayName(p) : NAME_COMING;
   };
   const name = (m: BoardMember) => nameOf(m.agent);
   const quorum = $derived(board?.quorum ?? 0);

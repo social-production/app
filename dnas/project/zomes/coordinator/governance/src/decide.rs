@@ -127,7 +127,9 @@ pub fn passed(standing: &mut Standing, roll: &Roll) -> ExternResult<Vec<Decision
     };
     // Everyone on the roll in one directory call; anyone else (a voter who left) on first use.
     standing.know(roll.agents())?;
-    for proposal in reads::proposals()? {
+    let proposals = reads::proposals()?;
+    reads::ahead_of(&proposals)?;
+    for proposal in proposals {
         let count = count(&proposal, roll)?;
         let Some(outcome) = count.decided.as_ref().filter(|o| o.entry.passed) else {
             continue;

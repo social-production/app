@@ -180,9 +180,7 @@
 </script>
 
 <svelte:window
-  onkeydown={(event) => {
-    if (event.key === 'Escape') menu.close();
-  }}
+  onkeydown={menu.escape}
   onclick={menu.clicked}
   onpointerdown={menu.pointerDown}
   onresize={sync}

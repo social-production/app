@@ -23,6 +23,12 @@ export class BubbleMenuState {
     this.open = null;
   };
 
+  escape = (event: KeyboardEvent): void => {
+    if (!this.open || event.key !== 'Escape') return;
+    event.preventDefault();
+    this.close();
+  };
+
   /** A press outside the menu closes it. */
   pointerDown = (event: PointerEvent): void => {
     if (!this.open) return;

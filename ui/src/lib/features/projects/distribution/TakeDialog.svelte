@@ -33,7 +33,9 @@
 
 <svelte:window
   onkeydown={(event) => {
-    if (open && event.key === 'Escape') onSettle(null);
+    if (!open || event.key !== 'Escape') return;
+    event.preventDefault();
+    onSettle(null);
   }}
 />
 

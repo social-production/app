@@ -1,6 +1,7 @@
 export {
   addPasskey,
   cancelLogIn,
+  personOf,
   NoAccountError,
   signInWithPasskey,
   signInWithPhrase,
@@ -38,6 +39,7 @@ export {
   type Role,
 } from './connection.ts';
 export { GatewayError } from './gateway.ts';
+export { notReached } from './askAgain.ts';
 export { unsavedOnDevice as accountUnsaved, type Unsaved } from './device.ts';
 export { pingAlive } from './awake.ts';
 export {

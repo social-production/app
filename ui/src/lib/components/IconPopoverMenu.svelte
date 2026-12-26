@@ -73,7 +73,11 @@
 </script>
 
 <svelte:window
-  onkeydown={(e) => open && e.key === 'Escape' && onOpenChange(false)}
+  onkeydown={(e) => {
+    if (!open || e.key !== 'Escape') return;
+    e.preventDefault();
+    onOpenChange(false);
+  }}
   onresize={onViewport}
 />
 <svelte:document onclick={onDocumentClick} onscrollcapture={onViewport} />
