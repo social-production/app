@@ -97,6 +97,10 @@ the server's volume: everybody would be signed out and there would be nothing to
      bash scripts/demo-data.sh https://ui-production-333c.up.railway.app ~/social-production-demo
    ```
    It refuses while there aren't two founders, so that demo people can't take their place.
+   Start it soon after step 4 and let it run (30 to 60 minutes). It votes with nine people, which is enough
+   while no more than 12 were active this week, the two founders among them. With more, the parts with holding
+   bodies, funds and loans don't pass their votes: the founders then support
+   the bodies too, and the same command is run again with `ONLY=commons` before it.
 6. Everybody with an app installs the new version. **An old app stays on the old network**, where nobody is any more.
 
 ### Checking afterwards

@@ -7,8 +7,11 @@
 # those accounts again. Run again with the same folder, it signs the same people in and makes the
 # content once more, so after a run that broke off say what to leave out: DEMO_SKIP="service,events".
 #
+# ONLY=commons makes just the holding bodies, things, funds and loans, which come last and need votes from
+# most of the people active this week.
+#
 # Not after demo-content.mjs or demo-melbourne.mjs: they make some of the same projects, which
-# is why live had several of them twice. On live it needs about an hour.
+# is why live had several of them twice. It takes 30 minutes to an hour.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -27,7 +30,10 @@ export SP_FOUNDERS="$folder/founders.json"
 export DEMO_SHOTS="$folder/failed" # what the page showed when a part broke off
 mkdir -p "$DEMO_SHOTS"
 log="$folder/log.txt"
-node tests/e2e/demo-economy.mjs "$url" "$folder/people.json" 2>&1 | tee "$log"
+: >"$log"
+if [[ "${ONLY:-}" != commons ]]; then
+  node tests/e2e/demo-economy.mjs "$url" "$folder/people.json" 2>&1 | tee "$log"
+fi
 node tests/e2e/demo-assets.mjs "$url" "$folder/people.json" 2>&1 | tee -a "$log" || true
 if grep -q '^✗' "$log"; then
   echo "These parts are missing (more in $log):" >&2
