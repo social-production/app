@@ -151,7 +151,7 @@ for (let i = 0; ; i++) {
   await ann.waitForTimeout(3000);
   await ann.reload();
 }
-await (await menu()).getByRole("menuitem", { name: "Make organiser" }).click();
+await (await menu()).getByRole("menuitem", { name: "Make organizer" }).click();
 await row.locator(".member-badge", { hasText: "Organizer" }).waitFor({ timeout: 60_000 });
 log("founder one made the invitee an organiser");
 
