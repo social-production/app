@@ -32,7 +32,7 @@ Approved by the owner on 24 December 2026, option A. Drawings: `docs/mockups/yes
 | 15 | Moderator votes | `components/board/PlatformBoardPanel.svelte` | arrows; keep, `claude/moderator-powers` owns it | – untouched, `claude/moderator-powers` owns it |
 | 16 | Invitations | `features/invites/InvitesPage.svelte` | own style | ✓ pills |
 | 17 | Follow requests on a profile | `features/people/FollowRequests.svelte` | Accept first | ✓ Decline first |
-| 18 | Follow requests in Settings | `features/settings/FollowSettings.svelte` | Accept first | ✓ Decline first |
+| 18 | Follow requests in Settings | `features/settings/FollowSettings.svelte` | Accept first | – gone since 26 December: Settings links to 17 and 19 |
 | 19 | Follow requests in notifications | `components/cards/NotificationCard.svelte` | "Accept follower" first | ✓ Decline and Accept |
 | 20 | Being asked to do a role | `components/activities/ActivityRoles.svelte` | "Decline" as plain text | ✓ pills; Accept is Join, safety steps included |
 | 21 | Are you sure? | `components/overlay/ConfirmDialog.svelte`, `TakeDialog.svelte` | check the order and the red | ✓ pills; "Mark as bot" and "Dispute" no longer red |
