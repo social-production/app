@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { roleButton, roleLine, type Activity } from '#lib/domain/activities.ts';
 
   import SafetyJoinSheet from './SafetyJoinSheet.svelte';
@@ -29,7 +30,7 @@
   let results = $state<{ agent: string; name: string }[]>([]);
   let timer: ReturnType<typeof setTimeout> | undefined;
 
-  const nameOf = (agent: string): string => p.names[agent] ?? t('Unnamed');
+  const nameOf = (agent: string): string => p.names[agent] ?? NAME_COMING;
 
   /** The role waiting for the safety steps' tick (ADR 0170). */
   let asking = $state<number | null>(null);

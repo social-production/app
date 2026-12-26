@@ -1,4 +1,4 @@
-# Status: where the P2P app stands (updated 2026-12-24; start at the newest "START HERE")
+# Status: where the P2P app stands (updated 2026-12-26; start at the newest "START HERE")
 
 Read this first in a new chat, then `CLAUDE.md` (it has a **Cloud sessions** section), `README.md`
 (roadmap) and `docs/CODE_RULES.md`. The workspace-level `../STATUS.md` covers web/web-backend.
@@ -8,8 +8,22 @@ below is on GitHub; nothing important lives only on the owner's PC.
 To start a cloud session, open claude.ai/code on `social-production/app` and say: "Read STATUS.md
 and continue from Next."
 
-## START HERE. Update (24 Dec 2026, ~1 pm Melbourne, cloud session): the Android app opens (no reset)
+## START HERE. Update (26 Dec 2026, ~5:50 pm Melbourne, scheduled cloud session): #635 is live, but the Android app was not published (no reset)
+- **Live since 5:13 pm Melbourne:** #635 (= #634, the new phone version and staying signed in after a network reset, + #633, the stricter server). Full tests of both and the fast check on #635 were green. The seed reports the same three DNA hashes as before.
+- **FIRST THING TO FIX: Android.** The `phones` run on main (51906438490) built the app, then stopped at its own size check: the APK is over 80 MB. So `android-opens` and `publish` were skipped, and `android-latest` is still the build from #632 (133cdf21). Nothing from #634 has reached Android phones yet.
+  - APK / `libnative_lib.so`: 58.6 / 104.4 MB at 133cdf21, 68.4 / 114.6 MB at c01fc8c6 (#630 alone), over 80 / 130.7 MB at 8b8b9796.
+  - Part of it is the hApp inside the app: `phone-bundle` went from 14.3 to 19.1 MB (zipped) when `CARGO_PROFILE_RELEASE_STRIP` stopped applying to the zomes. That change is needed: with it, the DNA hashes differed and Android sat on a network of its own.
+  - **Not explained:** the library's last 16 MB, between c01fc8c6 and 8b8b9796, with little code change and the same `rustc`. Find that before raising the limit.
+  - The published Android build comes from before that fix, so by the comment in `phones.yml` it is still on its own network, apart from the website and PC apps. Not checked on a phone.
+- **Desktop published** for Windows, Linux and Mac from 8b8b9796. The Linux smoke test (sign up, sign out, log in with the words) passed against live; Windows and Mac have none. The iPhone app built, but isn't distributed. In `platforms`, Android passed and iOS was cancelled.
+- **Checked on live, signed out, in Chromium at 1280 px, about 2 minutes after the restart:** feed; Coburg Lake skatepark twice, with its names, then no requests for 15 s; demo-ann's profile; the map. No page errors. Signed-out reads of `my_blocks` and one governance read answer 403, before the merge too.
+- **Not checked:** anything signed in, chats, calls, notifications, staying signed in through a reset (it only shows in one), pins on the map (it opened on San Francisco, where nothing is), phone widths, the server's memory over time.
+- **Left open:** #608 has two commits that aren't in main (the Windows installer download, drawings for big screens), and #620 has one (a chat you started opens at once when the other phone has gone). #611, #619, #622 and #630 are in main.
+- The nightly of 25 Dec (c3e2dc33) was red on `first_contact` only; it passed in both full runs of 26 Dec.
+
+## Update (24 Dec 2026, ~1 pm Melbourne, cloud session): the Android app opens (no reset)
 - **Every published Android app until now closed as soon as it was opened.** Two crates set up `ndk_context`, and the second one panicked (ADR 0179, `vendor/tauri-plugin-hc`). CI had only ever built the app. `phones.yml` now opens it on a virtual phone and signs up before publishing; its pictures and log are in the run's `android-opens-*` artifacts.
+- **Published: 0.1.125 (1:41 pm Melbourne).** Checked on virtual phones: the build for their own chip opens and signs up on Android 14, 15 and 16. The ARM file people download shows the feed on 14 and 16, about a minute after opening because it is translated. **On Android 15 the ARM file stayed white** (2 of 2): the app was asleep, not crashed, from the moment the network started. The native build works on 15, so it is probably the translator, but only a real ARM phone can say. The `android-opens (download)` job therefore often warns that signing up failed.
 - The page keeps clear of the clock, the buttons and the keyboard on Android (`ScreenEdges.kt`).
 - **The white ring round the downloaded file's icon isn't in our icon**; the phone's file list most likely draws it.
 - **Still only a real phone can tell:** speed, calls, camera, push, the update notice.

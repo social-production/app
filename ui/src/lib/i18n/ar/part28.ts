@@ -184,4 +184,7 @@ export const part28: Record<string, Entry> = {
   add: 'إضافة',
   remove: 'إزالة',
   'linked record': 'سجل مرتبط',
+  'Check your connection, then try again.': 'يُرجى التحقق من الاتصال ثم إعادة المحاولة.',
+  'This device already has an account. Close the app and open it again.':
+    'يوجد حساب على هذا الجهاز بالفعل. أغلِق التطبيق ثم افتحه من جديد.',
 };

@@ -2,7 +2,7 @@ use acting::{create_entry, create_link, query, update_entry};
 use hdk::prelude::*;
 use identity_integrity::{Avatar, EntryTypes, LinkTypes, Profile, UnitEntryTypes};
 
-use crate::records::{action_targets, decode, latest, links, own_latest};
+use crate::records::{action_targets, decode, latest, latest_many, links, own_latest};
 
 const ALL_PEOPLE: &str = "all_people";
 
@@ -55,6 +55,38 @@ pub fn get(agent: &AgentPubKey) -> ExternResult<Option<Profile>> {
         Some(record) => decode::<Profile>(&record),
         None => Ok(None),
     }
+}
+
+/// [`get`] for many people, in the order asked.
+pub fn get_many(agents: &[AgentPubKey]) -> ExternResult<Vec<Option<Profile>>> {
+    let me = acting::me()?;
+    let mut originals = Vec::with_capacity(agents.len());
+    for agent in agents {
+        originals.push(if *agent == me {
+            None
+        } else {
+            original_of(agent)?
+        });
+    }
+    let newest = latest_many(originals.iter().flatten().cloned().collect())?;
+    let mut newest = newest.into_iter();
+    agents
+        .iter()
+        .zip(originals)
+        .map(|(agent, original)| {
+            // The caller's own comes from their chain.
+            if *agent == me {
+                return get(agent);
+            }
+            let found = original.and_then(|_| newest.next().flatten());
+            found.map_or(Ok(None), |record| decode::<Profile>(&record))
+        })
+        .collect()
+}
+
+/// Where a person's profiles hang.
+pub fn list_of(agent: &AgentPubKey) -> ExternResult<LinkQuery> {
+    LinkQuery::try_new(agent.clone(), LinkTypes::AgentToProfile)
 }
 
 /// Everyone who has written a profile, oldest first.

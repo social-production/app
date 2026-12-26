@@ -10,7 +10,7 @@ import { linksAnswered } from '#lib/domain/heldAnswers.ts';
 import type { Project } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
 import { listLinks, proposeLink, proposeSever, searchProjects } from '#lib/services/links.ts';
-import { getPerson } from '#lib/services/people.ts';
+import { namesAsTheyCome } from '#lib/services/names.ts';
 import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** The Links tab of one project (ADR 0042): read when the tab first opens, as on web. */
@@ -32,14 +32,9 @@ export class LinksState {
     if (!here) return;
     try {
       const frame = await listLinks(here);
-      const all = allRequests(frame);
-      const missing = all
-        .map((r) => r.proposedBy)
-        .filter((a, i, list) => list.indexOf(a) === i && !(a in this.names));
-      const people = await Promise.all(missing.map(getPerson));
-      const names = { ...this.names };
-      for (const p of people) names[p.agent] = p.profile?.name ?? t('Unnamed');
-      this.names = names;
+      const people = allRequests(frame).map((r) => r.proposedBy);
+      const missing = people.filter((a) => !(a in this.names));
+      void namesAsTheyCome(missing, (agent, name) => (this.names[agent] = name));
       this.#read = frame;
       this.error = undefined;
     } catch (e) {

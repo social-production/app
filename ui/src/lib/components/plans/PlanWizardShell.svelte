@@ -67,7 +67,9 @@
   const leave = (): void => guard.leave(onClose);
 
   function keydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape') leave();
+    if (event.key !== 'Escape') return;
+    event.preventDefault();
+    leave();
   }
 
   // The phone's own back button would lose what was typed.

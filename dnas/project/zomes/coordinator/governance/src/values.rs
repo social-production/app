@@ -132,7 +132,10 @@ pub fn listed() -> ExternResult<Vec<Found<Value>>> {
 pub fn views(standing: &mut Standing) -> ExternResult<Vec<ValueView>> {
     let me = acting::me()?;
     let mut out = Vec::new();
-    for v in listed()? {
+    let listed = listed()?;
+    let hashes: Vec<ActionHash> = listed.iter().map(|v| v.hash.clone()).collect();
+    reads::ahead(&hashes, &[LinkTypes::ValueToImportance])?;
+    for v in listed {
         let mut counted = Vec::new();
         let mut mine = None;
         for i in latest_votes(&v.hash)? {

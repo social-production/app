@@ -5,6 +5,7 @@
 
 use std::time::Duration;
 
+use archive::Calls;
 use holochain::conductor::api::AppInfo;
 use holochain::prelude::{AgentPubKey, AppBundleSource, InstallAppPayload, MembraneProof};
 use holochain_types::app::{AppStatus, RoleSettings};
@@ -12,6 +13,7 @@ use tauri::{AppHandle, WebviewWindow};
 use tauri_plugin_hc::{HolochainExt, Runtime};
 
 use crate::migrating::app_id;
+use crate::opening::{self, Found, Opening};
 use crate::HAPP;
 
 const POLL: Duration = Duration::from_millis(500);
@@ -25,6 +27,10 @@ pub async fn account_state(app: AppHandle, window: WebviewWindow) -> Result<bool
     let Some(info) = find(&runtime).await? else {
         return Ok(false);
     };
+    // One the phone cut off before it was switched on: finish that first (ADR 0187).
+    if opening::half_made(&app)?.is_some() {
+        Box::pin(settle(&runtime)).await?;
+    }
     // After an update that changed the network: move what is still on the old one (ADR 0131).
     tauri::async_runtime::spawn(crate::migrating::move_records(runtime.clone()));
     Box::pin(refresh(&runtime, &info)).await;
@@ -60,6 +66,9 @@ pub async fn open_account(
     let words = seed_bytes(seed)?;
     let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
     let person = account::key_of(&words).map_err(text)?;
+    if Box::pin(already_here(&app, &runtime, &person)).await? {
+        return Box::pin(finish(&app, &window, person)).await;
+    }
     let device = new_key(&runtime).await?;
     let letterbox = account::letterbox_seed(&words, account::FIRST_TURN);
     import(&runtime, letterbox).await?;
@@ -77,11 +86,58 @@ pub async fn open(
     proof: MembraneProof,
 ) -> Result<Opened, String> {
     let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
-    if find(&runtime).await?.is_some() {
-        return Err("This device already has an account. Sign out first.".into());
+    if !Box::pin(already_here(app, &runtime, &person)).await? {
+        opening::begin(app, &person)?;
+        let _opening = Opening::start();
+        install(&runtime, device, proof).await?;
     }
+    Box::pin(finish(app, window, person)).await
+}
+
+/// Whether this device already has `person`'s account, begun or in use. Another person's that was
+/// begun and never shown goes (ADR 0187); one in use refuses.
+async fn already_here(
+    app: &AppHandle,
+    runtime: &Runtime,
+    person: &AgentPubKey,
+) -> Result<bool, String> {
+    let Some(info) = find(runtime).await? else {
+        return Ok(false);
+    };
+    match opening::judge(opening::half_made(app)?.as_deref(), person) {
+        Found::CarryOn => Ok(true),
+        Found::Replace => {
+            log::info!("an account that was begun and never shown makes room");
+            runtime
+                .uninstall_app(info.installed_app_id)
+                .await
+                .map_err(text)?;
+            Ok(false)
+        }
+        Found::InUse => match tokio::time::timeout(WHOSE, whose(app)).await {
+            Ok(Ok(here)) if here == *person => Ok(true),
+            _ => Err(TAKEN.into()),
+        },
+    }
+}
+
+/// How long the device may take to say whose account it has.
+const WHOSE: Duration = Duration::from_secs(10);
+
+async fn whose(app: &AppHandle) -> anyhow::Result<AgentPubKey> {
+    let (own, directory) = Box::pin(crate::ask::person(app)).await?;
+    own.call(&directory, "identity", "my_agent", ()).await
+}
+
+/// Bring the installed account up and bind `window` to it: the last part of opening one, and all
+/// of carrying on with one.
+async fn finish(
+    app: &AppHandle,
+    window: &WebviewWindow,
+    person: AgentPubKey,
+) -> Result<Opened, String> {
     let _opening = Opening::start();
-    install(&runtime, device, proof).await?;
+    let runtime = app.holochain().map_err(text)?.try_runtime().map_err(text)?;
     Box::pin(settle(&runtime)).await?;
     // A new cell can start with the coordinators the conductor stored for its DNA (ADR 0063).
     if let Some(info) = find(&runtime).await? {
@@ -92,31 +148,14 @@ pub async fn open(
     Ok(Opened { agent })
 }
 
+/// Another account is open here. The UI looks for this text (`holo/account.ts`).
+const TAKEN: &str = "This device already has an account. Sign out first.";
+
 /// A key of this device's own, made here and kept in its keystore.
 pub async fn new_key(runtime: &Runtime) -> Result<AgentPubKey, String> {
     let mut own = [0_u8; 32];
     rand::RngCore::fill_bytes(&mut rand::thread_rng(), &mut own);
     import(runtime, own).await
-}
-
-/// Set while an account is being created or restored (ADR 0128): nothing else may write to its
-/// chain then, or a log-in could fork it (`nodes::start_light` waits).
-pub static OPENING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-
-/// Holds `OPENING` for the length of `open_account`, however it ends.
-struct Opening;
-
-impl Opening {
-    fn start() -> Self {
-        OPENING.store(true, std::sync::atomic::Ordering::SeqCst);
-        Self
-    }
-}
-
-impl Drop for Opening {
-    fn drop(&mut self) {
-        OPENING.store(false, std::sync::atomic::Ordering::SeqCst);
-    }
 }
 
 /// Import the seed into the keystore, or reuse it: lair never deletes an entry, so logging in
@@ -142,7 +181,7 @@ pub async fn find(runtime: &Runtime) -> Result<Option<AppInfo>, String> {
     if let Some(app) = apps.iter().find(|app| app.installed_app_id == id) {
         return Ok(Some(app.clone()));
     }
-    Box::pin(crate::migrating::carry_over(runtime, &apps))
+    Box::pin(crate::migrating::carry_over(runtime))
         .await
         .map_err(text)
 }
@@ -152,28 +191,39 @@ async fn install(
     device: AgentPubKey,
     proof: MembraneProof,
 ) -> Result<(), String> {
-    let settings = ROLES
-        .iter()
-        .map(|role| {
-            let settings = RoleSettings::Provisioned {
-                membrane_proof: Some(proof.clone()),
-                modifiers: None,
-                init_properties: None,
-            };
-            ((*role).to_string(), settings)
-        })
-        .collect();
-    let payload = InstallAppPayload {
-        source: AppBundleSource::Bytes(HAPP.to_vec().into()),
-        agent_key: Some(device),
-        installed_app_id: Some(app_id().await.map_err(text)?),
-        network_seed: None,
-        roles_settings: Some(settings),
-        ignore_genesis_failure: false,
-        restore_from_dht: false,
-    };
+    let payload = installing(app_id().await.map_err(text)?, device, Some(proof));
     Box::pin(runtime.install_app(payload)).await.map_err(text)?;
     Ok(())
+}
+
+/// The bundled hApp as app `id` for `device`; every role joins with `proof` when there is one.
+pub fn installing(
+    id: String,
+    device: AgentPubKey,
+    proof: Option<MembraneProof>,
+) -> InstallAppPayload {
+    let settings = |proof: MembraneProof| {
+        ROLES
+            .iter()
+            .map(|role| {
+                let settings = RoleSettings::Provisioned {
+                    membrane_proof: Some(proof.clone()),
+                    modifiers: None,
+                    init_properties: None,
+                };
+                ((*role).to_string(), settings)
+            })
+            .collect()
+    };
+    InstallAppPayload {
+        source: AppBundleSource::Bytes(HAPP.to_vec().into()),
+        agent_key: Some(device),
+        installed_app_id: Some(id),
+        network_seed: None,
+        roles_settings: proof.map(settings),
+        ignore_genesis_failure: false,
+        restore_from_dht: false,
+    }
 }
 
 /// The hApp's roles (`happ/happ.yaml`).

@@ -152,6 +152,7 @@
   function keys(e: KeyboardEvent): void {
     if (e.key !== 'Escape') return;
     if (e.defaultPrevented) return;
+    e.preventDefault();
     if (openMenu) openMenu = null;
     else close();
   }

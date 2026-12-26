@@ -23,9 +23,11 @@ use hdk::prelude::*;
 use migrate_proof::{Before, Lookup, Origin};
 use pass_proof::Cut;
 
+mod ahead;
 mod links;
 mod own;
-pub use links::{get_links, get_links_except, get_links_many};
+pub use ahead::look_ahead;
+pub use links::{get_links, get_links_except, get_links_many, get_links_where};
 pub use own::{cuts_of, devices_known, devices_of, letterboxes_of, HealthLink};
 
 thread_local! {

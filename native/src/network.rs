@@ -16,12 +16,36 @@ pub fn config(server: &Server) -> NetworkConfig {
     NetworkConfig {
         bootstrap_url: url2::Url2::parse(&server.bootstrap),
         relay_url: url2::Url2::parse(&server.relay),
-        // Full arc while the network is small: every desktop node holds the whole directory, so
+        // Everything while the network is small: every computer holds the whole directory, so
         // losing the seed node loses nothing (ADR 0036). Revisit once there are many full nodes.
-        target_arc_factor: 1,
+        // A phone keeps what is its owner's, their private chats and events in full, and what
+        // they opened (ADR 0182).
+        target_arc_factor: u32::from(cfg!(desktop)),
         advanced: Some(advanced),
         ..NetworkConfig::default()
     }
+}
+
+/// How long the app may take to say goodbye as it closes.
+const GOODBYE: std::time::Duration = std::time::Duration::from_secs(3);
+
+/// Leave the network as the app closes, so others stop asking this device at once instead of for
+/// up to 20 minutes (ADR 0182). A phone that is swiped away or loses power never gets here.
+pub fn leave(app: &tauri::AppHandle) {
+    use tauri_plugin_hc::HolochainExt;
+    let Ok(runtime) = app
+        .holochain()
+        .and_then(tauri_plugin_hc::HolochainPlugin::try_runtime)
+    else {
+        return;
+    };
+    tauri::async_runtime::block_on(async move {
+        match tokio::time::timeout(GOODBYE, runtime.stop()).await {
+            Ok(Ok(())) => log::info!("left the network"),
+            Ok(Err(e)) => log::warn!("leaving the network: {e}"),
+            Err(_) => log::warn!("leaving the network took too long"),
+        }
+    });
 }
 
 /// With `SP_NET_LOG` set, log this node's transport every 30 s (its relay URLs and peer

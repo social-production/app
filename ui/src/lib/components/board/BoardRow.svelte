@@ -2,7 +2,7 @@
   import { t } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import { boardBar, boardChip, boardLine, type BoardMember } from '#lib/domain/board.ts';
-  import { displayName, type Person } from '#lib/domain/people.ts';
+  import { displayName, NAME_COMING, type Person } from '#lib/domain/people.ts';
 
   import { resolve } from '$app/paths';
 
@@ -22,7 +22,7 @@
 
   let { member: m, person, quorum, you, onVote }: Props = $props();
 
-  const name = $derived(person ? displayName(person) : t('Unnamed'));
+  const name = $derived(person ? displayName(person) : NAME_COMING);
   const chip = $derived(boardChip(m));
   const bar = $derived(boardBar(m, quorum));
   const vote = (value: 1 | -1) => onVote(m, m.myVote === value ? 0 : value);

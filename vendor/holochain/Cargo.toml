@@ -465,6 +465,10 @@ features = ["derive"]
 [build-dependencies.serde_json]
 version = "1.0.51"
 
+# Social Production patch (ADR 0193): zomes compiled ahead run behind everything else.
+[target.'cfg(any(target_os = "linux", target_os = "android"))'.dependencies.libc]
+version = "0.2"
+
 [target."cfg(unix)".dependencies.sd-notify]
 version = "0.4"
 

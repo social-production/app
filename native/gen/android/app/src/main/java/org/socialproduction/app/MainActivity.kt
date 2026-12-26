@@ -29,6 +29,7 @@ class MainActivity : TauriActivity() {
     webView.addJavascriptInterface(PushBridge(this), "SpPush")
     webView.addJavascriptInterface(UpdateBridge(this), "SpUpdate")
     webView.addJavascriptInterface(edges, "SpTheme")
+    webView.addJavascriptInterface(BackButton(this, webView), "SpBack")
   }
 
   /** A tapped notification's link, for the web app to open. */

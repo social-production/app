@@ -3,7 +3,7 @@
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import type { FollowRow } from '#lib/domain/follows.ts';
   import type { Person } from '#lib/domain/people.ts';
-  import { displayName } from '#lib/domain/people.ts';
+  import { displayName, NAME_COMING } from '#lib/domain/people.ts';
 
   import { resolve } from '$app/paths';
 
@@ -29,7 +29,7 @@
         {@const person = people[request.agent]}
         <div class="person-row">
           <a class="person-link" href={resolve('/profile/[agent]', { agent: request.agent })}>
-            <strong>{person ? displayName(person) : t('Unnamed')}</strong>
+            <strong>{person ? displayName(person) : NAME_COMING}</strong>
             {#if person?.profile?.bio}<span>{person.profile.bio}</span>{/if}
           </a>
           <AnswerPair

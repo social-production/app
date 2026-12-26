@@ -41,6 +41,11 @@
     positions.every((p, i) => answers[i]?.trim().toLowerCase() === words[p]),
   );
 
+  /** Below the agreement, off a phone's screen: a failed sign-up looked as if nothing happened. */
+  function intoView(note: HTMLElement): void {
+    note.scrollIntoView({ block: 'center' });
+  }
+
   async function finish(): Promise<void> {
     rememberAgreement();
     step = 'working';
@@ -133,7 +138,7 @@
       <input type="checkbox" bind:checked={agreed} />
       <span>{t('I agree to the community agreement')}</span>
     </label>
-    {#if error}<p class="status-note">{error}</p>{/if}
+    {#if error}<p class="status-note" role="alert" {@attach intoView}>{error}</p>{/if}
     <StepButtons
       submit
       next={t('Create account')}

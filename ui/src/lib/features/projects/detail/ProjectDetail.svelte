@@ -116,9 +116,7 @@
 
   $effect(() => {
     const media = window.matchMedia('(max-width: 1080px)');
-    const apply = (): void => {
-      compact = media.matches;
-    };
+    const apply = (): void => void (compact = media.matches);
     apply();
     media.addEventListener('change', apply);
     return () => media.removeEventListener('change', apply);
@@ -237,7 +235,9 @@
             <LinksTab {detail} highlight={linkRequest} />
           </TabPanel>
         {/if}
-        {#if tab === 'history'}
+        {#if tab === 'history' && !detail.whole}
+          <LoadingLine />
+        {:else if tab === 'history'}
           <div class="tab-panel">
             <ProjectHistory
               {detail}

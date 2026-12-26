@@ -30,6 +30,16 @@ export interface Person {
   standing: Standing;
 }
 
+/** Someone in a list whose profile and standing couldn't be read (yet). */
+export const unread = (agent: string): Person => ({
+  agent,
+  profile: null,
+  standing: { level: 'New', founder: false, vouchers: [], deactivated: false },
+});
+
+/** What stands for a name that is on its way: "Unnamed" is only for people without one. */
+export const NAME_COMING = '…';
+
 // Limits mirror sp_core::limits (validation enforces them; the UI just helps).
 export const BIO_MAX = 1000;
 export const HOME_AREA_MAX = 100;
@@ -54,9 +64,11 @@ export function taggedName(person: Pick<Person, 'agent' | 'profile'>): string {
   return `${displayName(person)} · ${keyTag(person.agent)}`;
 }
 
-/** "Unnamed, Priya and 2 more": the first two first names of `names`, then how many more
+/** "Marisol, Priya and 2 more": the first two first names of `names`, then how many more
  * there are out of `total` (a detail page's people row). */
 export function namesLine(names: string[], total = names.length): string {
+  // One placeholder for both, not "…, … and 3 more".
+  if (names.slice(0, 2).includes(NAME_COMING)) return NAME_COMING;
   const first = names.slice(0, 2).map((n) => n.trim().split(/\s+/)[0] || t('Unnamed'));
   const more = total - first.length;
   if (more <= 0)

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { plural, t } from '#lib/i18n/index.ts';
   import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import type { Activity } from '#lib/domain/activities.ts';
@@ -38,7 +39,7 @@
   let openComments = $state<Record<string, boolean>>({});
 
   const badgeTone = { complete: 'open', mixed: 'need', uncompleted: 'locked' } as const;
-  const nameOf = (agent: string): string => p.names[agent] ?? t('Unnamed');
+  const nameOf = (agent: string): string => p.names[agent] ?? NAME_COMING;
   const none = async (): Promise<{ agent: string; name: string }[]> => [];
 
   function summary(a: Activity): string {
