@@ -17,8 +17,9 @@ export const part7: Record<string, Entry> = {
     'सदस्य इसे योजना की कसौटियों और प्रोजेक्ट के मूल्यों पर परखते हैं। आपका प्रस्ताव आपकी हाँ माना जाता है।',
   Answer: 'जवाब',
   'Tap an answer to change it.': 'जवाब बदलने के लिए उस पर टैप करें।',
-  'Does this plan meet the need? Your vote is final.':
-    'क्या यह योजना ज़रूरत पूरी करती है? आपका वोट अंतिम है।',
+  'You can change your vote until it’s decided.': 'फ़ैसला होने तक आप अपना वोट बदल सकते हैं।',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    'क्या यह योजना ज़रूरत पूरी करती है? फ़ैसला होने तक आप अपना वोट बदल सकते हैं।',
   'Your review': 'आपका आकलन',
   'Question {n} of {total}': 'सवाल {n}, कुल {total}',
   'Review and vote': 'जाँचें और वोट दें',

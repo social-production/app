@@ -26,7 +26,7 @@
     /** The link or request id an action is running for. */
     pendingId: string | null;
     onSever: (link: ProjectLink) => void;
-    onVote: (requestId: string, side: LinkSide, choice: VoteChoice) => void;
+    onVote: (side: LinkSide, choice: VoteChoice) => void;
     /** A sever request a link asks to show (web's `?linkRequest=…`). */
     highlight?: string | null;
   }
@@ -106,11 +106,8 @@
             <LinkVoteCard
               request={sever}
               proposer={names[sever.proposedBy] ?? '…'}
-              yesLabel={t('Remove link')}
-              noLabel={t('Keep link')}
-              danger
               pending={pendingId === sever.id}
-              onVote={(side, choice) => onVote(sever.id, side, choice)}
+              {onVote}
             />
           {:else if row.voted && allowSever}
             {@const link = row.voted}

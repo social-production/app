@@ -52,7 +52,7 @@ export function outsideTexts(root) {
     for (const f of fs.readdirSync(base, { recursive: true }).sort()) {
       if (
         !f.endsWith('.rs') ||
-        /(^|\/)(tests?|target|build|bin|dev_accounts|config|archivist)(\/|\.rs)|_tests\.rs$/.test(f)
+        /(^|\/)(tests?|\w+_tests|target|build|bin|dev_accounts|config|archivist)(\/|\.rs)|_tests\.rs$/.test(f)
       )
         continue;
       const file = `${dir}/${f}`;

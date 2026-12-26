@@ -7,9 +7,9 @@
   import VoteTally from '#lib/components/governance/VoteTally.svelte';
   import { relativeTime } from '#lib/domain/time.ts';
   import {
-    canVote,
     externalUrl,
     stageFilled,
+    voteOpen,
     type SoftwarePullRequest,
   } from '#lib/domain/software.ts';
 
@@ -106,8 +106,13 @@
   </div>
   {#snippet footer()}
     {#if mode === 'vote-pr'}
-      {#if canVote(pr) || mine}
-        <VoteChoiceBar docked {mine} onChoose={(c) => c !== 'Neutral' && onVote(c)} />
+      {#if voteOpen(pr) || mine}
+        <VoteChoiceBar
+          docked
+          {mine}
+          closed={!voteOpen(pr)}
+          onChoose={(c) => c !== 'Neutral' && onVote(c)}
+        />
       {/if}
     {:else}
       <div class="sheet-actions">

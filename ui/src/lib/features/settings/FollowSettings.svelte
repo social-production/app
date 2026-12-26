@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
   import type { FollowRow } from '#lib/domain/follows.ts';
   import { explain } from '#lib/services/errors.ts';
@@ -64,24 +65,14 @@
       {#each requests as request (request.agent)}
         <div class="follow-request-row">
           <div><strong>@{names[request.agent] ?? NAME_COMING}</strong></div>
-          <div class="follow-request-actions">
-            <button
-              class="button-primary"
-              disabled={pending === request.agent}
-              type="button"
-              onclick={() => run(request.agent, () => decideFollow(request.agent, true))}
-            >
-              {t('Accept')}
-            </button>
-            <button
-              class="button-ghost"
-              disabled={pending === request.agent}
-              type="button"
-              onclick={() => run(request.agent, () => decideFollow(request.agent, false))}
-            >
-              {t('Decline')}
-            </button>
-          </div>
+          <AnswerPair
+            kind="person"
+            no={t('Decline')}
+            yes={t('Accept')}
+            disabled={pending === request.agent}
+            label={names[request.agent] ?? NAME_COMING}
+            onAnswer={(yes) => void run(request.agent, () => decideFollow(request.agent, yes))}
+          />
         </div>
       {/each}
     </div>

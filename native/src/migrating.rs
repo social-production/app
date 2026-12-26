@@ -7,7 +7,8 @@
 
 use anyhow::anyhow;
 use archive::{
-    carry_cell, everyone, joined_with, members_only, migrate_cell, names_old_records, CellReport,
+    can_move, carry_cell, invite_again, joined_with, left_behind, members_only, migrate_cell,
+    rejoins_with, CellReport, Moving, Unmoved,
 };
 use holochain::conductor::api::{AppInfo, AppRequest, AppResponse, CellInfo};
 use holochain::prelude::*;
@@ -20,7 +21,10 @@ use crate::archivist::{provisioned, OnDevice};
 const PREFIX: &str = "social-production-d-";
 /// Apps from before each device had a key of its own (ADR 0175): test data, which stays behind.
 const LEGACY: &str = "social-production";
-const KEEP_OLD_MICROS: i64 = 30 * 24 * 60 * 60 * 1_000_000;
+const DAY_MICROS: i64 = 24 * 60 * 60 * 1_000_000;
+pub const KEEP_OLD_MICROS: i64 = 30 * DAY_MICROS;
+/// Times one start goes over what waits: a project's listing waits for the project.
+const ROUNDS: usize = 3;
 
 /// The person's app id for the bundled hApp.
 pub async fn app_id() -> anyhow::Result<String> {
@@ -108,7 +112,7 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
             continue;
         }
         let mut report = CellReport::default();
-        for round in 0..3 {
+        for round in 0..ROUNDS {
             if round > 0 {
                 // A project's listing waits for the project, which moves in another network.
                 tokio::time::sleep(std::time::Duration::from_secs(15)).await;
@@ -118,108 +122,96 @@ async fn move_all(runtime: &Runtime) -> anyhow::Result<()> {
             let Some(new) = apps.into_iter().find(|a| a.installed_app_id == id) else {
                 return Ok(());
             };
-            report = Box::pin(move_app(runtime, old, new, members_only, &[])).await?;
+            let last = round + 1 == ROUNDS;
+            report = Box::pin(move_app(runtime, old, new, Whose::Own { last })).await?;
             if report.waiting == 0 {
                 break;
             }
         }
         log::info!("migrated {}: {report:?}", old.installed_app_id);
-        if report.waiting == 0 && report.refused == 0 {
+        if report.finished() {
             runtime.disable_app(old.installed_app_id.clone()).await?;
         }
     }
     Ok(())
 }
 
-/// The archivist's networks (everything public this desktop keeps) carried across for everyone
-/// (ADR 0146), from its previous version's app, which stays 30 days for it. Spawned when the
-/// archivist opens; cheap once everyone has moved.
-pub async fn carry_public(runtime: Runtime, current: AppInfo) {
-    let result: anyhow::Result<()> = Box::pin(async {
-        let now = Timestamp::now().as_micros();
-        for old in runtime.list_apps().await? {
-            let id = &old.installed_app_id;
-            if !id.starts_with("archivist-") || id == &current.installed_app_id {
-                continue;
-            }
-            // From before ADR 0175: test data, which stays behind.
-            if !id.starts_with(crate::archivist::PREFIX) {
-                runtime.uninstall_app(id.clone()).await?;
-                continue;
-            }
-            if now - current.installed_at.as_micros() >= KEEP_OLD_MICROS {
-                runtime.uninstall_app(id.clone()).await?;
-                continue;
-            }
-            let from = on_device(&runtime, &old);
-            // The archivist wrote nothing itself, so it starts from everyone in the directory.
-            let people = match provisioned(&old, "directory") {
-                Ok(directory) => everyone(&from, &directory).await,
-                Err(_) => Vec::new(),
-            };
-            let carry = move_app(&runtime, &old, current.clone(), |_, _| true, &people);
-            let report = Box::pin(carry).await?;
-            log::info!("public records carried from {id}: {report:?}");
-        }
-        Ok(())
-    })
-    .await;
-    if let Err(e) = result {
-        log::warn!("carrying public records: {e:#}");
-    }
+/// Whose records an app moves.
+pub enum Whose {
+    /// The person's, and everyone's in the networks only their members hold (ADR 0146). `last`:
+    /// this start doesn't try again.
+    Own { last: bool },
+    /// Everyone's: the archivist, which wrote nothing itself, starts from these people.
+    Everyone(Vec<AgentPubKey>),
 }
 
-/// Each cell of `old` into its counterpart in `new`, creating the same clones. Others' records
-/// are carried too in the networks `carries` picks (role, network seed).
-async fn move_app(
+/// Each cell of `old` into its counterpart in `new`, creating the same clones, chats and private
+/// projects first (a public project's booking names a message in one).
+pub async fn move_app(
     runtime: &Runtime,
     old: &AppInfo,
     mut new: AppInfo,
-    carries: fn(&str, &str) -> bool,
-    start: &[AgentPubKey],
+    whose: Whose,
 ) -> anyhow::Result<CellReport> {
     let (from, to) = (on_device(runtime, old), on_device(runtime, &new));
+    let days = (Timestamp::now().as_micros() - new.installed_at.as_micros()) / DAY_MICROS;
+    let (start, last) = match &whose {
+        Whose::Own { last } => (&[][..], *last),
+        Whose::Everyone(people) => (people.as_slice(), true),
+    };
     let mut sum = CellReport::default();
-    for (role, cells) in &old.cell_info {
-        for cell in cells {
-            let (a, b, seed) = match cell {
-                CellInfo::Provisioned(c) => (
-                    c.cell_id.clone(),
-                    provisioned(&new, role)?,
-                    c.dna_modifiers.network_seed.clone(),
-                ),
-                CellInfo::Cloned(c) => {
-                    match Box::pin(same_clone(&from, &mut new, role, c)).await {
-                        Ok(b) => (c.cell_id.clone(), b, c.dna_modifiers.network_seed.clone()),
-                        // One chat that can't move yet doesn't hold up the rest.
-                        Err(e) => {
-                            log::warn!("{}: {e:#}", old.installed_app_id);
-                            sum.waiting += 1;
-                            continue;
-                        }
+    let directory = provisioned(old, "directory")?;
+    if !can_move(&from, &directory).await? {
+        return Ok(sum);
+    }
+    let mut moving = Moving {
+        leave: left_behind(&from, &directory, &provisioned(old, "project")?).await?,
+        ..Moving::default()
+    };
+    let mut cells: Vec<(&String, &CellInfo)> = Vec::new();
+    for (role, of_role) in &old.cell_info {
+        cells.extend(of_role.iter().map(|cell| (role, cell)));
+    }
+    cells.sort_by_key(|(_, cell)| !matches!(cell, CellInfo::Cloned(_)));
+    for (role, cell) in cells {
+        let (a, b, seed) = match cell {
+            CellInfo::Provisioned(c) => (
+                c.cell_id.clone(),
+                provisioned(&new, role)?,
+                c.dna_modifiers.network_seed.clone(),
+            ),
+            CellInfo::Cloned(c) => {
+                match Box::pin(same_clone(&from, &mut new, role, c)).await {
+                    Ok(b) => (c.cell_id.clone(), b, c.dna_modifiers.network_seed.clone()),
+                    // One chat that can't move yet doesn't hold up the rest.
+                    Err(e) => {
+                        log::warn!("{}: {e:#}", old.installed_app_id);
+                        sum.waiting += 1;
+                        continue;
                     }
                 }
-                CellInfo::Stem(_) => continue,
-            };
-            let r = Box::pin(migrate_cell(&from, &a, &to, &b)).await?;
-            // Then everyone else's records here (ADR 0146); what they moved themselves is
-            // skipped, and none of it holds up finishing one's own.
-            if carries(role, &seed) {
-                if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b, start)).await {
-                    log::warn!("carrying others' records: {e}");
-                }
             }
-            sum.moved += r.moved;
-            sum.already += r.already;
-            sum.waiting += r.waiting;
-            sum.dropped += r.dropped;
-            sum.refused += r.refused;
+            CellInfo::Stem(_) => continue,
+        };
+        moving.unmoved = Unmoved::now(role, days, last);
+        moving.private = members_only(role, &seed);
+        sum.add(&Box::pin(migrate_cell(&from, &a, &to, &b, &mut moving)).await?);
+        // Then everyone else's records here (ADR 0146); what they moved themselves is
+        // skipped, and none of it holds up finishing one's own.
+        if moving.private || matches!(whose, Whose::Everyone(_)) {
+            if let Err(e) = Box::pin(carry_cell(&from, &a, &to, &b, start, &mut moving)).await {
+                log::warn!("carrying others' records: {e}");
+            }
+        }
+        if role == "conversation" && matches!(cell, CellInfo::Cloned(_)) {
+            let inbox = provisioned(&new, role)?;
+            Box::pin(invite_again(&to, &inbox, &b, &moving)).await?;
         }
     }
     Ok(sum)
 }
 
-fn on_device(runtime: &Runtime, app: &AppInfo) -> OnDevice {
+pub fn on_device(runtime: &Runtime, app: &AppInfo) -> OnDevice {
     OnDevice {
         runtime: runtime.clone(),
         app_id: app.installed_app_id.clone(),
@@ -247,12 +239,7 @@ async fn same_clone(
     if let Some(id) = new.cell_info.get(role).into_iter().flatten().find_map(same) {
         return Ok(id);
     }
-    let proof = joined_with(from, &old.cell_id).await?;
-    if proof.as_ref().is_some_and(names_old_records) {
-        return Err(anyhow!(
-            "this chat's invitation only counts in the old network"
-        ));
-    }
+    let proof = rejoins_with(from, role, &old.cell_id).await?;
     // The conductor stored the clone's properties as msgpack of the YAML value.
     let properties = YamlProperties::try_from(old.dna_modifiers.properties.clone())
         .map_err(|e| anyhow!("clone properties: {e:?}"))?;

@@ -1,12 +1,14 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import { NAME_COMING } from '#lib/domain/people.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import { roleButton, roleLine, type Activity } from '#lib/domain/activities.ts';
 
   import SafetyJoinSheet from './SafetyJoinSheet.svelte';
 
   /** An opened activity's roles (Feed Headers and Activity Phase §3): one row each with who is
-   * in, a Join or Leave pill (or Full), and Suggest to put someone forward. */
+   * in, a Join or Leave pill (or Full), and Suggest to put someone forward. Whoever is asked to do
+   * one answers Decline or Accept (ADR 0190). */
   interface Props {
     activity: Activity;
     names: Record<string, string>;
@@ -73,17 +75,24 @@
       {@const label = roleButton(role, mine)}
       {@const suggestable =
         !p.past && !role.suggestion && p.canSuggest && p.activity.rolesOpen && !mine}
+      {@const asked = !p.past && role.suggestion?.person === p.me && !mine}
+      {@const canAccept = asked && !p.readOnly && p.activity.rolesOpen && label === 'Join'}
       <div class="role-bar">
         <div class="role-copy">
           <strong>{role.label}</strong>
           <span>{roleLine(role, nameOf)}</span>
           {#if !p.past && role.suggestion}
             <span class="suggested-chip">{t('Suggested')} · {nameOf(role.suggestion.person)}</span>
-            {#if role.suggestion.person === p.me}
+            {#if asked}
               {@const id = role.suggestion.id}
-              <button class="text-button" type="button" onclick={() => p.onDecline(id)}>
-                {t('Decline')}
-              </button>
+              <!-- Accept is Join, so it asks about the safety steps too. -->
+              <AnswerPair
+                kind="person"
+                no={t('Decline')}
+                yes={canAccept ? t('Accept') : null}
+                label={role.label}
+                onAnswer={(yes) => (yes ? join(role.index) : p.onDecline(id))}
+              />
             {/if}
           {/if}
           {#if suggestable && suggesting === role.index}
@@ -108,7 +117,7 @@
           <span class="roles-locked-copy">{t('Locked')}</span>
         {:else if label === 'Full'}
           <span class="role-full">{t('Full')}</span>
-        {:else if !p.readOnly}
+        {:else if !p.readOnly && !canAccept}
           {#if suggestable}
             <button
               class="role-suggest"

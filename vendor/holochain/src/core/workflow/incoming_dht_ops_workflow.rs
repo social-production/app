@@ -129,11 +129,11 @@ pub async fn incoming_dht_ops_workflow(
             // TODO we are returning here without blocking this author?
             return Err(e);
         }
-        // Social Production patch: only ops in their author's form are taken in. One that isn't is
-        // left out by itself, and the rest of the batch arrives.
+        // Social Production patch (ADR 0194): somebody else's doing, never the author's. Only this
+        // op is left out, so that the rest arrives, and the genuine one can still come.
         if let DhtOp::ChainOp(chain_op) = &op.op.content {
             if !is_as_its_author_sends(chain_op) {
-                tracing::warn!(op_hash = ?op.op.hash, "Leaving out an op that is not in its author's form");
+                tracing::warn!(op_hash = ?op.op.hash, "Leaving out an op its author never sent");
                 continue;
             }
         }

@@ -41,7 +41,8 @@ export const part27: Record<string, Entry> = {
   'This vote has closed.': 'Ce vote est clos.',
   "Threads and posts don't take proposals.":
     'Les discussions et les publications n’acceptent pas de propositions.',
-  "You've already voted on this.": 'Vous avez déjà voté.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'Vous avez changé ce vote autant de fois que possible. Votre dernier vote compte.',
   'At most {MAX_SPACES} spaces at a time.': 'Au plus {MAX_SPACES} espaces à la fois.',
   'Only organizers can invite people to a private event.':
     'Seule l’organisation peut inviter des personnes à un événement privé.',

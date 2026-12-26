@@ -17,7 +17,9 @@ export const part7: Record<string, Entry> = {
     '成员会按计划标准和项目价值评分。你的提议算作你的赞成票。',
   Answer: '回答',
   'Tap an answer to change it.': '点按回答可以更改。',
-  'Does this plan meet the need? Your vote is final.': '这个计划能满足需要吗？投票后不能更改。',
+  'You can change your vote until it’s decided.': '在作出决定之前，你都可以更改投票。',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    '这个计划能满足需要吗？在作出决定之前，你都可以更改投票。',
   'Your review': '你的评审',
   'Question {n} of {total}': '第 {n} 题，共 {total} 题',
   'Review and vote': '评审并投票',

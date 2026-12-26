@@ -14,7 +14,7 @@
     requests: LinkRequest[];
     names: Record<string, string>;
     pendingId: string | null;
-    onVote: (requestId: string, side: LinkSide, choice: VoteChoice) => void;
+    onVote: (side: LinkSide, choice: VoteChoice) => void;
     /** A request a link asks to show (web's `?linkRequest=…`): scrolled to. */
     highlight?: string | null;
   }
@@ -43,7 +43,7 @@
           cardClass="link-card expanded"
           domId={`link-request-${request.id}`}
           pending={pendingId === request.id}
-          onVote={(side, choice) => onVote(request.id, side, choice)}
+          {onVote}
         />
       {/each}
     </div>

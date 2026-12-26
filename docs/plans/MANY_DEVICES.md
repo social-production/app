@@ -27,7 +27,7 @@ and tested, merge it, let the network start fresh and refill it with demo data**
 - `zomes/pass/proof` (`pass_proof`) has the pass, its check and the citations; `zomes/pass/acting`
   has `me()`, `pass()` and `tag()` for coordinators. `health_integrity` checks the pass on joining,
   since every DNA includes it.
-- Votes are final and the first one counts, so two devices voting at once keep the earlier vote.
+- Of two devices voting at once the later vote counts, and either can change it until the decision is made (ADR 0191).
 - Passes sign raw bytes (`pass_proof::signed_bytes`), so an app can sign without a conductor.
 - **Careful:** three chain limits (steady activity, vouches, the hourly activity link) skipped
   their check when a record's author wasn't the writing key, meaning "carried over" (ADR 0146). A pass
@@ -59,14 +59,12 @@ No difference beyond the noise. Not measured yet: sign-up time and seed memory w
   ready for this device; `joining` gives one for a chat of your own).
 - Done: adding by code, removing with the words, a new letterbox after a removal
   (`device_adding`), the website's and the apps' own keys, the screens, all languages.
-- Left: limits per person in readers (coordinator-only), passes through a later reset that keeps data,
-  how many accounts fit in the server's memory, the apps tried on real devices, and dropping the
-  unused `DeviceLink` code at the next reset.
+- Left: limits per person in readers (coordinator-only), how many accounts fit in the server's memory,
+  and the apps tried on real devices.
 
 ## Before the first reset that keeps people's data
-Checked in the code on 24 Dec. **Accounts come across; what people wrote does not yet.** Records with a
-pass wait on the old network until the rules below change, so a reset today would lose nothing for 30
-days and then lose it all. Don't reset with real data before the list under "Still to do" is done.
+**Accounts come across, and from the reset with ADR 0188 on so does what people wrote.** That reset itself
+starts clean, as records from before it don't hold what the rules need.
 
 Done (`services/gateway/src/node/migrating.rs`, `native/src/migrating.rs`, `services/archive`):
 - **Sleeping accounts.** An old app is done when `gateway.sqlite` says so (`moved_apps`), not when it is
@@ -95,28 +93,17 @@ fails earlier, for the whole account (`CellAlreadyExists`). The ways out:
   (`vendor/holochain`). No hash changes, but it edits the conductor's own state; only worth it if a reset
   of one DNA alone is ever needed.
 
-### Still to do, in the reset's own integrity code
-None of this can be done earlier: each changes every DNA's hash.
-1. **A moved record has to stay its person's.** `migrate_proof::origin_by` gives a moved record the
-   *key* that signed the original, which is now a device. Moved as it is, a post would be by a stranger,
-   and a profile, vote or membership would be refused. `MigratedFrom` needs the start of the old chain
-   (its signed `AgentValidationPkg`) in a new optional field, and `origin_by` takes the person from it
-   after checking its signature **and `pass_proof::check`**: nobody on the new network checked that pass
-   when it joined, and without the check anyone could write one naming somebody else.
-   Then `import_own` swaps the cited pass: for your own records to your new pass, for carried ones it
-   stays as it was. Until then the cited pass is a hash nobody has moved, so these records wait, which is
-   what keeps them from moving as somebody else's. Scenario `migrate_devices`
-   (`a_moved_record_is_still_its_persons`) is ready and ignored; take the `ignore` off.
-2. **Private chats.** An invitation names the inviting device's pass, or a manager's grant, by its hash in
-   the old chat. In the new one members would wait for those records for ever and take nothing from whoever
-   joined. So these chats wait (`archive::names_old_records`); only chats you started yourself are made
-   again. `Admission` needs room for the pass itself and the signed old grant, which the driver reads from
-   the old chat; `validate_joining` checks those instead of fetching.
-3. **Removed devices** (coordinator only, but it matters once 1 is in): a carrier has to leave out what a
-   removed device wrote after its removal (`chain_of` can read with `migrate_origin::records`), and a
-   `Removal` whose last action doesn't move (a proof, a grant) has to name the one before it, or the
-   removal waits and the device counts again.
-4. Then rehearse it on a kept data folder with the real apps.
+### The rules for it (ADR 0188, 24 Dec)
+All in `claude/reset-integrity`, which ships in one reset with moderator powers: moved records stay their
+person's, private chats and events can be joined again, and removed devices stay removed.
+`services/gateway/src/node/moving_tests` moves a neighbourhood with every kind of record twice on a real
+node and compares what each person sees. ADR 0188 lists what doesn't come along, and what the next reset has
+to keep to.
+
+Still open:
+- The desktop and phone apps updated for real across a reset.
+- A list of where each chain ended, signed at the reset, so nobody can add to the past. It can go in the next
+  reset's own rules.
 
 ## Steps
 1. **Go/no-go test.** A pass as the membrane proof, one rule that reads the person from it, two
@@ -136,7 +123,7 @@ None of this can be done earlier: each changes every DNA's hash.
 
 ## Scenarios that must pass
 - Phone and desktop write at the same moment, both offline, then meet: nothing is rejected.
-- The two vote differently at the same moment: one vote, the earlier (votes are final).
+- The two vote differently at the same moment: one vote, the later (ADR 0191).
 - A project made on the phone is managed from the desktop; a post from one is deleted from the other.
 - A new device sees every project and private chat, with read marks.
 - Two devices can't get twice the vouches.

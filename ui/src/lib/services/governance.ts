@@ -134,7 +134,7 @@ export async function propose(projectId: string, kind: ProposalKind): Promise<vo
   await governance<ActionHash>(projectId, 'propose', sent);
 }
 
-/** Votes are final (ADR 0033). */
+/** Vote, or change your vote until the decision is made (ADR 0191). */
 export async function castVote(
   projectId: string,
   proposal: string,

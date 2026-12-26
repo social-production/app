@@ -9,6 +9,7 @@ mod ask;
 #[cfg(desktop)]
 mod background;
 mod compiling;
+mod carrying;
 mod coordinators;
 mod devices;
 mod downloads;

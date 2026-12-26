@@ -1,7 +1,6 @@
-/* Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should
-   both be on the dock". A sheet's footer is now the detail dock (ADR 0099): the × is the dock's
-   round floating button on the left and the actions sit in one floating capsule in the middle.
-   A capsule too wide to stay centred beside the × moves right. Loaded after sheets.css; the
+/* A sheet's buttons float at its bottom: a round × and its actions as separate pills with a gap,
+   as every yes and no (ADR 0190; owner, 24 Dec 2026: "anything with the joined capsule needs to
+   be replaced"). A footer with a line of text keeps the × on the left. Loaded after sheets.css; the
    doubled classes outweigh the ported sheets.css (sheets are portaled outside `.shell`). */
 .overlay-root.overlay-root .overlay-footer,
 .overlay-root.overlay-root .overlay-footer.inline-close,
@@ -33,7 +32,7 @@
   padding: 0 22px;
 }
 
-/* Everything after the × goes in the capsule; a footer without a .sheet-actions wrapper
+/* Everything after the × goes in the middle; a footer without a .sheet-actions wrapper
    puts its own buttons in the middle column too. */
 .overlay-root.overlay-root .overlay-footer > :not(.sheet-close) {
   grid-column: 2;
@@ -41,15 +40,27 @@
 
 .overlay-root.overlay-root .overlay-footer .sheet-actions {
   display: flex;
-  gap: 4px;
-  min-width: min(240px, 100%);
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
   min-height: 48px;
-  padding: 5px;
-  border: 1px solid var(--float-border);
-  border-radius: 24px;
-  background: var(--float-background);
-  -webkit-backdrop-filter: var(--float-blur);
-  backdrop-filter: var(--float-blur);
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions > :is(button, a) {
+  min-height: 48px;
+  padding-block: 4px;
+  margin: 0;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 999px;
+  background: var(--panel);
   box-shadow: var(--float-shadow);
 }
 
@@ -59,16 +70,21 @@
   display: none;
 }
 
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-submit,
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-cancel {
-  flex: 1 1 auto;
-  min-height: 44px;
-  padding: 0 22px;
-  white-space: nowrap;
+.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions > .sheet-submit {
+  border-color: var(--brand);
+  background: var(--brand);
 }
 
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-cancel {
-  background: transparent;
+.overlay-root.overlay-root .overlay-footer.overlay-footer .sheet-actions > .sheet-submit.danger {
+  border-color: var(--danger);
+  background: var(--danger);
+}
+
+.overlay-root.overlay-root .overlay-footer .sheet-actions > :is(.sheet-submit, .sheet-cancel) {
+  flex: 0 1 auto;
+  padding-inline: min(22px, 4.4vw);
+  white-space: normal;
+  line-height: 1.2;
 }
 
 /* A line of text in a footer ("Full members can volunteer.") is not part of the dock: it sits
@@ -110,63 +126,33 @@
   text-align: center;
 }
 
-/* One capsule, not two floating pieces (owner, 2026-11-17: separate dock buttons "look a bit
-   crap"; "same for a lot of filters like map"): a sheet whose footer is the × and its actions
-   docks them together, the round × inside the capsule beside the actions. The create flow
-   keeps its own dock, and a footer with a line of text keeps the layout above. */
+/* The × and the actions side by side in the middle. The create flow has its × at the top. */
 .overlay-root.overlay-root:not(.create-main)
   .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p)) {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 10px;
   width: fit-content;
+  max-width: calc(100% - 24px);
   margin: 0 auto calc(12px + var(--shell-safe-bottom, 0px));
-  padding: 5px;
-  border: 1px solid var(--float-border);
-  border-radius: 999px;
-  background: var(--float-background);
-  -webkit-backdrop-filter: var(--float-blur);
-  backdrop-filter: var(--float-blur);
-  box-shadow: var(--float-shadow);
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .overlay-root.overlay-root:not(.create-main)
   .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p))
   .sheet-close {
   flex: none;
-  width: 44px;
-  min-width: 44px;
-  height: 44px;
-  min-height: 0;
   align-self: center;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: var(--panel-hover);
-  box-shadow: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.overlay-root.overlay-root:not(.create-main)
-  .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p))
-  .sheet-actions {
-  min-width: 0;
+  width: 48px;
+  min-width: 48px;
+  height: 48px;
   min-height: 0;
   padding: 0;
-  border: none;
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  box-shadow: none;
-}
-
-.overlay-root.overlay-root:not(.create-main)
-  .overlay-footer:not(.close-only):has(> .sheet-actions :is(button, a)):not(:has(> p))
-  .sheet-actions
-  > .sheet-submit {
-  min-height: 44px;
-  padding: 0 26px;
+  border: 1.5px solid var(--panel-border);
+  border-radius: 50%;
+  background: var(--panel);
 }
 
 /* A sheet rooted in `.shell` (for the shell's styles) must not take the shell's page colour:

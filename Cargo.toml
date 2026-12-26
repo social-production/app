@@ -153,5 +153,7 @@ kitsune2_transport_iroh = { path = "vendor/kitsune2_transport_iroh" }
 holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
 sysinfo = { path = "vendor/sysinfo" }
 netdev = { path = "vendor/netdev" }
+holochain_data = { path = "vendor/holochain_data" }
+holochain_state = { path = "vendor/holochain_state" }
 libc = { path = "vendor/libc" }
 tauri-plugin-hc = { path = "vendor/tauri-plugin-hc" }

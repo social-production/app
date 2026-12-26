@@ -3,12 +3,12 @@
 
 use std::path::Path;
 
-use archive::{carry_cell, everyone, CellReport};
+use archive::{can_move, carry_cell, everyone, left_behind, CellReport, Moving, Unmoved};
 use holochain::conductor::api::{AdminRequest, AdminResponse, AppInfo, CellInfo};
 use holochain_types::app::AppStatus;
 
 use super::archivist::{provisioned, AsArchivist};
-use super::migrating::add;
+use super::migrating::days_since;
 use super::Node;
 
 impl Node {
@@ -24,10 +24,17 @@ impl Node {
                 node: self,
                 agent: old.agent_pub_key.clone(),
             };
-            let people = match provisioned(&old, "directory") {
-                Ok(directory) => everyone(&calls, &directory).await,
-                Err(_) => Vec::new(),
+            let directory = provisioned(&old, "directory")?;
+            if !can_move(&calls, &directory).await? {
+                continue;
+            }
+            let people = everyone(&calls, &directory).await;
+            let commons = provisioned(&old, "project")?;
+            let mut moving = Moving {
+                leave: left_behind(&calls, &directory, &commons).await?,
+                ..Moving::default()
             };
+            let days = days_since(current.installed_at);
             for (role, cells) in &old.cell_info {
                 for cell in cells {
                     let (from, to) = match cell {
@@ -38,8 +45,10 @@ impl Node {
                         }
                         CellInfo::Stem(_) => continue,
                     };
-                    match Box::pin(carry_cell(&calls, &from, &calls, &to, &people)).await {
-                        Ok(theirs) => add(&mut total, &theirs),
+                    moving.unmoved = Unmoved::now(role, days, true);
+                    let carry = carry_cell(&calls, &from, &calls, &to, &people, &mut moving);
+                    match Box::pin(carry).await {
+                        Ok(theirs) => total.add(&theirs),
                         Err(e) => tracing::warn!(error = %e, "carrying public records"),
                     }
                 }

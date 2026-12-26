@@ -23,11 +23,15 @@ pub struct Report {
 
 /// A known reason and some text, about something that exists and isn't the reporter's own
 /// (web's "You can't report yourself").
-pub fn validate_report(r: &Report, author: &AgentPubKey) -> ExternResult<ValidateCallbackResult> {
+pub fn validate_report(
+    r: &Report,
+    origin: &migrate_proof::Origin,
+) -> ExternResult<ValidateCallbackResult> {
     if let Err(reason) = check_report(&r.reason, &r.description) {
         return invalid(&reason);
     }
-    if migrate_proof::author_of(&r.target)? == *author {
+    // A moved one was checked where it was written. What a moderator removed for it stayed there.
+    if !origin.moved && migrate_proof::author_of(&r.target)? == origin.author {
         return invalid("you can't report yourself");
     }
     Ok(ValidateCallbackResult::Valid)

@@ -23,7 +23,7 @@
     charter: Charter;
     stage: string;
     phaseLabel: (id: string) => string;
-    onVote: (proposal: Proposal, choice: VoteChoice) => Promise<void>;
+    onVote: (proposal: Proposal, choice: VoteChoice) => void;
     /** A proposal a link asks to open (web's `?open=vote&voteTarget=…`). */
     reveal?: string | null;
     /** The revealed sheet closed: the link is dropped, so it doesn't reopen. */
@@ -45,21 +45,19 @@
   }: Props = $props();
 
   let open = $state(false);
-  let index = $state(0);
-  let voted = $state<string[]>([]);
+  // By id, not by place: the list sorts itself again as votes are cast or undone (ADR 0190).
+  let shownId = $state<string | null>(null);
 
-  const current = $derived(proposals[index] ?? proposals[0]);
-  const remaining = $derived(proposals.filter((p) => !voted.includes(p.id) && !p.myVote).length);
+  const current = $derived(proposals.find((p) => p.id === shownId) ?? proposals[0]);
+  const remaining = $derived(proposals.filter((p) => !p.myVote).length);
 
   let revealed = $state<string | null>(null);
 
   // web's VoteDockControl reveal: open the sheet on the linked proposal once it has loaded.
   $effect(() => {
     if (!reveal || revealed === reveal) return;
-    const at = proposals.findIndex((p) => p.id === reveal);
-    if (at < 0) return;
-    voted = [];
-    index = at;
+    if (!proposals.some((p) => p.id === reveal)) return;
+    shownId = reveal;
     open = true;
     revealed = reveal;
   });
@@ -70,18 +68,20 @@
   }
 
   function openVotes(): void {
-    voted = [];
-    const firstUnvoted = proposals.findIndex((p) => !p.myVote);
-    index = Math.max(firstUnvoted, 0);
+    shownId = proposals.find((p) => !p.myVote)?.id ?? null;
     open = true;
   }
 
+  function showNext(): void {
+    const at = proposals.findIndex((p) => p.id === current?.id);
+    shownId = proposals[(at + 1) % proposals.length]?.id ?? null;
+  }
+
   function cast(p: Proposal, choice: VoteChoice): void {
-    voted = [...voted, p.id];
-    const next = proposals.findIndex((q) => !q.myVote && !voted.includes(q.id));
-    if (next >= 0) index = next;
+    const next = proposals.find((q) => !q.myVote && q.id !== p.id);
+    if (next) shownId = next.id;
     else close();
-    void onVote(p, choice);
+    onVote(p, choice);
   }
 </script>
 
@@ -154,11 +154,7 @@
       <VoteChoiceBar docked mine={current.myVote} onChoose={(c) => cast(current, c)}>
         {#snippet lead()}
           {#if proposals.length > 1}
-            <button
-              class="vote-next"
-              type="button"
-              onclick={() => (index = (index + 1) % proposals.length)}
-            >
+            <button class="vote-next" type="button" onclick={showNext}>
               <span>{t('Next')}</span>
               <span class="vote-progress">{remaining}</span>
             </button>
