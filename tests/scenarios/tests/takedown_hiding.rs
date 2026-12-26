@@ -23,8 +23,12 @@ async fn enough_reports_hide_a_public_item_until_the_votes_change() {
     let report = sent.report_id();
     settled(&net, &item, "under_review").await;
 
-    // The author's own answer counts for nothing. A second person's hides it for everyone.
-    net.vote_report(3, &report, true).await;
+    // The author can't answer, either way. A second person's yes hides it for everyone.
+    for yes in [true, false] {
+        let refused = net.try_vote_report(3, &report, yes).await;
+        let why = refused.expect_err("the author's own answer");
+        assert!(why.contains("your own"), "{why}");
+    }
     settled(&net, &item, "under_review").await;
     net.vote_report(4, &report, true).await;
     settled(&net, &item, "hidden").await;

@@ -169,11 +169,21 @@ impl Net {
 
     /// Yes or no on a report; what it adds up to then.
     pub async fn vote_report(&self, i: usize, report: &ActionHash, yes: bool) -> ModerationView {
+        let voted = self.try_vote_report(i, report, yes).await;
+        voted.expect("a vote")
+    }
+
+    pub async fn try_vote_report(
+        &self,
+        i: usize,
+        report: &ActionHash,
+        yes: bool,
+    ) -> Result<ModerationView, String> {
         let input = ReportVoteInput {
             report: report.clone(),
             yes,
         };
-        self.call(i, "discussion", "vote_report", input).await
+        self.try_call(i, "discussion", "vote_report", input).await
     }
 
     pub async fn remove(&self, i: usize, report: &ActionHash) -> Result<ModerationView, String> {
