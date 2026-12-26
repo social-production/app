@@ -13,19 +13,31 @@ const MOST: usize = 65_536;
 const NOBODY: &str = "ws://listed.invalid:80/listed";
 
 #[derive(Debug, Default)]
-pub(crate) struct Listed(HashSet<u64>);
+pub(crate) struct Listed {
+    lists: HashSet<u64>,
+    /// Private networks this node was in when it started.
+    from_before: HashSet<DnaHash>,
+}
 
 impl Listed {
     /// Whether it is new.
     pub(crate) fn insert(&mut self, key: u64) -> bool {
-        if self.0.len() >= MOST {
-            self.0.clear();
+        if self.lists.len() >= MOST {
+            self.lists.clear();
         }
-        self.0.insert(key)
+        self.lists.insert(key)
+    }
+
+    pub(crate) fn all_of(&mut self, dna_hash: DnaHash) {
+        self.from_before.insert(dna_hash);
+    }
+
+    pub(crate) fn has_all_of(&self, dna_hash: &DnaHash) -> bool {
+        self.from_before.contains(dna_hash)
     }
 
     pub(crate) fn contains(&self, key: u64) -> bool {
-        self.0.contains(&key)
+        self.lists.contains(&key)
     }
 }
 
@@ -48,7 +60,10 @@ pub(crate) async fn keep(store: &DynPeerMetaStore, key: u64) {
     };
     let yes = bytes::Bytes::from_static(b"1");
     if let Err(err) = store.put(nobody, name, yes, None).await {
-        tracing::debug!(?err, "not remembered: this list is waited for again after a start");
+        tracing::debug!(
+            ?err,
+            "not remembered: this list is waited for again after a start"
+        );
     }
 }
 
@@ -91,6 +106,8 @@ mod tests {
         assert!(!listed.contains(key(&chat, &list(2, None))));
         assert!(!listed.contains(key(&chat, &list(1, Some(1)))));
         assert!(!listed.contains(key(&other, &list(1, None))));
+        listed.all_of(other.clone());
+        assert!(listed.has_all_of(&other) && !listed.has_all_of(&chat));
     }
 
     #[test]

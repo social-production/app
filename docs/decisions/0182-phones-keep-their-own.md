@@ -41,6 +41,11 @@ alone, it broke two things, which `tests/scenarios/tests/light_phones.rs` showed
   One nobody answered yet waits as before (`listed.rs`, remembered on the disk beside the links, or
   someone who restarts the app just as the other leaves would wait again). Without that, 6 of 75 answers in a new chat
   failed with "You're not in this chat anymore": the list of members had never arrived.
+  In a chat this device was in when the app started, what it holds will do for every list
+  (`was_here_before`). The one who starts a chat may have lists nobody ever answered: opening it while
+  the other's phone was swiped away took 19 s and then failed, and takes 1.6 s now
+  (`a_chat_opens_while_the_others_phone_is_gone`). The price: someone who joins, closes the app before
+  anything arrived and opens it with nobody there is told they aren't in the chat, until it arrives.
 - **Validation asks the others for what isn't here or isn't checked yet** (`must_get_valid_record`).
   Upstream a node that keeps everything looks only at its own copy.
 - **A message from somebody unknown is a reason to ask who is new** (`strangers.rs`). Kitsune drops what a

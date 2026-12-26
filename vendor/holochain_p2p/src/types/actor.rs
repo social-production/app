@@ -228,6 +228,10 @@ pub trait HcP2p: 'static + Send + Sync + std::fmt::Debug + Any {
         config_override: Option<CellConfigOverrides>,
     ) -> BoxFut<'_, HolochainP2pResult<()>>;
 
+    /// Social Production patch (ADR 0182): this node was in the private network `dna_hash` before it
+    /// started, so what it holds there will do when no other member answers.
+    fn was_here_before(&self, dna_hash: DnaHash);
+
     /// Social Production patch (ADR 0182): keep everything of a network, or only what is this
     /// node's own and what it asked for, whatever `target_arc_factor` says. Also while it is open.
     fn keep_everything(

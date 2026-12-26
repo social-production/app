@@ -954,11 +954,15 @@ impl HolochainP2pActor {
     }
 
     /// Social Production patch (ADR 0182): whether a member answered this list before, now or
-    /// before this node last started: what they said is on the disk too.
+    /// before this node last started: what they said is on the disk too. So is what this node wrote
+    /// itself in a chat it was in when it started, which nobody else may have answered yet.
     async fn is_listed(&self, space: &DynSpace, dna_hash: &DnaHash, list: &WireLinkKey) -> bool {
         let key = crate::listed::key(dna_hash, list);
-        if self.listed.lock().expect("poisoned").contains(key) {
-            return true;
+        {
+            let listed = self.listed.lock().expect("poisoned");
+            if listed.has_all_of(dna_hash) || listed.contains(key) {
+                return true;
+            }
         }
         let kept = crate::listed::kept(space.peer_meta_store(), key).await;
         if kept {
@@ -2094,6 +2098,10 @@ impl actor::HcP2p for HolochainP2pActor {
         })
     }
 
+    fn was_here_before(&self, dna_hash: DnaHash) {
+        self.listed.lock().expect("poisoned").all_of(dna_hash);
+    }
+
     fn keep_everything(&self, dna_hash: DnaHash, keep: bool) -> BoxFut<'_, HolochainP2pResult<()>> {
         Box::pin(async move {
             let space_id = dna_hash.to_k2_space();
@@ -2891,7 +2899,13 @@ impl actor::HcP2p for HolochainP2pActor {
                 .ok_or(HolochainP2pError::K2SpaceNotFound(space_id))?;
             let loc = author.get_loc();
             let agents = self
-                .get_peers_for_location_weighted("must_get_agent_activity", &dna_hash, &space, loc, &options)
+                .get_peers_for_location_weighted(
+                    "must_get_agent_activity",
+                    &dna_hash,
+                    &space,
+                    loc,
+                    &options,
+                )
                 .await?;
 
             let start = std::time::Instant::now();
