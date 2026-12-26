@@ -352,6 +352,19 @@ pub fn check_entry_visibility(op: &ChainOp) -> SysValidationResult<()> {
     }
 }
 
+/// Social Production patch: whether `op` has the form in which its action's author sends it out.
+pub fn is_as_its_author_sends(op: &ChainOp) -> bool {
+    let action = op.signed_action().data();
+    author_sends(action, op.op_type()) && check_entry_visibility(op).is_ok()
+}
+
+/// Social Production patch: whether the author of `action` sends out an op of `op_type` for it.
+pub fn author_sends(action: &Action, op_type: ChainOpType) -> bool {
+    let private = action.entry_visibility() == Some(&EntryVisibility::Private);
+    holochain_types::op::action_to_op_types(action).contains(&op_type)
+        && !(private && op_type == ChainOpType::CreateEntry)
+}
+
 /// Check the actions entry hash matches the hash of the entry
 pub fn check_entry_hash(hash: &EntryHash, entry: &Entry) -> SysValidationResult<()> {
     if *hash == EntryHash::with_data_sync(entry) {

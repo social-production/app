@@ -14,6 +14,7 @@ import { isSoftwareProject } from '#lib/domain/software.ts';
 import type { Importance, ProjectValue } from '#lib/domain/values.ts';
 import { explain } from '#lib/services/errors.ts';
 import { castVote, challengeCount, closeProposal, propose } from '#lib/services/governance.ts';
+import { namesAsTheyCome, soFar, whoTheyAre } from '#lib/services/names.ts';
 import { getPerson, myAgent } from '#lib/services/people.ts';
 import { ratePlan as rate, submitPlan as submit } from '#lib/services/plans.ts';
 import { joinProject, setSignal } from '#lib/services/projects.ts';
@@ -21,7 +22,7 @@ import { addValue, rateValue } from '#lib/services/values.ts';
 import { pageFirst } from '#lib/services/priority.ts';
 import { requireViewer } from '#lib/stores/authNotice.svelte.ts';
 
-import { readDetail } from './detailReads.ts';
+import { readDetail, whoIsOn } from './detailReads.ts';
 import { overHeld, withSignal, type HeldSignal } from './heldSignal.ts';
 import { tellDecisions } from './outcomeNotices.ts';
 import { keepPageCopy, showPageCopy } from './pageCopy.ts';
@@ -60,7 +61,7 @@ export class DetailState {
     const p = this.project;
     // Organizer-controlled events take changes from organizers only (ADR 0061).
     const organized = p?.governance === 'organizer_controlled';
-    return !!p?.amMember && (!organized || p.amOrganizer);
+    return this.whole && !!p?.amMember && (!organized || p.amOrganizer);
   }
 
   /** Join at once; leaving always waits for the confirm dialog (owner, 2026-11-18: one tap
@@ -120,7 +121,17 @@ export class DetailState {
   /** Back in the app: read it again quietly; a failure leaves the page as it is. */
   check = (): void => void this.fetch().catch(() => undefined);
 
-  private read = () => readDetail(this.id, (fund) => (this.fund = fund));
+  private read = () => readDetail(this.id, this.showFirst, (fund) => (this.fund = fund));
+
+  /** A page this device never read before: its project shows while the rest is on its way. */
+  private showFirst = (project: Project): void => {
+    if (this.project) return;
+    this.project = project;
+    void this.loadNames([project.creator, ...project.members]);
+  };
+
+  /** The votes and plans are here too, not only the project itself. */
+  readonly whole = $derived(!!this.plans);
 
   private async fetch(): Promise<void> {
     let [project, proposals, plans, values] = await pageFirst(this.id, () => this.read());
@@ -146,34 +157,24 @@ export class DetailState {
     this.error = undefined;
     tellDecisions(this, settled, settled.length > 0);
     if (isSoftwareProject(project.charter)) void this.software.load();
-    const members = (this.members = await Promise.all(project.members.map(getPerson)));
-    const keys = [
-      project.creator,
-      ...proposals.map((p) => p.author),
-      ...plans.plans.map((p) => p.author),
-      ...values.map((v) => v.author),
-      ...project.updates.map((u) => u.author),
-    ];
-    await this.loadNames([...members.map((m) => m.agent), ...keys], members);
+    const named = this.loadNames(whoIsOn(project, proposals, plans, values));
+    // Everyone is listed and the page is kept at once; one name can take a few seconds.
+    this.members = soFar(project.members, this.members);
+    keepPageCopy(this);
+    this.members = await whoTheyAre(project.members, this.members);
+    await named;
     keepPageCopy(this);
   }
 
   private async loadViewer(): Promise<void> {
-    try {
-      this.viewerVotes = (await getPerson(await myAgent())).standing.level !== 'Paused';
-    } catch {
-      // Unknown standing shows no note.
-    }
+    // Unknown standing shows no note.
+    const me = await myAgent()
+      .then(getPerson)
+      .catch(() => null);
+    if (me) this.viewerVotes = me.standing.level !== 'Paused';
   }
 
-  private async loadNames(agents: string[], known: Person[]): Promise<void> {
-    const names: Record<string, string> = { ...this.names };
-    for (const p of known) names[p.agent] = p.profile?.name ?? t('Unnamed');
-    const missing = agents.filter((a, i) => agents.indexOf(a) === i && !(a in names));
-    for (const p of await Promise.all(missing.map(getPerson)))
-      names[p.agent] = p.profile?.name ?? t('Unnamed');
-    this.names = names;
-  }
+  private loadNames = (who: string[]) => namesAsTheyCome(who, (a, name) => (this.names[a] = name));
 
   async toggleJoin(): Promise<void> {
     if (!this.project || !requireViewer('Sign in to join this project.')) return;

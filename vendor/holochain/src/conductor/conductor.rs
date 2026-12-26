@@ -1807,6 +1807,29 @@ mod restore_impls {
         }
     }
 
+    /// Social Production patch (ADR 0193): the wait of a zome's first use, taken beforehand.
+    impl Conductor {
+        /// Compile `code` in the background and keep the result for its first call, unless this
+        /// device did before. Whether it had to.
+        pub async fn compile_ahead(&self, code: DnaWasm) -> ConductorResult<bool> {
+            let wasm = DnaWasmHashed::from_content(code.clone()).await;
+            let hash = wasm.hash.clone();
+            let store = &self.spaces.wasm_store;
+            self.wasmer_module_cache.quiet().await;
+            if store.as_read().contains_compiled(&hash).await? {
+                return Ok(false);
+            }
+            // The compiled code is stored beside its source.
+            if !store.as_read().contains(&hash).await? {
+                store.put(wasm).await?;
+            }
+            self.wasmer_module_cache
+                .compile_behind(&hash, code)
+                .await
+                .map_err(ConductorError::other)
+        }
+    }
+
     /// Social Production patch (ADR 0092): what a device asks before it deletes its copy of an
     /// account.
     impl Conductor {

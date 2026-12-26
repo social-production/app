@@ -1672,3 +1672,57 @@ async fn simultaneous_disconnect_and_resend_never_fails_a_send() {
         );
     }
 }
+
+/// Social Production patch (ADR 0193): an app that has just started asks for many things before
+/// its relay address is known.
+#[tokio::test(flavor = "multi_thread")]
+async fn messages_sent_right_after_the_start_arrive() {
+    let harness = IrohTransportTestHarness::new().await;
+    let got = Arc::new(AtomicUsize::new(0));
+    let counted = got.clone();
+    let seed = Arc::new(MockTxHandler {
+        recv_space_notify: Arc::new(move |_, _, _| {
+            counted.fetch_add(1, Ordering::SeqCst);
+            Ok(())
+        }),
+        ..Default::default()
+    });
+    let seed_ep = harness.build_transport(seed.clone()).await;
+    seed_ep.register_space_handler(TEST_SPACE_ID, seed.clone());
+    let unset = dummy_url();
+    retry_fn_until_timeout(
+        || async { *seed.current_url.lock().unwrap() != unset },
+        Some(5000),
+        Some(50),
+    )
+    .await
+    .unwrap();
+    let seed_url = seed.current_url.lock().unwrap().clone();
+
+    let app = Arc::new(MockTxHandler::default());
+    let app_ep = harness.build_transport(app.clone()).await;
+    app_ep.register_space_handler(TEST_SPACE_ID, app.clone());
+    let sending: Vec<_> = (0..50)
+        .map(|_| {
+            let (ep, url) = (app_ep.clone(), seed_url.clone());
+            tokio::spawn(async move {
+                ep.send_space_notify(url, TEST_SPACE_ID, Bytes::from_static(b"q"))
+                    .await
+            })
+        })
+        .collect();
+    let mut failed = Vec::new();
+    for one in sending {
+        if let Err(e) = one.await.unwrap() {
+            failed.push(e.to_string());
+        }
+    }
+    assert!(failed.is_empty(), "{} failed: {}", failed.len(), failed[0]);
+    retry_fn_until_timeout(
+        || async { got.load(Ordering::SeqCst) == 50 },
+        Some(5000),
+        Some(50),
+    )
+    .await
+    .unwrap();
+}

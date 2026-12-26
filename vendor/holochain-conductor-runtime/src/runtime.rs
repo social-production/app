@@ -405,6 +405,15 @@ impl Runtime {
         Ok(self.conductor.restorable_chain_head(cell_id).await?)
     }
 
+    /// Social Production patch (vendor/README.md): compile a zome before its first call. Whether
+    /// this device hadn't yet.
+    pub async fn compile_ahead(
+        &self,
+        code: holochain::prelude::DnaWasm,
+    ) -> RuntimeResult<bool> {
+        Ok(self.conductor.compile_ahead(code).await?)
+    }
+
     /// Dump the conductor's networking stats.
     ///
     /// Returns the typed [`HolochainTransportStats`] (not a stringified dump) so callers

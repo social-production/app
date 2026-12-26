@@ -11,6 +11,7 @@
     setPrivacy,
   } from '#lib/services/follows.ts';
   import { PRIVACY_SWITCHES, type PrivacySwitch } from '#lib/domain/privacy.ts';
+  import { NAME_COMING } from '#lib/domain/people.ts';
   import { namesOf } from '#lib/services/people.ts';
 
   /** web's "Follow requests" and "Privacy" settings. The directory is public to its network,
@@ -62,7 +63,7 @@
     <div class="card stack">
       {#each requests as request (request.agent)}
         <div class="follow-request-row">
-          <div><strong>@{names[request.agent] ?? t('Unnamed')}</strong></div>
+          <div><strong>@{names[request.agent] ?? NAME_COMING}</strong></div>
           <div class="follow-request-actions">
             <button
               class="button-primary"

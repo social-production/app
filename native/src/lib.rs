@@ -8,6 +8,7 @@ mod archivist;
 mod ask;
 #[cfg(desktop)]
 mod background;
+mod compiling;
 mod coordinators;
 mod devices;
 mod downloads;
@@ -114,6 +115,7 @@ fn start(app: &AppHandle) -> Result<(), Box<dyn std::error::Error>> {
     let handle = app.clone();
     app.listen(EVENT_READY, move |_| {
         network::log_stats(handle.clone());
+        compiling::start(handle.clone());
         if index {
             feed::start(handle.clone());
         } else {

@@ -12,6 +12,7 @@ publish = false
 account = { workspace = true }
 anyhow = "1"
 archive = { workspace = true }
+futures = "0.3"
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
 identity_integrity = { workspace = true }
 kitsune2_api = "=0.5.2"
