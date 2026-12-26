@@ -22,7 +22,8 @@ export function appOptions(): AppOption[] {
       id: 'windows',
       name: t('Windows'),
       note: t('Windows 10 or later.'),
-      href: `${RELEASE}/social-production-windows.exe`,
+      // The installer: a Start menu entry, an uninstaller and updates. The bare .exe has none.
+      href: `${RELEASE}/social-production-windows-setup.exe`,
     },
     {
       id: 'macos',
