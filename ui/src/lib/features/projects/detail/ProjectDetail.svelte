@@ -5,7 +5,7 @@
   import DetailTopTabs from '#lib/components/DetailTopTabs.svelte';
   import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
   import UpdateSheet from '#lib/components/overlay/UpdateSheet.svelte';
-  import { removedLabel } from '#lib/domain/moderation.ts';
+  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
   import { slugOf } from '#lib/domain/scopes.ts';
   import { tellRemoved } from './outcomeNotices.ts';
   import { isEvent, isPrivateSeed, type DetailTabId, type Project } from '#lib/domain/projects.ts';
@@ -23,6 +23,7 @@
   import ContextPanel from './ContextPanel.svelte';
   import { detailLink } from './detailLinks.ts';
   import { DetailState } from './detailState.svelte.ts';
+  import { eventChat } from './eventChat.ts';
   import LinksTab from './LinksTab.svelte';
   import MembersPage from '../members/MembersPage.svelte';
   import { ModerationLoader } from './moderationState.svelte.ts';
@@ -42,13 +43,6 @@
    * are project clones (ADR 0057), so web's EventDetailPage is this page with its event copy.
    */
   let { id }: { id: string } = $props();
-
-  // web's EventChatTab wording.
-  const EVENT_CHAT = {
-    title: t('Event chat'),
-    placeholder: t('Message members...'),
-    empty: t('No event chat yet.'),
-  };
 
   // The route re-creates this page per id ({#key}), so reading `id` once is intended.
   // svelte-ignore state_referenced_locally
@@ -171,13 +165,14 @@
 
 <div class="project-detail">
   <section class="page" class:page-chat={chatFull}>
-    {#if detail.error && !detail.project}
-      <section class="hero-card"><p class="tab-loading">{detail.error}</p></section>
-    {:else if moderation.value.state === 'removed'}
-      <!-- web answers "not found" once a report removes it; the app says why. -->
+    {#if moderation.value.state === 'removed'}
+      <!-- web answers "not found" once a report removes it; the app says why. It comes first:
+           once the seed erases what a moderator removed, the page's own reads fail. -->
       <section class="hero-card">
-        <p class="tab-loading">{t(removedLabel(moderation.value.report?.reason))}</p>
+        <RemovedNote moderation={moderation.value} />
       </section>
+    {:else if detail.error && !detail.project}
+      <section class="hero-card"><p class="tab-loading">{detail.error}</p></section>
     {:else if !detail.project?.charter}
       <LoadingLine /><SkeletonDetail />
     {:else}
@@ -227,7 +222,7 @@
               active={tab === 'chat'}
               highlighted={commentLink}
               onWrote={clearCommentLink}
-              copy={event ? EVENT_CHAT : undefined}
+              copy={event ? eventChat() : undefined}
             />
           </TabPanel>
         {/if}

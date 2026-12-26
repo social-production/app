@@ -6,7 +6,11 @@ import { lookup } from './lookup.ts';
  * group chat's (the conversation DNA, ADR 0075). */
 export interface ChatReportCalls {
   read: (messages: string[]) => Promise<Record<string, Moderation>>;
-  report: (message: string, reason: ReportReason, description: string) => Promise<Moderation>;
+  report: (
+    message: string,
+    reason: ReportReason,
+    description: string,
+  ) => Promise<Moderation & { told?: string[] }>;
   vote: (report: string, yes: boolean) => Promise<Moderation>;
 }
 
@@ -43,9 +47,10 @@ export class ChatModeration {
     }
   }
 
-  report = async (message: string, reason: ReportReason, description: string): Promise<void> => {
+  report = async (message: string, reason: ReportReason, description: string): Promise<number> => {
     const next = await this.calls.report(message, reason, description);
     this.byId = { ...this.byId, [message]: next };
+    return next.told?.length ?? 0;
   };
 
   vote = async (message: string, report: string, yes: boolean): Promise<void> => {

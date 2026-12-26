@@ -10,7 +10,7 @@ use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 use sp_attachment::check_body;
 
-use crate::{anchor, files, guest, own, reads, scope};
+use crate::{anchor, files, guest, own, reads, scope, takedown};
 
 const PREFIX: &[u8] = b"edit";
 
@@ -138,6 +138,9 @@ pub fn newest(
 /// One message's photos as readers see them now (a feed's comment row, ADR 0151): its
 /// author's newest edit's, else its own.
 pub fn photos(message: ActionHash) -> ExternResult<Vec<Attachment>> {
+    if takedown::any_gone(&[message.clone(), anchor()?])? {
+        return Ok(Vec::new());
+    }
     let Some(record) = reads::record(&message)? else {
         return Ok(Vec::new());
     };

@@ -20,6 +20,7 @@ mod fill;
 mod forged;
 mod private;
 mod questions;
+mod removed;
 mod see;
 mod stranger;
 mod talk;

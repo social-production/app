@@ -18,6 +18,7 @@ pub mod net;
 pub mod phones;
 pub mod plans;
 pub mod steps;
+pub mod takedowns;
 pub mod votes;
 pub mod waiting;
 use holochain::sweettest::{

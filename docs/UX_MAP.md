@@ -267,6 +267,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/search` | `ui/src/routes/search/+page.svelte` | `search/SearchPage` |
 | `/settings` | `ui/src/routes/settings/+page.svelte` | `account/AccountGate`, `settings/SettingsPage` |
 | `/threads/[id]` | `ui/src/routes/threads/[id]/+page.svelte` | `account/AccountGate`, `projects/discussions/DiscussionPage` |
+| `/urgent` | `ui/src/routes/urgent/+page.svelte` | `account/AccountGate`, `urgent/UrgentPage` |
 
 ### Components
 
@@ -335,11 +336,14 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/components/board/`
 
+- `BoardActivity.svelte`: The Moderators sheet's Activity tab (Moderator powers drawings §4, ADR 0184):
 - `BoardConfirmSheet.svelte`: One question before volunteering, withdrawing or stepping down (Platform and Moderators mockups §3), with this week's real numbers, so nobody joins o…
 - `BoardHowSheet.svelte`: How moderators work (Platform and Moderators mockups §3):
 - `BoardRow.svelte`: One person on the Moderators sheet (mockup approved 2026-11-19):
+- `BoardTabs.svelte`: The Moderators sheet's People | Activity row (ADR 0184).
 - `NetworkVoteSheet.svelte`: What a network vote is (Platform and Moderators mockups §1, §4; ADR 0095):
 - `PlatformBoardPanel.svelte`: The Moderators sheet (Platform and Moderators mockups §2, ADR 0095):
+- `TakedownSheet.svelte`: One removal's decision (ADR 0184): who, why, when, and whether moderators are putting it back. Moderators vote on that here; more than half of them p…
 
 #### `ui/src/lib/components/calendar/`
 
@@ -520,6 +524,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/moderation/`
 
 - `CardReport.svelte`: web's ReportControl on a feed card: the index's state, the card's author and link.
+- `RemovedNote.svelte`: What stands in for something that was removed.
 - `ReportComposer.svelte`: Reporting (Chats, Search and Reports mockups §4):
 - `ReportControl.svelte`: web's ReportControl (ADR 0071): the ⋮ menu on a card or a detail header, and the report composer. Cards pass the index's state; the open report itsel…
 - `ReportMenu.svelte`: web's ReportMenu: the ⋮ trigger (with "Under review" / "Hidden" beside it while a report is open) and its dialog: Copy link and Report, or the open r…
@@ -906,6 +911,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):
 - `ShareHost.svelte`: The share sheet cards and comments open (Owner Notes Mockups §6).
 
+#### `ui/src/lib/features/urgent/`
+
+- `UrgentPage.svelte`: A moderator's urgent screen (Moderator powers drawings §2, ADR 0184):
+
 ### Stylesheets
 
 #### `ui/src/lib/components/styles/`
@@ -1086,6 +1095,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
 - `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
+- `takedowns.css`: Moderators removing child abuse material (Moderator powers drawings, 24 Dec 2026, ADR 0184):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
 - `things.css`: Commons items, loans and funds as rows and cards (drawing "Links and commons, tidied", owner 23 Dec 2026), in place of the number tables.

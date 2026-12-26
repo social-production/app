@@ -56,6 +56,7 @@ sp_discussion = { path = "crates/sp_discussion" }
 sp_moderation = { path = "crates/sp_moderation" }
 sp_bot_review = { path = "crates/sp_bot_review" }
 sp_board = { path = "crates/sp_board" }
+sp_takedown = { path = "crates/sp_takedown" }
 sp_active = { path = "crates/sp_active" }
 sp_paging = { path = "crates/sp_paging" }
 sp_group = { path = "crates/sp_group" }

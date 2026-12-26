@@ -27,6 +27,8 @@ export interface SoftwareMerge {
   mergeId: string;
   mergeUrl: string;
   by: string;
+  /** When it was recorded (µs). */
+  at: number | null;
 }
 
 export interface SoftwarePullRequest {
@@ -41,6 +43,8 @@ export interface SoftwarePullRequest {
   stageLabel: string;
   merge: SoftwareMerge | null;
   tally: SoftwareTally;
+  /** The vote that directed the merge, once one is recorded. */
+  approval: SoftwareTally | null;
   /** The pull request's own vote passed: when, and who closed it (`pr-approved`). */
   approved: { at: number; by: string } | null;
   canRecordMerge: boolean;

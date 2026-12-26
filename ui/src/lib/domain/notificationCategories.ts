@@ -9,7 +9,9 @@ export type NotificationCategory =
   | 'votes_needed'
   | 'phase_done'
   | 'roles'
-  | 'plan_leading';
+  | 'plan_leading'
+  /** Child abuse reports, for moderators: always on, so Settings doesn't list it (ADR 0184). */
+  | 'urgent';
 
 /** web's `DEFAULT_NOTIFICATION_CATEGORIES` leaves these off until switched on. */
 export const OFF_BY_DEFAULT: NotificationCategory[] = ['plan_leading'];
@@ -40,4 +42,5 @@ export const categoryOf: Record<NotificationKind, NotificationCategory> = {
   'bot-review-vote': 'votes_needed',
   'svc-request': 'roles',
   'pr-approved': 'votes_needed',
+  'urgent-report': 'urgent',
 };
