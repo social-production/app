@@ -70,7 +70,7 @@ for (let i = 0; ; i++) {
   if (i >= 20) throw new Error('founder two never saw the report');
   await cat.waitForTimeout(3000);
 }
-await cat.getByRole('button', { name: /View post report/ }).click();
+await cat.getByRole('button', { name: /View the report: post/ }).click();
 const review = cat.getByRole('dialog', { name: 'Under review' });
 await review.getByText('Adverts for pills.').waitFor();
 await review.getByText(/^Delete at 3 votes cast · 66% yes/).waitFor();

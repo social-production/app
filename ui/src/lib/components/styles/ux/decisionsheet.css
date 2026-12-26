@@ -196,31 +196,26 @@
   font-size: 13px;
 }
 
-/* The dock: × | No | Yes as one capsule (sheetjoin.css joins them); Yes is the brand fill,
-   No stays plain, and a cast vote fills the capsule as "✓ You voted Yes". */
+/* The dock: ×, No and Yes as separate pills (sheetdock.css); both answers look the same (ADR
+   0190), and a cast vote is one pill, "✓ You voted Yes". */
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions {
   display: flex;
-  width: min(272px, calc(100vw - 104px));
+  width: min(290px, calc(100vw - 88px));
 }
 
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice {
   flex: 1 1 0;
-  min-height: 48px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 4px 12px;
   color: var(--text-main);
   font-size: 15px;
   font-weight: 750;
 }
 
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice.yes {
-  background: var(--brand);
-  color: var(--on-brand);
-}
-
-.overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .choice.voted {
+.overlay-root.overlay-root
+  .overlay-footer.overlay-footer
+  .choice-bar.sheet-actions
+  > .choice.voted {
+  border-color: var(--brand);
   background: var(--brand-soft);
   color: var(--brand-strong);
   opacity: 1;
@@ -229,15 +224,11 @@
 .overlay-root.overlay-root .overlay-footer .choice-bar.sheet-actions > .vote-next {
   display: inline-flex;
   flex: none;
-  /* The ported sheet makes it 100% wide, which pushed No and Yes out of the capsule. */
+  /* The ported sheet makes it 100% wide, which pushed No and Yes out of the dock. */
   width: auto;
   align-items: center;
   gap: 6px;
-  min-height: 48px;
   padding: 0 16px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
   color: var(--text-soft);
   font-size: 15px;
   font-weight: 650;
@@ -278,17 +269,9 @@
 
 .overlay-root.overlay-root .overlay-footer .sheet-actions > .vote-back {
   flex: 0 0 48px;
-  min-height: 48px;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
   color: var(--text-soft);
   font-size: 24px;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .vote-back + * {
-  box-shadow: inset 1px 0 0 var(--float-border);
 }
 
 .overlay-root.overlay-root

@@ -8,6 +8,7 @@
   import UpdateOffer from '#lib/features/network/UpdateOffer.svelte';
   import SearchOverlay from '#lib/features/search/SearchOverlay.svelte';
   import AppShell from '#lib/features/shell/AppShell.svelte';
+  import HeldVoteHost from '#lib/features/shell/HeldVoteHost.svelte';
   import PhotoCropHost from '#lib/features/shell/PhotoCropHost.svelte';
   import ShareHost from '#lib/features/shell/ShareHost.svelte';
   import { refreshOnReturn } from '#lib/features/shell/refreshOnReturn.ts';
@@ -36,6 +37,7 @@
   {#key round}{@render children()}{/key}
   {#snippet mapPanel(close: () => void)}<MapHost onClose={close} />{/snippet}
 </AppShell>
+<HeldVoteHost />
 <CallHost />
 <PhotoCropHost />
 <ShareHost />

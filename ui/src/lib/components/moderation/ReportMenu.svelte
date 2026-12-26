@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
   import { portal } from '#lib/components/actions/portal.ts';
   import {
     moderationStatusLabel,
@@ -248,20 +249,12 @@
             >×</button
           >
           {#if canVote && report}
-            <button
-              class="vote-chip"
-              class:active-vote={report.activeVote === 'no'}
+            <AnswerPair
+              mine={report.activeVote ?? null}
               disabled={pending}
-              type="button"
-              onclick={() => onVote(false)}>{t('No')}</button
-            >
-            <button
-              class="vote-chip yes"
-              class:active-vote={report.activeVote === 'yes'}
-              disabled={pending}
-              type="button"
-              onclick={() => onVote(true)}>{t('Yes')}</button
-            >
+              label={t('Your vote')}
+              onAnswer={onVote}
+            />
           {/if}
         </footer>
       </div>
