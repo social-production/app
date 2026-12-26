@@ -39,7 +39,9 @@ use tauri_plugin_hc::{
 };
 
 /// The hApp is compiled in, so the app needs no download (build it first: scripts/build-happ.sh).
-const HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
+// A static, not a const: a const is copied into each part of the program that uses it, and the
+// Android app grew by 16 MB a copy (three of them on 26 Dec 2026).
+static HAPP: &[u8] = include_bytes!("../../happ/social_production.happ");
 
 /// Warnings from everything, and this app's own notes.
 fn logging<R: tauri::Runtime>() -> tauri::plugin::TauriPlugin<R> {
