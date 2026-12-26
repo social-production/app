@@ -84,12 +84,13 @@ await until(
 );
 await ann.screenshot({ path: `${out}/phone390-follow-requests.png` });
 const waiting = ann.locator('#settings-follow-requests');
+// The sections above it push it down as they load, so the keyboard opens the links, not a click.
 assert.equal(await waiting.getByRole('button').count(), 0, 'Settings only links to where you answer');
-await waiting.getByRole('link', { name: 'Your profile' }).click();
+await waiting.getByRole('link', { name: 'Your profile' }).press('Enter');
 await ann.waitForURL('**/profile');
 await ann.locator('#follow-requests').getByText(`cat${stamp}`).waitFor({ timeout: 60_000 });
 await ann.goto(`${BASE}/settings`);
-await waiting.getByRole('link', { name: 'Notifications' }).click({ timeout: 60_000 });
+await waiting.getByRole('link', { name: 'Notifications' }).press('Enter', { timeout: 60_000 });
 await ann.waitForURL('**/notifications');
 const request = ann.locator('.notification-card', { hasText: 'requested to follow you.' });
 await request.getByRole('button', { name: /^Accept/ }).click({ timeout: 60_000 });
