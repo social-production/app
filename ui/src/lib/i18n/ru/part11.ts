@@ -66,7 +66,6 @@ export const part11: Record<string, Entry> = {
   Share: 'Поделиться',
   'Share activity': 'Поделиться мероприятием',
   'Share event': 'Поделиться событием',
-  'Share help request': 'Поделиться запросом помощи',
   'Share outside the app': 'Поделиться вне приложения',
   'Share post': 'Поделиться постом',
   'Share project': 'Поделиться проектом',

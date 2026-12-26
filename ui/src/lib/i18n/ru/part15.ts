@@ -53,7 +53,6 @@ export const part15: Record<string, Entry> = {
   'e.g. Need a lift to the station': 'например, нужно подвезти до станции',
   edited: 'изменено',
   following: 'подписки',
-  'help request': 'запрос помощи',
   'it is done': 'готово',
   km: 'км',
   main: 'основной',

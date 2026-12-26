@@ -127,11 +127,20 @@
   </div>
 {/if}
 
+<!-- Going on without voting isn't an answer, so it sits at the top, apart from No and Yes. -->
+{#snippet skip()}
+  <button class="vote-next" type="button" onclick={showNext}>
+    <span>{t('Next')}</span>
+    <span class="vote-progress">{remaining}</span>
+  </button>
+{/snippet}
+
 <OverlaySheet
   {open}
   title={current ? voteHeadline(current.kind, phaseLabel) : t('Vote')}
   labelledById="project-votes"
   rootClass="vote-dock-root"
+  headerActions={proposals.length > 1 && !newVoter ? skip : undefined}
   onClose={close}
 >
   {#snippet kicker()}
@@ -151,16 +160,7 @@
   {/if}
   {#snippet footer()}
     {#if current && !newVoter}
-      <VoteChoiceBar docked mine={current.myVote} onChoose={(c) => cast(current, c)}>
-        {#snippet lead()}
-          {#if proposals.length > 1}
-            <button class="vote-next" type="button" onclick={showNext}>
-              <span>{t('Next')}</span>
-              <span class="vote-progress">{remaining}</span>
-            </button>
-          {/if}
-        {/snippet}
-      </VoteChoiceBar>
+      <VoteChoiceBar docked mine={current.myVote} onChoose={(c) => cast(current, c)} />
     {/if}
   {/snippet}
 </OverlaySheet>

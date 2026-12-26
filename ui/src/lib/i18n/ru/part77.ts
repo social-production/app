@@ -75,7 +75,6 @@ export const part77: Record<string, Entry> = {
     'Это доступно предложению, когда план сделает его проектом или услугой.',
   'Add a reason before submitting this phase change.':
     'Укажите причину, прежде чем отправлять эту смену фазы.',
-  "Help requests don't take proposals.": 'В запросах помощи нельзя вносить предложения.',
   'Join the project to vote.': 'Вступите в проект, чтобы голосовать.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'Управлять этим событием могут только создатель и соорганизаторы.',

@@ -25,6 +25,7 @@
   import { DetailState } from './detailState.svelte.ts';
   import { eventChat } from './eventChat.ts';
   import LinksTab from './LinksTab.svelte';
+  import ServiceSettings from '../requests/ServiceSettings.svelte';
   import MembersPage from '../members/MembersPage.svelte';
   import { ModerationLoader } from './moderationState.svelte.ts';
   import ParticipationDock from './ParticipationDock.svelte';
@@ -109,9 +110,7 @@
 
   $effect(() => {
     const media = window.matchMedia('(max-width: 1080px)');
-    const apply = (): void => {
-      compact = media.matches;
-    };
+    const apply = (): void => void (compact = media.matches);
     apply();
     media.addEventListener('change', apply);
     return () => media.removeEventListener('change', apply);
@@ -260,6 +259,7 @@
       {#if sheet === 'members'}
         <MembersPage {detail} invites={event ? invites : null} onClose={() => (sheet = null)} />
       {/if}
+      <ServiceSettings {detail} />
       <ProposeEditSheet
         open={sheet === 'edit'}
         sheetTitle={editLabel(project, false)}

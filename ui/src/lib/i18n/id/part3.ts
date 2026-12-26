@@ -59,7 +59,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'Bulan ini',
   'Events and meetups': 'Acara dan pertemuan',
   'Project sessions': 'Sesi proyek',
-  'Help requests': 'Permintaan bantuan',
   'My channels and communities': 'Kanal dan komunitasku',
   'What’s on near me': 'Yang ada di dekatku',
   'Show it in my calendar': 'Tampilkan di kalenderku',

@@ -17,7 +17,7 @@ const title = `Veggie co-op ${stamp}`;
 const item = `Veggie boxes ${stamp}`;
 
 const takePart = (page) => page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
-const next = (wizard) => wizard.getByRole('button', { name: 'Continue' }).click();
+const next = (wizard) => wizard.getByRole('button', { name: 'Next', exact: true }).click();
 
 /** Fill the wizard's shared tail: who it answers, one stage, then propose it. */
 async function finishPlan(page, wizard, planTitle) {

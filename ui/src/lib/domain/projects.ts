@@ -128,7 +128,9 @@ export interface RequestSettings {
   offSchedule: boolean;
 }
 
-export type EventAudience = 'public' | 'private_community' | 'invite_only';
+export type EventAudience = 'public' | PrivateAudience;
+/** Whom a private event can be for. */
+export type PrivateAudience = 'private_community' | 'invite_only';
 export type EventGovernance = 'collaborative' | 'organizer_controlled';
 
 /** A private event's page id is its seed; a listed project's is its listing id (no dot). */

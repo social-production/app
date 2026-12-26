@@ -59,7 +59,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'यह महीना',
   'Events and meetups': 'कार्यक्रम और मीटअप',
   'Project sessions': 'प्रोजेक्ट के सत्र',
-  'Help requests': 'मदद के अनुरोध',
   'My channels and communities': 'मेरे चैनल और समुदाय',
   'What’s on near me': 'मेरे आस-पास क्या हो रहा है',
   'Show it in my calendar': 'इसे मेरे कैलेंडर में दिखाएँ',

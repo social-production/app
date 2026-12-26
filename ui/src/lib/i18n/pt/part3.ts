@@ -59,7 +59,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'Este mês',
   'Events and meetups': 'Eventos e encontros',
   'Project sessions': 'Sessões de projetos',
-  'Help requests': 'Pedidos de ajuda',
   'My channels and communities': 'Meus canais e comunidades',
   'What’s on near me': 'O que há perto de mim',
   'Show it in my calendar': 'Mostrar no meu calendário',

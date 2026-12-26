@@ -69,11 +69,8 @@ export class DetailState {
   /** Join at once; leaving always waits for the confirm dialog (owner, 2026-11-18: one tap
    * on the ⋯ menu's Leave took a member out of a project). */
   requestToggleJoin(): void {
-    if (this.project?.amMember) {
-      this.confirmingLeave = true;
-      return;
-    }
-    void this.toggleJoin();
+    if (this.project?.amMember) this.confirmingLeave = true;
+    else void this.toggleJoin();
   }
 
   /** Open proposals, the viewer's unvoted ones first. */

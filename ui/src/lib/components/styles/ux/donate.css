@@ -282,11 +282,3 @@
   margin: 6px 0 0;
   font-size: 12.5px;
 }
-/* In line with the filled button beside it (phones add padding under a dock's buttons). */
-.overlay-root.overlay-root.donate-sheet .overlay-footer .sheet-actions > .sheet-back {
-  color: var(--text-main);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  line-height: 1.2;
-}

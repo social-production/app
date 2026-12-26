@@ -29,7 +29,6 @@ export const part27: Record<string, Entry> = {
     'পরিকল্পনা একটি প্রস্তাবকে প্রকল্প বা সেবা বানালে তবেই এটি করা যায়।',
   'Add a reason before submitting this phase change.':
     'এই ধাপ বদল জমা দেওয়ার আগে একটি কারণ যোগ করুন।',
-  "Help requests don't take proposals.": 'সাহায্যের অনুরোধে প্রস্তাব দেওয়া যায় না।',
   'Join the project to vote.': 'ভোট দিতে প্রকল্পে যোগ দিন।',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'শুধু নির্মাতা বা সহ-আয়োজকরা এই আয়োজক-পরিচালিত অনুষ্ঠান সামলাতে পারেন।',

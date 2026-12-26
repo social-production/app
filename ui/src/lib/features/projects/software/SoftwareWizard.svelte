@@ -97,7 +97,6 @@
     canGoBack={step > 0}
     {canGoNext}
     onClose={() => sw.close()}
-    onDismiss={() => sw.close()}
     onBack={() => (step = Math.max(step - 1, 0))}
     onNext={() => void next()}
   >

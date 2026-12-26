@@ -41,11 +41,9 @@
   text-align: right;
 }
 
-/* A post: Post at the top right, a borderless text beside your initials, a toolbar under it. */
+/* A post: Post at the top right (on a computer it is at the bottom, as every popup's button), a
+   borderless text beside your initials, a toolbar under it. */
 .overlay-root.create-main .composer-submit {
-  grid-row: 1;
-  grid-column: 3;
-  justify-self: end;
   height: 36px;
   padding: 0 18px;
   border: none;
@@ -61,18 +59,11 @@
   opacity: 0.45;
 }
 
-.overlay-root.create-main .overlay-header-actions:has(.composer-submit) {
-  display: contents;
-}
-
-.overlay-root.create-main .overlay-header:has(.composer-submit) {
-  grid-template-columns: 44px 1fr auto;
-}
-
-/* A post has one Post button, at the top (owner, 2026-11-24: "one has separate buttons");
-   doubled classes beat sheetdock.css's footer grid. */
-.overlay-root.overlay-root.create-main .overlay-footer.overlay-footer:has(.composer-dock) {
-  display: none;
+/* A post has one Post button (owner, 2026-11-24: "one has separate buttons"). */
+@media (max-width: 1080px) {
+  .overlay-root.overlay-root.composer .overlay-footer.overlay-footer.overlay-footer {
+    display: none;
+  }
 }
 
 .create-sheet .composer-row {

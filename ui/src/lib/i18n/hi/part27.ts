@@ -29,7 +29,6 @@ export const part27: Record<string, Entry> = {
     'प्रस्ताव में यह तभी हो सकता है जब उसकी योजना उसे प्रोजेक्ट या सेवा बना चुकी हो।',
   'Add a reason before submitting this phase change.':
     'चरण बदलने का यह प्रस्ताव भेजने से पहले वजह लिखें।',
-  "Help requests don't take proposals.": 'मदद के अनुरोधों में प्रस्ताव नहीं होते।',
   'Join the project to vote.': 'वोट देने के लिए प्रोजेक्ट से जुड़ें।',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'आयोजकों के चलाए इस कार्यक्रम को सिर्फ़ इसे बनाने वाला व्यक्ति या सह-आयोजक सँभाल सकते हैं।',

@@ -73,8 +73,6 @@ export const part17: Record<string, Entry> = {
     'L’équipe d’organisation emprunte aux communs pour cet événement.',
   Borrow: 'Emprunter',
   'Start a fund': 'Lancer une cagnotte',
-  'Look for what the network already has first. Requests open in Take part.':
-    'Cherchez d’abord ce que le réseau a déjà. Les demandes s’ouvrent dans Participer.',
   'With us · {n}': 'Chez nous · {n}',
   'Nothing borrowed yet.': 'Rien d’emprunté pour l’instant.',
   'Requests · {n}': 'Demandes · {n}',
@@ -139,15 +137,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': 'La date de retour doit être après le début.',
   'Tick the borrowing waiver to send it.': 'Cochez la décharge d’emprunt pour envoyer.',
   'an asset': 'un bien',
-  'Request {n} items': 'Demander {n} biens',
-  'Request it': 'Le demander',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     'Pour {title}. Comme vous faites partie de l’organisation, vous approuvez ici ; le groupe qui le garde vote.',
   'For {title}. Your members and the group that keeps it both vote.':
     'Pour {title}. Vos membres et le groupe qui le garde votent tous les deux.',
   'You’ll be the custodian.': 'Vous en aurez la garde.',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    'Votre nom figure sur la demande et vous en répondez jusqu’à son retour. Le groupe qui prête voit seulement « Un événement privé ».',
   'No commons management project is open yet: an approved holding body opens one.':
     'Aucun projet de gestion des communs n’est encore ouvert : c’est un organisme détenteur approuvé qui en ouvre un.',
   'How to find it': 'Comment le trouver',

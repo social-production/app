@@ -28,7 +28,6 @@ export const part27: Record<string, Entry> = {
     'Usulan bisa menerima ini setelah rencananya menjadikannya proyek atau layanan.',
   'Add a reason before submitting this phase change.':
     'Tambahkan alasan sebelum mengirim perubahan tahap ini.',
-  "Help requests don't take proposals.": 'Permintaan bantuan tidak menerima usulan.',
   'Join the project to vote.': 'Gabung ke proyek untuk memberi suara.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'Hanya pembuat atau penyelenggara bersama yang bisa mengelola acara yang dikendalikan penyelenggara ini.',

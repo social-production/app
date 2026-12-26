@@ -72,6 +72,7 @@ export async function openManager(
     // Opening it asks where its things are kept (owner, 2026-12-19).
     const field = page.getByPlaceholder("Search the storage place");
     await field.fill(place);
+    await field.press("Enter"); // places are searched on Enter (ADR 0185)
     const first = page
       .locator(
         ".location-picker .suggestions button, .location-portal .suggestions button",
@@ -202,6 +203,12 @@ async function openVotes(page) {
     else break;
   }
   await page.keyboard.press("Escape");
+  // A vote waits five seconds for Undo (ADR 0190); the next person must find it cast. One that
+  // came after the others had decided is refused, and stays with "Try again".
+  const answered = () =>
+    Object.keys(localStorage).filter((k) => k.startsWith("held-vote:")).length <=
+    [...document.querySelectorAll("button")].filter((b) => b.textContent.trim() === "Try again").length;
+  await page.waitForFunction(answered, null, slow);
   return Math.min(cast + seen, total);
 }
 
@@ -255,7 +262,10 @@ export async function requestAsset(
     .locator("label.as-check", { hasText: "borrowing waiver" })
     .click();
   await sheet
-    .getByRole("button", { name: /^Request (it|\d+ assets)$/ })
+    .getByRole("button", { name: /^Ask to borrow/ })
     .click();
-  await sheet.waitFor({ state: "hidden", ...slow });
+  const asked = page.getByRole("dialog", { name: /^Asked for / });
+  await asked.waitFor(slow);
+  await asked.getByRole("button", { name: "Close", exact: true }).click();
+  await asked.waitFor({ state: "hidden", ...slow });
 }

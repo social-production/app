@@ -141,8 +141,6 @@ export const part14: Record<string, Entry> = {
   'Nothing borrowed, bought or given yet. Borrow from the network before buying.':
     '还没有借用、购买或赠予任何东西。买之前，先向网络借。',
   '{n} overdue · {name}': '{n} 件超期 · {name}',
-  'Your next requests show this as a flag; nothing is blocked.':
-    '你之后的请求会带有这个标记；不会阻止任何事。',
   'Open its hand-over': '打开它的交接记录',
   'With me · {n}': '在我这里 · {n}',
   'Hide past': '隐藏过去的',

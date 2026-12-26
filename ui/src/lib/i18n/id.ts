@@ -31,6 +31,10 @@ import { chats } from './id/chats.ts';
 import { devices } from './id/devices.ts';
 import { linksCommons } from './id/linksCommons.ts';
 import { moderators } from './id/moderators.ts';
+import { agreed } from './id/agreed.ts';
+import { oddities } from './id/oddities.ts';
+import { steps } from './id/steps.ts';
+import { store } from './id/store.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const id: Record<string, Entry> = {
@@ -66,4 +70,8 @@ export const id: Record<string, Entry> = {
   ...devices,
   ...linksCommons,
   ...moderators,
+  ...steps,
+  ...oddities,
+  ...agreed,
+  ...store,
 };

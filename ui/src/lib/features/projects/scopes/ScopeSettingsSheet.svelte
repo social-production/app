@@ -115,6 +115,7 @@
   title={t('Settings')}
   labelledById="scope-settings-title"
   rootClass="scope-settings"
+  unsaved={tab === 'settings' && canEdit && described}
   {onClose}
 >
   {#snippet toolbar()}

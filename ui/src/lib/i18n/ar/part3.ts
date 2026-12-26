@@ -66,7 +66,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'هذا الشهر',
   'Events and meetups': 'الفعاليات واللقاءات',
   'Project sessions': 'جلسات المشاريع',
-  'Help requests': 'طلبات المساعدة',
   'My channels and communities': 'قنواتي ومجتمعاتي',
   'What’s on near me': 'ما يحدث بالقرب مني',
   'Show it in my calendar': 'عرضه في تقويمي',

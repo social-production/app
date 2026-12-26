@@ -1,27 +1,24 @@
 <script lang="ts">
-  import { t } from '#lib/i18n/index.ts';
-  import AnswerPair from '#lib/components/governance/AnswerPair.svelte';
+  import { resolve } from '$app/paths';
+  import type { ResolvedPathname } from '$app/types';
+  import { plural, t } from '#lib/i18n/index.ts';
   import SettingSwitch from '#lib/components/settings/SettingSwitch.svelte';
-  import type { FollowRow } from '#lib/domain/follows.ts';
   import { explain } from '#lib/services/errors.ts';
   import {
-    decideFollow,
     followRequests,
     followView,
     setFollowApproval,
     setPrivacy,
   } from '#lib/services/follows.ts';
   import { PRIVACY_SWITCHES, type PrivacySwitch } from '#lib/domain/privacy.ts';
-  import { NAME_COMING } from '#lib/domain/people.ts';
-  import { namesOf } from '#lib/services/people.ts';
 
   /** web's "Follow requests" and "Privacy" settings. The directory is public to its network,
-   *  so approval decides whose follow counts; it can't make anything secret (ADR 0054). */
+   *  so approval decides whose follow counts; it can't make anything secret (ADR 0054). Requests
+   *  are answered in Notifications and on your profile (owner, 26 Dec 2026): this links there. */
   /** `onRequests`: how many requests wait (the settings nav links them when there are any). */
   let { me, onRequests }: { me: string; onRequests: (count: number) => void } = $props();
 
-  let requests = $state<FollowRow[]>([]);
-  let names = $state<Record<string, string>>({});
+  let waiting = $state(0);
   let approval = $state(false);
   let privacy = $state<PrivacySwitch[]>([]);
   let pending = $state<string | null>(null);
@@ -29,12 +26,11 @@
 
   async function load(): Promise<void> {
     try {
-      const [view, waiting] = await Promise.all([followView(me), followRequests()]);
+      const [view, requests] = await Promise.all([followView(me), followRequests()]);
       approval = view.requiresApproval;
       privacy = view.privacy;
-      requests = waiting;
-      onRequests(waiting.length);
-      names = await namesOf(waiting.map((r) => r.agent));
+      waiting = requests.length;
+      onRequests(waiting);
     } catch (e) {
       error = explain(e);
     }
@@ -58,23 +54,24 @@
   });
 </script>
 
-{#if requests.length > 0}
+{#snippet place(label: string, href: ResolvedPathname)}
+  <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved by the caller -->
+  <a class="set-row set-action link-row" {href}>
+    <span class="set-row-label">{label}</span>
+    <span class="set-pill">{t('Open')}</span>
+  </a>
+{/snippet}
+
+{#if waiting > 0}
   <section class="settings-section" id="settings-follow-requests">
     <h2>{t('Follow requests')}</h2>
-    <div class="card stack">
-      {#each requests as request (request.agent)}
-        <div class="follow-request-row">
-          <div><strong>@{names[request.agent] ?? NAME_COMING}</strong></div>
-          <AnswerPair
-            kind="person"
-            no={t('Decline')}
-            yes={t('Accept')}
-            disabled={pending === request.agent}
-            label={names[request.agent] ?? NAME_COMING}
-            onAnswer={(yes) => void run(request.agent, () => decideFollow(request.agent, yes))}
-          />
-        </div>
-      {/each}
+    <p class="section-intro">
+      {plural(waiting, '{n} person wants to follow you.', '{n} people want to follow you.')}
+      {t('You can answer in Notifications or on your profile.')}
+    </p>
+    <div class="card stack flush">
+      {@render place(t('Notifications'), resolve('/notifications'))}
+      {@render place(t('Your profile'), resolve('/profile'))}
     </div>
   </section>
 {/if}

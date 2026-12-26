@@ -29,7 +29,6 @@ export const part27: Record<string, Entry> = {
     'Une proposition permet cela une fois que son plan en a fait un projet ou un service.',
   'Add a reason before submitting this phase change.':
     'Ajoutez une raison avant d’envoyer ce changement de phase.',
-  "Help requests don't take proposals.": 'Les demandes d’aide n’acceptent pas de propositions.',
   'Join the project to vote.': 'Rejoignez le projet pour voter.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'Seules la personne qui a créé cet événement et les coorganisateur·rices peuvent le gérer.',

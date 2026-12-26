@@ -1,75 +1,7 @@
-/* Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a
-   round close button and a pill action, as the docks are, and the New message sheet takes
-   the soft fields and the segmented switch. Sheets are portaled outside `.shell`, so these
-   rules double a class to win over the ported sheets.css and messages.css. */
-.overlay-root.overlay-root .overlay-footer,
-.overlay-root.overlay-root .overlay-footer.inline-close,
-.overlay-root.overlay-root .overlay-footer:has(.sheet-actions) {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  /* Clear of the phone's bottom edge everywhere (owner, 2026-11-23: close buttons sat on it):
-     Android's gesture bar reports its inset too, not only iPhone's home bar. */
-  padding: 10px 14px
-    calc(16px + max(var(--shell-safe-bottom, 0px), env(safe-area-inset-bottom, 0px)));
-  border-top: none;
-  background: transparent;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-close,
-.overlay-root.overlay-root .overlay-footer.inline-close .sheet-close {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 50px;
-  min-width: 0;
-  height: 50px;
-  border: none;
-  border-radius: 50%;
-  background: var(--panel-hover);
-  color: var(--text-main);
-  font-size: 22px;
-}
-
-.overlay-root.overlay-root .overlay-footer.inline-close.close-only .sheet-close {
-  display: inline-flex;
-  gap: 8px;
-  width: 100%;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions {
-  flex: 1;
-  gap: 9px;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-submit,
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-cancel {
-  min-height: 50px;
-  border: none;
-  border-radius: 999px;
-  font-size: 15.5px;
-  font-weight: 700;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-submit {
-  background: var(--brand);
-  color: var(--on-brand);
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-submit:disabled {
-  background: color-mix(in srgb, var(--brand) 45%, var(--panel-hover));
-  color: var(--on-brand);
-  opacity: 1;
-}
-
-.overlay-root.overlay-root .overlay-footer .sheet-actions > .sheet-cancel {
-  background: var(--panel-hover);
-  color: var(--text-main);
-}
-
+/* Sheets (owner, 2026-11-14: "message creation needs some work"): the New message sheet takes the
+   soft fields and the segmented switch. Sheets are portaled outside `.shell`, so these rules
+   double a class to win over the ported sheets.css and messages.css. Their buttons and the × are
+   stepbuttons.css. */
 .overlay-root.overlay-root .overlay-header {
   border-bottom: none;
 }
@@ -262,23 +194,28 @@
     box-shadow: 0 -10px 40px rgb(0 0 0 / 0.22);
   }
 
-  .overlay-root.setting-sheet.setting-sheet .overlay-header-copy,
-  .overlay-root.feed-filter-sheet.feed-filter-sheet .overlay-header-copy,
-  .overlay-root.platform-board.platform-board .overlay-header-copy,
-  .overlay-root.safety-join.safety-join .overlay-header-copy,
-  .overlay-root.save-copy.save-copy .overlay-header-copy,
-  .overlay-root.help-sheet.help-sheet .overlay-header-copy,
-  .overlay-root.donate-sheet.donate-sheet .overlay-header-copy {
-    padding-top: 18px;
+  /* They start below the top of the screen, so nothing there needs room. */
+  .overlay-root.setting-sheet.setting-sheet .overlay-header.overlay-header,
+  .overlay-root.feed-filter-sheet.feed-filter-sheet .overlay-header.overlay-header,
+  .overlay-root.platform-board.platform-board .overlay-header.overlay-header,
+  .overlay-root.safety-join.safety-join .overlay-header.overlay-header,
+  .overlay-root.save-copy.save-copy .overlay-header.overlay-header,
+  .overlay-root.help-sheet.help-sheet .overlay-header.overlay-header,
+  .overlay-root.donate-sheet.donate-sheet .overlay-header.overlay-header {
+    padding-top: 16px;
   }
+}
 
-  /* The Moderators sheets' dock floats clear of the screen's edge (owner, 2026-11-19: "that
-     close button is still attached to bottom of screen"). */
-  .overlay-root.platform-board.platform-board .overlay-footer.overlay-footer,
-  .overlay-root.safety-join.safety-join .overlay-footer.overlay-footer,
-  .overlay-root.save-copy.save-copy .overlay-footer.overlay-footer,
-  .overlay-root.help-sheet.help-sheet .overlay-footer.overlay-footer,
-  .overlay-root.donate-sheet.donate-sheet .overlay-footer.overlay-footer {
-    padding-bottom: calc(22px + var(--shell-safe-bottom, 0px));
-  }
+/* A sheet rooted in `.shell` (for the shell's styles) must not take the shell's page colour:
+   the page stays visible, dimmed, behind it (owner, 2026-11-17: the map vanished while the
+   Distance sheet was open). */
+.overlay-root.overlay-root.shell {
+  background: transparent;
+}
+
+/* The Distance sheet keeps the map in view: a lighter scrim, so the circle can be watched
+   changing as you tap distances. */
+.overlay-root.radius-sheet .overlay-scrim,
+.overlay-root.radius-sheet button.overlay-scrim.overlay-scrim:hover {
+  background: color-mix(in srgb, var(--text-main) 12%, transparent);
 }

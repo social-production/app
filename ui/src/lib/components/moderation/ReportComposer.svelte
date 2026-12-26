@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import type { ReportReason } from '#lib/domain/moderation.ts';
   import '#lib/components/styles/report.css';
 
@@ -126,20 +127,12 @@
     </div>
   {/if}
   {#snippet footer()}
-    <div class="sheet-actions">
-      {#if sent}
-        <button class="sheet-submit report-done" type="button" onclick={onClose}>{t('Done')}</button
-        >
-      {:else}
-        <button
-          class="sheet-submit"
-          disabled={pending || (!urgent && !description.trim())}
-          type="button"
-          onclick={onSubmit}
-        >
-          {pending ? t('Sending…') : t('Send report')}
-        </button>
-      {/if}
-    </div>
+    {#if !sent}
+      <StepButtons
+        next={pending ? t('Sending…') : t('Send report')}
+        disabled={pending || (!urgent && !description.trim())}
+        onNext={onSubmit}
+      />
+    {/if}
   {/snippet}
 </OverlaySheet>

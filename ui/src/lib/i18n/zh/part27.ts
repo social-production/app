@@ -26,7 +26,6 @@ export const part27: Record<string, Entry> = {
   'A proposal takes this once its plan has made it a project or a service.':
     '提案有了计划、成为项目或服务之后，才能这样做。',
   'Add a reason before submitting this phase change.': '提交这项阶段变更前请填写理由。',
-  "Help requests don't take proposals.": '求助请求不接受提案。',
   'Join the project to vote.': '加入项目后才能投票。',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     '只有创建者或共同组织者可以管理这个由组织者管理的活动。',

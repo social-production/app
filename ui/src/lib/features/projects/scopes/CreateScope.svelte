@@ -11,6 +11,7 @@
 
   import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
+  import { page } from '$app/state';
 
   /**
    * web's CreateChannelPage and CreateCommunityPage: a handle (its URL) and a description
@@ -22,7 +23,8 @@
   const channel = $derived(kind === 'channel');
   const nameLabel = $derived(channel ? t('Channel name') : t('Community name'));
   const handleLabel = $derived(channel ? t('Channel handle') : t('Community handle'));
-  let name = $state('');
+  // Discover hands over the name that was searched for.
+  let name = $state(page.url.searchParams.get('name') ?? '');
   let description = $state('');
   let openness = $state<'open' | 'invite_only'>('open');
   let governance = $state<'collaborative' | 'organizer'>('collaborative');
@@ -62,7 +64,7 @@
 </script>
 
 <CreateSheet
-  title={channel ? t('Create channel') : t('Create community')}
+  title={channel ? t('New channel') : t('New community')}
   description={channel
     ? t(
         'A channel is a topic surface. It gathers related threads and project activity without defining who belongs together.',

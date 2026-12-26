@@ -1,15 +1,20 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
+  import ConfirmDialog from '#lib/components/overlay/ConfirmDialog.svelte';
+  import LeaveDialog from '#lib/components/overlay/LeaveDialog.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { resolve } from '$app/paths';
   import { GROUP_TITLE_MAX, type Contact } from '#lib/domain/messages.ts';
   import GroupAddPeople from './GroupAddPeople.svelte';
   import GroupFace from './GroupFace.svelte';
+  import LeaveGroupDialog from './LeaveGroupDialog.svelte';
   import GroupMemberRow from './GroupMemberRow.svelte';
   import '#lib/components/styles/ux/groupedit.css';
 
   /**
    * A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25): a top bar
-   * with Cancel and Save, the group's photo (Change photo for managers), its name, then its
+   * with the × (ADR 0192), the group's photo (Change photo for managers), its name, then its
    * members with their role and a ⋮ menu for managers (make or stop a manager, remove; ADR
    * 0122), and Leave group. Everyone else sees Group info without the controls.
    */
@@ -122,11 +127,17 @@
     if (feedback?.ok) p.onClose();
   }
 
+  let removing = $state<Contact | null>(null);
+  async function remove(member: Contact): Promise<void> {
+    await run(
+      () => p.onRemove(member),
+      t('{name} was removed from the group.', { name: member.name }),
+      t('Could not remove them.'),
+    );
+  }
+
   async function leave(): Promise<void> {
-    if (!leaving) {
-      leaving = true;
-      return;
-    }
+    leaving = false;
     await run(
       () => p.onLeave?.() ?? Promise.resolve(),
       t('You left the group.'),
@@ -135,11 +146,15 @@
     if (feedback?.ok) p.onClose();
   }
 
+  const guard = new LeaveGuard();
+  const close = (): void => guard.leave(p.onClose, managing && renamed);
+
   function keys(e: KeyboardEvent): void {
     if (e.key !== 'Escape') return;
+    if (e.defaultPrevented) return;
     e.preventDefault();
     if (openMenu) openMenu = null;
-    else p.onClose();
+    else close();
   }
 </script>
 
@@ -153,18 +168,11 @@
     aria-label={managing ? t('Edit group') : t('Group info')}
   >
     <header class="group-top">
-      <button class="group-top-side" type="button" onclick={p.onClose}
-        >{managing ? t('Cancel') : t('Close')}</button
+      <button class="group-x" type="button" aria-label={t('Close')} onclick={close}
+        ><span aria-hidden="true">×</span></button
       >
       <b>{managing ? t('Edit group') : t('Group info')}</b>
-      {#if managing}
-        <button
-          class="group-top-side group-save"
-          type="button"
-          disabled={saving}
-          onclick={() => void save()}>{t('Save')}</button
-        >
-      {:else}<span class="group-top-side"></span>{/if}
+      <span></span>
     </header>
 
     <div class="group-scroll">
@@ -209,11 +217,7 @@
             onManager={() => void grant(member, !isManager(member.agent))}
             onRemove={() => {
               openMenu = null;
-              void run(
-                () => p.onRemove(member),
-                t('{name} was removed from the group.', { name: member.name }),
-                t('Could not remove them.'),
-              );
+              removing = member;
             }}
           />
         {/each}
@@ -223,10 +227,34 @@
         <p class="group-feedback" class:ok={feedback.ok}>{feedback.text}</p>
       {/if}
       {#if p.onLeave}
-        <button class="group-leave" type="button" onclick={() => void leave()}
-          >{leaving ? t('Tap again to leave') : t('Leave group')}</button
+        <button class="group-leave" type="button" onclick={() => (leaving = true)}
+          >{t('Leave group')}</button
         >
       {/if}
     </div>
+    {#if managing}
+      <footer class="group-foot">
+        <StepButtons next={t('Save')} disabled={saving || !renamed} onNext={() => void save()} />
+      </footer>
+    {/if}
   </div>
 {/if}
+
+<LeaveDialog {guard} />
+<LeaveGroupDialog
+  open={p.open && leaving}
+  started={p.manager === p.me}
+  onSettle={(ok) => (ok ? void leave() : (leaving = false))}
+/>
+<ConfirmDialog
+  open={p.open && removing !== null}
+  title={t('Remove {name} from the group?', { name: removing?.name ?? '' })}
+  body={t('They stop getting its messages. Someone in the group can add them back.')}
+  confirmLabel={t('Remove')}
+  danger
+  onSettle={(ok) => {
+    const member = removing;
+    removing = null;
+    if (ok && member) void remove(member);
+  }}
+/>

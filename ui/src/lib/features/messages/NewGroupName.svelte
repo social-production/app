@@ -2,6 +2,9 @@
   import { t, plural } from '#lib/i18n/index.ts';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import GroupsIcon from '#lib/components/icons/GroupsIcon.svelte';
+  import { LeaveGuard } from '#lib/components/actions/leaveGuard.svelte.ts';
+  import LeaveDialog from '#lib/components/overlay/LeaveDialog.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
   import PlaceStanding from '#lib/components/people/PlaceStanding.svelte';
   import { clashingNames, pickerName } from '#lib/domain/personLine.ts';
@@ -10,12 +13,16 @@
   /** New group's last step, as Telegram's: name the group, see who is in it, create it. */
   interface Props {
     members: Contact[];
+    /** Back to choosing people. */
     onBack: () => void;
+    /** The ×: out of making a group. */
+    onClose: () => void;
     onCreate: (members: Contact[], title: string) => Promise<void>;
   }
 
-  let { members, onBack, onCreate }: Props = $props();
+  let { members, onBack, onClose, onCreate }: Props = $props();
 
+  const guard = new LeaveGuard();
   let title = $state('');
   let creating = $state(false);
   let error = $state('');
@@ -38,18 +45,16 @@
   }
 </script>
 
-<div class="new-message">
+<div class="new-message" {@attach guard.watch}>
   <header class="new-message-head">
     <button
       class="round-back"
       type="button"
-      aria-label={t('Back')}
-      title={t('Back')}
+      aria-label={t('Close')}
+      title={t('Close')}
       disabled={creating}
-      onclick={onBack}
+      onclick={() => guard.leave(onClose)}><span aria-hidden="true">×</span></button
     >
-      <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
-    </button>
     <div class="new-message-title">
       <h1>{t('New group')}</h1>
       <p>{plural(members.length, '{n} member', '{n} members')}</p>
@@ -87,23 +92,15 @@
     {/each}
   </div>
 
-  <button
-    class="message-fab"
-    type="button"
-    aria-label={t('Create group')}
-    title={t('Create group')}
-    disabled={creating}
-    onclick={() => void create()}
-  >
-    <svg aria-hidden="true" viewBox="0 0 24 24">
-      <path
-        d="m5 12.5 4.5 4.5L19 7.5"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2.2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-      />
-    </svg>
-  </button>
+  <div class="new-message-steps">
+    <StepButtons
+      next={creating ? t('Creating...') : t('Create group')}
+      disabled={creating}
+      onNext={() => void create()}
+      backDisabled={creating}
+      {onBack}
+    />
+  </div>
 </div>
+
+<LeaveDialog {guard} />
