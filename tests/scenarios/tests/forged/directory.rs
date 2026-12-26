@@ -115,6 +115,18 @@ impl People {
             .await
     }
 
+    /// The forger writes something ordinary too, and with it all of theirs goes out. If the others
+    /// caught them first, their own node already heard so and refuses them, which is right too.
+    pub async fn ordinary(&self, forger: usize) {
+        let zome = self.cells[forger].zome("identity");
+        let wrote: Result<ActionHash, _> = self.conductors[forger]
+            .call_fallible(&zome, "set_profile", named("Cora"))
+            .await;
+        if let Err(e) = wrote {
+            assert!(format!("{e:?}").contains("BlockedProvenance"), "{e:?}");
+        }
+    }
+
     pub fn agent(&self, i: usize) -> AgentPubKey {
         self.cells[i].agent_pubkey().clone()
     }
@@ -206,7 +218,7 @@ async fn refused_directory_records_count_for_nobody() {
     let held = p.approved().await;
     let made = forge(&p, &held).await;
     // Writing past the conductor doesn't send anything out; an ordinary write does.
-    let _: ActionHash = p.call(2, "identity", "set_profile", named("Cora")).await;
+    p.ordinary(2).await;
     let judges = [p.forger(0, IDENTITY).await, p.forger(1, IDENTITY).await];
     judged(&[&judges[0], &judges[1]], &made).await;
 

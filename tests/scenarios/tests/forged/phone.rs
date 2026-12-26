@@ -106,9 +106,7 @@ async fn a_phone_leaves_out_what_full_nodes_refused() {
         ("a vouch", vouch),
         ("a profile's link deleted", gone),
     ];
-    let _: ActionHash = p
-        .call(FORGER, "identity", "set_profile", named("Cora"))
-        .await;
+    p.ordinary(FORGER).await;
     let judges = [p.forger(0, IDENTITY).await, p.forger(1, IDENTITY).await];
     judged(&[&judges[0], &judges[1]], &made).await;
 
