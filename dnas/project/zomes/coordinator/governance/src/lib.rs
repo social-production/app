@@ -5,6 +5,7 @@
 
 mod apply;
 mod asset_write;
+mod ballots;
 mod calls;
 mod carry;
 mod challenge_write;
@@ -29,6 +30,7 @@ mod stock;
 mod ticks;
 mod values;
 mod views;
+mod vote_write;
 mod voters;
 mod write;
 
@@ -70,10 +72,11 @@ pub fn asset_decisions(call: In<()>) -> ExternResult<Vec<ProposalView>> {
     views::asset_decisions()
 }
 
+/// Vote, or change your vote while the proposal is undecided (ADR 0191).
 #[hdk_extern]
 pub fn vote(call: In<VoteInput>) -> ExternResult<ActionHash> {
     let input = enter(call)?;
-    let out = write::vote(input.proposal, input.choice)?;
+    let out = vote_write::vote(input.proposal, input.choice)?;
     touch()?;
     Ok(out)
 }
@@ -92,7 +95,7 @@ pub fn rate(call: In<RateInput>) -> ExternResult<ActionHash> {
 #[hdk_extern]
 pub fn close_proposal(call: In<ActionHash>) -> ExternResult<Option<ActionHash>> {
     let proposal = enter(call)?;
-    let out = write::close(&proposal, None)?;
+    let out = vote_write::close(&proposal)?;
     touch()?;
     Ok(out)
 }

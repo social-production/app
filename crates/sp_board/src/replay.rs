@@ -68,8 +68,10 @@ pub struct State<A> {
     pub seated_at: Option<i64>,
     pub removed_at: Option<i64>,
     /// Seated as a founder and not yet removed: short of the quorum is no reason to leave, as
-    /// nobody may have voted yet; a 66% no still removes them (ADR 0126).
+    /// nobody may have voted yet; enough votes that say no still remove them (ADR 0126).
     pub founding: bool,
+    /// Whether the votes gave this seat the power to remove child abuse material (`voted_in`).
+    voted_in: bool,
 }
 
 /// The account `me`'s standing at `now`, from its candidacy acts and the votes on it, in any
@@ -96,6 +98,7 @@ pub fn replay<A: Ord + Clone>(
         seated_at: None,
         removed_at: None,
         founding: false,
+        voted_in: false,
     };
     let mut boundary = sorted.first().map(|a| week_start(a.at) + WEEK_US);
     for act in sorted {
@@ -147,6 +150,19 @@ pub fn replay<A: Ord + Clone>(
     state
 }
 
+impl<A> State<A> {
+    /// Whether this seat lets its holder remove child abuse material and put it back (ADR
+    /// 0184): a founder still on the board, or a moderator whom enough people said yes to: the
+    /// vote formula's number, and never fewer than three. A volunteer seated while nobody votes
+    /// has the seat and not this. When more people become active and the votes no longer reach the
+    /// number, the power lasts as long as the seat's week of grace.
+    #[must_use]
+    pub fn may_remove(&self) -> bool {
+        matches!(self.standing, Standing::Moderator | Standing::Grace { .. })
+            && (self.founding || self.voted_in)
+    }
+}
+
 fn stats<A>(votes: &BTreeMap<A, bool>) -> Stats {
     let yes = u32::try_from(votes.values().filter(|v| **v).count()).unwrap_or(u32::MAX);
     let total = u32::try_from(votes.len()).unwrap_or(u32::MAX);
@@ -154,6 +170,12 @@ fn stats<A>(votes: &BTreeMap<A, bool>) -> Stats {
         yes,
         no: total - yes,
     }
+}
+
+/// The votes it takes to give a seat its power, and to vote a moderator out: `quorum`, and never
+/// fewer than three (owner, 26 Dec 2026).
+fn enough(quorum: u32) -> u32 {
+    quorum.max(u32::try_from(sp_takedown::SEAT_VOTES).unwrap_or(u32::MAX))
 }
 
 /// web's `_promote_qualified_candidates` then `_remove_unqualified_members`, for one account.
@@ -169,7 +191,9 @@ fn check<A>(state: &mut State<A>, at: i64, quorum: u32) {
         state.founding = false;
     };
     match state.standing {
-        Standing::Moderator | Standing::Grace { .. } if s.votes() > 0 && !s.approved() => {
+        Standing::Moderator | Standing::Grace { .. }
+            if s.votes() >= enough(quorum) && !s.approved() =>
+        {
             remove(state, at);
         }
         Standing::Moderator | Standing::Grace { .. } if s.votes() >= quorum || state.founding => {
@@ -183,4 +207,12 @@ fn check<A>(state: &mut State<A>, at: i64, quorum: u32) {
         Standing::Grace { ends } if at > ends => remove(state, ends),
         _ => {}
     }
+    // Three yes votes always: a removal cites them as its proof (`sp_takedown::check_seat_votes`).
+    let backed = s.approved() && s.yes >= enough(0);
+    state.voted_in = match state.standing {
+        Standing::Moderator | Standing::Grace { .. } => {
+            backed && (state.voted_in || s.votes() >= enough(quorum))
+        }
+        _ => false,
+    };
 }

@@ -3,8 +3,8 @@
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
 
   /**
-   * How moderators work (Platform and Moderators mockups §3): five numbered steps, the last
-   * saying plainly what a moderator does (web's explainer, ADR 0095's rules).
+   * How moderators work (Platform and Moderators mockups §3): numbered steps, the last
+   * two saying plainly what a moderator does (web's explainer, ADR 0095's rules).
    */
   let { open, onClose }: { open: boolean; onClose: () => void } = $props();
 
@@ -25,9 +25,21 @@
       t('If votes fall short but stay mostly yes, a seat lasts a week before it is lost.'),
     ],
     [
+      t('Voted out'),
+      t(
+        'Once as many people have voted as a seat needs, and at least three, less than 66% yes ends it at once. This goes for founders too.',
+      ),
+    ],
+    [
       t('What moderators do'),
       t(
-        "Merge the changes members approved on platform software projects. Nothing else: they don't decide on their own, and they can't block anything.",
+        'Merge the changes members approved on platform software projects. Members’ votes decide everything else, with one exception.',
+      ),
+    ],
+    [
+      t('The one exception'),
+      t(
+        'Founders, and moderators with enough votes (at least three), can remove reported child abuse material alone, at once. Anyone can read what they removed under Activity, and more than half of them can put it back.',
       ),
     ],
   ];

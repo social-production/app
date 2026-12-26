@@ -28,7 +28,6 @@ export const part27: Record<string, Entry> = {
     'يقبل المقترح هذا بعد أن تجعله خطته مشروعًا أو خدمة.',
   'Add a reason before submitting this phase change.':
     'يلزم إضافة سبب قبل إرسال تغيير المرحلة هذا.',
-  "Help requests don't take proposals.": 'لا تقبل طلبات المساعدة مقترحات.',
   'Join the project to vote.': 'يلزم الانضمام إلى المشروع للتصويت.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'لا يستطيع إدارة هذه الفعالية التي يديرها المنظمون إلا المنشئ أو المنظمون المشاركون.',
@@ -38,7 +37,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': 'لا ميثاق لهذا المشروع بعد.',
   'This vote has closed.': 'أُغلق هذا التصويت.',
   "Threads and posts don't take proposals.": 'لا تقبل النقاشات والمنشورات مقترحات.',
-  "You've already voted on this.": 'سبق أن صوّتّ على هذا.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'بلغ تغيير هذا الصوت الحد الأقصى. يُحتسب صوتك الأخير.',
   'At most {MAX_SPACES} spaces at a time.': 'الحد الأقصى للمساحات في المرة الواحدة: {MAX_SPACES}.',
   'Only organizers can invite people to a private event.':
     'لا يستطيع دعوة الناس إلى فعالية خاصة إلا المنظمون.',

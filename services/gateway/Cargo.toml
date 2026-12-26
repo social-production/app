@@ -17,6 +17,8 @@ geo = { workspace = true }
 holo_hash = { version = "=0.7.1", features = ["encoding"] }
 holochain = { workspace = true, features = ["wasmer-sys-cranelift", "encryption", "schema"] }
 holochain_keystore = "=0.7.1"
+# The databases themselves, to erase what moderators removed (ADR 0184).
+holochain_data = "=0.7.1"
 holochain_types = "=0.7.1"
 lair_keystore_api = "=0.7.1"
 mr_bundle = "=0.7.1"
@@ -27,6 +29,7 @@ push = { workspace = true }
 rand = "0.8"
 # Tests a would-be meeting point from outside (ADR 0168); already in the tree.
 reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
+pass_proof = { workspace = true }
 rmpv = { version = "1", features = ["with-serde"] }
 rustls = "0.23"
 serde = { workspace = true }
@@ -56,6 +59,8 @@ webauthn-rs = { version = "0.5", features = ["conditional-ui"] }
 [dev-dependencies]
 kitsune2_bootstrap_srv = "=0.5.2"
 log = "0.4"
+pass_proof = { workspace = true }
+rmpv = { version = "1", features = ["with-serde"] }
 
 [features]
 # On for the seed node's release build (deploy/seed-node/Dockerfile, `RELEASE=1` dev seed).

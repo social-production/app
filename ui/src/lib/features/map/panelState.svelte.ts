@@ -12,6 +12,8 @@ import type { MapMarker } from '#lib/maps/adapter.ts';
 
 /** Camera fallback when the place is Worldwide: land and seed pins, not empty ocean. */
 export const DEFAULT_CAMERA_CENTER = { latitude: -37.8136, longitude: 144.9631 };
+/** Marks the zoomed-out view of someone with no saved place: no pin, no distances (ADR 0185). */
+export const NO_PLACE = 'no-place';
 export const WORLD_ZOOM = 2;
 export const LOCAL_ZOOM = 11;
 

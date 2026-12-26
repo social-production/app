@@ -50,10 +50,11 @@
     kind: ScopeKind;
     slug: string;
     hash?: string;
-    /** The Platform channel's `?board=1`: open the moderator board (ADR 0095). */
+    /** The Platform's `?board=1` opens the moderator board, on Activity if asked (ADR 0184). */
     board?: boolean;
+    activity?: boolean;
   }
-  let { kind, slug, hash = '', board = false }: Props = $props();
+  let { kind, slug, hash = '', board = false, activity = false }: Props = $props();
 
   // The route re-creates this page per slug and fragment ({#key}), so reading the props once
   // is intended. A private community's invite link carries its seed in the fragment (ADR 0068).
@@ -260,6 +261,11 @@
         onRetry={() => void boardState.load()}
         onVolunteer={boardState.volunteer}
         onVote={boardState.vote}
+        acts={boardState.acts}
+        actsError={boardState.actsError}
+        startOnActivity={activity}
+        onActivity={() => void boardState.loadActs()}
+        onPutBack={boardState.putBack}
         onClose={() => (boardOpen = false)}
       />
     {/if}

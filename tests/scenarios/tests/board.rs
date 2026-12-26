@@ -119,11 +119,16 @@ async fn founders_are_the_first_moderators(net: &Net) {
         assert_eq!(row.standing, "moderator", "founder {founder}");
     }
     assert!(net.row(4, 4).await.is_none(), "eve isn't a founder");
-    // ann backs bob; eve's one no removes dan (approval under 66%).
+    // ann backs bob; eve's one no isn't enough to remove dan, three are (approval under 66%).
     net.vote_on(0, 1, "yes").await;
     net.vote_on(4, 3, "no").await;
     net.settle().await;
     assert_eq!(net.row(4, 1).await.map(|r| r.yes), Some(1));
+    assert!(net.row(4, 3).await.is_some(), "dan stays");
+    for i in [0, 1] {
+        net.vote_on(i, 3, "no").await;
+        net.settle().await;
+    }
     assert!(net.row(4, 3).await.is_none(), "dan removed");
     let dan: bool = net.call(0, "is_moderator", net.agent(3)).await;
     assert!(!dan);

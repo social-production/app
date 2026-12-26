@@ -144,8 +144,6 @@ export const part9: Record<string, Entry> = {
     'إذا نجح التصويت، يتغير ما يلي: {list}. ويبقى كل ما عدا ذلك كما هو.',
   'If this passes, the {list} change. Everything else stays as it is.':
     'إذا نجح التصويت، يتغير ما يلي: {list}. ويبقى كل ما عدا ذلك كما هو.',
-  'Request approved by both': 'وافق الطرفان على الطلب',
-  'Both sides vote on the request': 'يصوّت الطرفان على الطلب',
   Sent: 'أُرسل',
   'A member of the group that keeps it signs, with a photo':
     'يوقّع عضو من المجموعة التي تحفظه، مع صورة',

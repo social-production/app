@@ -26,8 +26,9 @@ export const part17: Record<string, Entry> = {
   'Send to confirm': 'Отправить на подтверждение',
   '{n} of {total}': '{n} из {total}',
   'How well does it satisfy "{value}"?': 'Насколько он отвечает ценности «{value}»?',
-  'Does this plan meet the need? Your vote is final.':
-    'Отвечает ли план потребности? Голос нельзя изменить.',
+  'You can change your vote until it’s decided.': 'Голос можно изменить, пока решение не принято.',
+  'Does this plan meet the need? You can change your vote until it’s decided.':
+    'Отвечает ли план потребности? Голос можно изменить, пока решение не принято.',
   'Review · {n} questions': 'Оценить · вопросов: {n}',
   "What's new?": 'Что нового?',
   'Members vote before it appears.': 'Участники голосуют, прежде чем оно появится.',

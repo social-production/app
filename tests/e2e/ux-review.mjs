@@ -112,14 +112,13 @@ try {
   await page.getByRole("button", { name: "Publish proposal" }).click();
   await page.locator(".project-detail h1").waitFor({ timeout: 120_000 });
   await shot("detail");
-  for (const tab of ["Participation", "Links", "History"]) {
-    // The Participation tab reads "Take part" on a phone; its name stays Participation.
+  for (const tab of ["Take part", "Links", "History"]) {
     await page.getByRole("tab", { name: tab }).click();
     await page.waitForTimeout(2500);
     await shot(`detail-${tab.toLowerCase().replace(" ", "-")}`);
   }
   // Add value with its rating, and the one-sheet phase move.
-  await page.getByRole("tab", { name: "Participation" }).click();
+  await page.getByRole("tab", { name: "Take part" }).click();
   await page.getByRole("button", { name: "Add value" }).click();
   await page.getByPlaceholder(/^Add a value/).fill("Quiet at night");
   await page.getByRole("button", { name: "Importance 8 of 10" }).click();
@@ -135,7 +134,7 @@ try {
   await page.getByRole("button", { name: "Create", exact: true }).click();
   await shot("create-menu", { full: false });
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Open networks" }).click();
+  await page.getByRole("button", { name: "Open channels and communities" }).click();
   await page.locator(".left-rail .rail-find").waitFor();
   await shot("left-rail", { full: false });
   await page.getByRole("button", { name: "Discover" }).click();

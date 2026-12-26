@@ -1,11 +1,16 @@
 # UX map: where every screen, dock, sheet, card and button lives
 
-The index for UX and modernisation work. The guide is written by hand: the shell, each
-screen's anatomy, and the shared parts (docks, sheets, cards, buttons, marks, styles). Below
-it, the **inventory** lists every route, every Svelte component and every stylesheet under
-`ui/src` with its one-line purpose. `scripts/ux-map.py` generates the inventory from each
-file's first doc comment, and `scripts/check-fast.sh` fails when it is out of date. So a new
-file can't be missed: run `python3 scripts/ux-map.py` and commit the doc with it.
+The index for UX and modernisation work, in three parts:
+
+1. **The guide**, by hand: how to work on UX, the shell, buttons, cards and marks.
+2. **[Every screen, bar, sheet and menu](#every-screen-bar-sheet-and-menu)** with its files, state
+   and browser test, made by `node scripts/map.mjs` from `docs/map/parts/*.json`. The same data
+   makes **[the map with pictures](map/index.html)** in plain words, where every place has an id
+   such as `project.history` for the owner to point at.
+3. **[The inventory](#inventory)**: every route, component and stylesheet with its one-line
+   purpose, made by `python3 scripts/ux-map.py` from each file's first doc comment.
+
+`scripts/check-fast.sh` fails when 2 or 3 is out of date, or when a page, sheet or menu is missing.
 
 How the code is layered (`docs/CODE_RULES.md`, CI-enforced):
 
@@ -34,9 +39,17 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
     capsules, radii).
 - **Colours:** text on brand-green fills uses `var(--page-bg)` (or `--on-brand`), never
   `#fff`.
-- **Joined capsules:** docks, toolbars and sheet footers share one look. The rules are in
-  `ux/dock.css`, `ux/dockjoin.css` (segments, the narrow "tight" mode), `ux/sheetjoin.css`
-  and `ux/sheetdock.css`.
+- **Buttons: which kind goes where.**
+  - *Under a form, in a sheet or a wizard (ADR 0192):* separate pills, at most two in a row. Back on
+    the left, the main action on the right: `StepButtons`, or a sheet's `.sheet-actions`, both styled
+    by `ux/stepbuttons.css`. The × at the top is the only way out; no Cancel beside it. Leaving
+    with something typed asks first, by itself (`actions/leaveGuard.svelte.ts`).
+  - *A yes or no (ADR 0190):* `components/governance/AnswerPair.svelte`, or `VoteChoiceBar` for votes,
+    with `ux/answers.css`: no first, yes second. Red only for what ends or destroys something.
+  - *A page's own bottom bar:* the one place left with joined segments, in one floating capsule
+    beside the round back button (`DetailActionDock`; `ux/dock.css`, `ux/dockjoin.css`). The owner
+    likes the project page's bar: leave it as it is.
+  - `node tests/e2e/sheets.mjs` opens every sheet with sample data and checks these rules.
 
 ## The shell (on every page)
 
@@ -49,7 +62,7 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 | Left rail (desktop nav) | `components/shell/LeftRail.svelte`, `RailLinkRow.svelte` | `rail.css`, `ux/rail.css` |
 | Right rail (activity, upcoming, cleared) | `features/shell/RightRailPanel.svelte`, `components/rail/*` | `ux/railcards.css`, `ux/railtabs.css` |
 | Bottom nav (phone) and its More sheet | `components/shell/MobileBottomNav.svelte`, `MobileMoreSheet.svelte` | `ux/controls.css` |
-| Create button and its type picker | `components/shell/CreateFab.svelte`, `components/create/TypeSelector.svelte` | `fab.css` |
+| Create button and its menu | `components/shell/CreateFab.svelte`, `features/shell/createLinks.ts` | `fab.css` |
 | "Sign in to …" notice | `features/shell/AuthActionNotice.svelte`, `stores/authNotice.svelte.ts` | `notice.css` |
 | Channel and community discovery sheet | `features/shell/ScopeDiscoverSheet.svelte` | `ux/discover.css` |
 | Share sheet host | `features/shell/ShareHost.svelte`, then `components/overlay/ShareSheet.svelte` | `ux/sharesheet.css` |
@@ -59,120 +72,17 @@ Strings go through `t()` (`lib/i18n/index.ts`) and are all listed in [STRINGS.md
 | Calls | `features/calls/CallHost.svelte`, `components/calls/CallControls.svelte` | `calls.css` |
 | Back buttons | `components/BackButton.svelte`, `stores/backButtons.svelte.ts` | `ux/backbuttons.css` |
 
-## Screens
+## Bars and sheets: the shared pieces
 
-The route table in the inventory gives every URL's page file and the feature it mounts.
-
-- **Home feed (`/`):** `features/projects/feed/ProjectFeed.svelte`, with:
-  - the header and filters: `FeedHeader`, `FeedFilterBar` and `FeedFilterSheet`;
-  - Region controls: `RegionControls`;
-  - the empty state: `HomeFeedEmpty`;
-  - state: `homeFeedState`, `feedState` and `regionState`.
-- **Detail pages** (`/projects/[id]`, `/events/[id]`): `features/projects/detail/ProjectDetail.svelte`.
-  - Header: `SpaceArtHeader` (cover and picture) and `ContextPanel` (facts:
-    `components/detail/*`).
-  - Tabs: `components/DetailTopTabs.svelte`.
-  - **Take part** tab: `ParticipationPanel`. It holds:
-    - `PhaseStepper` and `DetailPhaseContext`;
-    - the phase body: `PlanPhase`, `ActivityPhase`, `ValuePhase` or `ClosedSummary`;
-    - `PhaseChangeSection`;
-    - the toolbar: `components/governance/PhaseWorkToolbar.svelte`.
-  - Chat tab: `ProjectChat`, then `components/chat/ChatPanel.svelte`.
-  - Links tab: `LinksTab`, then `components/links/*`.
-  - History tab: `ProjectHistory`, then `components/governance/HistoryTab.svelte`.
-  - Members: `features/projects/members/MembersPage.svelte`.
-  - Edit: `ProposeEditSheet`. Updates: `components/overlay/UpdateSheet.svelte`.
-- **Request detail (`/help-requests/[id]`):** `features/projects/help/HelpRequestDetail.svelte`,
-  with the dock `HelpRolesDock`.
-- **Post and thread pages** (`/posts/[id]`, `/threads/[id]`):
-  `features/projects/discussions/DiscussionPage.svelte`.
-  - Post: `PostHeader` and `PostCommentView`.
-  - Thread: `ThreadOverview`.
-  - Comments: `components/discussion/*`. Dock: `DiscussionActions`.
-- **Channels, communities and #platform** (`/channels/[slug]`, `/communities/[slug]`,
-  `/platform`): `features/projects/scopes/ScopePage.svelte`.
-  - Header: `ScopeHeader`.
-  - Sheets: `ScopeSettingsSheet` and `ScopeVoteSheet`.
-  - The moderator board: `components/board/*`.
-- **Create flows (`/create/*`):**
-  - Project: `features/projects/create/CreateProject.svelte` (`createState`).
-  - Event: `CreateEvent.svelte` (`eventCreateState`).
-  - Request: `help/CreateHelpRequest.svelte`.
-  - Post and thread: `discussions/CreatePost.svelte` and `CreateThread.svelte`.
-  - Channel and community: `scopes/CreateScope.svelte`.
-  - Shared steps: `components/create/*`.
-- **Wizards:**
-  - Plans: `components/plans/PlanWizard.svelte` (shell `PlanWizardShell`).
-  - Activities: `components/activities/ActivityWizard.svelte`.
-  - Software: `features/projects/software/SoftwareWizard.svelte`.
-  - Styles: `ux/wizarddock.css`, `ux/createsteps.css` and `ux/activitywizard.css`.
-- **Messages (`/messages`):** `features/messages/MessagesPage.svelte`.
-  - Conversation: `ConversationView`, `ChatHeader` and `ChatMenus`.
-  - Group info: `ChatAboutPage`. New chat: `NewMessagePage`.
-  - Parts: `components/messages/*`.
-- **Profile** (`/profile`, `/profile/[agent]`): `features/people/ProfileView.svelte`, with:
-  - the hero: `components/people/ProfileHero.svelte`;
-  - `ProfileMenu`, `EditProfileSheet` and `TrustSheets`;
-  - the bot review card: `BotReviewCard`;
-  - the feed under it: `features/projects/feed/ProfileFeed.svelte`.
-- **Other pages:**
-  - Settings: `features/settings/SettingsPage.svelte`. Each section is its own `*Settings`
-    file, built from `components/settings/*`.
-  - Notifications: `features/notifications/NotificationsPage.svelte`, with cards in
-    `components/cards/NotificationCard.svelte`.
-  - Search: `features/search/SearchPage.svelte`.
-  - People: `features/people/PeoplePage.svelte`.
-  - Invites: `features/invites/InvitesPage.svelte`.
-  - Feedback: `features/feedback/*`.
-  - About and Get the app: `features/about/*`.
-  - Onboarding and sign-in: `features/account/*`.
-  - Health: `features/health/HealthPanel.svelte`.
-
-## Docks and toolbars (the bar at the bottom of a detail page)
-
-| Dock | File | Used on |
-| --- | --- | --- |
-| The frame every detail dock sits in (portal target `#detail-participation-actions`) | `components/DetailActionDock.svelte` | all detail pages |
-| Project/event dock: Support/Oppose, Join, Share, ⋯ | `features/projects/detail/ProjectDock.svelte` (+ `JoinActions`, `DetailShare`, `DockMore`) | project, event |
-| Take part dock (votes in progress, join) | `features/projects/detail/ParticipationDock.svelte`, `components/governance/VoteDock.svelte` | Take part tab |
-| Take part toolbar: `+ Add`, Requests, Phase ▾ (portalled into the dock) | `components/governance/PhaseWorkToolbar.svelte`, `AddMenu.svelte`, `PhaseMenu.svelte` | Take part tab |
-| Phase moves and repository votes sheet | `components/governance/PhaseMoveSheet.svelte` | Phase ▾ |
-| Request roles dock | `features/projects/help/HelpRolesDock.svelte` | request detail |
-| Post/thread dock | `features/projects/discussions/DiscussionActions.svelte` | post, thread |
-| Collective service requests (Request ▾ / Requests ▾) | `features/projects/requests/CollectiveRequests.svelte` | services |
-| Join/follow split button with count | `components/MembershipSplitButton.svelte` | scopes, profiles |
-| Round green `+` | `components/RoundPlusButton.svelte` | toolbars |
-
-Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css`.
-
-## Sheets and popups
-
-- **The base:** every popup builds on `components/overlay/OverlaySheet.svelte`.
-  - Close is the footer ×.
-  - Actions go in `.sheet-actions`.
-  - Confirms use `ConfirmDialog.svelte`.
-- **Shared sheets in `components/overlay/`:**
-  - `EditSheet` and `UpdateSheet`
-  - `PeopleSheet` (members, followers)
-  - `ScopeSheet`
-  - `ShareSheet`, `ShareActions`, `ShareOutside` and `ShareUserMenu`
-  - `PhotoViewer` (zoom and pan)
-  - `ImageCropper`
-- **Vote sheets** (phase, edit, update, plan, PR, merge, capability) share one layout:
-  `components/governance/VoteDecisionBody.svelte`, `VoteTally`, `VoteChoiceBar` and
-  `VoteKicker`.
-- **Other sheets:**
-  - Plans: `PlanSheet`.
-  - Pull requests: `PullRequestSheet`.
-  - Requests: `RequestsSheet`, `RequestComposer` and `RequestSettingsSheet`.
-  - QR cards: `features/projects/qrcard/QrCardSheet.svelte`.
-  - Directions and places: `features/map/DirectionsSheet.svelte` and `PlaceSheet`.
-  - Reports: `components/moderation/ReportComposer.svelte`.
-  - Feedback: `components/feedback/FeedbackComposeSheet.svelte`.
-  - Values: `components/values/AddValueSheet.svelte`.
-  - The board: `components/board/*Sheet.svelte`.
-- **Styles:** `ux/sheets.css`, `ux/sheetjoin.css`, `ux/sheetdock.css`, `ux/decisionsheet.css`,
-  plus one file per sheet (`ux/plansheet.css`, `ux/requestsheet.css` and so on).
+| Piece | File |
+| --- | --- |
+| The bar at the bottom of a detail page (portal target `#detail-participation-actions`) | `components/DetailActionDock.svelte` |
+| What a phase adds to that bar: the green + and the phase button | `components/governance/PhaseWorkToolbar.svelte`, `AddMenu.svelte`, `PhaseMenu.svelte`, `components/RoundPlusButton.svelte` |
+| The vote waiting above that bar | `components/governance/VoteDock.svelte` |
+| Every sheet: from the bottom on phones, a centred popup on a computer | `components/overlay/OverlaySheet.svelte` (`ux/sheets.css`, `ux/desktopsheets.css`) |
+| A form with steps behind the + button; other wizards | `components/create/CreateSheet.svelte` (`ux/createsteps.css`); `components/plans/PlanWizardShell.svelte` |
+| A small question; "Leave without finishing?" | `components/overlay/ConfirmDialog.svelte`, `LeaveDialog.svelte` |
+| What every vote sheet shows | `components/governance/VoteDecisionBody.svelte`, `VoteTally`, `VoteChoiceBar`, `VoteKicker` (`ux/decisionsheet.css`) |
 
 ## Feed cards
 
@@ -204,8 +114,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | Follow / Message | `features/people/FollowButton.svelte`, `MessageButton.svelte` |
 | Report control and menu | `components/moderation/ReportControl.svelte`, `ReportMenu`, `CardReport` |
 | Language picker | `components/language/LanguagePicker.svelte` |
-| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte`, `RadiusCombobox` |
-| Map filter capsule | `features/map/MapFilterCapsule.svelte`, `MapFilters` (`ux/mapcapsule.css`) |
+| Location and radius | `components/location/LocationPicker.svelte`, `components/map/RadiusChips.svelte` |
+| Map filter capsule | `features/map/MapFilterCapsule.svelte` (`ux/mapcapsule.css`; on a computer `ux/mapbar.css`), `MapControls.svelte` |
 | Infinite scroll | `components/InfiniteSentinel.svelte` |
 
 ## Marks, badges and icons
@@ -222,6 +132,474 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | Kind and scope glyphs (feed, map pins) | `components/icons/KindGlyph.svelte`, `ScopeGlyph`, `SurfaceIcon`, `ToolbarIcon` |
 | Empty states and feed end | `components/empty/EmptyState.svelte`, `FeedEnd` (`ux/empty.css`) |
 | Loading | `components/loading/*` (skeletons, `LoadingLine`) |
+
+<!-- MAP:START (made by scripts/map.mjs; do not edit by hand) -->
+
+## Every screen, bar, sheet and menu
+
+280 places. The same list with pictures, plain words and how to get to each one is [docs/map/index.html](map/index.html);
+as data it is [map/map.json](map/map.json). `f/` is `ui/src/lib/features/`, `c/` is `ui/src/lib/components/`, and tests are `tests/e2e/<name>.mjs`.
+
+### Everywhere
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `shell.top-bar` | Top bar | `c/shell/Topbar.svelte` |  | shell |
+| `shell.bottom-bar` | Bottom bar | `c/shell/MobileBottomNav.svelte`, `f/shell/navTabs.ts` |  | shell |
+| `shell.activity-coming-up` | My activity: Coming up | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.activity-votes` | My activity: Votes | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.activity-requests` | My activity: Requests | `f/shell/RightRailPanel.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.search` | Search | `f/search/SearchOverlay.svelte` | `f/search/liveSearch.ts` | search, sheets |
+| `search.results` | Search results | `f/search/SearchPage.svelte` |  | search |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `shell.create-menu` | The + menu | `c/shell/CreateFab.svelte`, `f/shell/createLinks.ts` |  | shell |
+| `shell.sign-in-to-create` | Sign in to create | `c/shell/SignInToCreate.svelte` |  | sheets |
+| `shell.more` | The More menu | `c/shell/MobileMoreSheet.svelte` |  | shell, sheets |
+| `shell.more-guest` | The More menu, signed out | `c/shell/MobileMoreSheet.svelte` |  | guests, sheets |
+| `shell.networks` | Channels and communities panel | `c/shell/LeftRail.svelte`, `c/shell/RailLinkRow.svelte` |  | shell, rail |
+| `shell.discover` | Discover channels and communities | `f/shell/ScopeDiscoverSheet.svelte` |  | discover, sheets |
+| `shell.activity` | My activity panel | `f/shell/RightRailPanel.svelte`, `f/shell/RailWeek.svelte` | `stores/activityRail.svelte.ts` | rail |
+| `shell.signed-out-notice` | Why you were signed out | `f/shell/AuthActionNotice.svelte` | `stores/authNotice.svelte.ts` | sheets |
+| `shell.share` | Share | `c/overlay/ShareSheet.svelte`, `c/overlay/ShareUserMenu.svelte`, `c/overlay/ShareActions.svelte`, `f/shell/ShareHost.svelte` |  | shell, sheets |
+| `shell.photo` | Looking at a photo | `c/overlay/PhotoViewer.svelte` |  | attachments, sheets |
+| `shell.crop` | Adjust a photo | `c/overlay/ImageCropper.svelte`, `f/shell/PhotoCropHost.svelte` |  | scope-pictures, sheets |
+| `shell.options` | The ⋮ menu of a post, thread, project or comment | `c/moderation/ReportMenu.svelte`, `c/moderation/ReportControl.svelte`, `c/moderation/CardReport.svelte` |  | reports, edits, sheets |
+| `shell.report-vote` | Vote on a report | `c/moderation/ReportMenu.svelte` |  | reports, sheets |
+| `shell.report` | Report something | `c/moderation/ReportComposer.svelte`, `c/chat/ChatReportComposer.svelte` |  | reports, message-reports, sheets |
+| `shell.card-places` | A card’s channels and communities | `c/overlay/ScopeSheet.svelte` |  | sheets |
+| `shell.are-you-sure` | Are you sure? | `c/overlay/ConfirmDialog.svelte`, `f/projects/detail/ProjectDetail.svelte`, `f/projects/discussions/DiscussionPage.svelte`, `c/chat/ChatPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | edits, chat, sheets |
+| `shell.leave-unfinished` | Leave without finishing? | `c/overlay/LeaveDialog.svelte` |  | steps, sheets |
+| `shell.undo-vote` | Five seconds to undo a vote | `c/governance/HeldVoteBar.svelte`, `f/shell/HeldVoteHost.svelte` |  | undo-votes, sheets |
+| `shell.new-version` | A new version is ready | `f/network/UpdateOffer.svelte` |  | sheets |
+
+### Account
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `account.log-in` | Log in | `f/account/PhraseSignIn.svelte`, `f/account/Welcome.svelte` |  | accounts |
+| `account.this-device` | Add this device to your account | `f/settings/link/LinkWaiting.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices |
+| `account.add-device` | Add a device | `f/settings/link/LinkApprove.svelte`, `f/settings/link/LinkDevicePage.svelte` |  | devices |
+| `account.how-to-delete` | Delete your account (help page) | `f/account/DeleteAccountPage.svelte`, `c/account/LeaveSummary.svelte` |  |  |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `account.sign-up` | Sign up: username | `f/account/SignupFlow.svelte`, `f/account/Welcome.svelte`, `f/account/OnboardingPage.svelte` |  | accounts |
+| `account.sign-up-words` | Sign up: your 24 words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
+| `account.sign-up-check` | Sign up: check the words | `f/account/SignupFlow.svelte` |  | accounts, sheets |
+| `account.sign-up-agreement` | Sign up: community agreement | `f/account/SignupFlow.svelte`, `c/account/CommunityAgreement.svelte` |  | accounts, sheets |
+| `account.sign-up-working` | Making the account | `f/account/SignupFlow.svelte` |  | accounts, sheets |
+| `account.log-in-wait` | Waiting while logging in | `f/account/ProgressSteps.svelte` |  | accounts, sheets |
+| `account.confirm-device` | Add this device? | `f/settings/link/LinkConfirm.svelte` |  | devices, sheets |
+| `account.offer-passkey` | Offer: a passkey | `f/account/PasskeyOffer.svelte` |  | accounts, sheets |
+| `account.offer-notifications` | Offer: notifications | `f/account/NotifyOffer.svelte` |  | sheets |
+| `account.not-saved-yet` | Signing out before the account is saved | `c/account/LeaveDialogs.svelte`, `f/account/AccountGate.svelte` |  | sheets |
+
+### Home
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `home.feed` | Home feed: Global | `f/projects/feed/ProjectFeed.svelte`, `f/projects/feed/FeedHeader.svelte` | `f/projects/feed/homeFeedState.svelte.ts` | shell, coming-back |
+| `home.mine` | Home feed: Home | `f/projects/feed/ProjectFeed.svelte`, `f/projects/feed/FeedHeader.svelte` | `f/projects/feed/homeFeedState.svelte.ts` | follows |
+| `home.region` | Home feed: Region | `f/projects/feed/ProjectFeed.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
+| `home.card` | A card in the feed | `c/cards/SpaceCard.svelte`, `c/cards/ProjectCard.svelte`, `c/cards/EventCard.svelte`, `c/cards/HelpRequestCard.svelte`, `c/cards/ThreadCard.svelte`, `c/cards/PersonalPostCard.svelte`, `c/cards/FeedActions.svelte`, `c/cards/FeedCardTop.svelte` |  | projects |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `home.empty` | An empty feed | `f/projects/feed/HomeFeedEmpty.svelte` |  | region, discover, oddities |
+| `home.filters` | Filter the feed | `f/projects/feed/FeedFilterSheet.svelte`, `f/projects/feed/FeedFilterBar.svelte` | `f/projects/feed/feedState.svelte.ts` | shell, sheets |
+| `home.region-filters` | Filter the feed, with place and distance | `f/projects/feed/RegionControls.svelte`, `f/projects/feed/FeedFilterSheet.svelte` | `f/projects/feed/regionState.svelte.ts` | region |
+
+### Starting something
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `create.post` | New post | `f/projects/discussions/CreatePost.svelte` |  | threads, sheets |
+| `create.thread` | New thread: title and text | `f/projects/discussions/CreateThread.svelte` |  | threads, sheets |
+| `create.thread-tags` | New thread: where people find it | `f/projects/discussions/CreateThread.svelte`, `f/projects/scopes/ScopeTagsStep.svelte` |  | threads, sheets |
+| `create.project-basics` | New proposal: what you propose | `f/projects/create/CreateProject.svelte` | `f/projects/create/createState.svelte.ts` | projects, steps, sheets |
+| `create.project-tags` | New proposal: where people find it | `f/projects/create/CreateProject.svelte`, `f/projects/scopes/ScopeTagsStep.svelte` | `f/projects/create/createState.svelte.ts` | projects, sheets |
+| `create.project-place` | New proposal: where it happens | `f/projects/create/CreateProject.svelte`, `c/create/LocationIntent.svelte` | `f/projects/create/createState.svelte.ts` | projects, places, sheets |
+| `create.project-check` | New proposal: check and publish | `f/projects/create/CreateProject.svelte` | `f/projects/create/createState.svelte.ts` | projects, sheets |
+| `create.direct-use` | The direct-use rule | `c/create/PolicyNotice.svelte` |  | sheets |
+| `create.event-basics` | New private event: what is happening | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, events, sheets |
+| `create.event-audience` | New private event: who can find it | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-invite` | New private event: who is invited | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-control` | New private event: who runs it | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-place` | New private event: where it happens | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-plan` | New private event: when, and what happens | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.event-check` | New private event: check and publish | `f/projects/create/CreateEvent.svelte` | `f/projects/create/eventCreateState.svelte.ts` | private-events, sheets |
+| `create.request-basics` | New request: what you need | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-place` | New request: where it is | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-time` | New request: when | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-tags` | New request: where people find it | `f/projects/help/CreateHelpRequest.svelte`, `f/projects/scopes/ScopeTagsStep.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-roles` | New request: who you need | `f/projects/help/HelpRolesStep.svelte`, `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.request-check` | New request: check and publish | `f/projects/help/CreateHelpRequest.svelte` | `f/projects/help/helpCreateState.svelte.ts` | help-requests, sheets |
+| `create.channel` | New channel | `f/projects/scopes/CreateScope.svelte` |  | scope-pictures, sheets |
+| `create.community` | New community | `f/projects/scopes/CreateScope.svelte` |  | closed-communities, sheets |
+| `create.pin` | Place it on the map | `c/location/PinOnMapSheet.svelte`, `c/location/PinOnMapButton.svelte` |  | places, sheets |
+
+### Project
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `project.details` | Project page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte`, `c/DetailTopTabs.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, guests |
+| `project.event` | Event page: Details | `f/projects/detail/ProjectDetail.svelte`, `f/projects/detail/ContextPanel.svelte` | `f/projects/detail/detailState.svelte.ts` | events, private-events |
+| `project.take-part` | Project page: Take part | `f/projects/detail/ParticipationPanel.svelte`, `c/governance/PhaseStepper.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `project.commons` | Project page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
+| `project.commons-manager` | Commons group’s page: Commons | `f/projects/assets/AssetsTab.svelte` |  | borrow, sheets |
+| `project.chat` | Project page: Chat | `f/projects/detail/ProjectChat.svelte`, `c/chat/ChatPanel.svelte` | `c/chat/chatState.svelte.ts` | public-chats, chat |
+| `project.links` | Project page: Links | `f/projects/detail/LinksTab.svelte` | `f/projects/detail/linksState.svelte.ts` | links |
+| `project.history` | Project page: History | `f/projects/detail/ProjectHistory.svelte`, `c/governance/HistoryTab.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `project.dock` | Project page’s bottom bar | `f/projects/detail/ProjectDock.svelte`, `f/projects/detail/JoinActions.svelte`, `c/DetailActionDock.svelte` | `f/projects/detail/detailState.svelte.ts` | projects |
+| `project.dock-guest` | Project page’s bottom bar, signed out | `f/projects/detail/JoinActions.svelte`, `f/projects/detail/GuestShare.svelte` | `f/projects/detail/detailState.svelte.ts` | guests |
+| `project.members` | People in a project | `f/projects/members/MembersPage.svelte`, `f/projects/members/ProjectMembers.svelte` | `f/projects/detail/detailState.svelte.ts` | projects, private-events, sheets |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `project.dock-more` | Project page’s ⋮ menu | `f/projects/detail/DockMore.svelte` |  | projects, edits |
+| `project.update` | What’s new? | `c/overlay/UpdateSheet.svelte` |  | governance, sheets |
+| `project.edit` | Propose an edit | `f/projects/detail/ProposeEditSheet.svelte`, `c/overlay/EditSheet.svelte` |  | edits, sheets |
+| `project.invite` | Invite to a private event | `f/projects/detail/DetailShare.svelte`, `c/overlay/ShareSheet.svelte` | `f/projects/detail/detailState.svelte.ts` | private-events, sheets |
+| `project.member-menu` | A member’s ⋮ menu | `f/projects/members/MemberRow.svelte` |  | private-events |
+| `project.link` | Link a project: which one | `c/links/LinkComposer.svelte` |  | links, sheets |
+| `project.link-why` | Link a project: why | `c/links/LinkComposer.svelte` |  | links, sheets |
+| `project.qr-card` | Download a QR card | `f/projects/qrcard/QrCardSheet.svelte` |  | sheets |
+
+### Take part
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `take-part.proposal` | Proposal phase: values | `f/projects/phases/ValuePhase.svelte`, `c/values/ValueCard.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `take-part.plan` | Plan phase | `f/projects/phases/PlanPhase.svelte`, `c/plans/PlanCard.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+| `take-part.activity` | Activity phase | `f/projects/phases/ActivityPhase.svelte`, `c/activities/ActivityCalendar.svelte`, `c/activities/ActivityAgenda.svelte`, `f/projects/phases/PastSessions.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities |
+| `take-part.closed` | Closed | `f/projects/phases/ClosedSummary.svelte` | `f/projects/detail/detailState.svelte.ts` | convert, sheets |
+| `take-part.dock` | Take part’s bottom bar | `f/projects/detail/ParticipationDock.svelte`, `c/governance/PhaseWorkToolbar.svelte`, `c/governance/VoteDock.svelte` | `f/projects/detail/detailState.svelte.ts` | governance |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `take-part.add-value` | Add value | `c/values/AddValueSheet.svelte` |  | governance, sheets |
+| `take-part.about-value` | About a value | `c/values/ValueCard.svelte` |  | sheets |
+| `take-part.add-menu` | The + Add menu | `c/governance/PhaseMenu.svelte`, `c/governance/AddMenu.svelte`, `f/projects/phases/takePartAdds.ts` |  | software, distribution, sheets |
+| `take-part.move` | Where should this go next? | `c/governance/PhaseMoveSheet.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/detail/detailState.svelte.ts` | governance, convert, sheets |
+| `plan.kind` | What kind of plan? | `f/projects/phases/PlanPhase.svelte` | `f/projects/detail/detailState.svelte.ts` | governance, sheets |
+| `plan.new-overview` | Making a plan: title and text | `c/plans/PlanWizard.svelte`, `c/plans/PlanWizardStep.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-type` | Making a plan: standard or software | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | software, sheets |
+| `plan.new-repository` | Making a plan: the repository | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | software, sheets |
+| `plan.new-place` | Making a plan: where | `c/plans/PlanPlace.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-requests` | Making a plan: does it take requests? | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | collective-requests, sheets |
+| `plan.new-sharing` | Making a plan: how things are shared out | `c/plans/ShareRuleStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | distribution, sheets |
+| `plan.new-when` | Making a plan: when is it? | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | events, sheets |
+| `plan.new-date` | Making a plan: which date | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | events, sheets |
+| `plan.new-time` | Making a plan: start and finish | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | events, sheets |
+| `plan.new-support` | Making a plan: what support it answers | `c/plans/PlanWizardStep.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-stages` | Making a plan: the stages | `c/plans/PlanStagesEditor.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.new-check` | Making a plan: check and propose | `c/plans/PlanReviewSummary.svelte`, `c/plans/PlanWizard.svelte` | `domain/planForm.ts` | governance, sheets |
+| `plan.read` | Reading a plan | `c/plans/PlanSheet.svelte`, `c/plans/PlanDetails.svelte` |  | governance, sheets |
+| `plan.question` | Voting on a plan: one question | `c/plans/PlanQuestion.svelte`, `c/plans/PlanSheet.svelte` |  | governance, sheets |
+| `plan.vote` | Voting on a plan: No or Yes | `c/plans/PlanReview.svelte`, `c/plans/PlanSheet.svelte` |  | governance, undo-votes, sheets |
+| `vote.dock-sheet` | Votes one after another | `c/governance/VoteDock.svelte`, `c/governance/VoteDecisionBody.svelte`, `c/governance/VoteTally.svelte`, `c/governance/VoteChoiceBar.svelte` |  | governance, undo-votes, sheets |
+| `vote.history-sheet` | A decision in History | `c/governance/DecisionHistoryCard.svelte` |  | governance, sheets |
+
+### Activities, software and requests
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `software.code` | Software project: Code | `f/projects/software/SoftwarePanel.svelte`, `f/projects/software/CodeAddDock.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `service.requests` | Service: Requests | `f/projects/requests/RequestList.svelte`, `f/projects/requests/CollectiveRequests.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, service-requests |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `activity.open` | An activity | `c/activities/ActivityCard.svelte`, `c/activities/ActivityRoles.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities, sheets |
+| `activity.join-first` | Join first? | `f/projects/phases/JoinFirst.svelte` | `f/projects/phases/activitiesState.svelte.ts` | activities, sheets |
+| `activity.safety` | Safety steps before joining | `c/activities/SafetyJoinSheet.svelte` |  | activity-safety, sheets |
+| `activity.past` | A past activity: was it completed? | `c/activities/ActivityHistory.svelte`, `c/activities/HistoryRating.svelte` |  | activities, sheets |
+| `activity.new-when` | New activity: name and time | `c/activities/ActivityWhenStep.svelte`, `c/activities/ActivityWizard.svelte`, `c/plans/PlanWizardShell.svelte` | `domain/activityForm.ts` | activities, sheets |
+| `activity.new-where` | New activity: where | `c/activities/ActivityWhereStep.svelte`, `c/activities/ActivityWizard.svelte` | `domain/activityForm.ts` | activities, sheets |
+| `activity.new-roles` | New activity: who’s needed | `c/activities/RolesEditor.svelte`, `c/activities/ActivityWizard.svelte`, `c/activities/SafetyEditor.svelte` | `domain/activityForm.ts` | activities, activity-safety, sheets |
+| `activity.new-check` | New activity: check and add | `c/activities/ActivityReview.svelte`, `c/activities/ActivityWizard.svelte` | `domain/activityForm.ts` | activities, sheets |
+| `software.new-pr` | Pull request: title | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.new-pr-link` | Pull request: number and address | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.new-pr-summary` | Pull request: summary | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.new-pr-check` | Pull request: check and propose | `f/projects/software/SoftwareWizard.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.pr-vote` | Vote on a pull request | `f/projects/software/PullRequestSheet.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.pr-merge` | Record the merge | `f/projects/software/PullRequestSheet.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.mergers` | Who may merge | `f/projects/software/SoftwareWizard.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `software.repository` | Replace the repository | `f/projects/software/SoftwareWizard.svelte`, `f/projects/phases/PhaseChangeSection.svelte` | `f/projects/software/softwareState.svelte.ts` | software, sheets |
+| `service.new-request` | Request service | `f/projects/requests/RequestComposer.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
+| `service.settings` | Request settings | `f/projects/requests/RequestSettingsSheet.svelte`, `f/projects/requests/ServiceSettings.svelte` | `f/projects/requests/serviceRequestsState.svelte.ts` | collective-requests, sheets |
+
+### Commons
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `commons.things` | Commons | `f/assets/AssetsPage.svelte`, `f/assets/NetworkAssetsTab.svelte`, `c/assets/ThingFilters.svelte` |  | borrow, sheets |
+| `commons.mine` | Commons: Mine | `f/assets/MineTab.svelte`, `f/assets/MineGiving.svelte` |  | borrow, sheets |
+| `commons.funds` | Commons: Funds | `f/assets/NetworkFundsTab.svelte`, `c/assets/FundRows.svelte` |  | borrow, sheets |
+| `commons.groups` | Commons: Groups | `f/assets/ManagersTab.svelte` |  | sheets |
+| `commons.holders` | Commons: Holding bodies | `f/assets/HoldingBodiesTab.svelte`, `c/assets/HoldingBodyRow.svelte` |  | sheets |
+| `commons.holder` | A holding body | `f/assets/HoldingBodyPage.svelte`, `f/assets/HoldingMoney.svelte`, `f/assets/HoldingKey.svelte`, `f/assets/OpenManager.svelte` |  | sheets |
+| `commons.holder-pay` | How to pay a holding body | `f/assets/HoldingPay.svelte`, `c/assets/PayOptionsFields.svelte` |  | sheets |
+| `commons.holder-insurance` | A holding body’s insurance | `f/assets/HoldingInsurance.svelte` |  | sheets |
+| `commons.holder-purchasers` | Purchasers | `f/assets/HoldingPurchasers.svelte` |  | sheets |
+| `commons.guide` | Set up a holding body | `f/assets/HoldingGuidePage.svelte` |  |  |
+| `commons.apply` | Register a holding body | `f/assets/HoldingApplyForm.svelte` |  | sheets |
+| `commons.borrow-for-project` | Borrow something: find it first | `f/borrow/BorrowFind.svelte`, `c/assets/AssetPicker.svelte`, `c/assets/AssetSearchList.svelte` |  | borrow, oddities, sheets |
+| `distribution.produced` | Take part: Produced | `f/projects/distribution/StockCard.svelte`, `f/projects/distribution/ProducedAddDock.svelte`, `f/projects/distribution/StockRow.svelte` | `f/projects/distribution/stockState.svelte.ts` | distribution, sheets |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `commons.thing` | One thing in the commons | `c/assets/ThingSheet.svelte`, `f/projects/assets/CommonsItem.svelte` |  | borrow, sheets |
+| `commons.borrow` | Borrow something | `f/borrow/BorrowSheet.svelte`, `f/borrow/BorrowHost.svelte`, `f/borrow/BorrowWho.svelte`, `f/borrow/BorrowDates.svelte` |  | borrow, oddities, sheets |
+| `commons.hand-over` | Hand-over | `f/projects/assets/HandOverSheet.svelte`, `c/assets/HandOverTimeline.svelte` |  | borrow, sheets |
+| `commons.gift` | Record a gift | `f/projects/assets/RecordGiftSheet.svelte` |  | borrow, sheets |
+| `commons.start-fund` | Start a fund | `f/projects/assets/StartFundSheet.svelte` |  | sheets |
+| `commons.payment` | Record a payment | `f/projects/assets/RecordPaymentSheet.svelte` |  | sheets |
+| `commons.donate` | Donate: how much | `c/assets/DonateSheet.svelte`, `f/projects/assets/FundDonate.svelte`, `f/projects/assets/DonateHost.svelte`, `c/assets/DonateExtras.svelte` |  | sheets |
+| `commons.donate-pay` | Donate: how to pay | `c/assets/DonatePay.svelte`, `c/assets/DonateSheet.svelte` |  | sheets |
+| `commons.donate-thanks` | Donate: thanks | `c/assets/DonateShare.svelte`, `c/assets/DonateSheet.svelte` |  | sheets |
+| `commons.how` | How sharing and funds work | `c/assets/CommonsHowSheet.svelte` |  | sheets |
+| `distribution.new-batch` | Produced for distribution | `f/projects/distribution/BatchSheet.svelte`, `f/projects/distribution/BatchTerms.svelte`, `f/projects/distribution/FollowPick.svelte` |  | distribution, sheets |
+| `distribution.batch-info` | One batch | `f/projects/distribution/BatchInfoSheet.svelte` |  | distribution, sheets |
+| `distribution.list` | A batch’s list and hand-out | `f/projects/distribution/ItemSheet.svelte`, `f/projects/distribution/ShareQueue.svelte`, `f/projects/distribution/ShareYou.svelte` |  | distribution, sheets |
+| `distribution.how-much` | How much did you take? | `f/projects/distribution/TakeDialog.svelte`, `f/projects/distribution/ItemSheet.svelte` |  | distribution, sheets |
+| `distribution.dispute` | Say it didn’t happen? | `f/projects/distribution/ItemSheet.svelte` |  | distribution, sheets |
+
+### Requests, threads and posts
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `request.details` | Request page: Details | `f/projects/help/HelpRequestDetail.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.chat` | Request page: Chat | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/ProjectChat.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `request.links` | Request page: Links | `f/projects/help/HelpRequestDetail.svelte`, `f/projects/detail/LinksTab.svelte` | `f/projects/help/helpState.svelte.ts` | links |
+| `request.dock` | Request page’s bottom bar | `f/projects/help/HelpRolesDock.svelte` | `f/projects/help/helpState.svelte.ts` | help-requests |
+| `thread.page` | Thread page | `f/projects/discussions/DiscussionPage.svelte`, `f/projects/discussions/ThreadOverview.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+| `post.page` | Post page | `f/projects/discussions/DiscussionPage.svelte`, `f/projects/discussions/PostHeader.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+| `thread.actions` | Thread and post buttons | `f/projects/discussions/DiscussionActions.svelte`, `f/projects/discussions/DiscussionTools.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+| `thread.comment` | A comment | `c/discussion/DiscussionComment.svelte`, `c/cards/CommentPills.svelte`, `c/discussion/CommentComposer.svelte` |  | threads |
+| `post.comment` | One comment of a post | `f/projects/discussions/PostCommentView.svelte` | `f/projects/discussions/discussionState.svelte.ts` | threads |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `thread.sort-menu` | Sort comments | `f/projects/discussions/DiscussionTools.svelte`, `c/IconMenuButton.svelte` |  | threads |
+| `thread.edit` | Edit a thread | `f/projects/discussions/EditSpace.svelte` | `f/projects/discussions/discussionState.svelte.ts` | edits, sheets |
+| `post.edit` | Edit a post | `f/projects/discussions/EditSpace.svelte` | `f/projects/discussions/discussionState.svelte.ts` | edits, sheets |
+
+### Channels, communities and Platform
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `channel.page` | Channel page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte` | `f/projects/scopes/scopeState.svelte.ts` | scope-settings, discover |
+| `channel.community` | Community page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
+| `channel.platform` | Platform page | `f/projects/scopes/ScopePage.svelte`, `f/projects/scopes/ScopeHeader.svelte`, `f/projects/scopes/PlatformSource.svelte` | `f/projects/scopes/scopeState.svelte.ts` | platform |
+| `channel.settings-decisions` | Channel or community settings: Decisions | `f/projects/scopes/ScopeSettingsSheet.svelte`, `f/projects/scopes/ScopeDecisionCard.svelte` |  | scope-settings, sheets |
+| `moderators.activity` | What moderators did | `c/board/BoardTabs.svelte`, `c/board/BoardActivity.svelte` | `f/projects/scopes/boardState.svelte.ts` | moderator-powers, moderator-merges, sheets |
+| `moderators.urgent` | Urgent report | `f/urgent/UrgentPage.svelte`, `c/moderation/RemovedNote.svelte`, `c/moderation/CoveredNote.svelte`, `c/moderation/CoveredPage.svelte` | `f/urgent/urgentState.svelte.ts` | moderator-powers, sheets |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `channel.members` | A list of people | `c/overlay/PeopleSheet.svelte` |  | follows, sheets |
+| `channel.invite` | Invite people to a private community | `f/projects/scopes/CommunityInvitePanel.svelte`, `c/IconPopoverMenu.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities |
+| `channel.join-with-invite` | Join with invite | `f/projects/scopes/CommunityInvitePanel.svelte` | `f/projects/scopes/scopeState.svelte.ts` | closed-communities, sheets |
+| `channel.settings` | Channel or community settings | `f/projects/scopes/ScopeSettingsSheet.svelte`, `f/projects/scopes/ScopeSheetArt.svelte` |  | scope-settings, scope-pictures, sheets |
+| `channel.who-decides` | Remove someone from a community | `f/projects/scopes/ScopeWhoDecides.svelte` |  | closed-communities, sheets |
+| `channel.votes` | Votes in a channel or community | `f/projects/scopes/ScopeVoteSheet.svelte` |  | scope-pictures, sheets |
+| `moderators.board` | Moderators | `c/board/PlatformBoardPanel.svelte`, `c/board/BoardRow.svelte` | `f/projects/scopes/boardState.svelte.ts` | platform, sheets |
+| `moderators.decision` | A removal’s decision | `c/board/TakedownSheet.svelte` |  | moderator-powers, sheets |
+| `moderators.ask` | Volunteer, withdraw or step down? | `c/board/BoardConfirmSheet.svelte` |  | platform, sheets |
+| `moderators.step-down` | Step down as moderator | `c/board/BoardConfirmSheet.svelte` |  | platform, sheets |
+| `moderators.how` | How moderators work | `c/board/BoardHowSheet.svelte` |  | sheets |
+| `moderators.platform-votes` | Voting on #platform | `c/board/NetworkVoteSheet.svelte` |  | sheets |
+
+### Map
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `map.panel` | Map | `f/map/MapPanel.svelte`, `f/map/MapHost.svelte`, `f/map/MapResults.svelte` | `f/map/panelState.svelte.ts` | map |
+| `map.page` | Map, on its own address | `f/map/MapHost.svelte`, `f/map/MapPanel.svelte` | `f/map/panelState.svelte.ts` | map |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `map.filters` | Map filters | `f/map/MapFilterCapsule.svelte` | `f/map/panelState.svelte.ts` | map, sheets |
+| `map.place` | Map: place and distance | `f/map/PlaceSheet.svelte`, `c/location/LocationPicker.svelte` | `f/map/panelState.svelte.ts` | map, place-search, sheets |
+| `map.link-filters` | Links on the map | `f/map/LinksFilters.svelte`, `f/map/MapFilterCapsule.svelte` | `f/map/linksState.svelte.ts` | map, sheets |
+| `map.pin` | A pin’s card | `f/map/MapPeek.svelte`, `f/map/MapTapped.svelte` | `f/map/panelState.svelte.ts` | map, sheets |
+| `map.same-place` | Several things in one place | `f/map/MapSpot.svelte`, `f/map/MapTapped.svelte` | `f/map/panelState.svelte.ts` | map, sheets |
+| `map.links-of` | A place’s links on the map | `f/map/LinksCard.svelte`, `f/map/LinksLayer.svelte` | `f/map/linksState.svelte.ts` | links, sheets |
+| `map.directions` | Directions | `f/map/DirectionsSheet.svelte` |  | map, sheets |
+
+### Messages and calls
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `messages.list` | Messages: Personal | `f/messages/MessagesPage.svelte` | `f/messages/inboxState.svelte.ts` | messages |
+| `messages.public` | Messages: Public | `f/messages/PublicChatList.svelte` | `f/messages/publicState.svelte.ts` | public-chats |
+| `messages.chat` | A chat | `f/messages/ConversationView.svelte`, `f/messages/ChatHeader.svelte`, `f/messages/DraftChatView.svelte`, `c/chat/ChatPanel.svelte` | `f/messages/inboxState.svelte.ts` | messages, chat |
+| `messages.public-chat` | A project’s chat, in Messages | `f/messages/PublicChatView.svelte`, `c/chat/ChatPanel.svelte` | `f/messages/publicState.svelte.ts` | public-chats |
+| `messages.new` | New message | `f/messages/NewMessagePage.svelte` |  | messages, sheets |
+| `messages.about` | About a chat | `f/messages/ChatAboutPage.svelte` |  | messages |
+| `messages.about-space` | About a project’s chat | `f/messages/ChatAboutPage.svelte` |  | public-chats |
+| `call.screen` | A call | `f/calls/CallHost.svelte`, `c/calls/CallControls.svelte` | `f/calls/callSession.svelte.ts` | calls |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `messages.new-group` | New group: who | `f/messages/NewMessagePage.svelte` |  | messages, group-options, sheets |
+| `messages.new-group-name` | New group: its name | `f/messages/NewGroupName.svelte` |  | messages, group-options, sheets |
+| `messages.chat-menu` | A chat’s menu | `c/messages/ChatMenu.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | messages, group-options, sheets |
+| `messages.leave-group` | Leave this group? | `c/messages/LeaveGroupDialog.svelte`, `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | group-options, sheets |
+| `messages.hide-chat` | Hide this chat? | `f/messages/ChatMenus.svelte` | `f/messages/inboxState.svelte.ts` | oddities, sheets |
+| `messages.bubble-menu` | A message’s menu | `c/chat/BubbleMenu.svelte` |  | messages, message-reports |
+| `messages.group-info` | Edit group, group info | `c/messages/GroupInfoSheet.svelte` |  | group-options, sheets |
+| `messages.group-member-menu` | A group member’s ⋮ menu | `c/messages/GroupMemberRow.svelte` |  | group-options, sheets |
+| `messages.save-copy` | Save a copy of chats | `c/messages/SaveCopySheet.svelte` |  | save-copy, sheets |
+| `call.microphone` | Allow the microphone | `f/calls/MicPrimer.svelte` |  | sheets |
+
+### Calendar, notifications and invites
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `calendar.week` | My calendar: week | `f/calendar/CalendarPage.svelte`, `c/calendar/WeekStrip.svelte` | `f/calendar/calendarState.svelte.ts` | rail |
+| `calendar.month` | My calendar: month | `f/calendar/CalendarPage.svelte`, `c/calendar/MonthGrid.svelte` | `f/calendar/calendarState.svelte.ts` | rail |
+| `notifications.page` | Notifications | `f/notifications/NotificationsPage.svelte`, `c/cards/NotificationCard.svelte` | `stores/notifications.svelte.ts` | notifications, follows, oddities |
+| `invites.page` | Invites | `f/invites/InvitesPage.svelte` |  | private-events, closed-communities |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `calendar.go-to-month` | Go to a month | `c/calendar/MonthPicker.svelte` |  | sheets |
+| `calendar.near-me` | What’s on near me | `c/calendar/NearSettingsSheet.svelte` |  | sheets |
+
+### People
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `profile.page` | A person’s profile | `f/people/ProfileView.svelte`, `c/people/ProfileHero.svelte`, `f/projects/feed/ProfileFeed.svelte` | `f/people/blockState.svelte.ts` | follows |
+| `profile.own` | Your own profile | `f/people/OwnProfile.svelte`, `f/people/ProfileView.svelte`, `f/people/FollowRequests.svelte` | `f/people/blockState.svelte.ts` | follows |
+| `profile.bot-review` | Bot review | `f/people/BotReviewCard.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
+| `profile.become-full` | Become a full member | `f/people/ProfileView.svelte` | `f/people/blockState.svelte.ts` |  |
+| `people.page` | People | `f/people/PeoplePage.svelte` |  | people-lag |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `profile.edit` | Edit profile | `f/people/EditProfileSheet.svelte` | `f/people/profileEdit.svelte.ts` | follows, sheets |
+| `profile.menu` | A profile’s ⋮ menu | `f/people/ProfileMenu.svelte` |  | bot-reviews |
+| `profile.trust` | Trust | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
+| `profile.mark-bot` | Mark as a possible bot? | `f/people/TrustSheets.svelte` | `f/people/trustState.svelte.ts` | bot-reviews, sheets |
+| `profile.block` | Block someone | `f/people/BlockSheet.svelte`, `f/people/ProfileBlockSheet.svelte` | `f/people/blockState.svelte.ts` | sheets |
+| `profile.filters` | Filter a profile | `f/projects/feed/ProfileFeed.svelte` | `f/projects/feed/profileFeedState.svelte.ts` | follows, sheets |
+
+### Network
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `network.page` | Network | `f/network/NetworkPage.svelte`, `c/network/NetworkOverview.svelte`, `f/network/PushRelays.svelte` |  |  |
+| `network.this-device` | Network: This device | `f/network/DeviceStorageCard.svelte`, `f/network/StartSwitch.svelte` |  |  |
+| `network.phone-storage` | Network: This device, on Android | `f/network/PhoneStorage.svelte` | `services/charging.ts` | sheets |
+| `network.help` | Network: Help | `f/network/HelpTab.svelte`, `c/network/HelpCard.svelte`, `f/network/AdvancedServers.svelte` |  |  |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `network.phone-remove-copy` | Remove the copy? | `f/network/PhoneStorage.svelte` |  | sheets |
+| `network.phone-limit` | Use at most | `f/network/LimitSheet.svelte` |  | sheets |
+| `network.meeting-point` | Be a meeting point | `f/network/MeetingPointSheet.svelte` |  | sheets |
+| `network.meeting-point-address` | Be a meeting point: address | `f/network/MeetingPointSheet.svelte` |  | sheets |
+| `network.meeting-point-test` | Be a meeting point: test | `f/network/MeetingPointSheet.svelte` |  | sheets |
+| `network.wake-phones` | Wake people’s phones | `f/network/WakePhonesSheet.svelte` |  | sheets |
+
+### Settings
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `settings.page` | Settings: Profile | `f/settings/SettingsPage.svelte`, `f/settings/ProfileSettings.svelte` |  | accounts |
+| `settings.my-qr` | My QR code | `f/settings/qr/QrPanel.svelte`, `f/settings/qr/MyCode.svelte` |  | sheets |
+| `settings.scan` | Scan a QR code | `f/settings/qr/QrScan.svelte`, `f/settings/qr/QrPanel.svelte` |  | sheets |
+| `settings.appearance` | Settings: Appearance | `f/settings/AppearanceSettings.svelte` |  | accounts |
+| `settings.regional` | Settings: Regional | `f/settings/RegionalSettings.svelte` |  | regional |
+| `settings.notifications` | Settings: Notifications | `f/settings/NotificationSettings.svelte`, `f/settings/PushSettings.svelte` |  | notifications |
+| `settings.devices` | Settings: Devices | `f/settings/DeviceSettings.svelte` |  | devices |
+| `settings.follow-requests` | Settings: Follow requests | `f/settings/FollowSettings.svelte` |  | follows, oddities, sheets |
+| `settings.privacy` | Settings: Privacy | `f/settings/FollowSettings.svelte` |  | privacy, follows |
+| `settings.blocked` | Settings: Blocked people | `f/settings/BlockedSettings.svelte` |  |  |
+| `settings.account` | Settings: Account | `f/settings/AccountSettings.svelte` |  | accounts |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `settings.username` | Username | `f/settings/ProfileSettings.svelte` |  | accounts, sheets |
+| `settings.home-area` | Home area | `f/settings/ProfileSettings.svelte` |  | regional, sheets |
+| `settings.about-you` | About you | `f/settings/ProfileSettings.svelte` |  | sheets |
+| `settings.choice` | A setting with choices | `c/settings/SettingChoice.svelte` |  | sheets |
+| `settings.language` | Language | `c/language/LanguagePicker.svelte` |  | sheets |
+| `settings.timezone` | Display timezone | `f/settings/TimezoneSetting.svelte` |  | sheets |
+| `settings.region-place` | Starting place | `f/settings/RegionalSettings.svelte`, `c/settings/SettingPanel.svelte` |  | regional, sheets |
+| `settings.region-distance` | Default distance | `f/settings/RegionalSettings.svelte` |  | regional, sheets |
+| `settings.remove-device` | Remove a device | `f/settings/RemoveDevice.svelte` |  | devices, sheets |
+| `settings.key` | Your key | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
+| `settings.passkey` | Passkey | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
+| `settings.sign-out` | Sign out | `f/settings/AccountSettings.svelte` |  | accounts, sheets |
+| `settings.delete-account` | Delete account | `f/settings/AccountSettings.svelte`, `c/account/LeaveSummary.svelte` |  | sheets |
+
+### About and feedback
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `about.page` | About: Why | `f/about/AboutPage.svelte`, `f/about/GetTheApp.svelte` | `f/about/aboutContent.ts` |  |
+| `about.how` | About: How it works | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `about.decisions` | About: Decisions | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `about.network` | About: The network | `f/about/AboutPage.svelte` | `f/about/aboutContent.ts` |  |
+| `feedback.list` | Feedback | `f/feedback/FeedbackPage.svelte` | `f/feedback/feedbackState.svelte.ts` |  |
+| `feedback.item` | One piece of feedback | `f/feedback/FeedbackItemPage.svelte` | `f/feedback/feedbackItemState.svelte.ts` |  |
+
+**Popups and forms**
+
+| Id | Name | Component, and its parts | State | Browser test |
+| --- | --- | --- | --- | --- |
+| `feedback.new` | Add feedback | `c/feedback/FeedbackComposeSheet.svelte` |  | sheets |
+
+### Shared frames
+
+- `c/overlay/OverlaySheet.svelte`: the frame of every sheet
+- `c/overlay/StepButtons.svelte`: the Back and Next buttons of every form
+- `c/create/CreateSheet.svelte`: the frame of every form behind the + button
+- `c/overlay/EditSheet.svelte`: the frame of Propose an edit
+- `c/plans/PlanWizardShell.svelte`: the frame of New activity and the software forms
+- `c/settings/SettingPanel.svelte`: the frame of the small sheets in Settings
+- `c/governance/VoteChoiceBar.svelte`: the No and Yes of every vote
+- `c/IconMenuButton.svelte`: the button and frame of Sort comments
+- `c/IconPopoverMenu.svelte`: the button and frame of the invite popups
+
+<!-- MAP:END -->
 
 <!-- INVENTORY:START (generated by scripts/ux-map.py; do not edit by hand) -->
 
@@ -267,6 +645,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/search` | `ui/src/routes/search/+page.svelte` | `search/SearchPage` |
 | `/settings` | `ui/src/routes/settings/+page.svelte` | `account/AccountGate`, `settings/SettingsPage` |
 | `/threads/[id]` | `ui/src/routes/threads/[id]/+page.svelte` | `account/AccountGate`, `projects/discussions/DiscussionPage` |
+| `/urgent` | `ui/src/routes/urgent/+page.svelte` | `account/AccountGate`, `urgent/UrgentPage` |
 
 ### Components
 
@@ -327,19 +706,23 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `HoldingBodyRow.svelte`: One holding body in the Assets › Holding bodies list (approved mockup, 3 Dec).
 - `OverdueWarning.svelte`: A borrower's loans still out past their return date:
 - `PayOptionsFields.svelte`: A holding body's ways to be paid (owner, 8 Dec):
-- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open.
+- `RequestRows.svelte`: Requests to use assets: what, when, and a Vote link while one is open. The whole row opens the vote, or the hand-over once it passed (owner, 24 Dec 2…
 - `StandingDot.svelte`: A holding body's standing as a coloured dot and a word.
 - `ThingFilters.svelte`: Search, and one tap a filter: only kinds that are here, and whether it is free now. The two can be on together; All clears both.
-- `ThingRows.svelte`: Commons items as rows: a picture for its kind, its name, who keeps it, and in words whether it is free. Tapping one opens its details.
+- `ThingPic.svelte`: A commons item's own photo, or the picture for its kind while it has none (approved drawing "A project's Commons tab", 24 Dec 2026).
+- `ThingRows.svelte`: Commons items as rows: its photo or its kind's picture, its name, who keeps it (on the network's list) or how its description starts, and in words wh…
 - `ThingSheet.svelte`: One commons item's details, over the list it was tapped in (owner, 23 Dec 2026:
 
 #### `ui/src/lib/components/board/`
 
+- `BoardActivity.svelte`: The Moderators sheet's Activity tab (Moderator powers drawings §4, ADR 0184):
 - `BoardConfirmSheet.svelte`: One question before volunteering, withdrawing or stepping down (Platform and Moderators mockups §3), with this week's real numbers, so nobody joins o…
 - `BoardHowSheet.svelte`: How moderators work (Platform and Moderators mockups §3):
 - `BoardRow.svelte`: One person on the Moderators sheet (mockup approved 2026-11-19):
+- `BoardTabs.svelte`: The Moderators sheet's People | Activity row (ADR 0184).
 - `NetworkVoteSheet.svelte`: What a network vote is (Platform and Moderators mockups §1, §4; ADR 0095):
 - `PlatformBoardPanel.svelte`: The Moderators sheet (Platform and Moderators mockups §2, ADR 0095):
+- `TakedownSheet.svelte`: One removal's decision (ADR 0184): who, why, when, and whether moderators are putting it back. Moderators vote on that here; more than half of them p…
 
 #### `ui/src/lib/components/calendar/`
 
@@ -443,14 +826,16 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/governance/`
 
 - `AddMenu.svelte`: The dock's one green add action (owner-approved mockup, 2026-11-26:
+- `AnswerPair.svelte`: The one way to say yes or no (ADR 0190): no first, yes second, two pills with a gap. A `vote` looks the same on both sides and marks your answer with…
 - `DecisionHistoryCard.svelte`: web's DecisionHistoryCard: a decision's status, requirement, tally and author; it opens the decision's vote sheet (open ones can still be voted). A p…
 - `DetailPhaseContext.svelte`: web's DetailPhaseContext: kicker, phase title and the summary's first sentence. ADR 0099: one line under the progress line, "Phase 2 of 5 · Productio…
+- `HeldVoteBar.svelte`: The bar a vote waits behind for five seconds, with Undo; and a vote that didn't go through, with Try again (ADR 0190).
 - `HistoryTab.svelte`: web's ProjectHistoryTab / EventHistoryTab:
 - `PhaseMenu.svelte`: web's PhaseMenu: every phase move behind one button, so the bar keeps one clear work action.
 - `PhaseMoveSheet.svelte`: "Advance to Activity", "Return to Proposal", "Close project".
 - `PhaseStepper.svelte`: web's DetailPhaseStepper: the project's phases, earlier ones complete, the current one marked.
 - `PhaseWorkToolbar.svelte`: web's PhaseWorkToolbar: a phase's work actions ("Add plan") and the Phase ▾ menu, moved into the Take part dock (`#detail-participation-actions`). Th…
-- `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes. Votes are final here (ADR 0033), so once cast the bar says how you voted. `docked` puts it in a sheet's joined doc…
+- `VoteChoiceBar.svelte`: web's VoteChoiceBar: No, then Yes, neither side pushed (ADR 0190). Until the decision is made tapping the other side changes your vote, and a line sa…
 - `VoteDecisionBody.svelte`: The one vote sheet's body (owner, 2026-11-18):
 - `VoteDock.svelte`: web's VoteDockControl: a row above the action dock (ADR 0125: what is up for a vote, how many, ›) opening the full vote sheet that walks through open…
 - `VoteKicker.svelte`: The vote sheet's top line (owner, 2026-11-18):
@@ -495,12 +880,12 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 - `PlaceModeRow.svelte`: The Physical · Online · TBD chips above a place search (LocationPicker).
 - `PlaceQuickPicks.svelte`: Suggested places under a place search (your home area, recent places; LocationPicker).
+- `PlaceSearchButton.svelte`: The magnifier at the end of a place field:
 
 #### `ui/src/lib/components/map/`
 
 - `MapDiscoveryCard.svelte`: web's `components/cards/map/MapDiscoveryCard.svelte`:
 - `RadiusChips.svelte`: The distance as one-tap chips, for sheets with room for them (the Region filter sheet; owner, 2026-11-17), and a "km" box under them for any other di…
-- `RadiusCombobox.svelte`: web's `components/shared/RadiusCombobox.svelte` as a button that opens a Distance sheet:
 
 #### `ui/src/lib/components/messages/`
 
@@ -511,6 +896,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `GroupFace.svelte`: A group's photo on its page; managers get a camera button and Change photo (ADR 0122).
 - `GroupInfoSheet.svelte`: A group's page, as the Rail and Group Chat mockup §3 draws it (owner 2026-11-25):
 - `GroupMemberRow.svelte`: One member on a group's page: face, name, Manager pill, and for a manager a ⋮ with a floating menu (Make manager or Stop managing, View profile, Remo…
+- `LeaveGroupDialog.svelte`: "Leave this group?", from a chat's menu and from the group's page.
 - `PinBar.svelte`: web's Telegram-style pin bar: shows the newest pin; each tap jumps to it and moves on to the next older one. People who may pin can unpin from here.
 - `SaveCopySheet.svelte`: Messages nobody online has right now.
 - `SuggestionList.svelte`: web's SuggestionList with avatars: people matching what was typed.
@@ -518,6 +904,9 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/moderation/`
 
 - `CardReport.svelte`: web's ReportControl on a feed card: the index's state, the card's author and link.
+- `CoveredNote.svelte`: What stands in for an item enough people reported for child abuse, before a moderator decides (ADR 0184).
+- `CoveredPage.svelte`: All that a removed or covered item's own page shows:
+- `RemovedNote.svelte`: What stands in for something that was removed.
 - `ReportComposer.svelte`: Reporting (Chats, Search and Reports mockups §4):
 - `ReportControl.svelte`: web's ReportControl (ADR 0071): the ⋮ menu on a card or a detail header, and the report composer. Cards pass the index's state; the open report itsel…
 - `ReportMenu.svelte`: web's ReportMenu: the ⋮ trigger (with "Under review" / "Hidden" beside it while a report is open) and its dialog: Copy link and Report, or the open r…
@@ -533,6 +922,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ConfirmDialog.svelte`: web's ConfirmHost (askConfirm): a small alert dialog with Keep and a confirm button.
 - `EditSheet.svelte`: web's ProposeEditSheet in the create flow's look (Edit, Plan and Meetup mockups §A, owner 2026-11-24):
 - `ImageCropper.svelte`: Move and zoom a cover or picture before it is used (Edit, Plan and Meetup mockups §A, owner 2026-11-24:
+- `LeaveDialog.svelte`: "Leave without finishing?" (ADR 0192): Discard on the left, Keep writing filled on the right. Tapping beside it, Escape and Enter all keep what was t…
 - `OverlaySheet.svelte`: web's OverlaySheet, the base of every popup:
 - `PeopleSheet.svelte`: A row's button (web's actionLabel/actionKind/actionTone/actionDisabled).
 - `PhotoViewer.svelte`: web's components/shared/PhotoViewer: a full-screen photo, wheel or pinch to zoom, drag to pan, Escape or × to close. With several photos (a post's, P…
@@ -540,6 +930,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `ShareActions.svelte`: The share sheet's three ways out (Owner Notes Mockups §6):
 - `ShareSheet.svelte`: One share sheet everywhere (Owner Notes Mockups §6, approved 2026-11-24):
 - `ShareUserMenu.svelte`: web's ShareUserMenu: a Share button opening the one share sheet (`ShareSheet`, Owner Notes Mockups §6): faces to send to, a search, and Copy link / S…
+- `StepButtons.svelte`: One way to go back or go on (ADR 0192, drawings docs/mockups/step-buttons.html):
 - `UpdateSheet.svelte`: web's AddUpdateSheet in the one vote sheet's style (owner, 2026-11-18):
 
 #### `ui/src/lib/components/people/`
@@ -560,11 +951,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PlanPlace.svelte`: Where a plan happens, as rows (owner, 2026-11-24:
 - `PlanQuestion.svelte`: One question of a plan review (Plan review mockup §2, owner 2026-11-25):
 - `PlanReview.svelte`: The plan wizard's last step as one card (Edit, Plan and Meetup mockups §B, owner 2026-11-24):
-- `PlanReviewSummary.svelte`: Your answers on one page before the final vote (Plan review mockup §3):
+- `PlanReviewSummary.svelte`: Your answers on one page before the vote (Plan review mockup §3):
 - `PlanSheet.svelte`: An opened plan as the one vote sheet (owner, 2026-11-18; Plan review mockup, 2026-11-25):
 - `PlanStagesEditor.svelte`: The plan wizard's stages step as cards (Edit, Plan and Meetup mockups §B, owner 2026-11-24):
 - `PlanWizard.svelte`: web's PlanCreationWizard for project plans (overview, subtype, repository or location, support response, stages, review) and event plans (overview, s…
-- `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): plain ×, step bars, and Back…
+- `PlanWizardShell.svelte`: web's PlanWizardShell: a step-by-step dialog, full screen on phones, in the create flows' look (Owner Notes Mockups §4): the ×, step bars, and Back a…
 - `PlanWizardStep.svelte`: The fields of one plan wizard step (web's PlanCreationWizard body) in the create flow's look (Edit, Plan and Meetup mockups §B):
 - `ShareRuleStep.svelte`: A distribution plan's methods (ADR 0141, owner 9 Dec):
 
@@ -582,7 +973,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/settings/`
 
 - `DistanceChoice.svelte`: Owner's fix 3d (2026-11-17): preset distances you tap, and a box below them you can type any distance into (km). `value` is a radius as the Region fe…
-- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update. "Use my location" comes first, and each match shows…
+- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update; it searches on Enter or the button (ADR 0185). "Use…
 - `SettingChoice.svelte`: A setting with a few choices: a row showing the current one, and a small sheet listing them (a coloured dot beside each when it has a `swatch`). Choo…
 - `SettingPanel.svelte`: A setting that needs more than a list of choices:
 - `SettingRow.svelte`: One setting as a row (Settings as drawn, 2026-11-13):
@@ -643,8 +1034,11 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 #### `ui/src/lib/features/borrow/`
 
-- `BorrowHost.svelte`: An item's Borrow button (`sp:borrow` from ThingSheet) opens here, over whatever page it is on:
-- `BorrowSheet.svelte`: Borrow the item you tapped (owner, 23 Dec 2026):
+- `BorrowDates.svelte`: Whether it comes back, and when.
+- `BorrowFind.svelte`: Find what to borrow when no item was tapped (approved mockup "Request", 3 Dec):
+- `BorrowHost.svelte`: The one borrowing form, over whatever page it is asked for on (`sp:borrow`):
+- `BorrowSheet.svelte`: The one form for borrowing (owner, 23 and 26 Dec 2026):
+- `BorrowWho.svelte`: Who an item is borrowed for: you, or a project or event you're in.
 
 #### `ui/src/lib/features/calendar/`
 
@@ -670,8 +1064,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `LinksCard.svelte`: The links of one place on the map (drawing "Links and commons, tidied", owner 23 Dec 2026):
 - `LinksFilters.svelte`: The map filters' Links section (ADR 0154), styled like the sections above it (owner, 19 Dec):
 - `LinksLayer.svelte`: The links overlay on the map (ADR 0154): every link while Links is on; a space's web (bright direct links, grey further out; LinksCard says what they…
+- `MapControls.svelte`: Full screen, my location and zoom, together at the map's bottom right on a computer (approved drawing "Map controls float on the map", 24 Dec 2026).
 - `MapFilterCapsule.svelte`: The map's filters on phones and in fullscreen (Map Redesign §1–2, owner 2026-11-17):
-- `MapFilters.svelte`: web's MapPanel filter row: under the map on desktop, over it on phones and fullscreen.
 - `MapHost.svelte`: Loads the map panel (and maplibre) only when it first opens, as web does (ADR 0085).
 - `MapLoading.svelte`: Map Redesign §4 (owner, 2026-11-17): while pins load, the app's green line runs along the top of the map and faint pin shapes pulse; when they land,…
 - `MapPanel.svelte`: web's `features/map/MapPanel.svelte` (ADR 0085):
@@ -699,8 +1093,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `AdvancedServers.svelte`: Desktop only, folded away (ADR 0091, 0168):
 - `DeviceStorageCard.svelte`: The Network page's This device tab (mockup B, ADR 0132; ADR 0037's Storage setting):
 - `HelpTab.svelte`: Network › Help, desktop only (approved drawing, 23 Dec 2026; ADR 0168):
+- `LimitSheet.svelte`: How much space helping while charging may take (ADR 0183).
 - `MeetingPointSheet.svelte`: Become a meeting point (ADR 0094's bootstrap server, ADR 0168):
 - `NetworkPage.svelte`: More › Network (mockup B, owner 2026-12-02; ADR 0132):
+- `PhoneStorage.svelte`: Network › This device on Android (approved drawing "Help the network while charging", ADR 0183):
 - `PushRelays.svelte`: Network › Push relays (ADR 0150): the always-on nodes that wake people whose app is closed. Everyone votes on them like holding bodies; a relay only…
 - `StartSwitch.svelte`: Network › This device, desktop only (ADR 0168):
 - `UpdateOffer.svelte`: The installed app says when a newer one is out (ADR 0177), as it opens and when you come back to it.
@@ -716,7 +1112,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `BotReviewCard.svelte`: web's ProfilePage `.bot-review-card`: an open review with its tally and votes, or a paused account's verdict and re-review (ADR 0074). The tally is t…
 - `EditProfileSheet.svelte`: Edit profile, opened over your profile (Profiles and Comments mockups §2):
 - `FollowButton.svelte`: web's profile "Follow" action: Follow → Requested (pending approval) or Following.
-- `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Accept / Decline).
+- `FollowRequests.svelte`: web's "Follow requests" card on your own profile (Decline / Accept).
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
@@ -728,17 +1124,17 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/projects/assets/`
 
 - `AssetsTab.svelte`: A project's Assets tab (ADR 0136, approved drawing "Links and commons, tidied", owner 23 Dec 2026):
+- `CommonsItem.svelte`: An item opened in the Commons tab of the project that keeps it:
 - `DonateHost.svelte`: A feed card's Donate (`sp:donate` from FundLine):
 - `FundDonate.svelte`: The Assets tab's Donate sheet: the fund's holding body, you, and sharing as a post.
 - `HandOverSheet.svelte`: A request's hand-over (approved mockup "Handover", 3 Dec; ADR 0136, 0138):
 - `RecordGiftSheet.svelte`: Record a gift (approved mockup "Group", 3 Dec; ADR 0136):
 - `RecordPaymentSheet.svelte`: A purchaser records a payment their holding body's account shows, or a refund it paid (ADR 0139:
-- `RequestAssetSheet.svelte`: Borrow from the commons (approved mockup "Request", 3 Dec; ADR 0136):
 - `StartFundSheet.svelte`: Start a fund (approved mockup "Fund", 3 Dec; ADR 0136):
 
 #### `ui/src/lib/features/projects/create/`
 
-- `CreateEvent.svelte`: web's CreateEventPage: basics → audience → tags (public) or who + control (private) → location → plan (organizer-controlled) → overview. A public eve…
+- `CreateEvent.svelte`: web's CreateEventPage: basics → audience → who → control → location → plan (organizer-controlled) → overview. A public event starts as a proposal, no…
 - `CreateProject.svelte`: web's CreateProjectPage without its Type step (ADR 0059), in the Creating Through Plans mockup's order:
 
 #### `ui/src/lib/features/projects/detail/`
@@ -836,6 +1232,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `RequestComposer.svelte`: web's personal-request-form-sheet ("Request service").
 - `RequestList.svelte`: A collective service's Requests tab (approved mockup, 2026-12-09):
 - `RequestSettingsSheet.svelte`: web's personal-request-settings-sheet: the creator's settings apply at once. With `vote`, web's collective-request-settings-sheet: a change members v…
+- `ServiceSettings.svelte`: A collective service's Request settings, a change the members vote on (ADR 0089).
 
 #### `ui/src/lib/features/projects/scopes/`
 
@@ -873,7 +1270,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
-- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), and the device-location opt-in. Kept on this device (ADR 0081).
 - `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
@@ -897,11 +1294,16 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AppShell.svelte`: The app frame: top bar, left and right rails, the map overlay, the bottom nav and More sheet on phones, and the + menu. Background loops live in shel…
 - `AuthActionNotice.svelte`: web's AuthActionNotice, now only for why an account was signed out; a guest who tries something that needs an account goes straight to the sign-up pa…
+- `HeldVoteHost.svelte`: Votes that can still be undone (ADR 0190):
 - `PhotoCropHost.svelte`: The one crop screen for a person's photo and cover; pages ask for it with `cropPhoto` (stores/photoCrop).
 - `RailWeek.svelte`: The rail's "This week" card (ADR 0155): the week's days with dots, and your next two things; a day or the calendar button opens My calendar there.
 - `RightRailPanel.svelte`: Your activity (Screen Review §1, owner 2026-11-18):
 - `ScopeDiscoverSheet.svelte`: web's ScopeDiscoverSheet (left rail "Discover"), as drawn (Plan, Phase and Feedback Screens, 6):
 - `ShareHost.svelte`: The share sheet cards and comments open (Owner Notes Mockups §6).
+
+#### `ui/src/lib/features/urgent/`
+
+- `UrgentPage.svelte`: A moderator's urgent screen (Moderator powers drawings §2, ADR 0184):
 
 ### Stylesheets
 
@@ -955,6 +1357,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `activitysheet.css`: An opened activity: an icon leads each line, and the actions are pills.
 - `activitywizard.css`: Activity creation (mockup v2, owner 2026-11-25):
 - `agreement.css`: The community agreement at sign-up (ADR 0133, mockup "Terms A"):
+- `answers.css`: One way to say yes or no (ADR 0190, drawings docs/mockups/yes-no.html):
 - `assetmine.css`: Commons › Mine: the lists are things.css's; this is only their columns.
 - `assets.css`: Assets (ADR 0136, approved mockups 3 Dec):
 - `assetsheet.css`: The asset sheets (approved mockup "Request", 3 Dec).
@@ -964,6 +1367,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `board.css`: The Moderators sheet and its steps and confirm sheets (mockup approved 2026-11-19):
 - `calendar.css`: My calendar and the right rail's week (ADR 0155; mockups "Calendar" and "Month" approved 18 Dec 2026, rebuilt to them 19 Dec:
 - `cardsa.css`: Feed cards A (owner's mockup, 2026-11-30; ADR 0125):
+- `charging.css`: Network › This device on Android (approved drawing "Help the network while charging").
 - `chat.css`: Chat bubbles and the message bar (owner approved 2026-11-13):
 - `chatabout.css`: A chat's page (Chats, Search and Reports mockups §2):
 - `chathead.css`: An open chat's header as Telegram draws it (owner, 2026-11-16, Chats mockups v2):
@@ -985,6 +1389,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `daytime.css`: A small month calendar and time wheels (Activity creation mockup v2, owner 2026-11-25).
 - `decisionsheet.css`: The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green kind line over a plain headline, the proposal unboxed, o…
 - `deleteaccount.css`: The public account-deletion page (ADR 0147).
+- `desktop.css`: On a computer an action button is as wide as its words (approved drawings "The app on a big screen", 24 Dec 2026).
+- `desktopsheets.css`: Popups on a computer (approved drawing "Popups made for a mouse", 24 Dec 2026):
 - `detail.css`: Detail pages (ADR 0099): overrides of the ported detail.css. Tabs are plain words with an underline on phones (as on Twitter's profile page) and a ro…
 - `detailchat.css`: Owner's fix 3a (2026-11-17): the Chat tab of projects, events and requests looks like Messenger. The page's tabs name the chat, so there's no "# proj…
 - `detailfacts.css`: Detail Pages Cleanup §3–4: a detail page's facts as one grouped card of rows.
@@ -1009,6 +1415,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `fundline.css`: A fund's row (owner, 23 Dec 2026, option B):
 - `getapp.css`: "Get the app" on the About page (ADR 0115).
 - `groupedit.css`: A group's page (Rail and Group Chat mockup §3, owner 2026-11-25):
+- `heldvote.css`: The five seconds a final vote can be undone in (ADR 0190):
 - `help.css`: A request's page as drawn (Invites, Help Requests and Software Screens, 2):
 - `helping.css`: Network › Help and its popups (approved drawing "Helping the network", 23 Dec 2026).
 - `index.css`: The UX pass's styles (docs/plans/UX.md), loaded by AppShell after the ported styles.
@@ -1020,6 +1427,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `linkdevice.css`: Linking a device by QR or three words (ADR 0145, approved mockup 2026-12-09).
 - `links.css`: A project's Links and History tabs (Polish Pass mockups, 2026-11-16):
 - `loading.css`: Owner's fixes 3b and 3c (2026-11-17, mockup approved):
+- `mapbar.css`: The map on a computer, not full screen (approved drawing "Map controls float on the map", 24 Dec 2026):
 - `mapcapsule.css`: Map Redesign §1 (owner, 2026-11-17): the capsule spans the bottom of the map with "Place · distance", Filters and the list; "My location" floats just…
 - `mapcards.css`: The map's results drawn as Global feed rows (owner, 2026-11-16):
 - `mapfilters.css`: The map's filters on phones and in fullscreen (ADR 0103; Polish Pass, 2026-11-16):
@@ -1033,6 +1441,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `menus.css`: The create menu and the phone's More menu (ADR 0098):
 - `messages.css`: Messages (owner approved 2026-11-13): a soft Personal / Public switch, larger rows with unread in bold and a count, and a conversation header of roun…
 - `network.css`: The Network page (mockup B, owner 2026-12-02; ADR 0132):
+- `newgroupsteps.css`: A new group's steps, where the thumb is; the list scrolls under them.
 - `newmessage.css`: New message and New group, as Telegram's (owner, 2026-11-14):
 - `newposts.css`: The "New posts" button (ADR 0176): floats over the feed under the top bar and takes no room, so nothing moves when it comes.
 - `nextsession.css`: A card's next planned activity as a date tile (feed card facts option C, owner 2026-12-02):
@@ -1045,6 +1454,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
 - `pinonmap.css`: "Place it on the map" (owner, 2026-12-15):
+- `placesearch.css`: The search button at the end of a place field (ADR 0185):
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).
@@ -1076,12 +1486,12 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `settings.css`: Settings (owner approved 2026-11-13): grouped rows as phone settings usually are: a small caps label over each soft group, one setting per row with i…
 - `share.css`: Distribution rule on Take part (ADR 0141, mockup approved 2 Dec).
 - `sharesheet.css`: One share sheet everywhere (Owner Notes Mockups §6):
-- `sheetdock.css`: Owner, 17 Nov: "on a lot of sheets there is separate buttons like continue or x, they should both be on the dock". A sheet's footer is now the detail…
-- `sheetjoin.css`: Sheet docks as joined segments (owner, 2026-11-18:
-- `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): every sheet's footer is a round close button and a pill action, as the docks are, and…
+- `sheets.css`: Sheets (owner, 2026-11-14: "message creation needs some work"): the New message sheet takes the soft fields and the segmented switch. Sheets are port…
 - `software.css`: A software project's Take part as drawn (Invites, Help Requests and Software Screens, 3):
 - `spaceart.css`: A space's page header (ADR 0117, Details Header Mockups B):
+- `stepbuttons.css`: One way to go back, go on or leave (ADR 0192, drawings docs/mockups/step-buttons.html):
 - `stock.css`: What a project produced, under the Activity calendar (ADR 0141, mockup 9 Dec):
+- `takedowns.css`: Moderators removing child abuse material (Moderator powers drawings, 24 Dec 2026, ADR 0184):
 - `takepart.css`: Take part and Details (ADR 0099): overrides of the ported governance.css, plans.css and detail.css. The phase strip is a thin progress line with the…
 - `takepartviews.css`: Take part's Activity phase (mockup B, owner 2026-12-02):
 - `things.css`: Commons items, loans and funds as rows and cards (drawing "Links and commons, tidied", owner 23 Dec 2026), in place of the number tables.
@@ -1092,6 +1502,6 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `updatesheet.css`: The Update sheet in the one vote sheet's style (owner, 2026-11-18):
 - `values.css`: Values in the Proposal phase (Plan, Phase and Feedback Screens, 2):
 - `votecards.css`: An open vote as one soft card with a bar (Polish Pass mockups, 2026-11-16):
-- `wizarddock.css`: The plan wizard's footer as the sheets' dock (ADR 0099; owner, 2026-11-23:
+- `wizarddock.css`: The plan wizard's footer is StepButtons (ux/stepbuttons.css), clear of the phone's edge (ADR 0099; owner, 2026-11-23:
 
 <!-- INVENTORY:END -->

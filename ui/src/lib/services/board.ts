@@ -20,6 +20,7 @@ interface RowWire {
   yes: number;
   no: number;
   my_vote: boolean | null;
+  may_remove?: boolean;
 }
 
 interface BoardWire {
@@ -48,6 +49,7 @@ function member(r: RowWire, quorum: number, weeklyActive: number): BoardMember {
     ratio: votes ? r.yes / votes : null,
     votesRequired: quorum,
     weeklyActive,
+    mayRemove: r.may_remove ?? false,
     myVote: r.my_vote === null ? 0 : r.my_vote ? 1 : -1,
   };
 }

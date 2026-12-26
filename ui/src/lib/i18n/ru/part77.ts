@@ -75,7 +75,6 @@ export const part77: Record<string, Entry> = {
     'Это доступно предложению, когда план сделает его проектом или услугой.',
   'Add a reason before submitting this phase change.':
     'Укажите причину, прежде чем отправлять эту смену фазы.',
-  "Help requests don't take proposals.": 'В запросах помощи нельзя вносить предложения.',
   'Join the project to vote.': 'Вступите в проект, чтобы голосовать.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'Управлять этим событием могут только создатель и соорганизаторы.',
@@ -84,7 +83,8 @@ export const part77: Record<string, Entry> = {
   "Personal services don't take proposals.": 'В личных услугах нельзя вносить предложения.',
   'This project has no charter yet.': 'Описания этого проекта пока нет.',
   "Threads and posts don't take proposals.": 'В обсуждениях и постах нельзя вносить предложения.',
-  "You've already voted on this.": 'Вы уже проголосовали.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'Вы уже изменили этот голос максимальное число раз. Учитывается последний голос.',
   'At most {MAX_SPACES} spaces at a time.': 'Не больше {MAX_SPACES} пространств за раз.',
   'Only organizers can invite people to a private event.':
     'Приглашать людей на закрытое событие могут только организаторы.',

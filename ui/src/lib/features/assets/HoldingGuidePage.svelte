@@ -1,30 +1,24 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import BackButton from '#lib/components/BackButton.svelte';
-  import {
-    AGREEMENT_CLAUSES,
-    HOLDING_GUIDES,
-    countryCode,
-    guideFor,
-  } from '#lib/domain/holdingGuides.ts';
-  import { myAgent } from '#lib/services/people.ts';
-  import { readDefaultLocation } from '#lib/stores/defaultLocation.svelte.ts';
+  import { AGREEMENT_CLAUSES, HOLDING_GUIDES, guideFor } from '#lib/domain/holdingGuides.ts';
 
+  import { homeArea } from './homeArea.ts';
   import HoldingApplyForm from './HoldingApplyForm.svelte';
 
   import '#lib/components/styles/ux/assets.css';
 
   /**
    * Set up a holding body (approved mockup "Guide", 3 Dec): steps for the person's country (from
-   * their saved home place; the United States when there's no guide), the holding agreement,
+   * their Home area; the United States when there's no guide), the holding agreement,
    * and the application, which goes to a network vote.
    */
   let picked = $state<string | null>(null);
   let home = $state<string | null>(null);
 
   $effect(() => {
-    myAgent().then(
-      (me) => (home = countryCode(readDefaultLocation(me)?.place.country)),
+    homeArea().then(
+      ({ country }) => (home = country),
       () => undefined,
     );
   });

@@ -20,6 +20,7 @@ export const part3: Record<string, Entry> = {
     'Candidate-se; uma vaga precisa dos votos de {n} pessoas e 66% de sim.',
   'Anyone can volunteer. A seat needs votes from {n} people and 66% yes.':
     'Qualquer pessoa pode se candidatar. Uma vaga precisa dos votos de {n} pessoas e 66% de sim.',
+  'Your vote didn’t go through.': 'Seu voto não foi enviado.',
   "Your vote didn't go through. Try again.": 'Seu voto não foi enviado. Tente de novo.',
   'You withdrew. You can volunteer again any time.':
     'Você retirou sua candidatura. Pode se candidatar de novo quando quiser.',
@@ -58,7 +59,6 @@ export const part3: Record<string, Entry> = {
   'This month': 'Este mês',
   'Events and meetups': 'Eventos e encontros',
   'Project sessions': 'Sessões de projetos',
-  'Help requests': 'Pedidos de ajuda',
   'My channels and communities': 'Meus canais e comunidades',
   'What’s on near me': 'O que há perto de mim',
   'Show it in my calendar': 'Mostrar no meu calendário',

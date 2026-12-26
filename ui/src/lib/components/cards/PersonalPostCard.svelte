@@ -36,6 +36,7 @@
     tone="personal"
     accent={modeAccent(card.mode)}
     contentRestricted={card.moderation === 'hidden'}
+    covered={card.moderation === 'covered'}
   >
     <div class="post-row">
       <AvatarBadge name={authorName} agent={card.creator} />
@@ -52,7 +53,7 @@
           <CardReport {card} />
         </div>
         <LinkedPostBody body={card.summary} />
-        {#if card.moderation !== 'hidden'}<PostPhotos
+        {#if card.moderation !== 'hidden' && card.moderation !== 'covered'}<PostPhotos
             post={card.id}
             postHref={href}
             caption={card.summary}

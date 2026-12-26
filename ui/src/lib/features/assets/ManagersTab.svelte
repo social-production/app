@@ -27,7 +27,7 @@
                 '{n} funds',
               )}</small
             >
-            {#if m.body.legalName !== m.title}<small>{t('Legal holder')}: {m.body.legalName}</small
+            {#if m.body.legalName !== m.title}<small>{t('Holding body')}: {m.body.legalName}</small
               >{/if}
           </span>
           <svg class="thing-go flip" viewBox="0 0 24 24" aria-hidden="true"

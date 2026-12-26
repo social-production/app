@@ -29,7 +29,6 @@ export const part27: Record<string, Entry> = {
     'प्रस्ताव में यह तभी हो सकता है जब उसकी योजना उसे प्रोजेक्ट या सेवा बना चुकी हो।',
   'Add a reason before submitting this phase change.':
     'चरण बदलने का यह प्रस्ताव भेजने से पहले वजह लिखें।',
-  "Help requests don't take proposals.": 'मदद के अनुरोधों में प्रस्ताव नहीं होते।',
   'Join the project to vote.': 'वोट देने के लिए प्रोजेक्ट से जुड़ें।',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'आयोजकों के चलाए इस कार्यक्रम को सिर्फ़ इसे बनाने वाला व्यक्ति या सह-आयोजक सँभाल सकते हैं।',
@@ -39,7 +38,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': 'इस प्रोजेक्ट का चार्टर अभी नहीं है।',
   'This vote has closed.': 'यह वोट बंद हो चुका है।',
   "Threads and posts don't take proposals.": 'चर्चाओं और पोस्ट में प्रस्ताव नहीं होते।',
-  "You've already voted on this.": 'इस पर आपका वोट पहले ही दर्ज है।',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'आप यह वोट जितनी बार बदल सकते थे, बदल चुके हैं। आपका आख़िरी वोट गिना जाएगा।',
   'At most {MAX_SPACES} spaces at a time.': 'एक बार में ज़्यादा से ज़्यादा {MAX_SPACES} स्पेस।',
   'Only organizers can invite people to a private event.':
     'निजी कार्यक्रम में लोगों को सिर्फ़ आयोजक आमंत्रित कर सकते हैं।',

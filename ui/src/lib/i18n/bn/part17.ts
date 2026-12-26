@@ -74,8 +74,6 @@ export const part17: Record<string, Entry> = {
     'আয়োজকরা এই অনুষ্ঠানের জন্য যৌথ সম্পদ থেকে ধার নেন।',
   Borrow: 'ধার নিন',
   'Start a fund': 'তহবিল শুরু করুন',
-  'Look for what the network already has first. Requests open in Take part.':
-    'আগে দেখুন নেটওয়ার্কে কী আছে। অনুরোধ “অংশ নিন” ট্যাবে খোলে।',
   'With us · {n}': 'আমাদের কাছে · {n}',
   'Nothing borrowed yet.': 'এখনো কিছু ধার নেওয়া হয়নি।',
   'Requests · {n}': 'অনুরোধ · {n}',
@@ -139,15 +137,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': 'ফেরতের তারিখ শুরুর পরে হতে হবে।',
   'Tick the borrowing waiver to send it.': 'পাঠাতে ধার নেওয়ার দায়মুক্তির শর্তে টিক দিন।',
   'an asset': 'একটি সম্পদ',
-  'Request {n} items': '{n}টি জিনিসের অনুরোধ করুন',
-  'Request it': 'অনুরোধ করুন',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     '{title}-এর জন্য। আয়োজক হিসেবে আপনি এখানেই অনুমোদন করেন; যে গ্রুপ এটি রাখে তারা ভোট দেয়।',
   'For {title}. Your members and the group that keeps it both vote.':
     '{title}-এর জন্য। আপনার সদস্যরা ও যে গ্রুপ এটি রাখে, দুই পক্ষই ভোট দেয়।',
   'You’ll be the custodian.': 'আপনি এর জিম্মাদার হবেন।',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    'অনুরোধে আপনার নাম থাকে এবং ফেরত না আসা পর্যন্ত এর দায় আপনার। যে গ্রুপ ধার দেয় তারা শুধু “একটি ব্যক্তিগত অনুষ্ঠান” দেখে।',
   'No commons management project is open yet: an approved holding body opens one.':
     'এখনো কোনো যৌথ সম্পদ ব্যবস্থাপনা প্রকল্প খোলা নেই: একটি অনুমোদিত ধারক সংস্থা তা খোলে।',
   'How to find it': 'কীভাবে খুঁজবেন',

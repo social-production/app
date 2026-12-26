@@ -2,6 +2,7 @@
 
 Status: **accepted** (2026-11-12, cloud session; the owner steers less until parity, STATUS
 2026-10-25). Plan: [`docs/plans/SEEDLESS.md`](../plans/SEEDLESS.md) step 5.
+**Changed by [0185](0185-place-lookups-ask-less.md):** The IP hint is gone.
 
 ## Context
 The place picker's search, "use my location" naming and the IP hint go to a gateway's

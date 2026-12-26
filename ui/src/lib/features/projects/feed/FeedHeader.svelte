@@ -81,8 +81,8 @@
     <!-- Region's place line (Polish Pass mockups): it and the filter button open one sheet. -->
     <button type="button" class="region-near" aria-haspopup="dialog" onclick={() => (open = true)}>
       <ToolbarIcon name="map-pin" />
-      {#if feed.region.placeQuery}
-        <span>{t('Near')} <b>{feed.region.placeQuery}</b> · {t(radiusLabel)}</span>
+      {#if feed.region.placeName}
+        <span>{t('Near')} <b>{feed.region.placeName}</b> · {t(radiusLabel)}</span>
       {:else}
         <span>{t('Choose a place to see what is near it')}</span>
       {/if}
@@ -99,7 +99,10 @@
   onType={(v) => (filter = toggleFeedType(filter, v))}
   onSort={(v) => void feed.setSort(v)}
   onWindow={(v) => void feed.setWindow(v)}
-  onClose={() => (open = false)}
+  onClose={() => {
+    open = false;
+    feed.region.settle();
+  }}
 >
   {#snippet before()}
     {#if feed.shownScope === 'region'}

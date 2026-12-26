@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { copyLink } from '#lib/components/copyLink.ts';
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
   import {
@@ -14,7 +15,7 @@
     $props();
 
   const apps = $derived(directionsApps(to, platformOf(navigator.userAgent)));
-  let copied = $state(false);
+  let copied = $state('');
 
   // Each app's mark: its own colour and initial (no brand artwork).
   const TONES: Record<DirectionsApp['id'], string> = {
@@ -26,9 +27,9 @@
   };
 
   async function copy(): Promise<void> {
-    await navigator.clipboard?.writeText(to.label || `${to.latitude}, ${to.longitude}`);
-    copied = true;
-    setTimeout(() => (copied = false), 1500);
+    const done = await copyLink(to.label || `${to.latitude}, ${to.longitude}`);
+    copied = done ? t('Copied') : t('Copy failed');
+    setTimeout(() => (copied = ''), 1500);
   }
 </script>
 
@@ -71,7 +72,7 @@
             /></svg
           >
         </span>
-        <span class="directions-name">{copied ? t('Copied') : t('Copy address')}</span>
+        <span class="directions-name">{copied || t('Copy address')}</span>
       </button>
     </li>
   </ul>

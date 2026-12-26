@@ -2,7 +2,9 @@
   import { t } from '#lib/i18n/index.ts';
   import { resolve } from '$app/paths';
   import type { ChatAttachment, ChatLine } from '#lib/domain/chat.ts';
-  import { removedLabel } from '#lib/domain/moderation.ts';
+  import CoveredNote from '#lib/components/moderation/CoveredNote.svelte';
+  import RemovedNote from '#lib/components/moderation/RemovedNote.svelte';
+  import { foldsBody, hiddenLabel, isCovered } from '#lib/domain/moderation.ts';
 
   import { bodyParts, formatByteSize, formatMessageTime } from './chatFormat.ts';
   import { readyUrl } from './chatWarm.svelte.ts';
@@ -47,13 +49,10 @@
   // web's shouldHideModeratedBody / supportsHiddenToggle / messageBodyIsHidden (ADR 0071):
   // a removed or unrevealed message shows none of its text, photos or files.
   const removed = $derived(message.moderation?.state === 'removed');
-  const canReveal = $derived(
-    !removed &&
-      (message.moderation?.report?.reason === 'serious-harm' ||
-        message.moderation?.state === 'hidden'),
-  );
+  const covered = $derived(isCovered(message.moderation));
+  const canReveal = $derived(foldsBody(message.moderation));
   let revealed = $state(false);
-  const shown = $derived(!removed && (!canReveal || revealed));
+  const shown = $derived(!removed && !covered && (!canReveal || revealed));
   const photos = $derived(shown ? message.attachments.filter((a) => a.kind === 'image') : []);
   const files = $derived(shown ? message.attachments.filter((a) => a.kind !== 'image') : []);
   const caption = $derived(shown && Boolean(message.body.trim()));
@@ -156,15 +155,14 @@
         }}
       >
         <span class="hidden-plus">{revealed ? '−' : '+'}</span>
-        <span
-          >{revealed ? t('Hide again') : t('Hidden for serious harm report — reveal to read')}</span
-        >
+        <span>{revealed ? t('Hide again') : hiddenLabel(message.moderation?.report?.reason)}</span>
       </button>
     {/if}
-    {#if removed}
+    {#if removed || covered}
       <div class="caption-block">
         <p class="moderated">
-          {t(removedLabel(message.moderation?.report?.reason))}
+          {#if covered}<CoveredNote small />
+          {:else}<RemovedNote moderation={message.moderation} small />{/if}
           <span class="message-footer">{@render stamp()}</span>
         </p>
       </div>

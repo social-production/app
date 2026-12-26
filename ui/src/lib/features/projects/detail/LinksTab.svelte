@@ -88,7 +88,7 @@
       pendingId={links.pendingId}
       {highlight}
       onSever={(link) => void links.sever(link)}
-      onVote={(id, side, choice) => void links.vote(id, side, choice)}
+      onVote={(side, choice) => links.vote(side, choice)}
     />
     {#if frame?.canPropose}{@render propose()}{/if}
   {/if}
@@ -98,7 +98,7 @@
       names={links.names}
       pendingId={links.pendingId}
       {highlight}
-      onVote={(id, side, choice) => void links.vote(id, side, choice)}
+      onVote={(side, choice) => links.vote(side, choice)}
     />
     <LinksPast links={frame.historical} votes={frame.past} names={links.names} />
   {:else if rows.length > 0}

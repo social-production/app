@@ -138,33 +138,38 @@ impl World {
     pub async fn closed_devices(&self, n: usize) {
         for _ in 0..n {
             let agent = Ed25519LocalAgent::default();
-            // Any valid key works as an address nobody is at.
-            let mut address = String::new();
-            for byte in kitsune2_api::LocalAgent::agent(&agent).iter() {
-                write!(address, "{byte:02x}").expect("text");
-            }
-            let url = format!("{}/{address}", self.rendezvous.relay_addr());
             for (_, dna) in &self.dnas {
-                let now = Time::now();
-                let info = AgentInfo {
-                    agent: kitsune2_api::LocalAgent::agent(&agent).clone(),
-                    space: dna.dna_hash().to_k2_space(),
-                    created_at: now,
-                    expires_at: now + Duration::from_mins(20),
-                    is_tombstone: false,
-                    url: Some(Url::from_str(&url).expect("address")),
-                    storage_arc: DhtArc::FULL,
-                };
-                let signed = AgentInfoSigned::sign(&agent, info).await.expect("sign");
-                let server = self.rendezvous.bootstrap_addr().parse().expect("server");
-                tokio::task::spawn_blocking(move || {
-                    kitsune2_bootstrap_client::blocking_put(server, &signed)
-                })
-                .await
-                .expect("task")
-                .expect("list a closed device");
+                self.closed_device(&agent, dna.dna_hash()).await;
             }
         }
+    }
+
+    /// One such device in the network `dna`.
+    pub async fn closed_device(&self, agent: &Ed25519LocalAgent, dna: &DnaHash) {
+        // Any valid key works as an address nobody is at.
+        let mut address = String::new();
+        for byte in kitsune2_api::LocalAgent::agent(agent).iter() {
+            write!(address, "{byte:02x}").expect("text");
+        }
+        let url = format!("{}/{address}", self.rendezvous.relay_addr());
+        let now = Time::now();
+        let info = AgentInfo {
+            agent: kitsune2_api::LocalAgent::agent(agent).clone(),
+            space: dna.to_k2_space(),
+            created_at: now,
+            expires_at: now + Duration::from_mins(20),
+            is_tombstone: false,
+            url: Some(Url::from_str(&url).expect("address")),
+            storage_arc: DhtArc::FULL,
+        };
+        let signed = AgentInfoSigned::sign(agent, info).await.expect("sign");
+        let server = self.rendezvous.bootstrap_addr().parse().expect("server");
+        tokio::task::spawn_blocking(move || {
+            kitsune2_bootstrap_client::blocking_put(server, &signed)
+        })
+        .await
+        .expect("task")
+        .expect("list a closed device");
     }
 
     /// The devices the bootstrap server lists in the network of `role`: how many, and how many of
@@ -237,18 +242,19 @@ impl Device {
 
     /// Read the public project `space`, as its page does.
     pub async fn reads_project(&self, space: &ActionHash) -> Result<(), String> {
+        self.shows_project(space).await.map(|_| ())
+    }
+
+    /// Whether this device can show the public project `space`.
+    pub async fn shows_project(&self, space: &ActionHash) -> Result<bool, String> {
         let input = Scoped {
             space: space.clone(),
             input: (),
         };
-        self.try_call::<_, Option<serde::de::IgnoredAny>>(
-            &self.commons,
-            "project",
-            "get_project",
-            input,
-        )
-        .await
-        .map(|_| ())
+        let found: Option<serde::de::IgnoredAny> = self
+            .try_call(&self.commons, "project", "get_project", input)
+            .await?;
+        Ok(found.is_some())
     }
 
     /// Someone's profile, as this device sees it.

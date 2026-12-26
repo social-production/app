@@ -16,6 +16,7 @@ members = [
   "services/geo",
   "services/push",
   "native",
+  "native/door",
   "tests/scenarios",
   "tests/mobile-conductor",
 ]
@@ -52,10 +53,12 @@ sp_event = { path = "crates/sp_event" }
 sp_distribution = { path = "crates/sp_distribution" }
 sp_governance = { path = "crates/sp_governance" }
 sp_help = { path = "crates/sp_help" }
+sp_charging = { path = "crates/sp_charging" }
 sp_discussion = { path = "crates/sp_discussion" }
 sp_moderation = { path = "crates/sp_moderation" }
 sp_bot_review = { path = "crates/sp_bot_review" }
 sp_board = { path = "crates/sp_board" }
+sp_takedown = { path = "crates/sp_takedown" }
 sp_active = { path = "crates/sp_active" }
 sp_paging = { path = "crates/sp_paging" }
 sp_group = { path = "crates/sp_group" }
@@ -153,5 +156,8 @@ kitsune2_transport_iroh = { path = "vendor/kitsune2_transport_iroh" }
 holochain-conductor-runtime = { path = "vendor/holochain-conductor-runtime" }
 sysinfo = { path = "vendor/sysinfo" }
 netdev = { path = "vendor/netdev" }
+holochain_data = { path = "vendor/holochain_data" }
+holochain_state = { path = "vendor/holochain_state" }
 libc = { path = "vendor/libc" }
 tauri-plugin-hc = { path = "vendor/tauri-plugin-hc" }
+ndk-context = { path = "vendor/ndk-context" }

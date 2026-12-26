@@ -33,7 +33,6 @@ export const part27: Record<string, Entry> = {
     'Una propuesta lo admite cuando su plan la ha convertido en un proyecto o un servicio.',
   'Add a reason before submitting this phase change.':
     'Añade un motivo antes de enviar este cambio de fase.',
-  "Help requests don't take proposals.": 'Las peticiones de ayuda no admiten propuestas.',
   'Join the project to vote.': 'Únete al proyecto para votar.',
   'Only the creator or co-organizers can manage this organizer-controlled event.':
     'Solo quien lo creó o quienes coorganizan pueden gestionar este evento controlado por la organización.',
@@ -43,7 +42,8 @@ export const part27: Record<string, Entry> = {
   'This project has no charter yet.': 'Este proyecto aún no tiene acta de creación.',
   'This vote has closed.': 'Esta votación ha terminado.',
   "Threads and posts don't take proposals.": 'Los hilos y las publicaciones no admiten propuestas.',
-  "You've already voted on this.": 'Ya has votado esto.',
+  "You've changed this vote as often as you can. Your last vote counts.":
+    'Ya has cambiado este voto todas las veces posibles. Cuenta tu último voto.',
   'At most {MAX_SPACES} spaces at a time.': 'Como máximo {MAX_SPACES} espacios a la vez.',
   'Only organizers can invite people to a private event.':
     'Solo quienes organizan pueden invitar a gente a un evento privado.',

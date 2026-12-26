@@ -1,6 +1,7 @@
 <script lang="ts">
   import { blockedSet } from '#lib/services/blocks.ts';
   import { t } from '#lib/i18n/index.ts';
+  import { moderated } from '#lib/domain/moderation.ts';
   import { untrack } from 'svelte';
 
   import ChatPanel from '#lib/components/chat/ChatPanel.svelte';
@@ -95,8 +96,9 @@
       viewer,
       names: namesOf,
       explain,
-      seen: () =>
-        void inTurn(() => markChatRead(seed)).then(
+      // Marking read waits its turn with your messages, so the next one would wait for it.
+      seen: (theirs) =>
+        void (theirs ? inTurn(() => markChatRead(seed)) : Promise.resolve()).then(
           () => inbox.refresh(),
           () => undefined,
         ),
@@ -140,12 +142,12 @@
   // Pins and the read receipt follow each load of the chat (web reads `peer_read_at` with
   // the thread); receipts are for direct chats only, as on web.
   let peerReadAt = $state<number | null>(null);
+  // Not `chat.kind` in the effect below: `chat` is new after every refresh of the chat list,
+  // which would read the pins and receipt twice for each message.
+  const direct = $derived(chat.kind === 'direct');
   const lines = $derived.by(() => {
-    const moderated = thread.lines.map((l) => {
-      const moderation = reports.byId[l.id];
-      return moderation ? { ...l, moderation } : l;
-    });
-    return chat.kind === 'direct' ? withReceipts(moderated, peerReadAt) : moderated;
+    const shown = moderated(thread.lines, reports.byId);
+    return direct ? withReceipts(shown, peerReadAt) : shown;
   });
   $effect(() => {
     void thread.messages;
@@ -153,7 +155,7 @@
       (list) => (pins = list),
       () => undefined,
     );
-    if (chat.kind === 'direct') {
+    if (direct) {
       void chatPeerReadAt(seed).then(
         (at) => (peerReadAt = at),
         () => undefined,
@@ -224,7 +226,13 @@
   onDelete={(id) => thread.remove(id)}
   onEdit={(id, body) => thread.edit(id, body)}
   onTogglePin={chat.canPin ? (id, pinned) => thread.pin(id, pinned) : null}
-  reports={{ report: reports.report, vote: reports.vote, explain, signedIn: () => true }}
+  reports={{
+    report: reports.report,
+    vote: reports.vote,
+    hidden: true,
+    explain,
+    signedIn: () => true,
+  }}
   mentionSearch={mentions.search}
   mentionAgent={mentions.agentOf}
 />

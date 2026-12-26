@@ -1,0 +1,120 @@
+/* Network › This device on Android (approved drawing "Help the network while charging"). */
+.shell .net-card.charging-card {
+  gap: 12px;
+}
+
+.shell .charging-card .set-row {
+  min-height: 48px;
+  padding: 0;
+  cursor: default;
+}
+
+.shell .charging-card .set-row-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.shell .charging-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-main);
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+}
+
+.shell button.charging-row {
+  min-height: 44px;
+  margin-block: -8px;
+  cursor: pointer;
+}
+
+.shell .charging-row > span {
+  color: var(--text-soft);
+}
+
+.shell .charging-row b {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  max-width: 65%;
+  text-align: end;
+}
+
+.shell .charging-state {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: var(--panel-hover);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.shell .charging-state .toolbar-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.shell .charging-state.go {
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+  font-weight: 500;
+}
+
+.shell .charging-state.stop {
+  background: color-mix(in srgb, var(--warning, #b7791f) 14%, var(--panel));
+}
+
+.shell .charging-state.stop .toolbar-icon {
+  color: var(--warning, #b7791f);
+}
+
+/* In the sheet (portaled outside the shell), beside the `help-sheet` styles. */
+.charging-limit {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  color: var(--text-main);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.charging-limit input {
+  box-sizing: border-box;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--text-soft);
+  border-radius: 50%;
+  appearance: none;
+}
+
+.charging-limit input:checked {
+  border: 7px solid var(--brand);
+}
+
+.charging-limit input:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.charging-limit small {
+  margin-inline-start: auto;
+  color: var(--text-soft);
+  font-size: 14px;
+}

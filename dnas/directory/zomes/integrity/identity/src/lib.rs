@@ -4,7 +4,6 @@
 mod board;
 mod bot_review;
 mod chain;
-mod device;
 mod feedback;
 mod feedback_comment;
 mod follow;
@@ -14,6 +13,7 @@ mod listing;
 mod notes;
 mod profile;
 mod standing;
+mod takedown;
 mod vouch;
 
 use hdi::prelude::*;
@@ -29,6 +29,7 @@ pub use founders::{founder_agents, founding_key, DirectoryProperties, Founder, F
 pub use holo_hash::AgentPubKeyB64;
 pub use listing::ProjectListing;
 pub use notes::{CommentNote, Cover, ScopeImage, COVER_MAX_BYTES};
+pub use takedown::{Seat, Takedown, TAKEDOWN_PATH, URGENT_MAX};
 
 #[hdk_entry_helper]
 #[derive(Clone, PartialEq)]
@@ -86,14 +87,6 @@ pub struct StandingGrant {
     pub pass: Option<ActionHash>,
 }
 
-/// One side of a device pairing. A link is complete when both agents wrote one.
-#[hdk_entry_helper]
-#[derive(Clone, PartialEq)]
-pub struct DeviceLink {
-    pub primary: AgentPubKey,
-    pub device: AgentPubKey,
-}
-
 #[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
 #[serde(rename_all = "lowercase")]
 pub enum FeedbackKind {
@@ -121,7 +114,6 @@ pub enum EntryTypes {
     Profile(Profile),
     Vouch(Vouch),
     StandingGrant(StandingGrant),
-    DeviceLink(DeviceLink),
     ProjectListing(ProjectListing),
     Feedback(Feedback),
     FeedbackComment(FeedbackComment),
@@ -129,9 +121,20 @@ pub enum EntryTypes {
     CommentNote(CommentNote),
     ScopeImage(ScopeImage),
     FoundingSeat(FoundingSeat),
+    Takedown(Takedown),
 }
 
-pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote);
+pass_proof::cites!(EntryTypes: Profile, Vouch, StandingGrant, ProjectListing, Feedback, FeedbackComment, Cover, CommentNote, Takedown);
+
+/// These name spaces and messages, which are in the project network (`migrate_proof::refused`).
+const ELSEWHERE: migrate_proof::Elsewhere = migrate_proof::Elsewhere {
+    entries: &[
+        UnitEntryTypes::ProjectListing as u8,
+        UnitEntryTypes::CommentNote as u8,
+        UnitEntryTypes::Takedown as u8,
+    ],
+    links: &[],
+};
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -140,7 +143,6 @@ pub enum LinkTypes {
     AllPeople,
     VoucheeToVouches,
     AgentToGrants,
-    AgentToDeviceLinks,
     AllProjects,
     AgentToListings,
     // Follows (ADR 0054).
@@ -169,6 +171,11 @@ pub enum LinkTypes {
     AgentToComments,
     // The "founding" anchor → each founding seat, by the founding key (ADR 0135).
     FoundingSeats,
+    // Child abuse material (ADR 0184), never deleted: a removal on the "takedowns" path and on
+    // its item; a removal → a moderator's vote to put it back; a moderator → a sealed report.
+    Takedowns,
+    PutBacks,
+    UrgentReports,
 }
 
 #[hdk_extern]
@@ -179,6 +186,9 @@ pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateC
 
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, ELSEWHERE)? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => {
@@ -211,6 +221,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
                 | LinkTypes::Deactivated,
             ..
         }) => invalid("moderator, active and deactivation links are never taken back"),
+        FlatOp::Link(OpLink::DeleteLink {
+            link_type: LinkTypes::Takedowns | LinkTypes::PutBacks | LinkTypes::UrgentReports,
+            ..
+        }) => invalid("removals, votes on them and urgent reports are never taken back"),
         FlatOp::AgentActivity(OpActivity::CloseChain { action, .. }) => {
             board::validate_close_chain(&prev_action_of(action.prev_action())?)
         }
@@ -231,7 +245,6 @@ fn validate_create(
         EntryTypes::Profile(p) => profile::validate_fields(p),
         EntryTypes::Vouch(v) => vouch::validate_create(v, action),
         EntryTypes::StandingGrant(g) => standing::validate_create(g, action),
-        EntryTypes::DeviceLink(d) => device::validate_create(d, action),
         EntryTypes::ProjectListing(l) => listing::validate_create(l, action),
         EntryTypes::Feedback(f) => feedback::validate_fields(f),
         EntryTypes::FeedbackComment(c) => feedback_comment::validate_create(c),
@@ -239,23 +252,19 @@ fn validate_create(
         EntryTypes::CommentNote(n) => notes::validate_note(n),
         EntryTypes::ScopeImage(i) => notes::validate_scope_image(i),
         EntryTypes::FoundingSeat(seat) => founders::validate_seat(seat, action),
+        EntryTypes::Takedown(t) => takedown::validate_create(t, action),
     }
 }
 
-/// Vouches, device links, covers and comment notes can be withdrawn by their author.
+/// Vouches, covers and comment notes can be withdrawn by their author.
 fn validate_delete(action: &TypedAction<DeleteData>) -> ExternResult<ValidateCallbackResult> {
     let original = must_get_valid_record(action.deletes_address.clone())?;
     let deletable = matches!(
         typed_entry(&original)?,
-        Some(
-            EntryTypes::Vouch(_)
-                | EntryTypes::DeviceLink(_)
-                | EntryTypes::Cover(_)
-                | EntryTypes::CommentNote(_)
-        )
+        Some(EntryTypes::Vouch(_) | EntryTypes::Cover(_) | EntryTypes::CommentNote(_))
     );
     if !deletable {
-        return invalid("only vouches, device links, covers and notes can be withdrawn");
+        return invalid("only vouches, covers and notes can be withdrawn");
     }
     if !migrate_proof::removes_own_entry(action)? {
         return invalid("only the author can withdraw this");

@@ -1,0 +1,12 @@
+[package]
+name = "sp_charging"
+description = "Pure rules for a phone that helps the network while it charges (ADR 0183)."
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+serde.workspace = true
+
+[lints]
+workspace = true

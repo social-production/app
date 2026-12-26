@@ -1,10 +1,9 @@
 <script lang="ts">
-  import { serviceMenu } from './serviceMenu.svelte.ts';
+  import { requestSettingsOf, serviceMenu } from './serviceMenu.svelte.ts';
   import { t } from '#lib/i18n/index.ts';
   import AddMenu from '#lib/components/governance/AddMenu.svelte';
   import type { PhaseMenuItem } from '#lib/components/governance/PhaseMenu.svelte';
   import PhaseWorkToolbar from '#lib/components/governance/PhaseWorkToolbar.svelte';
-  import type { RequestSettings } from '#lib/domain/projects.ts';
   import type { Activity } from '#lib/domain/activities.ts';
   import { plannersSeed, type ServiceRequest } from '#lib/domain/serviceRequests.ts';
   import {
@@ -20,7 +19,6 @@
   import type { ActivitiesState } from '../phases/activitiesState.svelte.ts';
   import type { DetailState } from '../detail/detailState.svelte.ts';
   import RequestComposer from './RequestComposer.svelte';
-  import RequestSettingsSheet from './RequestSettingsSheet.svelte';
   import RequestList from './RequestList.svelte';
   import { requestsDock } from './requestsDock.svelte.ts';
   import { ServiceRequestsState } from './serviceRequestsState.svelte.ts';
@@ -61,9 +59,7 @@
     () => me,
     () => member,
   );
-  // web's collective default: requests off until the members vote them on.
-  const fallback: RequestSettings = { enabled: false, mode: 'both', offSchedule: false };
-  const settings = $derived(project?.requests ?? fallback);
+  const settings = $derived(requestSettingsOf(project));
   const highlighted = $derived(page.url.searchParams.get('request'));
   const others = $derived((project?.members ?? []).filter((m) => m !== me));
   const canRequest = $derived(settings.enabled && others.length > 0);
@@ -72,7 +68,7 @@
     glyph: '⚙',
     label: t('Request settings'),
     detail: t('Turn requests on or off, and change how people ask for this service.'),
-    onSelect: () => requests.openSettings(settings),
+    onSelect: () => (serviceMenu.open = true),
   });
   /** The calendar's + gains these (Activity comes from the calendar itself). */
   const newItems = $derived<PhaseMenuItem[]>(
@@ -125,13 +121,6 @@
   });
   $effect(() => {
     if (highlighted && me) onShow();
-  });
-  // ProjectDock's ⋯ → Settings still opens Request settings straight away.
-  $effect(() => {
-    if (serviceMenu.open) {
-      serviceMenu.open = false;
-      requests.openSettings(settings);
-    }
   });
 
   /** The page's wizard wrote the planned activity: the request is accepted in its holder
@@ -199,10 +188,6 @@
     });
     if (sent) onShow();
   }
-
-  async function voteSettings(): Promise<void> {
-    if (await requests.saveSettings()) await detail.load();
-  }
 </script>
 
 {#if shown}
@@ -225,11 +210,3 @@
   scheduleRequired={settings.mode === 'calendar'}
   onSend={() => void send()}
 />
-{#if member}
-  <RequestSettingsSheet
-    state={requests}
-    current={settings}
-    vote
-    onSave={() => void voteSettings()}
-  />
-{/if}

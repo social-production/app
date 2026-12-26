@@ -104,9 +104,6 @@
   </div>
   {#snippet footer()}
     <div class="sheet-actions">
-      <button class="sheet-cancel" type="button" onclick={() => (state.settingsOpen = false)}
-        >{t('Cancel')}</button
-      >
       <button
         class="sheet-submit"
         disabled={!changed || state.busy || (vote && !state.settingsReason.trim())}

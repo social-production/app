@@ -2,7 +2,7 @@
 
 Where to go to change something. For *why* things are built this way, read
 [ARCHITECTURE.md](ARCHITECTURE.md) and the [decision records](decisions/README.md). For every
-screen, dock, sheet and button by name, see [UX_MAP.md](UX_MAP.md). The rules every change
+screen, dock, sheet and button by name, see [UX_MAP.md](UX_MAP.md); with pictures, [map/index.html](map/index.html). The rules every change
 follows (layers, file sizes) are in [CODE_RULES.md](CODE_RULES.md).
 
 ## The shape of it
@@ -57,6 +57,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | Voting maths (66%, quorum, who counts) | `crates/sp_governance`, then `dnas/project/zomes/coordinator/governance` |
 | Vote sheets | `components/governance/` |
 | Chats and calls | `features/messages/`, `components/chat/`, `features/calls/`; network side `dnas/conversation` |
+| A call to a closed app | sending: `services/callNotices.ts`; who may ring: `services/callers.ts`; Android: `push/Calls.kt`, `push/CallNotification.kt`; browsers: `ui/static/sw-calls.js` (ADR 0181) |
 | The map | `features/map/`, `ui/src/lib/maps/`, pins in `domain/mapMarkers.ts` |
 | Notifications | text: `domain/*Notifications.ts`; page: `features/notifications/`; push: `services/push` |
 | Sign-up, log-in, linking a device | `features/account/`, `features/settings/link/`, `holo/account.ts`; seed side `services/gateway/src` |
@@ -67,6 +68,7 @@ A change to an **integrity** zome or to `sp_core` changes the DNA hash, which me
 | A size limit (title length, photo size) | `crates/sp_core/src/limits.rs` (changes every DNA hash) |
 | The seed node | `services/gateway/src` (`node/` runs the conductor and hosted accounts, `routes/` the HTTP API, `auth/` passkeys, proof-of-work and link codes) |
 | Desktop / phone app | `native/src` (Tauri); builds in `.github/workflows/{desktop,phones}.yml` |
+| Helping while charging (Android, ADR 0183) | rules `crates/sp_charging`; `native/src/{charging,engine}.rs`; Android's side `native/gen/android/app/src/main/java/.../help`, called through `native/door`; page `ui/src/lib/features/network/PhoneStorage.svelte`; tests `tests/phone/helping.py`, `tests/e2e/charging.mjs`, scenario `helping_phone` |
 | Moving data to a new network after a rules change | `zomes/migrate`, `services/archive/src/{migrate,carry}.rs` (ADR 0131, 0146) |
 
 ## How a tap becomes a record (example: Support on a project)

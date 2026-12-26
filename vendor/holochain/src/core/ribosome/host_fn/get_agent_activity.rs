@@ -1,4 +1,5 @@
 use crate::core::ribosome::host_fn::cascade_from_call_context;
+use crate::core::ribosome::host_fn::opened::Opened;
 use crate::core::ribosome::{CallContext, Ribosome};
 use crate::core::ribosome::HostFnAccess;
 use crate::core::ribosome::RibosomeError;
@@ -52,6 +53,16 @@ pub fn get_agent_activity(
                     .map_err(|cascade_error| {
                         wasm_error!(WasmErrorInner::Host(cascade_error.to_string()))
                     })?;
+
+                let mut opened = Opened::default();
+                for items in [&activity.valid_activity, &activity.rejected_activity] {
+                    match items {
+                        ChainItems::Full(records) => records.iter().for_each(|r| opened.record(r)),
+                        ChainItems::Hashes(all) => all.iter().for_each(|(_, h)| opened.action(h)),
+                        ChainItems::NotRequested => {}
+                    }
+                }
+                opened.tell(&call_context);
 
                 Ok(activity.into())
             })

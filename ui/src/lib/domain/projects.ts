@@ -85,6 +85,8 @@ export interface ProjectCard {
 
 export interface Project {
   id: string;
+  /** A moderator removed it (ADR 0184): no charter or words are left. */
+  removed: boolean;
   networkSeed: string;
   creator: string;
   charter: Charter | null;
@@ -126,7 +128,9 @@ export interface RequestSettings {
   offSchedule: boolean;
 }
 
-export type EventAudience = 'public' | 'private_community' | 'invite_only';
+export type EventAudience = 'public' | PrivateAudience;
+/** Whom a private event can be for. */
+export type PrivateAudience = 'private_community' | 'invite_only';
 export type EventGovernance = 'collaborative' | 'organizer_controlled';
 
 /** A private event's page id is its seed; a listed project's is its listing id (no dot). */

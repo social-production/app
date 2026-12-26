@@ -115,6 +115,7 @@
   title={t('Settings')}
   labelledById="scope-settings-title"
   rootClass="scope-settings"
+  unsaved={tab === 'settings' && canEdit && described}
   {onClose}
 >
   {#snippet toolbar()}
@@ -156,9 +157,7 @@
               {memberName}
               {art}
               busy={gov.busy}
-              onVote={(isMember || everyone) && item.myVote === null
-                ? (choice) => void gov.vote(item.id, choice)
-                : undefined}
+              onVote={isMember || everyone ? (choice) => gov.vote(item.id, choice) : undefined}
             />
           {/each}
           {#if !isMember && !everyone}<p class="vote-note">

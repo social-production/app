@@ -13,8 +13,8 @@
 
   /**
    * web's ScopeVoteSheet, redrawn (Channel Pictures mockups §3): the open decisions you
-   * haven't voted on, one card at a time with "1 of N"; voting moves to the next. Votes are
-   * final here (ADR 0033), so there is no changing one afterwards.
+   * haven't voted on, one card at a time with "1 of N"; voting moves to the next. A vote
+   * already cast is changed in Settings › Decisions (ADR 0191).
    */
   interface Props {
     open: boolean;
@@ -27,41 +27,31 @@
   let { open, gov, memberName, art, onClose }: Props = $props();
 
   let index = $state(0);
-  let voted = $state<VoteChoice | null>(null);
-  let notice = $state('');
 
   $effect(() => {
-    if (!open) return;
-    index = 0;
-    voted = null;
-    notice = '';
+    if (open) index = 0;
   });
 
-  // While the "You voted…" line shows, keep the decision just voted on in view.
-  let shown = $state<ScopeDecision | null>(null);
   const votable = $derived(gov.votable);
-  const current = $derived(shown ?? votable[index] ?? null);
+  const current = $derived(votable[index] ?? votable[0] ?? null);
 
-  async function cast(item: ScopeDecision, choice: VoteChoice): Promise<void> {
-    shown = item;
-    if (!(await gov.vote(item.id, choice))) {
-      shown = null;
-      return;
-    }
-    voted = choice;
-    const stillOpen = gov.open.some((p) => p.id === item.id);
-    notice = stillOpen ? t('Vote recorded') : t('Vote recorded. That decision is now settled.');
-    // Leave "You voted…" on screen for a moment before moving on.
-    await new Promise((resolve) => setTimeout(resolve, 1200));
-    shown = null;
-    voted = null;
+  /** On to the next one at once; the vote itself still waits for Undo (ADR 0190). */
+  function cast(item: ScopeDecision, choice: VoteChoice): void {
+    gov.vote(item.id, choice);
     index = 0;
     if (gov.votable.length === 0) onClose();
   }
 </script>
 
+{#snippet skip()}
+  <button class="vote-next" type="button" onclick={() => (index = (index + 1) % votable.length)}
+    >{t('Next')}</button
+  >
+{/snippet}
+
 <OverlaySheet
   {open}
+  headerActions={current && votable.length > 1 ? skip : undefined}
   title={t('Vote')}
   labelledById="scope-vote-title"
   rootClass="scope-vote"
@@ -76,15 +66,8 @@
         {memberName}
         {art}
         busy={gov.busy}
-        chosen={voted}
-        onVote={(choice) => current && void cast(current, choice)}
+        onVote={(choice) => current && cast(current, choice)}
       />
-      {#if voted}<p class="voted">{t('You voted {choice}.', { choice: t(voted) })} {notice}</p>{/if}
-      {#if votable.length > 1 && !shown}
-        <button class="next" type="button" onclick={() => (index = (index + 1) % votable.length)}
-          >{t('Next')}</button
-        >
-      {/if}
     {:else if !gov.loaded}
       <SkeletonRows count={2} kind="row" />
     {:else}

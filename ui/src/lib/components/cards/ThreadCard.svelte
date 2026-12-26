@@ -35,6 +35,7 @@
     {href}
     accent={modeAccent(card.mode)}
     contentRestricted={card.moderation === 'hidden'}
+    covered={card.moderation === 'covered'}
   >
     <FeedCardTop
       tags={card.tags}
@@ -46,7 +47,7 @@
     >
     <a class="title" href={resolve('/threads/[id]', { id: card.id })}>{card.title}</a>
     <p class="body">{card.summary}</p>
-    {#if card.moderation !== 'hidden'}<PostPhotos
+    {#if card.moderation !== 'hidden' && card.moderation !== 'covered'}<PostPhotos
         post={card.id}
         postHref={href}
         caption={card.summary}

@@ -1,7 +1,13 @@
-import { encodeHashToBase64, type CellId } from '@holochain/client';
+import {
+  CellType,
+  encodeHashToBase64,
+  setSigningCredentials,
+  type AppInfo,
+  type CellId,
+} from '@holochain/client';
 
 import { gatewayApi } from './gateway.ts';
-import type { DeviceSession } from './keys.ts';
+import { saveSession, type DeviceSession } from './keys.ts';
 
 /** What a browser asks its server for with its own session: cells to use, and to be forgotten. */
 
@@ -32,17 +38,41 @@ export function grantCell(session: DeviceSession, cellId: CellId): Promise<void>
   const dna = encodeHashToBase64(cellId[0]);
   const asked = granting.get(dna);
   if (asked) return asked;
-  const asking = gatewayApi
-    .cells(session.gateway, {
-      signingKey: Array.from(session.signingKey),
-      deviceSecret: Array.from(session.deviceSecret),
-      capSecret: Array.from(session.capSecret),
-      dnaHashes: [Array.from(cellId[0])],
-    })
-    .then(() => undefined)
-    .finally(() => granting.delete(dna));
+  const asking = grantCells(session, [cellId]).finally(() => granting.delete(dna));
   granting.set(dna, asking);
   return asking;
+}
+
+async function grantCells(session: DeviceSession, cells: CellId[]): Promise<void> {
+  await gatewayApi.cells(session.gateway, {
+    signingKey: Array.from(session.signingKey),
+    deviceSecret: Array.from(session.deviceSecret),
+    capSecret: Array.from(session.capSecret),
+    dnaHashes: cells.map(([dna]) => Array.from(dna)),
+  });
+}
+
+/**
+ * Sign this browser's calls to every cell of the account it opened. After a network reset those are
+ * all new ones (ADR 0188) that never let this browser in: ask for them once, so that nobody has to
+ * sign in again. Chats still on their way there are asked for when they are opened (`withGrant`).
+ */
+export async function useCells(session: DeviceSession, info: AppInfo | null): Promise<void> {
+  const all = Object.values(info?.cell_info ?? {}).flat();
+  const base = all.flatMap((c) => (c.type === CellType.Provisioned ? [c.value.cell_id] : []));
+  const clones = all.flatMap((c) => (c.type === CellType.Cloned ? [c.value.cell_id] : []));
+  const cells = [...base, ...clones];
+  const asked = new Set(session.cells.map((c) => c.dna));
+  if (base.some(([dna]) => !asked.has(encodeHashToBase64(dna)))) {
+    await grantCells(session, cells);
+    // The earlier ones stay noted: put back, the version before signs with nothing else (ADR 0198).
+    const added = cells
+      .map(([dna, agent]) => ({ dna: encodeHashToBase64(dna), agent: encodeHashToBase64(agent) }))
+      .filter(({ dna }) => !asked.has(dna));
+    session.cells = [...session.cells, ...added];
+    await saveSession(session);
+  }
+  for (const cell of cells) setSigningCredentials(cell, session);
 }
 
 /** Leaving: this browser goes from the list of devices too. */

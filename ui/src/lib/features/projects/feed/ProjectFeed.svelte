@@ -88,6 +88,12 @@
     () => feed.loadedAt,
   );
   $effect(() => onReturn(() => void news.check()));
+  // Joined a channel in Discover, opened from this empty feed: fill it.
+  $effect(() => {
+    const fill = () => void (allRows.length === 0 && feed.reload(signedIn));
+    window.addEventListener('sp:joined', fill);
+    return () => window.removeEventListener('sp:joined', fill);
+  });
 
   // A fresh start opens on the last feed this device showed, before the connection is made.
   const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];

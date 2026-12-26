@@ -6,7 +6,7 @@
 // It only shows notifications and opens their links: no caching, no fetch handling.
 /* global importScripts */
 try {
-  importScripts('/sodium/libsodium.js', '/sodium/libsodium-wrappers.js');
+  importScripts('/sodium/libsodium.js', '/sodium/libsodium-wrappers.js', '/sw-calls.js');
 } catch {
   // Without libsodium a relay's push still says something is new.
 }
@@ -15,9 +15,10 @@ self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
 self.addEventListener('push', (event) => {
-  event.waitUntil(readPush(event.data).then(show));
+  event.waitUntil(readPush(event.data).then((notice) => notice && show(notice)));
 });
 
+/** The notice to show; null when there is none to show, or it was a call (sw-calls.js). */
 async function readPush(data) {
   let payload;
   try {
@@ -26,7 +27,16 @@ async function readPush(data) {
     return {};
   }
   if (!payload.relay) return payload;
-  return (await openRelayed(payload.relay).catch(() => null)) ?? {};
+  const opened = await openRelayed(payload.relay).catch(() => null);
+  // A call that can't be opened can't be told from a stranger's.
+  if (!opened) return payload.relay.call ? null : {};
+  const { notice, from, person, list } = opened;
+  const calls = self.spCalls;
+  if (!person || calls.blocked(list, from, person, keyBytes)) return null;
+  if (!calls.isCall(notice.kind)) return notice;
+  const caller = calls.callerOf(list, notice, person, keyBytes);
+  if (caller) await calls.show(self.registration, list, notice, caller);
+  return null;
 }
 
 /** A push that can't be opened says this, in the device's language (ADR 0166): a service worker
@@ -63,25 +73,32 @@ async function openRelayed(relay) {
   const sodium = self.sodium;
   if (!sodium) return null;
   await sodium.ready;
-  const key = await deviceKey();
+  const key = await kept('me');
   if (!key) return null;
-  const from = fromBase64Url(relay.from).slice(3, 35);
+  const from = fromBase64Url(relay.from);
   const plain = sodium.crypto_box_open_easy(
     fromBase64Url(relay.data),
     fromBase64Url(relay.nonce),
-    sodium.crypto_sign_ed25519_pk_to_curve25519(from),
+    sodium.crypto_sign_ed25519_pk_to_curve25519(from.slice(3, 35)),
     sodium.crypto_sign_ed25519_sk_to_curve25519(key.secret),
   );
-  return JSON.parse(new TextDecoder().decode(plain)).notice;
+  const { notice, pass } = JSON.parse(new TextDecoder().decode(plain));
+  const person = self.spCalls.personOf(sodium, from, pass);
+  return { notice, from, person, list: await kept('callers') };
 }
 
-function deviceKey() {
+/** A key as the app writes it ("uhCAk…"): its 39 bytes. */
+const keyBytes = (text) => fromBase64Url(text.slice(1));
+
+/** What the app keeps for this worker (`holo/relays.ts`): this browser's notice key (`me`), and
+ *  who may ring it (`callers`). */
+function kept(name) {
   return new Promise((resolve) => {
     const open = indexedDB.open('sp-relay', 1);
     open.onupgradeneeded = () => open.result.createObjectStore('device');
     open.onerror = () => resolve(null);
     open.onsuccess = () => {
-      const get = open.result.transaction('device').objectStore('device').get('me');
+      const get = open.result.transaction('device').objectStore('device').get(name);
       get.onsuccess = () => resolve(get.result ?? null);
       get.onerror = () => resolve(null);
     };

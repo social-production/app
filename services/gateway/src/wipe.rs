@@ -13,8 +13,9 @@ use std::path::Path;
 
 use anyhow::Context;
 
-// One account on several devices (ADR 0175) starts clean: the owner agreed to it on 23 Dec 2026, all
-// data being test data. From launch on, updates move data instead (ADR 0131).
+// Left as it is on purpose at the reset of ADR 0188 and 0184: a wipe would sign everybody out, and would
+// make going back impossible. That reset leaves the old network's data where it is instead (ADR
+// 0198), and later ones move it (ADR 0131).
 const GENERATION: &str = "devices";
 
 /// Clear `data_dir` unless it already holds this generation's data.

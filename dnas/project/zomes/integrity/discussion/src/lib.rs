@@ -5,9 +5,11 @@
 //! a private read mark keeps "unread" per person rather than per device (ADR 0044).
 //! A thread's or post's chat is its comments (ADR 0070): replies nest under `reply_to`, and
 //! anyone signed in votes a comment up or down with a `MessageVotes` link.
-//! Reports (web's ⋮ Report, ADR 0071) live here too: rules in `report.rs`.
+//! Reports (web's ⋮ Report, ADR 0071) live here too: rules in `report.rs`; `takedown.rs` points
+//! at what a moderator removed (ADR 0184).
 
 mod report;
+mod takedown;
 
 use hdi::prelude::*;
 use sp_attachment::{check_attachment, check_body, check_chunk};
@@ -64,6 +66,7 @@ pub enum EntryTypes {
 pass_proof::cites!(EntryTypes: ChatMessage, Chunk, Report);
 
 pub use report::Report;
+pub use takedown::{pointer_in, pointer_tag, Pointer};
 
 #[derive(Serialize, Deserialize)]
 #[hdk_link_types]
@@ -77,6 +80,10 @@ pub enum LinkTypes {
     /// A report → the agent voting on it; tag `[sp_moderation::YES]` or `[NO]`. Never deleted:
     /// a changed vote is a newer link, so every reader replays the same history.
     ReportVotes,
+    /// A space → an item in it (or itself) that a moderator removed for a child abuse report;
+    /// the tag names the report and the removal in the directory (`takedown.rs`, ADR 0184).
+    /// Never deleted; it counts only while the directory says that the removal stands.
+    Takedowns,
 }
 
 #[hdk_extern]
@@ -84,25 +91,32 @@ pub fn genesis_self_check(_data: GenesisSelfCheckData) -> ExternResult<ValidateC
     Ok(ValidateCallbackResult::Valid)
 }
 
+/// These name a moderator's record in the directory (`migrate_proof::refused`).
+const ELSEWHERE: migrate_proof::Elsewhere = migrate_proof::Elsewhere {
+    entries: &[],
+    links: &[LinkTypes::Takedowns as u8],
+};
+
 #[hdk_extern]
 pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
+    if let Some(reason) = migrate_proof::refused(&op, ELSEWHERE)? {
+        return invalid(reason);
+    }
     match op.flattened::<EntryTypes, LinkTypes>()? {
         FlatOp::CreateEntry(OpEntry::CreateEntry { app_entry, action })
         | FlatOp::CreateRecord(OpRecord::CreateEntry { app_entry, action }) => match app_entry {
             // A carried copy is judged as its original author's (ADR 0146).
             EntryTypes::ChatMessage(m) => {
-                let author =
-                    migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &m)?.author;
-                validate_message(&m, &author)
+                let origin = migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &m)?;
+                validate_message(&m, &origin)
             }
             EntryTypes::Chunk(c) => match check_chunk(c.bytes.len()) {
                 Ok(()) => Ok(ValidateCallbackResult::Valid),
                 Err(reason) => invalid(&reason),
             },
             EntryTypes::Report(r) => {
-                let author =
-                    migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?.author;
-                report::validate_report(&r, &author)
+                let origin = migrate_proof::entry_origin(&action, migrate_proof::Kind::Create, &r)?;
+                report::validate_report(&r, &origin)
             }
         },
         FlatOp::CreateEntry(OpEntry::UpdateEntry { .. })
@@ -126,8 +140,11 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
         FlatOp::Link(OpLink::DeleteLink {
             action, link_type, ..
         }) => {
-            if matches!(link_type, LinkTypes::Reports | LinkTypes::ReportVotes) {
-                invalid("reports and their votes are never taken back")
+            if matches!(
+                link_type,
+                LinkTypes::Reports | LinkTypes::ReportVotes | LinkTypes::Takedowns
+            ) {
+                invalid("reports, their votes and removals are never taken back")
             } else if migrate_proof::removes_own_link(&action)? {
                 Ok(ValidateCallbackResult::Valid)
             } else {
@@ -138,7 +155,10 @@ pub fn validate(op: Op) -> ExternResult<ValidateCallbackResult> {
     }
 }
 
-fn validate_message(m: &ChatMessage, author: &AgentPubKey) -> ExternResult<ValidateCallbackResult> {
+fn validate_message(
+    m: &ChatMessage,
+    origin: &migrate_proof::Origin,
+) -> ExternResult<ValidateCallbackResult> {
     let text = if m.attachments.is_empty() {
         check_message(&m.body)
     } else {
@@ -155,13 +175,14 @@ fn validate_message(m: &ChatMessage, author: &AgentPubKey) -> ExternResult<Valid
         for chunk in &a.chunks {
             let signed = must_get_action(chunk.clone())?;
             if !is_type(signed.action(), UnitEntryTypes::Chunk)?
-                || migrate_proof::author_of(chunk)? != *author
+                || migrate_proof::author_of(chunk)? != origin.author
             {
                 return invalid("a message's files are parts its author wrote");
             }
         }
     }
-    if let Some(parent) = &m.reply_to {
+    // A moved reply was checked where it was written, and what it answers may have stayed there.
+    if let Some(parent) = m.reply_to.as_ref().filter(|_| !origin.moved) {
         let record = must_get_valid_record(parent.clone())?;
         if !is_message(record.action())? {
             return invalid("a reply answers a chat message");
@@ -179,6 +200,7 @@ fn validate_create_link(
         LinkTypes::MessageVotes => validate_vote(action),
         LinkTypes::Reports => report::validate_listing(action),
         LinkTypes::ReportVotes => report::validate_vote(action),
+        LinkTypes::Takedowns => takedown::validate_pointer(action),
     }
 }
 

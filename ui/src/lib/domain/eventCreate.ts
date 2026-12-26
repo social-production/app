@@ -16,17 +16,9 @@ export interface EventStep {
   question?: string;
 }
 
-/** web's three wizard step lists: public, private, and private organizer-controlled. */
-export function eventSteps(isPrivate: boolean, upfrontPlan: boolean): EventStep[] {
-  if (!isPrivate) {
-    return [
-      { id: 'basics', title: t('Basics'), question: t('What is happening?') },
-      { id: 'audience', title: t('Audience'), question: t('Who is it for?') },
-      { id: 'scope', title: t('Tags'), question: t('Where should people find it?') },
-      { id: 'location', title: t('Location'), question: t('Where does it happen?') },
-      { id: 'overview', title: t('Overview'), question: t('Check and publish') },
-    ];
-  }
+/** A private event's steps; one its organizers run also has a plan from the start. A public event
+ * starts as a proposal (ADR 0059), so this form has no steps for it. */
+export function eventSteps(upfrontPlan: boolean): EventStep[] {
   return [
     { id: 'basics', title: t('Basics'), question: t('What is happening?') },
     { id: 'audience', title: t('Audience'), question: t('Who can find it?') },

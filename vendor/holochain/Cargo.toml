@@ -329,6 +329,15 @@ version = "0.3.0"
 [dependencies.sodoken]
 version = "0.1.0"
 
+# Social Production patch (ADR 0183): src/conductor/copy_for_others.rs
+[dependencies.sqlx]
+version = "0.9.0"
+features = [
+    "runtime-tokio",
+    "sqlite",
+]
+default-features = false
+
 [dependencies.strum]
 version = "0.27"
 

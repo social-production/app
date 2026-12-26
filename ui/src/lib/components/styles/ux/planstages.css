@@ -107,13 +107,19 @@
   gap: 8px;
 }
 
+.create-sheet .stage-move {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .create-sheet .stage-tools {
   display: flex;
-  gap: 6px;
+  gap: 10px;
   align-items: center;
 }
 
-.create-sheet.create-sheet .stage-tools button {
+.create-sheet.create-sheet :is(.stage-tools, .stage-move) button {
   min-width: 36px;
   height: 34px;
   padding: 0 12px;
@@ -126,7 +132,7 @@
   font-weight: 600;
 }
 
-.create-sheet.create-sheet .stage-tools button:disabled {
+.create-sheet.create-sheet :is(.stage-tools, .stage-move) button:disabled {
   opacity: 0.4;
 }
 

@@ -1,4 +1,13 @@
-import { accountUnsaved, inNativeApp, signOut, type Unsaved } from '#lib/holo/index.ts';
+import {
+  accountUnsaved,
+  inNativeApp,
+  leavePhonePush,
+  resumePhonePush,
+  signOut,
+  type Unsaved,
+} from '#lib/holo/index.ts';
+
+import { heldVotes } from './heldVotes.svelte.ts';
 
 /** Between two looks at whether other computers hold the account. */
 const LOOK_AGAIN_MS = 3_000;
@@ -22,11 +31,16 @@ class Leaving {
   #round = 0;
 
   async leave(closing = false): Promise<void> {
+    // A vote just cast goes out first (ADR 0190). If it can't, stay: its bar says so and offers to
+    // try again; asking to leave once more leaves. A closed account can't vote any more.
+    if (!(await heldVotes.flush()) && !closing) return;
     if (!inNativeApp()) return void (await signOut());
     const round = ++this.#round;
     this.closing = closing;
     this.unsaved = NOT_KNOWN;
     this.step = 'saving';
+    // First, because it writes to the account, and that has to be saved too (ADR 0186).
+    await leavePhonePush();
     while (round === this.#round) {
       const unsaved = await accountUnsaved().catch(() => NOT_KNOWN);
       if (round !== this.#round) return;
@@ -44,6 +58,7 @@ class Leaving {
   }
 
   stay(): void {
+    resumePhonePush();
     this.#round++;
     this.step = 'here';
   }

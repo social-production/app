@@ -1,16 +1,14 @@
-//! Proposing, voting, closing and challenging. Each fails early with a readable reason where
+//! Proposing (voting and closing are `vote_write`). Each check fails early with a readable reason where
 //! integrity (or the apply-time rules, ADR 0033) would not accept the result.
 
-use acting::{create_entry, create_link, query};
+use acting::{create_entry, create_link};
 use hdk::prelude::*;
-use project_integrity::{EntryTypes, LinkTypes, Outcome, Proposal, ProposalKind, Vote, VoteChoice};
-use sp_governance::Verdict;
+use project_integrity::{EntryTypes, LinkTypes, Proposal, ProposalKind, VoteChoice};
 
 use crate::apply;
-use crate::count::count;
 use crate::decide::Standing;
-use crate::reads::{self, Found};
 use crate::roll::Roll;
+use crate::vote_write::{decide_now, vote};
 use crate::{calls, link_write, moves, plan_write, software, voters};
 
 /// Why someone can't propose or vote: only an account found to be a bot (ADR 0118).
@@ -24,7 +22,7 @@ pub fn guest(message: impl Into<String>) -> WasmError {
 /// Help requests, threads and posts have no lifecycle, plans or links (ADR 0067, 0070).
 fn takes_proposals() -> ExternResult<()> {
     match calls::base_charter()?.map(|c| c.mode) {
-        Some(m) if m == sp_help::MODE => Err(guest("Help requests don't take proposals.")),
+        Some(m) if m == sp_help::MODE => Err(guest("Requests don't take proposals.")),
         Some(m) if sp_discussion::is_discussion(&m) => {
             Err(guest("Threads and posts don't take proposals."))
         }
@@ -178,119 +176,4 @@ fn accepts(mode: &str, kind: &ProposalKind) -> ExternResult<()> {
         ));
     }
     project_integrity::check_scope_kind(mode, kind).map_err(guest)
-}
-
-pub fn vote(proposal: ActionHash, choice: VoteChoice) -> ExternResult<ActionHash> {
-    let me = acting::me()?;
-    let membership = calls::my_membership()?;
-    if membership.is_none() {
-        // A #platform project takes anyone's vote (ADR 0109, 0118).
-        let platform = calls::base_charter()?
-            .is_some_and(|c| sp_scope::votes_open(&c.mode, &c.title, &c.tags));
-        if !platform {
-            return Err(guest("Join the project to vote."));
-        }
-        if !calls::full_before(&me, sys_time()?)? {
-            return Err(guest(NOT_FULL));
-        }
-    }
-    if reads::votes(&proposal)?.iter().any(|v| v.author == me) || voted_locally(&proposal)? {
-        return Err(guest("You've already voted on this."));
-    }
-    let found = reads::proposal(&proposal)?
-        .ok_or_else(|| guest("This proposal hasn't reached your node yet."))?;
-    // Everyone votes but accounts found to be bots (ADR 0118), whose votes never count.
-    if membership.is_some() && !calls::full_before(&me, found.at)? {
-        return Err(guest(NOT_FULL));
-    }
-    if count(&found, &Roll::load()?)?.decided.is_some() {
-        return Err(guest("This vote has closed."));
-    }
-    let hash = create_entry(EntryTypes::Vote(Vote {
-        proposal: proposal.clone(),
-        membership,
-        choice,
-        pass: None,
-    }))?;
-    create_link(
-        proposal.clone(),
-        hash.clone(),
-        LinkTypes::ProposalToVotes,
-        (),
-    )?;
-    close(&proposal, reads::found::<Vote>(hash.clone())?)?;
-    Ok(hash)
-}
-
-/// An organizer's proposal passes without votes (ADR 0061).
-pub(crate) fn decide_now(proposal: &ActionHash) -> ExternResult<ActionHash> {
-    let outcome = Outcome {
-        pass: None,
-        proposal: proposal.clone(),
-        votes: Vec::new(),
-        passed: true,
-        challenges: Vec::new(),
-    };
-    let hash = create_entry(EntryTypes::Outcome(outcome))?;
-    create_link(
-        proposal.clone(),
-        hash.clone(),
-        LinkTypes::ProposalToOutcomes,
-        (),
-    )?;
-    Ok(hash)
-}
-
-/// Own chain: a vote just written may not be visible on the network yet.
-fn voted_locally(proposal: &ActionHash) -> ExternResult<bool> {
-    let votes = EntryType::App(project_integrity::UnitEntryTypes::Vote.try_into()?);
-    let mine = query(
-        ChainQueryFilter::new()
-            .entry_type(votes)
-            .include_entries(true),
-    )?;
-    Ok(mine
-        .iter()
-        .filter_map(|r| r.entry().to_app_option::<Vote>().ok().flatten())
-        .any(|v| &v.proposal == proposal))
-}
-
-/// Write the Outcome once the result is settled; returns the deciding one when it exists.
-/// `fresh` is a vote just written here, which the network may not show yet. The Outcome cites
-/// the counted challenges, so integrity counts the same population (ADR 0040).
-pub fn close(
-    proposal_hash: &ActionHash,
-    fresh: Option<Found<Vote>>,
-) -> ExternResult<Option<ActionHash>> {
-    let Some(proposal) = reads::proposal(proposal_hash)? else {
-        return Ok(None);
-    };
-    let count = count(&proposal, &Roll::load()?)?;
-    if let Some(decided) = count.decided {
-        return Ok(Some(decided.hash));
-    }
-    let mut votes = reads::votes(proposal_hash)?;
-    if let Some(v) = fresh.filter(|f| votes.iter().all(|v| v.author != f.author)) {
-        votes.push(v);
-    }
-    let passed = match count.tally(&votes).verdict() {
-        Verdict::Open => return Ok(None),
-        Verdict::Passed => true,
-        Verdict::Rejected => false,
-    };
-    let outcome = Outcome {
-        pass: None,
-        proposal: proposal_hash.clone(),
-        votes: votes.iter().map(|v| v.hash.clone()).collect(),
-        passed,
-        challenges: count.challenges,
-    };
-    let hash = create_entry(EntryTypes::Outcome(outcome))?;
-    create_link(
-        proposal_hash.clone(),
-        hash.clone(),
-        LinkTypes::ProposalToOutcomes,
-        (),
-    )?;
-    Ok(Some(hash))
 }

@@ -8,6 +8,7 @@ import { t } from '#lib/i18n/index.ts';
 import { untrack } from 'svelte';
 import { page } from '$app/state';
 import { connect, finishSignUp } from '#lib/services/account.ts';
+import { forgetCallers } from '#lib/services/callers.ts';
 import { getPerson } from '#lib/services/people.ts';
 import { applyAppearance, appearance } from '#lib/stores/appearance.svelte.ts';
 import { applyBackButtons } from '#lib/stores/backButtons.svelte.ts';
@@ -54,7 +55,8 @@ export function startShellLoops(): void {
   $effect(() => {
     if (signedIn()) return untrack(() => startMyScopes());
   });
-  // The Android app's push token reaches the person's relays (ADR 0150).
+  // This device's push token reaches the person's relays (ADR 0150), and who may call it stays
+  // on the device (ADR 0181).
   $effect(() => {
     if (signedIn()) return untrack(() => startPhonePush());
   });
@@ -64,6 +66,7 @@ export function startShellLoops(): void {
       forgetRailCopies();
       forgetPageCopies();
       forgetFeedCopies();
+      void forgetCallers().catch(() => undefined);
     }
     if (current.status !== 'connected') return;
     return untrack(() => startActivityRail(current.agent));

@@ -70,8 +70,6 @@ export const part17: Record<string, Entry> = {
   'The organizers borrow from the commons for this event.': '组织者为这个活动借用共有资源。',
   Borrow: '借用',
   'Start a fund': '发起专项资金',
-  'Look for what the network already has first. Requests open in Take part.':
-    '先看看网络里已经有什么。请求会显示在“参与”中。',
   'With us · {n}': '在我们这里 · {n}',
   'Nothing borrowed yet.': '还没有借用任何东西。',
   'Requests · {n}': '请求 · {n}',
@@ -134,15 +132,11 @@ export const part17: Record<string, Entry> = {
   'The return date must come after the start.': '归还日期必须晚于开始日期。',
   'Tick the borrowing waiver to send it.': '请勾选借用免责声明后再发送。',
   'an asset': '一件资产',
-  'Request {n} items': '请求 {n} 件物品',
-  'Request it': '请求它',
   'For {title}. As an organizer you approve it here; the group that keeps it votes.':
     '用于 {title}。你作为组织者在这里批准；保管它的团体投票。',
   'For {title}. Your members and the group that keeps it both vote.':
     '用于 {title}。由你们的成员和保管它的团体分别投票。',
   'You’ll be the custodian.': '你将是保管人。',
-  'Your name goes on the request and you answer for it until it’s back. The lending group sees only “A private event”.':
-    '请求上会写你的名字，归还之前由你负责。借出方只会看到“私密活动”。',
   'No commons management project is open yet: an approved holding body opens one.':
     '还没有开启共有资源管理项目：需由获批的持有机构开启。',
   'How to find it': '怎样找',

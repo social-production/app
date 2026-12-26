@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import type { FeedContext } from '#lib/domain/homeFeed.ts';
+  import CoveredNote from '#lib/components/moderation/CoveredNote.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import type { Snippet } from 'svelte';
 
@@ -22,6 +23,8 @@
     clampExcerpts?: boolean;
     /** web's serious-harm restriction (ADR 0071): blurred behind a warning until revealed. */
     contentRestricted?: boolean;
+    /** Hidden after enough child abuse reports (ADR 0184): a note, and nothing to reveal. */
+    covered?: boolean;
     /** Who made it, on Home for someone you follow: "Maya Kim proposed this" (ADR 0107). */
     context?: FeedContext | null;
     children: Snippet;
@@ -34,6 +37,7 @@
     compact = false,
     clampExcerpts = true,
     contentRestricted = false,
+    covered = false,
     context = null,
     children,
   }: Props = $props();
@@ -51,6 +55,7 @@
   {#if href}
     <a aria-label={t('Open item')} class="surface-link" {href}></a>
   {/if}
+  {#if covered}<div class="restriction-banner"><CoveredNote small /></div>{/if}
   {#if contentRestricted}
     <div class="restriction-banner">
       <span>{t('Serious harm report — content blurred until you choose to reveal it.')}</span>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { locale, t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { money, type FundItem } from '#lib/domain/assets.ts';
   import { shortDate } from '#lib/domain/botReview.ts';
   import { barParts, donateChoices, typedCents } from '#lib/domain/donate.ts';
@@ -249,32 +250,31 @@
   {#if error}<p class="as-sheet-error" role="alert">{error}</p>{/if}
   {#if shareError}<p class="as-sheet-error" role="alert">{shareError}</p>{/if}
   {#snippet footer()}
-    {#if fund}
-      <div class="sheet-actions">
-        {#if step === 'pay'}
-          {@render plain(t('Back'), () => (step = 'give'))}
-          {@render main(t('I’ve paid'), () => (step = 'thanks'))}
-        {:else if step === 'share'}
-          {@render plain(t('Back'), () => (step = from))}
-          {@render main(posting ? t('Posting...') : t('Post [action]'), send, posting)}
-        {:else if step === 'shared'}
-          {@render main(t('Done'), onClose)}
-        {:else}
-          {#if me && onShare}{@render plain(t('Share'), write)}{/if}
-          {#if step === 'thanks'}
-            {@render main(t('Done'), onClose)}
-          {:else}
-            {@render main(t('Donate {amount}', { amount }), next, !gift || !body)}
-          {/if}
-        {/if}
-      </div>
+    {#if !fund || step === 'shared'}
+      <!-- Nothing left to do: a plain Close. -->
+    {:else if step === 'pay'}
+      <StepButtons
+        next={t('I’ve paid')}
+        onNext={() => (step = 'thanks')}
+        onBack={() => (step = 'give')}
+      />
+    {:else if step === 'share'}
+      <StepButtons
+        next={posting ? t('Posting...') : t('Post [action]')}
+        disabled={posting}
+        onNext={send}
+        onBack={() => (step = from)}
+      />
+    {:else if step === 'thanks'}
+      {#if me && onShare}<StepButtons next={t('Share')} onNext={write} />{/if}
+    {:else}
+      <StepButtons
+        next={t('Donate {amount}', { amount })}
+        disabled={!gift || !body}
+        onNext={next}
+        back={t('Share')}
+        onBack={me && onShare ? write : undefined}
+      />
     {/if}
   {/snippet}
 </OverlaySheet>
-
-{#snippet plain(label: string, act: () => void)}
-  <button class="sheet-back" type="button" onclick={act}>{label}</button>
-{/snippet}
-{#snippet main(label: string, act: (e: MouseEvent) => void, off = false)}
-  <button class="sheet-submit" type="button" disabled={off} onclick={act}>{label}</button>
-{/snippet}

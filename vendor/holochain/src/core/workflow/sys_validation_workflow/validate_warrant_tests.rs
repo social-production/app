@@ -331,6 +331,46 @@ async fn validate_invalid_chain_op_warrant_rejected_oversized_reason() {
     }
 }
 
+/// Social Production patch (ADR 0194): a warrant about an op the action's author never sends is
+/// refused as soon as the action is known. The op is not judged for it, and nothing waits for it.
+#[tokio::test(flavor = "multi_thread")]
+async fn validate_invalid_chain_op_warrant_rejected_no_such_op() {
+    use super::validation_deps::{
+        ValidationDependencyState, ValidationDependencyValue, WarrantedDep,
+    };
+
+    let test_case = ChainForkWarrantTestCase::new().await;
+    let action = test_case.create_signed_action().await;
+    for (op_type, no_such_op) in [
+        (ChainOpType::DeleteLink, true),
+        (ChainOpType::UpdateRecord, true),
+        (ChainOpType::CreateRecord, false),
+    ] {
+        let mut warrant = test_case
+            .create_invalid_chain_op_warrant_raw(&action, "made up".into())
+            .await
+            .warrant()
+            .clone();
+        let holochain_zome_types::warrant::WarrantProof::ChainIntegrity(proof) = &mut warrant.proof;
+        if let ChainIntegrityWarrant::InvalidChainOp { chain_op_type, .. } = proof {
+            *chain_op_type = op_type;
+        }
+        let warrant = holochain_types::warrant::WarrantOp::sign(&test_case.keystore, warrant)
+            .await
+            .unwrap();
+        let state = ValidationDependencyState::new_present(
+            ValidationDependencyValue::Warranted(WarrantedDep::Pending(action.clone(), op_type)),
+            CascadeSource::Local,
+        );
+        *test_case.validation_dependencies.lock().unwrap() =
+            ValidationDependencies::new_from_iter(vec![(action.as_hash().clone(), state)]);
+        match test_case.validate_warrant(warrant).await.unwrap() {
+            Outcome::Rejected(reason) => assert!(no_such_op && reason.contains("no such op")),
+            outcome => assert!(!no_such_op && matches!(outcome, Outcome::MissingDhtDep)),
+        }
+    }
+}
+
 /// Prove the fundamental invariant guarding the network: a warrant produced through
 /// the production code path can never be rejected by another peer for an oversized
 /// reason, no matter how long the validation reason was. Both sys and app validation

@@ -35,6 +35,8 @@ const DIRECTORY: &[(&str, &[&str])] = &[
             "comments_of",
             // The Platform's moderator board and its weekly active count (ADR 0095).
             "get_board",
+            // What moderators removed and why, for anyone; never the content (ADR 0184).
+            "takedowns",
         ],
     ),
     // The commons page (ADR 0136, 0156): holding bodies are public records.
@@ -107,6 +109,10 @@ impl Node {
     /// Answer a guest's read as the archivist; the result is msgpack, like a zome call's.
     /// The commons' reads come from a short cache (ADR 0157).
     pub async fn public_read(&self, read: PublicRead) -> anyhow::Result<Result<Vec<u8>, Refused>> {
+        let space = read.seed.as_deref().and_then(space_of_seed);
+        if space.is_some_and(|s| self.erasing.removed(&s)) && !left_of_removed(&read.func) {
+            return Ok(Err(Refused::NotHere));
+        }
         if !cacheable(&read.zome) {
             return Box::pin(self.read_now(&read)).await;
         }
@@ -196,6 +202,11 @@ impl Node {
     }
 }
 
+/// The reads that say what is left of a removed space: that it was, by whom and why (ADR 0184).
+fn left_of_removed(func: &str) -> bool {
+    matches!(func, "get_project" | "moderation")
+}
+
 /// A payload as hex, for the cache key.
 fn hex(bytes: &[u8]) -> String {
     use std::fmt::Write;
@@ -230,10 +241,13 @@ mod tests {
         assert!(allowed(DIRECTORY, "identity", "comments_of"));
         assert!(allowed(DIRECTORY, "identity", "get_board"));
         assert!(allowed(DIRECTORY, "identity", "privacy_of"));
+        assert!(allowed(DIRECTORY, "identity", "takedowns"));
+        assert!(!allowed(DIRECTORY, "identity", "urgent_reports"));
+        assert!(!allowed(PROJECT, "discussion", "remove_item"));
+        assert!(!allowed(PROJECT, "discussion", "behind_removed"));
         assert!(!allowed(DIRECTORY, "identity", "set_privacy"));
         assert!(!allowed(PROJECT, "project", "join"));
         assert!(!allowed(PROJECT, "identity", "get_profile"));
-        assert!(!allowed(DIRECTORY, "identity", "get_devices"));
         assert!(!allowed(DIRECTORY, "messages", "list_messages"));
         assert!(allowed(DIRECTORY, "holding", "list_holding"));
         assert!(!allowed(DIRECTORY, "holding", "open_payment_key"));

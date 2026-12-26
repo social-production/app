@@ -116,7 +116,7 @@ use holochain_cascade::Cascade;
 use holochain_cascade::CascadeImpl;
 use holochain_keystore::{MetaLairClient, WarrantOpExt};
 use holochain_p2p::DynHolochainP2pDna;
-use holochain_state::dht_store::DhtStore;
+use holochain_state::dht_store::{author_sends, DhtStore};
 use holochain_state::prelude::*;
 use std::sync::Arc;
 use std::time::Duration;
@@ -594,7 +594,8 @@ async fn move_and_check_warrant_deps(
         // from that record and record it into limbo. If neither is available
         // yet, it is re-fetched and cached on a later tick.
         //
-        // Social Production patch: only ops in their author's form are judged, as for those taken in.
+        // Social Production patch (ADR 0194): the op type is the warrant's word, and anybody can
+        // write a warrant. An op the author never sent, or one whose entry isn't here, is not judged.
         let Some(warranted) = warranted_op(workspace, &action_hash, op_type).await else {
             continue;
         };
@@ -643,7 +644,7 @@ async fn move_and_check_warrant_deps(
 /// fetched into the cache by the network cascade during dependency resolution. `None` if it is not
 /// cached yet, and the caller retries on a later tick.
 ///
-/// Social Production patch: `None` too if the op isn't in its author's form.
+/// Social Production patch (ADR 0194): `None` too if the author never sent such an op.
 async fn warranted_op(
     workspace: &Arc<SysValidationWorkspace>,
     action_hash: &ActionHash,
@@ -1096,7 +1097,8 @@ async fn validate_warrant_op(
                 }
                 let (action, validation_status) = {
                     let deps = validation_dependencies.lock().expect("poisoned");
-                    // Social Production patch: a warrant has to be about an op the author sends.
+                    // Social Production patch (ADR 0194): a warrant about an op the author never sent
+                    // proves nothing. That op is never judged, so the warrant would wait for ever.
                     let warranted = deps.get(action_hash).and_then(|s| s.as_signed_action());
                     if warranted.is_some_and(|a| !author_sends(a.action(), *chain_op_type)) {
                         return Err(ValidationOutcome::InvalidWarrant(

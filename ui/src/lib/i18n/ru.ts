@@ -79,6 +79,11 @@ import { part75 } from './ru/part75.ts';
 import { part76 } from './ru/part76.ts';
 import { part77 } from './ru/part77.ts';
 import { part78 } from './ru/part78.ts';
+import { agreed } from './ru/agreed.ts';
+import { oddities } from './ru/oddities.ts';
+import { steps } from './ru/steps.ts';
+import { store } from './ru/store.ts';
+import { charging } from './ru/charging.ts';
 
 /**
  * Russian (ADR 0114): English text → Russian, split into parts to keep files short. A plural
@@ -86,6 +91,7 @@ import { part78 } from './ru/part78.ts';
  * reviewed. Add new text to the last part.
  */
 import type { Entry } from './languages.ts';
+import { moderators } from './ru/moderators.ts';
 
 export const ru: Record<string, Entry> = {
   ...part1,
@@ -169,4 +175,10 @@ export const ru: Record<string, Entry> = {
   ...part76,
   ...part77,
   ...part78,
+  ...moderators,
+  ...steps,
+  ...oddities,
+  ...agreed,
+  ...store,
+  ...charging,
 };

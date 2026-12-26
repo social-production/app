@@ -4,6 +4,8 @@ use holochain_types::prelude::*;
 use holochain_wasmer_host::prelude::*;
 use std::sync::Arc;
 
+mod opened;
+
 /// default size for KeyRefs
 const DEF_REF_SIZE: usize = 32;
 

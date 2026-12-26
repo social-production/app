@@ -4,7 +4,7 @@
 
 use sp_governance::quorum::required_votes;
 
-use crate::Reason;
+use crate::{hides, reports_to_hide, People, Reason, HIDE_SHARE};
 
 /// web's floors, so a decision never looks like a one-person dogpile.
 const MIN_DELETE_QUORUM: u32 = 3;
@@ -67,16 +67,17 @@ pub fn popularity_score(voters: u32, commenters: u32) -> u32 {
 pub fn delete_share_percent(reason: Reason, age_days: u32, score: u32) -> u32 {
     let boost = age_boost_percent(age_days) + popularity_boost_percent(score);
     match reason {
-        Reason::SeriousHarm => (MIN_SHARE + boost / 2).min(85),
+        Reason::SeriousHarm | Reason::ChildAbuse => (MIN_SHARE + boost / 2).min(85),
         Reason::Spam => (MIN_SHARE + boost).min(90),
     }
 }
 
-/// Yes share needed to hide (serious harm only; spam never hides, web's 1.0).
+/// Yes share needed to hide (spam never hides, web's 1.0; child abuse: `hiding`).
 #[must_use]
 pub fn hide_share_percent(reason: Reason, age_days: u32, score: u32) -> u32 {
     match reason {
         Reason::Spam => 100,
+        Reason::ChildAbuse => HIDE_SHARE,
         Reason::SeriousHarm => {
             let boost = age_boost_percent(age_days) + popularity_boost_percent(score);
             (MIN_SHARE + boost / 4).min(80)
@@ -91,6 +92,9 @@ pub fn delete_quorum(audience: u32, reason: Reason) -> u32 {
     match reason {
         Reason::SeriousHarm if base == 0 => MIN_SERIOUS_HARM_DELETE_QUORUM,
         Reason::SeriousHarm => MIN_SERIOUS_HARM_DELETE_QUORUM.max(ceil_percent(base, 66)),
+        // Always in reach: with more votes needed than there are people, the second vote would
+        // end the report (`can_still_delete`), however it went (ADR 0184).
+        Reason::ChildAbuse => delete_quorum(audience, Reason::SeriousHarm).min(audience.max(1)),
         Reason::Spam => MIN_DELETE_QUORUM.max(base),
     }
 }
@@ -122,19 +126,34 @@ pub struct Thresholds {
     /// web's `is_tiny_private_dm`: a message in a chat with one other person, where one
     /// vote decides at once.
     pub tiny: bool,
+    /// A private chat or space, which moderators can't see: the people in it decide about a child
+    /// abuse report. In public only moderators end one (ADR 0184).
+    pub private: bool,
 }
 
 impl Thresholds {
     #[must_use]
-    pub fn at(reason: Reason, audience: u32, age_days: u32, score: u32) -> Self {
+    pub fn at(reason: Reason, people: impl Into<People>, age_days: u32, score: u32) -> Self {
+        let People { audience, voters } = people.into();
         Self {
             audience,
             delete_quorum: delete_quorum(audience, reason),
-            hide_quorum: hide_quorum(audience),
+            hide_quorum: match reason {
+                Reason::ChildAbuse => reports_to_hide(voters),
+                _ => hide_quorum(audience),
+            },
             delete_share: delete_share_percent(reason, age_days, score),
             hide_share: hide_share_percent(reason, age_days, score),
             tiny: false,
+            private: false,
         }
+    }
+
+    /// The bars in a private space.
+    #[must_use]
+    pub fn in_private(mut self) -> Self {
+        self.private = true;
+        self
     }
 
     /// A direct or group chat message (web's `message` target): `audience` is the chat's
@@ -144,7 +163,7 @@ impl Thresholds {
     pub fn chat(reason: Reason, audience: u32, age_days: u32) -> Self {
         let audience = audience.max(1);
         let tiny = audience <= 1;
-        let mut t = Self::at(reason, audience, age_days, 0);
+        let mut t = Self::at(reason, audience, age_days, 0).in_private();
         if tiny {
             t.delete_quorum = 1;
             t.hide_quorum = 1;
@@ -160,7 +179,11 @@ impl Thresholds {
 
     #[must_use]
     pub fn hide_ready(&self, reason: Reason, yes: u32, no: u32) -> bool {
-        reason == Reason::SeriousHarm && ready(yes, no, self.hide_quorum, self.hide_share)
+        match reason {
+            Reason::Spam => false,
+            Reason::SeriousHarm => ready(yes, no, self.hide_quorum, self.hide_share),
+            Reason::ChildAbuse => hides(self.hide_quorum, yes, no),
+        }
     }
 
     /// web's `can_still_reach_deletion`: if everyone left voted yes, could it still pass?

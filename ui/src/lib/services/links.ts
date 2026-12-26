@@ -16,7 +16,7 @@ import {
   type AgentPubKey,
 } from '#lib/holo/index.ts';
 
-import { castVote, closeProposal } from './governance.ts';
+import { closeProposal } from './governance.ts';
 import { cellOf, feed, getProject } from './projects.ts';
 
 interface RequestWire {
@@ -88,8 +88,7 @@ function half(w: HalfWire): LinkHalf {
   };
 }
 
-const votable = (h: LinkHalf | null, member: boolean) =>
-  member && h?.status === 'Open' && !h.myVote;
+const votable = (h: LinkHalf | null, member: boolean) => member && h?.status === 'Open';
 
 function card(p: PairWire, here: Project, others: Map<string, Other>): LinkRequest {
   const otherId = hashToString(p.mine.request.other.listing);
@@ -224,11 +223,6 @@ export async function proposeSever(here: Project, link: ProjectLink): Promise<vo
   const theirs = link.create.otherSide.half;
   if (!theirs) throw new Error(t("The other project's side of this link hasn't arrived yet."));
   await request(here, link.create.target.id, '', [link.id, theirs.id]);
-}
-
-/** A vote on one side's half, in that side's project. Votes are final (ADR 0033). */
-export async function voteLink(projectId: string, half: string, choice: VoteChoice): Promise<void> {
-  await castVote(projectId, half, choice);
 }
 
 /** Open link votes in this project still waiting for the viewer's vote (the Links tab badge). */

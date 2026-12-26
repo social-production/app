@@ -8,7 +8,7 @@ use acting::{create_entry, create_link, delete_link};
 use discussion_integrity::{Attachment, ChatMessage, EntryTypes, LinkTypes};
 use hdk::prelude::*;
 
-use crate::{anchor, files, guest, own, reads, scope};
+use crate::{anchor, files, guest, own, reads, scope, takedown};
 
 /// The tag of the chat link that lists a space's photos (and, once edited, its text).
 pub const TAG: &[u8] = b"media";
@@ -153,7 +153,7 @@ fn newest(
             continue;
         }
         if let Some(message) = reads::decode(&record)? {
-            return Ok(Some((message, record.action().timestamp())));
+            return Ok(Some((message, migrate_origin::time(&record))));
         }
     }
     Ok(None)
@@ -162,6 +162,9 @@ fn newest(
 /// The space's photos and edits as they stand.
 pub fn version() -> ExternResult<Version> {
     let space = anchor()?;
+    if takedown::any_gone(std::slice::from_ref(&space))? {
+        return Ok(Version::default());
+    }
     let Some(founder) = founder(&space)? else {
         return Ok(Version::default());
     };
