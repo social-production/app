@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
 
   import '#lib/components/styles/links.css';
   import '#lib/components/styles/ux/linkcomposer.css';
@@ -74,11 +75,9 @@
   labelledById="link-composer-title"
   wide
   rootClass="create-sheet create-main link-composer-sheet"
+  steps
   {onClose}
 >
-  {#snippet headerActions()}
-    <button class="create-close" type="button" aria-label={t('Close')} onclick={onClose}>×</button>
-  {/snippet}
   {#snippet subtitle()}
     <p class="sheet-description step-count">
       {t('Step {n} of {total}', { n: step + 1, total: 2 })}
@@ -149,15 +148,11 @@
     {#if message}<p class="link-status error" role="alert">{message}</p>{/if}
   {/if}
   {#snippet footer()}
-    <div class="sheet-actions">
-      {#if step === 1}
-        <button class="sheet-cancel create-back" type="button" onclick={() => (step = 0)}
-          >{t('Back')}</button
-        >
-      {/if}
-      <button class="sheet-submit" class:faded={!ready} type="button" onclick={next}>
-        {step === 0 ? t('Continue') : pending ? t('Working...') : t('Propose link')}
-      </button>
-    </div>
+    <StepButtons
+      next={step === 0 ? t('Next') : pending ? t('Working...') : t('Propose link')}
+      faded={!ready}
+      onNext={next}
+      onBack={step === 1 ? () => (step = 0) : undefined}
+    />
   {/snippet}
 </OverlaySheet>

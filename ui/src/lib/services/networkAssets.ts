@@ -63,6 +63,7 @@ export async function networkAssets(bodies?: Promise<HoldingBody[]>): Promise<Ne
           manager: id,
           managerTitle: title,
           holder: body.legalName,
+          holderId: body.id,
           frozen,
         })),
         funds: f.map((x) => ({ ...x, manager: id, managerTitle: title })),

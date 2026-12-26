@@ -1,0 +1,81 @@
+// Sample answers for the network, so a sheet can be drawn without one.
+import * as sample from './sample.mjs';
+
+/** What saving does: `wait` (still busy), `fail`, or `done`. */
+let writes = 'wait';
+export const setWrites = (how) => (writes = how);
+
+const never = () => new Promise(() => {});
+const write =
+  (answer) =>
+  (...args) => {
+    if (writes === 'wait') return never();
+    if (writes === 'fail') return Promise.reject(new Error('The network didn’t answer. Try again.'));
+    return Promise.resolve(typeof answer === 'function' ? answer(...args) : answer);
+  };
+const say = (answer) => async () => answer;
+
+export const fakes = {
+  'holo/index.ts:callZome': never,
+  'holo/index.ts:callCell': never,
+  'holo/index.ts:publicRead': never,
+  'holo/index.ts:connect': say(undefined),
+  'holo/index.ts:inNativeApp': () => false,
+  'holo/index.ts:checkUpdate': say({ available: '1.4.0' }),
+  'holo/index.ts:updatesByDownload': () => true,
+  'holo/index.ts:installUpdate': write(),
+  'services/account.ts:devicePasskeysAvailable': say(true),
+  'services/account.ts:addPasskey': write(),
+  'services/account.ts:createAccount': write(),
+  'services/account.ts:signInWithPhrase': write(),
+  'services/activities.ts:lastSessionEnd': say(null),
+  'services/assetRequests.ts:assetManagers': async () => sample.managers,
+  'services/assetRequests.ts:myFlags': say([]),
+  'services/assetRequests.ts:requestAsset': write(),
+  'services/assets.ts:assetRequests': say([]),
+  'services/assets.ts:inventory': say([sample.drill, sample.flour]),
+  'services/assetWrites.ts:recordGift': write(),
+  'services/assetWrites.ts:recordPayment': write(),
+  'services/assetWrites.ts:startFund': write(),
+  'services/assetWrites.ts:signHandOver': write(),
+  'services/assetWrites.ts:writeOffLoan': write(),
+  'services/borrow.ts:myBorrowers': say([{ id: 'p1', seed: 's1', title: 'Community kitchen', hidden: false }]),
+  'services/borrow.ts:borrowForMe': write(),
+  'services/borrow.ts:signReceivedForMe': write(),
+  'services/chatCopy.ts:readForCopy': say(sample.copyReady),
+  'services/chatCopy.ts:makeCopy': write({ blob: new Blob(['x']), name: 'chats.html', missing: 0 }),
+  'services/chatCopy.ts:keepOnDevice': say('Downloads/chats.html'),
+  'services/devices.ts:removeRow': write(),
+  'services/holding.ts:setHoldingPay': write(),
+  'services/holding.ts:setHoldingInsurance': write(),
+  'services/holding.ts:changePurchasers': write(),
+  'services/holding.ts:applyHoldingBody': write('b1'),
+  'services/linking.ts:peekLink': async (code) => {
+    if (code === 'wrong') throw new Error('This code has expired. Show a new one.');
+    return { device: 'Firefox on Linux' };
+  },
+  'services/linking.ts:approveLink': write(),
+  'services/links.ts:searchProjects': say([
+    { id: 'p2', title: 'Bike repair workshop' },
+    { id: 'p3', title: 'Food warehouse' },
+  ]),
+  'services/messages.ts:contacts': async () => sample.contacts,
+  'services/network.ts:testReach': write(() => sample.reach.answer),
+  'services/network.ts:setHelpNetwork': write(),
+  'services/networkAssets.ts:networkAssets': say({ assets: [] }),
+  'services/people.ts:cachedPerson': async (agent) => sample.person(agent),
+  'services/people.ts:getPerson': async (agent) => sample.person(agent),
+  'services/people.ts:myAgent': say('maria'),
+  'services/people.ts:namesOf': async (agents) => Object.fromEntries(agents.map((a) => [a, a])),
+  'services/people.ts:saveProfile': write(),
+  'services/pushRelays.ts:applyPushRelay': write(),
+  'services/pushRelays.ts:setPushRelayKeys': write(),
+  'services/scopeImages.ts:scopeImageUrl': say(null),
+  'services/scopeImages.ts:putScopeImage': write('hash'),
+  'services/scopes.ts:listScopes': async () => sample.scopes,
+  'services/scopes.ts:myScopes': say([]),
+  'services/scopes.ts:createScope': write('garden'),
+  'services/stock.ts:proposeBatch': write(),
+  'services/discussions.ts:createThread': write('t1'),
+  'services/discussions.ts:createPost': write('p1'),
+};

@@ -168,15 +168,15 @@ await addPlan(ann, 'Production plan');
 const wizard = ann.getByRole('dialog', { name: 'Production plan' });
 await wizard.getByLabel(/^Title/).first().fill(planTitle);
 await wizard.getByLabel(/^Description/).first().fill('Open the workshop every Saturday morning.');
-await wizard.getByRole('button', { name: 'Continue' }).click(); // overview → plan type
-await wizard.getByRole('button', { name: 'Continue' }).click(); // → location
+await wizard.getByRole('button', { name: 'Next', exact: true }).click(); // overview → plan type
+await wizard.getByRole('button', { name: 'Next', exact: true }).click(); // → location
 await wizard.getByRole('textbox', { name: 'Place' }).fill('Community hall');
-await wizard.getByRole('button', { name: 'Continue' }).click();
+await wizard.getByRole('button', { name: 'Next', exact: true }).click();
 await wizard.getByLabel('Support it answers').fill('Both supporters can come.');
-await wizard.getByRole('button', { name: 'Continue' }).click();
+await wizard.getByRole('button', { name: 'Next', exact: true }).click();
 await wizard.getByPlaceholder('Harvest Friday').fill('Set up benches');
 await wizard.getByPlaceholder('What happens in this stage?').fill('Borrow tools and benches.');
-await wizard.getByRole('button', { name: 'Continue' }).click(); // → review
+await wizard.getByRole('button', { name: 'Next', exact: true }).click(); // → review
 await wizard.getByRole('button', { name: 'Propose plan' }).click();
 await ann.locator('.plan-card', { hasText: planTitle }).waitFor({ timeout: 60_000 });
 // ADR 0099: the phase strip is a progress line named underneath; a plan's approval is a bar.

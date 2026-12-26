@@ -27,15 +27,15 @@ export async function applyBody(
 /** Support or Oppose a body (a standing vote anyone in the network casts). */
 export async function markBody(page, url, mark) {
   await page.goto(url);
-  const button = page.getByRole("button", { name: mark, exact: true });
+  const button = page.getByRole("button", { name: new RegExp(`^(✓ )?${mark}$`) });
   await button.waitFor(slow);
   if ((await button.getAttribute("aria-pressed")) === "true") return;
   await button.click();
   await page.waitForFunction(
     (label) =>
-      [...document.querySelectorAll(".hb-vote button")].some(
+      [...document.querySelectorAll(".answers button")].some(
         (b) =>
-          b.textContent?.trim() === label &&
+          b.textContent?.trim() === `✓ ${label}` &&
           b.getAttribute("aria-pressed") === "true",
       ),
     mark,
@@ -72,6 +72,7 @@ export async function openManager(
     // Opening it asks where its things are kept (owner, 2026-12-19).
     const field = page.getByPlaceholder("Search the storage place");
     await field.fill(place);
+    await field.press("Enter"); // places are searched on Enter (ADR 0185)
     const first = page
       .locator(
         ".location-picker .suggestions button, .location-portal .suggestions button",

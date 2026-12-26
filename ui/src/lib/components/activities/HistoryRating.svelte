@@ -1,5 +1,6 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import type { ActivityRating } from '#lib/domain/activities.ts';
 
   /** web's HistoryRatingComposer (flat): your saved stars and comment, or the 1–5 editor. */
@@ -68,9 +69,11 @@
     <textarea bind:value={comment} maxlength="2000" placeholder={t('Optional comment')} rows="3"
     ></textarea>
     <div class="rating-actions">
-      <button class="secondary-button" disabled={stars < 1 || saving} type="button" onclick={save}>
-        {saving ? t('Saving…') : t('Save rating')}
-      </button>
+      <StepButtons
+        next={saving ? t('Saving…') : t('Save rating')}
+        disabled={stars < 1 || saving}
+        onNext={() => void save()}
+      />
     </div>
   </div>
 {/if}

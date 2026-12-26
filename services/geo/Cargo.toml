@@ -1,6 +1,6 @@
 [package]
 name = "geo"
-description = "Geocoding (ADR 0079, 0093): web-backend's place lookups against Nominatim and ip-api.com, shared by the gateway and the desktop app."
+description = "Geocoding (ADR 0079, 0093): web-backend's place lookups against Nominatim, shared by the gateway and the desktop app."
 edition.workspace = true
 license.workspace = true
 version.workspace = true
@@ -13,6 +13,7 @@ reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"
 serde = { workspace = true }
 serde_json = "1"
 sp_place = { workspace = true }
+tokio = { workspace = true, features = ["time"] }
 
 [dev-dependencies]
 axum = "0.8"

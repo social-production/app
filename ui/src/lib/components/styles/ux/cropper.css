@@ -114,34 +114,9 @@
 
 .cropper-actions {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 20px 20px;
-}
-
-.cropper-actions button {
-  min-height: 44px;
-  border: none;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cropper-replace {
-  padding: 0 4px;
-  background: none;
-  color: #ffffff;
-}
-
-.cropper-done {
-  padding: 0 26px;
-  background: #5cc290;
-  color: #0d1a13;
-}
-
-.cropper-done:disabled {
-  opacity: 0.5;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom, 0px));
 }

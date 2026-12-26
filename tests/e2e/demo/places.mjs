@@ -13,6 +13,7 @@ export async function pickPlace(page, field, query) {
     if (await inPerson.count()) await inPerson.click();
   }
   await field.fill(query);
+  await field.press('Enter'); // places are searched on Enter (ADR 0185)
   const first = page.locator('.location-picker .suggestions button').first();
   try {
     await first.waitFor({ timeout: 15_000 });
@@ -30,11 +31,11 @@ export async function placedProposal(page, { title, text, tag, place, art }) {
   if (art) await addArt(page, ...art);
   await page.getByLabel(/^Title/).first().fill(title);
   await page.getByLabel('What do you propose?').fill(text);
-  await page.getByRole('button', { name: 'Continue' }).click(); // → Tags
+  await page.getByRole('button', { name: 'Next', exact: true }).click(); // → Tags
   await pickScopeTag(page, TAG_SEARCH, tag);
-  await page.getByRole('button', { name: 'Continue' }).click(); // → Location
+  await page.getByRole('button', { name: 'Next', exact: true }).click(); // → Location
   await pickPlace(page, page.getByRole('textbox', { name: 'Place' }), place);
-  await page.getByRole('button', { name: 'Continue' }).click(); // → Overview
+  await page.getByRole('button', { name: 'Next', exact: true }).click(); // → Overview
   await page.getByRole('button', { name: 'Publish proposal' }).click();
   await page.getByRole('heading', { name: title }).waitFor({ timeout: 120_000 });
   const url = page.url().split('?')[0];
@@ -47,7 +48,7 @@ export async function placedHelpRequest(page, { title, text, place, tag, roles }
   await page.goto(BASE);
   await page.getByRole('button', { name: 'Create', exact: true }).click();
   await page.getByRole('menuitem', { name: /^Request/ }).click();
-  const next = () => page.getByRole('button', { name: 'Continue' }).click();
+  const next = () => page.getByRole('button', { name: 'Next', exact: true }).click();
   await page.getByLabel(/^Title/).fill(title);
   await page.getByLabel('What do you need?').fill(text);
   await next(); // → Location
@@ -73,7 +74,7 @@ export async function placedEventPlan(page, { title, date, start, finish, place 
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Event plan');
   const wizard = page.getByRole('dialog', { name: /^Event plan$/i });
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel(/^Title/).first().fill(title);
   await wizard.getByLabel(/^Description/).first().fill('Bring a rug and something to share.');
   await next(); // → schedule mode
@@ -100,7 +101,7 @@ export async function placedMeetupPlan(page, { title, about, start, place }) {
   await page.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
   await addPlan(page, 'Meetup plan');
   const wizard = page.getByRole('dialog', { name: /^Meetup plan$/i });
-  const next = () => wizard.getByRole('button', { name: 'Continue' }).click();
+  const next = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
   await wizard.getByLabel(/^Title/).first().fill(title);
   await wizard.getByLabel(/^Description/).first().fill(about);
   await next(); // → how do you meet (On a regular day, Thursdays)

@@ -3,6 +3,7 @@
   import SkeletonRows from '#lib/components/loading/SkeletonRows.svelte';
   import AvatarBadge from '#lib/components/icons/AvatarBadge.svelte';
   import GroupsIcon from '#lib/components/icons/GroupsIcon.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import type { Contact } from '#lib/domain/messages.ts';
   import PlaceStanding from '#lib/components/people/PlaceStanding.svelte';
   import { clashingNames, pickerName } from '#lib/domain/personLine.ts';
@@ -13,8 +14,8 @@
   /**
    * New message as Telegram does it (owner, 2026-11-14): a full page, not a form. A "New
    * group" row, then everyone as rows; tapping a person opens the chat with them. New group
-   * uses the same list: tapping ticks a person and adds a chip, the round arrow goes on to
-   * name the group and create it.
+   * uses the same list: tapping ticks a person and adds a chip, Next goes on to name the group
+   * and create it (ADR 0192).
    */
   interface Props {
     group: boolean;
@@ -68,18 +69,23 @@
 </script>
 
 {#if group && naming}
-  <NewGroupName members={chosen} onBack={() => (naming = false)} {onCreate} />
+  <NewGroupName members={chosen} onBack={() => (naming = false)} onClose={onBack} {onCreate} />
 {:else}
   <div class="new-message">
     <header class="new-message-head">
+      <!-- New group is a form, with a × to leave it; New message is a page, with an arrow. -->
       <button
         class="round-back"
         type="button"
-        aria-label={t('Back')}
-        title={t('Back')}
+        aria-label={group ? t('Close') : t('Back')}
+        title={group ? t('Close') : t('Back')}
         onclick={onBack}
       >
-        <svg class="flip" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg>
+        {#if group}<span aria-hidden="true">×</span>{:else}<svg
+            class="flip"
+            aria-hidden="true"
+            viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg
+          >{/if}
       </button>
       <div class="new-message-title">
         <h1>{group ? t('New group') : t('New message')}</h1>
@@ -160,25 +166,13 @@
     </div>
 
     {#if group}
-      <button
-        class="message-fab"
-        type="button"
-        aria-label={t('Next')}
-        title={t('Next')}
-        disabled={chosen.length === 0}
-        onclick={() => (naming = true)}
-      >
-        <svg class="flip" aria-hidden="true" viewBox="0 0 24 24">
-          <path
-            d="M5 12h14M13 6l6 6-6 6"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2.2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-      </button>
+      <div class="new-message-steps">
+        <StepButtons
+          next={t('Next')}
+          disabled={chosen.length === 0}
+          onNext={() => (naming = true)}
+        />
+      </div>
     {/if}
   </div>
 {/if}

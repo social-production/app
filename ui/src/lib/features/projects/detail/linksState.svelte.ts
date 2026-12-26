@@ -6,28 +6,24 @@ import {
   type LinksFrame,
   type ProjectLink,
 } from '#lib/domain/links.ts';
+import { linksAnswered } from '#lib/domain/heldAnswers.ts';
 import type { Project } from '#lib/domain/projects.ts';
 import { explain } from '#lib/services/errors.ts';
-import {
-  listLinks,
-  proposeLink,
-  proposeSever,
-  searchProjects,
-  voteLink,
-} from '#lib/services/links.ts';
+import { listLinks, proposeLink, proposeSever, searchProjects } from '#lib/services/links.ts';
 import { getPerson } from '#lib/services/people.ts';
+import { heldVotes } from '#lib/stores/heldVotes.svelte.ts';
 
 /** The Links tab of one project (ADR 0042): read when the tab first opens, as on web. */
 export class LinksState {
-  frame = $state<LinksFrame>();
+  #read = $state.raw<LinksFrame>();
+  /** With your own votes, also those the network doesn't show yet (reads lag after a write). */
+  readonly frame = $derived(linksAnswered(this.#read, heldVotes.answers));
   names = $state<Record<string, string>>({});
   error = $state<string>();
   /** The link or request an action is running for. */
   pendingId = $state<string | null>(null);
   saving = $state(false);
   composerMessage = $state<string>();
-  /** Votes cast here; the network shows them a little later (reads lag right after a write). */
-  private cast: Record<string, VoteChoice> = {};
 
   constructor(private readonly project: () => Project | undefined) {}
 
@@ -44,7 +40,7 @@ export class LinksState {
       const names = { ...this.names };
       for (const p of people) names[p.agent] = p.profile?.name ?? t('Unnamed');
       this.names = names;
-      this.frame = this.withCast(frame);
+      this.#read = frame;
       this.error = undefined;
     } catch (e) {
       this.error = explain(e);
@@ -84,26 +80,11 @@ export class LinksState {
     return here ? this.run(link.id, () => proposeSever(here, link)) : Promise.resolve();
   }
 
-  vote(requestId: string, side: LinkSide, choice: VoteChoice): Promise<void> {
-    const half = side.half;
-    if (!half) return Promise.resolve();
-    return this.run(requestId, async () => {
-      await voteLink(side.projectId, half.id, choice);
-      this.cast[half.id] = choice;
-    });
-  }
-
-  private withCast(frame: LinksFrame): LinksFrame {
-    const mark = (side: LinkSide): void => {
-      const vote = side.half && !side.half.myVote ? this.cast[side.half.id] : undefined;
-      if (side.half && vote) {
-        side.half.myVote = vote;
-        side.canVote = false;
-      }
-    };
-    const requests = [...frame.pending, ...frame.active.flatMap((l) => (l.sever ? [l.sever] : []))];
-    for (const r of requests) [r.thisSide, r.otherSide].forEach(mark);
-    return frame;
+  /** A vote on one side's half, in that side's project; it waits for Undo first (ADR 0190). */
+  vote(side: LinkSide, choice: VoteChoice): void {
+    if (!side.half) return;
+    const { projectId: project } = side;
+    heldVotes.hold({ project, proposal: side.half.id, choice, after: () => this.load() });
   }
 
   private async run(id: string, action: () => Promise<void>): Promise<void> {

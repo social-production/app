@@ -279,3 +279,11 @@
 .shell .post-photos.compact .post-photo-wait {
   min-height: 120px;
 }
+
+/* On phones the × is on the left, as on every sheet (ADR 0192). */
+@media (max-width: 1080px) {
+  .photo-viewer.photo-viewer .close {
+    right: auto;
+    left: calc(12px + var(--shell-safe-left, 0px));
+  }
+}

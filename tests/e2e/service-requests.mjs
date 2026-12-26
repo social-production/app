@@ -42,7 +42,7 @@ await ann.reload();
 await ann.getByRole('tab', { name: /^(Take part|Participation)$/ }).click();
 await addPlan(ann, 'Operations plan');
 const wizard = ann.getByRole('dialog', { name: 'Operations plan' });
-const nextPlan = () => wizard.getByRole('button', { name: 'Continue' }).click();
+const nextPlan = () => wizard.getByRole('button', { name: 'Next', exact: true }).click();
 await wizard.getByLabel(/^Title/).first().fill(planTitle);
 await wizard.getByLabel(/^Description/).first().fill('Open the shed on weekends.');
 await nextPlan(); // → plan type

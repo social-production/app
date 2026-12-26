@@ -24,6 +24,17 @@
   height: 15px;
 }
 
+/* On phones "How it works" has a line of its own: beside the title it covered it in languages with
+   longer words. */
+@media (max-width: 1080px) {
+  .overlay-root.overlay-root.platform-board .overlay-header .overlay-header-actions {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 6px;
+  }
+}
+
 .overlay-root.platform-board .board-body {
   display: grid;
   gap: 8px;

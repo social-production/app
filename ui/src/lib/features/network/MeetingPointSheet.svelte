@@ -1,6 +1,7 @@
 <script lang="ts">
   import { t } from '#lib/i18n/index.ts';
   import OverlaySheet from '#lib/components/overlay/OverlaySheet.svelte';
+  import StepButtons from '#lib/components/overlay/StepButtons.svelte';
   import { addressTyped, meetingAddress, validPort } from '#lib/domain/helping.ts';
   import { explain } from '#lib/services/errors.ts';
   import { setHelpNetwork, testReach, type HelpState, type Reach } from '#lib/services/network.ts';
@@ -138,37 +139,35 @@
   {#if error}<p class="help-note" role="alert">{error}</p>{/if}
 
   {#snippet footer()}
-    <div class="sheet-actions">
-      {#if saved.enabled}
-        <button
-          class="sheet-submit"
-          type="button"
-          disabled={!!busy}
-          onclick={() => void save(false)}
-          >{busy ? t('Restarting…') : t('Turn off and restart')}</button
-        >
-      {:else if step === 'about'}
-        <button class="sheet-submit" type="button" onclick={() => (step = 'where')}
-          >{t('Continue')}</button
-        >
-      {:else if ready}
-        {#if found === 'no_tester'}
-          <button class="sheet-cancel" type="button" disabled={!!busy} onclick={() => void test()}
-            >{busy === 'test' ? t('Testing…') : t('Test again')}</button
-          >
-        {/if}
-        <button class="sheet-submit" type="button" disabled={!!busy} onclick={() => void save(true)}
-          >{busy === 'restart' ? t('Restarting…') : t('Turn on and restart')}</button
-        >
-      {:else}
-        <button
-          class="sheet-submit"
-          type="button"
-          disabled={!address || !!busy}
-          onclick={() => void test()}
-          >{busy ? t('Testing…') : found ? t('Test again') : t('Test')}</button
-        >
-      {/if}
-    </div>
+    {#if saved.enabled}
+      <StepButtons
+        next={busy ? t('Restarting…') : t('Turn off and restart')}
+        disabled={!!busy}
+        onNext={() => void save(false)}
+      />
+    {:else if step === 'about'}
+      <StepButtons next={t('Next')} onNext={() => (step = 'where')} />
+    {:else if ready}
+      <StepButtons
+        next={busy === 'restart' ? t('Restarting…') : t('Turn on and restart')}
+        disabled={!!busy}
+        onNext={() => void save(true)}
+        back={found === 'no_tester'
+          ? busy === 'test'
+            ? t('Testing…')
+            : t('Test again')
+          : t('Back')}
+        backDisabled={!!busy}
+        onBack={() => (found === 'no_tester' ? void test() : (step = 'about'))}
+      />
+    {:else}
+      <StepButtons
+        next={busy ? t('Testing…') : found ? t('Test again') : t('Test')}
+        disabled={!address || !!busy}
+        onNext={() => void test()}
+        backDisabled={!!busy}
+        onBack={() => (step = 'about')}
+      />
+    {/if}
   {/snippet}
 </OverlaySheet>
