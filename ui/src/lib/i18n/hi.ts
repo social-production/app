@@ -30,6 +30,8 @@ import { part28 } from './hi/part28.ts';
 import { chats } from './hi/chats.ts';
 import { devices } from './hi/devices.ts';
 import { linksCommons } from './hi/linksCommons.ts';
+import { store } from './hi/store.ts';
+import { storeScreens } from './hi/storeScreens.ts';
 
 /** Machine translation (ADR 0166); a native speaker's check is welcome. Words: docs/GLOSSARY.md. */
 export const hi: Record<string, Entry> = {
@@ -64,4 +66,6 @@ export const hi: Record<string, Entry> = {
   ...chats,
   ...devices,
   ...linksCommons,
+  ...store,
+  ...storeScreens,
 };

@@ -34,6 +34,7 @@ await tagTestChannel(page);
 await next(); // → Location
 await page.getByRole('radio', { name: 'In person' }).check();
 await page.getByRole('textbox', { name: 'Place' }).fill('Fitzroy Melbourne');
+await page.getByRole('textbox', { name: 'Place' }).press('Enter');
 await page.locator('.location-picker .suggestions button').first().click({ timeout: 30_000 });
 await next(); // → Overview
 await page.getByRole('button', { name: 'Publish proposal' }).click();

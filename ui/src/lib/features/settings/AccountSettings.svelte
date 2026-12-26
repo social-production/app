@@ -5,15 +5,11 @@
   import SaveCopySheet from '#lib/components/messages/SaveCopySheet.svelte';
   import SettingPanel from '#lib/components/settings/SettingPanel.svelte';
   import SettingRow from '#lib/components/settings/SettingRow.svelte';
-  import {
-    addPasskey,
-    deactivateAccount,
-    devicePasskeysAvailable,
-    inNativeApp,
-  } from '#lib/services/account.ts';
+  import { addPasskey, devicePasskeysAvailable, inNativeApp } from '#lib/services/account.ts';
   import { keepOnDevice, makeCopy, readForCopy } from '#lib/services/chatCopy.ts';
   import { explain } from '#lib/services/errors.ts';
   import { getPerson } from '#lib/services/people.ts';
+  import { deleteRequest } from '#lib/stores/deleteRequest.svelte.ts';
   import { leaving } from '#lib/stores/leaving.svelte.ts';
   import { viewer } from '#lib/stores/viewer.svelte.ts';
 
@@ -59,11 +55,10 @@
         deactivating = false;
         return;
       }
-      await deactivateAccount();
-      await leaving.leave(true);
       deactivating = false;
+      deleteRequest.agent = me; // DeletingHost takes over the screen.
     } catch (e) {
-      deactivateError = explain(e) || t('Could not deactivate this account.');
+      deactivateError = explain(e) || t('Could not delete this account.');
       deactivating = false;
     }
   }
@@ -135,7 +130,7 @@
     <SettingPanel
       label={t('Delete account')}
       value=""
-      hint={t('Closes your account for good. Here is exactly what goes and what stays.')}
+      hint={t('For good. Here is exactly what goes and what stays.')}
     >
       <LeaveSummary hosted={!inNativeApp()} />
       <input

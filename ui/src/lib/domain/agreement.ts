@@ -3,10 +3,11 @@ import { t } from '#lib/i18n/index.ts';
 /**
  * The community agreement people accept at sign-up (ADR 0133, owner-approved 2026-12-02).
  * The owner asked for "no threats and no harassment" and nothing broader such as "hate", which
- * could be stretched to silence people. No moderator hides posts: reports are decided by the
+ * could be stretched to silence people. Google Play wants forbidden content named (owner,
+ * 24 Dec 2026). No moderator hides posts: reports are decided by the
  * members' votes (ADR 0071; owner, 2026-12-02). Raise `AGREEMENT_VERSION` when the wording changes.
  */
-export const AGREEMENT_VERSION = 2;
+export const AGREEMENT_VERSION = 4;
 
 export interface AgreementPoint {
   title: string;
@@ -27,6 +28,10 @@ export const AGREEMENT: AgreementPoint[] = [
     ),
   },
   {
+    title: t('Never allowed'),
+    body: t('Sexual content involving children, scams, and anything else that is against the law.'),
+  },
+  {
     title: t('Public is public, and it lasts'),
     body: t(
       'Posts, votes and spaces are copied across many people’s devices and can’t be fully deleted. Private chats stay with their members.',
@@ -40,6 +45,8 @@ export const AGREEMENT: AgreementPoint[] = [
   },
   {
     title: t('You can leave'),
-    body: t('Deactivate any time; your name stops showing and nobody can act as you.'),
+    body: t(
+      'Delete your account any time in Settings. Your profile and your own posts go with it.',
+    ),
   },
 ];

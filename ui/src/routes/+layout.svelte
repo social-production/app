@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
+  import DeletingHost from '#lib/features/account/DeletingHost.svelte';
   import BorrowHost from '#lib/features/borrow/BorrowHost.svelte';
   import CallHost from '#lib/features/calls/CallHost.svelte';
   import MapHost from '#lib/features/map/MapHost.svelte';
@@ -43,3 +44,4 @@
 <BorrowHost />
 <SearchOverlay />
 <UpdateOffer />
+<DeletingHost />

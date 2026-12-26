@@ -233,11 +233,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | --- | --- | --- |
 | `/` | `ui/src/routes/+page.svelte` | `account/NotifyOffer`, `account/PasskeyOffer`, `projects/feed/ProjectFeed` |
 | `/about` | `ui/src/routes/about/+page.svelte` | `about/AboutPage` |
+| `/agreement` | `ui/src/routes/agreement/+page.svelte` | `legal/AgreementPage` |
 | `/assets` | `ui/src/routes/assets/+page.svelte` | `account/AccountGate`, `assets/AssetsPage` |
 | `/assets/bodies/[id]` | `ui/src/routes/assets/bodies/[id]/+page.svelte` | `account/AccountGate`, `assets/HoldingBodyPage`, `projects/scopes/ScopeTagsStep` |
 | `/assets/guide` | `ui/src/routes/assets/guide/+page.svelte` | `account/AccountGate`, `assets/HoldingGuidePage` |
 | `/calendar` | `ui/src/routes/calendar/+page.svelte` | `account/AccountGate`, `calendar/CalendarPage` |
 | `/channels/[slug]` | `ui/src/routes/channels/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
+| `/child-safety` | `ui/src/routes/child-safety/+page.svelte` | `legal/ChildSafetyPage` |
 | `/communities/[slug]` | `ui/src/routes/communities/[slug]/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/create/channel` | `ui/src/routes/create/channel/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
 | `/create/community` | `ui/src/routes/create/community/+page.svelte` | `account/AccountGate`, `projects/scopes/CreateScope` |
@@ -261,6 +263,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 | `/people` | `ui/src/routes/people/+page.svelte` | `account/AccountGate`, `people/PeoplePage` |
 | `/platform` | `ui/src/routes/platform/+page.svelte` | `account/AccountGate`, `projects/scopes/ScopePage` |
 | `/posts/[id]` | `ui/src/routes/posts/[id]/+page.svelte` | `account/AccountGate`, `projects/discussions/DiscussionPage` |
+| `/privacy` | `ui/src/routes/privacy/+page.svelte` | `legal/PrivacyPage` |
 | `/profile` | `ui/src/routes/profile/+page.svelte` | `account/AccountGate`, `people/OwnProfile`, `projects/feed/ProfileFeed` |
 | `/profile/[agent]` | `ui/src/routes/profile/[agent]/+page.svelte` | `account/AccountGate`, `people/ProfileView`, `projects/feed/ProfileFeed` |
 | `/projects/[id]` | `ui/src/routes/projects/[id]/+page.svelte` | `account/AccountGate`, `projects/detail/ProjectDetail` |
@@ -290,6 +293,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/account/`
 
 - `CommunityAgreement.svelte`: The community agreement's points, numbered (ADR 0133), for sign-up and About.
+- `DeletingScreen.svelte`: Deleting an account, over the whole app: what is done, what is going on, and what couldn't be reached (docs/mockups/store-ready.html).
+- `JoinTicks.svelte`: The two ticks before joining, or before the first log-in on a device:
 - `LeaveDialogs.svelte`: Signing out of the app (ADR 0092): the wait until other computers hold the account, and the warning before leaving without that.
 - `LeaveSummary.svelte`: What deactivating takes away and what stays on the network (ADR 0133, approved mockup):
 
@@ -495,6 +500,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `PinOnMapSheet.svelte`: "Place it on the map" (owner, 2026-12-15):
 - `PlaceModeRow.svelte`: The Physical · Online · TBD chips above a place search (LocationPicker).
 - `PlaceQuickPicks.svelte`: Suggested places under a place search (your home area, recent places; LocationPicker).
+- `PlaceSearchButton.svelte`: The magnifier at the end of a place field:
 
 #### `ui/src/lib/components/map/`
 
@@ -582,7 +588,8 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/components/settings/`
 
 - `DistanceChoice.svelte`: Owner's fix 3d (2026-11-17): preset distances you tap, and a box below them you can type any distance into (km). `value` is a radius as the Region fe…
-- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update. "Use my location" comes first, and each match shows…
+- `PlaceSearchField.svelte`: Owner's fix 3d (2026-11-17): the place sheet keeps its field and list still while results update; it searches on Enter or the button (ADR 0185). "Use…
+- `RulesLinks.svelte`: The three texts everyone can read, at the end of Settings and of About.
 - `SettingChoice.svelte`: A setting with a few choices: a row showing the current one, and a small sheet listing them (a coloured dot beside each when it has a `swatch`). Choo…
 - `SettingPanel.svelte`: A setting that needs more than a list of choices:
 - `SettingRow.svelte`: One setting as a row (Settings as drawn, 2026-11-13):
@@ -614,6 +621,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 
 - `AccountGate.svelte`: `guests`: signed-out people see the page too (web's public pages; reads go through the gateway, holo/guest.ts).
 - `DeleteAccountPage.svelte`: The public "how to delete your account" page both app stores ask for (ADR 0147).
+- `DeletingHost.svelte`: Shows an account being deleted over the app, and carries on with one that was interrupted.
 - `NotifyOffer.svelte`: Push notifications offered once per device (Owner Notes Mockups §8), in the passkey offer's style and after it:
 - `OnboardingPage.svelte`: web's /onboarding: sign up or log in; once signed in, back to the page that sent you (`?next=`, a path on this site only), else the feed.
 - `PasskeyOffer.svelte`: The passkey offer after signing up or signing in (mockup option C, owner 2026-11-19):
@@ -663,6 +671,13 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 #### `ui/src/lib/features/invites/`
 
 - `InvitesPage.svelte`: web's InvitesPage: invites to private events and communities; nobody joins until they accept (ADR 0061, 0068).
+
+#### `ui/src/lib/features/legal/`
+
+- `AgreementPage.svelte`: (no description)
+- `ChildSafetyPage.svelte`: (no description)
+- `LegalPage.svelte`: A public page of plain text (privacy policy, child safety rules, agreement).
+- `PrivacyPage.svelte`: (no description)
 
 #### `ui/src/lib/features/map/`
 
@@ -720,9 +735,10 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `MessageButton.svelte`: A profile's "Message" action: straight to the chat with this person, as Telegram does (empty until the first message is sent; your existing chat if y…
 - `OwnProfile.svelte`: Your own profile: ProfileView for the signed-in agent.
 - `PeoplePage.svelte`: Home until projects land (M2c): everyone with a profile.
-- `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133).
+- `ProfileBlockSheet.svelte`: The profile's Block sheet, driven by its `ProfileBlock` (ADR 0133), and its Report sheet.
 - `ProfileMenu.svelte`: The ⋮ on a profile (owner, 2026-11-24), opening the chat header's floating menu:
 - `ProfileView.svelte`: web's profile page (hero, Message, Vouch); `children` is the person's feed under it.
+- `ReportPersonSheet.svelte`: Reporting a person from their profile (docs/mockups/store-ready.html).
 - `TrustSheets.svelte`: web's Trust sheet (Vouchers / Bot marks tabs) and the "Mark … as a possible bot?" confirm.
 
 #### `ui/src/lib/features/projects/assets/`
@@ -873,7 +889,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `NotificationSettings.svelte`: web's Notifications settings for the kinds the app has; on this device.
 - `ProfileSettings.svelte`: As drawn: who you are on top, then one row per field; a row opens a small sheet.
 - `PushSettings.svelte`: Push notifications on this device (ADR 0108), under the categories they follow.
-- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), the device-location opt-in and "Set from network". Kept on this device (ADR 0081…
+- `RegionalSettings.svelte`: web's Regional settings: the default location (Region feed and map), and the device-location opt-in. Kept on this device (ADR 0081).
 - `RemoveDevice.svelte`: Taking a lost or sold device away (approved screen, 23 Dec 2026; ADR 0175).
 - `SettingsPage.svelte`: web's settings layout: a section nav beside cards (Profile, Appearance, Regional, Notifications, Devices, Follow requests, Privacy, Account).
 - `TimezoneSetting.svelte`: web's Display timezone: activity, event and request times show (and are typed) in it. A row in Appearance; the sheet filters every zone the browser k…
@@ -985,6 +1001,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `daytime.css`: A small month calendar and time wheels (Activity creation mockup v2, owner 2026-11-25).
 - `decisionsheet.css`: The one vote sheet (owner, 2026-11-18: "we need some consistency", mockup approved): a green kind line over a plain headline, the proposal unboxed, o…
 - `deleteaccount.css`: The public account-deletion page (ADR 0147).
+- `deleting.css`: (no description)
 - `detail.css`: Detail pages (ADR 0099): overrides of the ported detail.css. Tabs are plain words with an underline on phones (as on Twitter's profile page) and a ro…
 - `detailchat.css`: Owner's fix 3a (2026-11-17): the Chat tab of projects, events and requests looks like Messenger. The page's tabs name the chat, so there's no "# proj…
 - `detailfacts.css`: Detail Pages Cleanup §3–4: a detail page's facts as one grouped card of rows.
@@ -1045,6 +1062,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `photos.css`: A post's photos (ADR 0101): a rounded grid under the text, as on Twitter. One photo keeps its shape up to a tall limit; two sit side by side; three p…
 - `pills.css`: Choices as soft pills that wrap whole words (Polish Pass mockups, 2026-11-16).
 - `pinonmap.css`: "Place it on the map" (owner, 2026-12-15):
+- `placesearch.css`: The search button at the end of a place field (ADR 0185):
 - `planreview.css`: Plan review (Plan review mockup, owner 2026-11-25):
 - `plansheet.css`: An opened plan (Plan, Phase and Feedback Screens, 3), portaled outside the shell:
 - `planstages.css`: The plan wizard's stage cards, review card and option rows (Edit, Plan and Meetup mockups §B, owner 2026-11-24).
@@ -1066,6 +1084,7 @@ Styles: `ux/dock.css`, `ux/dockjoin.css`, `ux/dockmore.css` and `ux/takepart.css
 - `requestroles.css`: A request's "Who do you need?" step (owner, 2026-12-15:
 - `requestsheet.css`: The Request service sheet: fields sit straight on the sheet, as soft borderless fields like the other modern sheets, not inside a bordered card.
 - `safety.css`: Safety steps on an activity (approved drawing, 23 Dec 2026; ADR 0170).
+- `safetypages.css`: (no description)
 - `savecopy.css`: "Save a copy" (approved drawing "Keep a copy", 23 Dec 2026).
 - `scopeart.css`: ADR 0109: the cover and picture themselves, and the controls that change them.
 - `scopes.css`: A channel's, community's or the Platform's header (Remaining Screens, 3):

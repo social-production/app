@@ -72,6 +72,7 @@ export async function openManager(
     // Opening it asks where its things are kept (owner, 2026-12-19).
     const field = page.getByPlaceholder("Search the storage place");
     await field.fill(place);
+    await field.press("Enter"); // places are searched on Enter (ADR 0185)
     const first = page
       .locator(
         ".location-picker .suggestions button, .location-portal .suggestions button",

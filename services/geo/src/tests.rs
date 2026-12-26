@@ -53,23 +53,6 @@ fn shapes_nominatim_like_web() {
 }
 
 #[test]
-fn shapes_ip_api_like_web() {
-    let hint = shape::ip_api(&json!({
-        "status": "success", "city": "Fitzroy", "regionName": "Victoria",
-        "country": "Australia", "lat": -37.8, "lon": 144.98
-    }))
-    .expect("test setup");
-    assert_eq!(hint.display_label, "Fitzroy, Victoria, Australia");
-    let bare = shape::ip_api(&json!({ "status": "success", "lat": 1.234, "lon": 5.678 }))
-        .expect("test setup");
-    assert_eq!(bare.display_label, "1.23, 5.68");
-    assert_eq!(
-        shape::ip_api(&json!({ "status": "fail" })),
-        Err("ip_location_unavailable")
-    );
-}
-
-#[test]
 fn checks_queries_and_coordinates() {
     assert_eq!(shape::query("  "), Err("geocoding_query_required"));
     assert_eq!(
@@ -124,7 +107,6 @@ fn settings(provider_url: String) -> Settings {
         per_ip: 2,
         window: Duration::from_mins(1),
         timeout: Duration::from_secs(5),
-        ip_hint_url: "http://127.0.0.1:9/".into(),
     }
 }
 
@@ -173,14 +155,6 @@ async fn proxies_caches_and_maps_errors() {
         Err(GeoError(
             status::TOO_MANY_REQUESTS,
             "geocoding_rate_limit_exceeded"
-        ))
-    );
-    let local = geo.ip_hint("127.0.0.1").await;
-    assert_eq!(
-        local,
-        Err(GeoError(
-            status::UNPROCESSABLE_ENTITY,
-            "ip_location_unavailable"
         ))
     );
 }
