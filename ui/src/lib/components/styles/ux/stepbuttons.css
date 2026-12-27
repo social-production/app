@@ -163,6 +163,11 @@
   bottom: var(--keyboard, 0px);
 }
 
+/* A field scrolled into sight brings its label along (actions/aboveKeyboard.ts). */
+:is(.overlay-root, .wizard-backdrop) :is(input, textarea) {
+  scroll-margin: 36px 0 12px;
+}
+
 .confirm-root.leave-root .confirm-actions button {
   overflow-wrap: anywhere;
 }
