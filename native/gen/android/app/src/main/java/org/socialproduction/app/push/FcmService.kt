@@ -20,7 +20,8 @@ class FcmService : FirebaseMessagingService() {
         val d = message.data
         Notifier.wake(
             this,
-            from = d["from"] ?: return,
+            // Not "from": Google keeps that name and refuses a message that has it (relay/fcm.rs).
+            from = d["sender"] ?: return,
             id = d["id"] ?: return,
             call = d["call"] == "1",
             nonce = d["nonce"] ?: return,

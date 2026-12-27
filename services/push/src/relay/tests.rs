@@ -165,6 +165,23 @@ fn fcm_wakes_android_with_a_data_message_only() {
     assert_eq!(m["android"]["collapse_key"], wake(true).id);
 }
 
+/// Every push to Android was refused with "Invalid data payload key: from" (27 Dec 2026).
+#[test]
+fn fcm_data_uses_no_name_google_keeps_and_the_app_reads_the_same_ones() {
+    let message = fcm::message("tok", &wake(true));
+    let data = message["message"]["data"].as_object().expect("data");
+    let app = include_str!(
+        "../../../../native/gen/android/app/src/main/java/org/socialproduction/app/push/FcmService.kt"
+    );
+    for (name, value) in data {
+        assert!(value.is_string(), "{name}: Google takes only text");
+        assert!(!["from", "message_type"].contains(&name.as_str()), "{name}");
+        assert!(!name.starts_with("google") && !name.starts_with("gcm"), "{name}");
+        assert!(app.contains(&format!("d[\"{name}\"]")), "the app reads {name}");
+    }
+    assert_eq!(data["sender"], wake(true).from);
+}
+
 #[test]
 fn apns_alerts_say_nothing_readable_and_calls_ring() {
     let alert = apns::payload(&wake(false));
