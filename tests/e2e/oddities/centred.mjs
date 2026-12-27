@@ -11,10 +11,12 @@ export default (test, { show }) => {
       const cells = [...document.querySelectorAll('.dock-capsule > *, .dock-capsule .share-button')].map((e) => e.getBoundingClientRect()).filter((r) => r.width);
       const text = document.querySelector('.dock-word');
       return {
-        off: Math.abs(chip.x + chip.width / 2 - (bar.x + bar.width / 2)),
+        // Of the screen, not of the bar: on a narrow phone the bar itself once stuck out to the right.
+        off: Math.abs(chip.x + chip.width / 2 - document.documentElement.clientWidth / 2),
         word: getComputedStyle(text).fontSize === '0px' ? '' : text.innerText,
         cut: text.scrollWidth > Math.ceil(word.width),
         inside: cells.every((r) => r.left >= bar.left && r.right <= bar.right),
+        fits: bar.left >= 0 && bar.right <= document.documentElement.clientWidth,
         page: document.documentElement.scrollWidth <= innerWidth,
       };
     }, back);
@@ -28,7 +30,7 @@ export default (test, { show }) => {
         for (const back of ['on', 'off']) {
           const { off, ...rest } = await measure(page, back);
           assert.ok(off <= 1.5, `back ${back}: ${off}px off the middle`);
-          assert.deepEqual(rest, { word: back === 'off' ? word : '', cut: false, inside: true, page: true });
+          assert.deepEqual(rest, { word: back === 'off' ? word : '', cut: false, inside: true, fits: true, page: true });
           if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/${state}-${width}-${back}.png`, clip: { x: 0, y: 620, width, height: 180 } });
         }
       });
